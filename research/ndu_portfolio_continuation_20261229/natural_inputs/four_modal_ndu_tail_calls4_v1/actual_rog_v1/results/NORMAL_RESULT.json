@@ -1,0 +1,6360 @@
+{
+  "admission_observations": [
+    {
+      "batch_id": "four-calls4-ndu-slot-00",
+      "epoch": 0,
+      "kind": "speech",
+      "members": [
+        "controller",
+        "speech"
+      ],
+      "remaining": {
+        "dense_macs": 4070912,
+        "events": 555,
+        "neural_calls": 3,
+        "output_bytes": 68688
+      },
+      "revision": 1,
+      "ticket_count": 2,
+      "used_operations": 3
+    },
+    {
+      "batch_id": "four-calls4-ndu-slot-01",
+      "epoch": 0,
+      "kind": "speech",
+      "members": [
+        "controller",
+        "speech"
+      ],
+      "remaining": {
+        "dense_macs": 3800576,
+        "events": 555,
+        "neural_calls": 2,
+        "output_bytes": 52304
+      },
+      "revision": 2,
+      "ticket_count": 2,
+      "used_operations": 5
+    },
+    {
+      "batch_id": "four-calls4-ndu-slot-02",
+      "epoch": 0,
+      "kind": "image",
+      "members": [
+        "controller",
+        "image"
+      ],
+      "remaining": {
+        "dense_macs": 3546112,
+        "events": 527,
+        "neural_calls": 1,
+        "output_bytes": 52304
+      },
+      "revision": 1,
+      "ticket_count": 2,
+      "used_operations": 7
+    },
+    {
+      "batch_id": "four-calls4-ndu-slot-03",
+      "epoch": 0,
+      "kind": "image",
+      "members": [
+        "controller",
+        "image"
+      ],
+      "remaining": {
+        "dense_macs": 3487744,
+        "events": 527,
+        "neural_calls": 0,
+        "output_bytes": 49168
+      },
+      "revision": 2,
+      "ticket_count": 2,
+      "used_operations": 9
+    }
+  ],
+  "completed_modalities": [
+    "image",
+    "speech"
+  ],
+  "controller": {
+    "cleanup": {
+      "fee_ticks": 2000000,
+      "physical_records": [
+        {
+          "action": "stop",
+          "emission_digest": "fa8ecd81058da14dc8dabdb5f984df6317b4cc24dfa7c5325d4662e675cf811c",
+          "observed_cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "operation_id": "four-calls4-ndu-cleanup:text",
+          "outcome": "stopped",
+          "process_id": "text",
+          "quoted_cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "state_digest": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730"
+        },
+        {
+          "action": "stop",
+          "emission_digest": "fa8ecd81058da14dc8dabdb5f984df6317b4cc24dfa7c5325d4662e675cf811c",
+          "observed_cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "operation_id": "four-calls4-ndu-cleanup:video",
+          "outcome": "stopped",
+          "process_id": "video",
+          "quoted_cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "state_digest": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed"
+        }
+      ],
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "unfinished": [
+        "text",
+        "video"
+      ]
+    },
+    "input_digest": "89af0c1b255aaabc0a468ee40e66b1f5216da3633da6d4589197c7e89c418e88",
+    "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+    "model_state_digests": {
+      "image": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c",
+      "speech": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b",
+      "text": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730",
+      "video": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed"
+    },
+    "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+    "phase": "TERMINAL",
+    "plan_bytes": 33218,
+    "plan_digest": "a5b0e9f34b919fcae9d8f574de8bfa34d767dde16edb335b494b10c7abc7ccb6",
+    "profile": "hepta.four-modal-ndu-tail-calls4.v1",
+    "progress": [
+      0,
+      2,
+      2,
+      0
+    ],
+    "resource_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+    "schema": "hepta.joint-controller-state.v1",
+    "setup": {
+      "completed_operations": 656779,
+      "error": null,
+      "execution_authority_from_native": false,
+      "external_deadline_seconds": 45,
+      "external_timeout": false,
+      "files": {
+        "input.tsv": {
+          "bytes": 9747,
+          "sha256": "89af0c1b255aaabc0a468ee40e66b1f5216da3633da6d4589197c7e89c418e88"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.tsv": {
+          "bytes": 33218,
+          "sha256": "a5b0e9f34b919fcae9d8f574de8bfa34d767dde16edb335b494b10c7abc7ccb6"
+        }
+      },
+      "identity": {
+        "binary_bytes": 23773000,
+        "binary_sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4",
+        "native_seal_sha256": "49326d6edfd23be9915b2754c20758fb11ddad8140af41446f75a1167168fbea",
+        "qualification_sha256": "0fbf97580dee967cf070f3ee1c27850df2e3333be8ef8f115c470638d7fa16cb",
+        "source_freeze_sha256": "c83f28b583e166c15c06148aa7141050a07e82b9ff9772068b3ca66c985acddf"
+      },
+      "launch_attempts": 1,
+      "native_process_group_inherited": true,
+      "numerical_gate_passed": true,
+      "process_started": true,
+      "returncode": 0,
+      "schema": "hepta.actual-four-ndu-native-call.v1",
+      "source_and_binary_rechecked": true,
+      "stdin_bytes": 9747,
+      "stdin_sha256": "89af0c1b255aaabc0a468ee40e66b1f5216da3633da6d4589197c7e89c418e88"
+    },
+    "setup_fee_ticks": 10656779,
+    "slot": 36,
+    "slot_fee_ticks": 490231530,
+    "slots": [
+      {
+        "action": "speech.initialize",
+        "fee_ticks": 85335228,
+        "physical_records": [
+          {
+            "action": "initialize",
+            "emission_digest": "fa8ecd81058da14dc8dabdb5f984df6317b4cc24dfa7c5325d4662e675cf811c",
+            "observed_cost": {
+              "dense_macs": 655360,
+              "events": 64,
+              "neural_calls": 1,
+              "output_bytes": 0
+            },
+            "operation_id": "four-calls4-ndu-slot-00:speech",
+            "outcome": "succeeded",
+            "process_id": "speech",
+            "quoted_cost": {
+              "dense_macs": 655360,
+              "events": 64,
+              "neural_calls": 1,
+              "output_bytes": 0
+            },
+            "state_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd"
+          }
+        ],
+        "progress_after": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "progress_before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "slot": 0,
+        "tail_mode": false,
+        "tail_remaining": 0
+      },
+      {
+        "action": "speech.readout",
+        "fee_ticks": 40612251,
+        "physical_records": [
+          {
+            "action": "readout",
+            "emission_digest": "8af6e1c4c1a080fa697134f90473793a45814d02be19b6232d4713bd79d73dba",
+            "observed_cost": {
+              "dense_macs": 270336,
+              "events": 0,
+              "neural_calls": 1,
+              "output_bytes": 16384
+            },
+            "operation_id": "four-calls4-ndu-slot-01:speech",
+            "outcome": "stopped",
+            "process_id": "speech",
+            "quoted_cost": {
+              "dense_macs": 270336,
+              "events": 0,
+              "neural_calls": 1,
+              "output_bytes": 16384
+            },
+            "state_digest": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b"
+          }
+        ],
+        "progress_after": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "slot": 1,
+        "tail_mode": false,
+        "tail_remaining": 0
+      },
+      {
+        "action": "image.initialize",
+        "fee_ticks": 39592954,
+        "physical_records": [
+          {
+            "action": "initialize",
+            "emission_digest": "fa8ecd81058da14dc8dabdb5f984df6317b4cc24dfa7c5325d4662e675cf811c",
+            "observed_cost": {
+              "dense_macs": 254464,
+              "events": 28,
+              "neural_calls": 1,
+              "output_bytes": 0
+            },
+            "operation_id": "four-calls4-ndu-slot-02:image",
+            "outcome": "succeeded",
+            "process_id": "image",
+            "quoted_cost": {
+              "dense_macs": 254464,
+              "events": 28,
+              "neural_calls": 1,
+              "output_bytes": 0
+            },
+            "state_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063"
+          }
+        ],
+        "progress_after": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "slot": 2,
+        "tail_mode": false,
+        "tail_remaining": 0
+      },
+      {
+        "action": "image.readout",
+        "fee_ticks": 16911769,
+        "physical_records": [
+          {
+            "action": "readout",
+            "emission_digest": "aed9e12da8a892a0cea125156a22815da6368247664ff53760146587fc51c342",
+            "observed_cost": {
+              "dense_macs": 58368,
+              "events": 0,
+              "neural_calls": 1,
+              "output_bytes": 3136
+            },
+            "operation_id": "four-calls4-ndu-slot-03:image",
+            "outcome": "stopped",
+            "process_id": "image",
+            "quoted_cost": {
+              "dense_macs": 58368,
+              "events": 0,
+              "neural_calls": 1,
+              "output_bytes": 3136
+            },
+            "state_digest": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c"
+          }
+        ],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "slot": 3,
+        "tail_mode": false,
+        "tail_remaining": 0
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 4,
+        "tail_mode": true,
+        "tail_remaining": 31
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 5,
+        "tail_mode": true,
+        "tail_remaining": 30
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 6,
+        "tail_mode": true,
+        "tail_remaining": 29
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 7,
+        "tail_mode": true,
+        "tail_remaining": 28
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 8,
+        "tail_mode": true,
+        "tail_remaining": 27
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 9,
+        "tail_mode": true,
+        "tail_remaining": 26
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 10,
+        "tail_mode": true,
+        "tail_remaining": 25
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 11,
+        "tail_mode": true,
+        "tail_remaining": 24
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 12,
+        "tail_mode": true,
+        "tail_remaining": 23
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 13,
+        "tail_mode": true,
+        "tail_remaining": 22
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 14,
+        "tail_mode": true,
+        "tail_remaining": 21
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 15,
+        "tail_mode": true,
+        "tail_remaining": 20
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 16,
+        "tail_mode": true,
+        "tail_remaining": 19
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 17,
+        "tail_mode": true,
+        "tail_remaining": 18
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 18,
+        "tail_mode": true,
+        "tail_remaining": 17
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 19,
+        "tail_mode": true,
+        "tail_remaining": 16
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 20,
+        "tail_mode": true,
+        "tail_remaining": 15
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 21,
+        "tail_mode": true,
+        "tail_remaining": 14
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 22,
+        "tail_mode": true,
+        "tail_remaining": 13
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 23,
+        "tail_mode": true,
+        "tail_remaining": 12
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 24,
+        "tail_mode": true,
+        "tail_remaining": 11
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 25,
+        "tail_mode": true,
+        "tail_remaining": 10
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 26,
+        "tail_mode": true,
+        "tail_remaining": 9
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 27,
+        "tail_mode": true,
+        "tail_remaining": 8
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 28,
+        "tail_mode": true,
+        "tail_remaining": 7
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 29,
+        "tail_mode": true,
+        "tail_remaining": 6
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 30,
+        "tail_mode": true,
+        "tail_remaining": 5
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 31,
+        "tail_mode": true,
+        "tail_remaining": 4
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 32,
+        "tail_mode": true,
+        "tail_remaining": 3
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 33,
+        "tail_mode": true,
+        "tail_remaining": 2
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 34,
+        "tail_mode": true,
+        "tail_remaining": 1
+      },
+      {
+        "action": "wait",
+        "fee_ticks": 9618104,
+        "physical_records": [],
+        "progress_after": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "progress_before": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "slot": 35,
+        "tail_mode": true,
+        "tail_remaining": 0
+      }
+    ],
+    "source_digest": "c2e3704ae5232121121396313a6dc9c3b589871a68756d55f2f057fe44725c8b",
+    "tail_mode": true,
+    "tail_remaining": 0,
+    "terminal_debit_ticks": 11003000000
+  },
+  "full_setup_value_audit_performed": false,
+  "generation_gap": 4.152234112098086e-14,
+  "generation_interval": [
+    -0.6147862308082216,
+    -0.6147862308081801
+  ],
+  "logical_output_bytes": 19520,
+  "meter": {
+    "image": {
+      "dense_macs": 312832,
+      "events": 28,
+      "neural_calls": 2
+    },
+    "speech": {
+      "dense_macs": 925696,
+      "events": 64,
+      "neural_calls": 2
+    },
+    "text": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "video": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    }
+  },
+  "model_state_digests": {
+    "image": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c",
+    "speech": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b",
+    "text": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730",
+    "video": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed"
+  },
+  "native_launches": 1,
+  "observed_segment_work": {
+    "dense_macs": 1238528,
+    "events": 92,
+    "neural_calls": 4,
+    "output_bytes": 19520
+  },
+  "owner": {
+    "events": [
+      {
+        "kind": "create_joint_run",
+        "payload": {
+          "coordinator": "controller",
+          "limits": {
+            "dense_macs": 4726272,
+            "events": 619,
+            "neural_calls": 4,
+            "output_bytes": 68688
+          },
+          "maximum_retained_bytes": 67108864
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 1
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 0,
+            "run_id": "normal",
+            "state_digest": "d36a2db028a167763c9560d324338adaf36f51e3d214f8483b2d31ecf4524130"
+          },
+          "payload_bytes": 2477,
+          "payload_digest": "f0dcf18b056be1635ae70c80f88db565ad9a2f80344f48ef1a28f9b93205ad6e"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 2
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 0,
+            "run_id": "normal",
+            "state_digest": "311e9f4417a0fe66595bf5613cc619100ba9b17636b7ce270ed5e7dbf52ca206"
+          },
+          "payload_bytes": 6889,
+          "payload_digest": "8ef8c9d1f4ea37e9fa8c07ed7fd6acb852d2ddf5ab2ffa476da826f2ee840c71"
+        },
+        "process_id": "text",
+        "run_id": "normal",
+        "sequence": 3
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 0,
+            "run_id": "normal",
+            "state_digest": "27d6d2a6906fc4b5ddac014e6e9836161e2e9cd12c2c89648522890657e59d64"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "1be2aff5d482f027fb0b900364bb8ff571f317876ea7e529a06f772256b9b4b7"
+        },
+        "process_id": "image",
+        "run_id": "normal",
+        "sequence": 4
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 0,
+            "run_id": "normal",
+            "state_digest": "2c1ebef3a5f5f106278b7dbcc46ed2b6b4cff59f532dcd13d0c7aa72fd80aea8"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "380b0f598e5751f7e88d668da84be749e00288737bdff816a31ccf686e30e4cf"
+        },
+        "process_id": "speech",
+        "run_id": "normal",
+        "sequence": 5
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 0,
+            "run_id": "normal",
+            "state_digest": "0f5801bf33c19ccf55aa461ef564a152a702e78e28005f4dbf2b243cb6959d73"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "60cdaba7594588b0fbc497b38dc1fa98936c5e293f02918cf9aa239be808f100"
+        },
+        "process_id": "video",
+        "run_id": "normal",
+        "sequence": 6
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "setup",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "d36a2db028a167763c9560d324338adaf36f51e3d214f8483b2d31ecf4524130"
+          },
+          "operation_id": "four-calls4-ndu-setup:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 7
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-setup",
+          "operation_ids": [
+            "four-calls4-ndu-setup:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 8
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "f455d5a3d5291fb9068dcc5263df5059ee8a6ef14caf7cf0f92d204e9790d7b8"
+          },
+          "operation_id": "four-calls4-ndu-setup:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 36973,
+          "payload_digest": "35772a1a4b0a8984c788454168a7a379aae49ba7a1cfbb5609e1fa3d11e603c8"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 9
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-setup",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 1,
+              "run_id": "normal",
+              "state_digest": "f455d5a3d5291fb9068dcc5263df5059ee8a6ef14caf7cf0f92d204e9790d7b8"
+            }
+          ],
+          "retained_delta": 34496
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 10
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "f455d5a3d5291fb9068dcc5263df5059ee8a6ef14caf7cf0f92d204e9790d7b8"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 11
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "2c1ebef3a5f5f106278b7dbcc46ed2b6b4cff59f532dcd13d0c7aa72fd80aea8"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:speech"
+        },
+        "process_id": "speech",
+        "run_id": "normal",
+        "sequence": 12
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-00",
+          "operation_ids": [
+            "four-calls4-ndu-slot-00:controller",
+            "four-calls4-ndu-slot-00:speech"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 13
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "4754108bb7019c4e169bc6fdce810e990636a17dea34ff8714ed5c2d7a601217"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 37741,
+          "payload_digest": "e9b264aeae2ce5c850d8c5a7a416503a5a206aef45963fe4d14d1236d621850c"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 14
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:speech",
+          "outcome": "succeeded",
+          "payload_bytes": 2909,
+          "payload_digest": "0861084a997424f5e5fd09c4c9153fdf220d66943afd8c1e7e69eea2a294bafa"
+        },
+        "process_id": "speech",
+        "run_id": "normal",
+        "sequence": 15
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-00",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 2,
+              "run_id": "normal",
+              "state_digest": "4754108bb7019c4e169bc6fdce810e990636a17dea34ff8714ed5c2d7a601217"
+            },
+            {
+              "epoch": 0,
+              "process_id": "speech",
+              "revision": 1,
+              "run_id": "normal",
+              "state_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd"
+            }
+          ],
+          "retained_delta": 2160
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 16
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 3,
+            "run_id": "normal",
+            "state_digest": "4754108bb7019c4e169bc6fdce810e990636a17dea34ff8714ed5c2d7a601217"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 17
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 270336,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 16384
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:speech"
+        },
+        "process_id": "speech",
+        "run_id": "normal",
+        "sequence": 18
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-01",
+          "operation_ids": [
+            "four-calls4-ndu-slot-01:controller",
+            "four-calls4-ndu-slot-01:speech"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 19
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 3,
+            "run_id": "normal",
+            "state_digest": "103da1f031fcc3af72585235fd488bbb4232233443aea7473996a39b75d609d6"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 38509,
+          "payload_digest": "59222047e797b8dce9747c6939ae648893be550b3f0f0369f6b9560184929f42"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 20
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 17961,
+          "emission_digest": "254aeb5fa3d8e361244e57102a2b14c59977953a8f6d2f4f84efe97ddcf66e85",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:speech",
+          "outcome": "stopped",
+          "payload_bytes": 19481,
+          "payload_digest": "e75ff1aa2fd057b5bff8b05c951d1d5ea8e2cab596a7d54c562a1f723a8bac1a"
+        },
+        "process_id": "speech",
+        "run_id": "normal",
+        "sequence": 21
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-01",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 3,
+              "run_id": "normal",
+              "state_digest": "103da1f031fcc3af72585235fd488bbb4232233443aea7473996a39b75d609d6"
+            },
+            {
+              "epoch": 0,
+              "process_id": "speech",
+              "revision": 2,
+              "run_id": "normal",
+              "state_digest": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b"
+            }
+          ],
+          "retained_delta": 35301
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 22
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 4,
+            "run_id": "normal",
+            "state_digest": "103da1f031fcc3af72585235fd488bbb4232233443aea7473996a39b75d609d6"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 23
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "27d6d2a6906fc4b5ddac014e6e9836161e2e9cd12c2c89648522890657e59d64"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:image"
+        },
+        "process_id": "image",
+        "run_id": "normal",
+        "sequence": 24
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-02",
+          "operation_ids": [
+            "four-calls4-ndu-slot-02:controller",
+            "four-calls4-ndu-slot-02:image"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 25
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 4,
+            "run_id": "normal",
+            "state_digest": "527b714b631da453948174db476575ac8eded73f987fce77aabb0e4fa1134407"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 39213,
+          "payload_digest": "4e70e31f8795937e18c2e737549a83681f1ccdfab4e19687f553524d7ae695e9"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 26
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:image",
+          "outcome": "succeeded",
+          "payload_bytes": 2909,
+          "payload_digest": "b7777900bbcb91ce33cf0f1daf99b6ea9d837e040aef536adce0ed2ead4553ea"
+        },
+        "process_id": "image",
+        "run_id": "normal",
+        "sequence": 27
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-02",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 4,
+              "run_id": "normal",
+              "state_digest": "527b714b631da453948174db476575ac8eded73f987fce77aabb0e4fa1134407"
+            },
+            {
+              "epoch": 0,
+              "process_id": "image",
+              "revision": 1,
+              "run_id": "normal",
+              "state_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063"
+            }
+          ],
+          "retained_delta": 2096
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 28
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 5,
+            "run_id": "normal",
+            "state_digest": "527b714b631da453948174db476575ac8eded73f987fce77aabb0e4fa1134407"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 29
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 58368,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 3136
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:image"
+        },
+        "process_id": "image",
+        "run_id": "normal",
+        "sequence": 30
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-03",
+          "operation_ids": [
+            "four-calls4-ndu-slot-03:controller",
+            "four-calls4-ndu-slot-03:image"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 31
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 5,
+            "run_id": "normal",
+            "state_digest": "8e873118a5a9fc29a17f050814e2db5c927dd023dfdfcabc64dadff26a9c7e92"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 39981,
+          "payload_digest": "7e5e3e467eb4739d81e1e59eb77da953c28ed7c2bb2404bfb5b08b0eeecf8754"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 32
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 4713,
+          "emission_digest": "1abac567df3f70adcc85e8282835b4ff681478fc8fd04d3a6c93231177326403",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:image",
+          "outcome": "stopped",
+          "payload_bytes": 6233,
+          "payload_digest": "5ed4dddddebc5d65b738645fcf1e6371e55e6d278a3c3662e7faa823b40826d3"
+        },
+        "process_id": "image",
+        "run_id": "normal",
+        "sequence": 33
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-03",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 5,
+              "run_id": "normal",
+              "state_digest": "8e873118a5a9fc29a17f050814e2db5c927dd023dfdfcabc64dadff26a9c7e92"
+            },
+            {
+              "epoch": 0,
+              "process_id": "image",
+              "revision": 2,
+              "run_id": "normal",
+              "state_digest": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c"
+            }
+          ],
+          "retained_delta": 8805
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 34
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 6,
+            "run_id": "normal",
+            "state_digest": "8e873118a5a9fc29a17f050814e2db5c927dd023dfdfcabc64dadff26a9c7e92"
+          },
+          "operation_id": "four-calls4-ndu-slot-04:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 35
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-04",
+          "operation_ids": [
+            "four-calls4-ndu-slot-04:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 36
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 6,
+            "run_id": "normal",
+            "state_digest": "5507b8be662c654f3b3cce676d6f62134515e1f80337ef5a6ca0e97540fba0b2"
+          },
+          "operation_id": "four-calls4-ndu-slot-04:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 40173,
+          "payload_digest": "e742467065a030ad6787c5025993adb9ac181f84b2667b2c391c35c7c7e6b44c"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 37
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-04",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 6,
+              "run_id": "normal",
+              "state_digest": "5507b8be662c654f3b3cce676d6f62134515e1f80337ef5a6ca0e97540fba0b2"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 38
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 7,
+            "run_id": "normal",
+            "state_digest": "5507b8be662c654f3b3cce676d6f62134515e1f80337ef5a6ca0e97540fba0b2"
+          },
+          "operation_id": "four-calls4-ndu-slot-05:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 39
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-05",
+          "operation_ids": [
+            "four-calls4-ndu-slot-05:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 40
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 7,
+            "run_id": "normal",
+            "state_digest": "1f593c0a0e9f601d69b739033fa138df7899125179eb08b880067bc197be1066"
+          },
+          "operation_id": "four-calls4-ndu-slot-05:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 40301,
+          "payload_digest": "bd48734dd1dba0e4ce78bba44bc70a520d0c968189724d1c5918b887c46565df"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 41
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-05",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 7,
+              "run_id": "normal",
+              "state_digest": "1f593c0a0e9f601d69b739033fa138df7899125179eb08b880067bc197be1066"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 42
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 8,
+            "run_id": "normal",
+            "state_digest": "1f593c0a0e9f601d69b739033fa138df7899125179eb08b880067bc197be1066"
+          },
+          "operation_id": "four-calls4-ndu-slot-06:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 43
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-06",
+          "operation_ids": [
+            "four-calls4-ndu-slot-06:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 44
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 8,
+            "run_id": "normal",
+            "state_digest": "bfb23428f81f83791ef87481457823ad1fc971edae702f8235ac9cba700b7ef9"
+          },
+          "operation_id": "four-calls4-ndu-slot-06:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 40493,
+          "payload_digest": "bd43ff40c6a1801c14419c43a3f78165b2b68806ba91a49e86719dc6a495408c"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 45
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-06",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 8,
+              "run_id": "normal",
+              "state_digest": "bfb23428f81f83791ef87481457823ad1fc971edae702f8235ac9cba700b7ef9"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 46
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 9,
+            "run_id": "normal",
+            "state_digest": "bfb23428f81f83791ef87481457823ad1fc971edae702f8235ac9cba700b7ef9"
+          },
+          "operation_id": "four-calls4-ndu-slot-07:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 47
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-07",
+          "operation_ids": [
+            "four-calls4-ndu-slot-07:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 48
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 9,
+            "run_id": "normal",
+            "state_digest": "6673de9a3abe0561f19edad995ac3a7d50169142d15bb51286b0a9a9c2389c5c"
+          },
+          "operation_id": "four-calls4-ndu-slot-07:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 40685,
+          "payload_digest": "57476c08f36072fe0bc81de2674ebaff7b42745e57ac2eb5d91952e26ed58f7b"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 49
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-07",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 9,
+              "run_id": "normal",
+              "state_digest": "6673de9a3abe0561f19edad995ac3a7d50169142d15bb51286b0a9a9c2389c5c"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 50
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 10,
+            "run_id": "normal",
+            "state_digest": "6673de9a3abe0561f19edad995ac3a7d50169142d15bb51286b0a9a9c2389c5c"
+          },
+          "operation_id": "four-calls4-ndu-slot-08:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 51
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-08",
+          "operation_ids": [
+            "four-calls4-ndu-slot-08:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 52
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 10,
+            "run_id": "normal",
+            "state_digest": "a9df92b2cde41dba6846525d7411381df7033530f24e40e61ae3fb10e7c94453"
+          },
+          "operation_id": "four-calls4-ndu-slot-08:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 40813,
+          "payload_digest": "e4a15eb5afdee1687db18ec8d283932c9dd3ba2c0fec44fc116d540fa472a67a"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 53
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-08",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 10,
+              "run_id": "normal",
+              "state_digest": "a9df92b2cde41dba6846525d7411381df7033530f24e40e61ae3fb10e7c94453"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 54
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 11,
+            "run_id": "normal",
+            "state_digest": "a9df92b2cde41dba6846525d7411381df7033530f24e40e61ae3fb10e7c94453"
+          },
+          "operation_id": "four-calls4-ndu-slot-09:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 55
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-09",
+          "operation_ids": [
+            "four-calls4-ndu-slot-09:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 56
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 11,
+            "run_id": "normal",
+            "state_digest": "c6b140dca5c4cd9942fe24c1aa1dfd0f97d90250d25f540b864e2071ba3c1033"
+          },
+          "operation_id": "four-calls4-ndu-slot-09:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41005,
+          "payload_digest": "a38853513a09cd4b10afeb3304f6bd4eabf482dfd193d2034999e5cbe50521e6"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 57
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-09",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 11,
+              "run_id": "normal",
+              "state_digest": "c6b140dca5c4cd9942fe24c1aa1dfd0f97d90250d25f540b864e2071ba3c1033"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 58
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 12,
+            "run_id": "normal",
+            "state_digest": "c6b140dca5c4cd9942fe24c1aa1dfd0f97d90250d25f540b864e2071ba3c1033"
+          },
+          "operation_id": "four-calls4-ndu-slot-10:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 59
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-10",
+          "operation_ids": [
+            "four-calls4-ndu-slot-10:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 60
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 12,
+            "run_id": "normal",
+            "state_digest": "3209937692915a9f9747c7a15ebcada09a9bae4c832832d8c9c3192c8a0949ea"
+          },
+          "operation_id": "four-calls4-ndu-slot-10:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41197,
+          "payload_digest": "7ec8c3f67b5188b34e4a5c218557f70323c9a5b12cdb4f2450e953b19f3133ff"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 61
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-10",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 12,
+              "run_id": "normal",
+              "state_digest": "3209937692915a9f9747c7a15ebcada09a9bae4c832832d8c9c3192c8a0949ea"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 62
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 13,
+            "run_id": "normal",
+            "state_digest": "3209937692915a9f9747c7a15ebcada09a9bae4c832832d8c9c3192c8a0949ea"
+          },
+          "operation_id": "four-calls4-ndu-slot-11:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 63
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-11",
+          "operation_ids": [
+            "four-calls4-ndu-slot-11:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 64
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 13,
+            "run_id": "normal",
+            "state_digest": "738c894200ad3e721f7074333212107315b1cde68360377151015b148f699a14"
+          },
+          "operation_id": "four-calls4-ndu-slot-11:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41325,
+          "payload_digest": "b39db71aed51d7a95ebef91ee6706776161140a5e880ef2b827cd3e33e9c0211"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 65
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-11",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 13,
+              "run_id": "normal",
+              "state_digest": "738c894200ad3e721f7074333212107315b1cde68360377151015b148f699a14"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 66
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 14,
+            "run_id": "normal",
+            "state_digest": "738c894200ad3e721f7074333212107315b1cde68360377151015b148f699a14"
+          },
+          "operation_id": "four-calls4-ndu-slot-12:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 67
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-12",
+          "operation_ids": [
+            "four-calls4-ndu-slot-12:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 68
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 14,
+            "run_id": "normal",
+            "state_digest": "98641d1668754c7c9eabee2e75900e2f3a4f03e5f6c66451c0f59266de03ecdb"
+          },
+          "operation_id": "four-calls4-ndu-slot-12:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41517,
+          "payload_digest": "2bcfd127978720dda7ca94a2011f9f26702f514c7fefa9473f39f2addf40b094"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 69
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-12",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 14,
+              "run_id": "normal",
+              "state_digest": "98641d1668754c7c9eabee2e75900e2f3a4f03e5f6c66451c0f59266de03ecdb"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 70
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 15,
+            "run_id": "normal",
+            "state_digest": "98641d1668754c7c9eabee2e75900e2f3a4f03e5f6c66451c0f59266de03ecdb"
+          },
+          "operation_id": "four-calls4-ndu-slot-13:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 71
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-13",
+          "operation_ids": [
+            "four-calls4-ndu-slot-13:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 72
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 15,
+            "run_id": "normal",
+            "state_digest": "a0c4ef10ad6bc826071dcccceb946ff90c19f3402dbc69e984e6c0e7c68f5da0"
+          },
+          "operation_id": "four-calls4-ndu-slot-13:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41645,
+          "payload_digest": "13b99c901e9d9d345785e4ef65e5d0a20550e08bee2b268ea279c993ee9bdec8"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 73
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-13",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 15,
+              "run_id": "normal",
+              "state_digest": "a0c4ef10ad6bc826071dcccceb946ff90c19f3402dbc69e984e6c0e7c68f5da0"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 74
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 16,
+            "run_id": "normal",
+            "state_digest": "a0c4ef10ad6bc826071dcccceb946ff90c19f3402dbc69e984e6c0e7c68f5da0"
+          },
+          "operation_id": "four-calls4-ndu-slot-14:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 75
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-14",
+          "operation_ids": [
+            "four-calls4-ndu-slot-14:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 76
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 16,
+            "run_id": "normal",
+            "state_digest": "437ad9507413cb7c655a477370b47223af5ab3bf66a93702bf54d1ded32dacf8"
+          },
+          "operation_id": "four-calls4-ndu-slot-14:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 41837,
+          "payload_digest": "39a2be7832752f9d20d684b8c0cf08623e7327c5d47782be4c68864558aa63ab"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 77
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-14",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 16,
+              "run_id": "normal",
+              "state_digest": "437ad9507413cb7c655a477370b47223af5ab3bf66a93702bf54d1ded32dacf8"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 78
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 17,
+            "run_id": "normal",
+            "state_digest": "437ad9507413cb7c655a477370b47223af5ab3bf66a93702bf54d1ded32dacf8"
+          },
+          "operation_id": "four-calls4-ndu-slot-15:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 79
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-15",
+          "operation_ids": [
+            "four-calls4-ndu-slot-15:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 80
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 17,
+            "run_id": "normal",
+            "state_digest": "5326a44225145ae2dfa7960c1f82479e7e81d6e20fcf289b0ed9ea2ede2acda9"
+          },
+          "operation_id": "four-calls4-ndu-slot-15:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42029,
+          "payload_digest": "0bcff31b54a1e1bf181b26161f7319811079347c98c52ddef56758f10686834a"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 81
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-15",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 17,
+              "run_id": "normal",
+              "state_digest": "5326a44225145ae2dfa7960c1f82479e7e81d6e20fcf289b0ed9ea2ede2acda9"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 82
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 18,
+            "run_id": "normal",
+            "state_digest": "5326a44225145ae2dfa7960c1f82479e7e81d6e20fcf289b0ed9ea2ede2acda9"
+          },
+          "operation_id": "four-calls4-ndu-slot-16:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 83
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-16",
+          "operation_ids": [
+            "four-calls4-ndu-slot-16:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 84
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 18,
+            "run_id": "normal",
+            "state_digest": "48e41e5bc2172a0d9ffa6e5b611eb68b7c4b67913ab91c94b28ae502f9ce1661"
+          },
+          "operation_id": "four-calls4-ndu-slot-16:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42157,
+          "payload_digest": "3d14e34871c26f47278f454e5fdf6d9d703fea33870f256f004e9a4d38d85e8c"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 85
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-16",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 18,
+              "run_id": "normal",
+              "state_digest": "48e41e5bc2172a0d9ffa6e5b611eb68b7c4b67913ab91c94b28ae502f9ce1661"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 86
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 19,
+            "run_id": "normal",
+            "state_digest": "48e41e5bc2172a0d9ffa6e5b611eb68b7c4b67913ab91c94b28ae502f9ce1661"
+          },
+          "operation_id": "four-calls4-ndu-slot-17:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 87
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-17",
+          "operation_ids": [
+            "four-calls4-ndu-slot-17:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 88
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 19,
+            "run_id": "normal",
+            "state_digest": "a8364e0e06a679879bfd2dfd0730e620d45eb22125b18a63985c31bd54679302"
+          },
+          "operation_id": "four-calls4-ndu-slot-17:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42349,
+          "payload_digest": "a2c6f4996b957c5f94e2bf8060d419fc7c5a215c7013e9146fa13196f19598aa"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 89
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-17",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 19,
+              "run_id": "normal",
+              "state_digest": "a8364e0e06a679879bfd2dfd0730e620d45eb22125b18a63985c31bd54679302"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 90
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 20,
+            "run_id": "normal",
+            "state_digest": "a8364e0e06a679879bfd2dfd0730e620d45eb22125b18a63985c31bd54679302"
+          },
+          "operation_id": "four-calls4-ndu-slot-18:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 91
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-18",
+          "operation_ids": [
+            "four-calls4-ndu-slot-18:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 92
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 20,
+            "run_id": "normal",
+            "state_digest": "76b6dd08993d0cebd4ccbcf57222d7b3870ad89749d52ab736430d34fb1dafaa"
+          },
+          "operation_id": "four-calls4-ndu-slot-18:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42541,
+          "payload_digest": "1bab172e13c3c839bc4970e3b081d7d88206dc5a8688d32b039800043de33652"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 93
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-18",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 20,
+              "run_id": "normal",
+              "state_digest": "76b6dd08993d0cebd4ccbcf57222d7b3870ad89749d52ab736430d34fb1dafaa"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 94
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 21,
+            "run_id": "normal",
+            "state_digest": "76b6dd08993d0cebd4ccbcf57222d7b3870ad89749d52ab736430d34fb1dafaa"
+          },
+          "operation_id": "four-calls4-ndu-slot-19:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 95
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-19",
+          "operation_ids": [
+            "four-calls4-ndu-slot-19:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 96
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 21,
+            "run_id": "normal",
+            "state_digest": "0bfe275f3d80c283fda523de2a8962f815711f285cdc8deba53c2d65a8e3c5d9"
+          },
+          "operation_id": "four-calls4-ndu-slot-19:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42669,
+          "payload_digest": "e61f0aaa303f395c3e83a8630a6b5702d0e348d047124ee200dbc60f773f42be"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 97
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-19",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 21,
+              "run_id": "normal",
+              "state_digest": "0bfe275f3d80c283fda523de2a8962f815711f285cdc8deba53c2d65a8e3c5d9"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 98
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 22,
+            "run_id": "normal",
+            "state_digest": "0bfe275f3d80c283fda523de2a8962f815711f285cdc8deba53c2d65a8e3c5d9"
+          },
+          "operation_id": "four-calls4-ndu-slot-20:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 99
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-20",
+          "operation_ids": [
+            "four-calls4-ndu-slot-20:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 100
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 22,
+            "run_id": "normal",
+            "state_digest": "0f3c61a82b313ca7750173e04d0f5da42a3eacfc527956d809db9118cce63dc4"
+          },
+          "operation_id": "four-calls4-ndu-slot-20:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42861,
+          "payload_digest": "32a10650567d626e5cff8bc3d1f0f39551c95343b370e4139481fc082f41b4a4"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 101
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-20",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 22,
+              "run_id": "normal",
+              "state_digest": "0f3c61a82b313ca7750173e04d0f5da42a3eacfc527956d809db9118cce63dc4"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 102
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 23,
+            "run_id": "normal",
+            "state_digest": "0f3c61a82b313ca7750173e04d0f5da42a3eacfc527956d809db9118cce63dc4"
+          },
+          "operation_id": "four-calls4-ndu-slot-21:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 103
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-21",
+          "operation_ids": [
+            "four-calls4-ndu-slot-21:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 104
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 23,
+            "run_id": "normal",
+            "state_digest": "147ba6bcb440ce0438d4842740494a9c386e6157c5536a7204dbb11135a30aa2"
+          },
+          "operation_id": "four-calls4-ndu-slot-21:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 42989,
+          "payload_digest": "7808af5ddfb1ad8be40fc6ddb5dfc6036dc52f3e8a0369f4f65a189aeacbc35c"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 105
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-21",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 23,
+              "run_id": "normal",
+              "state_digest": "147ba6bcb440ce0438d4842740494a9c386e6157c5536a7204dbb11135a30aa2"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 106
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 24,
+            "run_id": "normal",
+            "state_digest": "147ba6bcb440ce0438d4842740494a9c386e6157c5536a7204dbb11135a30aa2"
+          },
+          "operation_id": "four-calls4-ndu-slot-22:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 107
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-22",
+          "operation_ids": [
+            "four-calls4-ndu-slot-22:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 108
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 24,
+            "run_id": "normal",
+            "state_digest": "a5b31913163782ff42a31bb013a7c32a877e9af52a004a06b5cf9f3b63f72c5b"
+          },
+          "operation_id": "four-calls4-ndu-slot-22:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 43181,
+          "payload_digest": "ecdd755ad1472231438684ad5c99845554f0e98f76c925aad13878ef019b8345"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 109
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-22",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 24,
+              "run_id": "normal",
+              "state_digest": "a5b31913163782ff42a31bb013a7c32a877e9af52a004a06b5cf9f3b63f72c5b"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 110
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 25,
+            "run_id": "normal",
+            "state_digest": "a5b31913163782ff42a31bb013a7c32a877e9af52a004a06b5cf9f3b63f72c5b"
+          },
+          "operation_id": "four-calls4-ndu-slot-23:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 111
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-23",
+          "operation_ids": [
+            "four-calls4-ndu-slot-23:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 112
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 25,
+            "run_id": "normal",
+            "state_digest": "42704830b8a4b55dec1792b349d3d32d01a28a6f0832aa4de224080875a1ec95"
+          },
+          "operation_id": "four-calls4-ndu-slot-23:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 43373,
+          "payload_digest": "1fd122e587a2f5cf259f0d1f4b4f685a48e963043054d6bdd45d6c03fc9c3121"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 113
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-23",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 25,
+              "run_id": "normal",
+              "state_digest": "42704830b8a4b55dec1792b349d3d32d01a28a6f0832aa4de224080875a1ec95"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 114
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 26,
+            "run_id": "normal",
+            "state_digest": "42704830b8a4b55dec1792b349d3d32d01a28a6f0832aa4de224080875a1ec95"
+          },
+          "operation_id": "four-calls4-ndu-slot-24:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 115
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-24",
+          "operation_ids": [
+            "four-calls4-ndu-slot-24:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 116
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 26,
+            "run_id": "normal",
+            "state_digest": "94c2959e4628dbca469b3cf3480364f9f59b051234f1f27fdc23b44ff2d269e0"
+          },
+          "operation_id": "four-calls4-ndu-slot-24:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 43501,
+          "payload_digest": "2625546b8c38fbf1e59d67cd589faba2cb9c17cfcb0f4547201cd3e40effb598"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 117
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-24",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 26,
+              "run_id": "normal",
+              "state_digest": "94c2959e4628dbca469b3cf3480364f9f59b051234f1f27fdc23b44ff2d269e0"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 118
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 27,
+            "run_id": "normal",
+            "state_digest": "94c2959e4628dbca469b3cf3480364f9f59b051234f1f27fdc23b44ff2d269e0"
+          },
+          "operation_id": "four-calls4-ndu-slot-25:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 119
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-25",
+          "operation_ids": [
+            "four-calls4-ndu-slot-25:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 120
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 27,
+            "run_id": "normal",
+            "state_digest": "73310777a606527cc3d0d6b4e3bc3321098983f95bbe77dce1d34de0b339fba8"
+          },
+          "operation_id": "four-calls4-ndu-slot-25:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 43693,
+          "payload_digest": "e748d45346c3ebcc8680a18a22761d659481619816bb9da9944151ea4571aca2"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 121
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-25",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 27,
+              "run_id": "normal",
+              "state_digest": "73310777a606527cc3d0d6b4e3bc3321098983f95bbe77dce1d34de0b339fba8"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 122
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 28,
+            "run_id": "normal",
+            "state_digest": "73310777a606527cc3d0d6b4e3bc3321098983f95bbe77dce1d34de0b339fba8"
+          },
+          "operation_id": "four-calls4-ndu-slot-26:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 123
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-26",
+          "operation_ids": [
+            "four-calls4-ndu-slot-26:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 124
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 28,
+            "run_id": "normal",
+            "state_digest": "29a4a0f870641a2bd019484b261191383884b22db9c4b372659b7158780f4101"
+          },
+          "operation_id": "four-calls4-ndu-slot-26:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 43821,
+          "payload_digest": "1b1d7267f869c3f2cdbc21dfeb1ee1f586acfc5b0f43a905eacf1a50bcfa1488"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 125
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-26",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 28,
+              "run_id": "normal",
+              "state_digest": "29a4a0f870641a2bd019484b261191383884b22db9c4b372659b7158780f4101"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 126
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 29,
+            "run_id": "normal",
+            "state_digest": "29a4a0f870641a2bd019484b261191383884b22db9c4b372659b7158780f4101"
+          },
+          "operation_id": "four-calls4-ndu-slot-27:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 127
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-27",
+          "operation_ids": [
+            "four-calls4-ndu-slot-27:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 128
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 29,
+            "run_id": "normal",
+            "state_digest": "8609bde80e882bbd6cecbd88c614f8356c72a35fba58962e09e0d4c44fa355b7"
+          },
+          "operation_id": "four-calls4-ndu-slot-27:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44013,
+          "payload_digest": "2761b2d84ef73cecda87f40c07d6cb341205d4d2f26fc199f31fb7ed75c708da"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 129
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-27",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 29,
+              "run_id": "normal",
+              "state_digest": "8609bde80e882bbd6cecbd88c614f8356c72a35fba58962e09e0d4c44fa355b7"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 130
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 30,
+            "run_id": "normal",
+            "state_digest": "8609bde80e882bbd6cecbd88c614f8356c72a35fba58962e09e0d4c44fa355b7"
+          },
+          "operation_id": "four-calls4-ndu-slot-28:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 131
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-28",
+          "operation_ids": [
+            "four-calls4-ndu-slot-28:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 132
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 30,
+            "run_id": "normal",
+            "state_digest": "654c95d0182feab7d4de7eb963f16380f2b5494d21f221c98c97c2a9c29624a4"
+          },
+          "operation_id": "four-calls4-ndu-slot-28:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44205,
+          "payload_digest": "5e38f8ba0288b9be975fa8eba685c44a2dfa797c95c546055fe0bf29315db563"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 133
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-28",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 30,
+              "run_id": "normal",
+              "state_digest": "654c95d0182feab7d4de7eb963f16380f2b5494d21f221c98c97c2a9c29624a4"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 134
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 31,
+            "run_id": "normal",
+            "state_digest": "654c95d0182feab7d4de7eb963f16380f2b5494d21f221c98c97c2a9c29624a4"
+          },
+          "operation_id": "four-calls4-ndu-slot-29:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 135
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-29",
+          "operation_ids": [
+            "four-calls4-ndu-slot-29:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 136
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 31,
+            "run_id": "normal",
+            "state_digest": "ebb1a4b815df375800b63a33a9d7a1220125aa646fc74025d93e9b20696369ac"
+          },
+          "operation_id": "four-calls4-ndu-slot-29:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44333,
+          "payload_digest": "d9c99e13e2e52e8ed18a328a805149199d8ad1a7747e5af00acbaad3af7546c6"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 137
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-29",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 31,
+              "run_id": "normal",
+              "state_digest": "ebb1a4b815df375800b63a33a9d7a1220125aa646fc74025d93e9b20696369ac"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 138
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 32,
+            "run_id": "normal",
+            "state_digest": "ebb1a4b815df375800b63a33a9d7a1220125aa646fc74025d93e9b20696369ac"
+          },
+          "operation_id": "four-calls4-ndu-slot-30:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 139
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-30",
+          "operation_ids": [
+            "four-calls4-ndu-slot-30:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 140
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 32,
+            "run_id": "normal",
+            "state_digest": "b94fd429b8b87d4b15faed694f4a5aadcc29e1a77fcd4d9effbab7e717cca8c9"
+          },
+          "operation_id": "four-calls4-ndu-slot-30:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44525,
+          "payload_digest": "9cb4c01677d7d83bd2a7800e043029ba1d6734a639f0046760c25c7a353ed1fe"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 141
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-30",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 32,
+              "run_id": "normal",
+              "state_digest": "b94fd429b8b87d4b15faed694f4a5aadcc29e1a77fcd4d9effbab7e717cca8c9"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 142
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 33,
+            "run_id": "normal",
+            "state_digest": "b94fd429b8b87d4b15faed694f4a5aadcc29e1a77fcd4d9effbab7e717cca8c9"
+          },
+          "operation_id": "four-calls4-ndu-slot-31:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 143
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-31",
+          "operation_ids": [
+            "four-calls4-ndu-slot-31:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 144
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 33,
+            "run_id": "normal",
+            "state_digest": "3a6bf310c9c61055fe21c1071024ce492f6f39cbb3b218a61dd99bdfc1bd581d"
+          },
+          "operation_id": "four-calls4-ndu-slot-31:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44717,
+          "payload_digest": "8bf63d8eff66e50e7574624858bf5cb570e2281fcb9b6148718891bf2f1c6e54"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 145
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-31",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 33,
+              "run_id": "normal",
+              "state_digest": "3a6bf310c9c61055fe21c1071024ce492f6f39cbb3b218a61dd99bdfc1bd581d"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 146
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 34,
+            "run_id": "normal",
+            "state_digest": "3a6bf310c9c61055fe21c1071024ce492f6f39cbb3b218a61dd99bdfc1bd581d"
+          },
+          "operation_id": "four-calls4-ndu-slot-32:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 147
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-32",
+          "operation_ids": [
+            "four-calls4-ndu-slot-32:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 148
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 34,
+            "run_id": "normal",
+            "state_digest": "d9f65e527d3878aaf2e57838643c679d99f2d8ae9d4955ca050ec3a9c07a89cc"
+          },
+          "operation_id": "four-calls4-ndu-slot-32:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 44845,
+          "payload_digest": "fb2bc81d7f6d0b4eebb806c9d2cf3df6bc71fb0aeec9e64c975424df264b6755"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 149
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-32",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 34,
+              "run_id": "normal",
+              "state_digest": "d9f65e527d3878aaf2e57838643c679d99f2d8ae9d4955ca050ec3a9c07a89cc"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 150
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 35,
+            "run_id": "normal",
+            "state_digest": "d9f65e527d3878aaf2e57838643c679d99f2d8ae9d4955ca050ec3a9c07a89cc"
+          },
+          "operation_id": "four-calls4-ndu-slot-33:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 151
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-33",
+          "operation_ids": [
+            "four-calls4-ndu-slot-33:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 152
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 35,
+            "run_id": "normal",
+            "state_digest": "a44a91e1d6736c759a2e9cf744bbf093754c2dd0cc441ad643d910f4dcf34cc2"
+          },
+          "operation_id": "four-calls4-ndu-slot-33:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 45037,
+          "payload_digest": "0ca139ca9de95c21b7920f487834a02b5866c46eb60f1bee55ea846c29fe2f47"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 153
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-33",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 35,
+              "run_id": "normal",
+              "state_digest": "a44a91e1d6736c759a2e9cf744bbf093754c2dd0cc441ad643d910f4dcf34cc2"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 154
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 36,
+            "run_id": "normal",
+            "state_digest": "a44a91e1d6736c759a2e9cf744bbf093754c2dd0cc441ad643d910f4dcf34cc2"
+          },
+          "operation_id": "four-calls4-ndu-slot-34:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 155
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-34",
+          "operation_ids": [
+            "four-calls4-ndu-slot-34:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 156
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 36,
+            "run_id": "normal",
+            "state_digest": "1fed8d6f41cd84ba7336f85f82aaa254ca8c62640a2bcd2d682474b923bc5c46"
+          },
+          "operation_id": "four-calls4-ndu-slot-34:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 45165,
+          "payload_digest": "6823db77b4ae13da02a3eecd61dd6da03d20671ecb1c62a4282ea1a72f94d709"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 157
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-34",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 36,
+              "run_id": "normal",
+              "state_digest": "1fed8d6f41cd84ba7336f85f82aaa254ca8c62640a2bcd2d682474b923bc5c46"
+            }
+          ],
+          "retained_delta": 128
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 158
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 37,
+            "run_id": "normal",
+            "state_digest": "1fed8d6f41cd84ba7336f85f82aaa254ca8c62640a2bcd2d682474b923bc5c46"
+          },
+          "operation_id": "four-calls4-ndu-slot-35:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 159
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-35",
+          "operation_ids": [
+            "four-calls4-ndu-slot-35:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 160
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 37,
+            "run_id": "normal",
+            "state_digest": "0c1da998d94016d3ff9ce50281df776cb12d27dd947bc7e6102b44ca750afa69"
+          },
+          "operation_id": "four-calls4-ndu-slot-35:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 45357,
+          "payload_digest": "92ba016b8027c01ae0740542a948561ac352d34af0423d0907fc337854cf2f64"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 161
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-slot-35",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 37,
+              "run_id": "normal",
+              "state_digest": "0c1da998d94016d3ff9ce50281df776cb12d27dd947bc7e6102b44ca750afa69"
+            }
+          ],
+          "retained_delta": 192
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 162
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "cleanup",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 38,
+            "run_id": "normal",
+            "state_digest": "0c1da998d94016d3ff9ce50281df776cb12d27dd947bc7e6102b44ca750afa69"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 163
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "stop",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "311e9f4417a0fe66595bf5613cc619100ba9b17636b7ce270ed5e7dbf52ca206"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:text"
+        },
+        "process_id": "text",
+        "run_id": "normal",
+        "sequence": 164
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "stop",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "0f5801bf33c19ccf55aa461ef564a152a702e78e28005f4dbf2b243cb6959d73"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:video"
+        },
+        "process_id": "video",
+        "run_id": "normal",
+        "sequence": 165
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-cleanup",
+          "operation_ids": [
+            "four-calls4-ndu-cleanup:controller",
+            "four-calls4-ndu-cleanup:text",
+            "four-calls4-ndu-cleanup:video"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 166
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 38,
+            "run_id": "normal",
+            "state_digest": "127994a076c70c2c1d9dd0b18de7db71d064430229111396ba0311cf23a7f9e6"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:controller",
+          "outcome": "succeeded",
+          "payload_bytes": 46573,
+          "payload_digest": "18a9c9680840c92655d597b3b16dadb5f501609d36842eab6df2ccbaeb28e10d"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 167
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:text",
+          "outcome": "stopped",
+          "payload_bytes": 6953,
+          "payload_digest": "1e7e3b5debdc38b24ff21e59146227857d44bd1d793d4c449c097b18860f1808"
+        },
+        "process_id": "text",
+        "run_id": "normal",
+        "sequence": 168
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:video",
+          "outcome": "stopped",
+          "payload_bytes": 1517,
+          "payload_digest": "74beff066f95cd29b9daddcb9640a279fa2d7c5726d82201fc5d63288a1ebd15"
+        },
+        "process_id": "video",
+        "run_id": "normal",
+        "sequence": 169
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-cleanup",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 38,
+              "run_id": "normal",
+              "state_digest": "127994a076c70c2c1d9dd0b18de7db71d064430229111396ba0311cf23a7f9e6"
+            },
+            {
+              "epoch": 0,
+              "process_id": "text",
+              "revision": 1,
+              "run_id": "normal",
+              "state_digest": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730"
+            },
+            {
+              "epoch": 0,
+              "process_id": "video",
+              "revision": 1,
+              "run_id": "normal",
+              "state_digest": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed"
+            }
+          ],
+          "retained_delta": 1280
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 170
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "close",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 39,
+            "run_id": "normal",
+            "state_digest": "127994a076c70c2c1d9dd0b18de7db71d064430229111396ba0311cf23a7f9e6"
+          },
+          "operation_id": "four-calls4-ndu-close:controller"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 171
+      },
+      {
+        "kind": "admit_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-close",
+          "operation_ids": [
+            "four-calls4-ndu-close:controller"
+          ]
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 172
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 39,
+            "run_id": "normal",
+            "state_digest": "0abe85c3f62577cd25c99857f28da8f04133eccb1026d880494c57156a6954c2"
+          },
+          "operation_id": "four-calls4-ndu-close:controller",
+          "outcome": "stopped",
+          "payload_bytes": 46573,
+          "payload_digest": "645d7e13862452bcaf95f5d32b4bf387bc154ed6b8f420a0f6fe653271621a18"
+        },
+        "process_id": "controller",
+        "run_id": "normal",
+        "sequence": 173
+      },
+      {
+        "kind": "complete_batch",
+        "payload": {
+          "batch_id": "four-calls4-ndu-close",
+          "frontiers": [
+            {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 39,
+              "run_id": "normal",
+              "state_digest": "0abe85c3f62577cd25c99857f28da8f04133eccb1026d880494c57156a6954c2"
+            }
+          ],
+          "retained_delta": 0
+        },
+        "process_id": null,
+        "run_id": "normal",
+        "sequence": 174
+      }
+    ],
+    "operations": [
+      {
+        "operation_id": "four-calls4-ndu-cleanup:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "127994a076c70c2c1d9dd0b18de7db71d064430229111396ba0311cf23a7f9e6",
+        "run_id": "normal",
+        "ticket": {
+          "action": "cleanup",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 38,
+            "run_id": "normal",
+            "state_digest": "0c1da998d94016d3ff9ce50281df776cb12d27dd947bc7e6102b44ca750afa69"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-cleanup:text",
+        "outcome": "stopped",
+        "process_id": "text",
+        "result_digest": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730",
+        "run_id": "normal",
+        "ticket": {
+          "action": "stop",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "311e9f4417a0fe66595bf5613cc619100ba9b17636b7ce270ed5e7dbf52ca206"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:text"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-cleanup:video",
+        "outcome": "stopped",
+        "process_id": "video",
+        "result_digest": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed",
+        "run_id": "normal",
+        "ticket": {
+          "action": "stop",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "0f5801bf33c19ccf55aa461ef564a152a702e78e28005f4dbf2b243cb6959d73"
+          },
+          "operation_id": "four-calls4-ndu-cleanup:video"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-close:controller",
+        "outcome": "stopped",
+        "process_id": "controller",
+        "result_digest": "0abe85c3f62577cd25c99857f28da8f04133eccb1026d880494c57156a6954c2",
+        "run_id": "normal",
+        "ticket": {
+          "action": "close",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 39,
+            "run_id": "normal",
+            "state_digest": "127994a076c70c2c1d9dd0b18de7db71d064430229111396ba0311cf23a7f9e6"
+          },
+          "operation_id": "four-calls4-ndu-close:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-setup:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "f455d5a3d5291fb9068dcc5263df5059ee8a6ef14caf7cf0f92d204e9790d7b8",
+        "run_id": "normal",
+        "ticket": {
+          "action": "setup",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "d36a2db028a167763c9560d324338adaf36f51e3d214f8483b2d31ecf4524130"
+          },
+          "operation_id": "four-calls4-ndu-setup:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-00:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "4754108bb7019c4e169bc6fdce810e990636a17dea34ff8714ed5c2d7a601217",
+        "run_id": "normal",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "f455d5a3d5291fb9068dcc5263df5059ee8a6ef14caf7cf0f92d204e9790d7b8"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-00:speech",
+        "outcome": "succeeded",
+        "process_id": "speech",
+        "result_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd",
+        "run_id": "normal",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "2c1ebef3a5f5f106278b7dbcc46ed2b6b4cff59f532dcd13d0c7aa72fd80aea8"
+          },
+          "operation_id": "four-calls4-ndu-slot-00:speech"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-01:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "103da1f031fcc3af72585235fd488bbb4232233443aea7473996a39b75d609d6",
+        "run_id": "normal",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 3,
+            "run_id": "normal",
+            "state_digest": "4754108bb7019c4e169bc6fdce810e990636a17dea34ff8714ed5c2d7a601217"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-01:speech",
+        "outcome": "stopped",
+        "process_id": "speech",
+        "result_digest": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b",
+        "run_id": "normal",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 270336,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 16384
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "e6287d7f6eff5afd4adac9337666b5d9e63902745fdf2b05a0cec6e3e4c3b4fd"
+          },
+          "operation_id": "four-calls4-ndu-slot-01:speech"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-02:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "527b714b631da453948174db476575ac8eded73f987fce77aabb0e4fa1134407",
+        "run_id": "normal",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 4,
+            "run_id": "normal",
+            "state_digest": "103da1f031fcc3af72585235fd488bbb4232233443aea7473996a39b75d609d6"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-02:image",
+        "outcome": "succeeded",
+        "process_id": "image",
+        "result_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063",
+        "run_id": "normal",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "normal",
+            "state_digest": "27d6d2a6906fc4b5ddac014e6e9836161e2e9cd12c2c89648522890657e59d64"
+          },
+          "operation_id": "four-calls4-ndu-slot-02:image"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-03:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "8e873118a5a9fc29a17f050814e2db5c927dd023dfdfcabc64dadff26a9c7e92",
+        "run_id": "normal",
+        "ticket": {
+          "action": "dispatch",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 5,
+            "run_id": "normal",
+            "state_digest": "527b714b631da453948174db476575ac8eded73f987fce77aabb0e4fa1134407"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-03:image",
+        "outcome": "stopped",
+        "process_id": "image",
+        "result_digest": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c",
+        "run_id": "normal",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 58368,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 3136
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "30bdcad069575bde9dba278de7ef9117799c7f9b5772b5b2d39072471e044063"
+          },
+          "operation_id": "four-calls4-ndu-slot-03:image"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-04:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "5507b8be662c654f3b3cce676d6f62134515e1f80337ef5a6ca0e97540fba0b2",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 6,
+            "run_id": "normal",
+            "state_digest": "8e873118a5a9fc29a17f050814e2db5c927dd023dfdfcabc64dadff26a9c7e92"
+          },
+          "operation_id": "four-calls4-ndu-slot-04:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-05:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "1f593c0a0e9f601d69b739033fa138df7899125179eb08b880067bc197be1066",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 7,
+            "run_id": "normal",
+            "state_digest": "5507b8be662c654f3b3cce676d6f62134515e1f80337ef5a6ca0e97540fba0b2"
+          },
+          "operation_id": "four-calls4-ndu-slot-05:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-06:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "bfb23428f81f83791ef87481457823ad1fc971edae702f8235ac9cba700b7ef9",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 8,
+            "run_id": "normal",
+            "state_digest": "1f593c0a0e9f601d69b739033fa138df7899125179eb08b880067bc197be1066"
+          },
+          "operation_id": "four-calls4-ndu-slot-06:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-07:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "6673de9a3abe0561f19edad995ac3a7d50169142d15bb51286b0a9a9c2389c5c",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 9,
+            "run_id": "normal",
+            "state_digest": "bfb23428f81f83791ef87481457823ad1fc971edae702f8235ac9cba700b7ef9"
+          },
+          "operation_id": "four-calls4-ndu-slot-07:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-08:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "a9df92b2cde41dba6846525d7411381df7033530f24e40e61ae3fb10e7c94453",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 10,
+            "run_id": "normal",
+            "state_digest": "6673de9a3abe0561f19edad995ac3a7d50169142d15bb51286b0a9a9c2389c5c"
+          },
+          "operation_id": "four-calls4-ndu-slot-08:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-09:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "c6b140dca5c4cd9942fe24c1aa1dfd0f97d90250d25f540b864e2071ba3c1033",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 11,
+            "run_id": "normal",
+            "state_digest": "a9df92b2cde41dba6846525d7411381df7033530f24e40e61ae3fb10e7c94453"
+          },
+          "operation_id": "four-calls4-ndu-slot-09:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-10:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "3209937692915a9f9747c7a15ebcada09a9bae4c832832d8c9c3192c8a0949ea",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 12,
+            "run_id": "normal",
+            "state_digest": "c6b140dca5c4cd9942fe24c1aa1dfd0f97d90250d25f540b864e2071ba3c1033"
+          },
+          "operation_id": "four-calls4-ndu-slot-10:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-11:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "738c894200ad3e721f7074333212107315b1cde68360377151015b148f699a14",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 13,
+            "run_id": "normal",
+            "state_digest": "3209937692915a9f9747c7a15ebcada09a9bae4c832832d8c9c3192c8a0949ea"
+          },
+          "operation_id": "four-calls4-ndu-slot-11:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-12:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "98641d1668754c7c9eabee2e75900e2f3a4f03e5f6c66451c0f59266de03ecdb",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 14,
+            "run_id": "normal",
+            "state_digest": "738c894200ad3e721f7074333212107315b1cde68360377151015b148f699a14"
+          },
+          "operation_id": "four-calls4-ndu-slot-12:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-13:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "a0c4ef10ad6bc826071dcccceb946ff90c19f3402dbc69e984e6c0e7c68f5da0",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 15,
+            "run_id": "normal",
+            "state_digest": "98641d1668754c7c9eabee2e75900e2f3a4f03e5f6c66451c0f59266de03ecdb"
+          },
+          "operation_id": "four-calls4-ndu-slot-13:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-14:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "437ad9507413cb7c655a477370b47223af5ab3bf66a93702bf54d1ded32dacf8",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 16,
+            "run_id": "normal",
+            "state_digest": "a0c4ef10ad6bc826071dcccceb946ff90c19f3402dbc69e984e6c0e7c68f5da0"
+          },
+          "operation_id": "four-calls4-ndu-slot-14:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-15:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "5326a44225145ae2dfa7960c1f82479e7e81d6e20fcf289b0ed9ea2ede2acda9",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 17,
+            "run_id": "normal",
+            "state_digest": "437ad9507413cb7c655a477370b47223af5ab3bf66a93702bf54d1ded32dacf8"
+          },
+          "operation_id": "four-calls4-ndu-slot-15:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-16:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "48e41e5bc2172a0d9ffa6e5b611eb68b7c4b67913ab91c94b28ae502f9ce1661",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 18,
+            "run_id": "normal",
+            "state_digest": "5326a44225145ae2dfa7960c1f82479e7e81d6e20fcf289b0ed9ea2ede2acda9"
+          },
+          "operation_id": "four-calls4-ndu-slot-16:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-17:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "a8364e0e06a679879bfd2dfd0730e620d45eb22125b18a63985c31bd54679302",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 19,
+            "run_id": "normal",
+            "state_digest": "48e41e5bc2172a0d9ffa6e5b611eb68b7c4b67913ab91c94b28ae502f9ce1661"
+          },
+          "operation_id": "four-calls4-ndu-slot-17:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-18:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "76b6dd08993d0cebd4ccbcf57222d7b3870ad89749d52ab736430d34fb1dafaa",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 20,
+            "run_id": "normal",
+            "state_digest": "a8364e0e06a679879bfd2dfd0730e620d45eb22125b18a63985c31bd54679302"
+          },
+          "operation_id": "four-calls4-ndu-slot-18:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-19:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "0bfe275f3d80c283fda523de2a8962f815711f285cdc8deba53c2d65a8e3c5d9",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 21,
+            "run_id": "normal",
+            "state_digest": "76b6dd08993d0cebd4ccbcf57222d7b3870ad89749d52ab736430d34fb1dafaa"
+          },
+          "operation_id": "four-calls4-ndu-slot-19:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-20:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "0f3c61a82b313ca7750173e04d0f5da42a3eacfc527956d809db9118cce63dc4",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 22,
+            "run_id": "normal",
+            "state_digest": "0bfe275f3d80c283fda523de2a8962f815711f285cdc8deba53c2d65a8e3c5d9"
+          },
+          "operation_id": "four-calls4-ndu-slot-20:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-21:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "147ba6bcb440ce0438d4842740494a9c386e6157c5536a7204dbb11135a30aa2",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 23,
+            "run_id": "normal",
+            "state_digest": "0f3c61a82b313ca7750173e04d0f5da42a3eacfc527956d809db9118cce63dc4"
+          },
+          "operation_id": "four-calls4-ndu-slot-21:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-22:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "a5b31913163782ff42a31bb013a7c32a877e9af52a004a06b5cf9f3b63f72c5b",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 24,
+            "run_id": "normal",
+            "state_digest": "147ba6bcb440ce0438d4842740494a9c386e6157c5536a7204dbb11135a30aa2"
+          },
+          "operation_id": "four-calls4-ndu-slot-22:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-23:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "42704830b8a4b55dec1792b349d3d32d01a28a6f0832aa4de224080875a1ec95",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 25,
+            "run_id": "normal",
+            "state_digest": "a5b31913163782ff42a31bb013a7c32a877e9af52a004a06b5cf9f3b63f72c5b"
+          },
+          "operation_id": "four-calls4-ndu-slot-23:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-24:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "94c2959e4628dbca469b3cf3480364f9f59b051234f1f27fdc23b44ff2d269e0",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 26,
+            "run_id": "normal",
+            "state_digest": "42704830b8a4b55dec1792b349d3d32d01a28a6f0832aa4de224080875a1ec95"
+          },
+          "operation_id": "four-calls4-ndu-slot-24:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-25:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "73310777a606527cc3d0d6b4e3bc3321098983f95bbe77dce1d34de0b339fba8",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 27,
+            "run_id": "normal",
+            "state_digest": "94c2959e4628dbca469b3cf3480364f9f59b051234f1f27fdc23b44ff2d269e0"
+          },
+          "operation_id": "four-calls4-ndu-slot-25:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-26:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "29a4a0f870641a2bd019484b261191383884b22db9c4b372659b7158780f4101",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 28,
+            "run_id": "normal",
+            "state_digest": "73310777a606527cc3d0d6b4e3bc3321098983f95bbe77dce1d34de0b339fba8"
+          },
+          "operation_id": "four-calls4-ndu-slot-26:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-27:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "8609bde80e882bbd6cecbd88c614f8356c72a35fba58962e09e0d4c44fa355b7",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 29,
+            "run_id": "normal",
+            "state_digest": "29a4a0f870641a2bd019484b261191383884b22db9c4b372659b7158780f4101"
+          },
+          "operation_id": "four-calls4-ndu-slot-27:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-28:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "654c95d0182feab7d4de7eb963f16380f2b5494d21f221c98c97c2a9c29624a4",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 30,
+            "run_id": "normal",
+            "state_digest": "8609bde80e882bbd6cecbd88c614f8356c72a35fba58962e09e0d4c44fa355b7"
+          },
+          "operation_id": "four-calls4-ndu-slot-28:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-29:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "ebb1a4b815df375800b63a33a9d7a1220125aa646fc74025d93e9b20696369ac",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 31,
+            "run_id": "normal",
+            "state_digest": "654c95d0182feab7d4de7eb963f16380f2b5494d21f221c98c97c2a9c29624a4"
+          },
+          "operation_id": "four-calls4-ndu-slot-29:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-30:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "b94fd429b8b87d4b15faed694f4a5aadcc29e1a77fcd4d9effbab7e717cca8c9",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 32,
+            "run_id": "normal",
+            "state_digest": "ebb1a4b815df375800b63a33a9d7a1220125aa646fc74025d93e9b20696369ac"
+          },
+          "operation_id": "four-calls4-ndu-slot-30:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-31:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "3a6bf310c9c61055fe21c1071024ce492f6f39cbb3b218a61dd99bdfc1bd581d",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 33,
+            "run_id": "normal",
+            "state_digest": "b94fd429b8b87d4b15faed694f4a5aadcc29e1a77fcd4d9effbab7e717cca8c9"
+          },
+          "operation_id": "four-calls4-ndu-slot-31:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-32:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "d9f65e527d3878aaf2e57838643c679d99f2d8ae9d4955ca050ec3a9c07a89cc",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 34,
+            "run_id": "normal",
+            "state_digest": "3a6bf310c9c61055fe21c1071024ce492f6f39cbb3b218a61dd99bdfc1bd581d"
+          },
+          "operation_id": "four-calls4-ndu-slot-32:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-33:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "a44a91e1d6736c759a2e9cf744bbf093754c2dd0cc441ad643d910f4dcf34cc2",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 35,
+            "run_id": "normal",
+            "state_digest": "d9f65e527d3878aaf2e57838643c679d99f2d8ae9d4955ca050ec3a9c07a89cc"
+          },
+          "operation_id": "four-calls4-ndu-slot-33:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-34:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "1fed8d6f41cd84ba7336f85f82aaa254ca8c62640a2bcd2d682474b923bc5c46",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 36,
+            "run_id": "normal",
+            "state_digest": "a44a91e1d6736c759a2e9cf744bbf093754c2dd0cc441ad643d910f4dcf34cc2"
+          },
+          "operation_id": "four-calls4-ndu-slot-34:controller"
+        }
+      },
+      {
+        "operation_id": "four-calls4-ndu-slot-35:controller",
+        "outcome": "succeeded",
+        "process_id": "controller",
+        "result_digest": "0c1da998d94016d3ff9ce50281df776cb12d27dd947bc7e6102b44ca750afa69",
+        "run_id": "normal",
+        "ticket": {
+          "action": "wait",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "controller",
+            "revision": 37,
+            "run_id": "normal",
+            "state_digest": "1fed8d6f41cd84ba7336f85f82aaa254ca8c62640a2bcd2d682474b923bc5c46"
+          },
+          "operation_id": "four-calls4-ndu-slot-35:controller"
+        }
+      }
+    ],
+    "processes": [
+      {
+        "actions": [
+          "cleanup",
+          "close",
+          "dispatch",
+          "setup",
+          "wait"
+        ],
+        "binding": {
+          "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+          "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+          "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+          "resource_profile_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+          "support_digest": "b8eb731009566310cba695c0e68a9cbb0b4c27dad998cb860fbf305852cbcbb5"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "controller",
+        "revision": 39,
+        "run_id": "normal",
+        "state_digest": "0abe85c3f62577cd25c99857f28da8f04133eccb1026d880494c57156a6954c2",
+        "status": "stopped"
+      },
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+          "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+          "resource_profile_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+          "support_digest": "4c8bc522b7cd8a8ce5757d981151db6e9f8043aeb30f9f30f7999e6c215187db"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "image",
+        "revision": 2,
+        "run_id": "normal",
+        "state_digest": "598c17e045502175ca8b38f31e3cc18d796142c20557d2249e13e610b5b9ee2c",
+        "status": "stopped"
+      },
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+          "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+          "resource_profile_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+          "support_digest": "f3950ea428445412cadb8e7934f19554c0e713ff108ea19288e04f4549faf9fc"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "speech",
+        "revision": 2,
+        "run_id": "normal",
+        "state_digest": "93e66112224073a15a2459e4b335eff32918d6d83ea41fdf478ea3b6cb2ad32b",
+        "status": "stopped"
+      },
+      {
+        "actions": [
+          "advance",
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+          "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+          "resource_profile_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+          "support_digest": "3ddd06cf06f583b9df9b60eb5d60cfd8a5547efca9fb7a7df1b3db6a7c9b7d79"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "text",
+        "revision": 1,
+        "run_id": "normal",
+        "state_digest": "5e291956c7afde8d141ff5ebf99cbb2fccde4a5110ba9d7663216e3cc1003730",
+        "status": "stopped"
+      },
+      {
+        "actions": [
+          "advance",
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+          "objective_digest": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+          "resource_profile_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+          "support_digest": "d9edd43a90fdd9ff3cfb68283b7dc19eadbe0599791b2fde5498f4ef8bc98b2a"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "video",
+        "revision": 1,
+        "run_id": "normal",
+        "state_digest": "8ddd30e6d9519a4ec34b959dfe42cac3121bde05696b8a397e8af66f0557b5ed",
+        "status": "stopped"
+      }
+    ],
+    "run": {
+      "initial": {
+        "dense_macs": 4726272,
+        "events": 619,
+        "neural_calls": 4,
+        "output_bytes": 68688
+      },
+      "maximum_operations": 80,
+      "objective": "f222f094f8f366fd953cca840b0eb36f9c203f86ddb25faf4e6bd6a7282d1c9a",
+      "remaining": {
+        "dense_macs": 3487744,
+        "events": 527,
+        "neural_calls": 0,
+        "output_bytes": 49168
+      },
+      "run_id": "normal",
+      "used_operations": 45
+    }
+  },
+  "physical_work": {
+    "dense_macs": 1238528,
+    "events": 92,
+    "neural_calls": 4,
+    "output_bytes": 19520
+  },
+  "planning_work": 656779,
+  "raw_attempts": {
+    "image": 1,
+    "speech": 1,
+    "text": 0,
+    "video": 0
+  },
+  "raw_returns": {
+    "image": 1,
+    "speech": 1,
+    "text": 0,
+    "video": 0
+  },
+  "segment": {
+    "final_slot": 36,
+    "initial_slot": 0,
+    "owner_operations_added": 44,
+    "owner_operations_after": 45,
+    "owner_operations_before": 1,
+    "service_actions": [
+      "speech.initialize",
+      "speech.readout",
+      "image.initialize",
+      "image.readout"
+    ]
+  },
+  "selected_modalities": [
+    "image",
+    "speech"
+  ],
+  "serialized_snapshot_bytes": {
+    "controller": 46573,
+    "image": 6233,
+    "speech": 19481,
+    "text": 6953,
+    "video": 1517
+  },
+  "storage": {
+    "maximum_bytes": 67108864,
+    "physical_database_size_is_not_retained_payload_bytes": true,
+    "retained_bytes": 103431,
+    "snapshot_bytes": 80757,
+    "unacknowledged_emission_bytes": 22674
+  },
+  "total_committed_waits": 32,
+  "wait_observations": [
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-04",
+      "committed": true,
+      "committed_slot": 5,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 10,
+      "owner_operations_before": 9,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 31,
+      "slot": 4,
+      "tail_after": true,
+      "tail_before": false,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-05",
+      "committed": true,
+      "committed_slot": 6,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 11,
+      "owner_operations_before": 10,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 30,
+      "slot": 5,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-06",
+      "committed": true,
+      "committed_slot": 7,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 12,
+      "owner_operations_before": 11,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 29,
+      "slot": 6,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-07",
+      "committed": true,
+      "committed_slot": 8,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 13,
+      "owner_operations_before": 12,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 28,
+      "slot": 7,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-08",
+      "committed": true,
+      "committed_slot": 9,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 14,
+      "owner_operations_before": 13,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 27,
+      "slot": 8,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-09",
+      "committed": true,
+      "committed_slot": 10,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 15,
+      "owner_operations_before": 14,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 26,
+      "slot": 9,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-10",
+      "committed": true,
+      "committed_slot": 11,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 16,
+      "owner_operations_before": 15,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 25,
+      "slot": 10,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-11",
+      "committed": true,
+      "committed_slot": 12,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 17,
+      "owner_operations_before": 16,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 24,
+      "slot": 11,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-12",
+      "committed": true,
+      "committed_slot": 13,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 18,
+      "owner_operations_before": 17,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 23,
+      "slot": 12,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-13",
+      "committed": true,
+      "committed_slot": 14,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 19,
+      "owner_operations_before": 18,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 22,
+      "slot": 13,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-14",
+      "committed": true,
+      "committed_slot": 15,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 20,
+      "owner_operations_before": 19,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 21,
+      "slot": 14,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-15",
+      "committed": true,
+      "committed_slot": 16,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 21,
+      "owner_operations_before": 20,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 20,
+      "slot": 15,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-16",
+      "committed": true,
+      "committed_slot": 17,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 22,
+      "owner_operations_before": 21,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 19,
+      "slot": 16,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-17",
+      "committed": true,
+      "committed_slot": 18,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 23,
+      "owner_operations_before": 22,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 18,
+      "slot": 17,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-18",
+      "committed": true,
+      "committed_slot": 19,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 24,
+      "owner_operations_before": 23,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 17,
+      "slot": 18,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-19",
+      "committed": true,
+      "committed_slot": 20,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 25,
+      "owner_operations_before": 24,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 16,
+      "slot": 19,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-20",
+      "committed": true,
+      "committed_slot": 21,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 26,
+      "owner_operations_before": 25,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 15,
+      "slot": 20,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-21",
+      "committed": true,
+      "committed_slot": 22,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 27,
+      "owner_operations_before": 26,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 14,
+      "slot": 21,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-22",
+      "committed": true,
+      "committed_slot": 23,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 28,
+      "owner_operations_before": 27,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 13,
+      "slot": 22,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-23",
+      "committed": true,
+      "committed_slot": 24,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 29,
+      "owner_operations_before": 28,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 12,
+      "slot": 23,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-24",
+      "committed": true,
+      "committed_slot": 25,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 30,
+      "owner_operations_before": 29,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 11,
+      "slot": 24,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-25",
+      "committed": true,
+      "committed_slot": 26,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 31,
+      "owner_operations_before": 30,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 10,
+      "slot": 25,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-26",
+      "committed": true,
+      "committed_slot": 27,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 32,
+      "owner_operations_before": 31,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 9,
+      "slot": 26,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-27",
+      "committed": true,
+      "committed_slot": 28,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 33,
+      "owner_operations_before": 32,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 8,
+      "slot": 27,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-28",
+      "committed": true,
+      "committed_slot": 29,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 34,
+      "owner_operations_before": 33,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 7,
+      "slot": 28,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-29",
+      "committed": true,
+      "committed_slot": 30,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 35,
+      "owner_operations_before": 34,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 6,
+      "slot": 29,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-30",
+      "committed": true,
+      "committed_slot": 31,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 36,
+      "owner_operations_before": 35,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 5,
+      "slot": 30,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-31",
+      "committed": true,
+      "committed_slot": 32,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 37,
+      "owner_operations_before": 36,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 4,
+      "slot": 31,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-32",
+      "committed": true,
+      "committed_slot": 33,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 38,
+      "owner_operations_before": 37,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 3,
+      "slot": 32,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-33",
+      "committed": true,
+      "committed_slot": 34,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 39,
+      "owner_operations_before": 38,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 2,
+      "slot": 33,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-34",
+      "committed": true,
+      "committed_slot": 35,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 40,
+      "owner_operations_before": 39,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 1,
+      "slot": 34,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    },
+    {
+      "balance_unchanged": true,
+      "batch_id": "four-calls4-ndu-slot-35",
+      "committed": true,
+      "committed_slot": 36,
+      "fee_ticks": 9618104,
+      "model_counters_unchanged": true,
+      "model_frontiers_unchanged": true,
+      "owner_operations_after": 41,
+      "owner_operations_before": 40,
+      "progress": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "remaining_waits": 0,
+      "slot": 35,
+      "tail_after": true,
+      "tail_before": true,
+      "ticket_count": 1
+    }
+  ]
+}
