@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.stochastic-science-runner-freeze.v1",
+  "scientific_execution": false,
+  "files": {
+    "SCIENCE_PIPELINE.py": {
+      "bytes": 5934,
+      "sha256": "374adf2fdb65c5c8f16e8507f7f38617a9c658c99bf3a2109dfce96127623672"
+    },
+    "RUN_STAGE.py": {
+      "bytes": 5206,
+      "sha256": "4aaa3620f1be4f975175976b2fdd9cc508ba0f3a08125b699ff98abb038c3df9"
+    },
+    "RUN_PAYLOAD.json": {
+      "bytes": 12780,
+      "sha256": "a176f19728a981a6c75efacb19417d16927582208880dff63459194d655afb34"
+    }
+  },
+  "source_freeze": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/repo/research/ndu_portfolio_continuation_20261229/rust_moment_ndu/stochastic_finite_ndu_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 33050,
+    "sha256": "7a6570cde3578b52daa0c821e11892f19a1e72f9edac1c14e2e70352cd57fc96"
+  },
+  "build_gate_receipt": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/build_gates_v1/FINAL_GATE_RECEIPT.json",
+    "bytes": 2344,
+    "sha256": "6e0f7d085370b984c33a18bbf5d26750f81a804a5159f9fe2122992e7de1fb4b"
+  },
+  "binary": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/build_gates_v1/retained_binary/stochastic_finite_ndu_probe",
+    "bytes": 23738064,
+    "sha256": "16c438c52bee83a2459d6a69160c3bb1ee5e16b1080e5aafa8ef8f60e558aab2"
+  },
+  "source_files_expected": 148,
+  "expected": {
+    "valid_cases": 26,
+    "malformed_cases": 22,
+    "exact_policy_evaluations": 36,
+    "decimal_policy_evaluations": 139
+  },
+  "resource_request": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "timeout_seconds": 180
+  },
+  "science_limits": {
+    "cpu_affinity_count": 1,
+    "address_space_bytes": 536870912,
+    "external_seconds": 120,
+    "native_host_seconds": 45,
+    "native_internal_milliseconds": 30000,
+    "native_max_operations": 10000000
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/science_driver_v1/SCIENCE_PIPELINE.py"
+  ],
+  "stdin_file": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/science_driver_v1/RUN_PAYLOAD.json",
+  "native_and_reference_sources_changed": false,
+  "no_cargo_or_tests": true
+}
