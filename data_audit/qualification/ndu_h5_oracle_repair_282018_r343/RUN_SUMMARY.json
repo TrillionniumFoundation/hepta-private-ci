@@ -1,0 +1,155 @@
+{
+  "schema": "ndu.h5-oracle-repair.actual-summary.v1",
+  "status": "COMPLETED_SEPARATE_REPAIR_ORIGINAL_FAILURE_PRESERVED",
+  "original": {
+    "job_id": "1a2c19be5f1-49c7-153cf",
+    "host": "rog",
+    "exit_code": 1,
+    "complete": true,
+    "passed": false,
+    "checks": 242,
+    "passed_checks": 240,
+    "first_error": {
+      "diagnostics": null,
+      "message": "H5_seams:slsqp_complete_0",
+      "phase": "comparison",
+      "type": "AssertionError"
+    },
+    "result_blob": "8ec5e9dacab5e4900384bea66ebab9e655803e6d",
+    "bytes": 48472,
+    "sha256": "94283ba2ff7f8f2e45939f0c4da199a256c6864d8e074c90d59bfd4e60cd44d9",
+    "library_file_id": "libfile_fde3_f-22c27b5935b0819195cfe5a5d0801a29_8da960a3c0b48191a74898256d846263"
+  },
+  "repair": {
+    "host": "rog",
+    "job_id": "1a2c1ae973b-49c7-15808",
+    "request_digest": "5a4dfce3cf930f2ce8503d4f2bede2c5e4b48e5aa9653a3bc2863be6cfb4dc4f",
+    "request_fingerprint": "6507135091990531884",
+    "exit_code": 0,
+    "complete": true,
+    "passed": true,
+    "checks": 10,
+    "passed_checks": 10,
+    "first_error": null,
+    "original_result_unchanged": true,
+    "original_qualification_passed": false,
+    "counts": {
+      "implicit_brent_attempts": 195,
+      "implicit_residual_calls": 1635,
+      "implicit_wide_completions": 195,
+      "threshold_brent_attempts": 0,
+      "threshold_marginal_calls": 0,
+      "value_attempts": 39,
+      "value_completions": 39
+    },
+    "candidate_solves": 0,
+    "slsqp_attempts": 2,
+    "finite_difference_coordinates": 0,
+    "threshold_solves": 0,
+    "neural_forward_backward": 0,
+    "physical_generation": 0,
+    "science_seconds": 0.2806448410046869,
+    "source_before_after_equal": true,
+    "result_blob": "c499d1152e0b689ff665307dbe66a12e96751238",
+    "cases": [
+      {
+        "checks": [
+          {
+            "name": "slsqp_complete_0",
+            "observed": null,
+            "pass": true
+          },
+          {
+            "name": "slsqp_status_0",
+            "observed": "Optimization terminated successfully",
+            "pass": true
+          },
+          {
+            "name": "slsqp_feasible_0",
+            "observed": [
+              -2.220446049250313e-16,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "name": "slsqp_full_gap_0",
+            "observed": 5.339581957058899e-8,
+            "pass": true
+          },
+          {
+            "name": "slsqp_value_0",
+            "observed": 1.5210055437364645e-14,
+            "pass": true
+          }
+        ],
+        "complete": true,
+        "name": "H5_slsqp_repair_0",
+        "oracle_counts_after": {
+          "implicit_brent_attempts": 100,
+          "implicit_residual_calls": 838,
+          "implicit_wide_completions": 100,
+          "threshold_brent_attempts": 0,
+          "threshold_marginal_calls": 0,
+          "value_attempts": 20,
+          "value_completions": 20
+        }
+      },
+      {
+        "checks": [
+          {
+            "name": "slsqp_complete_1",
+            "observed": null,
+            "pass": true
+          },
+          {
+            "name": "slsqp_status_1",
+            "observed": "Optimization terminated successfully",
+            "pass": true
+          },
+          {
+            "name": "slsqp_feasible_1",
+            "observed": [
+              -8.881784197001252e-16,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "name": "slsqp_full_gap_1",
+            "observed": 6.283312516750439e-8,
+            "pass": true
+          },
+          {
+            "name": "slsqp_value_1",
+            "observed": 1.7430501486614958e-14,
+            "pass": true
+          }
+        ],
+        "complete": true,
+        "name": "H5_slsqp_repair_1",
+        "oracle_counts_after": {
+          "implicit_brent_attempts": 195,
+          "implicit_residual_calls": 1635,
+          "implicit_wide_completions": 195,
+          "threshold_brent_attempts": 0,
+          "threshold_marginal_calls": 0,
+          "value_attempts": 39,
+          "value_completions": 39
+        }
+      }
+    ]
+  },
+  "source": {
+    "blob": "6aa00a307db2a63127d3e9c77fd45e2a5446168a",
+    "bytes": 320567,
+    "sha256": "21840525fa1ff99edded4c07ebb920352f31a68e7c60d4580852165553c8062e"
+  },
+  "evidence": {
+    "file": "Hepta_NDU_H5_Oracle_Repair_Evidence_R342.zip",
+    "bytes": 472997,
+    "sha256": "90fedf7b927931c5a916249c4fa9716f1970eae322936373e0620ba4e51dcfe8",
+    "library_file_id": "libfile_fde3_f-b812e4386a18819183412ab5e86ecafd_8da960a3c0b48191a74898256d846263"
+  },
+  "scope": "Two original H5 SLSQP starts only. No candidate-solver, old qualification, model, or training replay. Observed numerical comparisons; no all-roundoff error enclosure."
+}
