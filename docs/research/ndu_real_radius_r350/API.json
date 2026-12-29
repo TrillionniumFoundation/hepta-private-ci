@@ -1,0 +1,45 @@
+{
+  "schema": "ndu.real-radius.api.v1",
+  "status": "SOURCE_ONLY",
+  "calls": [
+    {
+      "module": "radial_input",
+      "function": "build_radial",
+      "args": [
+        "proposal_bytes",
+        "Work",
+        "empty_receipt",
+        "max_contexts=4"
+      ],
+      "returns": "RadialRay"
+    },
+    {
+      "module": "radial_network",
+      "function": "encode_radial",
+      "args": [
+        "same_RadialRay",
+        "observation_words[3]",
+        "empty_receipt"
+      ],
+      "returns": "EncodedIntervals"
+    },
+    {
+      "module": "radial_saved",
+      "function": "enclose_radial_saved",
+      "args": [
+        "solution_bytes",
+        "original_V2_case_bytes",
+        "public_context",
+        "same_encoding",
+        "empty_receipt"
+      ],
+      "returns": [
+        "forward",
+        "state"
+      ]
+    }
+  ],
+  "point_API_preserved": true,
+  "source_execution": 0,
+  "root_freezes_owner": true
+}
