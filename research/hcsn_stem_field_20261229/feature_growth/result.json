@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.hcsn.feature-growth-probe.result.v1",
+  "passed": true,
+  "protocol_sha256": "ef2331c318221ab245ffb27ed38b46f56c88d88341b585d097cf7afd4b639c16",
+  "parent_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+  "elapsed_cpu_qualification_seconds": 1.7149420869973255,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "gpu_used": false,
+  "numpy": "2.3.5",
+  "frozen_v3_sources_checked": 17,
+  "frozen_v3_sources_and_weights_unchanged": true,
+  "probe_sources_unchanged": true,
+  "models": [
+    {
+      "schema": "hepta.hcsn.feature-growth-probe.v1",
+      "model_id": "0dbb156a85f852cb616c3441d09708a08e18c8ff5959b8318a4ce93896c16359",
+      "parent_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+      "base_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+      "base_core_id": "a4d3efb54526cdbc8b936e4d3f7038f1faff89b7529931f426699ece3d47cac2",
+      "arithmetic": "numpy-f64",
+      "feature_schema_id": "4080f98dbb82028d5c33476ecb4772ef77e69a47bfe021c5f84a2c64429ab1ca",
+      "feature_names": [
+        "stale_observation"
+      ],
+      "weight_shape": [
+        11,
+        4,
+        27
+      ],
+      "actual_parameter_count": 1188,
+      "weights_file_sha256": "480f42169b1a5764ab01a9d0fe5363157a7438f0c3b431ddfcbee253b6958229",
+      "construction": "explicit rule columns and CPU coordinate equalities",
+      "optimizer_steps": 0,
+      "backward_calls": 0,
+      "gpu_used": false,
+      "metadata_origin": "caller-supplied finite numerical metadata, not sensed by this probe"
+    },
+    {
+      "schema": "hepta.hcsn.feature-growth-probe.v1",
+      "model_id": "d1e0fa12c66cece920d65d3ad3ac3fba67839ee66b992a00163be716a2f1a9c0",
+      "parent_model_id": "0dbb156a85f852cb616c3441d09708a08e18c8ff5959b8318a4ce93896c16359",
+      "base_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+      "base_core_id": "a4d3efb54526cdbc8b936e4d3f7038f1faff89b7529931f426699ece3d47cac2",
+      "arithmetic": "numpy-f64",
+      "feature_schema_id": "aaf12f658a00b659243d74f66eab03495196da003928fec33ea4bbeb850e3277",
+      "feature_names": [
+        "stale_observation",
+        "insufficient_execution_time"
+      ],
+      "weight_shape": [
+        11,
+        4,
+        28
+      ],
+      "actual_parameter_count": 1232,
+      "weights_file_sha256": "72664bc62ebea1e37dcc464d902ce18c6751cdf2310e69683ce65530b42a43c1",
+      "construction": "explicit rule columns and CPU coordinate equalities",
+      "optimizer_steps": 0,
+      "backward_calls": 0,
+      "gpu_used": false,
+      "metadata_origin": "caller-supplied finite numerical metadata, not sensed by this probe"
+    }
+  ],
+  "old_domain_event_matches": [
+    54,
+    54
+  ],
+  "old_domain_final_action_matches": [
+    27,
+    27
+  ],
+  "old_domain_denominators": {
+    "events_per_model": 54,
+    "tasks_per_model": 27
+  },
+  "freshness": {
+    "cases": 48,
+    "base_target_passes": 0,
+    "grown_target_passes": 48,
+    "retained_after_second_growth": 48,
+    "affordable_metadata_retained": 48,
+    "certified_full_box_score_margin": 0.5999999999999969
+  },
+  "timing": {
+    "cases": 72,
+    "previous_projected_input_target_passes": 0,
+    "grown_target_passes": 72,
+    "certified_full_box_score_margin": 0.4999999999999911
+  },
+  "whole_old_operator_bitwise_preserved": true,
+  "first_extension_operator_bitwise_preserved": true,
+  "independent_new_directions": [
+    1,
+    1
+  ],
+  "no_growth_conflict_rejected": true,
+  "negative_control": {
+    "old_event_actions_preserved": [
+      54,
+      54
+    ],
+    "finite_anchor_rank": 12,
+    "maximum_anchor_projection_residual": 0.0,
+    "unseen_legacy_feature_value": 1.0,
+    "before_action": "ACT",
+    "after_action": "OBSERVE",
+    "decision_score_change": [
+      0.0,
+      0.0,
+      2.0,
+      0.0
+    ],
+    "admitted": false,
+    "conclusion": "finite anchor protection is not all-old-input protection"
+  },
+  "migration_and_invalid_metadata_checks": true,
+  "field_diagnostics": [
+    {
+      "constraint_rows": 27,
+      "constraint_rank": 27,
+      "added_rank": 1,
+      "parameter_dimension": 27,
+      "unconstrained_dimensions_per_output": 0,
+      "largest_singular_value": 1.0,
+      "smallest_retained_singular_value": 1.0,
+      "singular_threshold": 1e-12,
+      "actual_max_residual": 0.0,
+      "actual_protected_drift": 0.0,
+      "step_energy": 8.0,
+      "prior_energy": 8.0,
+      "knowledge_source": "caller_supplied_constraints",
+      "gradients": false,
+      "gpu_construction": false
+    },
+    {
+      "constraint_rows": 28,
+      "constraint_rank": 28,
+      "added_rank": 1,
+      "parameter_dimension": 28,
+      "unconstrained_dimensions_per_output": 0,
+      "largest_singular_value": 1.0,
+      "smallest_retained_singular_value": 1.0,
+      "singular_threshold": 1e-12,
+      "actual_max_residual": 0.0,
+      "actual_protected_drift": 0.0,
+      "step_energy": 32.0,
+      "prior_energy": 32.0,
+      "knowledge_source": "caller_supplied_constraints",
+      "gradients": false,
+      "gpu_construction": false
+    }
+  ],
+  "scope": "constructed metadata rules, not autonomous semantic learning or closed-loop RSI"
+}
