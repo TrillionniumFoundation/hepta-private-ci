@@ -2216,6 +2216,125 @@ and a symbolic NDU cost threshold are supplied, while physical utility-cost
 conversion, risk parameters and the conditional-law interpretation remain
 separate bindings. MSE-optimal gamma is not generally NDU-optimal gamma.
 
+### Conditional output portfolios and completed endpoint evidence: R346
+
+This continuation keeps three decision times distinct: activation before a
+generator runs, mixture selection after its outputs become public, and control
+during a forward generation process. A generated-output mixture is not itself
+a solution of the pre-generation or continuous-time control problem.
+
+The [activation portfolio derivation](../research/ndu_activation_portfolio_r346/THEORY_ZH.md)
+keeps full positive-activation costs, all finite active sets, true feasible faces
+and complete support gaps. Its finite-menu value bounds use the actual common
+driver. Its earlier random-Gram concavity condition is not replaced by the
+conditional result below.
+
+The [conditional-moment derivation](../research/ndu_generated_conditional_moments_r346/THEORY_ZH.md)
+fixes public information S: baseline a and candidates b_i have already been
+generated and are S-measurable, the current target T is still unobserved, and
+its conditional law does not change when weights w are selected. With a
+normalized weighted inner product and output/target coordinates in [0,1], set
+d_i=b_i-a, G_ij=<d_i,d_j>, L0=||a-T||^2, B_i=<d_i,a-T>,
+Z=(L0,2B), mu=E[Z|S], Sigma=Cov(Z|S), e=(1,w), and
+Q={w>=0, sum(w)<=1} or its actual activation face. Then
+
+    Phi(w) = -mu0 - mu_b' w - w'G w
+             - h beta (sqrt(1 + e'Sigma e/h) - 1).
+
+This is an exact conditional-moment reduction. G is deterministic conditional
+on S; all intercept/cross-output covariance and Gram entries remain.
+For h>0 and beta>=0 the negative Hessian is
+
+    2G + beta C/s - beta vv'/(h s^3) >= 2G + beta C/s^3,
+
+where C=Sigma_bb, v=(Sigma e)_b and s=sqrt(1+e'Sigma e/h).
+PSD G and Sigma give a concave maximization and an exact SOCP formulation;
+beta zero gives a QP. A strictly positive full-domain modulus m gives uniqueness
+and squared distance at most Gamma/(2m). Without m, the full feasible support
+gap Gamma still bounds value error, but supplies no distance claim.
+
+If both declared and true moments are PSD and their uniform errors are
+e0, eb for E[2B], eG in operator norm and eSigma in operator norm, then
+epsilonPhi <= e0+eb+eG+beta*eSigma. With complete-cost error ec and a declared
+net-objective gap delta, true NDU regret is at most
+[2(epsilonPhi+ec)+delta]/[1+h(rho-lambda)], for the same information, law, Q,
+clock and driver. The conditional W2 alternative additionally needs bounded
+outputs/targets and a real uniform conditional-law error. No such empirical
+moment or W2 bound has been measured by this SOURCE_ONLY proof.
+
+A finite two-stage activation/observation/mixture recursion is proved with
+actual transition laws, costs, clocks and feasible selectors. The outer risk
+operator still needs whole-domain monotonicity, such as beta*R<=1 for every
+allowed continuation range of width R. Arbitrarily high beta in the inner
+conditional concavity result does not establish this outer condition. A shared
+network may not realize all independently optimal state-wise selectors.
+Random duration and correlated random cost cannot silently become their means.
+The [implementation contract](../research/ndu_generated_conditional_moments_r346/IMPLEMENTATION_CONTRACT_ZH.md)
+specifies the information boundary, complete costs, moment roles, PSD/factor
+errors, private work account and failure prefixes; it is not an installed
+moment predictor or a qualified full native matrix/optimizer implementation.
+
+The [40-endpoint actual](../../experiments/multimodal_output_portfolio/shared_encoder_endpoint_enclosure_v1/ACTUAL_README_ZH.md)
+has completed under its original rational denominator-20 law: 200 saved root
+records, 800 q partials, 160 z partials, 160 alpha partials and 120 fixed
+comparisons; 884002 P160 operations with maximum 327-bit integers. There were
+zero new model forwards/backwards, optimizer updates, control solves or root
+searches. All 16 train/eval mean comparisons of each trained arm to the shared
+initial state have positive optimized-value lower bounds after including
+the old control optimization gap. All four omitted-denominator versus joint
+mean comparisons also remain positive. This adverse comparison is retained.
+The experiment compares fixed public contexts and context-wise optima, not
+a shared-network global optimum or external generalization.
+
+All 1160 saved binary64 observation memberships are retained: 77 inside and
+1083 outside their strict real intervals. Value centers are inside 40/40,
+q 20/800, z 14/160 and alpha 3/160. These diagnostics are not silently turned
+into exact-equality passes. Exact rational absolute-error bounds are retained;
+their approximate maxima are 5.002e-16, 1.285e-16, 1.525e-16 and 9.928e-17.
+Root-center inclusion is part of the residual enclosure construction, not an
+independent accuracy test. The enclosure binds saved q/z/alpha dyadics; it does
+not bound real encoder arithmetic or the full 80-parameter gradient.
+
+The complete endpoint RESULT/GAIN_COMPARISONS/BOOTSTRAP and H records are
+committed. All 108 original members have also been recovered and independently
+hash-joined. The [video mixture peer](../../experiments/multimodal_output_portfolio/video_final100_mix_v1/PEER_REVIEW_ZH.md)
+has recovered all 41 originals and four complete F32 prediction arrays:
+171 pages, no missing pages, 1031 recovery checks and 550 saved-data checks.
+Both fixed train coefficients still lose to COPY on all 68 validation windows;
+the old selected-step-zero and failed learned-path gates remain. No test pixels
+or new models were evaluated during these recovery reviews.
+
+The [report snapshot repair](../../experiments/multimodal_output_portfolio/hia_torch_report_snapshot_v1/)
+deep-copies the report metadata. Two actual metadata tests fail on the original
+method and pass on the repaired method, without importing Torch or running
+native/model kernels. It does not extend the historical full20 numeric
+qualification to a new deployed source. The [BASE v2 recovery](../../data_audit/ndu_base_v2_complete_recovery_r346/)
+retains the complete 20-member original archive, the successful final result
+and the unsuccessful partial result; it does not confer learned quality.
+
+The [completed 647-path review](../../data_audit/ndu_a809_complete_content_review_r346/)
+covers the fixed 9198-to-a809 delta. It is not a full semantic review of all
+unchanged repository paths. Main subsequently moved to
+28cb55193e2fb9373c293635dd464d9910f3790b: the complete local Git delta from a809
+contains 1755 paths and 1363 unique new blobs, while the web compare returned
+only 300 paths. That additional delta remains separately under review.
+New finite/stochastic Rust DAG interfaces do not supply continuous frozen-jet
+matrix assembly or optimization.
+
+The newly read main physical-time note uses a mean-minus-variance profile,
+whereas the scaled-square-root profile above is distinct. Its implicit-grid,
+random-duration, risk/discount-order and delay-preference counterexamples
+reinforce the need to freeze the actual objective and clock. Neither those
+mean-variance results nor deterministic successful completion-graph results
+are transferred to this profile without their own assumptions and bindings.
+
+The original normal formatting command completed once at 5c4cac79 with exit 0:
+244 changed paths were compared to 114e61e; the unchanged formatter reported
+no changed files in its ownership scope and the checkout stayed clean.
+This does not qualify research Python formatting, later commits or whole CI.
+The production conditioning/quality/cost/clock bindings and the full frozen-jet
+implementation remain open until their actual evidence is present.
+
 ## 6. Data, protocol and lineage schema
 
 Canonical production protocols remain owned by `docs/contracts/CONTRACTS.json` and `docs/contracts/PROTOCOL_SCHEMAS.json`. This correction adds no unregistered field to an existing wire version.
