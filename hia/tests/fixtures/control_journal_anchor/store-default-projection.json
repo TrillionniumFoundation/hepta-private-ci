@@ -1,5 +1,5 @@
 {
-  "current_sha256": "d448978b946776c8bf81ca9f6735b08a616b74b0458df4191b7403269919df2f",
+  "current_sha256": "f1c414108b8c20df0b578a1a9a49be1c94cf28b1b3179e3ad0f1634f2ff8fc5a",
   "edits": [
     {
       "current_end": 18,
@@ -50,14 +50,14 @@
       "original_text": ""
     },
     {
-      "current_end": 493,
+      "current_end": 495,
       "current_start": 487,
-      "current_text": "#[cfg(feature = \"hia-native\")]\nfn encode_anchor(head: PlannerJournalHeadV1) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {\n    anchor_native::encode(head)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
+      "current_text": "#[cfg(feature = \"hia-native\")]\nfn encode_anchor(\n    head: PlannerJournalHeadV1,\n) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {\n    anchor_native::encode(head)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 507,
-      "current_start": 501,
+      "current_end": 509,
+      "current_start": 503,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {\n    anchor_native::decode(bytes)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     }
