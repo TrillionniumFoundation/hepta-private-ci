@@ -1,0 +1,521 @@
+{
+  "migration": "same-role-explicit-reset",
+  "models": {
+    "0.1B": {
+      "active_epoch": 3,
+      "active_generation": 1,
+      "adopted": false,
+      "corrupt_pointer_refused": true,
+      "decisions": [
+        [
+          1,
+          1,
+          "e8c1e4dfa54f4185a94ec00834756542e6d6e693ae5ac3c8be0f5b3b252d30df"
+        ],
+        [
+          2,
+          2,
+          "087a07c20172fdf0ebff990690ace9b68d48d05d9671f59b8135e4507ab1167a"
+        ],
+        [
+          3,
+          1,
+          "38fd5facb957eb3ee38672199403acff5d2f6590b7c53b0577a350351f84a82f"
+        ]
+      ],
+      "events": [
+        {
+          "action": "commit",
+          "after": 1,
+          "before": 0,
+          "bundle": "1ebeb8cc97d617e3334d1983176e721dfd22d5cc950e7d644cf8847be5200272",
+          "dispatches": 1,
+          "epoch": 1,
+          "generation": 1,
+          "head": "0bbc87d9ed369147445386ce2b76f5ad277ee71634cb73467d71d8c223614635",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "crash-75"
+        },
+        {
+          "operation": "race",
+          "outcomes": [
+            "selected",
+            "stale"
+          ],
+          "status": "one-winner"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "commit",
+          "status": "artifact_rejected"
+        },
+        {
+          "operation": "damaged_log",
+          "status": "journal_rejected"
+        },
+        {
+          "operation": "commit_lost",
+          "status": "lost"
+        },
+        {
+          "action": "replay",
+          "after": 1,
+          "before": 1,
+          "bundle": "f5dd452426ebf5f6d998bb1a1725a74ba6fc5c47342e1605343e10bd4008d58d",
+          "dispatches": 0,
+          "epoch": 2,
+          "generation": 2,
+          "head": "4ecff14c8b540a615221569536657846fcef5508fc23c139e4f77ca83c861e8f",
+          "operation": "replay",
+          "status": "ok"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "f5dd452426ebf5f6d998bb1a1725a74ba6fc5c47342e1605343e10bd4008d58d",
+          "dispatches": 1,
+          "epoch": 2,
+          "generation": 2,
+          "head": "4ecff14c8b540a615221569536657846fcef5508fc23c139e4f77ca83c861e8f",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "revoke",
+          "status": "crash-76"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "1ebeb8cc97d617e3334d1983176e721dfd22d5cc950e7d644cf8847be5200272",
+          "dispatches": 1,
+          "epoch": 3,
+          "generation": 1,
+          "head": "0bbc87d9ed369147445386ce2b76f5ad277ee71634cb73467d71d8c223614635",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "action": "replay",
+          "after": 2,
+          "before": 2,
+          "bundle": "1ebeb8cc97d617e3334d1983176e721dfd22d5cc950e7d644cf8847be5200272",
+          "dispatches": 0,
+          "epoch": 3,
+          "generation": 1,
+          "head": "0bbc87d9ed369147445386ce2b76f5ad277ee71634cb73467d71d8c223614635",
+          "operation": "replay",
+          "status": "ok"
+        }
+      ],
+      "owner_processes": 20,
+      "public_authority": false,
+      "rust_processes": 8,
+      "selector_mode": "trial-only/representation/v1",
+      "versions": {
+        "1": {
+          "authority": "DENY_ALL",
+          "bundle": "1ebeb8cc97d617e3334d1983176e721dfd22d5cc950e7d644cf8847be5200272",
+          "definition": "21e8899ed0aa7087ae32c592ac745e031cae983b5f3aa60f5fff560b90993b6d",
+          "generation": 1,
+          "head": "0bbc87d9ed369147445386ce2b76f5ad277ee71634cb73467d71d8c223614635",
+          "owner": "observer",
+          "physical": "a0f6aebc5584e6dfc89e4c23de3c7af024dab4515ffc78bb85eddfbd41129eca",
+          "transition": "7cb1f99753bd564bc99ea2e3a90107a1bee9da7808593f91926ff5902b8cda51"
+        },
+        "2": {
+          "authority": "DENY_ALL",
+          "bundle": "f5dd452426ebf5f6d998bb1a1725a74ba6fc5c47342e1605343e10bd4008d58d",
+          "definition": "0ebd47375cda139fdd4d38e7da8de86bae24fa0e17117ab0c98ba15c6b261bb2",
+          "generation": 2,
+          "head": "4ecff14c8b540a615221569536657846fcef5508fc23c139e4f77ca83c861e8f",
+          "owner": "observer",
+          "physical": "a0f6aebc5584e6dfc89e4c23de3c7af024dab4515ffc78bb85eddfbd41129eca",
+          "transition": "7cb1f99753bd564bc99ea2e3a90107a1bee9da7808593f91926ff5902b8cda51"
+        }
+      }
+    },
+    "0.5B": {
+      "active_epoch": 3,
+      "active_generation": 1,
+      "adopted": false,
+      "corrupt_pointer_refused": true,
+      "decisions": [
+        [
+          1,
+          1,
+          "f6a8dd180bb9b0b40a277915619ec0a3d9c5a478777ceaaf5cfb13270f21b799"
+        ],
+        [
+          2,
+          2,
+          "7dfe923dc2c0c8ee0edc8b02313cd57c97c4633bfc67b7e58b5670283fb353cf"
+        ],
+        [
+          3,
+          1,
+          "2d0c75f243f515e2757bf5ac523ef7821a4447a62a0df6f9319c8be7ac06d276"
+        ]
+      ],
+      "events": [
+        {
+          "action": "commit",
+          "after": 1,
+          "before": 0,
+          "bundle": "58e157ae65f2c5e0ec9d1d15ac4ed07d374bab13513a00e50492fc2809a50d0a",
+          "dispatches": 1,
+          "epoch": 1,
+          "generation": 1,
+          "head": "85e5b405bce09198a190e7401e70680d21a4a294b3d0ce3d62ded46911c12612",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "crash-75"
+        },
+        {
+          "operation": "race",
+          "outcomes": [
+            "selected",
+            "stale"
+          ],
+          "status": "one-winner"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "commit",
+          "status": "artifact_rejected"
+        },
+        {
+          "operation": "damaged_log",
+          "status": "journal_rejected"
+        },
+        {
+          "operation": "commit_lost",
+          "status": "lost"
+        },
+        {
+          "action": "replay",
+          "after": 1,
+          "before": 1,
+          "bundle": "8f825602f9095ba99a83756e161afe257695f8f5f15ee6ece5f9af67366e5d9a",
+          "dispatches": 0,
+          "epoch": 2,
+          "generation": 2,
+          "head": "029a821e9e9ecdd12e7d6db49921ebd7bb4aa2fc73d38487ba48857199d47484",
+          "operation": "replay",
+          "status": "ok"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "8f825602f9095ba99a83756e161afe257695f8f5f15ee6ece5f9af67366e5d9a",
+          "dispatches": 1,
+          "epoch": 2,
+          "generation": 2,
+          "head": "029a821e9e9ecdd12e7d6db49921ebd7bb4aa2fc73d38487ba48857199d47484",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "revoke",
+          "status": "crash-76"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "58e157ae65f2c5e0ec9d1d15ac4ed07d374bab13513a00e50492fc2809a50d0a",
+          "dispatches": 1,
+          "epoch": 3,
+          "generation": 1,
+          "head": "85e5b405bce09198a190e7401e70680d21a4a294b3d0ce3d62ded46911c12612",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "action": "replay",
+          "after": 2,
+          "before": 2,
+          "bundle": "58e157ae65f2c5e0ec9d1d15ac4ed07d374bab13513a00e50492fc2809a50d0a",
+          "dispatches": 0,
+          "epoch": 3,
+          "generation": 1,
+          "head": "85e5b405bce09198a190e7401e70680d21a4a294b3d0ce3d62ded46911c12612",
+          "operation": "replay",
+          "status": "ok"
+        }
+      ],
+      "owner_processes": 20,
+      "public_authority": false,
+      "rust_processes": 8,
+      "selector_mode": "trial-only/representation/v1",
+      "versions": {
+        "1": {
+          "authority": "DENY_ALL",
+          "bundle": "58e157ae65f2c5e0ec9d1d15ac4ed07d374bab13513a00e50492fc2809a50d0a",
+          "definition": "a192b94cbec0a09044938ea3072918d6601a3769958fdae548bc2c2d91044da4",
+          "generation": 1,
+          "head": "85e5b405bce09198a190e7401e70680d21a4a294b3d0ce3d62ded46911c12612",
+          "owner": "observer",
+          "physical": "e37d5c0381f4dcdf7fdad3d2a3ca958b1ee7f4b7f0136094ddd8dc01278b54a4",
+          "transition": "ef252a3a27f52403ae7d82ef5ad7d2b2ae00aeca805c54c879375bbb3aa131e0"
+        },
+        "2": {
+          "authority": "DENY_ALL",
+          "bundle": "8f825602f9095ba99a83756e161afe257695f8f5f15ee6ece5f9af67366e5d9a",
+          "definition": "8396ccc4f9c8ba1534a3f601eb27464f0b766b66b6fcba853f7ed5a08ff011d4",
+          "generation": 2,
+          "head": "029a821e9e9ecdd12e7d6db49921ebd7bb4aa2fc73d38487ba48857199d47484",
+          "owner": "observer",
+          "physical": "e37d5c0381f4dcdf7fdad3d2a3ca958b1ee7f4b7f0136094ddd8dc01278b54a4",
+          "transition": "ef252a3a27f52403ae7d82ef5ad7d2b2ae00aeca805c54c879375bbb3aa131e0"
+        }
+      }
+    },
+    "1B": {
+      "active_epoch": 3,
+      "active_generation": 1,
+      "adopted": false,
+      "corrupt_pointer_refused": true,
+      "decisions": [
+        [
+          1,
+          1,
+          "362d1187626364d66986b1b7c5842b6950efa4324da888336a731107dd7e191b"
+        ],
+        [
+          2,
+          2,
+          "f52e2670e8eafeb6850087e3e06fc8b40e3e1e3d6d1a0d112be615fb767d040b"
+        ],
+        [
+          3,
+          1,
+          "95372ea1bbf25774cf8702f395371573ad1809a5a561c6484505a28e915b3f7e"
+        ]
+      ],
+      "events": [
+        {
+          "action": "commit",
+          "after": 1,
+          "before": 0,
+          "bundle": "fe8e8bea840387cf53e18a9ce9913bb286e55e1506a529bc142c2278e72d617e",
+          "dispatches": 1,
+          "epoch": 1,
+          "generation": 1,
+          "head": "d52190016944e5b0dc1b4be46e840cf1af71fdf842bbadd82fc687b324955d23",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "trial",
+          "status": "crash-75"
+        },
+        {
+          "operation": "race",
+          "outcomes": [
+            "selected",
+            "stale"
+          ],
+          "status": "one-winner"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "promote",
+          "status": "denied"
+        },
+        {
+          "operation": "commit",
+          "status": "artifact_rejected"
+        },
+        {
+          "operation": "damaged_log",
+          "status": "journal_rejected"
+        },
+        {
+          "operation": "commit_lost",
+          "status": "lost"
+        },
+        {
+          "action": "replay",
+          "after": 1,
+          "before": 1,
+          "bundle": "4dadda4ce6a1ecbe75a05590a105c0a99eb916e0c8286d121ef60e31699db110",
+          "dispatches": 0,
+          "epoch": 2,
+          "generation": 2,
+          "head": "3707a380a3740bebed9c36c8143c360d20e69769eec386f9b52cb3d262305d0d",
+          "operation": "replay",
+          "status": "ok"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "4dadda4ce6a1ecbe75a05590a105c0a99eb916e0c8286d121ef60e31699db110",
+          "dispatches": 1,
+          "epoch": 2,
+          "generation": 2,
+          "head": "3707a380a3740bebed9c36c8143c360d20e69769eec386f9b52cb3d262305d0d",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "operation": "revoke",
+          "status": "crash-76"
+        },
+        {
+          "operation": "commit",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "stale"
+        },
+        {
+          "operation": "trial",
+          "status": "denied"
+        },
+        {
+          "action": "commit",
+          "after": 2,
+          "before": 1,
+          "bundle": "fe8e8bea840387cf53e18a9ce9913bb286e55e1506a529bc142c2278e72d617e",
+          "dispatches": 1,
+          "epoch": 3,
+          "generation": 1,
+          "head": "d52190016944e5b0dc1b4be46e840cf1af71fdf842bbadd82fc687b324955d23",
+          "operation": "commit",
+          "status": "ok"
+        },
+        {
+          "action": "replay",
+          "after": 2,
+          "before": 2,
+          "bundle": "fe8e8bea840387cf53e18a9ce9913bb286e55e1506a529bc142c2278e72d617e",
+          "dispatches": 0,
+          "epoch": 3,
+          "generation": 1,
+          "head": "d52190016944e5b0dc1b4be46e840cf1af71fdf842bbadd82fc687b324955d23",
+          "operation": "replay",
+          "status": "ok"
+        }
+      ],
+      "owner_processes": 20,
+      "public_authority": false,
+      "rust_processes": 8,
+      "selector_mode": "trial-only/representation/v1",
+      "versions": {
+        "1": {
+          "authority": "DENY_ALL",
+          "bundle": "fe8e8bea840387cf53e18a9ce9913bb286e55e1506a529bc142c2278e72d617e",
+          "definition": "fddd2c94ab99bc38c07e5187f1a12b3ca1f6a8d009302cccf34087ee95e442cc",
+          "generation": 1,
+          "head": "d52190016944e5b0dc1b4be46e840cf1af71fdf842bbadd82fc687b324955d23",
+          "owner": "observer",
+          "physical": "460582ee4c9795bc4a8103e26544b4bccd129b5087468dcbe14134ce5dfe5878",
+          "transition": "1b44763c17c2533f658e337000cdc25517a79c3d4df3308db62d6db92571b7ee"
+        },
+        "2": {
+          "authority": "DENY_ALL",
+          "bundle": "4dadda4ce6a1ecbe75a05590a105c0a99eb916e0c8286d121ef60e31699db110",
+          "definition": "5494da4869d57f6e08c67daca159d60ed27efa6e4295c26a412a3c2cf1838212",
+          "generation": 2,
+          "head": "3707a380a3740bebed9c36c8143c360d20e69769eec386f9b52cb3d262305d0d",
+          "owner": "observer",
+          "physical": "460582ee4c9795bc4a8103e26544b4bccd129b5087468dcbe14134ce5dfe5878",
+          "transition": "1b44763c17c2533f658e337000cdc25517a79c3d4df3308db62d6db92571b7ee"
+        }
+      }
+    }
+  },
+  "production_changed": false,
+  "quality_scored": false,
+  "system": "sqlite-full-synchronous-local"
+}
