@@ -1,0 +1,115 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_guarded_success
+fn guarded(packet:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(packet:readbuf,out:mutbuf)
+  total:usize = buffer.len(packet)
+  output:usize = buffer.len(out)
+  head:usize = const() {"value":24}
+  stride:usize = const() {"value":8}
+  z:usize = const() {"value":0}
+  maxsize:usize = const() {"value":1048576}
+  pos:bool = compare.gt(output,z)
+  bound:bool = compare.le(total,maxsize)
+  valid:bool = bool.and(pos,bound)
+  gap:usize = int.rem.checked(output,stride)
+  aligned:bool = compare.eq(gap,z)
+  required:usize = int.add.checked(output,head)
+  shape:bool = compare.eq(total,required)
+  correct:bool = bool.and(aligned,shape)
+  yes:bool = bool.and(correct,valid)
+  branch yes decode(packet,out,head,z) bad()
+block decode(x:readbuf,y:mutbuf,header:usize,start:usize)
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  id:u64 = buffer.load.u64.le(x,start)
+  a:u64 = buffer.load.u64.le(x,o8)
+  b:u64 = buffer.load.u64.le(x,o16)
+  q1:u64 = const() {"value":1}
+  q5:u64 = const() {"value":5}
+  f1:u64 = const() {"value":101}
+  f5:u64 = const() {"value":105}
+  lowq:bool = compare.eq(id,q1)
+  highq:bool = compare.eq(id,q5)
+  lowf:bool = compare.eq(id,f1)
+  highf:bool = compare.eq(id,f5)
+  qvalid:bool = bool.or(lowq,highq)
+  floating:bool = bool.or(lowf,highf)
+  validmode:bool = bool.or(qvalid,floating)
+  high:bool = bool.or(highq,highf)
+  a1:u64 = const() {"value":15}
+  b1:u64 = const() {"value":21}
+  a5:u64 = const() {"value":25}
+  b5:u64 = const() {"value":26}
+  aexpected:u64 = select(high,a5,a1)
+  bexpected:u64 = select(high,b5,b1)
+  samea:bool = compare.eq(a,aexpected)
+  sameb:bool = compare.eq(b,bexpected)
+  same:bool = bool.and(samea,sameb)
+  ok:bool = bool.and(validmode,same)
+  branch ok setup(x,y,header,start,floating,high,a,b) bad()
+block setup(u:readbuf,v:mutbuf,at:usize,to:usize,isf:bool,strict:bool,w0:u64,w1:u64)
+  q:u64 = const() {"value":16777216}
+  fmax:u64 = const() {"value":1065353216}
+  maximum:u64 = select(isf,fmax,q)
+  raw:u64 = const() {"value":1048576000}
+  halfraw:u64 = const() {"value":1056964608}
+  null:u64 = const() {"value":0}
+  offset:u64 = select(isf,raw,null)
+  cutoff:u64 = select(isf,halfraw,null)
+  first:u64 = int.mul.checked(w0,q)
+  second:u64 = int.mul.checked(w1,q)
+  jump test(u,v,at,to,strict,maximum,offset,cutoff,first,second)
+block test(s:readbuf,t:mutbuf,i:usize,j:usize,expensive:bool,mx:u64,base:u64,cut:u64,k1:u64,k2:u64)
+  word:u64 = buffer.load.u64.le(s,i)
+  good:bool = compare.le(word,mx)
+  branch good compute(s,t,i,j,expensive,mx,base,cut,k1,k2,word) bad()
+block compute(c_s:readbuf,c_t:mutbuf,c_i:usize,c_j:usize,c_high:bool,c_max:u64,c_base:u64,c_cut:u64,c_a:u64,c_b:u64,c_v:u64)
+  thirty:u64 = const() {"value":30}
+  two:u64 = const() {"value":2}
+  full:u64 = const() {"value":120}
+  half:u64 = const() {"value":60}
+  keep:bool = compare.lt(c_v,c_cut)
+  encoded:u64 = select(keep,c_base,c_v)
+  p:u64 = int.sub.checked(encoded,c_base)
+  numer:u64 = int.mul.checked(p,thirty)
+  aflag:bool = compare.gt(numer,c_a)
+  bflag:bool = compare.gt(numer,c_b)
+  ca:u64 = select(aflag,c_a,numer)
+  cb:u64 = select(bflag,c_b,numer)
+  relu1:u64 = int.sub.checked(numer,ca)
+  relu2:u64 = int.sub.checked(numer,cb)
+  negative:u64 = int.mul.checked(relu2,two)
+  core:u64 = int.mul.checked(p,full)
+  plus:u64 = int.add.checked(core,relu1)
+  exact:u64 = int.sub.checked(plus,negative)
+  rounded:u64 = int.add.checked(exact,half)
+  qnew:u64 = int.div.checked(rounded,full)
+  packed:u64 = int.add.checked(c_base,qnew)
+  value:u64 = select(keep,c_v,packed)
+  onehalf:u64 = const() {"value":8388608}
+  fivesixths:u64 = const() {"value":13981013}
+  prior1:bool = compare.lt(p,onehalf)
+  new1:bool = compare.lt(qnew,onehalf)
+  prior5:bool = compare.le(p,fivesixths)
+  new5:bool = compare.le(qnew,fivesixths)
+  equal1:bool = compare.eq(prior1,new1)
+  equal5:bool = compare.eq(prior5,new5)
+  match5:bool = select(c_high,equal5,equal1)
+  matched:bool = bool.and(equal1,match5)
+  range:bool = compare.le(value,c_max)
+  allowed:bool = bool.and(matched,range)
+  branch allowed emit(c_s,c_t,c_i,c_j,c_high,c_max,c_base,c_cut,c_a,c_b,value) bad()
+block emit(e_s:readbuf,e_t:mutbuf,e_i:usize,e_j:usize,e_high:bool,e_max:u64,e_base:u64,e_cut:u64,e_a:u64,e_b:u64,e_v:u64)
+  _ = buffer.store.u64.le(e_t,e_j,e_v)
+  step:usize = const() {"value":8}
+  ni:usize = int.add.checked(e_i,step)
+  nj:usize = int.add.checked(e_j,step)
+  extent:usize = buffer.len(e_s)
+  endpos:bool = compare.eq(ni,extent)
+  branch endpos finish() test(e_s,e_t,ni,nj,e_high,e_max,e_base,e_cut,e_a,e_b)
+block bad()
+  reject:u32 = const() {"value":1}
+  ret(reject)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

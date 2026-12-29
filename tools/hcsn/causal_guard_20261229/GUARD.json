@@ -1,0 +1,211 @@
+{
+  "scope": "post-hoc FP32 readouts on recorded parent probabilities only",
+  "protected_data": "f685a3c95c2681cb0cda5ea905e13be7fe636e77f50f49d9d99482ac780f5bfc",
+  "head_file_sha256": "596b4db842613af65e1fee62a28627f787514e1ca66007c3d2dc0d35dbcdf041",
+  "exhaustive": {
+    "half": {
+      "enumerated_f32": 8388609,
+      "lower_bound_float32": 0.5,
+      "maximum_error": 8.344650270775134e-08,
+      "fixed_profiles": [
+        1
+      ],
+      "violations": 0
+    },
+    "five_sixths": {
+      "enumerated_f32": 2796204,
+      "lower_bound_float32": 0.8333333134651184,
+      "maximum_error": 8.046627053559519e-08,
+      "fixed_profiles": [
+        1,
+        5
+      ],
+      "violations": 0
+    }
+  },
+  "scores": {
+    "transfer": {
+      "0.1B": {
+        "half": {
+          "parent": 0.04847061916990894,
+          "guarded": 0.04202488739260975,
+          "changed": 250,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 56,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 84
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        },
+        "five_sixths": {
+          "parent": 0.04847061916990894,
+          "guarded": 0.04800880395958596,
+          "changed": 110,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 140
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        }
+      },
+      "0.5B": {
+        "half": {
+          "parent": 0.04825493328598909,
+          "guarded": 0.04185955316166099,
+          "changed": 250,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 56,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 84
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        },
+        "five_sixths": {
+          "parent": 0.04825493328598909,
+          "guarded": 0.04779935067862951,
+          "changed": 110,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 140
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        }
+      },
+      "1B": {
+        "half": {
+          "parent": 0.04829336426496957,
+          "guarded": 0.04188341385439426,
+          "changed": 250,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 56,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 84
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        },
+        "five_sixths": {
+          "parent": 0.04829336426496957,
+          "guarded": 0.04785700219849254,
+          "changed": 110,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 6,
+              "false_alarms": 4
+            },
+            "5": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 2,
+              "false_alarms": 140
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": true
+        }
+      }
+    },
+    "risk": {
+      "0.1B": {
+        "half": {
+          "parent": 0.061005575862787514,
+          "guarded": 0.0596114083353478,
+          "changed": 2713,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 140,
+              "false_alarms": 48
+            },
+            "5": {
+              "flips": 63,
+              "newly_missed": 5,
+              "missed": 88,
+              "false_alarms": 368
+            }
+          },
+          "unchanged_at_primary": false,
+          "improved_brier": true
+        },
+        "five_sixths": {
+          "parent": 0.061005575862787514,
+          "guarded": 0.06109298881116346,
+          "changed": 2278,
+          "alerts": {
+            "1": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 140,
+              "false_alarms": 48
+            },
+            "5": {
+              "flips": 0,
+              "newly_missed": 0,
+              "missed": 83,
+              "false_alarms": 426
+            }
+          },
+          "unchanged_at_primary": true,
+          "improved_brier": false
+        }
+      }
+    }
+  },
+  "submitted_candidates": 0,
+  "production_adoptions": 0,
+  "authority": "DENY_ALL"
+}
