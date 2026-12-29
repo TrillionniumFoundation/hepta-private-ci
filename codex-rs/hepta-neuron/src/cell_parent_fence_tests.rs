@@ -420,3 +420,6 @@ fn pending_or_advanced_source_cannot_freeze_an_old_selection() {
         &[parent.trace_q61()[2], parent.trace_q61()[0]]
     );
 }
+
+#[path = "cell_parent_fence_population_tests.rs"]
+mod population;
