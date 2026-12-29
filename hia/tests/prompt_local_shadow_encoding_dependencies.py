@@ -10,10 +10,11 @@ from intuition_request_admission_dependencies import (
 )
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 ORIGINAL_LOCK_SHA = "fcd12a45523ed451a8d7232f6f07efa3ea88c1fe0364e9870c2a903780c906dd"
-# Both complete lock identities are frozen source authorities, not caller-selected hashes.
+# These complete lock identities are frozen source authorities, not caller-selected hashes.
 ORIGINAL_LOCK_AUTHORITIES = (
     ORIGINAL_LOCK_SHA,
     "08d8983e32944b049c3f058fa6fe048a904a38146196fcb4cd6ad5ef0ba7d6e6",  # Control Finalize b65.
+    "fdd8a153087ebb0ee3d8f6d8d4a9e7d4a27148c5a94cf4ba314e56823a6443e9",  # Control snapshot f006.
 )
 ORIGINAL_PACKAGES = {
     "sha2": "0.10.9", "cfg-if": "1.0.4", "cpufeatures": "0.2.17",

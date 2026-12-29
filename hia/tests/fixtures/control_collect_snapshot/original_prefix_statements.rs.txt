@@ -1,0 +1,15 @@
+
+    require_digest(request.objective_digest, "objective")?;
+    require_digest(request.configuration_digest, "configuration")?;
+    require_digest(request.revocation_frontier_digest, "revocation frontier")?;
+    require_digest(request.snapshot_policy_digest, "snapshot policy")?;
+    if request.maximum_owner_age_micros == 0 {
+        return Err(PlannerError::InvalidTime("maximum owner age"));
+    }
+    if request.expires_at_micros <= request.collected_at_micros {
+        return Err(PlannerError::InvalidTime("snapshot expiry"));
+    }
+    if request.required_owner_ids.len() > MAX_OWNERS || owner_summaries.len() > MAX_OWNERS {
+        return Err(PlannerError::LimitExceeded("owners"));
+    }
+

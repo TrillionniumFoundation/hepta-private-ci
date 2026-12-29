@@ -1,0 +1,18 @@
+pub fn collect_snapshot(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    if request.required_owner_ids.len() > 32 || owners.len() > 32 {
+        return Err(PlannerError::LimitExceeded("owners"));
+    }
+    let required: BTreeSet<_> = request.required_owner_ids.iter().collect();
+    if owners
+        .iter()
+        .any(|owner| !required.contains(&owner.owner_id))
+    {
+        // V1 admits exactly the required set; it has no implicit optional-owner
+        // semantics. Missing owners remain representable as an observation.
+        return Err(PlannerError::IncompleteSnapshot);
+    }
+    crate::planner::collect_snapshot(request, owners)
+}
