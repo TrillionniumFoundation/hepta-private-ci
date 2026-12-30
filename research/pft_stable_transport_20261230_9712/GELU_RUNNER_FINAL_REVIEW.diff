@@ -1,0 +1,69 @@
+--- reviewed/run_gelu_protocol.py
++++ frozen/run_gelu_protocol.py
+@@ -14,6 +14,7 @@
+ import sys
+ import time
+ import numpy as np
++import scipy
+ from scipy.special import logsumexp
+ 
+ 
+@@ -144,6 +145,8 @@
+ 
+ 
+ def metrics(logits, targets, slots, masses):
++    if not np.isfinite(logits).all():
++        raise ValueError('cannot serialize metrics for nonfinite logits')
+     logp = logits - logsumexp(logits, axis=1, keepdims=True)
+     correct = np.argmax(logits, axis=1) == slots
+     return {'centered_target_rmse': float(np.sqrt(weighted_squared(center(logits - targets), masses))),
+@@ -263,7 +266,7 @@
+         'model_diagnostics': model.diagnostics, 'baseline': metrics(baseline, data['targets'], data['target_slots'], masses),
+         'records': records, 'candidate_selection_performed': False, 'production_writes': 0,
+         'native_float32_verified_in_this_stage': False, 'interval_rounding_verified': False,
+-        'numpy': np.__version__, 'python': platform.python_version()}
++        'numpy': np.__version__, 'scipy': scipy.__version__, 'python': platform.python_version()}
+     full_body = data['base_w1'][:4] + data['b1'] @ data['a1']
+     result['merged_body_baseline_cast_norm_not_used_as_budget_center'] = float(np.linalg.norm(full_body.astype(np.float32).astype(np.float64)-full_body))
+     for family in protocol['families']:
+@@ -291,7 +294,8 @@
+     if len(records) != protocol['candidate_count']:
+         raise ValueError('planned candidate coverage mismatch')
+     np.savez_compressed(archive_path, **arrays)
+-    unchanged = sha(args.inputs) == protocol['input_sha256'] and sha(args.protocol) == args.protocol_sha256
++    unchanged = (sha(args.inputs) == protocol['input_sha256'] and sha(args.protocol) == args.protocol_sha256
++                 and sha(args.input_manifest) == protocol['input_manifest_sha256'])
+     unchanged = unchanged and sha(args.source_manifest) == args.source_manifest_sha256
+     for item in json.loads(args.source_manifest.read_text())['files']:
+         unchanged = unchanged and sha(args.source_root / item['path']) == item['sha256']
+--- reviewed/replay_gelu_candidates.py
++++ frozen/replay_gelu_candidates.py
+@@ -77,8 +77,10 @@
+     baseline_checks = {}
+     for key, source in [('h1', 'h1'), ('z', 'native_z'), ('h3', 'captured_h3'), ('logits', 'captured_logits')]:
+         target = data[source].astype(np.float32)
++        finite = bool(np.isfinite(baseline[key]).all())
+         baseline_checks[key] = {'bitwise_equal': bool(np.array_equal(baseline[key].view(np.uint32), target.view(np.uint32))),
+-            'max_abs_error': float(np.max(np.abs(baseline[key].astype(np.float64) - target.astype(np.float64)))),
++            'finite': finite,
++            'max_abs_error': float(np.max(np.abs(baseline[key].astype(np.float64) - target.astype(np.float64)))) if finite else None,
+             'actual_sha256': array_sha(baseline[key]), 'captured_sha256': array_sha(target)}
+     records = []
+     for row in fit['records']:
+@@ -96,6 +98,8 @@
+                 raise ValueError('physical reconstruction differs from sealed parameters')
+             actual = replay(a1, a3)
+             finite = all(np.isfinite(x).all() for x in actual.values())
++            if not finite:
++                raise ValueError('nonfinite native output')
+             reference, ideal = candidates[cid+'__stored_f64_logits'], candidates[cid+'__ideal_logits']
+             records.append({'id': cid, 'status': 'replayed', 'native_outputs_finite': finite,
+                 'stored_budget': storage, 'native_logits_sha256': array_sha(actual['logits']),
+@@ -107,6 +111,7 @@
+         except Exception as error:
+             records.append({'id': cid, 'status': 'replay_failed', 'error_type': type(error).__name__, 'error': str(error)})
+     unchanged = (sha(args.fit_seal) == args.fit_seal_sha256 and sha(args.inputs) == protocol['input_sha256']
++        and sha(args.input_manifest) == protocol['input_manifest_sha256']
+         and sha(fit_path) == seal['results_sha256'] and sha(candidate_path) == seal['candidate_archive_sha256']
+         and sha(args.protocol) == args.protocol_sha256 and sha(args.source_manifest) == args.source_manifest_sha256)
+     for item in json.loads(args.source_manifest.read_text())['files']:

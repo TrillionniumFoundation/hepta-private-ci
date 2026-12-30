@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.gelu.protocol_synthetic_qualification.v1",
+  "passed": true,
+  "tests_run": 4,
+  "failures": 0,
+  "errors": 0,
+  "synthetic_seed": 202612301301,
+  "real_private_input_bytes_read": false,
+  "real_candidate_optimization_performed": false,
+  "source_protocol_sha256": "28622cc2c21437353611abbbca595b77364b3d0ed7c89937ab6dc4182ebde9af",
+  "source_sha256": {
+    "run_gelu_protocol.py": "53f2bcb3b8def26b8de09b425399c14e151125fbc10872fb5ab3c0cfb6b4c776",
+    "replay_gelu_candidates.py": "2a47264f02930377c8f61900529ec5c38135ff9053946663b07f4b4932e04a8a",
+    "check_gelu_protocol_synthetic.py": "ddc39d93a66bd52ea0a1357db25cf89c0f5e409206254f65d49c8cc9bdb9ced9"
+  },
+  "results": {
+    "omitted_global_ridge_cross_term_negative_control": 0.030212717597836943,
+    "head_only_oracle_max_abs_error": 1.734723475976807e-16,
+    "synthetic_cli": {
+      "planned": 12,
+      "exported": 12,
+      "failed": 0,
+      "accepted_steps": 40,
+      "rejected_line_trials": 168,
+      "seals_verified": true,
+      "cost": {
+        "wall_seconds_after_import": 0.8257319049953367,
+        "process_cpu_seconds": 1.55894,
+        "process_peak_rss_kib": 49544
+      }
+    },
+    "changed_input_bytes_rejected_before_optimization": true,
+    "stored_budget_and_zero_layer_controls": "passed",
+    "nonfinite_metrics_fail_before_json_serialization": true
+  },
+  "cost": {
+    "wall_seconds_after_import": 1.792490177002037,
+    "process_cpu_seconds": 2.425487,
+    "process_peak_rss_kib": 48648
+  }
+}
