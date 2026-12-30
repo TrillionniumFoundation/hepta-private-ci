@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.context.veto.v1",
+  "parent": "2317df31f50be562b1db0a3207a043c1d3ee78537253be33079d7a3c68444b3a",
+  "source": "e67a372e395453648ff51408764dd9933b8aed7d862488401501a73e0ba4ae8d",
+  "authority": "DENY_ALL",
+  "aliases": "並并 購购",
+  "roles": {
+    "trade": [
+      "buy",
+      "purchase",
+      "reserve",
+      "book",
+      "booking",
+      "order",
+      "购票",
+      "买",
+      "订票",
+      "预订",
+      "预定",
+      "schedule",
+      "arrange",
+      "make",
+      "预约",
+      "安排"
+    ],
+    "pass": [
+      "ticket",
+      "tickets",
+      "admission",
+      "seats",
+      "票",
+      "门票",
+      "入场券"
+    ],
+    "listed": [
+      "event",
+      "events",
+      "game",
+      "games",
+      "show",
+      "shows",
+      "concert",
+      "concerts",
+      "performance",
+      "match",
+      "festival",
+      "比赛",
+      "演出",
+      "演唱会",
+      "活动",
+      "赛事",
+      "表演"
+    ],
+    "business": [
+      "appointment",
+      "appointments",
+      "visit",
+      "viewing",
+      "预约",
+      "看房",
+      "tour",
+      "公寓"
+    ],
+    "commercial": [
+      "service",
+      "provider",
+      "shop",
+      "salon",
+      "doctor",
+      "dentist",
+      "apartment",
+      "haircut",
+      "诊所",
+      "牙医",
+      "医生",
+      "房源",
+      "理发"
+    ],
+    "diary": [
+      "calendar",
+      "calendars",
+      "diary",
+      "agenda",
+      "行事历",
+      "日历",
+      "日程",
+      "议程"
+    ],
+    "search": [
+      "find",
+      "available",
+      "date",
+      "dates",
+      "see",
+      "attend",
+      "play",
+      "playing",
+      "查看",
+      "查询",
+      "日期",
+      "几号",
+      "举办",
+      "参加",
+      "上演"
+    ],
+    "ownership": [
+      "my",
+      "our",
+      "mine",
+      "ours",
+      "我的",
+      "我们的"
+    ]
+  },
+  "evidence": {
+    "commerce": [
+      "commerce",
+      "outings",
+      "public_site",
+      "public_context"
+    ],
+    "temporal": [
+      "when",
+      "specific_time",
+      "strong_query",
+      "commitment_query",
+      "status",
+      "soft_query"
+    ],
+    "personal": [
+      "owned",
+      "first_person_event"
+    ],
+    "activity": [
+      "entry",
+      "activity",
+      "occasion",
+      "plans"
+    ],
+    "reminders": [
+      "remind"
+    ],
+    "alarm": [
+      "alarm",
+      "alarm_set",
+      "wake"
+    ],
+    "weather": [
+      "weather",
+      "weather_query",
+      "mild",
+      "wear"
+    ],
+    "hard": [
+      "external_alarm",
+      "fact_scope",
+      "hazard",
+      "negate",
+      "past",
+      "definition",
+      "veto"
+    ]
+  },
+  "radius": 8,
+  "strength": {
+    "pass_transaction": 16,
+    "public_listing": 14,
+    "external_visit": 14,
+    "date_extension": 12
+  },
+  "protect": {
+    "diary": 16,
+    "reminder": 16,
+    "ownership": 14
+  },
+  "inject": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16
+  ],
+  "threshold": 12,
+  "mode": "compensation"
+}
