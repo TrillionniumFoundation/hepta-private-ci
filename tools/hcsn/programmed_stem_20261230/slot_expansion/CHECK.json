@@ -1,0 +1,203 @@
+{
+  "authority": "DENY_ALL",
+  "code_sha256": "e996db9ba61739d5826a72211ef8c024d6806e4a811c680e0eea0db1da269121",
+  "development": {
+    "development_only": true,
+    "paired_exact_vs_frozen": {
+      "case_readout_off_equal": 631,
+      "case_readout_off_lost": 69,
+      "lexicon_off_equal": 158,
+      "lexicon_off_lost": 542,
+      "no_music_context_equal": 669,
+      "no_music_context_lost": 31
+    },
+    "variants": {
+      "case_readout_off": {
+        "correct": 1695,
+        "exact": 607,
+        "f1": 0.96553688407861,
+        "gold": 1794,
+        "n": 700,
+        "predicted": 1717,
+        "review": 2
+      },
+      "frozen": {
+        "correct": 1764,
+        "exact": 676,
+        "f1": 0.9849246231155779,
+        "gold": 1794,
+        "n": 700,
+        "predicted": 1788,
+        "review": 2
+      },
+      "lexicon_off": {
+        "correct": 879,
+        "exact": 134,
+        "f1": 0.6144704648724222,
+        "gold": 1794,
+        "n": 700,
+        "predicted": 1067,
+        "review": 5
+      },
+      "no_music_context": {
+        "correct": 1734,
+        "exact": 645,
+        "f1": 0.9673640167364017,
+        "gold": 1794,
+        "n": 700,
+        "predicted": 1791,
+        "review": 0
+      }
+    }
+  },
+  "edit": {
+    "changed": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [],
+      "slots": {
+        "artist": [
+          "Demo Group"
+        ],
+        "track": [
+          "Synthetic Sky"
+        ]
+      },
+      "spans": [
+        {
+          "end": 18,
+          "slot": "track",
+          "start": 5,
+          "value": "Synthetic Sky"
+        },
+        {
+          "end": 32,
+          "slot": "artist",
+          "start": 22,
+          "value": "Demo Group"
+        }
+      ],
+      "task": "PlayMusic"
+    },
+    "invalid_edits": 4,
+    "original": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [],
+      "slots": {
+        "album": [
+          "Synthetic Sky"
+        ],
+        "artist": [
+          "Demo Group"
+        ]
+      },
+      "spans": [
+        {
+          "end": 18,
+          "slot": "album",
+          "start": 5,
+          "value": "Synthetic Sky"
+        },
+        {
+          "end": 32,
+          "slot": "artist",
+          "start": 22,
+          "value": "Demo Group"
+        }
+      ],
+      "task": "PlayMusic"
+    },
+    "rollback": true,
+    "tied": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [
+        "album",
+        "track"
+      ],
+      "slots": {
+        "artist": [
+          "Demo Group"
+        ]
+      },
+      "spans": [
+        {
+          "end": 32,
+          "slot": "artist",
+          "start": 22,
+          "value": "Demo Group"
+        }
+      ],
+      "task": "PlayMusic"
+    }
+  },
+  "executed": false,
+  "lock_sha256": "88bc9536b3799b71dec5e96c75707855834f86a0fd090b92b860fdf3c76df4c6",
+  "projection": {
+    "legacy_read": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 4,
+      "slots": {
+        "city": "London",
+        "party_size": "two",
+        "time": "Tuesday"
+      },
+      "status": "recalled"
+    },
+    "merged_condition_rejected": true,
+    "overflow": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [
+        "track"
+      ],
+      "slots": {},
+      "spans": [],
+      "task": "PlayMusic"
+    },
+    "partial": [
+      "restaurant_type"
+    ],
+    "repeated_title": {
+      "authority": "DENY_ALL",
+      "collisions": [
+        "title"
+      ],
+      "events": [],
+      "executed": false,
+      "review": [],
+      "slots": {
+        "track": [
+          "Dawn",
+          "Sunset"
+        ]
+      },
+      "spans": [
+        {
+          "end": 10,
+          "slot": "track",
+          "start": 6,
+          "value": "Dawn"
+        },
+        {
+          "end": 23,
+          "slot": "track",
+          "start": 17,
+          "value": "Sunset"
+        }
+      ],
+      "status": "review",
+      "task": "PlayMusic",
+      "unmapped": []
+    }
+  },
+  "structural": {
+    "addresses": 212,
+    "generated": 1750,
+    "invalid_inputs": 7,
+    "legacy_mapped": 29,
+    "logical_slots": 53
+  }
+}
