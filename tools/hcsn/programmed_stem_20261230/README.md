@@ -2,6 +2,10 @@
 
 本目录保存可运行的研究模型、原始结果摘要、对照和失败记录。使用 CPU 直接写入权重。感知和语言任务分别标明额外数据。**尚未得到通用基础模型，未开放设备动作或生产自修改。** 研究分支没有改变主干默认运行路径。
 
+## 第四阶段的结论与复验
+
+[阶段报告](PHASE4_ZH.md)汇合[历史对象核验](source_audit/README_ZH.md)、[手填事实与 9,000 问](fact_path/README_ZH.md)、[交叉注意力等价测试](fact_attention/README_ZH.md)、[HIA 全域调用](action_native/README_ZH.md)、[原像素接入](neuron_perception/README_ZH.md)、[独立计算器](action_live/README_ZH.md)及[跨代提问策略](policy_teacher/README_ZH.md)。MQuAKE 的 3,000 题中至少一种问法答对 1,279 题，三种都对 972 题。手填关系有增益，时钟未超过静态对照。真实窗口内的行动仍限于隔离运行和已知任务。
+
 ## 直接运行
 
 在完整仓库检出中的本目录执行。已验证 Linux x86-64、Python 3.12、NumPy 2.3.5、SciPy 1.17.0、C11 编译器 cc。HIA 需要仓库里保留的 q24_lerp 源文件、core 与已固定的本机二进制。以下命令无网络、无数据集下载、无 GPU、无用户应用操作。演示数据为人工指定。
