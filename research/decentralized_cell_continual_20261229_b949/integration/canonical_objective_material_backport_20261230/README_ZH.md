@@ -8,9 +8,11 @@
 
 `build_published` 默认调用原 `build`。旧 provider 仍可实现原方法，但在真实发表路径返回的三项 objective 输入也必须完全一致。material 不从摘要重建源文本，不开放 caller 自选信任、scope 或 evaluator 的入口。冷恢复仍等待原有已认证 ObjectiveStart 重试。
 
-首次提交修改七个生产文件；另有三个现有文件的 cfg(test) 夹具接线和一个新回归文件。独立提交复用既有原始 owner、日志、签名及注册逻辑；没有引入 Cell V3 或 CommittedRun。
+首次提交 `4ad9dd0910ceefb9dff71233ea582f3a54f8c428` 修改七个生产文件；另有三个现有文件的 cfg(test) 夹具接线和一个新回归文件。独立提交复用既有原始 owner、日志、签名及注册逻辑；没有引入 Cell V3 或 CommittedRun。
 
 ## 回归和执行状态
+
+第二阶段补入 robust 的真实 Prompt 注册/准入/撤回夹具和旧 build 默认委派回归。共有八个新增测试函数；这是源码覆盖项数量，不是运行通过数。
 
 首批回归覆盖真实控制 socket、真实持久发表回读、精确幂等重试、错误签名、错误代际、撤回信任、半配置、Production 缺 owner，以及 provider 返回被替换的 envelope/profile/context。夹具明确返回 remaining owners not ready，并断言没有创建运行，不冒充已完成的 provider。
 

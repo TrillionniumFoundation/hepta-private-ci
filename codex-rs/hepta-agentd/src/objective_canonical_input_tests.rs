@@ -1,4 +1,6 @@
 //! Real signed control/WAL handoff; the observer never reports owner readiness.
+#[path = "objective_prompt_registry_tests.rs"]
+mod prompt_registry;
 use super::*;
 use std::sync::Mutex;
 
@@ -384,4 +386,64 @@ async fn canonical_objective_handoff_rejects_provider_returned_substitution_befo
         cancellation.cancel();
         task.await.unwrap().unwrap();
     }
+}
+
+#[tokio::test]
+async fn legacy_provider_build_delegates_and_cannot_substitute_published_inputs() {
+    #[derive(Default)]
+    struct LegacyProvider {
+        records: Mutex<Vec<RunStartRecordV1>>,
+    }
+    impl AgentdIntelligenceInvocationProviderV1 for LegacyProvider {
+        fn build(
+            &self,
+            _identity: &AgentdIdentity,
+            record: &RunStartRecordV1,
+        ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+            self.records.lock().unwrap().push(record.clone());
+            Ok(crate::intelligence_product::unprepared_invocation_fixture())
+        }
+    }
+    let fixture = Fixture::with_profile(ServingProfile::Development).await;
+    let owner = input_owner(&fixture);
+    let provider = Arc::new(LegacyProvider::default());
+    attach_runner(&fixture);
+    assert!(
+        fixture
+            .state
+            .intelligence_invocation
+            .set(provider.clone())
+            .is_ok()
+    );
+    let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
+    let ingress = request(&fixture, /*sequence*/ 1, &["read"]);
+    let error = client.objective_start(ingress.clone()).await.unwrap_err();
+    assert!(
+        error
+            .to_string()
+            .contains("canonical provider substituted host-admitted objective inputs"),
+        "{error}"
+    );
+    let observed = owner.get(&id(&ingress.body.run_id)).unwrap().unwrap();
+    assert_eq!(
+        provider.records.lock().unwrap().as_slice(),
+        &[observed.record().clone()]
+    );
+    assert!(
+        client
+            .run_status(ingress.body.run_id)
+            .await
+            .unwrap()
+            .is_none()
+    );
+    assert!(
+        !fixture
+            .state
+            .identity()
+            .home_root
+            .join("unprovisioned-canonical-authority.json")
+            .exists()
+    );
+    cancellation.cancel();
+    task.await.unwrap().unwrap();
 }

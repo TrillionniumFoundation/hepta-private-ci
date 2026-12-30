@@ -105,3 +105,10 @@ impl AgentdPromptPipelineOwner {
         Ok(candidates)
     }
 }
+
+#[cfg(test)]
+#[path = "prompt_runtime_registry_tests.rs"]
+mod tests;
+
+#[cfg(test)]
+pub(crate) use tests::RegisteredPromptFixture;
