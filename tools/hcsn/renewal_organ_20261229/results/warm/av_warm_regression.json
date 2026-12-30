@@ -1,0 +1,34 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--release",
+    "-p",
+    "codex-hepta-infer-core",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--",
+    "--test-threads=4",
+    "--skip",
+    "pending_receipt_budget_is_protected_from_other_appends_and_released_by_result"
+  ],
+  "summary": [
+    "test result: ok. 117 passed; 0 failed; 1 ignored; 0 measured; 1 filtered out; finished in 111.97s",
+    "test result: ok. 383 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 154.42s"
+  ],
+  "counts": {
+    "ok": 500,
+    "FAILED": 0,
+    "ignored": 1
+  },
+  "failed": [],
+  "joined": [
+    "durable_control::neuron::tests::joined_feature_near_limit_keeps_reserved_response_space",
+    "durable_control::neuron::tests::joined_feature_refuses_incompatible_or_expired_and_duplicate_without_writes",
+    "durable_control::neuron::tests::joined_feature_bytes_equal_serial_and_restart_all_complete_prefixes"
+  ],
+  "code": 0
+}
