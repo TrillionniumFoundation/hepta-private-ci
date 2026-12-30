@@ -1,0 +1,1545 @@
+{
+  "code": {
+    "hia_generation.py": "24984b00f642d3f122eb5e80c98305e17936a868435dbdc5575bdb0ec5380eb7",
+    "hia_generation_controls.py": "88468272fc7f3ceb4ece3d9ddca445a75468d00731cabb05729453a6289a33c1",
+    "hia_generation_eval.py": "e4856dafa34b55640698e0473c95ac2b4e9b1b5f35b741d8e80e879154185439",
+    "hia_generation_logic.py": "1b08623900e17dd2347e44d942736dab3de27dd79acae85f5ae6f94253cb46fd",
+    "hia_generation_schedule.py": "db5845651afd616197f661924fa897f04aff19141e2bb000e45d3f649c982e1d",
+    "hia_generation_storage.py": "f7b01eb42f78cab0695539d40653d1b897e720d5ae7a254a20b0b72127be0804"
+  },
+  "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+  "device_actions": 0,
+  "elapsed_ns": 71649304625,
+  "history": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      0,
+      0
+    ],
+    [
+      2,
+      4,
+      0,
+      1
+    ],
+    [
+      3,
+      4,
+      5,
+      1
+    ],
+    [
+      4,
+      4,
+      4,
+      1
+    ],
+    [
+      5,
+      10,
+      4,
+      1
+    ],
+    [
+      6,
+      4,
+      4,
+      1
+    ],
+    [
+      7,
+      4,
+      0,
+      1
+    ],
+    [
+      8,
+      4,
+      5,
+      1
+    ],
+    [
+      9,
+      10,
+      5,
+      1
+    ],
+    [
+      10,
+      0,
+      5,
+      1
+    ],
+    [
+      11,
+      4,
+      0,
+      1
+    ]
+  ],
+  "journal_bytes": 20480,
+  "physical_trunk_rerun": false,
+  "production": false,
+  "records": "ea2c4940b4b00af54981f3447e8be5213c99d93f582b27157265260fdf2a74a3",
+  "root": "90e2aaaefb46a81b55e9b2bb580b0a95c424cbbec4ec5ead549fb926edd1e33c",
+  "schema": "hia.generation.replay.v1",
+  "source": {
+    "files": {
+      "hia_readout.py": "84b2feeb3888122ef2965bac234741b5ef7b20e2e5235b9a62275e05b295e3cc",
+      "hia_readout_eval.py": "0ee2c1659ed21bb086b827018398b76cfb839162a8ed563b632817ef2605f4d9"
+    },
+    "plan": "882420e1fc62a82c10367d8ac07c7ade86faa0c61fc0a51d61ab375420778f11",
+    "readback": "3d2a73f7319cb8964d0395cdd9781cc083df05173c091b54baf85c0970c54704",
+    "results": "c1b9a612edad5af9267ca15b2732ab8198eb7ba67979fefd7531ce6ba4e4e36d",
+    "vm": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48"
+  },
+  "sqlite": "3.46.1",
+  "storage_faults": [
+    [
+      "suffix",
+      "anchor"
+    ],
+    [
+      "gap",
+      "canonical chain"
+    ],
+    [
+      "root",
+      "identity"
+    ],
+    [
+      "body",
+      "canonical chain"
+    ],
+    [
+      "repeat",
+      "journal vote"
+    ]
+  ],
+  "tip": "fe89ba9877aae54a69a1f98680a93c9921c20fa970ac33ce747fb3c1d62d5665",
+  "workers": [
+    {
+      "before": "90e2aaaefb46a81b55e9b2bb580b0a95c424cbbec4ec5ead549fb926edd1e33c",
+      "candidate_head": "f144d8d17d7a9ede20472bee1cdb341e0f523ed206430ad3da2dd372986e4110",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 73,
+      "opened": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": "before",
+      "proposed": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "status": "apply",
+            "witness": [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "4765def5c58e883661984bedbf550fa6f582413f7f133f1b9a4e3514c2735c63",
+          "spec": [
+            "a",
+            0,
+            0,
+            0
+          ],
+          "ticks": 1645
+        }
+      ],
+      "stage": 0,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3947313933,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404"
+      }
+    },
+    {
+      "before": "90e2aaaefb46a81b55e9b2bb580b0a95c424cbbec4ec5ead549fb926edd1e33c",
+      "candidate_head": "f144d8d17d7a9ede20472bee1cdb341e0f523ed206430ad3da2dd372986e4110",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 74,
+      "opened": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": "after",
+      "proposed": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "status": "apply",
+            "witness": [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "4765def5c58e883661984bedbf550fa6f582413f7f133f1b9a4e3514c2735c63",
+          "spec": [
+            "a",
+            0,
+            0,
+            0
+          ],
+          "ticks": 1645
+        }
+      ],
+      "stage": 1,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3958488310,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404"
+      }
+    },
+    {
+      "before": "f144d8d17d7a9ede20472bee1cdb341e0f523ed206430ad3da2dd372986e4110",
+      "candidate_head": "98ea2f509f97c941313468282bf8d6feb1fa15bae2a51e1e70efb997efc976be",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "phase": "close",
+      "proposed": [
+        2,
+        4,
+        0,
+        1
+      ],
+      "recovery": "exact_pending",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "status": "stale",
+            "witness": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": true,
+          "kind": "advance",
+          "request": "4765def5c58e883661984bedbf550fa6f582413f7f133f1b9a4e3514c2735c63",
+          "spec": [
+            "a",
+            0,
+            0,
+            0
+          ],
+          "ticks": 1645
+        },
+        {
+          "answer": {
+            "state": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "status": "fixed",
+            "witness": [
+              4,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "a63ea2905d5bc98ad148e6f26df22896294502e00993b57a42a23cf9d95666e6",
+          "spec": [
+            "a",
+            1,
+            0,
+            0
+          ],
+          "ticks": 1645
+        },
+        {
+          "answer": {
+            "state": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "status": "veto",
+            "witness": [
+              0,
+              4,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "e99cb2885e296e4947c339d6a3e7add94d45bc30183780374a918a63f6e0d775",
+          "spec": [
+            "a",
+            1,
+            0,
+            1
+          ],
+          "ticks": 1643
+        },
+        {
+          "answer": {
+            "state": [
+              2,
+              4,
+              0,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "ccbdb44cf7c9b2fe0f6f2f5bf126fccddd435025522f3bcb97771170940b33c9",
+          "spec": [
+            "a",
+            1,
+            0,
+            2
+          ],
+          "ticks": 1635
+        }
+      ],
+      "stage": 2,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3961342002,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141"
+      }
+    },
+    {
+      "before": "98ea2f509f97c941313468282bf8d6feb1fa15bae2a51e1e70efb997efc976be",
+      "candidate_head": "2229925f4e37b22e33f327858005f06caed306a0097172aa607868d95af502d3",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        2,
+        4,
+        0,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        3,
+        4,
+        5,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              3,
+              4,
+              5,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              0,
+              5,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "dd58e201a638272404b6d8f7bc1866adb6cd3ba933b90bbed20c868658a7bb39",
+          "spec": [
+            "a",
+            2,
+            2,
+            1
+          ],
+          "ticks": 1616
+        }
+      ],
+      "stage": 3,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3895939741,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+      }
+    },
+    {
+      "before": "2229925f4e37b22e33f327858005f06caed306a0097172aa607868d95af502d3",
+      "candidate_head": "7859d674bf47a88c230aa11613de46baadbb6c816aa95f4d5741b1044df794b2",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        3,
+        4,
+        5,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              4,
+              4,
+              4,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              5,
+              4,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "459af6b9f06845a9def3f87d53735ba1dbe0eaf6bead72fa55edfdbf8c1888c8",
+          "spec": [
+            "a",
+            3,
+            0,
+            1
+          ],
+          "ticks": 1643
+        }
+      ],
+      "stage": 4,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3825302707,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "05fd2cf2a2c04c84bae8872b5e76e52f2ea34569a492db307ab9c757c7ef4f93"
+      }
+    },
+    {
+      "before": "7859d674bf47a88c230aa11613de46baadbb6c816aa95f4d5741b1044df794b2",
+      "candidate_head": "3713666aeaca6783d3ae4b905af7d7b72ddb40fa5e9828c6e142029aad50b40a",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        5,
+        10,
+        4,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              5,
+              10,
+              4,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              4,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "33df6319f6266e88c2343947498ff984a153ce7f080a86014f7d5b8da35c1dcb",
+          "spec": [
+            "a",
+            4,
+            5,
+            0
+          ],
+          "ticks": 1635
+        }
+      ],
+      "stage": 5,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3867691244,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "750ac113c1c307a30db93f481381f5cbbe05eb8d4883ac127a50a2e71f151db1"
+      }
+    },
+    {
+      "before": "3713666aeaca6783d3ae4b905af7d7b72ddb40fa5e9828c6e142029aad50b40a",
+      "candidate_head": "6b271dbf507c81f7c940026f95c41d470a11f673cae4212411b7574381961e94",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        5,
+        10,
+        4,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        6,
+        4,
+        4,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              5,
+              10,
+              4,
+              1
+            ],
+            "status": "veto",
+            "witness": [
+              10,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "da835108206a0bdb28ae52d90b6d68db381b8fb6fb6aa0383016e8b613c176ce",
+          "spec": [
+            "a",
+            5,
+            2,
+            0
+          ],
+          "ticks": 1627
+        },
+        {
+          "answer": {
+            "state": [
+              5,
+              10,
+              4,
+              1
+            ],
+            "status": "mismatch",
+            "witness": [
+              10,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "c308e0702ccf7b44ad47b8ce70910937e3410f7370ad6d0ae5469ba315a28293",
+          "spec": [
+            "a",
+            5,
+            2,
+            0,
+            "counts"
+          ],
+          "ticks": 1627
+        },
+        {
+          "answer": {
+            "state": [
+              6,
+              4,
+              4,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              10,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "d79900d78681888a1617d2d618d601921a15bd4bbdea5a7358bdebc2f7362e9c",
+          "spec": [
+            "a",
+            5,
+            0,
+            0
+          ],
+          "ticks": 1645
+        }
+      ],
+      "stage": 6,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3834912219,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "bf61fa4203c752894d8710377ac0465b0ba26de40ae0ef69b9457e84d8720e0f"
+      }
+    },
+    {
+      "before": "6b271dbf507c81f7c940026f95c41d470a11f673cae4212411b7574381961e94",
+      "candidate_head": "77a22ab6d7109cb2d3c21791f0a3c566324ddbbc24753e639440ccbb34079a5e",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        6,
+        4,
+        4,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        7,
+        4,
+        0,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              6,
+              4,
+              4,
+              1
+            ],
+            "status": "target",
+            "witness": []
+          },
+          "duplicate": false,
+          "kind": "restore",
+          "request": "d56a9679dd9094eb7d2625320f6c641c8d4cfc0b0c1ca0f5620141d2fc5be1ca",
+          "spec": [
+            "r",
+            6,
+            2,
+            "target"
+          ],
+          "ticks": 184
+        },
+        {
+          "answer": {
+            "state": [
+              7,
+              4,
+              0,
+              1
+            ],
+            "status": "apply",
+            "witness": []
+          },
+          "duplicate": false,
+          "kind": "restore",
+          "request": "16874b43b87c9de8d4c148ff800891e28ad9797c375eb1f445d7099dcb63a554",
+          "spec": [
+            "r",
+            6,
+            2
+          ],
+          "ticks": 184
+        }
+      ],
+      "stage": 7,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3819273946,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "750ac113c1c307a30db93f481381f5cbbe05eb8d4883ac127a50a2e71f151db1"
+      }
+    },
+    {
+      "before": "77a22ab6d7109cb2d3c21791f0a3c566324ddbbc24753e639440ccbb34079a5e",
+      "candidate_head": "be9dc6ce5c61ffba633042ac71680e4ff77020618ec918371771cbe41788e0f7",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        7,
+        4,
+        0,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        8,
+        4,
+        5,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              7,
+              4,
+              0,
+              1
+            ],
+            "status": "stale",
+            "witness": []
+          },
+          "duplicate": true,
+          "kind": "restore",
+          "request": "16874b43b87c9de8d4c148ff800891e28ad9797c375eb1f445d7099dcb63a554",
+          "spec": [
+            "r",
+            6,
+            2
+          ],
+          "ticks": 184
+        },
+        {
+          "answer": {
+            "state": [
+              7,
+              4,
+              0,
+              1
+            ],
+            "status": "stale",
+            "witness": [
+              0,
+              5,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": true,
+          "kind": "advance",
+          "request": "dd58e201a638272404b6d8f7bc1866adb6cd3ba933b90bbed20c868658a7bb39",
+          "spec": [
+            "a",
+            2,
+            2,
+            1
+          ],
+          "ticks": 1616
+        },
+        {
+          "answer": {
+            "state": [
+              8,
+              4,
+              5,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              0,
+              5,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "fd355b47110042a282c75c4e30cbe248cc1090d13ed48c4234e8d7704ea4e170",
+          "spec": [
+            "a",
+            7,
+            2,
+            1
+          ],
+          "ticks": 1616
+        }
+      ],
+      "stage": 8,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3810468173,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+      }
+    },
+    {
+      "before": "be9dc6ce5c61ffba633042ac71680e4ff77020618ec918371771cbe41788e0f7",
+      "candidate_head": "abce51b210cf4b3dbe690cafc8ca0bff6ffb3467d9507f48278cf67033b04fb4",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        8,
+        4,
+        5,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        9,
+        10,
+        5,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              9,
+              10,
+              5,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              4,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "92ee5e796d89daef2e9026464600a30e0995b06ea740526287ca4c1522f378a0",
+          "spec": [
+            "a",
+            8,
+            5,
+            0
+          ],
+          "ticks": 1635
+        }
+      ],
+      "stage": 9,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3772507981,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "05fd2cf2a2c04c84bae8872b5e76e52f2ea34569a492db307ab9c757c7ef4f93"
+      }
+    },
+    {
+      "before": "abce51b210cf4b3dbe690cafc8ca0bff6ffb3467d9507f48278cf67033b04fb4",
+      "candidate_head": "747ffceb38c8f184c10e1e62847c41f445defd90853784b97c8c5f16871205aa",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        9,
+        10,
+        5,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        10,
+        0,
+        5,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              10,
+              0,
+              5,
+              1
+            ],
+            "status": "apply",
+            "witness": [
+              10,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "287dd999c17c953bc4301aaa662099346d2e26f90d07639aea6e6b0b9a0f0da4",
+          "spec": [
+            "a",
+            9,
+            1,
+            0
+          ],
+          "ticks": 1644
+        }
+      ],
+      "stage": 10,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3796621432,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "f37ce38226fb6d3f52d796e4a2b2778800d8a74890a0d2de435e3cd1964eed45"
+      }
+    },
+    {
+      "before": "747ffceb38c8f184c10e1e62847c41f445defd90853784b97c8c5f16871205aa",
+      "candidate_head": "fe89ba9877aae54a69a1f98680a93c9921c20fa970ac33ce747fb3c1d62d5665",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        10,
+        0,
+        5,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        11,
+        4,
+        0,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              11,
+              4,
+              0,
+              1
+            ],
+            "status": "apply",
+            "witness": []
+          },
+          "duplicate": false,
+          "kind": "restore",
+          "request": "aa8e56cd403da15ae5b096bfe1f66ec89f0eeaac4d449505021f7d8ae92b21f2",
+          "spec": [
+            "r",
+            10,
+            2
+          ],
+          "ticks": 184
+        }
+      ],
+      "stage": 11,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3778469767,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "9e6e001f402d8a94f76f675aa8ef4132e2de7eadbcdcd4fc72e764ccf52cbfed"
+      }
+    },
+    {
+      "before": "fe89ba9877aae54a69a1f98680a93c9921c20fa970ac33ce747fb3c1d62d5665",
+      "candidate_head": "fe89ba9877aae54a69a1f98680a93c9921c20fa970ac33ce747fb3c1d62d5665",
+      "core": "c24609b404719a8293298e742453ac29fe926a88182473a72ad4ee7c6171a060",
+      "exit_code": 0,
+      "opened": [
+        11,
+        4,
+        0,
+        1
+      ],
+      "phase": "close",
+      "proposed": [
+        11,
+        4,
+        0,
+        1
+      ],
+      "recovery": "at_anchor",
+      "rows": [
+        {
+          "answer": {
+            "state": [
+              11,
+              4,
+              0,
+              1
+            ],
+            "status": "fixed",
+            "witness": []
+          },
+          "duplicate": false,
+          "kind": "restore",
+          "request": "b12fbad03c3e89e908f85bc05f9f460b70e83510ba2fb2adde2b822bf47e6a3b",
+          "spec": [
+            "r",
+            11,
+            7
+          ],
+          "ticks": 184
+        },
+        {
+          "answer": {
+            "state": [
+              11,
+              4,
+              0,
+              1
+            ],
+            "status": "fixed",
+            "witness": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicate": false,
+          "kind": "advance",
+          "request": "249661b09686de53ef41192044ee916a8572956ff0b01994a1acb036f006011f",
+          "spec": [
+            "a",
+            11,
+            0,
+            2
+          ],
+          "ticks": 1635
+        }
+      ],
+      "stage": 12,
+      "sweep": {
+        "stats": {
+          "calls": 4,
+          "elapsed_ns": 3804154473,
+          "padding": 42,
+          "peak": 301865,
+          "rows": 982,
+          "ticks": 1207328
+        },
+        "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+      }
+    }
+  ]
+}
