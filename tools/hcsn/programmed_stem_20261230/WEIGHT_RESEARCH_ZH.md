@@ -1,0 +1,20 @@
+# 从权重编程文献到本次试验
+
+2026 年 12 月 30 日核对各文献摘要及记录。沿用本仓实现时区分以下来源。作者指定的笔画、算式、时钟与控制规则可以直接编成系数。对无标签样本的归属、均值与图求解是数据适应。已知标注下的拟合与事后反馈是另两种额外信息。它们都可以避开梯度反传，却具有完全不同的证据价值。
+
+|文献|可检验的启发|在本目录中的落实|
+|---|---|---|
+|[Goworek 等，Replicating and Extending Weight-Space Programming](https://arxiv.org/abs/2611.21449)，预印本|网络可承载一个人能明确描述的程序。自然输入的感知能力必须单独测量|[手写笔画](pen_cell.py)直接写 810 组原型和偏置，保留未编辑父权重以及三次无标签编辑。另测真实笔迹、不同角色、配对感知和错误提议|
+|[Li 等，WeightCode](https://arxiv.org/abs/2611.25476)，预印本|读旧权重再编译新能力，同时核查已有行为。原论文在已有网络中安装能力|[流式校验](stream_edit/README_ZH.md)由既有加法读出组合两个子代，另将[笔迹读出变成图像原型](optical/PROTOCOL_ZH.md)。不假定同样方法能提供通用知识|
+|[OpenWSP](https://arxiv.org/abs/2611.36676)，预印本|152 任务基准测试现有 360M–1.7B 语言模型上的无梯度读写。初始化、编辑与测试预算必须分列|[三档权重](TRACE804_ZH.md)在 CPU 写入并回读，和绕过大主干、固定偏移及线性变换比较。这里并未重跑 OpenWSP|
+|[Physics2Weight](https://arxiv.org/abs/2611.12954)，预印本|从明确的机制构造算子和系数|[就绪度乘法](history_audit/READY_PRODUCT_ZH.md)与[连续时钟](clock_organ/README.md)独立推导。既检查有限时间误差，又保留更便宜的整数或直接公式|
+|[AlphaEdit](https://arxiv.org/abs/2410.02355)|使用已知保留特征的零空间限制更新|[受保护的参数场读出](FIELD_ZH.md)在固定观测的可见坐标求解，同步检查拟合和漂移。采用了零空间思想，非原论文完整实现|
+|[Zhang 等，REVIVE，ACL 2026](https://aclanthology.org/2026.acl-long.1384/)|保护主奇异方向可能缓解多次编辑导致的退化|[谱对照](PEN_SPECTRAL_ZH.md)用等幅缩小更新作对照。三代读出上强制保护前八方向未通过，不把编辑幅度变小误归因为方向选择|
+
+## 这次的推导给出了哪些适用条件
+
+1. **状态表示。** 外部驱动相同时，双态流收缩。保留输入条件、增加显式可寻址状态或记录实际时钟，可以让原先不可区分的任务分开。只有收缩不能保证信息一直可取。可复查[初态与持续条件的仓内理论](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/encoder_state_sufficiency_v1/README_ZH.md)及本轮[固定点消融](centered_flow/README.md)。
+2. **写入容量。** 对固定特征，受保护子空间的正交补决定哪些残差能被无损写入。操作数、任务选择位与读出类型是条件的一部分。原始数据变换改变后，应重新检查旧语义和未约束方向。
+3. **收益归因。** 付出更多计算后，若常数偏移、缩放或更小的投影能产生相同决策，不能据此证明深层主干贡献。若由独立校验位补充信息，则要同时报告不提供该位的结果。已知目标复制的严格对照可见[仓内更正](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/known_target_copy_dominance_v1/README_ZH.md)。
+4. **反馈来源。** 状态切分后继续计算可以逐字节恢复。它不推出分裂后的收益增加。在已知目标和实际可见时刻下，必须同时与强固定公式、重置改进器和无切换改进器比较。对跨任务自动写入还需要独立环境验收。
+5. **效用与边界。** [混合生成元与 NDU 一致性](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/hybrid_generator_ndu_v1/README_ZH.md)的有限活动、局部矩展开和闭域条件不能省略。零耗时极限下的连续风险罚项，不能直接充当一次命中边界后的风险成本。新的 [52 例 critic 合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/README_ZH.md)验证的是元数据接纳与拒绝。真实外部反馈和消费仍然单列。
