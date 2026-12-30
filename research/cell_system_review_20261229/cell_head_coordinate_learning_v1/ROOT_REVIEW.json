@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.cell-head-coordinate.root-review.v1",
+  "current_parent": "dfa79f97e8f74b96b6dc79f61958d89ff1b6ad84",
+  "base_source_commit": "511b648473c7c4adf1e1a2b227de03ae0963ac9c",
+  "verified_artifacts": 41,
+  "verified_tested_source_members": 10,
+  "root_read_complete": [
+    "cell_head_coordinate.rs",
+    "cell_head_coordinate_evaluation.rs",
+    "cell_head_coordinate_tests.rs",
+    "INDEPENDENT_REVIEW.json",
+    "DELIVERY.json"
+  ],
+  "root_compared_existing_lib_delta": true,
+  "existing_lib_base_blob": "9ec0287ebf9474a23b2049ccd171d1692bdde427",
+  "source_progression": "511b648 -> 22e2aa9 added only coordinate theory; dfa79f97 modifies only the learning-artifacts crate and its own evidence. The intelligence lib base is unchanged and was fetched at 22e2aa9.",
+  "review_findings": [
+    "The optimizer validates full-box parent outputs, reconstructs private statistics from actual ordered rows, clamps exact floor/ceil choices before checked arithmetic, and uses the existing materializer and decoder.",
+    "The supplied-row evaluator calls both real generation-bound heads and returns nondecreasing losses without hiding them. No owner or task-quality authority is added.",
+    "Independent implementation/evidence review found no blocking issue; its author also wrote the mathematical method, a limitation explicitly retained.",
+    "The complete 524-test run was performed once on the combined pre-format sources. No separate compilation/testing of the intermediate review commits is claimed."
+  ],
+  "test_summary": {
+    "host": "rog",
+    "job_id": "1a2c469ca98-49c7-1b87c",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence",
+      "--success-output",
+      "immediate"
+    ],
+    "exit_code": 0,
+    "tests_passed": 524,
+    "tests_skipped": 0,
+    "new_tests": 7,
+    "source_zip_members": 10,
+    "observation_records": 5,
+    "nextest_seconds": 9.731,
+    "wrapper_elapsed_seconds": 33.10979513499478,
+    "started_at_utc": "2026-12-30T00:46:37.828856+00:00",
+    "finished_at_utc": "2026-12-30T00:47:10.948010+00:00"
+  },
+  "review_stages": [
+    {
+      "patch": "STAGE_1_CORE.patch",
+      "description": "Complete numerical APIs plus the identical-moments actual-loss integration regression",
+      "size": 27077,
+      "sha256": "261912e7d6f6257806def82a8558539a211ad1aa78f70c0d983dab2925dfe894",
+      "git_blob": "032c94ab1604e8404aaf40c7250d93cb31a7a39d",
+      "diff": {
+        "added": 679,
+        "deleted": 0
+      },
+      "source_entries": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "276fb5996320a05cff6fbc9d2c495aacc752b312"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_evaluation.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "499d4b54888043029b33059e2a00044c9eaf5991"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d351b13a0ebe1a98a765fd4c377dffa00f618394"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac671a01d5dc3008475a416d9c3bb720d4b34999"
+        }
+      ]
+    },
+    {
+      "patch": "STAGE_2_REGRESSIONS.patch",
+      "description": "Remaining six regression tests; production source is unchanged",
+      "size": 11326,
+      "sha256": "448a61685cb6e5d12caad0657b0bed2a5d302dedb2da3eb8d68af4fbc46b7b6b",
+      "git_blob": "006b4d7aa3ae55976cdf4426a88fdab88df89f95",
+      "diff": {
+        "added": 306,
+        "deleted": 0
+      },
+      "source_entries": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6123c0ee03d1ab3e856a62bdb1d5c84caa45f7c1"
+        }
+      ]
+    }
+  ],
+  "root_reran_tests": false,
+  "all_rsi_blockers_closed": false
+}

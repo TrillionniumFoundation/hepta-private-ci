@@ -1,0 +1,704 @@
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_coordinate.rs
+@@ -0,0 +1,386 @@
++//! Exact, unregularized, single-action coordinate proposals on provided rows.
++//!
++//! Declared actions, objective/prior digests and evidence do not establish target
++//! truth or a zero numerical prior. This solver explicitly minimizes the plain
++//! squared error. It grants no publication, selection or adoption authority.
++
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_neuron::CellHeadAnalysisErrorV1;
++use codex_hepta_neuron::CellHeadDecodeErrorV1;
++use codex_hepta_neuron::CellHeadError;
++use codex_hepta_neuron::CellHeadPairBoundsV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::HeadLearningErrorV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::HeadTrainingRowV1;
++use codex_hepta_neuron::MAX_CELL_HEAD_Q24_V1;
++use codex_hepta_neuron::analyze_cell_head_pair_v1;
++use codex_hepta_neuron::decode_cell_head_canonical_v1;
++use codex_hepta_plasticity::ParameterDeltaV2;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Digest32Builder;
++use codex_hepta_types::FixedQ32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::CellHeadCandidateErrorV1;
++use crate::CellHeadParameterAddressV1;
++use crate::CellHeadParameterEditV1;
++use crate::CellHeadRowV1;
++use crate::materialize_cell_head_candidate_v1;
++
++#[path = "cell_head_coordinate_evaluation.rs"]
++mod evaluation;
++pub use evaluation::CellHeadCoordinateLossV1;
++pub use evaluation::evaluate_cell_head_coordinate_rows_v1;
++
++const SCALE: i128 = 1 << 24;
++
++/// Caller-declared coordinate and numerical limits, without an owner token.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadCoordinateRequestV1 {
++    pub expected_base_head_digest: Digest32,
++    pub candidate_generation: Generation,
++    pub action_id: StableId,
++    pub address: CellHeadParameterAddressV1,
++    pub layer_id: StableId,
++    pub parameter_id: StableId,
++    pub lower_bound: FixedQ32,
++    pub upper_bound: FixedQ32,
++    pub evidence_digest: Digest32,
++    pub output_difference_budget_q24: u64,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum CellHeadCoordinateDispositionV1 {
++    NoSignal,
++    NoChange,
++    SurrogateNotImproved,
++    Proposed,
++}
++
++/// Exact moments and feasible integer optimization; no empirical-loss claim.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadCoordinateDecisionV1 {
++    pub disposition: CellHeadCoordinateDispositionV1,
++    pub gram_diagonal_q48: i128,
++    pub residual_q72: i128,
++    pub feasible_step_q24: [i64; 2],
++    pub step_q24: Option<i64>,
++    pub surrogate_numerator_change: Option<i128>,
++}
++
++/// Immutable data/request binding and decoded candidate, if a step was proposed.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadCoordinateProposalV1 {
++    base: CellHeadV1,
++    contract_digest: Digest32,
++    rows_digest: Digest32,
++    statistics_digest: Digest32,
++    proposal_digest: Digest32,
++    sample_count: usize,
++    action: usize,
++    decision: CellHeadCoordinateDecisionV1,
++    bounds: Option<CellHeadPairBoundsV1>,
++}
++
++impl CellHeadCoordinateProposalV1 {
++    pub fn decision(&self) -> &CellHeadCoordinateDecisionV1 {
++        &self.decision
++    }
++    pub fn base_head(&self) -> &CellHeadV1 {
++        &self.base
++    }
++    pub fn bounds(&self) -> Option<&CellHeadPairBoundsV1> {
++        self.bounds.as_ref()
++    }
++    pub fn rows_digest(&self) -> Digest32 {
++        self.rows_digest
++    }
++    pub fn statistics_digest(&self) -> Digest32 {
++        self.statistics_digest
++    }
++    pub fn proposal_digest(&self) -> Digest32 {
++        self.proposal_digest
++    }
++    pub fn candidate_head(&self) -> Option<&CellHeadV1> {
++        self.bounds
++            .as_ref()
++            .map(CellHeadPairBoundsV1::candidate_head)
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadCoordinateErrorV1 {
++    InvalidRequest,
++    EmptyStatistics,
++    StatisticsMismatch,
++    UnsupportedCoordinate,
++    BaseOutputsOutOfRange,
++    NoFeasibleStep,
++    InconsistentStatistics,
++    ArithmeticOverflow,
++    CandidateBoundViolation,
++    NoCandidate,
++    RowsChanged,
++    BatchMismatch,
++    Learning(HeadLearningErrorV1),
++    Materialize(CellHeadCandidateErrorV1),
++    Decode(CellHeadDecodeErrorV1),
++    Analysis(CellHeadAnalysisErrorV1),
++    Evaluate(CellHeadError),
++}
++
++impl fmt::Display for CellHeadCoordinateErrorV1 {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(f, "{self:?}")
++    }
++}
++impl Error for CellHeadCoordinateErrorV1 {}
++
++/// Solve one action weight/bias coordinate using exact, rebuilt Gram/RHS.
++///
++/// The parent must succeed over the entire feature box. Bounds constrain the
++/// Q32 increment; signed ceil/floor converts their endpoints exactly to Q24.
++/// Ties prefer zero, then smaller absolute step, then smaller signed step.
++/// NoSignal/NoChange/SurrogateNotImproved retain the original head and produce
++/// no next generation. Proposed means actual loss still requires verification.
++pub fn propose_cell_head_coordinate_v1(
++    base: &CellHeadV1,
++    statistics: &HeadStatisticsV1,
++    rows: &[HeadTrainingRowV1],
++    request: &CellHeadCoordinateRequestV1,
++) -> Result<CellHeadCoordinateProposalV1, CellHeadCoordinateErrorV1> {
++    use CellHeadCoordinateDispositionV1 as D;
++    use CellHeadCoordinateErrorV1 as E;
++    if rows.is_empty() || statistics.sample_count() == 0 {
++        return Err(E::EmptyStatistics);
++    }
++    let contract = statistics.contract();
++    contract.require_head(base).map_err(E::Learning)?;
++    if &HeadStatisticsV1::from_rows(contract.clone(), rows).map_err(E::Learning)? != statistics {
++        return Err(E::StatisticsMismatch);
++    }
++    if request.expected_base_head_digest != base.head_digest()
++        || base.generation().next().ok() != Some(request.candidate_generation)
++        || request.evidence_digest.is_zero()
++        || request.lower_bound > request.upper_bound
++    {
++        return Err(E::InvalidRequest);
++    }
++    let (action, coordinate, factor) = match request.address {
++        CellHeadParameterAddressV1::Weight {
++            row: CellHeadRowV1::Action(action),
++            feature,
++        } if feature < base.input_width() => (action, feature, 8_i128),
++        CellHeadParameterAddressV1::Bias {
++            row: CellHeadRowV1::Action(action),
++        } => (action, base.input_width(), 1_i128),
++        _ => return Err(E::UnsupportedCoordinate),
++    };
++    if contract.action_ids.get(action) != Some(&request.action_id) {
++        return Err(E::UnsupportedCoordinate);
++    }
++    if !analyze_cell_head_pair_v1(base, base)
++        .map_err(E::Analysis)?
++        .base_outputs_in_range()
++    {
++        return Err(E::BaseOutputsOutOfRange);
++    }
++    let parameters: Vec<_> = base.weights_q24()
++        [action * base.input_width()..(action + 1) * base.input_width()]
++        .iter()
++        .copied()
++        .chain([base.bias_q24()[action]])
++        .map(i128::from)
++        .collect();
++    let old = parameters[coordinate];
++    let remainder: i128 = parameters
++        .iter()
++        .enumerate()
++        .filter(|(i, _)| *i != coordinate)
++        .map(|(i, q)| q.abs() * if i == base.input_width() { 1 } else { 8 })
++        .sum();
++    let radius = (i128::from(MAX_CELL_HEAD_Q24_V1) - remainder) / factor;
++    let lower_q32 = i128::from(request.lower_bound.raw());
++    let lower = (-radius - old)
++        .max(-i128::from(request.output_difference_budget_q24) / factor)
++        .max(lower_q32.div_euclid(256) + i128::from(lower_q32.rem_euclid(256) != 0));
++    let upper = (radius - old)
++        .min(i128::from(request.output_difference_budget_q24) / factor)
++        .min(i128::from(request.upper_bound.raw()).div_euclid(256));
++    if lower > upper {
++        return Err(E::NoFeasibleStep);
++    }
++    let width = parameters.len();
++    let diagonal = statistics.gram_q48()[coordinate * width + coordinate];
++    let dot = statistics.gram_q48()[coordinate * width..(coordinate + 1) * width]
++        .iter()
++        .zip(&parameters)
++        .try_fold(0_i128, |sum, (g, q)| sum.checked_add(g.checked_mul(*q)?))
++        .ok_or(E::ArithmeticOverflow)?;
++    let residual = SCALE
++        .checked_mul(statistics.rhs_q48()[action * width + coordinate])
++        .and_then(|v| v.checked_sub(dot))
++        .ok_or(E::ArithmeticOverflow)?;
++    let mut decision = CellHeadCoordinateDecisionV1 {
++        disposition: D::NoSignal,
++        gram_diagonal_q48: diagonal,
++        residual_q72: residual,
++        feasible_step_q24: [
++            i64::try_from(lower).map_err(|_| E::ArithmeticOverflow)?,
++            i64::try_from(upper).map_err(|_| E::ArithmeticOverflow)?,
++        ],
++        step_q24: None,
++        surrogate_numerator_change: None,
++    };
++    if diagonal == 0 {
++        if residual != 0 {
++            return Err(E::InconsistentStatistics);
++        }
++    } else {
++        if diagonal < 0 {
++            return Err(E::InconsistentStatistics);
++        }
++        let floor = residual.div_euclid(diagonal);
++        let mut best = None;
++        for step in [
++            floor.clamp(lower, upper),
++            floor
++                .checked_add(1)
++                .ok_or(E::ArithmeticOverflow)?
++                .clamp(lower, upper),
++        ] {
++            let change = diagonal
++                .checked_mul(step)
++                .and_then(|v| v.checked_mul(step))
++                .and_then(|v| {
++                    residual
++                        .checked_mul(step)
++                        .and_then(|b| b.checked_mul(2))
++                        .and_then(|b| v.checked_sub(b))
++                })
++                .ok_or(E::ArithmeticOverflow)?;
++            let ranked = (change, step.abs(), step);
++            if best.is_none_or(|previous| ranked < previous) {
++                best = Some(ranked);
++            }
++        }
++        let (change, _, step) = best.ok_or(E::InconsistentStatistics)?;
++        decision.step_q24 = Some(i64::try_from(step).map_err(|_| E::ArithmeticOverflow)?);
++        decision.surrogate_numerator_change = Some(change);
++        decision.disposition = if step == 0 {
++            D::NoChange
++        } else if change >= 0 {
++            D::SurrogateNotImproved
++        } else {
++            D::Proposed
++        };
++    }
++    let contract_digest = contract.digest().map_err(E::Learning)?;
++    let rows_digest = digest_rows(contract_digest, rows);
++    let mut moments = Digest32Builder::default();
++    moments.update(b"hepta.cell-head.coordinate-moments.v1");
++    moments.update(rows_digest.as_array());
++    for values in [statistics.gram_q48(), statistics.rhs_q48()] {
++        moments.update(&(values.len() as u64).to_be_bytes());
++        for value in values {
++            moments.update(&value.to_be_bytes());
++        }
++    }
++    let statistics_digest = moments.finish();
++    let mut binding = Digest32Builder::default();
++    binding.update(b"hepta.cell-head.coordinate-proposal.v1");
++    let base_bytes = base.canonical_bytes();
++    binding.update(&(base_bytes.len() as u64).to_be_bytes());
++    binding.update(&base_bytes);
++    binding.update(statistics_digest.as_array());
++    binding.update(request.expected_base_head_digest.as_array());
++    binding.update(&request.candidate_generation.get().to_be_bytes());
++    for id in [&request.action_id, &request.layer_id, &request.parameter_id] {
++        binding.update(&(id.as_str().len() as u64).to_be_bytes());
++        binding.update(id.as_str().as_bytes());
++    }
++    for value in [
++        action as u64,
++        coordinate as u64,
++        request.output_difference_budget_q24,
++    ] {
++        binding.update(&value.to_be_bytes());
++    }
++    binding.update(&request.lower_bound.raw().to_be_bytes());
++    binding.update(&request.upper_bound.raw().to_be_bytes());
++    binding.update(request.evidence_digest.as_array());
++    let bounds = if decision.disposition == D::Proposed {
++        let step = decision.step_q24.ok_or(E::InconsistentStatistics)?;
++        let edit = CellHeadParameterEditV1 {
++            address: request.address,
++            delta: ParameterDeltaV2 {
++                layer_id: request.layer_id.clone(),
++                parameter_id: request.parameter_id.clone(),
++                delta: FixedQ32::from_raw(step.checked_mul(256).ok_or(E::ArithmeticOverflow)?),
++                lower_bound: request.lower_bound,
++                upper_bound: request.upper_bound,
++                evidence_digest: request.evidence_digest,
++            },
++        };
++        let candidate = materialize_cell_head_candidate_v1(
++            base,
++            request.expected_base_head_digest,
++            request.candidate_generation,
++            &[edit],
++        )
++        .map_err(E::Materialize)?;
++        let decoded = decode_cell_head_canonical_v1(
++            &candidate.head().canonical_bytes(),
++            candidate.head().head_digest(),
++        )
++        .map_err(E::Decode)?;
++        let bounds = analyze_cell_head_pair_v1(base, &decoded).map_err(E::Analysis)?;
++        if !bounds.candidate_outputs_in_range()
++            || bounds.action_rows()[action].absolute_difference_bound_q24
++                > request.output_difference_budget_q24
++        {
++            return Err(E::CandidateBoundViolation);
++        }
++        binding.update(candidate.request_digest().as_array());
++        binding.update(decoded.head_digest().as_array());
++        Some(bounds)
++    } else {
++        None
++    };
++    Ok(CellHeadCoordinateProposalV1 {
++        base: base.clone(),
++        contract_digest,
++        rows_digest,
++        statistics_digest,
++        proposal_digest: binding.finish(),
++        sample_count: rows.len(),
++        action,
++        decision,
++        bounds,
++    })
++}
++
++fn digest_rows(contract_digest: Digest32, rows: &[HeadTrainingRowV1]) -> Digest32 {
++    let mut digest = Digest32Builder::default();
++    digest.update(b"hepta.cell-head.coordinate-ordered-rows.v1");
++    digest.update(contract_digest.as_array());
++    digest.update(&(rows.len() as u64).to_be_bytes());
++    for row in rows {
++        digest.update(row.sample_id.as_array());
++        for values in [&row.features_q24, &row.targets_q24] {
++            digest.update(&(values.len() as u64).to_be_bytes());
++            for value in values {
++                digest.update(&value.to_be_bytes());
++            }
++        }
++    }
++    digest.finish()
++}
++
++#[cfg(test)]
++#[path = "cell_head_coordinate_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_coordinate_evaluation.rs
+@@ -0,0 +1,86 @@
++//! Actual immutable-batch verification for the provided coordinate rows.
++
++use codex_hepta_neuron::HeadTrainingRowV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Digest32Builder;
++
++use super::CellHeadCoordinateErrorV1;
++use super::CellHeadCoordinateProposalV1;
++use super::digest_rows;
++
++/// Actual single-trunc0 losses on the frozen, supplied numerical observations.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadCoordinateLossV1 {
++    pub proposal_digest: Digest32,
++    pub rows_digest: Digest32,
++    pub evaluation_digest: Digest32,
++    pub sample_count: usize,
++    pub base_loss_q48: u128,
++    pub candidate_loss_q48: u128,
++}
++
++impl CellHeadCoordinateLossV1 {
++    pub fn strictly_improves_provided_rows(&self) -> bool {
++        self.candidate_loss_q48 < self.base_loss_q48
++    }
++}
++
++/// Verify the original ordered rows against actual, independently obtained
++/// generation-bound batches. This never creates or relabels an encoder batch.
++/// Both batches must contain exactly the original numerical features; matching
++/// encoder identities alone cannot establish that equality. A nondecreasing
++/// actual loss is returned explicitly, with no adoption or quality assertion.
++pub fn evaluate_cell_head_coordinate_rows_v1(
++    proposal: &CellHeadCoordinateProposalV1,
++    rows: &[HeadTrainingRowV1],
++    batches: &[(&SharedFeatureBatchV1, &SharedFeatureBatchV1)],
++) -> Result<CellHeadCoordinateLossV1, CellHeadCoordinateErrorV1> {
++    use CellHeadCoordinateErrorV1 as E;
++    let candidate = proposal.candidate_head().ok_or(E::NoCandidate)?;
++    if rows.len() != proposal.sample_count
++        || digest_rows(proposal.contract_digest, rows) != proposal.rows_digest
++    {
++        return Err(E::RowsChanged);
++    }
++    if batches.len() != rows.len() {
++        return Err(E::BatchMismatch);
++    }
++    let mut losses = [0_u128; 2];
++    let mut digest = Digest32Builder::default();
++    digest.update(b"hepta.cell-head.coordinate-actual-loss.v1");
++    digest.update(proposal.proposal_digest.as_array());
++    for (row, (base_batch, candidate_batch)) in rows.iter().zip(batches) {
++        for (index, (head, batch)) in [
++            (proposal.base_head(), base_batch),
++            (candidate, candidate_batch),
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            if batch.feature_vector_q24() != row.features_q24 {
++                return Err(E::BatchMismatch);
++            }
++            let output = head.evaluate(batch).map_err(E::Evaluate)?;
++            let error = i128::from(output.action_logits_q24[proposal.action])
++                - i128::from(row.targets_q24[proposal.action]);
++            let square = u128::try_from(error.checked_mul(error).ok_or(E::ArithmeticOverflow)?)
++                .map_err(|_| E::ArithmeticOverflow)?;
++            losses[index] = losses[index]
++                .checked_add(square)
++                .ok_or(E::ArithmeticOverflow)?;
++            digest.update(output.action_digest.as_array());
++        }
++    }
++    for loss in losses {
++        digest.update(&loss.to_be_bytes());
++    }
++    Ok(CellHeadCoordinateLossV1 {
++        proposal_digest: proposal.proposal_digest,
++        rows_digest: proposal.rows_digest,
++        evaluation_digest: digest.finish(),
++        sample_count: rows.len(),
++        base_loss_q48: losses[0],
++        candidate_loss_q48: losses[1],
++    })
++}
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs
+@@ -0,0 +1,198 @@
++use std::fmt::Debug;
++
++use codex_hepta_neuron::HeadLearningContractV1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderDriverError;
++use codex_hepta_neuron::SharedEncoderOutputV1;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::canonical_cell_head_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use pretty_assertions::assert_eq;
++
++use super::*;
++
++const S: i64 = 1 << 24;
++use CellHeadCoordinateErrorV1 as E;
++
++fn must<T, E: Debug>(value: Result<T, E>) -> T {
++    value.unwrap_or_else(|error| panic!("fixture failure: {error:?}"))
++}
++fn id(value: &str) -> StableId {
++    must(StableId::new(value))
++}
++fn head_rows(width: usize, weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
++    let cell = id("cell:coordinate");
++    let generation = must(Generation::new(/*value*/ 7));
++    let encoder = Digest32::of_bytes(b"synthetic-coordinate-identity-encoder");
++    let actions = bias.len() - 2;
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, width, actions, &weights, &bias,
++        /*abstain_threshold_q24*/ 0,
++    );
++    must(CellHeadV1::new(
++        cell, generation, encoder, digest, width, actions, weights, bias,
++        /*abstain_threshold_q24*/ 0,
++    ))
++}
++fn head(weight: i64, bias: i64) -> CellHeadV1 {
++    head_rows(/*width*/ 1, vec![weight, 0, 0], vec![bias, 0, 0])
++}
++fn rows(xs: &[i64], targets: &[i64]) -> Vec<HeadTrainingRowV1> {
++    xs.iter()
++        .zip(targets)
++        .enumerate()
++        .map(|(i, (&x, &target))| HeadTrainingRowV1 {
++            sample_id: Digest32::of_bytes(&(i as u64).to_be_bytes()),
++            features_q24: vec![x],
++            targets_q24: vec![target],
++        })
++        .collect()
++}
++fn statistics(base: &CellHeadV1, rows: &[HeadTrainingRowV1]) -> HeadStatisticsV1 {
++    must(HeadStatisticsV1::from_rows(
++        HeadLearningContractV1 {
++            encoder_digest: base.encoder_digest(),
++            feature_schema_digest: Digest32::of_bytes(b"declared-schema"),
++            normalization_digest: Digest32::of_bytes(b"declared-normalization"),
++            target_units_digest: Digest32::of_bytes(b"declared-target-units"),
++            objective_digest: Digest32::of_bytes(b"declared-objective"),
++            prior_digest: Digest32::of_bytes(b"declared-prior"),
++            generation: base.generation(),
++            feature_width: base.input_width(),
++            action_ids: (0..base.action_width())
++                .map(|i| id(&format!("action:{i}")))
++                .collect(),
++        },
++        rows,
++    ))
++}
++fn request(base: &CellHeadV1) -> CellHeadCoordinateRequestV1 {
++    CellHeadCoordinateRequestV1 {
++        expected_base_head_digest: base.head_digest(),
++        candidate_generation: must(base.generation().next()),
++        action_id: id("action:0"),
++        address: CellHeadParameterAddressV1::Weight {
++            row: CellHeadRowV1::Action(0),
++            feature: 0,
++        },
++        layer_id: id("layer:declared"),
++        parameter_id: id("parameter:declared"),
++        lower_bound: FixedQ32::from_raw(i64::MIN),
++        upper_bound: FixedQ32::from_raw(i64::MAX),
++        evidence_digest: Digest32::of_bytes(b"untrusted-numerical-fixture"),
++        output_difference_budget_q24: u64::MAX,
++    }
++}
++struct SyntheticIdentity;
++impl SharedEncoderDriver for SyntheticIdentity {
++    fn encode(
++        &mut self,
++        r: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: r.request_id.clone(),
++            generation: r.generation,
++            encoder_digest: r.encoder_digest,
++            input_digest: r.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&r.input_features_q24),
++            feature_vector_q24: r.input_features_q24.clone(),
++        })
++    }
++}
++fn batches(head: &CellHeadV1, rows: &[HeadTrainingRowV1]) -> Vec<SharedFeatureBatchV1> {
++    let mut owner = must(SharedEncoderOwnerV1::new(
++        head.encoder_digest(),
++        head.generation(),
++        SyntheticIdentity,
++    ));
++    rows.iter()
++        .enumerate()
++        .map(|(i, row)| {
++            must(owner.encode_for_cells(
++                &SharedEncoderRequestV1 {
++                    request_id: id(&format!("execution:coordinate:{i}")),
++                    generation: head.generation(),
++                    encoder_digest: head.encoder_digest(),
++                    input_digest: canonical_shared_encoder_input_digest_v1(&row.features_q24),
++                    input_features_q24: row.features_q24.clone(),
++                },
++                &[head.cell_id().clone()],
++            ))
++        })
++        .collect()
++}
++fn actual(
++    proposal: &CellHeadCoordinateProposalV1,
++    rows: &[HeadTrainingRowV1],
++) -> CellHeadCoordinateLossV1 {
++    let candidate = proposal.candidate_head().expect("proposed head");
++    let old = batches(proposal.base_head(), rows);
++    let new = batches(candidate, rows);
++    must(evaluate_cell_head_coordinate_rows_v1(
++        proposal,
++        rows,
++        &old.iter().zip(&new).collect::<Vec<_>>(),
++    ))
++}
++
++#[test]
++fn identical_moments_cannot_replace_original_rows_or_actual_integer_losses() {
++    let base = head(/*weight*/ 1, /*bias*/ 0);
++    let frozen = base.canonical_bytes();
++    let a = rows(&[0, S / 2, S], &[0, 1, 2]);
++    let b = rows(&[0, S / 2, S], &[2, -3, 4]);
++    let sa = statistics(&base, &a);
++    let sb = statistics(&base, &b);
++    assert_eq!(sa, sb);
++    let pa = must(propose_cell_head_coordinate_v1(
++        &base,
++        &sa,
++        &a,
++        &request(&base),
++    ));
++    let pb = must(propose_cell_head_coordinate_v1(
++        &base,
++        &sb,
++        &b,
++        &request(&base),
++    ));
++    assert_eq!(pa.decision(), pb.decision());
++    assert_eq!(pa.decision().step_q24, Some(1));
++    assert_eq!(
++        pa.decision().surrogate_numerator_change,
++        Some(-5 * SCALE * SCALE / 4)
++    );
++    assert_eq!(pa.candidate_head(), pb.candidate_head());
++    assert_ne!(pa.rows_digest(), pb.rows_digest());
++    assert_ne!(pa.statistics_digest(), pb.statistics_digest());
++    assert_ne!(pa.proposal_digest(), pb.proposal_digest());
++    let la = actual(&pa, &a);
++    let lb = actual(&pb, &b);
++    assert_eq!((la.base_loss_q48, la.candidate_loss_q48), (2, 0));
++    assert_eq!((lb.base_loss_q48, lb.candidate_loss_q48), (22, 24));
++    assert!(la.strictly_improves_provided_rows());
++    assert!(!lb.strictly_improves_provided_rows());
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&pa, &b, &[]),
++        Err(E::RowsChanged)
++    );
++    let mut reordered = rows(&[0, S / 2, S], &[0, 1, 2]);
++    reordered.swap(0, 2);
++    assert_eq!(statistics(&base, &reordered), sa);
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&pa, &reordered, &[]),
++        Err(E::RowsChanged)
++    );
++    assert_eq!(base.canonical_bytes(), frozen);
++    eprintln!(
++        "HEPTA_COORDINATE_MOMENTS {{\"synthetic\":true,\"step\":1,\"surrogate_change\":{},\"a_losses\":[2,0],\"b_losses\":[22,24],\"a_rows\":\"{}\",\"b_rows\":\"{}\",\"candidate\":\"{}\"}}",
++        pa.decision().surrogate_numerator_change.expect("change"),
++        pa.rows_digest(),
++        pb.rows_digest(),
++        pa.candidate_head().expect("head").head_digest()
++    );
++}
++
+--- a/codex-rs/hepta-intelligence/src/lib.rs
++++ b/codex-rs/hepta-intelligence/src/lib.rs
+@@ -48,6 +48,7 @@
+ 
+ mod cell_circuit_route;
+ mod cell_head_candidate;
++mod cell_head_coordinate;
+ mod evaluated_shadow;
+ mod ndu_stochastic_admission;
+ mod neuron_observation;
+@@ -64,6 +65,14 @@
+ pub use cell_head_candidate::CellHeadParameterEditV1;
+ pub use cell_head_candidate::CellHeadRowV1;
+ pub use cell_head_candidate::materialize_cell_head_candidate_v1;
++pub use cell_head_coordinate::CellHeadCoordinateDecisionV1;
++pub use cell_head_coordinate::CellHeadCoordinateDispositionV1;
++pub use cell_head_coordinate::CellHeadCoordinateErrorV1;
++pub use cell_head_coordinate::CellHeadCoordinateLossV1;
++pub use cell_head_coordinate::CellHeadCoordinateProposalV1;
++pub use cell_head_coordinate::CellHeadCoordinateRequestV1;
++pub use cell_head_coordinate::evaluate_cell_head_coordinate_rows_v1;
++pub use cell_head_coordinate::propose_cell_head_coordinate_v1;
+ pub use evaluated_shadow::EvaluatedShadowError;
+ pub use evaluated_shadow::EvaluatedShadowReceiptV1;
+ pub use evaluated_shadow::EvaluatedShadowRequestV1;

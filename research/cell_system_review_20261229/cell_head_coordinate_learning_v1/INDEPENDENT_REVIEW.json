@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.cell-head-coordinate.independent-review.v1",
+  "reviewer": "/root/neuroscience_research",
+  "review_role": "Independent implementation and recorded-evidence review; this reviewer also authored the preceding source-derived coordinate method, so this is not a second independent proof of that method.",
+  "created_after_recorded_execution": true,
+  "base_commit": "511b648473c7c4adf1e1a2b227de03ae0963ac9c",
+  "conclusion": "No blocking implementation or evidence-binding issue found within the stated review scope.",
+  "method_binding": {
+    "repository_path": "research/cell_system_review_20261229/head_coordinate_learning_v1/THEORY_ZH.md",
+    "bytes": 14418,
+    "sha256": "eb0c7aa1df06287dbb38ed029e7a7a0e500fffb32398c030d37b7f2b58ec2003",
+    "git_blob": "b5bf152c17dcc6ac2f36da1a461de3855b3d5d12"
+  },
+  "review_actions": [
+    "Read all four initial changed Rust files and the relevant existing statistics, head, shared-batch, numerical analysis and materializer interfaces. Saved the initial changed bytes separately before the author's formatting.",
+    "Reviewed signed bounds, action-major RHS indexing, augmented bias, coordinate optimum, integer intermediates, immutable proposal/data identity and real per-row head evaluation.",
+    "Read original STARTED/RESULT, the seven new test PASS entries, five numerical observation records and the complete original nextest summary. Compared existing recorded constants using Python integers; did not execute the Rust code or the mathematical enumeration.",
+    "Checked all ten tested-source ZIP members against the recorded length, SHA256 and Git blob identities; all four initially reviewed source files exactly match the corresponding tested members.",
+    "Checked both fix/fmt receipts and their original output files. Fix changed no source. Reconstructed the complete 43017-byte format patch from tested members and final files and obtained byte-for-byte equality.",
+    "Read the complete format delta: layout, closure blocks and trailing commas only. Checked all four final source files and four final ZIP members against the final manifest. The unchanged lib.rs has the same bytes before and after formatting."
+  ],
+  "implementation_findings": [
+    {
+      "subject": "Numerical and data prerequisites",
+      "finding": "The implementation requires a nonempty supplied dataset, reconstructs HeadStatisticsV1 from those rows and the original contract, compares the complete private statistics value, checks the parent contract/head binding, expected head digest, intended next generation, evidence identity and ordered increment bounds. It checks whole-head full-box validity before using the stronger coordinate/i128 premises. Action ID is explicitly matched to the declared action index; value/uncertainty coordinates are rejected."
+    },
+    {
+      "subject": "Feasible integer interval",
+      "finding": "For an action weight/bias the interval is obtained from the remaining row L1 contribution, with factors 8/1. It intersects the exact whole-box output-difference budget and Q32 increment bounds. Lower ceil and upper floor use i128 Euclidean division, including negative and i64::MIN endpoints. An empty intersection returns NoFeasibleStep. The nonnegative-radius premise follows from the preceding whole-head range check."
+    },
+    {
+      "subject": "Exact optimizer and i128",
+      "finding": "A is the correct augmented Gram diagonal; B is S times the action-major RHS coordinate minus the matching Gram-row dot parent parameters. Positive A uses floor(B/A) and its next integer, clamped before checked evaluation of A*h*h-2*B*h. No B-squared calculation occurs. Ranking (change, abs(step), step) is deterministic. A=0 requires B=0 and returns NoSignal; zero step and forced nonnegative surrogate change return no candidate. The actual full-box prerequisites support the preceding method's i128 bounds."
+    },
+    {
+      "subject": "Raw row identity beyond moments",
+      "finding": "The proposal separately binds ordered complete sample IDs, feature vectors and target vectors, including lengths and the contract digest. Its statistics identity includes that row identity and both exact moments. Thus identical HeadStatisticsV1 values do not collapse the two different raw datasets. The proposal also binds complete parent bytes and every declared request component."
+    },
+    {
+      "subject": "Existing candidate path",
+      "finding": "Only a nonzero strictly negative surrogate change invokes the existing materializer, exact Q32 conversion, canonical encoder and decoder. The decoded candidate is analyzed against the parent, and whole-box validity plus the requested output-difference budget are checked again. Other outcomes retain the parent and expose no candidate head. This creates no owner, profile qualification or adoption token."
+    },
+    {
+      "subject": "Actual single-trunc0 loss",
+      "finding": "The evaluation entry point requires the original ordered rows identity and count, then checks each supplied immutable batch's numerical features against the corresponding original row. It calls the actual parent and candidate evaluate methods, preserving their separate generation/encoder/cell checks. Squared errors and sums are checked integers. It returns both real provided-row losses even if they are equal or the candidate is worse; the improvement predicate is exactly candidate_loss < base_loss. It creates or relabels no batches."
+    }
+  ],
+  "recorded_execution": {
+    "execution_by": "Author on ROG; not rerun by this reviewer",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence",
+      "--success-output",
+      "immediate"
+    ],
+    "result": {
+      "path": "full_tests_v1/RESULT.json",
+      "bytes": 3844,
+      "sha256": "481b523a17aa31d3caf38f94f70529d43939074b1e868581d8ba4312e635c95a"
+    },
+    "started": {
+      "path": "full_tests_v1/STARTED.json",
+      "bytes": 3356,
+      "sha256": "615e2c79cd910f33acd7bcb2e437c624a1b5906616bdf6b367334ab78ea23419"
+    },
+    "started_matches_result": true,
+    "exit_code": 0,
+    "tests_passed": 524,
+    "tests_skipped": 0,
+    "new_coordinate_tests": 7,
+    "nextest_seconds": 9.731,
+    "wrapper_elapsed_seconds": 33.10979513499478,
+    "original_stdout_bytes": 0,
+    "original_stderr": {
+      "bytes": 222891,
+      "sha256": "d5c32329f5febfef95be61367ad7b9aa41862efd4ca35488dcb159c1792876c1"
+    },
+    "tested_source": {
+      "members": 10,
+      "bytes": 29143,
+      "sha256": "a4a469acad4ac18915875cb2fbc983a5756a7d4364de5c1730cde53be1e8a135"
+    },
+    "new_test_names": [
+      "action_identity_selects_the_correct_rhs_and_keeps_other_rows_unchanged",
+      "bias_and_weight_proposals_use_actual_single_truncation_and_full_box_limits",
+      "binding_rejects_substitution_and_never_relabels_old_batches",
+      "identical_moments_cannot_replace_original_rows_or_actual_integer_losses",
+      "exact_optimizer_matches_direct_numerator_enumeration_with_signed_bounds",
+      "zero_signal_zero_step_forced_worsening_and_empty_intersection_are_distinct",
+      "maximum_row_count_and_both_coordinate_kinds_fit_checked_i128"
+    ],
+    "observation_scope": "Synthetic numerical fixtures exercising real Rust statistics/materialization/codec/head/batch APIs, not authenticated real-world targets or a trained task benchmark.",
+    "observations": [
+      {
+        "kind": "same-moments counterexample",
+        "step_q24": 1,
+        "surrogate_numerator_change": "-351843720888320",
+        "dataset_a_actual_losses_q48": [
+          2,
+          0
+        ],
+        "dataset_b_actual_losses_q48": [
+          22,
+          24
+        ],
+        "candidate_head_digest": "edededc68d988b66cb32ce7510b025c813f10996fd95b38cd19fff7494d60aaa",
+        "dataset_a_rows_digest": "7f922dd08065ed35f01450bdf01e3cf243ccef872774739c6ba2f258d0ae19ef",
+        "dataset_b_rows_digest": "a019036f388f2637c82fcc239135a8dc81dde7b114323ec90d4973a975921bbf"
+      },
+      {
+        "kind": "bias crossing zero",
+        "step_q24": 1,
+        "actual_losses_q48": [
+          1,
+          1
+        ],
+        "strict_improvement": false
+      },
+      {
+        "kind": "direct numerator-square oracle",
+        "cases": 245,
+        "feasible_steps_per_case": 5,
+        "reviewer_reran_enumeration": false
+      },
+      {
+        "kind": "full-box weight boundary",
+        "step_q24": 1,
+        "output_difference_budget_q24": 8,
+        "actual_candidate_endpoints_q24": [
+          -134217728,
+          134217728
+        ]
+      },
+      {
+        "kind": "maximum row count, weight",
+        "rows": 65536,
+        "A_q48": "1180591620717411303424",
+        "B_q72": "39614081257132168796771975168",
+        "step_q24": 33554432,
+        "surrogate_numerator_change": "-1329227995784915872903807060280344576"
+      },
+      {
+        "kind": "maximum row count, bias",
+        "rows": 65536,
+        "A_q48": "18446744073709551616",
+        "B_q72": "4951760157141521099596496896",
+        "step_q24": 268435456,
+        "surrogate_numerator_change": "-1329227995784915872903807060280344576"
+      }
+    ]
+  },
+  "post_test_binding": {
+    "fix_result_sha256": "0f0c4c5dc82808022064fcfa3e2ffe0035a4ee9542b633d2daa72f1002aa8d85",
+    "fix_exit_code": 0,
+    "fix_source_changes": [],
+    "fmt_result_sha256": "51dbfcdbf1debf641f1eb170cbe233d3ead90762ea2f129c5a635297281bf788",
+    "fmt_exit_code": 0,
+    "unexpected_paths": [],
+    "diff_check_exit_code": 0,
+    "format_patch": {
+      "bytes": 43017,
+      "sha256": "c78f23200c9f7157f6747b115cfd6190dea48b07f38521ae80c195bac631d9ec",
+      "git_blob": "37299a518384708cedeb7cd63f28d8e917c30d6a"
+    },
+    "format_patch_reconstructed_exactly": true,
+    "final_zip": {
+      "bytes": 13522,
+      "sha256": "2bf30a0f5e0503b92858192ecc537fe09e47c5beaeab9f5554d50b67bb4944b5",
+      "git_blob": "0f368b37730d780910352529664dad77076a1c95"
+    },
+    "final_sources": [
+      {
+        "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate.rs",
+        "bytes": 14182,
+        "sha256": "4a32e6696d5db1bd8b8857d98e298e5bfbf37dc1f126f73abbd3b57bc6a2b582",
+        "git_blob": "276fb5996320a05cff6fbc9d2c495aacc752b312"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_evaluation.rs",
+        "bytes": 3379,
+        "sha256": "d9b61de424a82dcfb8eadf0f47ff37f11b0dce7e39213d4400a5700555c937b4",
+        "git_blob": "499d4b54888043029b33059e2a00044c9eaf5991"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs",
+        "bytes": 18146,
+        "sha256": "e0a2d53705d2a996c9e4c4de64f4860ed7436d32b0a01ad8371c0057d7a7ceb1",
+        "git_blob": "6123c0ee03d1ab3e856a62bdb1d5c84caa45f7c1"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/lib.rs",
+        "bytes": 14648,
+        "sha256": "7dd8d4ff37b95a76b44def6b6d086d0c5138735a2ea3aef8382007c3a422a070",
+        "git_blob": "ac671a01d5dc3008475a416d9c3bb720d4b34999"
+      }
+    ],
+    "final_test_rerun_after_format": false,
+    "staged_review_split_is_not_a_separate_test_run": true
+  },
+  "limits": [
+    "The exact integer optimum is for the stated unregularized, untruncated quadratic surrogate. The actual once-trunc0 loss can worsen; the recorded same-moments counterexample demonstrates this and is preserved.",
+    "The actual-loss checker evaluates the frozen supplied rows. This is not an independent holdout, a generalization result, truthful-teacher authentication, task-quality improvement or recursive self-improvement.",
+    "Action semantics, objective/prior meaning and evidence authenticity remain external declarations. Nonzero digests and content equality do not confer authority.",
+    "The readout bound is over common numerical feature vectors. Neither this solver nor this review establishes that those readouts are complete NDU continuation values or supplies all paired-risk sampling/selection conditions.",
+    "The API proposes at most one declared action coordinate and preserves the existing constructor/evaluate/materializer behavior. Production owner publication, bundle compatibility and next-task adoption are outside this change.",
+    "The 524-test result is one full suite at this revision, including seven new tests; it must not be summed with earlier overlapping 517/510/503 suite counts.",
+    "This reviewer did not compile, run Rust tests, rerun the coordinate enumeration, execute native/HIA/Colab/Kaggle programs, or change any existing source or execution artifact."
+  ],
+  "reviewer_ran_scientific_or_rust_program": false
+}

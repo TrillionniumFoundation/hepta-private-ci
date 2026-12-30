@@ -1,0 +1,938 @@
+--- pre-format/codex-rs/hepta-intelligence/src/cell_head_coordinate.rs
++++ final/codex-rs/hepta-intelligence/src/cell_head_coordinate.rs
+@@ -87,14 +87,28 @@
+ }
+ 
+ impl CellHeadCoordinateProposalV1 {
+-    pub fn decision(&self) -> &CellHeadCoordinateDecisionV1 { &self.decision }
+-    pub fn base_head(&self) -> &CellHeadV1 { &self.base }
+-    pub fn bounds(&self) -> Option<&CellHeadPairBoundsV1> { self.bounds.as_ref() }
+-    pub fn rows_digest(&self) -> Digest32 { self.rows_digest }
+-    pub fn statistics_digest(&self) -> Digest32 { self.statistics_digest }
+-    pub fn proposal_digest(&self) -> Digest32 { self.proposal_digest }
++    pub fn decision(&self) -> &CellHeadCoordinateDecisionV1 {
++        &self.decision
++    }
++    pub fn base_head(&self) -> &CellHeadV1 {
++        &self.base
++    }
++    pub fn bounds(&self) -> Option<&CellHeadPairBoundsV1> {
++        self.bounds.as_ref()
++    }
++    pub fn rows_digest(&self) -> Digest32 {
++        self.rows_digest
++    }
++    pub fn statistics_digest(&self) -> Digest32 {
++        self.statistics_digest
++    }
++    pub fn proposal_digest(&self) -> Digest32 {
++        self.proposal_digest
++    }
+     pub fn candidate_head(&self) -> Option<&CellHeadV1> {
+-        self.bounds.as_ref().map(CellHeadPairBoundsV1::candidate_head)
++        self.bounds
++            .as_ref()
++            .map(CellHeadPairBoundsV1::candidate_head)
+     }
+ }
+ 
+@@ -120,7 +134,9 @@
+ }
+ 
+ impl fmt::Display for CellHeadCoordinateErrorV1 {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { write!(f, "{self:?}") }
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(f, "{self:?}")
++    }
+ }
+ impl Error for CellHeadCoordinateErrorV1 {}
+ 
+@@ -139,7 +155,9 @@
+ ) -> Result<CellHeadCoordinateProposalV1, CellHeadCoordinateErrorV1> {
+     use CellHeadCoordinateDispositionV1 as D;
+     use CellHeadCoordinateErrorV1 as E;
+-    if rows.is_empty() || statistics.sample_count() == 0 { return Err(E::EmptyStatistics); }
++    if rows.is_empty() || statistics.sample_count() == 0 {
++        return Err(E::EmptyStatistics);
++    }
+     let contract = statistics.contract();
+     contract.require_head(base).map_err(E::Learning)?;
+     if &HeadStatisticsV1::from_rows(contract.clone(), rows).map_err(E::Learning)? != statistics {
+@@ -147,66 +165,119 @@
+     }
+     if request.expected_base_head_digest != base.head_digest()
+         || base.generation().next().ok() != Some(request.candidate_generation)
+-        || request.evidence_digest.is_zero() || request.lower_bound > request.upper_bound {
++        || request.evidence_digest.is_zero()
++        || request.lower_bound > request.upper_bound
++    {
+         return Err(E::InvalidRequest);
+     }
+     let (action, coordinate, factor) = match request.address {
+-        CellHeadParameterAddressV1::Weight { row: CellHeadRowV1::Action(action), feature }
+-            if feature < base.input_width() => (action, feature, 8_i128),
+-        CellHeadParameterAddressV1::Bias { row: CellHeadRowV1::Action(action) } =>
+-            (action, base.input_width(), 1_i128),
++        CellHeadParameterAddressV1::Weight {
++            row: CellHeadRowV1::Action(action),
++            feature,
++        } if feature < base.input_width() => (action, feature, 8_i128),
++        CellHeadParameterAddressV1::Bias {
++            row: CellHeadRowV1::Action(action),
++        } => (action, base.input_width(), 1_i128),
+         _ => return Err(E::UnsupportedCoordinate),
+     };
+     if contract.action_ids.get(action) != Some(&request.action_id) {
+         return Err(E::UnsupportedCoordinate);
+     }
+-    if !analyze_cell_head_pair_v1(base, base).map_err(E::Analysis)?.base_outputs_in_range() {
++    if !analyze_cell_head_pair_v1(base, base)
++        .map_err(E::Analysis)?
++        .base_outputs_in_range()
++    {
+         return Err(E::BaseOutputsOutOfRange);
+     }
+-    let parameters: Vec<_> = base.weights_q24()[action * base.input_width()..(action + 1) * base.input_width()]
+-        .iter().copied().chain([base.bias_q24()[action]]).map(i128::from).collect();
++    let parameters: Vec<_> = base.weights_q24()
++        [action * base.input_width()..(action + 1) * base.input_width()]
++        .iter()
++        .copied()
++        .chain([base.bias_q24()[action]])
++        .map(i128::from)
++        .collect();
+     let old = parameters[coordinate];
+-    let remainder: i128 = parameters.iter().enumerate().filter(|(i, _)| *i != coordinate)
+-        .map(|(i, q)| q.abs() * if i == base.input_width() { 1 } else { 8 }).sum();
++    let remainder: i128 = parameters
++        .iter()
++        .enumerate()
++        .filter(|(i, _)| *i != coordinate)
++        .map(|(i, q)| q.abs() * if i == base.input_width() { 1 } else { 8 })
++        .sum();
+     let radius = (i128::from(MAX_CELL_HEAD_Q24_V1) - remainder) / factor;
+     let lower_q32 = i128::from(request.lower_bound.raw());
+-    let lower = (-radius - old).max(-i128::from(request.output_difference_budget_q24) / factor)
++    let lower = (-radius - old)
++        .max(-i128::from(request.output_difference_budget_q24) / factor)
+         .max(lower_q32.div_euclid(256) + i128::from(lower_q32.rem_euclid(256) != 0));
+-    let upper = (radius - old).min(i128::from(request.output_difference_budget_q24) / factor)
++    let upper = (radius - old)
++        .min(i128::from(request.output_difference_budget_q24) / factor)
+         .min(i128::from(request.upper_bound.raw()).div_euclid(256));
+-    if lower > upper { return Err(E::NoFeasibleStep); }
++    if lower > upper {
++        return Err(E::NoFeasibleStep);
++    }
+     let width = parameters.len();
+     let diagonal = statistics.gram_q48()[coordinate * width + coordinate];
+     let dot = statistics.gram_q48()[coordinate * width..(coordinate + 1) * width]
+-        .iter().zip(&parameters).try_fold(0_i128, |sum, (g, q)| {
+-            sum.checked_add(g.checked_mul(*q)? )
+-        }).ok_or(E::ArithmeticOverflow)?;
+-    let residual = SCALE.checked_mul(statistics.rhs_q48()[action * width + coordinate])
+-        .and_then(|v| v.checked_sub(dot)).ok_or(E::ArithmeticOverflow)?;
++        .iter()
++        .zip(&parameters)
++        .try_fold(0_i128, |sum, (g, q)| sum.checked_add(g.checked_mul(*q)?))
++        .ok_or(E::ArithmeticOverflow)?;
++    let residual = SCALE
++        .checked_mul(statistics.rhs_q48()[action * width + coordinate])
++        .and_then(|v| v.checked_sub(dot))
++        .ok_or(E::ArithmeticOverflow)?;
+     let mut decision = CellHeadCoordinateDecisionV1 {
+-        disposition: D::NoSignal, gram_diagonal_q48: diagonal, residual_q72: residual,
+-        feasible_step_q24: [i64::try_from(lower).map_err(|_| E::ArithmeticOverflow)?,
+-            i64::try_from(upper).map_err(|_| E::ArithmeticOverflow)?],
+-        step_q24: None, surrogate_numerator_change: None,
++        disposition: D::NoSignal,
++        gram_diagonal_q48: diagonal,
++        residual_q72: residual,
++        feasible_step_q24: [
++            i64::try_from(lower).map_err(|_| E::ArithmeticOverflow)?,
++            i64::try_from(upper).map_err(|_| E::ArithmeticOverflow)?,
++        ],
++        step_q24: None,
++        surrogate_numerator_change: None,
+     };
+     if diagonal == 0 {
+-        if residual != 0 { return Err(E::InconsistentStatistics); }
++        if residual != 0 {
++            return Err(E::InconsistentStatistics);
++        }
+     } else {
+-        if diagonal < 0 { return Err(E::InconsistentStatistics); }
++        if diagonal < 0 {
++            return Err(E::InconsistentStatistics);
++        }
+         let floor = residual.div_euclid(diagonal);
+         let mut best = None;
+-        for step in [floor.clamp(lower, upper), floor.checked_add(1).ok_or(E::ArithmeticOverflow)?.clamp(lower, upper)] {
+-            let change = diagonal.checked_mul(step).and_then(|v| v.checked_mul(step))
+-                .and_then(|v| residual.checked_mul(step).and_then(|b| b.checked_mul(2))
+-                    .and_then(|b| v.checked_sub(b))).ok_or(E::ArithmeticOverflow)?;
++        for step in [
++            floor.clamp(lower, upper),
++            floor
++                .checked_add(1)
++                .ok_or(E::ArithmeticOverflow)?
++                .clamp(lower, upper),
++        ] {
++            let change = diagonal
++                .checked_mul(step)
++                .and_then(|v| v.checked_mul(step))
++                .and_then(|v| {
++                    residual
++                        .checked_mul(step)
++                        .and_then(|b| b.checked_mul(2))
++                        .and_then(|b| v.checked_sub(b))
++                })
++                .ok_or(E::ArithmeticOverflow)?;
+             let ranked = (change, step.abs(), step);
+-            if best.is_none_or(|previous| ranked < previous) { best = Some(ranked); }
++            if best.is_none_or(|previous| ranked < previous) {
++                best = Some(ranked);
++            }
+         }
+         let (change, _, step) = best.ok_or(E::InconsistentStatistics)?;
+         decision.step_q24 = Some(i64::try_from(step).map_err(|_| E::ArithmeticOverflow)?);
+         decision.surrogate_numerator_change = Some(change);
+-        decision.disposition = if step == 0 { D::NoChange }
+-            else if change >= 0 { D::SurrogateNotImproved } else { D::Proposed };
++        decision.disposition = if step == 0 {
++            D::NoChange
++        } else if change >= 0 {
++            D::SurrogateNotImproved
++        } else {
++            D::Proposed
++        };
+     }
+     let contract_digest = contract.digest().map_err(E::Learning)?;
+     let rows_digest = digest_rows(contract_digest, rows);
+@@ -215,7 +286,9 @@
+     moments.update(rows_digest.as_array());
+     for values in [statistics.gram_q48(), statistics.rhs_q48()] {
+         moments.update(&(values.len() as u64).to_be_bytes());
+-        for value in values { moments.update(&value.to_be_bytes()); }
++        for value in values {
++            moments.update(&value.to_be_bytes());
++        }
+     }
+     let statistics_digest = moments.finish();
+     let mut binding = Digest32Builder::default();
+@@ -230,7 +303,11 @@
+         binding.update(&(id.as_str().len() as u64).to_be_bytes());
+         binding.update(id.as_str().as_bytes());
+     }
+-    for value in [action as u64, coordinate as u64, request.output_difference_budget_q24] {
++    for value in [
++        action as u64,
++        coordinate as u64,
++        request.output_difference_budget_q24,
++    ] {
+         binding.update(&value.to_be_bytes());
+     }
+     binding.update(&request.lower_bound.raw().to_be_bytes());
+@@ -238,28 +315,53 @@
+     binding.update(request.evidence_digest.as_array());
+     let bounds = if decision.disposition == D::Proposed {
+         let step = decision.step_q24.ok_or(E::InconsistentStatistics)?;
+-        let edit = CellHeadParameterEditV1 { address: request.address, delta: ParameterDeltaV2 {
+-            layer_id: request.layer_id.clone(), parameter_id: request.parameter_id.clone(),
+-            delta: FixedQ32::from_raw(step.checked_mul(256).ok_or(E::ArithmeticOverflow)?),
+-            lower_bound: request.lower_bound, upper_bound: request.upper_bound,
+-            evidence_digest: request.evidence_digest,
+-        }};
+-        let candidate = materialize_cell_head_candidate_v1(base, request.expected_base_head_digest,
+-            request.candidate_generation, &[edit]).map_err(E::Materialize)?;
+-        let decoded = decode_cell_head_canonical_v1(&candidate.head().canonical_bytes(),
+-            candidate.head().head_digest()).map_err(E::Decode)?;
++        let edit = CellHeadParameterEditV1 {
++            address: request.address,
++            delta: ParameterDeltaV2 {
++                layer_id: request.layer_id.clone(),
++                parameter_id: request.parameter_id.clone(),
++                delta: FixedQ32::from_raw(step.checked_mul(256).ok_or(E::ArithmeticOverflow)?),
++                lower_bound: request.lower_bound,
++                upper_bound: request.upper_bound,
++                evidence_digest: request.evidence_digest,
++            },
++        };
++        let candidate = materialize_cell_head_candidate_v1(
++            base,
++            request.expected_base_head_digest,
++            request.candidate_generation,
++            &[edit],
++        )
++        .map_err(E::Materialize)?;
++        let decoded = decode_cell_head_canonical_v1(
++            &candidate.head().canonical_bytes(),
++            candidate.head().head_digest(),
++        )
++        .map_err(E::Decode)?;
+         let bounds = analyze_cell_head_pair_v1(base, &decoded).map_err(E::Analysis)?;
+-        if !bounds.candidate_outputs_in_range() || bounds.action_rows()[action]
+-            .absolute_difference_bound_q24 > request.output_difference_budget_q24 {
++        if !bounds.candidate_outputs_in_range()
++            || bounds.action_rows()[action].absolute_difference_bound_q24
++                > request.output_difference_budget_q24
++        {
+             return Err(E::CandidateBoundViolation);
+         }
+         binding.update(candidate.request_digest().as_array());
+         binding.update(decoded.head_digest().as_array());
+         Some(bounds)
+-    } else { None };
+-    Ok(CellHeadCoordinateProposalV1 { base: base.clone(), contract_digest, rows_digest,
+-        statistics_digest, proposal_digest: binding.finish(), sample_count: rows.len(), action,
+-        decision, bounds })
++    } else {
++        None
++    };
++    Ok(CellHeadCoordinateProposalV1 {
++        base: base.clone(),
++        contract_digest,
++        rows_digest,
++        statistics_digest,
++        proposal_digest: binding.finish(),
++        sample_count: rows.len(),
++        action,
++        decision,
++        bounds,
++    })
+ }
+ 
+ fn digest_rows(contract_digest: Digest32, rows: &[HeadTrainingRowV1]) -> Digest32 {
+@@ -271,7 +373,9 @@
+         digest.update(row.sample_id.as_array());
+         for values in [&row.features_q24, &row.targets_q24] {
+             digest.update(&(values.len() as u64).to_be_bytes());
+-            for value in values { digest.update(&value.to_be_bytes()); }
++            for value in values {
++                digest.update(&value.to_be_bytes());
++            }
+         }
+     }
+     digest.finish()
+--- pre-format/codex-rs/hepta-intelligence/src/cell_head_coordinate_evaluation.rs
++++ final/codex-rs/hepta-intelligence/src/cell_head_coordinate_evaluation.rs
+@@ -38,26 +38,49 @@
+ ) -> Result<CellHeadCoordinateLossV1, CellHeadCoordinateErrorV1> {
+     use CellHeadCoordinateErrorV1 as E;
+     let candidate = proposal.candidate_head().ok_or(E::NoCandidate)?;
+-    if rows.len() != proposal.sample_count || digest_rows(proposal.contract_digest, rows) != proposal.rows_digest {
++    if rows.len() != proposal.sample_count
++        || digest_rows(proposal.contract_digest, rows) != proposal.rows_digest
++    {
+         return Err(E::RowsChanged);
+     }
+-    if batches.len() != rows.len() { return Err(E::BatchMismatch); }
++    if batches.len() != rows.len() {
++        return Err(E::BatchMismatch);
++    }
+     let mut losses = [0_u128; 2];
+     let mut digest = Digest32Builder::default();
+     digest.update(b"hepta.cell-head.coordinate-actual-loss.v1");
+     digest.update(proposal.proposal_digest.as_array());
+     for (row, (base_batch, candidate_batch)) in rows.iter().zip(batches) {
+-        for (index, (head, batch)) in [(proposal.base_head(), base_batch), (candidate, candidate_batch)].into_iter().enumerate() {
+-            if batch.feature_vector_q24() != row.features_q24 { return Err(E::BatchMismatch); }
++        for (index, (head, batch)) in [
++            (proposal.base_head(), base_batch),
++            (candidate, candidate_batch),
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            if batch.feature_vector_q24() != row.features_q24 {
++                return Err(E::BatchMismatch);
++            }
+             let output = head.evaluate(batch).map_err(E::Evaluate)?;
+-            let error = i128::from(output.action_logits_q24[proposal.action]) - i128::from(row.targets_q24[proposal.action]);
+-            let square = u128::try_from(error.checked_mul(error).ok_or(E::ArithmeticOverflow)?).map_err(|_| E::ArithmeticOverflow)?;
+-            losses[index] = losses[index].checked_add(square).ok_or(E::ArithmeticOverflow)?;
++            let error = i128::from(output.action_logits_q24[proposal.action])
++                - i128::from(row.targets_q24[proposal.action]);
++            let square = u128::try_from(error.checked_mul(error).ok_or(E::ArithmeticOverflow)?)
++                .map_err(|_| E::ArithmeticOverflow)?;
++            losses[index] = losses[index]
++                .checked_add(square)
++                .ok_or(E::ArithmeticOverflow)?;
+             digest.update(output.action_digest.as_array());
+         }
+     }
+-    for loss in losses { digest.update(&loss.to_be_bytes()); }
+-    Ok(CellHeadCoordinateLossV1 { proposal_digest: proposal.proposal_digest, rows_digest: proposal.rows_digest,
+-        evaluation_digest: digest.finish(), sample_count: rows.len(), base_loss_q48: losses[0], candidate_loss_q48: losses[1] })
++    for loss in losses {
++        digest.update(&loss.to_be_bytes());
++    }
++    Ok(CellHeadCoordinateLossV1 {
++        proposal_digest: proposal.proposal_digest,
++        rows_digest: proposal.rows_digest,
++        evaluation_digest: digest.finish(),
++        sample_count: rows.len(),
++        base_loss_q48: losses[0],
++        candidate_loss_q48: losses[1],
++    })
+ }
+-
+--- pre-format/codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs
++++ final/codex-rs/hepta-intelligence/src/cell_head_coordinate_tests.rs
+@@ -21,61 +21,122 @@
+ fn must<T, E: Debug>(value: Result<T, E>) -> T {
+     value.unwrap_or_else(|error| panic!("fixture failure: {error:?}"))
+ }
+-fn id(value: &str) -> StableId { must(StableId::new(value)) }
++fn id(value: &str) -> StableId {
++    must(StableId::new(value))
++}
+ fn head_rows(width: usize, weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
+     let cell = id("cell:coordinate");
+     let generation = must(Generation::new(/*value*/ 7));
+     let encoder = Digest32::of_bytes(b"synthetic-coordinate-identity-encoder");
+     let actions = bias.len() - 2;
+-    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, width, actions, &weights, &bias, /*abstain_threshold_q24*/ 0);
+-    must(CellHeadV1::new(cell, generation, encoder, digest, width, actions, weights, bias, /*abstain_threshold_q24*/ 0))
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, width, actions, &weights, &bias,
++        /*abstain_threshold_q24*/ 0,
++    );
++    must(CellHeadV1::new(
++        cell, generation, encoder, digest, width, actions, weights, bias,
++        /*abstain_threshold_q24*/ 0,
++    ))
+ }
+ fn head(weight: i64, bias: i64) -> CellHeadV1 {
+     head_rows(/*width*/ 1, vec![weight, 0, 0], vec![bias, 0, 0])
+ }
+ fn rows(xs: &[i64], targets: &[i64]) -> Vec<HeadTrainingRowV1> {
+-    xs.iter().zip(targets).enumerate().map(|(i, (&x, &target))| HeadTrainingRowV1 {
+-        sample_id: Digest32::of_bytes(&(i as u64).to_be_bytes()), features_q24: vec![x], targets_q24: vec![target],
+-    }).collect()
++    xs.iter()
++        .zip(targets)
++        .enumerate()
++        .map(|(i, (&x, &target))| HeadTrainingRowV1 {
++            sample_id: Digest32::of_bytes(&(i as u64).to_be_bytes()),
++            features_q24: vec![x],
++            targets_q24: vec![target],
++        })
++        .collect()
+ }
+ fn statistics(base: &CellHeadV1, rows: &[HeadTrainingRowV1]) -> HeadStatisticsV1 {
+-    must(HeadStatisticsV1::from_rows(HeadLearningContractV1 {
+-        encoder_digest: base.encoder_digest(), feature_schema_digest: Digest32::of_bytes(b"declared-schema"),
+-        normalization_digest: Digest32::of_bytes(b"declared-normalization"), target_units_digest: Digest32::of_bytes(b"declared-target-units"),
+-        objective_digest: Digest32::of_bytes(b"declared-objective"), prior_digest: Digest32::of_bytes(b"declared-prior"),
+-        generation: base.generation(), feature_width: base.input_width(),
+-        action_ids: (0..base.action_width()).map(|i| id(&format!("action:{i}"))).collect(),
+-    }, rows))
++    must(HeadStatisticsV1::from_rows(
++        HeadLearningContractV1 {
++            encoder_digest: base.encoder_digest(),
++            feature_schema_digest: Digest32::of_bytes(b"declared-schema"),
++            normalization_digest: Digest32::of_bytes(b"declared-normalization"),
++            target_units_digest: Digest32::of_bytes(b"declared-target-units"),
++            objective_digest: Digest32::of_bytes(b"declared-objective"),
++            prior_digest: Digest32::of_bytes(b"declared-prior"),
++            generation: base.generation(),
++            feature_width: base.input_width(),
++            action_ids: (0..base.action_width())
++                .map(|i| id(&format!("action:{i}")))
++                .collect(),
++        },
++        rows,
++    ))
+ }
+ fn request(base: &CellHeadV1) -> CellHeadCoordinateRequestV1 {
+     CellHeadCoordinateRequestV1 {
+-        expected_base_head_digest: base.head_digest(), candidate_generation: must(base.generation().next()),
+-        action_id: id("action:0"), address: CellHeadParameterAddressV1::Weight { row: CellHeadRowV1::Action(0), feature: 0 },
+-        layer_id: id("layer:declared"), parameter_id: id("parameter:declared"),
+-        lower_bound: FixedQ32::from_raw(i64::MIN), upper_bound: FixedQ32::from_raw(i64::MAX),
+-        evidence_digest: Digest32::of_bytes(b"untrusted-numerical-fixture"), output_difference_budget_q24: u64::MAX,
++        expected_base_head_digest: base.head_digest(),
++        candidate_generation: must(base.generation().next()),
++        action_id: id("action:0"),
++        address: CellHeadParameterAddressV1::Weight {
++            row: CellHeadRowV1::Action(0),
++            feature: 0,
++        },
++        layer_id: id("layer:declared"),
++        parameter_id: id("parameter:declared"),
++        lower_bound: FixedQ32::from_raw(i64::MIN),
++        upper_bound: FixedQ32::from_raw(i64::MAX),
++        evidence_digest: Digest32::of_bytes(b"untrusted-numerical-fixture"),
++        output_difference_budget_q24: u64::MAX,
+     }
+ }
+ struct SyntheticIdentity;
+ impl SharedEncoderDriver for SyntheticIdentity {
+-    fn encode(&mut self, r: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
+-        Ok(SharedEncoderOutputV1 { request_id: r.request_id.clone(), generation: r.generation,
+-            encoder_digest: r.encoder_digest, input_digest: r.input_digest,
+-            feature_digest: canonical_shared_encoder_feature_digest_v1(&r.input_features_q24), feature_vector_q24: r.input_features_q24.clone() })
++    fn encode(
++        &mut self,
++        r: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: r.request_id.clone(),
++            generation: r.generation,
++            encoder_digest: r.encoder_digest,
++            input_digest: r.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&r.input_features_q24),
++            feature_vector_q24: r.input_features_q24.clone(),
++        })
+     }
+ }
+ fn batches(head: &CellHeadV1, rows: &[HeadTrainingRowV1]) -> Vec<SharedFeatureBatchV1> {
+-    let mut owner = must(SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), SyntheticIdentity));
+-    rows.iter().enumerate().map(|(i, row)| must(owner.encode_for_cells(&SharedEncoderRequestV1 {
+-        request_id: id(&format!("execution:coordinate:{i}")), generation: head.generation(), encoder_digest: head.encoder_digest(),
+-        input_digest: canonical_shared_encoder_input_digest_v1(&row.features_q24), input_features_q24: row.features_q24.clone(),
+-    }, &[head.cell_id().clone()]))).collect()
+-}
+-fn actual(proposal: &CellHeadCoordinateProposalV1, rows: &[HeadTrainingRowV1]) -> CellHeadCoordinateLossV1 {
++    let mut owner = must(SharedEncoderOwnerV1::new(
++        head.encoder_digest(),
++        head.generation(),
++        SyntheticIdentity,
++    ));
++    rows.iter()
++        .enumerate()
++        .map(|(i, row)| {
++            must(owner.encode_for_cells(
++                &SharedEncoderRequestV1 {
++                    request_id: id(&format!("execution:coordinate:{i}")),
++                    generation: head.generation(),
++                    encoder_digest: head.encoder_digest(),
++                    input_digest: canonical_shared_encoder_input_digest_v1(&row.features_q24),
++                    input_features_q24: row.features_q24.clone(),
++                },
++                &[head.cell_id().clone()],
++            ))
++        })
++        .collect()
++}
++fn actual(
++    proposal: &CellHeadCoordinateProposalV1,
++    rows: &[HeadTrainingRowV1],
++) -> CellHeadCoordinateLossV1 {
+     let candidate = proposal.candidate_head().expect("proposed head");
+     let old = batches(proposal.base_head(), rows);
+     let new = batches(candidate, rows);
+-    must(evaluate_cell_head_coordinate_rows_v1(proposal, rows, &old.iter().zip(&new).collect::<Vec<_>>()))
++    must(evaluate_cell_head_coordinate_rows_v1(
++        proposal,
++        rows,
++        &old.iter().zip(&new).collect::<Vec<_>>(),
++    ))
+ }
+ 
+ #[test]
+@@ -87,11 +148,24 @@
+     let sa = statistics(&base, &a);
+     let sb = statistics(&base, &b);
+     assert_eq!(sa, sb);
+-    let pa = must(propose_cell_head_coordinate_v1(&base, &sa, &a, &request(&base)));
+-    let pb = must(propose_cell_head_coordinate_v1(&base, &sb, &b, &request(&base)));
++    let pa = must(propose_cell_head_coordinate_v1(
++        &base,
++        &sa,
++        &a,
++        &request(&base),
++    ));
++    let pb = must(propose_cell_head_coordinate_v1(
++        &base,
++        &sb,
++        &b,
++        &request(&base),
++    ));
+     assert_eq!(pa.decision(), pb.decision());
+     assert_eq!(pa.decision().step_q24, Some(1));
+-    assert_eq!(pa.decision().surrogate_numerator_change, Some(-5 * SCALE * SCALE / 4));
++    assert_eq!(
++        pa.decision().surrogate_numerator_change,
++        Some(-5 * SCALE * SCALE / 4)
++    );
+     assert_eq!(pa.candidate_head(), pb.candidate_head());
+     assert_ne!(pa.rows_digest(), pb.rows_digest());
+     assert_ne!(pa.statistics_digest(), pb.statistics_digest());
+@@ -102,43 +176,74 @@
+     assert_eq!((lb.base_loss_q48, lb.candidate_loss_q48), (22, 24));
+     assert!(la.strictly_improves_provided_rows());
+     assert!(!lb.strictly_improves_provided_rows());
+-    assert_eq!(evaluate_cell_head_coordinate_rows_v1(&pa, &b, &[]), Err(E::RowsChanged));
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&pa, &b, &[]),
++        Err(E::RowsChanged)
++    );
+     let mut reordered = rows(&[0, S / 2, S], &[0, 1, 2]);
+     reordered.swap(0, 2);
+     assert_eq!(statistics(&base, &reordered), sa);
+-    assert_eq!(evaluate_cell_head_coordinate_rows_v1(&pa, &reordered, &[]), Err(E::RowsChanged));
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&pa, &reordered, &[]),
++        Err(E::RowsChanged)
++    );
+     assert_eq!(base.canonical_bytes(), frozen);
+-    eprintln!("HEPTA_COORDINATE_MOMENTS {{\"synthetic\":true,\"step\":1,\"surrogate_change\":{},\"a_losses\":[2,0],\"b_losses\":[22,24],\"a_rows\":\"{}\",\"b_rows\":\"{}\",\"candidate\":\"{}\"}}",
+-        pa.decision().surrogate_numerator_change.expect("change"), pa.rows_digest(), pb.rows_digest(), pa.candidate_head().expect("head").head_digest());
++    eprintln!(
++        "HEPTA_COORDINATE_MOMENTS {{\"synthetic\":true,\"step\":1,\"surrogate_change\":{},\"a_losses\":[2,0],\"b_losses\":[22,24],\"a_rows\":\"{}\",\"b_rows\":\"{}\",\"candidate\":\"{}\"}}",
++        pa.decision().surrogate_numerator_change.expect("change"),
++        pa.rows_digest(),
++        pb.rows_digest(),
++        pa.candidate_head().expect("head").head_digest()
++    );
+ }
+ 
+ #[test]
+ fn exact_optimizer_matches_direct_numerator_enumeration_with_signed_bounds() {
+     let mut cases = 0;
+-    for old in -3..=3 { for target in -3..=3 { for x in [-3 * S, -S / 2, 0, S / 2, 3 * S] {
+-        let base = head(old, /*bias*/ 0);
+-        let data = rows(&[x], &[target]);
+-        let stats = statistics(&base, &data);
+-        let mut r = request(&base);
+-        r.lower_bound = FixedQ32::from_raw(-3 * 256 + 1);
+-        r.upper_bound = FixedQ32::from_raw(3 * 256 - 1);
+-        r.output_difference_budget_q24 = 23;
+-        let p = must(propose_cell_head_coordinate_v1(&base, &stats, &data, &r));
+-        assert_eq!(p.decision().feasible_step_q24, [-2, 2]);
+-        let before = (i128::from(x) * i128::from(old) - SCALE * i128::from(target)).pow(2);
+-        let (change, _, step) = (-2_i64..=2).map(|h| {
+-            let after = (i128::from(x) * i128::from(old + h) - SCALE * i128::from(target)).pow(2);
+-            (after - before, h.abs(), h)
+-        }).min().expect("five feasible integers");
+-        if x == 0 {
+-            assert_eq!((p.decision().disposition, p.decision().step_q24), (D::NoSignal, None));
+-        } else {
+-            assert_eq!((p.decision().step_q24, p.decision().surrogate_numerator_change), (Some(step), Some(change)));
++    for old in -3..=3 {
++        for target in -3..=3 {
++            for x in [-3 * S, -S / 2, 0, S / 2, 3 * S] {
++                let base = head(old, /*bias*/ 0);
++                let data = rows(&[x], &[target]);
++                let stats = statistics(&base, &data);
++                let mut r = request(&base);
++                r.lower_bound = FixedQ32::from_raw(-3 * 256 + 1);
++                r.upper_bound = FixedQ32::from_raw(3 * 256 - 1);
++                r.output_difference_budget_q24 = 23;
++                let p = must(propose_cell_head_coordinate_v1(&base, &stats, &data, &r));
++                assert_eq!(p.decision().feasible_step_q24, [-2, 2]);
++                let before = (i128::from(x) * i128::from(old) - SCALE * i128::from(target)).pow(2);
++                let (change, _, step) = (-2_i64..=2)
++                    .map(|h| {
++                        let after = (i128::from(x) * i128::from(old + h)
++                            - SCALE * i128::from(target))
++                        .pow(2);
++                        (after - before, h.abs(), h)
++                    })
++                    .min()
++                    .expect("five feasible integers");
++                if x == 0 {
++                    assert_eq!(
++                        (p.decision().disposition, p.decision().step_q24),
++                        (D::NoSignal, None)
++                    );
++                } else {
++                    assert_eq!(
++                        (
++                            p.decision().step_q24,
++                            p.decision().surrogate_numerator_change
++                        ),
++                        (Some(step), Some(change))
++                    );
++                }
++                cases += 1;
++            }
+         }
+-        cases += 1;
+-    }}}
++    }
+     assert_eq!(cases, 245);
+-    eprintln!("HEPTA_COORDINATE_ENUMERATION {{\"cases\":245,\"steps_per_case\":5,\"direct_squared_numerator_oracle\":true}}");
++    eprintln!(
++        "HEPTA_COORDINATE_ENUMERATION {{\"cases\":245,\"steps_per_case\":5,\"direct_squared_numerator_oracle\":true}}"
++    );
+ }
+ 
+ #[test]
+@@ -147,20 +252,62 @@
+     let no_signal = rows(&[0], &[1]);
+     let signal = rows(&[S], &[0]);
+     let mut r = request(&base);
+-    assert_eq!(must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &no_signal), &no_signal, &r)).decision().disposition, D::NoSignal);
+-    let unchanged = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &signal), &signal, &r));
++    assert_eq!(
++        must(propose_cell_head_coordinate_v1(
++            &base,
++            &statistics(&base, &no_signal),
++            &no_signal,
++            &r
++        ))
++        .decision()
++        .disposition,
++        D::NoSignal
++    );
++    let unchanged = must(propose_cell_head_coordinate_v1(
++        &base,
++        &statistics(&base, &signal),
++        &signal,
++        &r,
++    ));
+     assert_eq!(unchanged.decision().disposition, D::NoChange);
+     assert!(unchanged.candidate_head().is_none());
+-    assert_eq!(evaluate_cell_head_coordinate_rows_v1(&unchanged, &signal, &[]), Err(E::NoCandidate));
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&unchanged, &signal, &[]),
++        Err(E::NoCandidate)
++    );
+     r.lower_bound = FixedQ32::from_raw(1);
+     r.upper_bound = FixedQ32::from_raw(512);
+-    let forced = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &signal), &signal, &r));
+-    assert_eq!((forced.decision().disposition, forced.decision().step_q24, forced.decision().surrogate_numerator_change),
+-        (D::SurrogateNotImproved, Some(1), Some(SCALE * SCALE)));
++    let forced = must(propose_cell_head_coordinate_v1(
++        &base,
++        &statistics(&base, &signal),
++        &signal,
++        &r,
++    ));
++    assert_eq!(
++        (
++            forced.decision().disposition,
++            forced.decision().step_q24,
++            forced.decision().surrogate_numerator_change
++        ),
++        (D::SurrogateNotImproved, Some(1), Some(SCALE * SCALE))
++    );
+     assert!(forced.candidate_head().is_none());
+-    assert_eq!(must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &no_signal), &no_signal, &r)).decision().disposition, D::NoSignal);
++    assert_eq!(
++        must(propose_cell_head_coordinate_v1(
++            &base,
++            &statistics(&base, &no_signal),
++            &no_signal,
++            &r
++        ))
++        .decision()
++        .disposition,
++        D::NoSignal
++    );
+     r.output_difference_budget_q24 = 7;
+-    assert_eq!(propose_cell_head_coordinate_v1(&base, &statistics(&base, &signal), &signal, &r), Err(E::NoFeasibleStep));
++    assert_eq!(
++        propose_cell_head_coordinate_v1(&base, &statistics(&base, &signal), &signal, &r),
++        Err(E::NoFeasibleStep)
++    );
+ }
+ 
+ #[test]
+@@ -168,8 +315,15 @@
+     let base = head(/*weight*/ 1, /*bias*/ 0);
+     let data = rows(&[-S / 2], &[1]);
+     let mut r = request(&base);
+-    r.address = CellHeadParameterAddressV1::Bias { row: CellHeadRowV1::Action(0) };
+-    let p = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &data), &data, &r));
++    r.address = CellHeadParameterAddressV1::Bias {
++        row: CellHeadRowV1::Action(0),
++    };
++    let p = must(propose_cell_head_coordinate_v1(
++        &base,
++        &statistics(&base, &data),
++        &data,
++        &r,
++    ));
+     assert_eq!(p.decision().step_q24, Some(1));
+     let loss = actual(&p, &data);
+     assert_eq!((loss.base_loss_q48, loss.candidate_loss_q48), (1, 1));
+@@ -178,15 +332,30 @@
+     let data = rows(&[S], &[S]);
+     let mut r = request(&base);
+     r.output_difference_budget_q24 = 8;
+-    let p = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &data), &data, &r));
++    let p = must(propose_cell_head_coordinate_v1(
++        &base,
++        &statistics(&base, &data),
++        &data,
++        &r,
++    ));
+     assert_eq!(p.decision().step_q24, Some(1));
+-    assert_eq!(p.bounds().expect("bounds").action_rows()[0].absolute_difference_bound_q24, 8);
++    assert_eq!(
++        p.bounds().expect("bounds").action_rows()[0].absolute_difference_bound_q24,
++        8
++    );
+     let endpoints = rows(&[-8 * S, 8 * S], &[0, 0]);
+     let candidate = p.candidate_head().expect("head");
+-    let actual_endpoints: Vec<_> = batches(candidate, &endpoints).iter().map(|batch| must(candidate.evaluate(batch)).action_logits_q24[0]).collect();
++    let actual_endpoints: Vec<_> = batches(candidate, &endpoints)
++        .iter()
++        .map(|batch| must(candidate.evaluate(batch)).action_logits_q24[0])
++        .collect();
+     assert_eq!(actual_endpoints, [-8 * S, 8 * S]);
+     assert!(actual(&p, &data).strictly_improves_provided_rows());
+-    eprintln!("HEPTA_COORDINATE_TRUNCATION {{\"bias_step\":1,\"actual_losses\":[1,1],\"weight_step\":1,\"weight_budget\":8,\"candidate_endpoints\":[{},{}]}}", -8 * S, 8 * S);
++    eprintln!(
++        "HEPTA_COORDINATE_TRUNCATION {{\"bias_step\":1,\"actual_losses\":[1,1],\"weight_step\":1,\"weight_budget\":8,\"candidate_endpoints\":[{},{}]}}",
++        -8 * S,
++        8 * S
++    );
+ }
+ 
+ #[test]
+@@ -197,22 +366,46 @@
+     let r = request(&base);
+     let p = must(propose_cell_head_coordinate_v1(&base, &stats, &data, &r));
+     let old = batches(&base, &data);
+-    assert!(matches!(evaluate_cell_head_coordinate_rows_v1(&p, &data, &[(&old[0], &old[0])]), Err(E::Evaluate(CellHeadError::GenerationMismatch))));
++    assert!(matches!(
++        evaluate_cell_head_coordinate_rows_v1(&p, &data, &[(&old[0], &old[0])]),
++        Err(E::Evaluate(CellHeadError::GenerationMismatch))
++    ));
+     let different = rows(&[2 * S], &[1]);
+     let new_wrong = batches(p.candidate_head().expect("head"), &different);
+-    assert_eq!(evaluate_cell_head_coordinate_rows_v1(&p, &data, &[(&old[0], &new_wrong[0])]), Err(E::BatchMismatch));
+-    assert_eq!(propose_cell_head_coordinate_v1(&base, &stats, &[], &r), Err(E::EmptyStatistics));
+-    assert_eq!(propose_cell_head_coordinate_v1(&base, &stats, &different, &r), Err(E::StatisticsMismatch));
++    assert_eq!(
++        evaluate_cell_head_coordinate_rows_v1(&p, &data, &[(&old[0], &new_wrong[0])]),
++        Err(E::BatchMismatch)
++    );
++    assert_eq!(
++        propose_cell_head_coordinate_v1(&base, &stats, &[], &r),
++        Err(E::EmptyStatistics)
++    );
++    assert_eq!(
++        propose_cell_head_coordinate_v1(&base, &stats, &different, &r),
++        Err(E::StatisticsMismatch)
++    );
+     for variant in 0..7 {
+         let mut invalid = r.clone();
+         match variant {
+             0 => invalid.expected_base_head_digest = Digest32::of_bytes(b"wrong-head"),
+             1 => invalid.candidate_generation = base.generation(),
+             2 => invalid.evidence_digest = Digest32::ZERO,
+-            3 => { invalid.lower_bound = FixedQ32::ONE; invalid.upper_bound = FixedQ32::ZERO; }
++            3 => {
++                invalid.lower_bound = FixedQ32::ONE;
++                invalid.upper_bound = FixedQ32::ZERO;
++            }
+             4 => invalid.action_id = id("action:wrong"),
+-            5 => invalid.address = CellHeadParameterAddressV1::Bias { row: CellHeadRowV1::Value },
+-            6 => invalid.address = CellHeadParameterAddressV1::Weight { row: CellHeadRowV1::Action(0), feature: 1 },
++            5 => {
++                invalid.address = CellHeadParameterAddressV1::Bias {
++                    row: CellHeadRowV1::Value,
++                }
++            }
++            6 => {
++                invalid.address = CellHeadParameterAddressV1::Weight {
++                    row: CellHeadRowV1::Action(0),
++                    feature: 1,
++                }
++            }
+             _ => unreachable!(),
+         }
+         assert!(propose_cell_head_coordinate_v1(&base, &stats, &data, &invalid).is_err());
+@@ -226,12 +419,22 @@
+             3 => changed.output_difference_budget_q24 = 8,
+             _ => unreachable!(),
+         }
+-        let q = must(propose_cell_head_coordinate_v1(&base, &stats, &data, &changed));
++        let q = must(propose_cell_head_coordinate_v1(
++            &base, &stats, &data, &changed,
++        ));
+         assert_eq!(p.candidate_head(), q.candidate_head());
+         assert_ne!(p.proposal_digest(), q.proposal_digest());
+     }
+     let invalid_base = head(S + 1, /*bias*/ 0);
+-    assert_eq!(propose_cell_head_coordinate_v1(&invalid_base, &statistics(&invalid_base, &data), &data, &request(&invalid_base)), Err(E::BaseOutputsOutOfRange));
++    assert_eq!(
++        propose_cell_head_coordinate_v1(
++            &invalid_base,
++            &statistics(&invalid_base, &data),
++            &data,
++            &request(&invalid_base)
++        ),
++        Err(E::BaseOutputsOutOfRange)
++    );
+ }
+ 
+ #[test]
+@@ -241,10 +444,21 @@
+     data[0].targets_q24 = vec![-7, 3];
+     let mut r = request(&base);
+     r.action_id = id("action:1");
+-    r.address = CellHeadParameterAddressV1::Weight { row: CellHeadRowV1::Action(1), feature: 0 };
+-    let p = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &data), &data, &r));
++    r.address = CellHeadParameterAddressV1::Weight {
++        row: CellHeadRowV1::Action(1),
++        feature: 0,
++    };
++    let p = must(propose_cell_head_coordinate_v1(
++        &base,
++        &statistics(&base, &data),
++        &data,
++        &r,
++    ));
+     assert_eq!(p.decision().step_q24, Some(3));
+-    assert_eq!(p.candidate_head().expect("head").weights_q24(), &[0, 3, 0, 0]);
++    assert_eq!(
++        p.candidate_head().expect("head").weights_q24(),
++        &[0, 3, 0, 0]
++    );
+     let loss = actual(&p, &data);
+     assert_eq!((loss.base_loss_q48, loss.candidate_loss_q48), (9, 0));
+ }
+@@ -252,15 +466,39 @@
+ #[test]
+ fn maximum_row_count_and_both_coordinate_kinds_fit_checked_i128() {
+     for is_bias in [false, true] {
+-        let base = if is_bias { head(/*weight*/ 0, -8 * S) } else { head(-S, /*bias*/ 0) };
++        let base = if is_bias {
++            head(/*weight*/ 0, -8 * S)
++        } else {
++            head(-S, /*bias*/ 0)
++        };
+         let data = rows(&vec![8 * S; 65_536], &vec![8 * S; 65_536]);
+         let mut r = request(&base);
+-        if is_bias { r.address = CellHeadParameterAddressV1::Bias { row: CellHeadRowV1::Action(0) }; }
+-        let p = must(propose_cell_head_coordinate_v1(&base, &statistics(&base, &data), &data, &r));
+-        assert_eq!(p.decision().step_q24, Some(if is_bias { 16 * S } else { 2 * S }));
+-        assert_eq!(p.decision().surrogate_numerator_change, Some(-(1_i128 << 120)));
++        if is_bias {
++            r.address = CellHeadParameterAddressV1::Bias {
++                row: CellHeadRowV1::Action(0),
++            };
++        }
++        let p = must(propose_cell_head_coordinate_v1(
++            &base,
++            &statistics(&base, &data),
++            &data,
++            &r,
++        ));
++        assert_eq!(
++            p.decision().step_q24,
++            Some(if is_bias { 16 * S } else { 2 * S })
++        );
++        assert_eq!(
++            p.decision().surrogate_numerator_change,
++            Some(-(1_i128 << 120))
++        );
+         assert!(p.bounds().expect("bounds").candidate_outputs_in_range());
+-        eprintln!("HEPTA_COORDINATE_I128 {{\"bias\":{is_bias},\"rows\":65536,\"a\":{},\"b\":{},\"step\":{},\"surrogate_change\":{}}}",
+-            p.decision().gram_diagonal_q48, p.decision().residual_q72, p.decision().step_q24.expect("step"), p.decision().surrogate_numerator_change.expect("change"));
++        eprintln!(
++            "HEPTA_COORDINATE_I128 {{\"bias\":{is_bias},\"rows\":65536,\"a\":{},\"b\":{},\"step\":{},\"surrogate_change\":{}}}",
++            p.decision().gram_diagonal_q48,
++            p.decision().residual_q72,
++            p.decision().step_q24.expect("step"),
++            p.decision().surrogate_numerator_change.expect("change")
++        );
+     }
+ }

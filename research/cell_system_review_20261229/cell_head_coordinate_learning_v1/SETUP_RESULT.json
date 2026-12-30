@@ -1,0 +1,75 @@
+{
+  "base_commit": "511b648473c7c4adf1e1a2b227de03ae0963ac9c",
+  "workspace": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511",
+        "511b648473c7c4adf1e1a2b227de03ae0963ac9c"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/materializer-e3a",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        "codex-rs",
+        "docs",
+        "scripts"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rg",
+        "--files",
+        "codex-rs/hepta-neuron/src",
+        "-g",
+        "*codec*",
+        "-g",
+        "*decode*",
+        "-g",
+        "*cursor*"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511",
+      "exit_code": 0
+    }
+  ],
+  "status": "",
+  "source_blobs": {
+    "codex-rs/hepta-intelligence/src/lib.rs": "9ec0287ebf9474a23b2049ccd171d1692bdde427",
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "591b360f9a251b9a7965cecd6afcc26879241e76",
+    "codex-rs/hepta-neuron/src/cell_head.rs": "da1df404c04d6967f070272797e180768331fcd8",
+    "codex-rs/hepta-neuron/src/cell_head_analysis.rs": "157f132aef72e4ab21df3700843c8e9fca8f3872",
+    "codex-rs/hepta-intelligence/src/cell_head_candidate.rs": "3a4ee86d40ba7722c463a5f5ab0ada46292f9139",
+    "AGENTS.md": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+  },
+  "codec_paths": [
+    "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_head_codec_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_head_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_fence_codec.rs"
+  ],
+  "allocation_probe_exists": true,
+  "bazel_build_exists": true
+}
