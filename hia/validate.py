@@ -28,6 +28,8 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+if sys.flags.optimize:
+    raise RuntimeError("HIA qualification requires Python assertions; run without -O or PYTHONOPTIMIZE")
 
 from agent_run_context_report import admit_report as admit_agent_run_context_report
 

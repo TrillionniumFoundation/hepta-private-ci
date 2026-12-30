@@ -7,7 +7,11 @@ from pathlib import Path
 import signal
 import stat
 import subprocess
+import sys
 import time
+
+if sys.flags.optimize:
+    raise RuntimeError("HIA qualification requires Python assertions; run without -O or PYTHONOPTIMIZE")
 
 ROOT = Path(__file__).resolve().parents[2]
 
