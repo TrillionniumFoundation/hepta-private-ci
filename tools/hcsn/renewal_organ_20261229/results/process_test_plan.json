@@ -1,0 +1,267 @@
+{
+ "basis": "dd91c4658190dc67dd502ea745d7c7d1d3c554c7",
+ "program": "792dc9bf41777d5c8efddeb18e0a6383131359052f17481b21edc271546beb66",
+ "input": "647b897f45b1814634a9e2c85142d76b65c0f29a078f73b48b5a4bad0a88020d",
+ "models": [
+  "absent",
+  "alternate",
+  "bare",
+  "blend",
+  "bounded",
+  "causal",
+  "causal_live",
+  "clockoff",
+  "context",
+  "delayed",
+  "directguard",
+  "directlive",
+  "fixed",
+  "greedy",
+  "guarded",
+  "host",
+  "initial",
+  "isolated",
+  "lax",
+  "linked",
+  "live",
+  "local",
+  "memory",
+  "muted",
+  "name",
+  "online",
+  "order",
+  "own",
+  "owner",
+  "policy",
+  "relayed",
+  "retrieval",
+  "reverse",
+  "seed",
+  "selfedit",
+  "shift",
+  "short",
+  "shuffle",
+  "swap",
+  "swapped",
+  "unknown",
+  "window"
+ ],
+ "comparisons": [
+  "policy/seed",
+  "policy/short",
+  "policy/selfedit",
+  "policy/greedy",
+  "policy/online",
+  "policy/host",
+  "policy/clockoff",
+  "policy/reverse",
+  "policy/muted",
+  "policy/absent",
+  "policy/unknown",
+  "policy/name",
+  "policy/order",
+  "policy/retrieval",
+  "policy/blend",
+  "selfedit/seed",
+  "selfedit/greedy",
+  "greedy/seed",
+  "causal/seed",
+  "online/seed",
+  "online/short",
+  "online/causal",
+  "short/seed",
+  "bare/online",
+  "guarded/online",
+  "guarded/bare",
+  "guarded/short",
+  "guarded/causal",
+  "guarded/seed",
+  "guarded/directguard",
+  "context/policy",
+  "context/selfedit",
+  "linked/memory",
+  "linked/swap",
+  "bounded/local",
+  "bounded/linked",
+  "bounded/own",
+  "bounded/swapped",
+  "bounded/shift",
+  "window/local",
+  "window/bounded",
+  "window/owner",
+  "window/shuffle",
+  "window/delayed",
+  "window/policy",
+  "live/initial",
+  "live/policy",
+  "live/seed",
+  "live/short",
+  "live/selfedit",
+  "live/context",
+  "live/retrieval",
+  "live/blend",
+  "live/directlive",
+  "live/fixed",
+  "live/isolated",
+  "live/alternate",
+  "live/relayed",
+  "live/lax",
+  "live/window",
+  "causal_live/guarded",
+  "causal_live/online",
+  "causal_live/short",
+  "causal_live/causal",
+  "causal_live/seed",
+  "live/causal_live"
+ ],
+ "triads": [
+  "policy/selfedit/short",
+  "guarded/bare/online",
+  "context/selfedit/short",
+  "bounded/linked/local",
+  "window/linked/local",
+  "live/window/policy",
+  "causal_live/causal/guarded"
+ ],
+ "counts": "d56b2f547354644a4d5a5a04800a11bfc76502667c3925298cd1325efd56ade7",
+ "deps": {
+  "story_weights.py": {
+   "file": "story_weights.py",
+   "sha256": "81cb78131249a0fbd65a1c1a821272487dd004cca4455de3056b366f83a4ff52"
+  },
+  "eventfield_native.py": {
+   "file": "eventfield_native.py",
+   "sha256": "8eb88a3b6b84d733a541a887ff248377e9dc1d5978801f34a1ad09b9cd93a61a"
+  },
+  "eventfield.hepta": {
+   "file": "eventfield.hepta",
+   "sha256": "002d4eebfae516ae6e3bf41d257881b0455ce0c91ca3bc56d5299e783d808505"
+  },
+  "eventfield_build.py": {
+   "file": "eventfield_build.py",
+   "sha256": "451c9ad2fe18ba701ffc76d13b54c6793446eaeb69bc380bb816ba53ccdfef7b"
+  },
+  "story_cell.py": {
+   "file": "story_cell.py",
+   "sha256": "364e34b45c157390b7a4804b13453de42b9ccdd0c1c168f88ff7620d2025ec40"
+  },
+  "eventfield.b64": {
+   "file": "eventfield.b64",
+   "sha256": "8c0e1fe4a61828aa8344f3ee21f577db79f00675fd9cc2e37d019616e7d786ee"
+  },
+  "mq_synapse.py": {
+   "file": "mq_synapse.py",
+   "sha256": "0fdc9e515acfd043ab09ac510059df23e4ae96313dab3024bc6594626d32ff41"
+  },
+  "core_small.py": {
+   "file": "core_small.py",
+   "sha256": "571a0e8c50446892df68325a2208d1962fdec2da653b3ee0d224990dd7985da1"
+  },
+  "lexical_projection.py": {
+   "file": "lexical_projection.py",
+   "sha256": "5c872e5d1f6f06c1833d7c86643119f57069f8d63872214ec958cc9b80e608dc"
+  },
+  "lexical_head.json": {
+   "file": "lexical_head.json",
+   "sha256": "ef004a07432382da2a611a1abd567219f83782cebd816dacee8cf0a4e206a781"
+  },
+  "story_field.json": {
+   "file": "story_field.json",
+   "sha256": "986c9bf637086e18ab026f9b6bd8d1ffffe1009050397a8ba29caa85281d3d13"
+  },
+  "story_organ.py": {
+   "file": "story_organ.py",
+   "sha256": "be88ebf2466a78fb6b29bfc73266119a226a2c69099e2ae07f434999a6da7269"
+  },
+  "story_self.py": {
+   "file": "story_self.py",
+   "sha256": "7e72f75038682656550838ea4456f361df742f402ac7c61c74ca95f6331be04b"
+  },
+  "story_blind.py": {
+   "file": "story_blind.py",
+   "sha256": "e033606e736760af641f4097dc1571a2dde59cccdb4632186576e03f40050b2a"
+  },
+  "story_admitted.json": {
+   "file": "weights/story_admitted.json",
+   "sha256": "1285074ffedf516e216d8ea950ac8f1d67f91fa781300e1054917f108f2cc582"
+  },
+  "process_field.py": {
+   "file": "process_field.py",
+   "sha256": "c6206a3daa119db726db855db39c88ed558778a46e01ceed94afa6424f3632c5"
+  },
+  "process_tracker.py": {
+   "file": "process_tracker.py",
+   "sha256": "feb0ec1873eb04dffd809b288f91b96a3445cae907bf5cdc120f9c7369948d0f"
+  },
+  "process_search.py": {
+   "file": "process_search.py",
+   "sha256": "d0be3c3715f22a34f1837714cbc0042a5e5282eaff6e19eb8dedc68d377fb496"
+  },
+  "process_diagnose.py": {
+   "file": "process_diagnose.py",
+   "sha256": "f54673657f544851cfea4ea2147e0dcd8d6e788c2d7512c2036049cb18baa42a"
+  },
+  "process_readout.py": {
+   "file": "process_readout.py",
+   "sha256": "bb9c584589f3b31ae178eae902a37acd808b7af7c4a4bb715a9ecc0bee603e71"
+  },
+  "process_readout.json": {
+   "file": "weights/process_readout.json",
+   "sha256": "9c08ea931e4ad0a9ce990460317c9d0b227d78f1eb790d6828f083b3dff9ddae"
+  },
+  "process_online.py": {
+   "file": "process_online.py",
+   "sha256": "4b22fad5b96c58e7135257c18d91755839383f1005185a8ceb6b295f667e7a02"
+  },
+  "process_variants.py": {
+   "file": "process_variants.py",
+   "sha256": "c330513b0c0a596df196d781acab02b915e9a62f62724f8ba1de702c99588ad5"
+  },
+  "process_guarded.py": {
+   "file": "process_guarded.py",
+   "sha256": "5ca44a309e2bb651e17c66325c94134919b94f1f55d1696c97754ccb68bf30b2"
+  },
+  "process_place.py": {
+   "file": "results/processplace/process_place.py",
+   "sha256": "40947fca805916b16c8c9e7b870a74aaabe64acdeca14b492008876000cbd7c7"
+  },
+  "process_place_bounded.py": {
+   "file": "results/processplace/process_place_bounded.py",
+   "sha256": "357fcbd39cd40b99e101816046ba42a0eb6ac7106b60eaaa4d01f3bf08d067bf"
+  },
+  "process_place_window.py": {
+   "file": "results/processplace/process_place_window.py",
+   "sha256": "51576898b633756d8da5cf910d9f6c809b2df360ed5317d3208fcb29e584d8fb"
+  },
+  "process_life.py": {
+   "file": "process_life.py",
+   "sha256": "63cfdc620eecf4f83453400c7cb7e763d10ea777988ebedeeb54e03d2aff5245"
+  },
+  "process_live.py": {
+   "file": "process_live.py",
+   "sha256": "f42539a1bb6cf763beb5684608bf71791f2782e114146c02665002c3056e9718"
+  },
+  "process_blind.py": {
+   "file": "process_blind.py",
+   "sha256": "087a51fa3fe56b62b63fa3edd69000e44fa760651de66fd542af5a1576f66720"
+  },
+  "process_test.py": {
+   "file": "process_test.py",
+   "sha256": "792dc9bf41777d5c8efddeb18e0a6383131359052f17481b21edc271546beb66"
+  },
+  "propara_prior.py": {
+   "file": "results/propara/propara_prior.py",
+   "sha256": "d87a4739b7ac0a44b6f6fd777fc22adf3f946d85bcff60f1d914771e20fec797"
+  }
+ },
+ "search": "8d51c22aebd35f2367db795470a81dbf29f821fc1f780cecca1e6246827438ba",
+ "proposal": "081b89bf53c6b19ee7fb346ff00617b63da4d05a94a51a8f901c619a674811b4",
+ "guard": "0c4264d93ae6249074f8330f6faec3572d488d9defd7d62c4e99bcc2a106a7b5",
+ "banks": [
+  "a9dbde3c14b31d64f94b4034a1929e6e9bfbfaaf443610d2b05321cc9f8e5fb3",
+  "382b11d925f81d5987a62487163557899535050a524d18714a7b49799a261660",
+  "4b36f9f8d8db34cb94269eb8187dd42e363e3e806e38035a9cf3ad84ae187ccc",
+  "fbfebc4928357905ea931609c50bb1f2196e5fd4e2a35b417d35ec3b9d4eb9bc"
+ ],
+ "vote": "847426e06b26282eba6296ae8e9a2bb1084590cd3dd9cd58624193aee568c634"
+}
