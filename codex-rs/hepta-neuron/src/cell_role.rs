@@ -18,7 +18,9 @@ use crate::CellKernelV1;
 use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::CellStepInputV1;
+use crate::CellTemporalSplitKernelV1;
 use crate::NeuronRuntimeConfigV1;
+use crate::TemporalTraceConfigV2;
 use crate::canonical_cell_step_request_digest_v1;
 use crate::cell_kernel::sealed;
 
@@ -225,6 +227,12 @@ impl<K: CellKernelV1> CellKernelV1 for CellRoleKernelV1<K> {
             input.body_digest,
         )?;
         self.kernel.step(input, previous)
+    }
+}
+
+impl<K: CellTemporalSplitKernelV1> CellTemporalSplitKernelV1 for CellRoleKernelV1<K> {
+    fn temporal_split_config(&self) -> &TemporalTraceConfigV2 {
+        self.kernel.temporal_split_config()
     }
 }
 

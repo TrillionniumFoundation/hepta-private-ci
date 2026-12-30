@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::CellJournalPartitionV1;
+use crate::CellTemporalSplitKernelV1;
 use crate::cell_journal_codec::Reader;
 use crate::cell_journal_codec::put_digest;
 use crate::cell_journal_codec::put_u64;
@@ -31,9 +32,9 @@ impl TemporalTraceCheckpointV2 {
         put_digest(bytes, self.digest);
     }
 
-    pub(crate) fn decode_split_source(
+    pub(crate) fn decode_split_source<K: CellTemporalSplitKernelV1>(
         read: &mut Reader<'_>,
-        source: &CellJournalPartitionV1<TemporalTraceConfigV2>,
+        source: &CellJournalPartitionV1<K>,
     ) -> Result<Self, CellExecutionError> {
         let mut checkpoint = Self {
             config: read.digest()?,
@@ -48,7 +49,7 @@ impl TemporalTraceCheckpointV2 {
             digest: Digest32::ZERO,
         };
         let width = read.count(/*bound*/ 256)?;
-        if width != source.definition.native.width {
+        if width != source.definition.native.temporal_split_config().width {
             return Err(CellExecutionError::JournalCorrupt);
         }
         checkpoint.trace_q61 = (0..width)
@@ -59,9 +60,9 @@ impl TemporalTraceCheckpointV2 {
         Ok(checkpoint)
     }
 
-    pub(crate) fn check_split_source(
+    pub(crate) fn check_split_source<K: CellTemporalSplitKernelV1>(
         &self,
-        source: &CellJournalPartitionV1<TemporalTraceConfigV2>,
+        source: &CellJournalPartitionV1<K>,
     ) -> Result<(), CellExecutionError> {
         if self.sequence == 0
             || self.monotonic_micros == 0
@@ -90,16 +91,17 @@ impl TemporalTraceCheckpointV2 {
         )
     }
 
-    pub(crate) fn split_exact(
+    pub(crate) fn split_exact<K: CellTemporalSplitKernelV1>(
         &self,
-        child: &CellJournalPartitionV1<TemporalTraceConfigV2>,
+        child: &CellJournalPartitionV1<K>,
         indices: &[usize],
         migration_binding: Digest32,
     ) -> Result<Self, CellExecutionError> {
-        if indices.len() != child.definition.native.width || migration_binding.is_zero() {
+        let native = child.definition.native.temporal_split_config();
+        if indices.len() != native.width || migration_binding.is_zero() {
             return Err(CellExecutionError::InvalidInput);
         }
-        let config = child.definition.native.digest()?;
+        let config = native.digest()?;
         let bytes = (7 * 32 + 3 * 8 + indices.len() * 16) as u64;
         if bytes > child.definition.runtime.resource_envelope.checkpoint_bytes
             || bytes > child.definition.max_resident_bytes

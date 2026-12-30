@@ -5,17 +5,19 @@ use codex_hepta_types::StableId;
 
 use crate::CellScopeV1;
 use crate::CellTemporalSplitChildV1;
+use crate::CellTemporalSplitKernelV1;
 use crate::JournalAnchor;
+use crate::TemporalTraceConfigV2;
 
 /// Exact split selection to freeze through the original source journal.
 /// The host authenticates the owner and retains the complete child definitions.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellTemporalSplitFenceRequestV1 {
+pub struct CellTemporalSplitFenceRequestV1<K: CellTemporalSplitKernelV1 = TemporalTraceConfigV2> {
     pub scope: CellScopeV1,
     pub source_operation_id: StableId,
     pub source_request_digest: Digest32,
     pub migration_operation_id: StableId,
-    pub children: Vec<CellTemporalSplitChildV1>,
+    pub children: Vec<CellTemporalSplitChildV1<K>>,
     pub expected_genesis_digest: Digest32,
 }
 

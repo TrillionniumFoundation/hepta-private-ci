@@ -578,3 +578,6 @@ mod parent_fence;
 
 #[path = "cell_parent_fence_fault_tests.rs"]
 mod parent_fence_faults;
+
+#[path = "cell_temporal_role_split_tests.rs"]
+mod roles;

@@ -112,6 +112,7 @@ pub use cell_role::CellRoleEncoderV1;
 pub use cell_role::CellRoleKernelV1;
 pub use cell_split_typed::CellTemporalSplitChildV1;
 pub use cell_split_typed::CellTemporalSplitGenesisV1;
+pub use cell_split_typed::CellTemporalSplitKernelV1;
 pub use cell_split_typed::CellTemporalSplitReceiptV1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
