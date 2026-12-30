@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.hcsn-pen-phase-ablation.finish.v1",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "tested_result_sha256": "53fdcd5207e278fcc66645f573267f7d094fa54877fa616feb818031a02e9aa6",
+  "started_at_utc": "2026-12-30T01:18:25.310849+00:00",
+  "commands": [
+    {
+      "label": "fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 12.113904081008513,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 3592,
+        "sha256": "2729ec5f73e6863397a482d2aaed0dca8bc390b1c1bc01dcde89cc34b61c2d90"
+      },
+      "changed_from_previous": []
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.31283135199919343,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed_from_previous": [
+        "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+        "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+        "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs"
+      ]
+    },
+    {
+      "label": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.006659714999841526,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed_from_previous": []
+    }
+  ],
+  "test_rerun_after_fix_or_format": false,
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 8727,
+      "sha256": "96556e5478a8357f36ca69f6b62ce9ead7fd5367824cb51acf53ca5cb0c82913",
+      "git_blob": "80c809ea7be5e3fcd0ef7b2ebc9182c6fc2acf26"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 10048,
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "git_blob": "df47693f97347b2338eb64f2ca19469611357c32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "bytes": 2112,
+      "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a",
+      "git_blob": "1e7f2f11c2f2663088a336e92ab47d908c6cd036"
+    }
+  ],
+  "git_status": "?? codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs\n?? codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/\n",
+  "files": [
+    {
+      "path": "FINAL_SOURCE.zip",
+      "bytes": 7322,
+      "sha256": "f8e025f1a5d4838a24b30d06a25d0712c1096e1020fdfa6671141280b766044e"
+    },
+    {
+      "path": "FORMAT.patch",
+      "bytes": 10208,
+      "sha256": "57687e608315442cdb47610a8d52cfd40b7ada86afd13f8ffe2ca99e255f1207"
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 21753,
+      "sha256": "2bfa66292c0a83c2ba2eb72194f07002ad0daa173be1c8f79ee701590d8af9e3"
+    }
+  ],
+  "finished_at_utc": "2026-12-30T01:18:37.791367+00:00"
+}
