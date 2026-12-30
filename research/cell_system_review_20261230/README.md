@@ -8,11 +8,11 @@
 
 **Hepta 可以继续发展为以 Cell 为基本单位、具有持续状态、局部适应与结构分化的 AI 系统。当前已有相应工程基础，但没有完成通用 RSI，也没有证据证明全面超越现存 Agent 范式。** 能修改参数、能生成后继、后继任务表现提高、改进器自身效率提高，是四个需要分别验证的层次。最终目标应保持；状态报告不能越过实际结果。
 
-**干细胞宜采用统一发展与生命周期合同，下面容纳异质数值内核。** 当前优先比较共享表征内核、HCSN/Temporal 时间内核，并保留独立的精确记忆状态。HCSN 是有实际计算和解析结构的候选，尚未被证明是所有任务的最佳唯一内核。七族保留为工程基线：PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN；Communication 横跨七族。通过等预算的 K=1、3、5、7、可增长 K 对照决定是否增减，不能从生物学直接推出七这个数字。
+**干细胞宜采用统一发展与生命周期合同，下面容纳异质数值内核。** 当前优先比较共享表征内核、HCSN/Temporal 时间内核，并保留独立的精确记忆状态。HCSN 是有实际计算和解析结构的候选，尚未被证明是所有任务的最佳唯一内核。七族保留为工程基线：PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN；Communication 横跨七族。先用等预算的 K=1、3、5、7、可增长 K 对照选择数值共享与分化粒度；canonical 族数调整还需端口、状态、更新规则及职责合并的相应证据，不能从生物学或数值共享结果直接推出七这个数字。
 
 **现有 framework 的模块边界值得保留，需要定向重构接线和数据流。** 40 个 canonical modules、现有 CNS、TaskFlow/Neural Circuit、typed Cell、单 writer、journal、witness、ledger、artifact/adoption owner 已具备关键职责。优先将这些 owner 接通，不能再建立一个同时拥有执行、记忆、学习、评价和权限的万能控制器。
 
-本轮有两项可执行增量：打开已运行 population 的泛型更新提案入口；让冻结有限图真正逐步调用已有 HIA 原生核并持续使用其返回状态。另给出状态—可塑性耦合条件推导和 2,000 组精确有理数检查。它们分别解决接口、执行和分析问题，不互相替代为整体能力结论。
+本轮执行从 population 的泛型更新入口和有限 HIA 图回放继续推进到 typed Worker、ObjectiveStart 原材料交接及 head 数值求解依赖。最终组合源码已在 ROG 原 workspace、原锁和默认 features 下通过四个受影响包的 **1,053 项测试**，另有 **6 项原有 ignored 测试**。研究部分给出了真实 HCSN 精确流、完整开放输入堆栈及四类矩阵/bias 参数扰动的条件证明，并将状态—可塑性小增益判据实现为取得独立机器语义验证、实际运行 448 次的 HIA 原语。各项接口、证明、有限执行与任务收益按实际范围分别报告。
 
 ## 2. 审计覆盖与项目原方向
 
@@ -55,7 +55,17 @@ Direct Stem V2 来源兼容修复已进入正式 tools 源码，并保存一次 
 | ACT / ActionProposal | 类型化 proposal、decision receipt、推理准入与重放 | 接现有 effect owner 执行动作；幂等、取消与恢复；HIA 只计算受约束候选 | 原始任务—真实环境变化—独立结果一致，重放不重复外部效果 |
 | LEARN / Plasticity | 资格迹/时间信用、受限权重编辑、泛型提案及 ledger | 真实 `CellUpdatePortV1`、稳定/快速参数块、局部更新、重要性/不确定性、再生/分化；原生 head 求解再到更深核 | 新任务学习速度、旧能力保持、全部成本、采用/保持、下一请求实际消费 |
 
-详细实现和调用链见 [IMPLEMENTATION_AUDIT.md](IMPLEMENTATION_AUDIT.md)。近期重点是 PRED/MEM/LEARN 与真实 CTRL/ACT 反馈串联，而非给七族分别复制完整模型。Communication 继续作为跨族类型化端口和资源能力。胶质/稳态启示可以由 VERIFY 监测、LEARN 调整、CTRL 分配预算完成，不为生物名词增加无独立职责的第八族。
+详细实现和调用链见 [IMPLEMENTATION_AUDIT.md](IMPLEMENTATION_AUDIT.md)。逐族研究假说、数值输入、HIA 迁移切片、K 消融和验收顺序见 [CELL_HIA_IMPLEMENTATION_PLAN.md](CELL_HIA_IMPLEMENTATION_PLAN.md)。近期重点是 PRED/MEM/LEARN 与真实 CTRL/ACT 反馈串联，而非给七族分别复制完整模型。Communication 继续作为跨族类型化端口和资源能力。胶质/稳态启示可以由 VERIFY 监测、LEARN 调整、CTRL 分配预算完成，不为生物名词增加无独立职责的第八族。
+
+### 七族已有任务结果与递归增益
+
+进一步逐项读取固定 robust-credit `f564ad39` 的原始摘要后，可以确认真实模型、拟合、采用和冷恢复已经发生；结果分属不同版本、宿主和任务，尚不能拼成同一普通生产请求中的七族学习系统。实际学习器包括 TF-IDF/路由逻辑回归、ExtraTrees、参数记忆和 Rust 终端头；相关路由试验中的 Qwen2.5-0.5B 始终冻结。HIA 承担部分读出、距离、混合与表决。完整逐族/多代矩阵、固定提交链接和原摘要身份见 [SEVEN_FAMILY_EMPIRICAL_REVIEW.md](SEVEN_FAMILY_EMPIRICAL_REVIEW.md)。这里是历史材料审阅，不是本轮重跑。
+
+最有信息的结果是 REG125 八代：双层继承在 4,160 题中答对 3,250，实际采用第 3、5 代，比冻结版本多 25 题；全 A ExtraTrees 为 3,265，直接采用为 3,260。最终旧题保持 2,849/3,640，双清为 2,854。外层三权重始终各小于半数，硬表决落在同一个多数决区域，因此清空外层后的提交动作、B 选择和保留结果全部相同。外层参数在变化，但本试验不能识别其递归贡献。固定三速度与 B 门的 REG128 全知外层上界也只有 3,257；继续扫描同一个外层权重空间不能解决这一受限对象的强基线缺口。
+
+其他结果同样需要用于选择机制：MEM 128 个新种子均达到 80 行、无一达到 128 行，且所测 HIA 读出的总 CPU 高于精确表和浮点；CTRL 的 24 组实际终端流程全部完成，但 C 仅 10/24，唯一采用把 C 改错；ACT 的 128 路恢复完成且平均更快，八批仍全部超过 4 秒；四代时间序列的预测改善存在，重置却保留其差额的 94.39%，同父本互换未支持更新器继承优势。REG130 在该固定快照只有计划，没有结果。
+
+这些数据支持下一轮优先改进**可执行候选空间、任务信用和更新器可辨识性**。在读取最终任务标签前，应先验证新/旧更新器确实产生不同的候选或概率输出；随后在共同父代、可见信息与总预算下比较任务收益和保持。已有工程完成数、参数变化量和增加代数都不能替代这一步。
 
 ## 4. 干细胞选择：统一合同与可比较内核
 
@@ -79,8 +89,8 @@ HCSN 当前主研究候选是输入条件化的两状态 phase-type renewal：
 保留快路径：类型化输入→既有 inference worker→Cell step→受约束决策→现有 effect owner。慢路径：独立 outcome→因果信用/冻结数据集→有界候选→独立评价→artifact/adoption owner→下一快照。结构出生/分裂/合并再走更慢的迁移事务。持续状态、学习参数、逻辑身份、部署进程和数据所有者分别建模。
 
 1. 以 main 的 Q61、typed/mixed、历史查询、精确 genesis 和 durable parent fence 为共同底座。
-2. 审阅移植 typed-worker 的泛型 bridge；普通启动必须有具体消费者，而不止行为测试调用。
-3. 移植 objective 原材料交接与 model-pin，保证真实任务材料和下一模型身份可追踪。
+2. 精确移植 typed-worker 的泛型 bridge；普通启动仍需完整生产配置和具体消费者。移植范围与原 workspace 资格见 [typed_worker_integration](typed_worker_integration/)。
+3. 精确移植 ObjectiveStart 原材料交接，另行接续 model-pin 与后继消费；原材料接口的源兼容性变化、真实认证/持久化顺序和 provider 重试语义见 [objective_handoff_integration](objective_handoff_integration/)。
 4. 提取 robust-credit 的 opt-in factory/learning-owner，并接一个真实任务结果适配器；配置完整后验证默认发布入口。
 5. 使用本轮 population 更新入口实现真实 learner；候选生成仍不直接采用，学习和评价材料保持分离。
 6. 将选定 HCSN profile 接为生产 kernel，冻结实际 buffer、状态、参数、时钟、trap、checkpoint 与迁移 ABI。
@@ -93,9 +103,17 @@ HCSN 当前主研究候选是输入条件化的两状态 phase-type renewal：
 | 项目 | 实际交付 | 证据范围 |
 |---|---|---|
 | population 更新入口 | 12 行 `CellPopulationRunV1::propose_update` 委托原合同，四项持久化回归 | 原 owner 可达；不暴露 journal，不自动采用；测试 learner 不是训练 job |
-| Rust 限定验证 | 三个原包源码/manifest 逐字节保留，原锁依赖身份投影；395/395 passed、0 skipped | 原 workspace 依赖获取先失败；限定 harness 不能冒充全 workspace 通过；fix/fmt 状态见实现报告 |
+| 初段 Rust 限定验证 | 三个原包源码/manifest 逐字节保留、原锁依赖身份投影；395/395 passed | 原 workspace 依赖获取先失败；保留原失败与限定结果，不与后续原 workspace 数量相加 |
+| 泛型 typed Worker | 保留 Sparse 旧接口，新增 generic dispatch/recover/reader | 原 workspace 全包 191/191；实际 Q61 低位、mixed sibling、独立 PID 恢复和原控制记录保持 |
+| ObjectiveStart 原材料交接 | 原认证/持久化/回读后借用材料；拒绝 provider 返回替换 | Agentd 334、Worker 191 通过；6 个原 ignored；默认 provider 仍为 None，公开 Rust trait 新增参数 |
+| head 数值闭包 | strict codec、值域分析、typed 地址、有界单坐标及实际 loss | 30 项新增原配测试；207 个畸形编码输入均分配前拒绝，有效输入确实分配并解码 |
+| 最终组合源码包验证 | Neuron 410、Intelligence 118、Agentd 334、Worker 191 全通过 | 合计 1,053 passed、6 原 ignored；原锁/默认 features/原 just test profile；不是完整 workspace 全套 |
 | HIA 有限图真实执行 | 32 条轨迹、13,440 个事件、53,760 次 native 调用，32/32 状态摘要一致；9 项行为测试通过 | 下一事件使用实际 native 返回值；host 仍负责调度；不是新独立机器证明或自然任务收益 |
 | 状态—参数推导 | 明确耦合稳定条件、慢提交周期矩阵与误差界 | 2,000 组精确有理检查：1,280 稳定、160 临界、560 不稳定；未实测真实 HCSN 全域增益 |
+| 实际 HCSN 流与堆栈 | 精确流、共同下三角 T、加权收缩及普通范数 C | 高精度有限检查、150 个 Fraction 矩阵与 4,800 个幂界；没有环境反馈/任意 G 的完备结论 |
+| 四类矩阵/bias 参数列 | 含 gate/out 与下层残差参数传播 | 64 个 profile、160 个层列、1,408 项精确比较；逐层检查发现只看最大 alpha 会漏错 |
+| 真实 checkpoint 分析 | 32 tensor、37,212 F32 身份一致；精确有理范数和参数域上界 | 未训练 smoke，零 forward/训练/native；保留 C≈48,304，不将 879 包络阈值当实际收敛时间 |
+| HIA 小增益核 | 19 操作、真实 Core/object/ELF 独立 lowering 与编码检查 | 448/448 实测；首次加载前失败调用 0 次；限定标量 profile，不作默认采用规则 |
 | GOV-02 复核 | 主干已有严格回执分类；12 项已有回归与 inventory 通过 | 初次失败是 sparse 缺内容；没有为通过而修改分类器 |
 | development gate | 补齐 54 个已有 HEAD 小文件后 exit 0 | 总 500,795 字节，原字节不变；不是新增实现，也不代替 Rust 或模块 registry |
 
@@ -103,11 +121,71 @@ HCSN 当前主研究候选是输入条件化的两状态 phase-type renewal：
 
 集成到 `2d7c12b2` 后，254 个测试源码/包文件仍逐字节相同；完整候选的 development gate 再次返回 PASS，57 个原有输入保持原字节，且 97 个变更文件通过 500 KiB 大小检查。记录见 [publication_checks](publication_checks/)。后续记录提交仅保存验证结果；不将本地检查称为远端 CI 通过或 main 已合并。
 
+后续原 workspace 阶段的完整命令、包结果、文件身份、未运行的 ignored 项与依赖缓存恢复，见 [typed_worker_integration](typed_worker_integration/)、[objective_handoff_integration](objective_handoff_integration/)、[numeric_head_integration](numeric_head_integration/)。6 个 skipped 均来自未修改的原声明：两项显式 cognitive-write profile、两项模型 provider smoke、一项由父测试调用的子进程入口、一项显式历史/并发 profile；没有为凑零跳过而修改配置或强行运行外部条件测试。
+
+最终四包 scoped `just fix` 和 `just fmt` 均 exit 0。fix 自动把一个范围外旧文件的两处闭包改成方法引用；实际 diff 与前后身份已封存，该无关文件恢复原已测试字节后再 fmt 成功。最终 31 项集成源码、原 Cargo/lock 与 8 项构建配置均与测试时完全一致；没有在 fix/fmt 后重跑测试。已有 warnings 保留，未声称零 warning。详见 [最终源码核对](numeric_head_integration/final_validation/FINAL_SOURCE_RECONCILIATION.json)。
+
 严格 module registry 仍因 `codex-hepta-compiled-use` 无明确 owner 返回 1。它目前是 proposal-only scaffold，没有完整产品消费者；存在多个概念交集但缺少唯一归属依据。保留真实失败，不通过任意注册掩盖架构选择。完整依据和三条关闭路线见 [MODULE_OWNERSHIP_REVIEW.md](MODULE_OWNERSHIP_REVIEW.md)。
 
 ## 7. 从理论条件到真实 RSI 的研究路线
 
 本轮条件比较系统为 `[[q,a],[b,p]]`，0≤q,p<1，a,b≥0 是非负有效误差增益。谱半径小于 1 当且仅当 `(1−q)(1−p)>ab`。在固定系数、周期末共同旧快照语义下，每 k 步提交一次学习，其稳定阈值不变。它说明学习频率控制需要与两条交叉增益一起设计。真实 gate/reset、量化和结构迁移仍需各自给出适用域。比较系统的稳定性是实际系统的充分分析工具，保守上界不通过不能证明实际系统必然不稳定。
+
+### 真实 HCSN 流与完整堆栈的新增条件结论
+
+针对固定 main 的实际 Direct Stem 方程，已经逐项推导通道分支、合法状态盒、冻结率精确流、等速率极限及输入/时间增益。局部两状态初态增益满足 `q≤exp(−Δ/2)`；默认最短时长给出解析上界 `exp(−Δ_min/2)`，数值约 0.9753099120283327；严格可执行的有理上界使用参数推导 P12 包络。源码近等速率分支的三次级数误差与浮点误差另行处理，精确实数公式不直接等于机器执行。独立 80 位 Decimal、RK4 与扰动检查的有限结果保存在 [flow_gain_validation](flow_gain_validation/)。
+
+更强的结论来自真实同 token 层序：固定有限权重、正且有限的合法残差尺度、正 RMS ε、正最短时长、合法初态、两条轨迹接收相同外部输入且没有 head/环境反馈时，全堆栈存在共同的非负下三角比较矩阵 T，`ρ(T)=max(q_l)<1`。任选 `max(q_l)<r<1`，可递归构造正权重 v，得到
+
+\[
+\|S_n-\widetilde S_n\|_\infty
+\le C r^n\|S_0-\widetilde S_0\|_\infty,
+\qquad C=\frac{v_{\max}}{v_{\min}}.
+\]
+
+这保留了短期放大的可能性和普通物理范数下的瞬态系数 C；没有把局部 q 冒充全栈单步增益。150 个精确有理比较矩阵中有 111 个普通单步范数大于 1，仍满足各自的加权收缩及 4,800 次矩阵幂上界检查。完整证明与独立审阅见 [HCSN_FLOW_GAIN_DERIVATION.md](HCSN_FLOW_GAIN_DERIVATION.md) 和 [HCSN_CASCADE_REVIEW.md](HCSN_CASCADE_REVIEW.md)。
+
+工程含义是先分别资格化开放输入状态核、学习映射和环境反馈，再在共同范数与时间顺序下组合。这个条件证明没有覆盖参数学习、输出采样反馈、reset、迁移或结构变化；相应比较增益仍需从具体生产对象取得。精确 MEM 可由独立持久状态承担，不能把所有长期事实只寄托于衰减痕迹。
+
+### 参数扰动、跨层传播与真实 checkpoint
+
+进一步固定共同合法参数域、输入投影、RMS ε、残差尺度和时间区间，推导覆盖 drive、time、gate、out 四类矩阵与 bias 的参数列。每层状态误差及下层残差输入误差分别满足
+
+\[
+e_l^+\le q_l e_l+K_l\delta x_l+U_l\delta\theta,
+\qquad
+\delta x_{l+1}\le R_l\delta x_l+S_l e_l+J_l\delta\theta.
+\]
+
+递推 \(D_1=0,\ D_{l+1}=R_lD_l+J_l\) 后得到完整参数列 \(A_l^{par}=U_l+K_lD_l\)。沿共同权重 v 可取 \(\alpha=\max_l A_l^{par}/v_l\)，从而获得参数路径扰动的输入到状态误差界；不能只计算局部 drive 项。完整公式、假设与独立审阅见 [HCSN_PARAMETER_GAIN_DERIVATION.md](HCSN_PARAMETER_GAIN_DERIVATION.md)、[HCSN_PARAMETER_GAIN_REVIEW.md](HCSN_PARAMETER_GAIN_REVIEW.md)。
+
+[parameter_gain_validation](parameter_gain_validation/) 使用另一条增广基底展开路径，64 个有理 profile、160 个层参数列、192 个参数探针及 1,408 项精确比较全部通过。对 gate、out matrix、out bias、下层参数传播的四类故意遗漏，各有 47 个 profile 检出逐层错误，其中 41 个的最终最大 alpha 仍未变化。后续验收必须保留逐层路径，单看最大值可能漏错。这是有限精确代数核对，连续域结论来自前述证明。
+
+随后读取 ROG 原有 Direct Stem smoke 的实际参数原件。32 个 tensor、37,212 个 F32 值的原始 payload SHA、形状、格式、有限性与私有 manifest 身份全部一致。对既定研究域计算精确有理行和与上界，结果如下；原权重没有修改，私有原件没有进入 Git 或 Library。
+
+| 量 | 实际权重导出的保守分析界 |
+|---|---:|
+| RMS 整数上界 | 8001；按实际 ε 的二进制值，8000 不足 |
+| 普通最大范数单步状态比较增益 | 约 590.0388231 |
+| 普通最大范数参数到状态增益 | 约 65974.1775135 |
+| 共同加权 gamma | 约 0.9878046256 |
+| 同一加权 alpha | 约 8.8875 |
+| 普通范数换算常数 C | 约 48304.18349 |
+| 该包络首次满足 \(Cr^N<1\) 的 N | 879；相邻整数条件以精确比较确认 |
+
+这些数是具体权重和共同参数域下的理论上界，不是实际 Jacobian 或序列误差测量；879 不是实际收敛时间。原模型是未训练的解析赋权 smoke，不是已训练的 foundation model。研究 caps 等于观测范数，零 out bias 的 cap 也是零，尚不是生产更新域。beta/p 保持未知，未用这组不完整增益调用 guard。完整读入身份、运行记录、逐 tensor 检查、系数和边界见 [checkpoint_gain_profile](checkpoint_gain_profile/)。该轮没有 forward、训练或 native 调用。
+
+### HIA 小增益原语
+
+[hia_small_gain](hia_small_gain/) 将 `(1−q)(1−p)>αβ` 写为四参数 Q24 HIA 原语，输出严格成立、合法但不成立、域外三个状态。合法域内两侧乘积均在 u64 内，向上量化增益后通过仍是实数比较条件的充分条件。其 19 操作 Core 已经由真实 HIA 服务生成 x86_64 ELF，并取得 exact retained Core/object/ELF 的独立 `lowering_refinement` 和编码检查。检查范围是一函数、无符号标量、无环 Safe Core，含明确 ABI/加载器/模型假设；不是完整 HIA 语言或 borrowed-buffer 路径的证明。实际运行 448 次，448/448 与冻结整数期望匹配；首次加载前的宿主常量兼容失败调用 0 次，旧记录保留。
+
+该充分判据只适用于约定的共同范数、参数域和更新顺序。HOLD 的 p=1 不满足严格双变量收缩前提，不能由此否定持久记忆或合法的参数保持，也不能把此核当成所有学习分支的统一准入规则。模型真实四个增益、采用和任务收益仍需各自证据。
+
+对当前 Action 单坐标 solver，还能从实际源码进一步得到：若完整参数域允许某个未更新坐标在同一状态、其他数值坐标和行材料不变时独立变化，而调用方只采用该候选或保持原参数，则统一参数 Lipschitz 上界 p 必须至少为 1。它完整保留 Value/Uncertainty，不能要求这些差异自动消失。这个下界不表示系统不稳定；参数保持时可以使用状态扰动界，以及固定真实整数 loss 严格下降的成功采用次数上界。完整合法域、参数对象区别和证明见 [HEAD_UPDATE_STABILITY_REVIEW.md](HEAD_UPDATE_STABILITY_REVIEW.md)。
+
+### 真实 head 学习的接口缺口
+
+[CELL_UPDATE_ADAPTER_AUDIT.md](CELL_UPDATE_ADAPTER_AUDIT.md) 已把现有 ledger、terminal learner、plasticity、artifact owner 与 donor 的精确 head 求解器逐项对应。[numeric_head_integration](numeric_head_integration/) 已精确移植 codec、值域分析、typed 地址 materializer、单坐标 proposal 与实际 trunc0 loss 检查。生产适配还需要真实特征/目标行、明确 parameter ID→head 坐标、可读取的 credit profile 和实际训练成本。当前 terminal owner 只提供已选择动作的真实终局值，不能给未观察动作补 0 再当作完整监督。prepared head 字节、durable publication、独立采用和下一任务消费分别有原 owner 边界，不新增万能学习 owner。
 
 任务收益和递归效率另设评价。定义固定总预算 B 下的改进效率
 
@@ -125,4 +203,4 @@ G_B(S)=\mathbb E_\tau[J_\tau(Improve(S,\tau,B))-J_\tau(S)].
 
 [BLOCKERS_AND_EXECUTION_PLAN.md](BLOCKERS_AND_EXECUTION_PLAN.md) 将生产接入、真实 learner、持久 HCSN、七族功能收益、完整 HIA 路径和递归效率分别列出完成条件。优先固定只读检索—多步工具任务族，在真实观测/动作/结果上闭合全过程，再扩大到多模态和更长持续任务。保留未通过结果用于决定内核与分化，不把一个小 benchmark 的改善改写成通用优势。
 
-本次未创建定时续研任务。没有可调用的 HeptaRuntime/Colab/Kaggle 连接，因此本轮新执行使用本地 CPU；历史 Colab 记录明确按历史记录处理。实际研究与测试日志可复查，本报告不声明已连续运行 40 小时，也不声明所有 RSI blocker 已关闭。
+本次未创建定时续研任务。首批验证使用本地 CPU，后续通过 `h` 在 ROG 的独立 checkout/target 完成原 workspace 受影响包验证；真实 HIA 服务完成编译和独立检查。恢复原锁缓存、清理本任务可再生构建产物的对象及前后身份均保留，没有改锁或清理其他任务。尚未取得本轮 Colab/Kaggle 执行回执，不能据此声称整个 HeptaRuntime 不可用。历史远端结果按历史材料处理。实际证明、运行和失败日志均可复查，本报告不声明已经持续执行 40 小时或所有 RSI blocker 已关闭。

@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.cell.followup-formatting-scope.v1",
+  "authored_report": {
+    "path": "research/cell_system_review_20261230/HCSN_PARAMETER_GAIN_DERIVATION.md",
+    "before_sha256": "21ae5d8a80cbd66dbb7afd4e93cc0a6bc8905b8717960c4ea5595b6330f9e6e0",
+    "after_sha256": "7348afa41036094917b47cf31b36266ccdcce8c09330c8b032d987e0a42d9119",
+    "change": "Remove one redundant trailing newline only"
+  },
+  "checks": "git diff --check scoped to Rust, Python and Markdown, excluding immutable DERIVATION_AT_RUN.md and numeric_head_integration/REVIEW.md (contains exact unified-diff context spaces)",
+  "retained_evidence": "Unified patches contain required context spaces; logs and frozen snapshots retain original bytes and are checked by identity instead of rewriting them for whitespace style",
+  "ci_or_repository_rules_modified": false,
+  "tests_repeated": 0
+}

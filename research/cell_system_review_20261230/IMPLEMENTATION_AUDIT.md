@@ -1,6 +1,7 @@
 # Cell 实现审计：七族接线、状态继承与 population 学习入口
 
 日期：2026-12-30（America/New_York）。源码基线：`adb081b28a1daa46552f022510e37db7a520270b`。
+本文件保留初次审计和 population 阶段的实际状态。后续泛型 Worker、ObjectiveStart 材料与 head 数值依赖已在同目录的 integration 材料中继续推进；原 workspace 验证及最新开放项以 [README.md](README.md) 为入口。下文历史“尚未”不覆盖这些随后取得的增量。
 本文件是全仓审计中的实现分报告，深入追踪 `hepta-types`、`hepta-neuron`、`hepta-runtime`、`hepta-learning-ledger`、`hepta-infer-core` 的 Cell 合同与调用链，并向 Agentd 和 infer-worker-host 查找实际消费者。下文 crate 短路径以 `codex-rs/` 为根。文件清单、关键路径阅读和局部测试不等于全仓逐行验证。外部学科研究与云端实验由本目录其他报告负责。
 
 ## 1. 当前判断与本轮实质修改
