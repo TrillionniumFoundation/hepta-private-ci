@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.exact_head.optimum.protocol.v1",
+  "frozen_at_utc": "2026-12-30T19:27:37Z",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "purpose": "Determine the exact minimum physical head update for the already frozen acceptance margin, without changing the prior candidate or running a model.",
+  "constraint_order": "Group ascending, then competitor slot ascending excluding each bound target slot; 6 groups x 6 competitors.",
+  "features": "Original captured_h3 binary32 values, represented as exact rationals. Fixed original physical head base_w3+B3*A3 using exact stored factors.",
+  "margin": "1/1024",
+  "solver": "Standard nonnegative dual active-set with exact LDL positive-definiteness check, Bareiss principal solves, smallest-index positive reduced-gradient entry and exact first-zero exits.",
+  "max_working_set_solves": 256,
+  "solver_time_budget_seconds": 120,
+  "scientific_process_timeout_seconds": 240,
+  "required_result": "All 36 exact slacks >=0, all exact multipliers >=0, exact complementarity and exact primal-dual equality. Any limit or failed condition remains incomplete.",
+  "forbidden_adaptations": [
+    "Do not change margin or constraints",
+    "Do not truncate singular directions or clip multipliers",
+    "Do not change source after reading real input in this run",
+    "Do not store or install a new model candidate",
+    "Do not perform a native forward",
+    "Do not rerun after a scientific failure"
+  ],
+  "resources": {
+    "preferred_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "provider": "colab",
+    "threads": 1,
+    "planned_private_input_count": 1,
+    "planned_private_input_bytes": 2284766,
+    "source_bytes_limit": 262144,
+    "task_timeout_seconds": 600
+  },
+  "publication": {
+    "public": "Method, frozen source, controls, bounded result intervals and complete status.",
+    "private": "Exact D/Gram/rhs/multipliers/slacks/pivots/active-set history, input identity and source identity."
+  },
+  "scope": "Known fixed captured-H3 real-valued physical head on already exposed training groups; not native/storage qualification, generalization or unknown full-model identification."
+}
