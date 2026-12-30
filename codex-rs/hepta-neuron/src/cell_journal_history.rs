@@ -11,8 +11,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use super::CellOwnerJournalV1;
-use super::HEADER_BYTES;
 use super::MAX_JOURNAL_BYTES;
+use super::apply_frame;
 use super::initial_owner;
 use super::next_anchor;
 use crate::AnchorWitnessStore;
@@ -26,7 +26,6 @@ use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
 use crate::SparseConfig;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
-use crate::cell_journal_codec::apply_record;
 
 const MAX_QUERIES: usize = 64;
 // Sum of original commit payloads and bounded numerical checkpoint encodings.
@@ -134,7 +133,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             if length != self.length {
                 return Err(CellExecutionError::CommitUncertain.into());
             }
-            if !(HEADER_BYTES as u64..=MAX_JOURNAL_BYTES).contains(&length) {
+            if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
             self.file
@@ -144,11 +143,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             self.file
                 .read_exact(&mut bytes)
                 .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-            if bytes[..HEADER_BYTES] != self.header {
+            if bytes[..self.header.len()] != self.header {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
             let mut owner = initial_owner(&self.specs)?;
-            let mut offset = HEADER_BYTES;
+            let mut offset = self.header.len();
             let mut head = None;
             let mut checkpoints = vec![None; queries.len()];
             let mut output_material_bytes = 0_usize;
@@ -193,7 +192,17 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                 let before_revision = query
                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
                     .transpose()?;
-                apply_record(payload, &self.specs, &mut owner)?;
+                apply_frame(
+                    payload,
+                    &self.specs,
+                    &mut owner,
+                    &super::FrameContext {
+                        header: &self.header,
+                        previous: head,
+                        anchor,
+                    },
+                    self.genesis.as_ref(),
+                )?;
                 if let Some((index, query)) = query {
                     if anchor != query.commit_frame_anchor {
                         return Err(ReadFailure::Query(CellExecutionError::OperationConflict));

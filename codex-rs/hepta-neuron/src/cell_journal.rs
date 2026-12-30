@@ -1,7 +1,8 @@
 //! One host-owned journal for many independently scoped Cell state partitions.
 //! The host supplies an exclusive regular file and an independent durable
-//! AnchorWitnessStore. Frames bind policy receipts and sparse ticks; recovery
-//! recomputes checkpoints without executing a model. No effect rights.
+//! AnchorWitnessStore. Ordinary frames bind policy receipts and typed ticks;
+//! a separate identity-bound mode requires an exact genesis first frame.
+//! Recovery reconstructs checkpoints without executing a model. No effect rights.
 //! Hosts preserve the monotonic Cell clock epoch across this journal's lifetime.
 
 use std::fs::File;
@@ -42,9 +43,22 @@ pub use history::CellWitnessedHistoryV1;
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;
 
+#[path = "cell_journal_genesis.rs"]
+mod genesis;
+
+#[path = "cell_journal_fence.rs"]
+mod fence;
+#[path = "cell_journal_fence_codec.rs"]
+mod fence_codec;
+
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
+
+enum JournalFile {
+    Unlocked(File),
+    Locked(LockedFile),
+}
 
 /// Frozen admission table: recovery requires the same definitions, source
 /// frontiers and initial writer epochs. Changing this table requires host-owned
@@ -67,6 +81,7 @@ pub struct CellOwnerJournalV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseCon
     max_records: usize,
     length: u64,
     healthy: bool,
+    genesis: Option<genesis::JournalGenesis<K>>,
 }
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
@@ -76,17 +91,45 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
         specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
+        Self::open_with_bootstrap(
+            JournalFile::Unlocked(file),
+            witness,
+            specs,
+            max_records,
+            None,
+        )
+    }
+
+    fn open_with_bootstrap(
+        file: JournalFile,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
+        max_records: usize,
+        genesis: Option<genesis::JournalGenesis<K>>,
+    ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
         let owner = initial_owner(&specs)?;
-        let header = header(&specs)?;
-        let mut file =
-            LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        if file
+        let header = if let Some(genesis) = &genesis {
+            // One genesis and enough records for one complete step per child.
+            if max_records < 1 + 3 * specs.len() || genesis.payload.len() > MAX_FRAME_BYTES {
+                return Err(CellExecutionError::CapacityExceeded);
+            }
+            genesis::header(&specs, genesis.receipt.genesis_digest)?
+        } else {
+            header(&specs)?
+        };
+        let mut file = match file {
+            JournalFile::Unlocked(file) => {
+                LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?
+            }
+            JournalFile::Locked(file) => file,
+        };
+        let fresh = file
             .metadata()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?
             .len()
-            == 0
-        {
+            == 0;
+        if fresh {
             if witness
                 .current()
                 .map_err(|_| CellExecutionError::OwnerUnavailable)?
@@ -111,7 +154,14 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             max_records,
             length: 0,
             healthy: false,
+            genesis,
         };
+        if fresh && let Some(genesis) = &journal.genesis {
+            let payload = genesis.payload.clone();
+            journal.length = journal.header.len() as u64;
+            journal.healthy = true;
+            journal.persist(payload)?;
+        }
         journal.recover()?;
         Ok(journal)
     }
@@ -132,6 +182,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             &self.specs,
             self.max_records,
             expected,
+            self.genesis.as_ref(),
         )?;
         // Validate the independent anchor before any file repair.
         if !replayed.complete {
@@ -277,12 +328,13 @@ fn replay_journal<K: CellKernelV1>(
     specs: &[CellJournalPartitionV1<K>],
     max_records: usize,
     expected: Option<JournalAnchor>,
+    genesis: Option<&genesis::JournalGenesis<K>>,
 ) -> Result<ReplayedJournal<K>, CellExecutionError> {
     let length = file
         .metadata()
         .map_err(|_| CellExecutionError::OwnerUnavailable)?
         .len();
-    if length < HEADER_BYTES as u64 || length > MAX_JOURNAL_BYTES {
+    if length < header.len() as u64 || length > MAX_JOURNAL_BYTES {
         return Err(CellExecutionError::JournalCorrupt);
     }
     file.seek(SeekFrom::Start(0))
@@ -290,11 +342,11 @@ fn replay_journal<K: CellKernelV1>(
     let mut bytes = vec![0; length as usize];
     file.read_exact(&mut bytes)
         .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-    if bytes[..HEADER_BYTES] != *header {
+    if bytes[..header.len()] != *header {
         return Err(CellExecutionError::JournalCorrupt);
     }
     let mut owner = initial_owner(specs)?;
-    let mut offset = HEADER_BYTES;
+    let mut offset = header.len();
     let mut head = None;
     let mut count = 0;
     let mut witnessed = expected.is_none();
@@ -325,7 +377,17 @@ fn replay_journal<K: CellKernelV1>(
         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
             return Err(CellExecutionError::JournalCorrupt);
         }
-        apply_record(payload, specs, &mut owner)?;
+        apply_frame(
+            payload,
+            specs,
+            &mut owner,
+            &FrameContext {
+                header,
+                previous: head,
+                anchor,
+            },
+            genesis,
+        )?;
         if expected == Some(anchor) {
             witnessed = true;
         }
@@ -335,6 +397,9 @@ fn replay_journal<K: CellKernelV1>(
     if !witnessed {
         return Err(CellExecutionError::AcknowledgedHistoryMissing);
     }
+    if genesis.is_some() && head.is_none() {
+        return Err(CellExecutionError::CommitUncertain);
+    }
     Ok(ReplayedJournal {
         owner,
         head,
@@ -343,7 +408,39 @@ fn replay_journal<K: CellKernelV1>(
     })
 }
 
+struct FrameContext<'a> {
+    header: &'a [u8],
+    previous: Option<JournalAnchor>,
+    anchor: JournalAnchor,
+}
+
+fn apply_frame<K: CellKernelV1>(
+    payload: &[u8],
+    specs: &[CellJournalPartitionV1<K>],
+    owner: &mut CellPartitionOwnerV1<K>,
+    frame: &FrameContext<'_>,
+    genesis: Option<&genesis::JournalGenesis<K>>,
+) -> Result<(), CellExecutionError> {
+    if frame.anchor.sequence == 1
+        && let Some(genesis) = genesis
+    {
+        if payload != genesis.payload {
+            return Err(CellExecutionError::JournalCorrupt);
+        }
+        return owner.install_genesis(&genesis.checkpoints);
+    }
+    if payload.first() == Some(&fence_codec::TAG) {
+        return fence_codec::apply_record(payload, specs, owner, frame);
+    }
+    apply_record(payload, specs, owner)
+}
+
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellStateOwnerV1<K> for CellOwnerJournalV1<W, K> {
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+        self.require_healthy()?;
+        self.owner.require_writable(scope)
+    }
+
     fn admit_inference(
         &mut self,
         admission: CellInferenceAdmissionV1<K>,

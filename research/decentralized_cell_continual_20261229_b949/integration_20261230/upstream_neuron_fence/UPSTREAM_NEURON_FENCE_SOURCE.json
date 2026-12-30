@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.upstream-neuron-fence-reconciliation.v1",
+  "date": "2026-12-30",
+  "timezone": "America/New_York",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "32c1e8994c032c138af25712ddc6b752fdcdc00c",
+  "upstream_commit": "8f76f94205906ce70aeb6d8c558cb5b1524d609b",
+  "scope": "Exact existing upstream Neuron owner fence / temporal split / genesis delta; preserve new anchored learning paths",
+  "upstream_source_directory_enumeration_complete": true,
+  "upstream_source_difference_count": 36,
+  "imported_exact_blob_count": 34,
+  "preserved_current_head_learning_contract_blob": "31a310fb8922e8a5f681b837f6cf6d9a915ea73a",
+  "lib_reconciliation": "Union only: 2 modules + 5 public exports; retain all new learning modules/exports",
+  "imported_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "git_blob": "6d73fd5a3aca796a641265f447b0e9567698573d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_fence.rs",
+      "git_blob": "17d9b604f0306b4b4fdc1c9287300f634e4eabe4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "git_blob": "b81663a30ba6c5d684a43b7d83589a744bb32402"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "git_blob": "1b85522a2528dabf5f3fb247071f6027c9fab4f2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "git_blob": "cf8d577456b810a2e6e8d77b81afc8923269b186"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "git_blob": "92880646167cc2e33ccc474d45ccf9ffb11ed6f0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_fence.rs",
+      "git_blob": "ae0984310402abf90ac3d10ac1e5ab8c218ade37"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_fence_codec.rs",
+      "git_blob": "ca65d74d7962f791f4a2ea45ee97b38ab9d0d905"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+      "git_blob": "da4d8ee8e6442d77d2c73b9353305da153649cfc"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "git_blob": "21873845af8c7b0223f06f68b0795411507ffdd7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "git_blob": "2fa6169e75287e2cf7b32a09dece1c2dfc22fe09"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "git_blob": "c0e88c8b6e5eabd21429f44c298e527207393303"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+      "git_blob": "bb37647fdea24a3fc82c3c95469e7b1f5f0d37dd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_fault_tests.rs",
+      "git_blob": "c3a45180e8b623d52c112a23c9dc2d59d55a9064"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_population_tests.rs",
+      "git_blob": "610a7fd402eab7fea9be4488e16d6687bd1a41c7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_process_tests.rs",
+      "git_blob": "e71e0ca3099bae2c8f67aada01bd98ccbedbf064"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_replay_tests.rs",
+      "git_blob": "0ce3ba05ce8dfbde046bf51b4d7c31f910980843"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_tests.rs",
+      "git_blob": "64ad95cbda4ff5e9e668ec54f17ec308f249937d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "git_blob": "8d8571b8292cb0b23c66483b6dbdba55e79b53c7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+      "git_blob": "0e6ae9b82ac8332578f86eb5dff5e7ff96c49eb6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "git_blob": "511b3a587dc8d174bc5bcf2b85f5ad2b85fe4b4d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+      "git_blob": "fd0229f19f01c224867160fd4e90edfcca3c3108"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+      "git_blob": "3a78be1eec9406d2fb6735a69557fc262c68e5b9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_split_fault_tests.rs",
+      "git_blob": "d445c249060c89ef394a81b7bdde8daf3552813f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_split_process_tests.rs",
+      "git_blob": "2f43f6bab3b50d88eeff8acc7c4cac98f6082d66"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+      "git_blob": "66d5dc5088e2b7299421292eeef5124f33a75910"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs",
+      "git_blob": "bf537217247429479bf05bbdf05d7b00aef92846"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs",
+      "git_blob": "b921b0c26798a8be4ad959bf06159acc1eead910"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "git_blob": "1f9270b2db053f2be4dab280e936eec9c08b6137"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "git_blob": "040d7bed558ec13b65da020080e99a92a11ab79b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs",
+      "git_blob": "53a1d5eb4c30c3e2a45f33c6ec8c167db43e911a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "git_blob": "37b9c009748f3d0d766120fdf8cbd754dc4acde5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+      "git_blob": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c"
+    }
+  ],
+  "native_tests_executed_for_this_integration": false,
+  "prior_main_test_results_not_relabelled": true,
+  "full_repository_merge": false,
+  "main_ref_modified": false,
+  "model_training": false,
+  "adoption_or_reward_authority_added": false
+}
