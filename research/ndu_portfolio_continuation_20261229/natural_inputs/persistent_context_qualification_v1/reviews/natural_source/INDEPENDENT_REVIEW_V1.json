@@ -1,0 +1,257 @@
+{
+  "blocking_findings": [],
+  "candidate": {
+    "bytes": 14724,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/QUALIFICATION_CANDIDATE_V3.json",
+    "sha256": "4e1236c958955e7bf049c619a6857e3fc1405e3c64c27749078b8364f0a6a9b9"
+  },
+  "checked_canonical_mappings": [
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_gradients.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_gradients.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_rejections.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_rejections.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_stream.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_stream.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_common.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_common.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_io.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_io.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_meter.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/context_meter.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/qualification_io.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/qualification_io.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/qualify_context.py",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/qualify_context.py"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/PRE_RUN_PROTOCOL_V2_ZH.md",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/PRE_RUN_PROTOCOL_V2_ZH.md"
+    },
+    {
+      "matched": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/CALL_BUDGET_V1.json",
+      "relative_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/CALL_BUDGET_V1.json"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The original named Profile and Trace are used from the same qualified_implicit_ndu module. The explicit chain uses the fixed uniform four-atom law, rate zero, detached alpha, and the same denominator as the implicit derivative.",
+      "id": "G01",
+      "status": "PASS"
+    },
+    {
+      "claim": "The gradient targets are twenty active original/head parameter tensors plus the actual input and actual cached C. The groups contain 2/2/12/4 tensors; inactive final-layer gate/out parameters remain excluded from gradients while their forward cost remains observable.",
+      "id": "G02",
+      "status": "PASS"
+    },
+    {
+      "claim": "AD and explicit-chain evaluations use separate complete episodes at identical parameter bytes. Their source generation, C, reconstruction, and U must agree; per-tensor and grouped max/L2 differences are retained, including zero/weak norms and exact zero padded-speech input gradients.",
+      "id": "G03",
+      "status": "PASS"
+    },
+    {
+      "claim": "Each modality has nineteen complete gradient episodes: AD, CHAIN, sixteen fixed central-difference endpoints, and RESTORE. Two dedicated generator seeds and four normalized group directions are sealed before endpoints; no direction, step or sample is chosen from results.",
+      "id": "G04",
+      "status": "PASS"
+    },
+    {
+      "claim": "The weak-signal threshold applies to the raw difference |Uplus-Uminus|, not directly to its divided-by-2h derivative. The absolute/relative FD tests and weak status are separate; weak endpoints do not trigger hidden retries or omit the other predetermined pairs.",
+      "id": "G05",
+      "status": "PASS"
+    },
+    {
+      "claim": "All parameter tensors are restored between FD endpoints and again on exit. A new stream is created after each parameter change. Generation hashes bind restored values/configuration/flags/source identity, not transient tensor version counters, so exact restoration can recover the original generation.",
+      "id": "G06",
+      "status": "PASS"
+    },
+    {
+      "claim": "The graph contains one genuine projection/context-head encoding per episode, repeated cached C into actual original HCSN blocks, and the original state-only decoder. Speech freezes every layer's fast state after each example's valid event count; valid-sample masking removes padded raw gradients.",
+      "id": "G07",
+      "status": "PASS"
+    },
+    {
+      "claim": "The fixed twenty-one image plus twenty-four speech cases match the actual constructor, dtype, input, mode, version, phase, trace-cap and poison guards. Constructors without a stream are treated separately and are not assigned invented stream events.",
+      "id": "R01",
+      "status": "PASS"
+    },
+    {
+      "claim": "Version tests intentionally use add_(0) to change tensor version without changing values. Per-case restoration retains original parameters, flags, grad buffers, training state and global RNG; invalid source/length candidates are clones or separate tensors.",
+      "id": "R02",
+      "status": "PASS"
+    },
+    {
+      "claim": "Projection and first-block post-forward faults are installed after the real meter hooks. The already completed linear/block work is retained; the head or second block does not run, the output state/slot remains uncommitted, and the full failed-call cost is explicitly unknown.",
+      "id": "R03",
+      "status": "PASS"
+    },
+    {
+      "claim": "Poison retry runs only after the primary guard actually rejects and the stream is poisoned. It must leave both physical hook counts and attempt-trace length unchanged. The exhausted 256-row trace consists of one encode and 255 resets, followed by a refusal that does not append a row.",
+      "id": "R04",
+      "status": "PASS"
+    },
+    {
+      "claim": "Each rejection begins with a live record and captures the actual meter before and after. Expected per-case deltas are computed from the original profile, including seven successful encodes plus one projection failure and one first-block failure per modality; no failed work is erased or inferred from a successful API result.",
+      "id": "R05",
+      "status": "PASS"
+    },
+    {
+      "claim": "The original error is re-raised after endpoint/model restoration failures are separately recorded. keep_episode only appends a plain in-memory record and does not perform hidden Tensor serialization or model execution from a finally clause.",
+      "id": "E01",
+      "status": "PASS"
+    },
+    {
+      "claim": "The V3 evidence helper prechecks the complete private tree and enforces an actual memoryview.nbytes write cap; partial artifacts are retained on error. Private trees accept tensors and explicit basic metadata; generation metadata containing ordinary JSON values is serialized as an explicit JSON string.",
+      "id": "E02",
+      "status": "PASS"
+    },
+    {
+      "claim": "The actual hook meter counts entries, completed linear MACs, completed block events and decoder bytes. The learned calls are projection/block/decode interfaces; both model.forward and stem.forward are expected to remain zero. Backward, nonlinearities, scalar solving, checks, copies and host I/O are not silently included in dense forward MACs.",
+      "id": "E03",
+      "status": "PASS"
+    },
+    {
+      "claim": "The source-derived full budget is consistent: 56 projections, 54 head linears, 3870 block calls, 16200 block events, 48 decoder calls, 125575168 dense forward MACs, 3747840 decoder bytes, 38 scalar forwards/3040 fixed iterations, two implicit and two explicit-chain backwards, sixteen FD pairs, and forty-five rejection cases.",
+      "id": "B01",
+      "status": "PASS"
+    },
+    {
+      "claim": "The separate functional reference genuinely reuses the same C with an independently charged whole-sequence block call and decoder; reset reuses the same C/valid metadata and charges its repeated body/readout. No reference output is substituted for the stepped output.",
+      "id": "B02",
+      "status": "PASS"
+    },
+    {
+      "claim": "The source enforces one affinity, AS16GiB and actual cgroup memory.max=2GiB membership before model construction, with 180-second internal and planned 240-second whole-tree limits. This review observes no execution and establishes no actual resource or scientific pass.",
+      "id": "S01",
+      "status": "PASS_WITH_BOUNDARY"
+    },
+    {
+      "claim": "These are two independent four-training-example development laws and untrained newly seeded C heads. No updates, held-out quality result, shared multimodal semantic context, information-retention lower bound, owner integration or full-network contraction follows from a future functional/gradient pass.",
+      "id": "S02",
+      "status": "PASS_WITH_BOUNDARY"
+    }
+  ],
+  "freeze": {
+    "files": 21,
+    "sha256": "e1d698ad475fd3d048c6ae5eba869faea4debca962fbb1bb11662ff37b8d83ca"
+  },
+  "remaining_execution_obligations": [
+    "Only the sole authorized runtime may execute after the final source/RUN/transport gate.",
+    "Preserve any weak/zero result, actual partial-failure counts and all private artifacts; do not change fixed inputs, heads, directions, steps or thresholds in response.",
+    "A real cgroup/CPU/deadline observation, all hook counts and final/partial evidence are still required; source review is not actual qualification."
+  ],
+  "reviewed_artifacts": [
+    {
+      "bytes": 8945,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_gradients.py",
+      "sha256": "113e81360a921ac8f3e9b070d2cddc07e86d83af841a95ba58609eb431fdbff4"
+    },
+    {
+      "bytes": 12397,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_rejections.py",
+      "sha256": "522d7ec81cd3c054670ee564a78dfb272a5835655d0fc7d3515992708e677dfc"
+    },
+    {
+      "bytes": 12478,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_stream.py",
+      "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1"
+    },
+    {
+      "bytes": 9952,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_common.py",
+      "sha256": "5ace33bfe559d5612471f2bbf45f5077fc69dd933763390fa8bcd8f498fad70c"
+    },
+    {
+      "bytes": 8724,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_io.py",
+      "sha256": "4514e87c1351873e85b2647af51dad1a02df5c9c9825827704d52f274e145f43"
+    },
+    {
+      "bytes": 4252,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/context_meter.py",
+      "sha256": "d334d0a9129ea539aa1046a171e11919286a05855bf38b3542dec33435e5e139"
+    },
+    {
+      "bytes": 9723,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/qualification_io.py",
+      "sha256": "9a0b9609cba6a8ce93cade0d6c2b6e1e6734038a6eb1110ecffe0b40e9e80369"
+    },
+    {
+      "bytes": 13590,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/qualify_context.py",
+      "sha256": "afadf62bed7411b4ccabd7bd69145ec458911322898a08ad667af1d43cfcdc6d"
+    },
+    {
+      "bytes": 14724,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/QUALIFICATION_CANDIDATE_V3.json",
+      "sha256": "4e1236c958955e7bf049c619a6857e3fc1405e3c64c27749078b8364f0a6a9b9"
+    },
+    {
+      "bytes": 5348,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/SOURCE_FREEZE_V1.json",
+      "sha256": "e1d698ad475fd3d048c6ae5eba869faea4debca962fbb1bb11662ff37b8d83ca"
+    },
+    {
+      "bytes": 8935,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/SOURCE_LOCATIONS_V3.json",
+      "sha256": "63b7d5cb8589b17d4eb13c6566a30607fff865dbfe2228a06dcff688b746a3fb"
+    },
+    {
+      "bytes": 10686,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/PRE_RUN_PROTOCOL_V2_ZH.md",
+      "sha256": "5626393010a504d6fe882a70d9aba7a8dd3ec71974ed88d7afa1c36e71b54d5e"
+    },
+    {
+      "bytes": 1246,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/persistent_context_qualification_source_v3/CALL_BUDGET_V1.json",
+      "sha256": "71bf928e52219c97b0ab291fae848fa5c3a94bf380684c908059244e9cab071b"
+    }
+  ],
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.independent-persistent-context-qualification-source-review.v1",
+  "scope": {
+    "primary": [
+      "context_gradients.py",
+      "context_rejections.py"
+    ],
+    "scalar_or_native_calls": 0,
+    "scientific_tests": 0,
+    "source_imports": 0,
+    "source_modifications": 0,
+    "supporting_full_reads": [
+      "context_stream.py",
+      "context_common.py",
+      "context_io.py",
+      "context_meter.py",
+      "qualification_io.py",
+      "qualify_context.py",
+      "PRE_RUN_PROTOCOL_V2_ZH.md"
+    ],
+    "torch_or_model_calls": 0,
+    "weight_or_input_deserializations": 0
+  },
+  "status": "PASS_SOURCE_REVIEW_NO_EXECUTION"
+}
