@@ -21,6 +21,8 @@ use time::OffsetDateTime;
 mod hia_native_timestamp_deadline;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_validation;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_arithmetic;
 
 mod local;
 mod parse;
@@ -195,28 +197,42 @@ impl Timestamp {
     }
 
     pub fn checked_add(self, duration: Duration) -> Option<Self> {
-        if self.nanoseconds < 1_000_000_000 {
-            return Self::from_datetime(self.calendar().checked_add(duration)?);
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::checked_add(self, duration)
         }
-        // An explicitly represented leap second remains distinct while a
-        // subsecond addition stays inside it. Leaving that boundary resumes
-        // ordinary calendar arithmetic, with no implicit leap-second table.
-        let seconds = duration.whole_seconds();
-        let fraction = duration.subsec_nanoseconds();
-        let combined = i64::from(self.nanoseconds) + i64::from(fraction);
-        if seconds == 0 && combined < 2_000_000_000 {
-            return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.nanoseconds < 1_000_000_000 {
+                return Self::from_datetime(self.calendar().checked_add(duration)?);
+            }
+            // An explicitly represented leap second remains distinct while a
+            // subsecond addition stays inside it. Leaving that boundary resumes
+            // ordinary calendar arithmetic, with no implicit leap-second table.
+            let seconds = duration.whole_seconds();
+            let fraction = duration.subsec_nanoseconds();
+            let combined = i64::from(self.nanoseconds) + i64::from(fraction);
+            if seconds == 0 && combined < 2_000_000_000 {
+                return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);
+            }
+            let base = if seconds < 0 {
+                self.calendar().checked_add(Duration::seconds(1))?
+            } else {
+                self.calendar()
+            };
+            Self::from_datetime(base.checked_add(duration)?)
         }
-        let base = if seconds < 0 {
-            self.calendar().checked_add(Duration::seconds(1))?
-        } else {
-            self.calendar()
-        };
-        Self::from_datetime(base.checked_add(duration)?)
     }
 
     pub fn checked_sub(self, duration: Duration) -> Option<Self> {
-        self.checked_add(duration.checked_neg()?)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::checked_sub(self, duration)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.checked_add(duration.checked_neg()?)
+        }
     }
 
     pub fn expires_after(self, duration: std::time::Duration) -> Option<Self> {
@@ -231,18 +247,25 @@ impl Timestamp {
     }
 
     pub fn signed_duration_since(self, earlier: Self) -> Duration {
-        let mut seconds = self.seconds - earlier.seconds;
-        // Preserve the arithmetic at an explicitly represented leap second,
-        // including a timestamp pair on different calendar dates.
-        let time_of_day = self.seconds.rem_euclid(86_400);
-        let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);
-        if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {
-            seconds += 1;
-        } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {
-            seconds -= 1;
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::signed_duration_since(self, earlier)
         }
-        Duration::seconds(seconds)
-            + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut seconds = self.seconds - earlier.seconds;
+            // Preserve the arithmetic at an explicitly represented leap second,
+            // including a timestamp pair on different calendar dates.
+            let time_of_day = self.seconds.rem_euclid(86_400);
+            let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);
+            if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {
+                seconds += 1;
+            } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {
+                seconds -= 1;
+            }
+            Duration::seconds(seconds)
+                + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))
+        }
     }
 
     /// Parse the strict network form; serde also accepts the historical
@@ -458,3 +481,7 @@ impl<'de> Deserialize<'de> for Timestamp {
 #[cfg(test)]
 #[path = "timestamp_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "timestamp_arithmetic_tests.rs"]
+mod arithmetic_tests;
