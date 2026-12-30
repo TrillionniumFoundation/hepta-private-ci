@@ -1,0 +1,309 @@
+{
+ "parameters": {
+  "cost": "1/100",
+  "loss_ceiling": "1/20",
+  "tangent": [
+   "9463/10980",
+   "-29777/10980",
+   "-17/10980"
+  ]
+ },
+ "robust_mix": {
+  "paired/negative1": {
+   "unseen_gain_limit": "507/17860",
+   "unseen_harm_limit": "67/4988",
+   "unseen_including_coverage": "1/100",
+   "worst_on_observed": "89/1295"
+  },
+  "paired/negative4": {
+   "unseen_gain_limit": "23/6723",
+   "unseen_harm_limit": 0,
+   "unseen_including_coverage": 0,
+   "worst_on_observed": "169/10000"
+  },
+  "tangent/negative1": {
+   "unseen_gain_limit": "80557/19432260",
+   "unseen_harm_limit": "67/4988",
+   "unseen_including_coverage": "80557/19432260",
+   "worst_on_observed": "60661/2843820"
+  },
+  "tangent/negative4": {
+   "unseen_gain_limit": 0,
+   "unseen_harm_limit": 0,
+   "unseen_including_coverage": 0,
+   "worst_on_observed": "-140417/2745000"
+  }
+ },
+ "scores": {
+  "audio/negative1/parent": {
+   "linear_fee_floor": "148247/2745000",
+   "linear_net": "120797/2745000",
+   "loss_rate": "541/15000",
+   "ndu_fee_interval": [
+    "811298364547267378181/15000000000000000000000",
+    "162259672909453475636209/3000000000000000000000000"
+   ],
+   "ndu_net_lower": "661298364547267378181/15000000000000000000000",
+   "passed_counts": true,
+   "passed_risk": true,
+   "raw_fee_break_even": "3163/30000",
+   "raw_net": "2863/30000",
+   "win_rate": "5327/30000"
+  },
+  "audio/negative1/spectrum": {
+   "linear_fee_floor": "-221833/2745000",
+   "linear_net": "-249283/2745000",
+   "loss_rate": "353/3750",
+   "ndu_fee_interval": [
+    "-14948135732830333677329/187500000000000000000000",
+    "-47834034345057067767451/600000000000000000000000"
+   ],
+   "ndu_net_lower": "-16823135732830333677329/187500000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "463/30000",
+   "raw_net": "163/30000",
+   "win_rate": "2037/10000"
+  },
+  "audio/negative4/negative1": {
+   "linear_fee_floor": "-694627/2745000",
+   "linear_net": "-722077/2745000",
+   "loss_rate": "3253/30000",
+   "ndu_fee_interval": [
+    "-727842758858023744403777/3000000000000000000000000",
+    "-90980344857252968050471/375000000000000000000000"
+   ],
+   "ndu_net_lower": "-757842758858023744403777/3000000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-5033/30000",
+   "raw_net": "-5333/30000",
+   "win_rate": "491/10000"
+  },
+  "audio/negative4/parent": {
+   "linear_fee_floor": "-140417/2745000",
+   "linear_net": "-167867/2745000",
+   "loss_rate": "979/15000",
+   "ndu_fee_interval": [
+    "-25190635057639570497127/500000000000000000000000",
+    "-50381270115279140994251/1000000000000000000000000"
+   ],
+   "ndu_net_lower": "-30190635057639570497127/500000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "169/10000",
+   "raw_net": "69/10000",
+   "win_rate": "4423/30000"
+  },
+  "audio/negative4/spectrum": {
+   "linear_fee_floor": "-94237/457500",
+   "linear_net": "-24703/114375",
+   "loss_rate": "161/1200",
+   "ndu_fee_interval": [
+    "-300998842805358270471347/1500000000000000000000000",
+    "-120399537122143308188537/600000000000000000000000"
+   ],
+   "ndu_net_lower": "-315998842805358270471347/1500000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-1259/15000",
+   "raw_net": "-1409/15000",
+   "win_rate": "461/2500"
+  },
+  "audio/positive/parent": {
+   "linear_fee_floor": "-41101/457500",
+   "linear_net": "-11419/114375",
+   "loss_rate": "1213/15000",
+   "ndu_fee_interval": [
+    "-66207207820334255832343/750000000000000000000000",
+    "-264828831281337023329363/3000000000000000000000000"
+   ],
+   "ndu_net_lower": "-73707207820334255832343/750000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-19/1875",
+   "raw_net": "-151/7500",
+   "win_rate": "379/2500"
+  },
+  "fashion/gen1/parent": {
+   "linear_fee_floor": "-14117/742980",
+   "linear_net": "-53867/1857450",
+   "loss_rate": "43/3248",
+   "ndu_fee_interval": [
+    "-266212583964241863895553/15225000000000000000000000",
+    "-10648503358569674555820293/609000000000000000000000000"
+   ],
+   "ndu_net_lower": "-418462583964241863895553/15225000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-25/4872",
+   "raw_net": "-1843/121800",
+   "win_rate": "13/609"
+  },
+  "fashion/gen4/gen1": {
+   "linear_fee_floor": "-1193/185745",
+   "linear_net": "-61009/3714900",
+   "loss_rate": "3/812",
+   "ndu_fee_interval": [
+    "-106348109994118422588809/21750000000000000000000000",
+    "-17015697599058947614199/3480000000000000000000000"
+   ],
+   "ndu_net_lower": "-323848109994118422588809/21750000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-1/696",
+   "raw_net": "-199/17400",
+   "win_rate": "1/168"
+  },
+  "fashion/gen4/parent": {
+   "linear_fee_floor": "-39677/4457880",
+   "linear_net": "-421279/22289400",
+   "loss_rate": "43/4872",
+   "ndu_fee_interval": [
+    "-764193750803132120882261/101500000000000000000000000",
+    "-1528387501606264241763913/203000000000000000000000000"
+   ],
+   "ndu_net_lower": "-1779193750803132120882261/101500000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "5/3248",
+   "raw_net": "-687/81200",
+   "win_rate": "187/9744"
+  },
+  "fashion/gen4/pose": {
+   "linear_fee_floor": "-4681/36540",
+   "linear_net": "-6308/45675",
+   "loss_rate": "137/2436",
+   "ndu_fee_interval": [
+    "-25087579854004999969940149/203000000000000000000000000",
+    "-1254378992700249998496977/10150000000000000000000000"
+   ],
+   "ndu_net_lower": "-27117579854004999969940149/203000000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-67/812",
+   "raw_net": "-939/10150",
+   "win_rate": "73/2436"
+  },
+  "fashion/pose/parent": {
+   "linear_fee_floor": "-19711/636840",
+   "linear_net": "-130397/3184200",
+   "loss_rate": "23/696",
+   "ndu_fee_interval": [
+    "-2598166407688039091588893/87000000000000000000000000",
+    "-324770800961004886448579/10875000000000000000000000"
+   ],
+   "ndu_net_lower": "-3468166407688039091588893/87000000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "5/1392",
+   "raw_net": "-223/34800",
+   "win_rate": "97/1392"
+  },
+  "fashion/positive/parent": {
+   "linear_fee_floor": "11143/4457880",
+   "linear_net": "-167179/22289400",
+   "loss_rate": "31/9744",
+   "ndu_fee_interval": [
+    "381727838325744092387973/101500000000000000000000000",
+    "152691135330297636955311/40600000000000000000000000"
+   ],
+   "ndu_net_lower": "-633272161674255907612027/101500000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "27/3248",
+   "raw_net": "-137/81200",
+   "win_rate": "143/9744"
+  },
+  "fsdd/negative1/parent": {
+   "linear_fee_floor": "60661/2843820",
+   "linear_net": "80557/7109550",
+   "loss_rate": "48/1295",
+   "ndu_fee_interval": [
+    "1383509305481514703499611/64750000000000000000000000",
+    "5534037221926058813999221/259000000000000000000000000"
+   ],
+   "ndu_net_lower": "736009305481514703499611/64750000000000000000000000",
+   "passed_counts": true,
+   "passed_risk": true,
+   "raw_fee_break_even": "89/1295",
+   "raw_net": "1521/25900",
+   "win_rate": "1/7"
+  },
+  "fsdd/negative4/negative1": {
+   "linear_fee_floor": "-334091/2843820",
+   "linear_net": "-906323/7109550",
+   "loss_rate": "71/1295",
+   "ndu_fee_interval": [
+    "-7350571210138915910636469/64750000000000000000000000",
+    "-29402284840555663642545099/259000000000000000000000000"
+   ],
+   "ndu_net_lower": "-7998071210138915910636469/64750000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-93/1295",
+   "raw_net": "-2119/25900",
+   "win_rate": "7/185"
+  },
+  "fsdd/negative4/parent": {
+   "linear_fee_floor": "55453/2843820",
+   "linear_net": "67537/7109550",
+   "loss_rate": "39/1295",
+   "ndu_fee_interval": [
+    "2540614392186042481794109/129500000000000000000000000",
+    "1016245756874416992717799/51800000000000000000000000"
+   ],
+   "ndu_net_lower": "1245614392186042481794109/129500000000000000000000000",
+   "passed_counts": true,
+   "passed_risk": true,
+   "raw_fee_break_even": "76/1295",
+   "raw_net": "1261/25900",
+   "win_rate": "22/185"
+  },
+  "joint/first/parent": {
+   "linear_fee_floor": "-557/10980",
+   "linear_net": "-1667/27450",
+   "loss_rate": "1/20",
+   "ndu_fee_interval": [
+    "-49590136395381247364397/1000000000000000000000000",
+    "-24795068197690623682197/500000000000000000000000"
+   ],
+   "ndu_net_lower": "-59590136395381247364397/1000000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "0",
+   "raw_net": "-1/100",
+   "win_rate": "1/10"
+  },
+  "joint/first/spectral": {
+   "linear_fee_floor": "-397/5490",
+   "linear_net": "-4519/54900",
+   "loss_rate": "1/20",
+   "ndu_fee_interval": [
+    "-70385854042144197205927/1000000000000000000000000",
+    "-17596463510536049301481/250000000000000000000000"
+   ],
+   "ndu_net_lower": "-80385854042144197205927/1000000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-1/40",
+   "raw_net": "-7/200",
+   "win_rate": "3/40"
+  },
+  "joint/last/parent": {
+   "linear_fee_floor": "-53/915",
+   "linear_net": "-1243/18300",
+   "loss_rate": "1/20",
+   "ndu_fee_interval": [
+    "-84818203056300848731289/1500000000000000000000000",
+    "-169636406112601697462569/3000000000000000000000000"
+   ],
+   "ndu_net_lower": "-99818203056300848731289/1500000000000000000000000",
+   "passed_counts": false,
+   "passed_risk": false,
+   "raw_fee_break_even": "-1/120",
+   "raw_net": "-11/600",
+   "win_rate": "11/120"
+  }
+ }
+}
