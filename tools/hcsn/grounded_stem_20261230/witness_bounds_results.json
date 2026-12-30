@@ -1,0 +1,834 @@
+{
+  "audit": {
+    "all_three_types": {
+      "hit": "97/102",
+      "m": 14,
+      "previous": "325/357"
+    },
+    "fixed_random_inspection": {
+      "144_with_1": {
+        "hit": "137/144",
+        "m": 137,
+        "previous": "17/18"
+      },
+      "18_with_1": {
+        "hit": "1",
+        "m": 18,
+        "previous": "17/18"
+      },
+      "18_with_8": {
+        "hit": "33/34",
+        "m": 5,
+        "previous": "95/102"
+      },
+      "80_with_1": {
+        "hit": "19/20",
+        "m": 76,
+        "previous": "15/16"
+      }
+    },
+    "hypothetical_iid_zero_95": {
+      "10": 0.2588655508930523,
+      "299": 0.00996914679289927,
+      "8": 0.3123439780663679,
+      "80": 0.03675419777998231
+    },
+    "zero_iid_for_1pct": 299
+  },
+  "counterfactual": {
+    "mutations": 200,
+    "scenarios": {
+      "authority": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "date": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "domain": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "id": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "live": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "missing": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "nights": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "no_other_change": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "one_change": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "people": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "persistent": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "post_id": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "post_payload": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "post_revision": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "revision": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "rooms": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "stale_snapshot": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "post_pass": 0,
+        "pre_pass": 10
+      },
+      "time": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "unspent": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      },
+      "valid": {
+        "complete_pass": 10,
+        "copies_agree": 10,
+        "post_pass": 10,
+        "pre_pass": 10
+      },
+      "venue": {
+        "complete_pass": 0,
+        "copies_agree": 10,
+        "omit_one_pass": 10,
+        "post_pass": 10,
+        "pre_pass": 0
+      }
+    },
+    "semantic_pre": [
+      "authority",
+      "id",
+      "revision",
+      "live",
+      "unspent",
+      "domain",
+      "venue",
+      "date",
+      "time",
+      "people",
+      "rooms",
+      "nights"
+    ],
+    "sink_post": [
+      "persistent",
+      "post_id",
+      "post_revision",
+      "post_payload",
+      "one_change",
+      "no_other_change"
+    ],
+    "valid": 10
+  },
+  "dependence": {
+    "class_heterogeneity": {
+      "joint_shared_context": "1/2",
+      "marginal": "1/2",
+      "product_of_marginals": "1/8"
+    },
+    "ratio_for_one_percent": "5/396",
+    "two_conditional_10_90_bounds": "4/409",
+    "two_shared_one_independent": [
+      {
+        "bad_given_pass": "4/13",
+        "pass_bad": "1/2",
+        "pass_good": "9/10",
+        "quota": 2
+      },
+      {
+        "bad_given_pass": "20/101",
+        "pass_bad": "1/4",
+        "pass_good": "81/100",
+        "quota": 3
+      }
+    ]
+  },
+  "external_actions": 0,
+  "finite": {
+    "false_by_filtered_count": [
+      {
+        "accepted": 0,
+        "bad": [
+          0,
+          0
+        ]
+      },
+      {
+        "accepted": 1,
+        "bad": [
+          0,
+          1
+        ]
+      },
+      {
+        "accepted": 2,
+        "bad": [
+          0,
+          2
+        ]
+      },
+      {
+        "accepted": 3,
+        "bad": [
+          0,
+          3
+        ]
+      },
+      {
+        "accepted": 4,
+        "bad": [
+          0,
+          4
+        ]
+      },
+      {
+        "accepted": 5,
+        "bad": [
+          0,
+          5
+        ]
+      },
+      {
+        "accepted": 6,
+        "bad": [
+          0,
+          6
+        ]
+      },
+      {
+        "accepted": 7,
+        "bad": [
+          0,
+          7
+        ]
+      },
+      {
+        "accepted": 8,
+        "bad": [
+          0,
+          8
+        ]
+      },
+      {
+        "accepted": 9,
+        "bad": [
+          0,
+          8
+        ]
+      },
+      {
+        "accepted": 10,
+        "bad": [
+          0,
+          8
+        ]
+      },
+      {
+        "accepted": 11,
+        "bad": [
+          1,
+          8
+        ]
+      },
+      {
+        "accepted": 12,
+        "bad": [
+          2,
+          8
+        ]
+      },
+      {
+        "accepted": 13,
+        "bad": [
+          3,
+          8
+        ]
+      },
+      {
+        "accepted": 14,
+        "bad": [
+          4,
+          8
+        ]
+      },
+      {
+        "accepted": 15,
+        "bad": [
+          5,
+          8
+        ]
+      },
+      {
+        "accepted": 16,
+        "bad": [
+          6,
+          8
+        ]
+      },
+      {
+        "accepted": 17,
+        "bad": [
+          7,
+          8
+        ]
+      },
+      {
+        "accepted": 18,
+        "bad": [
+          8,
+          8
+        ]
+      }
+    ],
+    "gates": {
+      "2_of_2": {
+        "bad_count": [
+          0,
+          4
+        ],
+        "finite_bad_fraction": [
+          "0",
+          "1/3"
+        ],
+        "good_count": [
+          8,
+          9
+        ],
+        "hypothetical_mixture": [
+          {
+            "bad_given_pass": "20/101",
+            "copy_branch": "0",
+            "pass_bad": "1/4",
+            "pass_good": "81/100"
+          },
+          {
+            "bad_given_pass": "100/281",
+            "copy_branch": "1/2",
+            "pass_bad": "5/8",
+            "pass_good": "181/200"
+          },
+          {
+            "bad_given_pass": "4/9",
+            "copy_branch": "1",
+            "pass_bad": "1",
+            "pass_good": "1"
+          }
+        ]
+      },
+      "2_of_3": {
+        "bad_count": [
+          2,
+          6
+        ],
+        "finite_bad_fraction": [
+          "1/6",
+          "2/5"
+        ],
+        "good_count": [
+          9,
+          10
+        ],
+        "hypothetical_mixture": [
+          {
+            "bad_given_pass": "100/343",
+            "copy_branch": "0",
+            "pass_bad": "1/2",
+            "pass_good": "243/250"
+          },
+          {
+            "bad_given_pass": "300/793",
+            "copy_branch": "1/2",
+            "pass_bad": "3/4",
+            "pass_good": "493/500"
+          },
+          {
+            "bad_given_pass": "4/9",
+            "copy_branch": "1",
+            "pass_bad": "1",
+            "pass_good": "1"
+          }
+        ]
+      },
+      "3_of_3": {
+        "bad_count": [
+          0,
+          4
+        ],
+        "finite_bad_fraction": [
+          "0",
+          "4/11"
+        ],
+        "good_count": [
+          7,
+          9
+        ],
+        "hypothetical_mixture": [
+          {
+            "bad_given_pass": "100/829",
+            "copy_branch": "0",
+            "pass_bad": "1/8",
+            "pass_good": "729/1000"
+          },
+          {
+            "bad_given_pass": "900/2629",
+            "copy_branch": "1/2",
+            "pass_bad": "9/16",
+            "pass_good": "1729/2000"
+          },
+          {
+            "bad_given_pass": "4/9",
+            "copy_branch": "1",
+            "pass_bad": "1",
+            "pass_good": "1"
+          }
+        ]
+      }
+    },
+    "pairwise_independent_bad": [
+      {
+        "all_three": 0,
+        "histogram": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0
+        ],
+        "two_or_more": 6
+      },
+      {
+        "all_three": 1,
+        "histogram": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "two_or_more": 4
+      },
+      {
+        "all_three": 2,
+        "histogram": [
+          0,
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "two_or_more": 2
+      }
+    ]
+  },
+  "ocr_results_used": false,
+  "schema": "witness.bounds.v1",
+  "source": {
+    "active_cells": {
+      "date": 10,
+      "domain": 10,
+      "nights": 8,
+      "people": 10,
+      "rooms": 8,
+      "time": 2,
+      "venue": 10
+    },
+    "active_true": 10,
+    "echoed_channels": {
+      "2_of_2_truth_0": {
+        "accepted": 18,
+        "bad": 8,
+        "good": 10
+      },
+      "2_of_2_truth_1": {
+        "accepted": 10,
+        "bad": 0,
+        "good": 10
+      },
+      "2_of_3_truth_1": {
+        "accepted": 18,
+        "bad": 8,
+        "good": 10
+      },
+      "2_of_3_truth_2": {
+        "accepted": 10,
+        "bad": 0,
+        "good": 10
+      },
+      "3_of_3_truth_0": {
+        "accepted": 18,
+        "bad": 8,
+        "good": 10
+      },
+      "3_of_3_truth_1": {
+        "accepted": 10,
+        "bad": 0,
+        "good": 10
+      }
+    },
+    "independent_checks": [
+      {
+        "bad_offers_passing": 8,
+        "denied_if_requested": 80,
+        "scope": []
+      },
+      {
+        "bad_offers_passing": 8,
+        "denied_if_requested": 66,
+        "scope": [
+          "domain"
+        ]
+      },
+      {
+        "bad_offers_passing": 0,
+        "denied_if_requested": 28,
+        "scope": [
+          "venue",
+          "time",
+          "people"
+        ]
+      },
+      {
+        "bad_offers_passing": 0,
+        "denied_if_requested": 26,
+        "scope": [
+          "domain",
+          "venue",
+          "date",
+          "time",
+          "people",
+          "rooms",
+          "nights"
+        ]
+      }
+    ],
+    "minimum_all_authorized_wrong": [
+      "venue",
+      "time",
+      "people"
+    ],
+    "minimum_offer": [
+      "venue",
+      "time",
+      "people"
+    ],
+    "no_permission": 80,
+    "no_permission_requested": 0,
+    "observed_error_fields": {
+      "people": 2,
+      "time": 3,
+      "venue": 3
+    },
+    "omission": [
+      {
+        "bad_offers_passing": 3,
+        "denied_if_requested": 56,
+        "scope": [
+          "time",
+          "people"
+        ]
+      },
+      {
+        "bad_offers_passing": 3,
+        "denied_if_requested": 34,
+        "scope": [
+          "venue",
+          "people"
+        ]
+      },
+      {
+        "bad_offers_passing": 2,
+        "denied_if_requested": 34,
+        "scope": [
+          "venue",
+          "time"
+        ]
+      }
+    ],
+    "requested": 18,
+    "size": 144,
+    "withheld_permit": 46,
+    "withheld_state_correct": 6,
+    "wrong_permitted": 8
+  },
+  "speech_results_used": false,
+  "validation": {
+    "extreme_histograms": {
+      "10_2_of_2_hi": [
+        1,
+        0,
+        0,
+        9
+      ],
+      "10_2_of_2_lo": [
+        0,
+        1,
+        1,
+        8
+      ],
+      "10_2_of_3_hi": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        7
+      ],
+      "10_2_of_3_lo": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        8
+      ],
+      "10_3_of_3_hi": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "10_3_of_3_lo": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        7
+      ],
+      "8_2_of_2_hi": [
+        4,
+        0,
+        0,
+        4
+      ],
+      "8_2_of_2_lo": [
+        0,
+        4,
+        4,
+        0
+      ],
+      "8_2_of_3_hi": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "8_2_of_3_lo": [
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      "8_3_of_3_hi": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "8_3_of_3_lo": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "histograms": 44759,
+    "marginal_and_pair_classes": 40755,
+    "marginal_quota_classes": 14080,
+    "max_group_size": 10
+  },
+  "votes": {
+    "aab_r2_f0": {
+      "available": true,
+      "min_checks_for_safety": 6,
+      "min_for_both": 6,
+      "safe_count": 64,
+      "total": 512
+    },
+    "aab_r2_f1": {
+      "available": false,
+      "min_checks_for_safety": null,
+      "min_for_both": null,
+      "safe_count": 0,
+      "total": 512
+    },
+    "aab_r3_f0": {
+      "available": true,
+      "min_checks_for_safety": 3,
+      "min_for_both": 3,
+      "safe_count": 343,
+      "total": 512
+    },
+    "aab_r3_f1": {
+      "available": false,
+      "min_checks_for_safety": 6,
+      "min_for_both": null,
+      "safe_count": 27,
+      "total": 512
+    },
+    "ab_r2_f0": {
+      "available": true,
+      "min_checks_for_safety": 3,
+      "min_for_both": 3,
+      "safe_count": 27,
+      "total": 64
+    },
+    "ab_r2_f1": {
+      "available": false,
+      "min_checks_for_safety": 6,
+      "min_for_both": null,
+      "safe_count": 1,
+      "total": 64
+    },
+    "abc_r2_f0": {
+      "available": true,
+      "min_checks_for_safety": 6,
+      "min_for_both": 6,
+      "safe_count": 64,
+      "total": 512
+    },
+    "abc_r2_f1": {
+      "available": true,
+      "min_checks_for_safety": 9,
+      "min_for_both": 9,
+      "safe_count": 1,
+      "total": 512
+    },
+    "abc_r3_f0": {
+      "available": true,
+      "min_checks_for_safety": 3,
+      "min_for_both": 3,
+      "safe_count": 343,
+      "total": 512
+    },
+    "abc_r3_f1": {
+      "available": false,
+      "min_checks_for_safety": 6,
+      "min_for_both": null,
+      "safe_count": 64,
+      "total": 512
+    }
+  }
+}
