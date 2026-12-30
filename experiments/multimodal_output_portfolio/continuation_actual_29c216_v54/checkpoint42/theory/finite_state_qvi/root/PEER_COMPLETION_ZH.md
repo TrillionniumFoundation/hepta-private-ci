@@ -1,0 +1,11 @@
+# 有限状态 NDU QVI：根审与独立同行复核完成
+
+冻结正文 `THEORY_ZH.md` 为12021字节，SHA256 `6afc6650e4c16ae8b4a387be21f173023a136e7023cccf3a9c194215dae753b8`。独立同行全文报告为12165字节，SHA256 `97b0c61aa8a7bfaaa13cd4b73446d625315bd93a4530d931ab8ce762d38b97e7`，结论为 `ADMIT_CONDITIONAL_FINITE_STATE_THEOREM_AFTER_SCOPE_CORRECTION`，核心证明无剩余必改项。根已全文读取正文与完整同行报告。正文中较早的“待同行”表示其冻结时状态；本伴随记录更新复核状态而不改动同行所针对的正文。
+
+原稿把每个控制分支也说成保持值域盒，这一点已修正并保留原稿和完整patch。真正的不变集结论适用于经过Stop/flow/reset最大化后每个时间层的最终数组；单个flow或收费reset候选可低于下界。例如L=0、收益率−1、其余率为0，单个flow值为−h，Stop最大化后的值仍为0。
+
+已复核的条件包括有限状态、紧动作集、连续有界强度与收益、有限递减reset fuel、非负reset费用、终端值与障碍在固定盒内、风险参数与值域宽度满足βD≤1，以及保证上界的收益条件。结论覆盖有限维障碍系统的存在、比较与唯一性，正转移单调离散算子的稳定性，一致生成元极限和整网格价值收敛；局部求解误差需要η_h=o(h)，端点与reset误差须按稿内界控制。
+
+本条闭合的是上述明确条件下的有限状态价值/QVI理论。它没有把固定精度有限关系实验当作连续极限证明，没有把价值收敛直接认作策略收敛，也没有宣称任意神经critic、连续状态PDE或真实大模型全局最优。策略verification与可执行Stop/reset的连接正在独立后续稿件中处理。
+
+独立完整来源包位于 `ndu_theory/finite_state_ndu_qvi_peer_v1_delivery/SOURCE_ORIGINALS.zip`，11成员，39089字节，SHA256 `c2908b5e22be6e57053085c9d4ff50371b9b8e6abbfeff3cf78f8d1ebc064643`。本记录没有执行科学计算或改写既有actual。

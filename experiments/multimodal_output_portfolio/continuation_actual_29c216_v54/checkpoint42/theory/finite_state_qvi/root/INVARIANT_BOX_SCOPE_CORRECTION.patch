@@ -1,0 +1,11 @@
+--- THEORY_INITIAL.original.md
++++ THEORY_ZH.md
+@@ -101,7 +101,7 @@
+ 
+     p_j[1−β(v_j−p·v)/sqrt(1+Var_p(v)/h)] ≥0,
+ 
+-总和为 1。盒内线段积分给保序和 sup 范数 1-Lipschitz。因此 T_h 为 γ_h=(1+ρh)^{-1} Lipschitz。O_k 亦保序、1-Lipschitz。child≤U 时，T_h(v)≤γ_h(U+hℓ)≤U；非负 reset 费用给 O_k(w)≤U，Stop 保证下界 L。故 (B)、(I) 的每个时间层、控制、fuel 都保持在盒内。
++总和为 1。盒内线段积分给保序和 sup 范数 1-Lipschitz。因此 T_h 为 γ_h=(1+ρh)^{-1} Lipschitz。O_k 亦保序、1-Lipschitz。child≤U 时，T_h(v)≤γ_h(U+hℓ)≤U；非负 reset 费用给 O_k(w)≤U，Stop 保证下界 L。故 (B)、(I) 组装出的最终值数组在每个时间层、每个 fuel 都保持在盒内；单独 flow 或 reset 候选可以低于 L，上述保序及 Lipschitz 结论要求输入 child 值在盒内。
+ 
+ **引理 3（全盒一致性）。** 一步矩有精确恒等式
+ 

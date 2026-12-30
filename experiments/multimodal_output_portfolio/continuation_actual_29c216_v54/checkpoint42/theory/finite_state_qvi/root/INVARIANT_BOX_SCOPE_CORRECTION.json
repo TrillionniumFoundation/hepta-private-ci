@@ -1,0 +1,25 @@
+{
+  "schema": "ndu.finite-state-qvi.invariant-box-scope-correction.v1",
+  "original": {
+    "bytes": 11885,
+    "sha256": "dabebcb8399dbaf1bf01a8888471cb3d71ddfef79a7753a5b51c0c54bfffe1ff"
+  },
+  "corrected": {
+    "bytes": 12021,
+    "sha256": "6afc6650e4c16ae8b4a387be21f173023a136e7023cccf3a9c194215dae753b8"
+  },
+  "correction": "Only the assembled Stop/reset/flow value array is invariant; an individual flow/reset candidate may be below L.",
+  "counterexample": {
+    "d": 1,
+    "L": 0,
+    "U": 1,
+    "g": 0,
+    "rho": 0,
+    "beta": 0,
+    "Lambda": 0,
+    "ell": -1,
+    "flow_T_h_of_0": "-h < L"
+  },
+  "proof_chain_changed": false,
+  "peer_final_pending": true
+}

@@ -1,0 +1,286 @@
+--- d27e/CARRIER_SOURCE_DELTA.patch
++++ account_v1r1/CARRIER_SOURCE_DELTA.patch
+@@ -22,7 +22,7 @@
+ -PRIVATE_INPUTS = {'FUNCTIONAL_RUN_CONTRACT.json': {'bytes': 798, 'sha256': 'a3c8274da85cda6b25afe817fc3c10531b03537860679029d6a77863c8c9cc45'}, 'INTERFACE_CONTRACT.json': {'bytes': 978, 'sha256': 'c51dabc9fe768b45687da58de3d3fb821d9de19ff2bb9eb73c24d2f0ee3831be'}, 'SOURCE_MANIFEST.json': {'bytes': 1130, 'sha256': '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}, 'STATUS.json': {'bytes': 1908, 'sha256': 'd131e9cfb15a141cc7ff985b6be41a3111f7a701da90576fb236d55bd806459a'}, 'THEORY_ZH.md': {'bytes': 12669, 'sha256': '3ef728274d232c92a180228499625e36ab1fd67b6b5b7a468be41d129ed587c9'}, 'check_four_modal_law.py': {'bytes': 9247, 'sha256': 'e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08'}, 'four_modal_law.py': {'bytes': 6310, 'sha256': '50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93'}, 'jc_budget.py': {'bytes': 2874, 'sha256': 'ab2c6994c10d90e988fa6716cfcaf21e66d9cc237e11a83b56313ab8f61d9163'}, 'jc_export.py': {'bytes': 3057, 'sha256': 'f14744b10c068b6118c2c51d1fb19bad2958bc1aa14e83c200030e2d73be6561'}, 'jc_io.py': {'bytes': 3033, 'sha256': 'fa2ed1334d68584eedd74349e805be045fc548e740f9e07ae5ce0f041b6db5e3'}}
+ -PARENT_ORIGINALS = {'FUNCTIONAL_RUN_CONTRACT.json': {'bytes': 798, 'sha256': 'a3c8274da85cda6b25afe817fc3c10531b03537860679029d6a77863c8c9cc45'}, 'SOURCE_MANIFEST.json': {'bytes': 1130, 'sha256': '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}, 'STATUS.json': {'bytes': 1908, 'sha256': 'd131e9cfb15a141cc7ff985b6be41a3111f7a701da90576fb236d55bd806459a'}, 'INTERFACE_CONTRACT.json': {'bytes': 978, 'sha256': 'c51dabc9fe768b45687da58de3d3fb821d9de19ff2bb9eb73c24d2f0ee3831be'}, 'four_modal_law.py': {'bytes': 6310, 'sha256': '50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93'}, 'THEORY_ZH.md': {'bytes': 12669, 'sha256': '3ef728274d232c92a180228499625e36ab1fd67b6b5b7a468be41d129ed587c9'}, 'check_four_modal_law.py': {'bytes': 9247, 'sha256': 'e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08'}}
+ +PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+-+TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
+++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ +PRIVATE_INPUTS = {'CONDITIONS.original.md': {'bytes': 5108, 'sha256': '453c61eba071d89bd742aa68786b0d3cee7cdd548b60ea0e2d655b635ac5cd0d'}, 'CONTRACT.original.json': {'bytes': 6871, 'sha256': '76dc5a07afca4336cd2d27a809bba87410e2569869f2eb9cc6f0bc6e800cbfaf'}, 'THEORY.original.md': {'bytes': 27833, 'sha256': '9ea39f6d2349cd90b5f4d46c663c2d08d88e0ffcfd12635ce731e39b714aa7a6'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 3128, 'sha256': '6885fd87b56c6ba960adac859933841774f535e0ba2b680bead718e088965857'}, 'cc_budget.py': {'bytes': 2939, 'sha256': '2b6e013cbadb2527481ad27393d2e81a9f6c99a7ac7ab8f4f90965aff05783be'}, 'cc_io.py': {'bytes': 5485, 'sha256': 'e9f945037946bcc78e40729d09d53a0ed67edd8685df3f96f9e1cf371f6405c0'}, 'cc_producer.py': {'bytes': 14067, 'sha256': 'f7344110705344eea4d7fa86c42a928fe10b0f50caf5446fbf120f63c0db2b3d'}}
+ +PARENT_ORIGINALS = {'CONTRACT.original.json': {'bytes': 6871, 'sha256': '76dc5a07afca4336cd2d27a809bba87410e2569869f2eb9cc6f0bc6e800cbfaf'}, 'THEORY.original.md': {'bytes': 27833, 'sha256': '9ea39f6d2349cd90b5f4d46c663c2d08d88e0ffcfd12635ce731e39b714aa7a6'}, 'CONDITIONS.original.md': {'bytes': 5108, 'sha256': '453c61eba071d89bd742aa68786b0d3cee7cdd548b60ea0e2d655b635ac5cd0d'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 3128, 'sha256': '6885fd87b56c6ba960adac859933841774f535e0ba2b680bead718e088965857'}}
+  PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+@@ -474,8 +474,8 @@
+ -ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-law-colab-29c21622-v1')
+ -TASK = 'ndu-four-modal-law-colab-29c21622-v1'
+ -PROFILE = 'ndu.four-modal-law.private-colab.whole-functional.v1'
+-+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1')
+-+TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
+++ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1')
+++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ +PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+  START = time.monotonic()
+  
+@@ -641,7 +641,7 @@
+ +    need(receipt['actual_identity'] == identity == platform['identity'] and
+ +         att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+ +         and att['all_file_bytes_verified_before_child'] is True and att['all_file_bytes_unchanged_after_child'] is True
+-+         and att['router_binding']['task_id'] == 'ndu-continuous-output-control-finite-colab-29c21622-v1',
+++         and att['router_binding']['task_id'] == 'ndu-continuous-output-control-finite-colab-29c21622-v1r1',
+ +         'New task actual parent/child/private identity; no inherited runtime')
+ +    need(platform['schema'] == 'hepta-colab-private-process-resource-cpu600-v1'
+ +         and platform['profile'] == PROCESS_PROFILE and platform['source_imports_before_limits'] is False
+@@ -838,7 +838,7 @@
+      allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Saved-reader allowed CPU')
+      os.sched_setaffinity(0, {allowed[0]})
+      if os.nice(0) < 15: os.nice(15 - os.nice(0))
+-+    root = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1')
+++    root = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1')
+ +    need(Path(args.source).absolute() == root / 'source_package' and Path(args.input).absolute() == root / 'metadata_saved_v1/INPUT.json', 'Exact new task source and actual-input namespace')
+      out = Path(args.output).absolute()
+ +    need(out == root / 'first_saved_v1', 'Exact new independent saved-output namespace')
+--- d27e/COLAB_ENTRY.py
++++ account_v1r1/COLAB_ENTRY.py
+@@ -14,7 +14,7 @@
+ import traceback
+ 
+ PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+-TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ PRIVATE_INPUTS = {'CONDITIONS.original.md': {'bytes': 5108, 'sha256': '453c61eba071d89bd742aa68786b0d3cee7cdd548b60ea0e2d655b635ac5cd0d'}, 'CONTRACT.original.json': {'bytes': 6871, 'sha256': '76dc5a07afca4336cd2d27a809bba87410e2569869f2eb9cc6f0bc6e800cbfaf'}, 'THEORY.original.md': {'bytes': 27833, 'sha256': '9ea39f6d2349cd90b5f4d46c663c2d08d88e0ffcfd12635ce731e39b714aa7a6'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 3128, 'sha256': '6885fd87b56c6ba960adac859933841774f535e0ba2b680bead718e088965857'}, 'cc_budget.py': {'bytes': 2939, 'sha256': '2b6e013cbadb2527481ad27393d2e81a9f6c99a7ac7ab8f4f90965aff05783be'}, 'cc_io.py': {'bytes': 5485, 'sha256': 'e9f945037946bcc78e40729d09d53a0ed67edd8685df3f96f9e1cf371f6405c0'}, 'cc_producer.py': {'bytes': 14067, 'sha256': 'f7344110705344eea4d7fa86c42a928fe10b0f50caf5446fbf120f63c0db2b3d'}}
+ PARENT_ORIGINALS = {'CONTRACT.original.json': {'bytes': 6871, 'sha256': '76dc5a07afca4336cd2d27a809bba87410e2569869f2eb9cc6f0bc6e800cbfaf'}, 'THEORY.original.md': {'bytes': 27833, 'sha256': '9ea39f6d2349cd90b5f4d46c663c2d08d88e0ffcfd12635ce731e39b714aa7a6'}, 'CONDITIONS.original.md': {'bytes': 5108, 'sha256': '453c61eba071d89bd742aa68786b0d3cee7cdd548b60ea0e2d655b635ac5cd0d'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 3128, 'sha256': '6885fd87b56c6ba960adac859933841774f535e0ba2b680bead718e088965857'}}
+ PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+--- d27e/ROOT_SEQUENCE_ZH.md
++++ account_v1r1/ROOT_SEQUENCE_ZH.md
+@@ -4,7 +4,7 @@
+ 
+ 1. 审完整 source、数学、独立 reader、资源与官方协议快照。使用外部 `NORMAL_INSTALL_SOURCE.json` 唯一 create-only 安装到本新 ROG root；它先核全 source ZIP 和每件 AST，再写文件并逐字回读，候选 import/调用为 0。未知安装结果只按原 key 调和，不能换 key 盲重放。
+ 2. 根只在 `ROOT_REVIEW.template.json` 填四个 flags、`passed` 和本完整 source MF pin，其他字段保持原字。`NORMAL_PRIVATE_METADATA.template.json` 的 stdin 为这一**完整原 JSON 字节**；MF 参数由冻结交付填实。`MAKE_PRIVATE` 输出本任务 `metadata_v1/PRIVATE_MANIFEST.json`，共 8 件输入。它不是云 allocation 或科学成功。
+-3. 根在正式当前资源判断后调用 `NORMAL_PLAN_REQUEST.json`。唯一允许的源外选择是 plan 前的 `--account` 值；默认 qiqian 只是模板，不能据此宣称它当前可用。随后 execute/collect 仍只消费同一新 task request ID。若忙、ownership 拒绝、未知或任一工具失败，保留原返回，不借用其他 runtime、不注册绕过 profile、不自动重跑。
++3. 根在正式当前资源判断后调用 `NORMAL_PLAN_REQUEST.json`。本次根已明确选择 `sunfo`，正式新模板固定该值；不修改旧任务的 plan key 或参数。继承 reader 仍允许根在一个全新任务第一次 plan 前显式选择账号，绝不自动轮换；本包实际派发须按本次固定 sunfo normal，历史 ready 观察不保证分配。随后 execute/collect 仍只消费同一新 task request ID。若忙、ownership 拒绝、未知或任一工具失败，保留原返回，不借用其他 runtime、不注册绕过 profile、不自动重跑。
+ 4. `NORMAL_EXECUTE_REQUEST.json` 通过官方 router 建立并绑定**本任务** owned runtime/kernel，只提交一次 `COLAB_ENTRY.py`。原官方 CPU600 私有协议会在候选 import 前给出真实资源和输入 attestation；entry 验证后降到 60+30/90 与 AS256MiB。
+ 5. `NORMAL_COLLECT_REQUEST.json` 完整取三件 own artifacts 和两件平台件，并按已固定协议释放本任务 owned runtime。必须实际看到 release confirmed/phase released；源码和计划不能预填这一事实。
+ 6. 根保存 plan/execute/collect 的完整原 normal、第一次 new launch start、最终 complete/durable status，以及每条 stdout/stderr 从 offset0 到 EOF 的全部 `process_read` 原页。每页最多 64KiB，三阶段各最多 16 页；MCP 的 `content[].text` 必须保留原文。若本地存储包装有额外 request/response 层，须另存完整包装并原字提取唯一 content text 或直接完整 MCP 返回，不能重序列化 u64 内容再声称原字。
+--- d27e/controls/MAKE_PRIVATE.py
++++ account_v1r1/controls/MAKE_PRIVATE.py
+@@ -10,8 +10,8 @@
+ import sys
+ import time
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1')
+-TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
++ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1')
++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+ START = time.monotonic()
+ 
+--- d27e/controls/MAKE_SAVED_INPUT.py
++++ account_v1r1/controls/MAKE_SAVED_INPUT.py
+@@ -10,8 +10,8 @@
+ import sys
+ import time
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1')
+-TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
++ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1')
++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+ START = time.monotonic()
+ 
+--- d27e/saved/READ_COLLECTED.py
++++ account_v1r1/saved/READ_COLLECTED.py
+@@ -181,7 +181,7 @@
+     need(receipt['actual_identity'] == identity == platform['identity'] and
+          att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+          and att['all_file_bytes_verified_before_child'] is True and att['all_file_bytes_unchanged_after_child'] is True
+-         and att['router_binding']['task_id'] == 'ndu-continuous-output-control-finite-colab-29c21622-v1',
++         and att['router_binding']['task_id'] == 'ndu-continuous-output-control-finite-colab-29c21622-v1r1',
+          'New task actual parent/child/private identity; no inherited runtime')
+     need(platform['schema'] == 'hepta-colab-private-process-resource-cpu600-v1'
+          and platform['profile'] == PROCESS_PROFILE and platform['source_imports_before_limits'] is False
+@@ -281,7 +281,7 @@
+     allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Saved-reader allowed CPU')
+     os.sched_setaffinity(0, {allowed[0]})
+     if os.nice(0) < 15: os.nice(15 - os.nice(0))
+-    root = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1')
++    root = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1')
+     need(Path(args.source).absolute() == root / 'source_package' and Path(args.input).absolute() == root / 'metadata_saved_v1/INPUT.json', 'Exact new task source and actual-input namespace')
+     out = Path(args.output).absolute()
+     need(out == root / 'first_saved_v1', 'Exact new independent saved-output namespace')
+--- d27e/saved/cc_lifecycle.py
++++ account_v1r1/saved/cc_lifecycle.py
+@@ -1,5 +1,5 @@
+ """Saved public lifecycle only. No router import, allocation, release or H call."""
+-TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1'
++TASK = 'ndu-continuous-output-control-finite-colab-29c21622-v1r1'
+ PROFILE = 'ndu.continuous-output-control.finite-relations.private-colab.v1'
+ PLATFORM_ARTIFACTS = ('ORIGINALS.zip', 'ARTIFACT_INDEX.json', 'RECEIPT.json',
+                       'hepta-input-attestation.json', 'hepta-process-resources.json')
+--- d27e/templates/NORMAL_COLLECT_REQUEST.json
++++ account_v1r1/templates/NORMAL_COLLECT_REQUEST.json
+@@ -2,15 +2,15 @@
+   "args": [
+     "collect",
+     "--request-id",
+-    "ndu-continuous-output-control-finite-colab-29c21622-v1",
++    "ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+     "--max-bytes",
+     "16777216"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/home/qian-qi/.local/bin/hepta-compute",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-collect",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-collect",
+   "memory_max_bytes": 2147483648,
+   "nice": 15,
+   "timeout_seconds": 1500
+--- d27e/templates/NORMAL_EXECUTE_REQUEST.json
++++ account_v1r1/templates/NORMAL_EXECUTE_REQUEST.json
+@@ -2,13 +2,13 @@
+   "args": [
+     "execute",
+     "--request-id",
+-    "ndu-continuous-output-control-finite-colab-29c21622-v1"
++    "ndu-continuous-output-control-finite-colab-29c21622-v1r1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/home/qian-qi/.local/bin/hepta-compute",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-execute",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-execute",
+   "memory_max_bytes": 2147483648,
+   "nice": 15,
+   "timeout_seconds": 1500
+--- d27e/templates/NORMAL_PLAN_REQUEST.json
++++ account_v1r1/templates/NORMAL_PLAN_REQUEST.json
+@@ -4,16 +4,16 @@
+     "--provider",
+     "colab",
+     "--account",
+-    "qiqian",
++    "sunfo",
+     "--accelerator",
+     "cpu",
+     "--timeout",
+     "600",
+     "--json",
+     "--request-id",
+-    "ndu-continuous-output-control-finite-colab-29c21622-v1",
++    "ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+     "--source",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/source_package/COLAB_ENTRY.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/source_package/COLAB_ENTRY.py",
+     "--artifact",
+     "ORIGINALS.zip",
+     "--artifact",
+@@ -21,16 +21,16 @@
+     "--artifact",
+     "RECEIPT.json",
+     "--private-input-manifest",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/metadata_v1/PRIVATE_MANIFEST.json",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/metadata_v1/PRIVATE_MANIFEST.json",
+     "--colab-resource-profile",
+     "private-ml-cpu600-as16g-art96m-v1",
+     "--colab-private-inputs-cpu600-v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/home/qian-qi/.local/bin/hepta-compute",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-plan",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-plan",
+   "memory_max_bytes": 2147483648,
+   "nice": 15,
+   "timeout_seconds": 180
+--- d27e/templates/NORMAL_PRIVATE_METADATA.template.json
++++ account_v1r1/templates/NORMAL_PRIVATE_METADATA.template.json
+@@ -3,15 +3,15 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/source_package/controls/MAKE_PRIVATE.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/source_package/controls/MAKE_PRIVATE.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-private-metadata",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-private-metadata",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "stdin": "__ROOT_REVIEW_COMPLETE_ORIGINAL_JSON__",
+--- d27e/templates/NORMAL_READ_SAVED.template.json
++++ account_v1r1/templates/NORMAL_READ_SAVED.template.json
+@@ -3,23 +3,23 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/source_package/saved/READ_COLLECTED.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/source_package/saved/READ_COLLECTED.py",
+     "--source",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/source_package",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/source_package",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__",
+     "--input",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/metadata_saved_v1/INPUT.json",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/metadata_saved_v1/INPUT.json",
+     "--input-sha256",
+     "__ROOT_ACTUAL_INPUT_SHA256__",
+     "--output",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/first_saved_v1"
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/first_saved_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-read-saved",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-read-saved",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "timeout_seconds": 120
+--- d27e/templates/NORMAL_SAVED_INPUT_METADATA.template.json
++++ account_v1r1/templates/NORMAL_SAVED_INPUT_METADATA.template.json
+@@ -3,15 +3,15 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1/source_package/controls/MAKE_SAVED_INPUT.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1/source_package/controls/MAKE_SAVED_INPUT.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-output-control-finite-colab-29c21622-v1r1",
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1-saved-input-metadata",
++  "idempotency_key": "ndu-continuous-output-control-finite-colab-29c21622-v1r1-saved-input-metadata",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "stdin": "__ROOT_ACTUAL_INPUT_COMPLETE_ORIGINAL_JSON__",
+--- d27e/templates/ROOT_REVIEW.template.json
++++ account_v1r1/templates/ROOT_REVIEW.template.json
+@@ -1,8 +1,8 @@
+ {
+   "actual_execution": null,
+   "carrier_entry": {
+-    "bytes": 21150,
+-    "sha256": "db7ad32ec965314342e28a8ea1d9437dc4d344f61278e2ecc47d12bd0649d0cd"
++    "bytes": 21152,
++    "sha256": "535519858a7efa29a0f937f8baa1258240ea1e221555adef0584e59b73b21e06"
+   },
+   "carrier_source_manifest": null,
+   "flags": {

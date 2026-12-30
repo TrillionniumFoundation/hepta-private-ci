@@ -1,0 +1,985 @@
+===== RECOVER_LEGACY.py 37907 f3cb1578369559910475833f8a352b1a6780d1d683953986a024d71cfff9dac9 =====
+"""Exact missing-member recovery only. Root must review and dispatch this source.
+
+No producer, model, reader, native, candidate, or legacy module is imported.
+The bootstrap supplies SOURCE_RAW, CONTRACT_RAW, PACKET_RAW, and START_MONOTONIC.
+"""
+import base64
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import resource
+import signal
+import stat
+import sys
+import time
+import traceback
+import zipfile
+
+CONTRACT_SHA = '2a85b8b252a66db3b8e1b1cd3e540dcded15bb1439664388de7c7cb86fa41cda'
+PARENT_SHA = '984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da'
+LEGACY_SHA = '58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+TASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-dual-volume-29c21622-v1')
+SOURCE = TASK / 'source_package'
+DEST = TASK / 'legacy58_source'
+DONOR = Path('/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source')
+OLD_OUTPUT = TASK / 'legacy_copy_v1'
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-legacy58-recovery-29c21622-v1')
+KEY = ROOT.name + '-first'
+LOCK_NAME = 'dependencies/W/provenance/LEGACY_SOURCE_LOCK.json'
+JOB = '1a2c5e012c4-49c7-1ec79'
+UID = 1000
+STATE = {'phase': 'entry', 'created_files': [], 'completed_new_files': [],
+         'created_directories': [], 'in_progress': None, 'directory_in_progress': None,
+         'destination_qualified': False, 'readonly_finalization_started': False}
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def pairs(items):
+    result = {}
+    for k, v in items:
+        need(k not in result, 'Duplicate JSON object key')
+        result[k] = v
+    return result
+
+
+def finite_float(text):
+    value = float(text)
+    need(math.isfinite(value), 'Nonfinite JSON float')
+    return value
+
+
+def forbidden_constant(text):
+    raise ValueError('Nonfinite JSON constant: ' + text)
+
+
+def parse(raw):
+    return json.loads(raw.decode('utf-8'), object_pairs_hook=pairs,
+                      parse_float=finite_float, parse_constant=forbidden_constant)
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
+                       separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
+
+
+def token(s):
+    return [s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_nlink,
+            s.st_size, s.st_mtime_ns, s.st_ctime_ns]
+
+
+def identity(s):
+    return [s.st_dev, s.st_ino, stat.S_IFMT(s.st_mode), s.st_uid]
+
+
+def safe(name):
+    need(type(name) is str and 0 < len(name.encode('utf-8')) <= 1024,
+         'Bounded relative source name')
+    p = PurePosixPath(name)
+    need(not p.is_absolute() and str(p) == name and name != '.'
+         and all(x not in ('', '.', '..') for x in p.parts)
+         and '\\' not in name and '\x00' not in name, 'Canonical safe source name')
+    return p
+
+
+def directory_names(files):
+    result = {'.'}
+    for name in files:
+        p = safe(name)
+        result.update(str(x) for x in p.parents)
+    return result
+
+
+def canonical(path):
+    need(path.is_absolute() and path.resolve(strict=True) == path,
+         'Existing absolute canonical path: ' + str(path))
+
+
+def regular(s, modes, where=''):
+    need(stat.S_ISREG(s.st_mode) and s.st_uid == UID and s.st_nlink == 1
+         and stat.S_IMODE(s.st_mode) in modes,
+         'Owned single-link regular file and exact mode: ' + where)
+
+
+def directory(s, modes, where=''):
+    need(stat.S_ISDIR(s.st_mode) and s.st_uid == UID
+         and stat.S_IMODE(s.st_mode) in modes, 'Owned directory and exact mode: ' + where)
+
+
+class Deadline:
+    def __init__(self, start):
+        self.start = start
+        self.work = start + 180
+        self.absolute = start + 240
+        self.closing = False
+        signal.signal(signal.SIGALRM, self.expire_work)
+        signal.signal(signal.SIGXCPU, self.expire_work)
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, self.work - time.monotonic()))
+
+    def expire_work(self, signum, frame):
+        self.close()
+        raise TimeoutError('Recovery work expired; fixed hard close armed before raising')
+
+    def close(self):
+        if not self.closing:
+            self.closing = True
+            self.close_at = min(self.absolute, time.monotonic() + 60)
+            signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+            signal.signal(signal.SIGXCPU, lambda *_: os._exit(124))
+            signal.setitimer(signal.ITIMER_REAL,
+                             max(0.001, self.close_at - time.monotonic()))
+
+    def check(self):
+        if time.monotonic() >= (self.close_at if self.closing else self.work):
+            if self.closing:
+                os._exit(124)
+            self.expire_work(None, None)
+
+
+def read_fd(fd, wanted, clock, modes):
+    clock.check()
+    before = os.fstat(fd)
+    regular(before, modes)
+    need(type(wanted['bytes']) is int and 0 <= wanted['bytes'] <= 64 << 20
+         and before.st_size == wanted['bytes'], 'Complete fixed file length')
+    chunks = []
+    remaining = wanted['bytes']
+    while remaining:
+        clock.check()
+        chunk = os.read(fd, min(1 << 20, remaining))
+        need(chunk, 'Premature EOF')
+        chunks.append(chunk)
+        remaining -= len(chunk)
+    need(os.read(fd, 1) == b'', 'Complete fixed EOF')
+    body = b''.join(chunks)
+    need(pin(body) == wanted and token(os.fstat(fd)) == token(before),
+         'Whole SHA and unchanged descriptor through read')
+    clock.check()
+    return body, token(before)
+
+
+def read_path(path, wanted, clock, modes=(0o400, 0o444, 0o600)):
+    canonical(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        body, before = read_fd(fd, wanted, clock, set(modes))
+        need(token(path.lstat()) == before, 'Named file and descriptor remain the same')
+        canonical(path)
+        return body, before
+    finally:
+        os.close(fd)
+
+
+class Tree:
+    """Pinned directory descriptors; no symlink traversal or path-based writes."""
+    def __init__(self, root, files, clock, file_modes, dir_modes):
+        self.root, self.files, self.clock = root, files, clock
+        self.directories = directory_names(files)
+        self.file_modes, self.dir_modes = set(file_modes), set(dir_modes)
+        canonical(root)
+        self.fds = {'.': os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)}
+        self.root_identity = identity(os.fstat(self.fds['.']))
+        self.dirty = set()
+
+    def scan(self, complete=True):
+        self.clock.check()
+        canonical(self.root)
+        need(identity(self.root.lstat()) == self.root_identity, 'Original named tree root retained')
+        observed = {}
+        pending = ['.']
+        while pending:
+            name = pending.pop()
+            fd = self.fds[name]
+            s = os.fstat(fd)
+            directory(s, self.dir_modes, name)
+            observed[name] = token(s)
+            children = sorted(os.listdir(fd))
+            need(len(children) <= 700, 'Bounded original directory entries')
+            for child in children:
+                self.clock.check()
+                rel = child if name == '.' else name + '/' + child
+                safe(rel)
+                q = os.stat(child, dir_fd=fd, follow_symlinks=False)
+                need(rel not in observed, 'Unique source namespace')
+                if stat.S_ISDIR(q.st_mode):
+                    need(rel in self.directories, 'Only locked directory: ' + rel)
+                    directory(q, self.dir_modes, rel)
+                    if rel not in self.fds:
+                        self.fds[rel] = os.open(child, os.O_RDONLY | os.O_DIRECTORY
+                                               | os.O_NOFOLLOW, dir_fd=fd)
+                    need(token(os.fstat(self.fds[rel])) == token(q),
+                         'Directory descriptor still names exact original inode')
+                    pending.append(rel)
+                else:
+                    need(rel in self.files, 'Only locked file: ' + rel)
+                    regular(q, self.file_modes, rel)
+                    need(q.st_size == self.files[rel]['bytes'], 'Existing file complete length: ' + rel)
+                    observed[rel] = token(q)
+                need(len(observed) + len(pending) <= len(self.files) + len(self.directories),
+                     'Fixed tree cardinality')
+        if complete:
+            need(set(observed) == set(self.files) | self.directories, 'Complete fixed tree namespace')
+        return observed
+
+    def parent(self, name):
+        p = safe(name)
+        return str(p.parent), p.name
+
+    def read(self, name):
+        parent, base = self.parent(name)
+        need(parent in self.fds, 'Pinned original parent directory')
+        fd = os.open(base, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=self.fds[parent])
+        try:
+            body, before = read_fd(fd, self.files[name], self.clock, self.file_modes)
+            need(token(os.stat(base, dir_fd=self.fds[parent], follow_symlinks=False)) == before,
+                 'File name still joins the fully read descriptor: ' + name)
+            return body
+        finally:
+            os.close(fd)
+
+    def make_missing_directory(self, name):
+        need(name in self.directories and name not in self.fds and name != '.',
+             'Only a previously absent locked directory')
+        parent, base = self.parent(name)
+        need(parent in self.fds, 'Missing directories created from existing pinned parents')
+        fd = self.fds[parent]
+        STATE['directory_in_progress'] = name
+        self.dirty.add(parent)
+        os.mkdir(base, 0o700, dir_fd=fd)
+        STATE['created_directories'].append(name)
+        self.fds[name] = os.open(base, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+        directory(os.fstat(self.fds[name]), {0o700})
+        os.fsync(self.fds[name])
+        os.fsync(fd)
+        STATE['directory_in_progress'] = None
+
+    def create_missing(self, name, body):
+        parent, base = self.parent(name)
+        self.clock.check()
+        STATE['in_progress'] = name
+        self.dirty.add(parent)
+        fd = os.open(base, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=self.fds[parent])
+        STATE['created_files'].append(name)
+        try:
+            os.fchmod(fd, 0o600)  # only this newly O_EXCL-created file
+            regular(os.fstat(fd), {0o600})
+            view = memoryview(body)
+            while view:
+                self.clock.check()
+                count = os.write(fd, view)
+                need(count > 0, 'Positive complete file write')
+                view = view[count:]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        need(self.read(name) == body, 'New member full write/readback')
+        STATE['completed_new_files'].append(name)
+        STATE['in_progress'] = None
+
+    def sync_dirty(self):
+        for name in sorted(self.dirty, key=lambda x: (len(PurePosixPath(x).parts), x), reverse=True):
+            self.clock.check()
+            os.fsync(self.fds[name])
+
+    def readonly(self, new_files, expected_before):
+        STATE['readonly_finalization_started'] = True
+        expected_after = dict(expected_before)
+        for name in new_files:
+            self.clock.check()
+            parent, base = self.parent(name)
+            fd = os.open(base, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=self.fds[parent])
+            try:
+                regular(os.fstat(fd), {0o600})
+                need(token(os.fstat(fd)) == expected_before[name],
+                     'Exact newly created inode retained before chmod: ' + name)
+                os.fchmod(fd, 0o444)
+                os.fsync(fd)
+                expected_after[name] = token(os.fstat(fd))
+                need(all(expected_after[name][i] == expected_before[name][i]
+                         for i in (0, 1, 3, 4, 5, 6)),
+                     'Only new file mode/ctime may change at readonly close: ' + name)
+            finally:
+                os.close(fd)
+        for name in sorted(self.directories,
+                           key=lambda x: (len(PurePosixPath(x).parts), x), reverse=True):
+            self.clock.check()
+            need(token(os.fstat(self.fds[name])) == expected_before[name],
+                 'Exact directory identity retained before readonly close: ' + name)
+            os.fchmod(self.fds[name], 0o500)
+            os.fsync(self.fds[name])
+            expected_after[name] = token(os.fstat(self.fds[name]))
+            need(all(expected_after[name][i] == expected_before[name][i]
+                     for i in (0, 1, 3, 4, 5, 6)),
+                 'Only directory mode/ctime may change at readonly close: ' + name)
+        fd = os.open(self.root.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        self.file_modes, self.dir_modes = {0o444}, {0o500}
+        return expected_after
+
+    def close(self):
+        for fd in reversed(list(self.fds.values())):
+            os.close(fd)
+        self.fds.clear()
+
+
+class Store:
+    def __init__(self, clock):
+        self.clock, self.files, self.total = clock, {}, 0
+        canonical(ROOT.parent)
+        directory(ROOT.parent.lstat(), {0o700, 0o755})
+        os.mkdir(ROOT, 0o700)  # never reuse a previous output or prior failed request
+        self.fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        directory(os.fstat(self.fd), {0o700})
+        fd = os.open(ROOT.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(self.fd)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def put(self, name, raw):
+        need(type(raw) is bytes and '/' not in name and safe(name), 'Flat bounded metadata file')
+        need(name not in self.files and len(self.files) < 126 and len(raw) <= 4 << 20
+             and self.total + len(raw) <= 16 << 20, 'Fixed metadata output caps')
+        self.clock.check()
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=self.fd)
+        try:
+            view = memoryview(raw)
+            while view:
+                self.clock.check()
+                n = os.write(fd, view)
+                need(n > 0, 'Metadata complete write')
+                view = view[n:]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.fsync(self.fd)
+        actual, _ = read_path(ROOT / name, pin(raw), self.clock, (0o600,))
+        need(actual == raw, 'Complete metadata readback')
+        self.files[name] = pin(raw)
+        self.total += len(raw)
+        return self.files[name]
+
+    def obj(self, name, value):
+        return self.put(name, encode(value))
+
+    def finish(self, result, failure, preservation_errors):
+        self.clock.close()
+        passed = failure is None and not preservation_errors and STATE['destination_qualified']
+        self.obj('RESULT.json', {'schema': 'ndu.dual-volume.legacy58.recovery.result.v1',
+                                'passed': passed, 'result': result, 'error': failure,
+                                'preservation_errors': preservation_errors,
+                                'old_copy_passed': False, 'new_scientific_calls': 0})
+        self.obj('FILE_INDEX.json', {'files': dict(self.files), 'all_original_bytes': True})
+        fd = os.open('ORIGINALS.zip', os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=self.fd)
+        archive_pin = None
+        try:
+            with os.fdopen(fd, 'w+b', closefd=False) as stream:
+                with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_DEFLATED,
+                                     compresslevel=6, allowZip64=False) as z:
+                    for name, wanted in sorted(self.files.items()):
+                        self.clock.check()
+                        body, _ = read_path(ROOT / name, wanted, self.clock, (0o600,))
+                        z.writestr(name, body)
+                        need(stream.tell() <= 20 << 20, 'Bounded complete metadata archive')
+                stream.flush()
+                os.fsync(fd)
+            os.fsync(self.fd)
+            size = os.fstat(fd).st_size
+            need(size <= 20 << 20, 'Archive file cap')
+            os.lseek(fd, 0, os.SEEK_SET)
+            raw = b''
+            while len(raw) < size:
+                self.clock.check()
+                part = os.read(fd, min(1 << 20, size - len(raw)))
+                need(part, 'Whole own archive EOF')
+                raw += part
+            need(os.read(fd, 1) == b'', 'Whole own archive final EOF')
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                need(sorted(z.namelist()) == sorted(self.files)
+                     and len(z.namelist()) == len(self.files), 'Whole own archive namespace')
+                for name, wanted in self.files.items():
+                    self.clock.check()
+                    need(pin(z.read(name)) == wanted, 'Whole own archive CRC/SHA/EOF')
+            archive_pin = dict(pin(raw), path=str(ROOT / 'ORIGINALS.zip'),
+                               members=len(self.files), full_readback=True)
+        finally:
+            os.close(fd)
+        receipt = {'schema': 'ndu.dual-volume.legacy58.recovery.receipt.v1',
+                   'passed': passed, 'key': KEY, 'archive': archive_pin,
+                   'old_copy_passed': False, 'new_scientific_calls': 0,
+                   'candidate_imports': 0, 'automatic_retry': False,
+                   'root_flags_modified': False, 'error': failure,
+                   'preservation_errors': preservation_errors,
+                   'deadline_preserves_only_already_durable_prefix': True,
+                   'wall_seconds': time.monotonic() - self.clock.start}
+        raw = encode(receipt)
+        self.put('RECEIPT.json', raw)
+        sys.stdout.buffer.write(raw)
+        sys.stdout.buffer.flush()
+        return 0 if passed else 1
+
+
+def tool_text(raw):
+    q = parse(raw)
+    need(q.get('isError') is False and type(q.get('content')) is list
+         and len(q['content']) == 1 and q['content'][0].get('type') == 'text',
+         'Original complete single-text tool envelope')
+    return parse(q['content'][0]['text'].encode('utf-8'))
+
+
+def historical_inputs(contract, packet):
+    need(set(packet) == {'schema', 'source_b64', 'contract_utf8', 'history'}
+         and packet['schema'] == 'ndu.dual-volume.legacy58.recovery.packet.v1',
+         'Exact recovery input schema')
+    history = packet['history']
+    need(type(history) is dict and set(history) == set(contract['history']),
+         'Complete fixed historical raw evidence set')
+    raws = {}
+    for name, wanted in contract['history'].items():
+        need(type(history[name]) is str, 'Historical file retained as original UTF-8')
+        raws[name] = history[name].encode('utf-8')
+        need(pin(raws[name]) == wanted, 'Original historical byte pin: ' + name)
+    normal = parse(raws['NORMAL.original.json'])
+    expected = {'host': 'desktop', 'executable': '/usr/bin/python3',
+                'args': ['-I', '-B', '-u', str(SOURCE / 'controls/COPY_LEGACY.py'),
+                         '--source-sha', PARENT_SHA, '--donor', str(DONOR)],
+                'cwd': str(TASK), 'env': {},
+                'idempotency_key': TASK.name + '-copy-legacy58',
+                'timeout_seconds': 270, 'cpu_quota_percent': 100,
+                'memory_max_bytes': 1 << 30, 'nice': 15}
+    need(normal == expected, 'Original normal exact argv/env/key/resources')
+    start = parse(raws['START.original.json'])
+    need(start['request'] == normal, 'Original start request equals full normal')
+    launched = tool_text(encode(start['response']))
+    need(launched['reused'] is False and launched['job']['id'] == JOB
+         and launched['job']['idempotency_key'] == normal['idempotency_key']
+         and launched['job']['args'] == normal['args']
+         and launched['job']['cwd'] == normal['cwd']
+         and launched['job']['executable'] == normal['executable']
+         and launched['job']['host'] == normal['host']
+         and launched['job']['env_keys'] == [] and launched['launch']['ok'] is True,
+         'Actual original failed job identity')
+    terminal = tool_text(raws['WAIT00.original.json'])
+    need(terminal['job_id'] == JOB and terminal['state'] == 'failed'
+         and type(terminal['exit_code']) is int and terminal['exit_code'] == 1
+         and terminal['timed_out'] is False and terminal['output_complete'] is True
+         and terminal['output_durable'] is True and terminal['automatic_retry'] is False
+         and terminal['log_truncated'] == {'stdout': False, 'stderr': False},
+         'Terminal failed1 complete/durable; not an unknown or auto-retried launch')
+    logs = tool_text(raws['LOGS01.original.json'])
+    need(logs['job_id'] == JOB, 'Failure log job')
+    out, err = logs['stdout'], logs['stderr']
+    stdout, stderr = bytes.fromhex(out['bytes_hex']), bytes.fromhex(err['bytes_hex'])
+    for item, body, size in ((out, stdout, 1770), (err, stderr, 0)):
+        need(item['offset'] == 0 and item['eof'] is True
+             and item['size'] == item['next_offset'] == len(body) == size,
+             'Complete exact original stdout/stderr bytes_hex, never JS number projection')
+    need(terminal['log_bytes'] == {'stdout': {'seen': 1770, 'stored': 1770},
+                                   'stderr': {'seen': 0, 'stored': 0}}
+         and terminal['log_synced'] == {'stdout': True, 'stderr': True}
+         and terminal['log_errors'] == {'stdout': None, 'stderr': None},
+         'Terminal complete/durable log lengths join exact retained byte streams')
+    need(stdout == raws['STDOUT.original.json'], 'All original normal stdout retained')
+    receipt = parse(raws['RECEIPT.original.json'])
+    need(parse(stdout) == receipt and receipt['passed'] is False
+         and receipt['preservation_errors'] == [] and receipt['new_scientific_calls'] == 0,
+         'Original failed receipt and complete stdout agree')
+    read = tool_text(raws['RECEIPT_READ00.original.json'])
+    need(read['path'] == str(OLD_OUTPUT / 'RECEIPT.json') and read['offset'] == 0
+         and read['eof'] is True and read['size'] == read['next_offset'] == 1737
+         and read['version'] == contract['failed_receipt_version']
+         and read['chunk_sha256'] == contract['failed_receipt']['sha256']
+         and base64.b64decode(read['data_base64'], validate=True) == raws['RECEIPT.original.json'],
+         'Exact original receipt file and complete read envelope')
+    return raws, receipt
+
+
+def whole_source(clock):
+    wanted = {'bytes': 107912, 'sha256': PARENT_SHA}
+    raw, _ = read_path(SOURCE / 'SOURCE_MANIFEST.json', wanted, clock, (0o444,))
+    mf = parse(raw)
+    need(mf['source_root'] == str(SOURCE) and mf['key'] == TASK.name
+         and len(mf['files']) == 589, 'Fixed 984a full parent source')
+    files = dict(mf['files'], **{'SOURCE_MANIFEST.json': wanted})
+    tree = Tree(SOURCE, files, clock, {0o444}, {0o500, 0o700})
+    try:
+        before = tree.scan()
+        for name in sorted(files):
+            tree.read(name)
+        need(tree.scan() == before, 'Complete 590-member parent source stable through read')
+        return {'source_manifest_sha256': PARENT_SHA, 'complete_files': files,
+                'tokens': before, 'all_bytes_read': True, 'project_imports': 0}
+    finally:
+        tree.close()
+
+
+def failure_archive(raw, contract, receipt):
+    need(pin(raw) == contract['failed_archive'] and receipt['archive'] == {
+        'bytes': 73835, 'member_count': 10, 'passed': True,
+        'path': str(OLD_OUTPUT / 'ORIGINALS.zip'),
+        'sha256': contract['failed_archive']['sha256']}, 'Exact original failed archive')
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        need(len(infos) == 10 and len({x.filename for x in infos}) == 10
+             and sum(x.file_size for x in infos) == 347877, 'Complete ten-member failed archive')
+        members = {}
+        for info in infos:
+            safe(info.filename)
+            need(not info.is_dir() and info.file_size <= 1 << 20 and not info.flag_bits & 1,
+                 'Bounded unencrypted original failed member')
+            members[info.filename] = z.read(info.filename)
+    index = parse(members['FILE_INDEX.json'])
+    need(index['all_original_bytes'] is True
+         and set(index['files']) == set(members) - {'FILE_INDEX.json'}
+         and all(pin(members[n]) == p for n, p in index['files'].items()),
+         'All original failure members CRC/SHA/EOF, not selected fragments')
+    prefix = parse(members['COPY_FAILED_PREFIX.json'])
+    lock = parse(members['LEGACY_SOURCE_LOCK.original.json'])
+    donor = parse(members['DONOR_COMPLETE_BEFORE.json'])
+    need(pin(members['LEGACY_SOURCE_LOCK.original.json']) == contract['lock']
+         and lock['source_manifest_sha256'] == LEGACY_SHA and len(lock['files']) == 505
+         and sum(p['bytes'] for p in lock['files'].values()) == 7941431,
+         'Fixed original 58b6 lock and all 505 contents')
+    need(prefix['destination'] == str(DEST) and prefix['partial_destination_must_not_be_adopted'] is True
+         and prefix['completed_members'] == sorted(lock['files'])[:253]
+         and prefix['error'] == receipt['error']
+         and parse(members['RESULT.json'])['passed'] is False,
+         'Exact failed completed list and actual failure; count alone is never admission')
+    need(donor['root'] == str(DONOR) and donor['all_bytes_read'] is True
+         and donor['complete_files'] == lock['files']
+         and len(donor['tokens']) == 579
+         and parse(members['REQUEST.json']) == {'donor': str(DONOR), 'source_sha': PARENT_SHA},
+         'Actual original complete donor/source request')
+    return lock, prefix, donor, members
+
+
+def free_space(path):
+    s = os.statvfs(path)
+    return {'path': str(path), 'device': path.stat().st_dev,
+            'free_bytes': s.f_bavail * s.f_frsize, 'free_inodes': s.f_favail}
+
+
+def main():
+    clock = Deadline(START_MONOTONIC)
+    store = donor_tree = dest_tree = None
+    failure = result = None
+    preservation_errors = []
+    try:
+        need(os.geteuid() == UID and hashlib.sha256(CONTRACT_RAW).hexdigest() == CONTRACT_SHA,
+             'Fixed owner and original recovery contract')
+        contract = parse(CONTRACT_RAW)
+        need(contract['root'] == str(ROOT) and contract['key'] == KEY
+             and contract['actual'] is None and contract['root_execution_approval'] is None,
+             'Frozen source-only contract; dispatch permission belongs to root')
+        packet = parse(PACKET_RAW)
+        history, old_receipt = historical_inputs(contract, packet)
+        os.umask(0o077)
+        canonical(TASK)
+        storage = {'home': free_space(TASK), 'metadata_parent': free_space(ROOT.parent),
+                   'readonly_donor_volume': free_space(DONOR)}
+        need(all(storage[name]['free_bytes'] >= 64 << 20
+                 and storage[name]['free_inodes'] >= 1024
+                 for name in ('home', 'metadata_parent')),
+             'Recovery-only 64MiB/1024 inode reserve; this is not the science 72/53GiB gate')
+        store = Store(clock)
+        store.put('RECOVERY_SOURCE.py', SOURCE_RAW)
+        store.put('CONTRACT.json', CONTRACT_RAW)
+        store.put('REQUEST.input.json', PACKET_RAW)
+        store.obj('RECOVERY_RESOURCE_BEFORE.json', storage)
+        for name, raw in history.items():
+            store.put('HISTORY_' + name, raw)
+        STATE['phase'] = 'failed-originals-and-source-before'
+        failed_raw, failed_token = read_path(OLD_OUTPUT / 'ORIGINALS.zip',
+                                             contract['failed_archive'], clock)
+        receipt_raw, receipt_token = read_path(OLD_OUTPUT / 'RECEIPT.json',
+                                               contract['failed_receipt'], clock)
+        need(receipt_raw == history['RECEIPT.original.json']
+             and ':'.join(map(str, [receipt_token[0], receipt_token[1], receipt_token[5],
+                                   receipt_token[6], receipt_token[7]])) == contract['failed_receipt_version'],
+             'Original failed receipt inode/version and full bytes still retained')
+        lock, prefix, old_donor, members = failure_archive(failed_raw, contract, old_receipt)
+        store.put('OLD_FAILURE_ORIGINALS.zip', failed_raw)
+        store.obj('FAILED_ORIGINALS_BINDING.json', {'job': JOB,
+            'archive': dict(contract['failed_archive'], token=failed_token),
+            'receipt': dict(contract['failed_receipt'], token=receipt_token),
+            'members': {n: pin(b) for n, b in members.items()}, 'old_copy_passed': False})
+        source_before = whole_source(clock)
+        store.obj('SOURCE_BEFORE.json', source_before)
+        lock_raw, _ = read_path(SOURCE / LOCK_NAME, contract['lock'], clock, (0o444,))
+        need(lock_raw == members['LEGACY_SOURCE_LOCK.original.json'], '984a lock equals actual failed original')
+        files = lock['files']
+        dirs = directory_names(files)
+        need(len(dirs) == 74 and files['SOURCE_MANIFEST.json'] == {
+            'bytes': 108193, 'sha256': LEGACY_SHA}, 'Exact 505/74 manifest/namespace')
+        STATE['phase'] = 'complete-donor-before-any-destination-write'
+        donor_tree = Tree(DONOR, files, clock, {0o444}, {0o500})
+        donor_before = donor_tree.scan()
+        need(donor_before == old_donor['tokens'], 'All historical donor inode/time identities retained')
+        originals = {name: donor_tree.read(name) for name in sorted(files)}
+        mf = parse(originals['SOURCE_MANIFEST.json'])
+        need(mf['files'] == {n: p for n, p in files.items() if n != 'SOURCE_MANIFEST.json'},
+             '505 original contents agree with their full 58b6 manifest')
+        need(donor_tree.scan() == donor_before, 'Donor stable after every whole original read')
+        STATE['phase'] = 'complete-existing-destination-before-any-destination-write'
+        dest_tree = Tree(DEST, files, clock, {0o444}, {0o700})
+        existing = dest_tree.scan(complete=False)
+        old_names = sorted(n for n in existing if n in files)
+        need(old_names == prefix['completed_members'],
+             'Actual existing complete files are exactly the 253 retained failure entries')
+        for name in old_names:
+            need(dest_tree.read(name) == originals[name], 'Existing file original full bytes: ' + name)
+        need(dest_tree.scan(complete=False) == existing, 'Every existing file/dir stable through full read')
+        missing = sorted(set(files) - set(old_names))
+        need(len(missing) == 252, 'Exactly remaining 252 missing members')
+        store.obj('DONOR_COMPLETE_BEFORE.json', old_donor)
+        store.obj('DESTINATION_BEFORE.json', {'root': str(DEST), 'tokens': existing,
+                  'existing_complete_files': old_names, 'missing_files': missing,
+                  'no_existing_file_will_be_rewritten_or_chmoded': True})
+        STATE['phase'] = 'create-only-missing-directories-and-files'
+        for name in sorted(dirs - set(dest_tree.fds), key=lambda x: (len(PurePosixPath(x).parts), x)):
+            clock.check()
+            dest_tree.make_missing_directory(name)
+        dest_tree.file_modes = {0o444, 0o600}
+        for name in missing:
+            dest_tree.create_missing(name, originals[name])
+            if len(STATE['completed_new_files']) % 32 == 0:
+                store.obj('PROGRESS_%03d.json' % len(STATE['completed_new_files']), dict(STATE))
+        STATE['phase'] = 'complete-505-donor-destination-content-before-readonly'
+        before_readonly = dest_tree.scan()
+        for name in sorted(files):
+            need(dest_tree.read(name) == originals[name], 'All 505 destination originals before readonly')
+            need(donor_tree.read(name) == originals[name], 'All 505 donor originals after copying')
+        need(dest_tree.scan() == before_readonly and donor_tree.scan() == donor_before,
+             'Both complete trees stable during full final content reads')
+        need(all(before_readonly[n] == existing[n] for n in old_names),
+             'All 253 old files exact inode/mode/owner/nlink/size/mtime/ctime unchanged')
+        store.obj('COMPLETE_PRE_READONLY.json', {'files': files, 'directories': sorted(dirs),
+            'destination_tokens': before_readonly, 'donor_tokens': donor_before,
+            'all_505_pairs_full_bytes_equal': True, 'all_253_existing_file_tokens_unchanged': True})
+        STATE['phase'] = 'readonly-new-files-and-complete-directory-close'
+        expected_readonly_tokens = dest_tree.readonly(missing, before_readonly)
+        STATE['phase'] = 'final-complete-readonly-readback-and-source-close'
+        final = dest_tree.scan()
+        need(final == expected_readonly_tokens,
+             'Final tree exactly matches each observed readonly metadata transition')
+        for name in sorted(files):
+            need(dest_tree.read(name) == originals[name], 'Final readonly full destination originals')
+        need(dest_tree.scan() == final and donor_tree.scan() == donor_before,
+             'Final readonly namespace and donor remain stable')
+        need(all(final[n] == existing[n] for n in old_names), 'Existing253 remain byte/stat unmodified')
+        source_after = whole_source(clock)
+        need(source_after == source_before, 'All original 984a controller/source bytes and tokens unchanged')
+        again, again_token = read_path(OLD_OUTPUT / 'ORIGINALS.zip', contract['failed_archive'], clock)
+        again_receipt, again_receipt_token = read_path(OLD_OUTPUT / 'RECEIPT.json', contract['failed_receipt'], clock)
+        need(again == failed_raw and again_token == failed_token
+             and again_receipt == receipt_raw and again_receipt_token == receipt_token,
+             'Original failure archive and receipt fully unchanged after recovery')
+        need(dest_tree.scan() == final and donor_tree.scan() == donor_before,
+             'Both complete legacy namespaces unchanged through parent/failure close reads')
+        store.obj('SOURCE_AFTER.json', source_after)
+        inventory = store.obj('SOURCE58_RECOVERY_INVENTORY.json', {
+            'schema': 'ndu.four-modal.task-private-58b6-recovery.v1',
+            'source_manifest_sha256': LEGACY_SHA, 'parent_manifest_sha256': PARENT_SHA,
+            'source_root': str(DONOR), 'destination_root': str(DEST),
+            'complete_files': files, 'donor_before_tokens': donor_before,
+            'donor_after_tokens': donor_tree.scan(), 'destination_before_tokens': existing,
+            'destination_final_tokens': final, 'files': 505, 'directories': 74, 'bytes': 7941431,
+            'all_bytes_equal': True, 'preexisting_files': old_names, 'created_files': missing,
+            'preexisting_file_tokens_unchanged': True,
+            'created_directories': STATE['created_directories'],
+            'old_copy_passed': False, 'original_failure_archive': contract['failed_archive'],
+            'source_preexisting_binding_changed': False, 'new_scientific_calls': 0,
+            'candidate_imports': 0, 'automatic_retry': False})
+        STATE['destination_qualified'] = True
+        STATE['phase'] = 'complete'
+        result = {'destination_root': str(DEST), 'source_manifest_sha256': LEGACY_SHA,
+                  'parent_manifest_sha256': PARENT_SHA, 'complete_files': 505,
+                  'complete_directories': 74, 'complete_bytes': 7941431,
+                  'existing_files_unchanged': 253, 'missing_files_created_only': 252,
+                  'inventory': inventory, 'new_scientific_calls': 0, 'candidate_imports': 0,
+                  'old_copy_passed': False, 'root_flags_modified': False,
+                  'private_source_recovery_only_not_science_admission': True}
+    except BaseException as exc:
+        clock.close()
+        failure = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+        if store is not None:
+            try:
+                store.obj('RECOVERY_FAILED_PREFIX.json', {'state': dict(STATE), 'error': failure,
+                    'partial_destination_must_not_be_adopted': True,
+                    'old_copy_passed': False, 'automatic_retry': False})
+            except BaseException as later:
+                preservation_errors.append('failure_prefix: ' + repr(later))
+        if dest_tree is not None:
+            try:
+                dest_tree.sync_dirty()  # one pass; never alter/rewrite existing files
+            except BaseException as later:
+                preservation_errors.append('partial_directory_sync: ' + repr(later))
+    finally:
+        for tree in (dest_tree, donor_tree):
+            if tree is not None:
+                try:
+                    tree.close()
+                except BaseException as later:
+                    preservation_errors.append('descriptor_close: ' + repr(later))
+    clock.close()
+    if store is None:
+        sys.stdout.buffer.write(encode({'passed': False, 'error': failure,
+            'new_scientific_calls': 0, 'old_copy_passed': False, 'automatic_retry': False,
+            'output_created': False, 'preservation_errors': preservation_errors}))
+        sys.stdout.buffer.flush()
+        return 1
+    try:
+        return store.finish(result, failure, preservation_errors)
+    except BaseException as exc:
+        # This fallback never turns an incomplete archive/close into a passed receipt.
+        sys.stdout.buffer.write(encode({'passed': False, 'error': failure,
+            'close_error': {'type': type(exc).__name__, 'message': str(exc)},
+            'new_scientific_calls': 0, 'old_copy_passed': False,
+            'automatic_retry': False, 'already_durable_prefix_only': True}))
+        sys.stdout.buffer.flush()
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+
+===== BOOTSTRAP.py 1442 8881e9d1312e3242e80d6e33b8a13658d01fbb83f4c81952c08298e8b4a3319e =====
+"""Frozen inline metadata bootstrap; no service or project imports."""
+import base64, hashlib, json, os, resource, signal, sys, time
+START_MONOTONIC = time.monotonic()
+resource.setrlimit(resource.RLIMIT_AS, (536870912, 536870912))
+resource.setrlimit(resource.RLIMIT_CPU, (180, 210))
+resource.setrlimit(resource.RLIMIT_FSIZE, (67108864, 67108864))
+resource.setrlimit(resource.RLIMIT_NOFILE, (512, 512))
+signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+signal.setitimer(signal.ITIMER_REAL, max(0.001, START_MONOTONIC + 240 - time.monotonic()))
+PACKET_RAW = sys.stdin.buffer.read(1048577)
+if len(PACKET_RAW) > 1048576:
+    raise ValueError('Recovery input exceeds complete 1MiB contract')
+packet = json.loads(PACKET_RAW.decode('utf-8'))
+SOURCE_RAW = base64.b64decode(packet['source_b64'], validate=True)
+CONTRACT_RAW = packet['contract_utf8'].encode('utf-8')
+if hashlib.sha256(SOURCE_RAW).hexdigest() != 'f3cb1578369559910475833f8a352b1a6780d1d683953986a024d71cfff9dac9':
+    raise ValueError('Exact frozen recovery source required')
+if hashlib.sha256(CONTRACT_RAW).hexdigest() != '2a85b8b252a66db3b8e1b1cd3e540dcded15bb1439664388de7c7cb86fa41cda':
+    raise ValueError('Exact frozen recovery contract required')
+exec(compile(SOURCE_RAW, '<frozen-legacy58-recovery>', 'exec'),
+     {'__name__': '__main__', 'SOURCE_RAW': SOURCE_RAW,
+      'CONTRACT_RAW': CONTRACT_RAW, 'PACKET_RAW': PACKET_RAW,
+      'START_MONOTONIC': START_MONOTONIC})
+
+===== CONTRACT.json 3234 2a85b8b252a66db3b8e1b1cd3e540dcded15bb1439664388de7c7cb86fa41cda =====
+{
+  "absolute_seconds": 240,
+  "actual": null,
+  "address_space_bytes": 536870912,
+  "all_directories_including_root": 74,
+  "all_files": 505,
+  "all_source_bytes": 7941431,
+  "automatic_retry": false,
+  "candidate_imports": 0,
+  "close_seconds": 60,
+  "cpu_soft_hard_seconds": [
+    180,
+    210
+  ],
+  "donor_volume_is_read_only": true,
+  "expected_old_files": 253,
+  "failed_archive": {
+    "bytes": 73835,
+    "sha256": "eae8c4826a44aba4c1e137bebb66f61f05110bf468ac9f4f9c0d86f87e52526c"
+  },
+  "failed_job_id": "1a2c5e012c4-49c7-1ec79",
+  "failed_receipt": {
+    "bytes": 1737,
+    "sha256": "75334b6fb7cb531b7e3e4801002ba2413e309ab2acb6782d0c295b7d77023463"
+  },
+  "failed_receipt_version": "2050:9641517:1737:1798616308861725317:1798616308861725317",
+  "history": {
+    "LOGS00.original.json": {
+      "bytes": 502,
+      "sha256": "64f8bc4aa093d0862cf2827ca4d2218e06122d0ba0331b368b708ad19fb56347"
+    },
+    "LOGS01.original.json": {
+      "bytes": 6048,
+      "sha256": "d68149340be0ba051f572040e4e6c7a326625a94fc127a899b31a05724ce96f1"
+    },
+    "NORMAL.original.json": {
+      "bytes": 745,
+      "sha256": "4c094f62bf0fe3a680726360b4e9ec9650677e2418bf3ada9e07948d29982b72"
+    },
+    "RECEIPT.original.json": {
+      "bytes": 1737,
+      "sha256": "75334b6fb7cb531b7e3e4801002ba2413e309ab2acb6782d0c295b7d77023463"
+    },
+    "RECEIPT_READ00.original.json": {
+      "bytes": 2808,
+      "sha256": "af4afcedcf359fdd2b70b5f32d8ee912fd884c4b5744a1f7337d395bdc3895ac"
+    },
+    "START.original.json": {
+      "bytes": 2527,
+      "sha256": "32b3f9284597b69d2441558ccdb7ad25f3b2c3205a5bb226eeee60a5be4f4e23"
+    },
+    "STATUS.original.json": {
+      "bytes": 664,
+      "sha256": "e4be5fd559d279e423718859435a32010a54b0ea190d286920e428ab4d56d0ec"
+    },
+    "STATUS01.original.json": {
+      "bytes": 664,
+      "sha256": "e4be5fd559d279e423718859435a32010a54b0ea190d286920e428ab4d56d0ec"
+    },
+    "STDOUT.original.json": {
+      "bytes": 1770,
+      "sha256": "b78f82a478a956b46bdff3ffd6f238808586e3ca53744d9633001f509e9f0578"
+    },
+    "WAIT00.original.json": {
+      "bytes": 952,
+      "sha256": "e45395ef69b82eccd21723261bc33c31b4bc9244f3d5e9bd6cb52d2ca9a83eda"
+    }
+  },
+  "key": "ndu-four-modal-legacy58-recovery-29c21622-v1-first",
+  "legacy_manifest_sha256": "58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353",
+  "lock": {
+    "bytes": 94942,
+    "sha256": "a964dfe27b32bda14d016f37a9507e9170da2daa4a16e071fddf1e20b3a9de28"
+  },
+  "max_file_bytes": 67108864,
+  "max_output_archive_bytes": 20971520,
+  "max_output_file_bytes": 4194304,
+  "max_output_members": 128,
+  "max_output_payload_bytes": 16777216,
+  "max_packet_bytes": 1048576,
+  "minimum_home_free_bytes": 67108864,
+  "minimum_home_free_inodes": 1024,
+  "new_scientific_calls": 0,
+  "normal_memory_bytes": 1073741824,
+  "normal_wall_seconds": 270,
+  "only_missing_files": 252,
+  "original_copy_passed": false,
+  "owner_uid": 1000,
+  "parent_manifest_sha256": "984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-legacy58-recovery-29c21622-v1",
+  "root_execution_approval": null,
+  "schema": "ndu.dual-volume.legacy58.recovery.contract.v1",
+  "work_seconds": 180
+}
+
+===== README_ZH.md 7565 367e1eb0e2601d2f4f46a93fb8bc9d089c2a598ae610b69fb7f8cf0b9104db4a =====
+# 双卷 58b6 私有源码缺件恢复：独立、未执行的控制源
+
+本包只处理已经发生的 COPY_LEGACY 失败。原 `984a737d…` 源、原 COPY 程序、原失败目录及原有目标文件均保留。新的正常请求由 root 审阅后单独派发；本包未执行恢复器、项目函数、模型、reader、native 或科学计算。
+
+## 已知实际来源
+
+原任务 `1a2c5e012c4-49c7-1ec79` 的正常请求、start、running 状态、终态 wait、完整 stdout/stderr、receipt 的完整读封套和失败 ZIP 均按原字保存。终态是 exit 1、complete/durable、平台 timed_out=false；不是未知 launch。原程序自己的 180 秒工作期限在为下一件准备父目录时触发，栈为 `COPY_LEGACY.py:79 → meta_io.directory → sync(parent)`。原 failed receipt 的 `passed=false`、`preservation_errors=[]` 不会改写。
+
+失败 ZIP 为 73,835 字节，SHA256 `eae8c4826a44aba4c1e137bebb66f61f05110bf468ac9f4f9c0d86f87e52526c`，10 个成员。`COPY_FAILED_PREFIX.json` 保存的 253 个完成路径恰等于锁清单按路径排序的前 253 件。此观察只确定应核的集合，**不替代当前目标逐字读取**。
+
+原 donor 的完整 505 文件、74 目录（含根）、7,941,431 字节及所有 579 个 namespace token 均在 `DONOR_COMPLETE_BEFORE.json`。原锁为 94,942 字节 / `a964dfe27b32bda14d016f37a9507e9170da2daa4a16e071fddf1e20b3a9de28`；58b6 manifest 为 108,193 字节 / `58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353`。
+
+## 唯一固定路径
+
+| 角色 | 路径 |
+|---|---|
+| 不改动的双卷任务 | `/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-dual-volume-29c21622-v1` |
+| 完整 parent 源 | 上述任务的 `source_package`，严格绑定 `984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da` |
+| 原失败输出 | 上述任务的 `legacy_copy_v1` |
+| 唯一恢复目标 | 上述任务的 `legacy58_source` |
+| 唯一 donor | `/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source` |
+| 新恢复元数据根 | `/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-legacy58-recovery-29c21622-v1` |
+| 新 idempotency key | `ndu-four-modal-legacy58-recovery-29c21622-v1-first` |
+
+新元数据根必须不存在，使用 mkdir/create-only。没有安装步骤，也不改变原 science source。`delivery/NORMAL_RECOVER_REQUEST.json` 是完整实际可审的 process_start 请求，使用标准字段 `stdin`，不是 `stdin_text`。它以 `/usr/bin/python3 -I -S -B -u -c <BOOTSTRAP>` 运行，stdin 内保存完整 source、contract 和历史 UTF-8 原件。bootstrap 先核源码及合同的完整 SHA，再进入 metadata-only 程序。原 H content text 原字保留，JSON 由 Python 解析，u64 不经过 JavaScript 数值重写。
+
+## 从失败到新资格的边界
+
+1. 完整核历史正常请求与真实 job，exit 1/完整日志/receipt/失败 ZIP 的对应。远端旧 ZIP 和 receipt 必须仍逐字匹配；receipt 还严格核原 inode/version。
+2. 完整读原 984a 源 590 件及全目录，按 manifest 核每件完整长度、SHA、EOF，并记录所有 token。恢复结束必须再次全读并逐字段相同。
+3. 在写任何目标目录或文件之前，完整读 donor 全 505 件。内容、manifest、579 个 namespace token 必须与原失败前 donor 原件完全一致；不搜索替代 donor。
+4. 完整遍历目标现存 namespace。必须只有锁内路径；实际现存文件必须恰是失败清单的 253 件，每件 owner=1000、regular、nlink=1、mode=0444、完整长度及完整原字匹配。现有目录必须是锁内目录，owner=1000、mode=0700，无 symlink。任何半文件、额外文件、改字、其他权限或身份都拒绝，并保存具体路径/阶段；不覆盖、不删除、不自动重试。
+5. 补齐剩余目录后，仅为 252 个缺失文件使用 pinned directory fd 下的 O_EXCL/O_NOFOLLOW。即使另一个进程在预检后创建同名文件，也只会失败，不能覆盖。旧 253 件不 chmod、不写入。新文件先 mode 0600、完整写入、file fsync、完整读回。
+6. 完整重读 donor 和 destination 全 505 件，核整个 namespace 稳定，且旧 253 文件的八字段 token 一字不变。全部通过后，只把新 252 文件改为 0444，再把完整 74 目录按从深到浅改为 0500 并同步，最后同步目标父目录。
+7. 再次完整读取全 505 个只读目标、核 74 目录及 donor 稳定，核原 controller/source 全 590 件和失败原件不变。新 `SOURCE58_RECOVERY_INVENTORY.json` 才报告完整私有源码资格；最后还须新 RESULT、完整归档、RECEIPT 及进程终态全部成功。
+
+身份 token 是 `[dev, ino, mode, uid, nlink, size, mtime_ns, ctime_ns]`。读取导致的 atime 不属于原合同的身份字段。目录增加成员及最后只读化会产生真实目录元数据变化，完整 before/after 保留；**旧 253 个文件**的上述全部字段必须不变。新源不声称对具备更高权限的并发恶意改写提供文件系统事务；pinned fd、O_EXCL、全量前后稳定性门用于当前任务的有限并发检测与失败关闭。
+
+## 减少原重复目录同步的方式
+
+没有每个文件向上重走并同步全部祖先的调用。每个缺失目录仅在首次 mkdir 后同步自身和其直接父目录；普通文件只作 file fsync。完整只读化时对全 74 目录各同步一次，并同步目标父目录。失败关闭对已经标记的受影响目录最多作一遍同步，保留尚未完成的当前路径及新建清单。目录最终耐久与只读状态只在全量内容和稳定性核对后宣称。
+
+## 资源与失败
+
+继承原有限工作预算：work 180 秒、close 最多 60 秒、绝对 240 秒、normal 270 秒；CPU soft/hard 180/210 秒；AS 512 MiB，normal memory 1 GiB，单 CPU、nice 15。bootstrap 和 close 均有不可吞掉的硬退出，close 超时 `os._exit(124)`。这不是运行必能在时限内完成的承诺。
+
+恢复 metadata 的单件最多 4 MiB、payload 总计最多 16 MiB、完整 ZIP 最多 20 MiB、最多 128 个保存文件。进程单文件 RLIMIT_FSIZE=64 MiB，fd 上限 512。目标新增内容是固定锁中剩余的 252 件，总内容上界小于原全体 7,941,431 字节。新输出与目标均在 home，入口只要求本控制自己的 64 MiB/1024 inode 余量；data donor 只读并记录 statvfs。此门**不是**科学运行的 home72/data53 GiB 门，也不改变最近 data 容量不足的实际记录。
+
+失败时保留已经耐久的原件、阶段、已建/已完成路径及当前可能进行中的路径，关闭尝试和错误均写出。不得仅凭一份 inventory 或中途 RESULT 采用目标；归档或终态失败仍属失败。硬期限可能只能留下已耐久前缀，这一点写在 receipt；没有自动换 key 或覆盖恢复逻辑。
+
+恢复成功也只证明这一个私有 58b6 source 完整，`old_copy_passed=false`、`root_flags_modified=false`、`new_scientific_calls=0` 始终保留。原 B logical binding、984a 数学源码、费用/预算/模型/normal 都未改。未来 observer、final metadata 和科学准入仍由 root 按各自独立条件处理。
+
+## 本交付验证范围
+
+仅做来源原字、SHA、ZIP CRC/EOF、AST、normal/资源 literal、代码路径静态审阅。未调用恢复程序、bootstrap、任何项目 helper 或模型。所有新 actual 与 root execution approval 为 null。完整静态验证记录和冻结 manifest 在本包；它们不能替代未来恢复 actual。
+
+===== INVARIANTS_ZH.md 4381 ed1ae49c5def5fed5cab0976aeda1fdbed5eefe0faacede3d346126219cc9cd3 =====
+# 有限恢复不变量与关闭证明
+
+这是对控制源码的逐路径说明，不是已运行结果。
+
+## 1. 只能改变明确缺失项和最终目录权限
+
+设 L 是 SHA 固定的 505 路径清单，E 是失败归档中固定的 253 路径，M=L\E。目标写前完整遍历要求实际文件集合等于 E；逐文件全内容比较要求每项等于固定 donor 内容。该条件不成立时，程序到不了 create-only 循环。
+
+所有目标创建调用都以锁内 basename、固定目标内 pinned directory fd 和 O_CREAT|O_EXCL|O_NOFOLLOW 进行。没有 write-existing、replace、unlink、rename 或递归删除入口。只读化文件的循环参数是 M；它要求该文件当前仍为本轮 0600 regular single-link，随后才 fchmod0444。E 没有写入或 chmod 调用；最终每个 E 的八字段 token 与写前完全相同是必须门。
+
+目录最终设为0500是原 COPY 同一明确关闭要求。目标74目录的前后 tokens 均保存，它们的目录entry计数、mtime、ctime在创建缺件和只读化时允许按真实操作变化，不能把此变化隐瞒成原 token 不变。
+
+## 2. 原 donor 与控制来源保持
+
+donor 名称、505内容、全579tokens同时绑定原失败 ZIP 中的完整观察；只匹配新 hash 不足。入口全读 donor 后尚未发生任何目标写，且第二次 namespace 完全同值。复制后全505 donor又读一次，完成前仍查全token一致。
+
+984a完整源含自身manifest共590文件，在开始与结束各作完整字节核；完整 namespace/token必须相同。旧 failure ZIP和receipt的完整字节、当前token亦在前后相同。原失败状态不由新source恢复结果重写。
+
+## 3. 稳定性检查先于只读资格
+
+复制后先取完整目标 snapshot，再分别全读所有505 destination与donor，随后再取两个snapshot比较。只有这些检查成功，才进入最终权限和目录同步。该顺序排除了“刚写完便用文件名/计数代替完整回读”的捷径。
+
+最后新文件444、74目录500后，再读505目标并核两次namespace；源/失败原件也再次完整核。任何一步抛错都不能把 `destination_qualified` 设为真。即使这变量为真，后续 descriptor close、归档或receipt失败仍不形成完整actual成功。
+
+## 4. 同步范围与操作上界
+
+目录创建最多74减既有目录数；每次只同步新目录及直接父目录。目标文件创建恰需252次且每次最多原锁的固定长度。每新文件初写一次file fsync，最终只读化再一次file fsync；因此成功路径文件fsync最多504次。关闭时全目录fsync74次，目标父目录1次。没有按505文件乘所有祖先深度的重复已有目录同步。
+
+内容读取的固定上界是：parent590两遍；donor505两遍；旧目标253一遍；新目标252即时回读一遍；全目标505在只读前、只读后各一遍。即3705次固定正文读取，另有少量固定manifest、lock、历史ZIP和receipt读取、元数据保存/归档全读。并不据此声称180秒是完成时间保证。
+
+metadata所需目录fd上界按实际固定父源目录数加 donor74、target74 和少量store/读fd计算；静态记录验证其小于512。旧目录不通过未知通配扫描扩大范围：每个实际遍历条目必须属于固定清单，且条目数有完整集合上限。
+
+## 5. 失败不是重试资格
+
+进行中的文件或目录名在创建前登记。若中断正落在创建/登记之间，前缀明确保留该可能进行中的名字；不凭 completed 列表声称目标不存在额外半件。受影响父目录在创建前进入dirty集合，失败关闭可同步一次以保留实际留下的前缀。
+
+新 normal 与输出 create-only：如果本轮失败，不可用同源码自动接纳它创建的252子集；本源码入口仍只接受原 E=253集合，已有额外项会拒绝。后续如需另一次恢复，必须独立查看那次完整失败原件、明确新的固定输入合同，并由root另审；本包不提供该自动路线。
+
+## 6. 准入范围
+
+成功结论只到“原私有legacy58_source全505/74完整只读闭合”。它既不把原COPY失败变成功，也不替代984a observer/source/runtime/模型/科学/独立reader门。已知data缺少约24.9MB才能满足53GiB的实际观察仍保留；本控制不会删除data内容、降低该门或启动科学。
+

@@ -1,0 +1,2509 @@
+===== CLOUD_AND_REQUIRED_INPUTS_ZH.md {"bytes": 1464, "sha256": "7e90ee718785acec1f1d653e67d1520dd35e27e3900b3411a1440a9ef62e5235"} =====
+# 云优先与本次home-only来源范围
+
+此后继没有新增云查询或分配，也没有改变已有Colab/Kaggle门。父984a完整云报告及其历史原件保持在父源码ZIP和本包既有provenance中；报告指向的未嵌入外部资料不能冒称本包自带正文。小任务的ready/owned Colab结果不代表这次14400+1800秒、AS8GiB和大证据合同已分配资源。已有KaggleHTTP_ERROR/认证阻断仍只据各自保存原件，不以其他任务状态替代本任务。
+
+本次是同一desktop上的存储位置后继，不是跨主机、模型或环境迁移。继续原V4解释器/venv、原NumPy/core、原native590392B/9f2eaa5454f73f8e833703f341d7b01151bfbf0e801f8f9594c3562e76e9b291、原B/F/targets/preparation精确描述符。shared模型与历史输入只读，不拷贝、不重算；唯一新数据副本是完整505源码，从原9e已准入donor再现场全读后写至新任务私有目录。logical原B binding原字不改，physical legacy root显式接新namespace。
+
+当前取home-only的依据是984a observer已保存home173770362880B、data门失败。这里没有再次readiness/space probe；新的source install/copy/observer/metadata/producer入口都须按新125GiB同卷门实际验证。已保存空闲量不是未来通过，也不是云永远不支持的论据。任何未来云长任务placement需另有正式task-owned profile、完整输入迁移与取回合同，本包不注册或绕过能力。
+
+===== README_ZH.md {"bytes": 2425, "sha256": "8c8b4ed94a4337adba48bc3d5fb7fa4d67c2d705b58585e26ddca90b0560fa4f"} =====
+# 四模态联合训练：独立 home-only 存储后继
+
+本包是已冻结 `984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da` 的新源码部署，不修改它的任何文件、失败记录或实际状态。数学 PROFILE 仍为 `ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1`；新的 storage profile 是 `ndu.four-modal-joint.home-volume.layout.v1`，KEY 为 `ndu-four-modal-joint-forward-home-volume-29c21622-v1`。当前仅源码、字节/AST/归档元数据审查，所有未来 actual 为 null，根 11/6 项旗标为 false。
+
+整个任务只使用同一个 home 文件系统：任务根保存 source、完整505源、metadata、producer run/报告/receipt 和独立 saved 输出；其直接子目录 `archive_store` 保存唯一 producer ZIP。两个目录必须同 st_dev、不同 inode，完整安装 link 相同，路径无 symlink、均为当前 uid 的0700目录。当前容量以两目录 fstatvfs 样本的较小值核 **125 GiB=134,217,728,000 B** 和 **1,000,016 free inodes**；不把同卷的两次空闲量相加。
+
+所有科学函数、完整 dependencies、hard codec、四路16原子 law、current-parent/reset、原paid J、initial U、两步长与选择门均原字保持。原14400+1800/16200秒、normal16500、CPU15300/16200、AS8GiB/normal10GiB不变。原48GiB evidence、2GiB metadata、52GiB ZIP、44GiB逻辑raw及所有计数/单件帽不变。达到任何帽仍FAIL，完整证据不裁剪。
+
+另一个明确控制差分是505件复制的目录屏障：新文件逐一O_EXCL、fchmod0444、fsync和完整读回；所有文件完成后，每个预先列明的新目录深度逆序设0500并fsync一次，最后同步DEST父目录。不会每写一个文件就重复同步所有祖先。成功仍须全505 donor和destination字节/EOF/token、精确namespace、controller source before/after全部通过。失败保留完整已写prefix与单独的文件/目录关闭状态，不能把文件fsync进度当整树准入。
+
+先读 `STORAGE_IMPLEMENTATION_ZH.md`、`RESOURCE_PROOF_ZH.md`、`ROOT_SEQUENCE_ZH.md`。交付包的 `984A_TO_HOME_VOLUME.patch`、`PARENT_DELTA_COMPLETE.json` 和 `SCIENTIFIC_AND_INHERITED_SAME_BYTES.json` 给逐文件变更与全部数学字节桥。完整父 source ZIP 在交付 provenance；父MF、两份完整失败ZIP、原normal/start/receipt/根失败准入在本包provenance中。过去样本不能充当未来observer。
+
+===== RESOURCE_PROOF_ZH.md {"bytes": 4702, "sha256": "9bae6723d73baba4b931a8e17c9fac5c3b8719039dd9bcd9eab965121ca5f438"} =====
+# 同一 home 文件系统上的累计容量证明与限制
+
+## 1. 继承的完整内容上界
+
+本件基于冻结984a的字节帽，不更改科学图。evidence的48GiB包含压缩CAS、entries、comparisons及最终INDEX；44GiB raw、32GiB skeleton、128MiB stencil是同一CAS的逻辑子计数，不是额外落盘副本。run的其余完整metadata最多2GiB。完整ZIP_STORED最多52GiB，保留原run不删除。ARCHIVE_REPORT最多256MiB、RECEIPT最多2MiB。
+
+继承home角色的未来文件内容累计：producer run50GiB；报告/receipt258MiB；reader-draft/final两metadata目录各2GiB正文+2GiB16MiB档，共8GiB32MiB；reader正文3GiB+自身ZIP3GiB16MiB+报告128MiB+receipt2MiB，共6GiB146MiB；额外控制原件预留256MiB。合计 **69,445,091,328 B**。加上唯一producer ZIP52GiB=55,834,574,848 B，同卷累计内容为 **125,279,666,176 B**。新门125GiB=134,217,728,000 B比这个内容上界多 **8,938,061,824 B**。所有部分失败写入也受继承的不可退款reservation和ZIP写前高水位帽限制。
+
+本门严格采用前驱两个容量门的总额：72GiB+53GiB=125GiB，未取某一卷的较小门、未减掉任何证据或未来reader。固定新位置只有一卷，因此将原两角色累计使用该卷，不能把两目录的f_bavail相加。source/private505/producer准备在科学入口前已存在并已扣除当时f_bavail；final metadata关闭后及科学入口各重新观察。没有再次复制shared模型、venv、F或旧B archive。
+
+## 2. inode、格式与条件性物理开销
+
+原home未来文件槽908,980，原非evidence目录保守上界62,864，合计971,844。把前驱data角色的16个inode余量也保守累计，合计971,860小于新门 **1,000,016**。实际新archive目录在science前已存在，未来只需一个output子目录和ZIP；本式仍保留16槽不予削减。
+
+可严格证明的是文件内容硬帽和完整ZIP格式帽。对于最多900,256个成员、UTF-8相对名最多512B、正文≤50GiB，保守ZIP overhead为每件1172B与结尾98B：`50GiB+900256*1172+98=54,742,191,330 <52GiB`。源、reader和metadata的每次ZIP写（含异常close）仍走原CappedFile；不以此格式公式替代写前帽、全档SHA或逐成员CRC/EOF。
+
+若用4KiB分配尾块模型，额外16个文件槽计入后按908,996*(4096-1)保守留尾块；再保留原home2GiB及archive角色1GiB的目录/metadata/额外控制余量，累计模型 **132,223,230,268 B**，低于125GiB **1,994,497,732 B**。该模型是明确条件下的规划余量，**不是ext4所有allocation/journal/extent峰值定理**。f_frsize=4096不证明该假设。实际源码只保存fstatvfs、目录fd/path token、inode/owner/mode和原link，**不读取各文件st_blocks**；父稿的对应笔误已由独立corrigendum保全。本后继不宣称测得物理峰值、空间reservation或独占文件系统。
+
+## 3. 新的实际观察谓词
+
+home根与archive_store必须是直接父子、同实际st_dev且inode不同、均owned0700且无路径symlink。分别保存完整fstatvfs样本与当次稳定token；`shared_capacity`精确等于两次free-byte样本的min、两次free-inode样本的min，`area_samples_summed=false`。观察不是原子全机快照，不排除其他任务随后消耗空间。
+
+observer、新producer-final完整metadata ZIP已关闭后的receipt、producer入口都核125GiB/1,000,016门。入口在任何模型/native/codec调用前。close前和archive后再次保存同目录identity/link；此时不要求仍有fresh-run的125GiB，因为本任务已经消耗空间。保留现有RLIMIT_FSIZE必须无限或至少52GiB的门，不修改系统limit。
+
+达到资源上限或I/O失败时保留耐久prefix并FAIL；不清理旧任务、不自动迁移、不同key重试、不将partial归档称完整。原AS8GiB和墙时仍需真实资格，容量样本不能保证计算完成。
+
+## 4. 真实前驱失败与范围
+
+双卷984a复制job `1a2c5e012c4-49c7-1ec79` 在253/505件后于重复目录fsync触及原180秒工作截止，完整10成员失败ZIP73,835B/SHA `eae8c4826a44aba4c1e137bebb66f61f05110bf468ac9f4f9c0d86f87e52526c` 已保全。新复制只改变目录同步频率及其明确保存记录，仍180+60/240秒，不能预称成功或快于旧run。
+
+双卷observer job `1a2c5e5a418-49c7-1ed97` 原失败完整8成员ZIP5,265B/SHA `81315ea915eb041b796a7a957f6ad560584f960294e97377dc71c3799ded0174`。data sample56,883,425,280B，少于53GiB24,891,392B；home sample173,770,362,880B，高于新125GiB39,552,634,880B。它只是已保存的布局依据，**不是本新namespace当前准入**。新安装、复制、observer、producer、reader均未执行；旧两FAIL不变。
+
+===== RESOURCE_REVISION_ZH.md {"bytes": 1462, "sha256": "9005d6192bf2d4506e826e2235a5df55b5284f0f4140c48480847ec7274a1049"} =====
+# 放置修订的精确范围
+
+本版仅把984a的home72GiB/data53GiB角色放到一个新home任务目录，累计门125GiB，inode门1,000,000+16=1,000,016。观察器分别核两个同卷目录，取free的min、不求和；parent/reader保存验证同样固定。同一数学PROFILE、新storage profile/newKEY/newMF，不能以旧observer或reader资格准入新运行。
+
+唯一额外控制改动是COPY_LEGACY的目录同步：从每文件重复同步祖先改成完整文件各自fsync后，按事先有限目录集深度逆序各一次fsync和一次直接父目录屏障。全505原字、namespace、token和原180+60/240/CPU180210/AS512MiB完全保留；失败prefix显式区分file-fsync进度与整树durable关闭。不会接管旧253件partial。
+
+原48GiB evidence、44GiB逻辑raw、2GiB metadata、52GiB ZIP、single256MiB、900000 evidence slots、552nodes/8448qsteps/2208payloads、34commands/24contexts/8VJP、所有科学、targets、费用、Stop/reset、两步长、ordinary paid-J和initial-U严格门原字不变。14400+1800/16200、normal16500、CPU15300/16200、AS8GiB/normal10GiB均未加长/加大。
+
+完整source/内层各祖先MF与source before/after保持；logical原B binding不改，runtime_legacy_root只从新任务自己的完整505源寻址。source installation仍四分片+一次create-only安装；保留分片/source ZIP，不移除其他namespace数据。root flags false、actual null；无新H/云/科学/refs。
+
+===== ROOT_SEQUENCE_ZH.md {"bytes": 2203, "sha256": "0824104a8c49d65500af84f616346829a9381f6633fa799f5490ae1f69695644"} =====
+# 根审后可用的唯一新执行顺序
+
+此文不是派发授权。先完整核新MF/ZIP、984a父全字、全部差分、两真实旧失败、13份normal及原科学模块同字清单。
+
+1. 按同一新contract顺序INSTALL_STAGE0..3、INSTALL_INSTALL。stage0只创建新home根及直接子目录archive_store；owned/nosymlink、同st_dev/不同inode，两份原PLACEMENT_LINK同字。每项都核正式normal/start/status/logs及完整result后再下一项；unknown只原key调和，不另key接管prefix。
+2. COPY_LEGACY默认仍从已完整准入9e私有505目录 `/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source` 读取。未来必须现场全部505字节、EOF、精确namespace和token都过，才新建 `<ROOT>/legacy58_source`。不读旧984a的253件partial作为donor。每文件fsync、有限目录一次closure、全两树二次读回和controller source before/after全部实际准入。
+3. OBSERVE_CURRENT唯一新key，核本次完整source、原V4 Python/NumPy/core/native字节与新shared-home125GiB/1000016 inode/RLIMIT_FSIZE和normal10GiB内存门。不导入模型，不代填根flags；旧sample不替代它。
+4. METADATA_PRODUCER_DRAFT形成11个false旗标的review。根复核原B/F/targets/environment/private505、云优先来源、storage和数学后，才按原字填actual review。METADATA_PRODUCER_FINAL关闭全部metadata原件/ZIP后再保存当前shared-capacity观察。
+5. 根最终准入且科学入口再独立fresh storage检查后，才唯一派发PRODUCER的exact normal。源本身不调用调度。没有改变两候选/训练合同，未有任何新actual。
+6. 原producer终态后完整收normal/start/status/logs、run/报告/receipt及同home的archive_store全ZIP。成功方可METADATA_READER_DRAFT/FINAL，根独立6flags，正式saved reader全档/全图/typed/ACK/费用/双门与新storage关系；不能借旧PASS或本source审。
+
+所有normal仍是原host、解释器、计算资源与阶段数；唯一KEY与路径后继。future actual、source SHA或descriptor空位按正式冻结/真实原件填，不以模板冒称运行。science/reader的执行权在根，当前仅源码准备。
+
+===== STORAGE_IMPLEMENTATION_ZH.md {"bytes": 5070, "sha256": "32d4ad02b96a746aed6373a74475b8f55b388ef135fa2cdbf41826612f2fe5e4"} =====
+# Home-only存储实现与独立保存ABI
+
+## 固定路径和独立身份
+
+KEY `ndu-four-modal-joint-forward-home-volume-29c21622-v1`；ROOT `/home/qian-qi/HeptaRuntimeTasks/<KEY>`。源码为ROOT/source_package，私有505为ROOT/legacy58_source；producer output=ROOT/first_four_modal_joint_v1，run/报告/receipt仍在该output。唯一producer archive=ROOT/archive_store/first_four_modal_joint_v1/ORIGINALS.zip；reader output=ROOT/first_saved_v1。没有路径通配符、symlink桥、rename、旧目录写入或自动清理。
+
+`STORAGE_LAYOUT.json` 与 source/saved/controls 的storage_contract.py、installer内literal全等，schema为 `ndu.four-modal-joint.home-volume.layout.v1`。原数学PROFILE不变，MF/storage profile/KEY共同标识新部署。完整589父payload逐项核；变更表列所有控制/身份/文稿差分，其他数学及全部dependencies原字不改。
+
+## 一个文件系统、两个目录样本
+
+stage0在任何mutation前要求ROOT和archive_store不存在，创建同一owned0700根和直接子目录，各写同字0444PLACEMENT_LINK。link schema `ndu.four-modal-joint.home-volume.link.v1` 精确绑定完整layout、MF pin、source ZIP pin。root及其父目录、archive目录都有明确fsync；partial失败不接管，不声称原子提交。
+
+source/storage_snapshot.py与controls原字相同；sample不导入项目。新observation schema为 `ndu.four-modal-joint.home-volume.observation.v1`，字段 `areas.home`、`areas.archive` 各含path、identity=[dev,ino,mode,uid]、8-word完整token before/after、f_bavail/f_frsize/free_bytes/f_favail、完整原link+pin+token。area内部fd/path token必须稳定，两area必须同dev/同f_frsize、不同inode，两link同字。额外 `shared_capacity` 字段为device、两sample free_bytes的min、free_inodes的min、required134217728000/1000016和area_samples_summed=false。绝不累计两次同卷空闲量。
+
+observer、完整producer-final metadata关闭后的receipt、科学入口分别实际采样并核门。没有space reservation或独占声明；physical_st_blocks_measured=false、filesystem_overhead_bound_is_conditional=true。源及link在source/retention关闭后、完整ZIP关闭后再次核同。跨阶段目录mtime/nlink可能因新子项变化，只跨阶段固定dev/ino/owner/mode和完整link；每次sample内仍要求完整token相等。close后free保留但不要求再满足fresh125GiB。
+
+## 原字保留的预算和归档
+
+source/jw_retention.py、source/jw_io.py、controls/meta_io.py中除ROOT身份外、saved/reader_io.py、source/saved/controls三个bounded_archive.py，以及原所有科学模块保持与984a逐字相同。原不可退款reservation、committed ACK、partial不退款/不重用文件名、所有ZIP写和exception-close high-water帽均继承。不得把posthoc未受界写认领为原证据。
+
+RESOURCE_CLOSE唯一schema改为 `ndu.four-modal-joint.home-volume.close.v1`。内部原evidence budget、metadata budget、完整early metadata descriptor table、observation_position全同。report仍含write_cap/write_high_water/all_writes_including_exception_close_bounded/storage_after_archive；成员名、source before/after、retention、结果字段和科学数值均不因放置改变。
+
+## 独立reader
+
+saved/jwr_storage.py不导入producer snapshotter/writer；从完整保存原件重核一卷两area、严格字段和int类型、原link whole bytes+MF/sourceZIP、shared minimum、125GiB/1000016 entry门、FSIZE、关闭identity/link以及完整evidence/meta计数。成功时原reservation=commit=完整ZIP成员之和；整50GiB树/900256成员/512B名称与52GiBZIP帽不变。新正常输入/receipt/report/archive路径严格锁新namespace，旧984a档不会误入新source身份。
+
+## 505复制目录屏障
+
+COPY_LEGACY先全505 exact donor读回，原MF/lock等字、精确目录集与所有token稳定后才创建DEST。一次列出全部目录并按深度创建，不在505循环内反复调用M.directory。每个body使用O_EXCL，完整write→fchmod0444→fd fsync→完整SHA/EOF回读。此时progress只称file-fsync-and-readback，directory_close_complete=false、complete_source_admitted=false。
+
+全文件及donor第二次读回后，有限created_dirs深度逆序chmod0500并逐目录fsync一次，最后DEST.parent一次fsync。末次namespace核每文件原token/0444和每目录0500。COPY_DIRECTORY_CLOSE单独保存实际created/directories-fsynced、member_file_fsyncs=505、parent barrier和complete状态；原SOURCE58_COPY_INVENTORY字段与全505关系不改。result另附该record descriptor。
+
+任何异常先锁同一原180+60/240关闭deadline，再只对尚未完成关闭的已创建目录做有界best-effort fsync；失败prefix保存completed_members的准确文件进度语义、目录状态与error，不将partial source准入。不删除、不重建旧partial、不chmod已有donor、不延长时限。
+
+本包0 H/项目函数/科学/ref调用，actual及root审批为空；有限静态检查数量不替代完整源码peer或未来实际资格。
+
+===== STORAGE_LAYOUT.json {"bytes": 2487, "sha256": "dc6c1b71bdf7f343344ca44023669ccf36b21bc5c9539d847dedc26e23ce6846"} =====
+{
+  "all_zip_writes_high_water_capped": true,
+  "archive_area_is_direct_child_of_home": true,
+  "archive_member_utf8_bytes_max": 512,
+  "capacity_observation_rule": "minimum-of-the-two-same-device-area-samples",
+  "capacity_samples_are_not_summed": true,
+  "cloud_allocation_claimed": false,
+  "cross_volume_atomic_commit_claimed": false,
+  "failure_prefix_may_be_partial": true,
+  "filesystem_overhead_bound_is_conditional": true,
+  "free_bytes_min": {
+    "home": 134217728000
+  },
+  "free_inodes_min": {
+    "home": 1000016
+  },
+  "metadata_archive_cap": 2164260864,
+  "metadata_output_cap": 2147483648,
+  "new_output_name_parts_max": 8,
+  "nonrefundable_prewrite_reservation": true,
+  "one_filesystem_required": true,
+  "physical_st_blocks_measured": false,
+  "private_legacy_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source",
+  "producer_archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip",
+  "producer_archive_cap": 55834574848,
+  "producer_archive_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json",
+  "producer_evidence_cap": 51539607552,
+  "producer_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1",
+  "producer_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json",
+  "producer_receipt_cap": 2097152,
+  "producer_report_cap": 268435456,
+  "producer_run": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run",
+  "producer_run_metadata_cap": 2147483648,
+  "reader_archive_cap": 3238002688,
+  "reader_output_cap": 3221225472,
+  "reader_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1",
+  "roots": {
+    "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store",
+    "home": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1"
+  },
+  "schema": "ndu.four-modal-joint.home-volume.layout.v1",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+  "storage_exclusivity_claimed": false
+}
+
+===== controls/CONTRACT.json {"bytes": 8879, "sha256": "c76ba3f292b71354e61d2c21315cd3dc8b188c77632fbd6ab927691346e3d8eb"} =====
+{
+  "actual_producer": null,
+  "actual_reader": null,
+  "installer": {
+    "AS": 536870912,
+    "CPU": [
+      150,
+      180
+    ],
+    "absolute": 240,
+    "close": 60,
+    "normal": 300,
+    "normal_memory": 805306368,
+    "work": 180
+  },
+  "legacy_copy": {
+    "absolute": 240,
+    "address_space": 536870912,
+    "bytes": 7941431,
+    "candidate_imports": 0,
+    "close": 60,
+    "cpu_soft_hard": [
+      180,
+      210
+    ],
+    "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source",
+    "directory_close": "each-file-fsync-then-once-per-created-directory-and-parent",
+    "donor_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source",
+    "files": 505,
+    "manifest_sha256": "58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353",
+    "new_scientific_calls": 0,
+    "normal_memory": 1073741824,
+    "normal_wall": 270,
+    "work": 180
+  },
+  "metadata": {
+    "AS": 3221225472,
+    "CPU": [
+      300,
+      360
+    ],
+    "absolute": 420,
+    "close": 120,
+    "normal": 480,
+    "normal_memory": 4294967296,
+    "output_cap": 2147483648,
+    "single_file_cap": 268435456,
+    "work": 300
+  },
+  "observer": {
+    "AS": 536870912,
+    "CPU": [
+      45,
+      60
+    ],
+    "absolute": 75,
+    "close": 15,
+    "normal": 120,
+    "normal_memory": 805306368,
+    "work": 60
+  },
+  "producer_resources": {
+    "absolute_total_wall": 16200,
+    "actual_usage": null,
+    "address_space": 8589934592,
+    "archive_cap": 55834574848,
+    "archive_high_water_prewrite_cap": true,
+    "archive_report_cap": 268435456,
+    "artifact_size_is_a_hard_cap_not_a_measurement": true,
+    "automatic_retry": false,
+    "closing_wall": 1800,
+    "cpu_soft_hard": [
+      15300,
+      16200
+    ],
+    "current_joint_live_active_contexts": 160,
+    "current_joint_selected_active_VJPs": 96,
+    "current_joint_selected_kernel_VJPs": 24,
+    "evidence_cap": 51539607552,
+    "file_cap": 268435456,
+    "filesystem_overhead_bound_is_conditional": true,
+    "final_index_reserve": 268435456,
+    "fixed_steps_denominators": [
+      512,
+      8192
+    ],
+    "four_modal_action_graph": "83-node-per-row-sparse-max2",
+    "free_disk_by_volume": {
+      "home": 134217728000
+    },
+    "free_inodes_by_volume": {
+      "home": 1000016
+    },
+    "full_unrestricted_two_flow_graph_claimed": false,
+    "max_captures": 262144,
+    "max_combined_active_candidates": 1968,
+    "max_combined_nodes": 552,
+    "max_combined_payloads": 2208,
+    "max_combined_q_steps": 8448,
+    "max_combined_roots": 12,
+    "max_common_candidates": 48,
+    "max_endpoints": 3,
+    "max_files": 900000,
+    "max_joint_active_candidates": 1920,
+    "max_joint_flow_decisions": 30,
+    "max_joint_kernel_forward_calls": 120,
+    "max_joint_nodes": 498,
+    "max_joint_payloads": 1992,
+    "max_joint_q_steps": 7680,
+    "max_joint_resets": 12,
+    "max_linear": 24,
+    "max_native_commands": 34,
+    "max_native_contexts": 24,
+    "max_original_active_candidates": 48,
+    "max_original_nodes": 54,
+    "max_original_payloads": 216,
+    "max_original_q_steps": 768,
+    "max_pool": 24,
+    "native_VJP": 8,
+    "native_address_space": 134217728,
+    "native_command_seconds": 5,
+    "native_cpu_soft_hard": [
+      20,
+      25
+    ],
+    "native_sessions": 1,
+    "native_total_IO_seconds": 60,
+    "new_foundation_calls": 0,
+    "nice": 15,
+    "nonrefundable_prewrite_reservation": true,
+    "normal_memory": 10737418240,
+    "normal_wall": 16500,
+    "offline_hard_oracle_not_online_inference": true,
+    "old_4500s_25GiB_budget_reused": false,
+    "one_cpu_affinity": true,
+    "per_graph_node_bytes": 2097152,
+    "per_graph_pool_bytes": 33554432,
+    "raw_cap": 47244640256,
+    "run_metadata_cap": 2147483648,
+    "runtime_completion_guarantee": false,
+    "shared_mixed_W_VJP": 1,
+    "source_parent_resource_sufficiency_inherited": false,
+    "storage_profile": "ndu.four-modal-joint.home-volume.layout.v1",
+    "unchanged_old_native_worker": true,
+    "unit_coordinate_bound_denominator": 1024,
+    "work_wall": 14400
+  },
+  "producer_review_flags": [
+    "whole_new_source_and_independent_consumer_reviewed",
+    "frozen_5cc537_and_7eb2_finite_math_scope_reviewed",
+    "four_modal_39dc_and_sparse_action_graph_reviewed",
+    "complete_original_B_and_independent_reader_admitted",
+    "old_F_normals_frames_preparation_and_current_external_sources_admitted",
+    "exact_original_environment_native_worker_and_target_law_admitted",
+    "new_current_single_CPU_memory_disk_and_resource_contract_reviewed",
+    "two_registered_steps_mixed_conditional_gradient_and_two_strict_gates_reviewed",
+    "offline_oracle_generation_and_at_most_three_old_target_releases_authorized",
+    "new_key_reconciled_and_cloud_preference_assessed",
+    "task_private_complete_58b6_source_and_logical_binding_mapping_reviewed"
+  ],
+  "reader_resources": {
+    "absolute_total_wall": 16200,
+    "actual_usage": null,
+    "address_space": 8589934592,
+    "archive_cap": 55834574848,
+    "automatic_retry": false,
+    "closing_wall": 1800,
+    "cpu_soft_hard": [
+      15300,
+      16200
+    ],
+    "free_disk": 7516192768,
+    "max_captures": 262144,
+    "member_cap": 268435456,
+    "member_count_cap": 900256,
+    "new_scientific_calls": 0,
+    "nice": 15,
+    "normal_memory": 10737418240,
+    "normal_wall": 16500,
+    "one_cpu_affinity": true,
+    "output_cap": 3221225472,
+    "work_wall": 14400
+  },
+  "reader_review_flags": [
+    "whole_reader_source_and_all_dependencies_reviewed",
+    "complete_actual_producer_normal_status_logs_and_artifacts_admitted",
+    "original_B_F_checkpoint_target_fee_native_and_environment_sources_admitted",
+    "new_joint_graph_mixed_seed_double_gate_and_attribution_scope_reviewed",
+    "new_saved_key_reconciled_without_scientific_retry",
+    "all_sixteen_atoms_four_kernel_columns_and_sparse_actions_reviewed"
+  ],
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+  "schema": "ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1.control-contract",
+  "science_dispatch_by_root_only": true,
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+  "storage_layout": {
+    "all_zip_writes_high_water_capped": true,
+    "archive_area_is_direct_child_of_home": true,
+    "archive_member_utf8_bytes_max": 512,
+    "capacity_observation_rule": "minimum-of-the-two-same-device-area-samples",
+    "capacity_samples_are_not_summed": true,
+    "cloud_allocation_claimed": false,
+    "cross_volume_atomic_commit_claimed": false,
+    "failure_prefix_may_be_partial": true,
+    "filesystem_overhead_bound_is_conditional": true,
+    "free_bytes_min": {
+      "home": 134217728000
+    },
+    "free_inodes_min": {
+      "home": 1000016
+    },
+    "metadata_archive_cap": 2164260864,
+    "metadata_output_cap": 2147483648,
+    "new_output_name_parts_max": 8,
+    "nonrefundable_prewrite_reservation": true,
+    "one_filesystem_required": true,
+    "physical_st_blocks_measured": false,
+    "private_legacy_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source",
+    "producer_archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip",
+    "producer_archive_cap": 55834574848,
+    "producer_archive_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json",
+    "producer_evidence_cap": 51539607552,
+    "producer_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1",
+    "producer_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json",
+    "producer_receipt_cap": 2097152,
+    "producer_report_cap": 268435456,
+    "producer_run": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run",
+    "producer_run_metadata_cap": 2147483648,
+    "reader_archive_cap": 3238002688,
+    "reader_output_cap": 3221225472,
+    "reader_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1",
+    "roots": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store",
+      "home": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1"
+    },
+    "schema": "ndu.four-modal-joint.home-volume.layout.v1",
+    "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+    "storage_exclusivity_claimed": false
+  }
+}
+
+===== controls/COPY_LEGACY.py {"bytes": 11377, "sha256": "f9f1e61e9c665307e085e45a8f9330690a766fb0e034b5749caaf76b4570117b"} =====
+"""Create one task-private complete 58b6 source. Metadata only, no imports of it.
+
+The donor is an explicitly supplied canonical original directory. Every one
+of the 505 known files and the exact directory namespace is read before the
+destination is created. No symlink, hardlink, partial source or retry adoption.
+Each new file is individually fsynced and fully read back. Directory entries
+are closed once per finite directory after all files, or as a bounded failed
+prefix; a progress record never claims a complete durable source tree.
+"""
+from pathlib import Path
+import argparse,os,stat,sys
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import meta_io as M
+
+EXPECTED='58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+DEST=M.ROOT/'legacy58_source'
+
+
+def namespace(root,files,clock):
+    M.need(root.is_absolute() and root.resolve(strict=True)==root,
+           'One actual canonical source directory, never a guessed alternative')
+    directories={'.'}
+    for name in files:
+        M.safe(name)
+        for p in Path(name).parents:
+            directories.add(p.as_posix())
+    observed={};pending=[root]
+    while pending:
+        clock.check();p=pending.pop();s=p.lstat()
+        M.need(not p.is_symlink(),'No source namespace symlinks')
+        name='.' if p==root else p.relative_to(root).as_posix()
+        if stat.S_ISDIR(s.st_mode):
+            M.need(name in directories,'Only original source directories')
+            children=sorted(p.iterdir(),key=lambda x:x.name)
+            pending.extend(reversed(children))
+        else:
+            M.need(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and name in files,
+                   'Only complete original single-link source members')
+        M.need(name not in observed,'Unique full namespace')
+        observed[name]=M.token(s)
+    M.need(set(observed)==set(files)|directories,'All 505 files and all original directory names')
+    return observed
+
+
+def create_directories(files,clock,closed):
+    names={'.'}
+    for name in files:
+        for parent in Path(name).parents:names.add(parent.as_posix())
+    for name in sorted(names,key=lambda n:(len(Path(n).parts),n)):
+        clock.check();path=DEST if name=='.' else DEST/name
+        M.need(path.parent.resolve(strict=True)==path.parent,
+            'Only already validated/new canonical parents of this fixed destination')
+        path.mkdir(mode=0o700,exist_ok=False)
+        closed['created_directories'].append(name)
+        os.chmod(path,0o700,follow_symlinks=False)
+        s=path.lstat()
+        M.need(stat.S_ISDIR(s.st_mode) and s.st_uid==os.geteuid()
+            and stat.S_IMODE(s.st_mode)==0o700 and path.resolve(strict=True)==path,
+            'One newly owned private source directory')
+
+
+def write_member(path,body,wanted,clock,closed):
+    clock.check();M.need(path.parent.resolve(strict=True)==path.parent,
+        'Source member has its exact new nonsymlink parent')
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+    try:
+        s=os.fstat(fd)
+        M.need(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==os.geteuid(),
+            'New owner-only single-link source member')
+        view=memoryview(body)
+        while view:
+            clock.check();n=os.write(fd,view);M.need(n>0,'Full copy write progress');view=view[n:]
+        os.fchmod(fd,0o444);os.fsync(fd)
+        closed['member_file_fsyncs']+=1
+        s=os.fstat(fd)
+        M.need(stat.S_IMODE(s.st_mode)==0o444 and s.st_size==len(body),
+            'Complete readonly source file before descriptor close')
+    finally:os.close(fd)
+    M.need(M.read(path,16<<20,clock,wanted)==body,
+        'Full file bytes/SHA/EOF after its own fsync; directory closure is still separate')
+
+
+def close_directories(clock,closed,readonly):
+    # This finite set is established before any file write, never rediscovered
+    # once per file. No helper here repeatedly fsyncs ancestor directories.
+    names=sorted(closed['created_directories'],key=lambda n:(len(Path(n).parts),n),reverse=True)
+    for name in names:
+        if name in closed['directory_fsyncs']:continue
+        clock.check();path=DEST if name=='.' else DEST/name
+        M.need(path.resolve(strict=True)==path and stat.S_ISDIR(path.lstat().st_mode),
+            'Only this newly created source directory can be closed')
+        if readonly:os.chmod(path,0o500,follow_symlinks=False)
+        M.sync(path);closed['directory_fsyncs'].append(name)
+    if names and not closed['destination_parent_fsynced']:
+        clock.check();M.sync(DEST.parent);closed['destination_parent_fsynced']=True
+    closed['directory_close_complete']=(len(closed['directory_fsyncs'])==len(names)
+        and bool(names) and closed['destination_parent_fsynced'])
+
+
+def main():
+    clock=M.Limit(180,60,512<<20,(180,210))
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--source-sha',required=True)
+    parser.add_argument('--donor',required=True)
+    args=parser.parse_args();store=None;result=None;failure=None;completed=[]
+    closed={'schema':'ndu.four-modal-joint.home-volume.source-directory-close.v1',
+        'created_directories':[],'directory_fsyncs':[],'member_file_fsyncs':0,
+        'destination_parent_fsynced':False,'directory_close_complete':False,
+        'per_member_parent_directory_fsyncs':0,'complete_source_admitted':False}
+    try:
+        before=M.source(args.source_sha,clock)
+        store=M.Store(M.ROOT/'legacy_copy_v1',clock)
+        store.obj('REQUEST.json',vars(args))
+        raw=M.read(M.SOURCE/'dependencies/W/provenance/LEGACY_SOURCE_LOCK.json',2<<20,clock)
+        lock=M.parse(raw);files=lock['files']
+        M.need(lock['source_manifest_sha256']==EXPECTED and len(files)==505
+            and files['SOURCE_MANIFEST.json']=={'bytes':108193,'sha256':EXPECTED}
+            and sum(v['bytes'] for v in files.values())==7941431,
+            'The original full 505-file source, including its exact manifest')
+        donor=Path(args.donor)
+        M.need(donor!=DEST and not donor.is_relative_to(DEST) and not DEST.exists(),
+               'Separate explicitly supplied original donor and create-only fixed destination')
+        tokens_before=namespace(donor,files,clock)
+        originals={}
+        for name,wanted in sorted(files.items()):
+            originals[name]=M.read(donor/name,16<<20,clock,wanted)
+        mf=M.parse(originals['SOURCE_MANIFEST.json'])
+        M.need(set(mf['files'])==set(files)-{'SOURCE_MANIFEST.json'}
+            and all(mf['files'][n]==files[n] for n in mf['files']),
+            'Full manifest and lock have the same every-member inventory')
+        M.need(namespace(donor,files,clock)==tokens_before,
+               'All original source tokens unchanged before any destination is created')
+        store.raw('LEGACY_SOURCE_LOCK.original.json',raw)
+        store.obj('DONOR_COMPLETE_BEFORE.json',{'root':str(donor),'tokens':tokens_before,
+            'complete_files':files,'all_bytes_read':True})
+        create_directories(files,clock,closed)
+        for name,body in sorted(originals.items()):
+            target=DEST/name
+            write_member(target,body,files[name],clock,closed)
+            completed.append(name)
+            if len(completed)%64==0:
+                store.obj('progress/%03d.json'%(len(completed)//64),
+                    {'completed_original_members':tuple(completed[-64:]),
+                     'completed_count':len(completed),'source_math_imports':0,
+                     'file_fsync_and_readback_only':True,'directory_close_complete':False,
+                     'complete_source_admitted':False})
+        destination_before=namespace(DEST,files,clock)
+        for name,wanted in sorted(files.items()):
+            M.need(M.read(DEST/name,16<<20,clock,wanted)==originals[name],
+                   'Every destination member full bytes, SHA and EOF')
+            M.need(M.read(donor/name,16<<20,clock,wanted)==originals[name],
+                   'Every donor member remains the same original through complete copy')
+        M.need(namespace(DEST,files,clock)==destination_before
+            and namespace(donor,files,clock)==tokens_before,
+            'Whole destination and donor namespaces remain stable through final readback')
+        # Every file has passed twice. Final directory modes/entries now close
+        # deepest first, exactly once per finite directory on the success path.
+        close_directories(clock,closed,readonly=True)
+        final=namespace(DEST,files,clock)
+        M.need(closed['directory_close_complete'] and closed['member_file_fsyncs']==505
+            and len(closed['directory_fsyncs'])==len(set(closed['directory_fsyncs']))
+            and all(final[n]==destination_before[n] and stat.S_IMODE(final[n][2])==0o444 for n in files)
+            and all(stat.S_IMODE(final[n][2])==0o500 for n in closed['created_directories']),
+            'All505 full file identities plus the complete once-per-directory durable readonly closure')
+        after=M.source(args.source_sha,clock)
+        M.need(before==after,'The complete controller and its source remain unchanged')
+        store.obj('SOURCE_BEFORE.json',before);store.obj('SOURCE_AFTER.json',after)
+        closed['complete_source_admitted']=True
+        directory_close=store.obj('COPY_DIRECTORY_CLOSE.json',closed)
+        inventory=store.obj('SOURCE58_COPY_INVENTORY.json',{
+            'schema':'ndu.four-modal.task-private-58b6-copy.v1',
+            'source_manifest_sha256':EXPECTED,'source_root':str(donor),
+            'destination_root':str(DEST),'complete_files':files,
+            'donor_before_tokens':tokens_before,'donor_after_tokens':namespace(donor,files,clock),
+            'destination_final_tokens':final,'files':505,'bytes':7941431,
+            'all_bytes_equal':True,'source_preexisting_binding_changed':False,
+            'new_scientific_calls':0,'candidate_imports':0,'automatic_retry':False})
+        result={'destination_root':str(DEST),'source_manifest_sha256':EXPECTED,
+                'complete_files':505,'complete_bytes':7941431,'inventory':inventory,
+                'directory_close':directory_close,
+                'source_math_imports':0,'new_scientific_calls':0,
+                'private_source_copy_only_not_science_admission':True}
+    except BaseException as exc:
+        failure=M.error(exc)
+        closed['complete_source_admitted']=False
+        # Error handling uses the same already bounded closing deadline; it
+        # cannot turn an incomplete copy into success or refund any file.
+        clock.close()
+        try:close_directories(clock,closed,readonly=False)
+        except BaseException as later:closed['failed_prefix_directory_close_error']=repr(later)
+        if store is not None:
+            try:store.obj('COPY_FAILED_PREFIX.json',{'completed_members':tuple(completed),
+                'destination':str(DEST),'partial_destination_must_not_be_adopted':True,
+                'completed_members_mean_file_fsync_and_readback_only':True,
+                'directory_close':closed,
+                'error':failure})
+            except BaseException as later:failure['prefix_preservation_error']=repr(later)
+    if store is None:
+        clock.close();print(M.data({'passed':False,'error':failure}).decode(),end='',flush=True);os._exit(1)
+    store.close(result,failure)
+
+
+if __name__=='__main__':main()
+
+===== controls/INSTALL_SOURCE.py {"bytes": 13383, "sha256": "11c1b2bc375e5bf8ea4c5cfc12ffdaf4eeef478c81fd8fe1893df171cd2a3ce9"} =====
+"""Four bounded source-transport stages and one exact create-only installation.
+
+Invoked as exact -c source with one complete JSON stdin. No imported project
+module or candidate call; parsing AST is the only Python-source operation.
+"""
+from pathlib import Path, PurePosixPath
+import ast,base64,gzip,hashlib,io,json,os,resource,signal,stat,sys,time,traceback,zipfile
+
+ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1')
+ARCHIVE=ROOT/'archive_store'
+LAYOUT={'all_zip_writes_high_water_capped': True, 'archive_area_is_direct_child_of_home': True, 'archive_member_utf8_bytes_max': 512, 'capacity_observation_rule': 'minimum-of-the-two-same-device-area-samples', 'capacity_samples_are_not_summed': True, 'cloud_allocation_claimed': False, 'cross_volume_atomic_commit_claimed': False, 'failure_prefix_may_be_partial': True, 'filesystem_overhead_bound_is_conditional': True, 'free_bytes_min': {'home': 134217728000}, 'free_inodes_min': {'home': 1000016}, 'metadata_archive_cap': 2164260864, 'metadata_output_cap': 2147483648, 'new_output_name_parts_max': 8, 'nonrefundable_prewrite_reservation': True, 'one_filesystem_required': True, 'physical_st_blocks_measured': False, 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source', 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip', 'producer_archive_cap': 55834574848, 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json', 'producer_evidence_cap': 51539607552, 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1', 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json', 'producer_receipt_cap': 2097152, 'producer_report_cap': 268435456, 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run', 'producer_run_metadata_cap': 2147483648, 'reader_archive_cap': 3238002688, 'reader_output_cap': 3221225472, 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1', 'roots': {'archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store', 'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1'}, 'schema': 'ndu.four-modal-joint.home-volume.layout.v1', 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package', 'storage_exclusivity_claimed': False}
+SOURCE=ROOT/'source_package'
+START=time.monotonic();END=None;WRITTEN=[]
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def close():
+    global END
+    if END is None:END=min(START+240,time.monotonic()+60)
+    signal.signal(signal.SIGALRM,lambda *a:os._exit(124));signal.signal(signal.SIGXCPU,lambda *a:os._exit(124))
+    check();signal.setitimer(signal.ITIMER_REAL,END-time.monotonic())
+def alarm(*a):
+    close();raise TimeoutError('Source installation work expired; the same closing clock is armed')
+def check():
+    if END is not None:
+        if time.monotonic()>=END:os._exit(124)
+    elif time.monotonic()>=START+180:alarm()
+def pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+def data(v):return json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n'
+def parse(b):
+    def pairs(xs):
+        d={}
+        for k,v in xs:need(k not in d,'Duplicate JSON key');d[k]=v
+        return d
+    return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))
+def token(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+def sync(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+def owned(p):
+    s=p.lstat();need(stat.S_ISDIR(s.st_mode) and s.st_uid==os.geteuid() and p.resolve(strict=True)==p,'Owned nonsymlink directory')
+def directory(p,exclusive=False):
+    p.mkdir(mode=0o700,exist_ok=not exclusive);owned(p)
+def read(p,cap,wanted=None):
+    check();need(p.resolve(strict=True)==p,'No path symlinks')
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        before=os.fstat(fd);need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and 0<=before.st_size<=cap,'Bounded regular source')
+        rows=[];total=0
+        while True:
+            check();b=os.read(fd,min(1<<20,cap+1-total))
+            if not b:break
+            rows.append(b);total+=len(b);need(total<=cap,'Complete EOF cap')
+        after=os.fstat(fd)
+    finally:os.close(fd)
+    raw=b''.join(rows);need(token(before)==token(after)==token(p.stat()) and len(raw)==before.st_size,'Stable complete source')
+    if wanted is not None:need(pin(raw)==wanted,'Whole source pin')
+    return raw
+def write(p,b,mode=0o444):
+    check();owned(p.parent);fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        v=memoryview(b)
+        while v:
+            check();n=os.write(fd,v);need(n>0,'Write progress');v=v[n:]
+        os.fchmod(fd,mode);os.fsync(fd)
+    finally:os.close(fd)
+    WRITTEN.append(str(p));return pin(b)
+def safe(n):
+    p=PurePosixPath(n);need(type(n) is str and 0<len(n)<=512 and p.as_posix()==n and not p.is_absolute()
+        and '..' not in p.parts and '\\' not in n and '\0' not in n,'Safe relative source name')
+def main():
+    signal.signal(signal.SIGALRM,alarm);signal.signal(signal.SIGXCPU,alarm)
+    signal.setitimer(signal.ITIMER_REAL,180)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_AS,(512<<20,512<<20))
+    resource.setrlimit(resource.RLIMIT_CPU,(150,180))
+    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});sys.dont_write_bytecode=True
+    error=None;result=None;mode=None;stage=ROOT/'source_staging_v1'
+    try:
+        raw=sys.stdin.buffer.read((1<<20)+1);need(len(raw)<=1<<20,'Whole normal stdin under1MiB')
+        packet=parse(raw);need(set(packet)=={'schema','mode','contract','part'}
+            and packet['schema']=='ndu.four-modal-joint-forward.source-install.v1','Exact finite installation packet')
+        mode=packet['mode'];c=packet['contract'];need(set(c)=={'root','source_manifest','source_zip','transport','parts','storage_layout'}
+            and c['root']==str(ROOT) and c['storage_layout']==LAYOUT and len(c['parts'])==4 and c['transport']['bytes']<=2<<20
+            and c['source_zip']['bytes']<=16<<20,'Exact complete bounded source contract')
+        owned(ROOT.parent)
+        need(ARCHIVE.parent==ROOT and str(ROOT)==LAYOUT['roots']['home']
+            and str(ARCHIVE)==LAYOUT['roots']['archive'],'One fixed home task root and direct archive child')
+        link={'schema':'ndu.four-modal-joint.home-volume.link.v1','storage_layout':LAYOUT,
+            'source_manifest':c['source_manifest'],'source_zip':c['source_zip']}
+        if mode=='stage0':
+            # One wholly new task namespace; no adoption of old failed prefixes.
+            need(not ROOT.exists() and not ROOT.is_symlink() and not ARCHIVE.exists() and not ARCHIVE.is_symlink(),
+                'New home task root and archive area must be absent before stage0')
+            directory(ROOT,True);sync(ROOT);sync(ROOT.parent)
+            directory(ARCHIVE,True);sync(ARCHIVE);sync(ROOT)
+            directory(stage,True);write(stage/'CONTRACT.json',data(c))
+            write(ROOT/'PLACEMENT_LINK.json',data(link));write(ARCHIVE/'PLACEMENT_LINK.json',data(link))
+            sync(ROOT);sync(ARCHIVE)
+        else:
+            owned(ROOT);owned(ARCHIVE);owned(stage)
+            need(read(stage/'CONTRACT.json',1<<20)==data(c),'Same fixed original staging contract')
+        need(ROOT.stat().st_dev==ARCHIVE.stat().st_dev and ROOT.stat().st_ino!=ARCHIVE.stat().st_ino,
+            'Two distinct owned directories on the same actual filesystem')
+        for task_root in (ROOT,ARCHIVE):
+            need(read(task_root/'PLACEMENT_LINK.json',1<<20)==data(link)
+                and stat.S_IMODE((task_root/'PLACEMENT_LINK.json').stat().st_mode)==0o444,
+                'Both original immutable area/source/layout links remain exact')
+        if mode in ('stage0','stage1','stage2','stage3'):
+            i=int(mode[-1]);p=packet['part'];need(set(p)=={'index','base64'} and p['index']==i,'Only this one fixed transport part')
+            body=base64.b64decode(p['base64'],validate=True)
+            need(len(body)<=512<<10 and pin(body)==c['parts'][i],'Full transport-part bytes, not a truncated manifest')
+            name=stage/('%02d.part'%i);write(name,body);sync(stage);sync(ROOT)
+            if mode=='stage0':sync(ROOT.parent)
+            read(name,512<<10,c['parts'][i])
+            result={'mode':mode,'part':c['parts'][i],'source_manifest':c['source_manifest'],'candidate_calls':0}
+        else:
+            need(mode=='install' and packet['part'] is None,'Only create-only full install after all four stages')
+            compressed=b''.join(read(stage/('%02d.part'%i),512<<10,p) for i,p in enumerate(c['parts']))
+            need(pin(compressed)==c['transport'],'All transport bytes before extraction')
+            with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as f:
+                source_zip=f.read((16<<20)+1);need(len(source_zip)<=16<<20 and f.read(1)==b'','Whole bounded gzip EOF')
+            need(pin(source_zip)==c['source_zip'] and source_zip[-22:-18]==b'PK\x05\x06'
+                and source_zip[-2:]==b'\0\0','Exact full original source ZIP, no tail')
+            files={};asts=0;total=0
+            with zipfile.ZipFile(io.BytesIO(source_zip)) as z:
+                need(not z.comment and 1<=len(z.infolist())<=2049,'Finite source members')
+                for entry in z.infolist():
+                    check();n=entry.filename;safe(n)
+                    need(n not in files and not entry.is_dir() and not entry.flag_bits&1
+                        and entry.compress_type==zipfile.ZIP_STORED and entry.file_size<=16<<20,'Full regular stored source member')
+                    body=z.read(entry);total+=len(body);need(total<=32<<20,'Full expanded source bound')
+                    files[n]=body
+                    if n.endswith('.py'):ast.parse(body,filename=n);asts+=1
+            mf=parse(files['SOURCE_MANIFEST.json']);need(pin(files['SOURCE_MANIFEST.json'])==c['source_manifest']
+                and set(files)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+                and all(pin(files[n])==p for n,p in mf['files'].items())
+                and parse(files['STORAGE_LAYOUT.json'])==LAYOUT,'Whole manifest/all source bytes and fixed one-volume layout before mutation')
+            directory(SOURCE,True);dirs={SOURCE}
+            for n,body in sorted(files.items()):
+                check();dest=SOURCE/n
+                for parent in reversed(dest.parents):
+                    if SOURCE in parent.parents and parent not in dirs:directory(parent);dirs.add(parent)
+                write(dest,body)
+            # Every file has its own fsync. Every finite directory is closed once.
+            for d in sorted(dirs,key=lambda x:len(x.parts),reverse=True):sync(d)
+            sync(ROOT)
+            for n,body in files.items():
+                got=read(SOURCE/n,16<<20,pin(body));need(got==body and stat.S_IMODE((SOURCE/n).stat().st_mode)==0o444,'Full installed bytes and explicit readonly mode')
+            need({p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob('*') if p.is_file()}==set(files),'No missing/unexpected installed source')
+            write(ROOT/'SOURCE_ORIGINALS.zip',source_zip);sync(ROOT);read(ROOT/'SOURCE_ORIGINALS.zip',16<<20,c['source_zip'])
+            # Retain/recheck all four exact transport parts and contract; no deletion.
+            need(b''.join(read(stage/('%02d.part'%i),512<<10,p) for i,p in enumerate(c['parts']))==compressed,'Original transport remains whole')
+            result={'mode':mode,'source_manifest':c['source_manifest'],'source_zip':c['source_zip'],
+                'payloads':len(mf['files']),'files':len(files),'AST':asts,'expanded_bytes':total,
+                'complete_installed_SHA_CRC_EOF':True,'source_mode':292,'candidate_calls':0,'old_paths_changed':False,
+                'storage_layout':LAYOUT,'placement_link':pin(data(link))}
+    except BaseException as exc:error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+    close();receipt={'passed':error is None and result is not None,'result':result,'error':error,
+        'durable_written':WRITTEN,'wall_seconds':time.monotonic()-START,'automatic_retry':False,
+        'partial_source_preserved_on_failure':True,'new_scientific_calls':0}
+    if stage.exists():
+        try:
+            dest=stage/('RESULT_'+str(mode)+'.json');write(dest,data(receipt),0o600);sync(stage);read(dest,4<<20)
+        except BaseException as exc:receipt['passed']=False;receipt['closing_error']=repr(exc)
+    check();print(json.dumps(receipt,sort_keys=True),flush=True);check();os._exit(0 if receipt['passed'] else 1)
+
+if __name__=='__main__':main()
+
+===== controls/MAKE_METADATA.py {"bytes": 9117, "sha256": "f44e58e0b457f7a2a2fb7438a17d1a0f9a97738391b98dc633d5de8bedd6be40"} =====
+"""Create draft/final metadata only. Authority booleans are authored by root."""
+import argparse,copy,hashlib,os,sys
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import meta_io as M
+import storage_snapshot as storage
+from storage_contract import LAYOUT
+
+def template(name,clock):return M.parse(M.read(M.SOURCE/'templates'/name,2<<20,clock))
+def digest(value):return hashlib.sha256(M.data(value)).hexdigest()
+def original(desc,name,cap,store):
+    raw=M.desc(desc,cap,store.clock);store.raw('inputs/'+name,raw);return M.parse(raw)
+def normal(binding,source_sha,desc,reader=False):
+    root=str(M.ROOT);source=str(M.SOURCE)
+    if reader:
+        n=template('SAVED_NORMAL.template.json',binding['clock'])
+        n['args']=['-I','-B','-u',source+'/saved/run_saved.py','--root',source,'--source-sha',source_sha,
+            '--input',desc['path'],'--input-sha',desc['sha256'],'--output',root+'/first_saved_v1']
+    else:
+        n=copy.deepcopy(binding['normal_contract'])
+        n['args']=['-I','-B','-u',source+'/source/run_once.py','--root',source,'--source-sha',source_sha,
+            '--binding',desc['path'],'--binding-sha',desc['sha256'],'--output',binding['output_root']]
+    return n
+
+def producer_draft(args,store):
+    b=template('BINDING.template.json',store.clock);b['source_manifest_sha256']=args.source_sha
+    envpath=M.ROOT/'current_observer_v1/CURRENT_ENVIRONMENT.json'
+    eraw=M.read(envpath,2<<20,store.clock);b['current_environment']=dict(path=str(envpath),**M.pin(eraw))
+    observe_raw=M.read(M.ROOT/'current_observer_v1/RECEIPT.json',2<<20,store.clock)
+    observe=M.parse(observe_raw)
+    M.need(observe['passed'] is True and observe['error'] is None and observe['preservation_errors']==[],
+        'An actual successful new observer, never an old environment sample')
+    store.raw('inputs/CURRENT_ENVIRONMENT.original.json',eraw)
+    store.raw('inputs/CURRENT_OBSERVER_RECEIPT.original.json',observe_raw)
+    resource_raw=M.read(M.ROOT/'current_observer_v1/CURRENT_RESOURCES.json',2<<20,store.clock)
+    observed=M.parse(resource_raw);M.need(observed['storage']['source_manifest']['sha256']==args.source_sha,
+        'Actual observer is for this new whole source')
+    storage.admit(observed['storage'])
+    M.need(b['storage_layout']==LAYOUT,'Same fixed aggregate home-volume binding')
+    store.raw('inputs/CURRENT_RESOURCES.original.json',resource_raw)
+    # Complete original binding/report bytes, while target bodies remain unread here.
+    original(b['B_binding'],'B_BINDING.original.json',2<<20,store)
+    original(b['B_archive_report'],'B_ARCHIVE_REPORT.original.json',4<<20,store)
+    review=template('ROOT_REVIEW.template.json',store.clock)
+    review['source_manifest_sha256']=args.source_sha
+    review['input_identity']=digest({k:v for k,v in b.items() if k!='root_review'})
+    store.obj('BINDING.draft.json',b);store.obj('ROOT_REVIEW.draft.json',review)
+    return {'kind':'producer-draft','input_identity':review['input_identity'],'actual_new_science':None,
+        'root_flags_all_false':True,'descriptor_only_B_archive':b['B_archive'],'target_body_reads':0}
+
+def finalize(args,store,reader):
+    M.need(args.draft and args.draft_sha and args.review and args.review_sha,'Exact separately supplied draft/review')
+    draft_raw=M.read(Path(args.draft),16<<20,store.clock)
+    review_raw=M.read(Path(args.review),4<<20,store.clock)
+    M.need(M.pin(draft_raw)['sha256']==args.draft_sha and M.pin(review_raw)['sha256']==args.review_sha,'Root original complete bytes')
+    b=M.parse(draft_raw);r=M.parse(review_raw)
+    t=template('SAVED_ROOT_REVIEW.template.json' if reader else 'ROOT_REVIEW.template.json',store.clock)
+    contract=M.parse(M.read(M.SOURCE/'controls/CONTRACT.json',1<<20,store.clock))
+    flags=contract['reader_review_flags' if reader else 'producer_review_flags']
+    M.need(set(r)==set(t) and r['schema']==t['schema'] and r['passed'] is True
+        and all(r[k] is True for k in flags) and r['source_manifest_sha256']==args.source_sha
+        and r['input_identity']==digest({k:v for k,v in b.items() if k!='root_review'}),
+        'Every actual root flag; same complete draft identity; no widening of review fields')
+    future='actual_new_reader_execution' if reader else 'new_actual_execution'
+    M.need(r[future] is None,'No future execution result may be prefilled')
+    if reader:M.need(r['new_scientific_execution_authorized'] is False,'Saved-only authorization')
+    d=store.raw('ROOT_REVIEW.original.json',review_raw);b['root_review']=d
+    out=store.obj('INPUT.json' if reader else 'BINDING.json',b)
+    n=normal({'clock':store.clock} if reader else b,args.source_sha,out,reader)
+    nr=store.obj('NORMAL.json',n)
+    store.raw('DRAFT.original.json',draft_raw)
+    return {'kind':'reader-final' if reader else 'producer-final','normal':nr,
+        'input':out,'root_review':d,'root_flags_modified':False,'actual_execution':None}
+
+def reader_draft(args,store):
+    M.need(args.actual and args.actual_sha,'Exact saved actual locator supplied by root')
+    raw=M.read(Path(args.actual),4<<20,store.clock)
+    M.need(M.pin(raw)['sha256']==args.actual_sha,'Whole actual-input locator')
+    x=M.parse(raw);M.need(set(x)=={'normal_originals','receipt','archive_report','producer_archive','actual_origin_records'},
+        'Exactly declared actual originals')
+    M.need(set(x['normal_originals'])=={'request','start','status','logs'} and 1<=len(x['actual_origin_records'])<=64,
+        'Four complete normals and bounded independent root origins')
+    receipt=original(x['receipt'],'RECEIPT.original.json',2<<20,store)
+    M.need(x['producer_archive']['path']==LAYOUT['producer_archive']
+        and x['archive_report']['path']==LAYOUT['producer_archive_report']
+        and x['receipt']['path']==LAYOUT['producer_receipt'],
+        'Only exact new home work/report and home archive-area paths enter this consumer')
+    M.need(receipt['passed'] is True and receipt['error'] is None and receipt['preservation_errors']==[]
+        and receipt['source_manifest_sha256']==args.source_sha and receipt['archive']['passed'] is True,
+        'Only an actual successful producer receipt enters this independent consumer')
+    report=original(x['archive_report'],'ARCHIVE_REPORT.original.json',256<<20,store)
+    M.need({k:receipt['archive'][k] for k in ('path','bytes','sha256')}==x['producer_archive']
+        and all(report[k]==receipt['archive'][k] for k in ('path','bytes','sha256','member_count','passed')),
+        'Actual whole archive/report/receipt identity; full body read belongs to the independent reader')
+    for name,d in x['normal_originals'].items():original(d,'NORMAL_'+name+'.original.json',16<<20,store)
+    for i,d in enumerate(x['actual_origin_records']):original(d,'ORIGIN_%02d.original.json'%i,16<<20,store)
+    sr=M.read(M.ROOT/'SOURCE_ORIGINALS.zip',16<<20,store.clock)
+    b=template('SAVED_INPUT.template.json',store.clock)
+    b.update(producer_source_manifest_sha256=args.source_sha,normal_originals=x['normal_originals'],
+        receipt=x['receipt'],archive_report=x['archive_report'],producer_archive=x['producer_archive'],
+        producer_source_archive=dict(path=str(M.ROOT/'SOURCE_ORIGINALS.zip'),**M.pin(sr)))
+    r=template('SAVED_ROOT_REVIEW.template.json',store.clock)
+    r['source_manifest_sha256']=args.source_sha;r['input_identity']=digest({k:v for k,v in b.items() if k!='root_review'})
+    r['actual_origin_records']=x['actual_origin_records']
+    store.obj('INPUT.draft.json',b);store.obj('ROOT_REVIEW.draft.json',r);store.raw('ACTUAL_LOCATOR.original.json',raw)
+    return {'kind':'reader-draft','input_identity':r['input_identity'],'actual_new_reader':None,
+        'producer_actual_receipt_required':True,'whole_archive_body_read_here':False}
+
+def main():
+    clock=M.Limit();parser=argparse.ArgumentParser()
+    parser.add_argument('--source-sha',required=True)
+    parser.add_argument('--mode',choices=('producer-draft','producer-final','reader-draft','reader-final'),required=True)
+    for name in ('draft','draft-sha','review','review-sha','actual','actual-sha'):parser.add_argument('--'+name)
+    args=parser.parse_args();store=None;result=None;failure=None
+    try:
+        before=M.source(args.source_sha,clock)
+        store=M.Store(M.ROOT/('metadata_'+args.mode.replace('-','_')+'_v1'),clock)
+        if args.mode=='producer-draft':result=producer_draft(args,store)
+        elif args.mode=='reader-draft':result=reader_draft(args,store)
+        else:result=finalize(args,store,args.mode=='reader-final')
+        after=M.source(args.source_sha,clock);M.need(before==after,'Complete unchanged source before/after metadata')
+        store.obj('SOURCE_BEFORE.json',before);store.obj('SOURCE_AFTER.json',after)
+    except BaseException as exc:failure=M.error(exc)
+    if store is None:
+        clock.close();print(M.data({'passed':False,'error':failure}).decode(),end='',flush=True);os._exit(1)
+    if args.mode=='producer-final':store.final_storage_source_sha=args.source_sha
+    store.close(result,failure)
+
+if __name__=='__main__':main()
+
+===== controls/meta_io.py {"bytes": 9560, "sha256": "3f871f18d39921ce74f619cece744277b79cedbf10d1b4668c51d36d384ae4cd"} =====
+"""Finite metadata I/O. No project, model, codec or native-worker import."""
+from pathlib import Path, PurePosixPath
+import ast, hashlib, json, os, resource, signal, stat, time, traceback, zipfile
+from bounded_archive import CappedFile
+
+ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1')
+SOURCE=ROOT/'source_package'
+
+def need(ok,message):
+    if not ok:raise ValueError(message)
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+def data(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()+b'\n'
+def parse(raw):
+    def pairs(items):
+        d={}
+        for k,v in items:
+            need(k not in d,'Unique original JSON key');d[k]=v
+        return d
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))
+def token(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+def safe(name):
+    p=PurePosixPath(name)
+    need(type(name) is str and 0<len(name.encode("utf8"))<=512 and not p.is_absolute()
+        and p.as_posix()==name and '..' not in p.parts and '\\' not in name and '\0' not in name,'Safe complete member')
+    return name
+
+class Limit:
+    def __init__(self,work=300,close=120,as_bytes=3<<30,cpu=(300,360)):
+        self.start=time.monotonic();self.work=work;self.closing=close;self.end=None
+        signal.signal(signal.SIGALRM,self.alarm);signal.signal(signal.SIGXCPU,self.alarm)
+        signal.setitimer(signal.ITIMER_REAL,work)
+        resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_AS,(as_bytes,as_bytes))
+        resource.setrlimit(resource.RLIMIT_CPU,cpu)
+        allowed=os.sched_getaffinity(0);need(bool(allowed),'Current allowed CPU')
+        self.allowed=sorted(allowed);os.sched_setaffinity(0,{min(allowed)})
+    def alarm(self,*unused):
+        if self.end is not None:os._exit(124)
+        self.close();raise TimeoutError('Metadata work expired; fixed closing armed first')
+    def check(self):
+        now=time.monotonic()
+        if self.end is not None:
+            if now>=self.end:os._exit(124)
+        elif now>=self.start+self.work:self.alarm()
+    def close(self):
+        if self.end is None:self.end=min(self.start+self.work+self.closing,time.monotonic()+self.closing)
+        signal.signal(signal.SIGALRM,lambda *a:os._exit(124));signal.signal(signal.SIGXCPU,lambda *a:os._exit(124))
+        self.check();signal.setitimer(signal.ITIMER_REAL,self.end-time.monotonic())
+
+def read(path,cap,clock,wanted=None):
+    clock.check();p=Path(path);need(p.is_absolute() and p.resolve()==p,'Absolute nonsymlink original')
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+    try:
+        before=os.fstat(fd);need(stat.S_ISREG(before.st_mode) and before.st_nlink==1
+            and 0<=before.st_size<=cap,'Bounded single-link regular metadata')
+        pieces=[];size=0
+        while True:
+            clock.check();b=os.read(fd,min(1<<20,cap+1-size))
+            if not b:break
+            pieces.append(b);size+=len(b);need(size<=cap,'Complete EOF below cap')
+        after=os.fstat(fd)
+    finally:os.close(fd)
+    raw=b''.join(pieces)
+    need(token(before)==token(after)==token(p.stat()) and size==before.st_size,'Whole original descriptor/path stability')
+    if wanted is not None:need(pin(raw)=={k:wanted[k] for k in ('bytes','sha256')},'Exact original bytes/SHA')
+    return raw
+def desc(d,cap,clock):
+    need(type(d) is dict and set(d)=={'path','bytes','sha256'},'Exact input descriptor')
+    return read(d['path'],cap,clock,d)
+def sync(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+def directory(path,exclusive=False):
+    p=Path(path);need(p.is_absolute() and p.resolve()==p,'Owned metadata path')
+    p.mkdir(mode=0o700,parents=False,exist_ok=not exclusive)
+    s=p.lstat();need(stat.S_ISDIR(s.st_mode) and s.st_uid==os.geteuid() and not p.is_symlink(),'Owned regular directory')
+    sync(p);sync(p.parent);return p
+def write(path,raw,clock):
+    clock.check();p=Path(path);need(p.parent.resolve(strict=True)==p.parent,'Existing no-link output parent')
+    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        view=memoryview(raw)
+        while view:
+            clock.check();n=os.write(fd,view);need(n>0,'Complete write progress');view=view[n:]
+        os.fsync(fd)
+    finally:os.close(fd)
+    sync(p.parent);need(read(p,max(1,len(raw)),clock)==raw,'Whole output SHA/EOF before publication')
+    return dict(path=str(p),**pin(raw))
+
+class Store:
+    def __init__(self,path,clock):
+        self.root=directory(path,True);self.clock=clock;self.files={};self.total=0;self.reserved_bytes=0;self.reserved_names=set();self.final_storage_source_sha=None
+    def raw(self,name,raw):
+        safe(name);self.clock.check();need(type(raw) is bytes and name not in self.reserved_names
+            and len(self.reserved_names)<256 and len(PurePosixPath(name).parts)<=8
+            and len(raw)<=256<<20 and self.reserved_bytes+len(raw)<=2<<30,
+            'Finite nonrefundable metadata output cap, including all partial failures')
+        self.reserved_bytes+=len(raw);self.reserved_names.add(name)
+        p=self.root/name
+        for parent in reversed(p.parents):
+            if parent==self.root or self.root in parent.parents:directory(parent)
+        d=write(p,raw,self.clock);self.files[name]={'bytes':d['bytes'],'sha256':d['sha256']};self.total+=len(raw)
+        return d
+    def obj(self,name,v):return self.raw(name,data(v))
+    def close(self,result,error,extra=()):
+        self.clock.close();errors=list(extra)
+        if error:
+            try:self.obj('FAILED_PREFIX.json',error)
+            except BaseException as e:errors.append({'phase':'failure','error':repr(e)})
+        try:self.obj('RESULT.json',dict(result or {},passed=not error and not errors,error=error))
+        except BaseException as e:errors.append({'phase':'result','error':repr(e)})
+        archive=None
+        try:
+            index=dict(self.files);self.obj('FILE_INDEX.json',{'files':index,'all_original_bytes':True})
+            target=self.root/'ORIGINALS.zip'
+            with target.open('xb') as f:
+                bounded=CappedFile(f,(2<<30)+(16<<20))
+                with zipfile.ZipFile(bounded,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+                    for name,wanted in sorted(self.files.items()):
+                        self.clock.check();body=read(self.root/name,256<<20,self.clock,wanted)
+                        zi=zipfile.ZipInfo(name,(1980,1,1,0,0,0));zi.compress_type=zipfile.ZIP_DEFLATED
+                        zi.external_attr=0o100600<<16;z.writestr(zi,body)
+                f.flush();os.fsync(f.fileno())
+            sync(self.root);raw=read(target,(2<<30)+(16<<20),self.clock)
+            with zipfile.ZipFile(target) as z:
+                need(set(z.namelist())==set(self.files) and len(z.infolist())==len(self.files),'Exact metadata archive namespace')
+                for n,w in self.files.items():need(pin(z.read(n))==w,'Every member CRC/EOF/SHA')
+            archive=dict(path=str(target),**pin(raw),member_count=len(self.files),passed=True)
+        except BaseException as e:errors.append({'phase':'archive','error':repr(e)})
+        final_storage=None
+        if self.final_storage_source_sha is not None:
+            try:
+                import storage_snapshot
+                final_storage=storage_snapshot.sample(self.final_storage_source_sha,self.clock.check)
+                storage_snapshot.admit(final_storage)
+            except BaseException as e:errors.append({'phase':'storage_after_complete_metadata','error':repr(e)})
+        receipt={'passed':not error and not errors and archive is not None,'error':error,'preservation_errors':errors,
+            'archive':archive,'storage_after_complete_metadata':final_storage,
+            'wall_seconds':time.monotonic()-self.clock.start,'new_scientific_calls':0,
+            'automatic_retry':False,'root_flags_modified':False,'deadline_retains_prior_durable_prefix_only':True}
+        try:
+            receipt_raw=data(receipt);need(len(receipt_raw)<=2<<20,'Fixed complete metadata receipt cap before write')
+            write(self.root/'RECEIPT.json',receipt_raw,self.clock)
+        except BaseException as e:receipt['passed']=False;receipt['preservation_errors'].append({'phase':'receipt','error':repr(e)})
+        self.clock.check();print(json.dumps(receipt,sort_keys=True),flush=True);self.clock.check()
+        os._exit(0 if receipt['passed'] else 1)
+
+def source(sha,clock):
+    need(SOURCE.resolve(strict=True)==SOURCE,'Installed own source')
+    raw=read(SOURCE/'SOURCE_MANIFEST.json',2<<20,clock);need(pin(raw)['sha256']==sha,'Full fixed own manifest')
+    mf=parse(raw);total=len(raw);asts=0
+    need(1<=len(mf['files'])<=2048,'Finite complete source closure')
+    for n,w in mf['files'].items():
+        safe(n);body=read(SOURCE/n,16<<20,clock,w);total+=len(body)
+        need(total<=32<<20,'Complete source byte cap')
+        if n.endswith('.py'):ast.parse(body,filename=n);asts+=1
+    need({f.relative_to(SOURCE).as_posix() for f in SOURCE.rglob('*.py')}=={n for n in mf['files'] if n.endswith('.py')},'No unmanifested Python')
+    return {'manifest':pin(raw),'payloads':len(mf['files']),'bytes':total,'AST':asts,'candidate_imports':0}
+
+def error(exc):return {'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+
+===== controls/storage_contract.py {"bytes": 2474, "sha256": "135d766ce652c4fd815386cf6348c01a5df9a4d30598faac1aa0fc5e20b3da47"} =====
+"""Fixed single-home filesystem placement and unchanged logical output caps."""
+LAYOUT={'all_zip_writes_high_water_capped': True, 'archive_member_utf8_bytes_max': 512, 'cloud_allocation_claimed': False, 'cross_volume_atomic_commit_claimed': False, 'failure_prefix_may_be_partial': True, 'filesystem_overhead_bound_is_conditional': True, 'free_bytes_min': {'home': 134217728000}, 'free_inodes_min': {'home': 1000016}, 'metadata_archive_cap': 2164260864, 'metadata_output_cap': 2147483648, 'new_output_name_parts_max': 8, 'nonrefundable_prewrite_reservation': True, 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source', 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip', 'producer_archive_cap': 55834574848, 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json', 'producer_evidence_cap': 51539607552, 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1', 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json', 'producer_receipt_cap': 2097152, 'producer_report_cap': 268435456, 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run', 'producer_run_metadata_cap': 2147483648, 'reader_archive_cap': 3238002688, 'reader_output_cap': 3221225472, 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1', 'roots': {'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1', 'archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store'}, 'schema': 'ndu.four-modal-joint.home-volume.layout.v1', 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package', 'storage_exclusivity_claimed': False, 'one_filesystem_required': True, 'capacity_samples_are_not_summed': True, 'capacity_observation_rule': 'minimum-of-the-two-same-device-area-samples', 'archive_area_is_direct_child_of_home': True, 'physical_st_blocks_measured': False}
+
+===== controls/storage_snapshot.py {"bytes": 7408, "sha256": "2d2cb46d67da0835fd813a4a139f5e60f9bf86f01c33c5bdc7a145ffe8503e6e"} =====
+"""Read-only observations of two task-owned areas on one home filesystem.
+
+This is an observation, not a disk reservation or an exclusive-host claim.
+The same source is copied into controls; no scientific module is imported.
+The two fstatvfs samples describe the same capacity: they are never added.
+"""
+from pathlib import Path
+import hashlib,json,os,resource,stat
+from storage_contract import LAYOUT
+
+
+def need(ok,message):
+    if not ok:raise ValueError(message)
+
+
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+def token(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+def identity(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid]
+
+
+def read(path,cap,check):
+    p=Path(path);check();need(p.is_absolute() and p.resolve(strict=True)==p,'Exact nonsymlink placement original')
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC|os.O_NONBLOCK)
+    try:
+        a=os.fstat(fd);need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_uid==os.geteuid()
+            and 0<=a.st_size<=cap,'Owned bounded placement original')
+        out=bytearray()
+        while True:
+            check();b=os.read(fd,min(1<<20,cap+1-len(out)))
+            if not b:break
+            out.extend(b);need(len(out)<=cap,'Placement original EOF bound')
+        b=os.fstat(fd);need(token(a)==token(b)==token(p.stat()) and len(out)==a.st_size,
+            'Whole stable placement original descriptor and path')
+        return bytes(out),token(a)
+    finally:os.close(fd)
+
+
+def parse(raw):
+    def pairs(items):
+        out={}
+        for k,v in items:need(k not in out,'Unique placement JSON key');out[k]=v
+        return out
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))
+
+
+def sample(source_sha,check):
+    source=Path(LAYOUT['source_root']);mf,_=read(source/'SOURCE_MANIFEST.json',2<<20,check)
+    need(pin(mf)['sha256']==source_sha,'Placement belongs to this full admitted source manifest')
+    expected_mf=pin(mf);areas={}
+    home=Path(LAYOUT['roots']['home']);archive=Path(LAYOUT['roots']['archive'])
+    need(archive.parent==home and archive.name=='archive_store',
+        'The fixed archive area is a direct child of this new home task root')
+    for role in ('home','archive'):
+        p=Path(LAYOUT['roots'][role]);check()
+        need(p.resolve(strict=True)==p,'Fixed task-owned nonsymlink storage area')
+        fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+        try:
+            a=os.fstat(fd);need(stat.S_ISDIR(a.st_mode) and a.st_uid==os.geteuid()
+                and stat.S_IMODE(a.st_mode)==0o700,'Private task-owned storage area')
+            fs=os.fstatvfs(fd)
+            link_raw,link_token=read(p/'PLACEMENT_LINK.json',1<<20,check);link=parse(link_raw)
+            need(set(link)=={'schema','storage_layout','source_manifest','source_zip'}
+                and link['schema']=='ndu.four-modal-joint.home-volume.link.v1'
+                and link['storage_layout']==LAYOUT and link['source_manifest']==expected_mf
+                and stat.S_IMODE(link_token[2])==0o444
+                and type(link['source_zip']) is dict and set(link['source_zip'])=={'bytes','sha256'}
+                and type(link['source_zip']['bytes']) is int and 0<link['source_zip']['bytes']<=16<<20
+                and type(link['source_zip']['sha256']) is str and len(link['source_zip']['sha256'])==64
+                and all(c in '0123456789abcdef' for c in link['source_zip']['sha256']),
+                'Original install link binds both areas to this exact source/layout')
+            b=os.fstat(fd);need(token(a)==token(b)==token(p.stat()),'Directory identity stable within one observation')
+            need(fs.f_bavail>=0 and fs.f_frsize>0 and fs.f_favail>=0,
+                'Actual finite nonnegative free-byte and inode samples')
+            areas[role]={'path':str(p),'identity':identity(a),'token_before':token(a),'token_after':token(b),
+                'free_bytes':fs.f_bavail*fs.f_frsize,'f_bavail':fs.f_bavail,'f_frsize':fs.f_frsize,
+                'free_inodes':fs.f_favail,
+                'link':{'original':link,'pin':pin(link_raw),'token':link_token}}
+        finally:os.close(fd)
+    h,a=areas['home'],areas['archive']
+    need(h['identity'][0]==a['identity'][0] and h['identity'][1]!=a['identity'][1]
+        and h['f_frsize']==a['f_frsize'],
+        'Distinct owned directories on the same actual filesystem, never two capacity pools')
+    need(h['link']['pin']==a['link']['pin'],
+        'Both exact task areas carry the same immutable installation link')
+    capacity={'device':h['identity'][0],
+        'sampled_free_bytes_min':min(h['free_bytes'],a['free_bytes']),
+        'sampled_free_inodes_min':min(h['free_inodes'],a['free_inodes']),
+        'required_free_bytes':LAYOUT['free_bytes_min']['home'],
+        'required_free_inodes':LAYOUT['free_inodes_min']['home'],
+        'area_samples_summed':False}
+    limits=resource.getrlimit(resource.RLIMIT_FSIZE)
+    return {'schema':'ndu.four-modal-joint.home-volume.observation.v1','storage_layout':LAYOUT,
+        'source_manifest':expected_mf,'areas':areas,'shared_capacity':capacity,'euid':os.geteuid(),
+        'file_size_rlimit_soft_hard':[None if x==resource.RLIM_INFINITY else x for x in limits],
+        'space_reserved':False,'exclusive_filesystems_claimed':False,
+        'filesystem_overhead_bound_is_conditional':True,'physical_st_blocks_measured':False}
+
+
+def admit(observation):
+    need(observation['schema']=='ndu.four-modal-joint.home-volume.observation.v1'
+        and observation['storage_layout']==LAYOUT,'Fixed home-only storage admission contract')
+    h,a=(observation['areas'][role] for role in ('home','archive'))
+    capacity=observation['shared_capacity']
+    need(h['identity'][0]==a['identity'][0] and capacity=={
+        'device':h['identity'][0],
+        'sampled_free_bytes_min':min(h['free_bytes'],a['free_bytes']),
+        'sampled_free_inodes_min':min(h['free_inodes'],a['free_inodes']),
+        'required_free_bytes':LAYOUT['free_bytes_min']['home'],
+        'required_free_inodes':LAYOUT['free_inodes_min']['home'],
+        'area_samples_summed':False},'One conservative common capacity sample; never sum it twice')
+    need(capacity['sampled_free_bytes_min']>=capacity['required_free_bytes']
+        and capacity['sampled_free_inodes_min']>=capacity['required_free_inodes'],
+        'Current aggregate home capacity at least125GiB and1000016 free inodes')
+    for value in observation['file_size_rlimit_soft_hard']:
+        need(value is None or value>=LAYOUT['producer_archive_cap'],'Existing per-file limit permits the original ZIP cap')
+
+
+def unchanged(before,after):
+    need(before['source_manifest']==after['source_manifest'] and before['storage_layout']==after['storage_layout'],
+        'One unchanged source/layout throughout work and close')
+    for role in ('home','archive'):
+        a,b=before['areas'][role],after['areas'][role]
+        need(a['identity']==b['identity'] and a['link']==b['link'],
+            'Same task-owned directory inode/device/owner/mode and immutable link after work')
+    # Root mtime/nlink legitimately change when this task creates its children.
+    # Free space need not equal the start, and is not tested against a fresh-run
+    # minimum after consuming that space. The current values are still retained.
+
+===== provenance/parent_984a/STORAGE_OBSERVATION_CORRIGENDUM_ZH.md {"bytes": 911, "sha256": "6ee7677d46c37f1a9bf4efee46559f9d2ce615254fe4b47f598d0c8de5037ebf"} =====
+# 双卷观测范围更正
+
+本附注绑定源清单 `984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da`，不修改冻结源或历史报告。
+
+`RESOURCE_PROOF_ZH.md` 第 6 节的历史设计文字写到 controller 必须保存文件 `st_blocks`；实际 `storage_snapshot.py` 没有采集每文件 `st_blocks`。实际保存的是两卷 `fstatvfs` 可用字节和 inode、root 身份、完整 placement-link 原字及稳定 token；其他源码还记录逻辑预写 reservation 和 ZIP write high-water。
+
+因此本包不能声称已经观测每文件物理块数，也不能声称证明 ext4 物理占用峰值或获得独占空间 reservation。逻辑内容上限、部分写入失败不退款及全部 ZIP 写入上限不受此定位差异影响；文件系统额外开销仍是明示的条件假设。根后续实际观察与准入单独保留，本附注不填任何未来通过状态。
+
+===== saved/jwr_contract.py {"bytes": 2994, "sha256": "ebb939c510049861acf7386fc2c124c7a94b38e6f2a72fe914de273d78982cbf"} =====
+"""Independent finite saved-only interface. No producer import."""
+from ow_saved_contract import (B_SOURCE,A_SOURCE,LEGACY_SOURCE,FORWARD_SOURCE,REPLAY_SOURCE,
+    HEAD_SHA,START_W,START_WORDS,PACKETS,COLUMNS,KEYS,SHAPES,STEP_DENOMINATORS,STEP_POWERS,
+    READBACK_RETENTION_SCHEMA)
+PROFILE='ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1'
+ORDINARY_PROFILE='ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1'
+KEY='ndu-four-modal-joint-forward-home-volume-29c21622-v1'
+ROOT='/home/qian-qi/HeptaRuntimeTasks/'+KEY
+ARCHIVE_ROOT=ROOT+'/archive_store'
+SOURCE_ROOT=ROOT+'/source_package'
+OUTPUT_ROOT=ROOT+'/first_four_modal_joint_v1'
+ARCHIVE_PATH=ARCHIVE_ROOT+'/first_four_modal_joint_v1/ORIGINALS.zip'
+READER_PROFILE=PROFILE+'.saved-reader'
+READER_KEY=KEY+'-saved'
+READER_OUTPUT=ROOT+'/first_saved_v1'
+PRODUCER_SOURCE=None
+PARENT_SOURCES={'W':'b40d5d93e3138d610e4d5f268eb343ee888605ef69b2f309a8c79d22059eaf0e',
+    'integration':'5cc537e372fb787190004780a2d638d00fd6de7fe2cea30f87deb8cf06bf2352',
+    'derivation':'7eb2ebd5e700d79544b39249e19d170d921811d381c9ada889ec9e55eafeb7e0',
+    'law340':'39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'}
+MAX_CAPTURES=262144
+MAX_INPUT_FILES=900256
+RAW_CAP=44<<30
+FILE_CAP=256<<20
+ADDRESS_SPACE=8<<30
+CPU_SOFT,CPU_HARD=15300,16200
+WORK,CLOSE,TOTAL,NORMAL=14400,1800,16200,16500
+PRODUCER_REVIEW_FLAGS=('whole_new_source_and_independent_consumer_reviewed', 'frozen_5cc537_and_7eb2_finite_math_scope_reviewed', 'four_modal_39dc_and_sparse_action_graph_reviewed', 'complete_original_B_and_independent_reader_admitted', 'old_F_normals_frames_preparation_and_current_external_sources_admitted', 'exact_original_environment_native_worker_and_target_law_admitted', 'new_current_single_CPU_memory_disk_and_resource_contract_reviewed', 'two_registered_steps_mixed_conditional_gradient_and_two_strict_gates_reviewed', 'offline_oracle_generation_and_at_most_three_old_target_releases_authorized', 'new_key_reconciled_and_cloud_preference_assessed', 'task_private_complete_58b6_source_and_logical_binding_mapping_reviewed')
+REVIEW_FLAGS=('whole_reader_source_and_all_dependencies_reviewed',
+    'complete_actual_producer_normal_status_logs_and_artifacts_admitted',
+    'original_B_F_checkpoint_target_fee_native_and_environment_sources_admitted',
+    'new_joint_graph_mixed_seed_double_gate_and_attribution_scope_reviewed',
+    'new_saved_key_reconciled_without_scientific_retry',
+    'all_sixteen_atoms_four_kernel_columns_and_sparse_actions_reviewed')
+
+def resources():
+    return {'work_wall': 14400, 'closing_wall': 1800, 'absolute_total_wall': 16200, 'normal_wall': 16500, 'cpu_soft_hard': [15300, 16200], 'address_space': 8589934592, 'normal_memory': 10737418240, 'one_cpu_affinity': True, 'nice': 15, 'free_disk': 7516192768, 'archive_cap': 55834574848, 'member_cap': 268435456, 'member_count_cap': 900256, 'output_cap': 3221225472, 'max_captures': 262144, 'new_scientific_calls': 0, 'automatic_retry': False, 'actual_usage': None}
+
+===== saved/jwr_storage.py {"bytes": 9818, "sha256": "7edf4ff06029dbafdf6534cabceb075f1b19e8594d95e00de0cda63c5a72a2ee"} =====
+"""Independent saved-byte placement/accounting joins. No live filesystem read.
+
+This module does not import the producer's sampler, snapshotter or writer.
+It consumes complete archived records and the complete actual ZIP report.
+"""
+import stat
+from reader_io import require,pin,canonical
+from storage_contract import LAYOUT
+import jwr_contract as R
+
+
+def observation(value,source_manifest,*,admission):
+    require(set(value)=={'schema','storage_layout','source_manifest','areas','shared_capacity','euid',
+        'file_size_rlimit_soft_hard','space_reserved','exclusive_filesystems_claimed',
+        'filesystem_overhead_bound_is_conditional','physical_st_blocks_measured'}
+        and value['schema']=='ndu.four-modal-joint.home-volume.observation.v1'
+        and value['storage_layout']==LAYOUT and value['source_manifest']==source_manifest
+        and type(value['euid']) is int and value['euid']>=0
+        and value['space_reserved'] is False and value['exclusive_filesystems_claimed'] is False
+        and value['filesystem_overhead_bound_is_conditional'] is True
+        and value['physical_st_blocks_measured'] is False
+        and set(value['areas'])=={'home','archive'},'Exact saved one-volume/two-area observation')
+    require(LAYOUT['roots']['archive']==LAYOUT['roots']['home']+'/archive_store',
+        'Archive area is the fixed immediate child of the task home root')
+    for role in ('home','archive'):
+        v=value['areas'][role]
+        require(set(v)=={'path','identity','token_before','token_after','free_bytes','f_bavail','f_frsize',
+            'free_inodes','link'}
+            and v['path']==LAYOUT['roots'][role] and len(v['identity'])==4
+            and len(v['token_before'])==8 and v['token_before']==v['token_after']
+            and v['identity']==v['token_before'][:4]
+            and all(type(x) is int for x in v['token_before'])
+            and stat.S_ISDIR(v['identity'][2]) and stat.S_IMODE(v['identity'][2])==0o700
+            and v['identity'][3]==value['euid']
+            and type(v['f_bavail']) is int and v['f_bavail']>=0
+            and type(v['f_frsize']) is int and v['f_frsize']>0
+            and type(v['free_inodes']) is int and v['free_inodes']>=0
+            and type(v['free_bytes']) is int and v['free_bytes']==v['f_bavail']*v['f_frsize'],
+            'Saved current free bytes, inode count, owned directory and descriptor stability '+role)
+        link=v['link'];require(set(link)=={'original','pin','token'},'Whole original placement link')
+        t=link['token'];original=link['original']
+        require(len(t)==8 and all(type(x) is int for x in t) and stat.S_ISREG(t[2])
+            and stat.S_IMODE(t[2])==0o444 and t[3]==value['euid'] and t[4]==1
+            and set(original)=={'schema','storage_layout','source_manifest','source_zip'}
+            and original['schema']=='ndu.four-modal-joint.home-volume.link.v1'
+            and original['storage_layout']==LAYOUT and original['source_manifest']==source_manifest
+            and type(original['source_zip']) is dict and set(original['source_zip'])=={'bytes','sha256'}
+            and type(original['source_zip']['bytes']) is int and 0<original['source_zip']['bytes']<=16<<20
+            and type(original['source_zip']['sha256']) is str and len(original['source_zip']['sha256'])==64
+            and all(c in '0123456789abcdef' for c in original['source_zip']['sha256'])
+            and link['pin']==pin(canonical(original)+b'\n') and link['pin']['bytes']==t[5],
+            'Exact install-created link body, bytes and readonly file identity')
+    h,a=value['areas']['home'],value['areas']['archive']
+    require(h['identity'][0]==a['identity'][0] and h['identity'][1]!=a['identity'][1]
+        and h['f_frsize']==a['f_frsize'] and h['link']['pin']==a['link']['pin'],
+        'Two distinct owned areas on one actual device with identical exact source/layout links')
+    capacity=value['shared_capacity']
+    require(type(capacity) is dict and set(capacity)=={'device','sampled_free_bytes_min',
+        'sampled_free_inodes_min','required_free_bytes','required_free_inodes','area_samples_summed'}
+        and capacity['area_samples_summed'] is False
+        and all(type(capacity[k]) is int for k in capacity if k!='area_samples_summed')
+        and capacity=={'device':h['identity'][0],
+            'sampled_free_bytes_min':min(h['free_bytes'],a['free_bytes']),
+            'sampled_free_inodes_min':min(h['free_inodes'],a['free_inodes']),
+            'required_free_bytes':LAYOUT['free_bytes_min']['home'],
+            'required_free_inodes':LAYOUT['free_inodes_min']['home'],
+            'area_samples_summed':False},
+        'One aggregate capacity domain; independent recomputation of the conservative minimum')
+    if admission:
+        require(capacity['sampled_free_bytes_min']>=capacity['required_free_bytes']
+            and capacity['sampled_free_inodes_min']>=capacity['required_free_inodes'],
+            'Shared home filesystem met the whole125GiB and1000016 inode entry gates')
+    limits=value['file_size_rlimit_soft_hard']
+    require(type(limits) is list and len(limits)==2
+        and all(x is None or (type(x) is int and x>=0) for x in limits),'Saved per-file hard/soft limits')
+    if admission:require(all(x is None or x>=52<<30 for x in limits),'Existing host permits a complete bounded producer ZIP')
+
+
+def stable(a,b):
+    require(a['source_manifest']==b['source_manifest'] and a['storage_layout']==b['storage_layout'],
+        'Same full source and placement contract before and after')
+    for role in ('home','archive'):
+        x,y=a['areas'][role],b['areas'][role]
+        require(x['identity']==y['identity'] and x['link']==y['link'],
+            'Original owned root inode/device/mode and immutable installation link retained '+role)
+
+
+def accounting(value,files,byte_cap,file_cap):
+    require(set(value)=={'reserved_bytes','reserved_files','committed_bytes','committed_files','byte_cap','file_cap','refunds'}
+        and all(type(x) is int and x>=0 for x in value.values())
+        and value['reserved_bytes']==value['committed_bytes']==sum(v['bytes'] for v in files.values())
+        and value['reserved_files']==value['committed_files']==len(files)
+        and value['byte_cap']==byte_cap and value['file_cap']==file_cap and value['refunds']==0
+        and value['reserved_bytes']<=byte_cap and value['reserved_files']<=file_cap,
+        'Successful run has every nonrefunded reservation joined to complete originals')
+
+
+def verify(a,binding,resource,source_raw):
+    require(binding['storage_layout']==LAYOUT
+        and resource['actual_affinity']==[resource['chosen_CPU']]
+        and resource['chosen_CPU']==min(resource['initial_allowed_CPU'])
+        and resource['not_an_exclusive_CPU_claim'] is True and resource['resources']==binding['resources'],
+        'New placement binding and original single-CPU execution contract')
+    source_manifest=a.json('OWN_SOURCE_PREFLIGHT.json')['manifest']
+    require(source_manifest['sha256']==R.PRODUCER_SOURCE,'Current whole own source identity')
+    before=resource['storage'];close=a.json('RESOURCE_CLOSE.json')
+    require(set(close)=={'schema','storage','evidence_budget','metadata_budget_before_this_record',
+        'metadata_files_before_this_record','observation_position'}
+        and close['schema']=='ndu.four-modal-joint.home-volume.close.v1'
+        and close['observation_position']=='after-retention-and-source-close-before-archive',
+        'Explicit finite bookkeeping observation point without a self-reference')
+    observation(before,source_manifest,admission=True)
+    observation(close['storage'],source_manifest,admission=False);stable(before,close['storage'])
+    report=a.report
+    require(str(a.path)==LAYOUT['producer_archive'] and report['path']==LAYOUT['producer_archive']
+        and report['bytes']<=52<<30 and report['write_cap']==52<<30
+        and report['write_high_water']==report['bytes']
+        and report['all_writes_including_exception_close_bounded'] is True,
+        'One exact home archive-area ZIP, complete size pin and pre-write high-water limit')
+    observation(report['storage_after_archive'],source_manifest,admission=False)
+    stable(before,report['storage_after_archive'])
+    require(before['areas']['home']['link']['original']['source_zip']==pin(source_raw),
+        'Install link ZIP is exactly the whole independently consumed producer source archive')
+    evidence={n:v for n,v in a.hashes.items() if n.startswith('evidence/')}
+    meta={n:v for n,v in a.hashes.items() if not n.startswith('evidence/')}
+    require(sum(v['bytes'] for v in meta.values())<=2<<30 and len(meta)<=256
+        and sum(v['bytes'] for v in evidence.values())<=48<<30 and len(evidence)<=900000,
+        'Complete work tree separately respects original metadata/evidence caps')
+    early={n:v for n,v in meta.items() if n not in ('RESOURCE_CLOSE.json','PROCESS.json')}
+    require(close['metadata_files_before_this_record']==early,
+        'Every complete metadata original before the closing-budget record appears once')
+    accounting(close['metadata_budget_before_this_record'],early,2<<30,256)
+    accounting(close['evidence_budget'],evidence,48<<30,900000)
+    require(a.expanded_bytes==sum(v['bytes'] for v in a.hashes.values())<=50<<30
+        and len(a.hashes)<=900256 and all(len(n.encode('utf8'))<=512 for n in a.hashes),
+        'Exact ZIP_STORED whole-body and finite-header source bounds')
+    return {'passed':True,'storage_layout':LAYOUT,'complete_work_bytes':a.expanded_bytes,
+        'complete_work_files':len(a.hashes),'evidence_files':len(evidence),'metadata_files':len(meta),
+        'same_roots_and_links_after_archive':True,'prewrite_reservations_fully_committed':True,
+        'filesystem_overhead_bound_is_conditional':True,'space_exclusivity_claimed':False}
+
+===== saved/run_saved.py {"bytes": 11589, "sha256": "4b59eabd01bfcc48a75196edd31bfce0958a9847a1a92789e0a649cdaae7ce01"} =====
+"""One bounded independent complete joint/ordinary saved-only consumer; no subprocess or science."""
+from pathlib import Path
+import argparse
+import hashlib
+import os
+import resource
+import sys
+import time
+import traceback
+sys.dont_write_bytecode=True
+_ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(_ROOT/'saved'),str(_ROOT/'dependencies/W/saved')]
+import jwr_contract as R
+from reader_io import (Deadline,Writer,Archive,read_file,require,pin,canonical,
+    directory,sync_dir,json_bytes,seal_output)
+from inert_json import parse_json
+from jwr_sources import tree
+import ow_saved_contract as OLD
+
+
+def verify_loaded_paths(root):
+    allowed=(root/'saved',root/'dependencies/W/saved');selected={}
+    for name,module in tuple(sys.modules.items()):
+        path=getattr(module,'__file__',None)
+        if not path:continue
+        p=Path(path).resolve()
+        try:relative=p.relative_to(root)
+        except ValueError:continue
+        require(any(p.is_relative_to(a) for a in allowed),
+            'No producer, model, native or original numerical helper imported by saved consumer')
+        selected[name]=relative.as_posix()
+    return selected
+
+
+class Progress:
+    """Durable batches of 64 completed reports; no per-report durability claim."""
+    def __init__(self,writer):self.writer=writer;self.rows=[];self.sequence=0;self.count=0
+    def __call__(self,name,value):
+        self.rows.append({'path':name,'value':value});self.count+=1
+        if len(self.rows)==64:self.flush()
+    def flush(self):
+        if not self.rows:return
+        raw=json_bytes({'batch':self.sequence,'reports':self.rows,'each_original_checked_before_batch':True})
+        require(len(raw)<=4<<20,'Bounded complete report batch')
+        self.writer.write('checked_batches/%04d.json'%self.sequence,raw)
+        self.sequence+=1;self.rows=[]
+
+
+def exclusive(path,raw,check,cap):
+    require(len(raw)<=cap,'Bounded complete terminal metadata');check()
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,'wb',closefd=False) as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    finally:os.close(fd)
+    sync_dir(path.parent)
+    require(read_file(path,cap,check)==raw,'Complete terminal bytes and EOF before receipt')
+
+
+def main():
+    clock=Deadline();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    resource.setrlimit(resource.RLIMIT_AS,(R.ADDRESS_SPACE,R.ADDRESS_SPACE))
+    resource.setrlimit(resource.RLIMIT_CPU,(R.CPU_SOFT,R.CPU_HARD))
+    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+    parser=argparse.ArgumentParser()
+    for k in ('root','source-sha','input','input-sha','output'):parser.add_argument('--'+k,required=True)
+    args=parser.parse_args();writer=archive=progress=prior=None
+    result=primary=archive_report=output=None;errors=[];loaded=[]
+    try:
+        require((sys.float_info.radix,sys.float_info.mant_dig,sys.float_info.max_exp,
+            sys.float_info.min_exp,sys.float_info.rounds)==(2,53,1024,-1021,1),
+            'Declared binary64 scalar wrappers; no model arithmetic is evaluated')
+        root=Path(args.root)
+        require(str(root)==R.SOURCE_ROOT and root.resolve(strict=True)==root
+            and root/'saved/run_saved.py'==Path(__file__).resolve(),
+            'Independent current saved-reader source namespace')
+        _,prior=tree(root,args.source_sha,clock.check)
+        verify_loaded_paths(root)
+        R.PRODUCER_SOURCE=args.source_sha
+        OLD.PRODUCER_SOURCE=args.source_sha
+        output=Path(args.output)
+        require(str(output)==R.READER_OUTPUT and output.resolve()==output,'Independent create-only saved output')
+        directory(output,exclusive=True);writer=Writer(output/'run',clock.check);progress=Progress(writer)
+        raw=read_file(Path(args.input),16<<20,clock.check)
+        require(pin(raw)['sha256']==args.input_sha,'Exact complete root-supplied saved-reader input')
+        writer.write('INPUT.original.json',raw);writer.json('REQUEST.json',vars(args));data=parse_json(raw)
+        require(set(data)=={'schema','producer_source_manifest_sha256','producer_archive','archive_report',
+            'receipt','producer_source_archive','normal_originals','root_review','resources'}
+            and data['schema']==R.READER_PROFILE+'.input'
+            and data['producer_source_manifest_sha256']==args.source_sha
+            and data['resources']==R.resources(),'Exact separately reviewed saved-only input profile')
+        def load(desc,name,cap):
+            require(type(desc) is dict and set(desc)=={'path','bytes','sha256'},'Complete descriptor '+name)
+            body=read_file(Path(desc['path']),cap,clock.check)
+            writer.write(name,body)
+            require(pin(body)=={k:desc[k] for k in ('bytes','sha256')},'Complete original descriptor '+name)
+            loaded.append((desc,cap));return body
+        review_raw=load(data['root_review'],'ROOT_REVIEW.original.json',4<<20);review=parse_json(review_raw)
+        identity=hashlib.sha256(canonical({k:v for k,v in data.items() if k!='root_review'})+b'\n').hexdigest()
+        require(review.get('schema')==R.READER_PROFILE+'.root-review'
+            and review.get('passed') is True and review.get('source_manifest_sha256')==args.source_sha
+            and review.get('input_identity')==identity and all(review.get(k) is True for k in R.REVIEW_FLAGS)
+            and review.get('actual_new_reader_execution') is None
+            and review.get('new_scientific_execution_authorized') is False
+            and type(review.get('actual_origin_records')) is list and 1<=len(review['actual_origin_records'])<=64,
+            'Root must supply actual source/normal/origin review before the new consumer')
+        for i,d in enumerate(review['actual_origin_records']):load(d,'root_origins/%02d.original'%i,16<<20)
+        fs=os.statvfs(output);free=fs.f_bavail*fs.f_frsize
+        writer.json('DISK_BEFORE.json',{'free_bytes':free,'required_free_bytes':7<<30})
+        require(free>=7<<30,'Complete bounded reports/archive reserve')
+        for k,path in (('producer_archive',R.ARCHIVE_PATH),('archive_report',R.OUTPUT_ROOT+'/ARCHIVE_REPORT.json'),
+            ('receipt',R.OUTPUT_ROOT+'/RECEIPT.json')):
+            require(data[k]['path']==path,'Exact current single-home-volume producer original '+k)
+        receipt=parse_json(load(data['receipt'],'producer/RECEIPT.original.json',2<<20))
+        report=parse_json(load(data['archive_report'],'producer/ARCHIVE_REPORT.original.json',256<<20))
+        source_raw=load(data['producer_source_archive'],'producer/SOURCE_ORIGINALS.zip',16<<20)
+        require(set(data['normal_originals'])=={'request','start','status','logs'},'Four full actual B normals')
+        normal={n:load(d,'normal_envelopes/'+n+'.original.json',16<<20) for n,d in data['normal_originals'].items()}
+        expected={k:data['producer_archive'][k] for k in ('bytes','sha256')}
+        require({k:receipt['archive'][k] for k in ('bytes','sha256')}==expected
+            and receipt['archive']['path']==data['producer_archive']['path'],'Exact whole archived producer identity')
+        archive=Archive(data['producer_archive']['path'],expected,report,clock.check)
+        binding_raw=archive.raw('BINDING.original.json');binding=parse_json(binding_raw)
+        require(binding['source_manifest_sha256']==args.source_sha,'Current B source, not a past producer')
+        from jwr_normal import verify as verify_normal
+        actual_normal=verify_normal(normal,binding,archive.json('REQUEST.json'),pin(binding_raw),receipt,writer.write)
+        from jwr_pipeline import verify
+        result=verify(archive,binding,receipt,source_raw,root,clock.check,progress)
+        progress.flush();archive.stable()
+        result.update(schema=R.READER_PROFILE,reader_source_manifest_sha256=args.source_sha,input_identity=identity,
+            original_archive=expected,actual_normal=actual_normal,
+            every_original_member_SHA_CRC_EOF_checked=True,checked_report_batches=progress.sequence,
+            checked_report_rows=progress.count,producer_success_required=True,
+            no_reexecution_of_exp_log_cubic_codec_native_model_or_targets=True)
+        writer.json('RESULT.json',result)
+    except BaseException as exc:
+        primary={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+    finally:
+        work_end=time.monotonic();clock.close()
+        if writer is not None:
+            if primary is not None:
+                try:writer.json('FAILED_PREFIX.json',primary)
+                except BaseException as exc:errors.append({'phase':'failure','error':repr(exc)})
+            if progress is not None:
+                try:progress.flush()
+                except BaseException as exc:errors.append({'phase':'progress','error':repr(exc)})
+        if archive is not None:
+            try:archive.close()
+            except BaseException as exc:errors.append({'phase':'archive_after','error':repr(exc)})
+        if writer is not None:
+            try:
+                _,after=tree(Path(args.root),args.source_sha,clock.check)
+                require(prior==after,'Complete reader source before/after')
+                module_paths=verify_loaded_paths(Path(args.root))
+                writer.json('LOADED_SAVED_MODULES.json',module_paths)
+                writer.json('SOURCE_BEFORE.json',prior);writer.json('SOURCE_AFTER.json',after)
+                for desc,cap in loaded:read_file(Path(desc['path']),cap,clock.check,desc)
+                passed=primary is None and not errors and result is not None and result.get('passed') is True
+                use=resource.getrusage(resource.RUSAGE_SELF)
+                writer.json('PROCESS.json',{'passed_before_archive':passed,'error':primary,'preservation_errors':errors,
+                    'work_wall_seconds':work_end-clock.start,'absolute_closing_offset':clock.end-clock.start,
+                    'user_cpu_seconds':use.ru_utime,'system_cpu_seconds':use.ru_stime,'max_rss_kib':use.ru_maxrss,
+                    'new_scientific_calls':0,'whole_hard_or_gradient_recomputation':False,'resources':R.resources()})
+                archive_report=seal_output(writer,output/'ORIGINALS.zip',clock.check)
+                exclusive(output/'ARCHIVE_REPORT.json',json_bytes(archive_report),clock.check,128<<20)
+            except BaseException as exc:errors.append({'phase':'source_input_process_archive_close','error':repr(exc)})
+        clock.check()
+        receipt={'schema':R.READER_PROFILE+'.receipt','passed':bool(primary is None and not errors and result and archive_report),
+            'error':primary,'preservation_errors':errors,'archive':None if archive_report is None else
+                {k:archive_report[k] for k in ('path','bytes','sha256','member_count','passed')},
+            'elapsed_seconds':time.monotonic()-clock.start,'new_scientific_calls':0,
+            'deadline_only_guarantees_existing_durable_prefix':True,'automatic_retry':False,
+            'actual_runtime_host':'desktop','cloud_runtime_attestation':None,'external_adoption':False}
+        if output is not None and writer is not None:
+            try:exclusive(output/'RECEIPT.json',json_bytes(receipt),clock.check,2<<20)
+            except BaseException as exc:
+                receipt['passed']=False
+                receipt['preservation_errors'].append({'phase':'terminal_receipt','error':repr(exc)})
+        clock.check();print(__import__('json').dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
+        clock.check();os._exit(0 if receipt['passed'] else 1)
+
+
+if __name__=='__main__':main()
+
+===== saved/storage_contract.py {"bytes": 2474, "sha256": "135d766ce652c4fd815386cf6348c01a5df9a4d30598faac1aa0fc5e20b3da47"} =====
+"""Fixed single-home filesystem placement and unchanged logical output caps."""
+LAYOUT={'all_zip_writes_high_water_capped': True, 'archive_member_utf8_bytes_max': 512, 'cloud_allocation_claimed': False, 'cross_volume_atomic_commit_claimed': False, 'failure_prefix_may_be_partial': True, 'filesystem_overhead_bound_is_conditional': True, 'free_bytes_min': {'home': 134217728000}, 'free_inodes_min': {'home': 1000016}, 'metadata_archive_cap': 2164260864, 'metadata_output_cap': 2147483648, 'new_output_name_parts_max': 8, 'nonrefundable_prewrite_reservation': True, 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source', 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip', 'producer_archive_cap': 55834574848, 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json', 'producer_evidence_cap': 51539607552, 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1', 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json', 'producer_receipt_cap': 2097152, 'producer_report_cap': 268435456, 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run', 'producer_run_metadata_cap': 2147483648, 'reader_archive_cap': 3238002688, 'reader_output_cap': 3221225472, 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1', 'roots': {'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1', 'archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store'}, 'schema': 'ndu.four-modal-joint.home-volume.layout.v1', 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package', 'storage_exclusivity_claimed': False, 'one_filesystem_required': True, 'capacity_samples_are_not_summed': True, 'capacity_observation_rule': 'minimum-of-the-two-same-device-area-samples', 'archive_area_is_direct_child_of_home': True, 'physical_st_blocks_measured': False}
+
+===== source/jw_resources.py {"bytes": 5155, "sha256": "e467a29c9d0a5c30da6ac3361542d8c2f49db77bdaa2fc74f008a8f085da171e"} =====
+"""New finite combined profile limits; never inherited runtime sufficiency."""
+KEY='ndu-four-modal-joint-forward-home-volume-29c21622-v1'
+ROOT='/home/qian-qi/HeptaRuntimeTasks/'+KEY
+ARCHIVE_ROOT=ROOT+'/archive_store'
+SOURCE_ROOT=ROOT+'/source_package'
+LEGACY_RUNTIME_ROOT=ROOT+'/legacy58_source'
+OUTPUT_ROOT=ROOT+'/first_four_modal_joint_v1'
+ARCHIVE_PATH=ARCHIVE_ROOT+'/first_four_modal_joint_v1/ORIGINALS.zip'
+WORK,CLOSE,TOTAL,NORMAL=14400,1800,16200,16500
+CPU=(15300,16200)
+ADDRESS_SPACE=8<<30
+NORMAL_MEMORY=10<<30
+FREE_HOME=125<<30
+META_CAP=16<<20
+RUN_META_CAP=2<<30
+ARCHIVE_REPORT_CAP=256<<20
+FILE_CAP=256<<20
+EVIDENCE_CAP,RAW_CAP,ARCHIVE_CAP=48<<30,44<<30,52<<30
+MAX_ENTRIES,MAX_FILES=262144,900000
+FINAL_INDEX_RESERVE=256<<20
+STENCIL_NODE_CAP,SKELETON_NODE_CAP=128<<20,32<<30
+GRAPH_NODE_CAP,GRAPH_POOL_WORD_CAP=2<<20,32<<20
+GRAPH_PART_CAP,GRAPH_DENSE_INSTANCE_CAP,GRAPH_DENSE_WORD_CAP=8,128,1<<20
+GRAPH_STENCIL_INSTANCE_CAP=16
+ENV={k:'1' for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS',
+    'NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS','BLIS_NUM_THREADS','RAYON_NUM_THREADS')}
+ENV.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',TOKENIZERS_PARALLELISM='false')
+REVIEW_FLAGS=('whole_new_source_and_independent_consumer_reviewed', 'frozen_5cc537_and_7eb2_finite_math_scope_reviewed', 'four_modal_39dc_and_sparse_action_graph_reviewed', 'complete_original_B_and_independent_reader_admitted', 'old_F_normals_frames_preparation_and_current_external_sources_admitted', 'exact_original_environment_native_worker_and_target_law_admitted', 'new_current_single_CPU_memory_disk_and_resource_contract_reviewed', 'two_registered_steps_mixed_conditional_gradient_and_two_strict_gates_reviewed', 'offline_oracle_generation_and_at_most_three_old_target_releases_authorized', 'new_key_reconciled_and_cloud_preference_assessed', 'task_private_complete_58b6_source_and_logical_binding_mapping_reviewed')
+
+
+def resources():
+    return {'absolute_total_wall': 16200, 'actual_usage': None, 'address_space': 8589934592, 'archive_cap': 55834574848, 'archive_report_cap': 268435456, 'artifact_size_is_a_hard_cap_not_a_measurement': True, 'automatic_retry': False, 'closing_wall': 1800, 'cpu_soft_hard': [15300, 16200], 'current_joint_live_active_contexts': 160, 'current_joint_selected_active_VJPs': 96, 'current_joint_selected_kernel_VJPs': 24, 'evidence_cap': 51539607552, 'file_cap': 268435456, 'final_index_reserve': 268435456, 'fixed_steps_denominators': [512, 8192], 'four_modal_action_graph': '83-node-per-row-sparse-max2', 'full_unrestricted_two_flow_graph_claimed': False, 'max_captures': 262144, 'max_combined_active_candidates': 1968, 'max_combined_nodes': 552, 'max_combined_payloads': 2208, 'max_combined_q_steps': 8448, 'max_combined_roots': 12, 'max_common_candidates': 48, 'max_endpoints': 3, 'max_files': 900000, 'max_joint_active_candidates': 1920, 'max_joint_flow_decisions': 30, 'max_joint_kernel_forward_calls': 120, 'max_joint_nodes': 498, 'max_joint_payloads': 1992, 'max_joint_q_steps': 7680, 'max_joint_resets': 12, 'max_linear': 24, 'max_native_commands': 34, 'max_native_contexts': 24, 'max_original_active_candidates': 48, 'max_original_nodes': 54, 'max_original_payloads': 216, 'max_original_q_steps': 768, 'max_pool': 24, 'native_VJP': 8, 'native_address_space': 134217728, 'native_command_seconds': 5, 'native_cpu_soft_hard': [20, 25], 'native_sessions': 1, 'native_total_IO_seconds': 60, 'new_foundation_calls': 0, 'nice': 15, 'normal_memory': 10737418240, 'normal_wall': 16500, 'offline_hard_oracle_not_online_inference': True, 'old_4500s_25GiB_budget_reused': False, 'one_cpu_affinity': True, 'per_graph_node_bytes': 2097152, 'per_graph_pool_bytes': 33554432, 'raw_cap': 47244640256, 'run_metadata_cap': 2147483648, 'runtime_completion_guarantee': False, 'shared_mixed_W_VJP': 1, 'source_parent_resource_sufficiency_inherited': False, 'unchanged_old_native_worker': True, 'unit_coordinate_bound_denominator': 1024, 'work_wall': 14400, 'free_disk_by_volume': {'home': 134217728000}, 'free_inodes_by_volume': {'home': 1000016}, 'storage_profile': 'ndu.four-modal-joint.home-volume.layout.v1', 'nonrefundable_prewrite_reservation': True, 'archive_high_water_prewrite_cap': True, 'filesystem_overhead_bound_is_conditional': True}
+
+
+def capture_class():
+    import ow_contract as old
+    class MixedCapture(old.capture_class()):
+        def _keys(self,label,value):
+            keys=list(super()._keys(label,value))
+            if label=='jw.projection.shared_mixed_vjp.return':keys.append('projection_shared_mixed_vjp')
+            if label=='jw.proposal.return':keys.append('proposal_returns')
+            return tuple(keys)
+        def qualify(self,projected,evaluated):
+            expected=old.counts(projected,evaluated)
+            expected.pop('projection_shared_J_vjp');expected['projection_shared_mixed_vjp']=1
+            if set(self.returned)-set(expected) or set(self.durable)-set(expected):
+                raise ValueError('All original/substitute boundary operation categories explicitly registered')
+            return self.require_counts(expected)
+    return MixedCapture
+
+===== source/run_once.py {"bytes": 10760, "sha256": "4d05af51ce6e6f6018422180943822468018a70bf7ddb9930bdbb243204f6463"} =====
+"""New root-dispatched bounded joint experiment, with one absolute close."""
+from pathlib import Path
+import argparse,json,os,resource,signal,sys,time,traceback
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import jw_contract as C
+import jw_resources as R
+import jw_sources as sources
+import jw_io as io
+import storage_snapshot as storage
+
+
+def main():
+    entry=time.monotonic();deadline=None;expired=False;clients=[]
+    def hard_exit(*unused):
+        for client in clients:
+            process=getattr(client,'process',None)
+            if process is not None and process.poll() is None:
+                try:os.kill(process.pid,signal.SIGKILL)
+                except OSError:pass
+        os._exit(124)
+    def closing(at):
+        nonlocal deadline
+        if deadline is None:deadline=min(entry+R.TOTAL,at+R.CLOSE)
+        signal.signal(signal.SIGALRM,hard_exit);signal.signal(signal.SIGXCPU,hard_exit)
+        left=deadline-time.monotonic()
+        if left<=0:hard_exit()
+        signal.setitimer(signal.ITIMER_REAL,left)
+        return deadline
+    def timeout(*unused):
+        nonlocal expired
+        expired=True;closing(time.monotonic())
+        raise RuntimeError('Joint work expired; the same absolute close is already armed')
+    signal.signal(signal.SIGALRM,timeout);signal.signal(signal.SIGXCPU,timeout)
+    signal.setitimer(signal.ITIMER_REAL,max(.000001,entry+R.WORK-time.monotonic()))
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_CPU,R.CPU)
+    resource.setrlimit(resource.RLIMIT_AS,(R.ADDRESS_SPACE,R.ADDRESS_SPACE))
+    affinity=os.sched_getaffinity(0)
+    if not affinity:raise ValueError('Actual allowed CPU required')
+    chosen=min(affinity);os.sched_setaffinity(0,{chosen})
+    for name,value in R.ENV.items():os.environ[name]=value
+    args=root=binding=before=output=writer=store=result=closed=archive=after=None
+    error=None;secondary=[];storage_before=storage_after=None;archive_ready=False
+    try:
+        parser=argparse.ArgumentParser()
+        for name in ('root','source-sha','binding','binding-sha','output'):parser.add_argument('--'+name,required=True)
+        args=parser.parse_args();root=Path(args.root)
+        if (str(root)!=R.SOURCE_ROOT or root.resolve(strict=True)!=root
+            or root/'source/run_once.py'!=Path(__file__).resolve() or args.output!=R.OUTPUT_ROOT):
+            raise ValueError('Fixed new source/key/output identity')
+        own=sources.inventory(root,args.source_sha)
+        output=Path(args.output);io.directory(output,exclusive=True);run=io.directory(output/'run')
+        writer=io.Writer(run,file_cap=R.FILE_CAP,count_cap=256,total_cap=R.RUN_META_CAP)
+        writer.json('REQUEST.json',vars(args));writer.json('OWN_SOURCE_PREFLIGHT.json',own)
+        raw=sources.read(Path(args.binding),R.META_CAP)
+        writer.raw('BINDING.original.json',raw)
+        if sources.pin(raw)['sha256']!=args.binding_sha:raise ValueError('Exact reviewed full binding bytes')
+        binding=sources.parse(raw)
+        # Verify the two original same-volume stage0 links before creating the archive output directory.
+        storage.sample(args.source_sha,lambda:None)
+        io.directory(Path(R.ARCHIVE_PATH).parent,exclusive=True);archive_ready=True
+        storage_before=storage.sample(args.source_sha,lambda:None)
+        writer.json('RESOURCE_BEFORE.json',{'storage':storage_before,
+            'initial_allowed_CPU':sorted(affinity),'chosen_CPU':chosen,
+            'actual_affinity':sorted(os.sched_getaffinity(0)),'resources':R.resources(),
+            'not_an_exclusive_CPU_claim':True,'actual_stage_elapsed_seconds':time.monotonic()-entry})
+        storage.admit(storage_before)
+        before=sources.configure(root,args.source_sha,binding)
+        writer.json('SOURCE_BEFORE.json',before)
+        from jw_admission import check
+        writer.json('ADMISSION.json',check(binding,args.source_sha,output))
+        writer.raw('ROOT_REVIEW.original.json',sources.descriptor(binding['root_review']))
+        from jw_retention import Store
+        from jw_experiment import run as execute
+        store=Store(run/'evidence',run_identity=args.binding_sha,absolute_math_deadline=entry+R.WORK)
+        result=execute(root,binding,args.source_sha,store=store,clients=clients,writer=writer)
+        writer.json('RESULT.json',result)
+    except BaseException as exc:
+        error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+    finally:
+        work_end=time.monotonic();usage=resource.getrusage(resource.RUSAGE_SELF);end=closing(work_end)
+        def guard():
+            if time.monotonic()>=end:hard_exit()
+        if store is not None:store.deadline=end
+        if writer is not None and error is not None:
+            guard()
+            try:writer.json('FAILED_PREFIX.json',error)
+            except BaseException as exc:secondary.append({'phase':'failure','error':repr(exc)})
+        for client in clients:
+            if not client.closed:
+                guard()
+                try:client.abort()
+                except BaseException as exc:secondary.append({'phase':'native_abort','error':repr(exc)})
+        if store is not None:
+            guard()
+            try:
+                closed=store.close();guard();writer.json('RETENTION_CLOSE.json',closed)
+            except BaseException as exc:
+                secondary.append({'phase':'close','error':repr(exc)});guard()
+                try:store.preserve_incomplete_index(exc)
+                except BaseException as later:secondary.append({'phase':'incomplete_index','error':repr(later)})
+        if writer is not None and before is not None:
+            guard()
+            try:
+                after=sources.after(root,args.source_sha,binding,before)
+                writer.json('SOURCE_AFTER.json',after)
+            except BaseException as exc:secondary.append({'phase':'source_after','error':repr(exc)})
+        if writer is not None and storage_before is not None:
+            guard()
+            try:
+                storage_after=storage.sample(args.source_sha,guard)
+                storage.unchanged(storage_before,storage_after)
+                budget={'schema':'ndu.four-modal-joint.home-volume.close.v1','storage':storage_after,
+                    'evidence_budget':None if store is None else store.storage_budget(),
+                    'metadata_budget_before_this_record':writer.storage_budget(),
+                    'metadata_files_before_this_record':dict(writer.files),
+                    'observation_position':'after-retention-and-source-close-before-archive'}
+                writer.json('RESOURCE_CLOSE.json',budget)
+            except BaseException as exc:secondary.append({'phase':'storage_close','error':repr(exc)})
+        native_ok=(result is not None and len(clients)==1 and clients[0].closed and not clients[0].failed
+            and clients[0].sequence==18+8*result['evaluated_candidates']
+            and len(clients[0].contexts)==8*(1+result['evaluated_candidates']))
+        passed=(error is None and not expired and not secondary and result is not None
+            and result.get('completed') is True and closed is not None
+            and closed['full_readback']['passed'] is True and not store.failed and native_ok and after is not None
+            and storage_after is not None and archive_ready)
+        if writer is not None:
+            guard()
+            process_record={'schema':C.PROFILE+'.process','passed_before_archive':bool(passed),
+                'error':error,'preservation_errors':secondary,'work_expired':expired,
+                'source_manifest_sha256':args.source_sha,'binding_sha256':args.binding_sha,
+                'resources':R.resources(),'work_wall_seconds':work_end-entry,
+                'closing_deadline_offset':end-entry,'user_cpu_seconds':usage.ru_utime,
+                'system_cpu_seconds':usage.ru_stime,'max_rss_kib':usage.ru_maxrss,
+                'native_complete':bool(native_ok),'native_sessions':len(clients),
+                'native_commands':tuple(c.sequence for c in clients),
+                'native_contexts':tuple(len(c.contexts) for c in clients),
+                'actual_runtime_host':'desktop','cloud_runtime_attestation':None,
+                'new_foundation_calls':0,'two_objective_gates_separate_from_process_success':True,
+                'offline_oracle_not_online_inference':True,'external_adoption':False}
+            try:writer.json('PROCESS.json',process_record)
+            except BaseException as exc:
+                secondary.append({'phase':'process','error':repr(exc)});passed=False
+            guard()
+            try:
+                if not archive_ready:raise ValueError('Original task-specific home archive area was not admitted/created')
+                archive=io.make_archive(output/'run',Path(R.ARCHIVE_PATH),file_cap=R.FILE_CAP,
+                    count_cap=R.MAX_FILES+256,total_cap=R.EVIDENCE_CAP+R.RUN_META_CAP,archive_cap=R.ARCHIVE_CAP)
+                guard();archive['storage_after_archive']=storage.sample(args.source_sha,guard)
+                storage.unchanged(storage_before,archive['storage_after_archive'])
+                io.write_file(output/'ARCHIVE_REPORT.json',io.json_bytes(archive),R.ARCHIVE_REPORT_CAP)
+            except BaseException as exc:
+                secondary.append({'phase':'archive','error':repr(exc)});passed=False
+        guard()
+        receipt={'schema':C.PROFILE+'.receipt','passed':bool(passed and archive and not secondary),
+            'error':error,'preservation_errors':secondary,
+            'source_manifest_sha256':None if args is None else args.source_sha,
+            'binding_sha256':None if args is None else args.binding_sha,
+            'archive':None if archive is None else {k:archive[k] for k in ('path','bytes','sha256','member_count','passed')},
+            'wall_seconds':time.monotonic()-entry,'closing_seconds':time.monotonic()-work_end,
+            'deadline_retains_only_prior_durable_prefix':True,'automatic_retry':False,
+            'selected_update_count':None if result is None else result['accepted_updates'],
+            'full_independent_saved_reader_actual':None,'external_adoption':False,
+            'actual_runtime_host':'desktop','cloud_runtime_attestation':None}
+        if writer is not None:
+            try:io.write_file(output/'RECEIPT.json',io.json_bytes(receipt),2<<20)
+            except BaseException as exc:
+                receipt['passed']=False
+                receipt['preservation_errors'].append({'phase':'receipt','error':repr(exc)})
+        guard();print(json.dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
+        guard();os._exit(0 if receipt['passed'] else 1)
+
+
+if __name__=='__main__':main()
+
+===== source/storage_contract.py {"bytes": 2474, "sha256": "135d766ce652c4fd815386cf6348c01a5df9a4d30598faac1aa0fc5e20b3da47"} =====
+"""Fixed single-home filesystem placement and unchanged logical output caps."""
+LAYOUT={'all_zip_writes_high_water_capped': True, 'archive_member_utf8_bytes_max': 512, 'cloud_allocation_claimed': False, 'cross_volume_atomic_commit_claimed': False, 'failure_prefix_may_be_partial': True, 'filesystem_overhead_bound_is_conditional': True, 'free_bytes_min': {'home': 134217728000}, 'free_inodes_min': {'home': 1000016}, 'metadata_archive_cap': 2164260864, 'metadata_output_cap': 2147483648, 'new_output_name_parts_max': 8, 'nonrefundable_prewrite_reservation': True, 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source', 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip', 'producer_archive_cap': 55834574848, 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json', 'producer_evidence_cap': 51539607552, 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1', 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json', 'producer_receipt_cap': 2097152, 'producer_report_cap': 268435456, 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run', 'producer_run_metadata_cap': 2147483648, 'reader_archive_cap': 3238002688, 'reader_output_cap': 3221225472, 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1', 'roots': {'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1', 'archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store'}, 'schema': 'ndu.four-modal-joint.home-volume.layout.v1', 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package', 'storage_exclusivity_claimed': False, 'one_filesystem_required': True, 'capacity_samples_are_not_summed': True, 'capacity_observation_rule': 'minimum-of-the-two-same-device-area-samples', 'archive_area_is_direct_child_of_home': True, 'physical_st_blocks_measured': False}
+
+===== source/storage_snapshot.py {"bytes": 7408, "sha256": "2d2cb46d67da0835fd813a4a139f5e60f9bf86f01c33c5bdc7a145ffe8503e6e"} =====
+"""Read-only observations of two task-owned areas on one home filesystem.
+
+This is an observation, not a disk reservation or an exclusive-host claim.
+The same source is copied into controls; no scientific module is imported.
+The two fstatvfs samples describe the same capacity: they are never added.
+"""
+from pathlib import Path
+import hashlib,json,os,resource,stat
+from storage_contract import LAYOUT
+
+
+def need(ok,message):
+    if not ok:raise ValueError(message)
+
+
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+def token(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+def identity(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid]
+
+
+def read(path,cap,check):
+    p=Path(path);check();need(p.is_absolute() and p.resolve(strict=True)==p,'Exact nonsymlink placement original')
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC|os.O_NONBLOCK)
+    try:
+        a=os.fstat(fd);need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_uid==os.geteuid()
+            and 0<=a.st_size<=cap,'Owned bounded placement original')
+        out=bytearray()
+        while True:
+            check();b=os.read(fd,min(1<<20,cap+1-len(out)))
+            if not b:break
+            out.extend(b);need(len(out)<=cap,'Placement original EOF bound')
+        b=os.fstat(fd);need(token(a)==token(b)==token(p.stat()) and len(out)==a.st_size,
+            'Whole stable placement original descriptor and path')
+        return bytes(out),token(a)
+    finally:os.close(fd)
+
+
+def parse(raw):
+    def pairs(items):
+        out={}
+        for k,v in items:need(k not in out,'Unique placement JSON key');out[k]=v
+        return out
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))
+
+
+def sample(source_sha,check):
+    source=Path(LAYOUT['source_root']);mf,_=read(source/'SOURCE_MANIFEST.json',2<<20,check)
+    need(pin(mf)['sha256']==source_sha,'Placement belongs to this full admitted source manifest')
+    expected_mf=pin(mf);areas={}
+    home=Path(LAYOUT['roots']['home']);archive=Path(LAYOUT['roots']['archive'])
+    need(archive.parent==home and archive.name=='archive_store',
+        'The fixed archive area is a direct child of this new home task root')
+    for role in ('home','archive'):
+        p=Path(LAYOUT['roots'][role]);check()
+        need(p.resolve(strict=True)==p,'Fixed task-owned nonsymlink storage area')
+        fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+        try:
+            a=os.fstat(fd);need(stat.S_ISDIR(a.st_mode) and a.st_uid==os.geteuid()
+                and stat.S_IMODE(a.st_mode)==0o700,'Private task-owned storage area')
+            fs=os.fstatvfs(fd)
+            link_raw,link_token=read(p/'PLACEMENT_LINK.json',1<<20,check);link=parse(link_raw)
+            need(set(link)=={'schema','storage_layout','source_manifest','source_zip'}
+                and link['schema']=='ndu.four-modal-joint.home-volume.link.v1'
+                and link['storage_layout']==LAYOUT and link['source_manifest']==expected_mf
+                and stat.S_IMODE(link_token[2])==0o444
+                and type(link['source_zip']) is dict and set(link['source_zip'])=={'bytes','sha256'}
+                and type(link['source_zip']['bytes']) is int and 0<link['source_zip']['bytes']<=16<<20
+                and type(link['source_zip']['sha256']) is str and len(link['source_zip']['sha256'])==64
+                and all(c in '0123456789abcdef' for c in link['source_zip']['sha256']),
+                'Original install link binds both areas to this exact source/layout')
+            b=os.fstat(fd);need(token(a)==token(b)==token(p.stat()),'Directory identity stable within one observation')
+            need(fs.f_bavail>=0 and fs.f_frsize>0 and fs.f_favail>=0,
+                'Actual finite nonnegative free-byte and inode samples')
+            areas[role]={'path':str(p),'identity':identity(a),'token_before':token(a),'token_after':token(b),
+                'free_bytes':fs.f_bavail*fs.f_frsize,'f_bavail':fs.f_bavail,'f_frsize':fs.f_frsize,
+                'free_inodes':fs.f_favail,
+                'link':{'original':link,'pin':pin(link_raw),'token':link_token}}
+        finally:os.close(fd)
+    h,a=areas['home'],areas['archive']
+    need(h['identity'][0]==a['identity'][0] and h['identity'][1]!=a['identity'][1]
+        and h['f_frsize']==a['f_frsize'],
+        'Distinct owned directories on the same actual filesystem, never two capacity pools')
+    need(h['link']['pin']==a['link']['pin'],
+        'Both exact task areas carry the same immutable installation link')
+    capacity={'device':h['identity'][0],
+        'sampled_free_bytes_min':min(h['free_bytes'],a['free_bytes']),
+        'sampled_free_inodes_min':min(h['free_inodes'],a['free_inodes']),
+        'required_free_bytes':LAYOUT['free_bytes_min']['home'],
+        'required_free_inodes':LAYOUT['free_inodes_min']['home'],
+        'area_samples_summed':False}
+    limits=resource.getrlimit(resource.RLIMIT_FSIZE)
+    return {'schema':'ndu.four-modal-joint.home-volume.observation.v1','storage_layout':LAYOUT,
+        'source_manifest':expected_mf,'areas':areas,'shared_capacity':capacity,'euid':os.geteuid(),
+        'file_size_rlimit_soft_hard':[None if x==resource.RLIM_INFINITY else x for x in limits],
+        'space_reserved':False,'exclusive_filesystems_claimed':False,
+        'filesystem_overhead_bound_is_conditional':True,'physical_st_blocks_measured':False}
+
+
+def admit(observation):
+    need(observation['schema']=='ndu.four-modal-joint.home-volume.observation.v1'
+        and observation['storage_layout']==LAYOUT,'Fixed home-only storage admission contract')
+    h,a=(observation['areas'][role] for role in ('home','archive'))
+    capacity=observation['shared_capacity']
+    need(h['identity'][0]==a['identity'][0] and capacity=={
+        'device':h['identity'][0],
+        'sampled_free_bytes_min':min(h['free_bytes'],a['free_bytes']),
+        'sampled_free_inodes_min':min(h['free_inodes'],a['free_inodes']),
+        'required_free_bytes':LAYOUT['free_bytes_min']['home'],
+        'required_free_inodes':LAYOUT['free_inodes_min']['home'],
+        'area_samples_summed':False},'One conservative common capacity sample; never sum it twice')
+    need(capacity['sampled_free_bytes_min']>=capacity['required_free_bytes']
+        and capacity['sampled_free_inodes_min']>=capacity['required_free_inodes'],
+        'Current aggregate home capacity at least125GiB and1000016 free inodes')
+    for value in observation['file_size_rlimit_soft_hard']:
+        need(value is None or value>=LAYOUT['producer_archive_cap'],'Existing per-file limit permits the original ZIP cap')
+
+
+def unchanged(before,after):
+    need(before['source_manifest']==after['source_manifest'] and before['storage_layout']==after['storage_layout'],
+        'One unchanged source/layout throughout work and close')
+    for role in ('home','archive'):
+        a,b=before['areas'][role],after['areas'][role]
+        need(a['identity']==b['identity'] and a['link']==b['link'],
+            'Same task-owned directory inode/device/owner/mode and immutable link after work')
+    # Root mtime/nlink legitimately change when this task creates its children.
+    # Free space need not equal the start, and is not tested against a fresh-run
+    # minimum after consuming that space. The current values are still retained.
+
+===== templates/BINDING.template.json {"bytes": 13836, "sha256": "ae70cdde4dba50655ab2c59d511982066c98f7918c10d6257b537a824fb803cc"} =====
+{
+  "B_archive": {
+    "bytes": 93625984,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-hard-quality-original-codec-gate-29c21622-v1r1/first_original_hard_v1r1/ORIGINALS.zip",
+    "sha256": "4b4ffb6698430e515803b85446cb914610513ecfaed13e55485e78689b4446c1"
+  },
+  "B_archive_report": {
+    "bytes": 2791885,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-hard-quality-original-codec-gate-29c21622-v1r1/first_original_hard_v1r1/ARCHIVE_REPORT.json",
+    "sha256": "a4535b883de266e76044ae56840775b45befa9deac1401d0b4fb4207614a9a6a"
+  },
+  "B_binding": {
+    "bytes": 8981,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package/dependencies/W/provenance/B_after/B_BINDING.original.json",
+    "sha256": "2f860329dd84c0aef359098696c97363ff12f3c272e80c50677963604dcc1eae"
+  },
+  "current_environment": {
+    "bytes": null,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/current_observer_v1/CURRENT_ENVIRONMENT.json",
+    "sha256": null
+  },
+  "model_contract": {
+    "acceptance": "original paid-J word gain > 0 AND Utrial.lower > Ucurrent.upper",
+    "action_restriction": "root-flow; second-flow-or-reset-only-after-first-atom-0-or-15; no-root-reset",
+    "actions": [
+      "stop",
+      "flow",
+      "reset"
+    ],
+    "active_mask": 15,
+    "attribution": "both row V and fixed-old-nu decomposition for every evaluated trial",
+    "cash_cap": {
+      "d": "16",
+      "n": "1"
+    },
+    "coefficient_denominator": 16,
+    "coefficient_numerators": [
+      -8,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "conditional_gradient": "J+U; hard quality and selected finite policy held fixed",
+    "event_atoms": [
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "external_adoption": false,
+    "flow_active_fee_multiple": 4,
+    "flow_alpha": {
+      "d": "4",
+      "n": "5"
+    },
+    "flow_beta": {
+      "d": "2",
+      "n": "1"
+    },
+    "flow_h": {
+      "d": "4",
+      "n": "1"
+    },
+    "full_unrestricted_two_flow_graph_claimed": false,
+    "gains_project_f64": [
+      0.0625,
+      0.1875,
+      0.125,
+      0.4375
+    ],
+    "hard_oracle_offline": true,
+    "initial_beta": {
+      "d": "4",
+      "n": "1"
+    },
+    "initial_h": {
+      "d": "2",
+      "n": "1"
+    },
+    "initial_reference": "two actual promoted text-unit first words",
+    "input_drift_denominator": 1024,
+    "law_from_project_indices": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "law_modal_order": [
+      "text",
+      "audio",
+      "image",
+      "video"
+    ],
+    "maximum_row_nodes": 83,
+    "maximum_row_physical_edges": 80,
+    "online_inference_claim": false,
+    "original_f4_TA_value_preserved_claimed": false,
+    "original_kernel_templates_in_law_order": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "physical_horizon": 2,
+    "physical_reset": "same-W actual root400; current raw/output retained",
+    "portfolio": [
+      {
+        "d": "4",
+        "n": "1"
+      },
+      {
+        "d": "4",
+        "n": "1"
+      },
+      {
+        "d": "4",
+        "n": "1"
+      },
+      {
+        "d": "4",
+        "n": "1"
+      }
+    ],
+    "project_from_law_indices": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "project_modal_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "reset_limit": 1,
+    "root_reset_allowed": false,
+    "second_layer_atoms": [
+      0,
+      15
+    ],
+    "selection": "max original paid-J gain among eligible fixed slots; ties earlier",
+    "steps_denominators": [
+      512,
+      8192
+    ]
+  },
+  "normal_contract": {
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+    "env": {
+      "BLIS_NUM_THREADS": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "HF_HUB_OFFLINE": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false",
+      "TRANSFORMERS_OFFLINE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+    "host": "desktop",
+    "idempotency_key": "ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+    "memory_max_bytes": 10737418240,
+    "nice": 15,
+    "timeout_seconds": 16500
+  },
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1",
+  "parent_sources": {
+    "W": "b40d5d93e3138d610e4d5f268eb343ee888605ef69b2f309a8c79d22059eaf0e",
+    "derivation": "7eb2ebd5e700d79544b39249e19d170d921811d381c9ada889ec9e55eafeb7e0",
+    "integration": "5cc537e372fb787190004780a2d638d00fd6de7fe2cea30f87deb8cf06bf2352",
+    "law340": "39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467"
+  },
+  "preparation": {
+    "archive": {
+      "bytes": 8183397,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1.original.zip",
+      "sha256": "05634e40147965c5acf1e2b59b59df01bb0ba86239659e063c81450c496698c8"
+    },
+    "inventory": {
+      "bytes": 7175582,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1/SHARED_INVENTORY.json",
+      "sha256": "3d5387fde34199e7900500f8181fe21233d0a8b38bbadc099392835444d89bf3"
+    },
+    "job_id": "1a2bcb607c7-49c7-8869",
+    "normal": {
+      "logs": {
+        "bytes": 969,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/service_originals/prepare/logs.original.json",
+        "sha256": "c8ed823881433932f6db39fd45615442cf0d111b507708d0cc0e3746f50eaf7a"
+      },
+      "request": {
+        "bytes": 592,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/service_originals/prepare/request.original.json",
+        "sha256": "a562e60e6a85c9ee52ee7fc3067b82a25299bd5ed0937fc995714dc31768d1b5"
+      },
+      "start": {
+        "bytes": 1585,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/service_originals/prepare/start.original.json",
+        "sha256": "23c92f4a6f2a779d8387ef1e323047f605dcc49b27b6f0da864269a8033fbcb2"
+      },
+      "status": {
+        "bytes": 910,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/service_originals/prepare/status.original.json",
+        "sha256": "7397556f35337c0d525537c9328605bedf7f28dbf844d2c29d227a3f08867c38"
+      }
+    },
+    "receipt": {
+      "bytes": 857,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1.RECEIPT.json",
+      "sha256": "050f64ba480d5f699b0fede07d78290b74d15ca850b7cf512dd7d7f3b58f3fe6"
+    },
+    "report": {
+      "bytes": 595135,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1/REPORT.json",
+      "sha256": "998603454138cf1e732853b4b348c8f6cdb85d00c6fbccd0d20311e67ee66f28"
+    }
+  },
+  "profile": "ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1",
+  "replay_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v6/source",
+  "resources": {
+    "absolute_total_wall": 16200,
+    "actual_usage": null,
+    "address_space": 8589934592,
+    "archive_cap": 55834574848,
+    "archive_high_water_prewrite_cap": true,
+    "archive_report_cap": 268435456,
+    "artifact_size_is_a_hard_cap_not_a_measurement": true,
+    "automatic_retry": false,
+    "closing_wall": 1800,
+    "cpu_soft_hard": [
+      15300,
+      16200
+    ],
+    "current_joint_live_active_contexts": 160,
+    "current_joint_selected_active_VJPs": 96,
+    "current_joint_selected_kernel_VJPs": 24,
+    "evidence_cap": 51539607552,
+    "file_cap": 268435456,
+    "filesystem_overhead_bound_is_conditional": true,
+    "final_index_reserve": 268435456,
+    "fixed_steps_denominators": [
+      512,
+      8192
+    ],
+    "four_modal_action_graph": "83-node-per-row-sparse-max2",
+    "free_disk_by_volume": {
+      "home": 134217728000
+    },
+    "free_inodes_by_volume": {
+      "home": 1000016
+    },
+    "full_unrestricted_two_flow_graph_claimed": false,
+    "max_captures": 262144,
+    "max_combined_active_candidates": 1968,
+    "max_combined_nodes": 552,
+    "max_combined_payloads": 2208,
+    "max_combined_q_steps": 8448,
+    "max_combined_roots": 12,
+    "max_common_candidates": 48,
+    "max_endpoints": 3,
+    "max_files": 900000,
+    "max_joint_active_candidates": 1920,
+    "max_joint_flow_decisions": 30,
+    "max_joint_kernel_forward_calls": 120,
+    "max_joint_nodes": 498,
+    "max_joint_payloads": 1992,
+    "max_joint_q_steps": 7680,
+    "max_joint_resets": 12,
+    "max_linear": 24,
+    "max_native_commands": 34,
+    "max_native_contexts": 24,
+    "max_original_active_candidates": 48,
+    "max_original_nodes": 54,
+    "max_original_payloads": 216,
+    "max_original_q_steps": 768,
+    "max_pool": 24,
+    "native_VJP": 8,
+    "native_address_space": 134217728,
+    "native_command_seconds": 5,
+    "native_cpu_soft_hard": [
+      20,
+      25
+    ],
+    "native_sessions": 1,
+    "native_total_IO_seconds": 60,
+    "new_foundation_calls": 0,
+    "nice": 15,
+    "nonrefundable_prewrite_reservation": true,
+    "normal_memory": 10737418240,
+    "normal_wall": 16500,
+    "offline_hard_oracle_not_online_inference": true,
+    "old_4500s_25GiB_budget_reused": false,
+    "one_cpu_affinity": true,
+    "per_graph_node_bytes": 2097152,
+    "per_graph_pool_bytes": 33554432,
+    "raw_cap": 47244640256,
+    "run_metadata_cap": 2147483648,
+    "runtime_completion_guarantee": false,
+    "shared_mixed_W_VJP": 1,
+    "source_parent_resource_sufficiency_inherited": false,
+    "storage_profile": "ndu.four-modal-joint.home-volume.layout.v1",
+    "unchanged_old_native_worker": true,
+    "unit_coordinate_bound_denominator": 1024,
+    "work_wall": 14400
+  },
+  "root_review": {
+    "bytes": null,
+    "path": null,
+    "sha256": null
+  },
+  "runtime_legacy_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source",
+  "schema": "ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1.binding",
+  "source_manifest_sha256": null,
+  "storage_layout": {
+    "all_zip_writes_high_water_capped": true,
+    "archive_area_is_direct_child_of_home": true,
+    "archive_member_utf8_bytes_max": 512,
+    "capacity_observation_rule": "minimum-of-the-two-same-device-area-samples",
+    "capacity_samples_are_not_summed": true,
+    "cloud_allocation_claimed": false,
+    "cross_volume_atomic_commit_claimed": false,
+    "failure_prefix_may_be_partial": true,
+    "filesystem_overhead_bound_is_conditional": true,
+    "free_bytes_min": {
+      "home": 134217728000
+    },
+    "free_inodes_min": {
+      "home": 1000016
+    },
+    "metadata_archive_cap": 2164260864,
+    "metadata_output_cap": 2147483648,
+    "new_output_name_parts_max": 8,
+    "nonrefundable_prewrite_reservation": true,
+    "one_filesystem_required": true,
+    "physical_st_blocks_measured": false,
+    "private_legacy_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/legacy58_source",
+    "producer_archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store/first_four_modal_joint_v1/ORIGINALS.zip",
+    "producer_archive_cap": 55834574848,
+    "producer_archive_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/ARCHIVE_REPORT.json",
+    "producer_evidence_cap": 51539607552,
+    "producer_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1",
+    "producer_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/RECEIPT.json",
+    "producer_receipt_cap": 2097152,
+    "producer_report_cap": 268435456,
+    "producer_run": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1/run",
+    "producer_run_metadata_cap": 2147483648,
+    "reader_archive_cap": 3238002688,
+    "reader_output_cap": 3221225472,
+    "reader_output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1",
+    "roots": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/archive_store",
+      "home": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1"
+    },
+    "schema": "ndu.four-modal-joint.home-volume.layout.v1",
+    "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+    "storage_exclusivity_claimed": false
+  }
+}
+
+===== templates/COPY_LEGACY_NORMAL.template.json {"bytes": 595, "sha256": "62e7ef1bf7208c816a14c7b29c20a1113b98f3a84750a879fae18b6a92c299ea"} =====
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package/controls/COPY_LEGACY.py",
+    "--source-sha",
+    null,
+    "--donor",
+    null
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+  "env": {},
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-four-modal-joint-forward-home-volume-29c21622-v1-copy-legacy58",
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "timeout_seconds": 270
+}
+
+===== templates/PRODUCER_NORMAL.template.json {"bytes": 1308, "sha256": "4c8b06a4df0402f875fb89f97ee15285a319ee03411a933d3f3484c41625a5a3"} =====
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package/source/run_once.py",
+    "--root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+    "--source-sha",
+    null,
+    "--binding",
+    null,
+    "--binding-sha",
+    null,
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_four_modal_joint_v1"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+  "env": {
+    "BLIS_NUM_THREADS": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_OFFLINE": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+  "host": "desktop",
+  "idempotency_key": "ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+  "memory_max_bytes": 10737418240,
+  "nice": 15,
+  "timeout_seconds": 16500
+}
+
+===== templates/SAVED_NORMAL.template.json {"bytes": 1299, "sha256": "c495fbd214b49fb1b0d44547b452d2c613ce487dd9c7b3847c1c9abf29334ce0"} =====
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package/saved/run_saved.py",
+    "--root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/source_package",
+    "--source-sha",
+    null,
+    "--input",
+    null,
+    "--input-sha",
+    null,
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1/first_saved_v1"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-joint-forward-home-volume-29c21622-v1",
+  "env": {
+    "BLIS_NUM_THREADS": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_OFFLINE": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+  "host": "desktop",
+  "idempotency_key": "ndu-four-modal-joint-forward-home-volume-29c21622-v1-saved",
+  "memory_max_bytes": 10737418240,
+  "nice": 15,
+  "timeout_seconds": 16500
+}
+

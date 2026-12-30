@@ -1,0 +1,218 @@
+{
+  "action_tie_order": [
+    "stop",
+    "flow_U",
+    "flow_TA",
+    "flow_IV",
+    "reset"
+  ],
+  "actual": {
+    "cloud_allocation": null,
+    "producer": null,
+    "reader": null,
+    "resource_observer": null,
+    "runtime": null,
+    "strict_gain": null
+  },
+  "controls": {
+    "all_classes_have_same_Stop_reset": true,
+    "dynamic": "finite node-dependent share grid",
+    "global_static": 3,
+    "per_request_static": 9,
+    "target_free_share_rule": "d=(uT+uA)-(uI+uV); positive TA, negative IV, zero U",
+    "uniform": 1,
+    "whole_policy_target_free_claim": false
+  },
+  "counts": {
+    "combined": {
+      "active_candidates": 1680,
+      "native_commands": 18,
+      "native_contexts": 8,
+      "native_sessions": 1,
+      "nodes": 440,
+      "payloads": 1760,
+      "q_steps": 6912,
+      "target_body_reads": 3,
+      "target_releases": 1
+    },
+    "joint_two_rows": {
+      "active_candidates": 1664,
+      "kernel": 40,
+      "nodes": 422,
+      "payloads": 1688,
+      "physical_branches": 416,
+      "q_steps": 6656,
+      "signal_contexts": 10
+    },
+    "ordinary_original_current": {
+      "active_candidates": 16,
+      "native_LINEARIZE": 8,
+      "native_VJP": 8,
+      "nodes": 18,
+      "payloads": 72,
+      "q_steps": 256
+    },
+    "per_row": {
+      "active_candidates": 832,
+      "actor": 5,
+      "flow_action_contexts": 13,
+      "kernel": 20,
+      "nodes": 211,
+      "payloads": 844,
+      "physical_branches": 208,
+      "q_steps": 3328,
+      "reset_edges": 2,
+      "signal_contexts": 5
+    }
+  },
+  "fixed": {
+    "W": "exact parent ow_contract.START_W, actual descriptor required",
+    "W_updates": 0,
+    "alpha": "5/4",
+    "cash_cap": "1/16",
+    "decision_unit": "1/2000",
+    "duration": 1,
+    "external_mu": [
+      "1/2",
+      "1/2"
+    ],
+    "flow_beta": "1/2",
+    "flow_h": "1/4",
+    "foundation_calls": 0,
+    "four_kernel_joint_law": "unchanged 340-bit 16-atom law",
+    "gains": [
+      "1/16",
+      "3/16",
+      "1/8",
+      "7/16"
+    ],
+    "head": "exact B-after head",
+    "initial_beta": "1/4",
+    "initial_h": "1/2",
+    "inputs": 2,
+    "joint_VJP": 0,
+    "mask": 15,
+    "parent_nu": "computed once from fixed W; diagnostic only; never optimized",
+    "root_share": "U",
+    "shared_Torch_VJP": 0
+  },
+  "graph": {
+    "allowed_post_warmup_share_ids": [
+      "U",
+      "TA",
+      "IV"
+    ],
+    "continuing_first_atoms": [
+      0,
+      15
+    ],
+    "merge_distinct_history_or_share": false,
+    "other_first_atoms": "Stop only",
+    "physical_flows": 2,
+    "resets": 1,
+    "root_reset_allowed": false
+  },
+  "implementation_required": [
+    "new exact share/identity schema",
+    "full generate/mix and independent saved joins",
+    "new strict per-row/per-endpoint capacities",
+    "independent optimal-envelope versus own-policy consumer",
+    "full current ordinary regression/dual seal",
+    "complete object/IO/RAM proof",
+    "source-only install and reviewed normals",
+    "current task-owned cloud/host admission"
+  ],
+  "main_source_ref": "9733f3e4a13727dbd92070086aef744519ab544d",
+  "modal_order": [
+    "T",
+    "A",
+    "I",
+    "V"
+  ],
+  "no_auto_dispatch": true,
+  "normal": null,
+  "packet_modes": [
+    0,
+    2,
+    1,
+    3
+  ],
+  "physical_semantics": {
+    "FMA": false,
+    "RNG_calls": 0,
+    "add_count_per_coordinate": 3,
+    "all_four_active": true,
+    "compute_time_share_claim": false,
+    "exposure_enters": "held five-coordinate drive before sixteen original q.step",
+    "multiply_count_per_coordinate": 4,
+    "order": [
+      "T",
+      "A",
+      "I",
+      "V"
+    ],
+    "same_parent_signal_reuse_only": true,
+    "skip_zero_products": false
+  },
+  "primary": {
+    "old_paid_J": "full original current word regression; no strict-gain/adoption claim",
+    "parent_nu_value": "always report separately",
+    "requires": "dynamic own lower > max of nine static optimum upper AND same-input same-budget positive-reach share-switch witness",
+    "unknown_on_overlap": true,
+    "value": "fixed mu initial G over two row V intervals"
+  },
+  "proposed_key": "ndu-dynamic-held-share-control-29c21622-v1",
+  "proposed_profile": "ndu.fixed-W.dynamic-held-exposure.sparse-max2.fixed-request-mu.v1",
+  "root_reviewed": false,
+  "schema": "ndu.dynamic-share.experiment-design.v1",
+  "share_tie_order": [
+    "U",
+    "TA",
+    "IV"
+  ],
+  "shares": {
+    "IV": [
+      "0",
+      "0",
+      "1/2",
+      "1/2"
+    ],
+    "TA": [
+      "1/2",
+      "1/2",
+      "0",
+      "0"
+    ],
+    "U": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ]
+  },
+  "source_parent_manifest_sha256": "3e1b9d6a1e04d6ee8dcd72ab1a7987330feb2d93f27dd3274de49469cbc13707",
+  "stage": "DESIGN_ONLY_NOT_RUNNABLE",
+  "suggested_failure_caps_not_sufficiency": {
+    "AS_bytes": 8589934592,
+    "absolute_seconds": 16200,
+    "archive_bytes": 55834574848,
+    "capacity_proof_required_before_dispatch": true,
+    "captures": 262144,
+    "closing_seconds": 1800,
+    "cpu_soft_hard": [
+      15300,
+      16200
+    ],
+    "evidence_bytes": 51539607552,
+    "files": 900000,
+    "fresh_free_bytes": 134217728000,
+    "fresh_free_inodes": 1000016,
+    "metadata_bytes": 2147483648,
+    "nice": 15,
+    "normal_memory_bytes": 10737418240,
+    "normal_seconds": 16500,
+    "one_CPU": true,
+    "single_file_bytes": 268435456,
+    "work_seconds": 14400
+  }
+}
