@@ -1,0 +1,89 @@
+hia-asm.v1 hepta.hia.program.v9 route_docs
+fn route(src:readbuf,w:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,w:readbuf,dst:mutbuf)
+  s0:usize = buffer.len(src)
+  w0:usize = buffer.len(w)
+  d0:usize = buffer.len(dst)
+  n:usize = const() {"value":168}
+  m:usize = const() {"value":32}
+  p:usize = const() {"value":48}
+  xok:bool = compare.eq(s0,n)
+  yok:bool = compare.eq(w0,m)
+  zok:bool = compare.eq(d0,p)
+  xy:bool = bool.and(xok,yok)
+  xyz:bool = bool.and(xy,zok)
+  branch xyz parse(src,w,dst) reject()
+block parse(x:readbuf,u:readbuf,y:mutbuf)
+  o0:usize = const() {"value":0}
+  o1:usize = const() {"value":8}
+  o2:usize = const() {"value":16}
+  o3:usize = const() {"value":24}
+  o4:usize = const() {"value":32}
+  item:u64 = buffer.load.u64.le(x,o0)
+  ia:u64 = buffer.load.u64.le(x,o1)
+  target:u64 = buffer.load.u64.le(x,o2)
+  ta:u64 = buffer.load.u64.le(x,o3)
+  approve:u64 = buffer.load.u64.le(x,o4)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  bound:u64 = const() {"value":16}
+  tbound:u64 = const() {"value":48}
+  live:bool = compare.eq(approve,one)
+  selected:bool = compare.gt(item,zero)
+  routed:bool = compare.gt(target,zero)
+  iok:bool = compare.le(item,bound)
+  tok:bool = compare.le(target,bound)
+  recent:bool = compare.le(ia,bound)
+  active:bool = compare.le(ta,tbound)
+  a1:bool = bool.and(selected,routed)
+  a2:bool = bool.and(iok,tok)
+  a3:bool = bool.and(recent,active)
+  a4:bool = bool.and(a1,a2)
+  a5:bool = bool.and(a3,a4)
+  a6:bool = bool.and(a5,live)
+  branch a6 pick(x,u,y,item,target) reject()
+block pick(d:readbuf,bank:readbuf,result:mutbuf,k:u64,l:u64)
+  oneval:u64 = const() {"value":1}
+  radix:u64 = const() {"value":4}
+  stride:usize = const() {"value":8}
+  header:usize = const() {"value":32}
+  raw:u64 = int.sub.checked(l,oneval)
+  group:u64 = int.div.checked(raw,radix)
+  form:u64 = int.rem.checked(raw,radix)
+  cell:usize = int.cast(k) {"mode":"wrap"}
+  grp:usize = int.cast(group) {"mode":"wrap"}
+  base:usize = int.mul.checked(cell,stride)
+  qi:usize = int.add.checked(base,header)
+  wi:usize = int.mul.checked(grp,stride)
+  boxes:u64 = buffer.load.u64.le(d,qi)
+  factor:u64 = buffer.load.u64.le(bank,wi)
+  maxbox:u64 = const() {"value":200}
+  maxunit:u64 = const() {"value":24}
+  m1:bool = compare.ge(boxes,oneval)
+  m2:bool = compare.le(boxes,maxbox)
+  m3:bool = compare.ge(factor,oneval)
+  m4:bool = compare.le(factor,maxunit)
+  n1:bool = bool.and(m1,m2)
+  n2:bool = bool.and(m3,m4)
+  valid:bool = bool.and(n1,n2)
+  branch valid writeout(result,k,form,group,boxes,factor) reject()
+block writeout(o:mutbuf,ix:u64,kind:u64,code:u64,count:u64,each:u64)
+  n0:usize = const() {"value":0}
+  n8:usize = const() {"value":8}
+  n16:usize = const() {"value":16}
+  n24:usize = const() {"value":24}
+  n32:usize = const() {"value":32}
+  n40:usize = const() {"value":40}
+  total:u64 = int.mul.checked(count,each)
+  _ = buffer.store.u64.le(o,n0,ix)
+  _ = buffer.store.u64.le(o,n8,kind)
+  _ = buffer.store.u64.le(o,n16,code)
+  _ = buffer.store.u64.le(o,n24,count)
+  _ = buffer.store.u64.le(o,n32,each)
+  _ = buffer.store.u64.le(o,n40,total)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  nope:u32 = const() {"value":1}
+  ret(nope)
+end
