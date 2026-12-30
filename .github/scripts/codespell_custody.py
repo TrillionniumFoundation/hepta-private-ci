@@ -606,6 +606,7 @@ QUALIFICATION_SOURCE_SHA256 = {
     (
         "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py"
     ): "d93e9a2b36fa0908ccaf011f2e10b3d1ff8ac29d65eda4b4ba545bad0f3eee9f",
+    "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json": "eab64f787c0a6fe5b003f07ec17c5c639f5b99c5fe6a9b5d6bb1e1c226614a5e",
 }
 
 

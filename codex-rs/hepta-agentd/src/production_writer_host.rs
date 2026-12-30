@@ -57,7 +57,10 @@ mod protected_host;
 
 #[path = "production_writer_reconcile.rs"]
 mod reconcile;
+#[path = "production_reconcile_schedule.rs"]
+mod reconcile_schedule;
 pub use protected_host::AgentdProtectedCheckpointInputs;
+use reconcile_schedule::ReconcileSchedule;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
@@ -266,6 +269,8 @@ pub struct AgentdProductionWriterHost {
     spawn_generation: u64,
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
+    reconcile_schedule: Arc<ReconcileSchedule>,
+    reconcile_destination_schedules: BTreeMap<String, Arc<ReconcileSchedule>>,
     grants: Option<Arc<GrantProviderWorker>>,
     previous_notes: Option<(
         String,
@@ -302,6 +307,17 @@ impl fmt::Debug for AgentdProductionWriterHost {
 impl AgentdProductionWriterHost {
     pub(crate) fn spawn_generation(&self) -> u64 {
         self.spawn_generation
+    }
+
+    // A consuming attachment creates a new target snapshot. Its schedules
+    // start independently while existing clones retain their shared rotation.
+    fn reset_reconcile_schedules(&mut self) {
+        self.reconcile_schedule = Arc::new(ReconcileSchedule::default());
+        self.reconcile_destination_schedules = self
+            .dispatchers
+            .keys()
+            .map(|destination| (destination.clone(), Arc::new(ReconcileSchedule::default())))
+            .collect();
     }
 
     /// Open a production writer only from an independently authenticated exact
@@ -416,6 +432,8 @@ impl AgentdProductionWriterHost {
             mutation: Some(mutation),
             recovered_source_anchor: Some(recovered_source_anchor),
             dispatchers: BTreeMap::new(),
+            reconcile_schedule: Arc::new(ReconcileSchedule::default()),
+            reconcile_destination_schedules: BTreeMap::new(),
             grants: None,
             previous_notes: None,
             previous_calculator: None,
@@ -445,6 +463,8 @@ impl AgentdProductionWriterHost {
             spawn_generation: lease_generation,
             writer: Arc::new(writer),
             dispatchers: BTreeMap::new(),
+            reconcile_schedule: Arc::new(ReconcileSchedule::default()),
+            reconcile_destination_schedules: BTreeMap::new(),
             grants: None,
             previous_notes: None,
             previous_calculator: None,
@@ -604,6 +624,7 @@ impl AgentdProductionWriterHost {
             ProductionFinalUseOutboxDispatcher::attach(final_use, target),
         );
         self.grants = Some(Arc::new(GrantProviderWorker::new(grants)));
+        self.reset_reconcile_schedules();
         Ok(self)
     }
 
@@ -622,6 +643,7 @@ impl AgentdProductionWriterHost {
             destination,
             ProductionFinalUseOutboxDispatcher::attach(final_use, target),
         );
+        self.reset_reconcile_schedules();
         Ok(self)
     }
 
@@ -710,6 +732,7 @@ impl AgentdProductionWriterHost {
             .previous_recovery_target(self.writer.as_ref())
             .await?
             .map(|previous| (observer.target().destination_id(), Arc::new(previous)));
+        self.reset_reconcile_schedules();
         Ok(self)
     }
 
@@ -738,6 +761,7 @@ impl AgentdProductionWriterHost {
             .notes_recovery_target_for_retained_operation(previous, operation_id, channel)
             .await?;
         self.previous_notes = Some((current.destination_id(), Arc::new(recovery)));
+        self.reset_reconcile_schedules();
         Ok(self)
     }
 

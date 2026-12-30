@@ -125,7 +125,7 @@ fn receipt_requires_exact_payload_and_generation() {
     };
     assert_eq!(receipt.validate_against_v2(&value.cell), Ok(()));
 
-    let mut stale = value.cell.clone();
+    let mut stale = value.cell;
     stale.final_payload.digest = digest("different-payload");
     assert_eq!(
         receipt.validate_against_v2(&stale),
@@ -673,7 +673,7 @@ fn native_gate_rejects_invalid_or_expired_intent_without_dispatch() {
             ExecutionContractErrorV2::ExpiredDeadline
         ))
     );
-    let mut wrong_scope = value.clone();
+    let mut wrong_scope = value;
     wrong_scope.cell.final_payload.scope_id = id("organ:foreign");
     assert_eq!(
         ready_native(execute_native_tool_intent(

@@ -6,6 +6,7 @@ on:
     paths:
       - "codex-rs/hepta-agentd/**"
       - "codex-rs/hepta-infer-worker-host/**"
+      - "scripts/hepta_ci_runtime_binaries.py"
       - ".github/workflows/hepta-neuron-transitive-agentd-clippy.yml"
 
 permissions:
@@ -35,5 +36,30 @@ jobs:
         run: cargo +1.96.0 clippy --locked -p codex-hepta-agentd --lib -- -D warnings
       - name: Existing Inference Core and Worker strict Clippy including transitive owners
         run: cargo +1.96.0 clippy --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D warnings
+      - name: Build and bind native test runtime executables
+        env:
+          RUSTUP_TOOLCHAIN: "1.96.0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          workspace = Path.cwd().resolve()
+          sys.path.insert(0, str(workspace.parent / "scripts"))
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+
+          packages = ['codex-hepta-agentd']
+          artifacts = build_binaries(workspace, binary_plan(packages))
+          environment = test_environment(artifacts, packages, {})
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              for key, value in sorted(environment.items()):
+                  if any(character in key + value for character in "\r\n"):
+                      raise ValueError("runtime executable binding cannot contain a line break")
+                  output.write(f"{key}={value}\n")
+          PY
+
       - name: Native Agentd library tests on actual source
         run: cargo +1.96.0 test --locked -p codex-hepta-agentd --lib

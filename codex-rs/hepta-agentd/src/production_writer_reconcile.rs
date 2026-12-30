@@ -2,6 +2,13 @@
 use super::*;
 
 #[derive(Clone, Copy)]
+enum ReconcileLane<'a> {
+    PreviousNotes(&'a codex_hepta_memory::ProductionNotesRecoveryTarget),
+    PreviousCalculator(&'a codex_hepta_memory::ProductionCalculatorRecoveryTarget),
+    Current(&'a ProductionFinalUseOutboxDispatcher),
+}
+
+#[derive(Clone, Copy)]
 enum DestinationScope<'a> {
     All,
     Fixed(&'a str),
@@ -61,35 +68,55 @@ impl AgentdProductionWriterHost {
                 "production final-use outbox dispatcher is not explicitly attached".to_string(),
             ));
         }
-        let mut total = 0_usize;
+        // Reserve observer attempts, not successful settlements. Unavailable
+        // observations leave their quota spent; no later lane gets that quota.
+        // Prior receipts are read-side lanes of their registered destination,
+        // never extra dispatchers or grant recipients.
+        let mut lanes = Vec::new();
         if let Some((current_destination, previous)) = &self.previous_notes
             && scope.includes(current_destination)
         {
-            total += self
-                .writer
-                .reconcile_target_batch(previous.as_ref(), limit)
-                .await?;
+            lanes.push(ReconcileLane::PreviousNotes(previous.as_ref()));
         }
         if let Some((current_destination, previous)) = &self.previous_calculator
             && scope.includes(current_destination)
-            && total < limit
         {
-            total += self
-                .writer
-                .reconcile_target_batch(previous.as_ref(), limit - total)
-                .await?;
+            lanes.push(ReconcileLane::PreviousCalculator(previous.as_ref()));
         }
-        for dispatcher in self
-            .dispatchers
-            .values()
-            .filter(|dispatcher| scope.includes(dispatcher.destination_id()))
-        {
-            if total >= limit {
-                break;
-            }
-            total += dispatcher
-                .reconcile(self.writer.as_ref(), limit - total)
-                .await?;
+        lanes.extend(
+            self.dispatchers
+                .values()
+                .filter(|dispatcher| scope.includes(dispatcher.destination_id()))
+                .map(ReconcileLane::Current),
+        );
+        // Fixed destinations do not rotate each other's prior-receipt cursor.
+        // The first fixed call still observes its attached old receipt first.
+        let schedule = match scope {
+            DestinationScope::All => &self.reconcile_schedule,
+            DestinationScope::Fixed(destination) => self
+                .reconcile_destination_schedules
+                .get(destination)
+                .ok_or_else(|| {
+                    AgentdError::Protocol(
+                        "fixed recovery destination schedule is not attached".into(),
+                    )
+                })?,
+        };
+        let plan = schedule.reserve(lanes.len(), limit)?;
+        let mut total = 0_usize;
+        for (offset, quota) in plan.quotas.into_iter().enumerate() {
+            let lane = lanes[(plan.start + offset) % lanes.len()];
+            total += match lane {
+                ReconcileLane::PreviousNotes(previous) => {
+                    self.writer.reconcile_target_batch(previous, quota).await?
+                }
+                ReconcileLane::PreviousCalculator(previous) => {
+                    self.writer.reconcile_target_batch(previous, quota).await?
+                }
+                ReconcileLane::Current(dispatcher) => {
+                    dispatcher.reconcile(self.writer.as_ref(), quota).await?
+                }
+            };
         }
         Ok(total)
     }

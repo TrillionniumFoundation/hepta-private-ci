@@ -628,8 +628,7 @@ fn invalid_child_route_does_not_publish_activation() {
     ];
     let split = split(&predecessor, &parent_route, &successor, &all_child_routes);
     let child_routes = vec![all_child_routes[0].clone()];
-    let mut controller =
-        CellSplitRouteControllerV1::new(predecessor, split, parent_route.clone()).unwrap();
+    let mut controller = CellSplitRouteControllerV1::new(predecessor, split, parent_route).unwrap();
     assert_eq!(
         controller.activate_children(
             Generation::new(/*value*/ 1).unwrap(),

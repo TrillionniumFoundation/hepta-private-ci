@@ -11,7 +11,7 @@
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
 - Manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`
-- Source fingerprint SHA-256: `e98cdf3d7850a74c05ab7d26773ade0004ee23a21133f1e3ecd60e47ab07c2ae`
+- Source fingerprint SHA-256: `921e40eac3931278ffc8bd63580234da52d42705f500859125611c32b406786b`
 - Source objects in fingerprint: `123`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 

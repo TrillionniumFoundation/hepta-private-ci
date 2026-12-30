@@ -140,11 +140,14 @@ impl CircuitLearningDeliveryRuntimeV1 {
     ) -> Result<(), AgentdError> {
         #[cfg(target_os = "linux")]
         if let Some(delivery) = self.historical_delivery {
-            return super::historical_source::OriginalHistoricalLearningDeliveryV1::run(
-                delivery,
-                self.handle,
-                state,
-                cancellation,
+            // Keep the optional historical pipeline out of ordinary delivery's inline future.
+            return Box::pin(
+                super::historical_source::OriginalHistoricalLearningDeliveryV1::run(
+                    delivery,
+                    self.handle,
+                    state,
+                    cancellation,
+                ),
             )
             .await;
         }

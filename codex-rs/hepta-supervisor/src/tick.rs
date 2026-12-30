@@ -249,7 +249,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
-        let mut observed_record = self.record(agent_id)?;
+        let observed_record = self.record(agent_id)?;
         let registry_generation = observed_record.lifecycle.generation;
         if registry_generation != runtime.generation && !runtime.fenced {
             self.kill_matrix_now(agent_id, slot)?;
@@ -283,8 +283,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             Err(error) => Err(error),
         };
         // A successful termination CAS changed the exact exit pre-state.
+        #[cfg(unix)]
+        let mut observed_record = observed_record;
         if observed_record.lifecycle.generation != runtime.generation {
-            observed_record = self.record(agent_id)?;
+            #[cfg(unix)]
+            {
+                observed_record = self.record(agent_id)?;
+            }
+            #[cfg(not(unix))]
+            {
+                self.record(agent_id)?;
+            }
         }
         let control_blocks_restart = !matches!(&control_result, Ok(ControlProgress::Unchanged));
         let observation = runtime

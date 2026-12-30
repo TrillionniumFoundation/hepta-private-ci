@@ -10,6 +10,9 @@ mod process_diagnostics;
 #[path = "fixtures/real_synapse_message_projection.rs"]
 mod message_projection;
 
+#[path = "fixtures/real_synapse_evidence_recovery.rs"]
+mod evidence_recovery;
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -778,6 +781,17 @@ async fn run_real_synapse_qualification_inner(
         &environment.matrixd_sha256,
     )?;
     eprintln!("R4_STAGE paired_release_install:done");
+    eprintln!("R4_STAGE initial_evidence_recovery:start");
+    for agent in [&agent_a, &agent_b] {
+        fleet
+            .stage_initial_evidence_recovery(
+                agent,
+                &environment.candidate_sha,
+                &environment.candidate_tree_sha,
+            )
+            .await?;
+    }
+    eprintln!("R4_STAGE initial_evidence_recovery:done");
     final_use_broker.refresh_revocations()?;
     eprintln!("R4_STAGE agent_pair_start:start");
     let agent_a_generation = fleet.start(&agent_a)?;
@@ -5424,6 +5438,7 @@ struct FleetHarness {
     release_digests: Option<PairedReleaseDigests>,
     baseline_release_identity: Option<PairedReleaseFileIdentity>,
     release_copy_observations: Vec<ReleaseCopyObservation>,
+    evidence_recovery: BTreeMap<AgentId, evidence_recovery::RetainedRecovery>,
     process_identity_ledger_path: PathBuf,
     process_identity_ledger: ProcessIdentityLedger,
     started: bool,
@@ -5488,6 +5503,7 @@ impl FleetHarness {
             release_digests: None,
             baseline_release_identity: None,
             release_copy_observations: Vec::new(),
+            evidence_recovery: BTreeMap::new(),
             process_identity_ledger_path,
             process_identity_ledger,
             started: false,
@@ -6093,7 +6109,7 @@ impl FleetHarness {
             .context("paired release source digests were not installed")?;
         let expected_agentd_sha256 = digests.agentd_sha256.clone();
         let expected_matrixd_sha256 = digests.matrixd_sha256.clone();
-        let registered = self
+        let mut registered = self
             .registry
             .resolve_release(&agent.agent_id, &self.release_id)?;
         let identity = Self::capture_release_identity(
@@ -6113,6 +6129,15 @@ impl FleetHarness {
             spawn_generation: Some(spawn_generation),
             identity,
         });
+        ensure!(
+            registered.args.is_empty(),
+            "paired release catalog unexpectedly supplies Agentd arguments"
+        );
+        registered.args = self
+            .evidence_recovery
+            .get(&agent.agent_id)
+            .context("initial recovery frontier was not retained for this Agent")?
+            .arguments(&agent.agent_id)?;
         let release = AgentRelease::try_from(registered)?;
         validate_file_sha256(
             &release.command().program,

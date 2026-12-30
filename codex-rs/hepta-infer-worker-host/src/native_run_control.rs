@@ -522,23 +522,22 @@ impl AppServerModelDriver {
             return normalized_live_output(settled, /*transient_plaintext*/ None);
         }
         let request_id = record.request.request_id;
-        match self
-            .run_once(
-                control,
-                NativeRunRequest {
-                    request_id: &request_id,
-                    prompt,
-                    context: NativeContextRequest {
-                        query: context_query,
-                        delivery: context_delivery,
-                    },
-                    intelligence,
-                    execution_deadline,
+        match Box::pin(self.run_once(
+            control,
+            NativeRunRequest {
+                request_id: &request_id,
+                prompt,
+                context: NativeContextRequest {
+                    query: context_query,
+                    delivery: context_delivery,
                 },
-                cancellation,
-                progress,
-            )
-            .await
+                intelligence,
+                execution_deadline,
+            },
+            cancellation,
+            progress,
+        ))
+        .await
         {
             Ok(output) => {
                 if !output.terminal_observed && cancellation.is_cancelled() {

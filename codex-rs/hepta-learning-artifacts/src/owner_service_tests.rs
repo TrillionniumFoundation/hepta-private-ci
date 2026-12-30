@@ -745,3 +745,6 @@ mod process;
 
 #[path = "owner_observed_service_tests.rs"]
 mod observed;
+
+#[path = "owner_service_retained_identity_tests.rs"]
+mod retained_identity;

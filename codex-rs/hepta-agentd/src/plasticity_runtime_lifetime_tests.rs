@@ -259,6 +259,10 @@ impl AgentdFixture {
     }
 
     async fn state(&self) -> Arc<AgentdState> {
+        self.state_with_cognitive().await.0
+    }
+
+    async fn state_with_cognitive(&self) -> (Arc<AgentdState>, CognitiveStore) {
         let state = AgentdState::new(
             self.identity.clone(),
             self.registry.clone(),
@@ -270,18 +274,22 @@ impl AgentdFixture {
             .await
             .expect("actual cognitive store");
         state
-            .attach_cognitive_store(Arc::new(cognitive))
+            .attach_cognitive_store(Arc::new(cognitive.clone()))
             .expect("attach critical store");
         state
             .mark_runtime_prerequisites_ready()
             .expect("freeze runtime prerequisites");
         state.mark_app_server_ready().expect("app ready");
         assert!(state.automation_admission_ready().expect("runtime ready"));
-        Arc::new(state)
+        (Arc::new(state), cognitive)
     }
 
     async fn ready_state(&self) -> Arc<AgentdState> {
-        let state = self.state().await;
+        self.ready_state_with_cognitive().await.0
+    }
+
+    async fn ready_state_with_cognitive(&self) -> (Arc<AgentdState>, CognitiveStore) {
+        let (state, cognitive) = self.state_with_cognitive().await;
         let (handle, owner, root) = scheduler_tests::readiness_owner()
             .await
             .expect("actual readiness owner");
@@ -297,7 +305,7 @@ impl AgentdFixture {
                 .plasticity_admission_ready()
                 .expect("retained owner readiness")
         );
-        state
+        (state, cognitive)
     }
 }
 

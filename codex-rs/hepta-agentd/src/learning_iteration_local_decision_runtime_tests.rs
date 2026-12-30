@@ -160,11 +160,10 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
         2,
         scope,
     ));
+    let (state, cognitive) = daemon.ready_state_with_cognitive().await;
     assert!(matches!(
         runtime
-            .process(daemon.ready_state().await.as_ref(), request.clone(), || Ok(
-                60
-            ))
+            .process(state.as_ref(), request.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::CommitUncertain)
     ));
@@ -176,10 +175,11 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
         *ok(ports.original.executed.lock()),
         vec![LearningIterationStageV1::Selection]
     );
+    drop(state);
+    cognitive.close().await;
+    let (state, cognitive) = daemon.ready_state_with_cognitive().await;
     let completed = ok(runtime
-        .process(daemon.ready_state().await.as_ref(), request.clone(), || {
-            Ok(60)
-        })
+        .process(state.as_ref(), request.clone(), || Ok(60))
         .await);
     assert_eq!(completed, cuts[3]);
     assert_eq!(
@@ -190,14 +190,19 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
             LearningIterationStageV1::NextUse
         ]
     );
+    drop(state);
+    cognitive.close().await;
     install_checkpoint(&ports.original, &completed);
+    let (state, cognitive) = daemon.ready_state_with_cognitive().await;
     assert_eq!(
         ok(runtime
-            .process_readback(daemon.ready_state().await.as_ref(), request, || Ok(60))
+            .process_readback(state.as_ref(), request, || Ok(60))
             .await),
         completed
     );
     assert_no_work_or_checkpoint(&ports.original, &completed);
+    drop(state);
+    cognitive.close().await;
     Ok(())
 }
 

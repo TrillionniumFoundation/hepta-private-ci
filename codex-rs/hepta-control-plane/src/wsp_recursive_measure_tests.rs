@@ -392,7 +392,7 @@ fn duplicate_missing_root_and_pair_coverage_reject() {
     );
     let first = make_recursive_shard_v1(&prepared, vec![pairs[0].clone()]).unwrap();
     assert_eq!(
-        merge_recursive_shards_v1(&prepared, &[first.clone()]).unwrap_err(),
+        merge_recursive_shards_v1(&prepared, std::slice::from_ref(&first)).unwrap_err(),
         RecursiveMeasureErrorV1::MissingPathPair
     );
     assert_eq!(

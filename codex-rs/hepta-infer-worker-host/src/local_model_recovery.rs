@@ -29,37 +29,38 @@ impl LocalModelWorker {
         if handle.manifest().manifest().model_id != model_id {
             return Err(LocalModelError::ModelBindingMismatch);
         }
-        let control = self.control.lock().await;
-        self.validate_grant_now()?;
-        let record = control.get(&request.request_id).ok_or_else(|| {
-            LocalModelError::Control("no existing local assignment to inspect".to_string())
-        })?;
-        require_recovery_identity(self, &request, &input, &handle, record)?;
-        if is_terminal(record.state) {
-            let result = result_from_record(record);
-            if result.terminal_observed {
-                self.resources.release_run(
-                    &request.request_id,
-                    result.state != LocalExecutionState::UsagePending,
-                )?;
+        let retained = {
+            let control = self.control.lock().await;
+            self.validate_grant_now()?;
+            let record = control.get(&request.request_id).ok_or_else(|| {
+                LocalModelError::Control("no existing local assignment to inspect".to_string())
+            })?;
+            require_recovery_identity(self, &request, &input, &handle, record)?;
+            if is_terminal(record.state) {
+                let result = result_from_record(record);
+                if result.terminal_observed {
+                    self.resources.release_run(
+                        &request.request_id,
+                        result.state != LocalExecutionState::UsagePending,
+                    )?;
+                }
+                return Ok(result);
             }
-            return Ok(result);
-        }
-        if !matches!(
-            record.state,
-            RequestState::Assigned | RequestState::Cancelling
-        ) {
-            return Err(LocalModelError::Control(
-                "local request has no durable assignment to inspect".to_string(),
-            ));
-        }
-        let retained = self.resources.retain_inspection(
-            model_id,
-            handle.load_instance,
-            &request.request_id,
-            request.maximum_transient_memory_bytes,
-        )?;
-        drop(control);
+            if !matches!(
+                record.state,
+                RequestState::Assigned | RequestState::Cancelling
+            ) {
+                return Err(LocalModelError::Control(
+                    "local request has no durable assignment to inspect".to_string(),
+                ));
+            }
+            self.resources.retain_inspection(
+                model_id,
+                handle.load_instance,
+                &request.request_id,
+                request.maximum_transient_memory_bytes,
+            )?
+        };
         let inspected = self.driver.inspect(&request.request_id).await?;
         self.validate_grant_now()?;
         let result = self

@@ -1593,14 +1593,14 @@ impl LocalModelWorker {
             .cloned()
             .ok_or_else(|| LocalModelError::Control("submitted record disappeared".to_string()))?;
         if is_terminal(record.state) {
-            return Ok(PreparedRun::Terminal(record));
+            return Ok(PreparedRun::Terminal(Box::new(record)));
         }
         if cancelled && matches!(record.state, RequestState::Pending | RequestState::Reserved) {
             control.cancel(&request.request_id, record.revision)?;
             record = control.get(&request.request_id).cloned().ok_or_else(|| {
                 LocalModelError::Control("cancelled record disappeared".to_string())
             })?;
-            return Ok(PreparedRun::Terminal(record));
+            return Ok(PreparedRun::Terminal(Box::new(record)));
         }
         if record.state == RequestState::Pending {
             control.reserve(
@@ -1798,7 +1798,7 @@ impl LocalModelWorker {
 enum PreparedRun {
     Dispatch(RunReservation),
     InspectOnly,
-    Terminal(RequestRecord),
+    Terminal(Box<RequestRecord>),
 }
 
 fn result_from_record(record: &RequestRecord) -> LocalExecutionResult {

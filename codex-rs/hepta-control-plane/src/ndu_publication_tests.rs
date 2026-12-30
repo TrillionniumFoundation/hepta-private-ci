@@ -2,6 +2,7 @@ use super::*;
 use codex_hepta_types::Generation;
 use codex_hepta_types::IdentityError;
 use codex_hepta_types::StableId;
+#[cfg(unix)]
 use pretty_assertions::assert_eq;
 
 /// A production Control WAL rejects directories writable by group/others.

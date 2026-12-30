@@ -16,6 +16,7 @@ on:
       - "qualification/**"
       - "scripts/hepta-lane-b-*.py"
       - "scripts/test_hepta_lane_b_*.py"
+      - "scripts/hepta_ci_runtime_binaries.py"
       - ".github/workflows/hepta-lane-b-truth.yml"
       - ".github/workflows/automation-taskflow-focused.yml"
       - ".github/actions/hepta-synthetic-merge/action.yml"
@@ -36,6 +37,7 @@ on:
       - "qualification/**"
       - "scripts/hepta-lane-b-*.py"
       - "scripts/test_hepta_lane_b_*.py"
+      - "scripts/hepta_ci_runtime_binaries.py"
       - ".github/workflows/hepta-lane-b-truth.yml"
       - ".github/workflows/automation-taskflow-focused.yml"
       - ".github/actions/hepta-synthetic-merge/action.yml"
@@ -106,6 +108,30 @@ jobs:
       - name: Verify Rust formatting
         working-directory: codex-rs
         run: cargo fmt --all -- --check
+
+      - name: Build and bind native test runtime executables
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          workspace = Path.cwd().resolve()
+          sys.path.insert(0, str(workspace.parent / "scripts"))
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+
+          packages = ['codex-hepta-agentd', 'codex-app-server', 'codex-core']
+          artifacts = build_binaries(workspace, binary_plan(packages))
+          environment = test_environment(artifacts, packages, {})
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              for key, value in sorted(environment.items()):
+                  if any(character in key + value for character in "\r\n"):
+                      raise ValueError("runtime executable binding cannot contain a line break")
+                  output.write(f"{key}={value}\n")
+          PY
 
       - name: Verify Rust Lane B owners
         working-directory: codex-rs

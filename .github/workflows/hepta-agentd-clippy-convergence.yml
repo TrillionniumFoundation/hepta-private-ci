@@ -6,6 +6,7 @@ on:
     paths:
       - "codex-rs/hepta-agentd/**"
       - "codex-rs/hepta-infer-worker-host/**"
+      - "scripts/hepta_ci_runtime_binaries.py"
       - ".github/workflows/hepta-agentd-clippy-convergence.yml"
 
 permissions:
@@ -31,6 +32,29 @@ jobs:
         run: rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy
       - name: Require canonical source formatting
         run: cargo +1.96.0 fmt --all -- --check
+      - name: Build and register original Agentd runtime helpers
+        env:
+          RUSTUP_TOOLCHAIN: 1.96.0
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+
+          workspace = Path.cwd()
+          helper = runpy.run_path(str(workspace.parent / "scripts/hepta_ci_runtime_binaries.py"))
+          packages = ["codex-hepta-agentd"]
+          artifacts = helper["build_binaries"](workspace, helper["binary_plan"](packages))
+          environment = helper["test_environment"](artifacts, packages, {})
+          receipt = Path(os.environ["RUNNER_TEMP"]) / "agentd-runtime-artifacts.json"
+          receipt.write_text(json.dumps(artifacts, indent=2) + "\n", encoding="utf-8")
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as output:
+              for name, value in sorted(environment.items()):
+                  if "\n" in value or "\r" in value:
+                      raise ValueError("runtime helper path cannot be an environment record")
+                  output.write(f"{name}={value}\n")
+          PY
       - name: Real Agentd native owner unit tests
         run: cargo +1.96.0 test --locked -p codex-hepta-agentd --lib
       - name: Full native Agentd Clippy without warning suppressions

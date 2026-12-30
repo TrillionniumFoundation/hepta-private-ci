@@ -86,6 +86,7 @@ impl AgentdProductionWriterHost {
             .calculator_recovery_target_for_retained_operation(previous, operation_id, channel)
             .await?;
         self.previous_calculator = Some((current.destination_id(), Arc::new(recovery)));
+        self.reset_reconcile_schedules();
         Ok(self)
     }
 }

@@ -15,6 +15,9 @@ struct Fixture {
 async fn fixture() -> Fixture {
     let temp = tempfile::tempdir().expect("fixture");
     let root = temp.path().canonicalize().expect("canonical fixture");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&root.join("fleet"))
+        .expect("private fleet root");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
     let owner = agent_id(/*suffix*/ 246);
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))

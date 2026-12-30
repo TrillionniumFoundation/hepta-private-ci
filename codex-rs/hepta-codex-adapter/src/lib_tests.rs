@@ -623,7 +623,7 @@ fn request_digest_is_length_framed_and_field_sensitive() {
         .session_id = id("session:test-2");
     variants.push(session);
 
-    let mut connection = base.clone();
+    let mut connection = base;
     connection
         .app_server_binding
         .as_mut()
