@@ -421,11 +421,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             kind,
             spawn_generation,
         });
+        if slot.matrix.observed_exit.is_some() {
+            return Ok(true);
+        }
         let mut event_generation = None;
         if !matches!(
             runtime.phase,
             MatrixRuntimePhase::Stopping { .. } | MatrixRuntimePhase::Killing
         ) {
+            runtime.healthy = false;
             runtime.phase = MatrixRuntimePhase::Stopping {
                 deadline: deadline(now, self.config.stop_grace)?,
             };
@@ -446,17 +450,21 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
     ) -> Result<(), SupervisorError> {
+        if slot.matrix.observed_exit.is_some() {
+            return Ok(());
+        }
         let Some(runtime) = slot.matrix.runtime.as_mut() else {
             return Ok(());
         };
         let mut event_generation = None;
         if !matches!(runtime.phase, MatrixRuntimePhase::Killing) {
+            runtime.healthy = false;
+            runtime.fenced = true;
             runtime
                 .process
                 .kill()
                 .map_err(|error| driver_error(agent_id, error))?;
             runtime.phase = MatrixRuntimePhase::Killing;
-            runtime.fenced = true;
             event_generation = Some(runtime.attached_agent_generation);
         }
         if let Some(generation) = event_generation {
