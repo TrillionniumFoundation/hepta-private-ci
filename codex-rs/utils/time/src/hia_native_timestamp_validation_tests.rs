@@ -20,7 +20,11 @@ fn construction_preserves_both_calendar_endpoints_and_rejects_outside_seconds() 
     ] {
         for nanos in [0, 1, 999_999_999] {
             let result = Timestamp::from_timestamp(seconds, nanos);
-            assert_eq!(result.map(|value| value.timestamp()), expected, "{seconds} {nanos}");
+            assert_eq!(
+                result.map(|value| value.timestamp()),
+                expected,
+                "{seconds} {nanos}"
+            );
             assert_eq!(
                 result.map(|value| value.timestamp_subsec_nanos()),
                 expected.map(|_| nanos),
@@ -61,11 +65,16 @@ fn nanosecond_replacement_preserves_the_original_optional_result() {
         (60, 1_000_000_000, None),
         (super::MINIMUM_SECONDS, 0, Some((super::MINIMUM_SECONDS, 0))),
         (super::MINIMUM_SECONDS, 1_000_000_000, None),
-        (super::MAXIMUM_SECONDS, 1_999_999_999, Some((super::MAXIMUM_SECONDS, 1_999_999_999))),
+        (
+            super::MAXIMUM_SECONDS,
+            1_999_999_999,
+            Some((super::MAXIMUM_SECONDS, 1_999_999_999)),
+        ),
         (super::MAXIMUM_SECONDS, 2_000_000_000, None),
     ] {
         let base = Timestamp::from_timestamp(seconds, 0).expect("ordinary second");
-        let actual = base.with_nanosecond(nanos)
+        let actual = base
+            .with_nanosecond(nanos)
             .map(|value| (value.timestamp(), value.timestamp_subsec_nanos()));
         assert_eq!(actual, expected, "{seconds} {nanos}");
     }
@@ -91,7 +100,10 @@ fn admission_checks_complete_extent_schema_and_both_request_echoes() {
         assert_eq!(admit(&request, &valid, written), Err(ReplyError::Extent));
     }
     for length in 0..48 {
-        assert_eq!(admit(&request, &valid[..length], 48), Err(ReplyError::Extent));
+        assert_eq!(
+            admit(&request, &valid[..length], 48),
+            Err(ReplyError::Extent)
+        );
     }
     let mut extended = valid.clone();
     extended.push(0);
@@ -104,7 +116,10 @@ fn admission_checks_complete_extent_schema_and_both_request_echoes() {
     for index in 4..6 {
         let mut malformed = valid.clone();
         malformed[index * 8] ^= 1;
-        assert_eq!(admit(&request, &malformed, 48), Err(ReplyError::RequestEcho));
+        assert_eq!(
+            admit(&request, &malformed, 48),
+            Err(ReplyError::RequestEcho)
+        );
     }
 }
 
