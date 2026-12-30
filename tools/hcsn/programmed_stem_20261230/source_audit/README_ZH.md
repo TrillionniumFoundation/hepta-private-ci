@@ -57,6 +57,14 @@
 - 时序器官 1602f81f4 到 e374ddf6b，202 个新增、2 个改动。[两列并存](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/PROCESS_FULL_ZH.md)在三档完整模型保留词码和过程门，三档均对 4,096 个有序组合取整正确。0.1B、0.5B、1B 这项 CPU 前向分别为 30.49、128.65、237.57 秒。新增物理坐标不能换算成相同数量的独立知识。输入特征由外层选择。
 - [HIA v9 的双词时序编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/temporal/TEMPORAL_EDIT_ZH.md)直接计算 4,096 个编辑掩码的可行性。保护其他 4,093 个地址时，单头无解，限定代价的双头有三个最优解。[九室访问史](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/room9/ROOM_NATIVE_ZH.md)以编号表达有限访问次序。[设备复演](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/storyapp/STORY_DEVICE_ZH.md)的 Java 重算支持桌面和 Android 测试环境的问答回放、改写与恢复，不是端上完整大张量推理。相关实验未赋予本模型通用端侧操作资格。
 
+## 12 月 30 日 21:04 至 21:08 UTC 复查
+
+对 265 个相关分支头逐项重读，无缺失或删除。自上次记录后，除本研究分支外，两个分支发生变化。共 164 条变动路径，164 个独立对象共 3,079,511 字节，[82 个命中主题](MOVES3.json)。编号 0 的基座实验新增 67 条，编号 1 的时序器官有 96 条新增、1 条修改。process_gates.bin 按字节可通过严格文本检查，不能据此认定它的内容是自然语言。主线从 8f76f94 到 fc44989 另有 145 条新增路径，去重为 131 个对象共 1,057,851 字节，[62 个命中主题](MAINEXT2.json)。此处对变化对象核验并阅读主张，分支数值来源是原始报告，没有独立复跑其全部代码。
+
+- 基座分支从 e588eeac 到 16e13cc0。[同尾和远距对照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/16e13cc0939079c3fe8534cd7dea3d1b2ccdb158/tools/hcsn/grounded_stem_20261230/hia_compare.md)中，三头全 KV、最近时间槽、先清空的双轨记忆及 12 位状态机在 864 条混合和 1,441 条同尾输入上均全对。双速率 θ 加分钟槽只有 560/864。这里更需要精确持久的授权上下文。[官方对话测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/16e13cc0939079c3fe8534cd7dea3d1b2ccdb158/tools/hcsn/grounded_stem_20261230/TURN_TEST_ZH.md)覆盖 4,201 段共 42,297 用户轮。相对 full，主候选在 1,139 个目标轮改对 27 处，丢掉 45 处。[隔离 Android 测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/16e13cc0939079c3fe8534cd7dea3d1b2ccdb158/tools/hcsn/grounded_stem_20261230/mobile_alarm_run_report.md)应有 12 个正确闹钟，实际创建 0 个。受控正确输入下的创建能力无法替代上游预测。
+- 时序器官从 e374ddf6 到 418674ba。[六路全张量读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/418674ba6372d4b5aafc58d0eb06e56f475350bb/tools/hcsn/renewal_organ_20261229/PROCESS_SIX_ZH.md)三档每列在同一组 4,096 个地址上均重现整数语义，丢失历史导致两路新增列各错 62 次。不同语义门各自的输入仍需选择。[独立 ProPara 测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/418674ba6372d4b5aafc58d0eb06e56f475350bb/tools/hcsn/renewal_organ_20261229/results/propara/PROPARA_TEST_SCORE_ZH.md)的 causal_live 对 1,483 格中的 788 格作对，214 条轨迹仅 7 条全对。相较 short 额外答对 6 格、丢掉 4 格。该分支的联合门未通过。
+- 主线的[压缩与策略损失](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/ENCODER_CONTROL_REDUCTION_V1_ZH.md)要求同一编码保留可行动作、转移、终值和费用。只保留平均动态不足以保证最优控制。[状态与费用灵敏度](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/HCSN_COST_RESET_SENSITIVITY_V1_ZH.md)区分确定的平均事件计数、输入工作量、图像特征，给出固定分支和横截重置等条件下的导数。本研究的事件时长也不当作宿主耗时，编辑后的真实任务收益另计。这些新稿属于推导范围，不能换算成已通过的设备和模型评测。
+
 ## 核对方式
 
 在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
@@ -82,4 +90,10 @@ cmp "$w/derived/MAINEXT.json" MAINEXT.json
 python3 -B packs.py "$w/blob.git" DELTA2.tsv
 python3 -B scan.py "$w/blob.git" "$w/derived/MOVES2" DELTA2.tsv
 cmp "$w/derived/MOVES2.json" MOVES2.json
+python3 -B packs.py "$w/blob.git" DELTA3.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MOVES3" DELTA3.tsv
+cmp "$w/derived/MOVES3.json" MOVES3.json
+python3 -B packs.py "$w/blob.git" MAIN2107.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MAINEXT2" MAIN2107.tsv
+cmp "$w/derived/MAINEXT2.json" MAINEXT2.json
 ~~~
