@@ -481,6 +481,29 @@ def check():
             and tail["max_integral_gap"] < 1e-12 and tail["max_restart_gap"] < 1e-14
             and tail["max_q24_error"] < 3e-8 and all(sum(w["q38"]) == 2**38 for w in tail["q38_examples"]),
             "tail restoration")
+    import copy
+    for partition, before, after, old_pairs, new_pairs in (
+            ("known",639,679,292,329),("next",653,669,306,320)):
+        key = "results/intent_" + partition
+        seal, scores = records[key], records[key+"_scores"]
+        require(seal["code"] == sha("intent_patch.py") and
+                seal["patch"]["manifest"] == sha("weights/intent_overlay.json") and
+                seal["patch"]["changed_positions"] == 115 and
+                scores["sealed_sha256"] == sha(key + ".json") and scores["meets_gate"] and
+                not seal["authority"] and not scores["actions"] and
+                [scores["single"][k] for k in ("original","edited")] == [before,after] and
+                [scores["pairs"][k] for k in ("original","edited")] == [old_pairs,new_pairs] and
+                all(seal[v]["stored"] == 19600 and seal[v]["calls"] == 5600 and
+                    not seal[v]["direct_disagreement"] and not seal[v]["recovery_errors"]
+                    for v in ("baseline","candidate")), "paired transfer " + partition)
+    replay = copy.deepcopy(records["results/intent_portable"])
+    for name in ("baseline","candidate"):
+        require("interpreter" in replay[name]["engine"], "paired source replay")
+        replay[name]["engine"] = records["results/intent_next"][name]["engine"]
+    ceiling = records["results/intent_ceiling"]
+    require(replay == records["results/intent_next"] and
+            ceiling["single"]["scores7"]["ceiling"] == 677 and
+            ceiling["ordered"]["scores7"]["shared_both"] == 328, "transfer ceiling")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
