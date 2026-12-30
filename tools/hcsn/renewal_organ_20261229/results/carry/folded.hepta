@@ -1,0 +1,177 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_folded_readout
+fn folded_head(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  pos0:usize = const() {"value":0}
+  jump row(data,out,pos0,pos0)
+block row(src:readbuf,dst:mutbuf,begin:usize,answer:usize)
+  eight:usize = const() {"value":8}
+  zero:i64 = const() {"value":0}
+  groupbits:u64 = buffer.load.u64.le(src,begin)
+  groups:i64 = int.cast(groupbits) {"mode":"wrap"}
+  atbias:usize = int.add.checked(begin,eight)
+  biasbits:u64 = buffer.load.u64.le(src,atbias)
+  bc:i64 = int.cast(biasbits) {"mode":"wrap"}
+  atprior:usize = int.add.checked(atbias,eight)
+  priorbits:u64 = buffer.load.u64.le(src,atprior)
+  code:i64 = int.cast(priorbits) {"mode":"wrap"}
+  atfirst:usize = int.add.checked(atprior,eight)
+  jump group(src,dst,atfirst,answer,groups,bc,code,zero,zero)
+block group(gs:readbuf,gd:mutbuf,gp:usize,gy:usize,gn:i64,gb:i64,gc:i64,gm:i64,gr:i64)
+  width:i64 = const() {"value":3}
+  stride:usize = const() {"value":8}
+  trits:u64 = buffer.load.u64.le(gs,gp)
+  word:i64 = int.cast(trits) {"mode":"wrap"}
+  gp1:usize = int.add.checked(gp,stride)
+  jump term(gs,gd,gp1,gy,gn,gb,gc,gm,gr,width,word)
+block term(ts:readbuf,td:mutbuf,tp:usize,ty:usize,tn:i64,tb:i64,tc:i64,tm:i64,tr:i64,remain:i64,pack:i64)
+  step:usize = const() {"value":8}
+  unit:i64 = const() {"value":1}
+  base:i64 = const() {"value":3}
+  radix:i64 = const() {"value":524288}
+  pad:i64 = const() {"value":65536}
+  joint:i64 = int.rem.checked(pack,radix)
+  shiftedcoeff:i64 = int.div.checked(joint,base)
+  coeff:i64 = int.sub.checked(shiftedcoeff,pad)
+  valuebits:u64 = buffer.load.u64.le(ts,tp)
+  val:i64 = int.cast(valuebits) {"mode":"wrap"}
+  tp2:usize = int.add.checked(tp,step)
+  prod:i64 = int.mul.checked(val,coeff)
+  digit:i64 = int.rem.checked(joint,base)
+  rho:i64 = int.sub.checked(digit,unit)
+  adj:i64 = int.mul.checked(val,rho)
+  m1:i64 = int.add.checked(tm,prod)
+  r1:i64 = int.add.checked(tr,adj)
+  pack1:i64 = int.div.checked(pack,radix)
+  rem1:i64 = int.sub.checked(remain,unit)
+  doneword:bool = compare.eq(remain,unit)
+  branch doneword nextgroup(ts,td,tp2,ty,tn,tb,tc,m1,r1) term(ts,td,tp2,ty,tn,tb,tc,m1,r1,rem1,pack1)
+block nextgroup(ns:readbuf,nd:mutbuf,np:usize,ny:usize,nn:i64,nb:i64,nc:i64,nm:i64,nr:i64)
+  single:i64 = const() {"value":1}
+  less:i64 = int.sub.checked(nn,single)
+  donegroups:bool = compare.eq(nn,single)
+  branch donegroups emit(ns,nd,np,ny,nb,nc,nm,nr) group(ns,nd,np,ny,less,nb,nc,nm,nr)
+block emit(es:readbuf,ed:mutbuf,ep:usize,ey:usize,bias:i64,prior:i64,mass:i64,adjust:i64)
+  eightb:usize = const() {"value":8}
+  q:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  six:i64 = const() {"value":6}
+  shift:i64 = const() {"value":1152921504606846976}
+  origin:i64 = const() {"value":68719476736}
+  shifted:i64 = int.add.checked(mass,shift)
+  rawq:i64 = int.div.checked(shifted,q)
+  rawbase:i64 = int.sub.checked(rawq,origin)
+  direct:i64 = int.add.checked(rawbase,bias)
+  twice:i64 = int.add.checked(mass,mass)
+  ext:i64 = int.add.checked(twice,adjust)
+  pos:i64 = int.add.checked(ext,shift)
+  amp:i64 = int.div.checked(pos,q)
+  pre:i64 = int.sub.checked(amp,origin)
+  restored:i64 = int.add.checked(pre,half)
+  mixed:i64 = int.mul.checked(restored,six)
+  plus:i64 = int.mul.checked(prior,q)
+  exact:i64 = int.add.checked(mixed,plus)
+  noedit:i64 = const() {"value":0}
+  parent:bool = compare.eq(prior,noedit)
+  twelvep:i64 = int.add.checked(mixed,mixed)
+  dscore:i64 = select(parent,restored,direct)
+  escore:i64 = select(parent,twelvep,exact)
+  vdirect:u64 = int.cast(dscore) {"mode":"wrap"}
+  vexact:u64 = int.cast(escore) {"mode":"wrap"}
+  _ = buffer.store.u64.le(ed,ey,vdirect)
+  ey1:usize = int.add.checked(ey,eightb)
+  _ = buffer.store.u64.le(ed,ey1,vexact)
+  ey2:usize = int.add.checked(ey1,eightb)
+  count:usize = buffer.len(es)
+  done:bool = compare.eq(ep,count)
+  branch done finish() row(es,ed,ep,ey2)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn admissible(events:readbuf,writeback:mutbuf) -> (u32) effects(read,write,trap) entry(load)
+block load(events:readbuf,writeback:mutbuf)
+  zero:i64 = const() {"value":0}
+  unit:i64 = const() {"value":1}
+  yes:bool = compare.eq(zero,zero)
+  no:bool = compare.eq(zero,unit)
+  start:usize = const() {"value":32}
+  jump observe(events,writeback,start,yes,no,no)
+block observe(buf:readbuf,reply:mutbuf,index:usize,safe:bool,changed_a:bool,changed_b:bool)
+  step:usize = const() {"value":8}
+  floor:i64 = const() {"value":0}
+  ceiling_d:i64 = const() {"value":16777216}
+  ceiling_e:i64 = const() {"value":201326592}
+  positive:i64 = const() {"value":1}
+  labelwire:u64 = buffer.load.u64.le(buf,index)
+  label:i64 = int.cast(labelwire) {"mode":"wrap"}
+  expect_high:bool = compare.eq(label,positive)
+  pos_od:usize = int.add.checked(index,step)
+  code_od:u64 = buffer.load.u64.le(buf,pos_od)
+  raw_od:i64 = int.cast(code_od) {"mode":"wrap"}
+  low_od:bool = compare.ge(floor,raw_od)
+  posval_od:i64 = select(low_od,floor,raw_od)
+  high_od:bool = compare.ge(posval_od,ceiling_d)
+  val_od:i64 = select(high_od,ceiling_d,posval_od)
+  miss_od:i64 = int.sub.checked(ceiling_d,val_od)
+  err_od:i64 = select(expect_high,miss_od,val_od)
+  pos_nd:usize = int.add.checked(pos_od,step)
+  code_nd:u64 = buffer.load.u64.le(buf,pos_nd)
+  raw_nd:i64 = int.cast(code_nd) {"mode":"wrap"}
+  low_nd:bool = compare.ge(floor,raw_nd)
+  posval_nd:i64 = select(low_nd,floor,raw_nd)
+  high_nd:bool = compare.ge(posval_nd,ceiling_d)
+  val_nd:i64 = select(high_nd,ceiling_d,posval_nd)
+  miss_nd:i64 = int.sub.checked(ceiling_d,val_nd)
+  err_nd:i64 = select(expect_high,miss_nd,val_nd)
+  pos_oe:usize = int.add.checked(pos_nd,step)
+  code_oe:u64 = buffer.load.u64.le(buf,pos_oe)
+  raw_oe:i64 = int.cast(code_oe) {"mode":"wrap"}
+  low_oe:bool = compare.ge(floor,raw_oe)
+  posval_oe:i64 = select(low_oe,floor,raw_oe)
+  high_oe:bool = compare.ge(posval_oe,ceiling_e)
+  val_oe:i64 = select(high_oe,ceiling_e,posval_oe)
+  miss_oe:i64 = int.sub.checked(ceiling_e,val_oe)
+  err_oe:i64 = select(expect_high,miss_oe,val_oe)
+  pos_ne:usize = int.add.checked(pos_oe,step)
+  code_ne:u64 = buffer.load.u64.le(buf,pos_ne)
+  raw_ne:i64 = int.cast(code_ne) {"mode":"wrap"}
+  low_ne:bool = compare.ge(floor,raw_ne)
+  posval_ne:i64 = select(low_ne,floor,raw_ne)
+  high_ne:bool = compare.ge(posval_ne,ceiling_e)
+  val_ne:i64 = select(high_ne,ceiling_e,posval_ne)
+  miss_ne:i64 = int.sub.checked(ceiling_e,val_ne)
+  err_ne:i64 = select(expect_high,miss_ne,val_ne)
+  okd:bool = compare.ge(err_od,err_nd)
+  oke:bool = compare.ge(err_oe,err_ne)
+  good:bool = bool.and(okd,oke)
+  stay:bool = bool.and(good,safe)
+  better_a:bool = compare.gt(err_od,err_nd)
+  better_b:bool = compare.gt(err_oe,err_ne)
+  imp_a:bool = bool.or(changed_a,better_a)
+  imp_b:bool = bool.or(changed_b,better_b)
+  next:usize = int.add.checked(pos_ne,step)
+  endbuf:usize = buffer.len(buf)
+  full:bool = compare.eq(next,endbuf)
+  branch full choose(buf,reply,stay,imp_a,imp_b) observe(buf,reply,next,stay,imp_a,imp_b)
+block choose(ins:readbuf,result:mutbuf,intact:bool,hit_a:bool,hit_b:bool)
+  both:bool = bool.and(hit_a,hit_b)
+  take:bool = bool.and(intact,both)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  z:u64 = const() {"value":0}
+  o:u64 = const() {"value":1}
+  old_selector:u64 = buffer.load.u64.le(ins,at0)
+  old_bias:u64 = buffer.load.u64.le(ins,at1)
+  new_selector:u64 = buffer.load.u64.le(ins,at2)
+  new_bias:u64 = buffer.load.u64.le(ins,at3)
+  selector:u64 = select(take,new_selector,old_selector)
+  nextbias:u64 = select(take,new_bias,old_bias)
+  adopted:u64 = select(take,o,z)
+  _ = buffer.store.u64.le(result,at0,selector)
+  _ = buffer.store.u64.le(result,at1,nextbias)
+  _ = buffer.store.u64.le(result,at2,adopted)
+  done:u32 = const() {"value":0}
+  ret(done)
+end

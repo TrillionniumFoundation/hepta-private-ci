@@ -1,0 +1,83 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_ternary_carry
+fn quantized_head(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  pos0:usize = const() {"value":0}
+  jump row(data,out,pos0,pos0)
+block row(src:readbuf,dst:mutbuf,begin:usize,answer:usize)
+  eight:usize = const() {"value":8}
+  zero:i64 = const() {"value":0}
+  groupbits:u64 = buffer.load.u64.le(src,begin)
+  groups:i64 = int.cast(groupbits) {"mode":"wrap"}
+  atbias:usize = int.add.checked(begin,eight)
+  biasbits:u64 = buffer.load.u64.le(src,atbias)
+  bc:i64 = int.cast(biasbits) {"mode":"wrap"}
+  atprior:usize = int.add.checked(atbias,eight)
+  priorbits:u64 = buffer.load.u64.le(src,atprior)
+  code:i64 = int.cast(priorbits) {"mode":"wrap"}
+  atfirst:usize = int.add.checked(atprior,eight)
+  jump group(src,dst,atfirst,answer,groups,bc,code,zero,zero)
+block group(gs:readbuf,gd:mutbuf,gp:usize,gy:usize,gn:i64,gb:i64,gc:i64,gm:i64,gr:i64)
+  width:i64 = const() {"value":20}
+  stride:usize = const() {"value":8}
+  trits:u64 = buffer.load.u64.le(gs,gp)
+  word:i64 = int.cast(trits) {"mode":"wrap"}
+  gp1:usize = int.add.checked(gp,stride)
+  jump term(gs,gd,gp1,gy,gn,gb,gc,gm,gr,width,word)
+block term(ts:readbuf,td:mutbuf,tp:usize,ty:usize,tn:i64,tb:i64,tc:i64,tm:i64,tr:i64,remain:i64,pack:i64)
+  step:usize = const() {"value":8}
+  unit:i64 = const() {"value":1}
+  base:i64 = const() {"value":3}
+  coeffbits:u64 = buffer.load.u64.le(ts,tp)
+  coeff:i64 = int.cast(coeffbits) {"mode":"wrap"}
+  tp1:usize = int.add.checked(tp,step)
+  valuebits:u64 = buffer.load.u64.le(ts,tp1)
+  val:i64 = int.cast(valuebits) {"mode":"wrap"}
+  tp2:usize = int.add.checked(tp1,step)
+  prod:i64 = int.mul.checked(val,coeff)
+  digit:i64 = int.rem.checked(pack,base)
+  rho:i64 = int.sub.checked(digit,unit)
+  adj:i64 = int.mul.checked(val,rho)
+  m1:i64 = int.add.checked(tm,prod)
+  r1:i64 = int.add.checked(tr,adj)
+  pack1:i64 = int.div.checked(pack,base)
+  rem1:i64 = int.sub.checked(remain,unit)
+  doneword:bool = compare.eq(remain,unit)
+  branch doneword nextgroup(ts,td,tp2,ty,tn,tb,tc,m1,r1) term(ts,td,tp2,ty,tn,tb,tc,m1,r1,rem1,pack1)
+block nextgroup(ns:readbuf,nd:mutbuf,np:usize,ny:usize,nn:i64,nb:i64,nc:i64,nm:i64,nr:i64)
+  single:i64 = const() {"value":1}
+  less:i64 = int.sub.checked(nn,single)
+  donegroups:bool = compare.eq(nn,single)
+  branch donegroups emit(ns,nd,np,ny,nb,nc,nm,nr) group(ns,nd,np,ny,less,nb,nc,nm,nr)
+block emit(es:readbuf,ed:mutbuf,ep:usize,ey:usize,bias:i64,prior:i64,mass:i64,adjust:i64)
+  eightb:usize = const() {"value":8}
+  q:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  six:i64 = const() {"value":6}
+  shift:i64 = const() {"value":1152921504606846976}
+  origin:i64 = const() {"value":68719476736}
+  shifted:i64 = int.add.checked(mass,shift)
+  rawq:i64 = int.div.checked(shifted,q)
+  rawbase:i64 = int.sub.checked(rawq,origin)
+  direct:i64 = int.add.checked(rawbase,bias)
+  twice:i64 = int.add.checked(mass,mass)
+  ext:i64 = int.add.checked(twice,adjust)
+  pos:i64 = int.add.checked(ext,shift)
+  amp:i64 = int.div.checked(pos,q)
+  pre:i64 = int.sub.checked(amp,origin)
+  restored:i64 = int.add.checked(pre,half)
+  mixed:i64 = int.mul.checked(restored,six)
+  plus:i64 = int.mul.checked(prior,q)
+  exact:i64 = int.add.checked(mixed,plus)
+  vdirect:u64 = int.cast(direct) {"mode":"wrap"}
+  vexact:u64 = int.cast(exact) {"mode":"wrap"}
+  _ = buffer.store.u64.le(ed,ey,vdirect)
+  ey1:usize = int.add.checked(ey,eightb)
+  _ = buffer.store.u64.le(ed,ey1,vexact)
+  ey2:usize = int.add.checked(ey1,eightb)
+  count:usize = buffer.len(es)
+  done:bool = compare.eq(ep,count)
+  branch done finish() row(es,ed,ep,ey2)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
