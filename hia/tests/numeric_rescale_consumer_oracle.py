@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from consumer_cargo_artifacts import select_libraries
+
 from numeric_rescale_original import FIXTURES, ROOT, frozen_sources, require, sha
 
 MODULES = ("bounded", "canonical_digest", "digest", "fixed", "identity",
@@ -58,16 +60,14 @@ def build_consumers(work, directory, report):
         (types / "src" / (name + ".rs")).write_text(sources[name + ".rs.txt"])
     target = original / "target"
     commands = [command([os.environ.get("CARGO", "cargo"), "build", "--locked",
+                         "--message-format=json-render-diagnostics",
                          "--manifest-path", str(original / "Cargo.toml"),
                          "--target-dir", str(target)], work, "original-build")]
     old_binary = target / "debug/hia-numeric-rescale-original"
     dependencies = target / "debug/deps"
-    libraries = {}
-    for name in ("sha2", "serde_json"):
-        candidates = list(dependencies.glob("lib" + name + "-*.rlib"))
-        require(len(candidates) == 1, "ambiguous numeric dependency: " + name)
-        libraries[name] = candidates[0]
-        bind(inputs, candidates[0])
+    libraries = select_libraries(
+        commands[0], original, dependencies, ("sha2", "serde_json"), inputs,
+        "ambiguous numeric dependency: {name}")
     rustc = os.environ.get("RUSTC", "rustc")
     current = work / "current-consumer"
     (current / "src").mkdir(parents=True)
