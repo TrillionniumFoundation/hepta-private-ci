@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   numerical:
-    name: Three HCSN numerical modules
+    name: HCSN numerical modules and interval continuation
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -89,6 +89,9 @@ jobs:
             tools/hcsn/time_ordered_flow_20261230/qualify.py \
             tools/hcsn/time_ordered_flow_20261230/independent_review.py \
             tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/sequence.py \
+            tools/hcsn/time_ordered_flow_20261230/qualify_sequence.py \
+            tools/hcsn/time_ordered_flow_20261230/SEQUENCE_PROTOCOL.json \
             tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py \
             tools/hcsn/rollover_oracle_20261228/oracle.py \
             tools/hcsn/theta_memory_20261229/memory.py \
@@ -133,6 +136,14 @@ jobs:
           python -B -m tools.hcsn.time_ordered_flow_20261230.independent_review \
             --output "$HCSN_RESULTS/independent.json" \
             2>&1 | tee "$HCSN_RESULTS/independent.log"
+
+      - name: Qualify interval continuation and cold process recovery
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence \
+            --output "$HCSN_RESULTS/sequence.json" \
+            2>&1 | tee "$HCSN_RESULTS/sequence.log"
 
       - name: Preserve results and failure output
         if: always()

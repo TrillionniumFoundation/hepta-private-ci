@@ -6,15 +6,16 @@
 
 Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。有限维概率流可微，固定特征中的部分参数能直接构造或反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
 
-这次没有从零重复编写已有的 CTMC、Erlang 恢复、首达重置或原生静态传播。新增并运行了三项数值研究，完成全仓元数据盘点和关键模块内容审阅，保留全部负面结果，并通过 HeptaRuntime 在 Colab CPU 复核冻结源码。
+这次新增并运行了三项数值研究，以及严格区间初态的跨 Plan 续算扩展；完成全仓元数据盘点和关键模块内容审阅，并通过 HeptaRuntime 在 Colab CPU 复核冻结源码。已有的 CTMC、Erlang 恢复、首达重置和原生静态传播直接复用，全部负面结果保留。
 
 | 本轮新增 | 实际产出 | 验证范围 |
 |---|---|---|
 | 股权 killed-resolvent 等价表达 | [源码](../../tools/hcsn/resolvent_flow_20261230/)、[推导](RESOLVENT_THEORY.zh.md) | A7、Green 积分、接缝、高精度值与导数 |
 | Q4 正谱记忆与全时间后验界 | [源码](../../tools/hcsn/theta_variable_projection_20261230/)、[报告](THETA_PFT_REVIEW.zh.md) | 固定 F64 参数对应的精确实核、同状态数对照 |
 | 连续仿射时间传播与概率包络 | [源码及证明](../../tools/hcsn/time_ordered_flow_20261230/README.md)、[独立审查](TIME_FLOW_REVIEW.zh.md) | 保守有限生成元、指定初态、时间冻结及数值误差 |
+| 区间初态的跨 Plan 续算 | [sequence.py](../../tools/hcsn/time_ordered_flow_20261230/sequence.py)、[证明与独立审查](SEQUENCE_THEORY.zh.md) | 精确 simplex-box、固定外部计划、冷进程恢复 |
 
-三个阶段分别发布为 [#8873](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8873)、[#8874](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8874)、[#8877](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8877)。总报告、完整盘点元数据、云端结果和专项工作流随整合提交发布。GitHub 必需检查与实际合并状态应查看对应 PR；计算通过不替代仓库门禁。
+三个阶段分别发布为 [#8873](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8873)、[#8874](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8874)、[#8877](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8877)。总报告、完整盘点元数据、云端结果、区间续算及专项工作流随 [整合 PR #8879](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8879) 发布。该 PR 已启用自动合并；GitHub 必需检查与实际合并状态以实时 PR 为准，计算通过不替代仓库门禁。
 
 ## 2. 审计究竟覆盖什么
 
@@ -25,6 +26,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 - [REPOSITORY_AUDIT.zh.md](REPOSITORY_AUDIT.zh.md)：实现地图、历史证据、去重与 blocker。
 - [FULL_TREE_MANIFEST.json](audit/FULL_TREE_MANIFEST.json)：35,233 项完整清单分块及哈希。
 - [CENSUS_SUMMARY.json](audit/CENSUS_SUMMARY.json)、[REVIEWED_SOURCES.json](audit/REVIEWED_SOURCES.json)、[HCSN_BRANCHES.json](audit/HCSN_BRANCHES.json)：覆盖范围和来源。
+- [BASE_DELTA_REVIEW.zh.md](BASE_DELTA_REVIEW.zh.md)：从固定全树快照到发布基线的全部 35 个新增文件审阅，另核对真实解码器源码绑定；原快照计数与这次差量分开记录。
 
 重要既有结果：R12 完整分布模型已做 8 种子任务比较，收益与成本门没有通过；概率直接读出修复后，Alice 测试 NLL 约 2.995/2.997，仍弱于同池 bigram 的 2.377；PFT R17 的 119 次更新是手工梯度，独立 64 篇留出平均 ΔNLL=+0.01101750、尾部 CVaR ΔNLL=+0.07173769。它们来自已保存的仓库实验，本轮没有重跑或删去这些失败。
 
@@ -78,6 +80,22 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 
 36/36 都更准确，也都更昂贵。这是数值方法对照，没有学习网络、没有 SNN/Transformer 任务排名，也未证明错误减少会改善真实任务收益。
 
+### 3.4 区间初态的多段续算
+
+上一版 `enclose` 接收精确归一的点分布。新增 `sequence` 接口保留整个初态集合
+\(\{p:l\le p\le u,\sum_i p_i=1\}\)，逐段将每个基向量的严格转移包络与该集合组合；用精确贪心线性优化取得逐坐标极值，并以质量一收紧。原有 `flow.py`、单段协议和结果保持冻结。
+
+本地 **94/94** 检查通过，包含 **24 项拒绝控**；另一个审查者完成独立顶点枚举、有理二态参考及冷进程控制。实际资格覆盖如下。
+
+| 状态数 | 外部 Plan 数 | 检查的初态顶点数 | 严格基向量调用数 | 冷进程终态 |
+|---:|---:|---:|---:|---|
+| 2 | 3 | 2 | 6 | Fraction 端点完全一致 |
+| 3 | 3 | 6 | 9 | Fraction 端点完全一致 |
+| 5 | 3 | 30 | 15 | Fraction 端点完全一致 |
+| 10 | 2 | 252 | 20 | Fraction 端点完全一致 |
+
+本地整套运行约 **11.56 秒**；它解决的是区间传递和恢复正确性，没有测量训练加速。检查点只保存 Law；状态布局、后续 Plan、进度和源码身份由调用者绑定。该外包络可能随段数变宽，并有明确整数、位数与调用预算。它只适用于外部固定计划，状态反馈 Q(p) 通常不满足所需线性性；理论稿给出两态反例。[原始结果](SEQUENCE_RESULTS.local.json)、[完整证明和独立控制](SEQUENCE_THEORY.zh.md)
+
 ## 4. HeptaRuntime / Colab 跨环境复核
 
 使用原请求 `hcsn-fbd3-flow-20261230-v1` 完成计划、执行、收集与释放，未更换账号重放不确定任务。Colab CPU 执行使用 Python 3.13.18；三个子进程返回码均为零，总计算驱动墙钟 **388.388 秒**。分阶段墙钟约 8.492 秒、112.648 秒和 267.242 秒，分别对应时间流、股权和记忆。
@@ -91,15 +109,23 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 
 此处用的是 CPU；未声称 GPU/NPU 或全模态预训练。Kaggle 预检当时返回 HTTP 错误，实际云端执行走已就绪的 Colab。
 
+区间续算另用独立请求 `hcsn-fbd3-sequence-20261230-v1` 复核四件冻结源码/协议。Colab 的 **94 项检查再次全部通过**，资格耗时 **6.369 秒**，驱动总墙钟 **7.520 秒**。2/3/5/10 状态的最终 Fraction 端点与本地逐项完全一致，四组冷恢复也一致；浮点参考与计时各自保存。3 件原始产物和 4 件输入的 SHA256、字节数均已核对。
+
+第二次执行的本地调用包装器在 60 秒超时；按原请求 inspect 找回原云端成功任务，未重放计算。之后原请求 collect 完成，任务自有 runtime 已释放。完整证据见 [跨段云端结果](cloud/colab_sequence/sequence.json)、[汇总](cloud/colab_sequence/result_summary.json)、[逐件验证](cloud/colab_sequence/VALIDATION.json)及[收据](cloud/colab_sequence/RECEIPT.json)。`build_bundle.py --suite sequence` 可重新打包此四件输入。
+
 ## 5. 神经建模、BP 与直接编辑
 
 完整方案见 [MODELING.zh.md](MODELING.zh.md)：安全距离、恢复与风险读出、吸收通量、重置/年龄结构、移动边界和换钟、有限联合状态、包含记忆的敏感度方程、正速率候选与 HIA 执行条件。
 
-关键区别是：股权的 smooth-pasting 不自动属于触界风险通道；静态边界不是输入编码；默认吸收必须扩展为可重置 neuron；概率流的可微性与单路径跳跃不同。固定有限图可使用 BP，隐式边界需要非退化根。当前离散选步规划器没有 autograd，前向误差界也不是梯度误差界。
+股权的 smooth-pasting 不自动属于触界风险通道；静态边界不是输入编码；违约吸收必须扩展为可重置 neuron；概率流的可微性与单路径跳跃不同。模型稿还给出可选的风险力变换 F(2−F)：在明确的右侧 C1 条件下可跨边界一阶贴合，原始 F 仍用于概率评价；它改变校准并削弱近边界梯度，本轮未将其替换进冻结模块。[独立数学审查](MODELING_INDEPENDENT_REVIEW.zh.md)
+
+固定有限图可使用 BP，隐式边界需要非退化根。当前离散选步规划器没有 autograd，前向误差界也不是梯度误差界。
 
 直接赋权具有实际价值。可按公式构造正谱与解析核，利用已识别状态反解控制，在固定特征和可达残差上求保留约束的最小范数更新。最新 WeightCode 报告的安装新计算也值得复用其“保存构造程序、重新适配 checkpoint”的方法，而不是仅保存一个 delta。证据及新旧方法边界见 [THETA_PFT_REVIEW.zh.md](THETA_PFT_REVIEW.zh.md)。
 
 已有表示、目标信息、保留子空间、状态迁移和独立回放仍决定编辑是否可行。未知语义能力不能由不可辨识参数反演恢复；“不调用 backward”的手工梯度仍属梯度优化。端到端比较必须纳入特征生成、目标构造、编辑器推理、QR/SVD、候选搜索、回放和部署。
+
+发布基线中的 #8872 另有真实进展：冻结实际 HCSN 上游隐藏状态，只编辑末层 W、b 时，sigmoid 与 tanh 原 MSE 在统一 logits 区间 \(|z|\le\log2\)、\(|z|\le\log2/2\) 内分别凸，可接到符合条件的固定分布 NDU。预算及保护集合与这些 slab 的交集还须非空。该证明未运行真实 checkpoint 可行性诊断或编辑求解；它是保留原目标的受限凸子问题，尚非闭式解、免梯度全模型训练或收益证据。[差量审阅](BASE_DELTA_REVIEW.zh.md)
 
 ## 6. Blocker 的实际状态
 
@@ -108,6 +134,7 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 | 股权非局部等价式和数值接缝 | 已实现并复核 | 全域稳定误差与原生实现另计；不因部分更快替换所有路径 |
 | 正谱 Q4 的有限预算验收 | 已实现，三档全时间界通过 | 高精度全时间验收成本、前向舍入、学习后状态迁移 |
 | 有限仿射时间输入的传播误差 | 已推导、实现并跨环境复核 | 真实输入到 Q 的误差、非仿射驱动、移动边界和空间极限 |
+| 区间初态与固定 Plan 跨段续算 | 已实现，本地与 Colab 各 94 项及独立控制通过 | 一般闭环反馈、相关性保留、更大预算及原生部署 |
 | 统一 HCSN 网络合同 | 明确建模条件并映射现有实现 | 选定一个完整可执行对象，串联观察、时间、reset、反馈、读出与费用 |
 | 可微训练的全过程 | 固定有限 ODE 条件明确 | 连续模型敏感度误差、边界退化处理及实际训练接口 |
 | 权重编程替代 BP 的普遍优势 | 未闭合 | 同信息、同可调支持、同保留目标的独立质量/总费用比较 |
@@ -126,6 +153,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.resolvent_flow_202
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.theta_variable_projection_20261230.qualify --output /tmp/hcsn-theta-new
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify --output /tmp/hcsn-flow-new.json
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.independent_review --output /tmp/hcsn-independent-new.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence --output /tmp/hcsn-sequence-new.json
 ```
 
 使用尚不存在的输出位置。三模块依赖 NumPy、SciPy、mpmath，无需 PyTorch；环境差异记录在各结果中。专项工作流固定 Python 和依赖版本，保存候选 SHA、结果和失败输出。它提供额外数值检查，不替代仓库现有两个必需门。

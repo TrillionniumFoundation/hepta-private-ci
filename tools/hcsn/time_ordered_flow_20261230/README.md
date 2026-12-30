@@ -98,10 +98,38 @@ candidate = propagate(schedule, [1.0, 0.0])
 bounds = enclose(schedule, [1.0, 0.0])
 ```
 
-`enclose` 要求初始 binary64 概率精确归一，可用满足该条件的二进制有理质量。外部初始区间需另行实现并验证扩展；当前接口不接收区间 prior。`propagate` 允许舍入级归一偏差用于浮点续算，不会自动重归一化；其数值诊断不替代严格入口。
+`enclose` 要求初始 binary64 概率精确归一，可用满足该条件的二进制有理质量；它本身不接收区间 prior。外部初始区间与跨 Plan 严格续算由下节新增的 `sequence` 接口处理。`propagate` 允许舍入级归一偏差用于浮点续算，不会自动重归一化；其数值诊断不替代严格入口。
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify --output /absolute/new-result.json
 ```
 
 来源：R12 的 [有限状态模型和命题](../unified_cell_r12_20261031/theory/PROPOSITIONS.md)；既有 [有理 uniformization 方法](../../../research/wsp_continuation_20261226_29b5/robust_law_identifiability/qualify_law_ambiguity.py)。本轮贡献是连续仿射输入的误差控制及其与完整区间传播的组合。
+
+## 7. 区间初态、跨 Plan 续算与冷进程恢复
+
+新增 `sequence.py` 将上述严格传播器扩展到外部固定的多段 Plan。它保持冻结的 `flow.py` 不变，以不可变 Fraction 端点表示
+\(\mathcal P=\{p:l\le p\le u,\;\sum_i p_i=1\}\)。每个 Plan 对所有单位初态调用 `enclose` 得到随机转移矩阵的逐元素包络，再对每列在 \(\mathcal P\) 上求精确线性极值。剩余质量按成本排序分配，随后利用总质量为一收紧坐标。证明和范围见 [SEQUENCE_THEORY.zh.md](../../../research/hcsn_free_boundary_flow_20261230/SEQUENCE_THEORY.zh.md)。
+
+```python
+from fractions import Fraction as F
+from tools.hcsn.time_ordered_flow_20261230.sequence import Law, advance, dumps, loads
+
+initial = Law((F(99, 1000), F(899, 1000)),
+              (F(101, 1000), F(901, 1000)))
+first = advance(initial, (schedule,))
+restored = loads(dumps(first))
+second = advance(restored, (schedule,))
+```
+
+既不把区间中点归一化，也不在组合时额外除以 2。输出是外包络；丢弃跨坐标相关性可能使多段区间变宽。该路径需要每段每个基向量各调用一次严格传播，不能当作低费用的浮点推进。`dumps/loads` 只保存 Law、维度和格式；调用者须另行绑定 Plan 序列、续算位置、状态布局和源码身份。
+
+本地资格的 94 项检查全部通过，其中有 24 项拒绝控。2/3/5/10 状态案例分别检查了 2/6/30/252 个初态顶点，四组冷进程续算均与整段执行得到完全相同的 Fraction 端点。独立 DOP853 及 90 位两态积分因子参考提供有限数值对照，严格成立仍由组合证明和基础 `enclose` 合同支持；没有把数值参考称为一般严格真值。
+
+默认资源合同：2–16 状态、每次不超过 16 个 Plan、128 次基向量调用和 1,024 个 basis×midpoint 步；Plan 输入有理数限 128 bits，Law 端点限 4,096 bits，JSON 限 128 KiB。超限明确拒绝。`fixed_steps` 计划可能大于其记录的 tolerance，组合继续使用其真实 bound；不能把调用成功当作容差已经满足。
+
+此接口不适用于随真实未知概率状态而变化的闭环计划。对同一固定计划，随机转移对初始分布线性；依赖状态的生成元通常不满足这个条件。完整闭环模型仍需其他误差分析。
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence --output /absolute/new-sequence-result.json
+```

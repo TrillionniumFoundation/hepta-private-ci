@@ -2,6 +2,8 @@
 
 日期：2026-12-30。固定基线：[8de88fd39f823b7707b6906dbe7892b8855b20dd](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8de88fd39f823b7707b6906dbe7892b8855b20dd)，根树 977c81d6b1f66717767f2c4cbc41b0ed875a9970。本报告的历史结果来自该基线的保存材料；阅读、元数据核查和公式审阅不计作新的模型训练。
 
+发布前另审阅到 c6638a0f5c1438fca7316b7ab20d50e26e0f0961 的完整差量：6 个提交、35 个新增文件，原有文件未改。该批真实 sigmoid/tanh 解码器的受限 MSE 凸域是相关理论进展，已在 [BASE_DELTA_REVIEW.zh.md](BASE_DELTA_REVIEW.zh.md) 单列。下文全树计数与 53 份来源均继续对应原固定快照，未混入差量或宣称已经诊断实际 checkpoint。
+
 ## 1. 结论
 
 HCSN 的核心思路已有多条可执行研究实现：完整 He–Xiong 金融特征、有限分布状态的首达/恢复/重置、参数梯度、直接读出编辑、theta 正指数记忆和限定 HIA 原语。当前有价值的工作是连接具体接口、修补数值误差并验证独立任务收益。一般 CTMC、Erlang 恢复、矩阵指数拼接和阶乘矩不应重复记为首次闭合。
