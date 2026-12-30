@@ -1,0 +1,33 @@
+--- v2/transport_io.py
++++ v3/transport_io.py
+@@ -158,7 +158,7 @@
+         "provider_streams_must_be_measured_after_collect": True,
+         "passed": False}
+     manifest["passed"] = bool(receipt["scientific_passed"] and receipt["source_unchanged"]
+-                                  and not receipt.get("primary_error"))
++                                  and receipt.get("primary_error") is None)
+     for _ in range(20):
+         raw = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2,
+                           allow_nan=False) + "\n").encode()
+--- v2/BUILD_BUNDLE.py
++++ v3/BUILD_BUNDLE.py
+@@ -110,7 +110,7 @@
+                  "IMPORT_AND_IDENTITY_READBACK_V1.json", "PATH_RELOCATION_V1.json",
+                  "CAPACITY_PROOF_V1.json", "INSTALLED_CONTRACT_READBACK_V1.json",
+                  "SOURCE_BASIS_V1.json", "TRANSPORT_DERIVATION_V1.patch",
+-                 "REVISION_V2.patch", "REVISION_V2.json"):
++                 "REVISION_V2.patch", "REVISION_V2.json", "REVISION_V3.patch", "REVISION_V3.json"):
+         item = identity(transport / name)
+         entries.append(("metadata/transport/" + name, exact(item), item))
+     entries.append(("metadata/transport/TRANSPORT_SOURCE_FREEZE_V1.json", freeze_raw,
+--- v2/BUILD_CONFIG_V1.json
++++ v3/BUILD_CONFIG_V1.json
+@@ -4,7 +4,7 @@
+     "compute_choice_prefix_work/artifacts/compute_prefix_transport.zip",
+     "compute_choice_prefix_work/artifacts/delivery_manifest.json"
+   ],
+-  "bundle_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/compute_choice_prefix_public_bundle_v2",
++  "bundle_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/compute_choice_prefix_public_bundle_v3",
+   "execution_freeze": {
+     "bytes": 42574,
+     "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/compute_choice_prefix_transport_source_v1/SOURCE_FREEZE_EXECUTION_V1.json",
