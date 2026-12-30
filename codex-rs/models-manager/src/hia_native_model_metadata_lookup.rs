@@ -23,9 +23,8 @@ enum ReplyError {
 pub(crate) fn select_index(model: &str, candidates: &[ModelInfo]) -> Option<usize> {
     let request = encode_request(model, candidates);
     let mut reply = [0_u8; REPLY_BYTES];
-    let written =
-        codex_utils_hia_native::model_metadata_lookup(&request, &mut reply, &mut [])
-            .unwrap_or_else(|error| panic!("HIA model metadata lookup ABI failed: {error}"));
+    let written = codex_utils_hia_native::model_metadata_lookup(&request, &mut reply, &mut [])
+        .unwrap_or_else(|error| panic!("HIA model metadata lookup ABI failed: {error}"));
     admit(model, candidates, request.len(), &reply, written)
         .unwrap_or_else(|error| panic!("HIA model metadata lookup reply failed: {error:?}"))
 }

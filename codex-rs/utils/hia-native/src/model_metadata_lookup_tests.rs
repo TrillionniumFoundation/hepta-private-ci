@@ -80,7 +80,10 @@ fn utf8_validation_rejects_noncanonical_sequences_before_output_capacity() {
     for value in ["", "\0", "é", "€", "😀", "\u{10ffff}", "a\u{301}"] {
         let request = frame(value.as_bytes(), &[value.as_bytes()]);
         let mut output = [0_u8; 64];
-        assert_eq!(model_metadata_lookup(&request, &mut output, &mut []), Ok(64));
+        assert_eq!(
+            model_metadata_lookup(&request, &mut output, &mut []),
+            Ok(64)
+        );
         assert_eq!(word(&output, 8), 1);
         assert_eq!(word(&output, 16), 0);
         assert_eq!(word(&output, 24), value.len() as u64);
@@ -89,7 +92,11 @@ fn utf8_validation_rejects_noncanonical_sequences_before_output_capacity() {
 
 #[test]
 fn actual_extent_and_result_status_admission_remain_exact() {
-    for buffer in [NativeBuffer::Source, NativeBuffer::Output, NativeBuffer::Workspace] {
+    for buffer in [
+        NativeBuffer::Source,
+        NativeBuffer::Output,
+        NativeBuffer::Workspace,
+    ] {
         assert_eq!(checked_extent(buffer, 0), Ok(0));
         assert_eq!(
             checked_extent(buffer, isize::MAX.unsigned_abs()),

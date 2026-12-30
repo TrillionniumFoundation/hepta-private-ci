@@ -19,9 +19,8 @@ fn candidate(slug: &str, display: &str, priority: i32) -> ModelInfo {
 fn actual_reply(query: &str, candidates: &[ModelInfo]) -> (Vec<u8>, [u8; REPLY_BYTES], u32) {
     let request = encode_request(query, candidates);
     let mut reply = [0xa5_u8; REPLY_BYTES];
-    let written =
-        codex_utils_hia_native::model_metadata_lookup(&request, &mut reply, &mut [])
-            .unwrap_or_else(|error| panic!("native lookup: {error}"));
+    let written = codex_utils_hia_native::model_metadata_lookup(&request, &mut reply, &mut [])
+        .unwrap_or_else(|error| panic!("native lookup: {error}"));
     (request, reply, written)
 }
 
@@ -106,10 +105,7 @@ fn namespace_retry_uses_one_ascii_segment_and_preserves_utf8_bytes() {
 
 #[test]
 fn original_construction_overrides_and_unknown_metadata_remain_complete() {
-    let candidates = [
-        candidate("gpt", "short", 3),
-        candidate("gpt-5", "long", 4),
-    ];
+    let candidates = [candidate("gpt", "short", 3), candidate("gpt-5", "long", 4)];
     let config = ModelsManagerConfig {
         model_context_window: Some(4096),
         model_auto_compact_token_limit: Some(2048),
@@ -245,14 +241,18 @@ fn actual_reply_extent_request_echo_index_and_offset_are_admitted_strictly() {
     }
     let (empty_request, empty_reply, empty_written) = actual_reply("unknown", &[]);
     assert_eq!(
-        admit("unknown", &[], empty_request.len(), &empty_reply, empty_written),
+        admit(
+            "unknown",
+            &[],
+            empty_request.len(),
+            &empty_reply,
+            empty_written
+        ),
         Ok(None)
     );
     for (at, value) in [(16, 0_u64), (24, 1), (56, 1)] {
         let mut changed = empty_reply;
         changed[at..at + 8].copy_from_slice(&value.to_le_bytes());
-        assert!(
-            admit("unknown", &[], empty_request.len(), &changed, empty_written).is_err()
-        );
+        assert!(admit("unknown", &[], empty_request.len(), &changed, empty_written).is_err());
     }
 }
