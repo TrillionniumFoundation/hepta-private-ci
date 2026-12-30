@@ -1,0 +1,51 @@
+{
+  "schema": "finite-fuel-nonlinear-bellman-proof-contract-v1",
+  "status": "PAPER_THEOREM_SOURCE_ONLY",
+  "assumptions": {
+    "finite_nonempty_states": true,
+    "finite_nonempty_actions_fixed_independent_of_v": true,
+    "integer_fuel_nonnegative": true,
+    "domain": "nonempty bounded closed rectangle",
+    "Flow": "same-fuel monotone and uniformly sup-Lipschitz kappa < 1 on the entire domain",
+    "Reset": "single unit child of strictly lower fuel minus fixed cost",
+    "Stop": "constant with respect to v"
+  },
+  "invariance": {
+    "B": "T(D) subset D",
+    "A": "each action maps D into its coordinate interval",
+    "relation": "A implies B; A is sufficient for all policy evaluations, not necessary for Bellman fixed-point existence"
+  },
+  "definitions": {
+    "c": "1/(1-kappa)",
+    "w_i": "fuel_i+c",
+    "C": "max fuel+c",
+    "alpha": "1-1/C"
+  },
+  "results": {
+    "weighted_contraction": "alpha",
+    "Bellman_existence_unique": "under B",
+    "posterior": "|V*_i-v_i| <= w_i epsilon, hence sup <= C epsilon",
+    "posterior_basis": "maximum-ratio argument with domain-internal x,y; no v plus/minus epsilon w",
+    "constant_sharp": true,
+    "optimal_deterministic_feedback": "for the registered recursive objective; under A all policies have same-domain values",
+    "policy_improvement": "T_pi_prime V_pi >= V_pi; strict coordinate gives strict improvement there",
+    "weaker_improvement_under_B": "known V_pi in D and [V_pi,V*] invariant for the improved policy",
+    "sigma_greedy_gap": "0 <= V* - V_pi <= w(2 epsilon + sigma), conditional on V_pi existing in D",
+    "finite_exact_policy_changes": "at most product(action counts)-1, assuming exact policy evaluation and zero Bellman residual stopping"
+  },
+  "exclusions": [
+    "No domain-external shift/extension",
+    "No automatic un-clipped objective equivalence",
+    "No arbitrary weighted Reset or clipped derivative admission for unit-Reset adjoint source",
+    "No ordinary derivative at hard-max ties",
+    "No neural-parameter global optimum",
+    "No law calibration/state sufficiency/hardware claim"
+  ],
+  "numerical_qualification": "epsilon and sigma are true full-action residual/greedy-defect bounds; approximate operator error needs separate uniform evidence",
+  "actual": null,
+  "mathematical_programs_executed": false,
+  "H_calls": 0,
+  "local_execution": false,
+  "Git_tree_commit_ref_PR_changes": false,
+  "parent_instruction_basis": "Explicit root task assumptions and proposed constants; theorem proved independently, not by quoting the earlier linear adjoint theorem"
+}

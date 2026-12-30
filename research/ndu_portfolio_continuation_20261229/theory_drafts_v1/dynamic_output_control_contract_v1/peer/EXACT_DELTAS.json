@@ -1,0 +1,162 @@
+{
+  "schema": "exact-source-line-differences-v1",
+  "line_model": "LF split with trailing empty entry; 1-based starts",
+  "deltas": [
+    {
+      "before": "bb65d6e0a2ae0df33054fdefbeb3e407e3e7c439",
+      "after": "d850246daa6e4f478ce2ddadcb67ef39a7d01ec9",
+      "hunk_count": 11,
+      "hunks": [
+        {
+          "before_start_line": 3,
+          "after_start_line": 3,
+          "before": [
+            "状态：SOURCE_ONLY_CONDITIONAL_THEORY。作者 /root/ndu_theory_resume。本文无新数值、采样、模型、训练、H、云或项目执行；actual=null。只创建可审阅文字与 Git blob，不改变任何旧源或 ref。"
+          ],
+          "after": [
+            "状态：SOURCE_ONLY_CONDITIONAL_THEORY，bb65作者稿的独立修订。作者 /root/ndu_theory_resume。本文无新数值、采样、模型、训练、H、云或项目执行；actual=null，root_final_review=null。完整保留旧bb65及更早07d689草稿；本版只创建可审阅文字与 Git blob，不改变任何旧源或 ref。"
+          ]
+        },
+        {
+          "before_start_line": 44,
+          "after_start_line": 44,
+          "before": [
+            "p_i是当前state/action下的联合结果概率，sum p_i=1；四模态相关性包含在这个联合law内。r为预算扣减向量；c为效用单位费用，可由预声明价表乘真实资源构成。已知开始费用c_pre在当前点扣，结果相关结束费用c_post_i属于同一结果。合法动作要求每个正概率结果满足预算和可达Stop条件。预算只减真实未折扣资源，绝不把“剩余预算”再次作为费用扣除。"
+          ],
+          "after": [
+            "p_i是当前state/action下的联合结果概率，sum p_i=1；四模态相关性包含在这个联合law内。本规范明确要求全部资源扣减r_setup、r_pre、r_post_i、r_stop、r_reset逐坐标有限且非负；全部效用费用c_setup、c_pre、c_post_i、c_stop、c_reset有限且非负。质量g可正可负，但须有有限界。r为预算扣减向量；c为效用单位费用，可由预声明非负价表乘真实资源构成；这不把资源单位与效用单位混为一谈。已知开始费用c_pre在当前点扣，结果相关结束费用c_post_i属于同一结果。合法动作要求每个正概率结果满足预算和可达Stop条件。预算只减真实未折扣资源，绝不把“剩余预算”再次作为费用扣除。若另研究补贴或signed cost，必须另给相应不变域，不能沿用第6节的非负费用上界。"
+          ]
+        },
+        {
+          "before_start_line": 74,
+          "after_start_line": 74,
+          "before": [
+            "gamma=(1+rho h)^(-1)，rho>0；令kappa=gamma<1。所有质量和费用有限，资源与动作身份冻结。设S(s)=g(s)-c_stop(s)。"
+          ],
+          "after": [
+            "gamma=(1+rho h)^(-1)，rho>0；令kappa=gamma<1。质量有限，费用与资源扣减满足第2节的有限非负假设，资源与动作身份冻结。设S(s)=g(s)-c_stop(s)。"
+          ]
+        },
+        {
+          "before_start_line": 111,
+          "after_start_line": 111,
+          "before": [
+            "以下扩展覆盖固定h、有限state/action、同层允许循环的情形；它不自动证明真实无限状态400state系统满足条件。设D为有限维空间中的同一非空闭长方体（也允许D=R^d），每个状态i的每个合法action都将D映入对应的坐标区间D_i，因此全部完整策略Tpi和max Bellman T都在D上自映射；每个Flow只读取本fuel或更低fuel，单调，sup范数Lipschitz<=kappa<1；每个Reset以单位系数读取严格较低fuel的值；Stop为固定标量。动作集/合法mask不依赖正在求解的值数组。"
+          ],
+          "after": [
+            "以下扩展覆盖固定h、有限state/action、同层允许循环的情形；它不自动证明真实无限状态系统满足条件。设D为有限维空间中的同一非空闭长方体（也允许D=R^d），每个状态i的每个合法action都将D映入对应的坐标区间D_i，因此全部完整策略Tpi和max Bellman T都在D上自映射；每个Flow只读取本fuel或更低fuel，单调，sup范数Lipschitz<=kappa，且0<=kappa<1；空Flow集合可以取kappa=0。每个Reset以单位系数读取严格较低fuel的值；Stop为固定标量。动作集/合法mask不依赖正在求解的值数组。这里D是值数组域，K始终表示reset fuel上限。"
+          ]
+        },
+        {
+          "before_start_line": 119,
+          "after_start_line": 119,
+          "before": [
+            "关键域条件：D=[0,1]、Stop=0、Flow(v)=v/2-1时，max Bellman在D上恒为0，但始终Flow的固定点是-2，不在D。这是精确纸面反例，没有运行。只有“最优max结果留在K”不够；任意固定次优policy可能跌出K。若用signed G0，必须证明每个相关Tpi也留在其合法保序域。不能借Stop托住最优值后把次优policy也宣称在盒内。本文规范Gplus在全R^d单调，可直接取D=R^d；若实现有clip，clip必须是目标的一部分，且也需要检查同一完整映射的自映射条件。"
+          ],
+          "after": [
+            "关键域条件：D=[0,1]、Stop=0、Flow(v)=v/2-1时，max Bellman在D上恒为0，但始终Flow的固定点是-2，不在D。这是精确纸面反例，没有运行。只有“最优max结果留在D”不够；任意固定次优policy可能跌出D。若用signed G0，必须证明每个相关Tpi也留在其合法保序域。不能借Stop托住最优值后把次优policy也宣称在盒内。本文规范Gplus在全R^d单调，可直接取D=R^d；若实现有clip，clip必须是目标的一部分，且也需要检查同一完整映射的自映射条件。"
+          ]
+        },
+        {
+          "before_start_line": 135,
+          "after_start_line": 135,
+          "before": [
+            "唯一方程解还须连接明确的无限期目标。对于本稿有限state、有限费用的Gplus-gamma规范，设S_min/S_max为全部Stop值的界，cF为c_pre+gamma c_post的共同上界，cR为Reset费用上界，令"
+          ],
+          "after": [
+            "唯一方程解还须连接明确的无限期目标。对于本稿有限state、有限非负费用的Gplus-gamma规范，设S_min/S_max为全部Stop值的界，cF=max_{s,a,i}(c_pre(s,a)+gamma c_post(s,a,i))，cR=max_{s,z}c_reset(s,z)；空费用集合取0。这些量有限且非负，令"
+          ]
+        },
+        {
+          "before_start_line": 137,
+          "after_start_line": 137,
+          "before": [
+            "则每个完整policy在各fuel的盒[L_k,U]内自映射：Flow由gamma L_k-cF>=L_k及gamma U<=U控制，Reset由L_(k-1)-cR=L_k控制，Stop亦在盒内。这是全policy不变盒的实际证明，未借最优Stop替次优policy托底。若一次Reset下降多级，L_child-cR>=L_parent仍成立。所有层强行共用[-M,0]通常不能容纳付费Reset；本稿使用分层下界，不删除费用。"
+          ],
+          "after": [
+            "则每个完整policy在各fuel的盒[L_k,U]内自映射：Flow下界为gamma L_k-cF>=L_k；由c_pre,c_post_i>=0，上界不超过gamma U<=U。Reset下界由L_(k-1)-cR=L_k控制，上界由c_reset>=0保证不超过U；Stop亦在盒内。这是全policy不变盒的实际证明，未借最优Stop替次优policy托底。若一次Reset下降多级，L_child-cR>=L_parent仍成立。所有层强行共用[-M,0]通常不能容纳付费Reset；本稿使用分层下界，不删除费用。非负费用不是可省略的行文：若gamma=1/2、Stop=0、c_pre=-1、c_post=0，始终Flow的固定点为2，不在按上述形式得到的[0,0]中。该反例保留为旧bb65只写“有限费用”的修订依据。"
+          ]
+        },
+        {
+          "before_start_line": 234,
+          "after_start_line": 234,
+          "before": [
+            "如实施main V2作为Flow adapter，其局部child系数是chi_clip q/H'(u)，law项是chi_clip psi/H'(u)，费用项为-chi_clip dc/H'(u)；在clip内部chi_clip=1，饱和区为0，边界需方向导数约定。其kappa可取[1+h(rho-lambda)]^-1。停止/重置另按实际规范登记，不能自动给Reset同样折扣或clip。本稿Reset未clip，child导数为1；若后继另选clipped Reset，饱和区导数是0、边界须单侧/方向导数，不能再无条件复用unit-Reset adjoint。固定Stop使整个Bellman不现金可加。"
+          ],
+          "after": [
+            "如实施main V2作为Flow adapter，必须使用其原h=1规范：Phi=m-beta(sqrt(1+Var)-1)，H(u)=(1+rho)u+lambda logcosh(u)，rho>lambda>=0。其局部child系数是chi_clip q/H'(u)，law项是chi_clip psi/H'(u)，费用项为-chi_clip dc/H'(u)；在clip内部chi_clip=1，饱和区为0，边界需方向导数约定。该原profile的kappa可取(1+rho-lambda)^(-1)，不能直接插入本文任意h。若另定义H_h(u)=(1+h rho)u+h lambda logcosh(u)，相应界才是[1+h(rho-lambda)]^(-1)，且还须另定义与之配对的风险算子、费用时钟和目标身份；这不是已读main V2原式。停止/重置另按实际规范登记，不能自动给Reset同样折扣或clip。本稿Reset未clip，child导数为1；若后继另选clipped Reset，饱和区导数是0、边界须单侧/方向导数，不能再无条件复用unit-Reset adjoint。固定Stop使整个Bellman不现金可加。"
+          ]
+        },
+        {
+          "before_start_line": 240,
+          "after_start_line": 240,
+          "before": [
+            "可借用的数学形状是：在固定state、固定critic和同一联合噪声下，真实simultaneous exposure改变漂移和协方差。若线性终值"
+          ],
+          "after": [
+            "可借用的数学形状是固定state、固定critic和同一联合噪声下的真实simultaneous exposure。先给不依赖signed支持合法性的结论：固定有限p、h>0、beta>=0；每个原子Y_i(alpha)=a_i+b_i dot alpha仿射；A为非空紧凸份额域，c:A->R为有限、凸、下半连续费用。则",
+            "F(alpha)=Gplus(p,(Y_i(alpha))_i)-h c(alpha)",
+            "在整个A上凹、上半连续，并取得最大值。证明：对每个可行(q,tau)，q dot Y(alpha)+h(beta-tau)是alpha的仿射函数，故(1)的逐点下确界凹；减去凸费用仍凹。由(2)，Gplus复合仿射Y是连续函数；-h c上半连续，故F上半连续，紧性给最大值。全A凹性来自固定p与仿射原子，并非来自把非法signed权重逐点删掉。此证明允许名义概率为0。",
+            "",
+            "作为闭式特例，取固定有限噪声xi_i及其同一个p，E_p xi=0、Cov_p xi=I，"
+          ]
+        },
+        {
+          "before_start_line": 242,
+          "after_start_line": 246,
+          "before": [
+            "E xi=0、Cov xi=I，成本h c(alpha)，且(3)的最优q合法，则",
+            "[G0(Y_alpha)-h c(alpha)-w]/h"
+          ],
+          "after": [
+            "且原signed(3)的q在整个A上一致合法，则Gplus=G0并有",
+            "[Gplus(Y_alpha)-h c(alpha)-w]/h"
+          ]
+        },
+        {
+          "before_start_line": 246,
+          "after_start_line": 250,
+          "before": [
+            "c凸时此固定critic子问题凹，因为sqrt(1+alpha^T Q alpha)是(1,Q^(1/2)alpha)的欧氏范数；若还要求c在紧simplex上下半连续（例如连续）且可行集非空，则目标上半连续，最优可取得。只有凸性而没有该边界正则不能保证取得；强凹、唯一性和边界KKT条件另核。sqrt二次近似的精确损失为",
+            "s/2-(sqrt(1+s)-1)=s^2/[2(sqrt(1+s)+1)^2]<=s^2/8。"
+          ],
+          "after": [
+            "右侧风险项也是凹函数，因为sqrt(1+alpha^T Q alpha)是(1,Q^(1/2)alpha)的欧氏范数。若只在逐点合法的alpha子集上使用(15)，该过滤集合并不因此自动成为凸集，不能把“目标凹”当作“约束凸”；多个离散mask的可行面之并也不自动凸。没有全A一致合法性时，应使用上述全域Gplus结论，不能把(15)当成全A的实际目标。强凹、唯一性、可微KKT与边界法锥条件仍须分别核实。sqrt二次近似的精确损失为",
+            "s/2-(sqrt(1+s)-1)=s^2/[2(sqrt(1+s)+1)^2]<=s^2/8，s>=0。"
+          ]
+        }
+      ],
+      "complete_text_reconstruction_equal": true
+    },
+    {
+      "before": "d850246daa6e4f478ce2ddadcb67ef39a7d01ec9",
+      "after": "0b884591051446ee9f449b80cd91fb7641b110bb",
+      "hunk_count": 2,
+      "hunks": [
+        {
+          "before_start_line": 149,
+          "after_start_line": 149,
+          "before": [
+            "该结论针对每个状态可独立选合法动作的矩形policy类。若policy必须由一个共享actor实现，Bellman表仅提供该类的上界，除非给出可表示性证据。对于phi-measurable查表actor，全状态最优的精确条件是：每个同phi且同合法mask的类，存在一个共同最优动作；选择该动作即可，必要性来自同类只能输出同一动作。仅初始最优的要求可弱于全状态最优，未访问状态不能按全状态标准强行算gap；在风险权重为0的分支上也不能无条件反推严格必要性。"
+          ],
+          "after": [
+            "该结论针对每个状态可独立选合法动作的矩形policy类。若policy必须由一个共享actor实现，Bellman表仅提供该类的上界，除非给出可表示性证据。对于以(phi(s),合法mask(s))为实际可见输入的查表actor，全状态最优的精确条件是：每个同phi且同合法mask的类，存在一个共同最优动作；选择该动作即可，必要性来自同一输入只能输出同一动作。若mask已是phi的函数，这也就是phi输入的条件。"
+          ]
+        },
+        {
+          "before_start_line": 151,
+          "after_start_line": 151,
+          "before": [],
+          "after": [
+            "严格phi-only、不能读取也不由phi确定mask的actor则必须按phi本身分组，并要求公共动作在类内全部mask中合法且最优。反例：同phi的两状态分别只有{Stop,a}和{Stop,b}可选，各自a/b值为1、Stop值为0。按(phi,mask)分组的查表可同时最优，严格phi-only却只能共同选择Stop，不能同时最优。本反例仅纸面，没有执行。真实共享masked logits仍须其完整有限不等式门，不能把任意pair-input查表的可表示性直接转给它。",
+            "",
+            "仅初始最优的要求可弱于全状态最优，未访问状态不能按全状态标准强行算gap；在风险权重为0的分支上也不能无条件反推严格必要性。",
+            ""
+          ]
+        }
+      ],
+      "complete_text_reconstruction_equal": true
+    }
+  ],
+  "candidate_execution": false
+}

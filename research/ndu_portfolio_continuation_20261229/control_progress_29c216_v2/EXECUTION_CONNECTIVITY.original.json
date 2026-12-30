@@ -1,0 +1,25 @@
+{
+  "schema": "ndu.connectivity-observation.v1",
+  "local": {
+    "error": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://10-225-14-40-161c17005be648b388647fe8740de061-20238.gateway.applied-caas50.internal.api.openai.org/`: HTTP error: 502 Bad Gateway\\\" })\" }"
+  },
+  "heptaruntime": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: request audit unavailable; dispatch refused"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: request audit unavailable; dispatch refused",
+      "error_code": "UNAVAILABLE",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32603,
+        "message": "request audit unavailable; dispatch refused"
+      }
+    },
+    "isError": true
+  },
+  "scope": "Read-only probes; no approval bypass or scientific dispatch occurred."
+}

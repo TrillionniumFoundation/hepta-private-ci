@@ -1,0 +1,83 @@
+{
+  "schema": "ndu.matrix-free-adjoint.ci-actual.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "commit": "ca737b447adb213bd9fda30a44eae1e97eb67341",
+    "tree": "2e633fda86b4eeb50cb70f38d84ee20f82415a5e",
+    "branch": "research/ndu-adjoint-reference-29c216",
+    "pull_request": 8896,
+    "module_git_blob": "7efd3b17d60aa1a4d2ea1374c9028442e48703a9",
+    "self_check_git_blob": "4a34c446d78951cde9de87378ecde1c7eef44d34",
+    "workflow_git_blob": "5b15d8960c758e374776931fccee2db825a68a10",
+    "module_sha256": "ea474fdec46118d2707ec75ceb9e796885121344b94eaf24126054ea101875cb",
+    "self_check_sha256": "a2c89b3dfdba25b071112687c4f4ec3a7c13ea6031c8e392d5f4f8532149ea82"
+  },
+  "execution": {
+    "provider": "GitHub Actions",
+    "run_id": 52856842502,
+    "run_attempt": 1,
+    "job_id": 163628173381,
+    "job_name": "Select blocking CI scope",
+    "job_conclusion": "success",
+    "step_name": "Verify exact sparse NDU adjoint reference",
+    "step_conclusion": "success",
+    "runner_image": "ubuntu-24.04-arm",
+    "runner_image_version": "20261213.212.1",
+    "python": "3.12.3",
+    "command_time_limit_seconds": 60,
+    "step_time_limit_minutes": 2,
+    "source_hashes_before_and_after_match": true
+  },
+  "result": {
+    "status": "SELF_CHECK_PASSED_AFTER_EXECUTION",
+    "scope": "exact small graphs; no model/native/float/performance qualification",
+    "assertions_passed": 415,
+    "positive_cases": 8,
+    "recorded_positive_solves": 21,
+    "negative_cases": 44,
+    "extra_successful_setup_solves": 2,
+    "total_successful_solves_from_reviewed_call_graph": 23,
+    "invalid_solve_calls_from_reviewed_call_graph": 10,
+    "positive_cases_names": [
+      "stop_only",
+      "zero_flow_multiple_fuel",
+      "sharp_flow_tail",
+      "sharp_reset_propagation",
+      "duplicates_and_multiple_fuel_seed",
+      "gapped_fuel",
+      "same_layer_cycle",
+      "kappa_zero_n_one"
+    ]
+  },
+  "retention": {
+    "complete_decoded_job_log_blob": "ce017ce5d931bacb31e930ade9226be1ed950ec2",
+    "complete_stdout_json_blob": "25853d21560339f1d4b3ca4a921e39d09b8778ae",
+    "complete_tool_read_envelopes_blob": "016567b2fa1cc476a44c04fbd1ec08cb364c074f",
+    "stdout_extraction": "Exact JSON substring on the one timestamp-prefixed self-check stdout line; appended one newline. The complete original timestamped job log is retained separately.",
+    "artifact": {
+      "id": 18284143852,
+      "name": "ndu-matrix-free-52856842502-1",
+      "bytes": 4802,
+      "github_reported_sha256": "7f607b8a23bdd5e0a0b03db770b1c8055eb26a75f050969da9065f7e3d4f8298",
+      "contains_reported_files": 2,
+      "download_tool_succeeded": true,
+      "downloaded_file_id": "file_000000006fe891f8a24a874dc7a5cfe6",
+      "zip_independent_member_CRC_hash_check": false,
+      "signed_download_URL_published": false
+    }
+  },
+  "conclusion": "ACTUAL_REFERENCE_SELF_CHECK_PASSED",
+  "scope_limits": [
+    "Exact small-graph Fraction reference only.",
+    "No neural-model training, four-modality benchmark, HIA/native implementation, floating-point error qualification, speed comparison, or statistical-law admission.",
+    "The code admits same-fuel Flow only; a broader lower-fuel Flow theorem does not change this implemented contract.",
+    "A callback is invoked once with the frozen adjoint; correctness of an external model VJP and its supplied derivative bound is not established here.",
+    "The complete PR is not green: existing codespell errors and Windows checkout failures are preserved separately; other jobs may still be pending."
+  ],
+  "old_actuals_and_blockers_changed": false,
+  "root_readback": {
+    "immutable_evidence_blobs_complete_GET_equal": true,
+    "source_peer_already_completed": true,
+    "independent_actual_peer": "separate artifact; appended when received"
+  }
+}

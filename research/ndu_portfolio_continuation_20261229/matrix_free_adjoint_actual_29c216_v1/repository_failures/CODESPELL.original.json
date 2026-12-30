@@ -1,0 +1,2252 @@
+{
+  "schema": "hepta.ndu.reference.ci-codespell-original-v1",
+  "run_id": 52856842502,
+  "job_id": 163628173919,
+  "candidate_head": "ca737b447adb213bd9fda30a44eae1e97eb67341",
+  "original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "﻿2026-12-30T22:54:14.9297630Z Current runner version: '2.338.2'\n2026-12-30T22:54:14.9325949Z ##[group]Runner Image Provisioner\n2026-12-30T22:54:14.9326883Z Hosted Compute Agent\n2026-12-30T22:54:14.9327570Z Version: 20261207.648\n2026-12-30T22:54:14.9328307Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5\n2026-12-30T22:54:14.9329147Z Build Date: 2026-12-07T12:11:09Z\n2026-12-30T22:54:14.9329900Z Worker ID: {4daf9392-d556-4a19-ac70-686a5ced84a3}\n2026-12-30T22:54:14.9330778Z Region: centralus\n2026-12-30T22:54:14.9331393Z Cloud: Azure\n2026-12-30T22:54:14.9332013Z ##[endgroup]\n2026-12-30T22:54:14.9333809Z ##[group]Operating System\n2026-12-30T22:54:14.9334666Z Ubuntu\n2026-12-30T22:54:14.9335293Z 26.04.1\n2026-12-30T22:54:14.9335906Z LTS\n2026-12-30T22:54:14.9336505Z ##[endgroup]\n2026-12-30T22:54:14.9337184Z ##[group]Runner Image\n2026-12-30T22:54:14.9337844Z Image: ubuntu-26.04\n2026-12-30T22:54:14.9338529Z Version: 20261214.36.1\n2026-12-30T22:54:14.9339953Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md\n2026-12-30T22:54:14.9341978Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36\n2026-12-30T22:54:14.9343194Z ##[endgroup]\n2026-12-30T22:54:14.9344821Z ##[group]GITHUB_TOKEN Permissions\n2026-12-30T22:54:14.9347181Z Contents: read\n2026-12-30T22:54:14.9347966Z Metadata: read\n2026-12-30T22:54:14.9348632Z ##[endgroup]\n2026-12-30T22:54:14.9350716Z Secret source: Actions\n2026-12-30T22:54:14.9351942Z Cache mode: write\n2026-12-30T22:54:14.9353063Z Prepare workflow directory\n2026-12-30T22:54:14.9627011Z Prepare all required actions\n2026-12-30T22:54:14.9685987Z Getting action download info\n2026-12-30T22:54:15.3109711Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)\n2026-12-30T22:54:15.3946803Z Download action repository 'codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42' (SHA:b80729f885d32f78a716c2f107b4db1025001c42)\n2026-12-30T22:54:15.5423883Z Download action repository 'codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579' (SHA:8f01853be192eb0f849a5c7d721450e7a467c579)\n2026-12-30T22:54:15.7728044Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/codespell.yml@refs/pull/8896/merge (79a0e7f5504b8a262a7d64b5e4bc3d2fa187d3f4)\n2026-12-30T22:54:15.7732390Z Complete job name: Codespell / Check for spelling errors\n2026-12-30T22:54:15.8254684Z ##[group]Build container for action use: '/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579/Dockerfile'.\n2026-12-30T22:54:15.8312562Z ##[command]/usr/bin/docker build -t 141bf7:c9e3147e844047028e2ec4ebd4386bc8 -f \"/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579/Dockerfile\" \"/home/runner/work/_actions/codespell-project/actions-codespell/8f01853be192eb0f849a5c7d721450e7a467c579\"\n2026-12-30T22:54:16.2905267Z #0 building with \"default\" instance using docker driver\n2026-12-30T22:54:16.2905963Z \n2026-12-30T22:54:16.2906200Z #1 [internal] load build definition from Dockerfile\n2026-12-30T22:54:16.2906786Z #1 transferring dockerfile: 325B done\n2026-12-30T22:54:16.2907262Z #1 DONE 0.0s\n2026-12-30T22:54:16.2907481Z \n2026-12-30T22:54:16.2907758Z #2 [auth] library/python:pull token for registry-1.docker.io\n2026-12-30T22:54:16.4404045Z #2 DONE 0.0s\n2026-12-30T22:54:16.4404462Z \n2026-12-30T22:54:16.4405142Z #3 [internal] load metadata for docker.io/library/python:3.13-alpine\n2026-12-30T22:54:16.7670998Z #3 DONE 0.6s\n2026-12-30T22:54:16.8727881Z \n2026-12-30T22:54:16.8729086Z #4 [internal] load .dockerignore\n2026-12-30T22:54:16.8730804Z #4 transferring context: 2B done\n2026-12-30T22:54:16.8731977Z #4 DONE 0.0s\n2026-12-30T22:54:16.8732583Z \n2026-12-30T22:54:16.8733069Z #5 [internal] load build context\n2026-12-30T22:54:16.8734006Z #5 transferring context: 7.97kB done\n2026-12-30T22:54:16.8735075Z #5 DONE 0.0s\n2026-12-30T22:54:16.8735472Z \n2026-12-30T22:54:16.8736435Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e\n2026-12-30T22:54:16.8739550Z #6 resolve docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e 0.0s done\n2026-12-30T22:54:16.8741784Z #6 sha256:46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca 249B / 249B 0.0s done\n2026-12-30T22:54:16.9810599Z #6 sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6 8.39MB / 12.69MB 0.2s\n2026-12-30T22:54:17.0937492Z #6 sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6 12.69MB / 12.69MB 0.2s done\n2026-12-30T22:54:17.0942410Z #6 sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba 412.02kB / 412.02kB 0.2s done\n2026-12-30T22:54:17.0946559Z #6 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 0.3s done\n2026-12-30T22:54:17.2578945Z #6 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done\n2026-12-30T22:54:17.2582349Z #6 extracting sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba 0.1s done\n2026-12-30T22:54:17.2584171Z #6 DONE 0.5s\n2026-12-30T22:54:17.4081267Z \n2026-12-30T22:54:17.4088795Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e\n2026-12-30T22:54:17.4095819Z #6 extracting sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6\n2026-12-30T22:54:17.5422606Z #6 extracting sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6 0.3s done\n2026-12-30T22:54:17.5425525Z #6 DONE 0.8s\n2026-12-30T22:54:17.6992082Z \n2026-12-30T22:54:17.6994851Z #6 [1/3] FROM docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e\n2026-12-30T22:54:17.6999140Z #6 extracting sha256:46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca done\n2026-12-30T22:54:17.7001740Z #6 DONE 0.8s\n2026-12-30T22:54:17.7002458Z \n2026-12-30T22:54:17.7005614Z #7 [2/3] COPY LICENSE         README.md         entrypoint.sh         codespell-problem-matcher/codespell-matcher.json         requirements.txt         /code/\n2026-12-30T22:54:22.4311141Z #7 DONE 4.9s\n2026-12-30T22:54:22.5820123Z \n2026-12-30T22:54:22.5820743Z #8 [3/3] RUN pip install --no-cache-dir -r /code/requirements.txt\n2026-12-30T22:54:24.2010299Z #8 1.769 Collecting codespell>=2.2.4 (from codespell[toml]>=2.2.4->-r /code/requirements.txt (line 1))\n2026-12-30T22:54:24.3759517Z #8 1.816   Downloading codespell-2.4.3-py3-none-any.whl.metadata (16 kB)\n2026-12-30T22:54:24.3760073Z #8 1.834 Downloading codespell-2.4.3-py3-none-any.whl (340 kB)\n2026-12-30T22:54:24.3760426Z #8 1.944 Installing collected packages: codespell\n2026-12-30T22:54:24.5517683Z #8 1.975 Successfully installed codespell-2.4.3\n2026-12-30T22:54:24.5519680Z #8 1.976 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n2026-12-30T22:54:24.5521413Z #8 1.976 \n2026-12-30T22:54:24.5521823Z #8 1.976 [notice] A new release of pip is available: 26.2.2 -> 26.3.1\n2026-12-30T22:54:24.5522352Z #8 1.976 [notice] To update, run: pip install --upgrade pip\n2026-12-30T22:54:24.5522743Z #8 DONE 2.1s\n2026-12-30T22:54:24.7038521Z \n2026-12-30T22:54:24.7038864Z #9 exporting to image\n2026-12-30T22:54:24.7039437Z #9 exporting layers\n2026-12-30T22:54:24.9575618Z #9 exporting layers 0.4s done\n2026-12-30T22:54:25.0822697Z #9 exporting manifest sha256:9e3ea4096b9f1a163003d5232630378a35d46436808a490e1e2005b9a2371f5e done\n2026-12-30T22:54:25.0824035Z #9 exporting config sha256:64971da5cec18da50b47cdf02813ed7d330e336c15297a8ec5a787dd3aeeb478 done\n2026-12-30T22:54:25.0825284Z #9 exporting attestation manifest sha256:f7dd630131dba960c2441a8186e10611818776f272a5330c966e7e65f08b8dd5 done\n2026-12-30T22:54:25.0826617Z #9 exporting manifest list sha256:24a49a505b1ab3cf2bd30bbc6ddee09af42b7d42579336d950113ec597d46b07 done\n2026-12-30T22:54:25.0827586Z #9 naming to docker.io/library/141bf7:c9e3147e844047028e2ec4ebd4386bc8 done\n2026-12-30T22:54:25.0828404Z #9 unpacking to docker.io/library/141bf7:c9e3147e844047028e2ec4ebd4386bc8 0.1s done\n2026-12-30T22:54:25.1223457Z #9 DONE 0.5s\n2026-12-30T22:54:25.1278519Z ##[endgroup]\n2026-12-30T22:54:25.1529584Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n2026-12-30T22:54:25.1530109Z with:\n2026-12-30T22:54:25.1530316Z   persist-credentials: false\n2026-12-30T22:54:25.1530582Z   repository: TrillionniumFoundation/hepta-private-ci\n2026-12-30T22:54:25.1532546Z   token: ***\n2026-12-30T22:54:25.1532737Z   ssh-strict: true\n2026-12-30T22:54:25.1532923Z   ssh-user: git\n2026-12-30T22:54:25.1533122Z   clean: true\n2026-12-30T22:54:25.1533313Z   sparse-checkout-cone-mode: true\n2026-12-30T22:54:25.1533533Z   fetch-depth: 1\n2026-12-30T22:54:25.1533726Z   fetch-tags: false\n2026-12-30T22:54:25.1533908Z   show-progress: true\n2026-12-30T22:54:25.1534093Z   lfs: false\n2026-12-30T22:54:25.1534258Z   submodules: false\n2026-12-30T22:54:25.1534446Z   set-safe-directory: true\n2026-12-30T22:54:25.1535089Z ##[endgroup]\n2026-12-30T22:54:25.2320474Z Syncing repository: TrillionniumFoundation/hepta-private-ci\n2026-12-30T22:54:25.2321592Z ##[group]Getting Git version info\n2026-12-30T22:54:25.2322012Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'\n2026-12-30T22:54:25.2322522Z [command]/usr/bin/git version\n2026-12-30T22:54:25.2336923Z git version 2.56.1\n2026-12-30T22:54:25.2354190Z ##[endgroup]\n2026-12-30T22:54:25.2367402Z Temporarily overriding HOME='/home/runner/work/_temp/260d8a37-1819-46d4-823e-4366ac1ab6e5' before making global git config changes\n2026-12-30T22:54:25.2372322Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-30T22:54:25.2373206Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci\n2026-12-30T22:54:25.2418347Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'\n2026-12-30T22:54:25.2421459Z ##[group]Initializing the repository\n2026-12-30T22:54:25.2424852Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci\n2026-12-30T22:54:25.2502652Z hint: Using 'master' as the name for the initial branch. This default branch name\n2026-12-30T22:54:25.2503500Z hint: will change to \"main\" in Git 3.0. To configure the initial branch name\n2026-12-30T22:54:25.2504439Z hint: to use in all of your new repositories, which will suppress this warning,\n2026-12-30T22:54:25.2505320Z hint: call:\n2026-12-30T22:54:25.2505843Z hint:\n2026-12-30T22:54:25.2506433Z hint: \tgit config --global init.defaultBranch <name>\n2026-12-30T22:54:25.2506740Z hint:\n2026-12-30T22:54:25.2507016Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n2026-12-30T22:54:25.2507568Z hint: 'development'. The just-created branch can be renamed via this command:\n2026-12-30T22:54:25.2507914Z hint:\n2026-12-30T22:54:25.2508099Z hint: \tgit branch -m <name>\n2026-12-30T22:54:25.2508351Z hint:\n2026-12-30T22:54:25.2508782Z hint: Disable this message with \"git config set advice.defaultBranchName false\"\n2026-12-30T22:54:25.2511278Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/\n2026-12-30T22:54:25.2519475Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci\n2026-12-30T22:54:25.2559411Z ##[endgroup]\n2026-12-30T22:54:25.2560010Z ##[group]Disabling automatic garbage collection\n2026-12-30T22:54:25.2562955Z [command]/usr/bin/git config --local gc.auto 0\n2026-12-30T22:54:25.2590455Z ##[endgroup]\n2026-12-30T22:54:25.2591008Z ##[group]Setting up auth\n2026-12-30T22:54:25.2591379Z Removing SSH command configuration\n2026-12-30T22:54:25.2596503Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-30T22:54:25.2630094Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-30T22:54:25.3626543Z Removing HTTP extra header\n2026-12-30T22:54:25.3632113Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-30T22:54:25.3661785Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-30T22:54:25.3886640Z Removing includeIf entries pointing to credentials config files\n2026-12-30T22:54:25.3891824Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-30T22:54:25.3920454Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-30T22:54:25.4145933Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***\n2026-12-30T22:54:25.4178870Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:25.4206912Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:25.4242368Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:25.4268623Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:25.4291630Z ##[endgroup]\n2026-12-30T22:54:25.4291976Z ##[group]Fetching the repository\n2026-12-30T22:54:25.4299346Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +79a0e7f5504b8a262a7d64b5e4bc3d2fa187d3f4:refs/remotes/pull/8896/merge\n2026-12-30T22:54:40.6068689Z From https://github.com/TrillionniumFoundation/hepta-private-ci\n2026-12-30T22:54:40.6069186Z  * [new ref]           79a0e7f5504b8a262a7d64b5e4bc3d2fa187d3f4 -> pull/8896/merge\n2026-12-30T22:54:40.6073663Z ##[endgroup]\n2026-12-30T22:54:40.6074117Z ##[group]Determining the checkout info\n2026-12-30T22:54:40.6074727Z ##[endgroup]\n2026-12-30T22:54:40.6078957Z [command]/usr/bin/git sparse-checkout disable\n2026-12-30T22:54:40.6155123Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig\n2026-12-30T22:54:40.6180139Z ##[group]Checking out the ref\n2026-12-30T22:54:40.6183000Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/8896/merge\n2026-12-30T22:54:41.6714306Z Updating files:  42% (14595/34392)\n2026-12-30T22:54:41.6896055Z Updating files:  43% (14789/34392)\n2026-12-30T22:54:41.7085285Z Updating files:  44% (15133/34392)\n2026-12-30T22:54:41.7341223Z Updating files:  45% (15477/34392)\n2026-12-30T22:54:41.7839112Z Updating files:  46% (15821/34392)\n2026-12-30T22:54:41.8041866Z Updating files:  47% (16165/34392)\n2026-12-30T22:54:41.8428169Z Updating files:  48% (16509/34392)\n2026-12-30T22:54:41.8778675Z Updating files:  49% (16853/34392)\n2026-12-30T22:54:41.8998693Z Updating files:  50% (17196/34392)\n2026-12-30T22:54:41.9326967Z Updating files:  51% (17540/34392)\n2026-12-30T22:54:41.9633003Z Updating files:  52% (17884/34392)\n2026-12-30T22:54:41.9910916Z Updating files:  53% (18228/34392)\n2026-12-30T22:54:42.0310248Z Updating files:  54% (18572/34392)\n2026-12-30T22:54:42.0545179Z Updating files:  55% (18916/34392)\n2026-12-30T22:54:42.0803047Z Updating files:  56% (19260/34392)\n2026-12-30T22:54:42.1021135Z Updating files:  57% (19604/34392)\n2026-12-30T22:54:42.1231911Z Updating files:  58% (19948/34392)\n2026-12-30T22:54:42.1419059Z Updating files:  59% (20292/34392)\n2026-12-30T22:54:42.1611766Z Updating files:  60% (20636/34392)\n2026-12-30T22:54:42.1884899Z Updating files:  61% (20980/34392)\n2026-12-30T22:54:42.2092213Z Updating files:  62% (21324/34392)\n2026-12-30T22:54:42.2309479Z Updating files:  63% (21667/34392)\n2026-12-30T22:54:42.2572104Z Updating files:  64% (22011/34392)\n2026-12-30T22:54:42.3998835Z Updating files:  65% (22355/34392)\n2026-12-30T22:54:42.4609359Z Updating files:  66% (22699/34392)\n2026-12-30T22:54:42.5370705Z Updating files:  67% (23043/34392)\n2026-12-30T22:54:42.5624698Z Updating files:  68% (23387/34392)\n2026-12-30T22:54:42.5945041Z Updating files:  69% (23731/34392)\n2026-12-30T22:54:42.6099575Z Updating files:  70% (24075/34392)\n2026-12-30T22:54:42.6254377Z Updating files:  71% (24419/34392)\n2026-12-30T22:54:42.6462523Z Updating files:  72% (24763/34392)\n2026-12-30T22:54:42.6479978Z Updating files:  73% (25107/34392)\n2026-12-30T22:54:42.6644665Z Updating files:  73% (25150/34392)\n2026-12-30T22:54:42.6813660Z Updating files:  74% (25451/34392)\n2026-12-30T22:54:42.7015114Z Updating files:  75% (25794/34392)\n2026-12-30T22:54:42.7266339Z Updating files:  76% (26138/34392)\n2026-12-30T22:54:42.7489339Z Updating files:  77% (26482/34392)\n2026-12-30T22:54:42.7688651Z Updating files:  78% (26826/34392)\n2026-12-30T22:54:42.7928584Z Updating files:  79% (27170/34392)\n2026-12-30T22:54:42.8135802Z Updating files:  80% (27514/34392)\n2026-12-30T22:54:42.8328589Z Updating files:  81% (27858/34392)\n2026-12-30T22:54:42.8500586Z Updating files:  82% (28202/34392)\n2026-12-30T22:54:42.8687095Z Updating files:  83% (28546/34392)\n2026-12-30T22:54:42.8882243Z Updating files:  84% (28890/34392)\n2026-12-30T22:54:42.9046287Z Updating files:  85% (29234/34392)\n2026-12-30T22:54:42.9257527Z Updating files:  86% (29578/34392)\n2026-12-30T22:54:42.9468527Z Updating files:  87% (29922/34392)\n2026-12-30T22:54:42.9658408Z Updating files:  88% (30265/34392)\n2026-12-30T22:54:42.9833768Z Updating files:  89% (30609/34392)\n2026-12-30T22:54:43.0031729Z Updating files:  90% (30953/34392)\n2026-12-30T22:54:43.0203920Z Updating files:  91% (31297/34392)\n2026-12-30T22:54:43.0465568Z Updating files:  92% (31641/34392)\n2026-12-30T22:54:43.0661973Z Updating files:  93% (31985/34392)\n2026-12-30T22:54:43.0876034Z Updating files:  94% (32329/34392)\n2026-12-30T22:54:43.1112269Z Updating files:  95% (32673/34392)\n2026-12-30T22:54:43.1556820Z Updating files:  96% (33017/34392)\n2026-12-30T22:54:43.1845301Z Updating files:  97% (33361/34392)\n2026-12-30T22:54:43.2692068Z Updating files:  98% (33705/34392)\n2026-12-30T22:54:43.3001806Z Updating files:  99% (34049/34392)\n2026-12-30T22:54:43.3002198Z Updating files: 100% (34392/34392)\n2026-12-30T22:54:43.3002540Z Updating files: 100% (34392/34392), done.\n2026-12-30T22:54:43.3313357Z Note: switching to 'refs/remotes/pull/8896/merge'.\n2026-12-30T22:54:43.3313585Z \n2026-12-30T22:54:43.3313763Z You are in 'detached HEAD' state. You can look around, make experimental\n2026-12-30T22:54:43.3314185Z changes and commit them, and you can discard any commits you make in this\n2026-12-30T22:54:43.3314926Z state without impacting any branches by switching back to a branch.\n2026-12-30T22:54:43.3315275Z \n2026-12-30T22:54:43.3315503Z If you want to create a new branch to retain commits you create, you may\n2026-12-30T22:54:43.3316060Z do so (now or later) by using -c with the switch command. Example:\n2026-12-30T22:54:43.3316363Z \n2026-12-30T22:54:43.3316499Z   git switch -c <new-branch-name>\n2026-12-30T22:54:43.3316716Z \n2026-12-30T22:54:43.3316835Z Or undo this operation with:\n2026-12-30T22:54:43.3317036Z \n2026-12-30T22:54:43.3317139Z   git switch -\n2026-12-30T22:54:43.3317291Z \n2026-12-30T22:54:43.3317517Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-30T22:54:43.3317871Z \n2026-12-30T22:54:43.3318281Z HEAD is now at 79a0e7f5 Merge ca737b447adb213bd9fda30a44eae1e97eb67341 into f1ed9b4708b50828590ca4a82996b8d679c01470\n2026-12-30T22:54:43.3463278Z ##[endgroup]\n2026-12-30T22:54:43.3506221Z [command]/usr/bin/git log -1 --format=%H\n2026-12-30T22:54:43.3527899Z 79a0e7f5504b8a262a7d64b5e4bc3d2fa187d3f4\n2026-12-30T22:54:43.3537385Z ##[group]Removing auth\n2026-12-30T22:54:43.3537858Z Removing SSH command configuration\n2026-12-30T22:54:43.3541042Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-30T22:54:43.3572388Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-30T22:54:43.3853133Z Removing HTTP extra header\n2026-12-30T22:54:43.3857635Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-30T22:54:43.3886601Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-30T22:54:43.4164822Z Removing includeIf entries pointing to credentials config files\n2026-12-30T22:54:43.4168208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-30T22:54:43.4190244Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path\n2026-12-30T22:54:43.4191477Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path\n2026-12-30T22:54:43.4192165Z includeif.gitdir:/github/workspace/.git.path\n2026-12-30T22:54:43.4192655Z includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-30T22:54:43.4198969Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path\n2026-12-30T22:54:43.4218819Z /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4245883Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4262590Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path\n2026-12-30T22:54:43.4283426Z /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4291858Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4331554Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path\n2026-12-30T22:54:43.4350787Z /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4357281Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4391029Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-30T22:54:43.4411392Z /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4418989Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config\n2026-12-30T22:54:43.4449309Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-30T22:54:43.4723890Z Removing credentials config '/home/runner/work/_temp/git-credentials-d9ed052c-54f1-4eae-bfc8-8e42f59b57c4.config'\n2026-12-30T22:54:43.4732417Z ##[endgroup]\n2026-12-30T22:54:43.4891030Z ##[group]Run codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42\n2026-12-30T22:54:43.4891595Z ##[endgroup]\n2026-12-30T22:54:43.5180490Z ##[group]Run codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579\n2026-12-30T22:54:43.5180872Z with:\n2026-12-30T22:54:43.5181064Z   ignore_words_file: .codespellignore\n2026-12-30T22:54:43.5182144Z   skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704\n2026-12-30T22:54:43.5183191Z ##[endgroup]\n2026-12-30T22:54:43.5271038Z ##[command]/usr/bin/docker run --name bf7c9e3147e844047028e2ec4ebd4386bc8_15de2f --label 141bf7 --workdir /github/workspace --rm -e \"INPUT_IGNORE_WORDS_FILE\" -e \"INPUT_SKIP\" -e \"INPUT_BUILTIN\" -e \"INPUT_CHECK_FILENAMES\" -e \"INPUT_CHECK_HIDDEN\" -e \"INPUT_CONFIG\" -e \"INPUT_EXCLUDE_FILE\" -e \"INPUT_IGNORE_WORDS_LIST\" -e \"INPUT_URI_IGNORE_WORDS_LIST\" -e \"INPUT_PATH\" -e \"INPUT_ONLY_WARN\" -e \"HOME\" -e \"GITHUB_JOB\" -e \"GITHUB_REF\" -e \"GITHUB_SHA\" -e \"GITHUB_REPOSITORY\" -e \"GITHUB_REPOSITORY_OWNER\" -e \"GITHUB_REPOSITORY_OWNER_ID\" -e \"GITHUB_RUN_ID\" -e \"GITHUB_RUN_NUMBER\" -e \"GITHUB_RETENTION_DAYS\" -e \"GITHUB_RUN_ATTEMPT\" -e \"GITHUB_ACTOR_ID\" -e \"GITHUB_ACTOR\" -e \"GITHUB_WORKFLOW\" -e \"GITHUB_HEAD_REF\" -e \"GITHUB_BASE_REF\" -e \"GITHUB_EVENT_NAME\" -e \"GITHUB_SERVER_URL\" -e \"GITHUB_API_URL\" -e \"GITHUB_GRAPHQL_URL\" -e \"GITHUB_REF_NAME\" -e \"GITHUB_REF_PROTECTED\" -e \"GITHUB_REF_TYPE\" -e \"GITHUB_WORKFLOW_REF\" -e \"GITHUB_WORKFLOW_SHA\" -e \"GITHUB_REPOSITORY_ID\" -e \"GITHUB_TRIGGERING_ACTOR\" -e \"GITHUB_WORKSPACE\" -e \"GITHUB_ACTION\" -e \"GITHUB_EVENT_PATH\" -e \"GITHUB_ACTION_REPOSITORY\" -e \"GITHUB_ACTION_REF\" -e \"GITHUB_PATH\" -e \"GITHUB_ENV\" -e \"GITHUB_STEP_SUMMARY\" -e \"GITHUB_STATE\" -e \"GITHUB_OUTPUT\" -e \"GITHUB_ARTIFACTS\" -e \"GITHUB_ARTIFACTS_LIST\" -e \"RUNNER_OS\" -e \"RUNNER_ARCH\" -e \"RUNNER_NAME\" -e \"RUNNER_ENVIRONMENT\" -e \"RUNNER_TOOL_CACHE\" -e \"RUNNER_TEMP\" -e \"RUNNER_WORKSPACE\" -e \"ACTIONS_RUNTIME_URL\" -e \"ACTIONS_RUNTIME_TOKEN\" -e \"ACTIONS_CACHE_URL\" -e \"ACTIONS_RESULTS_URL\" -e \"ACTIONS_CACHE_MODE\" -e \"ACTIONS_ORCHESTRATION_ID\" -e GITHUB_ACTIONS=true -e CI=true -v \"/var/run/docker.sock\":\"/var/run/docker.sock\" -v \"/home/runner/work/_temp\":\"/github/runner_temp\" -v \"/home/runner/work/_temp/_github_home\":\"/github/home\" -v \"/home/runner/work/_temp/_github_workflow\":\"/github/workflow\" -v \"/home/runner/work/_temp/_runner_file_commands\":\"/github/file_commands\" -v \"/home/runner/work/hepta-private-ci/hepta-private-ci\":\"/github/workspace\" 141bf7:c9e3147e844047028e2ec4ebd4386bc8\n2026-12-30T22:54:48.9712025Z Running codespell on '' with the following options...\n2026-12-30T22:54:48.9712360Z Builtin dictionaries ''\n2026-12-30T22:54:48.9712588Z Check filenames? ''\n2026-12-30T22:54:48.9712787Z Check hidden? ''\n2026-12-30T22:54:48.9712979Z Config ''\n2026-12-30T22:54:48.9713154Z Exclude file ''\n2026-12-30T22:54:48.9713370Z Ignore words file '.codespellignore'\n2026-12-30T22:54:48.9713644Z Ignore words list ''\n2026-12-30T22:54:48.9713852Z Ignore URI words list ''\n2026-12-30T22:54:48.9715652Z Skipping './.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704'\n2026-12-30T22:54:48.9718323Z Resulting CLI options  --ignore-words .codespellignore --skip ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704\n2026-12-30T22:54:58.3357420Z ##[error]./tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md:62: nd ==> and, 2nd\n2026-12-30T22:54:58.3363637Z ##[error]./tools/hcsn/fixed_upper_capacity_20261222/INDEPENDENT_REVIEW.md:164: nd ==> and, 2nd\n2026-12-30T22:54:58.3364999Z ##[error]./tools/hcsn/fixed_upper_capacity_20261222/QUALIFICATION_CORRECTION.md:8: nd ==> and, 2nd\n2026-12-30T22:54:58.3366172Z ##[error]./tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/CONSTRUCTIVE_QUALIFICATION.json:91: nd ==> and, 2nd\n2026-12-30T22:54:58.3367307Z ##[error]./tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/constructive.py.txt:114: nd ==> and, 2nd\n2026-12-30T22:54:58.3368389Z ##[error]./tools/hcsn/fixed_upper_stability_20261222/INDEPENDENT_REVIEW.md:22: TJE ==> THE\n2026-12-30T22:54:58.3369294Z ##[error]./tools/hcsn/fixed_upper_stability_20261222/README.md:100: TJE ==> THE\n2026-12-30T22:54:58.3370332Z ##[error]./tools/hcsn/foundation_20261227/hia_phase/build_source.py:167: heps ==> helps, heaps\n2026-12-30T22:54:58.3371287Z ##[error]./tools/hcsn/foundation_20261227/hia_phase/build_source.py:168: heps ==> helps, heaps\n2026-12-30T22:54:58.3372334Z ##[error]./tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md:298: statics ==> statistics\n2026-12-30T22:54:58.3373413Z ##[error]./tools/hcsn/fixed_upper_stack_20261222/THEORY.md:227: TJE ==> THE\n2026-12-30T22:54:58.3374353Z ##[error]./tools/hcsn/feasible_target_control_20261227/RESULT.md:6: retuned ==> returned\n2026-12-30T22:54:58.3375651Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py:49: ues ==> yes, use\n2026-12-30T22:54:58.3376615Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py:49: uE ==> use, due\n2026-12-30T22:54:58.3377579Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py:49: uE ==> use, due\n2026-12-30T22:54:58.3378555Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py:49: KEt ==> key, kept\n2026-12-30T22:54:58.3379602Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py:49: ues ==> yes, use\n2026-12-30T22:54:58.3380580Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py:49: uE ==> use, due\n2026-12-30T22:54:58.3381511Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py:49: uE ==> use, due\n2026-12-30T22:54:58.3382463Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py:49: KEt ==> key, kept\n2026-12-30T22:54:58.3383412Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py:49: ues ==> yes, use\n2026-12-30T22:54:58.3384347Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py:49: uE ==> use, due\n2026-12-30T22:54:58.3385511Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py:49: uE ==> use, due\n2026-12-30T22:54:58.3386463Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py:49: KEt ==> key, kept\n2026-12-30T22:54:58.3387408Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py:49: ues ==> yes, use\n2026-12-30T22:54:58.3388350Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py:49: uE ==> use, due\n2026-12-30T22:54:58.3389285Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py:49: uE ==> use, due\n2026-12-30T22:54:58.3390244Z ##[error]./tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py:49: KEt ==> key, kept\n2026-12-30T22:54:58.3391245Z ##[error]./tools/hcsn/qvi_sensitivity_20261221/tangent.rs:262: dout ==> doubt\n2026-12-30T22:54:58.3392073Z ##[error]./tools/hcsn/qvi_sensitivity_20261221/tangent.rs:264: dout ==> doubt\n2026-12-30T22:54:58.3393380Z ##[error]./research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/PYTHON314_UNPARSE_READ_RAW.json:5: NotIn ==> noting, not in, notion\n2026-12-30T22:54:58.3394983Z ##[error]./research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/python314_ast_unparse.py.txt:890: NotIn ==> noting, not in, notion\n2026-12-30T22:54:58.3396390Z ##[error]./research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md:147: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3397701Z ##[error]./research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:144: Nd ==> And, 2nd\n2026-12-30T22:54:58.3399007Z ##[error]./research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:319: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3400351Z ##[error]./research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/HCSN_MEAN_GENERATOR_THEOREM_V1_ZH.md:258: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3401671Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/bundle/source.py:11: whe ==> when, we\n2026-12-30T22:54:58.3403071Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json:36: WIl ==> will, well\n2026-12-30T22:54:58.3404359Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json:44: iHs ==> his\n2026-12-30T22:54:58.3405863Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json:44: adn ==> and\n2026-12-30T22:54:58.3407165Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json:44: WIl ==> will, well\n2026-12-30T22:54:58.3408456Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json:44: WIl ==> will, well\n2026-12-30T22:54:58.3409829Z ##[error]./research/ndu_portfolio_continuation_20261229/hcsn_mean_generator_theory_v1/HCSN_MEAN_GENERATOR_THEOREM_V1_ZH.md:258: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3411175Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/CONDITIONAL_NDU_OPERATOR_V1_ZH.md:52: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3412624Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/source_history/v1/CONDITIONAL_NDU_OPERATOR_V1_ZH.md:52: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3413947Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json:101: ofO ==> of\n2026-12-30T22:54:58.3415460Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json:136: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3416820Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/AUTHOR_INPUT_V1.json:284: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3417988Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:144: Nd ==> And, 2nd\n2026-12-30T22:54:58.3419234Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:319: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3420550Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/SOURCE_PINS_V1.json:18: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3421866Z ##[error]./research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/basis/P01_CONDITIONAL_NDU_OPERATOR_V1_ZH.md:52: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:54:58.3423317Z ##[error]./research/ndu_portfolio_continuation_20261229/continuation_moment_residual_v1/basis/moment_math_peer/INDEPENDENT_SOURCE_REVIEW_V1.json:201: extraC ==> extract\n2026-12-30T22:54:58.3425270Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/transport_v1/source.py:18: smE ==> same, seme, some, sms\n2026-12-30T22:54:58.3426571Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/transport_v1/source.py:18: oT ==> to, of, or, not, it\n2026-12-30T22:54:58.3428474Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/actual_colab_v1/sources/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py:70: ot ==> to, of, or, not, it\n2026-12-30T22:54:58.3430669Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_joint_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py:70: ot ==> to, of, or, not, it\n2026-12-30T22:54:58.3432124Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/UPSTREAM_README.md:85: withing ==> within\n2026-12-30T22:54:58.3433922Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py:168: dout ==> doubt\n2026-12-30T22:54:58.3435894Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py:170: dout ==> doubt\n2026-12-30T22:54:58.3437748Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py:195: dout ==> doubt\n2026-12-30T22:55:00.9189960Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py:196: dout ==> doubt\n2026-12-30T22:55:00.9193700Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: HaX ==> hex\n2026-12-30T22:55:00.9195821Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:00.9197802Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: OT ==> TO, OF, OR, NOT, IT\n2026-12-30T22:55:00.9199815Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Abl ==> Able\n2026-12-30T22:55:00.9219985Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Nd ==> And, 2nd\n2026-12-30T22:55:00.9222250Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:00.9224376Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: fO ==> of, for, to, do, go\n2026-12-30T22:55:00.9226019Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: uE ==> use, due\n2026-12-30T22:55:00.9227883Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:00.9230695Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nd ==> and, 2nd\n2026-12-30T22:55:00.9232994Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Nd ==> And, 2nd\n2026-12-30T22:55:00.9235623Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Bu ==> By, Be, But, Bug, Bun, Bud, Buy, Bum\n2026-12-30T22:55:00.9238159Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: bU ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:00.9240601Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: fo ==> of, for, to, do, go\n2026-12-30T22:55:00.9242840Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ue ==> use, due\n2026-12-30T22:55:00.9245222Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: MoR ==> more\n2026-12-30T22:55:00.9247472Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: TEY ==> THEY\n2026-12-30T22:55:00.9249475Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ue ==> Use, Due\n2026-12-30T22:55:00.9250792Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: foF ==> for\n2026-12-30T22:55:00.9252148Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Fo ==> Of, For, To, Do, Go\n2026-12-30T22:55:00.9253733Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Edn ==> End\n2026-12-30T22:55:00.9255206Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: suh ==> such\n2026-12-30T22:55:00.9256472Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: voR ==> for\n2026-12-30T22:55:00.9257732Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ALph ==> alpha\n2026-12-30T22:55:00.9259107Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: bU ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:00.9260456Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: SHS ==> SSH, NHS\n2026-12-30T22:55:00.9262334Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:00.9264625Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: VeW ==> view, vow, vex\n2026-12-30T22:55:00.9267086Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: mJOr ==> major\n2026-12-30T22:55:00.9270459Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ois ==> is\n2026-12-30T22:55:00.9273032Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: UE ==> USE, DUE\n2026-12-30T22:55:00.9275482Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: oT ==> to, of, or, not, it\n2026-12-30T22:55:00.9277743Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nWO ==> now\n2026-12-30T22:55:00.9279920Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: guD ==> good\n2026-12-30T22:55:00.9282366Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:00.9284937Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: uE ==> use, due\n2026-12-30T22:55:00.9287124Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ue ==> use, due\n2026-12-30T22:55:00.9289226Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nOo ==> no\n2026-12-30T22:55:00.9291422Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nOO ==> no\n2026-12-30T22:55:00.9293583Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: WeL ==> well\n2026-12-30T22:55:00.9295934Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: WLl ==> will, well\n2026-12-30T22:55:00.9298026Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ALS ==> ALSO\n2026-12-30T22:55:00.9300180Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: OEn ==> one\n2026-12-30T22:55:00.9302296Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: eDe ==> edge\n2026-12-30T22:55:00.9304760Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:00.9307051Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: uE ==> use, due\n2026-12-30T22:55:00.9309339Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: OT ==> TO, OF, OR, NOT, IT\n2026-12-30T22:55:00.9311632Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: 2sT ==> 2nd\n2026-12-30T22:55:00.9313918Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:00.9316425Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:00.9318769Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Bu ==> By, Be, But, Bug, Bun, Bud, Buy, Bum\n2026-12-30T22:55:15.0358025Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: VAi ==> via, vie\n2026-12-30T22:55:15.0359594Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: fo ==> of, for, to, do, go\n2026-12-30T22:55:15.0360920Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:15.0362188Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: tEY ==> they\n2026-12-30T22:55:15.0363443Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ot ==> to, of, or, not, it\n2026-12-30T22:55:15.0365026Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: vAs ==> was\n2026-12-30T22:55:15.0366660Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: esy ==> easy\n2026-12-30T22:55:15.0367885Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nD ==> and, 2nd\n2026-12-30T22:55:15.0369163Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:15.0370824Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: OT ==> TO, OF, OR, NOT, IT\n2026-12-30T22:55:15.0372706Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: nd ==> and, 2nd\n2026-12-30T22:55:15.0374776Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: wEl ==> well\n2026-12-30T22:55:15.0376911Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: oT ==> to, of, or, not, it\n2026-12-30T22:55:15.0379042Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ANe ==> and, one\n2026-12-30T22:55:15.0381239Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: oT ==> to, of, or, not, it\n2026-12-30T22:55:15.0383334Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: UE ==> USE, DUE\n2026-12-30T22:55:15.0385555Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: vaI ==> via, vie\n2026-12-30T22:55:15.0387687Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:15.0389821Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py:3: ot ==> to, of, or, not, it\n2026-12-30T22:55:15.0392147Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:252: WIl ==> will, well\n2026-12-30T22:55:15.0394615Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:252: WIl ==> will, well\n2026-12-30T22:55:15.0396978Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:304: WIl ==> will, well\n2026-12-30T22:55:15.0399093Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:304: WIl ==> will, well\n2026-12-30T22:55:15.0401114Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:408: WIl ==> will, well\n2026-12-30T22:55:15.0403159Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:412: WIl ==> will, well\n2026-12-30T22:55:15.0405488Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:432: WIl ==> will, well\n2026-12-30T22:55:15.0407660Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:448: WIl ==> will, well\n2026-12-30T22:55:15.0409786Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:532: WIl ==> will, well\n2026-12-30T22:55:15.0411907Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:552: WIl ==> will, well\n2026-12-30T22:55:15.0413977Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json:552: mYu ==> my\n2026-12-30T22:55:15.0416670Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0419204Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0421762Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0424320Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0427050Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0429632Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0432111Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0434678Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0437224Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0439908Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: WIl ==> will, well\n2026-12-30T22:55:15.0442569Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json:1: mYu ==> my\n2026-12-30T22:55:15.0445938Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py:70: ot ==> to, of, or, not, it\n2026-12-30T22:55:15.0448413Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/ATTRIBUTION.md:5: Gool ==> Ghoul\n2026-12-30T22:55:15.0450152Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/UPSTREAM_README.md:45: Gool ==> Ghoul\n2026-12-30T22:55:15.0452956Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_tail_calls4_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py:70: ot ==> to, of, or, not, it\n2026-12-30T22:55:15.0455620Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py:35: clen ==> clean, clan\n2026-12-30T22:55:15.0457519Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py:38: clen ==> clean, clan\n2026-12-30T22:55:15.0459698Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py:415: nd ==> and, 2nd\n2026-12-30T22:55:15.0461721Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py:418: nd ==> and, 2nd\n2026-12-30T22:55:15.0463844Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py:418: nd ==> and, 2nd\n2026-12-30T22:55:23.3844030Z ##[error]./research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py:428: nd ==> and, 2nd\n2026-12-30T22:55:23.3846944Z ##[error]./research/ndu_portfolio_continuation_20261229/continuation_moment_calibration_theory_v1/reviews/independent/INDEPENDENT_SOURCE_REVIEW_V1.json:201: extraC ==> extract\n2026-12-30T22:55:23.3849136Z ##[error]./research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/ENCODER_CONTROL_REDUCTION_V1_ZH.md:128: Nd ==> And, 2nd\n2026-12-30T22:55:23.3851264Z ##[error]./research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/basis/continuous/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:144: Nd ==> And, 2nd\n2026-12-30T22:55:23.3853483Z ##[error]./research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/basis/continuous/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md:319: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:23.3855968Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py:11: yUR ==> your\n2026-12-30T22:55:23.3857975Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py:11: MiS ==> miss, mist\n2026-12-30T22:55:23.3859941Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py:11: mYU ==> my\n2026-12-30T22:55:23.3861945Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py:11: fO ==> of, for, to, do, go\n2026-12-30T22:55:23.3863942Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py:11: nD ==> and, 2nd\n2026-12-30T22:55:23.3866752Z ##[error]./research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/transport/PACKET.json:80: iHs ==> his\n2026-12-30T22:55:23.3869060Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:556: nd ==> and, 2nd\n2026-12-30T22:55:23.3870668Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:561: nd ==> and, 2nd\n2026-12-30T22:55:23.3872287Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:23.3873898Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:23.3875666Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:567: nd ==> and, 2nd\n2026-12-30T22:55:23.3877248Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:569: nd ==> and, 2nd\n2026-12-30T22:55:23.3878847Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:570: nd ==> and, 2nd\n2026-12-30T22:55:23.3880447Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:576: nd ==> and, 2nd\n2026-12-30T22:55:23.3882039Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:23.3883639Z ##[error]./research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:23.3885587Z ##[error]./research/wsp_theta_primary_source_audit_20261222_0b80/evidence/theta_hf_tree.json:5: commited ==> committed\n2026-12-30T22:55:23.3887502Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:126: grat ==> great\n2026-12-30T22:55:23.3889151Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:134: meu ==> menu\n2026-12-30T22:55:23.3890785Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:136: meu ==> menu\n2026-12-30T22:55:23.3892402Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:141: meu ==> menu\n2026-12-30T22:55:23.3894149Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:158: confidencial ==> confidential\n2026-12-30T22:55:23.3896102Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:159: confidencial ==> confidential\n2026-12-30T22:55:23.3897842Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py:163: erro ==> error\n2026-12-30T22:55:23.3899642Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:68: ist ==> is, it, its, it's, sit, list\n2026-12-30T22:55:23.3901652Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:69: oder ==> order, older, coder, odder, odor, over, doer\n2026-12-30T22:55:23.3903455Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:92: meu ==> menu\n2026-12-30T22:55:23.3905214Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:102: meus ==> menus\n2026-12-30T22:55:23.3906845Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:104: erro ==> error\n2026-12-30T22:55:23.3908533Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:118: alle ==> all, alley\n2026-12-30T22:55:23.3910204Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:125: vill ==> will\n2026-12-30T22:55:23.3911884Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:132: paket ==> packet\n2026-12-30T22:55:23.3914032Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:133: appen ==> append, happen, aspen\n2026-12-30T22:55:23.3916003Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:145: mane ==> main, many, maine\n2026-12-30T22:55:23.3917724Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:147: vai ==> via, vie\n2026-12-30T22:55:23.3919543Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:164: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:23.3921321Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:165: siz ==> size, six\n2026-12-30T22:55:23.3923007Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:172: paket ==> packet\n2026-12-30T22:55:23.3924954Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:172: appen ==> append, happen, aspen\n2026-12-30T22:55:23.3926703Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py:502: erro ==> error\n2026-12-30T22:55:23.3928453Z ##[error]./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py:390: unparseable ==> unparsable\n2026-12-30T22:55:23.3930082Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:45: dout ==> doubt\n2026-12-30T22:55:23.3931307Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:46: dout ==> doubt\n2026-12-30T22:55:23.3932528Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:48: dout ==> doubt\n2026-12-30T22:55:23.3933746Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:49: dout ==> doubt\n2026-12-30T22:55:23.3935108Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:49: dout ==> doubt\n2026-12-30T22:55:23.3936385Z ##[error]./research/wsp_full_mlp_bp_20261221_a467/network.py:50: dout ==> doubt\n2026-12-30T22:55:23.3937999Z ##[error]./research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json:1: coo ==> coup\n2026-12-30T22:55:23.3942965Z ##[error]./research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json:1: coo ==> coup\n2026-12-30T22:55:23.3945196Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3660: hel ==> help, hell, heal\n2026-12-30T22:55:23.3947118Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3665: hel ==> help, hell, heal\n2026-12-30T22:55:23.3949013Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3670: hel ==> help, hell, heal\n2026-12-30T22:55:23.3950847Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3675: hel ==> help, hell, heal\n2026-12-30T22:55:23.3952668Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json:3680: hel ==> help, hell, heal\n2026-12-30T22:55:23.3954628Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:23.3956435Z ##[error]./research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:23.3958250Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:177: wit ==> with\n2026-12-30T22:55:23.3959893Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:201: wit ==> with\n2026-12-30T22:55:23.3961526Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:201: wit ==> with\n2026-12-30T22:55:23.3963138Z ##[error]./research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py:206: wit ==> with\n2026-12-30T22:55:23.3965753Z ##[error]./research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md:124: Bu ==> By, Be, But, Bug, Bun, Bud, Buy, Bum\n2026-12-30T22:55:23.3967214Z ##[error]./research/hcsn_continuation_20261228/editing/results/pocket4_v1/COLLECTION_LOG.json:205: hel ==> help, hell, heal\n2026-12-30T22:55:23.3968367Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:556: nd ==> and, 2nd\n2026-12-30T22:55:23.3969265Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:561: nd ==> and, 2nd\n2026-12-30T22:55:23.3970166Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:25.8887444Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/wsp_continuation_20261225_3b67/e6_saved_train_multitick_v1/figures/E6_TRAIN_POLICY_COMPOSITION.pdf\n2026-12-30T22:55:25.8889104Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.0526090Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:28.0527832Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:567: nd ==> and, 2nd\n2026-12-30T22:55:28.0529328Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:569: nd ==> and, 2nd\n2026-12-30T22:55:28.0530771Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:570: nd ==> and, 2nd\n2026-12-30T22:55:28.0532254Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:576: nd ==> and, 2nd\n2026-12-30T22:55:28.0533715Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:28.0535322Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:28.0537134Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py:1002: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0538916Z ##[error]./research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py:1004: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0541067Z ##[error]./research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py:110: overriden ==> overridden\n2026-12-30T22:55:28.0542914Z ##[error]./research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py:136: overriden ==> overridden\n2026-12-30T22:55:28.0544970Z ##[error]./research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py:157: accounding ==> according, accounting\n2026-12-30T22:55:28.0546906Z ##[error]./research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py:1176: comming ==> coming\n2026-12-30T22:55:28.0548636Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py:131: alo ==> also\n2026-12-30T22:55:28.0550143Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py:135: alo ==> also\n2026-12-30T22:55:28.0551699Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py:7: nd ==> and, 2nd\n2026-12-30T22:55:28.0553300Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py:20: nd ==> and, 2nd\n2026-12-30T22:55:28.0554991Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py:21: nd ==> and, 2nd\n2026-12-30T22:55:28.0556603Z ##[error]./research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py:43: nd ==> and, 2nd\n2026-12-30T22:55:28.0558412Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json:84: retuned ==> returned\n2026-12-30T22:55:28.0560222Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_FROZEN.json:84: retuned ==> returned\n2026-12-30T22:55:28.0562235Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:135: nd ==> and, 2nd\n2026-12-30T22:55:28.0564095Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:137: nd ==> and, 2nd\n2026-12-30T22:55:28.0565875Z ##[error]./research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py:140: nd ==> and, 2nd\n2026-12-30T22:55:28.0567509Z ##[error]./research/hcsn_rollover_theta_20261229/OBSERVABLE_READOUT_REVIEW_ZH.md:86: nd ==> and, 2nd\n2026-12-30T22:55:28.0569354Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py:110: overriden ==> overridden\n2026-12-30T22:55:28.0571217Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py:136: overriden ==> overridden\n2026-12-30T22:55:28.0573237Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py:157: accounding ==> according, accounting\n2026-12-30T22:55:28.0575246Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py:1176: comming ==> coming\n2026-12-30T22:55:28.0577230Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py:110: overriden ==> overridden\n2026-12-30T22:55:28.0579074Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py:136: overriden ==> overridden\n2026-12-30T22:55:28.0580999Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py:157: accounding ==> according, accounting\n2026-12-30T22:55:28.0582856Z ##[error]./research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py:1176: comming ==> coming\n2026-12-30T22:55:28.0585058Z ##[error]./research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/OFFICIAL.stdout:18: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM\n2026-12-30T22:55:28.0587096Z ##[error]./research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/RESULT.json:18: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM\n2026-12-30T22:55:28.0588920Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:297: inh ==> in\n2026-12-30T22:55:28.0590452Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:302: inh ==> in\n2026-12-30T22:55:28.0591957Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:302: inh ==> in\n2026-12-30T22:55:28.0593501Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:302: inh ==> in\n2026-12-30T22:55:28.0595174Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:303: inh ==> in\n2026-12-30T22:55:28.0596703Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:303: inh ==> in\n2026-12-30T22:55:28.0598232Z ##[error]./research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py:304: inh ==> in\n2026-12-30T22:55:28.0600060Z ##[error]./research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py:110: overriden ==> overridden\n2026-12-30T22:55:28.0602110Z ##[error]./research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py:136: overriden ==> overridden\n2026-12-30T22:55:28.0604640Z ##[error]./research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py:157: accounding ==> according, accounting\n2026-12-30T22:55:28.0606900Z ##[error]./research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py:1176: comming ==> coming\n2026-12-30T22:55:28.0609199Z ##[error]./research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py:110: overriden ==> overridden\n2026-12-30T22:55:28.0611563Z ##[error]./research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py:136: overriden ==> overridden\n2026-12-30T22:55:28.0613945Z ##[error]./research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py:157: accounding ==> according, accounting\n2026-12-30T22:55:28.0616341Z ##[error]./research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py:1176: comming ==> coming\n2026-12-30T22:55:28.0684095Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:97: nd ==> and, 2nd\n2026-12-30T22:55:28.0685880Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:99: nd ==> and, 2nd\n2026-12-30T22:55:28.0687437Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:100: nd ==> and, 2nd\n2026-12-30T22:55:28.0688957Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:120: nd ==> and, 2nd\n2026-12-30T22:55:28.0690489Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:121: nd ==> and, 2nd\n2026-12-30T22:55:28.0692006Z ##[error]./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py:122: nd ==> and, 2nd\n2026-12-30T22:55:28.0693798Z ##[error]./research/wsp_continuation_20261225_3b67/e6_core_gauge_bridge_v2/THEORY.zh.md:75: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0695897Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:181: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0697695Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:182: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0699529Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:182: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0701311Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:183: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0703060Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:188: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0705030Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:189: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0706891Z ##[error]./research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py:189: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:28.0708843Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: oNY ==> only, on, one\n2026-12-30T22:55:28.0710543Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: ODy ==> body\n2026-12-30T22:55:28.0712192Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: vAI ==> via, vie\n2026-12-30T22:55:28.0714073Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: Rin ==> Ring, Rink, Rind, Rain, Rein, Ruin, Grin\n2026-12-30T22:55:28.0716113Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: ue ==> use, due\n2026-12-30T22:55:28.0717801Z ##[error]./research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json:16: uE ==> use, due\n2026-12-30T22:55:28.0719444Z ##[error]./research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md:9: Mannor ==> Manner\n2026-12-30T22:55:28.1951798Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_0_L1_W.f64le\n2026-12-30T22:55:28.1953500Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1955387Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_0_L1_b.f64le\n2026-12-30T22:55:28.1957154Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1962776Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_1_L1_b.f64le\n2026-12-30T22:55:28.1964354Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1972361Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_2_L1_W.f64le\n2026-12-30T22:55:28.1973933Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1976389Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_2_L1_b.f64le\n2026-12-30T22:55:28.1977938Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1984415Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_3_L1_W.f64le\n2026-12-30T22:55:28.1986141Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1987545Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_3_L1_b.f64le\n2026-12-30T22:55:28.1989094Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1996154Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_4_L1_W.f64le\n2026-12-30T22:55:28.1997717Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.1999109Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_4_L1_b.f64le\n2026-12-30T22:55:28.2000637Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.2008062Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_5_L1_W.f64le\n2026-12-30T22:55:28.2009646Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.2011161Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/BUILD_5_L1_b.f64le\n2026-12-30T22:55:28.2012753Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.2054901Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_1_LOGITS.f64le\n2026-12-30T22:55:28.2056486Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.2068150Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_2_LOGITS.f64le\n2026-12-30T22:55:28.2069729Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:28.2079337Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/outputs/FOLD_3_LOGITS.f64le\n2026-12-30T22:55:28.2080890Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:31.3048520Z ##[warning]WARNING: Cannot decode file using encoding \"utf-8\": ./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf\n2026-12-30T22:55:31.3049671Z WARNING: Trying next encoding \"iso-8859-1\"\n2026-12-30T22:55:46.5162449Z 371\n2026-12-30T22:55:46.5209618Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:556: nd ==> and, 2nd\n2026-12-30T22:55:46.5210954Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:561: nd ==> and, 2nd\n2026-12-30T22:55:46.5212449Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:46.5213545Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:562: nd ==> and, 2nd\n2026-12-30T22:55:46.5214878Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:567: nd ==> and, 2nd\n2026-12-30T22:55:46.5216333Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:569: nd ==> and, 2nd\n2026-12-30T22:55:46.5217411Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:570: nd ==> and, 2nd\n2026-12-30T22:55:46.5218460Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:576: nd ==> and, 2nd\n2026-12-30T22:55:46.5219518Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:46.5220632Z ##[error]./research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py:577: nd ==> and, 2nd\n2026-12-30T22:55:46.5221787Z ##[error]./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py:20: Ake ==> Ache\n2026-12-30T22:55:46.5222885Z ##[error]./research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py:20: mke ==> make\n2026-12-30T22:55:46.5224299Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/MATHEMATICS_AND_SCOPE_ZH.md:40: nd ==> and, 2nd\n2026-12-30T22:55:46.5225596Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py:14: HEl ==> help, hell, heal\n2026-12-30T22:55:46.5226772Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:556: nd ==> and, 2nd\n2026-12-30T22:55:46.5227835Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:561: nd ==> and, 2nd\n2026-12-30T22:55:46.5228878Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:562: nd ==> and, 2nd\n2026-12-30T22:55:46.5229913Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:562: nd ==> and, 2nd\n2026-12-30T22:55:46.5230966Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:567: nd ==> and, 2nd\n2026-12-30T22:55:46.5232037Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:569: nd ==> and, 2nd\n2026-12-30T22:55:46.5233092Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:570: nd ==> and, 2nd\n2026-12-30T22:55:46.5234155Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:576: nd ==> and, 2nd\n2026-12-30T22:55:46.5235412Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:577: nd ==> and, 2nd\n2026-12-30T22:55:46.5236521Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source:577: nd ==> and, 2nd\n2026-12-30T22:55:46.5237670Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:555: nd ==> and, 2nd\n2026-12-30T22:55:46.5238721Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:560: nd ==> and, 2nd\n2026-12-30T22:55:46.5239776Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:561: nd ==> and, 2nd\n2026-12-30T22:55:46.5240983Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:561: nd ==> and, 2nd\n2026-12-30T22:55:46.5242149Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:566: nd ==> and, 2nd\n2026-12-30T22:55:46.5243176Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:568: nd ==> and, 2nd\n2026-12-30T22:55:46.5244235Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:569: nd ==> and, 2nd\n2026-12-30T22:55:46.5245540Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:575: nd ==> and, 2nd\n2026-12-30T22:55:46.5246675Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:576: nd ==> and, 2nd\n2026-12-30T22:55:46.5247875Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py:576: nd ==> and, 2nd\n2026-12-30T22:55:46.5248948Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py:158: alo ==> also\n2026-12-30T22:55:46.5250024Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py:160: alo ==> also\n2026-12-30T22:55:46.5251064Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py:166: alo ==> also\n2026-12-30T22:55:46.5252066Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py:168: alo ==> also\n2026-12-30T22:55:46.5253238Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py:164: alo ==> also\n2026-12-30T22:55:46.5254386Z ##[error]./research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py:166: alo ==> also\n2026-12-30T22:55:46.5255912Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:110: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5257076Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:110: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5258237Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:111: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5259277Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py:112: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5260423Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5261576Z ##[error]./research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py:77: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5262917Z ##[error]./research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py:79: sensitiv ==> sensitive\n2026-12-30T22:55:46.5264193Z ##[error]./research/hcsn_audit_20261227/runtime/cloud_v1/qualification_source.py:19: uE ==> use, due\n2026-12-30T22:55:46.5265371Z ##[error]./research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py:17: fO ==> of, for, to, do, go\n2026-12-30T22:55:46.5266459Z ##[error]./research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py:17: szie ==> size\n2026-12-30T22:55:46.5267497Z ##[error]./research/cell_system_review_20261229/ARCHITECTURE_AND_RSI.md:122: shat ==> that, shit\n2026-12-30T22:55:46.5268665Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json:24: nD ==> and, 2nd\n2026-12-30T22:55:46.5269885Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json:24: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM\n2026-12-30T22:55:46.5271127Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json:24: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:46.5272658Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json:24: nD ==> and, 2nd\n2026-12-30T22:55:46.5273874Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json:24: BU ==> BY, BE, BUT, BUG, BUN, BUD, BUY, BUM\n2026-12-30T22:55:46.5275097Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json:24: FO ==> OF, FOR, TO, DO, GO\n2026-12-30T22:55:46.5276304Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf:141: Ot ==> To, Of, Or, Not, It\n2026-12-30T22:55:46.5277479Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf:388: fO ==> of, for, to, do, go\n2026-12-30T22:55:46.5278645Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf:424: nOo ==> no\n2026-12-30T22:55:46.5279826Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md:39: Enew ==> New\n2026-12-30T22:55:46.5280929Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md:41: Enew ==> New\n2026-12-30T22:55:46.5282027Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md:42: Enew ==> New\n2026-12-30T22:55:46.5283334Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md:62: Enew ==> New\n2026-12-30T22:55:46.5285268Z ##[error]./research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/check_sharp_supplement.py:66: Enew ==> New\n2026-12-30T22:55:46.5286954Z ##[error]./research/ndu_portfolio_audit_20261228/METHOD_ZH.md:356: bu ==> by, be, but, bug, bun, bud, buy, bum\n2026-12-30T22:55:46.5288640Z ##[error]./experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md:47: nD ==> and, 2nd\n2026-12-30T22:55:46.5289468Z Codespell found one or more problems\n2026-12-30T22:55:46.6802728Z Prepare all required actions\n2026-12-30T22:55:46.6832352Z ##[group]Run ./.github/actions/check-clean-worktree\n2026-12-30T22:55:46.6832622Z ##[endgroup]\n2026-12-30T22:55:46.6881479Z ##[start-action display=Check for a clean worktree;id=__self.__run]\n2026-12-30T22:55:46.6911181Z ##[group]Run set -euo pipefail\n2026-12-30T22:55:46.6911485Z \u001b[36;1mset -euo pipefail\u001b[0m\n2026-12-30T22:55:46.6911706Z \u001b[36;1m\u001b[0m\n2026-12-30T22:55:46.6912113Z \u001b[36;1mstatus=\"$(git -C \"${GITHUB_WORKSPACE}\" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)\"\u001b[0m\n2026-12-30T22:55:46.6912558Z \u001b[36;1mif [[ -z \"${status}\" ]]; then\u001b[0m\n2026-12-30T22:55:46.6912775Z \u001b[36;1m  exit 0\u001b[0m\n2026-12-30T22:55:46.6912952Z \u001b[36;1mfi\u001b[0m\n2026-12-30T22:55:46.6913109Z \u001b[36;1m\u001b[0m\n2026-12-30T22:55:46.6913409Z \u001b[36;1mecho \"::error::CI job left tracked changes or untracked files in the repository worktree\"\u001b[0m\n2026-12-30T22:55:46.6913788Z \u001b[36;1mprintf '%s\\n' \"${status}\"\u001b[0m\n2026-12-30T22:55:46.6914036Z \u001b[36;1mexit 1\u001b[0m\n2026-12-30T22:55:46.6951370Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-30T22:55:46.6951671Z ##[endgroup]\n2026-12-30T22:55:47.0850563Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=396]\n2026-12-30T22:55:47.0956066Z Post job cleanup.\n2026-12-30T22:55:47.1625935Z [command]/usr/bin/git version\n2026-12-30T22:55:47.1693583Z git version 2.56.1\n2026-12-30T22:55:47.1728653Z Temporarily overriding HOME='/home/runner/work/_temp/67121f91-3e23-4d6a-a0b3-f90b32e21525' before making global git config changes\n2026-12-30T22:55:47.1729670Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-30T22:55:47.1732973Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci\n2026-12-30T22:55:47.1762390Z Removing SSH command configuration\n2026-12-30T22:55:47.1767669Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-30T22:55:47.1798528Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-30T22:55:47.2126435Z Removing HTTP extra header\n2026-12-30T22:55:47.2127138Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-30T22:55:47.2161792Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-30T22:55:47.2484346Z Removing includeIf entries pointing to credentials config files\n2026-12-30T22:55:47.2494601Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-30T22:55:47.2525502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-30T22:55:47.3390623Z Cleaning up orphan processes\n2026-12-30T22:55:47.3741795Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n"
+    },
+    "isError": false
+  },
+  "parsed": {
+    "diagnostic_occurrences": 371,
+    "unique_paths": 106,
+    "new_reference_occurrences": [],
+    "full_diagnostics": [
+      {
+        "path": "tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md",
+        "line": 62,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_capacity_20261222/INDEPENDENT_REVIEW.md",
+        "line": 164,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_capacity_20261222/QUALIFICATION_CORRECTION.md",
+        "line": 8,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/CONSTRUCTIVE_QUALIFICATION.json",
+        "line": 91,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/constructive.py.txt",
+        "line": 114,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_stability_20261222/INDEPENDENT_REVIEW.md",
+        "line": 22,
+        "word": "TJE",
+        "suggestion": "THE"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_stability_20261222/README.md",
+        "line": 100,
+        "word": "TJE",
+        "suggestion": "THE"
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+        "line": 167,
+        "word": "heps",
+        "suggestion": "helps, heaps"
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+        "line": 168,
+        "word": "heps",
+        "suggestion": "helps, heaps"
+      },
+      {
+        "path": "tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md",
+        "line": 298,
+        "word": "statics",
+        "suggestion": "statistics"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_stack_20261222/THEORY.md",
+        "line": 227,
+        "word": "TJE",
+        "suggestion": "THE"
+      },
+      {
+        "path": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+        "line": 6,
+        "word": "retuned",
+        "suggestion": "returned"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py",
+        "line": 49,
+        "word": "ues",
+        "suggestion": "yes, use"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py",
+        "line": 49,
+        "word": "KEt",
+        "suggestion": "key, kept"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py",
+        "line": 49,
+        "word": "ues",
+        "suggestion": "yes, use"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py",
+        "line": 49,
+        "word": "KEt",
+        "suggestion": "key, kept"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py",
+        "line": 49,
+        "word": "ues",
+        "suggestion": "yes, use"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py",
+        "line": 49,
+        "word": "KEt",
+        "suggestion": "key, kept"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py",
+        "line": 49,
+        "word": "ues",
+        "suggestion": "yes, use"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py",
+        "line": 49,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py",
+        "line": 49,
+        "word": "KEt",
+        "suggestion": "key, kept"
+      },
+      {
+        "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+        "line": 262,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+        "line": 264,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/PYTHON314_UNPARSE_READ_RAW.json",
+        "line": 5,
+        "word": "NotIn",
+        "suggestion": "noting, not in, notion"
+      },
+      {
+        "path": "research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/python314_ast_unparse.py.txt",
+        "line": 890,
+        "word": "NotIn",
+        "suggestion": "noting, not in, notion"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+        "line": 147,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 144,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 319,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hcsn_cost_reset_sensitivity_v1/basis/HCSN_MEAN_GENERATOR_THEOREM_V1_ZH.md",
+        "line": 258,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/bundle/source.py",
+        "line": 11,
+        "word": "whe",
+        "suggestion": "when, we"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json",
+        "line": 36,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json",
+        "line": 44,
+        "word": "iHs",
+        "suggestion": "his"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json",
+        "line": 44,
+        "word": "adn",
+        "suggestion": "and"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json",
+        "line": 44,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_state_jump_ndu_qualification_v1/actual_colab_v1/public_review/transport/PACKET.json",
+        "line": 44,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hcsn_mean_generator_theory_v1/HCSN_MEAN_GENERATOR_THEOREM_V1_ZH.md",
+        "line": 258,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+        "line": 52,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/source_history/v1/CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+        "line": 52,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json",
+        "line": 101,
+        "word": "ofO",
+        "suggestion": "of"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2/independent_review/INDEPENDENT_REVIEW_V1.json",
+        "line": 136,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/AUTHOR_INPUT_V1.json",
+        "line": 284,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 144,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 319,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/SOURCE_PINS_V1.json",
+        "line": 18,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuous_ndu_control_v1/basis/P01_CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+        "line": 52,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuation_moment_residual_v1/basis/moment_math_peer/INDEPENDENT_SOURCE_REVIEW_V1.json",
+        "line": 201,
+        "word": "extraC",
+        "suggestion": "extract"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/transport_v1/source.py",
+        "line": 18,
+        "word": "smE",
+        "suggestion": "same, seme, some, sms"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/transport_v1/source.py",
+        "line": 18,
+        "word": "oT",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/actual_colab_v1/sources/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py",
+        "line": 70,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_joint_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py",
+        "line": 70,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/UPSTREAM_README.md",
+        "line": 85,
+        "word": "withing",
+        "suggestion": "within"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py",
+        "line": 168,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py",
+        "line": 170,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py",
+        "line": 195,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py",
+        "line": 196,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "HaX",
+        "suggestion": "hex"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "OT",
+        "suggestion": "TO, OF, OR, NOT, IT"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Abl",
+        "suggestion": "Able"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "fO",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Bu",
+        "suggestion": "By, Be, But, Bug, Bun, Bud, Buy, Bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "bU",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "fo",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ue",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "MoR",
+        "suggestion": "more"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "TEY",
+        "suggestion": "THEY"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ue",
+        "suggestion": "Use, Due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "foF",
+        "suggestion": "for"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Fo",
+        "suggestion": "Of, For, To, Do, Go"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Edn",
+        "suggestion": "End"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "suh",
+        "suggestion": "such"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "voR",
+        "suggestion": "for"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ALph",
+        "suggestion": "alpha"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "bU",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "SHS",
+        "suggestion": "SSH, NHS"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "VeW",
+        "suggestion": "view, vow, vex"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "mJOr",
+        "suggestion": "major"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ois",
+        "suggestion": "is"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "UE",
+        "suggestion": "USE, DUE"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "oT",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nWO",
+        "suggestion": "now"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "guD",
+        "suggestion": "good"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ue",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nOo",
+        "suggestion": "no"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nOO",
+        "suggestion": "no"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "WeL",
+        "suggestion": "well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "WLl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ALS",
+        "suggestion": "ALSO"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "OEn",
+        "suggestion": "one"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "eDe",
+        "suggestion": "edge"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "OT",
+        "suggestion": "TO, OF, OR, NOT, IT"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "2sT",
+        "suggestion": "2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Bu",
+        "suggestion": "By, Be, But, Bug, Bun, Bud, Buy, Bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "VAi",
+        "suggestion": "via, vie"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "fo",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "tEY",
+        "suggestion": "they"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "vAs",
+        "suggestion": "was"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "esy",
+        "suggestion": "easy"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nD",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "OT",
+        "suggestion": "TO, OF, OR, NOT, IT"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "wEl",
+        "suggestion": "well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "oT",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ANe",
+        "suggestion": "and, one"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "oT",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "UE",
+        "suggestion": "USE, DUE"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "vaI",
+        "suggestion": "via, vie"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/executed_outer_source.py",
+        "line": 3,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 252,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 252,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 304,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 304,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 408,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 412,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 432,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 448,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 532,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 552,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/transport/PACKET.json",
+        "line": 552,
+        "word": "mYu",
+        "suggestion": "my"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "WIl",
+        "suggestion": "will, well"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/history/compute_choice_prefix_transport_source_v1/SCIENCE_PACKET_PREVIEW_V1.json",
+        "line": 1,
+        "word": "mYu",
+        "suggestion": "my"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py",
+        "line": 70,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/ATTRIBUTION.md",
+        "line": 5,
+        "word": "Gool",
+        "suggestion": "Ghoul"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/UPSTREAM_README.md",
+        "line": 45,
+        "word": "Gool",
+        "suggestion": "Ghoul"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_ndu_tail_calls4_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/qualification_negatives.py",
+        "line": 70,
+        "word": "ot",
+        "suggestion": "to, of, or, not, it"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py",
+        "line": 35,
+        "word": "clen",
+        "suggestion": "clean, clan"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_source_inventory/fetch_davis_directory.py",
+        "line": 38,
+        "word": "clen",
+        "suggestion": "clean, clan"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py",
+        "line": 415,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py",
+        "line": 418,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py",
+        "line": 418,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/review/audit_completion_actual_v1.py",
+        "line": 428,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/continuation_moment_calibration_theory_v1/reviews/independent/INDEPENDENT_SOURCE_REVIEW_V1.json",
+        "line": 201,
+        "word": "extraC",
+        "suggestion": "extract"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/ENCODER_CONTROL_REDUCTION_V1_ZH.md",
+        "line": 128,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/basis/continuous/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 144,
+        "word": "Nd",
+        "suggestion": "And, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/encoder_control_reduction_v1/basis/continuous/CONTINUOUS_NDU_CONTROL_THEOREM_V1_ZH.md",
+        "line": 319,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py",
+        "line": 11,
+        "word": "yUR",
+        "suggestion": "your"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py",
+        "line": 11,
+        "word": "MiS",
+        "suggestion": "miss, mist"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py",
+        "line": 11,
+        "word": "mYU",
+        "suggestion": "my"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py",
+        "line": 11,
+        "word": "fO",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/executed_outer_source.py",
+        "line": 11,
+        "word": "nD",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/finite_census_interval_qualification_v2/public_actual/transport/PACKET.json",
+        "line": 80,
+        "word": "iHs",
+        "suggestion": "his"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 556,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 567,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 569,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 570,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_theta_primary_source_audit_20261222_0b80/evidence/theta_hf_tree.json",
+        "line": 5,
+        "word": "commited",
+        "suggestion": "committed"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 126,
+        "word": "grat",
+        "suggestion": "great"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 134,
+        "word": "meu",
+        "suggestion": "menu"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 136,
+        "word": "meu",
+        "suggestion": "menu"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 141,
+        "word": "meu",
+        "suggestion": "menu"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 158,
+        "word": "confidencial",
+        "suggestion": "confidential"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 159,
+        "word": "confidencial",
+        "suggestion": "confidential"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py",
+        "line": 163,
+        "word": "erro",
+        "suggestion": "error"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 68,
+        "word": "ist",
+        "suggestion": "is, it, its, it's, sit, list"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 69,
+        "word": "oder",
+        "suggestion": "order, older, coder, odder, odor, over, doer"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 92,
+        "word": "meu",
+        "suggestion": "menu"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 102,
+        "word": "meus",
+        "suggestion": "menus"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 104,
+        "word": "erro",
+        "suggestion": "error"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 118,
+        "word": "alle",
+        "suggestion": "all, alley"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 125,
+        "word": "vill",
+        "suggestion": "will"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 132,
+        "word": "paket",
+        "suggestion": "packet"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 133,
+        "word": "appen",
+        "suggestion": "append, happen, aspen"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 145,
+        "word": "mane",
+        "suggestion": "main, many, maine"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 147,
+        "word": "vai",
+        "suggestion": "via, vie"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 164,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 165,
+        "word": "siz",
+        "suggestion": "size, six"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 172,
+        "word": "paket",
+        "suggestion": "packet"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 172,
+        "word": "appen",
+        "suggestion": "append, happen, aspen"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py",
+        "line": 502,
+        "word": "erro",
+        "suggestion": "error"
+      },
+      {
+        "path": "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py",
+        "line": 390,
+        "word": "unparseable",
+        "suggestion": "unparsable"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 45,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 46,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 48,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 49,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 49,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_full_mlp_bp_20261221_a467/network.py",
+        "line": 50,
+        "word": "dout",
+        "suggestion": "doubt"
+      },
+      {
+        "path": "research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json",
+        "line": 1,
+        "word": "coo",
+        "suggestion": "coup"
+      },
+      {
+        "path": "research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json",
+        "line": 1,
+        "word": "coo",
+        "suggestion": "coup"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json",
+        "line": 3660,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json",
+        "line": 3665,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json",
+        "line": 3670,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json",
+        "line": 3675,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json",
+        "line": 3680,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py",
+        "line": 77,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py",
+        "line": 77,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py",
+        "line": 177,
+        "word": "wit",
+        "suggestion": "with"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py",
+        "line": 201,
+        "word": "wit",
+        "suggestion": "with"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py",
+        "line": 201,
+        "word": "wit",
+        "suggestion": "with"
+      },
+      {
+        "path": "research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py",
+        "line": 206,
+        "word": "wit",
+        "suggestion": "with"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md",
+        "line": 124,
+        "word": "Bu",
+        "suggestion": "By, Be, But, Bug, Bun, Bud, Buy, Bum"
+      },
+      {
+        "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/COLLECTION_LOG.json",
+        "line": 205,
+        "word": "hel",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 556,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 567,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 569,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 570,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py",
+        "line": 1002,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py",
+        "line": 1004,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+        "line": 110,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+        "line": 136,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+        "line": 157,
+        "word": "accounding",
+        "suggestion": "according, accounting"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+        "line": 1176,
+        "word": "comming",
+        "suggestion": "coming"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py",
+        "line": 131,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py",
+        "line": 135,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+        "line": 7,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+        "line": 20,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+        "line": 21,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+        "line": 43,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json",
+        "line": 84,
+        "word": "retuned",
+        "suggestion": "returned"
+      },
+      {
+        "path": "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_FROZEN.json",
+        "line": 84,
+        "word": "retuned",
+        "suggestion": "returned"
+      },
+      {
+        "path": "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py",
+        "line": 135,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py",
+        "line": 137,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py",
+        "line": 140,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/hcsn_rollover_theta_20261229/OBSERVABLE_READOUT_REVIEW_ZH.md",
+        "line": 86,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+        "line": 110,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+        "line": 136,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+        "line": 157,
+        "word": "accounding",
+        "suggestion": "according, accounting"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+        "line": 1176,
+        "word": "comming",
+        "suggestion": "coming"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+        "line": 110,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+        "line": 136,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+        "line": 157,
+        "word": "accounding",
+        "suggestion": "according, accounting"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+        "line": 1176,
+        "word": "comming",
+        "suggestion": "coming"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/OFFICIAL.stdout",
+        "line": 18,
+        "word": "BU",
+        "suggestion": "BY, BE, BUT, BUG, BUN, BUD, BUY, BUM"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/RESULT.json",
+        "line": 18,
+        "word": "BU",
+        "suggestion": "BY, BE, BUT, BUG, BUN, BUD, BUY, BUM"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 297,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 302,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 302,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 302,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 303,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 303,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+        "line": 304,
+        "word": "inh",
+        "suggestion": "in"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py",
+        "line": 110,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py",
+        "line": 136,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py",
+        "line": 157,
+        "word": "accounding",
+        "suggestion": "according, accounting"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py",
+        "line": 1176,
+        "word": "comming",
+        "suggestion": "coming"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+        "line": 110,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+        "line": 136,
+        "word": "overriden",
+        "suggestion": "overridden"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+        "line": 157,
+        "word": "accounding",
+        "suggestion": "according, accounting"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+        "line": 1176,
+        "word": "comming",
+        "suggestion": "coming"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 97,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 99,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 100,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 120,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 121,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+        "line": 122,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_core_gauge_bridge_v2/THEORY.zh.md",
+        "line": 75,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 181,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 182,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 182,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 183,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 188,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 189,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+        "line": 189,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "oNY",
+        "suggestion": "only, on, one"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "ODy",
+        "suggestion": "body"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "vAI",
+        "suggestion": "via, vie"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "Rin",
+        "suggestion": "Ring, Rink, Rind, Rain, Rein, Ruin, Grin"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "ue",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json",
+        "line": 16,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md",
+        "line": 9,
+        "word": "Mannor",
+        "suggestion": "Manner"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 556,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 567,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 569,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 570,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py",
+        "line": 20,
+        "word": "Ake",
+        "suggestion": "Ache"
+      },
+      {
+        "path": "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py",
+        "line": 20,
+        "word": "mke",
+        "suggestion": "make"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/MATHEMATICS_AND_SCOPE_ZH.md",
+        "line": 40,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py",
+        "line": 14,
+        "word": "HEl",
+        "suggestion": "help, hell, heal"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 556,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 562,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 567,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 569,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 570,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/upstream/wsp_cl/lora.py.source",
+        "line": 577,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 555,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 560,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 561,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 566,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 568,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 569,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 575,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/alter_ridge_reproduction/replay/wsp_cl/lora.py",
+        "line": 576,
+        "word": "nd",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py",
+        "line": 158,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py",
+        "line": 160,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py",
+        "line": 166,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py",
+        "line": 168,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py",
+        "line": 164,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py",
+        "line": 166,
+        "word": "alo",
+        "suggestion": "also"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py",
+        "line": 110,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py",
+        "line": 110,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py",
+        "line": 111,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py",
+        "line": 112,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py",
+        "line": 77,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py",
+        "line": 77,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py",
+        "line": 79,
+        "word": "sensitiv",
+        "suggestion": "sensitive"
+      },
+      {
+        "path": "research/hcsn_audit_20261227/runtime/cloud_v1/qualification_source.py",
+        "line": 19,
+        "word": "uE",
+        "suggestion": "use, due"
+      },
+      {
+        "path": "research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py",
+        "line": 17,
+        "word": "fO",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py",
+        "line": 17,
+        "word": "szie",
+        "suggestion": "size"
+      },
+      {
+        "path": "research/cell_system_review_20261229/ARCHITECTURE_AND_RSI.md",
+        "line": 122,
+        "word": "shat",
+        "suggestion": "that, shit"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "nD",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "BU",
+        "suggestion": "BY, BE, BUT, BUG, BUN, BUD, BUY, BUM"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v2/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "nD",
+        "suggestion": "and, 2nd"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "BU",
+        "suggestion": "BY, BE, BUT, BUG, BUN, BUD, BUY, BUM"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/genesis_validation/v1/PROCESS_REQUEST.json",
+        "line": 24,
+        "word": "FO",
+        "suggestion": "OF, FOR, TO, DO, GO"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf",
+        "line": 141,
+        "word": "Ot",
+        "suggestion": "To, Of, Or, Not, It"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf",
+        "line": 388,
+        "word": "fO",
+        "suggestion": "of, for, to, do, go"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/figures/temporal_tau1_feedback.pdf",
+        "line": 424,
+        "word": "nOo",
+        "suggestion": "no"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md",
+        "line": 39,
+        "word": "Enew",
+        "suggestion": "New"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md",
+        "line": 41,
+        "word": "Enew",
+        "suggestion": "New"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md",
+        "line": 42,
+        "word": "Enew",
+        "suggestion": "New"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/SUPPLEMENTARY_ANALYSIS_PLAN.md",
+        "line": 62,
+        "word": "Enew",
+        "suggestion": "New"
+      },
+      {
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/temporal_tau1_native/sharp/check_sharp_supplement.py",
+        "line": 66,
+        "word": "Enew",
+        "suggestion": "New"
+      },
+      {
+        "path": "research/ndu_portfolio_audit_20261228/METHOD_ZH.md",
+        "line": 356,
+        "word": "bu",
+        "suggestion": "by, be, but, bug, bun, bud, buy, bum"
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md",
+        "line": 47,
+        "word": "nD",
+        "suggestion": "and, 2nd"
+      }
+    ]
+  },
+  "scope": "Failed repository-wide spelling job; this is not a matrix-free self-check result."
+}

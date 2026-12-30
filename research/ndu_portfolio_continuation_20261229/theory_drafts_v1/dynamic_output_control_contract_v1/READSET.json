@@ -1,0 +1,107 @@
+{
+  "schema": "ndu.output-control.complete-readset.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prior_audit_fixed_commit": "fc44989916a2832869db235845924ad403825b2d",
+  "latest_theory_fixed_commit": "ecbec8d2b56780f706d6e0d5b44fc528086f6700",
+  "prior_audit_whole_index_blob": "aa33261c19a0aefdc644cae2c38b7552c00e211f",
+  "full_current_reads": [
+    {
+      "filename": "originals/FC449_AUDIT_REPORT.fetch.original.json",
+      "sha": "dfd9cf34f82399d3bf160f5b4e6b89173b85790d",
+      "bytes": 20847,
+      "full_fetch_equal": true,
+      "source_blob": "91bde69f8fa4b4107b93a39649671eddd688b1c6",
+      "source_chars": 14491,
+      "scope": "Complete prior audit report, not a new audit of all 40 underlying envelopes."
+    },
+    {
+      "filename": "originals/FIXED_LAW_GRADIENT_THEORY.fetch.original.json",
+      "sha": "0c9f5dbb6a6a232c5dbcea3e6a35a1ad65b549a2",
+      "bytes": 10023,
+      "full_fetch_equal": true,
+      "source_blob": "f5f94e6d42fb472644063e0b5d850631b1f8fa40",
+      "source_chars": 4962,
+      "scope": "Complete prior fixed-law global cotangent theory."
+    },
+    {
+      "filename": "originals/MAIN_ECBEC_LAW_V2.fetch.original.json",
+      "sha": "6ede6f5e73074a3e027489572456f9e85c19537e",
+      "bytes": 24495,
+      "full_fetch_equal": true,
+      "source_blob": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e",
+      "source_chars": 12520,
+      "scope": "Complete main ecbec V2 theory, current fixed commit."
+    },
+    {
+      "filename": "originals/MAIN_ECBEC_REVIEW_V2.fetch.original.json",
+      "sha": "9390198da0269ffd1aeb14fe93547d1e94d84179",
+      "bytes": 24973,
+      "full_fetch_equal": true,
+      "source_blob": "59230369ec0fe9c7f09d8d6877f21c69de7022f6",
+      "source_chars": 22581,
+      "scope": "Complete V2 independent review; unread basis and actual qualification are not adopted."
+    },
+    {
+      "filename": "originals/WEIGHTED_DOMAIN_THEOREM.fetch.original.json",
+      "sha": "0a9b76b73d64a8fe6260c840bc966519103060e5",
+      "bytes": 11767,
+      "full_fetch_equal": true,
+      "source_blob": "cbe3f190151a6fb819e8c3c9fda073affbc8859f",
+      "source_chars": 6080,
+      "scope": "Complete independent in-domain finite-fuel Bellman proof."
+    }
+  ],
+  "source_scope": {
+    "prior_training": "Full prior audit report restored and reread. Its 26-source / 40-envelope scope is historical and preserved by the fixed index; this package does not claim a new independent whole-actual audit.",
+    "main_delta": "The two V2 core documents were fetched and read in full at ecbec8d2. BASIS_REFERENCE, REVISION metadata and the three REST commit lists were not independently re-fetched in this package.",
+    "prior_fixed_law": "Full fixed-law cotangent theory read; fixed empirical p continuation-only training remains a valid target.",
+    "independent_bellman": "Full cbe3f190 in-domain proof read. Action-wise invariant rectangle is used for the all-policy theorem; the weaker B-only conclusions are not misreported as requiring A.",
+    "new_theory": "Finite registered Gplus-gamma/fuel model and proposed implementation contract only. All proof examples are paper derivations, not computed experiments.",
+    "no_supersession": "Older source, HOLD, failure and actual records retain their original identity. This package does not update any Git reference."
+  },
+  "outputs": [
+    {
+      "filename": "THEORY_ZH.md",
+      "sha": "0b884591051446ee9f449b80cd91fb7641b110bb",
+      "bytes": 30719,
+      "characters": 15937,
+      "full_fetch_equal": true,
+      "parent_blob": "d850246daa6e4f478ce2ddadcb67ef39a7d01ec9",
+      "root_reviewed_parent": "bb65d6e0a2ae0df33054fdefbeb3e407e3e7c439",
+      "actual": null,
+      "root_final_review": null
+    },
+    {
+      "filename": "IMPLEMENTATION_CONTRACT_ZH.md",
+      "sha": "c76f2cf94c78097c98bd444b81e77aac9eee6761",
+      "bytes": 25743,
+      "characters": 13975,
+      "full_fetch_equal": true,
+      "theory_blob": "0b884591051446ee9f449b80cd91fb7641b110bb",
+      "actual": null,
+      "root_approval": false
+    }
+  ],
+  "actual": null,
+  "approvals": {
+    "root_final_review": null,
+    "execution": false
+  },
+  "operations": {
+    "local_commands": 0,
+    "H_calls": 0,
+    "model_calls": 0,
+    "project_calls": 0,
+    "math_program_calls": 0,
+    "git_tree_writes": 0,
+    "git_commit_writes": 0,
+    "git_ref_writes": 0,
+    "git_PR_writes": 0,
+    "authorized_git_operations": [
+      "create_blob",
+      "fetch_blob",
+      "read-only source fetch"
+    ]
+  },
+  "metadata_validation": "UTF-8 serialization, complete source text comparisons and complete Git blob fetch equality only."
+}

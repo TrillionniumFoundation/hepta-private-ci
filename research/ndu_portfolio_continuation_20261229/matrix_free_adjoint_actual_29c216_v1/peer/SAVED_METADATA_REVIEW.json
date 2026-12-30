@@ -1,0 +1,795 @@
+{
+  "schema": "ndu.exact-small-graph-ci-saved-metadata-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "head": "ca737b447adb213bd9fda30a44eae1e97eb67341",
+  "tree_from_log": "2e633fda86b4eeb50cb70f38d84ee20f82415a5e",
+  "run_id": 52856842502,
+  "attempt": 1,
+  "job": {
+    "id": 163628173381,
+    "name": "Select blocking CI scope",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 52856842502,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Checkout exact candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Verify exact sparse NDU adjoint reference",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Retain sparse NDU reference check",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Fetch exact base snapshot for dependency selection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Select dependency impact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Regression-test scoped fan-in policy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Checkout exact candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  "source": [
+    {
+      "key": "IMPLEMENTATION",
+      "path": "matrix_free_adjoint.py",
+      "bytes": 11316,
+      "sha256": "ea474fdec46118d2707ec75ceb9e796885121344b94eaf24126054ea101875cb",
+      "git_blob_sha1": "7efd3b17d60aa1a4d2ea1374c9028442e48703a9",
+      "frozen_exact_text": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ca737b447adb213bd9fda30a44eae1e97eb67341/research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/matrix_free_adjoint.py"
+    },
+    {
+      "key": "SELFCHECK",
+      "path": "self_check.py",
+      "bytes": 18485,
+      "sha256": "a2c89b3dfdba25b071112687c4f4ec3a7c13ea6031c8e392d5f4f8532149ea82",
+      "git_blob_sha1": "4a34c446d78951cde9de87378ecde1c7eef44d34",
+      "frozen_exact_text": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ca737b447adb213bd9fda30a44eae1e97eb67341/research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/self_check.py"
+    },
+    {
+      "key": "WORKFLOW",
+      "path": ".github/workflows/blocking-ci.yml",
+      "bytes": 12594,
+      "sha256": "9fb882935a4f36b9d8db435df6a38a3629166e47e3de3e4cdc99eed8e376c708",
+      "git_blob_sha1": "5b15d8960c758e374776931fccee2db825a68a10",
+      "frozen_exact_text": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ca737b447adb213bd9fda30a44eae1e97eb67341/.github/workflows/blocking-ci.yml"
+    }
+  ],
+  "runner": {
+    "kind": "GitHub Actions hosted runner",
+    "os": "Ubuntu 24.04.5 LTS",
+    "image": "ubuntu-24.04-arm",
+    "image_version": "20261213.212.1",
+    "runner_version": "2.338.2",
+    "python": "3.12.3",
+    "git": "2.56.1",
+    "worker_id": "afc492db-503a-4696-a28e-e54f5cba7109",
+    "region": "northcentralus",
+    "cloud": "Azure",
+    "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+    "dedicated_cpu_memory_hard_limits_observed": false
+  },
+  "control": {
+    "scope_job_timeout_minutes": 5,
+    "reference_step_timeout_minutes": 2,
+    "python_command": "timeout --signal=TERM --kill-after=5s 60s python3 -B \"$NDU_REFERENCE_DIR/self_check.py\"",
+    "source_before_git_blobs_checked": true,
+    "source_before_sha256_logged": true,
+    "source_after_sha256_check_success": true
+  },
+  "result": {
+    "status": "SELF_CHECK_PASSED_AFTER_EXECUTION",
+    "assertions_passed": 415,
+    "positive_case_count": 8,
+    "recorded_positive_solve_count": 21,
+    "negative_case_count": 44,
+    "maximum_actual_residual_l1": "3/4",
+    "static_additional_successful_setup_solves": 2,
+    "static_successful_solve_total": 23,
+    "static_rejected_solve_calls": 10,
+    "counts_are_not_training_native_or_H_calls": true
+  },
+  "metadata_checks": [
+    {
+      "name": "summary_exact_types",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complete_positive_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complete_negative_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "registered_positive_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop_only: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "23/105"
+      }
+    },
+    {
+      "name": "stop_only: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop_only:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop_only:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop_only:4: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop_only:4: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "-17/630"
+      }
+    },
+    {
+      "name": "zero_flow_multiple_fuel: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:2147483647: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_flow_multiple_fuel:2147483647: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "92/105"
+      }
+    },
+    {
+      "name": "sharp_flow_tail: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:2: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:2: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_flow_tail:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "-31/35"
+      }
+    },
+    {
+      "name": "sharp_reset_propagation: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:2: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:2: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharp_reset_propagation:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "-47/420"
+      }
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:2: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:2: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicates_and_multiple_fuel_seed:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gapped_fuel: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "-11/60"
+      }
+    },
+    {
+      "name": "gapped_fuel: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gapped_fuel:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gapped_fuel:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gapped_fuel:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gapped_fuel:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "1237/5880"
+      }
+    },
+    {
+      "name": "same_layer_cycle: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:2: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:2: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:5: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same_layer_cycle:5: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kappa_zero_n_one: exact primal/adjoint result strings",
+      "passed": true,
+      "detail": {
+        "value": "37/315"
+      }
+    },
+    {
+      "name": "kappa_zero_n_one: runs match registered n",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kappa_zero_n_one:1: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kappa_zero_n_one:1: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kappa_zero_n_one:9: saved sparse/dense arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kappa_zero_n_one:9: n and one callback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recorded_solves_count",
+      "passed": true,
+      "detail": {
+        "runs": 21
+      }
+    },
+    {
+      "name": "negative:empty_graph",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_fuel_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_fuel_-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_fuel_2147483648",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:unknown_kind",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_kappa_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_kappa_0.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_kappa_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_kappa_-1/4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_weight_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_weight_0.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_weight_-1/4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_child_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_child_-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_child_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:flow_crosses_fuel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:flow_overweight",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:reset_empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:reset_nonunit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:reset_multiple",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:reset_not_lower",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:stop_zero_edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:edge_wrong_shape",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_nu_negative",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_nu_not_one",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_nu_float",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_nu_bool",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_nu_dimension",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_n_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_n_-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_n_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_n_1.0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_n_2147483648",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_parameter_count_True",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_parameter_count_-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_parameter_count_1.0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_parameter_count_2147483648",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_vjp_dimension",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_vjp_float",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_vjp_bool",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_B_b_-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_B_b_0.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_candidate_(1,)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative:bad_candidate_(0.5, 0.5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutability_saved_flag",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed_callback_once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "artifact_identity",
+      "passed": true,
+      "detail": {
+        "id": 18284143852,
+        "name": "ndu-matrix-free-52856842502-1",
+        "size_in_bytes": 4802,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/18284143852",
+        "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/18284143852/zip",
+        "expired": false,
+        "created_at": "2026-12-30T22:59:04Z",
+        "expires_at": "2027-01-13T22:59:04Z",
+        "updated_at": "2026-12-30T22:59:04Z",
+        "digest": "sha256:7f607b8a23bdd5e0a0b03db770b1c8055eb26a75f050969da9065f7e3d4f8298",
+        "workflow_run": {
+          "id": 52856842502,
+          "repository_id": 1320694176,
+          "head_repository_id": 1320694176,
+          "head_branch": "research/ndu-adjoint-reference-29c216",
+          "head_sha": "ca737b447adb213bd9fda30a44eae1e97eb67341"
+        }
+      }
+    }
+  ],
+  "artifact_metadata": {
+    "id": 18284143852,
+    "name": "ndu-matrix-free-52856842502-1",
+    "size_in_bytes": 4802,
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/18284143852",
+    "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/18284143852/zip",
+    "expired": false,
+    "created_at": "2026-12-30T22:59:04Z",
+    "expires_at": "2027-01-13T22:59:04Z",
+    "updated_at": "2026-12-30T22:59:04Z",
+    "digest": "sha256:7f607b8a23bdd5e0a0b03db770b1c8055eb26a75f050969da9065f7e3d4f8298",
+    "workflow_run": {
+      "id": 52856842502,
+      "repository_id": 1320694176,
+      "head_repository_id": 1320694176,
+      "head_branch": "research/ndu-adjoint-reference-29c216",
+      "head_sha": "ca737b447adb213bd9fda30a44eae1e97eb67341"
+    }
+  },
+  "artifact_boundary": {
+    "zip_downloaded_by_this_reviewer": false,
+    "crc_or_members_independently_checked": false,
+    "API_metadata_and_uploaded_log_agree": true,
+    "logged_expected_member_count": 2,
+    "expected_members": [
+      "ndu-matrix-free-source.sha256",
+      "ndu-matrix-free-self-check.json"
+    ]
+  },
+  "whole_run_boundary": {
+    "jobs_tool_first_page_only": true,
+    "all_PR_checks_passed": false,
+    "observed_failures": [
+      {
+        "id": 163628173919,
+        "name": "Codespell / Check for spelling errors"
+      },
+      {
+        "id": 163631370922,
+        "name": "repo-checks / build-test"
+      },
+      {
+        "id": 163631370963,
+        "name": "repo-checks / Native Hepta paths on windows-latest"
+      },
+      {
+        "id": 163631370976,
+        "name": "cargo-deny / cargo-deny"
+      },
+      {
+        "id": 163631371425,
+        "name": "Native Windows scope-lane WAL / windows-crash-tail"
+      },
+      {
+        "id": 163631371729,
+        "name": "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc"
+      },
+      {
+        "id": 163631371737,
+        "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4"
+      }
+    ],
+    "no_causal_reclassification_of_other_job_failures": true
+  },
+  "execution_by_reviewer": {
+    "mathematical_candidate": 0,
+    "mathematical_selfcheck": 0,
+    "local": 0,
+    "H": 0,
+    "Git_tree_commit_ref_PR": 0
+  },
+  "root_final_admission": null
+}

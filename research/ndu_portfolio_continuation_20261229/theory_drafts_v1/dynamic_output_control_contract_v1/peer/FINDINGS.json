@@ -1,0 +1,140 @@
+{
+  "schema": "ndu.dynamic-output-control.paper-peer.v1",
+  "conclusion": "ADMIT_CONDITIONAL_PAPER_THEOREM",
+  "subject": {
+    "role": "final_author",
+    "git_blob_sha1": "0b884591051446ee9f449b80cd91fb7641b110bb",
+    "bytes": 30719,
+    "sha256": "a1f3bb7f089d9516e34e245766eb39618c5f62f5eb80b671a7659ad4d88c78c9"
+  },
+  "original_versions": [
+    {
+      "role": "initial_author",
+      "git_blob_sha1": "bb65d6e0a2ae0df33054fdefbeb3e407e3e7c439",
+      "bytes": 27851,
+      "sha256": "5f64a213f133e4e065f6947ec60c8d730b3c4d550d9c484b94a0709f071a09b3"
+    },
+    {
+      "role": "first_revision",
+      "git_blob_sha1": "d850246daa6e4f478ce2ddadcb67ef39a7d01ec9",
+      "bytes": 30093,
+      "sha256": "a36f6bde2d56a0d7aa94b6308cacec731235663e943a975ba56167df0639e8c7"
+    },
+    {
+      "role": "primary_main_V2",
+      "git_blob_sha1": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e",
+      "bytes": 22808,
+      "sha256": "1190436ffdcf26e257107f4c28de362539901bd3e0691b0eed89c132307421fe"
+    }
+  ],
+  "must_fix": [],
+  "closed_findings": [
+    {
+      "id": "P1",
+      "old_subject": "bb65d6e0a2ae0df33054fdefbeb3e407e3e7c439",
+      "locations": [
+        "2",
+        "4",
+        "6"
+      ],
+      "problem": "Finite signed fees did not justify the claimed all-policy upper invariant box.",
+      "counterexample": {
+        "gamma": "1/2",
+        "stop": "0",
+        "c_pre": "-1",
+        "c_post": "0",
+        "flow": "1+v/2",
+        "fixed_point": "2",
+        "old_box": [
+          "0",
+          "0"
+        ]
+      },
+      "resolution": "Explicit finite nonnegative resource deductions and setup/pre/post/stop/reset fees; complete layered box proof; signed-cost case requires a new box.",
+      "source_status": "CLOSED_IN_FINAL_ONLY"
+    },
+    {
+      "id": "P2",
+      "old_subject": "bb65d6e0a2ae0df33054fdefbeb3e407e3e7c439",
+      "locations": [
+        "11"
+      ],
+      "problem": "Arbitrary h of the new profile was mixed into the h=1 main V2 adapter.",
+      "primary_blob": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e",
+      "resolution": "Original H=(1+rho)u+lambda logcosh(u), kappa=(1+rho-lambda)^(-1), h=1 retained; a different H_h requires separate risk/cost/operator identity.",
+      "source_status": "CLOSED_IN_FINAL_ONLY"
+    },
+    {
+      "id": "P3",
+      "old_subject": "d850246daa6e4f478ce2ddadcb67ef39a7d01ec9",
+      "locations": [
+        "7"
+      ],
+      "problem": "Pair-input (phi,mask) lookup conditions were stated as if they sufficed for a strict phi-only policy.",
+      "counterexample": {
+        "same_phi": true,
+        "masks": [
+          [
+            "Stop",
+            "a"
+          ],
+          [
+            "Stop",
+            "b"
+          ]
+        ],
+        "values": [
+          {
+            "Stop": "0",
+            "a": "1"
+          },
+          {
+            "Stop": "0",
+            "b": "1"
+          }
+        ]
+      },
+      "resolution": "Explicit pair-input, mask-as-function-of-phi, strict phi-only grouping, and shared masked-logit inequality cases; complete counterexample retained.",
+      "source_status": "CLOSED_IN_FINAL_ONLY"
+    }
+  ],
+  "mathematical_scope": [
+    "Exact Gplus feasibility, uniqueness, monotonicity, cash translation, concavity and sup Lipschitz",
+    "Finite complete history DAG with flow budget and strictly decreasing reset fuel",
+    "Action-wise invariant domain, weighted contraction, C epsilon and sigma-greedy gap",
+    "Infinite nested objective via uniform history-policy terminal tail",
+    "Exact policy improvement and explicit actor information/representation conditions",
+    "Probability-law and value cotangents, p=0/beta=0 and conditional derivatives",
+    "Fixed-mu global adjoint and original h=1 clip/H adapter",
+    "Fixed-p affine-atom compact-convex allocation concavity and attainment"
+  ],
+  "conditional_boundaries": [
+    "All actions must preserve the specified domain, or the selected policy's domain existence must be proved separately.",
+    "The current exact matrix-free implementation only admits same-fuel Flow; this paper's lower-fuel Flow extension is not an implementation qualification.",
+    "A predicted value array with additional numerical residual requires the corresponding extra error term.",
+    "Strict own-policy improvement remains independent of model-fit, cotangent identity and finite-difference checks.",
+    "Finite masks, atom labels, source versions and true physical state dependencies must be fixed for the stated derivative.",
+    "No shared neural global optimum, native error qualification, new statistical calibration, continuous-time limit or actual execution is asserted."
+  ],
+  "independent_proof": {
+    "path": "THEORY_ZH.md",
+    "bytes": 11201,
+    "sha256": "f3cc59d6bd2e545de3eb3c2e42d6467eef94d58bdf731fa9153fa46e607b006b",
+    "git_blob_sha1": "cbe3f190151a6fb819e8c3c9fda073affbc8859f"
+  },
+  "readset": {
+    "complete_source_count": 4,
+    "complete_source_bytes": 111471,
+    "full_read": true
+  },
+  "executed": {
+    "mathematics": false,
+    "project_functions": false,
+    "models": false,
+    "H": false,
+    "cloud": false,
+    "local_tools": false,
+    "git_ref_mutation": false
+  },
+  "actual": null
+}
