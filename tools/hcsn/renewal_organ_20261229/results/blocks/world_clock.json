@@ -1,0 +1,547 @@
+{
+ "runs": {
+  "0.1B": {
+   "axes": 77931,
+   "command_changes": 0,
+   "erased": false,
+   "mismatched_ports": 0,
+   "n": 25977,
+   "peak": 0.00042724609375,
+   "ports": 701379,
+   "scale": "0.1B",
+   "sha": "4d476b2af0ff0105859d06d33c87d5efb903e8814c2ea44933237993795d9bcd"
+  },
+  "0.5B": {
+   "axes": 77931,
+   "command_changes": 0,
+   "erased": false,
+   "mismatched_ports": 0,
+   "n": 25977,
+   "peak": 0.0004425048828125,
+   "ports": 701379,
+   "scale": "0.5B",
+   "sha": "4d476b2af0ff0105859d06d33c87d5efb903e8814c2ea44933237993795d9bcd"
+  },
+  "1B": {
+   "axes": 77931,
+   "command_changes": 0,
+   "erased": false,
+   "mismatched_ports": 0,
+   "n": 25977,
+   "peak": 0.00051116943359375,
+   "ports": 701379,
+   "scale": "1B",
+   "sha": "4d476b2af0ff0105859d06d33c87d5efb903e8814c2ea44933237993795d9bcd"
+  },
+  "erase": {
+   "axes": 77931,
+   "command_changes": 25948,
+   "erased": true,
+   "mismatched_ports": 612491,
+   "n": 25977,
+   "peak": 4.816916771233082e-05,
+   "ports": 701379,
+   "scale": "0.1B",
+   "sha": "9434811d597267178aa316cacb393f57094bd95496153cf8aff467e715886455"
+  }
+ },
+ "score": {
+  "comparisons": {
+   "0.1B/erase": {
+    "clear": {
+     "both": 166,
+     "delta": 12395,
+     "equal": 9,
+     "lost": 77,
+     "negative": 1,
+     "positive": 158,
+     "sign_p": 4.844332581747903e-46,
+     "won": 12472,
+     "worlds": 168
+    },
+    "half": {
+     "both": 0,
+     "delta": 11890,
+     "equal": 12,
+     "lost": 0,
+     "negative": 0,
+     "positive": 156,
+     "sign_p": 2.1895288505075267e-47,
+     "won": 11890,
+     "worlds": 168
+    },
+    "joint": {
+     "both": 183,
+     "delta": 12702,
+     "equal": 9,
+     "lost": 76,
+     "negative": 1,
+     "positive": 158,
+     "sign_p": 4.844332581747903e-46,
+     "won": 12778,
+     "worlds": 168
+    },
+    "source": {
+     "both": 20502,
+     "delta": 0,
+     "equal": 168,
+     "lost": 0,
+     "negative": 0,
+     "positive": 0,
+     "sign_p": 1.0,
+     "won": 0,
+     "worlds": 168
+    },
+    "target": {
+     "both": 185,
+     "delta": 12959,
+     "equal": 1,
+     "lost": 115,
+     "negative": 3,
+     "positive": 164,
+     "sign_p": 3.6474685445686176e-46,
+     "won": 13074,
+     "worlds": 168
+    }
+   }
+  },
+  "results": {
+   "0.1B": {
+    "independent": {
+     "MNIST": {
+      "clear": 7827,
+      "collision": 1182,
+      "gold_conflict": 0,
+      "half": 7703,
+      "joint": 7849,
+      "n": 11871,
+      "source": 11537,
+      "source_l2": [
+       0.18520364771760048,
+       0.0
+      ],
+      "target": 7918,
+      "target_l2": [
+       1.017113369169444,
+       0.039559959047524657
+      ],
+      "valid": 11871
+     },
+     "Random": {
+      "clear": 65,
+      "collision": 99,
+      "gold_conflict": 0,
+      "half": 45,
+      "joint": 65,
+      "n": 2493,
+      "source": 746,
+      "source_l2": [
+       3.642011530485611,
+       3.5472112377986638
+      ],
+      "target": 178,
+      "target_l2": [
+       4.769107148419757,
+       4.437311365438035
+      ],
+      "valid": 2493
+     },
+     "Version2": {
+      "clear": 4746,
+      "collision": 1115,
+      "gold_conflict": 189,
+      "half": 4142,
+      "joint": 5047,
+      "n": 9021,
+      "source": 8219,
+      "source_l2": [
+       0.39670339437613006,
+       0.0
+      ],
+      "target": 5163,
+      "target_l2": [
+       1.5113229954095202,
+       0.6291580825677607
+      ],
+      "valid": 9003
+     },
+     "all": {
+      "clear": 12638,
+      "collision": 2396,
+      "gold_conflict": 189,
+      "half": 11890,
+      "joint": 12961,
+      "n": 23385,
+      "source": 20502,
+      "source_l2": [
+       0.6354948391802355,
+       0.0
+      ],
+      "target": 13259,
+      "target_l2": [
+       1.6078220505025391,
+       0.37490091309330625
+      ],
+      "valid": 23367
+     },
+     "blank": {
+      "clear": 65,
+      "collision": 99,
+      "gold_conflict": 0,
+      "half": 45,
+      "joint": 65,
+      "n": 2493,
+      "source": 746,
+      "source_l2": [
+       3.642011530485611,
+       3.5472112377986638
+      ],
+      "target": 178,
+      "target_l2": [
+       4.769107148419757,
+       4.437311365438035
+      ],
+      "valid": 2493
+     },
+     "digit": {
+      "clear": 3812,
+      "collision": 641,
+      "gold_conflict": 0,
+      "half": 3764,
+      "joint": 3819,
+      "n": 5868,
+      "source": 5672,
+      "source_l2": [
+       0.21874235197966002,
+       0.0
+      ],
+      "target": 3853,
+      "target_l2": [
+       1.0759020283287568,
+       0.039559959047524657
+      ],
+      "valid": 5868
+     },
+     "logo": {
+      "clear": 8761,
+      "collision": 1656,
+      "gold_conflict": 189,
+      "half": 8081,
+      "joint": 9077,
+      "n": 15024,
+      "source": 14084,
+      "source_l2": [
+       0.2989799440362048,
+       0.0
+      ],
+      "target": 9228,
+      "target_l2": [
+       1.2906304565406659,
+       0.28838282398503573
+      ],
+      "valid": 15006
+     },
+     "no_unique": {
+      "clear": 0,
+      "collision": 4,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 0,
+      "n": 18,
+      "source": 0,
+      "source_l2": null,
+      "target": 0,
+      "target_l2": null,
+      "valid": 0
+     },
+     "primary": {
+      "clear": 12494,
+      "collision": 2314,
+      "gold_conflict": 162,
+      "half": 11767,
+      "joint": 12783,
+      "n": 22986,
+      "source": 20180,
+      "source_l2": [
+       0.6294046051035845,
+       0.0
+      ],
+      "target": 13073,
+      "target_l2": [
+       1.6001694929843533,
+       0.3479918093385785
+      ],
+      "valid": 22968
+     },
+     "secondary": {
+      "clear": 144,
+      "collision": 82,
+      "gold_conflict": 27,
+      "half": 123,
+      "joint": 178,
+      "n": 399,
+      "source": 322,
+      "source_l2": [
+       0.9860725240737703,
+       0.0
+      ],
+      "target": 186,
+      "target_l2": [
+       2.0483331810230805,
+       1.1587632179648006
+      ],
+      "valid": 399
+     },
+     "unambiguous": {
+      "clear": 12638,
+      "collision": 2392,
+      "gold_conflict": 189,
+      "half": 11890,
+      "joint": 12961,
+      "n": 23367,
+      "source": 20502,
+      "source_l2": [
+       0.6354948391802355,
+       0.0
+      ],
+      "target": 13259,
+      "target_l2": [
+       1.6078220505025391,
+       0.37490091309330625
+      ],
+      "valid": 23367
+     }
+    },
+    "replay": {
+     "actions": 2592,
+     "all_steps": 16,
+     "collision": 313,
+     "final_all": 16,
+     "object_hits": 781,
+     "objects": 2672,
+     "source_target": 653,
+     "sum_object_l2": 7895.169747394426,
+     "worlds": 168
+    }
+   },
+   "erase": {
+    "independent": {
+     "MNIST": {
+      "clear": 177,
+      "collision": 2711,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 177,
+      "n": 11871,
+      "source": 11537,
+      "source_l2": [
+       0.18520364771760048,
+       0.0
+      ],
+      "target": 180,
+      "target_l2": [
+       3.5918185869554216,
+       3.5200087590294658
+      ],
+      "valid": 11871
+     },
+     "Random": {
+      "clear": 6,
+      "collision": 506,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 6,
+      "n": 2493,
+      "source": 746,
+      "source_l2": [
+       3.642011530485611,
+       3.5472112377986638
+      ],
+      "target": 36,
+      "target_l2": [
+       4.037703294270468,
+       4.072706794385017
+      ],
+      "valid": 2493
+     },
+     "Version2": {
+      "clear": 60,
+      "collision": 1320,
+      "gold_conflict": 189,
+      "half": 0,
+      "joint": 76,
+      "n": 9021,
+      "source": 8219,
+      "source_l2": [
+       0.39670339437613006,
+       0.0
+      ],
+      "target": 84,
+      "target_l2": [
+       3.6664660521141736,
+       3.5981984719452225
+      ],
+      "valid": 9003
+     },
+     "all": {
+      "clear": 243,
+      "collision": 4537,
+      "gold_conflict": 189,
+      "half": 0,
+      "joint": 259,
+      "n": 23385,
+      "source": 20502,
+      "source_l2": [
+       0.6354948391802355,
+       0.0
+      ],
+      "target": 300,
+      "target_l2": [
+       3.66815023860778,
+       3.5200087590294658
+      ],
+      "valid": 23367
+     },
+     "blank": {
+      "clear": 6,
+      "collision": 506,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 6,
+      "n": 2493,
+      "source": 746,
+      "source_l2": [
+       3.642011530485611,
+       3.5472112377986638
+      ],
+      "target": 36,
+      "target_l2": [
+       4.037703294270468,
+       4.072706794385017
+      ],
+      "valid": 2493
+     },
+     "digit": {
+      "clear": 87,
+      "collision": 1259,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 87,
+      "n": 5868,
+      "source": 5672,
+      "source_l2": [
+       0.21874235197966002,
+       0.0
+      ],
+      "target": 90,
+      "target_l2": [
+       3.624527808807729,
+       3.5200087590294658
+      ],
+      "valid": 5868
+     },
+     "logo": {
+      "clear": 150,
+      "collision": 2772,
+      "gold_conflict": 189,
+      "half": 0,
+      "joint": 166,
+      "n": 15024,
+      "source": 14084,
+      "source_l2": [
+       0.2989799440362048,
+       0.0
+      ],
+      "target": 174,
+      "target_l2": [
+       3.6238133500498444,
+       3.5200087590294658
+      ],
+      "valid": 15006
+     },
+     "no_unique": {
+      "clear": 0,
+      "collision": 9,
+      "gold_conflict": 0,
+      "half": 0,
+      "joint": 0,
+      "n": 18,
+      "source": 0,
+      "source_l2": null,
+      "target": 0,
+      "target_l2": null,
+      "valid": 0
+     },
+     "primary": {
+      "clear": 243,
+      "collision": 4366,
+      "gold_conflict": 162,
+      "half": 0,
+      "joint": 252,
+      "n": 22986,
+      "source": 20180,
+      "source_l2": [
+       0.6294046051035845,
+       0.0
+      ],
+      "target": 291,
+      "target_l2": [
+       3.675096272149044,
+       3.5200087590294658
+      ],
+      "valid": 22968
+     },
+     "secondary": {
+      "clear": 0,
+      "collision": 171,
+      "gold_conflict": 27,
+      "half": 0,
+      "joint": 7,
+      "n": 399,
+      "source": 322,
+      "source_l2": [
+       0.9860725240737703,
+       0.0
+      ],
+      "target": 9,
+      "target_l2": [
+       3.268309390548247,
+       3.1609763480148994
+      ],
+      "valid": 399
+     },
+     "unambiguous": {
+      "clear": 243,
+      "collision": 4528,
+      "gold_conflict": 189,
+      "half": 0,
+      "joint": 259,
+      "n": 23367,
+      "source": 20502,
+      "source_l2": [
+       0.6354948391802355,
+       0.0
+      ],
+      "target": 300,
+      "target_l2": [
+       3.66815023860778,
+       3.5200087590294658
+      ],
+      "valid": 23367
+     }
+    },
+    "replay": {
+     "actions": 2592,
+     "all_steps": 0,
+     "collision": 2444,
+     "final_all": 0,
+     "object_hits": 146,
+     "objects": 2672,
+     "source_target": 28,
+     "sum_object_l2": 9485.388954187645,
+     "worlds": 168
+    }
+   }
+  }
+ }
+}
