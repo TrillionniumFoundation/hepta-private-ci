@@ -1,5 +1,5 @@
 //! Exact current bundle/head/component relation for the loaded numerical pair.
-use codex_hepta_learning_artifacts::{CasArtifactRefV1, CellParameterBundleOwnerV1, LearningArtifactOwnerService, ValidatedArtifactManifestV2};
+use codex_hepta_learning_artifacts::{CasArtifactRefV1, CellParameterBundleOwnerV1, LearningArtifactOwnerService, ValidatedArtifactManifestV2, VerifiedCurrentArtifactViewV2};
 use codex_hepta_types::{Digest32, Generation, StableId};
 use crate::LoadedPublishedCellHeadV1;
 use super::{NativeQ24AffineV1, NativeQ24EncoderArtifactErrorV1 as E, native_q24_encoder_digest_v1};
@@ -43,7 +43,7 @@ impl NativeQ24EncoderBindingV1 {
         manifests: &[ValidatedArtifactManifestV2; 2],
         selection_digests: [Digest32; 2],
         now: u64,
-    ) -> Result<Self, E> {
+    ) -> Result<(Self, Vec<VerifiedCurrentArtifactViewV2>), E> {
         let (head, head_manifest) = published_head.with_current_head(artifacts, now,
             |head, _, manifest| (head.clone(), manifest.clone()))?;
         let bundle = bundles.current().ok_or(E::Binding("empty current bundle"))?;
@@ -57,12 +57,14 @@ impl NativeQ24EncoderBindingV1 {
             || head.encoder_digest() != encoder_digest
             || head.input_width() != parameters.1.output_width()
         { return Err(E::Binding("actual base/adapter/bundle/current head")); }
+        let mut component_readback = Vec::with_capacity(bundle.artifact_manifest.entries.len());
         for component in &bundle.artifact_manifest.entries {
             let current = artifacts.current_artifact_view_v2(&component.artifact_id, now)?;
             if !matches_reference(component, current.manifest()) {
                 return Err(E::Binding("complete current component readback"));
             }
             artifacts.revalidate_current_artifact_view_v2(&current, now)?;
+            component_readback.push(current);
         }
         let mut result = Self {
             cell_id: head.cell_id().clone(), generation: head.generation(),
@@ -87,7 +89,7 @@ impl NativeQ24EncoderBindingV1 {
             selection_digests[0], selection_digests[1]]
         { bytes.extend_from_slice(value.as_array()); }
         result.digest = Digest32::of_bytes(&bytes);
-        Ok(result)
+        Ok((result, component_readback))
     }
 }
 

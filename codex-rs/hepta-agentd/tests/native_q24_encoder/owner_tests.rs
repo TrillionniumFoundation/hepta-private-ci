@@ -88,9 +88,45 @@ fn either_selection_expiry_closes_both_loaded_components() -> TestResult<()> {
         else { fixture.adapter_selection = fixture.selector.sign(&fixture.artifacts,
             &fixture.adapter_manifest.manifest.artifact_id, now, expiry); }
         let mut loaded = fixture.load()?;
-        // Controlled owner time, no wall-clock sleep or claim of elapsed work.
-        assert!(matches!(fixture.session(&mut loaded).material(expiry),
-            Err(NativeQ24EncoderArtifactErrorV1::Selection(_))));
+        // Controlled owner time after a real readback: the pure check cannot
+        // borrow the earlier CURRENT read's time across an unrelated owner wait.
+        {
+            let mut session = fixture.session(&mut loaded);
+            session.material(now)?;
+            session.revalidate_readback(now)?;
+            assert!(matches!(session.revalidate_readback(expiry + 1),
+                Err(NativeQ24EncoderArtifactErrorV1::Selection(_))));
+        }
+        assert!(matches!(fixture.session(&mut loaded).material(now),
+            Err(NativeQ24EncoderArtifactErrorV1::Pin(PinnedCandidateLoadError::Unavailable))));
+    }
+    Ok(())
+}
+
+#[test]
+fn every_retained_component_rejects_expiry_after_real_current_readback() -> TestResult<()> {
+    for component in 0..3 {
+        let mut lifetimes = [LIVE_MS; 3];
+        lifetimes[component] = 60_000;
+        let mut fixture = Q24Artifacts::with_lifetimes(1024, lifetimes)?;
+        let now = milliseconds()?;
+        let expiry = fixture.created_at + lifetimes[component];
+        let mut loaded = fixture.load()?;
+        {
+            let mut session = fixture.session(&mut loaded);
+            // A session has no retained view until an actual current read.
+            assert!(session.revalidate_readback(now).is_err());
+        }
+        // The intentional no-readback error closed both caches.
+        let mut loaded = fixture.load()?;
+        {
+            let mut session = fixture.session(&mut loaded);
+            session.material(now)?;
+            session.revalidate_readback(now)?;
+            // Both selectors and writer/witness remain live. This specifically
+            // includes the true head, not just the two numerical payloads.
+            assert!(session.revalidate_readback(expiry + 1).is_err(), "{component}");
+        }
         assert!(matches!(fixture.session(&mut loaded).material(now),
             Err(NativeQ24EncoderArtifactErrorV1::Pin(PinnedCandidateLoadError::Unavailable))));
     }

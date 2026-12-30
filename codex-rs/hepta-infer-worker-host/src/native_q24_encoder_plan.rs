@@ -109,7 +109,9 @@ impl NativeReplayTurnV1 {
         if session.current_binding(unix_ms()?)? != *target {
             return Err(E::Binding("material changed during original-source preparation"));
         }
-        super::require_live_source(self, context.deadline_unix_ms, unix_ms()?)?;
+        let now = unix_ms()?;
+        session.revalidate_readback(now)?;
+        super::require_live_source(self, context.deadline_unix_ms, now)?;
         Ok(PreparedNativeQ24EncoderV1 { session, material, replay: self.clone(),
             source_owner: source_owner.clone(), request, plan,
             runtime, kernel, identity, snapshot_digest, deadline: context.deadline_unix_ms })

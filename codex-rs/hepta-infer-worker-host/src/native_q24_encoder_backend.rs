@@ -47,6 +47,7 @@ impl Backend<'_, '_> {
         }
         super::source::revalidate(self.source_owner, self.replay, self.deadline, self.work)?;
         let now = unix_ms()?;
+        self.session.revalidate_readback(now)?;
         require_live_source(self.replay, self.deadline, now)?;
         let values = self.kernel.evaluate(&self.request.input_features_q24, self.identity,
             now, self.deadline, self.work)?;
@@ -55,6 +56,9 @@ impl Backend<'_, '_> {
             return Err(E::Binding("selected weights changed after physical projection"));
         }
         super::source::revalidate(self.source_owner, self.replay, self.deadline, self.work)?;
+        let now = unix_ms()?;
+        self.session.revalidate_readback(now)?;
+        require_live_source(self.replay, self.deadline, now)?;
         Ok(vec![NeuronBatchHeadResultV1 {
             request_id: self.request.request_id.clone(), head_digest: self.kernel.digest(),
             // This explicitly declared encoder profile consumes only drive.

@@ -16,7 +16,9 @@ async fn actual_selected_tensors_execute_for_original_native_request_under_real_
             let runtime = final_use::runtime()?;
             valid_generations(&live, &runtime).await?;
             physical_checks::final_use_rejections(&live, &runtime).await?;
+            physical_checks::completed_work_does_not_keep_current_authorization(&live, &runtime).await?;
             physical_checks::source_and_component_rejections(&live, &runtime).await?;
+            crate::source_changes::check(&live, &runtime).await?;
             std::assert_eq!(live.server.received_requests().await.unwrap_or_default().iter()
                 .filter(|request| request.url.path().ends_with("/responses")).count(), 1);
             Ok(())

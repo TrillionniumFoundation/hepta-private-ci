@@ -28,6 +28,10 @@ pub struct Q24Artifacts {
 
 impl Q24Artifacts {
     pub fn new(width: usize) -> TestResult<Self> {
+        Self::with_lifetimes(width, [LIVE_MS; 3])
+    }
+
+    pub fn with_lifetimes(width: usize, lifetimes: [u64; 3]) -> TestResult<Self> {
         let mut weights = vec![Q / 1024; width];
         let mut second = vec![0; width];
         second[0] = Q / 2;
@@ -37,17 +41,17 @@ impl Q24Artifacts {
             weights, vec![Q / 8, -Q / 16])?;
         let adapter = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, 2, 1,
             vec![Q, Q / 2], vec![Q / 16])?;
-        Self::with_parameters(base, adapter)
+        Self::with_parameters(base, adapter, lifetimes)
     }
 
-    pub fn with_parameters(base: NativeQ24AffineV1, adapter: NativeQ24AffineV1) -> TestResult<Self> {
+    fn with_parameters(base: NativeQ24AffineV1, adapter: NativeQ24AffineV1, lifetimes: [u64; 3]) -> TestResult<Self> {
         let now = milliseconds()?;
         let (publication, mut artifacts) = publication::live_publication(now)?;
-        let base_manifest = publication::parameters(&publication, &mut artifacts, "base", &base, now)?;
-        let adapter_manifest = publication::parameters(&publication, &mut artifacts, "adapter", &adapter, now)?;
+        let base_manifest = publication::parameters(&publication, &mut artifacts, "base", &base, now, now + lifetimes[0])?;
+        let adapter_manifest = publication::parameters(&publication, &mut artifacts, "adapter", &adapter, now, now + lifetimes[1])?;
         let encoder = native_q24_encoder_digest_v1(&base, &adapter)?;
         let source = publication::initial_head(encoder)?;
-        let (candidate, head_manifest) = publication::publish_head(&publication, &mut artifacts, &source, now)?;
+        let (candidate, head_manifest) = publication::publish_head(&publication, &mut artifacts, &source, now, now + lifetimes[2])?;
         let mut bundles = CellParameterBundleOwnerV1::new(digest("fixture:q24-bundle-scope"))?;
         publication::append_bundle(&mut bundles, candidate.head(), &base_manifest, &adapter_manifest, &head_manifest)?;
         let files = publication.files_for_payload_at(&artifacts, &head_manifest.manifest.artifact_id,
@@ -108,7 +112,7 @@ impl Q24Artifacts {
     pub fn advance_head(&mut self) -> TestResult<()> {
         let now = milliseconds()?;
         let source = self.candidate.head().clone();
-        let (candidate, manifest) = publication::publish_head(&self.publication, &mut self.artifacts, &source, now)?;
+        let (candidate, manifest) = publication::publish_head(&self.publication, &mut self.artifacts, &source, now, now + LIVE_MS)?;
         publication::append_bundle(&mut self.bundles, candidate.head(), &self.base_manifest,
             &self.adapter_manifest, &manifest)?;
         let files = self.publication.files_for_payload_at(&self.artifacts, &manifest.manifest.artifact_id,

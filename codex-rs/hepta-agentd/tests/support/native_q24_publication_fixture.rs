@@ -47,7 +47,7 @@ pub fn publication_request(publication: &PublicationFixture, owner: &LearningArt
 }
 
 pub fn parameters(publication: &PublicationFixture, owner: &mut LearningArtifactOwnerService,
-    name: &str, value: &NativeQ24AffineV1, now: u64) -> TestResult<ValidatedArtifactManifestV2>
+    name: &str, value: &NativeQ24AffineV1, now: u64, expires_at: u64) -> TestResult<ValidatedArtifactManifestV2>
 {
     let manifest = LearningArtifactManifestV2 {
         artifact_id: id(&format!("artifact:native-q24-{name}")),
@@ -64,7 +64,7 @@ pub fn parameters(publication: &PublicationFixture, owner: &mut LearningArtifact
         objective_class_digest: digest("fixture:declared-affine-objective"),
         compatibility_digest: value.payload_digest(), schema_profile_digest: native_q24_affine_schema_v1(),
         normalization_digest: native_q24_encoder_law_v1(), producer_id: id("fixture:producer"),
-        created_at: now, expires_at: now + LIVE_MS,
+        created_at: now, expires_at,
     };
     let request = publication_request(publication, owner, manifest, value.payload().to_vec(), now)?;
     let actual = request.admission.validated_manifest.clone();
@@ -91,7 +91,7 @@ pub fn initial_head(encoder: Digest32) -> TestResult<CellHeadV1> {
 }
 
 pub fn publish_head(publication: &PublicationFixture, owner: &mut LearningArtifactOwnerService,
-    source: &CellHeadV1, now: u64)
+    source: &CellHeadV1, now: u64, expires_at: u64)
     -> TestResult<(CellHeadRidgeCandidateV1, ValidatedArtifactManifestV2)>
 {
     // Each successor has its own true prior and freshly constructed fixture
@@ -124,7 +124,7 @@ pub fn publish_head(publication: &PublicationFixture, owner: &mut LearningArtifa
         device_profile_digest: digest("fixture:head-host"), objective_class_digest: contract.objective_digest,
         compatibility_digest: contract.digest()?, schema_profile_digest: cell_head_ridge_payload_schema_v1(),
         normalization_digest: contract.normalization_digest, producer_id: id("fixture:producer"),
-        created_at: now, expires_at: now + LIVE_MS,
+        created_at: now, expires_at,
     };
     let request = publication_request(publication, owner, manifest, payload, now)?;
     let actual = request.admission.validated_manifest.clone();

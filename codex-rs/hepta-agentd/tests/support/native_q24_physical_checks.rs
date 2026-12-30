@@ -113,3 +113,51 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
         Err(NativeQ24EncoderErrorV1::Binding("complete request exceeds declared base width"))));
     Ok(())
 }
+
+pub async fn completed_work_does_not_keep_current_authorization(live: &live::Live,
+    runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()>
+{
+    for change in ["base", "adapter", "head", "head-generation", "selector"] {
+        let mut fixture = Q24Artifacts::new(1024)?;
+        let cell = fixture.candidate.head().cell_id().clone();
+        let generation = fixture.candidate.head().generation();
+        let (replay, _, profile) = live.grant(&format!("fixture.q24.after.{change}"), live::seconds()? + 3600).await?;
+        let mut loaded = fixture.load()?;
+        let prepared = replay.prepare_native_q24_encoder(&live.store, &live.control, &profile,
+            fixture.session(&mut loaded), runtime.clone(), final_use::context(milliseconds()? + 60_000)).await?;
+        let request = prepared.request().clone();
+        let plan = prepared.plan().clone();
+        let mut issuer = final_use::Issuer::new(generation, true)?;
+        let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
+        let mut encoder = prepared.into_shared_encoder(&mut issuer.worker, &signed)?;
+        let batch = encoder.encode_for_cells(&request, std::slice::from_ref(&cell))?;
+        let driver = encoder.into_driver();
+        let receipt = driver.execution_receipt().ok_or("actual completion missing")?.clone();
+        let historical = driver.work().clone();
+        std::assert_eq!(historical.projection_invocations, 2);
+        drop(driver);
+        issuer.readback(plan.digest(), 2)?;
+        // The effect is already acknowledged. A later owner change denies
+        // subsequent material use, not the existence/cost of that old effect.
+        match change {
+            "base" => fixture.withdraw(crate::cell_support::digest("fixture:base-dataset"))?,
+            "adapter" => fixture.withdraw(crate::cell_support::digest("fixture:adapter-dataset"))?,
+            "head" => fixture.withdraw(crate::cell_support::source().dataset_digest)?,
+            "head-generation" => {
+                fixture.advance_head()?;
+                assert!(fixture.head.predict(&fixture.artifacts, &batch, milliseconds()?).is_err());
+            }
+            "selector" => {
+                let mut trust = fixture.selector.trust.clone();
+                trust.selectors[0].revoked_at = Some(milliseconds()?);
+                fixture.selector.verifier = codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1::new(
+                    trust, &fixture.publication.config.trust)?;
+            }
+            _ => return Err("unknown after-completion change".into()),
+        }
+        assert!(fixture.session(&mut loaded).material(milliseconds()?).is_err(), "{change}");
+        std::assert_eq!(receipt.plan_digest, plan.digest());
+        std::assert_eq!(historical.projection_invocations, 2);
+    }
+    Ok(())
+}

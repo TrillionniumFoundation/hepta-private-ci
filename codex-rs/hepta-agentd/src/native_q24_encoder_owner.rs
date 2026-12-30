@@ -5,6 +5,7 @@ use std::fs::File;
 use codex_hepta_learning_artifacts::{ArtifactSelectionVerifierV1, CellParameterBundleOwnerV1,
     LearningArtifactOwnerService, PinnedCandidateLoadError, RevalidatingCandidate,
     SignedArtifactSelectionV1, ValidatedArtifactManifestV2, VerifiedCurrentArtifactViewV2,
+    VerifiedCurrentRegistryViewV1,
     load_pinned_candidate_v2};
 use codex_hepta_types::{AuthorityPosture, Digest32};
 use crate::LoadedPublishedCellHeadV1;
@@ -60,8 +61,8 @@ impl LoadedNativeQ24EncoderV1 {
         selection: NativeQ24EncoderSelectionsV1<'_>,
         base_files: (File, File), adapter_files: (File, File), now: u64,
     ) -> Result<Self, E> {
-        let base_current = selected_current(artifacts, selection.base, now)?;
-        let adapter_current = selected_current(artifacts, selection.adapter, now)?;
+        let (base_current, _) = selected_current(artifacts, selection.base, now)?;
+        let (adapter_current, _) = selected_current(artifacts, selection.adapter, now)?;
         require_pair(&base_current, &adapter_current)?;
         for view in [&base_current, &adapter_current] {
             let m = &view.manifest().manifest;
@@ -79,7 +80,7 @@ impl LoadedNativeQ24EncoderV1 {
         base.require_manifest(base_current.manifest(), now)?;
         adapter.require_manifest(adapter_current.manifest(), now)?;
         let manifests = [base_current.manifest().clone(), adapter_current.manifest().clone()];
-        let binding = NativeQ24EncoderBindingV1::capture(artifacts, bundles, head,
+        let (binding, _) = NativeQ24EncoderBindingV1::capture(artifacts, bundles, head,
             (&base, &adapter), &manifests, selection.claims(), now)?;
         let owner_trust = base_current.trust_digest();
         let storage_binding = base_current.registry_receipt().binding;
@@ -101,7 +102,7 @@ impl LoadedNativeQ24EncoderV1 {
     pub fn session<'a>(&'a mut self, artifacts: &'a LearningArtifactOwnerService,
         bundles: &'a CellParameterBundleOwnerV1, head: &'a mut LoadedPublishedCellHeadV1,
         selection: NativeQ24EncoderSelectionsV1<'a>) -> CurrentNativeQ24EncoderV1<'a>
-    { CurrentNativeQ24EncoderV1 { loaded: self, artifacts, bundles, head, selection } }
+    { CurrentNativeQ24EncoderV1 { loaded: self, artifacts, bundles, head, selection, readback: None } }
 }
 
 pub struct CurrentNativeQ24EncoderV1<'a> {
@@ -110,6 +111,12 @@ pub struct CurrentNativeQ24EncoderV1<'a> {
     bundles: &'a CellParameterBundleOwnerV1,
     head: &'a mut LoadedPublishedCellHeadV1,
     selection: NativeQ24EncoderSelectionsV1<'a>,
+    readback: Option<CurrentReadback>,
+}
+
+struct CurrentReadback {
+    registries: [VerifiedCurrentRegistryViewV1; 2],
+    components: Vec<VerifiedCurrentArtifactViewV2>,
 }
 
 impl CurrentNativeQ24EncoderV1<'_> {
@@ -119,16 +126,43 @@ impl CurrentNativeQ24EncoderV1<'_> {
     pub fn current_binding(&mut self, now: u64) -> Result<NativeQ24EncoderBindingV1, E> {
         self.with_current(now, |material| material.binding.clone())
     }
-    pub fn close(&mut self) { self.loaded.close(); }
+    pub fn close(&mut self) { self.loaded.close(); self.readback = None; }
+
+    /// Revalidate the most recent real readback against the same owners at a
+    /// fresh time after other owner I/O. This does not read CURRENT, authorize
+    /// execution, or replace the full before/after current_binding reads.
+    /// Original target/lineage semantics are retained; historical ancestor
+    /// datasets are not incorrectly unioned into the current target's sources.
+    pub fn revalidate_readback(&mut self, now: u64) -> Result<(), E> {
+        let result = (|| -> Result<(), E> {
+            let readback = self.readback.as_ref().ok_or(PinnedCandidateLoadError::Unavailable)?;
+            if self.selection.trusts() != self.loaded.selection_trusts {
+                return Err(E::Binding("current selection trust changed; reload required"));
+            }
+            for (selection, registry) in [self.selection.base, self.selection.adapter]
+                .into_iter().zip(&readback.registries)
+            {
+                self.artifacts.revalidate_current_registry_view(registry, now)?;
+                selection.0.verify(selection.1, registry, now)?;
+            }
+            for current in &readback.components {
+                self.artifacts.revalidate_current_artifact_view_v2(current, now)?;
+            }
+            Ok(())
+        })();
+        if result.is_err() { self.close(); }
+        result
+    }
 
     fn with_current<T>(&mut self, now: u64, read: impl FnOnce(&NativeQ24EncoderMaterialV1) -> T) -> Result<T, E> {
+        self.readback = None;
         let (mut base_cache, mut adapter_cache) = self.loaded.base_cache.take()
             .zip(self.loaded.adapter_cache.take()).ok_or(PinnedCandidateLoadError::Unavailable)?;
         if self.selection.trusts() != self.loaded.selection_trusts {
             return Err(E::Binding("current selection trust changed; reload required"));
         }
-        let base_current = selected_current(self.artifacts, self.selection.base, now)?;
-        let adapter_current = selected_current(self.artifacts, self.selection.adapter, now)?;
+        let (base_current, base_registry) = selected_current(self.artifacts, self.selection.base, now)?;
+        let (adapter_current, adapter_registry) = selected_current(self.artifacts, self.selection.adapter, now)?;
         require_pair(&base_current, &adapter_current)?;
         if [base_current.manifest(), adapter_current.manifest()] != [&self.loaded.manifests[0], &self.loaded.manifests[1]]
             || base_current.trust_digest() != self.loaded.owner_trust
@@ -137,7 +171,7 @@ impl CurrentNativeQ24EncoderV1<'_> {
         let m = &self.loaded.material;
         m.base.require_manifest(base_current.manifest(), now)?;
         m.adapter.require_manifest(adapter_current.manifest(), now)?;
-        let binding = NativeQ24EncoderBindingV1::capture(self.artifacts, self.bundles, self.head,
+        let (binding, components) = NativeQ24EncoderBindingV1::capture(self.artifacts, self.bundles, self.head,
             (&m.base, &m.adapter), &self.loaded.manifests, self.selection.claims(), now)?;
         if binding != m.binding { return Err(E::Binding("current bundle/head/selection changed")); }
         self.artifacts.revalidate_current_artifact_view_v2(&base_current, now)?;
@@ -147,6 +181,7 @@ impl CurrentNativeQ24EncoderV1<'_> {
         let result = read(m);
         self.loaded.base_cache = Some(base_cache);
         self.loaded.adapter_cache = Some(adapter_cache);
+        self.readback = Some(CurrentReadback { registries: [base_registry, adapter_registry], components });
         Ok(result)
     }
 }
@@ -160,7 +195,7 @@ fn require_pair(base: &VerifiedCurrentArtifactViewV2, adapter: &VerifiedCurrentA
 
 fn selected_current(owner: &LearningArtifactOwnerService,
     selection: (&ArtifactSelectionVerifierV1, &SignedArtifactSelectionV1), now: u64)
-    -> Result<VerifiedCurrentArtifactViewV2, E>
+    -> Result<(VerifiedCurrentArtifactViewV2, VerifiedCurrentRegistryViewV1), E>
 {
     let registry = owner.current_registry_view(now)?;
     let selected = selection.0.verify(selection.1, &registry, now)?;
@@ -171,5 +206,5 @@ fn selected_current(owner: &LearningArtifactOwnerService,
     { return Err(E::Binding("selected full current artifact")); }
     owner.revalidate_current_registry_view(&registry, now)?;
     owner.revalidate_current_artifact_view_v2(&current, now)?;
-    Ok(current)
+    Ok((current, registry))
 }

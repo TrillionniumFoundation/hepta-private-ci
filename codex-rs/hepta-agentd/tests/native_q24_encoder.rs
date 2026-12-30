@@ -43,6 +43,9 @@ mod live;
 #[path = "support/native_q24_final_use_fixture.rs"]
 mod final_use;
 #[cfg(target_os = "linux")]
+#[path = "support/native_q24_source_changes.rs"]
+mod source_changes;
+#[cfg(target_os = "linux")]
 #[path = "support/native_q24_physical_checks.rs"]
 mod physical_checks;
 #[cfg(target_os = "linux")]

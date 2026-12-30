@@ -68,7 +68,10 @@ impl NativeQ24EncoderDriverV1<'_, '_> {
         if self.prepared.session.current_binding(unix_ms()?)? != *self.prepared.material.binding() {
             return Err(E::Binding("actual current weights/bundle/head changed"));
         }
-        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)
+        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)?;
+        let now = unix_ms()?;
+        self.prepared.session.revalidate_readback(now)?;
+        require_live_source(&self.prepared.replay, deadline, now)
     }
 
     fn execute(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, E> {
