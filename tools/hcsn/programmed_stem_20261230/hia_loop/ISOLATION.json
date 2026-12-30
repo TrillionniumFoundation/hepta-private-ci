@@ -1,0 +1,48 @@
+{
+ "decoder_disabled": [
+  "matrix",
+  "old_dp",
+  "greedy",
+  "loop_action_default"
+ ],
+ "operator_pins": {
+  "../clock_spans/LOCK.json": "120d832b638e24630b0307cb8ca732d80ce55c3eb356c6a45c107ff422cc9f73",
+  "../hia_feedback/HIA_RECEIPT.json": "1b4520e706a69da8ea86bacd6ac10db15863492c8308ec0cc49c51a28ff1e30c",
+  "../hia_feedback/native.py": "7da7d4197a2bc9368beeb58d5c3966a07045ae9ad494d8de358bd65c3ff06fb5",
+  "../hia_feedback/posterior.py": "8684e91d7330c38653271425a8b1e2fb5a25128a6fea829cd7ef35c2e90ac464",
+  "../loop_action/LOCK.json": "b29413c8cc3920d825cf4ed6371d9fd5ba5252c83800a3b4d7543b2ea8e55edb",
+  "../loop_field/LOCK.json": "acdd15440f8c6ad6e782f00c64169e50c6e3322cd647866973314238d16ecea9"
+ },
+ "receipts": {
+  "gate_q48": {
+   "adopted": false,
+   "backend": "hia-direct",
+   "canonical_core_sha256": "11a606705dcc34e865225cd5d7e99ec87ef0e16178e1b129f3a2712203308aa8",
+   "claims": {
+    "behavior_equivalence": "proved",
+    "core_admission": "proved",
+    "encoding_check": "proved",
+    "lowering_refinement": "proved"
+   },
+   "elf_sha256": "99256a13f9e47e555754237ac6c16f97b28a304660f9cd0dc0de5b2b6d3c0a39"
+  },
+  "mass_q24": {
+   "adopted": false,
+   "backend": "hia-direct",
+   "canonical_core_sha256": "7e78b8850b40a370271308debc0567762d6ef724866e2d04b05cdc0b5af3820c",
+   "claims": {
+    "behavior_equivalence": "proved",
+    "core_admission": "proved",
+    "encoding_check": "proved",
+    "lowering_refinement": "proved"
+   },
+   "elf_sha256": "469c32b0f57273186366cff876b1e82004c5ef1ac4f84f9c47a79cfac9bb6edd"
+  }
+ },
+ "totals": {
+  "examples": 8,
+  "gate": 33318,
+  "mass": 41062,
+  "ticks": 180
+ }
+}
