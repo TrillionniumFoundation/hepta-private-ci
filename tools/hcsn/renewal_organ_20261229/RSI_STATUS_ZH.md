@@ -4,13 +4,15 @@
 
 ## 优先核对的新增证据
 
+- **定位与识别。** [Theta 原生听觉](THETA20_ZH.md)给出含实际定点权重的误差界。[笔迹手填对照](HISTORY_PEN_ZH.md)上几何相位融合多对 34 例，但破坏原正确 131 项，关闭反馈多对 3 例。[第二批验证](PEN_HOLD_PLAN_ZH.md)单独登记。
+
 - **新架构对照与方法。** [手填 24 路相位](HISTORY_PHASE_BANK_ZH.md)有八步误差界，已完成 [HIA 原生递推](PHASE24_NATIVE_ZH.md)和 3498 条笔迹无标签核对。见[近期编辑论文与可检验假设](EDIT_REVIEW_ZH.md)。
 - **新语音分区。** [384 条盲测](results/filmblind/BLIND384_ZH.md)和[训练内交叉设计](results/filmcross/TRAIN_CROSS_ZH.md)单独登记。主体、路径与最终回答分别验收。
 
 - **从语音直接回答。** [独立评分](results/filmaudio/AUDIO_CHECK_ZH.md)的假设未通过，作者合成语音的 MFCC 输入 288 条，renewal 选中正确路径 170 条，raw 为 169 条。无主体的全对集合仅 6 条和 7 条，且全是其他主体碰巧返回同一集合。原型绑定的答案支撑集上界为 41 条。补给真实主体后为 171 和 170 条，此项仅诊断。
 - **训练监督和参考残差。** [只在评分端重建](results/filmstructure/STRUCTURE_ZH.md)的 12 份答案逐字节一致，521 个人工模板均吻合官方训练路径。即使允许每题任选一条程序，仍有 523/39093 个目标集合不可达。五折误改的 1 条是实际路径退化。
 - **实际权重与 HIA 自写。** [三档完整前向](FILM_FULL_ZH.md)覆盖全部 19386 种电影打分时序，各档取整零错。相同输出不能推出规模收益。[原生增量编辑](FILM_EDIT_ZH.md)将配对共识编成 100 态的权重表。4939230 个键事件、24 次按代回退、4 个全量检查点和所有 24 组页身份已核验。冲突吸收会限制后续纠错。
-- **全图检查。** [可见单删](results/filmguard/FILM_GUARD_ZH.md)在给定原图按起点跑全程序最少 11898 个起点。固定面板要覆盖所有删边子图，最少 16456 个。原图逐调用计费仍有上下界之差。
+- **全图检查。** [可见单删](results/filmguard/FILM_GUARD_ZH.md)在给定原图按起点跑全程序最少 11898 个起点。固定面板要覆盖所有删边子图，最少 16456 个。原图逐调用计费的[加强界](results/filmguard/FILM_GUARD_TIGHT_ZH.md)为 25706 至 26175。
 
 - **电影图迁移。** [初始四臂](results/filmfirst/FILM_CHECK_ZH.md)的脉冲方案答对 73374/78186 份完整集合，高于词袋 140 份，却在改写二跳少 256 份，预定门未通过。[四代自写](results/filmadapt/ADAPT_CHECK_ZH.md)从已标关系的原句和配对训练文本构建新权重，第四代达到 76517/78186，但测试中所有 NTM 词序已见。[五折整组排除](results/filmfold/FOLD_CHECK_ZH.md)后为 74442/78186，NTM 三个跳数均超过父版，改对 1069 条又改坏 1 条。四代文件相同，只有第一代净增。这里有人工路径监督、公开主题和共享外部图。
 - **桌机与 Android 实际消费。** [同一组参数](FILM_DEVICE_ZH.md)交给桌机 JVM 与 Pocket4 的 Droidloom x86_64 API 37，三代与切回父系的全量答案编号相同。LibreOffice 重开核对 312744 个值。Android 应用四个库共核对 312744 条记录，运行后清除。语义保留、路由撤回与执行可靠性分开。没有真实 ARM 手机的个人前台或第三方生产服务验收。
@@ -66,6 +68,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,299 / 44,762 个不同对象已核，余 8,463 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,321 / 44,762 个不同对象已核，余 8,441 个，最新一批见[编辑与保留](HISTORY_PENAUDIT_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
