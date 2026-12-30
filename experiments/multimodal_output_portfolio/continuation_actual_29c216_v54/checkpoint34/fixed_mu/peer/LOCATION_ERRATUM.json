@@ -1,0 +1,22 @@
+{
+  "schema": "runtime-hia.fixed-mu-peer.location-erratum.v1",
+  "original_report": {
+    "bytes": 22359,
+    "sha256": "8d7267cd2eb15c07e397187acc8bace6e17cd99e3a2e7d973558c7eae5867d8c",
+    "git_blob": "81091b85e84f2f8758c6b01623dbdbab8ea50405"
+  },
+  "source_manifest_sha256": "473a905213f93e0a7ba8ba12ca5b03360eda74fab61cf4e6169e030954e16904",
+  "section": "3.3",
+  "corrections": [
+    {"incorrect": "source/jw_projection_bridge.py", "correct": "source/jw_adjoint.py::reverse_row", "lines": [164, 167], "purpose": "Copy through_origin without the removed direct-seed zero addition"},
+    {"incorrect": "saved/jwr_mixed.py", "correct": ["saved/jwr_adjoint.py:207-209", "saved/fmr_initial.py::through_origin:73-77"], "purpose": "Check complete raw embedding equality including signed zero"}
+  ],
+  "original_report_changed": false,
+  "frozen_source_changed": false,
+  "conclusion_changed": false,
+  "conclusion": "ADMIT_CONDITIONAL_SOURCE_ONLY",
+  "project_function_calls": 0,
+  "H_calls": 0,
+  "scientific_calls": 0,
+  "Git_ref_writes": 0
+}

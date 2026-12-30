@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.exact225.colab-attempt.actual-outcome.v1",
+  "source_install_completed": true,
+  "private_metadata_completed": true,
+  "plan_job": "1a2c4a945e6-49c7-1bf4d",
+  "plan_result": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+              "active_runtime_count": 1,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [
+                "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+              ],
+              "completed_at": "2026-12-30T01:56:13.908584+00:00",
+              "observed_at": "2026-12-30T01:56:02.113041+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 11.796,
+          "observed_at": "2026-12-30T01:56:13.908816+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  },
+  "availability_job": "1a2c4ac0c23-49c7-1bf8b",
+  "availability_result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 1,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "completed_at": "2026-12-30T01:59:13.403060+00:00",
+          "observed_at": "2026-12-30T01:59:00.911903+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 1,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "completed_at": "2026-12-30T01:59:15.085757+00:00",
+          "observed_at": "2026-12-30T01:59:00.912223+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "ACCOUNT_OR_REQUEST_BUSY"
+          ],
+          "completed_at": "2026-12-30T01:59:00.913418+00:00",
+          "observed_at": "2026-12-30T01:59:00.912432+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ],
+      "elapsed_seconds": 14.175,
+      "observed_at": "2026-12-30T01:59:15.086017+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "task_runtime_allocations": 0,
+  "task_cloud_scientific_executions": 0,
+  "task_cloud_collections": 0,
+  "task_cloud_releases": 0,
+  "adopted_existing_runtime": false,
+  "automatic_account_rotation": false,
+  "tomas_authentication_validity_inferred": false,
+  "absence_of_compute_capacity_inferred": false,
+  "source_reason_for_no_task_job": "The reviewed plan path raises NO_READY_ACCOUNT before task job directory creation, source freeze and job database insertion.",
+  "next_finite_functional_placement": "Owned ROG independent host runner; original sampler/checker source unchanged; separate normal and evidence.",
+  "host_timestamps_are_raw_provenance_not_client_current_date": true,
+  "failed_plan_is_not_functional_result": true
+}
