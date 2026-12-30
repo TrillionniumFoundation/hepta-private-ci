@@ -1,0 +1,2069 @@
+{
+ "all_pass": {
+  "parent": false,
+  "protect_always": false,
+  "protect_earlier": false,
+  "protect_explicit": false,
+  "protect_local": false,
+  "protect_miswired": false,
+  "twice_always": false,
+  "twice_earlier": true,
+  "twice_explicit": false,
+  "twice_local": false,
+  "twice_miswired": false
+ },
+ "authority": "DENY_ALL",
+ "executed": false,
+ "field": {
+  "explicit": "remind|reminded|reminds|reminding|reminder|reminders|calendar|calendars|alarm|alarms|wake me|wake us|wakeup call|wake up|appointment|appointments|meeting|meetings|agenda|my diary|weather|forecast|snooze|note to self|do not let me forget|don t let me forget|remember to|remember that|notify me|alert me",
+  "wrong": "temperature|service|food|vehicle|an|company|where|bank|insurance|tires|tire|my car|today|tomorrow|hot|hot dog|burger|truck|tuesday|saturday|flight|home|change|set|that|maintenance|hours|with|dinner|next|tomorrow morning|plans"
+ },
+ "hia": {
+  "accept": 0,
+  "join": 574
+ },
+ "panels": {
+  "clinc-test": {
+   "baseline": [
+    29,
+    158,
+    30,
+    -30,
+    -21
+   ],
+   "counts": {
+    "inputs": 5500,
+    "protect_always_changed": 13,
+    "protect_earlier_changed": 9,
+    "protect_explicit_changed": 7,
+    "protect_local_changed": 8,
+    "protect_miswired_changed": 5,
+    "protect_touch": 231,
+    "twice_always_changed": 5,
+    "twice_earlier_changed": 3,
+    "twice_explicit_changed": 2,
+    "twice_local_changed": 2,
+    "twice_miswired_changed": 0,
+    "twice_touch": 35
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      -2,
+      0,
+      9,
+      2
+     ],
+     "net": 9,
+     "passed": false,
+     "safe": false
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      -1,
+      0,
+      7,
+      1
+     ],
+     "net": 7,
+     "passed": false,
+     "safe": false
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      6,
+      1
+     ],
+     "net": 7,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      -1,
+      0,
+      6,
+      1
+     ],
+     "net": 6,
+     "passed": false,
+     "safe": false
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      -1,
+      0,
+      3,
+      1
+     ],
+     "net": 3,
+     "passed": false,
+     "safe": false
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      5,
+      0
+     ],
+     "net": 5,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "net": 3,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "net": 2,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "net": 2,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    }
+   }
+  },
+  "clinc-train": {
+   "baseline": [
+    91,
+    535,
+    88,
+    -98,
+    -1
+   ],
+   "counts": {
+    "inputs": 15100,
+    "protect_always_changed": 24,
+    "protect_earlier_changed": 15,
+    "protect_explicit_changed": 15,
+    "protect_local_changed": 15,
+    "protect_miswired_changed": 4,
+    "protect_touch": 721,
+    "twice_always_changed": 19,
+    "twice_earlier_changed": 10,
+    "twice_explicit_changed": 10,
+    "twice_local_changed": 10,
+    "twice_miswired_changed": 3,
+    "twice_touch": 105
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      24,
+      0
+     ],
+     "net": 24,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      15,
+      0
+     ],
+     "net": 15,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      15,
+      0
+     ],
+     "net": 15,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      15,
+      0
+     ],
+     "net": 15,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      4,
+      0
+     ],
+     "net": 4,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      19,
+      0
+     ],
+     "net": 19,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      10,
+      0
+     ],
+     "net": 10,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      10,
+      0
+     ],
+     "net": 10,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      10,
+      0
+     ],
+     "net": 10,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "net": 3,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "clinc-val": {
+   "baseline": [
+    20,
+    99,
+    19,
+    -38,
+    0
+   ],
+   "counts": {
+    "inputs": 3100,
+    "protect_always_changed": 6,
+    "protect_earlier_changed": 2,
+    "protect_explicit_changed": 1,
+    "protect_local_changed": 2,
+    "protect_miswired_changed": 1,
+    "protect_touch": 137,
+    "twice_always_changed": 5,
+    "twice_earlier_changed": 1,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 1,
+    "twice_miswired_changed": 0,
+    "twice_touch": 17
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     "net": 6,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "net": 2,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "net": 1,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "net": 2,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "net": 1,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      5,
+      0
+     ],
+     "net": 5,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "net": 1,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "net": 1,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": false,
+     "safe": true
+    }
+   }
+  },
+  "en-US-dev": {
+   "baseline": [
+    14,
+    24,
+    13,
+    51,
+    80,
+    34,
+    107,
+    1548
+   ],
+   "counts": {
+    "inputs": 2033,
+    "protect_always_changed": 1,
+    "protect_earlier_changed": 0,
+    "protect_explicit_changed": 0,
+    "protect_local_changed": 0,
+    "protect_miswired_changed": 0,
+    "protect_touch": 48,
+    "twice_always_changed": 0,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 0,
+    "twice_miswired_changed": 0,
+    "twice_touch": 0
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": -1,
+     "passed": false,
+     "safe": false
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "en-US-train": {
+   "baseline": [
+    105,
+    128,
+    64,
+    287,
+    490,
+    186,
+    492,
+    8779
+   ],
+   "counts": {
+    "inputs": 11514,
+    "protect_always_changed": 14,
+    "protect_earlier_changed": 5,
+    "protect_explicit_changed": 3,
+    "protect_local_changed": 4,
+    "protect_miswired_changed": 2,
+    "protect_touch": 308,
+    "twice_always_changed": 0,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 0,
+    "twice_miswired_changed": 0,
+    "twice_touch": 1
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      -1,
+      -3,
+      0,
+      0,
+      -4,
+      0,
+      0,
+      4
+     ],
+     "net": -4,
+     "passed": false,
+     "safe": false
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      3
+     ],
+     "net": 2,
+     "passed": false,
+     "safe": false
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "net": 3,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      3
+     ],
+     "net": 2,
+     "passed": false,
+     "safe": false
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "net": 1,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "mtop-eval": {
+   "baseline": [
+    175,
+    268,
+    185,
+    -18
+   ],
+   "counts": {
+    "inputs": 2235,
+    "protect_always_changed": 0,
+    "protect_earlier_changed": 0,
+    "protect_explicit_changed": 0,
+    "protect_local_changed": 0,
+    "protect_miswired_changed": 0,
+    "protect_touch": 17,
+    "twice_always_changed": 0,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 0,
+    "twice_miswired_changed": 0,
+    "twice_touch": 0
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "mtop-test": {
+   "baseline": [
+    397,
+    565,
+    405,
+    -31
+   ],
+   "counts": {
+    "inputs": 4386,
+    "protect_always_changed": 9,
+    "protect_earlier_changed": 1,
+    "protect_explicit_changed": 0,
+    "protect_local_changed": 1,
+    "protect_miswired_changed": 3,
+    "protect_touch": 36,
+    "twice_always_changed": 3,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 1,
+    "twice_miswired_changed": 2,
+    "twice_touch": 3
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      -1,
+      -8,
+      0,
+      0
+     ],
+     "net": -9,
+     "passed": false,
+     "safe": false
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      -1,
+      0,
+      0
+     ],
+     "net": -1,
+     "passed": false,
+     "safe": false
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      -1,
+      0,
+      0
+     ],
+     "net": -1,
+     "passed": false,
+     "safe": false
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      -3,
+      0,
+      0
+     ],
+     "net": -3,
+     "passed": false,
+     "safe": false
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      -3,
+      0,
+      0
+     ],
+     "net": -3,
+     "passed": false,
+     "safe": false
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      -1,
+      0,
+      0
+     ],
+     "net": -1,
+     "passed": false,
+     "safe": false
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      -2,
+      0,
+      0
+     ],
+     "net": -2,
+     "passed": false,
+     "safe": false
+    }
+   }
+  },
+  "mtop-train": {
+   "baseline": [
+    1320,
+    1945,
+    1382,
+    -146
+   ],
+   "counts": {
+    "inputs": 15667,
+    "protect_always_changed": 46,
+    "protect_earlier_changed": 15,
+    "protect_explicit_changed": 8,
+    "protect_local_changed": 17,
+    "protect_miswired_changed": 14,
+    "protect_touch": 140,
+    "twice_always_changed": 6,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 0,
+    "twice_miswired_changed": 0,
+    "twice_touch": 8
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      -3,
+      -33,
+      -3,
+      7
+     ],
+     "net": -32,
+     "passed": false,
+     "safe": false
+    },
+    "protect_earlier": {
+     "delta": [
+      -2,
+      -4,
+      -3,
+      6
+     ],
+     "net": -3,
+     "passed": false,
+     "safe": false
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      -3,
+      5
+     ],
+     "net": 2,
+     "passed": false,
+     "safe": false
+    },
+    "protect_local": {
+     "delta": [
+      -1,
+      -7,
+      -3,
+      6
+     ],
+     "net": -5,
+     "passed": false,
+     "safe": false
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      -11,
+      -1,
+      2
+     ],
+     "net": -10,
+     "passed": false,
+     "safe": false
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      -6,
+      0,
+      0
+     ],
+     "net": -6,
+     "passed": false,
+     "safe": false
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "zh-CN-dev": {
+   "baseline": [
+    7,
+    24,
+    13,
+    50,
+    69,
+    32,
+    97,
+    1549
+   ],
+   "counts": {
+    "inputs": 2033
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "zh-CN-train": {
+   "baseline": [
+    87,
+    135,
+    65,
+    278,
+    473,
+    187,
+    452,
+    8795
+   ],
+   "counts": {
+    "inputs": 11514
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "zh-TW-test": {
+   "baseline": [
+    11,
+    35,
+    19,
+    58,
+    75,
+    24,
+    123,
+    2293
+   ],
+   "counts": {
+    "inputs": 2974
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  },
+  "zh-TW-train": {
+   "baseline": [
+    59,
+    142,
+    65,
+    256,
+    283,
+    116,
+    471,
+    8779
+   ],
+   "counts": {
+    "inputs": 11514,
+    "protect_always_changed": 0,
+    "protect_earlier_changed": 0,
+    "protect_explicit_changed": 0,
+    "protect_local_changed": 0,
+    "protect_miswired_changed": 0,
+    "protect_touch": 3,
+    "twice_always_changed": 0,
+    "twice_earlier_changed": 0,
+    "twice_explicit_changed": 0,
+    "twice_local_changed": 0,
+    "twice_miswired_changed": 0,
+    "twice_touch": 0
+   },
+   "stats": {
+    "parent": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "protect_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_always": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_earlier": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_explicit": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_local": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    },
+    "twice_miswired": {
+     "delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "net": 0,
+     "passed": true,
+     "safe": true
+    }
+   }
+  }
+ },
+ "passed": false,
+ "primary": "twice_explicit"
+}
