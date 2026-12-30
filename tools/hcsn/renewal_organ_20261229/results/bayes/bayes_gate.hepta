@@ -1,0 +1,105 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_bayes_gate
+fn bayes_gate(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  nx:usize = buffer.len(src)
+  ny:usize = buffer.len(dst)
+  span:usize = const() {"value":16}
+  lim:usize = const() {"value":262144}
+  z:usize = const() {"value":0}
+  enough:bool = compare.gt(nx,z)
+  cap:bool = compare.le(nx,lim)
+  rem:usize = int.rem.checked(nx,span)
+  rows:bool = compare.eq(rem,z)
+  same:bool = compare.eq(nx,ny)
+  a0:bool = bool.and(cap,enough)
+  a1:bool = bool.and(rows,same)
+  ok:bool = bool.and(a0,a1)
+  branch ok loop(src,dst,z) bad()
+block loop(s:readbuf,o:mutbuf,i:usize)
+  stride:usize = const() {"value":8}
+  j:usize = int.add.checked(i,stride)
+  r:u64 = buffer.load.u64.le(s,i)
+  k:u64 = buffer.load.u64.le(s,j)
+  top:u64 = const() {"value":16777216}
+  end:u64 = const() {"value":3}
+  v0:bool = compare.le(r,top)
+  v1:bool = compare.le(k,end)
+  valid:bool = bool.and(v0,v1)
+  branch valid solve(s,o,i,j,r,k) bad()
+block solve(buf:readbuf,out:mutbuf,u:usize,v:usize,x:u64,event:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  q:u64 = const() {"value":16777216}
+  half:u64 = const() {"value":8388608}
+  e0:bool = compare.eq(event,zero)
+  e1:bool = compare.eq(event,one)
+  e2:bool = compare.eq(event,two)
+  aa0:u64 = const() {"value":11724949}
+  aa1:u64 = const() {"value":2069109}
+  aa2:u64 = const() {"value":10938829}
+  aa3:u64 = const() {"value":1930382}
+  aa23:u64 = select(e2,aa2,aa3)
+  aa123:u64 = select(e1,aa1,aa23)
+  aa:u64 = select(e0,aa0,aa123)
+  bb0:u64 = const() {"value":596632}
+  bb1:u64 = const() {"value":2386527}
+  bb2:u64 = const() {"value":781601}
+  bb3:u64 = const() {"value":3126404}
+  bb23:u64 = select(e2,bb2,bb3)
+  bb123:u64 = select(e1,bb1,bb23)
+  bb:u64 = select(e0,bb0,bb123)
+  cc0:u64 = const() {"value":507137}
+  cc1:u64 = const() {"value":89495}
+  cc2:u64 = const() {"value":6643609}
+  cc3:u64 = const() {"value":1172402}
+  cc23:u64 = select(e2,cc2,cc3)
+  cc123:u64 = select(e1,cc1,cc23)
+  cc:u64 = select(e0,cc0,cc123)
+  dd0:u64 = const() {"value":3236117}
+  dd1:u64 = const() {"value":12944467}
+  dd2:u64 = const() {"value":1792241}
+  dd3:u64 = const() {"value":7168964}
+  dd23:u64 = select(e2,dd2,dd3)
+  dd123:u64 = select(e1,dd1,dd23)
+  dd:u64 = select(e0,dd0,dd123)
+  tt0:u64 = const() {"value":16608241}
+  tt1:u64 = const() {"value":6711678}
+  tt2:u64 = const() {"value":16777217}
+  tt3:u64 = const() {"value":14458266}
+  tt23:u64 = select(e2,tt2,tt3)
+  tt123:u64 = select(e1,tt1,tt23)
+  tt:u64 = select(e0,tt0,tt123)
+  y:u64 = int.sub.checked(q,x)
+  ax:u64 = int.mul.checked(aa,y)
+  bx:u64 = int.mul.checked(bb,y)
+  cx:u64 = int.mul.checked(cc,x)
+  dx:u64 = int.mul.checked(dd,x)
+  f0:u64 = int.add.checked(ax,cx)
+  f1:u64 = int.add.checked(bx,dx)
+  g0:u64 = int.add.checked(f0,half)
+  g1:u64 = int.add.checked(f1,half)
+  j0:u64 = int.div.checked(g0,q)
+  j1:u64 = int.div.checked(g1,q)
+  den:u64 = int.add.checked(j0,j1)
+  den2:u64 = int.mul.checked(two,den)
+  z1:u64 = int.mul.checked(j1,q)
+  z2:u64 = int.mul.checked(z1,two)
+  num:u64 = int.add.checked(z2,den)
+  next:u64 = int.div.checked(num,den2)
+  upper:bool = compare.ge(x,tt)
+  choice:u64 = select(upper,one,zero)
+  _ = buffer.store.u64.le(out,u,next)
+  _ = buffer.store.u64.le(out,v,choice)
+  step:usize = const() {"value":8}
+  advance:usize = int.add.checked(v,step)
+  length:usize = buffer.len(buf)
+  more:bool = compare.lt(advance,length)
+  branch more loop(buf,out,advance) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  accept:u32 = const() {"value":0}
+  ret(accept)
+end
