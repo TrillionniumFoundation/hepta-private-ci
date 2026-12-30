@@ -42,7 +42,7 @@ def check():
             records[name[:-5]] = json.loads(path.read_text(), object_pairs_hook=strict,
                                              parse_constant=finite)
     require(set(p.relative_to(HERE).as_posix() for p in HERE.glob("**/*.json")
-                if p.parent in (HERE, HERE / "results", HERE / "weights")) == {k + ".json" for k in records},
+                if p.parent == HERE or p.is_relative_to(HERE / "results") or p.is_relative_to(HERE / "weights")) == {k + ".json" for k in records},
             "untracked or missing receipt, write local results outside the source folder")
     for name in tracked:
         if name.endswith(".md"):
@@ -182,6 +182,22 @@ def check():
     require(r0["q48_output_sha256"] == q["q48_output_sha256"] and
             r0["tests"]["2^-8"]["errors_uncorrectable"] == 192 and
             r1["tests"]["2^-8"]["errors_uncorrectable"] == 321, "radius")
+    more = records["results/home_edit/result"]
+    require(more["checkpoint_sha256"] == sha("results/home_edit/edit.json") and
+            more["index_sha256"] == sha("home_folds.json") and more["executed_actions"] == 0 and
+            more["native_calls"] == 4*9960 and more["distinct"]["n"] == 9957 and
+            all(sha(n) == val for n,val in records["results/home_edit/edit"]["programs"].items()),
+            "home edit identity")
+    for i,row in enumerate(more["rows"],2):
+        key = "results/home_edit/sealed-" + str(i)
+        require(row["fold"] == i and row["receipt"] == sha(key+".json") and
+                row["execution"]["deep"] == (i == 2) and
+                all(len(x) == row["n"] for x in records[key]["arms"].values()), "fold " + str(i))
+    for method, correct, mistakes in (("original",6216,185),("reference",7158,98),
+                                      ("mix",7224,100),("edited",7241,93)):
+        info = more["all"]["arms"][method]
+        require(info["correct"] == sum(z["correct"][method] for z in more["rows"]) == correct and
+                sum(info["inquiry_to_mutation"]) == mistakes, method)
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
