@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.runtime.standard-suites.first-error-repair.v2",
+  "source_reference": "TrillionniumFoundation/hepta-runtime@41091c355af0eb91dc3d9eff1bc72ef3944e4ac2",
+  "canonical_fix_method": "Ledger.problem",
+  "production_before": {
+    "bytes": 65895,
+    "sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
+  },
+  "production_after": {
+    "bytes": 66082,
+    "sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756"
+  },
+  "production_changes": "Restore COALESCE(error_code,?) so a later observation error does not replace the first unresolved error. Existing verified receipt reconciliation already clears the field.",
+  "test_fixture_change": "Only the exact hepta_colab source hash in the 30-module release fixture changed.",
+  "original_standard_suites": {
+    "router": {
+      "tests_run": 50,
+      "reported_failures": 4,
+      "reported_errors": 26,
+      "exit_code": 1
+    },
+    "colab": {
+      "tests_run": 74,
+      "failures": 8,
+      "errors": 0,
+      "exit_code": 1
+    },
+    "full_fixture_log_blob": "fa4ccf93a67074c90775b2c27c342d2068b07b3e"
+  },
+  "same_colab_suite_after_fix": {
+    "tests_run": 74,
+    "passed": 70,
+    "failures": 4,
+    "errors": 0,
+    "exit_code": 1,
+    "first_observation_error_tests_passed": 5,
+    "previously_failing_first_error_tests_now_passed": 4,
+    "source_assertions_removed": 0,
+    "tests_skipped_to_pass": 0,
+    "stderr": {
+      "bytes": 15993,
+      "sha256": "ffbeef5345d334f7bb63aeceb633c0e059bf3985aed5efa74d754588dc2cc486"
+    },
+    "full_result_blob": "8471906b994a93c6ab5c3207cf2e582ad1d02a0f"
+  },
+  "remaining_legacy_contract_differences": [
+    "inspect-key request adds private_inputs:null",
+    "readiness is authenticated capability in installed version, whereas three legacy assertions expect global history admission"
+  ],
+  "remaining_production_issues": [
+    "new-request inventory admission does not reject assignment/consumption count disagreement",
+    "generic allocation failure loses original safe type and failing phase",
+    "Router assumes string error.details is a mapping"
+  ],
+  "new_cpu600_suite_scope": {
+    "control_io": 41,
+    "bootstrap": 7,
+    "passed": 48,
+    "scope": "Existing narrower source qualification; does not supersede the failed standard suites."
+  },
+  "production_installed": false,
+  "old_request_reexecuted": false,
+  "resource_closed": false,
+  "private_evidence": {
+    "library_file_id": "libfile_fde3_f-3eea7977b8fc81918f953a5063301443_8da960a3c0b48191a74898256d846263",
+    "file": "Hepta_NDU_R364_Resume_F_282018.private.zip"
+  }
+}
