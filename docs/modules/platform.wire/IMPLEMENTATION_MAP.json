@@ -11,10 +11,12 @@
   "deputy": "integration",
   "technicalGuide": "docs/modules/platform.wire/TECHNICAL.md",
   "declaredRoots": [
-    "codex-rs/hepta-wire"
+    "codex-rs/hepta-wire",
+    "codex-rs/hepta-compiled-use"
   ],
   "resolvedRoots": [
-    "codex-rs/hepta-wire"
+    "codex-rs/hepta-wire",
+    "codex-rs/hepta-compiled-use"
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
@@ -110,7 +112,8 @@
   "repositoryControlledGaps": [
     "Run exact-head and deterministic synthetic-merge tests for the versioned implementation and registered product source callers.",
     "Bind HPTN negotiation and encoded HPTA frames to the selected authenticated production transport/session.",
-    "Register and qualify each additional product-domain schema codec before admitting it."
+    "Register and qualify each additional product-domain schema codec before admitting it.",
+    "The registered hepta-compiled-use root is a proposal-only ABI/queue scaffold with no product caller or independent sandbox execution. Qualify it separately; the retained sourceObjects and mapped operations describe the historical hepta-wire implementation, not execution evidence for compiled-use. The added compiled-use tree object is navigation observed at 07111fcb2be4c72dd75695acb45d32dd5958f318, not a migration of prior wire qualification."
   ],
   "externalEvidenceGates": [
     "independent semantic and security review",
@@ -128,7 +131,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceRoot": [
-    "codex-rs/hepta-wire"
+    "codex-rs/hepta-wire",
+    "codex-rs/hepta-compiled-use"
   ],
   "productCallers": [
     {
@@ -150,6 +154,10 @@
     {
       "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
       "object": "eb197f712637f86863b93759f72f2f3893f1d4b4"
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use",
+      "object": "371b3bf37b675d77c1bb190bfb3ccc9132568ba7"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",

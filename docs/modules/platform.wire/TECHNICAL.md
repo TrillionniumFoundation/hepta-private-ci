@@ -54,10 +54,12 @@ Plane `foundation`, kind `wire`, state model `stateless` and architecture role `
 Declared exclusive target roots:
 
 - `codex-rs/hepta-wire`
+- `codex-rs/hepta-compiled-use`
 
 Existing declared roots at this exact source snapshot:
 
 - `codex-rs/hepta-wire`
+- `codex-rs/hepta-compiled-use`
 
 Source implementation evidence roots:
 
@@ -72,6 +74,21 @@ None.
 ### Native source and scope
 
 The frozen V1 source remains [codex-rs/hepta-wire/src/envelope.rs](../../../codex-rs/hepta-wire/src/envelope.rs). Current versioned source additionally includes `envelope_v2.rs`, `version.rs`, `frame.rs`, `schema.rs` and `stream.rs`; public exports are collected in `src/lib.rs`. A named read-only caller is source-composed through `hepta-runtime` and `hepta-native-gateway`; registered `context.compiler` and `runtime.codex` adapters enforce schema plus canonical producer admission before domain decode, while production activation and acceptance remain separate gates. Read [CURRENT_IMPLEMENTATION.md](../../lane-a-foundation/platform.wire/CURRENT_IMPLEMENTATION.md) and the [current native implementation](../../../qualification/module-execution-dossiers/detail/platform.wire.md#8-current-native-implementation) alongside the target requirements in this guide.
+
+### Proposal-only compiled computer-use transport
+
+The existing `codex-hepta-compiled-use` crate is owned here as a bounded typed
+transport contract. Its only crate dependency is `platform.types`; it defines
+the fixed 256-byte action ABI, generation/capability binding, bounded
+process-owned queue and DENY_ALL proposals. It does not implement OS shared
+memory, load machine code, invoke a model/browser/OS API or grant FinalUse.
+`DenyByDefaultSandboxV1` rejects submission. A real sandbox and product caller
+remain separately owned and unimplemented by this crate.
+
+The source-root and Cargo binding record the existing scaffold's contract
+ownership. They do not add a producer/consumer runtime edge or promote its source
+presence into qualification, runtime activation or external-effect authority.
+Historical `hepta-wire` implementation evidence remains scoped to that crate.
 
 ## 3. Boundary, responsibilities and non-goals
 
