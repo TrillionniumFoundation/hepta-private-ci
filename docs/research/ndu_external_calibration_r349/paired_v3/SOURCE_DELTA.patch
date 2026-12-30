@@ -1,0 +1,96 @@
+--- a/source/paired_bounds.py
++++ b/source/paired_bounds.py
+@@ -137,7 +137,7 @@
+ 
+ 
+ def propagate(differences, ranges, pbox, meter):
+-    """L5/L9, preserving signed bounds, real reachability, and common full range."""
++    """L5/L9 plus normalized weight projection; retain all original bounds."""
+     if len(differences) != 2 or len(ranges) != 2:
+         raise ValueError("fixed two-successor scope")
+     radius = max(v[1] for v in ranges) - min(v[0] for v in ranges)
+@@ -150,10 +150,37 @@
+     upper = max(p * highs[0] + (1 - p) * highs[1] for p in pbox)
+     weighted = inverse_slope((lower, upper))
+     extreme = inverse_slope((min(x[0] for x in differences), max(x[1] for x in differences)))
+-    result = meet((weighted, extreme))
+-    meter.hit("signed_child_propagation", radius, *weighted, *extreme, *result)
++    original = meet((weighted, extreme))
++    meter.hit("signed_child_propagation", radius, *weighted, *extreme, *original)
++    p_low, p_high = pbox
++    if not 0 <= p_low <= p_high <= 1:
++        raise ValueError("ordered probability interval")
++    weights = (max(small * p_low, 1 - large + large * p_low),
++               min(large * p_high, 1 - small + small * p_high))
++    if not 0 <= weights[0] <= weights[1] <= 1:
++        raise ValueError("normalized weight projection domain")
++    normalized_risk = (
++        min(w * differences[0][0] + (1 - w) * differences[1][0] for w in weights),
++        max(w * differences[0][1] + (1 - w) * differences[1][1] for w in weights))
++    normalized = inverse_slope(normalized_risk)
++    dominance = {
++        "lower_not_below_weighted": normalized[0] >= weighted[0],
++        "upper_not_above_weighted": normalized[1] <= weighted[1],
++        "lower_not_below_extreme": normalized[0] >= extreme[0],
++        "upper_not_above_extreme": normalized[1] <= extreme[1],
++        "lower_not_below_original": normalized[0] >= original[0],
++        "upper_not_above_original": normalized[1] <= original[1]}
++    if not all(dominance.values()):
++        raise ValueError("normalized projection algebraic dominance")
++    result = meet((original, normalized))
++    dominance["strictly_narrower"] = normalized[0] > original[0] or normalized[1] < original[1]
++    dominance["returned_equals_normalized"] = result == normalized
++    meter.hit("normalized_weight_projection", *weights, *normalized_risk, *normalized, *result)
+     return result, {"full_support_range": radius, "probability": pbox,
+-                    "weighted": weighted, "extreme": extreme}
++                    "weighted": weighted, "extreme": extreme, "original_intersection": original,
++                    "normalized_weight0": weights, "normalized_risk": normalized_risk,
++                    "normalized": normalized, "dominance": dominance,
++                    "projection_scope": "normalized relaxation, not all reachable NDU weights"}
+ 
+ 
+ def analyze(frame, critics, action_bounds, moments, meter):
+--- a/CONFIG.json
++++ b/CONFIG.json
+@@ -2511,8 +2511,8 @@
+   ],
+   "source_pins": {
+     "paired_bounds.py": {
+-      "bytes": 12382,
+-      "sha256": "c6ac6cda518a6389472198890de58b10cf3b93cc3e99864fb3e371e2b96861f5"
++      "bytes": 14080,
++      "sha256": "2cd98bd3cce0d8df29197ce8db9f0a60f184f22de2a650798306fa4c42cf7025"
+     },
+     "reanalyze.py": {
+       "bytes": 12495,
+@@ -2530,5 +2530,5 @@
+     "beta": "1/4",
+     "M": "1"
+   },
+-  "output_path": "/tmp/ndu_r349_local_paired_actual_282018_v2"
++  "output_path": "/tmp/ndu_r349_local_paired_actual_282018_v3"
+ }
+--- a/LOCAL_INVOCATION.json
++++ b/LOCAL_INVOCATION.json
+@@ -6,9 +6,9 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/tmp/ndu_r349_local_paired_reanalysis_282018_v2/source/reanalyze.py",
+-    "/tmp/ndu_r349_local_paired_reanalysis_282018_v2/CONFIG.json",
+-    "/tmp/ndu_r349_local_paired_actual_282018_v2"
++    "/tmp/ndu_r349_local_paired_reanalysis_282018_v3/source/reanalyze.py",
++    "/tmp/ndu_r349_local_paired_reanalysis_282018_v3/CONFIG.json",
++    "/tmp/ndu_r349_local_paired_actual_282018_v3"
+   ],
+   "environment_changes": {},
+   "external_wall_seconds_max": 60,
+@@ -16,7 +16,7 @@
+   "memory_bytes_max": 536870912,
+   "input_config": {
+     "bytes": 95090,
+-    "sha256": "bbb42c89fde2320eb62a9edd2e22143630928142ef23a488fbc00227cb121a2c"
++    "sha256": "e89680fdfd1e22fd2a691503f5e311729af3cdbdb04fe375418937d9bce50ee6"
+   },
+   "entry": {
+     "bytes": 12495,
