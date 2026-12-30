@@ -1,0 +1,209 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scale": "0.1B",
+  "bridge_compile_load_and_hia_check_ns": 1623844700,
+  "book_generation_ns": 18038803,
+  "bytes": {
+    "c_fixed_tables": 504,
+    "bridge_file": 15224,
+    "retained_hia_elf": 13712,
+    "compact_tables": 272256,
+    "compact_parameters": 10104,
+    "compact_codebook": 131080,
+    "compact_midpoints": 131072,
+    "dense_integer_rows_without_padding": 244
+  },
+  "observations_per_size": 63,
+  "by_size": {
+    "1": {
+      "arms": {
+        "prepared_c_direct": {
+          "median_batch_ns": 8099.6875,
+          "median_event_ns": 8099.6875,
+          "p10_batch_ns": 5142.75,
+          "p90_batch_ns": 15904.625,
+          "max_traced_peak_bytes": 736
+        },
+        "prepared_c_hia": {
+          "median_batch_ns": 4956.25,
+          "median_event_ns": 4956.25,
+          "p10_batch_ns": 3095.25,
+          "p90_batch_ns": 11972.4375,
+          "max_traced_peak_bytes": 736
+        },
+        "prepared_compact": {
+          "median_batch_ns": 512738.5625,
+          "median_event_ns": 512738.5625,
+          "p10_batch_ns": 179529.375,
+          "p90_batch_ns": 4161140.375,
+          "max_traced_peak_bytes": 2433
+        },
+        "prepared_numpy": {
+          "median_batch_ns": 1850.3125,
+          "median_event_ns": 1850.3125,
+          "p10_batch_ns": 1056.0,
+          "p90_batch_ns": 2088.125,
+          "max_traced_peak_bytes": 520
+        },
+        "records_c_direct": {
+          "median_batch_ns": 74160.5625,
+          "median_event_ns": 74160.5625,
+          "p10_batch_ns": 37303.75,
+          "p90_batch_ns": 492031.125,
+          "max_traced_peak_bytes": 6376
+        },
+        "records_c_hia": {
+          "median_batch_ns": 59928.4375,
+          "median_event_ns": 59928.4375,
+          "p10_batch_ns": 35141.125,
+          "p90_batch_ns": 862955.5625,
+          "max_traced_peak_bytes": 6376
+        },
+        "records_compact": {
+          "median_batch_ns": 845143.4375,
+          "median_event_ns": 845143.4375,
+          "p10_batch_ns": 215140.5625,
+          "p90_batch_ns": 3265784.9375,
+          "max_traced_peak_bytes": 2713
+        },
+        "records_python": {
+          "median_batch_ns": 4032.3125,
+          "median_event_ns": 4032.3125,
+          "p10_batch_ns": 2548.875,
+          "p90_batch_ns": 6023.4375,
+          "max_traced_peak_bytes": 352
+        }
+      },
+      "prepared_frame_bytes": 48,
+      "embedding_bytes": 256,
+      "numpy_integer_bytes_web": 144
+    },
+    "16": {
+      "arms": {
+        "prepared_c_direct": {
+          "median_batch_ns": 11603.75,
+          "median_event_ns": 725.234375,
+          "p10_batch_ns": 6442.125,
+          "p90_batch_ns": 21486.125,
+          "max_traced_peak_bytes": 824
+        },
+        "prepared_c_hia": {
+          "median_batch_ns": 6993.125,
+          "median_event_ns": 437.0703125,
+          "p10_batch_ns": 5649.75,
+          "p90_batch_ns": 19712.125,
+          "max_traced_peak_bytes": 824
+        },
+        "prepared_compact": {
+          "median_batch_ns": 325254.75,
+          "median_event_ns": 20328.421875,
+          "p10_batch_ns": 261871.0,
+          "p90_batch_ns": 1059758.875,
+          "max_traced_peak_bytes": 8384
+        },
+        "prepared_numpy": {
+          "median_batch_ns": 2542.5,
+          "median_event_ns": 158.90625,
+          "p10_batch_ns": 2182.0,
+          "p90_batch_ns": 3070.875,
+          "max_traced_peak_bytes": 640
+        },
+        "records_c_direct": {
+          "median_batch_ns": 267064.625,
+          "median_event_ns": 16691.5390625,
+          "p10_batch_ns": 176446.875,
+          "p90_batch_ns": 1366803.0,
+          "max_traced_peak_bytes": 6376
+        },
+        "records_c_hia": {
+          "median_batch_ns": 257182.25,
+          "median_event_ns": 16073.890625,
+          "p10_batch_ns": 165114.875,
+          "p90_batch_ns": 1274054.5,
+          "max_traced_peak_bytes": 6376
+        },
+        "records_compact": {
+          "median_batch_ns": 523381.875,
+          "median_event_ns": 32711.3671875,
+          "p10_batch_ns": 345485.125,
+          "p90_batch_ns": 1518040.875,
+          "max_traced_peak_bytes": 12736
+        },
+        "records_python": {
+          "median_batch_ns": 58357.875,
+          "median_event_ns": 3647.3671875,
+          "p10_batch_ns": 44416.875,
+          "p90_batch_ns": 358779.0,
+          "max_traced_peak_bytes": 960
+        }
+      },
+      "prepared_frame_bytes": 288,
+      "embedding_bytes": 4096,
+      "numpy_integer_bytes_web": 2304
+    },
+    "512": {
+      "arms": {
+        "prepared_c_direct": {
+          "median_batch_ns": 48608.5,
+          "median_event_ns": 94.9384765625,
+          "p10_batch_ns": 36785.5,
+          "p90_batch_ns": 328164.5,
+          "max_traced_peak_bytes": 2840
+        },
+        "prepared_c_hia": {
+          "median_batch_ns": 47421.5,
+          "median_event_ns": 92.6201171875,
+          "p10_batch_ns": 31507.5,
+          "p90_batch_ns": 138584.0,
+          "max_traced_peak_bytes": 2872
+        },
+        "prepared_compact": {
+          "median_batch_ns": 995984.5,
+          "median_event_ns": 1945.2822265625,
+          "p10_batch_ns": 472327.0,
+          "p90_batch_ns": 4445315.5,
+          "max_traced_peak_bytes": 262336
+        },
+        "prepared_numpy": {
+          "median_batch_ns": 15258.0,
+          "median_event_ns": 29.80078125,
+          "p10_batch_ns": 10636.5,
+          "p90_batch_ns": 116030.0,
+          "max_traced_peak_bytes": 4608
+        },
+        "records_c_direct": {
+          "median_batch_ns": 10917854.5,
+          "median_event_ns": 21323.9345703125,
+          "p10_batch_ns": 4756639.0,
+          "p90_batch_ns": 42373306.0,
+          "max_traced_peak_bytes": 21768
+        },
+        "records_c_hia": {
+          "median_batch_ns": 10507433.0,
+          "median_event_ns": 20522.330078125,
+          "p10_batch_ns": 4661338.5,
+          "p90_batch_ns": 30721535.5,
+          "max_traced_peak_bytes": 21768
+        },
+        "records_compact": {
+          "median_batch_ns": 4630645.0,
+          "median_event_ns": 9044.228515625,
+          "p10_batch_ns": 2315054.0,
+          "p90_batch_ns": 18535389.5,
+          "max_traced_peak_bytes": 393560
+        },
+        "records_python": {
+          "median_batch_ns": 2944929.5,
+          "median_event_ns": 5751.8154296875,
+          "p10_batch_ns": 1517081.0,
+          "p90_batch_ns": 9718119.0,
+          "max_traced_peak_bytes": 20800
+        }
+      },
+      "prepared_frame_bytes": 8224,
+      "embedding_bytes": 131072,
+      "numpy_integer_bytes_web": 73728
+    }
+  }
+}

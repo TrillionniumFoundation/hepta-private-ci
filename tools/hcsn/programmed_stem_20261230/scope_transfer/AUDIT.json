@@ -1,0 +1,235 @@
+{
+ "by_kind": {
+  "dev": {
+   "commit": {
+    "actual": [
+     2,
+     2,
+     20
+    ],
+    "correct": 22,
+    "false_neutral": [
+     0,
+     0,
+     1
+    ],
+    "n": 24
+   },
+   "opinion": {
+    "actual": [
+     4,
+     3,
+     2
+    ],
+    "correct": 4,
+    "false_neutral": [
+     0,
+     3,
+     2
+    ],
+    "n": 9
+   },
+   "project": {
+    "actual": [
+     1,
+     4,
+     1
+    ],
+    "correct": 2,
+    "false_neutral": [
+     0,
+     3,
+     0
+    ],
+    "n": 6
+   },
+   "report": {
+    "actual": [
+     14,
+     16,
+     3
+    ],
+    "correct": 14,
+    "false_neutral": [
+     0,
+     16,
+     3
+    ],
+    "n": 33
+   },
+   "uncertain": {
+    "actual": [
+     3,
+     8,
+     4
+    ],
+    "correct": 3,
+    "false_neutral": [
+     0,
+     8,
+     4
+    ],
+    "n": 15
+   },
+   "unknown": {
+    "actual": [
+     2,
+     8,
+     6
+    ],
+    "correct": 2,
+    "false_neutral": [
+     0,
+     8,
+     6
+    ],
+    "n": 16
+   }
+  },
+  "train": {
+   "commit": {
+    "actual": [
+     8,
+     26,
+     28
+    ],
+    "correct": 48,
+    "false_neutral": [
+     0,
+     5,
+     3
+    ],
+    "n": 62
+   },
+   "opinion": {
+    "actual": [
+     21,
+     3,
+     12
+    ],
+    "correct": 22,
+    "false_neutral": [
+     0,
+     3,
+     10
+    ],
+    "n": 36
+   },
+   "project": {
+    "actual": [
+     6,
+     25,
+     0
+    ],
+    "correct": 27,
+    "false_neutral": [
+     0,
+     2,
+     0
+    ],
+    "n": 31
+   },
+   "refute": {
+    "actual": [
+     1,
+     0,
+     0
+    ],
+    "correct": 0,
+    "false_neutral": [
+     0,
+     0,
+     0
+    ],
+    "n": 1
+   },
+   "report": {
+    "actual": [
+     46,
+     14,
+     1
+    ],
+    "correct": 46,
+    "false_neutral": [
+     0,
+     14,
+     1
+    ],
+    "n": 61
+   },
+   "uncertain": {
+    "actual": [
+     26,
+     7,
+     3
+    ],
+    "correct": 26,
+    "false_neutral": [
+     0,
+     7,
+     3
+    ],
+    "n": 36
+   },
+   "unknown": {
+    "actual": [
+     11,
+     5,
+     7
+    ],
+    "correct": 11,
+    "false_neutral": [
+     0,
+     5,
+     7
+    ],
+    "n": 23
+   }
+  }
+ },
+ "lock": "b7a1307e2175e175766bacca949a9bc4d4480a25aa7735ff2f797aa57260cc0e",
+ "oracle": {
+  "state_only": {
+   "dev_hits_locked_on_shared": 46,
+   "dev_mixed_keys": 11,
+   "dev_oracle_free": 79,
+   "dev_oracle_keep_all_train_predictions": 49,
+   "dev_oracle_keep_each_train_success": 51,
+   "dev_oracle_relax_net_train_errors_by": {
+    "0": 74,
+    "1": 74,
+    "16": 78,
+    "2": 75,
+    "4": 75,
+    "8": 76
+   },
+   "minimum_net_train_error_change_for_maximum": 30,
+   "parent_hits": 47,
+   "shared_dev_examples": 100,
+   "unavoidable_dev_errors": 24
+  },
+  "state_with_form": {
+   "dev_hits_locked_on_shared": 42,
+   "dev_mixed_keys": 10,
+   "dev_oracle_free": 87,
+   "dev_oracle_keep_all_train_predictions": 76,
+   "dev_oracle_keep_each_train_success": 77,
+   "dev_oracle_relax_net_train_errors_by": {
+    "0": 87,
+    "1": 87,
+    "16": 87,
+    "2": 87,
+    "4": 87,
+    "8": 87
+   },
+   "minimum_net_train_error_change_for_maximum": -23,
+   "parent_hits": 47,
+   "shared_dev_examples": 67,
+   "unavoidable_dev_errors": 16
+  }
+ },
+ "validated_splits": [
+  "train",
+  "dev"
+ ]
+}
