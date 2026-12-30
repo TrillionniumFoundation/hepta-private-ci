@@ -1,0 +1,282 @@
+{
+  "schema": "hepta.independent-continuation-moment-calibration-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "PASS_SOURCE_WITH_SCOPE",
+  "execution_authority": "DENY_ALL",
+  "conclusion_zh": "已完整独立核读260行正文及其固定合同。可行矩域、矩矩形精确极值、完整过滤族下的可预测访问浓缩、任意结果依赖缺失补全、全局冻结critic选择和非等深树单侧残差归纳均成立，未发现需要修订的阻断性数学缺陷。结论是条件数学源码接受，不是B07或任何自然样本的实际校准、数值向外资格或参数更新许可。",
+  "paper": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuation_moment_calibration_source_v1/CONTINUATION_MOMENT_CALIBRATION_V1_ZH.md",
+    "bytes": 15146,
+    "sha256": "ac256f1a414ce80f697c4c724d7dcf11d2b622aea9c0eebe3bd04857db377849",
+    "lines": 260
+  },
+  "freeze": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuation_moment_calibration_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 2496,
+    "sha256": "06561713bcb35dd003f8cda256bfa135766d00756bf236d0cf7ca1079b9e6db2"
+  },
+  "scope": {
+    "candidate_imports": 0,
+    "scientific_executions": 0,
+    "root_solves": 0,
+    "simulations": 0,
+    "decimal_or_fraction_case_evaluations": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "media_access": 0,
+    "provider_calls": 0,
+    "parameter_updates": 0,
+    "source_modified": false,
+    "mathematical_checks": 32,
+    "empirical_conditional_coverage": null,
+    "unknown_full_host_fee": null
+  },
+  "checks": [
+    {
+      "id": "M01",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Fixed operator and clock",
+      "source_section": "1 / (1)-(2)",
+      "finding": "The theorem fixes the unscaled delta=1 moment functional and one deterministic fee at the original backup time. It does not identify a different continuous-time scaling or alter the original8+1 recursion."
+    },
+    {
+      "id": "M02",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Inverse existence and contraction",
+      "source_section": "1 / (2)",
+      "finding": "h' lies in[1+rho-lambda,1+rho+lambda]. Since rho>lambda>=0, h is strictly increasing ontoR and its inverse has Lipschitz constant C<1. Projection to[-M,0] is monotone and1-Lipschitz."
+    },
+    {
+      "id": "M03",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Coordinate monotonicity on the stated box",
+      "source_section": "1 / inherited tree contract",
+      "finding": "For fixed finite p, derivative ofPhi w.r.t.v_i equals p_i[1-beta(v_i-mu)/sqrt(1+Var)]>=0 because betaM<=1; derivative row sum is1. Interpolating within the box proves the sup-norm1-Lipschitz property. Both properties are used later, rather than inferring monotonicity only from unique inverse roots."
+    },
+    {
+      "id": "M04",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Necessity of the feasible moment region",
+      "source_section": "2 / (3)",
+      "finding": "Jensen gives mu^2<=s. For every y in[-M,0], y^2<=-My, giving s<=-Mmu; support also gives-M<=mu<=0."
+    },
+    {
+      "id": "M05",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Constructive sufficiency including endpoints",
+      "source_section": "2 / proof",
+      "finding": "At fixedmu, delta_mu and the{-M,0}law with mass-mu/M at-M have second momentsmu^2 and-Mmu. Their mixture realizes every intermediate second moment without changing the mean; mu=-M or0 is covered as a degenerate point."
+    },
+    {
+      "id": "M06",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Rectangle clipping and empty-domain handling",
+      "source_section": "2 / (4)",
+      "finding": "Intersecting mean with[-M,0] and second moment with[0,M^2] is necessary. Rejecting a>b orc2>d2 is correct; no fabricated point is introduced to conceal inconsistent intervals."
+    },
+    {
+      "id": "M07",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Exact projection onto the mean axis",
+      "source_section": "2 / (5)-(6)",
+      "finding": "For a<=mu<=b inside[-M,0], nonempty second-moment section is equivalent tomu^2<=d2 andc2<=-Mmu. These respectively givemu>=-sqrt(d2) andmu<=-c2/M, hence A<=mu<=B and nonempty iffA<=B."
+    },
+    {
+      "id": "M08",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Monotonicity in second moment",
+      "source_section": "3 / (7) proof",
+      "finding": "Partial_s f=-beta/(2sqrt(1+s-mu^2))<=0 on feasible moments. Thus fixed-mu extrema are on s_plus ands_minus, including beta=0 without needing uniqueness."
+    },
+    {
+      "id": "M09",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Constant-second-moment boundary segments",
+      "source_section": "3 / (7) proof",
+      "finding": "d f(mu,q)/dmu=1+beta mu/sqrt(1+q-mu^2)>=1-betaM>=0 at every used feasible point. The square root is at least1."
+    },
+    {
+      "id": "M10",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Support-chord upper boundary",
+      "source_section": "3 / (7) proof",
+      "finding": "Along s=-Mmu the derivative is1+beta(M+2mu)/(2sqrt(1-Mmu-mu^2))>=1-betaM/2>=0. The stated direction is correct."
+    },
+    {
+      "id": "M11",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Zero-variance lower boundary and continuity",
+      "source_section": "3 / (7) proof",
+      "finding": "Along s=mu^2 the functional equalsmu. Min/max boundary branches meet continuously; each is nondecreasing on[A,B], so the minimum is atA withs_plus andmaximum atB withs_minus."
+    },
+    {
+      "id": "M12",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Attainability and smaller finite support",
+      "source_section": "3 / after (7)",
+      "finding": "The constructive support theorem makes both extrema attainable over all laws on[-M,0]. A fixed smaller finite alphabet may exclude these laws; the paper correctly retains only outer bounds in that case."
+    },
+    {
+      "id": "M13",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Fees and coupled-parameter intervals",
+      "source_section": "3 / (8)",
+      "finding": "Increasing a known deterministic fee decreases the inverse backup, so lower usesc_plus andupper usesc_minus. If fees and moments are coupled, the rectangular relaxation stays valid but need not be sharp. Unknown fee endpoints cannot be assigned zero."
+    },
+    {
+      "id": "M14",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Full analysis filtration and policy filtration",
+      "source_section": "4 / (9)",
+      "finding": "F_t contains all past true outcomes, including unread ones; the policy uses a subfiltrationO_t. Context choices measurable inO_t are predictable inF_t. This avoids conditioning only on a selectively observed past."
+    },
+    {
+      "id": "M15",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Fixed conditional moments are the statistical premise",
+      "source_section": "4 / (9)",
+      "finding": "Both conditional first andsecond moments must equal version-fixed targets on every actual context visit. Full conditional stationarity implies this, but independence is not needed. Marginal or terminal-table moments alone do not imply the premise."
+    },
+    {
+      "id": "M16",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Conditional exponential-moment bound",
+      "source_section": "5 / (12)",
+      "finding": "Under exponential tilting, a bounded[0,1]variable still has variance<=1/4. Integrating the centered log-mgf second-derivative bound twice yields logEexp(eta(X-E[X|F]))<=eta^2/8 for either signeta."
+    },
+    {
+      "id": "M17",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Predictable visits and non-reaching stopping times",
+      "source_section": "5 / proof",
+      "finding": "For a fixedcontext/critic, skip increments outside the context and use the exponential supermartingale with the actual visit counter. At the nth visit, bounded stopping then Fatou controls expectation on the event the visit is reached. Markov with eta=4x yields exp(-2nx^2) for each tail. No infinite-visit or independent-sample assumption is added."
+    },
+    {
+      "id": "M18",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Two moments, N critics, m contexts and alln",
+      "source_section": "5 / (10)-(11)",
+      "finding": "Two two-sided variables contribute4exp(-2n epsilon_raw^2). The logarithm4Nm n(n+1)/delta allocates at mostdelta/[Nm n(n+1)] to each(i,j,n); summing uses the exact telescoping series1. Correlation among critics or moments is harmless for this union bound."
+    },
+    {
+      "id": "M19",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Truncating epsilon at1",
+      "source_section": "5 / proof",
+      "finding": "When the untruncated radius exceeds1, both normalized empirical andtarget moments are in[0,1], making the stated absolute deviation<=1 deterministic. This avoids incorrectly substituting the clipped radius back into a smaller exponential-tail allocation."
+    },
+    {
+      "id": "M20",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Actual denominators and no replicated pseudodata",
+      "source_section": "4-6",
+      "finding": "n counts actual visits, including missing results. Several derivedscores fromone forward do not increase n. Unknown execution occurrence yields an unknown count and cannot generate a confidence radius."
+    },
+    {
+      "id": "M21",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Arbitrary result-dependent missingness",
+      "source_section": "6 / (13)-(14)",
+      "finding": "For each realized missing pattern, the missing sum lies in[-Mr,0] andmissing square-sum in[0,M^2r]. Adding concentration radii around this pointwise completion rectangle covers true moments without a missing-at-random assumption or renormalizing on observed rows."
+    },
+    {
+      "id": "M22",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Zero sample, all missing and numerical intervals",
+      "source_section": "6",
+      "finding": "Atn=0 the complete feasible moment set is used, with no division. All-missing observations give no unsupported information. Interval-valued observed scores require outward sums/squares. An actually empty feasible intersection is flagged rather than silently repaired."
+    },
+    {
+      "id": "M23",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Frozen complete critic and node-action contexts",
+      "source_section": "7 / (15)-(16)",
+      "finding": "Each g_ij(y) is the successor restriction of one complete frozencritic v^j on the actual history tree, and is bounded in[-M,0]. Context sharing needs the same conditional-moment premise. Costs, leaves andfeasibility require their own jointly valid guarantees."
+    },
+    {
+      "id": "M24",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Leaf errors are local, not uniform-depth padding",
+      "source_section": "7 / leaf definitions",
+      "finding": "At each leaf,V*=Vpi=G. The positive andnegative parts ofG-v define the exact one-sided errors. A short branch starts at its own leaf and is not multiplied by a fictitious extraC or padded backup."
+    },
+    {
+      "id": "M25",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Upper one-sided Bellman induction",
+      "source_section": "7 / (17)",
+      "finding": "IfV*(child)<=v(child)+E_plus(child), set e=maxchildE_plus andclipv+e to the box. Monotonicity and Lipschitz give each action backup<=B(v)+Ce<=u+Ce. Takingmax_a andpositive part gives (17). Capping atM is valid becauseV* andv are both in[-M,0]."
+    },
+    {
+      "id": "M26",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Lower bound belongs to the same complete policy",
+      "source_section": "7 / (18)",
+      "finding": "For the chosen actual actionpi(h), use the same policy's childlower bounds andclipv-e to the box. The result isVpi(h)>=ell_h,pi-CmaxchildE_minus. No optimistic child decisions from a different policy are spliced into this lower bound."
+    },
+    {
+      "id": "M27",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Regret and unequal leaf depths",
+      "source_section": "7 / (19)",
+      "finding": "V*>=Vpi follows from optimality on the common finite feasible tree. Combining the two one-sided bounds givesE_plus+E_minus, and the difference of two box values is at mostM. Postorder induction uses no equal-depth premise."
+    },
+    {
+      "id": "M28",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Post-data global critic and policy selection",
+      "source_section": "7 / final paragraph",
+      "finding": "The common event already covers allfixedj andallnode-actions, permitting data-dependent selection ofoneglobalj andanycomplete admissible policy. Arbitrary nodewise splicing changes the successor functions and is not covered unless the splicedfunctions were already in the finitefamily."
+    },
+    {
+      "id": "M29",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Uniform function approximation interface",
+      "source_section": "8 / (20)",
+      "finding": "For continuations in the stated common box with true-support sup error<=eta, backup error<=Ceta. Intersection with the box is valid. For post-data selectedv the approximation claim must hold uniformly; average MSE alone is not enough."
+    },
+    {
+      "id": "M30",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Adaptive versions, fresh data and comparison",
+      "source_section": "8",
+      "finding": "Conditioning on a version start after freezing its finitefamily preserves the proof when (9) holds for subsequent visits. Summable versionfailure allocations give joint coverage. Recomputing old data under a newcritic is not automatically valid. Strict improvement also needs common fullcost andallremaining errors propagated."
+    },
+    {
+      "id": "M31",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "Joint-output dependence counterexample",
+      "source_section": "9 / (21)",
+      "finding": "The comonotone andcountermonotone pairs have equal componentmarginals but combinationmean-1/2 with variances1/4 and0. Forbeta>0 the stated strict NDU inequality is correct. Direct moments ofcompleteY suffice; componentmoments do not."
+    },
+    {
+      "id": "M32",
+      "status": "PASS_CONDITIONAL_MATHEMATICAL_SOURCE",
+      "topic": "No actual or numerical guarantee is inferred",
+      "source_section": "10-11",
+      "finding": "The paper explicitly keeps natural conditional coverage, validcalibration radii, context sufficiency andfullhostcost open. Its square roots/logs/inverse/nonempty decisions still require future outward numerical implementation, bounded resources andseparate qualifications."
+    }
+  ],
+  "proof_clarifications": [
+    {
+      "topic": "Finite-tree policy class",
+      "text": "The value and selected-policy notation is read under the stated finite complete-history action contract. pi(h) is a complete feasible action selection with the correct observation history. The review does not extend it to action-dependent supports, hidden information, arbitrary nonattained suprema or altered feasible sets."
+    },
+    {
+      "topic": "Common event probability",
+      "text": "The1-delta number in Theorem3 is for the moment event. Theorem5 is explicitly conditioned on its intersection with validcost/leaf/feasibility events; this review does not assign that whole intersection probability1-delta unless those other guarantees are deterministic or their failure allocations are included."
+    },
+    {
+      "topic": "Box in equation20",
+      "text": "Equation20 uses the section1 operator domain: both the candidate continuationv andfrozeng are in[-M,0] on the true support. An unbounded neuralcritic would first need a declared clipping/box contract; no off-domain Lipschitz guarantee is inferred."
+    },
+    {
+      "topic": "Calibration target",
+      "text": "The targets must be the original task's real node-action continuations, with the same fixedprofile andfee time. A good finite-table residual or all-observed samplemean does not establish equation9 for natural deployment."
+    }
+  ],
+  "blockers": [],
+  "required_source_revision": false,
+  "verified_source_identities": "See SOURCE_IDENTITY_READBACK_V1.json; all8declared files andfreeze itself matched before/after, with authorPython AST-only.",
+  "unchanged_existing_results": true
+}
