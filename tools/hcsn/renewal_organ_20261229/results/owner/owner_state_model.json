@@ -1,0 +1,45 @@
+{
+  "reference": {
+    "states": 388,
+    "edges": 624,
+    "unknown_retired": 20
+  },
+  "identity": {
+    "error": "retired or revoked dispatch",
+    "shortest": [
+      "install B",
+      "A reserve"
+    ]
+  },
+  "drain": {
+    "error": "other outstanding work",
+    "shortest": [
+      "A reserve",
+      "install B",
+      "B reserve"
+    ]
+  },
+  "quota": {
+    "error": "over quota",
+    "shortest": [
+      "A grant 1 unknown calls+0",
+      "A grant 2 unknown calls+0",
+      "A grant 3 unknown calls+0"
+    ]
+  },
+  "deadline": {
+    "error": "late dispatch",
+    "shortest": [
+      "expire",
+      "A reserve"
+    ]
+  },
+  "forget": {
+    "error": "released unknown grant",
+    "shortest": [
+      "A grant 1 unknown calls+0",
+      "install B",
+      "A assume zero"
+    ]
+  }
+}

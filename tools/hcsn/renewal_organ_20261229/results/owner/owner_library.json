@@ -1,0 +1,35 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--release",
+    "-p",
+    "codex-hepta-infer-core",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--",
+    "--test-threads=4"
+  ],
+  "control": {
+    "durable_control::neuron::tests::cold_replay_rebuilds_the_receipt_and_rejects_a_changed_digest_or_partial_tail": "ok",
+    "durable_control::neuron::tests::existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservation": "ok",
+    "durable_control::neuron::tests::failed_real_file_write_poison_fences_readback_until_reopen": "ok",
+    "durable_control::neuron::tests::mismatched_binding_or_actual_output_fails_before_append": "ok",
+    "durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result": "ok",
+    "durable_control::neuron::tests::pending_reopen_and_changed_identity_cannot_create_a_second_intent": "ok"
+  },
+  "counts": {
+    "FAILED": 0,
+    "ignored": 1,
+    "ok": 498
+  },
+  "exit_code": 0,
+  "failed": [],
+  "summary": [
+    "test result: ok. 115 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 552.87s",
+    "test result: ok. 383 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 58.52s"
+  ]
+}

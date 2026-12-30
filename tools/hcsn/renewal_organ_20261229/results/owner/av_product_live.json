@@ -1,0 +1,810 @@
+{
+  "cases": {
+    "binding": {
+      "case": {
+        "arm": "inactive",
+        "at": "inactive",
+        "bad_head": "not_bijective",
+        "budget_range": "invalid_job",
+        "default": "inactive",
+        "duplicate_epoch": "generation_fence",
+        "generation": "inactive",
+        "max_attempts": "inactive",
+        "no_opt_in": "opt_in_required",
+        "object": "inactive",
+        "permutation": "inactive",
+        "pitch": "inactive",
+        "subject": "inactive",
+        "task": "inactive",
+        "wrong_revoke": "wrong_target"
+      },
+      "precondition_misses": []
+    },
+    "expiry": {
+      "case": {
+        "after": {
+          "active": true,
+          "ok": true,
+          "process_us": 339298,
+          "service_actions": 0,
+          "state": "absent"
+        },
+        "late": "expired",
+        "old": "expired"
+      },
+      "precondition_misses": []
+    },
+    "retry_after_compute": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        },
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1259513,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        }
+      ]
+    },
+    "retry_after_grant": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "calls": 0,
+          "error": "expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 2500463,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        },
+        {
+          "calls": 0,
+          "error": "expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 2077509,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        }
+      ]
+    },
+    "retry_denied": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1209125,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        },
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        }
+      ]
+    },
+    "revocation": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1115127,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        },
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1629761,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        }
+      ]
+    },
+    "stop_grant": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        },
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1221426,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        }
+      ]
+    },
+    "stop_lease": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1001514,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        },
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        }
+      ]
+    },
+    "stop_observed": {
+      "case": null,
+      "precondition_misses": [
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        },
+        {
+          "calls": 0,
+          "error": "queue_expired",
+          "ok": false,
+          "proposal": null,
+          "return_us": 1669160,
+          "service_actions": 0,
+          "slots": 0,
+          "timing": {}
+        }
+      ]
+    },
+    "stop_reserved": {
+      "case": {
+        "before": {
+          "active": true,
+          "calls": 0,
+          "ok": true,
+          "process_us": 202074,
+          "quota": 126,
+          "revision": 2,
+          "service_actions": 0,
+          "state": "Reserved",
+          "typed": false,
+          "usage": 0
+        },
+        "gated": "previous_request_held",
+        "installed": {
+          "admitted": true,
+          "installed": 1,
+          "ok": true,
+          "process_us": 732840,
+          "service_actions": 0
+        },
+        "marker": {
+          "calls": 0
+        },
+        "new_audit": {
+          "active": true,
+          "ok": true,
+          "process_us": 391332,
+          "service_actions": 0,
+          "state": "absent"
+        },
+        "new_result": {
+          "error": "expired",
+          "ok": false,
+          "process_us": 259125,
+          "service_actions": 0
+        },
+        "old_replay": "inactive",
+        "retire": {
+          "ok": true,
+          "process_us": 424828,
+          "service_actions": 0,
+          "state": "Cancelled"
+        },
+        "switched": {
+          "admitted": false,
+          "installed": 2,
+          "ok": true,
+          "process_us": 970917,
+          "service_actions": 0
+        }
+      },
+      "precondition_misses": [
+        {
+          "error": "queue_expired",
+          "ok": false,
+          "service_actions": 0
+        }
+      ]
+    }
+  },
+  "executable_sha256": "7d6ed52b13d8099982f8e9ae4d8ca53a097cad02a787c729a02cae4d938f8a6f",
+  "external_actions": 0,
+  "network": false,
+  "ordinary_disk": true,
+  "rows": [
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "anchor": "2-5b375fa35413a2ffbaed21bfb21ade1087d0d7398f21fe459cdc099a0cf7c21b",
+        "calls": 0,
+        "cell_after": "1703c1fa5ce3bf163be7b033bb232021185280e8f0634d499208334663d7811a",
+        "feature_digest": "df4953dd4265e0324db1bf4777793d863cb47449ed5aa1327a96780862fb6e7d",
+        "latency_us": 22,
+        "lease": 1,
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 114617,
+        "queue_us": 124428,
+        "quota": 126,
+        "revision": 4,
+        "service_actions": 0,
+        "slots": 1,
+        "state": "Completed",
+        "typed": true,
+        "usage": 63
+      },
+      "duplicate": "queue_expired",
+      "expected": 3,
+      "generation": 1,
+      "installed": {
+        "admitted": true,
+        "installed": 1,
+        "ok": true,
+        "process_us": 176342,
+        "service_actions": 0
+      },
+      "output": {
+        "after": "1703c1fa5ce3bf163be7b033bb232021185280e8f0634d499208334663d7811a",
+        "authority": "deny_all",
+        "calls": 1,
+        "head_us": 22,
+        "ok": true,
+        "process_us": 1139145,
+        "proposal": 3,
+        "queue_us": 124460,
+        "return_us": 1312862,
+        "service_actions": 0,
+        "slots": 1,
+        "source_to_observer_us": 1315520,
+        "timing": {
+          "forward_start_us": 961665,
+          "lease_verified_us": 1101477,
+          "settled_us": 1312211
+        }
+      },
+      "pitch": 0
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 134778,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 3,
+      "generation": 1,
+      "installed": {
+        "admitted": true,
+        "installed": 1,
+        "ok": true,
+        "process_us": 516862,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 548169,
+        "proposal": null,
+        "return_us": 1062737,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 0
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "anchor": null,
+        "calls": 0,
+        "lease": 0,
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 456544,
+        "quota": 126,
+        "revision": 3,
+        "service_actions": 0,
+        "slots": 0,
+        "state": "Assigned",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 6,
+      "generation": 2,
+      "installed": {
+        "admitted": true,
+        "installed": 2,
+        "ok": true,
+        "process_us": 331100,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "expired",
+        "ok": false,
+        "process_us": 2653433,
+        "proposal": null,
+        "return_us": 2981690,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 1
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "anchor": "2-3182d15a7b60377d8bb7f77dc0e267321811f6665c33c5d23577de0696bfec4b",
+        "calls": 0,
+        "cell_after": "eafc52ed7dce671db7c3b6ad7fe40c681d1499716fb5b03fabb435586bf7ebb5",
+        "feature_digest": "0b1f547aaea9cd77fbad16b1b0550a6d6c5055512415c3d153cd8b867b1f8f43",
+        "latency_us": 24,
+        "lease": 1,
+        "neuron_after": "84d3d3b8c0cd12045cedefded649175d3ee33a56755b68b9e2fb15f545e36a83",
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 881095,
+        "queue_us": 46421,
+        "quota": 126,
+        "revision": 4,
+        "service_actions": 0,
+        "slots": 1,
+        "state": "Completed",
+        "typed": true,
+        "usage": 63
+      },
+      "expected": 6,
+      "generation": 2,
+      "installed": {
+        "admitted": true,
+        "installed": 2,
+        "ok": true,
+        "process_us": 157360,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 1,
+        "error": "neuron_divergence",
+        "ok": false,
+        "process_us": 1959514,
+        "proposal": null,
+        "return_us": 2113584,
+        "service_actions": 0,
+        "slots": 1,
+        "timing": {
+          "forward_start_us": 822296,
+          "lease_verified_us": 948976,
+          "settled_us": 1373809
+        }
+      },
+      "pitch": 1
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "calls": 0,
+        "ok": true,
+        "process_us": 214554,
+        "quota": 126,
+        "revision": 2,
+        "service_actions": 0,
+        "state": "Reserved",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 2,
+      "generation": 3,
+      "installed": {
+        "admitted": true,
+        "installed": 3,
+        "ok": true,
+        "process_us": 475506,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 678471,
+        "proposal": null,
+        "return_us": 1151412,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 2
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 400421,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 2,
+      "generation": 3,
+      "installed": {
+        "admitted": true,
+        "installed": 3,
+        "ok": true,
+        "process_us": 695747,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "expired",
+        "ok": false,
+        "process_us": 1385108,
+        "proposal": null,
+        "return_us": 2078499,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 2
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "anchor": null,
+        "calls": 0,
+        "lease": 0,
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 353692,
+        "quota": 126,
+        "revision": 3,
+        "service_actions": 0,
+        "slots": 0,
+        "state": "Assigned",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 5,
+      "generation": 4,
+      "installed": {
+        "admitted": true,
+        "installed": 4,
+        "ok": true,
+        "process_us": 477332,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 925432,
+        "proposal": null,
+        "return_us": 1399544,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 3
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 220307,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 5,
+      "generation": 4,
+      "installed": {
+        "admitted": true,
+        "installed": 4,
+        "ok": true,
+        "process_us": 298699,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 1294785,
+        "proposal": null,
+        "return_us": 1591097,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 3
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "calls": 0,
+        "ok": true,
+        "process_us": 128483,
+        "quota": 126,
+        "revision": 2,
+        "service_actions": 0,
+        "state": "Reserved",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 1,
+      "generation": 5,
+      "installed": {
+        "admitted": true,
+        "installed": 5,
+        "ok": true,
+        "process_us": 833877,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 460561,
+        "proposal": null,
+        "return_us": 1291353,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 4
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 147071,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 1,
+      "generation": 5,
+      "installed": {
+        "admitted": true,
+        "installed": 5,
+        "ok": true,
+        "process_us": 447601,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 1443066,
+        "proposal": null,
+        "return_us": 1887770,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 4
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "anchor": null,
+        "calls": 0,
+        "lease": 0,
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 125936,
+        "quota": 126,
+        "revision": 3,
+        "service_actions": 0,
+        "slots": 0,
+        "state": "Assigned",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 4,
+      "generation": 6,
+      "installed": {
+        "admitted": true,
+        "installed": 6,
+        "ok": true,
+        "process_us": 588453,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "expired",
+        "ok": false,
+        "process_us": 1744199,
+        "proposal": null,
+        "return_us": 2330273,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 5
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 277562,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 4,
+      "generation": 6,
+      "installed": {
+        "admitted": true,
+        "installed": 6,
+        "ok": true,
+        "process_us": 709641,
+        "service_actions": 0
+      },
+      "output": {
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 313124,
+        "service_actions": 0
+      },
+      "pitch": 5
+    },
+    {
+      "arm": "cell",
+      "audit": {
+        "active": true,
+        "calls": 0,
+        "ok": true,
+        "process_us": 303230,
+        "quota": 126,
+        "revision": 2,
+        "service_actions": 0,
+        "state": "Reserved",
+        "typed": false,
+        "usage": 0
+      },
+      "expected": 7,
+      "generation": 7,
+      "installed": {
+        "admitted": true,
+        "installed": 7,
+        "ok": true,
+        "process_us": 631523,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 386468,
+        "proposal": null,
+        "return_us": 1015587,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 6
+    },
+    {
+      "arm": "neuron",
+      "audit": {
+        "active": true,
+        "ok": true,
+        "process_us": 137062,
+        "service_actions": 0,
+        "state": "absent"
+      },
+      "expected": 7,
+      "generation": 7,
+      "installed": {
+        "admitted": true,
+        "installed": 7,
+        "ok": true,
+        "process_us": 303971,
+        "service_actions": 0
+      },
+      "output": {
+        "calls": 0,
+        "error": "queue_expired",
+        "ok": false,
+        "process_us": 802184,
+        "proposal": null,
+        "return_us": 1103089,
+        "service_actions": 0,
+        "slots": 0,
+        "timing": {}
+      },
+      "pitch": 6
+    }
+  ],
+  "summary": {
+    "accepted": {
+      "cell": 1,
+      "neuron": 0
+    },
+    "barrier_misses": 15,
+    "cases_completed": [
+      "binding",
+      "expiry",
+      "stop_reserved"
+    ],
+    "rejections": [
+      "queue_expired",
+      "expired",
+      "neuron_divergence",
+      "queue_expired",
+      "expired",
+      "queue_expired",
+      "queue_expired",
+      "queue_expired",
+      "queue_expired",
+      "expired",
+      "queue_expired",
+      "queue_expired",
+      "queue_expired"
+    ],
+    "trials_per_arm": 7,
+    "wall_us": [
+      1315520,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}
