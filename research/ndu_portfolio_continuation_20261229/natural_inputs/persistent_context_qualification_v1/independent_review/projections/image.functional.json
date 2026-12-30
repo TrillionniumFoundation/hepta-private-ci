@@ -1,0 +1,78 @@
+{
+  "artifact": {
+    "bytes": 592745,
+    "sha256": "d00cdf536eed0ebd468c5644fbcf590c97a03dd87ebf8048a95733d664326a69"
+  },
+  "kind": "image",
+  "meter_after": {
+    "block_completed": 114,
+    "block_entries": 114,
+    "completed_block_events": 672,
+    "completed_dense_macs": 4134912,
+    "completed_output_tensor_bytes": 125440,
+    "decoder_completed": 5,
+    "decoder_entries": 5,
+    "head_completed": 1,
+    "head_entries": 1,
+    "input_projection_completed": 1,
+    "input_projection_entries": 1,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "meter_before": {
+    "block_completed": 0,
+    "block_entries": 0,
+    "completed_block_events": 0,
+    "completed_dense_macs": 0,
+    "completed_output_tensor_bytes": 0,
+    "decoder_completed": 0,
+    "decoder_entries": 0,
+    "head_completed": 0,
+    "head_entries": 0,
+    "input_projection_completed": 0,
+    "input_projection_entries": 0,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "named_storage": {
+    "context_bytes": 1024,
+    "fast_state_bytes": 4096,
+    "these_are_logical_tensor_sizes_not_total_residency": true,
+    "valid_metadata_bytes": 32,
+    "whole_reference_cache_bytes": 114688
+  },
+  "passed": true,
+  "reference_is_separate_charged_path": true,
+  "reset": {
+    "no_reencoding": true,
+    "same_context_object": true,
+    "same_context_value": true,
+    "same_output": true,
+    "same_states": true,
+    "same_valid_metadata": true
+  },
+  "step_vs_whole": {
+    "absolute_tolerance": 2e-12,
+    "decoder": true,
+    "relative_tolerance": 2e-10,
+    "slot1": true,
+    "slotT": true
+  },
+  "terminal_guard": {
+    "exceptions": [
+      {
+        "error": "encoded stream with an unconsumed declared event required",
+        "label": "extra_terminal_advance",
+        "type": "ValueError"
+      },
+      {
+        "error": "poisoned stream cannot retry",
+        "label": "poisoned_decode_retry",
+        "type": "RuntimeError"
+      }
+    ],
+    "learned_meter_unchanged": true,
+    "one_failed_attempt_only": true,
+    "poisoned": true
+  }
+}

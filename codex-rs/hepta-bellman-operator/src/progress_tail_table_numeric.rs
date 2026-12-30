@@ -83,7 +83,7 @@ impl<'a> Numeric<'a> {
         .checked()
     }
     fn pow(&mut self, x: Interval, n: u32) -> Result<Interval, ErrorKind> {
-        let mut y = Interval::point(1.0);
+        let mut y = Interval::point(/*x*/ 1.0);
         for _ in 0..n {
             y = self.mul(y, x)?;
         }
@@ -111,8 +111,8 @@ impl<'a> Numeric<'a> {
         slope: Interval,
         horizon: u32,
     ) -> Result<Vec<[Interval; 2]>, ErrorKind> {
-        let q = self.div(Interval::point(1.0), slope)?;
-        let mut rows = vec![[Interval::point(1.0), Interval::point(0.0)]];
+        let q = self.div(Interval::point(/*x*/ 1.0), slope)?;
+        let mut rows = vec![[Interval::point(/*x*/ 1.0), Interval::point(/*x*/ 0.0)]];
         for _ in 0..horizon {
             self.tick()?;
             let last = rows[rows.len() - 1];
@@ -125,26 +125,26 @@ impl<'a> Numeric<'a> {
     }
     fn derivative_remainder(&mut self, profile: &MomentNduProfileV1) -> Result<f64, ErrorKind> {
         let p = profile.parameters;
-        let one = Interval::point(1.0);
+        let one = Interval::point(/*x*/ 1.0);
         let a = self.add(one, Interval::point(p.rho))?;
         let a = self.sub(a, Interval::point(p.lambda))?;
         let l = Interval::point(p.lambda);
         let l2 = self.mul(l, l)?;
         let l3 = self.mul(l2, l)?;
-        let a5 = self.pow(a, 5)?;
+        let a5 = self.pow(a, /*n*/ 5)?;
         let a6 = self.mul(a5, a)?;
         let a7 = self.mul(a6, a)?;
-        let t1 = self.mul(Interval::point(15.0), l3)?;
+        let t1 = self.mul(Interval::point(/*x*/ 15.0), l3)?;
         let t1 = self.div(t1, a7)?;
-        let t2 = self.mul(Interval::point(20.0), l2)?;
+        let t2 = self.mul(Interval::point(/*x*/ 20.0), l2)?;
         let t2 = self.div(t2, a6)?;
-        let t3 = self.mul(Interval::point(6.0), l)?;
+        let t3 = self.mul(Interval::point(/*x*/ 6.0), l)?;
         let t3 = self.div(t3, a5)?;
         let first = self.add(t1, t2)?;
         let total = self.add(first, t3)?;
-        let h4 = self.pow(Interval::point(STEP), 4)?;
+        let h4 = self.pow(Interval::point(STEP), /*n*/ 4)?;
         let product = self.mul(total, h4)?;
-        Ok(self.div(product, Interval::point(24.0))?.hi.max(0.0))
+        Ok(self.div(product, Interval::point(/*x*/ 24.0))?.hi.max(0.0))
     }
     pub fn new(
         original: original_numeric::Numeric<'a>,
@@ -178,7 +178,7 @@ impl<'a> Numeric<'a> {
             return Err(ErrorKind::InvalidInput("cold table admission"));
         }
         out.table_stats.value_domain_bound_f64 = domain;
-        let a = out.add(Interval::point(1.0), Interval::point(p.rho))?;
+        let a = out.add(Interval::point(/*x*/ 1.0), Interval::point(p.rho))?;
         out.upper_tail = out.geometric_rows(a, horizon)?;
         if p.lambda == 0.0 {
             out.lower_tail = out.upper_tail.clone();
@@ -230,8 +230,8 @@ impl<'a> Numeric<'a> {
             let second = out.sub(d1, d0)?;
             let next_second = out.sub(d2, d1)?;
             let third = out.sub(next_second, second)?;
-            let a2 = out.div(second, Interval::point(2.0))?;
-            let a3 = out.div(third, Interval::point(6.0))?;
+            let a2 = out.div(second, Interval::point(/*x*/ 2.0))?;
+            let a3 = out.div(third, Interval::point(/*x*/ 6.0))?;
             out.coefficients.push([nodes[j], d0, a2, a3]);
             out.table_stats.coefficient_windows += 1;
         }
@@ -258,9 +258,9 @@ impl<'a> Numeric<'a> {
             if rhs.lo >= x0 && rhs.hi <= x0 + 3.0 * STEP {
                 let c = self.coefficients[j];
                 let offset = self.sub(rhs, Interval::point(x0))?;
-                let t = self.mul(offset, Interval::point(64.0))?;
-                let t1 = self.sub(t, Interval::point(1.0))?;
-                let t2 = self.sub(t, Interval::point(2.0))?;
+                let t = self.mul(offset, Interval::point(/*x*/ 64.0))?;
+                let t1 = self.sub(t, Interval::point(/*x*/ 1.0))?;
+                let t2 = self.sub(t, Interval::point(/*x*/ 2.0))?;
                 let y = self.mul(t2, c[3])?;
                 let y = self.add(c[2], y)?;
                 let y = self.mul(t1, y)?;

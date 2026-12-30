@@ -180,12 +180,26 @@ fn empty(readout: &InventoryCellReadoutV1, status: MemoryReadStatusV1) {
 
 #[tokio::test]
 async fn inventory_original_trained_parameters_execute_through_signed_agentd_control() {
-    let fixture = ControlFixture::new().await;
+    let started = std::time::Instant::now();
+    eprintln!("inventory original-control stage=fixture-start");
+    let mut fixture = ControlFixture::new().await;
+    eprintln!(
+        "inventory original-control stage=fixture-ready elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     let data = OriginalData::read();
     data.import(&fixture).await;
+    eprintln!(
+        "inventory original-control stage=import-complete elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     let owner = snapshot(&fixture).await;
     let release = InventoryReleaseFixture::new(&owner, &data);
     let resolver = attach(&fixture, &release);
+    eprintln!(
+        "inventory original-control stage=attached elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     let request = request(&owner);
     for index in 0..8 {
         for (operation, kind, name) in [
@@ -201,11 +215,14 @@ async fn inventory_original_trained_parameters_execute_through_signed_agentd_con
             ),
         ] {
             resolver.set(operation, index, index);
-            let read = fixture
-                .client
-                .inventory_cell_read(request.clone())
-                .await
-                .unwrap();
+            let read = fixture.client.inventory_cell_read(request.clone()).await;
+            if read.is_err() {
+                eprintln!(
+                    "inventory original-control model-read failed kind={name} index={index} elapsed_ms={}",
+                    started.elapsed().as_millis()
+                );
+            }
+            let read = fixture.observe_control_failure(read).await.unwrap();
             assert_eq!(read.result.status, MemoryReadStatusV1::Ok);
             assert_eq!(
                 read.result.value,
@@ -217,6 +234,10 @@ async fn inventory_original_trained_parameters_execute_through_signed_agentd_con
             );
         }
     }
+    eprintln!(
+        "inventory original-control stage=model-reads-complete elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     for entity in 0..7 {
         for workflow in 0..8 {
             resolver.set(MemoryOperationV1::Apply, entity, workflow);
@@ -267,6 +288,10 @@ async fn inventory_original_trained_parameters_execute_through_signed_agentd_con
             );
         }
     }
+    eprintln!(
+        "inventory original-control stage=apply-reads-complete elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     for (operation, value) in [
         (MemoryOperationV1::Current, 5),
         (MemoryOperationV1::History, 0),
@@ -328,7 +353,15 @@ async fn inventory_original_trained_parameters_execute_through_signed_agentd_con
         &fixture.client.inventory_cell_read(request).await.unwrap(),
         MemoryReadStatusV1::Unavailable,
     );
+    eprintln!(
+        "inventory original-control stage=cleanup-start elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
     fixture.finish().await;
+    eprintln!(
+        "inventory original-control stage=complete elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
 }
 
 #[tokio::test]

@@ -11,10 +11,14 @@
 //! Observed identity changes are rejected; this is not isolation from a hostile
 //! process running with the same OS credentials.
 
+#![cfg(any(unix, test))]
+
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt;
+#[cfg(unix)]
 use std::fs::File;
+#[cfg(unix)]
 use std::path::Path;
 
 use codex_hepta_types::Digest32;
@@ -47,15 +51,21 @@ pub(crate) struct LegacyPlannerState {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum LegacyPlannerStateError {
+    #[cfg(unix)]
     Unavailable,
+    #[cfg(unix)]
     UnsafeStateDirectory,
+    #[cfg(unix)]
     MissingState,
+    #[cfg(unix)]
     MissingLock,
+    #[cfg(unix)]
     StateLocked,
     CorruptState,
     UnsupportedSchema,
     LimitExceeded,
     RevocationRegression,
+    #[cfg(unix)]
     ChangedDuringRead,
     Journal(PlannerJournalError),
 }
@@ -281,11 +291,6 @@ fn open_private_file(
     Ok(file)
 }
 
-#[cfg(not(unix))]
-pub(crate) fn lock_legacy_state(_directory: &File) -> Result<File, LegacyPlannerStateError> {
-    Err(LegacyPlannerStateError::UnsafeStateDirectory)
-}
-
 #[cfg(unix)]
 fn validate_directory(directory: &File) -> Result<std::fs::Metadata, LegacyPlannerStateError> {
     use std::os::unix::fs::MetadataExt;
@@ -364,19 +369,6 @@ fn validate_read_snapshot(
         return Err(LegacyPlannerStateError::ChangedDuringRead);
     }
     Ok(())
-}
-
-#[cfg(not(unix))]
-pub(crate) fn open_legacy_directory(_root: &Path) -> Result<File, LegacyPlannerStateError> {
-    Err(LegacyPlannerStateError::UnsafeStateDirectory)
-}
-
-#[cfg(not(unix))]
-pub(crate) fn read_legacy_state(
-    _directory: &File,
-    _recovery_floor: &[Digest32],
-) -> Result<LegacyPlannerState, LegacyPlannerStateError> {
-    Err(LegacyPlannerStateError::UnsafeStateDirectory)
 }
 
 fn digest_store_v1(journal_bytes: &[u8]) -> Digest32 {

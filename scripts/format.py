@@ -386,6 +386,9 @@ def is_starlark_path(path: str | Path) -> bool:
         return False
     if path.suffix in {".md", ".txt", ".lock", ".stdout", ".stderr"}:
         return False
+    # Captured stdout/stderr records can also carry a .log suffix.
+    if name.endswith((".stdout.log", ".stderr.log")):
+        return False
     return (
         name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}
         or name.startswith(("BUILD.", "WORKSPACE."))

@@ -20,13 +20,15 @@ pub async fn run_with_borrowed_provider_auth_store(
     arg0_paths: Arg0DispatchPaths,
     provider: BorrowedProviderAuthStore,
 ) -> Result<(), AgentdError> {
-    run_composed_with_provider(
+    // Keep the composed startup state off the caller's inline future.
+    // Polling, admission, cancellation and owner closure stay on this task.
+    Box::pin(run_composed_with_provider(
         config,
         arg0_paths,
         super::shutdown_signal(),
         /*memory_bootstrap*/ None,
         Some(provider),
-    )
+    ))
     .await
 }
 

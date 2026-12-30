@@ -31,7 +31,7 @@ impl Interval {
     }
 }
 
-pub(super) struct Numeric<'a> {
+pub(crate) struct Numeric<'a> {
     pub control: &'a WorkControlV1,
     pub completed: &'a mut u64,
     pub stats: &'a mut NumericStats,

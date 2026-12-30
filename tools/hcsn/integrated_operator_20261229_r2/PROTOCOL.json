@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.integrated-hx-theta-natural-text.v1",
+  "frozen_repository_commit": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "status": "frozen before scientific execution",
+  "purpose": "Connect actual fixed-parameter HX channels, opposed renewal, positive theta memory and a readout to natural bytes; measure readout inversion separately from end-to-end learning.",
+  "source": {
+    "title": "Alice's Adventures in Wonderland",
+    "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "loader_git_blob": "43953d7a18602c8836589b3dd2468b505a814b0e",
+    "train_chapters": [1, 2, 3, 4, 5, 6, 7, 8],
+    "validation_chapters": [9, 10],
+    "test_chapters": [11, 12],
+    "test_scope": "Existing within-book chapter holdout; already observed by other architecture experiments, not a fresh independent benchmark corpus.",
+    "train_window_seed": 30001,
+    "train_windows": 512,
+    "train_window_length": 32,
+    "train_pool_rule": "Pinned corpus.sample_batch once samples 512 windows. Hash the integer arrays. All arms and seeds share this pool; no window crosses chapters.",
+    "heldout_rule": "Pinned evaluation_batches covers every next-byte target once with nonoverlapping windows of length 32. Reset states per window. Test never selects configuration/checkpoint.",
+    "raw_data_location": "Existing authorized runtime/private archive, outside tracked repository. Reject substituted editions."
+  },
+  "model": {
+    "dtype": "float64",
+    "width": 8,
+    "financial_parameters": [0.08, 0.02, 0.23, 0.6, 0.27, 0.01, 1.0, 6.39, 61.68],
+    "financial_parameters_trainable": false,
+    "distance": "0.005 + 0.995 * sigmoid(byte_embedding)",
+    "embedding_initialization": "Normal(mean=-1, std=0.5)",
+    "neural_dt": 0.125,
+    "renewal": "a'=0.5-(0.5+F)*a; z'=0.75*((3*(1-c)+9*G)/16+0.25*F*a-z)",
+    "channels": "c=E/(E+b), p=G, h=F from full pinned HX. F is declared a dimensionless neural rate, not a financial instantaneous intensity.",
+    "memory": "Canonical positive from_tolerance(1e-5) bank; exact ZOH q_j'=-lambda_j*q_j+z, aggregate sum_j w_j*q_j. Raw reciprocal convolution, not unit-DC lowpass.",
+    "memory_modes_trainable": false,
+    "memory_sampling": "The just-computed boundary z_t is the constant drive for the memory substep. Exact ZOH composition at token boundaries; not an exact solution of the simultaneous continuous cascade q'=-lambda*q+z(s).",
+    "initial_state": "z=a=0.5; q_j=0",
+    "raw_features": ["z", "a", "per-token expected events", "theta aggregate"],
+    "feature_columns": 33,
+    "normalization": "Initial frozen-backbone train-pool mean/std per column; std floor 1e-3; append one. Reuse these fixed statistics in every arm, including end-to-end BP.",
+    "readout_initialization": "Normal(0,0.01), exact shared prior within seed",
+    "scope": "One input-conditioned exogenous renewal layer, not endogenous feedback, moving financial stopping boundary, multimodal foundation training or native HIA."
+  },
+  "qualification": {
+    "hx": "F64 vectorized fixed-BASE raw equity values and x gradients versus scalar source over frozen grid [0.005,1].",
+    "renewal": "Actual opposed states/events versus source scalar map.",
+    "theta": "Exact vectorized convolution and final modes versus sequential source PositiveMemory.step.",
+    "end_to_end": "Finite-difference input gradient; full/split outputs, carried states and parameter gradients; actual prefix intermediate gradient; one actual parameter update. Literal text qualifies wiring only.",
+    "limits": "Finite grids are not uniform floating-point proofs; derivatives apply to the declared fixed-parameter chart."
+  },
+  "comparison": {
+    "seeds": [30301, 30302],
+    "training_window_order_seed_offset": 100000,
+    "batch": 8,
+    "bp_steps": 200,
+    "validation_steps": [0, 50, 100, 150, 200],
+    "selection": "Minimum validation next-byte NLL; earliest ties. Test once per selected arm.",
+    "label_smoothing_for_complete_observations": 0.1,
+    "direct_readout": {
+      "api": "tools/parameter_field/observable_readout.py::solve_observable_readout",
+      "require_consistent": false,
+      "rcond": 0.000001,
+      "prior": "same initial head as BP arms",
+      "objective": "Least squares of complete centered smoothed-label log probabilities in retained fixed-feature coordinates. Save projection residual; real labels are not reachable by construction."
+    },
+    "arms": [
+      {"name": "direct_projected", "backbone": "frozen", "optimizer": "source-bound SVD", "objective": "centered_log_probability_mse"},
+      {"name": "bp_mse_head", "backbone": "frozen", "optimizer": "Adam", "lr": 0.03, "objective": "same centered_log_probability_mse"},
+      {"name": "bp_ce_head", "backbone": "frozen", "optimizer": "Adam", "lr": 0.03, "objective": "next-byte cross entropy"},
+      {"name": "bp_ce_all", "backbone": "train byte embedding", "optimizer": "Adam", "lr": 0.003, "objective": "next-byte cross entropy"}
+    ],
+    "gradient_clip_norm": 5.0,
+    "weight_decay": 0.0,
+    "task_metrics": ["NLL nats/byte", "bits/byte", "top-1 accuracy", "multiclass Brier score", "15-bin equal-width confidence ECE"],
+    "additional_metrics": ["train centered-log-probability MSE", "field norm", "feature rank/condition diagnostics", "actual gradients and parameter changes"],
+    "baseline": "Bigram counts fitted only on exact sampled training pairs, smoothing 0.1. Separately time fit/evaluation.",
+    "cost": "Separate source loading, common features, normalization, direct solve, optimizer updates, validation, test and serialization. Charge shared features to every frozen-feature arm for stand-alone cost; also report actual shared execution cost, train-pool targets, exposures, RSS and environment.",
+    "failure_policy": "Preserve all arms, failed comparisons and nonfinite diagnostics. Code/protocol corrections get explicit revisions and retain earlier artifacts. No post-test hyperparameter selection."
+  },
+  "resources": {
+    "preferred": "Root-managed HeptaRuntime Colab, then Kaggle",
+    "cpu_threads": 1,
+    "resource_contract_observed_before_run": "Installed CPU600 private-input adapter fixes one CPU affinity and 600s scientific child. Respect the existing contract; no profile or runtime-lock changes.",
+    "accelerator_required": false,
+    "planned_wall_budget_seconds": 600,
+    "raw_checkpoints": "Outside repository; publish hashes/changes only",
+    "launch_authority": "Root schedules science; child only performs necessary small implementation qualification before dispatch."
+  },
+  "claims_not_tested": [
+    "Semantic knowledge transfer from assistant weights",
+    "General replacement of nonlinear backbone training",
+    "SNN/Transformer matched-quality scaling or energy advantage",
+    "Long-context semantic usefulness or free-generation quality"
+  ]
+}

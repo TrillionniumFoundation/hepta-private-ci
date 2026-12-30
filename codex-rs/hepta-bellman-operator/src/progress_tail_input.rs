@@ -112,7 +112,7 @@ fn terminal_word(word: &str, bound: f64) -> Result<[f64; 2], ErrorKind> {
     negative_ticks(loss, bound)
 }
 
-pub(super) fn parse(
+pub(crate) fn parse(
     bytes: &[u8],
     control: &WorkControlV1,
     completed: &mut u64,

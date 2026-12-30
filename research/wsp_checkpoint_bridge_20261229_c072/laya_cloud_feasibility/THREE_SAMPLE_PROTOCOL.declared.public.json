@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.wsp.laya-three-sample-design.v1",
+  "status": "DESIGN_FROZEN_EXECUTION_BLOCKED",
+  "not_an_executable_or_executed_protocol": true,
+  "row_indices": [
+    0,
+    15,
+    31
+  ],
+  "all_rows_previously_TRAIN_and_selection_exposed": true,
+  "new_observations": 0,
+  "fitting_steps": 0,
+  "production_writes": 0,
+  "public_base": {
+    "repository": "convaiinnovations/laya-multilingual",
+    "revision": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+    "model_bytes": 643835514,
+    "model_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "tokenizer_bytes": 34363188,
+    "tokenizer_sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+    "tokenizer_config_local_pin_sha256": "424b69444bf7b5809dc2cd2e36d0bd71b8055124dd24274d6db3c655d38205e7"
+  },
+  "identity_pins": {
+    "original_dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "original_job_sha256": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+    "features_sha256": "a05a2d95e7f34f256c503294752fb96dfd943d5974cdb6d84b6452730dc50a1e",
+    "child_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "child_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "laya_code_commit": "a4a8921afebfd852bba0000475cfb6ab737a124c",
+    "common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "tokenizer_replay_result_sha256": "cba590143d5688210bc7b2ae488cfa65c29760a0e79804ff21d1f2d669bdb646"
+  },
+  "current_input_replay": {
+    "historical_GPU_token_identity_proved": false,
+    "max_len": 1024,
+    "head_max_len": 256,
+    "head_length": 150,
+    "markers": [
+      49,
+      60,
+      76,
+      91,
+      106,
+      121,
+      137
+    ],
+    "rows": [
+      {
+        "index": 0,
+        "length": 381,
+        "input_ids_canonical_sha256": "433732c070682bba0dd3b46102d42c04ead52254c5a262730fcb647b5e8ad664"
+      },
+      {
+        "index": 15,
+        "length": 842,
+        "input_ids_canonical_sha256": "f1a66d79f86a50ebc88bb18bda590eff6f2221e37f0c0c21950702a18229f4b9"
+      },
+      {
+        "index": 31,
+        "length": 844,
+        "input_ids_canonical_sha256": "e25eb041b6f773e81fd8886b8c5ea414c3a8619d642c014e724db1acb2ba216b"
+      }
+    ]
+  },
+  "matrix": {
+    "checkpoint": "pinned latest child",
+    "orders_new_position_to_original_class": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    ],
+    "max_encoder_forwards": 6,
+    "max_fresh_pooled_ACT_forwards": 6,
+    "batch_size": 1,
+    "eval_mode": true,
+    "autograd_enabled": false,
+    "target_dtype": "FP32 CPU; exact implementation path must be frozen before execute",
+    "rules": [
+      "Rebuild original q.crit insertion order after input loading, preserving criterion keys and text",
+      "Preserve state, instruction, target semantic class and all other input fields",
+      "Retokenize and recompute markers for each order; execute full encoder rather than permuting cached logits",
+      "Align probabilities back to original semantic class with inverse permutation before deriving price-dependent ACT scalars",
+      "Use fresh pooled and fresh ACT inputs, never a cache from another PRICE or option order",
+      "Pin actual ACT parameters and scalar-construction source; refuse if absent instead of initializing substitutes"
+    ]
+  },
+  "privacy": {
+    "private_package_target_max_bytes": 8388608,
+    "complete_manifest_sha_binding_required": true,
+    "public_upload_of_private_rows_tokens_adapters": false,
+    "publish_only_nonidentifying_metrics_and_commitments": true
+  },
+  "planned_cloud_resources": {
+    "provider": "ordinary Kaggle private notebook",
+    "accelerator": "cpu",
+    "router_timeout_seconds": 600,
+    "threads": 1,
+    "result_collection_max_bytes": 2097152,
+    "physical_RAM_disk_and_aggregate_memory_limit_observed": false,
+    "dependency_versions_verified": false,
+    "no_automatic_resource_increase_retry_or_account_rotation": true
+  },
+  "measurements": [
+    "Model/source/adapter/input/marker/pooled/ACT identities",
+    "Raw and semantic-aligned PRICE logits and probabilities; positional and semantic argmax",
+    "Fresh ACT summaries under original scalar contract",
+    "Available historical output comparisons explicitly labeled as current-input cross-environment diagnostics",
+    "Finite shapes, timings, CPU time, peak memory, exact attempted forward counts",
+    "All failures without replacement rows or additional permutations"
+  ],
+  "unsupported_claims": [
+    "historical GPU token byte identity",
+    "unique cause of class-0 bias",
+    "unseen holdout or statistical significance",
+    "minimal classification-flip weight budget",
+    "generalization, NDU profitability or production promotion",
+    "direct editing better than training"
+  ],
+  "still_required_before_plan": [
+    "A ready existing route under unchanged policies",
+    "Complete reviewed runner and private execution manifest hashes",
+    "Admitted dependency environment for original pinned implementation",
+    "Complete actual ACT parameter/scalar identities",
+    "Sufficient observed physical capacity and explicit execution resource limits"
+  ],
+  "runner_sha256": null,
+  "private_execution_manifest_sha256": null,
+  "executed": false
+}

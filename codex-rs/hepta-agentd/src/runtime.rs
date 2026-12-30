@@ -80,13 +80,15 @@ async fn run_composed_with_shutdown(
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
 ) -> Result<(), AgentdError> {
-    borrowed_provider::run_composed_with_provider(
+    // Keep the composed startup state off the caller's inline future.
+    // Polling, admission, cancellation and owner closure stay on this task.
+    Box::pin(borrowed_provider::run_composed_with_provider(
         config,
         arg0_paths,
         shutdown,
         memory_bootstrap,
         /*borrowed_provider_auth_store*/ None,
-    )
+    ))
     .await
 }
 

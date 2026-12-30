@@ -10,10 +10,15 @@ use crate::PlannerDecisionEnvelopeV1;
 use crate::PlannerJournalKindV1;
 use crate::PlannerJournalV1;
 use crate::SignedPlannerCheckpointV1;
+#[cfg(unix)]
 use crate::planner_legacy_state::LegacyPlannerStateError;
+#[cfg(unix)]
 use crate::planner_legacy_state::LegacyPlannerStateSchema;
+#[cfg(unix)]
 use crate::planner_legacy_state::lock_legacy_state;
+#[cfg(unix)]
 use crate::planner_legacy_state::open_legacy_directory;
+#[cfg(unix)]
 use crate::planner_legacy_state::read_legacy_state;
 
 use super::PlannerStoreError;
@@ -36,6 +41,7 @@ impl PlannerStoreV1 {
     /// Import only the explicitly selected old planner.state under its existing
     /// writer lock. The old files remain unchanged on success and on failure.
     /// Existing identical imports are observations, never a replay of selection.
+    #[cfg(unix)]
     pub fn migrate_legacy_state(
         &mut self,
         source_directory: &Path,
@@ -68,6 +74,19 @@ impl PlannerStoreV1 {
             journal_digest,
             checkpoint,
         })
+    }
+
+    /// Legacy file import is unavailable without the Unix owner-private reader.
+    /// Preserve the current-owner check before refusing any source access.
+    #[cfg(not(unix))]
+    pub fn migrate_legacy_state(
+        &mut self,
+        _source_directory: &Path,
+        _recovery_floor: &[Digest32],
+        _bodies: &BTreeMap<Digest32, PlannerDecisionEnvelopeV1>,
+    ) -> Result<PlannerLegacyImportReceiptV1, PlannerStoreError> {
+        self.ensure_current()?;
+        Err(PlannerStoreError::UnsafePermissions)
     }
 
     /// Import the old digest-only reference without fabricating missing bodies.
@@ -170,6 +189,7 @@ impl PlannerStoreV1 {
     }
 }
 
+#[cfg(unix)]
 fn import_error(error: LegacyPlannerStateError) -> PlannerStoreError {
     match error {
         LegacyPlannerStateError::Unavailable => {

@@ -92,6 +92,11 @@ mod cognitive_entry;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
+#[path = "production_owner_status.rs"]
+mod owner_status;
+pub use owner_status::ProductionLeaseDisposition;
+pub use owner_status::ProductionLeaseHeadObservation;
+
 #[path = "objective_sender.rs"]
 mod objective_sender;
 pub use objective_sender::ObjectiveSenderCheckpoint;

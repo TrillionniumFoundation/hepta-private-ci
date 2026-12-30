@@ -77,6 +77,72 @@ class FormatterScopeTests(unittest.TestCase):
         path.write_text(content)
         return path
 
+    def test_output_logs_are_excluded_without_hiding_starlark_sources(self):
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "pkg/BUILD.custom",
+            "pkg/BUILD.log",
+            "pkg/BUILD.stdout.log.bzl",
+            "rules/defs.bzl",
+            "rules/defs.bzl.template",
+            "rules/query.sky",
+            "rules/query.sky.template",
+        ]
+        records = [
+            "qualification/BUILD.stdout.log",
+            "qualification/BUILD.stderr.log",
+            "qualification/WORKSPACE.stdout.log",
+            "qualification/WORKSPACE.stderr.log",
+            "qualification/rules.bzl.stdout.log",
+            "qualification/rules.sky.stderr.log",
+        ]
+        for path in sources:
+            self.write(path, 'filegroup(name = "source")\n')
+        for path in records:
+            self.write(path, '{"source_only": true, "native_invocations": 0}\n')
+        original = {path: (self.root / path).read_bytes() for path in records}
+        self.git("add", sources[0], records[0])
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups(
+                    FMT.changed_paths(), check=check
+                )
+                self.assertEqual(full.commands, scoped.commands)
+                self.assertEqual(full.commands[0].args[4:], tuple(sorted(sources)))
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in records}, original
+        )
+
+    def test_only_output_logs_do_not_execute_a_formatter(self):
+        records = [
+            "qualification/BUILD.stdout.log",
+            "qualification/WORKSPACE.stderr.log",
+        ]
+        for path in records:
+            self.write(path, '{"status": "failed"}\n')
+        original = {path: (self.root / path).read_bytes() for path in records}
+        for check in (False, True):
+            with self.subTest(check=check):
+                argv = ["format.py", "--check"] if check else ["format.py"]
+                with (
+                    patch.object(sys, "argv", argv),
+                    patch.object(
+                        FMT,
+                        "run_formatter_group",
+                        return_value=FMT.FormatterResult("Bazel/Starlark", "", 0),
+                    ) as runner,
+                ):
+                    self.assertEqual(FMT.main(), 0)
+                    runner.assert_not_called()
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in records}, original
+        )
+
     def test_json_receipts_alone_do_not_start_buildifier(self):
         self.write("qualification/BUILD.json", "{}\n")
         self.write("other/WORKSPACE.JSON", "{}\n")

@@ -28,6 +28,7 @@ on:
       - "codex-rs/rust-toolchain.toml"
       - "qualification/matrix-sdk-019/**"
       - ".github/workflows/matrix-sdk-upgrade.yml"
+      - ".github/scripts/test_matrix_live_target_auth.py"
       - ".github/actions/hepta-synthetic-merge/**"
       - "scripts/run-nextest.py"
       - "justfile"
@@ -404,6 +405,7 @@ jobs:
                   server_id = create_container(containers[2], [
                       "--network", network, "--security-opt", "no-new-privileges",
                       "--log-driver", "local", "--log-opt", "max-size=2m", "--log-opt", "max-file=1",
+                      "--log-opt", "compress=false",
                       "-v", volume + ":/data", image,
                   ])
                   run([docker, "start", server_id])
@@ -619,6 +621,8 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Exercise Matrix live-target authentication invariants
+        run: python3 -B .github/scripts/test_matrix_live_target_auth.py
       - name: Authenticate GitHub prospective merge tree against live PR target
         env:
           GH_TOKEN: ${{ github.token }}
@@ -627,46 +631,80 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          fail() {
+            printf '::error::%s\n' "$*" >&2
+            exit 1
+          }
           test -n "$SOURCE_SHA" && test -n "$PR_NUMBER" && test -n "$BASE_REF"
-          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
-          # Reconfirm the LIVE PR target and source. Main-targeted PRs MUST
-          # validate live main; stacked Draft PRs must validate their actual
-          # named parent branch instead of treating main as the merge parent.
-          pr_json="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
-          test "$(jq -er '.head.sha' <<<"$pr_json")" = "$SOURCE_SHA"
-          test "$(jq -er '.base.ref' <<<"$pr_json")" = "$BASE_REF"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA" || fail "Checkout differs from the requested source $SOURCE_SHA"
           encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
-          current_base="$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')"
-          [[ "$current_base" =~ ^[0-9a-f]{40}$ ]]
-          if [[ "$BASE_SHA" != "$current_base" ]]; then
-            echo "::notice::PR event base SHA is stale; require newly verified live target $BASE_REF"
-          fi
-          BASE_SHA="$current_base"
-          # The webhook checkout can predate the independently verified live
-          # PR target; obtain that exact Git object before strict merge tests.
-          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
-            echo "::notice::Verified live target SHA absent; fetching its exact commit"
-            origin_url="$(git remote get-url origin)"
-            case "$origin_url" in
-              "https://github.com/$REPO"|"https://github.com/$REPO.git") ;;
-              *) echo "::error::Unexpected repository origin"; exit 1 ;;
-            esac
-            git -c credential.helper= \
-              -c 'credential.helper=!gh auth git-credential' \
-              fetch --no-tags origin "$BASE_SHA"
-          fi
-          git cat-file -e "$BASE_SHA^{commit}"
-          gh_ref="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
-          merge_sha="$(jq -er '.object.sha' <<<"$gh_ref")"
-          merge_commit="$(gh api "repos/$REPO/git/commits/$merge_sha")"
-          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$merge_commit")
-          test "${#parents[@]}" -eq 2
-          test "${parents[0]}" = "$BASE_SHA"
-          test "${parents[1]}" = "$SOURCE_SHA"
-          expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
-          test "$expected_tree" = "$(jq -er '.tree.sha' <<<"$merge_commit")"
-          # Carry forward the verified LIVE PR target, never a historical
-          # webhook base or arbitrary main SHA for a stacked candidate.
+          authenticated=false
+          # GitHub refreshes pull/<number>/merge independently of a moving target branch.
+          # Accept only a coherent live snapshot; retry observations, never assertions or tests.
+          for attempt in 1 2 3 4 5 6; do
+            pr_json="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+            test "$(jq -er '.head.sha' <<<"$pr_json")" = "$SOURCE_SHA" || fail "PR source changed during authentication"
+            test "$(jq -er '.base.ref' <<<"$pr_json")" = "$BASE_REF" || fail "PR target branch changed during authentication"
+            current_base="$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')"
+            [[ "$current_base" =~ ^[0-9a-f]{40}$ ]] || fail "Live target is not a full commit SHA"
+            if [[ "$BASE_SHA" != "$current_base" ]]; then
+              echo "::notice::PR event base SHA is stale; require newly verified live target $BASE_REF"
+            fi
+            gh_ref="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
+            test "$(jq -er '.object.type' <<<"$gh_ref")" = commit || fail "Prospective merge ref is not a commit"
+            merge_sha="$(jq -er '.object.sha' <<<"$gh_ref")"
+            [[ "$merge_sha" =~ ^[0-9a-f]{40}$ ]] || fail "Prospective merge is not a full commit SHA"
+            merge_commit="$(gh api "repos/$REPO/git/commits/$merge_sha")"
+            test "$(jq -er '.sha' <<<"$merge_commit")" = "$merge_sha" || fail "Prospective merge object identity differs"
+            mapfile -t parents < <(jq -r '.parents[].sha' <<<"$merge_commit")
+            test "${#parents[@]}" -eq 2 || fail "Prospective merge does not have exactly two parents"
+            confirmed_base="$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')"
+            [[ "$confirmed_base" =~ ^[0-9a-f]{40}$ ]] || fail "Confirmed live target is not a full commit SHA"
+            printf 'Prospective merge observation %s: target=%s confirmed=%s merge=%s parents=%s,%s source=%s\n' \
+              "$attempt" "$current_base" "$confirmed_base" "$merge_sha" "${parents[0]}" "${parents[1]}" "$SOURCE_SHA"
+            if [[ "${parents[0]}" != "$current_base" || "${parents[1]}" != "$SOURCE_SHA" || "$confirmed_base" != "$current_base" ]]; then
+              echo "::notice::Prospective merge and live PR target are not yet a coherent snapshot"
+              if [[ "$attempt" = 6 ]]; then break; fi
+              sleep 5
+              continue
+            fi
+            BASE_SHA="$current_base"
+            test "${parents[0]}" = "$BASE_SHA" || fail "Prospective merge target parent differs"
+            test "${parents[1]}" = "$SOURCE_SHA" || fail "Prospective merge source parent differs"
+            # Obtain only the exact authenticated target before the original strict tree check.
+            if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+              echo "::notice::Verified live target SHA absent; fetching its exact commit"
+              origin_url="$(git remote get-url origin)"
+              case "$origin_url" in
+                "https://github.com/$REPO"|"https://github.com/$REPO.git") ;;
+                *) fail "Unexpected repository origin" ;;
+              esac
+              git -c credential.helper= \
+                -c 'credential.helper=!gh auth git-credential' \
+                fetch --no-tags origin "$BASE_SHA"
+            fi
+            git cat-file -e "$BASE_SHA^{commit}"
+            if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
+              printf '%s\n' "$expected_tree" >&2
+              fail "Exact live target and source do not form a conflict-free prospective merge"
+            fi
+            test "$expected_tree" = "$(jq -er '.tree.sha' <<<"$merge_commit")" || fail "Prospective merge tree differs from the locally computed tree"
+            live_pr="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+            test "$(jq -er '.head.sha' <<<"$live_pr")" = "$SOURCE_SHA" || fail "PR source changed after tree authentication"
+            test "$(jq -er '.base.ref' <<<"$live_pr")" = "$BASE_REF" || fail "PR target branch changed after tree authentication"
+            final_base="$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')"
+            [[ "$final_base" =~ ^[0-9a-f]{40}$ ]] || fail "Final live target is not a full commit SHA"
+            if [[ "$final_base" != "$BASE_SHA" ]]; then
+              echo "::notice::Live target advanced during tree authentication; acquire a new coherent snapshot"
+              if [[ "$attempt" = 6 ]]; then break; fi
+              sleep 5
+              continue
+            fi
+            authenticated=true
+            break
+          done
+          test "$authenticated" = true || fail "No coherent exact live-target merge after six observations"
+          # Carry only the authenticated live target and tree into the existing merge and tests.
           printf 'BASE_SHA=%s\n' "$BASE_SHA" >> "$GITHUB_ENV"
           printf 'EXPECTED_MERGE_TREE=%s\n' "$expected_tree" >> "$GITHUB_ENV"
       - name: Construct locally verified exact prospective merge

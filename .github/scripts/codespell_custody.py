@@ -591,6 +591,21 @@ QUALIFICATION_SOURCE_SHA256 = {
         "ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/"
         "qualification_negatives.py"
     ): "4c8647dbce07e65a6b63e80c09c9f571e937e97ac73ad441ffe42b6cc619c14f",
+    (
+        "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/"
+        "checkpoint_ablation.py"
+    ): "005e0e9c0e0e8b3654c2debab3172718e089a9048882cdb3e09ec2e6a5b2af12",
+    (
+        "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/"
+        "full_parent_ball_ablation.py"
+    ): "57a4219e1310d6d0f2d58fd300570df9f62c6f58d2c0e47f0fe2831fc84fe89c",
+    (
+        "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/"
+        "representation_reachability/scorer1_reachability.py"
+    ): "84efdca8f3d284d047494b6742bda4a247a59c9f87668edc8f8ece1248120d57",
+    (
+        "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py"
+    ): "d93e9a2b36fa0908ccaf011f2e10b3d1ff8ac29d65eda4b4ba545bad0f3eee9f",
 }
 
 

@@ -69,11 +69,11 @@ pub struct ProgressTailNduPlanV1 {
     pub authority: AuthorityPosture,
 }
 
-struct Action {
-    reward: [f64; 2],
-    next: usize,
+pub(super) struct Action {
+    pub(super) reward: [f64; 2],
+    pub(super) next: usize,
 }
-enum Node {
+pub(super) enum Node {
     Terminal {
         layer: usize,
         value: [f64; 2],
@@ -86,20 +86,20 @@ enum Node {
     },
 }
 impl Node {
-    fn layer(&self) -> usize {
+    pub(super) fn layer(&self) -> usize {
         match self {
             Self::Terminal { layer, .. } | Self::Decision { layer, .. } => *layer,
         }
     }
 }
-struct Graph {
-    profile: MomentNduProfileV1,
-    words: [u64; 6],
-    bindings: [Digest32; 4],
-    nodes: Vec<Node>,
-    layers: usize,
-    edges: usize,
-    initial: usize,
+pub(super) struct Graph {
+    pub(super) profile: MomentNduProfileV1,
+    pub(super) words: [u64; 6],
+    pub(super) bindings: [Digest32; 4],
+    pub(super) nodes: Vec<Node>,
+    pub(super) layers: usize,
+    pub(super) edges: usize,
+    pub(super) initial: usize,
 }
 
 fn tick(control: &WorkControlV1, completed: &mut u64) -> Result<(), ErrorKind> {
@@ -250,9 +250,9 @@ fn solve(
 }
 
 #[path = "progress_tail_input.rs"]
-mod input;
+pub(super) mod input;
 #[path = "progress_tail_numeric.rs"]
-mod numeric;
+pub(super) mod numeric;
 
 #[cfg(test)]
 #[path = "progress_tail_ndu_tests.rs"]

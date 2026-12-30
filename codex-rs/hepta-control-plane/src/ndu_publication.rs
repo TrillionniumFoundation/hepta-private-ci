@@ -23,6 +23,7 @@ use std::os::unix::fs::FileExt;
 #[cfg(unix)]
 use std::path::Component;
 use std::path::Path;
+#[cfg(unix)]
 use std::path::PathBuf;
 #[cfg(unix)]
 use std::str::FromStr;
@@ -113,6 +114,7 @@ fn control_owner_file_identity(
 /// Identifies bytes returned by the original CNS owner after its
 /// independent signed mutation/readback. This hash is not an authorization
 /// token: the caller must verify the original owner signature and live route.
+#[cfg(unix)]
 fn original_cns_receipt_binding(
     original_receipt_bytes: &[u8],
 ) -> Result<Digest32, NduPublicationErrorV1> {
@@ -246,8 +248,11 @@ fn validate_replay(
 struct State {
     file: File,
     // The independent persistent writer lock survives WAL deletion/replacement.
+    #[cfg(unix)]
     owner_lock: File,
+    #[cfg(unix)]
     journal_path: PathBuf,
+    #[cfg(unix)]
     lock_path: PathBuf,
     snapshot: NduSnapshotRefV1,
     checkpoint: Digest32,
@@ -980,7 +985,7 @@ impl NduPublicationOwnerV1 {
     /// not expose a public closure that can self-assert unsigned CNS success:
     /// real activation requires a separately reviewed original-owner signed
     /// receipt verifier and an atomic Final-use/Control integration.
-    #[cfg(test)]
+    #[cfg(all(test, unix))]
     pub(crate) fn publish_cutover_with_external_effect<T, E: std::fmt::Display>(
         &self,
         expected: &NduSnapshotRefV1,
