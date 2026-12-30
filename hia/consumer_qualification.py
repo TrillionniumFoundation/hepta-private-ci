@@ -534,6 +534,9 @@ def formal_report(run, repo, path, name, key, rustc, lock, positive_report):
     if name == "patch_application-abi":
         import patch_application_ci
         return patch_application_ci.admit_abi(repo, run.output / "native", path, record=record)
+    if name == "patch-application-public-v2":
+        import patch_application_public_ci
+        return patch_application_public_ci.admit(run, repo, path, rustc, record)
     if name == "native-source-layout-abi":
         value = json.loads(path.read_bytes())
         C.require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True

@@ -57,6 +57,7 @@ import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
 import patch_application_ci as application
+import patch_application_public_ci as application_public
 
 
 def require(condition, message):
@@ -1711,11 +1712,14 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                         "unexpected policy environment")
                 native_env.update(value["environment"])
                 return {"report": str(policy_report), "actual_compiler_artifacts_qualified": False}
+            application_inputs = ([item for name in application_public.SCRIPTS
+                                   for item in ("--bind-input", repo / "hia/tests" / name)]
+                                  if "patch_application" in lock.get("modules", []) else [])
             prepare = run.stage("policy-prepare", [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
                                 "--repo", repo, "--rustc", base.get("RUSTC", "missing-rustc"),
                                 "--config", output / "policy/config.json",
                                 "--receipt-root", output / "policy/receipts", "--bind-input",
-                                config, "--report", policy_report], cwd=repo, env=base,
+                                config, *application_inputs, "--report", policy_report], cwd=repo, env=base,
                                 depends=(source, rust, configured, *preparation_dependency), check=policy_configuration)
             native_gates = (checked_gates["current-admission"],)
             if "fd_transfer" in data["platform_components"]:
@@ -1747,6 +1751,25 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
                                  "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
                                  cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
+            if "patch_application" in lock.get("modules", []):
+                caller = application.CALLER_STAGE
+                caller_target = output / "cargo" / caller
+                def fresh_caller_target(_):
+                    caller_target.mkdir(parents=True, exist_ok=False)
+                    require(not any(caller_target.iterdir()), "application caller target must start empty")
+                    return {"target": str(caller_target), "observed_empty": True}
+                prerequisites = (source, source_retained, obligations, rust, oracle, build, admitted,
+                                 checked_gates[application.ABI_STAGE], checked_gates["current-admission"])
+                target_ready = run.stage(caller + "-target", depends=prerequisites, check=fresh_caller_target)
+                report = output / "reports" / (caller + ".json")
+                run.stage(caller, [sys.executable, repo / "hia/tests/test_native_patch_application_v2_caller.py",
+                          "--producer", repo, "--reference-repo", repo, "--library-dir", native,
+                          "--rustc", base.get("RUSTC", "missing-rustc"),
+                          "--work-dir", output / (caller + "-work"), "--report", report],
+                          cwd=repo, env={**native_env, "CARGO_TARGET_DIR": str(caller_target)},
+                          depends=(*prerequisites, target_ready),
+                          check=lambda _: qualification.matrix_formal_report(
+                              run, repo, report, caller, "complete_public_pairs", Path(base["RUSTC"]), lock, positive_report))
             if v7_stage is not None:
                 sqlite_v7.owner_tests(
                     run, repo, config, {**native_env, **v7_environment},

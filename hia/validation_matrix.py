@@ -212,6 +212,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
     if "native" in modes:
         names += ["policy-prepare", "policy-defining-crate-refresh", "policy-consumer-build",
                   "policy-admission"]
+        if "patch_application" in data["lock"].get("modules", []):
+            names.append(application.CALLER_STAGE + "-target")
+            reports[application.CALLER_STAGE] = "complete_public_pairs"
     names += list(reports) + list(cases)
     require(len(names) == len(set(names)), "duplicate planned stage")
     return {"schema": "codex.hia.consumer-plan.v1", "consumer_mode": mode,
@@ -257,6 +260,10 @@ def coverage(summary, expected, *, finishing=False):
     if "native" in expected["consumer_modes"]:
         count = stages["policy-admission"].get("result", {}).get("consumer_artifacts")
         require(type(count) is int and count > 0, "missing actual policy compiler artifacts")
+    if application.CALLER_STAGE in expected["reports"]:
+        require(stages[application.CALLER_STAGE + "-target"].get("result") == {
+                    "target": str(Path(summary["output_root"]) / "cargo" / application.CALLER_STAGE),
+                    "observed_empty": True}, "application caller target was not freshly owned")
     return {"plan_sha256": canonical_digest(expected), "stages": len(stages),
             "owner_runs": len(expected["junit"])}
 
@@ -406,6 +413,9 @@ def check_evidence(repo, root, summary):
             application.admit_abi(repo, root / "native", report,
                                   source_root=summary["source_root"],
                                   native_root=Path(summary["output_root"]) / "native")
+        if name == application.CALLER_STAGE:
+            import patch_application_public_ci
+            patch_application_public_ci.replay(repo, root, summary, recorded)
         require(result[key] == recorded[key], "ABI report count differs: " + name)
     if expected.get("sqlite_durable_session_v6", False):
         sqlite_v6.replay(repo, root, summary)
