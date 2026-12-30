@@ -365,3 +365,7 @@ fn challenge(evidence: &EvidenceBinding, operator: &OperatorBinding) -> Acceptan
         signature_algorithm: SIGNATURE_ALGORITHM.to_string(),
     }
 }
+
+#[cfg(unix)]
+#[path = "receipt_recovery_tests.rs"]
+mod receipt_recovery;

@@ -18,6 +18,16 @@ use crate::AcceptanceError;
 #[path = "durable_windows.rs"]
 mod windows;
 
+#[cfg(unix)]
+#[path = "durable_recovery.rs"]
+mod recovery;
+#[cfg(unix)]
+pub(crate) use recovery::recover_receipt_files;
+#[cfg(all(test, unix))]
+pub(crate) use recovery::recover_receipt_files_with_sync;
+#[cfg(all(test, unix))]
+pub(crate) use recovery::write_new_with_parent_sync;
+
 pub(crate) const MAX_SMALL_FILE_BYTES: usize = 1024 * 1024;
 pub(crate) const MAX_ARTIFACT_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 
@@ -159,7 +169,11 @@ pub(crate) fn write_private_new(path: &Path, bytes: &[u8]) -> Result<(), Accepta
     {
         windows::write_new(path, bytes)
     }
-    #[cfg(not(windows))]
+    #[cfg(unix)]
+    {
+        recovery::write_new_with_parent_sync(path, bytes, File::sync_all)
+    }
+    #[cfg(not(any(unix, windows)))]
     {
         write_new_file(path, bytes)?;
         File::open(sidecar_parent(path)?)?.sync_all()?;
