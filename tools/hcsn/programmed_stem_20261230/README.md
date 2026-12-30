@@ -32,9 +32,18 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 | 跨表泛化 | [跨来源](table_transfer/README_ZH.md) · [跨列运算](table_reason/README_ZH.md) · [共同误差](table_joint/README_ZH.md) | WTQ 新面板 14,152 题中，程序及答案一致的 12,080 题仍有 8,817 个严格错答。合并检查漏过 7,558 个，另拒掉 260 个正确答案 |
 | 从提议到客户端 | [整数候选帧](table_bridge/README_ZH.md) · [独立读出](bridge_client/README_ZH.md) | 16 道合成题中 11 题返回数值，5 题拒答。C、JVM 和 Android ART 的固定输出字节一致。独立 Calc 临时工作簿经过四种状态、八次读回。没有向个人应用提交操作 |
 
+### 新任务与直接改权
+
+| 证据 | 实验结果和保留的反例 |
+|---|---|
+| [分支与事实归纳](fact_induce/README_ZH.md) · [漂移](fact_detect/README_ZH.md) · [表格写入](table_induce/README_ZH.md) | 在封闭关系库能主动辨别。新合成表格题从 333 提高到 386，原 22,033 题新增 22 个正确并损失 1 个。直接规则有相同结果 |
+| [HIA 原生读出](step_hia/README_ZH.md) · [历史重叠](dialogue_transfer/README_ZH.md) | 掩码简化后的固定域逐项等价。22,825 段对话严格排重后只剩 693 段，唯一严格日历目标未接收 |
+| [原像素控制](pixel_cell/README_ZH.md) · [少探测](pixel_sparse/README.md) · [最坏下界](pixel_probes/README_ZH.md) · [两端账本](pixel_bundle/README_ZH.md) · [字体](pixel_font/README.md) | 未知键 32 条从 832 降至 500 次操作。错误回显可造成错存，两端临时事务读回不能发现同源目标错误 |
+| [文章问答](span_cell/README_ZH.md) · [可区分性](span_theory/README_ZH.md) · [一致尺度](span_norm/README_ZH.md) | SQuAD 原快慢读头 2,776，统一尺度后 2,945，指数单头 2,970。对抗问答三组仅 143/3,000。36 个头一致且作答时仍错 316/341 |
+
 ### 与主干的关系
 
-主干的增量核对按提交固定。最近一次记录见 [MAIN_DELTA_7.json](MAIN_DELTA_7.json)，其 41 个文件与 GitHub 提交比较逐项一致。新增证据是 30 个固定视频序列共 240 个压缩图像成员的采集记录，未计入模型测评。研究分支不继承主干以后的代码变化。
+最近一次核对固定至 [MAIN_DELTA_8.json](MAIN_DELTA_8.json)，69 个新增提交的 284 个变更与 GitHub 提交比较逐项一致。主干的计算前缀筛选有 8 个正例和 12 个拒绝例，无实际模型调用或 owner 路由资格。研究分支不继承主干以后的代码变化。
 
 ## 新增的整体验证
 
