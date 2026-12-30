@@ -1,0 +1,35 @@
+{
+  "checked": 2698,
+  "failures": [],
+  "passed": true,
+  "schema": "hepta.integrated.saved-results-review.v1",
+  "negative_controls": [
+    {
+      "name": "incorrect_bits",
+      "rejected": true,
+      "failures": [
+        "30301/direct_projected test bits identity"
+      ]
+    },
+    {
+      "name": "incorrect_ece",
+      "rejected": true,
+      "failures": [
+        "30301/direct_projected test ECE reconstruction"
+      ]
+    },
+    {
+      "name": "incorrect_selected_checkpoint",
+      "rejected": true,
+      "failures": [
+        "30301/bp_mse_head validation-only selection"
+      ]
+    }
+  ],
+  "result_sha256": "1c5c743db276ece08514318c64e78117437b67bf0e1c69f873cd4c91e94f3773",
+  "input_attestation_before_after_verified": true,
+  "eight_private_checkpoint_hashes_verified": true,
+  "runtime_released": true,
+  "timing_scope": "Reported stand_alone_seconds charges common features but excludes initial model construction, interpreter startup and cloud infrastructure. Whole science and driver times are separate. Fixed order/two seeds do not establish stable speed.",
+  "scope": "Saved-result/source/identity verification only; no training or test re-evaluation."
+}
