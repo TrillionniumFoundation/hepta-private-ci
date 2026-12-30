@@ -1,0 +1,10 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_two_slot_q24
+fn choose(left:u64,right:u64,bit:u64) -> (u64) effects(trap) entry(start)
+block start(left:u64,right:u64,bit:u64)
+  unit:u64 = const() {"value":1}
+  keep:u64 = int.sub.checked(unit,bit)
+  oldpart:u64 = int.mul.checked(left,keep)
+  newpart:u64 = int.mul.checked(right,bit)
+  result:u64 = int.add.checked(oldpart,newpart)
+  ret(result)
+end
