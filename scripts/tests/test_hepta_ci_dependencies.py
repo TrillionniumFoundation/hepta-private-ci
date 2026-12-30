@@ -472,6 +472,50 @@ class ExecutionShardTests(unittest.TestCase):
             commands, [["just", "test", "--locked", "--workspace"], None, None, None]
         )
 
+    def test_full_workspace_forwards_existing_v8_sandbox_to_poc(self):
+        packages = ["codex-code-mode-runtime", "codex-v8-poc"]
+        selected = {"packages": packages, "full_workspace": True}
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--features",
+                    "codex-v8-poc/sandbox",
+                ],
+                None,
+                None,
+                None,
+            ],
+        )
+        self.assertEqual(
+            ci.execution_command({**selected, "full_workspace": False}, "test"),
+            [
+                "just",
+                "test",
+                "--locked",
+                "-p",
+                "codex-code-mode-runtime",
+                "-p",
+                "codex-v8-poc",
+            ],
+        )
+        self.assertNotIn("--features", ci.execution_command(selected, "clippy"))
+        self.assertNotIn("--features", ci.execution_command(selected, "fmt"))
+
     def test_out_of_range_and_unsorted_inputs_fail(self):
         selected = {"packages": ["a", "b"], "full_workspace": False}
         for index, count in ((-1, 4), (4, 4), (0, 0), (0, 5), (1, 1)):
