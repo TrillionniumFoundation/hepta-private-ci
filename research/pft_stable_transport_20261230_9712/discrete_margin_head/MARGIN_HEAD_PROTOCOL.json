@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.pft.discrete_margin_head.protocol.v1",
+  "study_id": "laya_discrete_margin_head_20261230_9712",
+  "purpose": "One construction for discrete answer correctness on six exposed training groups; no probability target or quality selection.",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "features": "Original captured_h3 F32 dyadics, shape [6,7,768]. Six groups are three previously exposed training samples with two option orders each. No new encoder or held-out data.",
+  "constraint_order": "group ascending, competitor slot ascending excluding the fixed target",
+  "constraint_count": 36,
+  "numerical_problem": {
+    "objective": "minimize 0.5*||delta||^2 for the physical shared-head update",
+    "constraints": "D*(w0+delta)>=solve_margin; D_i=h_target-h_competitor",
+    "prior": "base_w3 + original_b3 @ original_a3",
+    "solve_margin": {"numerator": 1, "denominator": 512},
+    "accept_margin": {"numerator": 1, "denominator": 1024},
+    "algorithm": "One row-normalized nonnegative dual SLSQP invocation",
+    "normalization": "q_i=norm(D_i); G=(D/q)(D/q)^T; c=(solve_margin-D*w0)/q; scale=max(1,max(abs(c)))",
+    "initial": "max(c/scale,0)",
+    "dual_objective": "0.5*z^T*G*z-(c/scale)^T*z",
+    "gradient": "G*z-c/scale",
+    "bounds": "z_i>=0",
+    "maxiter": 2000,
+    "ftol": 1e-14,
+    "alpha": "raw_returned_z*scale/q; retain and report any negative values",
+    "delta": "D^T*alpha",
+    "solver_invocations": 1,
+    "radius_constraint": null,
+    "final_multiplier_or_update_clipping": false,
+    "retry_or_hyperparameter_search": false
+  },
+  "storage": {
+    "only_edit": "A3=float32(original_A3+delta/original_nonzero_B3)",
+    "candidate_count": 1,
+    "all_other_fields": "bytewise original",
+    "invalid_or_nonfinite": "fail, preserve evidence, no fallback"
+  },
+  "validation": {
+    "seal_before_native": "source, protocol, input, raw solver status, candidate archive and array hashes",
+    "exact_stored": "All 36 margins using exact captured F32 features and exact base+B3*A3 dyadic physical head; exact update and prior squared norms",
+    "finite_solver_failure": "keep finite candidate and failure status, evaluate once, do not label optimal",
+    "native_graph": "Original LayerNorm, full base/LoRA body, exact GELU, shared base/LoRA head on original marker inputs",
+    "native_candidate_replays": 1,
+    "native_baseline": "one replay, bitwise captured H1/z/H3/logit comparisons",
+    "native_preservation": "all fields except A3 bytewise original; A3 equals sealed candidate",
+    "native_margin": "exact dyadic comparisons of returned F32 logit bits to 1/1024; argmax separately",
+    "acceptance": "all 36 exact stored margins and all 36 native margins >=1/1024, finite outputs, identity and preservation checks",
+    "probabilities": "descriptive only; 0.9 not required",
+    "optimality": "floating diagnostics do not prove minimum norm; separate exact primal/dual bounds allowed without candidate changes",
+    "failed_gates": "preserve without threshold changes, candidate changes or rerun"
+  },
+  "execution": {
+    "resources": "Prefer HeptaRuntime Colab/Kaggle. Use authorized isolated native CPU runner for this small task if cloud access remains unavailable.",
+    "thread_limit": 1,
+    "wall_limit_seconds_per_phase": 120,
+    "live_checkpoint_modification": false,
+    "production_deployment": false
+  },
+  "scope": "Historical fit only. Old probability-construction results and small-radius failures remain unchanged. No unseen quality, training advantage, or unknown-original-weight recovery claim."
+}

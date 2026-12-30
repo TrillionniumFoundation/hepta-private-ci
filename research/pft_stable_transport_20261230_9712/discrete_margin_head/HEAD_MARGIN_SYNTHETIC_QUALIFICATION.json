@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.head_margin.synthetic_qualification.v2",
+  "previous_source_manifest_sha256": "f83275425cf38e8ca09c90a7cbfe699a802795b09f0debe9c844a3b9e89d2ec6",
+  "change": "Nonfinite descriptive logits metrics return null so the structured failure JSON is preserved. No numerical solver, protocol, candidate rule or native graph changes.",
+  "synthetic_only": true,
+  "real_input_loaded": false,
+  "native_torch_qualification": false,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "suite_wall_seconds": 1.1366114699994796,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "test_log": "test_exact_acceptance_boundary_and_stored_norm (test_margin_head_core.MarginHeadTests.test_exact_acceptance_boundary_and_stored_norm) ... ok\ntest_negative_b_and_group_order (test_margin_head_core.MarginHeadTests.test_negative_b_and_group_order) ... ok\ntest_no_radius_assumption (test_margin_head_core.MarginHeadTests.test_no_radius_assumption) ... ok\ntest_nonfinite_solver_result_retains_raw_evidence (test_margin_head_core.MarginHeadTests.test_nonfinite_solver_result_retains_raw_evidence) ... ok\ntest_orthogonal_closed_form_and_fixed_b (test_margin_head_core.MarginHeadTests.test_orthogonal_closed_form_and_fixed_b) ... ok\ntest_raw_negative_multiplier_is_not_clipped (test_margin_head_core.MarginHeadTests.test_raw_negative_multiplier_is_not_clipped) ... ok\ntest_reject_shapes_and_slots (test_margin_head_core.MarginHeadTests.test_reject_shapes_and_slots) ... ok\ntest_reject_zero_b_zero_rows_nonfinite_and_non_f32 (test_margin_head_core.MarginHeadTests.test_reject_zero_b_zero_rows_nonfinite_and_non_f32) ... ok\ntest_single_failed_solver_is_retained_without_retry (test_margin_head_core.MarginHeadTests.test_single_failed_solver_is_retained_without_retry) ... ok\ntest_invalid_fixed_b_preserves_structured_failure (test_margin_protocol_synthetic.MarginProtocolTests.test_invalid_fixed_b_preserves_structured_failure) ... ok\ntest_nonfinite_metrics_preserve_serializable_failure (test_margin_protocol_synthetic.MarginProtocolTests.test_nonfinite_metrics_preserve_serializable_failure) ... ok\ntest_success_seals_all_outputs_and_rejects_tamper (test_margin_protocol_synthetic.MarginProtocolTests.test_success_seals_all_outputs_and_rejects_tamper) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.136s\n\nOK\n",
+  "synthetic_construction_output": "{\"status\": \"construction_failed\", \"seal_sha256\": \"fac4572fe168a08f267e81c5ebfe3c1b914cefe65c68383e69d0ef9eb4002ba9\", \"cost\": {\"wall_seconds_after_import\": 0.012231161003001034, \"cpu_user_seconds\": 2.491775, \"cpu_system_seconds\": 0.6637649999999999, \"peak_rss_kib\": 81688}}\n{\"status\": \"constructed\", \"seal_sha256\": \"f476074a181515ddfa076d4275e2536974b58ddfb666278935603930531d8304\", \"cost\": {\"wall_seconds_after_import\": 0.7085735939981532, \"cpu_user_seconds\": 5.766556, \"cpu_system_seconds\": 0.851161, \"peak_rss_kib\": 82224}}\n",
+  "source_sha256": {
+    "test_margin_protocol_synthetic.py": "b6a7592977477ff5778657a344713083354799f37795487029ae6bcf3eb690c5",
+    "run_head_margin.py": "b5bf2de8b640a133e1e36f0f83c1977226d0765aec0d152f242faedb6f5fca23",
+    "run_head_margin_stage.py": "7a16e329031af21c824961320b1b231d6355bb122107e4eb9405f7b952e8a942",
+    "test_margin_head_core.py": "96f1d2b4e7d8c65d1ac402936fc97f2a47079e0713acc45795f7d872e1ef83b2",
+    "margin_head_core.py": "9bd6308b034e4ef300aa807c67c8f92ab56bf0d4e268995b378839d0d80dbc97",
+    "one_row_construct.py": "1c9861c80eb76ac82144a38615a37e5c30b7891d0d21b04007ecf1b1eaa4de24"
+  }
+}
