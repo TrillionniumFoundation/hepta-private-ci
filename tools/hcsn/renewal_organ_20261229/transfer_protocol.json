@@ -1,0 +1,61 @@
+{
+ "data": {
+  "digits.csv.gz": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "zip.test.RData": "dd652f33aa679d1a71662a0df49b75dac30b616dac1a51c353fd21109301782a"
+ },
+ "original_sha": {
+  "hia_q38.hepta": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "hia_q38.py": "98a10bf13cff9c49918965a8fe41e3d10557f90dbf9053738b896b282af32268",
+  "phase_bench.py": "a29faefd25f077145efadb0c91fe6ce1bf526047f30a27a8d76746733f2958e8",
+  "phase_bounds.py": "ca3a924cc22bfb47c86ab67bf76c7767585b25d1b3557a28c26322a7345de380",
+  "phase_core.py": "ad327cb94a124ef407994cb2de6691c32c21cf17ecf49fff085f9ef924a02ac3",
+  "phase_data.py": "d2f6aa99ac01bc58a110be079c512ea24ddf7d29018d8c64619fe1415668ff8f",
+  "phase_packets.py": "1b0a6c224f9427d59bd64bd6adea9d6d7fe801811005e0f7b9b7d621e531c6af",
+  "phase_transfer.py": "1a4a35c3c75d67306bfb85236a9f4a5790568f73013e0de1c5f47db5b1e61c48"
+ },
+ "settings": {
+  "alternate": "bilinear resize, same images, not independent",
+  "baselines": [
+   "state",
+   "wrong_phase",
+   "no_compensation",
+   "ideal_projection",
+   "blocks",
+   "nearest",
+   "grid8",
+   "means16",
+   "lift16",
+   "inverse8",
+   "routed",
+   "state_regression",
+   "top64",
+   "zig64",
+   "zig128",
+   "zig192",
+   "uniform6",
+   "dyadic6"
+  ],
+  "external": "all 2007 postal digits, previously exposed to another model",
+  "extra": "fixed DCT8 lift, grid inverse, coded route, separate LS and equal-bit controls",
+  "gradient_steps": 0,
+  "hold_mod7": [
+   5,
+   6
+  ],
+  "operational": "mean MSE and F improve, wins > losses, no per-item loss over 1e-12 on update",
+  "packet_bytes": 192,
+  "rule": "one unconditional clip then 16-grid projection published only after update gate",
+  "service_actions": 0,
+  "train_mod7": [
+   0,
+   1
+  ],
+  "training_in_main_weights": 0,
+  "update_mod7": [
+   2,
+   3,
+   4
+  ]
+ },
+ "source_commit": "79a9ef540434f481045382376c270f1b18362b1d"
+}
