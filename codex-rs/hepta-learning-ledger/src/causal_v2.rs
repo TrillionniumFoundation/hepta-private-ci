@@ -21,7 +21,7 @@ mod credit_canonical;
 pub(crate) use credit_canonical::historical_credit_digest;
 
 const MAX_CANDIDATES: u32 = 128;
-const MAX_CREDIT_ALLOCATIONS: usize = 256;
+pub(crate) const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const MAX_DATASET_RECORDS: usize = 1_000_000;
 
 /// Legacy identity metadata. `validate` checks structure and time, not a signature.
