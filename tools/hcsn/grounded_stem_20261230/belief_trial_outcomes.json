@@ -1,0 +1,111 @@
+{
+  "combined_gate_accepted": false,
+  "gate_accepted": true,
+  "identical_optimized_policies": true,
+  "negative_controls": 12,
+  "outcomes": {
+    "balanced": {
+      "copies": {
+        "conditional_miss": "127/1250",
+        "hold": "2099/200000",
+        "proposal": "197901/200000",
+        "right": "222242823/250000000",
+        "wrong": "25133427/250000000"
+      },
+      "exact": {
+        "conditional_miss": "127/1250",
+        "hold": "2099/200000",
+        "proposal": "197901/200000",
+        "right": "222242823/250000000",
+        "wrong": "25133427/250000000"
+      },
+      "stale": {
+        "conditional_miss": null,
+        "hold": "1",
+        "proposal": "0",
+        "right": "0",
+        "wrong": "0"
+      },
+      "true_opt": {
+        "conditional_miss": "507751/5000000",
+        "hold": "1/100",
+        "proposal": "99/100",
+        "right": "444732651/500000000",
+        "wrong": "50267349/500000000"
+      },
+      "wait": {
+        "conditional_miss": null,
+        "hold": "1",
+        "proposal": "0",
+        "right": "0",
+        "wrong": "0"
+      }
+    },
+    "skewed": {
+      "copies": {
+        "conditional_miss": "1129/6250",
+        "hold": "8993003/5000000000",
+        "proposal": "4991006997/5000000000",
+        "right": "25558946831637/31250000000000",
+        "wrong": "5634846899613/31250000000000"
+      },
+      "exact": {
+        "conditional_miss": "1020187347/19193347000",
+        "hold": "77432617123/250000000000",
+        "proposal": "172567382877/250000000000",
+        "right": "163394878440123/250000000000000",
+        "wrong": "9172504436877/250000000000000"
+      },
+      "stale": {
+        "conditional_miss": "1005990003/4996003000",
+        "hold": "8993003/5000000000",
+        "proposal": "4991006997/5000000000",
+        "right": "3986022984003/5000000000000",
+        "wrong": "1004984012997/5000000000000"
+      },
+      "true_opt": {
+        "conditional_miss": "9181885973/172939973000",
+        "hold": "77232966973/250000000000",
+        "proposal": "172767033027/250000000000",
+        "right": "163594328939973/250000000000000",
+        "wrong": "9172704087027/250000000000000"
+      },
+      "wait": {
+        "conditional_miss": "1003/5000",
+        "hold": "0",
+        "proposal": "1",
+        "right": "3997/5000",
+        "wrong": "1003/5000"
+      }
+    }
+  },
+  "policy_law_checks": 972,
+  "post_run": true,
+  "root_enclosures": 391,
+  "wrong_per_episode": {
+    "balanced": {
+      "increase_certified": true,
+      "new": [
+        "496447304695723/5000000000000000",
+        "509300433724277/5000000000000000"
+      ],
+      "nonincrease_certified": false,
+      "old": [
+        "0",
+        "2569646001701/2000000000000000"
+      ]
+    },
+    "skewed": {
+      "increase_certified": false,
+      "new": [
+        "3543141987561759/100000000000000000",
+        "3802696269717761/100000000000000000"
+      ],
+      "nonincrease_certified": true,
+      "old": [
+        "19934204858921999/100000000000000000",
+        "20193759141078001/100000000000000000"
+      ]
+    }
+  }
+}
