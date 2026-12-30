@@ -653,7 +653,7 @@ impl BrowserServoProcessConfig {
 pub struct ChildBrowserTransport {
     child: Child,
     stdin: ChildStdin,
-    frames: mpsc::Receiver<Result<Vec<u8>, BrowserServoError>>,
+    frames: Option<mpsc::Receiver<Result<Vec<u8>, BrowserServoError>>>,
     reader: Option<thread::JoinHandle<()>>,
 }
 
@@ -717,7 +717,7 @@ impl ChildBrowserTransport {
         Ok(Self {
             child,
             stdin,
-            frames,
+            frames: Some(frames),
             reader: Some(reader),
         })
     }
@@ -743,7 +743,10 @@ impl BrowserServoTransport for ChildBrowserTransport {
     }
 
     fn read_frame(&mut self) -> Result<Vec<u8>, BrowserServoError> {
-        match self.frames.recv_timeout(MAX_DISPATCH_CHANNEL_WAIT) {
+        let frames = self.frames.as_ref().ok_or_else(|| {
+            BrowserServoError::Indeterminate("Browser private-channel receiver closed".into())
+        })?;
+        match frames.recv_timeout(MAX_DISPATCH_CHANNEL_WAIT) {
             Ok(result) => result,
             Err(mpsc::RecvTimeoutError::Timeout) => Err(BrowserServoError::Indeterminate(
                 "Browser private-channel response deadline exceeded".into(),
@@ -759,6 +762,9 @@ impl Drop for ChildBrowserTransport {
     fn drop(&mut self) {
         let _ = self.child.kill();
         let _ = self.child.wait();
+        // A full frame queue can block the reader even after the child exits.
+        // Disconnect its receiver before joining so a pending send can finish.
+        drop(self.frames.take());
         if let Some(reader) = self.reader.take() {
             let _ = reader.join();
         }
@@ -841,6 +847,10 @@ pub enum BrowserServoError {
     #[error("Browser final-use authority rejected request: {0}")]
     Authority(#[from] FinalUseError),
 }
+
+#[cfg(all(test, unix))]
+#[path = "browser_servo_transport_tests.rs"]
+mod transport_tests;
 
 #[cfg(test)]
 mod tests {
