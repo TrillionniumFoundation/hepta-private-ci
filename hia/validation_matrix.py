@@ -10,6 +10,7 @@ import consumer_qualification as qualification
 import qualification_transport as transport
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
+import patch_application_ci as application
 
 import app_server_test_support as app_support
 import core_test_support as core_support
@@ -96,6 +97,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-source-layout-abi"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
+    if "fd_sync" in data["platform_components"]:
+        reports["fd-sync-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
     if "agent_run_start_cancel" in data["domain_abi_modules"]:
@@ -209,6 +212,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
     if "native" in modes:
         names += ["policy-prepare", "policy-defining-crate-refresh", "policy-consumer-build",
                   "policy-admission"]
+        if "patch_application" in data["lock"].get("modules", []):
+            names.append(application.CALLER_STAGE + "-target")
+            reports[application.CALLER_STAGE] = "complete_public_pairs"
     names += list(reports) + list(cases)
     require(len(names) == len(set(names)), "duplicate planned stage")
     return {"schema": "codex.hia.consumer-plan.v1", "consumer_mode": mode,
@@ -254,6 +260,10 @@ def coverage(summary, expected, *, finishing=False):
     if "native" in expected["consumer_modes"]:
         count = stages["policy-admission"].get("result", {}).get("consumer_artifacts")
         require(type(count) is int and count > 0, "missing actual policy compiler artifacts")
+    if application.CALLER_STAGE in expected["reports"]:
+        require(stages[application.CALLER_STAGE + "-target"].get("result") == {
+                    "target": str(Path(summary["output_root"]) / "cargo" / application.CALLER_STAGE),
+                    "observed_empty": True}, "application caller target was not freshly owned")
     return {"plan_sha256": canonical_digest(expected), "stages": len(stages),
             "owner_runs": len(expected["junit"])}
 
@@ -399,6 +409,13 @@ def check_evidence(repo, root, summary):
                     "runtime fsync evidence did not pass all nine checks")
         require(digest(report) == recorded["sha256"], "ABI report bytes changed: " + name)
         result = validate.positive_report(report, key)
+        if name == application.ABI_STAGE:
+            application.admit_abi(repo, root / "native", report,
+                                  source_root=summary["source_root"],
+                                  native_root=Path(summary["output_root"]) / "native")
+        if name == application.CALLER_STAGE:
+            import patch_application_public_ci
+            patch_application_public_ci.replay(repo, root, summary, recorded)
         require(result[key] == recorded[key], "ABI report count differs: " + name)
     if expected.get("sqlite_durable_session_v6", False):
         sqlite_v6.replay(repo, root, summary)
