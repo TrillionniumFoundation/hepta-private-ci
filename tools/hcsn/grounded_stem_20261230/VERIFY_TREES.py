@@ -35,6 +35,18 @@ def verify(repo=None):
     docs={r['path']:r['git_blob'] for r in table}
     assert len(docs)==len(table)==1094
     assert sum(int(r['files']) for r in rows('path_groups'))==2901
+    md=[r for i in range(1,9) for r in rows('audit/index_'+str(i))]
+    code=[r for i in range(1,21) for r in rows('audit/code_%02d'%i)]
+    for group,want in ((md,3601),(code,7983)):
+        ids=[r['git_blob'] for r in group]
+        assert len(set(ids))==len(group)==want
+        assert all(len(bytes.fromhex(oid))==20 for oid in ids)
+        assert all(r['sample_branch'] in heads for r in group)
+    assert len({r['git_blob'] for r in table+md+code})==11677
+    assert sum(int(r['bytes']) for r in code)==56781784
+    assert all(len(r['markers'])==7 and not set(r['markers'])-set('01') for r in code)
+    assert [sum(int(r['markers'][i]) for r in code) for i in range(7)]==[563,95,1742,1536,723,468,987]
+    assert Counter(r['repo'] for r in rows('audit/cross'))=={'Hepta':35,'hepta-runtime':17,'HeptaTorch':58}
     if repo:
         files=repo_trees(repo,MAIN)
         assert len(files)==33066
@@ -42,7 +54,7 @@ def verify(repo=None):
         assert len(relevant)==2901
         selected={p:h for p,h in relevant.items() if p.lower().endswith(('.md','.py','.hepta','.hia','.rs'))}
         assert docs==selected
-    print('OK',len(heads),len(keys),len(docs))
+    print('OK',len(heads),len(keys),len(docs),len(md),len(code))
 
 
 if __name__=='__main__':
