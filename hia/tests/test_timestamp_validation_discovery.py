@@ -2,8 +2,10 @@
 """Fail-closed discovery of the complete historical timestamp-validation source."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -112,6 +114,99 @@ class HistoricalTimestampValidationDiscovery(unittest.TestCase):
                 self.select(modules)
                 with self.assertRaisesRegex(ValueError, "selected module inventory"):
                     self.discover()
+
+
+class PythonQualificationMode(unittest.TestCase):
+    ENTRIES = ("hia/validate.py",) + tuple(
+        f"hia/tests/{entry}.py"
+        for family in ("timestamp_validation", "timestamp_deadline",
+                       "model_cache_freshness", "model_metadata_lookup")
+        for entry in (f"{family}_common", f"{family}_raw", f"test_{family}_abi")
+    )
+
+    def test_entries_reject_optimized_python_before_qualification(self):
+        message = "HIA qualification requires Python assertions"
+        for entry in self.ENTRIES:
+            for flags, optimization in ((["-O"], None), ([], "1"), ([], "2")):
+                with self.subTest(entry=entry, flags=flags, optimization=optimization):
+                    environment = os.environ.copy()
+                    environment.pop("PYTHONOPTIMIZE", None)
+                    if optimization is not None:
+                        environment["PYTHONOPTIMIZE"] = optimization
+                    result = subprocess.run(
+                        [sys.executable, *flags, "-B", str(ROOT / entry)],
+                        cwd=ROOT,
+                        env=environment,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        timeout=30,
+                    )
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("RuntimeError: " + message, result.stderr)
+
+    def test_entries_import_with_normal_python(self):
+        environment = os.environ.copy()
+        environment.pop("PYTHONOPTIMIZE", None)
+        source = "import runpy, sys\nsys.path[:0] = sys.argv[2:]\nrunpy.run_path(sys.argv[1], run_name='hia_mode_probe')\n"
+        for entry in self.ENTRIES:
+            with self.subTest(entry=entry):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", source, str(ROOT / entry),
+                     str(ROOT / "hia/tests"), str(ROOT / "hia")],
+                    cwd=ROOT,
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertEqual(result.stderr, "")
+
+    def test_normal_python_keeps_original_frame_validation(self):
+        environment = os.environ.copy()
+        environment.pop("PYTHONOPTIMIZE", None)
+        source = r'''
+from pathlib import Path
+import struct
+import sys
+import tempfile
+sys.path.insert(0, sys.argv[1])
+from timestamp_validation_raw import reference_cases
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    inputs, answers = root / "inputs.tsv", root / "answers.bin"
+    inputs.write_text("present-0\t0\t0\nabsent-1\t0\t2000000000\n")
+    answers.write_bytes(struct.pack("<6Q", 1, 1, 0, 0, 0, 0)
+                        + struct.pack("<6Q", 1, 0, 0, 0, 0, 2000000000))
+    values, kinds = reference_cases(inputs, answers)
+    if len(values) != 2 or kinds != {1: 1, 0: 1}:
+        raise RuntimeError("valid original frames were not preserved")
+    answers.write_bytes(struct.pack("<6Q", 999, 1, 0, 0, 7, 8)
+                        + struct.pack("<6Q", 999, 0, 123, 456, 7, 8))
+    try:
+        reference_cases(inputs, answers)
+    except AssertionError:
+        print("normal original-frame validation preserved")
+    else:
+        raise RuntimeError("malformed original frames were accepted")
+'''
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", source, str(ROOT / "hia/tests")],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "normal original-frame validation preserved\n")
+        self.assertEqual(result.stderr, "")
+
 
 if __name__ == "__main__":
     unittest.main()

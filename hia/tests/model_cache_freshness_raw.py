@@ -10,6 +10,9 @@ import struct
 import sys
 import threading
 
+if sys.flags.optimize:
+    raise RuntimeError("HIA qualification requires Python assertions; run without -O or PYTHONOPTIMIZE")
+
 from test_automation_interval_math_abi import Guard
 
 INVALID = (1 << 32) - 1
