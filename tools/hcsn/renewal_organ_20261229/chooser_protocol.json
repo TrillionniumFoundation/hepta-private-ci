@@ -1,0 +1,121 @@
+{
+ "arms": [
+  "always transfer",
+  "always fresh",
+  "hindsight 0/5/unlimited switches",
+  "smoothed local count",
+  "previous cumulative observed gap when reconstructible",
+  "causal projected probability"
+ ],
+ "comparator_switch_budget": 5,
+ "objective": "minimize physical clicks per round",
+ "scales": [
+  64,
+  256
+ ],
+ "source": {
+  "bijection.py": "fd0d6c0e304887513e51b334b53bc2f061c4e6123457d6cd71c0ba665f2fe167",
+  "chooser_cases.py": "80e4921b8fa391de88c94fc92c014fa7463ae1a1d7586e429042e10e9f73d1b6",
+  "chooser_gate.py": "1323cda0cc181a330c2e642e743a17ea049002f4cf5ffefa480bb46192d2ebf0",
+  "hia_q38.hepta": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "hia_q38.py": "98a10bf13cff9c49918965a8fe41e3d10557f90dbf9053738b896b282af32268",
+  "local_edit.py": "323f4bf9c0692958da17a5ea02a7487ceeeb8105d6c14b7b97129a045e37b48d",
+  "local_opt.py": "bca840b483ca3d3634601a1917f0e2bc9809a61b8bcf24f8dece362312e72873"
+ },
+ "suites": {
+  "environment_seeds": {
+   "blocks": 317213,
+   "far": 269731,
+   "fast": 415631,
+   "local": 181237,
+   "mixed": 519967
+  },
+  "origin": [
+   5,
+   1,
+   6,
+   0,
+   3,
+   2,
+   4
+  ],
+  "rounds": 192,
+  "scenarios": {
+   "blocks": {
+    "mode": "truth",
+    "sha256": "f11bf46858b80bb2c056b66a2daa88b241fe83fc7667f6299a4b8c70c4d0c4e7",
+    "shape": "blocks"
+   },
+   "early": {
+    "mode": "early",
+    "sha256": "5c8c8b96daf7b59cbae383536c8cc63a9b9a274d3e26a0b6ba474de8bc4cf84e",
+    "shape": "blocks"
+   },
+   "far": {
+    "mode": "truth",
+    "sha256": "e8c868c62b98fc4a3bad4bb95c5aa923c776095e449e99871b77c369b6740c6a",
+    "shape": "far"
+   },
+   "fast": {
+    "mode": "early",
+    "sha256": "dd83d81d0836dbc0c30dc68affda5256ec7b0758d26ac7ad42d6eadc1c3b342b",
+    "shape": "fast"
+   },
+   "late": {
+    "mode": "late",
+    "sha256": "3cb2c821613dfe90d3b304a7cb99de1729a89135d0a556907586447608c53be2",
+    "shape": "blocks"
+   },
+   "local": {
+    "mode": "truth",
+    "sha256": "96a527e78fdea60eabb1fad5900b44206f18df5fd2445eb20dfb83d773466714",
+    "shape": "local"
+   },
+   "mixed": {
+    "mode": "early",
+    "sha256": "cd2f76f55208ed2f5122ff893529eaa02f84f2b7b7051de6fea9a32baab674f3",
+    "shape": "mixed"
+   },
+   "private": {
+    "mode": "bandit",
+    "sha256": "7afce2eb9a66ec83e6f42151003e966388ab4990d242c651f0aba978dd939c47",
+    "shape": "blocks"
+   }
+  },
+  "selector_seeds": [
+   193,
+   4494,
+   8795,
+   13096,
+   17397,
+   21698,
+   25999,
+   30300,
+   34601,
+   38902,
+   43203,
+   47504,
+   51805,
+   56106,
+   60407,
+   64708,
+   69009,
+   73310,
+   77611,
+   81912,
+   86213,
+   90514,
+   94815,
+   99116,
+   103417,
+   107718,
+   112019,
+   116320,
+   120621,
+   124922,
+   129223,
+   133524
+  ]
+ },
+ "threshold": "19855957/67268530"
+}

@@ -1,0 +1,103 @@
+{
+ "context": "previous observed local, initially true",
+ "controls": [
+  "fixed",
+  "posthoc optimal static mapping from context to action",
+  "smoothed per-context count",
+  "previous cost leader per context",
+  "single gate",
+  "unrestricted oracle"
+ ],
+ "files": {
+  "chooser_cases.py": "80e4921b8fa391de88c94fc92c014fa7463ae1a1d7586e429042e10e9f73d1b6",
+  "chooser_context.py": "414afc19ab7ed64d54c2a155bd591d4bbf270b1caa97f89d19f992fc9fe46e23",
+  "chooser_gate.py": "1323cda0cc181a330c2e642e743a17ea049002f4cf5ffefa480bb46192d2ebf0",
+  "chooser_score.py": "7cb585d14862c12019fe080fcf1897246222e8f3174e70cebc38d3b02e3a455d",
+  "context_cases.py": "28a36fb8649f4b08024596565d5f4d19fe0bb9436d91cbc4294dceb23ba4f15d"
+ },
+ "metric": "charged observations",
+ "seeds": [
+  193,
+  4494,
+  8795,
+  13096,
+  17397,
+  21698,
+  25999,
+  30300,
+  34601,
+  38902,
+  43203,
+  47504,
+  51805,
+  56106,
+  60407,
+  64708,
+  69009,
+  73310,
+  77611,
+  81912,
+  86213,
+  90514,
+  94815,
+  99116,
+  103417,
+  107718,
+  112019,
+  116320,
+  120621,
+  124922,
+  129223,
+  133524
+ ],
+ "suites": {
+  "fast_early": {
+   "information": "early",
+   "profile": "alternate",
+   "seed": 613517,
+   "sha256": "a42403090eb5f8320e655c0aaafc89446ebdf029421f233fd17600e930f5954b"
+  },
+  "fast_late": {
+   "information": "late",
+   "profile": "alternate",
+   "seed": 613517,
+   "sha256": "5adb0ba3bffc7493404c179e7c31668fbadade1364059f093e155a441e2bfd6d"
+  },
+  "fast_private": {
+   "information": "bandit",
+   "profile": "alternate",
+   "seed": 613517,
+   "sha256": "df1f402644e236574371eb5b295b17d6447680fda8d18f1da3b9e940bbe2d01a"
+  },
+  "fast_truth": {
+   "information": "truth",
+   "profile": "alternate",
+   "seed": 613517,
+   "sha256": "92cc071b161fb583f0b703c8d6749a24ca9597ae3ac36bb271055bcb6f96fa6a"
+  },
+  "iid": {
+   "information": "early",
+   "profile": "iid",
+   "seed": 1051763,
+   "sha256": "c74fa16d9f086aafdff563d8e7edc4d215af1b3bb7e489246b42c703b1b64d91"
+  },
+  "markov": {
+   "information": "early",
+   "profile": "markov",
+   "seed": 939017,
+   "sha256": "6dea95695a7e22e266e7ae7edbeb7b94ab944a72d28e9569f8a94b94f1289285"
+  },
+  "pair": {
+   "information": "early",
+   "profile": "pair",
+   "seed": 727091,
+   "sha256": "fbb1f75c363c253d357119a3a7affd5ed58007c300fd067301b307c628d0ae90"
+  },
+  "slow": {
+   "information": "early",
+   "profile": "blocks",
+   "seed": 810239,
+   "sha256": "af8230a23b22d550433aa067afaa3f6eca4fe1ae7514a3f625a0def87f54ccf0"
+  }
+ }
+}

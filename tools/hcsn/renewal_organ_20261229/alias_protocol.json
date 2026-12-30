@@ -1,0 +1,61 @@
+{
+ "code": {
+  "alias_cases.py": "5e2b79094116451da3eb0bc3cbba77af8cbe71271aeea40ea159e0efe0bc18a2",
+  "chooser_cases.py": "80e4921b8fa391de88c94fc92c014fa7463ae1a1d7586e429042e10e9f73d1b6",
+  "chooser_gate.py": "1323cda0cc181a330c2e642e743a17ea049002f4cf5ffefa480bb46192d2ebf0"
+ },
+ "cost": "sum over both phases, any past-locality-only rule has the same distribution at each index",
+ "lookback": 8,
+ "predictors": [
+  "single frozen gate",
+  "smoothed ordinary count",
+  "past cumulative leader",
+  "last gap",
+  "last eight gaps",
+  "always transfer",
+  "always fresh",
+  "free hindsight"
+ ],
+ "rounds": 192,
+ "seed": 20031931,
+ "selector_seeds": [
+  193,
+  4494,
+  8795,
+  13096,
+  17397,
+  21698,
+  25999,
+  30300,
+  34601,
+  38902,
+  43203,
+  47504,
+  51805,
+  56106,
+  60407,
+  64708,
+  69009,
+  73310,
+  77611,
+  81912,
+  86213,
+  90514,
+  94815,
+  99116,
+  103417,
+  107718,
+  112019,
+  116320,
+  120621,
+  124922,
+  129223,
+  133524
+ ],
+ "suites": {
+  "(0, False)": "30d8a68b682faa2185413e8f34d86dc3a747e75c3d5162d9c42fbde8c4fd92a1",
+  "(0, True)": "897622a69def72ec9141659640dcfce0d0355a7a2446955cc21f54ee4ab17165",
+  "(1, False)": "e674232bacdb14adb5836560fde3fa4b5982d9962442b6a13e7930ef58b3fd7f",
+  "(1, True)": "ee68c5d739a0df6515a8d2b352d4b9be09f75c5bc0b42464a2bd8cf6575b3fa5"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "cases": {
+  "alternative_after_8_to_12": [
+   11,
+   13,
+   12,
+   13,
+   13
+  ],
+  "alternative_if_clean": 12,
+  "compatible_cost_interval": [
+   11,
+   13
+  ],
+  "double_flip": {
+   "child": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    5
+   ],
+   "flipped": [
+    6,
+    7
+   ],
+   "inferred": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "record_equal_to_identity": true
+  },
+  "private_clock_ambiguity": {
+   "child": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    4
+   ],
+   "chosen_transfer": 13,
+   "private_fresh_error_positions": [
+    2,
+    1
+   ],
+   "unchosen_costs": [
+    9,
+    14
+   ]
+  },
+  "shared_clock_cases": 164,
+  "short_clicks": 7
+ },
+ "finite": {
+  "backend": "hia-asm.v1-locked-subset-interpreter",
+  "hia_calls": 1290,
+  "integer_pairs": 67218,
+  "rounding_pairs": 15826
+ },
+ "limits": {
+  "adaptive_regret_per_round_lower": "30/11",
+  "fresh_min": 12,
+  "mean_excess_transfer": "25517/5040",
+  "transfer_unchanged": 7,
+  "truthful_sums": [
+   105372,
+   130889
+  ]
+ },
+ "program": "de0748934afad2db15d445c7cac8de8b0c316fa307123e8bb07da23a0c29f8af",
+ "service_actions": 0
+}
