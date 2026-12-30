@@ -1,0 +1,27 @@
+{
+  "preprocessing_analytic_constant_and_zero_inputs": "passed",
+  "partition_counts": {
+    "fit": 2000,
+    "protect": 400,
+    "calibration": 1000,
+    "test": 10000
+  },
+  "train_partition_disjointness": "passed",
+  "synthetic_kl_and_exact_tail_metrics": "passed",
+  "ineligible_base_and_supervised_comparator_excluded": "passed",
+  "anchor_family_filtering": "passed",
+  "test_roles_blocked_before_network": [
+    "test_images",
+    "test_labels"
+  ],
+  "nonfinite_probability_readouts_rejected": "passed",
+  "qualification": {
+    "rk4_max_errors": {
+      "hidden": 2.220446049250313e-16,
+      "boundary": 9.992007221626409e-16,
+      "ready": 1.1102230246251565e-15
+    },
+    "native_torch_checked_this_run": false
+  },
+  "fashion_mnist_raw_bytes_downloaded_or_parsed": false
+}

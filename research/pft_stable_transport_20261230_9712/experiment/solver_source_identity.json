@@ -1,0 +1,30 @@
+{
+  "status": "frozen after root tests and independent directional review",
+  "dependencies": [
+    {
+      "source": "tools/parameter_field/__init__.py",
+      "target": "frozen_solver/__init__.py",
+      "sha256": "17de8c2754cf73d1e980bbdd83742bda33da8b807e84e02f274a69c9053cb152",
+      "bytes": 75
+    },
+    {
+      "source": "tools/parameter_field/observable_readout.py",
+      "target": "frozen_solver/observable_readout.py",
+      "sha256": "9781cfd4c316bdbbf7148be2c65e3351c85c43008bcc58fe9f053ae7c2f18487",
+      "bytes": 7130
+    },
+    {
+      "source": "tools/parameter_field/transported_readout.py",
+      "target": "frozen_solver/transported_readout.py",
+      "sha256": "dcb086dd1cf2cfcfa89839932f0ebe5c0923974ccdbb6434435844236dcdb04b",
+      "bytes": 6300
+    }
+  ],
+  "stable_solver": {
+    "source": "tools/parameter_field/stable_transport.py",
+    "target": "frozen_solver/stable_transport.py",
+    "sha256": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+    "bytes": 14766,
+    "copied_byte_for_byte": true
+  }
+}

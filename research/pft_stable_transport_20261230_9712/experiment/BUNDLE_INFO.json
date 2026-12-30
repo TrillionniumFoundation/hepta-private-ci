@@ -1,0 +1,38 @@
+{
+  "source_manifest_sha256": "9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151",
+  "protocol_sha256": "d9820dcb7a3fc6529ed7be9becf4468f494d86683e8faa9262ff2a573adbeddb",
+  "input_manifest_sha256": "c4977df84eebe6a4220655f5a65a36331ecfad58e348e98b9705179ddd047d94",
+  "stable_solver_sha256": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+  "dependencies": [
+    "Python 3.10+",
+    "NumPy",
+    "SciPy",
+    "Python standard library"
+  ],
+  "source_file_bytes": 92817,
+  "stage1_command": "python run_stage1.py --source-manifest-sha256 9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151",
+  "stage2_command": "python run_stage2.py --source-manifest-sha256 9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151 --selection-sha256 VERIFIED_STAGE1_SELECTION_SHA256",
+  "stage_boundary": "No prefetch of test files. Stage1 downloads training files only. Independently verify its manifest/reports/checkpoints before executing the pre-frozen stage2 script.",
+  "stage1_outputs": [
+    "artifacts/SELECTION_MANIFEST.json",
+    "artifacts/stage1_receipt.json",
+    "artifacts/stage1_seed_8201.json",
+    "artifacts/stage1_seed_8202.json",
+    "artifacts/stage1_seed_8203.json",
+    "artifacts/checkpoint_seed_8201.npz",
+    "artifacts/checkpoint_seed_8202.npz",
+    "artifacts/checkpoint_seed_8203.npz"
+  ],
+  "stage2_outputs": [
+    "artifacts/TEST_RESULTS.json",
+    "artifacts/stage2_receipt.json"
+  ],
+  "expected_resource_profile": {
+    "outer_stage_seconds": 600,
+    "blas_threads": 1,
+    "estimated_ram_mib": 512,
+    "estimated_child_cpu_seconds_per_stage": 120,
+    "raw_input_compressed_bytes": 30878645
+  },
+  "data_available_locally": false
+}

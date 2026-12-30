@@ -1,0 +1,318 @@
+{
+  "schema": "pft-stable-transport-fashion-v1",
+  "frozen_at_utc": "2026-12-30T15:29:30Z",
+  "freeze_condition": "Data choice and numerical protocol approved before any Fashion-MNIST image or label bytes were read in this workflow; code/source hashes frozen before stage1.",
+  "research_question": "Does regularization or a centered-readout update budget mitigate unstable 32-anchor retention repair after a prescribed HCSN body change?",
+  "scope": "Retention repair under a fixed changed-body constraint; no new capability installation, body training, general inverse-identification claim, population guarantee, or decentralized speedup claim.",
+  "historical_data": "The prior sklearn digits 397-row set has already been read and is not reused or described as a fresh independent holdout.",
+  "dataset_manifest_sha256": "c4977df84eebe6a4220655f5a65a36331ecfad58e348e98b9705179ddd047d94",
+  "preprocessing": {
+    "input": "uint8 [N,28,28]",
+    "steps": [
+      "pad each spatial edge with 2 zeros to [N,32,32]",
+      "reshape to [N,8,4,8,4] and average axes 2 and 4 in float64",
+      "divide by 255 to [N,8,8] row sequences"
+    ],
+    "fitted_statistics": false,
+    "augmentation": false
+  },
+  "partition": {
+    "generator": "NumPy PCG64 via default_rng",
+    "seed": 20261230,
+    "source_train_size": 60000,
+    "fit_range": [
+      0,
+      2000
+    ],
+    "protect_range": [
+      2000,
+      2400
+    ],
+    "calibration_range": [
+      2400,
+      3400
+    ],
+    "unused_train_rows": 56600,
+    "test": "All 10000 rows of original official test split, in source order; not accessed until stage1 selections and checkpoints are sealed.",
+    "index_sha256": {
+      "fit": "2ae8310cdc6af6c7d091a0b39b5b3f6aee3d9efbc67105c460001d4916d3cc22",
+      "protect": "f2852228f422f8f2a74ada8a13bd457732d87d5729db2bc41e171d3df27cfd17",
+      "calibration": "6b0e758c18d5c2a5b45fabd88bdbff5bd90d68cbbeb1c79f88d574ac1295ab2d",
+      "test": "9e1c19b3fdc185411bd1a987deb6a9fda2531116aac060a84c4d878854d1c099"
+    },
+    "train_permutation_sha256": "7ddff1b55f62b63f4f8f9c820ef1fc4984ebdccebd9a7e663ae16d8f537e2dfc"
+  },
+  "stem_seeds": [
+    8201,
+    8202,
+    8203
+  ],
+  "architecture": {
+    "port_sha256": "5262041194035112be1c1f500e90bbff65d8e928479c873034289b79de32bc9b",
+    "qualification_reference_sha256": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+    "width": 32,
+    "layers": 2,
+    "features": "mean-pooled original HCSN hidden plus constant intercept; total width 33",
+    "qualification": "same fixed small block vs independent scalar RK4 at 512 substeps, max abs error <=1e-11; existing Torch parity is prior evidence, not rerun or relabelled here"
+  },
+  "base_head": {
+    "fit_labels": 2000,
+    "ridge_unnormalized": 0.01,
+    "target_correct_probability": 0.9,
+    "target_other_probability": 0.011111111111111112,
+    "objective": "centered-log-probability ridge least squares; bias included in penalty"
+  },
+  "body_change": {
+    "method": "unchanged perturb() from prior HCSN port",
+    "drive_matrix_scale": 0.35,
+    "drive_bias_sinusoid_scale": 0.1,
+    "label_dependence": false
+  },
+  "stable_solver": {
+    "interface": "stable_transport_readout(H0,H1,W0,ridge=0.0,radius=None,row_weights=None,feature_metric=None,storage_dtype=\"float64\")",
+    "row_weight": "1/n",
+    "ridge": "ridge_multiplier * trace(H1.T @ H1)/(n*33)",
+    "radius": "radius_fraction * ||W0 - mean_class(W0)||_F, or unbounded",
+    "gauge": "Class-common readout component preserved; budget on centered delta",
+    "compute_and_storage": "float64",
+    "metric": "identity feature metric"
+  },
+  "candidates": [
+    {
+      "id": "base",
+      "body": "base",
+      "method": "original_ridge_head",
+      "eligible_for_repair_selection": false
+    },
+    {
+      "id": "changed_body_unchanged_head",
+      "body": "changed",
+      "method": "unchanged_head",
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "supervised_refit_same_2000_labels",
+      "body": "changed",
+      "method": "supervised_refit",
+      "eligible_for_repair_selection": false
+    },
+    {
+      "id": "anchors_32_unregularized",
+      "body": "changed",
+      "method": "legacy_transport",
+      "anchors": 32,
+      "require_consistent": true,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_ridge_0.0001",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": null,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_ridge_0.01",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": null,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.0,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.0,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_joint_ridge_0.0001_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_joint_ridge_0.0001_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_joint_ridge_0.01_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_32_joint_ridge_0.01_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 32,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_unregularized",
+      "body": "changed",
+      "method": "legacy_transport",
+      "anchors": 400,
+      "require_consistent": false,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_ridge_0.0001",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": null,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_ridge_0.01",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": null,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.0,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.0,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_joint_ridge_0.0001_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_joint_ridge_0.0001_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.0001,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_joint_ridge_0.01_budget_0.25",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": 0.25,
+      "eligible_for_repair_selection": true
+    },
+    {
+      "id": "anchors_400_joint_ridge_0.01_budget_1",
+      "body": "changed",
+      "method": "stable_transport",
+      "anchors": 400,
+      "ridge_multiplier": 0.01,
+      "radius_fraction": 1.0,
+      "eligible_for_repair_selection": true
+    }
+  ],
+  "selection": {
+    "calibration_labels_used": 0,
+    "score": "mean forward KL(base || candidate) + 0.25 * mean largest 200 of 1000 calibration KL values",
+    "numeric_kl": "Clip negative floating-point KL to zero before averaging; record minimum unclipped KL as diagnostic.",
+    "tie_break": [
+      "round(score,12)",
+      "round(centered_update_norm,12)",
+      "candidate id lexicographically"
+    ],
+    "families": [
+      "All eligible candidates using 32 anchors plus changed_body_unchanged_head",
+      "All eligible candidates using 400 anchors plus changed_body_unchanged_head",
+      "All eligible changed-body candidates across both anchor counts"
+    ],
+    "excluded": "base violates fixed changed-body constraint; supervised refit has different label access and is a separately reported comparator",
+    "failure_policy": "Record numerical candidate failures without retuning or replacement; failed/nonfinite candidates ineligible. The unchanged-head changed-body candidate remains the finite fallback.",
+    "seal": "Persist all candidates, selected ids, checkpoint sha256 and source/protocol identities before any official test download/read.",
+    "not_authorization": true
+  },
+  "test_metrics": [
+    "accuracy",
+    "mean NLL",
+    "paired mean delta NLL vs base",
+    "exact empirical upper20 mean delta NLL (2000 of 10000)",
+    "mean forward KL(base || candidate)",
+    "upper20 mean KL",
+    "prediction disagreement fraction vs base",
+    "update norm and all400 protection centered-logit residual",
+    "solver spectral/regularization/budget diagnostics",
+    "wall/CPU/RSS and bytes read"
+  ],
+  "predeclared_comparisons": [
+    "32-anchor selector vs legacy exact32: mean KL, mean delta NLL, upper20 delta NLL, accuracy and centered-update norm, separately for all 3 seeds",
+    "400-anchor selector vs unregularized400 with same metrics; report distinct extra teacher-observation budget",
+    "global selector vs changed-body unchanged-head and supervised-refit comparators; no equal-information or training-speed claim",
+    "all 21 predefined candidates retained, including negative outcomes; test outcomes never select or revise candidates"
+  ],
+  "information_accounting": {
+    "base_and_refit": "Same 2000 distinct true training labels; refit reuses them on changed features, an additional supervised label-use event.",
+    "transport": "32 or 400 paired old/new hidden observations and old-model full logits/probabilities; no true protection labels.",
+    "calibration": "1000 additional input pairs and old/new model probability evaluations; no true calibration labels.",
+    "test": "10000 true labels used solely for final reporting after selections are sealed.",
+    "not_equivalent": "Label counts, teacher outputs, forward evaluations, and solve costs are separately recorded and are not interchangeable budgets."
+  },
+  "execution": {
+    "stages": [
+      "stage1_train_select: train files only, all seeds/candidates and sealed selection manifest",
+      "stage2_test: verify supplied stage1 manifest hash and all checkpoints, then access test files and score fixed candidates"
+    ],
+    "provider_preference": "task-owned HeptaRuntime Colab CPU; Kaggle only if available through existing limits",
+    "outer_budget_per_stage_seconds": 600,
+    "blas_threads": 1,
+    "feature_batch_size": 512,
+    "estimated_ram_mib": 512,
+    "estimated_cpu_seconds_per_stage": 120,
+    "dependency_policy": "Python3, NumPy, SciPy, standard library; no Torch, external editor, or model API required",
+    "retry_policy": "Network retries use frozen URLs and verify identical byte hashes; execution retries keep source/config/seeds and preserve failed costs."
+  }
+}
