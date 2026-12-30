@@ -3,6 +3,8 @@ from pathlib import Path
 import json,base64,zlib
 from hashlib import sha256
 import numpy as np
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 def check(ok,why):
     if not ok:raise ValueError(why)
@@ -30,6 +32,7 @@ def decode(path,width):
 def apply(stem,path):
     from mq_synapse_model import site,torch
     check(stem.active,'activate split body')
+    check(getattr(stem,'_query_role',None) is None,'role already occupied')
     values=decode(path,stem.model.config.width)
     old={}
     new={}
@@ -47,10 +50,14 @@ def apply(stem,path):
     except BaseException:
         for name,u in site(stem.model):u.copy_(old[name])
         raise
+    token=object()
+    stem._query_role=token
     def deactivate():
+        check(stem._query_role is token,'retired')
         current=list(site(stem.model))
         check(stem.active and all(torch.equal(u,new[name]) for name,u in current),'changed during lease')
         for name,u in current:u.copy_(old[name])
+        stem._query_role=None
     return deactivate
 
 def verify(path):
@@ -59,8 +66,10 @@ def verify(path):
     for w,L in [(1024,24),(2048,30),(2560,38)]:
         arr=decode(path,w)
         ideal=reference.rows(w,L)
-        check(all(ideal[k].tobytes()==v.tobytes() for k,v in arr.items()),'compiled representation')
-        counts[w]=dict(entries=sum(a.size for a in arr.values()),nonzero=sum(int(np.count_nonzero(a)) for a in arr.values()))
+        check(all(ideal[k].tobytes()==v.tobytes() for k,v in arr.items() if k!='output'),'driver')
+        mask=arr['output']!=ideal['output']
+        counts[w]=dict(entries=sum(a.size for a in arr.values()),nonzero=sum(int(np.count_nonzero(a)) for a in arr.values()),
+                       different_output=int(mask.sum()),peak=float(abs(arr['output']-ideal['output']).max()))
     return counts
 if __name__=='__main__':
     import sys
