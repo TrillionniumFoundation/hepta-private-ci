@@ -283,3 +283,375 @@ def inverse_and_slope(x, lam):
     WORK["inverse_returns"] += 1
     return a, slope
 
+# Numeric core copied verbatim from the pinned R362 source.
+COUNTERS={"encoder_evaluations":0,"transition_outcomes":0,"boundary_value_evaluations":0,
+ "frozen_terminal_value_evaluations":0,"frozen_root_value_evaluations":0,
+ "qualification_backups":0,"truth_objective_points":0,"physical_parameter_updates":0,
+ "critic_training_steps":0,"critic_coefficient_updates":0,"AD_calls":0,"fresh_samples":0,
+ "provider_calls":0,"ordinary_ref_writes":0,"certificate_rows":0,"update_trace_rows":0,
+ "comparison_rows":0,"negative_rows":0}
+STREAM_COUNTS={"CERTIFICATES.jsonl":"certificate_rows","UPDATE_TRACE.jsonl":"update_trace_rows",
+ "COMPARISONS.jsonl":"comparison_rows","NEGATIVE_CASES.jsonl":"negative_rows"}
+def encode(x):
+    if isinstance(x,Fraction):return str(x)
+    if isinstance(x,Interval):return {"lo":str(x.lo),"hi":str(x.hi)}
+    if isinstance(x,dict):return {k:encode(v) for k,v in x.items()}
+    if isinstance(x,(tuple,list)):return [encode(v) for v in x]
+    return x
+def payload(x):return (json.dumps(encode(x),ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n").encode()
+def digest(x):return hashlib.sha256(payload(x)).hexdigest()
+def q(x):
+    value=Fraction(x);bit_guard(value.numerator,value.denominator)
+    return value
+def qs(xs):return [q(x) for x in xs]
+def saved_interval(x):return Interval(q(x["lo"]),q(x["hi"]))
+def sumq(xs):
+    total=f(0)
+    for x in xs:total=add(total,x)
+    return total
+class Output:
+    def __init__(self):
+        self.root=Path.cwd()/RUN_DIRECTORY
+        self.root.mkdir(mode=0o700,exist_ok=False)
+        self.total=0;self.pins={};self.sizes={};self.streams={}
+        for n in STREAM_COUNTS:
+            self.streams[n]=(self.root/n).open("xb");self.sizes[n]=0
+    def pin(self,n):
+        b=(self.root/n).read_bytes();require(len(b)<=FILE_CAP,"READ_CAP")
+        self.pins[n]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+        return b
+    def append(self,n,x):
+        deadline();b=payload(x)
+        require(self.sizes[n]+len(b)<=FILE_CAP and self.total+len(b)<=TOTAL_CAP,"OUTPUT_CAP")
+        self.streams[n].write(b);self.streams[n].flush();os.fsync(self.streams[n].fileno())
+        self.sizes[n]+=len(b);self.total+=len(b);COUNTERS[STREAM_COUNTS[n]]+=1
+    def close(self):
+        for n,s in self.streams.items():
+            s.flush();os.fsync(s.fileno());s.close()
+            require(len(self.pin(n))==self.sizes[n],"STREAM_SIZE")
+    def write(self,n,x):
+        deadline(final=True);b=payload(x)
+        require(0<len(b)<=FILE_CAP and self.total+len(b)<=TOTAL_CAP,"OUTPUT_CAP")
+        with (self.root/n).open("xb") as s:s.write(b);s.flush();os.fsync(s.fileno())
+        self.total+=len(b);require(self.pin(n)==b,"FULL_READBACK")
+def validate_parent():
+    b=R362_C2_TEXT.encode()
+    require({"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}==R362_C2_PIN,"PARENT_C2_PIN")
+    data=json.loads(b)
+    require(data["profile"]=="C2" and data["theta"]==0 and data["inputs"]==[0]
+            and data["encoder_J"]==2 and data["complete_finite_population"]
+            and data["gradient_status"]=="BOUND_VALID","PARENT_SCOPE")
+    for key in ("root_fit","terminal_fit"):
+        fit=data[key]
+        require(digest(fit["w"])==fit["coefficient_sha256"] and digest(fit["frozen"])==fit["freeze_sha256"],
+                "PARENT_FROZEN_IDENTITY")
+    require(q(data["E_theta"])>0 and q(data["E_theta"])==add(q(data["E_root"][2]),mul(2,q(data["E_root"][1]))),
+            "PARENT_ENCODER_BOUND")
+    root,terminal=qs(data["root_fit"]["w"]),qs(data["terminal_fit"]["w"])
+    require(q(data["estimated_full_gradient"])==add(root[2],mul(2,root[1])),"PARENT_ENCODER_ESTIMATE")
+    return data,root,terminal
+def encoder(x,theta):
+    COUNTERS["encoder_evaluations"]+=1
+    return add(x,mul(2,theta))
+def transitions(z,theta):
+    COUNTERS["transition_outcomes"]+=2
+    return [sub(z,f(1,4)),add(add(mul(2,z),theta),f(1,4))]
+def boundary_value(y,theta):
+    COUNTERS["boundary_value_evaluations"]+=1
+    return add(add(f(-1,2),div(y,4)),div(theta,8))
+def frozen_terminal(w,y,theta):
+    COUNTERS["frozen_terminal_value_evaluations"]+=1
+    return add(add(w[0],mul(w[1],y)),mul(w[2],theta))
+def frozen_root(w,z,theta):
+    COUNTERS["frozen_root_value_evaluations"]+=1
+    return add(add(w[0],mul(w[1],z)),mul(w[2],theta))
+def value_backup(values):
+    require(len(values)==2 and all(-1<=u<=0 for u in values),"VALUE_BOX")
+    mu=div(sumq(values),2)
+    variance=sub(div(sumq(mul(u,u) for u in values),2),mul(mu,mu))
+    require(variance>=0,"NEGATIVE_EXACT_VARIANCE")
+    r=square_root(add(1,variance));risk=Interval(mu)-f(1,4)*(r-1);raw=risk+1
+    advantage,slope=inverse_and_slope(raw,f(1,4))
+    require(slope is not None,"VALUE_BRANCH")
+    return {"mu":mu,"variance":variance,"r":r,"R":risk,"raw":raw,"V":advantage-1,"d":slope}
+def population_backup(values,k,g):
+    COUNTERS["qualification_backups"]+=1;b=value_backup(values)
+    omega=[Interval(1)-f(1,4)*(Interval(sub(u,b["mu"]))/b["r"]) for u in values]
+    require(all(w.lo>0 for w in omega),"OMEGA_SIGN")
+    gamma_k=(omega[0]*k+omega[1]*mul(2,k))/2
+    gamma_g=(omega[0]*g+omega[1]*add(g,k))/2
+    mean=(omega[0]+omega[1])/2
+    require(mean.lo<=1<=mean.hi,"OMEGA_MEAN")
+    return {**b,"omega":omega,"omega_mean":mean,"K":b["d"]*gamma_k,"G":b["d"]*gamma_g}
+def region_certificate():
+    rx,rt=f(1,64),f(1,16)
+    hlo=sub(sub(f(1,16),div(rx,8)),mul(f(3,8),rt))
+    hhi=add(add(f(1,16),div(rx,8)),mul(f(3,8),rt))
+    rawlo=sub(sub(sub(f(1,2),mul(f(3,8),rx)),rt),div(mul(hhi,hhi),8))
+    rawhi=add(add(f(1,2),mul(f(3,8),rx)),rt)
+    uminuslo=sub(sub(f(-9,16),div(rx,4)),mul(f(5,8),rt))
+    uminus_hi=add(add(f(-9,16),div(rx,4)),mul(f(5,8),rt))
+    uplus_lo=sub(sub(f(-7,16),div(rx,2)),mul(f(11,8),rt))
+    uplus_hi=add(add(f(-7,16),div(rx,2)),mul(f(11,8),rt))
+    qprime_lo=sub(1,mul(f(3,32),hhi))
+    lj=add(f(9,512),f(1,32))
+    require(hlo==f(19,512) and hhi==f(45,512) and 0<hlo<=hhi,"REGION_H")
+    require(-1<uminuslo==f(-155,256)<=uminus_hi==f(-133,256)<0
+            and uplus_lo==f(-17,32)<=uplus_hi==f(-11,32)<0
+            and uminuslo<=uplus_lo and uminus_hi<=uplus_hi,"REGION_VALUE")
+    require(0<rawlo<=rawhi==f(291,512)<1 and qprime_lo>0,"REGION_STRICT_BRANCH")
+    require(lj==f(25,512),"REGION_CURVATURE")
+    return {"input_domain":[-rx,rx],"theta_domain":[-rt,rt],"h_interval":[hlo,hhi],
+      "terminal_value_box":[uminuslo,uplus_hi],
+      "individual_terminal_boxes":[[uminuslo,uminus_hi],[uplus_lo,uplus_hi]],
+      "root_state_box":[f(-9,64),f(9,64)],"terminal_state_box":[f(-25,64),f(19,32)],
+      "raw_lower":rawlo,"raw_upper":rawhi,
+      "Qtheta_lower":qprime_lo,"Qtheta_upper":1,"Qtheta2_abs":f(9,256),
+      "Hprime_lower":2,"Hsecond_upper":f(1,4),"LJ":lj,
+      "proof_scope":"Entire rectangle; analytic derivatives and sqrt(1+h^2)<=1+h^2/2",
+      "branch":"strict_continue","single_continuation_action":True,
+      "fixed_root_STOP_value":-1,"continue_STOP_gap_lower":div(mul(4,rawlo),9),
+      "terminal_layer":"g(y,theta) boundary; no continuation action"}
+
+def scope(name,inputs,probabilities,theta,root,terminal):
+    return {"name":name,"inputs":inputs,"probabilities":probabilities,"theta":theta,
+        "parent_C2_sha256":R362_C2_PIN["sha256"],"root_weights_sha256":digest(root),
+        "terminal_weights_sha256":digest(terminal),"encoder":"x+2*theta",
+        "law":[f(1,2),f(1,2)],"physical_parameter_in_encoder_transition_boundary":True}
+def qualify_A(out,parent,root,terminal):
+    inputs,probabilities=[f(0)],[f(1)]
+    certificate={"profile":"A_original_input","base_theta":f(0),"inputs":inputs,
+      "probabilities":probabilities,"gbar":add(root[2],mul(2,root[1])),
+      "Etheta":q(parent["E_theta"]),"encoder_J":2,"encoder_J_error":0,
+      "source":"Actual R362 nonzero current-point certificate, complete original support",
+      "scope":scope("A_original_input",inputs,probabilities,f(0),root,terminal)}
+    out.append("CERTIFICATES.jsonl",certificate)
+    return certificate
+def qualify_B(out,root,terminal):
+    inputs,probabilities=[f(-1,64),f(1,64)],[f(1,2),f(1,2)]
+    theta=f(0);nodes=[]
+    ek,eg=abs(sub(terminal[1],f(1,4))),abs(sub(terminal[2],f(1,8)))
+    for x in inputs:
+        z=encoder(x,theta);ys=transitions(z,theta)
+        frozen=[frozen_terminal(terminal,y,theta) for y in ys]
+        boundary=[boundary_value(y,theta) for y in ys]
+        ev=max(abs(sub(v,t)) for v,t in zip(frozen,boundary))
+        pop=population_backup(frozen,terminal[1],terminal[2])
+        v=frozen_root(root,z,theta)
+        require(-1<=v<=0 and all(-1<=u<=0 for u in boundary),"B_VALUE_BOX")
+        local=[(Interval(a)-pop[k]).abs_upper() for a,k in zip((v,root[1],root[2]),("V","K","G"))]
+        require(pop["raw"].lo>ev,"B_CURRENT_BRANCH")
+        zk=mul(mul(f(17,32),ev),mul(2,abs(terminal[1])))
+        zg=mul(mul(f(17,32),ev),add(abs(terminal[1]),abs(terminal[2])))
+        bounds=[add(local[0],div(ev,2)),add(add(local[1],zk),ek),
+                add(add(local[2],zg),div(add(ek,eg),2))]
+        error=add(bounds[2],mul(2,bounds[1]))
+        node={"profile":"B_full_two_inputs/node","x":x,"theta":theta,"z":z,"terminal_states":ys,
+          "frozen_terminal_values":frozen,"boundary_values_for_residual":boundary,
+          "terminal_errors":[ev,ek,eg],"population_backup":pop,
+          "local_residuals":local,"coefficient_perturbations":[zk,zg],
+          "root_bounds":bounds,"encoder_error_bound":error,
+          "no_root_truth_oracle_in_qualification":True}
+        out.append("CERTIFICATES.jsonl",node);nodes.append(node)
+    error=sumq(mul(p,n["encoder_error_bound"]) for p,n in zip(probabilities,nodes))
+    cert={"profile":"B_full_two_inputs","base_theta":theta,"inputs":inputs,"probabilities":probabilities,
+      "gbar":add(root[2],mul(2,root[1])),"Etheta":error,"encoder_J":2,"encoder_J_error":0,
+      "source":"Complete requalification of unchanged actual frozen critics on both declared inputs",
+      "scope":scope("B_full_two_inputs",inputs,probabilities,theta,root,terminal)}
+    out.append("CERTIFICATES.jsonl",cert)
+    return cert
+
+def validate_scope(expected,actual):
+    require(digest(expected)==digest(actual),"STALE_PARAMETER_CERTIFICATE")
+def validate_inputs(required,covered):
+    require(list(required)==list(covered),"MISSING_INITIAL_INPUT")
+def proposal(cert,region,theta,delta,lj=None,known_lj=True):
+    require(known_lj and lj is not None,"UNKNOWN_SEGMENT_LJ")
+    require(cert["encoder_J_error"] is not None,"UNKNOWN_ENCODER_CHAIN")
+    require(cert["base_theta"]==theta,"STALE_PARAMETER_CERTIFICATE")
+    require(all(region["input_domain"][0]<=x<=region["input_domain"][1] for x in cert["inputs"]),"INPUT_DOMAIN")
+    proposed=add(theta,delta)
+    require(region["theta_domain"][0]<=min(theta,proposed)<=max(theta,proposed)<=region["theta_domain"][1],"SEGMENT_DOMAIN")
+    require(region["raw_lower"]>0,"UNPROVED_BRANCH_SEGMENT")
+    require(lj==region["LJ"],"UNKNOWN_SEGMENT_LJ")
+    linear=mul(cert["gbar"],delta);error=mul(cert["Etheta"],abs(delta))
+    curvature=div(mul(lj,mul(delta,delta)),2)
+    lower=sub(sub(linear,error),curvature)
+    require(lower>0,"S23_NONPOSITIVE")
+    return {"base_theta":theta,"requested_displacement":delta,"target_theta":proposed,
+        "linear_term":linear,"gradient_error_penalty":error,"curvature_penalty":curvature,
+        "S23_lower":lower,"LJ_entire_segment":lj,
+        "base_certificate_scope_sha256":digest(cert["scope"]),
+        "complete_input_set":cert["inputs"],"strict_segment_certificate":region}
+def true_objective(inputs,probabilities,theta):
+    points=[];total=Interval(0)
+    for x,p in zip(inputs,probabilities):
+        COUNTERS["truth_objective_points"]+=1
+        z=encoder(x,theta);ys=transitions(z,theta)
+        values=[boundary_value(y,theta) for y in ys];b=value_backup(values)
+        mu=add(add(f(-1,2),mul(f(3,8),x)),theta)
+        h=add(add(f(1,16),div(x,8)),mul(f(3,8),theta))
+        require(b["mu"]==mu and b["variance"]==mul(h,h),"TRUE_CURVE_JOIN")
+        total=total+p*b["V"]
+        points.append({"x":x,"probability":p,"theta":theta,"encoder_output":z,
+                       "terminal_states":ys,"terminal_values":values,"backup":b})
+    return {"theta":theta,"points":points,"J":total,"role":"Comparison after proposal formed; never a training label"}
+def actual_update(state,target,requested):
+    old=state["theta"];actual=sub(target,old)
+    require(actual==requested,"ACTUAL_DISPLACEMENT_MISMATCH")
+    state["theta"]=target;COUNTERS["physical_parameter_updates"]+=1
+    return actual
+def run_case(out,cert,region,root,terminal,parent=None):
+    state={"theta":cert["base_theta"]}
+    current=scope(cert["profile"],cert["inputs"],cert["probabilities"],state["theta"],root,terminal)
+    validate_scope(cert["scope"],current)
+    proposed=proposal(cert,region,state["theta"],f(1,16),region["LJ"])
+    out.append("UPDATE_TRACE.jsonl",{"profile":cert["profile"],"phase":"before",
+        "physical_theta":state["theta"],"proposal":proposed,"critic_weights_changed":False})
+    before=true_objective(cert["inputs"],cert["probabilities"],state["theta"])
+    if parent is not None:
+        old=saved_interval(parent["truth_oracle_comparison_only"]["V"])
+        actual=before["points"][0]["backup"]["V"]
+        require(old.lo==actual.lo and old.hi==actual.hi,"A_BASE_TRUTH_PRIOR_JOIN")
+    delta=actual_update(state,proposed["target_theta"],proposed["requested_displacement"])
+    after=true_objective(cert["inputs"],cert["probabilities"],state["theta"])
+    gain=after["J"]-before["J"]
+    require(gain.lo>=proposed["S23_lower"]>0,"ACTUAL_GAIN_VS_S23")
+    out.append("UPDATE_TRACE.jsonl",{"profile":cert["profile"],"phase":"after",
+        "physical_theta":state["theta"],"actual_displacement":delta,
+        "critic_weights_changed":False,"old_certificate_not_current_after_update":True})
+    out.append("COMPARISONS.jsonl",{"profile":cert["profile"],"before":before,"after":after,
+        "actual_gain":gain,"S23_lower":proposed["S23_lower"],"gain_exceeds_bound":True,
+        "no_true_gradient_used_by_proposal":True,"no_oracle_training_labels":True})
+    return {"cert":cert,"state":state,"before":before,"after":after,"proposal":proposed,"actual_gain":gain}
+
+def expected_error(call,code):
+    observed=None
+    try:call()
+    except QualificationError as error:observed=error.code
+    require(observed==code,"NEGATIVE_GATE_FAILED",code)
+    return observed
+def negatives(out,parent,root,terminal,region,A,B):
+    before_updates=COUNTERS["physical_parameter_updates"]
+    def record(number,name,evidence):
+        out.append("NEGATIVE_CASES.jsonl",{"number":number,"name":name,**evidence})
+    truth=saved_interval(parent["true_full_gradient_reference"])
+    direct=root[2];direct_bound=q(parent["E_root"][2])
+    require(sub(truth.lo,direct)>direct_bound,"MISSING_ENCODER_NOT_EXPOSED")
+    record(1,"missing_encoder_term",{"incorrect_estimate":direct,"incorrect_error":direct_bound,
+        "full_gradient_reference":truth,"observed":"MISSING_ENCODER_CHAIN"})
+    stale=scope(A["cert"]["profile"],A["cert"]["inputs"],A["cert"]["probabilities"],
+                A["state"]["theta"],root,terminal)
+    observed=expected_error(lambda:validate_scope(A["cert"]["scope"],stale),"STALE_PARAMETER_CERTIFICATE")
+    record(2,"stale_basepoint_after_update",{"observed":observed,"base_theta":0,"actual_theta":A["state"]["theta"]})
+    observed=expected_error(lambda:proposal(A["cert"],region,f(0),f(-1,16),region["LJ"]),"S23_NONPOSITIVE")
+    record(3,"fixed_wrong_direction",{"observed":observed,"displacement":f(-1,16),"mutated":False})
+    observed=expected_error(lambda:proposal(A["cert"],region,f(0),f(1,8),region["LJ"]),"SEGMENT_DOMAIN")
+    record(4,"outside_certified_segment",{"observed":observed,"displacement":f(1,8),"mutated":False})
+    observed=expected_error(lambda:proposal(A["cert"],region,f(0),f(1,16),None),"UNKNOWN_SEGMENT_LJ")
+    record(5,"unknown_whole_segment_curvature",{"observed":observed,"mutated":False})
+    changed=[add(root[0],f(1,1024)),*root[1:]]
+    observed=expected_error(lambda:require(digest(root)==digest(changed),"FROZEN_IDENTITY_CHANGED"),"FROZEN_IDENTITY_CHANGED")
+    record(6,"post_freeze_refit",{"observed":observed,"frozen_sha256":digest(root),"changed_sha256":digest(changed)})
+    observed=expected_error(lambda:validate_inputs(B["cert"]["inputs"],B["cert"]["inputs"][:1]),"MISSING_INITIAL_INPUT")
+    record(7,"missing_input_in_weighted_distribution",{"observed":observed,
+        "required":B["cert"]["inputs"],"covered":B["cert"]["inputs"][:1]})
+    a=f(1,32);positive=div(mul(a,a),2);negative=-positive
+    observed=expected_error(lambda:require(negative>0,"UNPROVED_BRANCH_SEGMENT"),"UNPROVED_BRANCH_SEGMENT")
+    record(8,"positive_endpoints_negative_interior",{"observed":observed,
+        "curve":"Q(t)=(t-a)^2-a^2/2 on [0,2a]","a":a,
+        "endpoint_raw":[positive,positive],"interior_raw":negative,"separate_counterexample":True})
+    step=f(1,16);false_lower=step
+    gain=sub(step,mul(512,mul(step,mul(step,step))))
+    require(gain==f(-1,16)<0<false_lower,"POINT_HESSIAN_COUNTEREXAMPLE")
+    observed=expected_error(lambda:proposal(A["cert"],region,f(0),step,f(0),False),"UNKNOWN_SEGMENT_LJ")
+    record(9,"point_hessian_not_segment_bound",{"observed":observed,"curve":"j(t)=t-512*t^3",
+        "point_jsecond":0,"false_lower_with_L0":false_lower,"actual_gain":gain,
+        "true_segment_L":192,"separate_counterexample":True})
+    observed=expected_error(lambda:actual_update({"theta":f(0)},f(0),f(1,16)),"ACTUAL_DISPLACEMENT_MISMATCH")
+    record(10,"critic_change_not_parameter_update",{"observed":observed,"theta_before":0,"theta_after":0,"claimed_step":f(1,16)})
+    unknown={**A["cert"],"encoder_J_error":None}
+    observed=expected_error(lambda:proposal(unknown,region,f(0),f(1,16),region["LJ"]),"UNKNOWN_ENCODER_CHAIN")
+    record(11,"unknown_encoder_error",{"observed":observed,"filled_with_zero":False})
+    normal=sumq(abs(q(x)) for x in parent["root_fit"]["normal_gradient"])
+    true_error_lower=sub(truth.lo,A["cert"]["gbar"])
+    require(normal<f(1,1<<60) and true_error_lower>f(1,32),"RIDGE_FLOOR_COUNTEREXAMPLE")
+    record(12,"optimization_residual_not_credit_error",{"normal_l1":normal,
+        "actual_full_gradient_error_lower":true_error_lower,"no_extra_training":True})
+    raw0=A["before"]["points"][0]["backup"]["R"]+f(1,2)
+    raw1=A["after"]["points"][0]["backup"]["R"]+f(1,2)
+    require(raw0.hi<0<raw1.lo,"CHANGED_COST_BRANCH_COUNTEREXAMPLE")
+    observed=expected_error(lambda:require(raw0.lo>0 and raw1.lo>0,"UNPROVED_BRANCH_SEGMENT"),"UNPROVED_BRANCH_SEGMENT")
+    record(13,"cost_change_crosses_STOP_boundary",{"observed":observed,"cost":f(1,2),
+        "raw_before":raw0,"raw_after":raw1,"stored_risk_reused_no_new_inverse":True,"mutated":False})
+    changed_law=[f(3,4),f(1,4)]
+    observed=expected_error(lambda:require(A["cert"]["scope"]["law"]==changed_law,"FROZEN_LAW_CHANGED"),"FROZEN_LAW_CHANGED")
+    record(14,"changed_conditional_law",{"observed":observed,"frozen_law":A["cert"]["scope"]["law"],"changed_law":changed_law})
+    require(COUNTERS["physical_parameter_updates"]==before_updates==2,"NEGATIVE_MUTATED_PARAMETER")
+
+EXPECTED={"encoder_evaluations":8,"transition_outcomes":16,"boundary_value_evaluations":16,
+ "frozen_terminal_value_evaluations":4,"frozen_root_value_evaluations":2,"qualification_backups":2,
+ "truth_objective_points":6,"physical_parameter_updates":2,"critic_training_steps":0,
+ "critic_coefficient_updates":0,"AD_calls":0,"fresh_samples":0,"provider_calls":0,
+ "ordinary_ref_writes":0,"certificate_rows":4,"update_trace_rows":4,"comparison_rows":2,"negative_rows":14}
+def main():
+    global START
+    START=time.monotonic()
+    source=Path(__file__).read_bytes()
+    require(len(source)<=256*1024,"SOURCE_CAP")
+    source_pin={"bytes":len(source),"sha256":hashlib.sha256(source).hexdigest()}
+    out=Output();failure=None;status="FAILED_OR_INCOMPLETE"
+    try:
+        out.write("STARTED.json",{"version":VERSION,"source":source_pin,"parent_source":R362_SOURCE_PIN,
+          "parent_C2_row":R362_C2_PIN,"scope":"Actual fixed finite encoder/physical parameter updates from frozen trained critics",
+          "python":sys.version,"executable":sys.executable,"expected":EXPECTED,
+          "numeric_expected":{"sqrt_calls":8,"inverse_calls":8,"inverse_iterations":768},
+          "input_profiles":{"A":[0],"B":["-1/64","1/64"]},"fixed_step":"1/16",
+          "new_critic_training":False,"oracle_training_labels":False,"fresh_sampling":False,
+          "resource_limits":"Inherited, never altered","normal_provider_task_cost_join_required":True,
+          "budgets":{"integer_bits":INTEGER_BITS,"rational_attempts":RATIONAL_ATTEMPTS,
+            "science_seconds":SCIENCE_SECONDS,"finalization_seconds":FINALIZATION_SECONDS,
+            "outer_seconds":OUTER_WALL_SECONDS,"threads":1,"file_bytes":FILE_CAP,"total_bytes":TOTAL_CAP}})
+        parent,root,terminal=validate_parent()
+        root_pin,terminal_pin=digest(root),digest(terminal)
+        region=region_certificate()
+        Acert=qualify_A(out,parent,root,terminal)
+        Bcert=qualify_B(out,root,terminal)
+        # Both basepoint qualifications precede every root true-objective comparison.
+        A=run_case(out,Acert,region,root,terminal,parent)
+        B=run_case(out,Bcert,region,root,terminal)
+        negatives(out,parent,root,terminal,region,A,B)
+        require(digest(root)==root_pin and digest(terminal)==terminal_pin,"CRITIC_WEIGHTS_CHANGED")
+        require(COUNTERS==EXPECTED,"FIXED_MENU_COUNTS")
+        require(WORK["inverse_attempts"]==WORK["inverse_returns"]==8 and WORK["inverse_iterations"]==768
+                and WORK["sqrt_attempts"]==WORK["sqrt_returns"]==8,"NUMERIC_MENU_COUNTS")
+        require(Path(__file__).read_bytes()==source,"SOURCE_CHANGED")
+        status="FINITE_C2_S23_MENU_PASS"
+    except Exception as error:
+        failure={"type":type(error).__name__,"code":getattr(error,"code","UNEXPECTED"),
+                 "detail":str(error)[:4096],"completed_counters":dict(COUNTERS)}
+    try:
+        out.close()
+        out.write("RESULT.json",{"status":status,"source":source_pin,"first_error":failure,
+          "scope":"Two fixed finite input distributions and physical parameter updates, full declared encoder chain",
+          "continuous_domain_scope":"Legality and true Hessian proof on declared rectangle only; gradient error qualified on complete finite input supports",
+          "real_multimodal_encoder_claim":False,"global_parameter_optimality_claim":False,
+          "critic_weights_updated":False,"no_oracle_training_labels":True,
+          "reuse_after_update_requires_new_basepoint_certificate":True})
+        out.write("FAILURE.json",{"first_error":failure,"completed_prefix_preserved":True,
+                                "no_solver_retries_resampling_or_retraining":True})
+        out.write("WORK.json",{"finite_model":COUNTERS,"numeric":WORK,
+          "elapsed_before_receipt":time.monotonic()-START,
+          "counter_scope":"Named finite encoder/transition/boundary/critic evaluations, physical updates and numerical primitives; not all instructions",
+          "actual_provider_cost":"External normal receipt required"})
+        out.write("FINAL_RECEIPT.json",{"status":status,"source":source_pin,
+          "files_fully_read_back_before_receipt":dict(out.pins),"receipt_self_pin":"External final full readback",
+          "normal_provider_task_cost_join_required":True})
+        print(json.dumps({"status":status,"directory":str(out.root),"files":out.pins,"total_bytes":out.total},sort_keys=True))
+    except Exception as error:
+        print(json.dumps({"status":"FINALIZATION_FAILED","first_error":failure,"detail":str(error)[:4096],
+                          "directory":str(out.root),"pins":out.pins},sort_keys=True))
+        return 2
+    return 0 if status=="FINITE_C2_S23_MENU_PASS" else 1
+if __name__=="__main__":
+    raise SystemExit(main())
