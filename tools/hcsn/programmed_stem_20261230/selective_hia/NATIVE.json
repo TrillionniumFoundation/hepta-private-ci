@@ -1,0 +1,163 @@
+{
+ "schema": "hepta.stem.hia.readout.v1",
+ "catalog": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+ "profiles": {
+  "artifact": {
+   "id": "hia-artifact-v1",
+   "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+  },
+  "backend": {
+   "id": "hia-backend-v1",
+   "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+  },
+  "compiler": {
+   "id": "hia-compiler-v1",
+   "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+  },
+  "lowering": {
+   "id": "hia-lowering-v1",
+   "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+  },
+  "plan": {
+   "id": "hia-plan-v1",
+   "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+  },
+  "target": {
+   "id": "hia-target-v1",
+   "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+  },
+  "validation": {
+   "id": "hia-validation-v1",
+   "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+  },
+  "validation_scalar_calls": {
+   "id": "hia-validation_scalar_calls-v1",
+   "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+  }
+ },
+ "workload": "e6d7f320433211488d8be4fce441a8ee0dba8a2bf59dcd6a22ea7392b754956d",
+ "objective": "68888c2e33b3aa3fea336eb5782293f21bcf7ebb76677ff770130b7f838efa6c",
+ "cost": "9342d551eef0c8b25dcb77637c37ad50c304ef1f7999adf2e0f9edb9f4dda68e",
+ "evaluation": "2c8f670b86c6ac70458c520500ab2e9e48301e37c093ce0f64bae6d5eba6fff4",
+ "measurements": "9de0cab9d2baf70ff6ea7a64c19eef03fcd5f1ba41f39d6683e362ae1df3d9b7",
+ "ledger": "d0c7c610dbdc22a6a40311f048af6f4c502d8a774f2ddd935dab3b46ce254412",
+ "outcome": "unchanged",
+ "adopted": false,
+ "metric": "artifact_bytes",
+ "native": true,
+ "notes": {
+  "base": {
+   "core": "e5adbb2fdfdb1139bdc0659da553029af8ef0ba44a8c8cebd044170a9d4dfa8a",
+   "assembly_text": "5a4d5e3fc0e78d23cd727a6972cd9032e1066e4dd0bc60b3b7ad863f9184b983",
+   "artifact": "76d1b7ce0beba096b40118dfec7fc08eeadbf09fd12fe07573c405b93fd7f8d7",
+   "build": "3dd649ab5ec73a10be9190430d49cf42b375bd31466b17c9abda4c1b8a3632cd",
+   "codegen": "hia-direct",
+   "llvm": false,
+   "external_assembler": false,
+   "linker": true,
+   "bytes": 13712,
+   "text_bytes": 572,
+   "ver": {
+    "canonical_lowering": {
+     "receipt": "01e55dfa2c290eea3b0c842c546aad0c56a079f7e619a1cfeb9f7c29ec8e1fd2",
+     "checks": [
+      {
+       "claim": "core_admission",
+       "status": "proved",
+       "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim"
+      },
+      {
+       "claim": "lowering_refinement",
+       "status": "unsupported",
+       "domain": "Whole Core-to-x86 refinement of canonical lowering is not proved by this profile"
+      }
+     ]
+    },
+    "emitted_native": {
+     "receipt": "8090e6c5e7601c2916533d02466f71abd843accde449d1bffcaa82cf25514fb4",
+     "checks": [
+      {
+       "claim": "encoding_check",
+       "status": "proved",
+       "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim"
+      },
+      {
+       "claim": "lowering_refinement",
+       "status": "proved",
+       "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions."
+      }
+     ]
+    }
+   },
+   "completed_cases": 480,
+   "measured_calls": 1920,
+   "mismatched": 0,
+   "total_native_ns": "3968057",
+   "observations": 480
+  },
+  "fast": {
+   "core": "e7032840912953f6a1c4ae8c48956c14082a86b1b3d660ce7e208577db6c7f97",
+   "assembly_text": "0199762517e3ac8e2e237c4c0f384094a128e1469373192d717b4276b152107e",
+   "artifact": "275a19f2eda032a8c3cc125cf5a12568d8506a32382dd4095b2bda840d987589",
+   "build": "5080e58f3f8dd45f6572f7a6df1c1415027e070edde83d8e32506a588838a1a9",
+   "codegen": "hia-direct",
+   "llvm": false,
+   "external_assembler": false,
+   "linker": true,
+   "bytes": 13712,
+   "text_bytes": 508,
+   "ver": {
+    "canonical_lowering": {
+     "receipt": "610802ef687cd92acd8cca824d0ecac93aba79d8b722dad5e6285340449e393b",
+     "checks": [
+      {
+       "claim": "core_admission",
+       "status": "proved",
+       "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim"
+      },
+      {
+       "claim": "lowering_refinement",
+       "status": "unsupported",
+       "domain": "Whole Core-to-x86 refinement of canonical lowering is not proved by this profile"
+      }
+     ]
+    },
+    "core_equivalence": {
+     "receipt": "e039f66b796768b82a34eaafaf887f5d1b26c816030155b55fa6ef75d5f15148",
+     "checks": [
+      {
+       "claim": "core_admission",
+       "status": "proved",
+       "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim"
+      },
+      {
+       "claim": "behavior_equivalence",
+       "status": "proved",
+       "domain": "explicit primitive v8/v9; scalar-only functions and CFG; checked/wrapping integer semantics; unchanged acyclic scalar calls"
+      }
+     ]
+    },
+    "emitted_native": {
+     "receipt": "f0f24384868529a173f10899bffd789401f3d9008fbf7fb75784330cb3739700",
+     "checks": [
+      {
+       "claim": "encoding_check",
+       "status": "proved",
+       "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim"
+      },
+      {
+       "claim": "lowering_refinement",
+       "status": "proved",
+       "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions."
+      }
+     ]
+    }
+   },
+   "completed_cases": 480,
+   "measured_calls": 1920,
+   "mismatched": 0,
+   "total_native_ns": "3926071",
+   "observations": 480
+  }
+ }
+}
