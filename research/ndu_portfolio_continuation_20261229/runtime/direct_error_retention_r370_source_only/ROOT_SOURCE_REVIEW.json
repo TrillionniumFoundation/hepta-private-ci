@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.r370.root_runtime_failure_retention_source_review.v1",
+  "status": "PASS_SOURCE_REVIEW_UNRUN_RUST",
+  "fixed_repository": "TrillionniumFoundation/hepta-runtime",
+  "fixed_ref": "41091c355af0eb91dc3d9eff1bc72ef3944e4ac2",
+  "installed_runtime_identity": null,
+  "bundle": {
+    "git_blob": "81edd473aa5b8dc8a8172f8eb8fffe89aca46e94",
+    "bytes": 921129,
+    "sha256": "f606a2d674ca4a337aab08c838ef1f40c06564561ba3c41c416d0fc3fe336eab"
+  },
+  "root_saved_byte_checks": 383,
+  "root_failed": 0,
+  "changed_files": 8,
+  "review_scope": [
+    "All changed production hunks",
+    "Complete new diagnostic module",
+    "Complete 25 new pure test sources",
+    "Two enhanced existing test methods",
+    "Source-only report and normal qualification plan"
+  ],
+  "unchanged_body_semantic_reread_claim": false,
+  "root_missing_parent_body_from_bundle": [
+    "src/mcp/runtime/request_results.rs"
+  ],
+  "new_pure_tests": 25,
+  "retained_direct_methods": 17,
+  "rust_builds": 0,
+  "rust_tests": 0,
+  "installs": 0,
+  "H_processes": 0,
+  "root_review_findings": [
+    "Primary and cleanup errors retained separately; four-way owner result handling preserves success/failure distinctions.",
+    "Safe diagnostic snapshot serializes bounded categories/errno/status only; original error objects are held, but arbitrary external concrete downcasts may change.",
+    "Launch/retirement unknown and no-replay semantics remain unchanged. Old lost transport error and installed source identity are not reconstructed.",
+    "Normal Rust/release gates and all applicable callers remain unqualified. This package is not a live recovery or service installation."
+  ]
+}
