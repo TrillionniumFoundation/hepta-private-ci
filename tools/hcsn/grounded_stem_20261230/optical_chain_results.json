@@ -1,0 +1,1450 @@
+{
+  "frozen": {
+    "optical": "dcc14b2cf43561b77ed2bf57e3b8dbb8aebeba55cff4d78f40c42ead93119e4c",
+    "pen": "3e4024d7eab3c6e6ae79c7f5860686276f85c5ca9d6e4f524add204cbf3df97b",
+    "vowel": "c34e7b7007cf026af0423878cf62496aeb2635b33c2e121b5b6041ff6db772dc"
+  },
+  "interpretation": [
+    "All routing uses only pixels. No fitting. This is a seen set, with no human listening test.",
+    "Static arm uses static geometric image readout, linear fade, direct motion latch and plain_dp_static_and_dtw.",
+    "Other arms use HCSN fades and motion with edited_and_pen. Per-arm comparisons reuse identical emitted arrays.",
+    "External Rust pen verifier uses historical trained weights. It is never used to select a route.",
+    "Simulated seconds, origin zero. No device, microphone, waveform file or external action.",
+    "Strict success requires a correct input and two matching decodes. The denominator includes suppressed cases."
+  ],
+  "native_external_check": {
+    "allowed_winner_count": 8,
+    "cargo_lock_sha256": "6d2e507447b9a56ff074f1f25c840fe6eb25abcb23b6f121b8d3f622947bb3e6",
+    "commit": "fad954b410ee4e7e320c9e6880d1243e584e5a3a",
+    "exact_class": 8,
+    "exact_spike_counts": 8,
+    "max_abs_logit_error": 0,
+    "n": 8,
+    "pins": {
+      "hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "hepta-neuron/fixtures/hcsn-pen-phase-v1.bin": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "hepta-neuron/src/hcsn_pen_phase.rs": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "hepta-types/src/digest.rs": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    "reader_rs_sha256": "4743275c531694c68771aa4d3d5a49d6c3e169cdb589e96cc13e2177608870dc",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "outputs_sha256": {
+    "agreement": "de0f13dcac24429ffc6b346c1813e696f79e2de5d3b8dac07e41b3165f4fa3f7",
+    "scan_theta": "ebac79eb10b68bfc277ce48cc2d293fb414eb9bafad3754504dfca25b8c79691",
+    "static": "9707d47c5bb3b6d4b06dc2d61e413eb2824cddbfd8081365a3672d9c09b96cd7"
+  },
+  "physical_playback_or_actions": 0,
+  "prior_inputs": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+  "program_sha256": "845edffb814970038d3fa90258dc68cdc9ec5a33b26cfd7d76b89ba066b04b48",
+  "repeat_cautious_identical": 1514,
+  "reused_uci_80": true,
+  "routes": {
+    "agreement": {
+      "by_digit": {
+        "edited_and_external": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 113,
+            "inputs": 182,
+            "intent_right": 113,
+            "issued": 145,
+            "wrong_coherence": 32
+          },
+          "2": {
+            "all_right": 130,
+            "inputs": 177,
+            "intent_right": 130,
+            "issued": 147,
+            "wrong_coherence": 17
+          },
+          "3": {
+            "all_right": 148,
+            "inputs": 183,
+            "intent_right": 148,
+            "issued": 160,
+            "wrong_coherence": 10
+          },
+          "4": {
+            "all_right": 150,
+            "inputs": 181,
+            "intent_right": 150,
+            "issued": 166,
+            "wrong_coherence": 16
+          },
+          "5": {
+            "all_right": 0,
+            "inputs": 182,
+            "intent_right": 127,
+            "issued": 139,
+            "wrong_coherence": 12
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 180,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 155,
+            "inputs": 179,
+            "intent_right": 155,
+            "issued": 163,
+            "wrong_coherence": 8
+          },
+          "8": {
+            "all_right": 109,
+            "inputs": 174,
+            "intent_right": 109,
+            "issued": 132,
+            "wrong_coherence": 23
+          },
+          "9": {
+            "all_right": 56,
+            "inputs": 180,
+            "intent_right": 56,
+            "issued": 104,
+            "wrong_coherence": 36
+          }
+        },
+        "edited_and_pen": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 113,
+            "inputs": 182,
+            "intent_right": 113,
+            "issued": 145,
+            "wrong_coherence": 32
+          },
+          "2": {
+            "all_right": 130,
+            "inputs": 177,
+            "intent_right": 130,
+            "issued": 147,
+            "wrong_coherence": 17
+          },
+          "3": {
+            "all_right": 148,
+            "inputs": 183,
+            "intent_right": 148,
+            "issued": 160,
+            "wrong_coherence": 12
+          },
+          "4": {
+            "all_right": 150,
+            "inputs": 181,
+            "intent_right": 150,
+            "issued": 166,
+            "wrong_coherence": 16
+          },
+          "5": {
+            "all_right": 127,
+            "inputs": 182,
+            "intent_right": 127,
+            "issued": 139,
+            "wrong_coherence": 12
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 180,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 155,
+            "inputs": 179,
+            "intent_right": 155,
+            "issued": 163,
+            "wrong_coherence": 8
+          },
+          "8": {
+            "all_right": 109,
+            "inputs": 174,
+            "intent_right": 109,
+            "issued": 132,
+            "wrong_coherence": 23
+          },
+          "9": {
+            "all_right": 56,
+            "inputs": 180,
+            "intent_right": 56,
+            "issued": 104,
+            "wrong_coherence": 48
+          }
+        },
+        "plain_dp_static_and_dtw": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 113,
+            "inputs": 182,
+            "intent_right": 113,
+            "issued": 145,
+            "wrong_coherence": 32
+          },
+          "2": {
+            "all_right": 130,
+            "inputs": 177,
+            "intent_right": 130,
+            "issued": 147,
+            "wrong_coherence": 17
+          },
+          "3": {
+            "all_right": 148,
+            "inputs": 183,
+            "intent_right": 148,
+            "issued": 160,
+            "wrong_coherence": 12
+          },
+          "4": {
+            "all_right": 150,
+            "inputs": 181,
+            "intent_right": 150,
+            "issued": 166,
+            "wrong_coherence": 16
+          },
+          "5": {
+            "all_right": 127,
+            "inputs": 182,
+            "intent_right": 127,
+            "issued": 139,
+            "wrong_coherence": 12
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 180,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 155,
+            "inputs": 179,
+            "intent_right": 155,
+            "issued": 163,
+            "wrong_coherence": 8
+          },
+          "8": {
+            "all_right": 109,
+            "inputs": 174,
+            "intent_right": 109,
+            "issued": 132,
+            "wrong_coherence": 23
+          },
+          "9": {
+            "all_right": 56,
+            "inputs": 180,
+            "intent_right": 56,
+            "issued": 104,
+            "wrong_coherence": 48
+          }
+        }
+      },
+      "generation": {
+        "audio_samples": 4932845,
+        "condition_counts": [
+          128,
+          110,
+          125,
+          106,
+          151,
+          124,
+          133,
+          111,
+          143,
+          130,
+          126,
+          127
+        ],
+        "episodes": 1514,
+        "pen_frames": 386922,
+        "unique_output_digest_count": 120,
+        "unique_pen_packets": 10
+      },
+      "issued": 1514,
+      "kinematics": {
+        "failed": {
+          "acceleration": 0,
+          "acceleration_ratio": 0,
+          "contact_errors": 0,
+          "duration": 0,
+          "junction_acceleration": 0,
+          "junction_position": 0,
+          "junction_velocity": 0,
+          "position": 0,
+          "speed_ratio": 0,
+          "start": 0,
+          "velocity": 0
+        },
+        "joint": 1514,
+        "n": 1514,
+        "worst": {
+          "acceleration": 5.845590651018725e-15,
+          "acceleration_ratio": 0.7564149031870564,
+          "contact_errors": 0,
+          "duration": 2.220446049250313e-16,
+          "junction_acceleration": 0.0,
+          "junction_position": 1.4648213755271159e-16,
+          "junction_velocity": 0.0,
+          "position": 8.644125458514252e-16,
+          "speed_ratio": 0.9903050506781605,
+          "start": 0.0,
+          "velocity": 3.741287897398256e-15
+        }
+      },
+      "primary": "edited_and_pen",
+      "reads": {
+        "edited_and_external": {
+          "accuracy_all_images": 0.6783528102392877,
+          "agree": 1373,
+          "agree_wrong_image": 154,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 175,
+          "all_correct_given_issued": 0.8051519154557464,
+          "all_stages_correct": 1219,
+          "audio_matches_image": 1346,
+          "audio_matches_intent": 1514,
+          "both_faithful_given_right_input": 0.9056463595839525,
+          "both_match_image": 1219,
+          "both_match_intent": 1373,
+          "intent_correct": 1346,
+          "issued": 1514,
+          "motion_matches_image": 1231,
+          "motion_matches_intent": 1373,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 127,
+          "truth_given_agreement": 0.887836853605244,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 154
+        },
+        "edited_and_pen": {
+          "accuracy_all_images": 0.7490261547022816,
+          "agree": 1514,
+          "agree_wrong_image": 168,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 179,
+          "all_correct_given_issued": 0.8890356671070013,
+          "all_stages_correct": 1346,
+          "audio_matches_image": 1346,
+          "audio_matches_intent": 1514,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1346,
+          "both_match_intent": 1514,
+          "intent_correct": 1346,
+          "issued": 1514,
+          "motion_matches_image": 1346,
+          "motion_matches_intent": 1514,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8890356671070013,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 168
+        },
+        "original_voice_and_external": {
+          "accuracy_all_images": 0.6126878130217028,
+          "agree": 1254,
+          "agree_wrong_image": 153,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 174,
+          "all_correct_given_issued": 0.7272126816380449,
+          "all_stages_correct": 1101,
+          "audio_matches_image": 1228,
+          "audio_matches_intent": 1395,
+          "both_faithful_given_right_input": 0.8179791976225854,
+          "both_match_image": 1101,
+          "both_match_intent": 1254,
+          "intent_correct": 1346,
+          "issued": 1514,
+          "motion_matches_image": 1231,
+          "motion_matches_intent": 1373,
+          "right_input_lost_audio_only": 118,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 127,
+          "truth_given_agreement": 0.8779904306220095,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 153
+        },
+        "original_voice_and_pen": {
+          "accuracy_all_images": 0.6833611574846967,
+          "agree": 1395,
+          "agree_wrong_image": 167,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 178,
+          "all_correct_given_issued": 0.8110964332892999,
+          "all_stages_correct": 1228,
+          "audio_matches_image": 1228,
+          "audio_matches_intent": 1395,
+          "both_faithful_given_right_input": 0.912332838038633,
+          "both_match_image": 1228,
+          "both_match_intent": 1395,
+          "intent_correct": 1346,
+          "issued": 1514,
+          "motion_matches_image": 1346,
+          "motion_matches_intent": 1514,
+          "right_input_lost_audio_only": 118,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8802867383512545,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 167
+        },
+        "plain_dp_static_and_dtw": {
+          "accuracy_all_images": 0.7490261547022816,
+          "agree": 1514,
+          "agree_wrong_image": 168,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 179,
+          "all_correct_given_issued": 0.8890356671070013,
+          "all_stages_correct": 1346,
+          "audio_matches_image": 1346,
+          "audio_matches_intent": 1514,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1346,
+          "both_match_intent": 1514,
+          "intent_correct": 1346,
+          "issued": 1514,
+          "motion_matches_image": 1346,
+          "motion_matches_intent": 1514,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8890356671070013,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 168
+        }
+      },
+      "suppressed": 283,
+      "symbolic_identity": {
+        "agree": 1514,
+        "agree_wrong_image": 168,
+        "agree_wrong_intent": 0,
+        "agreements_if_audio_shifted_one_issued_event": 179,
+        "all_correct_given_issued": 0.8890356671070013,
+        "all_stages_correct": 1346,
+        "audio_matches_image": 1346,
+        "audio_matches_intent": 1514,
+        "both_faithful_given_right_input": 1.0,
+        "both_match_image": 1346,
+        "both_match_intent": 1514,
+        "intent_correct": 1346,
+        "issued": 1514,
+        "motion_matches_image": 1346,
+        "motion_matches_intent": 1514,
+        "right_input_lost_audio_only": 0,
+        "right_input_lost_both": 0,
+        "right_input_lost_motion_only": 0,
+        "truth_given_agreement": 0.8890356671070013,
+        "wrong_input_accidentally_corrected_twice": 0,
+        "wrong_input_repeated_faithfully": 168
+      },
+      "timing": {
+        "chord_speed_lower_bound_s": {
+          "max": 4.425906251582542,
+          "mean": 3.336186630537753,
+          "median": 3.4590955629194213,
+          "min": 1.869704542210123,
+          "p95": 4.425906251582542
+        },
+        "common_start_end_within_tolerance": 0,
+        "duration_overlap_iou": {
+          "max": 0.10059574756577298,
+          "mean": 0.04570169033881148,
+          "median": 0.04038112108389356,
+          "min": 0.018725845732518943,
+          "p95": 0.09569528317275398
+        },
+        "impossible_even_without_pauses_at_speed_cap": 1514,
+        "least_possible_max_skew_s": {
+          "max": 6.9740930423148235,
+          "mean": 4.721697286672702,
+          "median": 4.7713066845820835,
+          "min": 2.293357035882591,
+          "p95": 6.928593042314823
+        },
+        "movement_s": {
+          "max": 14.224186084629647,
+          "mean": 9.850663810465617,
+          "median": 9.840613369164167,
+          "min": 5.072089071765182,
+          "p95": 14.224186084629647
+        },
+        "optimal_translation_both_within_tolerance": 0,
+        "same_start_end_skew_s": {
+          "max": 13.948186084629647,
+          "mean": 9.443394573345405,
+          "median": 9.542613369164167,
+          "min": 4.586714071765182,
+          "p95": 13.857186084629646
+        },
+        "speech_covered_if_started_together": 1514,
+        "speech_s": {
+          "max": 0.690625,
+          "mean": 0.4072692371202114,
+          "median": 0.397375,
+          "min": 0.224,
+          "p95": 0.646625
+        }
+      },
+      "total": 1797
+    },
+    "scan_theta": {
+      "by_digit": {
+        "edited_and_external": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 123,
+            "inputs": 182,
+            "intent_right": 123,
+            "issued": 182,
+            "wrong_coherence": 59
+          },
+          "2": {
+            "all_right": 150,
+            "inputs": 177,
+            "intent_right": 150,
+            "issued": 177,
+            "wrong_coherence": 27
+          },
+          "3": {
+            "all_right": 159,
+            "inputs": 183,
+            "intent_right": 159,
+            "issued": 183,
+            "wrong_coherence": 20
+          },
+          "4": {
+            "all_right": 156,
+            "inputs": 181,
+            "intent_right": 156,
+            "issued": 181,
+            "wrong_coherence": 25
+          },
+          "5": {
+            "all_right": 0,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 181,
+            "wrong_coherence": 32
+          },
+          "6": {
+            "all_right": 181,
+            "inputs": 181,
+            "intent_right": 181,
+            "issued": 181,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 74,
+            "inputs": 180,
+            "intent_right": 74,
+            "issued": 180,
+            "wrong_coherence": 76
+          }
+        },
+        "edited_and_pen": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 123,
+            "inputs": 182,
+            "intent_right": 123,
+            "issued": 182,
+            "wrong_coherence": 59
+          },
+          "2": {
+            "all_right": 150,
+            "inputs": 177,
+            "intent_right": 150,
+            "issued": 177,
+            "wrong_coherence": 27
+          },
+          "3": {
+            "all_right": 159,
+            "inputs": 183,
+            "intent_right": 159,
+            "issued": 183,
+            "wrong_coherence": 24
+          },
+          "4": {
+            "all_right": 156,
+            "inputs": 181,
+            "intent_right": 156,
+            "issued": 181,
+            "wrong_coherence": 25
+          },
+          "5": {
+            "all_right": 149,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 181,
+            "wrong_coherence": 32
+          },
+          "6": {
+            "all_right": 181,
+            "inputs": 181,
+            "intent_right": 181,
+            "issued": 181,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 74,
+            "inputs": 180,
+            "intent_right": 74,
+            "issued": 180,
+            "wrong_coherence": 106
+          }
+        },
+        "plain_dp_static_and_dtw": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 123,
+            "inputs": 182,
+            "intent_right": 123,
+            "issued": 182,
+            "wrong_coherence": 59
+          },
+          "2": {
+            "all_right": 150,
+            "inputs": 177,
+            "intent_right": 150,
+            "issued": 177,
+            "wrong_coherence": 27
+          },
+          "3": {
+            "all_right": 159,
+            "inputs": 183,
+            "intent_right": 159,
+            "issued": 183,
+            "wrong_coherence": 24
+          },
+          "4": {
+            "all_right": 156,
+            "inputs": 181,
+            "intent_right": 156,
+            "issued": 181,
+            "wrong_coherence": 25
+          },
+          "5": {
+            "all_right": 149,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 181,
+            "wrong_coherence": 32
+          },
+          "6": {
+            "all_right": 181,
+            "inputs": 181,
+            "intent_right": 181,
+            "issued": 181,
+            "wrong_coherence": 0
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 74,
+            "inputs": 180,
+            "intent_right": 74,
+            "issued": 180,
+            "wrong_coherence": 106
+          }
+        }
+      },
+      "generation": {
+        "audio_samples": 5819611,
+        "condition_counts": [
+          160,
+          133,
+          148,
+          132,
+          175,
+          147,
+          161,
+          130,
+          165,
+          148,
+          149,
+          148
+        ],
+        "episodes": 1796,
+        "pen_frames": 461988,
+        "unique_output_digest_count": 120,
+        "unique_pen_packets": 10
+      },
+      "issued": 1796,
+      "kinematics": {
+        "failed": {
+          "acceleration": 0,
+          "acceleration_ratio": 0,
+          "contact_errors": 0,
+          "duration": 0,
+          "junction_acceleration": 0,
+          "junction_position": 0,
+          "junction_velocity": 0,
+          "position": 0,
+          "speed_ratio": 0,
+          "start": 0,
+          "velocity": 0
+        },
+        "joint": 1796,
+        "n": 1796,
+        "worst": {
+          "acceleration": 5.845590651018725e-15,
+          "acceleration_ratio": 0.7564149031870564,
+          "contact_errors": 0,
+          "duration": 2.220446049250313e-16,
+          "junction_acceleration": 0.0,
+          "junction_position": 1.4648213755271159e-16,
+          "junction_velocity": 0.0,
+          "position": 8.644125458514252e-16,
+          "speed_ratio": 0.9903050506781605,
+          "start": 0.0,
+          "velocity": 3.741287897398256e-15
+        }
+      },
+      "primary": "edited_and_pen",
+      "reads": {
+        "edited_and_external": {
+          "accuracy_all_images": 0.7345575959933222,
+          "agree": 1613,
+          "agree_wrong_image": 293,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 203,
+          "all_correct_given_issued": 0.734966592427617,
+          "all_stages_correct": 1320,
+          "audio_matches_image": 1469,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 0.89857045609258,
+          "both_match_image": 1320,
+          "both_match_intent": 1613,
+          "intent_correct": 1469,
+          "issued": 1796,
+          "motion_matches_image": 1350,
+          "motion_matches_intent": 1613,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 149,
+          "truth_given_agreement": 0.8183508989460633,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 293
+        },
+        "edited_and_pen": {
+          "accuracy_all_images": 0.8174735670562048,
+          "agree": 1796,
+          "agree_wrong_image": 327,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 207,
+          "all_correct_given_issued": 0.8179287305122495,
+          "all_stages_correct": 1469,
+          "audio_matches_image": 1469,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1469,
+          "both_match_intent": 1796,
+          "intent_correct": 1469,
+          "issued": 1796,
+          "motion_matches_image": 1469,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8179287305122495,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 327
+        },
+        "original_voice_and_external": {
+          "accuracy_all_images": 0.6583194212576516,
+          "agree": 1469,
+          "agree_wrong_image": 286,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 208,
+          "all_correct_given_issued": 0.6586859688195991,
+          "all_stages_correct": 1183,
+          "audio_matches_image": 1334,
+          "audio_matches_intent": 1652,
+          "both_faithful_given_right_input": 0.8053097345132744,
+          "both_match_image": 1183,
+          "both_match_intent": 1469,
+          "intent_correct": 1469,
+          "issued": 1796,
+          "motion_matches_image": 1350,
+          "motion_matches_intent": 1613,
+          "right_input_lost_audio_only": 137,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 149,
+          "truth_given_agreement": 0.8053097345132744,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 286
+        },
+        "original_voice_and_pen": {
+          "accuracy_all_images": 0.7412353923205343,
+          "agree": 1652,
+          "agree_wrong_image": 320,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 212,
+          "all_correct_given_issued": 0.7416481069042317,
+          "all_stages_correct": 1332,
+          "audio_matches_image": 1334,
+          "audio_matches_intent": 1652,
+          "both_faithful_given_right_input": 0.9067392784206944,
+          "both_match_image": 1332,
+          "both_match_intent": 1652,
+          "intent_correct": 1469,
+          "issued": 1796,
+          "motion_matches_image": 1469,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 137,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8062953995157385,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 320
+        },
+        "plain_dp_static_and_dtw": {
+          "accuracy_all_images": 0.8174735670562048,
+          "agree": 1796,
+          "agree_wrong_image": 327,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 207,
+          "all_correct_given_issued": 0.8179287305122495,
+          "all_stages_correct": 1469,
+          "audio_matches_image": 1469,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1469,
+          "both_match_intent": 1796,
+          "intent_correct": 1469,
+          "issued": 1796,
+          "motion_matches_image": 1469,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8179287305122495,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 327
+        }
+      },
+      "suppressed": 1,
+      "symbolic_identity": {
+        "agree": 1796,
+        "agree_wrong_image": 327,
+        "agree_wrong_intent": 0,
+        "agreements_if_audio_shifted_one_issued_event": 207,
+        "all_correct_given_issued": 0.8179287305122495,
+        "all_stages_correct": 1469,
+        "audio_matches_image": 1469,
+        "audio_matches_intent": 1796,
+        "both_faithful_given_right_input": 1.0,
+        "both_match_image": 1469,
+        "both_match_intent": 1796,
+        "intent_correct": 1469,
+        "issued": 1796,
+        "motion_matches_image": 1469,
+        "motion_matches_intent": 1796,
+        "right_input_lost_audio_only": 0,
+        "right_input_lost_both": 0,
+        "right_input_lost_motion_only": 0,
+        "truth_given_agreement": 0.8179287305122495,
+        "wrong_input_accidentally_corrected_twice": 0,
+        "wrong_input_repeated_faithfully": 327
+      },
+      "timing": {
+        "chord_speed_lower_bound_s": {
+          "max": 4.425906251582542,
+          "mean": 3.3574721118695217,
+          "median": 3.4590955629194213,
+          "min": 1.869704542210123,
+          "p95": 4.425906251582542
+        },
+        "common_start_end_within_tolerance": 0,
+        "duration_overlap_iou": {
+          "max": 0.10059574756577298,
+          "mean": 0.045046124602283195,
+          "median": 0.03739159362030764,
+          "min": 0.018725845732518943,
+          "p95": 0.09569528317275398
+        },
+        "impossible_even_without_pauses_at_speed_cap": 1796,
+        "least_possible_max_skew_s": {
+          "max": 6.9740930423148235,
+          "mean": 4.770876920324183,
+          "median": 4.808306684582083,
+          "min": 2.293357035882591,
+          "p95": 6.928593042314823
+        },
+        "movement_s": {
+          "max": 14.224186084629647,
+          "mean": 9.946793581739678,
+          "median": 9.840613369164167,
+          "min": 5.072089071765182,
+          "p95": 14.224186084629647
+        },
+        "optimal_translation_both_within_tolerance": 0,
+        "same_start_end_skew_s": {
+          "max": 13.948186084629647,
+          "mean": 9.541753840648367,
+          "median": 9.616613369164167,
+          "min": 4.586714071765182,
+          "p95": 13.857186084629646
+        },
+        "speech_covered_if_started_together": 1796,
+        "speech_s": {
+          "max": 0.690625,
+          "mean": 0.405039741091314,
+          "median": 0.397375,
+          "min": 0.224,
+          "p95": 0.646625
+        }
+      },
+      "total": 1797
+    },
+    "static": {
+      "by_digit": {
+        "edited_and_external": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 124,
+            "inputs": 182,
+            "intent_right": 124,
+            "issued": 181,
+            "wrong_coherence": 57
+          },
+          "2": {
+            "all_right": 153,
+            "inputs": 177,
+            "intent_right": 153,
+            "issued": 177,
+            "wrong_coherence": 24
+          },
+          "3": {
+            "all_right": 157,
+            "inputs": 183,
+            "intent_right": 157,
+            "issued": 183,
+            "wrong_coherence": 21
+          },
+          "4": {
+            "all_right": 158,
+            "inputs": 181,
+            "intent_right": 158,
+            "issued": 181,
+            "wrong_coherence": 23
+          },
+          "5": {
+            "all_right": 0,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 182,
+            "wrong_coherence": 33
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 181,
+            "wrong_coherence": 1
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 72,
+            "inputs": 180,
+            "intent_right": 72,
+            "issued": 180,
+            "wrong_coherence": 76
+          }
+        },
+        "edited_and_pen": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 124,
+            "inputs": 182,
+            "intent_right": 124,
+            "issued": 181,
+            "wrong_coherence": 57
+          },
+          "2": {
+            "all_right": 153,
+            "inputs": 177,
+            "intent_right": 153,
+            "issued": 177,
+            "wrong_coherence": 24
+          },
+          "3": {
+            "all_right": 157,
+            "inputs": 183,
+            "intent_right": 157,
+            "issued": 183,
+            "wrong_coherence": 26
+          },
+          "4": {
+            "all_right": 158,
+            "inputs": 181,
+            "intent_right": 158,
+            "issued": 181,
+            "wrong_coherence": 23
+          },
+          "5": {
+            "all_right": 149,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 182,
+            "wrong_coherence": 33
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 181,
+            "wrong_coherence": 1
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 72,
+            "inputs": 180,
+            "intent_right": 72,
+            "issued": 180,
+            "wrong_coherence": 108
+          }
+        },
+        "plain_dp_static_and_dtw": {
+          "0": {
+            "all_right": 178,
+            "inputs": 178,
+            "intent_right": 178,
+            "issued": 178,
+            "wrong_coherence": 0
+          },
+          "1": {
+            "all_right": 124,
+            "inputs": 182,
+            "intent_right": 124,
+            "issued": 181,
+            "wrong_coherence": 57
+          },
+          "2": {
+            "all_right": 153,
+            "inputs": 177,
+            "intent_right": 153,
+            "issued": 177,
+            "wrong_coherence": 24
+          },
+          "3": {
+            "all_right": 157,
+            "inputs": 183,
+            "intent_right": 157,
+            "issued": 183,
+            "wrong_coherence": 26
+          },
+          "4": {
+            "all_right": 158,
+            "inputs": 181,
+            "intent_right": 158,
+            "issued": 181,
+            "wrong_coherence": 23
+          },
+          "5": {
+            "all_right": 149,
+            "inputs": 182,
+            "intent_right": 149,
+            "issued": 182,
+            "wrong_coherence": 33
+          },
+          "6": {
+            "all_right": 180,
+            "inputs": 181,
+            "intent_right": 180,
+            "issued": 181,
+            "wrong_coherence": 1
+          },
+          "7": {
+            "all_right": 162,
+            "inputs": 179,
+            "intent_right": 162,
+            "issued": 179,
+            "wrong_coherence": 17
+          },
+          "8": {
+            "all_right": 137,
+            "inputs": 174,
+            "intent_right": 137,
+            "issued": 174,
+            "wrong_coherence": 37
+          },
+          "9": {
+            "all_right": 72,
+            "inputs": 180,
+            "intent_right": 72,
+            "issued": 180,
+            "wrong_coherence": 108
+          }
+        }
+      },
+      "generation": {
+        "audio_samples": 5813649,
+        "condition_counts": [
+          160,
+          133,
+          148,
+          132,
+          175,
+          147,
+          161,
+          131,
+          165,
+          147,
+          149,
+          148
+        ],
+        "episodes": 1796,
+        "pen_frames": 462084,
+        "unique_output_digest_count": 120,
+        "unique_pen_packets": 10
+      },
+      "issued": 1796,
+      "kinematics": {
+        "failed": {
+          "acceleration": 0,
+          "acceleration_ratio": 0,
+          "contact_errors": 0,
+          "duration": 0,
+          "junction_acceleration": 0,
+          "junction_position": 0,
+          "junction_velocity": 0,
+          "position": 0,
+          "speed_ratio": 0,
+          "start": 0,
+          "velocity": 0
+        },
+        "joint": 1796,
+        "n": 1796,
+        "worst": {
+          "acceleration": 5.845590651018725e-15,
+          "acceleration_ratio": 0.7564149031870564,
+          "contact_errors": 0,
+          "duration": 2.220446049250313e-16,
+          "junction_acceleration": 0.0,
+          "junction_position": 1.4648213755271159e-16,
+          "junction_velocity": 0.0,
+          "position": 8.644125458514252e-16,
+          "speed_ratio": 0.9903050506781605,
+          "start": 0.0,
+          "velocity": 3.741287897398256e-15
+        }
+      },
+      "primary": "plain_dp_static_and_dtw",
+      "reads": {
+        "edited_and_external": {
+          "accuracy_all_images": 0.7351140790205899,
+          "agree": 1610,
+          "agree_wrong_image": 289,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 202,
+          "all_correct_given_issued": 0.7355233853006682,
+          "all_stages_correct": 1321,
+          "audio_matches_image": 1470,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 0.898639455782313,
+          "both_match_image": 1321,
+          "both_match_intent": 1610,
+          "intent_correct": 1470,
+          "issued": 1796,
+          "motion_matches_image": 1353,
+          "motion_matches_intent": 1610,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 149,
+          "truth_given_agreement": 0.8204968944099379,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 289
+        },
+        "edited_and_pen": {
+          "accuracy_all_images": 0.8180300500834724,
+          "agree": 1796,
+          "agree_wrong_image": 326,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 207,
+          "all_correct_given_issued": 0.8184855233853007,
+          "all_stages_correct": 1470,
+          "audio_matches_image": 1470,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1470,
+          "both_match_intent": 1796,
+          "intent_correct": 1470,
+          "issued": 1796,
+          "motion_matches_image": 1470,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8184855233853007,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 326
+        },
+        "original_voice_and_external": {
+          "accuracy_all_images": 0.657762938230384,
+          "agree": 1464,
+          "agree_wrong_image": 282,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 206,
+          "all_correct_given_issued": 0.6581291759465479,
+          "all_stages_correct": 1182,
+          "audio_matches_image": 1333,
+          "audio_matches_intent": 1650,
+          "both_faithful_given_right_input": 0.8040816326530612,
+          "both_match_image": 1182,
+          "both_match_intent": 1464,
+          "intent_correct": 1470,
+          "issued": 1796,
+          "motion_matches_image": 1353,
+          "motion_matches_intent": 1610,
+          "right_input_lost_audio_only": 139,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 149,
+          "truth_given_agreement": 0.8073770491803278,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 282
+        },
+        "original_voice_and_pen": {
+          "accuracy_all_images": 0.7406789092932665,
+          "agree": 1650,
+          "agree_wrong_image": 319,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 211,
+          "all_correct_given_issued": 0.7410913140311804,
+          "all_stages_correct": 1331,
+          "audio_matches_image": 1333,
+          "audio_matches_intent": 1650,
+          "both_faithful_given_right_input": 0.9054421768707483,
+          "both_match_image": 1331,
+          "both_match_intent": 1650,
+          "intent_correct": 1470,
+          "issued": 1796,
+          "motion_matches_image": 1470,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 139,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8066666666666666,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 319
+        },
+        "plain_dp_static_and_dtw": {
+          "accuracy_all_images": 0.8180300500834724,
+          "agree": 1796,
+          "agree_wrong_image": 326,
+          "agree_wrong_intent": 0,
+          "agreements_if_audio_shifted_one_issued_event": 207,
+          "all_correct_given_issued": 0.8184855233853007,
+          "all_stages_correct": 1470,
+          "audio_matches_image": 1470,
+          "audio_matches_intent": 1796,
+          "both_faithful_given_right_input": 1.0,
+          "both_match_image": 1470,
+          "both_match_intent": 1796,
+          "intent_correct": 1470,
+          "issued": 1796,
+          "motion_matches_image": 1470,
+          "motion_matches_intent": 1796,
+          "right_input_lost_audio_only": 0,
+          "right_input_lost_both": 0,
+          "right_input_lost_motion_only": 0,
+          "truth_given_agreement": 0.8184855233853007,
+          "wrong_input_accidentally_corrected_twice": 0,
+          "wrong_input_repeated_faithfully": 326
+        }
+      },
+      "suppressed": 1,
+      "symbolic_identity": {
+        "agree": 1796,
+        "agree_wrong_image": 326,
+        "agree_wrong_intent": 0,
+        "agreements_if_audio_shifted_one_issued_event": 207,
+        "all_correct_given_issued": 0.8184855233853007,
+        "all_stages_correct": 1470,
+        "audio_matches_image": 1470,
+        "audio_matches_intent": 1796,
+        "both_faithful_given_right_input": 1.0,
+        "both_match_image": 1470,
+        "both_match_intent": 1796,
+        "intent_correct": 1470,
+        "issued": 1796,
+        "motion_matches_image": 1470,
+        "motion_matches_intent": 1796,
+        "right_input_lost_audio_only": 0,
+        "right_input_lost_both": 0,
+        "right_input_lost_motion_only": 0,
+        "truth_given_agreement": 0.8184855233853007,
+        "wrong_input_accidentally_corrected_twice": 0,
+        "wrong_input_repeated_faithfully": 326
+      },
+      "timing": {
+        "chord_speed_lower_bound_s": {
+          "max": 4.425906251582542,
+          "mean": 3.358379866092469,
+          "median": 3.4590955629194213,
+          "min": 1.869704542210123,
+          "p95": 4.425906251582542
+        },
+        "common_start_end_within_tolerance": 0,
+        "duration_overlap_iou": {
+          "max": 0.10059574756577298,
+          "mean": 0.044919477765464684,
+          "median": 0.03739159362030764,
+          "min": 0.018725845732518943,
+          "p95": 0.09569528317275398
+        },
+        "impossible_even_without_pauses_at_speed_cap": 1796,
+        "least_possible_max_skew_s": {
+          "max": 6.9740930423148235,
+          "mean": 4.777401259702778,
+          "median": 4.963264968189988,
+          "min": 2.293357035882591,
+          "p95": 6.928593042314823
+        },
+        "movement_s": {
+          "max": 14.224186084629647,
+          "mean": 9.959427310608232,
+          "median": 10.304529936379977,
+          "min": 5.072089071765182,
+          "p95": 14.224186084629647
+        },
+        "optimal_translation_both_within_tolerance": 0,
+        "same_start_end_skew_s": {
+          "max": 13.948186084629647,
+          "mean": 9.554802519405555,
+          "median": 9.926529936379977,
+          "min": 4.586714071765182,
+          "p95": 13.857186084629646
+        },
+        "speech_covered_if_started_together": 1796,
+        "speech_s": {
+          "max": 0.690625,
+          "mean": 0.4046247912026727,
+          "median": 0.397375,
+          "min": 0.224,
+          "p95": 0.646625
+        }
+      },
+      "total": 1797
+    }
+  },
+  "schema": "optical.multimodal.readback.eval.v1",
+  "timing_tolerance_seconds": 0.05
+}
