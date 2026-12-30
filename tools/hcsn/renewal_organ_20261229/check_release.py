@@ -586,6 +586,16 @@ def check():
             "f8a4f44cbc0cc8fc9a31b5b05257524367e708fa1f0ffd7e073e8671fd44e739","source closure")
     require(all(sha(k)==v for k,v in records["controlled_regression"]["source_sha256"].items()),
             "offline reader versions")
+    text_audit=records["history_text"]
+    require(text_audit["verified_prefix"]==text_audit["queue_length"]==4167 and
+            text_audit["bytes"]==32105401 and text_audit["script_sha256"]==sha("history_text.py")
+            and not text_audit["executed_original_code"] and not text_audit["device_access"],
+            "document inventory")
+    paths=records["results/card_paths"]
+    require(paths["distinct_images"]==4 and len(paths["nodes"])==6 and paths["missing_receipt_detected"]
+            and paths["two_paths"] and paths["content_equal"] and not paths["production_admission"]
+            and paths["active_digest"]==records["weights/card_generations"]["receipt"]["versions"][2],
+            "history vs weights")
     logged=records["results/card_comparison"]
     require(all(sha(k)==v for k,v in logged["sources"].items()),"draft implementation")
     rt=logged["results"]
