@@ -17,6 +17,21 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 
 [三路数字入口](standalone/README_ZH.md)接收轨迹、8×8 栅格和 8 kHz PCM16 的任意非空组合。权重能输出候选或拒绝，离线 HCU1 帧无执行权。英文入口区分七类，无法处理任意语言与请求。通过 base 与 both 选择父权重或局部修订，不能据此执行设备动作。
 
+## 新增的整体验证
+
+| 要验证的能力 | 实现和复验 | 当前边界 |
+|---|---|---|
+| 长历史 | [流式注意力对照](stream_compare/README_ZH.md) · [原始时延范围](stream_compare/TABLES_ZH.md) · [随机生成元与二阶矩](renewal_moments/README_ZH.md) | 可压缩的衰减状态只需 24 字节，化简后的注意力也一样。精确随机键回忆仍需可寻址记忆 |
+| 分裂后改权 | [职责分裂](field_division/README_ZH.md) · [缓存绑定](composition_cache/README_ZH.md) · [跨场景](composition_cache/TRANSFER_ZH.md) | 已知坐标变换可恢复。缓存漏掉权重代次会使 7,706 个更新失效 |
+| 自检和自编辑 | [原型重放](rehearsal/README_ZH.md) · [子集穷举](rehearsal/SUBSETS_ZH.md) · [辅助路径](rehearsal_path/README_ZH.md) · [空对照](rehearsal_null/README_ZH.md) | 内部三条评分规则均未选中满足原联合条件的短路径。事后可行与自主发现不同 |
+| 保留旧接受标签 | [证明与损益](selective_edit/README_ZH.md) · [HIA 与实际机器码](selective_hia/README_ZH.md) | 旧接受全部保持。新增 74 个正确与 20 个错配误接，禁止自行晋级 |
+| 图像迁移 | [同源对照](sensor_baselines/README_ZH.md) · [校准](mnist_replay/GEOMETRY_ZH.md) · [不同采集域](optical_transfer/README_ZH.md) | 校准后 USPS 以 0.5B 读出最高，1B 净少 5 条。所有预设比较均未在两个域同时逐类保护 |
+| 语言动作 | [三语关系](context_edit/README_ZH.md) · [新来源 SGD](context_transfer/README_ZH.md) · [交易否决](context_veto/README_ZH.md) · [SCAN 组合](composition/README_ZH.md) | 三代修改在 SGD 首轮没有改变决策。已知有限命令语法可完全匹配，解释器亦可 |
+| 表格任务 | [WikiSQL](table_cell/README_ZH.md) · [真实 Calc](sheet_organ/README_ZH.md) · [Android](mobile_sheet/README_ZH.md) | 公开问题只检验操作和列。两端 96 个结果均吻合，仅覆盖固定 24 个操作与列组合 |
+| 设备输入与输出 | [桌面](digit_form/README_ZH.md) · [Android](android_form/README_ZH.md) · [错绑](mobile_binding/README_ZH.md) · [六轨](cue_organ/README_ZH.md) · [29 个新键](cue_edit/README_ZH.md) · [口语](cue_speech/README_ZH.md) | 1,440 个时刻为十个预对齐输入组合。原生按钮时序固定，口语读回跨识别器差别明显 |
+
+新增目录的复现命令中，engine 指本目录，data 和 knowledge_weights 是同级实验输入目录。旧命令保留各自实验的原工作目录与依赖要求。所有设备试验使用独立实验目录或测试运行时。没有对用户文档、系统闹钟、生产模型或主分支执行更改。
+
 ## 多感官权重和闭环复验
 
 [小版](knowledge_stem/README_ZH.md)从自写笔画与音素生成 656,640 个 F32 键参数。它不使用前述旧入口的有监督声学读头。另有相同状态核和扩充读出的[三档版本](sensor_tiers/README_ZH.md)。最大版参数近十亿，任务仍只有十个数字。约 4 GB 权重块按代码重建，直接可读的[小型 Q24 权重](knowledge_distill/KEYS.i32.z.base64)与[读出示例](knowledge_distill/README_ZH.md)另行保存。
