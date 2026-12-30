@@ -1,0 +1,255 @@
+--- bfd325/source/ds_run.py
++++ deadline-preservation/source/ds_run.py
+@@ -9,10 +9,11 @@
+ import ds_io as io
+ import ds_storage_snapshot as storage
+ from ds_storage_contract import LAYOUT
++from ds_lifetime import Lifetime, WorkExpired
+ 
+ 
+ def main():
+-    entry=time.monotonic();deadline=None;expired=False;clients=[]
++    entry=time.monotonic();expired=False;clients=[]
+     def hard_exit(*unused):
+         for client in clients:
+             process=getattr(client,'process',None)
+@@ -20,18 +21,20 @@
+                 try:os.kill(process.pid,signal.SIGKILL)
+                 except OSError:pass
+         os._exit(124)
+-    def closing(at):
+-        nonlocal deadline
+-        if deadline is None:deadline=min(entry+R.TOTAL,at+R.CLOSE)
++    def arm_close(deadline):
+         signal.signal(signal.SIGALRM,hard_exit);signal.signal(signal.SIGXCPU,hard_exit)
+         left=deadline-time.monotonic()
+         if left<=0:hard_exit()
+         signal.setitimer(signal.ITIMER_REAL,left)
+-        return deadline
++    lifetime=Lifetime(entry,work_seconds=R.WORK,close_seconds=R.CLOSE,
++        total_seconds=R.TOTAL,arm_close=arm_close)
++    def closing(at,reason='outer_finally'):
++        return lifetime.begin_close(reason,at=at)
+     def timeout(*unused):
+         nonlocal expired
+-        expired=True;closing(time.monotonic())
+-        raise RuntimeError('Dynamic fixed-W work expired; the same absolute close is already armed')
++        expired=True
++        lifetime.begin_close('signal_work_limit',at=time.monotonic(),work_expired=True)
++        raise WorkExpired('DS work expired; shared preservation is already armed before unwind')
+     signal.signal(signal.SIGALRM,timeout);signal.signal(signal.SIGXCPU,timeout)
+     signal.setitimer(signal.ITIMER_REAL,max(.000001,entry+R.WORK-time.monotonic()))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_CPU,R.CPU)
+@@ -85,16 +88,26 @@
+         writer.raw('ROOT_REVIEW.original.json',sources.descriptor(binding['root_review']))
+         from ds_retention import Store
+         from ds_experiment import run as execute
+-        store=Store(run/'evidence',run_identity=args.binding_sha,absolute_math_deadline=entry+R.WORK)
++        store=Store(run/'evidence',run_identity=args.binding_sha,lifetime=lifetime)
+         result=execute(root,binding,args.source_sha,store=store,clients=clients,writer=writer)
+         writer.json('RESULT.json',result)
+     except BaseException as exc:
++        # This also protects error formatting/preservation for ordinary errors.
++        closing(time.monotonic(),'outer_error')
+         error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+     finally:
+         work_end=time.monotonic();usage=resource.getrusage(resource.RUSAGE_SELF);end=closing(work_end)
+         def guard():
+             if time.monotonic()>=end:hard_exit()
+-        if store is not None:store.deadline=end
++        expired=expired or lifetime.work_expired
++        if writer is not None:
++            guard()
++            try:writer.json('CLOSING_CONTROL.json',{'lifetime':lifetime.record(),
++                'source_manifest_sha256':None if args is None else args.source_sha,
++                'retained_prefix_budget':None if store is None else store.storage_budget(),
++                'position':'outer-finally-before-full-retention-readback',
++                'full_readback_completed':False,'scientific_success_claimed':False})
++            except BaseException as exc:secondary.append({'phase':'closing_control','error':repr(exc)})
+         if writer is not None and error is not None:
+             guard()
+             try:writer.json('FAILED_PREFIX.json',error)
+@@ -143,6 +156,7 @@
+             guard()
+             process_record={'schema':O.PROFILE+'.process','passed_before_archive':bool(passed),
+                 'error':error,'preservation_errors':secondary,'work_expired':expired,
++                'work_preservation_lifetime':lifetime.record(),
+                 'source_manifest_sha256':args.source_sha,'binding_sha256':args.binding_sha,
+                 'resources':O.resources(),'work_wall_seconds':work_end-entry,
+                 'closing_deadline_offset':end-entry,'user_cpu_seconds':usage.ru_utime,
+--- bfd325/source/ds_retention.py
++++ deadline-preservation/source/ds_retention.py
+@@ -15,6 +15,7 @@
+ import gh_io as io
+ import ds_resources as C
+ import gain_dense as dense
++from ds_lifetime import Lifetime, is_compute_request
+ 
+ EXTERNAL = '__joint_gain_stencil_reference_v1__'
+ REPRESENTATION = 'ndu.active-mask.lossless-stencil-and-dense-tuple.v1'
+@@ -77,10 +78,12 @@
+ 
+ 
+ class Store(RetainedView):
+-    def __init__(self, root, *, run_identity, absolute_math_deadline):
++    def __init__(self, root, *, run_identity, lifetime):
++        if type(lifetime) is not Lifetime:
++            raise TypeError('One source-bound shared work/preservation lifetime')
+         self.root = io.directory(root, exclusive=True)
+         for name in ('blobs', 'entries', 'comparisons'): io.directory(self.root/name)
+-        self.run_identity = io.digest(run_identity); self.deadline = absolute_math_deadline
++        self.run_identity = io.digest(run_identity); self.lifetime = lifetime
+         self.phase = 'admission'; self.packet_identity = None
+         self.blobs = {}; self.entries = []; self.stencils = {}; self.comparisons = []
+         self.dense_tuples = {}
+@@ -93,8 +96,18 @@
+         self.node_bytes={'stencil':0,'skeleton':0}; self.graph_node_bytes = 0
+ 
+     def gate(self):
++        # Capture.gate and NativeClient.before_compute remain SCIENCE gates.
+         if self.closed: raise RuntimeError('No work after one retention close')
+-        if time.monotonic() >= self.deadline: raise TimeoutError('Absolute raw-gain retention deadline')
++        self.lifetime.work()
++
++    def preservation_gate(self, *, final=False):
++        if self.closed and not final:
++            raise RuntimeError('No capture after one retention close')
++        self.lifetime.preservation()
++
++    def raw(self, pin):
++        self.preservation_gate()
++        return super().raw(pin)
+ 
+     def set_phase(self, phase, packet_identity=None):
+         self.gate()
+@@ -104,7 +117,7 @@
+         self.phase, self.packet_identity = phase, packet_identity
+ 
+     def _write(self, name, raw, *, final=False):
+-        if not final: self.gate()
++        self.preservation_gate(final=final)
+         reserve = 0 if final else C.FINAL_INDEX_RESERVE
+         if (type(raw) is not bytes or len(raw)>C.FILE_CAP or name in self.reserved_names
+             or self.reserved_bytes+len(raw)>C.EVIDENCE_CAP-reserve
+@@ -121,7 +134,7 @@
+             'byte_cap':C.EVIDENCE_CAP,'file_cap':C.MAX_FILES,'refunds':0}
+ 
+     def blob(self, raw):
+-        self.gate()
++        self.preservation_gate()
+         if type(raw) is not bytes or len(raw) > 16 << 20: raise ValueError('Whole bounded typed blob')
+         digest = io.sha(raw)
+         if digest in self.blobs:
+@@ -254,7 +267,9 @@
+         return projected, tuple(instances), tuple(dense_instances)
+ 
+     def snapshot(self, label, value):
+-        self.gate()
++        self.preservation_gate()
++        compute_request = is_compute_request(label, value)
++        if compute_request: self.gate()
+         if type(label) is not str or len(label)>256 or len(self.entries)>=C.MAX_ENTRIES:
+             raise ValueError('Bounded complete named capture')
+         sequence = len(self.entries)+1
+@@ -319,6 +334,9 @@
+             self.candidate_cache[cache_key] = {'sequence':sequence,'graph':graph}
+         if label.endswith('.return') or label.endswith(':return'):
+             self.return_counts[label] = self.return_counts.get(label,0)+1
++        # Original requests must not ACK a new operator after a slow write or
++        # a close transition.  Durable bytes are retained even if this denies.
++        if compute_request: self.gate()
+         return {'durable':True,'sequence':sequence,'sha256':p['sha256'],'run_identity':self.run_identity,
+                 'representation':REPRESENTATION,'phase_id':self.phase}
+ 
+@@ -328,15 +346,18 @@
+         """Full typed/byte closure; no numerical or constructor replay."""
+         reports = []
+         for key, item in sorted(self.dense_tuples.items()):
++            self.preservation_gate()
+             value = dense.load_item(key,item,self.raw)
+             reports.append({'dense_tuple':key,'kind':item['kind'],'count':len(value),
+                 'raw_bytes':item['raw']['bytes'],'complete_word_readback':True})
+             del value
+         for key, s in sorted(self.stencils.items()):
++            self.preservation_gate()
+             view = GraphView(s['graph'],self.load_part)
+             try: reports.append({'stencil':key,'typed':view.validate()})
+             finally: view.close()
+         for e in self.entries:
++            self.preservation_gate()
+             raw = io.read_file(self.root/'entries'/e['name'],C.FILE_CAP,e); record = json.loads(raw)
+             graph = dict(record['graph']); graph['parts'] = tuple(graph['parts'])
+             view = GraphView(graph,self.load_part)
+@@ -365,7 +386,7 @@
+                 'logical_captures':len(self.entries),'model_or_codec_replays':0,'live_constructors':0}
+ 
+     def close(self):
+-        self.gate(); report = self.readback_all()
++        self.preservation_gate(); report = self.readback_all()
+         result = {'schema':REPRESENTATION,'run_identity':self.run_identity,'entries':self.entries,
+             'blobs':self.blobs,'stencils':self.stencils,'dense_tuples':self.dense_tuples,
+             'comparisons':self.comparisons,'return_counts':self.return_counts,
+--- bfd325/source/ds_resources.py
++++ deadline-preservation/source/ds_resources.py
+@@ -1,5 +1,5 @@
+ """Separate finite limits for fixed-W exposure work; not measured sufficiency."""
+-KEY = 'ndu-fixed-w-dynamic-exposure-29c21622-v1'
++KEY = 'ndu-fixed-w-dynamic-preservation-29c21622-v1'
+ ROOT = '/home/qian-qi/HeptaRuntimeTasks/' + KEY
+ SOURCE_ROOT = ROOT + '/source_package'
+ LEGACY_RUNTIME_ROOT = ROOT + '/legacy58_source'
+--- bfd325/source/ds_storage_contract.py
++++ deadline-preservation/source/ds_storage_contract.py
+@@ -32,40 +32,40 @@
+  'nonrefundable_prewrite_reservation': True,
+  'parts_created_exclusively': True,
+  'physical_st_blocks_measured': False,
+- 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/legacy58_source',
++ 'private_legacy_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/legacy58_source',
+  'producer_and_parent_source_installations_precede_entry_free_sample': True,
+- 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/archive_parts/ORIGINALS.manifest.json',
++ 'producer_archive': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/archive_parts/ORIGINALS.manifest.json',
+  'producer_archive_cap': 54760833024,
+  'producer_archive_kind': 'two-part-single-disk-logical-ZIP_STORED',
+  'producer_archive_parts': [{'cap': 37580963840,
+                              'offset': 0,
+                              'ordinal': 0,
+-                             'path': '/data/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/archive_parts/ORIGINALS.part00',
++                             'path': '/data/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/archive_parts/ORIGINALS.part00',
+                              'volume': 'data'},
+                             {'cap': 17179869184,
+                              'offset': 37580963840,
+                              'ordinal': 1,
+-                             'path': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/archive_parts/ORIGINALS.part01',
++                             'path': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/archive_parts/ORIGINALS.part01',
+                              'volume': 'home'}],
+- 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/first_fixed_w_dynamic_v1/ARCHIVE_REPORT.json',
++ 'producer_archive_report': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/first_fixed_w_dynamic_v1/ARCHIVE_REPORT.json',
+  'producer_evidence_cap': 51539607552,
+- 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/first_fixed_w_dynamic_v1',
+- 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/first_fixed_w_dynamic_v1/RECEIPT.json',
++ 'producer_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/first_fixed_w_dynamic_v1',
++ 'producer_receipt': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/first_fixed_w_dynamic_v1/RECEIPT.json',
+  'producer_receipt_cap': 2097152,
+  'producer_report_cap': 268435456,
+- 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/first_fixed_w_dynamic_v1/run',
++ 'producer_run': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/first_fixed_w_dynamic_v1/run',
+  'producer_run_metadata_cap': 2147483648,
+  'reader_archive_cap': 3238002688,
+  'reader_output_cap': 3221225472,
+- 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/first_saved_v1',
+- 'roots': {'data': '/data/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1',
+-           'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1'},
++ 'reader_output_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/first_saved_v1',
++ 'roots': {'data': '/data/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1',
++           'home': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1'},
+  'schema': 'ndu.fixed-W.dynamic-exposure.segmented-logical-zip.layout.v1',
+  'scientific_parent_manifest_sha256': '3e1b9d6a1e04d6ee8dcd72ab1a7987330feb2d93f27dd3274de49469cbc13707',
+  'segmentation_control_directory_reserve': 128,
+  'segmentation_control_reserve_bytes': 16777216,
+  'segmentation_control_reserve_files': 16,
+- 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-exposure-29c21622-v1/source_package',
++ 'source_root': '/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-w-dynamic-preservation-29c21622-v1/source_package',
+  'storage_exclusivity_claimed': False,
+  'third_reassembled_archive_created': False,
+  'two_filesystems_required': True}

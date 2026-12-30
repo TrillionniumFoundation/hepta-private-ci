@@ -1,0 +1,21 @@
+{
+  "schema": "ndu.root.actor-carrier-source-finding.v1",
+  "decision": "HOLD_AR_B01_UNTIL_SEPARATE_REVISION",
+  "source_manifest": {
+    "bytes": 6238,
+    "sha256": "a243e9b91036ad53caecf1ce39a38076f1231faea529a295c1a2db7275b9fcbe"
+  },
+  "source_runtime": {
+    "bytes": 17160,
+    "sha256": "22506398cd2d754d0e7a9baba153d6ed6a42184f3157879b65c926c49820362c"
+  },
+  "finding": "AR-B01",
+  "scope": "absolute_close_lifecycle",
+  "problem": "work_alarm raises before arming absolute close; except writes error before finally installs hard alarm",
+  "counterexample_scope": "A blocking error-preservation write after work alarm can pass started+45 before finally; external H60 still bounds job",
+  "required_correction": "Arm the original absolute started+45 hard close before timeout exception/unwind and before ordinary failure preservation; never extend deadline",
+  "math_defect_claimed": false,
+  "actual_dispatches": 0,
+  "original_source_unchanged": true,
+  "independent_successor_required": true
+}

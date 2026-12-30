@@ -1,0 +1,169 @@
+--- a243/EXECUTION_CONTRACT.json
++++ v1r1/EXECUTION_CONTRACT.json
+@@ -15,8 +15,8 @@
+   "hard_close": "SIGALRM invokes os._exit(124); only previously fsynced prefix and H logs guaranteed",
+   "host": "rog",
+   "input_artifacts": "All fixed/provenance bytes in source manifest; role review supplied separately by root",
+-  "key": "ndu-phi-linear-actor-29c21622-v1",
+-  "producer_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/producer_once_v1",
++  "key": "ndu-phi-linear-actor-29c21622-v1r1",
++  "producer_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/producer_once_v1",
+   "profile": "ndu.finite-phi-linear-actor.v1",
+   "resources_per_process": {
+     "H_timeout_seconds": 60,
+@@ -41,11 +41,11 @@
+   },
+   "root_approved": false,
+   "root_collection_scope": "Root verifies H ownership, full terminal/logs and stdout/file-receipt agreement; this carrier binds those original bytes rather than claiming a second H parser",
+-  "saved_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/saved_once_v1",
++  "saved_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/saved_once_v1",
+   "saved_prerequisite": "Exact producer archive/receipt and all normal/start/status/log pins, trusted ROOT_PRODUCER_COLLECTION exit0/complete/durable gate",
+   "schema": "ndu.phi-linear-actor.execution-contract.v1",
+   "source_identity": "All manifest members before/after, exact actor_forward copy, source-only fixed fixture",
+-  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/source_package",
++  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/source_package",
+   "workload": {
+     "LP_search_calls": 0,
+     "alias_nodes": 20,
+--- a243/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -22,7 +22,7 @@
+ 
+ ## 可执行范围与资源
+ 
+-固定输入为 `FIXED_INPUTS.json`。源冻结后，delivery 的两个 normal 使用独立 `ndu-phi-linear-actor-29c21622-v1` namespace；不复用 Bellman 的 source、作业或实际身份。每个进程 work≤30 秒、close 截至绝对 45 秒，H timeout=60 秒，单 CPU、nice15、AS256 MiB、CPU30/40秒、单文件上限4 MiB；reader 单独运行。关闭硬 alarm 直接 `_exit(124)`，届时仅保证已经 fsync 的前缀及平台日志，不能保证来得及完成 ZIP/receipt。
++固定输入为 `FIXED_INPUTS.json`。源冻结后，delivery 的两个 normal 使用独立 `ndu-phi-linear-actor-29c21622-v1r1` namespace；不复用 Bellman 的 source、作业或实际身份。每个进程 work≤30 秒、close 截至绝对 45 秒，H timeout=60 秒，单 CPU、nice15、AS256 MiB、CPU30/40秒、单文件上限4 MiB；reader 单独运行。关闭硬 alarm 直接 `_exit(124)`，届时仅保证已经 fsync 的前缀及平台日志，不能保证来得及完成 ZIP/receipt。
+ 
+ 源码/固定输入均小于正式 CPU600 常见输入上限，但本版只提供 owned-ROG 的短任务 normal 模板，没有替 root 发起资源评估、云端或 H 任务。模板 root 许可为 false，所有未来实际槽为 null；原件未齐或任意门不通过必须拒绝。
+ 
+--- a243/source/ar_runtime.py
++++ v1r1/source/ar_runtime.py
+@@ -13,7 +13,7 @@
+ import time
+ import zipfile
+ 
+-KEY='ndu-phi-linear-actor-29c21622-v1'
++KEY='ndu-phi-linear-actor-29c21622-v1r1'
+ ROOT=Path('/home/qian-qi/HeptaRuntimeTasks')/KEY
+ SOURCE=ROOT/'source_package'
+ MAX_FILE=2*1024*1024
+@@ -217,7 +217,18 @@
+     os.sched_setaffinity(0,{min(cpus)})
+     current_nice=os.getpriority(os.PRIO_PROCESS,0)
+     if current_nice<15:os.nice(15-current_nice)
+-    def work_alarm(signum,frame):raise TimeoutError('30-second absolute work deadline')
++    absolute_close=started+45
++    def hard_close(*unused):os._exit(124)
++    def arm_hard_close():
++        # The deadline belongs to this entry, never to a later exception/finally.
++        signal.signal(signal.SIGALRM,hard_close)
++        left=absolute_close-time.monotonic()
++        if left<=0:hard_close()
++        signal.setitimer(signal.ITIMER_REAL,left)
++    def work_alarm(signum,frame):
++        # Close is already uncatchable before nested failure preservation runs.
++        arm_hard_close()
++        raise TimeoutError('30-second absolute work deadline')
+     signal.signal(signal.SIGALRM,work_alarm);signal.setitimer(signal.ITIMER_REAL,max(0.001,30-(time.monotonic()-started)))
+     raw=sys.stdin.buffer.read(65537);require(len(raw)<=65536,'Whole request stdin cap')
+     request=load(raw)
+@@ -256,17 +267,16 @@
+             write(out,'RESULT.json',canonical(report));write(out,'PARENT_SELECTED_JOIN.json',canonical(parent))
+         ok=True
+     except BaseException as exc:
++        # Ordinary errors need the same hard deadline before ERROR I/O as well.
++        arm_hard_close()
+         error=type(exc).__name__+': '+str(exc)
+         try:
+             import traceback
+             write(out,'ERROR.original.txt',traceback.format_exc().encode('utf-8'))
+         except BaseException as close:preservation.append(type(close).__name__+': '+str(close))
+     finally:
+-        # A close alarm must not be swallowed by failure-preservation handlers.
+-        signal.signal(signal.SIGALRM,lambda signum,frame:os._exit(124))
+-        left=45-(time.monotonic()-started)
+-        if left<=0:os._exit(124)
+-        signal.setitimer(signal.ITIMER_REAL,left)
++        # Re-arm the identical absolute end; this cannot grant a fresh window.
++        arm_hard_close()
+         try:
+             after=source_snapshot(source_sha)
+             write(out,'SOURCE_AFTER.json',canonical(after))
+--- a243/templates/PRODUCER_REQUEST.template.json
++++ v1r1/templates/PRODUCER_REQUEST.template.json
+@@ -1,12 +1,12 @@
+ {
+   "actual": null,
+-  "key": "ndu-phi-linear-actor-29c21622-v1",
++  "key": "ndu-phi-linear-actor-29c21622-v1r1",
+   "producer": null,
+   "role": "producer",
+   "root_final_admission": null,
+   "root_review": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/ROOT_PRODUCER_REVIEW.json",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/ROOT_PRODUCER_REVIEW.json",
+     "sha256": null
+   },
+   "schema": "ndu.phi-linear-actor.request.v1",
+--- a243/templates/SAVED_REQUEST.template.json
++++ v1r1/templates/SAVED_REQUEST.template.json
+@@ -1,41 +1,41 @@
+ {
+   "actual": null,
+-  "key": "ndu-phi-linear-actor-29c21622-v1",
++  "key": "ndu-phi-linear-actor-29c21622-v1r1",
+   "producer": {
+     "archive": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/producer_once_v1/ORIGINALS.zip",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/producer_once_v1/ORIGINALS.zip",
+       "sha256": null
+     },
+     "job_id": null,
+     "logs": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/PRODUCER_LOGS.original.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/PRODUCER_LOGS.original.json",
+       "sha256": null
+     },
+     "normal": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/PRODUCER_NORMAL.original.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/PRODUCER_NORMAL.original.json",
+       "sha256": null
+     },
+     "receipt": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/producer_once_v1/RECEIPT.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/producer_once_v1/RECEIPT.json",
+       "sha256": null
+     },
+     "root_collection": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/ROOT_PRODUCER_COLLECTION.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/ROOT_PRODUCER_COLLECTION.json",
+       "sha256": null
+     },
+     "start": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/PRODUCER_START.original.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/PRODUCER_START.original.json",
+       "sha256": null
+     },
+     "status": {
+       "bytes": null,
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/PRODUCER_STATUS.original.json",
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/PRODUCER_STATUS.original.json",
+       "sha256": null
+     }
+   },
+@@ -43,7 +43,7 @@
+   "root_final_admission": null,
+   "root_review": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1/inputs/ROOT_SAVED_REVIEW.json",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phi-linear-actor-29c21622-v1r1/inputs/ROOT_SAVED_REVIEW.json",
+     "sha256": null
+   },
+   "schema": "ndu.phi-linear-actor.request.v1",
