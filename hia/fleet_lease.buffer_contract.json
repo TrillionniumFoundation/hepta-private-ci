@@ -95,21 +95,21 @@
       "bytes": 672,
       "id": 3,
       "name": "host_admission",
-      "result": "Insert or Unchanged; original new identity→host capacity→generation/conflict→new-host count order"
+      "result": "Insert or Unchanged; original new identity\u2192host capacity\u2192generation/conflict\u2192new-host count order"
     },
     {
       "body": "now, grant_count, host_present, current_grant_present; new grant; optional host; optional current grant",
       "bytes": 2128,
       "id": 4,
       "name": "issue_preflight",
-      "result": "NeedCapacity or Unchanged; original validate_grant→host→clock→host-generation/failure-domain→expiry→current equivalence/conflict→grant count; revoked ignored only in original equivalent comparison"
+      "result": "NeedCapacity or Unchanged; original validate_grant\u2192host\u2192clock\u2192host-generation/failure-domain\u2192expiry\u2192current equivalence/conflict\u2192grant count; revoked ignored only in original equivalent comparison"
     },
     {
       "body": "now, expected_generation, authority_epoch, disposition(0 revoke/1 renew), requested_expiry(0 for revoke), current_present, host_present; requested allocation/digest text; optional current grant; optional host",
       "bytes": 1544,
       "id": 5,
       "name": "renew_revoke_preflight",
-      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity→digest→lookup→generation→authority/digest→disposition order; no lower observed_at check is added to renew."
+      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity\u2192digest\u2192lookup\u2192generation\u2192authority/digest\u2192disposition order; no lower observed_at check is added to renew."
     },
     {
       "body": "count, now, incoming CPU/memory/accelerator sums, target-host text; original iterator-order rows of host text, expiry, three resources, revoked flag",
@@ -132,22 +132,22 @@
   "public_error_extension": "NativeBoundary exists only under the hia-native feature to report malformed/failed native transport. The default API retains the original fourteen variants, and every original domain value/Debug text is unchanged. Resources::fits keeps its bool signature and rejects malformed native output as false.",
   "qualification_sources": [
     {
-      "bytes": 1097,
-      "git_blob": "aa29c3e2ac73e5f8197fb69859ac3b425153a157",
+      "bytes": 1481,
+      "git_blob": "ec1fb21baa1134da04d2675c2d29eb6aac3e9f5d",
       "path": "codex-rs/hepta-fleet/Cargo.toml",
-      "sha256": "44e8865231fb08628239009ac71422d12946a91d88a63202223309bd88c39b81"
+      "sha256": "6d3153e59256fd284f9683cb6d7c78aeab690f7f5fd97d37ded9fb0c14b4453d"
     },
     {
-      "bytes": 178,
-      "git_blob": "c24b62b55e6e86396915d9f931748f46993f3b5a",
+      "bytes": 259,
+      "git_blob": "039751bd61d24c661d22f2c89a5360c917b50a1d",
       "path": "codex-rs/hepta-fleet/BUILD.bazel",
-      "sha256": "fd56928559f52f7038e76e5aca9a5abe4a55f138226d7ede8050594a10ac7647"
+      "sha256": "aa7a88a47f9dd557dcc348266f7071659562b7a14ea9a2aba26e03d0a1a39545"
     },
     {
-      "bytes": 2646,
-      "git_blob": "92bb73df8570839c21a1fc4bd12adcf34b43ed8e",
+      "bytes": 2669,
+      "git_blob": "618668c1a99002c87e2b362c2d8157ed4e45eb05",
       "path": "codex-rs/hepta-fleet/src/lib.rs",
-      "sha256": "d6cb25e894902aecdb1154d6e9994247a8cac49c7486c4e03c691150786e8c56"
+      "sha256": "0efb82642e0cb7b5393904b29878a09160ad77b074ee43eeb7403ee16d2a34f3"
     },
     {
       "bytes": 17039,
@@ -192,22 +192,22 @@
       "sha256": "1b15351cbdd4fa833dc61e99102e0972740e9586885fd85d760157c264c6146d"
     },
     {
-      "bytes": 5307,
-      "git_blob": "472721d71aac7f4d7c87fe63426bc46aa512b776",
+      "bytes": 5448,
+      "git_blob": "c1b23350816e37c1542c2b3247ff7fcb1cc7fa94",
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "sha256": "c4edd235784db4b02180297615fad9d11d31e294ad9de82d7d15945ea86be3c2"
+      "sha256": "157ec7b85e9f0e6facf8d84724deaa727daf697c5c2b97a253aadcdb76cf2ff6"
     },
     {
-      "bytes": 16362,
-      "git_blob": "6abe24e037155945ed7e783482b723c7e9e78d79",
+      "bytes": 16840,
+      "git_blob": "5222f57a0dca4b771fe05d9420a87a1a2e9343ac",
       "path": "codex-rs/utils/hia-native/build.rs",
-      "sha256": "2883da746b41e691479d7e8b29b0b855e6c7e7109ef53c1329a02f2dab58a12f"
+      "sha256": "18255f13dcae58c86883677ca9dcf4853c95c6120762d256dd9478aee38fd957"
     },
     {
-      "bytes": 27898,
-      "git_blob": "b23e20c3bb5bb055968a11849c17d4f6c89b42f0",
+      "bytes": 28628,
+      "git_blob": "65ce13ef660995358fff6c4b3ead3e2a6dc3fe32",
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "sha256": "ca8e12433ba7fa995fc8a998b1e130f25b8a9537e03117524503090cb6098f4c"
+      "sha256": "d113ee3e468111881d83a26c7629152ef464e1de8890ac6334c5918acbddb959"
     },
     {
       "bytes": 1583,
@@ -222,22 +222,22 @@
       "sha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482"
     },
     {
-      "bytes": 5588,
-      "git_blob": "d38b96c1b97f25c1702ce273f93c4b4877929709",
+      "bytes": 5689,
+      "git_blob": "b160ec040e67b18b31f348306620aa2ba0d0af82",
       "path": "hia/toolchain.json",
-      "sha256": "e86dc872f61dc557080ceb3a27cfd82c61de4da6d5461aa69b7fcafd8132217b"
+      "sha256": "1fc19170b7c5422546f7c57cd66483de347499dbf073948a90b2a0ea8c59c8b1"
     },
     {
-      "bytes": 277797,
-      "git_blob": "3f413fed5fb918bd8cfaa87c47b2fb539ad08096",
+      "bytes": 282737,
+      "git_blob": "6730b375e2d0ca645958028fe04a924d7782bdfc",
       "path": "hia/joint_module_roles.json",
-      "sha256": "9a83ed0f02dc4f5a8a9fe448f212f7783901fa668b3fb6a5cbd27e3f080bbb47"
+      "sha256": "acc3f909cbff192da79dbb0e2db0d830cfc0b5185dad1bfcc43720d96661ee4e"
     },
     {
-      "bytes": 127921,
-      "git_blob": "9d4c8e70c13092bf73e192f228de42559c0c3a0c",
+      "bytes": 144224,
+      "git_blob": "13ce8e0c0629be2cb55dc8d84be46b9800081861",
       "path": "hia/validate.py",
-      "sha256": "66688c064d4dda21962e896c4835c9e6fcac1f6cc309c20e509cfcc4d0580f94"
+      "sha256": "b7d4007fa3b7ae198abb08c04d525fec4fbf6fc99e6cde11f64e1e31149f435a"
     },
     {
       "bytes": 23113,

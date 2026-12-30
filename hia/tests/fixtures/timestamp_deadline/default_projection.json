@@ -218,22 +218,24 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "2c344de1fc62259f7ace56aeabc46da83e4ef3c229b9c3c4dcd7d0e4a82b1da0",
+      "current_sha256": "157ec7b85e9f0e6facf8d84724deaa727daf697c5c2b97a253aadcdb76cf2ff6",
       "changes": [
         {
           "current_start": 15,
-          "current_end": 19,
+          "current_end": 21,
           "current_lines": [
             "timestamp-arithmetic = [\"hia-native\"]\n",
             "timestamp-deadline = [\"hia-native\"]\n",
             "timestamp-validation = [\"hia-native\"]\n",
-            "timestamp-epoch = [\"hia-native\"]\n"
+            "timestamp-epoch = [\"hia-native\"]\n",
+            "timestamp-format = [\"hia-native\"]\n",
+            "timestamp-calendar = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 20,
-          "current_end": 21,
+          "current_start": 22,
+          "current_end": 23,
           "current_lines": [
             "model-metadata-lookup = [\"hia-native\"]\n"
           ],
@@ -243,11 +245,11 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "304c25844a5c850aa7293cfa5a8c43b90eb9f55e00e415a4b607120979a618f6",
+      "current_sha256": "18255f13dcae58c86883677ca9dcf4853c95c6120762d256dd9478aee38fd957",
       "changes": [
         {
           "current_start": 6,
-          "current_end": 21,
+          "current_end": 27,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_ARITHMETIC\").is_some() {\n",
             "        link_native(\"timestamp_arithmetic\");\n",
@@ -263,6 +265,12 @@
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_EPOCH\").is_some() {\n",
             "        link_native(\"timestamp_epoch\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_FORMAT\").is_some() {\n",
+            "        link_native(\"timestamp_format\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_CALENDAR\").is_some() {\n",
+            "        link_native(\"timestamp_calendar\");\n",
             "    }\n"
           ],
           "original_lines": []
@@ -271,21 +279,23 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "f59585e874c480846ac69faf58557c42716d16d306a5ed003f020b32875b660f",
+      "current_sha256": "d113ee3e468111881d83a26c7629152ef464e1de8890ac6334c5918acbddb959",
       "changes": [
         {
           "current_start": 154,
-          "current_end": 157,
+          "current_end": 159,
           "current_lines": [
             "    feature = \"timestamp-deadline\",\n",
             "    feature = \"timestamp-arithmetic\",\n",
-            "    feature = \"timestamp-epoch\",\n"
+            "    feature = \"timestamp-epoch\",\n",
+            "    feature = \"timestamp-format\",\n",
+            "    feature = \"timestamp-calendar\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 808,
-          "current_end": 835,
+          "current_start": 810,
+          "current_end": 847,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -313,7 +323,17 @@
             "#[cfg(feature = \"timestamp-epoch\")]\n",
             "mod timestamp_epoch;\n",
             "#[cfg(feature = \"timestamp-epoch\")]\n",
-            "pub use timestamp_epoch::timestamp_epoch;\n"
+            "pub use timestamp_epoch::timestamp_epoch;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-format\")]\n",
+            "mod timestamp_format;\n",
+            "#[cfg(feature = \"timestamp-format\")]\n",
+            "pub use timestamp_format::timestamp_format;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-calendar\")]\n",
+            "mod timestamp_calendar;\n",
+            "#[cfg(feature = \"timestamp-calendar\")]\n",
+            "pub use timestamp_calendar::timestamp_calendar;\n"
           ],
           "original_lines": []
         }
@@ -321,14 +341,14 @@
     },
     "codex-rs/utils/time/Cargo.toml": {
       "original_sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
-      "current_sha256": "3c295a8c399416f4ef5012fb6adf5fbe2e64e7965807ef8276902c386456e0c5",
+      "current_sha256": "f5a5ab1dc5fa6745573471edc963a4f69b258b95ea636ff3b1c6fb3bcaf00c0e",
       "changes": [
         {
           "current_start": 6,
           "current_end": 9,
           "current_lines": [
             "[features]\n",
-            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\", \"codex-utils-hia-native/timestamp-arithmetic\", \"codex-utils-hia-native/timestamp-epoch\"]\n",
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\", \"codex-utils-hia-native/timestamp-arithmetic\", \"codex-utils-hia-native/timestamp-epoch\", \"codex-utils-hia-native/timestamp-format\", \"codex-utils-hia-native/timestamp-calendar\"]\n",
             "\n"
           ],
           "original_lines": []
@@ -345,27 +365,31 @@
     },
     "codex-rs/utils/time/src/lib.rs": {
       "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
-      "current_sha256": "bb5a69e23da7c34c9d5c3b4031a17c67748eea7869caa37e3c9bb253ad176a34",
+      "current_sha256": "3b048b8ed7fd8dbfa537dbda5de3100ce83ef1aecfce65ef5d8e2fa801fbdc64",
       "changes": [
         {
           "current_start": 18,
-          "current_end": 27,
+          "current_end": 31,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_arithmetic;\n",
             "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_calendar;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_deadline;\n",
             "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_epoch;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_format;\n",
             "#[cfg(feature = \"hia-native\")]\n",
             "mod hia_native_timestamp_validation;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 97,
-          "current_end": 98,
+          "current_start": 101,
+          "current_end": 102,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n"
           ],
@@ -377,8 +401,8 @@
           ]
         },
         {
-          "current_start": 99,
-          "current_end": 100,
+          "current_start": 103,
+          "current_end": 104,
           "current_lines": [
             "            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)\n"
           ],
@@ -387,8 +411,8 @@
           ]
         },
         {
-          "current_start": 101,
-          "current_end": 115,
+          "current_start": 105,
+          "current_end": 119,
           "current_lines": [
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
@@ -413,8 +437,8 @@
           ]
         },
         {
-          "current_start": 118,
-          "current_end": 128,
+          "current_start": 122,
+          "current_end": 132,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -434,8 +458,35 @@
           ]
         },
         {
-          "current_start": 152,
-          "current_end": 166,
+          "current_start": 134,
+          "current_end": 135,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 156,
+          "current_end": 168,
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    pub fn from_ymd_hms(\n",
+            "        year: i32,\n",
+            "        month: u32,\n",
+            "        day: u32,\n",
+            "        hour: u32,\n",
+            "        minute: u32,\n",
+            "        second: u32,\n",
+            "    ) -> Option<Self> {\n",
+            "        hia_native_timestamp_calendar::from_ymd_hms(year, month, day, hour, minute, second)\n",
+            "    }\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 169,
+          "current_end": 183,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -463,8 +514,8 @@
           ]
         },
         {
-          "current_start": 171,
-          "current_end": 187,
+          "current_start": 188,
+          "current_end": 204,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -496,8 +547,8 @@
           ]
         },
         {
-          "current_start": 195,
-          "current_end": 203,
+          "current_start": 212,
+          "current_end": 220,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -513,8 +564,8 @@
           ]
         },
         {
-          "current_start": 206,
-          "current_end": 215,
+          "current_start": 223,
+          "current_end": 232,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -531,8 +582,8 @@
           ]
         },
         {
-          "current_start": 237,
-          "current_end": 240,
+          "current_start": 254,
+          "current_end": 257,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -544,8 +595,8 @@
           ]
         },
         {
-          "current_start": 241,
-          "current_end": 261,
+          "current_start": 258,
+          "current_end": 278,
           "current_lines": [
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
@@ -580,8 +631,8 @@
           ]
         },
         {
-          "current_start": 262,
-          "current_end": 262,
+          "current_start": 279,
+          "current_end": 279,
           "current_lines": [],
           "original_lines": [
             "        let base = if seconds < 0 {\n",
@@ -593,8 +644,8 @@
           ]
         },
         {
-          "current_start": 265,
-          "current_end": 273,
+          "current_start": 282,
+          "current_end": 290,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -610,8 +661,8 @@
           ]
         },
         {
-          "current_start": 276,
-          "current_end": 284,
+          "current_start": 293,
+          "current_end": 301,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -627,8 +678,8 @@
           ]
         },
         {
-          "current_start": 287,
-          "current_end": 290,
+          "current_start": 304,
+          "current_end": 307,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -647,8 +698,8 @@
           ]
         },
         {
-          "current_start": 291,
-          "current_end": 308,
+          "current_start": 308,
+          "current_end": 325,
           "current_lines": [
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
@@ -674,8 +725,28 @@
           ]
         },
         {
-          "current_start": 371,
-          "current_end": 374,
+          "current_start": 339,
+          "current_end": 340,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 372,
+          "current_end": 377,
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    pub fn format_utc(&self, layout: UtcFormat) -> String {\n",
+            "        hia_native_timestamp_format::format_utc(*self, layout)\n",
+            "    }\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 394,
+          "current_end": 397,
           "current_lines": [
             "    #[cfg(feature = \"hia-native\")]\n",
             "    {\n",
@@ -687,8 +758,8 @@
           ]
         },
         {
-          "current_start": 375,
-          "current_end": 382,
+          "current_start": 398,
+          "current_end": 405,
           "current_lines": [
             "    #[cfg(not(feature = \"hia-native\"))]\n",
             "    {\n",
@@ -703,8 +774,52 @@
           ]
         },
         {
-          "current_start": 530,
+          "current_start": 458,
+          "current_end": 459,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 464,
+          "current_end": 469,
+          "current_lines": [
+            "    }\n",
+            "\n",
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {\n",
+            "        output.write_str(&hia_native_timestamp_format::display(*self))\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 492,
+          "current_end": 493,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 529,
           "current_end": 538,
+          "current_lines": [
+            "\n",
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {\n",
+            "        output.write_str(&hia_native_timestamp_format::rfc3339(\n",
+            "            self.timestamp,\n",
+            "            self.precision,\n",
+            "            self.use_z,\n",
+            "        ))\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 569,
+          "current_end": 577,
           "current_lines": [
             "\n",
             "#[cfg(test)]\n",
@@ -846,11 +961,11 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "bd58b67213259befd03dde9d03b15aae05c0da64382246c836b92c54eb463742",
+      "current_sha256": "1fc19170b7c5422546f7c57cd66483de347499dbf073948a90b2a0ea8c59c8b1",
       "changes": [
         {
           "current_start": 174,
-          "current_end": 181,
+          "current_end": 183,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -858,15 +973,17 @@
             "    \"model_metadata_lookup\",\n",
             "    \"timestamp_validation\",\n",
             "    \"timestamp_arithmetic\",\n",
-            "    \"timestamp_epoch\"\n"
+            "    \"timestamp_epoch\",\n",
+            "    \"timestamp_format\",\n",
+            "    \"timestamp_calendar\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 194,
-          "current_end": 196,
+          "current_start": 196,
+          "current_end": 198,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"
