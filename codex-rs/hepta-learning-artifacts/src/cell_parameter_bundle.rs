@@ -72,9 +72,8 @@ impl CellArtifactManifestV1 {
     /// Build and seal a deterministic manifest from the exact CAS entries.
     pub fn from_entries(
         manifest_id: StableId,
-        mut entries: Vec<CasArtifactRefV1>,
+        entries: Vec<CasArtifactRefV1>,
     ) -> Result<Self, CellParameterBundleErrorV1> {
-        entries.sort();
         let mut manifest = Self {
             manifest_id,
             cas_root_digest: Digest32::ZERO,
@@ -86,8 +85,8 @@ impl CellArtifactManifestV1 {
     }
 
     pub fn seal(&mut self) -> Result<(), CellParameterBundleErrorV1> {
-        self.entries.sort();
         self.validate_shape()?;
+        self.entries.sort();
         self.cas_root_digest = digest_cas_entries(&self.entries)?;
         self.manifest_digest = digest_manifest(self)?;
         Ok(())
@@ -110,10 +109,11 @@ impl CellArtifactManifestV1 {
                 "manifest entry count is outside the bounded limit",
             ));
         }
+        let mut identities = std::collections::BTreeSet::new();
         if self
             .entries
-            .windows(2)
-            .any(|pair| pair[0].artifact_id == pair[1].artifact_id)
+            .iter()
+            .any(|entry| !identities.insert(&entry.artifact_id))
         {
             return Err(CellParameterBundleErrorV1::InvalidManifest(
                 "manifest contains duplicate artifact identities",

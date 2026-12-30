@@ -423,3 +423,168 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
         );
     }
 }
+
+fn recompute_raw_manifest_identity(manifest: &mut CellArtifactManifestV1) {
+    // Deliberately bypass seal: preserve received order and test semantics
+    // without masking a defect behind an unrelated stale digest.
+    manifest.cas_root_digest =
+        digest_cas_entries(&manifest.entries).expect("valid individual CAS references");
+    manifest.manifest_digest = digest_manifest(manifest).expect("raw manifest identity");
+}
+
+fn recompute_raw_bundle_identity(bundle: &mut CellParameterBundleV1) {
+    recompute_raw_manifest_identity(&mut bundle.artifact_manifest);
+    bundle.bundle_digest = digest_bundle(bundle).expect("raw bundle identity");
+}
+
+#[test]
+fn raw_manifest_rejects_duplicate_ids_in_every_position_after_redigest() {
+    let first = artifact("raw-a");
+    let middle = artifact("raw-b");
+    let mut same_identity = artifact("raw-a-other-content");
+    same_identity.artifact_id = first.artifact_id.clone();
+    for entries in [
+        vec![first.clone(), same_identity.clone(), middle.clone()],
+        vec![first.clone(), middle.clone(), same_identity.clone()],
+        vec![middle.clone(), first.clone(), same_identity.clone()],
+    ] {
+        let mut received = CellArtifactManifestV1 {
+            manifest_id: id("manifest:raw-duplicate"),
+            cas_root_digest: Digest32::ZERO,
+            entries,
+            manifest_digest: Digest32::ZERO,
+        };
+        recompute_raw_manifest_identity(&mut received);
+        let before = received.clone();
+        assert_eq!(
+            received.validate(),
+            Err(CellParameterBundleErrorV1::InvalidManifest(
+                "manifest contains duplicate artifact identities",
+            ))
+        );
+        assert_eq!(
+            received, before,
+            "validation must not normalize received bytes"
+        );
+    }
+}
+
+#[test]
+fn raw_unique_unsorted_manifest_retains_its_order_and_digest() {
+    let mut received = CellArtifactManifestV1::from_entries(
+        id("manifest:raw-unique"),
+        vec![
+            artifact("unique-a"),
+            artifact("unique-b"),
+            artifact("unique-c"),
+        ],
+    )
+    .expect("sealed unique manifest");
+    received.entries.reverse();
+    assert!(received.entries[0].artifact_id > received.entries[1].artifact_id);
+    recompute_raw_manifest_identity(&mut received);
+    let before = received.clone();
+    received.validate().expect("unique unsorted raw manifest");
+    assert_eq!(received, before);
+}
+
+#[test]
+fn oversized_manifest_is_rejected_before_sorting_or_resealing() {
+    let mut entries: Vec<_> = (0..=MAX_MANIFEST_ENTRIES)
+        .map(|index| artifact(&format!("entry-{index:02}")))
+        .collect();
+    entries.reverse();
+    let mut manifest = CellArtifactManifestV1 {
+        manifest_id: id("manifest:oversized"),
+        cas_root_digest: digest("unchanged-cas-root"),
+        entries,
+        manifest_digest: digest("unchanged-manifest"),
+    };
+    let before = manifest.clone();
+    assert_eq!(
+        manifest.seal(),
+        Err(CellParameterBundleErrorV1::InvalidManifest(
+            "manifest entry count is outside the bounded limit",
+        ))
+    );
+    assert_eq!(manifest, before, "failed admission must not sort or reseal");
+    assert_eq!(
+        CellArtifactManifestV1::from_entries(id("manifest:oversized-constructor"), before.entries),
+        Err(CellParameterBundleErrorV1::InvalidManifest(
+            "manifest entry count is outside the bounded limit",
+        ))
+    );
+}
+
+#[test]
+fn manifest_count_boundary_still_accepts_sixteen_unique_entries() {
+    assert_eq!(
+        CellArtifactManifestV1::from_entries(id("manifest:empty"), Vec::new()),
+        Err(CellParameterBundleErrorV1::InvalidManifest(
+            "manifest entry count is outside the bounded limit",
+        ))
+    );
+    let entries = (0..MAX_MANIFEST_ENTRIES)
+        .rev()
+        .map(|index| artifact(&format!("boundary-{index:02}")))
+        .collect();
+    let manifest =
+        CellArtifactManifestV1::from_entries(id("manifest:boundary"), entries).expect("bounded");
+    assert_eq!(manifest.entries.len(), MAX_MANIFEST_ENTRIES);
+    manifest.validate().expect("valid count boundary");
+}
+
+#[test]
+fn owner_rejects_redigested_nonadjacent_duplicate_without_any_state_change() {
+    let parent = genesis();
+    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).expect("owner");
+    let parent_receipt = owner
+        .append(Digest32::ZERO, parent.clone())
+        .expect("parent");
+    let mut child = successor(&parent);
+    child.head.artifact.artifact_id = child.shared_base.artifact_id.clone();
+    child.artifact_manifest.entries = vec![
+        child.shared_base.clone(),
+        child.adapter.artifact.clone(),
+        child.head.artifact.clone(),
+    ];
+    recompute_raw_bundle_identity(&mut child);
+    let head_before = owner.head_digest();
+    let records_before = owner.records().to_vec();
+    // Derived Debug also covers the owner's private receipt/index maps.
+    let full_state_before = format!("{owner:?}");
+    assert_eq!(
+        owner.append(head_before, child),
+        Err(CellParameterBundleErrorV1::InvalidManifest(
+            "manifest contains duplicate artifact identities",
+        ))
+    );
+    assert_eq!(owner.head_digest(), head_before);
+    assert_eq!(owner.records(), records_before.as_slice());
+    assert_eq!(format!("{owner:?}"), full_state_before);
+    assert_eq!(
+        owner.replay_receipt(&parent_receipt).expect("old receipt"),
+        CellParameterBundleReceiptV1 {
+            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+            ..parent_receipt
+        }
+    );
+}
+
+#[test]
+fn owner_preserves_a_unique_unsorted_redigested_successor() {
+    let parent = genesis();
+    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).expect("owner");
+    owner
+        .append(Digest32::ZERO, parent.clone())
+        .expect("parent");
+    let mut child = successor(&parent);
+    child.artifact_manifest.entries.reverse();
+    recompute_raw_bundle_identity(&mut child);
+    child.validate().expect("otherwise valid raw successor");
+    let expected = child.clone();
+    owner
+        .append(owner.head_digest(), child)
+        .expect("unique unsorted successor");
+    assert_eq!(owner.current(), Some(&expected));
+}

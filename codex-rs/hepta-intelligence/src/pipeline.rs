@@ -360,6 +360,7 @@ impl LaneFShadowPipelineReceiptV1 {
                     || saw_context
                     || saw_dispatch
                     || last.stage != LaneFStageV1::LearningRecorded
+                    || !matches!(last.outcome, StageOutcomeV1::Completed)
                 {
                     return Err(PipelineErrorV1::InvalidPipelineReceipt(
                         "abstain disposition",
@@ -371,6 +372,7 @@ impl LaneFShadowPipelineReceiptV1 {
                     || saw_context
                     || saw_dispatch
                     || last.stage != LaneFStageV1::LearningRecorded
+                    || !matches!(last.outcome, StageOutcomeV1::Completed)
                 {
                     return Err(PipelineErrorV1::InvalidPipelineReceipt(
                         "slow-path disposition",

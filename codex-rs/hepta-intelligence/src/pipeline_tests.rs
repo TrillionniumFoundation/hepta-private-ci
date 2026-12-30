@@ -337,3 +337,85 @@ fn ledger_failure_overrides_advisory_decision() {
         Some(StageOutcomeV1::Failed(PortFailureClassV1::Indeterminate))
     );
 }
+
+#[test]
+fn advisory_receipts_with_successful_learning_remain_valid() -> Result<(), PipelineErrorV1> {
+    for (decision, disposition) in [
+        (PortDecisionV1::Abstain, PipelineDispositionV1::Abstained),
+        (PortDecisionV1::SlowPath, PipelineDispositionV1::SlowPath),
+    ] {
+        let mut ports = FakePorts {
+            intuition_decision: decision,
+            ..FakePorts::default()
+        };
+        let receipt = run_shadow_pipeline(request(), &mut ports)?;
+        assert_eq!(receipt.disposition, disposition);
+        assert_eq!(
+            receipt
+                .stages
+                .last()
+                .map(|stage| (stage.stage, stage.outcome)),
+            Some((LaneFStageV1::LearningRecorded, StageOutcomeV1::Completed))
+        );
+        receipt.validate()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn redigested_advisory_receipt_rejects_each_learning_failure() -> Result<(), PipelineErrorV1> {
+    for (decision, disposition, message) in [
+        (
+            PortDecisionV1::Abstain,
+            PipelineDispositionV1::Abstained,
+            "abstain disposition",
+        ),
+        (
+            PortDecisionV1::SlowPath,
+            PipelineDispositionV1::SlowPath,
+            "slow-path disposition",
+        ),
+    ] {
+        for class in [
+            PortFailureClassV1::Rejected,
+            PortFailureClassV1::Unavailable,
+            PortFailureClassV1::TimedOut,
+            PortFailureClassV1::Quarantined,
+            PortFailureClassV1::Indeterminate,
+        ] {
+            let mut ports = FakePorts {
+                intuition_decision: decision,
+                failure: Some((LaneFStageV1::LearningRecorded, class)),
+                ..FakePorts::default()
+            };
+            let mut receipt = run_shadow_pipeline(request(), &mut ports)?;
+            assert_eq!(receipt.disposition, PipelineDispositionV1::Failed(class));
+            assert_eq!(
+                receipt.stages.last().map(|stage| stage.outcome),
+                Some(StageOutcomeV1::Failed(class))
+            );
+            receipt.validate()?;
+            let terminal = receipt
+                .stages
+                .last()
+                .ok_or(PipelineErrorV1::InvalidPipelineReceipt("stage count"))?
+                .output_digest;
+            // Normal run produced the exact fallback. Recompute the complete
+            // trace after relabeling, so the rejection tests the disposition.
+            receipt.disposition = disposition;
+            receipt.trace_digest = digest_trace(
+                &receipt.run_id,
+                receipt.snapshot_digest,
+                receipt.disposition,
+                &receipt.stages,
+                terminal,
+            )?;
+            assert_eq!(
+                receipt.validate(),
+                Err(PipelineErrorV1::InvalidPipelineReceipt(message)),
+                "decision {decision:?}, failure {class:?}",
+            );
+        }
+    }
+    Ok(())
+}
