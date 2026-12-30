@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.qt.offscreen-recovery.v1",
+  "model": {
+    "qt": "5.15.15",
+    "platform": "offscreen",
+    "backend": "hia-direct-native-linux-x86_64",
+    "hia_calls": 8,
+    "organ_sha256": "de39629e4843c4a23fc29f074e1a9012dbb66198f30fdd9075d637488632729c",
+    "elf_sha256": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+    "parent_sha256": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+    "field_archive_sha256": "5fd81017624f8a8f2f07ec4ff1bfc8912c11e044af63857f85dea238d052e2ad",
+    "rows": [
+      {
+        "row": 0,
+        "index": 620,
+        "digit": "9",
+        "expected": "9",
+        "obs": "cd83bf084e8d1efe4852c4ebd0c30a1317d07c20e10e822a9a929bb079612ca2",
+        "correct": true
+      },
+      {
+        "row": 1,
+        "index": 1054,
+        "digit": "5",
+        "expected": "5",
+        "obs": "ab1f812e4a0463fa7cbdfd0857418a5523cebdc78c7c2922ec0c96f165566f50",
+        "correct": true
+      },
+      {
+        "row": 2,
+        "index": 381,
+        "digit": "6",
+        "expected": "6",
+        "obs": "4d289b10830073e08a0bdcdec2b3154c7c069e5ac9016e01c1979f4287a0d3ad",
+        "correct": true
+      },
+      {
+        "row": 3,
+        "index": 1025,
+        "digit": "6",
+        "expected": "6",
+        "obs": "e421708fd27f615831544182eb29b6a1910903ec98b718a406673e30ba3b90ca",
+        "correct": true
+      }
+    ]
+  },
+  "physical_devices": 0,
+  "authorization": "host-simulated SQLite grants, same boot monotonic time, no real accounts",
+  "processes": "fresh sender and independent Qt consumer via local pipe, separate read-only verification",
+  "sources": {
+    "qt_recover.py": "69a902cc012adec5bf58289e71125a10acae4bd0d875f9a34efd239c203b53d6",
+    "qt_recover_worker.py": "58f181e2445d55049f502babb370c7ae32978ecc0e507fcdd4e6aecfcbeec68c",
+    "qt_panel.py": "e96d63c503238ebd66b35f64e64e00a764e0a7ef4206e5cb74ca13301f7ba3a1",
+    "organ.py": "693a001ea8f2f1ad3baca0adda270ec05937e28ddf2582eee9eebfc094d66391",
+    "signals.py": "aa0dc54bb223851e61aec774c5c2c6c9aecf9f6b70f588c740a7e2651b5ec1f3",
+    "perception.py": "09ee4751d013bd14c7d83342537087c949c70ed744314f51807536ed0ef4c69d",
+    "hia_q38.py": "98a10bf13cff9c49918965a8fe41e3d10557f90dbf9053738b896b282af32268"
+  },
+  "fixture_sha256": "f1779dc0787bd06f2f11a69f59fc7f33b4ab74947aea463debf7cbda92609e21",
+  "test_steps": 28,
+  "steps": [
+    {
+      "case": "sender crash before prepare",
+      "key": "a",
+      "status": "sender_exit",
+      "version": 0,
+      "display": "",
+      "outbox": "absent",
+      "sender_exit": 61
+    },
+    {
+      "case": "sender crash after prepare",
+      "key": "a",
+      "status": "sender_exit",
+      "version": 0,
+      "display": "",
+      "outbox": "pending",
+      "sender_exit": 62
+    },
+    {
+      "case": "Qt crash after click before commit",
+      "key": "a",
+      "status": "lost_ack",
+      "version": 0,
+      "display": "",
+      "outbox": "pending",
+      "consumer_exit": 71
+    },
+    {
+      "case": "restart from durable outbox only",
+      "key": "a",
+      "status": "committed",
+      "version": 1,
+      "display": "6",
+      "outbox": "done",
+      "qt_clicks": 2
+    },
+    {
+      "case": "identical redelivery",
+      "key": "a",
+      "status": "replayed",
+      "version": 1,
+      "display": "6",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "outbox refuses changed payload",
+      "key": "a",
+      "status": "outbox_conflict",
+      "version": 1,
+      "display": "6",
+      "outbox": "done"
+    },
+    {
+      "case": "consumer refuses changed payload",
+      "key": "a",
+      "status": "key_conflict",
+      "version": 1,
+      "display": "6",
+      "outbox": "done"
+    },
+    {
+      "case": "Qt crash after commit",
+      "key": "b",
+      "status": "lost_ack",
+      "version": 2,
+      "display": "5",
+      "outbox": "pending",
+      "consumer_exit": 72
+    },
+    {
+      "case": "reconcile committed before revocation",
+      "key": "b",
+      "status": "replayed",
+      "version": 2,
+      "display": "5",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "sender crash before ack commit",
+      "key": "c",
+      "status": "sender_exit",
+      "version": 3,
+      "display": "9",
+      "outbox": "pending",
+      "sender_exit": 63
+    },
+    {
+      "case": "sender retry after lost ack",
+      "key": "c",
+      "status": "replayed",
+      "version": 3,
+      "display": "9",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "sender crash after ack commit",
+      "key": "d",
+      "status": "sender_exit",
+      "version": 4,
+      "display": "6",
+      "outbox": "done",
+      "sender_exit": 64
+    },
+    {
+      "case": "cached completion on restart",
+      "key": "d",
+      "status": "cached_done",
+      "version": 4,
+      "display": "6",
+      "outbox": "done"
+    },
+    {
+      "case": "compensation lost acknowledgement",
+      "key": "undo-d",
+      "status": "lost_ack",
+      "version": 5,
+      "display": "9",
+      "outbox": "pending",
+      "consumer_exit": 72
+    },
+    {
+      "case": "compensation retry",
+      "key": "undo-d",
+      "status": "replayed",
+      "version": 5,
+      "display": "9",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "late original after undo",
+      "key": "d",
+      "status": "replayed",
+      "version": 5,
+      "display": "9",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "no grant",
+      "key": "absent",
+      "status": "unauthorized",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "grant not valid for another digit",
+      "key": "rebound",
+      "status": "unauthorized",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "old version",
+      "key": "stale",
+      "status": "stale_version",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "wrong undo target",
+      "key": "undo-old",
+      "status": "not_current",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "observation changed",
+      "key": "view",
+      "status": "stale_observation",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "unsupported operation",
+      "key": "other",
+      "status": "invalid",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "in-flight revoke",
+      "key": "revoke",
+      "status": "revoked",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "in-flight expire",
+      "key": "expire",
+      "status": "expired",
+      "version": 5,
+      "display": "9",
+      "outbox": "refused",
+      "qt_clicks": 0
+    },
+    {
+      "case": "two concurrent deliveries",
+      "key": "race",
+      "status": "committed",
+      "version": 6,
+      "display": "6",
+      "outbox": "done",
+      "qt_clicks": 2
+    },
+    {
+      "case": "two concurrent deliveries",
+      "key": "race",
+      "status": "replayed",
+      "version": 6,
+      "display": "6",
+      "outbox": "done",
+      "qt_clicks": 0
+    },
+    {
+      "case": "too early",
+      "key": "delayed",
+      "status": "deferred",
+      "version": 6,
+      "display": "6",
+      "outbox": "pending",
+      "qt_clicks": 0
+    },
+    {
+      "case": "retry in valid window",
+      "key": "delayed",
+      "status": "committed",
+      "version": 7,
+      "display": "5",
+      "outbox": "done",
+      "qt_clicks": 2
+    }
+  ],
+  "verified_panel_version": 7,
+  "ledger": [
+    {
+      "active": "a",
+      "before": "",
+      "before_active": "",
+      "clicks": 2,
+      "key": "a",
+      "op": "apply",
+      "request": "abbf265069c6f3a523f399743f31952efbf0dd2e7ca75e20912c5ea05301ac51",
+      "target": "",
+      "touch": false,
+      "value": "6",
+      "version": 1
+    },
+    {
+      "active": "b",
+      "before": "6",
+      "before_active": "a",
+      "clicks": 2,
+      "key": "b",
+      "op": "apply",
+      "request": "4200d6700c5010f4df02b10876564120210282f76f0dd27c837af0a8ad4c66d0",
+      "target": "",
+      "touch": true,
+      "value": "5",
+      "version": 2
+    },
+    {
+      "active": "c",
+      "before": "5",
+      "before_active": "b",
+      "clicks": 2,
+      "key": "c",
+      "op": "apply",
+      "request": "6aaef7447a755668c41116b352f2e70005deddf9e39552cbceb945a67e5d5f71",
+      "target": "",
+      "touch": false,
+      "value": "9",
+      "version": 3
+    },
+    {
+      "active": "d",
+      "before": "9",
+      "before_active": "c",
+      "clicks": 2,
+      "key": "d",
+      "op": "apply",
+      "request": "30cb2dc9af52c63b8a3c8b58efe6ffee8b60edc156ec6d1ea2500b7acf7b04f2",
+      "target": "",
+      "touch": true,
+      "value": "6",
+      "version": 4
+    },
+    {
+      "active": "c",
+      "before": "6",
+      "before_active": "d",
+      "clicks": 1,
+      "key": "undo-d",
+      "op": "undo",
+      "request": "58fb5805fed7abe93ec9e48a2d2f2d4adb3c3731a69b713f8a5674736a17137e",
+      "target": "d",
+      "touch": true,
+      "value": "9",
+      "version": 5
+    },
+    {
+      "active": "race",
+      "before": "9",
+      "before_active": "c",
+      "clicks": 2,
+      "key": "race",
+      "op": "apply",
+      "request": "b9a5565420df3212ffc4529e45879895be242243a47049b7ea597939119ca5c2",
+      "target": "",
+      "touch": false,
+      "value": "6",
+      "version": 6
+    },
+    {
+      "active": "delayed",
+      "before": "6",
+      "before_active": "race",
+      "clicks": 2,
+      "key": "delayed",
+      "op": "apply",
+      "request": "c42c38e4a29c842242be446fab35cd84a7b639cf4f1ee25766f1617152ce9c96",
+      "target": "",
+      "touch": true,
+      "value": "5",
+      "version": 7
+    }
+  ],
+  "outbox": {
+    "a": "done",
+    "absent": "refused",
+    "b": "done",
+    "c": "done",
+    "d": "done",
+    "delayed": "done",
+    "expire": "refused",
+    "other": "refused",
+    "race": "done",
+    "rebound": "refused",
+    "revoke": "refused",
+    "stale": "refused",
+    "undo-d": "done",
+    "undo-old": "refused",
+    "view": "refused"
+  },
+  "counterexample": [
+    {
+      "fault": "blind_before",
+      "observer_only_count": 0,
+      "before_recovery": "45b13e906bf726f6697da73d94243be7a8e3d07258433de6be309060ac8d4a1b",
+      "after_recovery": "2703cbe7693216fe482f5295da65cebfb593d9c74ed7c2237ec5374797b326d1",
+      "recovery_status": "uncertain",
+      "consumer_exit": 80,
+      "before_files": [
+        "fc84d4e7bf5465575066809d2a670fba107a436f4be781f97f979a2536110e42",
+        "65b2d83a67d0f29e081ff6b6dcbb6e45daa360c882059a7dc963bab99df8b7b6"
+      ],
+      "local_files": [
+        "23f9eaf5df0c2ab2a2814aa1388d912e491ffa79d96e1b6fcf9bc5acf16598ac",
+        "65b2d83a67d0f29e081ff6b6dcbb6e45daa360c882059a7dc963bab99df8b7b6"
+      ]
+    },
+    {
+      "fault": "blind_after",
+      "observer_only_count": 1,
+      "before_recovery": "45b13e906bf726f6697da73d94243be7a8e3d07258433de6be309060ac8d4a1b",
+      "after_recovery": "2703cbe7693216fe482f5295da65cebfb593d9c74ed7c2237ec5374797b326d1",
+      "recovery_status": "uncertain",
+      "consumer_exit": 80,
+      "before_files": [
+        "fc84d4e7bf5465575066809d2a670fba107a436f4be781f97f979a2536110e42",
+        "65b2d83a67d0f29e081ff6b6dcbb6e45daa360c882059a7dc963bab99df8b7b6"
+      ],
+      "local_files": [
+        "23f9eaf5df0c2ab2a2814aa1388d912e491ffa79d96e1b6fcf9bc5acf16598ac",
+        "65b2d83a67d0f29e081ff6b6dcbb6e45daa360c882059a7dc963bab99df8b7b6"
+      ]
+    }
+  ],
+  "counts": {
+    "applied": 6,
+    "compensated": 1,
+    "committed_clicks": 13,
+    "sender_crashes": 4,
+    "consumer_crashes": 3,
+    "counterexample_crashes": 2,
+    "readonly_reopens": 32
+  }
+}

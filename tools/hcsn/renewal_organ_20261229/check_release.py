@@ -164,6 +164,24 @@ def check():
                 all(sha(n) == val for n,val in project["sources"].items()) and
                 project["native_summary"]["matrix_sites"] == len(project["sites"]) == 98 and
                 project["native_summary"]["exact_affine_outputs"] == 198720, k)
+    qt = records["qt_recover"]
+    a, b = qt["counterexample"]
+    require(all(sha(n) == val for n,val in qt["sources"].items()) and qt["test_steps"] == 28
+            and qt["physical_devices"] == 0 and qt["counts"]["applied"] == 6 and
+            a["recovery_status"] == b["recovery_status"] == "uncertain" and
+            a["after_recovery"] == b["after_recovery"] and
+            a["observer_only_count"] != b["observer_only_count"], "reconciliation")
+    h1 = records["results/home"]
+    require(all(sha(n) == val for n,val in h1["programs"].items()) and
+            h1["n"] == sum(h1["class_totals"]) == 1076 and not h1["actions_issued"] and
+            sha("results/home_predictions.json") == h1["predictions_sha256"] and
+            h1["arms"]["native"]["correct"] == 663 and h1["arms"]["reference"]["correct"] == 768,
+            "64 intents")
+    r0 = records["results/radius"]["original"]["summary"]
+    r1 = records["results/radius"]["second"]["summary"]
+    require(r0["q48_output_sha256"] == q["q48_output_sha256"] and
+            r0["tests"]["2^-8"]["errors_uncorrectable"] == 192 and
+            r1["tests"]["2^-8"]["errors_uncorrectable"] == 321, "radius")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
