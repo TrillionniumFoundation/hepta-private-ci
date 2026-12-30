@@ -92,6 +92,38 @@ class FormatterScopeTests(unittest.TestCase):
             groups[0].commands[0].args[-2:], (".github", "./scripts/first.py")
         )
 
+    def test_build_json_receipts_are_validated_without_changing_bazel_selection(self):
+        receipt = self.write("research/build/BUILD.json", '{"result": "ok"}\n')
+        files = ["pkg/BUILD.bazel", "pkg/BUILD.template", "pkg/example.bzl"]
+        for filename in files:
+            self.write(filename, "# fixture\n")
+        original = receipt.read_bytes()
+        for check in (True, False):
+            with self.subTest(check=check):
+                group = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(group.commands[0].args[-3:], tuple(sorted(files)))
+                (scoped,) = FMT.scoped_formatter_groups(
+                    [*files, "research/build/BUILD.json"], check=check
+                )
+                self.assertEqual(scoped.commands[0].args[-3:], tuple(sorted(files)))
+                (json_only,) = FMT.scoped_formatter_groups(
+                    ["research/build/BUILD.json"], check=check
+                )
+                self.assertEqual(json_only.commands, ())
+                self.assertEqual(receipt.read_bytes(), original)
+
+    def test_invalid_build_json_receipt_fails_closed(self):
+        path = "research/BUILD.json"
+        for content in ("{broken", "[]", '{"number": NaN}'):
+            with self.subTest(content=content):
+                receipt = self.write(path, content)
+                before = receipt.read_bytes()
+                with self.assertRaises(ValueError):
+                    FMT.buildifier_formatter_group(check=True)
+                with self.assertRaises(ValueError):
+                    FMT.scoped_formatter_groups([path], check=False)
+                self.assertEqual(receipt.read_bytes(), before)
+
     def test_workflow_only_edit_does_not_start_python_tools(self):
         self.assertEqual(
             FMT.scoped_formatter_groups([".github/workflows/manual.yml"], check=True),
