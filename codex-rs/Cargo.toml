@@ -1,8 +1,8 @@
 [workspace]
 exclude = [
-    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-protocol",
-    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-release-bundle",
-    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-crypto-primitives",
+    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol",
+    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-release-bundle",
+    "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-crypto-primitives",
 ]
 members = [
     "utils/yaml",
@@ -728,6 +728,6 @@ opt-level = 3
 opt-level = 3
 
 [patch."https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"]
-trnm-protocol = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-protocol" }
-trnm-release-bundle = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-release-bundle" }
-trnm-crypto-primitives = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/crates/trnm-crypto-primitives" }
+trnm-protocol = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol" }
+trnm-release-bundle = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-release-bundle" }
+trnm-crypto-primitives = { path = "third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-crypto-primitives" }
