@@ -138,6 +138,11 @@ impl NativeCellArtifacts {
         Ok(Self { publication, artifacts, bundles, head, semantics, selection, signed, candidate })
     }
 
+    pub fn strict_host(&mut self, config: CellHeadObservationHostConfigV1) -> TestResult<CellHeadObservationHostV1<'_>> {
+        Ok(CellHeadObservationHostV1::new_strict_q24(&self.artifacts, &self.bundles,
+            (&mut self.head, &mut self.semantics), (&self.selection.verifier, &self.signed), config)?)
+    }
+
     pub fn host(&mut self, config: CellHeadObservationHostConfigV1) -> TestResult<CellHeadObservationHostV1<'_>> {
         Ok(CellHeadObservationHostV1::new(&self.artifacts, &self.bundles,
             (&mut self.head, &mut self.semantics), (&self.selection.verifier, &self.signed), config)?)

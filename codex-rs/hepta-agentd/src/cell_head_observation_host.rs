@@ -55,6 +55,7 @@ pub struct CellHeadObservationHostV1<'a> {
     selection: (&'a ArtifactSelectionVerifierV1, &'a SignedArtifactSelectionV1),
     config: CellHeadObservationHostConfigV1,
     retained: Option<PreparedCellHeadUpdateV1>,
+    require_strict_q24_decrease: bool,
 }
 
 impl<'a> CellHeadObservationHostV1<'a> {
@@ -81,7 +82,23 @@ impl<'a> CellHeadObservationHostV1<'a> {
         {
             return Err(E::Binding("explicit host scope/row configuration"));
         }
-        Ok(Self { artifacts, bundles, head: current.0, semantics: current.1, selection, config, retained: None })
+        Ok(Self { artifacts, bundles, head: current.0, semantics: current.1, selection, config, retained: None,
+            require_strict_q24_decrease: false })
+    }
+
+    /// Explicit finite-learning mode: the same real owners and source gates,
+    /// with an exact Q24 original-objective decrease required for a candidate.
+    /// NoUpdate and numerical capacity failures retain the incurred check cost.
+    pub fn new_strict_q24(
+        artifacts: &'a LearningArtifactOwnerService,
+        bundles: &'a CellParameterBundleOwnerV1,
+        current: (&'a mut LoadedPublishedCellHeadV1, &'a mut LoadedCellHeadSemanticRecordV1),
+        selection: (&'a ArtifactSelectionVerifierV1, &'a SignedArtifactSelectionV1),
+        config: CellHeadObservationHostConfigV1,
+    ) -> Result<Self, E> {
+        let mut host = Self::new(artifacts, bundles, current, selection, config)?;
+        host.require_strict_q24_decrease = true;
+        Ok(host)
     }
 
     pub fn config(&self) -> &CellHeadObservationHostConfigV1 { &self.config }
@@ -139,7 +156,8 @@ impl<'a> CellHeadObservationHostV1<'a> {
         let (outcome, prepared, cost) = if let Some(previous) = self.retained.as_ref()
             .filter(|previous| previous.request().proposal_id == request.proposal_id)
         {
-            if previous.request() != request
+            if previous.q24_objective_change().is_some() != self.require_strict_q24_decrease
+                || previous.request() != request
                 || previous.candidate().declaration() != &declaration
                 || previous.candidate().solution().statistics_digest
                     != input.trajectories.statistics().digest()
@@ -171,10 +189,17 @@ impl<'a> CellHeadObservationHostV1<'a> {
             })?;
             (outcome, Some(previous.clone()), cost)
         } else {
-            let mut port = CellHeadRidgeUpdatePortV1::new(
-                &head, &declaration, input.trajectories.statistics(),
-                binding, self.config.solver.clone(),
-            )?;
+            let mut port = if self.require_strict_q24_decrease {
+                CellHeadRidgeUpdatePortV1::new_strict_q24(
+                    &head, &declaration, input.trajectories.statistics(),
+                    binding, self.config.solver.clone(),
+                )
+            } else {
+                CellHeadRidgeUpdatePortV1::new(
+                    &head, &declaration, input.trajectories.statistics(),
+                    binding, self.config.solver.clone(),
+                )
+            }?;
             // Original owner/role/mask/frontier/budget path, not a permission
             // inferred from the independent semantic loading selection.
             let mut guarded = SourceWindowPort::new(source, &mut port);
