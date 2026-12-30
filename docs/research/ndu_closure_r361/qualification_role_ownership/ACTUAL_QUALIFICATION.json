@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.r361.qualification-role.actual.public.v1",
+  "status": "NORMAL_TEST_FIX_FMT_PASSED_AND_SOURCE_PUSHED",
+  "base": "0b827fdb5ea2a6873b87e044af68d26e912bcf76",
+  "base_tree": "652b357396b68d1964d8dcfe3c8bd61d492903d8",
+  "production": {
+    "branch": "fix/qualification-role-ownership-0b827-282018-v1",
+    "commit": "5e02e1ff8cec1d2e57f3488574f2fcf697fbc4d6",
+    "tree": "e8b25eec6f97229ad660ac0ac80350b02f53ef98",
+    "pull_request": 8882,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8882",
+    "merged": false,
+    "changed_lines": 212,
+    "full_source_readbacks": 3
+  },
+  "scope": "Defensive functional correctness of role ownership bookkeeping using the existing signature and evidence-chain implementations.",
+  "test": {
+    "command": [
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-evidence",
+      "--success-output",
+      "final"
+    ],
+    "passed": 142,
+    "skipped": 1,
+    "binaries": 1,
+    "new_tests": [
+      "failed_role_candidate_cannot_release_ancestor_principal",
+      "role_assignment_backtracks_after_signing_identity_conflict"
+    ],
+    "status": {
+      "job_id": "1a2c64743c5-49c7-1fff7",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 89194,
+          "stored": 89194
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "terminal_publication_confirmed": true
+    },
+    "stderr": {
+      "bytes": 89194,
+      "sha256": "49de89410663b90a91b36449380f374a9323e85b3c084c7dbfa832b9427e3190"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rendering_note": "The normal --success-output final rendering repeats each PASS header after its single Summary; count executions before the Summary, not both rendered copies."
+  },
+  "fix": {
+    "command": [
+      "fix",
+      "-p",
+      "codex-hepta-evidence"
+    ],
+    "status": {
+      "job_id": "1a2c649f7c7-49c7-2009c",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 16974,
+          "stored": 16974
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "terminal_publication_confirmed": true
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 16974,
+      "sha256": "17ca07816d6ebf46051da3da807c56b3876d7c1007a399dbf81a5af7c210e482"
+    },
+    "warning_scope": "Existing dependency deprecations and existing crate warnings retained in complete private logs; no new warning suppression."
+  },
+  "fmt": {
+    "command": [
+      "fmt"
+    ],
+    "status": {
+      "job_id": "1a2c64c0a6c-49c7-2010c",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "terminal_publication_confirmed": true
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "final": {
+    "source_files": [
+      {
+        "path": "codex-rs/hepta-evidence/src/qualification.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4484b3bc865644e490c4f2684e36e2651e5cddf",
+        "bytes": 52401,
+        "sha256": "81bc75072ceefdf95287bd75c52d94f2506d2bb82e93120818d675d36895a6f7"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/qualification_assignment_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b1923806be92e0f619872de705e8859c1fdb4bd3",
+        "bytes": 6088,
+        "sha256": "8e3809b7933c7a556336d11fe4f3499bdeb1fb4aeb638c193c6a3765b502087e"
+      },
+      {
+        "path": "codex-rs/hepta-evidence/src/qualification_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69e061b051ecbe9f125d2e685b4a013b0e050128",
+        "bytes": 48744,
+        "sha256": "07e217a88c4da9c137d44e7b8e3026201dc9b07caa5e9dbb5376002af80d94ec"
+      }
+    ],
+    "byte_identical_to_tested_source": true,
+    "tests_after_fix_or_fmt": 0,
+    "scope_checks": {
+      "terminal": true,
+      "durable": true,
+      "logs": true,
+      "head": true,
+      "tree": true,
+      "tracked": true,
+      "untracked": true,
+      "diff_check": true,
+      "no_extra_tests": true,
+      "full_file_count": true,
+      "unchanged_by_fix_fmt": true
+    }
+  },
+  "private_original": {
+    "filename": "Hepta_NDU_R361_Qualification_Actual_282018.private.json",
+    "bytes": 1700808,
+    "sha256": "fc4109dcaf6c665cf594ccb19090a11d7a95982a733140b2148e40b42698d774",
+    "storage": "ChatGPT Library; version 0 verified",
+    "contents": "Complete original source bundle, 31 original tool records, full logs, launch records and verification. This public projection excludes private launch metadata."
+  },
+  "limits": [
+    "PR remains open and unmerged.",
+    "This repairs principal/key set ownership during recursive role assignment; it does not qualify multimodal training or an NDU quality improvement.",
+    "No whole-workspace test pass is claimed."
+  ]
+}
