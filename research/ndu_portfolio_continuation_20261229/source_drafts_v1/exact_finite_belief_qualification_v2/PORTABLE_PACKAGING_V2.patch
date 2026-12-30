@@ -1,0 +1,413 @@
+--- a/PRE_RUN_PROTOCOL_V1_ZH.md
++++ b/PRE_RUN_PROTOCOL_V2_ZH.md
+@@ -1,10 +1,10 @@
++# 精确有限 belief：固定 28 例资格协议 V2
+-# 精确有限 belief：固定 28 例资格协议 V1
+ 
++状态：DRAFT_NOT_AST_OR_EXECUTED。本轮只写源码、读取原文、核 UTF-8 字节身份；当前工作区离线，AST 与本地冻结器均未执行。没有导入候选、构造任何案例 Fraction、调用 update、执行整数参考或资格。实际仅在源码、AST、运输、环境与 RUN 末审后由 Runtime 唯一执行。
+-状态：SOURCE_ONLY。作者只写源码、读原文、核字节与 AST；没有导入候选、构造任何案例 Fraction、调用 update、执行整数参考或资格。实际仅在源码、运输、环境与 RUN 末审后由 Runtime 唯一执行。
+ 
+ ## 1. 固定任务与既有核心
+ 
++逐字复用 exact_finite_belief_v1 的三件执行源码及原 28 例手工计划；已恢复的原协议与接口说明一并保留。原核心 8 件中 6 件正文及原 candidate/freeze 已逐字恢复；SOURCE_PINS_V1.json 与 freeze_source_only.py 两件旧 metadata 仍未恢复，不能把旧完整包或 20 项 basis 标为已恢复。旧数学/23 项源码审阅只按已知身份引用，除显式列入 portable manifest 的原件外不声称当前重读。新包绑定本轮 ROOT 完整 V1 资格审阅及随后 V2 delta 原件。源码门不是实际 28/28，也不是真实 encoder 或自然后验已校准。
+-逐字复用 exact_finite_belief_v1 的三件执行源码；全部原协议、28 例手工计划、冻结器和源身份另作 basis 保留。ROOT 的 23 项源码审阅及六件数学依据亦逐字绑定。源码门不是实际 28/28，也不是真实 encoder 或自然后验已校准。
+ 
+ 本任务只验证已声明的精确有限联合核 K[a][x][x′][(s′,o)] 的一次更新。每例只调用一次原 update；不改其 Fraction、归一化、未知先拒或零支持合同。上限仍 N≤8、A≤8、Y≤16、输入概率分子/分母≤64 bits。没有 NDU、critic、模型、native、根、媒体、权重更新或 owner 调用。
+ 
+@@ -36,7 +36,7 @@
+ 3. 每份输入先 fsync，全部身份再写 INPUT_SEAL.json，update_calls=0；随后才准入 core 模块和第一次 update。
+ 4. 按固定次序每例一次调用。结果保存原 CORE_INPUT.json、CORE_RESULT.json、完整结果字段和实际 work；拒绝保存类型/code/work/可用 request SHA/有界 traceback。CANDIDATE_PARTIAL.jsonl 每条 fsync，持久条数只在成功写入后增加。
+ 5. 全部 28 原始结果与拒绝先逐字复核并封 CANDIDATE_OUTPUT_SEAL.json，之后才开始 8 个独立整数参考和 28 个比较门。
++6. 最后核固定计数、前后所有源码、持久 deadline、资源与包含 manifest 自身的输出容量。最终 QUALIFICATION 与 TERMINAL_GATE 是先后保存的观察；完整接收另要求实际 exit0、完整 manifest 及归档后的期限门。
+-6. 最后核固定计数、前后所有源码、持久 deadline、资源与包含 manifest 自身的输出容量。
+ 
+ 完整 typed 输入保留 tuple/list、Fraction/float/bool/int、None 的区别。无效输入并不伪装成可输入 core 的 canonical request。R15/R16/R19/R20 有意破坏来源字段，但保留该例原来源 preimage及变异后的完整输入，不冒称 core 已认证来源。
+ 
+@@ -78,16 +78,24 @@
+ 
+ 入口示意仅用于后续固定 argv，当前不执行：
+ 
++python -I -B SOURCE_ROOT/science_repo/exact_finite_belief_qualification_v1/qualify_belief.py --output NEW_OUTPUT --source-freeze SOURCE_ROOT/SOURCE_FREEZE_V2.json --freeze-sha256 ACTUAL_FROZEN_SHA
+-python -I -B SOURCE_ROOT/science_repo/exact_finite_belief_qualification_v1/qualify_belief.py --output NEW_OUTPUT --source-freeze SOURCE_ROOT/SOURCE_FREEZE_V1.json --freeze-sha256 ACTUAL_FROZEN_SHA
+ 
++输出必须全新且位于 source root 外。每件≤2MiB、最多128文件、总≤32MiB，包括manifest自身；正常写入只准用前30MiB，末2MiB为最终报告/失败保留。正常固定文件数为112以内（含新增 TERMINAL_GATE.json），意外/保留失败另留3件余量；硬门128不绕过。输入和原始输出都只包含合成数值与源码身份，无媒体/PT/秘密令牌。后续运输仍须按实际输出明确公开清单。
+-输出必须全新且位于 source root 外。每件≤2MiB、最多128文件、总≤32MiB，包括manifest自身；正常写入只准用前30MiB，末2MiB为最终报告/失败保留。正常固定文件数为111以内，意外/保留失败另留3件余量；硬门128不绕过。输入和原始输出都只包含合成数值与源码身份，无媒体/PT/秘密令牌。后续运输仍须按实际输出明确公开清单。
+ 
++源freeze最多80件，每件2MiB、合8MiB；前后读回全部实际 staged 文件身份，原始数学 basis 和 SOURCE_ONLY 记录不重贴实际标签。新版 freeze_qualification.py 仅在后续独立 metadata 阶段读取 portable manifest 指定原件、AST/相对导入导出闭合并出新 SOURCE_FREEZE_V2，不运行旧 freezer 或科学；当前尚未调用。实际包装应只 stage 白名单，不留未列 Python shadow 文件。最终接收必须同时要求进程 exit0、QUALIFICATION 顶层 passed、TERMINAL_GATE.passed、完整 artifact manifest 的逐项身份及自身容量。TERMINAL_GATE 明示自身写入和 manifest 后检查仍依赖 exit0；任一最后保存或期限失败均不能单凭早期 passed 字段宣称完整交付。
+-源freeze最多80件，每件2MiB、合8MiB；前后读回完整文件，原始数学basis和SOURCE_ONLY记录不重贴实际标签。源码门只比较字节，不运行原 freezer。最终接收必须同时要求进程 exit0、QUALIFICATION 顶层 passed、完整 artifact manifest 的逐项身份及自身容量；任何最后保存/manifest失败都使进程失败，不能单凭较早写出的科学检查字段当完整交付成功。
+ 
+ ## 7. 失败保留及有限范围
+ 
+ single deadline 类型只由入口 Clock 产生；到期标志持久，后续 charge/check 不得继续科学。预期的20拒绝可继续固定次序；任何非预期异常、code不符、原始证据保存失败、计数/比较不符即停止后续科学，不重试或补第29次 update。
+ 
++V2 在候选异常进入处理器时先固定原异常和 traceback；分类、str/属性/traceback 格式化、错误 record 构造与保存均在保护范围内。诊断出错记录可用 secondary 并重抛原异常；即使原错误本属预期拒绝，诊断失败也停止后续科学，不继续为凑 28 条调用。若完整诊断无法建立，尽力保留类型、case 与原输入身份，不捏造消息或 work。
++
++文件读写/close、source_after、disarm、最终报告/manifest保留首个 primary；次要错误 best-effort 附 secondary。disarm 不撤销持久 monotonic 期限：最终报告前后、终态门之后、manifest 全部保存之后均检查 elapsed 与 expired，成功返回前再查一次。保留期间超过60秒可继续尽力落失败原件，但不再科学且不能 exit0。较早 QUALIFICATION/TERMINAL_GATE 不覆盖；若新增 RETENTION_FAILURE 则明确 manifest_complete=false，外层接收必须失败。普通失败保留已有 inputs、raw results、拒绝与partial，source_after仍best-effort。硬杀、OOM 或盘/流同时不可写不保证新 JSON、每项 secondary 或最后一次期限错误持久；实际 exit 非零及外层原件仍是接收门，无故障注入声明。
+-文件读写/close、source_after、disarm、最终报告/manifest各自保留首个 primary及原 traceback，次要保留错误附 secondary。普通失败保存已有 inputs、raw results、拒绝与partial；source_after仍best-effort进行。若在最终manifest写失败后新增RETENTION_FAILURE，明确manifest_complete=false，不把旧manifest视为完整交付。硬杀、OOM、磁盘与输出同时不可写不保证最后JSON；无实际故障注入声明。
+ 
+ q=0 的 P05 是正确报告模型支持不匹配，不是自然模型成功。功能性通过不推出实际encoder、跨模态独立性、自然后验/核校准、NDU最优策略、owner权限或物理费用已闭合。旧数据/旧质量负结果完全不改。
++
++## 8. Portable 身份与 V1 历史
++
++V1 的13件源码、原 cloud manifest 和 ROOT 的两阻断报告按不可变 blob 完整保留，未回写为通过。V2 只修入口最终保留期限、候选异常诊断和 portable 包装口径；八功能、二十拒绝、整数 oracle、科学计数与所有资源阈值不变。
++
++DRAFT_SOURCE_MANIFEST_V2.json 列出已真实读回的 staged 源/历史文件及完整 SHA。后续冻结器需要调用者提供该 manifest 的确切 SHA 和 reviews/ROOT_QUALIFICATION_DELTA_REVIEW_V2.json 的确切 SHA，先验证整个 staged 树，只解析 AST/JSON 后生成新相对路径 freeze。该 ROOT delta 原件当前待审，不能用 V1 BLOCKED 报告替代。旧 core SOURCE_FREEZE_V1 原字节作为历史保留；新版不把缺失 metadata 改写为已存在，也不以“引用旧 SHA”代替读取原件。metadata 冻结成功本身不授权科学。
+--- a/QUALIFICATION_CONTRACT_V1.json
++++ b/QUALIFICATION_CONTRACT_V2.json
+@@ -1,6 +1,6 @@
+ {
++  "schema": "hepta.exact-finite-belief.qualification-contract.v2",
++  "status": "DRAFT_NOT_AST_OR_EXECUTED",
+-  "schema": "hepta.exact-finite-belief.qualification-contract.v1",
+-  "status": "SOURCE_ONLY_NOT_EXECUTED",
+   "fixed_cases": 28,
+   "functional_or_contract_results": 8,
+   "expected_rejections": 20,
+@@ -31,5 +31,14 @@
+   "natural_kernel_error": null,
+   "learned_prior_error": null,
+   "calibration_coverage": null,
++  "physical_cost": null,
++  "core_root_review_body_currently_available": false,
++  "core_root_review_identity_scope": "HISTORICAL_REFERENCE_ONLY",
++  "complete_original_core_package_recovered": false,
++  "portable_metadata_freezer_executed": false,
++  "ast_executed": false,
++  "terminal_gate_required": true,
++  "final_exit_zero_required": true,
++  "final_retention_monotonic_gate_required": true,
++  "root_qualification_v1_review_sha256": "d02a632385781023af5aa389de1bd4ee6ad1f51011db2c39a7523a93f35cc536"
+-  "physical_cost": null
+ }
+--- a/freeze_qualification.py
++++ b/freeze_qualification.py
+@@ -1,4 +1,5 @@
++"""Portable author-only freezer: staged bytes/JSON/AST, never candidate imports."""
++import argparse
+-"""Author-only source copier/freezer: bytes, JSON, AST; no candidate imports."""
+ import ast
+ import hashlib
+ import json
+@@ -6,78 +7,101 @@
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
++DRAFT = 'DRAFT_SOURCE_MANIFEST_V2.json'
++ROOT_REVIEW = 'reviews/ROOT_QUALIFICATION_DELTA_REVIEW_V2.json'
++DRAFT_SCHEMA = 'hepta.exact-finite-belief.qualification-cloud-draft.v2'
++SOURCE_SCHEMA = 'hepta.exact-finite-belief.qualification-source-freeze.v2'
+-WORK = Path('/workspace/scratch/ca8ebade3ce1')
+-CORE = WORK / 'natural_persistent/exact_finite_belief_source_v1'
+-CORE_FREEZE_SHA = '9b3a5caec508983d763e27e2556aae407dc83872473cead7a63f10fba30050a9'
+ NEW_GROUPS = {
+  '01_fixture_contract': ['__init__.py', 'qb_limits.py', 'qb_wire.py', 'qb_cases.py'],
+  '02_independent_reference': ['qb_reference.py', 'qb_checks.py'],
+  '03_evidence_and_execution': ['qb_io.py', 'qb_run.py'],
+  '04_entry_admission': ['qb_admission.py', 'qualify_belief.py'],
+ }
++CORE_PINS = {
++ 'science_repo/exact_finite_belief_v1/__init__.py':
++  (85, 'a491bae1ea05751180adaab0669c43240b8b33050978edf67dfcc103919d9d27'),
++ 'science_repo/exact_finite_belief_v1/contract.py':
++  (7432, '3b2f78cea98e494b2f8c3d1881d2ab6cc345814658d6abc8237d344748179e6d'),
++ 'science_repo/exact_finite_belief_v1/exact_update.py':
++  (5308, '64de3f6c6c4770570c36b3b03b6035a3b86d7917680f08092a32e95a31f93f66'),
++ 'core_basis/MANUAL_CASE_PLAN_V1.json':
++  (6072, '4c523045275d7a78119bad69af4f492d3e76b7f5cdaf6a82f1f93194c49928a8'),
++}
++OUTPUTS = ('SOURCE_FREEZE_V2.json', 'SOURCE_LOCATIONS_V2.json',
++           'AUTHOR_STATIC_REVIEW_V2.json', 'QUALIFICATION_CANDIDATE_V2.json')
++MISSING_HISTORY = {
++ 'SOURCE_PINS_V1.json':
++  (1640, '2e3ba7a3a21d9ce2e95278522095b60074c58611dee2b1ac2b92716b61c54aed'),
++ 'freeze_source_only.py':
++  (6375, '36ba400c26c383b3bc75dfc110b8646ff6cfa0843e440684a4fe14423851293b'),
++}
+-METADATA = [
+- ('SOURCE_FREEZE_V1.json', 3547, CORE_FREEZE_SHA),
+- ('SOURCE_CANDIDATE_V1.json', 1548, 'cbbf0ff865cc417a210a289e505a9e882b2e15f19260ea593e1a975441e0e46d'),
+- ('SOURCE_LOCATIONS_V1.json', 2891, '815e45161fbc3d4da102bdc366c24e1a19557b7e8c5d629a7f39818fdd8d1bc5'),
+- ('AUTHOR_STATIC_REVIEW_V1.json', 1137, 'f5d6e2f3fed559a4be7514806107cb25c17a6adbbbe53ecf6310ce69d5e3de3a'),
+-]
+-BASIS = [
+- ('root_persistent/belief_ndu_control_source_v2/BELIEF_NDU_CONTROL_V2_ZH.md', 14369,
+-  '14e4f546e2b5849e26835cd37f10d116530d90a74023e6b780e8bca1b0cccf49'),
+- ('root_persistent/belief_ndu_control_source_v2/SOURCE_FREEZE_V2.json', 4963,
+-  '28f007a1868c3a5e4ffbf6bdcc11bdac72204a9bebb9abe43ebac623dd495487'),
+- ('root_persistent/root_belief_control_acceptance_v2/ROOT_SOURCE_ACCEPTANCE_V2.json', 7413,
+-  '77531355def86fa4b9b5459addec1c551a6f525b32d0ed18894fc0ac0ab99c4c'),
+- ('root_persistent/approximate_belief_policy_source_v1/APPROXIMATE_BELIEF_POLICY_V1_ZH.md', 12921,
+-  '20ca12e6de5945af737d95c3bec2f785282e677f06e247a20d081367f1625127'),
+- ('root_persistent/approximate_belief_policy_source_v1/SOURCE_FREEZE_V1.json', 3301,
+-  '90bf8020b960d2afcd8c41e1f494538ca29e1a642ae186569aced5d0c02b7b97'),
+- ('root_persistent/root_approximate_belief_policy_acceptance_v1/ROOT_SOURCE_ACCEPTANCE_V1.json', 6137,
+-  '6f43eae15469b401d5d846cc5b3b750f3fff8552142ec066e07ed23c65bbc4fb'),
+- ('root_persistent/root_exact_finite_belief_source_review_v1/INDEPENDENT_IMPLEMENTATION_REVIEW_V1.json', 6637,
+-  'e452b8c3ad8bbfaec09408888484a09b521100a388483f7ae61ae591d1afc481'),
+- ('root_persistent/root_exact_finite_belief_source_review_v1/SOURCE_IDENTITY_V1.json', 11572,
+-  'd870d31a9bf1774f44a2c9a6bdf0c05fab5f1c21b628db21515e96e99542d6be'),
+-]
+ 
+ 
+ def identity(raw):
+     return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+ 
+ 
++def safe_path(relative):
++    if (type(relative) is not str or not relative or len(relative) > 240
++            or '\\' in relative or Path(relative).is_absolute()
++            or Path(relative).as_posix() != relative or '..' in Path(relative).parts):
++        raise ValueError('PORTABLE_RELATIVE_PATH')
++    path = HERE / relative
++    if path.is_symlink() or any(p.is_symlink() for p in path.parents if p != HERE.parent):
++        raise ValueError('SOURCE_SYMLINK')
++    if not path.resolve(strict=True).is_relative_to(HERE) or not path.is_file():
++        raise ValueError('SOURCE_ESCAPE_OR_NONFILE')
++    return path
++
++
++def protected(path, mode, action):
++    stream = primary = tb = result = None
++    try:
++        stream = path.open(mode)
++        result = action(stream)
++    except BaseException as error:
++        primary, tb = error, error.__traceback__
++    finally:
++        if stream is not None:
++            try:
++                stream.close()
++            except BaseException as error:
++                if primary is None:
++                    primary, tb = error, error.__traceback__
++    if primary is not None:
++        raise primary.with_traceback(tb)
++    return result
++
++
++def read(relative):
++    data = protected(safe_path(relative), 'rb', lambda stream: stream.read(2097153))
++    if len(data) > 2097152:
++        raise ValueError('SOURCE_ITEM_CAP')
++    return data
++
++
++def verified(relative, size, sha):
++    data = read(relative)
++    if identity(data) != {'bytes': size, 'sha256': sha}:
++        raise ValueError('SOURCE_PIN:' + relative)
++    return data
++
++
+ def emit(name, value):
+     raw = (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
++    if len(raw) > 2097152:
++        raise ValueError('AUTHOR_METADATA_CAP')
++    def write(stream):
+-    with (HERE / name).open('xb') as stream:
+         if stream.write(raw) != len(raw):
+             raise OSError('SHORT_AUTHOR_METADATA_WRITE')
+         stream.flush()
+         os.fsync(stream.fileno())
++    protected(HERE / name, 'xb', write)
++    if read(name) != raw:
+-    if (HERE / name).read_bytes() != raw:
+         raise RuntimeError('AUTHOR_METADATA_READBACK')
+     return dict(relative_path=name, **identity(raw))
+ 
+ 
+-def verified(path, size, sha):
+-    raw = path.read_bytes()
+-    if identity(raw) != {'bytes': size, 'sha256': sha}:
+-        raise RuntimeError('AUTHOR_SOURCE_PIN:' + str(path))
+-    return raw
+-
+-
+-def copy_exact(source, relative, size, sha, rows):
+-    raw = verified(source, size, sha)
+-    target = HERE / relative
+-    target.parent.mkdir(parents=True, exist_ok=True)
+-    if target.exists():
+-        if target.read_bytes() != raw:
+-            raise RuntimeError('EXISTING_COPY_DIFFERENT')
+-    else:
+-        with target.open('xb') as stream:
+-            stream.write(raw)
+-    rows.append({'source_path': str(source), 'relative_path': relative,
+-                 'bytes': size, 'sha256': sha})
+-
+-
+ def exports(tree):
+     result = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+     for node in tree.body:
+@@ -89,42 +113,68 @@
+ 
+ 
+ def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--draft-sha256', required=True)
++    parser.add_argument('--root-review-sha256', required=True)
++    args = parser.parse_args()
++    if any((HERE / name).exists() for name in OUTPUTS):
++        raise RuntimeError('FRESH_METADATA_OUTPUTS_REQUIRED')
++    draft_raw = read(DRAFT)
++    if len(draft_raw) > 65536 or identity(draft_raw)['sha256'] != args.draft_sha256:
++        raise RuntimeError('DRAFT_PIN')
++    draft = json.loads(draft_raw)
++    if (draft['schema'] != DRAFT_SCHEMA or draft['status'] != 'DRAFT_NOT_AST_OR_EXECUTED'
++            or not 1 <= len(draft['files']) <= 78
++            or draft['portable_scope']['complete_original_package_recovered'] is not False):
++        raise RuntimeError('PORTABLE_DRAFT_SCOPE')
++    review_raw = read(ROOT_REVIEW)
++    if identity(review_raw)['sha256'] != args.root_review_sha256:
++        raise RuntimeError('ROOT_REVIEW_PIN')
++    if type(json.loads(review_raw)) is not dict:
++        raise RuntimeError('ROOT_REVIEW_OBJECT_REQUIRED')
+-    if (HERE / 'SOURCE_FREEZE_V1.json').exists():
+-        raise RuntimeError('ALREADY_FROZEN_NO_REWRITE')
+-    copied = []
+-    raw = verified(CORE / 'SOURCE_FREEZE_V1.json', 3547, CORE_FREEZE_SHA)
+-    inherited = json.loads(raw)
+-    for row in inherited['files']:
+-        relative = row['relative_path']
+-        target = relative if relative.startswith('science_repo/') else 'core_basis/' + relative
+-        copy_exact(CORE / relative, target, row['bytes'], row['sha256'], copied)
+-    for name, size, sha in METADATA:
+-        copy_exact(CORE / name, 'core_basis/identities/' + name, size, sha, copied)
+-    for relative, size, sha in BASIS:
+-        path = WORK / relative
+-        target = 'basis/' + path.parent.name + '/' + path.name
+-        copy_exact(path, target, size, sha, copied)
+-    emit('COPIED_SOURCE_BINDINGS_V1.json', {'schema': 'hepta.finite-belief.copied-sources.v1',
+-        'status': 'SOURCE_ONLY', 'files': copied, 'candidate_imports': 0})
+-    rows, groups, trees = [], {}, {}
+     own = {}
+     for group, names in NEW_GROUPS.items():
+         for name in names:
+             own['science_repo/exact_finite_belief_qualification_v1/' + name] = group
++    for name in ('PRE_RUN_PROTOCOL_V2_ZH.md', 'QUALIFICATION_CONTRACT_V2.json',
++                 'freeze_qualification.py'):
+-    for name in ('PRE_RUN_PROTOCOL_V1_ZH.md', 'QUALIFICATION_CONTRACT_V1.json', 'freeze_qualification.py'):
+         own[name] = '05_protocol_and_source_freezer'
++    rows, trees, groups, seen = [], {}, {}, set()
++    for row in draft['files']:
++        relative = row['relative_path']
++        if relative in seen or relative in (DRAFT, ROOT_REVIEW) or relative in OUTPUTS:
++            raise RuntimeError('DUPLICATE_OR_RESERVED_SOURCE_ROW')
++        seen.add(relative)
++        data = verified(relative, row['bytes'], row['sha256'])
++        group = own.get(relative, row['group'])
+-    relative_paths = list(own) + [r['relative_path'] for r in copied] + ['COPIED_SOURCE_BINDINGS_V1.json']
+-    for relative in sorted(relative_paths):
+-        path = HERE / relative
+-        data = path.read_bytes()
+-        group = own.get(relative, 'inherited_exact_basis')
+         rows.append(dict(relative_path=relative, group=group, **identity(data)))
+         if relative in own:
+             groups[group] = groups.get(group, 0) + len(data.splitlines())
++        if relative.endswith('.py'):
+-        if path.suffix == '.py':
+             trees[relative] = ast.parse(data, filename=relative)
++    if not set(own).issubset(seen) or not set(CORE_PINS).issubset(seen):
++        raise RuntimeError('MISSING_ACTIVE_SOURCE')
++    for relative, (size, sha) in CORE_PINS.items():
++        verified(relative, size, sha)
++    for name in MISSING_HISTORY:
++        if 'core_basis/' + name in seen:
++            raise RuntimeError('UNRECOVERED_HISTORY_MISLABELLED')
++    if any(count >= 500 for count in groups.values()):
+-    if any(value >= 500 for value in groups.values()):
+         raise RuntimeError('NEW_LOGICAL_GROUP_AT_LEAST_500_LINES')
++    for relative, raw in ((DRAFT, draft_raw), (ROOT_REVIEW, review_raw)):
++        rows.append(dict(relative_path=relative, group='portable_metadata_and_review',
++                         **identity(raw)))
++    allowed = {row['relative_path'] for row in rows}
++    actual = set()
++    entries = 0
++    for path in HERE.rglob('*'):
++        entries += 1
++        if entries > 180 or path.is_symlink():
++            raise RuntimeError('STAGED_TREE_CAP_OR_SYMLINK')
++        if path.is_file():
++            actual.add(path.relative_to(HERE).as_posix())
++    if actual != allowed or len(rows) > 80 or sum(r['bytes'] for r in rows) > 8388608:
++        raise RuntimeError('EXACT_STAGED_FILES_AND_SOURCE_CAP')
+     imports = []
+     for relative, tree in trees.items():
+         if not relative.startswith('science_repo/'):
+@@ -134,43 +184,45 @@
+                 if node.level != 1 or not node.module:
+                     raise RuntimeError('UNSUPPORTED_RELATIVE_IMPORT')
+                 target = str(Path(relative).parent / (node.module.replace('.', '/') + '.py'))
++                if target not in trees or any(a.name not in exports(trees[target]) for a in node.names):
++                    raise RuntimeError('RELATIVE_IMPORT_EXPORT_NOT_CLOSED')
+-                if target not in trees:
+-                    raise RuntimeError('RELATIVE_IMPORT_NOT_CLOSED:' + target)
+-                names = exports(trees[target])
+-                if any(alias.name not in names for alias in node.names):
+-                    raise RuntimeError('RELATIVE_EXPORT_NOT_CLOSED')
+                 imports.append({'source': relative, 'target': target,
++                                'symbols': [a.name for a in node.names]})
+-                                'symbols': [alias.name for alias in node.names]})
+     run_path = 'science_repo/exact_finite_belief_qualification_v1/qb_run.py'
++    sites = [n for n in ast.walk(trees[run_path]) if isinstance(n, ast.Call)
+-    update_sites = [n for n in ast.walk(trees[run_path]) if isinstance(n, ast.Call)
+         and isinstance(n.func, ast.Attribute) and n.func.attr == 'update'
+         and isinstance(n.func.value, ast.Name) and n.func.value.id == 'core']
++    if len(sites) != 1:
+-    if len(update_sites) != 1:
+         raise RuntimeError('SINGLE_UPDATE_CALLSITE')
++    for row in rows:
++        verified(row['relative_path'], row['bytes'], row['sha256'])
++    scope = {'complete_original_package_recovered': False,
++        'original_runtime_files_exact': 3, 'manual_plan_exact': True,
++        'unavailable_original_metadata': [
++            dict(path=name, bytes=pin[0], sha256=pin[1], restored=False)
++            for name, pin in MISSING_HISTORY.items()],
++        'old_mathematical_and_review_pins': 'REFERENCE_ONLY_UNLESS_EXPLICITLY_STAGED',
++        'fresh_review': dict(relative_path=ROOT_REVIEW, **identity(review_raw)),
++        'science_authorization': False}
++    freeze = emit('SOURCE_FREEZE_V2.json', {'schema': SOURCE_SCHEMA, 'status': 'SOURCE_ONLY',
++        'files': sorted(rows, key=lambda r: r['relative_path']), 'portable_scope': scope,
++        'new_logical_group_lines': groups, 'candidate_imports': 0, 'update_calls': 0,
++        'reference_evaluations': 0})
++    locations = emit('SOURCE_LOCATIONS_V2.json', {'schema': 'hepta.source-locations.v2',
++        'source_root': '.', 'files': rows, 'all_paths_relative': True})
++    review = emit('AUTHOR_STATIC_REVIEW_V2.json', {'status': 'PASS_AUTHOR_AST_IDENTITY_ONLY',
++        'source_files': len(rows), 'ast_files': len(trees), 'relative_imports': imports,
++        'new_logical_group_lines': groups, 'update_call_sites': 1, 'candidate_imports': 0,
++        'fixture_constructions': 0, 'update_calls': 0, 'integer_reference_evaluations': 0,
++        'portable_scope': scope})
++    candidate = emit('QUALIFICATION_CANDIDATE_V2.json', {
++        'schema': 'hepta.exact-finite-belief.qualification-candidate.v2',
++        'status': 'SOURCE_ONLY_NOT_EXECUTED', 'source_root': '.', 'freeze': freeze,
++        'locations': locations, 'author_static_review': review, 'portable_scope': scope,
++        'fixed_cases': 28, 'future_update_calls': 28, 'future_integer_reference_cases': 8,
+-    for row in copied:
+-        verified(Path(row['source_path']), row['bytes'], row['sha256'])
+-        verified(HERE / row['relative_path'], row['bytes'], row['sha256'])
+-    freeze = emit('SOURCE_FREEZE_V1.json', {
+-        'schema': 'hepta.exact-finite-belief.qualification-source-freeze.v1',
+-        'status': 'SOURCE_ONLY', 'files': rows, 'new_logical_group_lines': groups,
+-        'candidate_imports': 0, 'update_calls': 0, 'reference_evaluations': 0})
+-    locations = emit('SOURCE_LOCATIONS_V1.json', {'schema': 'hepta.source-locations.v1',
+-        'files': [dict(row, source_path=str(HERE / row['relative_path'])) for row in rows]})
+-    review = emit('AUTHOR_STATIC_REVIEW_V1.json', {'status': 'PASS_AUTHOR_AST_IDENTITY_ONLY',
+-        'source_files': len(rows), 'ast_files': len(trees), 'copied_exact_files': len(copied),
+-        'relative_imports': imports, 'new_logical_group_lines': groups,
+-        'update_call_sites': 1, 'candidate_imports': 0, 'fixture_constructions': 0,
+-        'update_calls': 0, 'integer_reference_evaluations': 0,
+-        'case_contract': '8 functional or contract results +20 rejections; one call each'})
+-    candidate = emit('QUALIFICATION_CANDIDATE_V1.json', {
+-        'schema': 'hepta.exact-finite-belief.qualification-candidate.v1',
+-        'status': 'SOURCE_ONLY_NOT_EXECUTED', 'source_root': str(HERE),
+-        'freeze': freeze, 'locations': locations, 'author_static_review': review,
+-        'core_freeze_sha256': CORE_FREEZE_SHA, 'fixed_cases': 28,
+-        'future_update_calls': 28, 'future_integer_reference_cases': 8,
+         'actual_update_calls': 0, 'model_calls': 0, 'numerical_root_calls': 0})
+     print(json.dumps({'candidate': candidate, 'freeze': freeze, 'locations': locations,
++                      'author_review': review}), flush=True)
+-                      'author_review': review, 'source_files': len(rows), 'ast_files': len(trees)}))
+ 
+ 
+ if __name__ == '__main__':
