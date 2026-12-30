@@ -1,0 +1,11 @@
+# R354 真实媒体初态：Root 实际接纳
+
+Root 已完整取得非私有39成员同行包，逐件字节与SHA核对通过，全文阅读实际报告、非私有汇总和最终边界记录。Root 保存的原 START 与冻结190,351 B H request逐字接合；同一job的exit0、持久完整双EOF、188 B stdout、空stderr、OUTER成功及无首错/cleanup错误分别核验。
+
+独立保存数据审计共4,836项通过，覆盖113页原归档、317个Tensor/1,451,264个words、26对完整输出逐字相同。85个原参数Tensor及8个初始化器参数Tensor前后不变。image/speech各一次实际原内容NDU backward到新增W/bias和原input/body/decoder；新增四组W/bias梯度有限非零，原模型共36个active梯度Tensor与49个None均如实保留。
+
+本次闭合四模态初态入口的前向一致性，以及图像/语音真实内容损失到新增初态层的梯度接线。四种零W/bias产生的状态为0.5；此点的初态分支raw-input Jacobian仍为0。没有参数更新，因此尚未证明已学到内容敏感初态。文本/视频本轮只有前向，没有新质量或反向结论。
+
+完整私有运行原件、Tensor及H分页原始payload已存Library：R354_Observed_Content_Initial_Actual.private.tar.gz，15,474,555 B / SHA256 0f4de7d3c552f45597f68abc161c5b1ddda890d8b5853055670330bfa3f7bb72，版本0，ID libfile_fde3_f-e8d8c8cb973481919c25fb13297039aa_8da960a3c0b48191a74898256d846263。Root核对Library创建原回执与大小；没有另作下载回读。16个原私有输入本体未重复打进运行归档，其完整身份和实际使用Tensor被保留，不能把此归档称为额外包含全部原checkpoint文件。
+
+Git仅保存完整非私有审阅包、代码、聚合统计与身份回执。四个旧独立请求尚不是共同语义世界，没有新holdout、共同物理law、外部费用标定或生产采用。下一步需要真实参数更新与内容敏感状态验证，并把真实质量目标接到共同NDU控制路径；这两项仍保持未闭合。
