@@ -45,6 +45,12 @@ pub struct PublicationFixture {
     key: SigningKey,
 }
 
+pub struct PublicationAttempt {
+    pub operation_id: StableId,
+    pub registry_generation: Generation,
+    pub now: u64,
+}
+
 impl PublicationFixture {
     pub fn new(producer_id: StableId) -> Self {
         let directory = tempfile::tempdir().fixture();
@@ -149,22 +155,41 @@ impl PublicationFixture {
         manifest: LearningArtifactManifestV2,
         payload: Vec<u8>,
     ) -> LearningArtifactPublishRequestV1 {
+        self.request_payload_at(
+            owner,
+            manifest,
+            payload,
+            PublicationAttempt {
+                operation_id: id("publish-shared-terminal"),
+                registry_generation: Generation::new(1).fixture(),
+                now: 50,
+            },
+        )
+    }
+
+    pub fn request_payload_at(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        manifest: LearningArtifactManifestV2,
+        payload: Vec<u8>,
+        attempt: PublicationAttempt,
+    ) -> LearningArtifactPublishRequestV1 {
         let admission = admit_manifest_at_withdrawal_head_v3(
             owner.withdrawal_registry(),
             owner.withdrawal_registry().head_digest(),
             manifest,
-            50,
+            attempt.now,
         )
         .fixture();
         let predecessor = owner.registry().snapshot().head_digest;
-        let operation_id = id("publish-shared-terminal");
+        let operation_id = attempt.operation_id;
         let preview = ArtifactPublicationTransactionV1::begin(
             operation_id.clone(),
             admission.clone(),
             owner.withdrawal_registry(),
             owner.registry(),
             predecessor,
-            50,
+            attempt.now,
         )
         .fixture();
         // Independent head authority computes the existing documented registry
@@ -181,7 +206,11 @@ impl PublicationFixture {
                     artifact_id: value.artifact_id.clone(),
                     kind: value.kind,
                     generation: value.generation,
-                    predecessor_id: None,
+                    predecessor_id: if value.predecessor_ids.len() == 1 {
+                        value.predecessor_ids.first().cloned()
+                    } else {
+                        None
+                    },
                     content_digest: value.bytes_digest,
                     objective_digest: value.objective_class_digest,
                     support_digest: admission.validated_manifest.manifest_digest,
@@ -196,13 +225,13 @@ impl PublicationFixture {
             binding: self.config.storage_binding,
             witness: RegistryHeadWitnessV1 {
                 registry_id: self.config.trust.registry_id.clone(),
-                generation: Generation::new(1).fixture(),
+                generation: attempt.registry_generation,
                 head_digest: staged.snapshot().head_digest,
                 predecessor_head_digest: predecessor,
                 authority_epoch: 1,
                 signer_id: id("owner-authority"),
                 signing_key_digest: Digest32::of_bytes(&self.key.verifying_key().to_bytes()),
-                issued_at: 50,
+                issued_at: attempt.now,
                 expires_at: 1_000,
             },
             signature: [0; 64],
@@ -214,7 +243,7 @@ impl PublicationFixture {
             payload,
             signed_current_head: signed,
             expected_registry_predecessor_head: predecessor,
-            now: 50,
+            now: attempt.now,
         }
     }
 
@@ -236,7 +265,17 @@ impl PublicationFixture {
         artifact_id: &StableId,
         payload_digest: Digest32,
     ) -> (File, File) {
-        let view = owner.current_registry_view(50).fixture();
+        self.files_for_payload_at(owner, artifact_id, payload_digest, /*now*/ 50)
+    }
+
+    pub fn files_for_payload_at(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        artifact_id: &StableId,
+        payload_digest: Digest32,
+        now: u64,
+    ) -> (File, File) {
+        let view = owner.current_registry_view(now).fixture();
         let receipt = view.receipt();
         let snapshot = self.directory.path().join("registries").join(format!(
             "{}-{}.snapshot",

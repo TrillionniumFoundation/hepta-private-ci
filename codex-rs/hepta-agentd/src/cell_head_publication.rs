@@ -1,4 +1,4 @@
-//! Ridge CellHead publication and cold read-only use through the existing owner.
+//! CellHead publication and cold read-only use through the existing owner.
 //!
 //! The host authenticates semantic/source records and independent evaluation
 //! before requesting publication. This adapter binds their identities to the
@@ -22,19 +22,27 @@ use codex_hepta_learning_artifacts::RevalidatingCandidate;
 use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
 use codex_hepta_learning_artifacts::load_pinned_candidate;
 use codex_hepta_learning_artifacts::validate_artifact_manifest_v2;
+use codex_hepta_neuron::AnchoredCellHeadCampaignV1;
 use codex_hepta_neuron::CellHeadError;
 use codex_hepta_neuron::CellHeadLearningDeclarationV1;
 use codex_hepta_neuron::CellHeadOutputV1;
 use codex_hepta_neuron::CellHeadPayloadErrorV1;
 use codex_hepta_neuron::CellHeadRidgeCandidateV1;
+use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::HeadLearningErrorV1;
+use codex_hepta_neuron::LoadedAnchoredCellHeadPayloadV1;
 use codex_hepta_neuron::LoadedCellHeadPayloadV1;
 use codex_hepta_neuron::PreparedCellHeadUpdateV1;
 use codex_hepta_neuron::SharedFeatureBatchV1;
 use codex_hepta_neuron::TrajectoryHeadBatchV1;
+use codex_hepta_neuron::cell_head_campaign_payload_schema_v1;
 use codex_hepta_neuron::cell_head_ridge_payload_schema_v1;
+use codex_hepta_neuron::encode_cell_head_campaign_payload_v1;
 use codex_hepta_neuron::encode_cell_head_ridge_payload_v1;
 use codex_hepta_types::Digest32;
+
+use crate::CellHeadCampaignPublicationSourcesV1;
+use crate::cell_head_campaign_publication::validate_campaign_binding;
 
 #[derive(Debug, thiserror::Error)]
 pub enum CellHeadPublicationErrorV1 {
@@ -79,6 +87,37 @@ pub struct PreparedCellHeadPublicationV1 {
 }
 
 impl PreparedCellHeadPublicationV1 {
+    /// Publish an exact fixed-anchor revision with all currently retained sources.
+    /// Source bindings preserve declarations; the host authenticates their use.
+    pub fn prepare_campaign(
+        campaign: &AnchoredCellHeadCampaignV1,
+        sources: &CellHeadCampaignPublicationSourcesV1,
+        request: LearningArtifactPublishRequestV1,
+    ) -> Result<Self, CellHeadPublicationErrorV1> {
+        let expected = encode_cell_head_campaign_payload_v1(campaign)?;
+        if request.payload != expected
+            || request
+                .admission
+                .validated_manifest
+                .manifest
+                .encoded_size_bytes
+                != expected.len() as u64
+        {
+            return Err(CellHeadPublicationErrorV1::Binding("campaign payload"));
+        }
+        let loaded = LoadedAnchoredCellHeadPayloadV1::from_payload(
+            &expected,
+            Digest32::of_bytes(&expected),
+        )?;
+        validate_campaign_binding(
+            &loaded,
+            sources,
+            &request.admission.validated_manifest,
+            request.admission.admitted_at,
+        )?;
+        Ok(Self { request })
+    }
+
     /// Preserve the concrete update request's dataset and parameter bindings
     /// when entering the existing durable publication path. The host still
     /// authenticates the source, semantic record and independent evaluation.
@@ -178,9 +217,48 @@ impl PreparedCellHeadPublicationV1 {
     }
 }
 
+enum PublishedCellHeadPayloadV1 {
+    Ridge(Box<LoadedCellHeadPayloadV1>),
+    Campaign(Box<LoadedAnchoredCellHeadPayloadV1>),
+}
+
+impl PublishedCellHeadPayloadV1 {
+    fn from_payload(
+        bytes: &[u8],
+        digest: Digest32,
+        schema: Digest32,
+    ) -> Result<Self, CellHeadPublicationErrorV1> {
+        if schema == cell_head_ridge_payload_schema_v1() {
+            Ok(Self::Ridge(Box::new(
+                LoadedCellHeadPayloadV1::from_payload(bytes, digest)?,
+            )))
+        } else if schema == cell_head_campaign_payload_schema_v1() {
+            Ok(Self::Campaign(Box::new(
+                LoadedAnchoredCellHeadPayloadV1::from_payload(bytes, digest)?,
+            )))
+        } else {
+            Err(CellHeadPublicationErrorV1::Binding("payload schema"))
+        }
+    }
+
+    fn head(&self) -> &CellHeadV1 {
+        match self {
+            Self::Ridge(model) => model.head(),
+            Self::Campaign(model) => model.head(),
+        }
+    }
+
+    fn declaration(&self) -> &CellHeadLearningDeclarationV1 {
+        match self {
+            Self::Ridge(model) => model.declaration(),
+            Self::Campaign(model) => model.declaration(),
+        }
+    }
+}
+
 pub struct LoadedPublishedCellHeadV1 {
     manifest: ValidatedArtifactManifestV2,
-    model: LoadedCellHeadPayloadV1,
+    model: PublishedCellHeadPayloadV1,
     cache: Option<RevalidatingCandidate>,
     trust_digest: Digest32,
     storage_binding: Digest32,
@@ -196,6 +274,61 @@ impl LoadedPublishedCellHeadV1 {
         manifest: ValidatedArtifactManifestV2,
         source: &CellHeadPublicationSourceV1,
         now: u64,
+    ) -> Result<Self, CellHeadPublicationErrorV1> {
+        Self::load_bound(
+            owner,
+            snapshot,
+            payload,
+            manifest,
+            now,
+            |model, manifest| match model {
+                PublishedCellHeadPayloadV1::Ridge(model) => {
+                    validate_binding(model, source, manifest, now)
+                }
+                PublishedCellHeadPayloadV1::Campaign(_) => Err(
+                    CellHeadPublicationErrorV1::Binding("ridge source interface"),
+                ),
+            },
+        )
+    }
+
+    /// Cold campaign use requires the actual anchor and retained source map.
+    /// This follows the same durable owner lifecycle as the ridge interface.
+    pub fn load_campaign(
+        owner: &LearningArtifactOwnerService,
+        snapshot: File,
+        payload: File,
+        manifest: ValidatedArtifactManifestV2,
+        sources: &CellHeadCampaignPublicationSourcesV1,
+        now: u64,
+    ) -> Result<Self, CellHeadPublicationErrorV1> {
+        Self::load_bound(
+            owner,
+            snapshot,
+            payload,
+            manifest,
+            now,
+            |model, manifest| match model {
+                PublishedCellHeadPayloadV1::Campaign(model) => {
+                    validate_campaign_binding(model, sources, manifest, now)
+                }
+                PublishedCellHeadPayloadV1::Ridge(_) => Err(CellHeadPublicationErrorV1::Binding(
+                    "campaign source interface",
+                )),
+            },
+        )
+    }
+
+    fn load_bound(
+        owner: &LearningArtifactOwnerService,
+        snapshot: File,
+        payload: File,
+        manifest: ValidatedArtifactManifestV2,
+        now: u64,
+        check: impl FnOnce(
+            &PublishedCellHeadPayloadV1,
+            &ValidatedArtifactManifestV2,
+        ) -> Result<(), CellHeadPublicationErrorV1>,
     ) -> Result<Self, CellHeadPublicationErrorV1> {
         let current = owner.current_registry_view(now)?;
         owner.revalidate_current_registry_view(&current, now)?;
@@ -231,8 +364,12 @@ impl LoadedPublishedCellHeadV1 {
                 manifest: pin,
             },
         )?;
-        let model = LoadedCellHeadPayloadV1::from_payload(candidate.bytes(), value.bytes_digest)?;
-        validate_binding(&model, source, &manifest, now)?;
+        let model = PublishedCellHeadPayloadV1::from_payload(
+            candidate.bytes(),
+            value.bytes_digest,
+            value.schema_profile_digest,
+        )?;
+        check(&model, &manifest)?;
         let storage_binding = current.receipt().binding;
         let trust_digest = current.trust_digest();
         let mut cache = RevalidatingCandidate::new(candidate);
