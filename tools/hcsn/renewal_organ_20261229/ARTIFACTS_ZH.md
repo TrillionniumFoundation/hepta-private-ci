@@ -65,3 +65,5 @@ python branch_relationships.py results/branch_compare.json "$OUT/relations.json"
 ~~~bash
 python tip_audit.py "$OUT/cache" results/branch_direct_trees.json "$OUT/tips.json" --checkout "$ROOT"
 ~~~
+
+[系统源码与 HIA 构建复核](SYSTEM_SOURCES_ZH.md)进一步验证了这批历史差异中的 695 个对象，并保留了初始构建失败及其处理条件。

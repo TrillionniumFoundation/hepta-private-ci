@@ -431,6 +431,28 @@ def check():
             tips["union"]["objects_absent_from_baseline"] == 44762 and
             all(v["tree"] == roots[k] for k,v in records["results/branch_direct_trees"].items()),
             "archive to current root alignment")
+    systems = records["results/system_sources"]
+    index = records["system_sources_index"]
+    hia = systems["hia"]
+    q38 = records["hia_joint"]["builds"]["q38"]
+    kernel = hia["9928f0a16683f77ba34c9ee1fd8383e72da74418"]
+    require(systems["script_sha256"] == sha("system_sources.py") and
+            systems["index_sha256"] == sha("system_sources_index.json") and
+            len(index) == systems["unique"] == sum(systems["counts"].values()) == 695 and
+            all(t in tips["heads"] for v in index.values() for _,t,_ in v) and
+            sum(map(len,index.values())) == systems["path_objects"] == 723 and
+            set(hia) <= set(index) and len(hia) == 117 and systems["parsed"] == 115 and
+            systems["default_objects"] == 54 and systems["test_objects"] == 60 and
+            {k for k,v in hia.items() if "object" not in v} == set(systems["resolved"]) and
+            len(systems["resolved"]) == 3 and systems["compile_only"] and
+            all(kernel[k] == q38[k + "_sha256"] for k in ("core","object","compiler")) and
+            q38["source_sha256"] == sha("hia_q38.hepta"), "historical HIA and Q38")
+    roles = records["results/role_comparison"]
+    require(roles["source_checks"]["archived_offers"] == 0 and
+            roles["recomputed"]["common_dot_pairs"] == 16456 and
+            roles["recomputed"]["minimal_completion_checks"] == 10090 and
+            roles["recomputed"]["fee8"]["integer_scores"]["24"] == [-80,1888],
+            "conditional fallback")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
