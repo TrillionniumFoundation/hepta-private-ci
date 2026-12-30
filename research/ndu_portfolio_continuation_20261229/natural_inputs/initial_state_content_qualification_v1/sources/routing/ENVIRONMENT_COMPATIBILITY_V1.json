@@ -1,0 +1,30 @@
+{
+  "actual": {
+    "address_space_limits": [
+      17179869184,
+      17179869184
+    ],
+    "affinity_count": 1,
+    "torch_cuda": null,
+    "torch_version": "2.14.1+cpu"
+  },
+  "compatible": false,
+  "environment": {
+    "bytes": 2819,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_cloud_environment_v1/observed_public/INITIAL_ENVIRONMENT.json",
+    "sha256": "8d8c705b701c88f9bebd1c3063b4878a8175c8e2f4a422ace0b8bf23603f5b83"
+  },
+  "expected": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "torch_cuda": null,
+    "torch_version": "2.9.1+cpu"
+  },
+  "lifecycle_complete": true,
+  "reason": "Actual official Colab environment has Torch 2.14.1+cpu, while frozen scientific sources require Torch 2.9.1+cpu; no scientific call was launched",
+  "resource_contract_compatible": true,
+  "schema": "hepta.initial-state-gradient-environment-compatibility.v1",
+  "scope": "One formal owned request completed and released; this is not a readiness rejection or an allocation failure",
+  "source_or_threshold_changes": 0,
+  "torch_version_compatible": false
+}

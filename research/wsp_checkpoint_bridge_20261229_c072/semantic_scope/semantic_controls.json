@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.first-passage-semantic-scope-controls.v1",
+  "synthetic": true,
+  "checkpoint_quality_claimed": false,
+  "weight_artifact_edit_executed": false,
+  "native_artifact_sha256": "8a6f315075b784e787f3ca29a474bcf9e1078b50668ef3c55f116082470c24c9",
+  "rows": {
+    "earlier": {
+      "probabilities": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "native_mass_status": 1
+    },
+    "later_invalid_cdf": {
+      "probabilities": [
+        0.25,
+        0.125,
+        0.625
+      ],
+      "native_mass_status": 1
+    },
+    "semantic_channel_swap": {
+      "probabilities": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "native_mass_status": 1
+    },
+    "protected_point": {
+      "probabilities": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "native_mass_status": 1
+    },
+    "unprotected_point": {
+      "probabilities": [
+        1.25,
+        -0.75,
+        0.5
+      ],
+      "native_mass_status": 0
+    },
+    "same_marginals_different_reset_time": {
+      "probabilities": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "native_mass_status": 1
+    }
+  },
+  "temporal_control": {
+    "same_initial_state_required": true,
+    "both_mass_checks_pass": true,
+    "first_hit_cdf_monotonicity_violated": true
+  },
+  "value_control": {
+    "rewards": [
+      1.0,
+      -1.0,
+      0.0
+    ],
+    "before_value": 0.25,
+    "after_channel_swap_value": -0.25,
+    "both_mass_checks_pass": true
+  },
+  "off_span_control": {
+    "parent_bias": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "parent_weight": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "delta_weight": [
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "protected_inputs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "unprotected_input": [
+      1,
+      0
+    ],
+    "all_delta_column_sums_zero": true,
+    "protected_predictions_unchanged": true,
+    "unprotected_probability_bounds_violated": true
+  },
+  "reset_time_control": {
+    "horizon": 1.0,
+    "hit_probability": 0.5,
+    "conditional_hit_time_a": 0.25,
+    "conditional_hit_time_b": 0.75,
+    "value_after_reset": "remaining horizon; survivor payoff zero",
+    "expected_value_a": 0.375,
+    "expected_value_b": 0.125,
+    "identical_three_event_marginals": true,
+    "downstream_observes_only_marginals": true
+  }
+}

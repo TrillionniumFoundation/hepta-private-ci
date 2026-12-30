@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.finite-state-jump-ndu-author-derivation-checklist.v1",
+  "status": "SOURCE_ONLY_AUTHOR_CHECK_ROOT_REVIEW_PENDING",
+  "author": "/root/general_ndu_solver",
+  "scope": "Self-contained real-arithmetic theorem; no numerical experiment.",
+  "checks": [
+    {
+      "id": "A01",
+      "claim": "Finite nonempty action sets, finite nonnegative off-diagonal rates, fixed time/fee semantics and common profile.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A02",
+      "claim": "Global Lipschitz constant 2*qbar+2*beta*sqrt(qbar)+rho+lambda and box-face/distance proof.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A03",
+      "claim": "Cooperative off-diagonal derivatives and row sum<=-kappa; Dini comparison and exponential contraction through max switching.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A04",
+      "claim": "qbar=0 convention; stochastic Euler kernel at delta*q_i<=1; exact mean and Gamma-delta*b^2 variance.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A05",
+      "claim": "Global h inverse before closure; F derivatives nonnegative and sum1; alpha sup contraction.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A06",
+      "claim": "B and L bound H on K; E bounds discrete variance correction with exact factor1/2.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A07",
+      "claim": "C_T uses delta_max; inverse-map defect plus ODE integral defect yield C.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A08",
+      "claim": "Uniform per-step C*delta^2; contraction-geometric propagation at T=N*delta; non-grid remainder explicit.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A09",
+      "claim": "Finite-horizon deterministic Markov optimizer attained; histories require exact conditional sufficiency and pasting.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A10",
+      "claim": "Unobserved mixture distinguished from action-conditioned evaluation; special pure-action dominance needs common profile/mean-running-cost mixture.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A11",
+      "claim": "Projected approximate outputs preserve the bound; worst-case eta=o(delta), eta=O(delta^2) preserves first order.",
+      "checked_symbolically": true
+    },
+    {
+      "id": "A12",
+      "claim": "No floating diagnostic promoted to rigorous eta; original64-atom/delta>=0.001/8+1/actual-results unchanged.",
+      "checked_symbolically": true
+    }
+  ],
+  "basis": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hybrid_generator_ndu_source_v2/HCSN_HYBRID_GENERATOR_NDU_V2_ZH.md",
+      "bytes": 13059,
+      "sha256": "1b72b96e1cfe53158a3fe525585edf0a4f1dc7dd01462f01cd50bcbba20c6cf2"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hybrid_generator_ndu_source_v2/SOURCE_FREEZE_V2.json",
+      "bytes": 3923,
+      "sha256": "60bf1fa348d2d26bcf476c9998344ff93fa72eefb997ff71512ed8917fbf33bb"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v2/implicit_ndu.py",
+      "bytes": 6398,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    }
+  ],
+  "operations": {
+    "candidate_imports": 0,
+    "scientific_constant_evaluations": 0,
+    "ode_solves": 0,
+    "decimal_roots": 0,
+    "torch_imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "training_updates": 0,
+    "provider_calls": 0,
+    "git_operations": 0
+  }
+}

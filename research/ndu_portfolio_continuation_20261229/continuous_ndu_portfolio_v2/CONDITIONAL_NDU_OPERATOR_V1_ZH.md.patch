@@ -1,0 +1,11 @@
+--- source_history/v1/CONDITIONAL_NDU_OPERATOR_V1_ZH.md
++++ CONDITIONAL_NDU_OPERATOR_V1_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ SOURCE_ONLY：新增推导，无新科学运行。四臂终端训练与此处的多阶段条件控制分别评价。
+ 
+-状态 \(x=(c,z_1,\ldots,z_m,y_{\le t},b,\ell)\) 包含持久上下文、快态、可观测输出、剩余资源和提交版本。若不足以确定未来条件分布，必须加入信念状态；encoder不自动保证状态充分。动作 \(a\in A(x)\) 的真实条件转移核为 \(K_\delta^a\)，效用率为 \(r(x,a)\)。固定 \(\rho>\lambda\ge0,\beta\ge0,\delta>0\)。对下一阶段函数 \(v\)，定义
++状态 \(x=(c,z_1,\ldots,z_m,y_{\le t},b,\ell)\) 包含持久上下文、快态、可观测输出、剩余资源和提交版本。若不足以确定未来条件分布，必须加入信念状态；encoder不自动保证状态充分。动作 \(a\in A(x)\) 的真实条件转移核为 \(K_\delta^a\)，效用率为 \(r(x,a)\)。各内点的可行动作集非空，r在状态及动作上一致有界；没有可行动作的资源边界按明确的终值或停止值赋值。条件核为概率核。本文有限状态/有限动作实现中的后退及策略均可测；推广至一般状态/动作空间时，另需核实sup与策略选择的可测性。固定 \(\rho>\lambda\ge0,\beta\ge0,\delta>0\)。对下一阶段函数 \(v\)，定义
+ \[
+ \mu=K_\delta^av,\quad q=K_\delta^a(v^2)-\mu^2,\quad
+ F_\delta^a(v)=\mu-\beta\delta(\sqrt{1+q/\delta}-1)+\delta r,

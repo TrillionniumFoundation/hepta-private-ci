@@ -1,0 +1,304 @@
+{
+  "checks": [
+    {
+      "detail": "Entry pins the unique prepared manifest; data loader requires exactly thirteen payloads plus that manifest, original checkpoint/config identities, total <=8 MiB and exact sizes. Fashion each split rows 0..63; speech train rows 0..15,64..79,128..143,192..207, validation/test 0..63. Selected speech record rows and valid lengths bind the bytes.",
+      "id": "D01",
+      "result": "PASS_SOURCE",
+      "subject": "Prepared input identity and fixed rows"
+    },
+    {
+      "detail": "Little-endian raw u8/s16le is converted to float32 with the original /255 and /32768 transforms, then FP64. Positive valid lengths <=4096 and zero padding are checked. Targets are detached clones; no labels enter any model. Formerly exposed validation/test are expressly development heldout, not pristine confirmation or a shared semantic context.",
+      "id": "D02",
+      "result": "PASS_SOURCE",
+      "subject": "Normalization, targets and heldout interpretation"
+    },
+    {
+      "detail": "One module_types call loads the exact original classes for all arms. construct requires the original step100 seed/config/subset/checkpoint, exactly twenty-two original finite FP32 state tensors, strict load, FP64 copy, original active flags, and global-RNG-preserving construction. paired objective arms compare full initial parameter/buffer content identities. The retained single-loader history is not imported.",
+      "id": "M01",
+      "result": "PASS_SOURCE",
+      "subject": "Original models, nominal types and paired initial weights"
+    },
+    {
+      "detail": "Context uses the exact ContextHead/ContextStream type and original model/stem byte identities. It projects the original input once, creates bounded C with fixed seeds 3301/3302, advances 28/64 actual two-layer HCSN events, freezes speech state after valid frames while charging all physical calls, and uses original state-only decoder. It starts from original .5 states; this is not a newly claimed encoded initial-state adapter.",
+      "id": "M02",
+      "result": "PASS_SOURCE",
+      "subject": "Persistent C is the actual qualified HCSN path"
+    },
+    {
+      "detail": "Original I/S active counts 66480/282912 and C counts 95184/348480 are enforced, with 18/20 active tensors per modality. Original last-layer gate/out four tensors per modality remain inactive. Updates operate only active parameters; final movement check rejects inactive changes.",
+      "id": "M03",
+      "result": "PASS_SOURCE",
+      "subject": "Parameters and active/inactive groups"
+    },
+    {
+      "detail": "Image y=-.25-MSE, speech y=-.25-.5 valid-PCM MSE, image decoder [0,1], speech decoder [-1,1]. The common support [-2.25,-.25] is within [-4,0]. These are declared external task-mixture units, not evidence of human multimodal preferences.",
+      "id": "M04",
+      "result": "PASS_SOURCE",
+      "subject": "Continuation units and range"
+    },
+    {
+      "detail": "First pass computes image64 then speech64 in B8 chunks under no_grad. One full 128-atom equal-logit law supplies detached cotangents. Replay checks exact chunk bytes/keys/generation and records sixteen actual autograd.grad completions before accepting partition coverage. No parameters are updated inside replay, and per-chunk scalar NDU roots are not introduced.",
+      "id": "G01",
+      "result": "PASS_SOURCE",
+      "subject": "Whole-law gradient and actual chunk backward"
+    },
+    {
+      "detail": "Fence binds parameter/buffer references, versions, requires_grad, dtype/device, exact content, input/mask content, configuration, eval flags and global RNG. Rejected proposals restore exact values. Final reuse checks actual current parameter/input content, configuration and RNG rather than requiring an obsolete tensor version counter after a value-restoring copy. No uncharged final train forward is hidden.",
+      "id": "G02",
+      "result": "PASS_SOURCE",
+      "subject": "Generation and final value reuse"
+    },
+    {
+      "detail": "Each candidate is original+eta*direction, not accumulated rejected steps. Six fixed step sizes and the declared Armijo F margin are checked on complete train128 only; accepted U must also rise observationally. Validation/test are evaluated initially/finally but never passed to update/line-search. Stopping after no direction/exhaustion and all negative heldout outcomes remain possible.",
+      "id": "U01",
+      "result": "PASS_SOURCE",
+      "subject": "Fixed update rule and evaluation isolation"
+    },
+    {
+      "detail": "Image mean and valid-position speech mean are fitted only on train64. Silence and train-mean speech are each evaluated on all three splits with common beta=.1; target-copy is explicitly an unbottlenecked reconstruction reference. These seven actual scalar calls are included, with host/data work distinguished from zero NN calls.",
+      "id": "B01",
+      "result": "PASS_SOURCE",
+      "subject": "Non-neural references"
+    },
+    {
+      "detail": "Every prediction is admitted before model execution. Linear completion counts actual batch-shape MAC, HCSN block completion counts actual batch*time events, and decoder completion counts actual FP64 output bytes. Context-head and decoder completion counts, outstanding hook stacks and per-example quotes are checked. Failed/incomplete kernels are explicitly not assigned zero work.",
+      "id": "C01",
+      "result": "PASS_SOURCE",
+      "subject": "Physical forward hooks"
+    },
+    {
+      "detail": "The 3328 B8 prediction, 384 model-backward, 2449408 event, 17114333184 dense-MAC and 519700480 output-byte caps agree with four arms, six rounds, two passes plus six candidate passes, and four heldout passes. The 207 scalar/28 implicit-backward cap includes preflight, baseline, common-profile and own-profile calls. Successful work remains subject to actual runtime gates.",
+      "id": "C02",
+      "result": "PASS_SOURCE",
+      "subject": "Declared work maxima"
+    },
+    {
+      "detail": "Entry/source identity and expected Python are checked before science imports. Exact CPU Torch 2.9.1+cpu or separately-qualified 2.14.1+cpu is explicit, with one affinity, threads1/interop1 and AS16 GiB. cgroup self-membership is only an observation; the code does not infer whole-tree enforcement from AS. Current migration and final environment authorization remain separate prerequisites.",
+      "id": "E01",
+      "result": "PASS_SOURCE",
+      "subject": "Runtime environment and source boundaries"
+    },
+    {
+      "detail": "Prediction/backward/trial events are bounded and fsync'd. Latest accepted/current checkpoint, gradient point and gradient are stored privately; final reconstructions are private. Arm exceptions preserve partial records and actual cumulative work; final passed requires complete fixed arms and real accepted updates. Scalar residual checks and the 8e-12 margin are diagnostics, not outward numerical proofs or guarantees of quality.",
+      "id": "E02",
+      "result": "PASS_SOURCE",
+      "subject": "Evidence, failure and artifact scope"
+    },
+    {
+      "detail": "Strictly increasing scalar inverse makes fixed-profile argmax U equal argmax F; the grouped direction has nonnegative slope and a strict slope for a nonzero gradient. Exact local Armijo reasoning does not guarantee a step among six choices, a global nonconvex optimum or heldout improvement. The distinct two-stage curvature example does not turn this terminal task-mixture experiment into recursive portfolio training.",
+      "id": "T01",
+      "result": "PASS_SOURCE",
+      "subject": "Mathematical boundaries"
+    }
+  ],
+  "findings": [],
+  "frozen_scope_limits": [
+    "Source review is not an actual 128-atom preflight, environment migration, optimizer success, storage-capacity success or quality result.",
+    "Two independent modalities are mixed as 128 external tasks. There is no assertion of paired multimodal semantic data.",
+    "Original speech silence/mean disadvantages and all prior MLP/cost negative results remain unchanged.",
+    "Forward MAC/output accounting excludes backward kernels, nonlinear arithmetic, copies, version scans, source hashes, root computation and host I/O; those remain separately measured.",
+    "Normal private logical tensor estimates exclude serialization overhead and failures; final transport must retain failures and enforce actual per-file, count and inclusive byte caps without dropping evidence.",
+    "Official 2.14.1 migration, final source/environment/run freeze, transport review and runtime-only execution are still required."
+  ],
+  "full_read_direct_boundaries": [
+    "training_passes.py",
+    "training_law.py",
+    "training_experiment.py",
+    "training_runner.py",
+    "training_run_helpers.py",
+    "training_update_utils.py",
+    "training_updates.py",
+    "training_evidence.py",
+    "qualify_training.py",
+    "training_cotangents.py",
+    "model_data.py",
+    "context_stream.py"
+  ],
+  "full_read_primary": [
+    "training_data.py",
+    "training_models.py",
+    "training_meter.py",
+    "training_environment.py",
+    "training_baselines.py",
+    "training_evaluate.py",
+    "METHOD_AND_PROOFS_V1_ZH.md",
+    "PRE_RUN_PROTOCOL_V1_ZH.md"
+  ],
+  "identity_verification": {
+    "all_before_after_exact": true,
+    "ast_python_files": 30,
+    "files": 32,
+    "sources": {
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py": {
+        "bytes": 9525,
+        "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py": {
+        "bytes": 10526,
+        "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/METHOD_AND_PROOFS_V1_ZH.md": {
+        "bytes": 5370,
+        "sha256": "899d561bb4d0509cdf65915a4ae972622fbdee6f50bea2dc5dfcbc09285b2e99"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md": {
+        "bytes": 6411,
+        "sha256": "67c4f534fbf93d3b96123938cb317f88508ee6b14453224e74d7e873e17f0379"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py": {
+        "bytes": 12478,
+        "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py": {
+        "bytes": 2813,
+        "sha256": "ffe852b8fec6b93490956e756c61470c27b18ee591f51c51f6a3f41a77959cd2"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/finite_law_cotangents64.py": {
+        "bytes": 8635,
+        "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/qualified_implicit_ndu64.py": {
+        "bytes": 6398,
+        "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_experiment.py": {
+        "bytes": 5017,
+        "sha256": "f9273071a83c9dffae4040fbd5895d91aa5d1fc48a272e190fa0a974a4264452"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_models.py": {
+        "bytes": 8598,
+        "sha256": "497a844edc22298ad364ec92aca6e08fc4de99cc4ebb2c0577b9c198c67224d5"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_runner.py": {
+        "bytes": 4869,
+        "sha256": "a06a7b8d9be0f42ce10cb888b4bbe5cf7b9a0fbe48ebdd53f78fb90becf5fa4d"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py": {
+        "bytes": 2103,
+        "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py": {
+        "bytes": 8679,
+        "sha256": "5b34805ecb0f59b5dff313c3ac183d7a8d51b65c53b425848ad47bef8f18b205"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py": {
+        "bytes": 7533,
+        "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py": {
+        "bytes": 4243,
+        "sha256": "ddf11f1441c5a445489db484de04c500d3a71a1470fdca8c4348f5c2ecfb1cf5"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py": {
+        "bytes": 1610,
+        "sha256": "e2c1feac722528e32d3f80099380e86dd8adb765b614714ec88fcb0da1e20670"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evidence.py": {
+        "bytes": 6100,
+        "sha256": "b339c235833317d7422f864c22a959183aff6b8af7f549c98a2612c66e064431"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py": {
+        "bytes": 5150,
+        "sha256": "4a5a277a5c4566fd8d657d5a89639c6b173b8c7188d9266b8e99e169f1aed9aa"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py": {
+        "bytes": 6473,
+        "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py": {
+        "bytes": 5339,
+        "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py": {
+        "bytes": 8286,
+        "sha256": "edaae1871fd692e7b7a21b5937aefefd780271e4bb21a84040ee9f64f1e09557"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py": {
+        "bytes": 8586,
+        "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py": {
+        "bytes": 5611,
+        "sha256": "230a6336dbb26fe6f57ab97108d7c2b5c53cc77ea8815de5ec22b6374b6738de"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py": {
+        "bytes": 1439,
+        "sha256": "5d07f79ca368fabcb3cc22af37f856b9c554d7c649f8979fa3869e97a2c3f2c9"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py": {
+        "bytes": 4885,
+        "sha256": "786bc48e7acc0e5ba1a27b46ef0cdf97e64e91c772f744ba5e7906566cd2bed9"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py": {
+        "bytes": 2291,
+        "sha256": "6a6a1a18c8fbe246cb3476a0c58893ac1442d8b0b241a51fc8711be4afa0549d"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py": {
+        "bytes": 5697,
+        "sha256": "53c6f7942178a554103696344d5dbc7429bab5ecbb4c16967196c3ee3b02b647"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py": {
+        "bytes": 5773,
+        "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py": {
+        "bytes": 4981,
+        "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+        "bytes": 2994,
+        "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": {
+        "bytes": 4854,
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+      },
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": {
+        "bytes": 13012,
+        "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    },
+    "unchanged_inherited_files": 8
+  },
+  "limited_diff_review": [
+    "training_implicit_ndu.py versus retained qualified_implicit_ndu64.py: capacity 64 to 128 and descriptive string only",
+    "training_cotangents.py versus retained finite_law_cotangents64.py: capacity 64 to 128, local nominal scalar import, descriptive strings only"
+  ],
+  "mutable_source_edits_performed": false,
+  "new_backwards": 0,
+  "new_model_forwards": 0,
+  "new_roots": 0,
+  "new_weight_updates": 0,
+  "normal_private_tensor_logical_bytes": {
+    "categories": {
+      "current_checkpoints": 12824064,
+      "final_predictions": 20008960,
+      "gradient_points": 12824064,
+      "gradients": 12697120
+    },
+    "excludes_serialization_metadata_and_failed_pending_files": true,
+    "total": 58354208
+  },
+  "schema": "hepta.independent-source-review.global-ndu-training.v1",
+  "scope": "Static review of fixed development64 data, exact original/context predictors, physical hook accounting, environment, baseline/evaluation boundaries, and their direct training callers. No candidate imports, Torch execution, tensor loading, scalar root, backward, update, or preparation.",
+  "source_freeze": {
+    "bytes": 8168,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "672391b0ed4fab57edc8070bbd5fff15ecd7c0f5a464a0b9a4452d0d3aa499f9"
+  },
+  "source_locations": {
+    "bytes": 18940,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_round_source_v1/SOURCE_LOCATIONS_V1.json",
+    "sha256": "64eb412227f1c22f153783b12a04608b4c17a9aba17acf4b75e628f13c27513d"
+  },
+  "static_integer_arithmetic": {
+    "events": 2449408,
+    "implicit_backwards": 28,
+    "macs": 17114333184,
+    "model_backwards": 384,
+    "output_bytes": 519700480,
+    "predictions": 3328,
+    "scalar_roots": 207
+  },
+  "status": "SOURCE_REVIEW_PASS_IN_DECLARED_SCOPE"
+}

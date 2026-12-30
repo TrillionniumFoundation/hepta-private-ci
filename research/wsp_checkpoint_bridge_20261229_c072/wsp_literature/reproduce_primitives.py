@@ -1,5 +1,4 @@
 """Official WSP primitive reproduction. Synthetic data only, no trader result."""
-from __future__ import annotations
 import json, pathlib, sys, time
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent

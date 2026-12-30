@@ -44,7 +44,22 @@ $$\mathbb E\sum_i|N_i(T)-\widetilde N_i(T)|\le\frac K\gamma(1-e^{-\gamma T})\mat
 
 $$W_{1,d_w}(\mu P_t,\nu\widetilde P_t)\le e^{-\gamma t}W_{1,d_w}(\mu,\nu)+\frac{w^T\epsilon}{\gamma}(1-e^{-\gamma t}).$$
 
-对任意编辑后平稳分布令 $t\to\infty$，得到相对原唯一平稳分布的偏差界 $w^T\epsilon/\gamma$。要保证编辑后的唯一性与混合速度，须用编辑后实际下界和影响矩阵重验正余量，不能仅从原模型继承。
+对任意编辑后平稳分布令 $t\to\infty$，得到相对原唯一平稳分布的偏差界 $w^T\epsilon/\gamma$。若用同一收缩论证给出编辑后的混合速度，须用编辑后实际下界和影响矩阵重验正余量，不能仅从原模型继承。下面的再生事件另给所有有限网络的存在性与唯一性。
+
+## 不要求小反馈的有限网络再生证明
+
+在本节固定正恢复率、有限细胞数、有界 Markov 风险率的模型内，唯一平稳 law 其实不需要上述小反馈条件。令 $\Delta>0$。用独立的率 $\rho_i$ 恢复提议和率 $H_i$ 发放提议构造同一过程；额外提议可作为不改变状态的 ghost event。一个长度 $\Delta$ 的区间内，若没有任何发放提议且每个细胞至少出现一次恢复提议，则所有初态在区间末端都处于全 ready 状态。事件概率为
+
+$$\varepsilon_\Delta=e^{-\Delta\sum_iH_i}\prod_i(1-e^{-\rho_i\Delta})>0.$$
+
+因此 $P_\Delta(r,\cdot)\ge\varepsilon_\Delta\delta_{\mathbf1}$，并有
+
+$$\|\mu P_t-\nu P_t\|_{\rm TV}
+\le(1-\varepsilon_\Delta)^{\lfloor t/\Delta\rfloor}\|\mu-\nu\|_{\rm TV}.$$
+
+有限空间存在平稳分布，故此 minorization 给唯一性和显式指数混合。从共同提议耦合看，一旦再生事件发生，两份 Markov 状态重合并永远保持重合。该论证不覆盖保留不同隐含历史的任意非 Markov 风险率。$\varepsilon_\Delta$ 可能随细胞数指数变小，故它解决有限模型的定性闭合，却不提供可扩展的快速混合保证；正加权 Hamming 余量仍提供更有用的定量条件。
+
+共同独立逆稳定时钟下，置 $\gamma_\Delta=-\log(1-\varepsilon_\Delta)/\Delta$，同一条件化给物理日期界 $(1-\varepsilon_\Delta)^{-1}r_{\gamma_\Delta}(t)\|\mu-\nu\|_{\rm TV}$，再取与 1 的较小值。它是重尾时钟下的一日期混合界，不声称恢复普通物理时间 Markov 半群。
 
 ## HX、参数场与 HIA 接入
 

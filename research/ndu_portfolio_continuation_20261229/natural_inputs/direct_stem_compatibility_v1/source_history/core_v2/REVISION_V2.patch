@@ -1,0 +1,144 @@
+--- candidate_v1/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py
++++ candidate_v2/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py
+@@ -7,8 +7,9 @@
+ import base64
+ import contextlib
+ import ctypes
+ import hashlib
++import importlib
+ import json
+ import math
+ import operator
+ import os
+@@ -16,8 +17,9 @@
+ import platform
+ import sys
+ import tempfile
+ import traceback
++import types
+ 
+ Q = 1 << 24
+ ROW_MAX = Q*122//125
+ NAMES = ("db", "g", "rb", "da", "ra")
+@@ -455,9 +457,9 @@
+     require_unoptimized()
+     require(type(source_profile) is str and source_profile in MODEL_SOURCE_PROFILES,
+             "unknown upstream source profile")
+     if source_root is not None:
+-        check_comparison_source(source_root, source_profile)
++        admit_upstream_import(source_root, source_profile)
+     directory = Path(directory)
+     native = NativeRenewal(directory, retention)
+     errors, ode_error, largest_row = [0., 0.], 0., 0.
+     traces = []
+@@ -560,18 +562,95 @@
+     for name, expected in (("config.py", CONFIG_SHA), ("model.py", model_sha)):
+         observed = hashlib.sha256((source_directory/name).read_bytes()).hexdigest()
+         require(observed == expected, "pinned upstream source profile mismatch: "+name)
+         source_hashes[name] = observed
++    check_import_origins(root)
+     return model_sha, source_hashes
++
++
++def same_function_code(actual, expected):
++    fields = ("co_argcount", "co_posonlyargcount", "co_kwonlyargcount", "co_nlocals",
++              "co_stacksize", "co_flags", "co_code", "co_names", "co_varnames",
++              "co_freevars", "co_cellvars", "co_firstlineno", "co_linetable", "co_exceptiontable")
++    if any(getattr(actual, key, None) != getattr(expected, key, None) for key in fields):
++        return False
++    if len(actual.co_consts) != len(expected.co_consts):
++        return False
++    for left, right in zip(actual.co_consts, expected.co_consts):
++        if isinstance(left, types.CodeType) or isinstance(right, types.CodeType):
++            if not (isinstance(left, types.CodeType) and isinstance(right, types.CodeType) and
++                    same_function_code(left, right)):
++                return False
++        elif type(left) is not type(right) or repr(left) != repr(right):
++            return False
++    return True
++
++
++def check_import_origins(source_root, *, require_model=False):
++    """Reject a different cached package; never clear or relabel sys.modules."""
++    root = Path(source_root).resolve()
++    packages = (
++        ("tools", "tools"), ("tools.hcsn", "tools/hcsn"),
++        ("tools.hcsn.direct_stem_20261227", "tools/hcsn/direct_stem_20261227"),
++        ("tools.hcsn.direct_stem_20261227.upstream", "tools/hcsn/direct_stem_20261227/upstream"),
++    )
++    for name, relative in packages:
++        module = sys.modules.get(name)
++        if module is None:
++            continue
++        expected = root/relative
++        paths = getattr(module, "__path__", None)
++        require(paths is not None and {Path(p).resolve() for p in paths} == {expected},
++                "cached parent package does not belong to source root: "+name)
++        filename = getattr(module, "__file__", None)
++        if filename is not None:
++            require(Path(filename).resolve() == expected/"__init__.py",
++                    "cached parent package file mismatch: "+name)
++    for short in ("config", "model"):
++        name = "tools.hcsn.direct_stem_20261227.upstream."+short
++        module = sys.modules.get(name)
++        if module is None:
++            require(not (require_model and short == "model"), "upstream model was not imported")
++            continue
++        expected = root/"tools/hcsn/direct_stem_20261227/upstream"/(short+".py")
++        filename = getattr(module, "__file__", None)
++        origin = getattr(getattr(module, "__spec__", None), "origin", None)
++        require(isinstance(filename, str) and isinstance(origin, str) and
++                Path(filename).resolve() == expected and Path(origin).resolve() == expected,
++                "actual imported upstream origin mismatch: "+name)
++        if short == "model":
++            compiled = compile(expected.read_bytes(), str(expected), "exec", dont_inherit=True, optimize=0)
++            expected_codes = {item.co_name: item for item in compiled.co_consts
++                              if isinstance(item, types.CodeType)}
++            for function_name in ("affine_coefficients", "renewal_scan"):
++                function = getattr(module, function_name, None)
++                code = getattr(function, "__code__", None)
++                require(code is not None and getattr(function, "__module__", None) == name and
++                        Path(code.co_filename).resolve() == expected,
++                        "actual imported upstream function origin mismatch: "+function_name)
++                require(function_name in expected_codes and
++                        same_function_code(code, expected_codes[function_name]),
++                        "actual imported upstream function body mismatch: "+function_name)
++
++
++def admit_upstream_import(source_root, source_profile):
++    """Complete actual module/path admission before a requested comparison's FFI."""
++    root = Path(source_root).resolve()
++    model_sha, before = check_comparison_source(root, source_profile)
++    sys.path.insert(0, str(root))
++    module = importlib.import_module("tools.hcsn.direct_stem_20261227.upstream.model")
++    check_import_origins(root, require_model=True)
++    after_sha, after = check_comparison_source(root, source_profile)
++    require(model_sha == after_sha and before == after, "upstream source changed during import")
++    return module, model_sha, after
+ 
+ 
+ def compare_upstream(native, source_root, *, source_profile=CURRENT_SOURCE_PROFILE):
+     require_unoptimized()
+     root = Path(source_root)
+-    model_sha, source_hashes = check_comparison_source(root, source_profile)
+-    sys.path.insert(0, str(root))
++    module, model_sha, source_hashes = admit_upstream_import(root, source_profile)
+     import torch
+-    from tools.hcsn.direct_stem_20261227.upstream.model import affine_coefficients, renewal_scan
++    affine_coefficients, renewal_scan = module.affine_coefficients, module.renewal_scan
+     torch.set_num_threads(2)
+     rng = torch.random.get_rng_state().clone()
+     pairs = [(drive, time) for drive in (-10., -3., 0., .5, .82499, .825, .82501, 1., 2., 5., 10.)
+              for time in (-100., -12., -3., 0., 3., 12., 100.)]
+@@ -610,8 +689,11 @@
+                                   coefficient_adjustment="floor only; no clamp or projection; exact native guards retained")
+     require(torch.equal(rng, torch.random.get_rng_state()), "CPU Torch RNG changed")
+     return dict(source_profile=source_profile, source_sha256=model_sha,
+                 upstream_source_sha256=source_hashes,
++                actual_imported_model_path=str(Path(module.__file__).resolve()),
++                cached_parent_origins_checked=True,
++                verified_function_bodies=("affine_coefficients", "renewal_scan"),
+                 torch_version=torch.__version__, device="cpu",
+                 cpu_rng_unchanged=True, results=result,
+                 scope="pinned coefficient preparation and sequential scan; no dense-network native claim")
+ 

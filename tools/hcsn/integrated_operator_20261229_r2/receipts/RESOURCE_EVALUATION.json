@@ -1,0 +1,167 @@
+{
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-"
+      ],
+      "created_unix_ms": 1798595597023,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c4a6d2df-49c7-1bf0b",
+      "idempotency_key": "hcsn-integrated-r2-compute-evaluate-20261230-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c4a6d2df-49c7-1bf0b",
+      "request_digest": "ca0e2d8c798e26cbfda977e2b880c21169d25f7a993c0be24d7036b039dda91d",
+      "request_fingerprint": 14559624726693423000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2c4a6d2df-49c7-1bf0b"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2c4a6d2df-49c7-1bf0b"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "observations": [
+    {
+      "provider": "colab",
+      "exit": 0,
+      "elapsed_seconds": 13.090895305009326,
+      "stdout": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+              "active_runtime_count": 1,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [
+                "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+              ],
+              "completed_at": "2026-12-30T01:53:30.662030+00:00",
+              "observed_at": "2026-12-30T01:53:17.691964+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            },
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "ACCOUNT_OR_REQUEST_BUSY"
+              ],
+              "completed_at": "2026-12-30T01:53:17.692372+00:00",
+              "observed_at": "2026-12-30T01:53:17.692219+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "tomas",
+              "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+              "active_runtime_count": 0,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [],
+              "completed_at": "2026-12-30T01:53:30.544907+00:00",
+              "observed_at": "2026-12-30T01:53:17.692386+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": true,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 12.971,
+          "observed_at": "2026-12-30T01:53:30.662637+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "kaggle",
+      "exit": 0,
+      "elapsed_seconds": 2.166416231993935,
+      "stdout": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-30T01:53:19.735365+00:00",
+              "observed_at": "2026-12-30T01:53:17.684776+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-30T01:53:19.572025+00:00",
+              "observed_at": "2026-12-30T01:53:17.685060+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "tomas",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-30T01:53:19.574391+00:00",
+              "observed_at": "2026-12-30T01:53:17.685224+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 2.052,
+          "observed_at": "2026-12-30T01:53:19.735597+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stderr": ""
+    }
+  ]
+}
+

@@ -1,0 +1,64 @@
+{
+  "api_call_start_end": null,
+  "context": {
+    "id": "ctx-90e63e295690450388b0c1802a6b6997",
+    "sha256": "1e00bb8801489e21d5f3385e8ea46df65a6a4765c6d0f0989c42aacf71bbc89d"
+  },
+  "context_is_execution_authority": false,
+  "context_sampled_at": "2026-12-30T06:48:59.733123+00:00",
+  "context_unchanged": true,
+  "evaluation_status": "rejected",
+  "formal_retry_action_is_not_authorization": true,
+  "measurement_receipt": null,
+  "new_api_calls": 0,
+  "new_native_evaluations": 0,
+  "observed_case_count": null,
+  "observed_native_invocation_count": null,
+  "original_error": {
+    "code": "E_HIA_BUDGET",
+    "details_artifact": null,
+    "message": "context total wall budget has expired",
+    "phase": "context",
+    "retry_action": "correct_input"
+  },
+  "originals": [
+    {
+      "bytes": 7901,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/hia_generation_admission_actual_v1/RESULT_SUMMARY.json",
+      "sha256": "9a53b22e86751c9ac5408995f31d4bc87188776ca4830d90eaf88036ac2539e2"
+    },
+    {
+      "bytes": 905,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/hia_generation_admission_actual_v1/evaluate/ORIGINAL_WORKER_STDOUT.json",
+      "sha256": "9e8f39c83735e6eb1a0d09059bf8b8825c3cf579b0b7d2a3b2ffc871550ef603"
+    },
+    {
+      "bytes": 839,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/hia_generation_admission_actual_v1/context/reconciled_raw.text0.json",
+      "sha256": "6ec1c33f145927342f956bbfa181edb27009c61d4aaabd814a2280e90b964fe5"
+    },
+    {
+      "bytes": 2250,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/hia_generation_admission_actual_v1/context_manifest_read/reconciled_raw.text0.json",
+      "sha256": "603af4c292514f6626ec94a8e16c65f2e1d8b587f012d9750877d730f6478157"
+    }
+  ],
+  "passed": true,
+  "read_only": true,
+  "reason_for_no_elapsed_estimate": "Only context sampled_at and issued observation identities are retained; no original independently instrumented call start/end pair. Do not reconstruct timestamps from identifiers.",
+  "resource_reservation_held": false,
+  "retained_context_budget": {
+    "cost_policy": {
+      "id": "a-e5c1da9592b043f0beebf2ce00357920",
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+    },
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 10000,
+    "max_total_wall_ms": 300000
+  },
+  "schema": "hepta.hia-existing-budget-rejection-observation.v1",
+  "timing_scope": "Context supplies sampled_at. API wall-clock call start/end were not independently instrumented. Issued host/job identities and authoritative observation metadata are preserved; no timestamps reconstructed from identifiers."
+}

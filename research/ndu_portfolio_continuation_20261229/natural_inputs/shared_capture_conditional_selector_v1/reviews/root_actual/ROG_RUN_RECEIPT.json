@@ -1,0 +1,95 @@
+{
+  "authoritative": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "timed_out": false
+  },
+  "automatic_retry": false,
+  "complete_tree_quiescent": true,
+  "full_outer_wall_seconds": null,
+  "idempotency_key": "ndu-shared-capture-selector-actual-rog-ca8ebade3ce1-v2",
+  "job_id": "1a2c5eb28cc-49c7-1eeca",
+  "observed_after": {
+    "affinity": [
+      0
+    ],
+    "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c5eb28cc-49c7-1eeca.service",
+    "cpu_max": "100000 100000",
+    "memory_max": "2147483648",
+    "own_pid_present": true,
+    "per_file_fsize": [
+      268435456,
+      268435456
+    ],
+    "per_process_as": [
+      17179869184,
+      17179869184
+    ],
+    "pid": 3900786
+  },
+  "observed_before": {
+    "affinity": [
+      0
+    ],
+    "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c5eb28cc-49c7-1eeca.service",
+    "cpu_max": "100000 100000",
+    "memory_max": "2147483648",
+    "own_pid_present": true,
+    "per_file_fsize": [
+      268435456,
+      268435456
+    ],
+    "per_process_as": [
+      17179869184,
+      17179869184
+    ],
+    "pid": 3900786
+  },
+  "original_pins": {
+    "INCLUSIVE_CAPACITY.json": {
+      "bytes": 241972,
+      "sha256": "5e3a5765346d56d2419ad483a42c9184dc3e13aa5d14a16c3a90cb66fb9d1d27"
+    },
+    "RETENTION_MANIFEST.json": {
+      "bytes": 263571,
+      "sha256": "3025cb22d21c0f6ac6c5d0a1f34fb8e6fd46a6f50884de29b163b2a088794f2a"
+    },
+    "RUN_RECEIPT.json": {
+      "bytes": 36536,
+      "sha256": "79a12e681bbba5fc72773655b4d6de59405167fe85eea542b5e07e3390ce9a4b"
+    },
+    "SUPERVISION_RECEIPT.json": {
+      "bytes": 793,
+      "sha256": "9d2b6fe0d6ed581109c2a7ac95df45d24e9f4fef2001f653b8107ba5cb6fa5ea"
+    },
+    "results/QUALIFICATION.json": {
+      "bytes": 105414,
+      "sha256": "3d6c05867be0b2b24fdfcba90adc19715ab2550786cfd78bc5ea29b166f81a07"
+    }
+  },
+  "raw_private_records": {
+    "read": {
+      "bytes": 2121,
+      "sha256": "4f2ef0ac83c9f6757071459752f45c8dc8d4c2d470a1bd996f70055bee40c935"
+    },
+    "start": {
+      "bytes": 1983,
+      "sha256": "1c1cf9556a975c93916e3e8caec6443e166bcae5a52aab7ab14089bf6ce4ed80"
+    },
+    "status": {
+      "bytes": 953,
+      "sha256": "0284d9e7f0720fc2c9c556b6ee5ab53a645f1100a8e25a80b6f3a17fffa0f4c6"
+    }
+  },
+  "raw_tool_values_not_published": true,
+  "requested": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 900
+  },
+  "schema": "hepta.selector-actual-H-receipt.v1",
+  "scientific_runs": 1,
+  "timing_scope": "Tool terminal state is authoritative; full outer duration not exposed. Driver and supervision times are separate."
+}

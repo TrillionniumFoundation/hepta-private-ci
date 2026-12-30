@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.ndu.cached-convex-domain-execution-request.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/taskset",
+    "args": [
+      "-c",
+      "0",
+      "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "-I",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/diagnose_cached_domain.py",
+      "--protocol",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/PROTOCOL.declared.public.json",
+      "--protocol-sha256",
+      "3e2710bdc9f770ece6dde4bd0a29b1ec51bd4290bfe8e158f957a82903fe2615",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1/output"
+    ],
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-ndu-cache-domain-diagnostic-20261230-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "c072-ndu-cached-convex-domain-20261230-v1",
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "affinity_launcher": {
+    "path": "/usr/bin/taskset",
+    "bytes": 31184,
+    "sha256": "3915c71217ae02687813b753e5cef1a800de6d6a9b345c4140693ceeaeac80e4",
+    "purpose": "Pin original CPU Python to historical CPU 0; own cgroup and affinity checked before import"
+  },
+  "scientific_runs_requested": 1,
+  "automatic_retry": false
+}

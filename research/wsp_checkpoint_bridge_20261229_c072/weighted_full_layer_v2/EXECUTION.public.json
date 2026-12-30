@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.weighted-full-layer-v2.execution-receipt.v1",
+  "host": "pocket4",
+  "device": "CPU",
+  "job_id": "1a2c5237d69-49c7-1ce82",
+  "created_unix_ms": 1798603767145,
+  "request_digest": "4c406a3f66df40dbfe23d791a4c5b89c3db87c232342e5e40873fb75963683c5",
+  "source_sha256": "703c1f3a1ef27f0e79895171bfd276861b2c213e3208ca87bea4b9388d320834",
+  "protocol_sha256": "a53692233dca74da7845da05c45e1cd9d863e88bffdcde38b56122e1d7e653be",
+  "requested_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 60
+  },
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "authoritative_terminal_status": {
+    "at_unix_ms": 1798603768027,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c5237d69-49c7-1ce82",
+    "launch_nonce": "d5dc9490323887ea6e3a08816363c1e9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 62870,
+        "stored": 62870
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stderr": "",
+  "remote_result": {
+    "bytes": 75664,
+    "sha256": "aaa4d878f5854296956aaa510448bed79eb475af078d15c7819406d266cffb37"
+  },
+  "scope": "Single prespecified weighted finite-perturbation bound; exact reproduction of original full-layer v1 per-row values; no new bound family search or candidates."
+}

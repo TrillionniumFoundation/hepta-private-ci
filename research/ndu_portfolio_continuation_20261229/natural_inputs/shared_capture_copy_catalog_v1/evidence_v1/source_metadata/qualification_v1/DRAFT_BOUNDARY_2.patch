@@ -1,0 +1,53 @@
+--- draft1/q_meter.py
++++ draft2/q_meter.py
+@@ -28,7 +28,7 @@
+                     tickets=[asdict(t) for t in tickets], used_operations=view["run"]["used_operations"],
+                     remaining=view["run"]["remaining"], process=processes[kind],
+                     attempted_root_entry=True, validation_passed=False)
+-                self.observations.append(row)
++                self.observations.append(row);primary=None
+                 try:
+                     if (kind not in members or members[0] != "controller"
+                             or batch["outcome"] != "pending" or batch["tickets"] != row["tickets"]
+@@ -42,8 +42,13 @@
+                                 a:view["run"]["initial"][a]-spent[a] for a in AXES}):
+                         raise ValueError("actual cumulative reservation conservation")
+                     row["validation_passed"] = True
++                except BaseException as error:
++                    primary=error;raise
+                 finally:
+-                    write(self.path/(str(len(self.observations)-1).zfill(3)+".json"), row)
++                    try:write(self.path/(str(len(self.observations)-1).zfill(3)+".json"), row)
++                    except BaseException as secondary:
++                        row["retention_error"]=type(secondary).__name__+":"+str(secondary)[:512]
++                        if primary is None:raise
+             for root in (model.stem, model.head if kind == "video" else model.decoder):
+                 self.handles.append(root.register_forward_pre_hook(check))
+ 
+--- draft1/q_raw_guard.py
++++ draft2/q_raw_guard.py
+@@ -18,7 +18,7 @@
+     def read(self,request_id,kind):
+         row=dict(index=len(self.rows),request_id=request_id,kind=kind,original_reader_entered=False,
+                  returned=False,owner_checked=False)
+-        self.rows.append(row);started=time.perf_counter()
++        self.rows.append(row);started=time.perf_counter();primary=None
+         try:
+             if self.session is None or self.session.joint.pending is None:
+                 raise ValueError("raw_request_before_actual_pending_rejected")
+@@ -38,10 +38,13 @@
+             row.update(returned=True,returned_bytes=len(raw))
+             return raw
+         except BaseException as error:
+-            row.update(error_type=type(error).__name__,error=str(error)[:1024]);raise
++            primary=error;row.update(error_type=type(error).__name__,error=str(error)[:1024]);raise
+         finally:
+             row["wall_seconds"]=time.perf_counter()-started
+-            write(self.directory/(str(row["index"]).zfill(3)+".json"),row)
++            try:write(self.directory/(str(row["index"]).zfill(3)+".json"),row)
++            except BaseException as secondary:
++                row["retention_error"]=type(secondary).__name__+":"+str(secondary)[:512]
++                if primary is None:raise
+ 
+     def close(self):
+         if not self.closed:
