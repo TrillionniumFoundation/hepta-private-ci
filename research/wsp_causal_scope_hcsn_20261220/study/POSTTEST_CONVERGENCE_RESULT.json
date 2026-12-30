@@ -1,0 +1,466 @@
+{
+  "phase": "POST_TEST_FIT_DEV_ONLY",
+  "protocol_sha256": "5f4c905b367bbf080ca0bf40bf0399a30be2323edc5b9d1aad8c04e1ab576ce6",
+  "results": {
+    "trained_anchored_folded": {
+      "arms": {
+        "bias_only": {
+          "gradient_cg": {
+            "candidate": "trained_anchored_folded__posttest_gradient_cg_bias_only.hcsnq",
+            "candidate_sha256": "eda716f392320b36716f8cb2d792d430991ac32373da01df1a2107960fe757ba",
+            "certified_converged": true,
+            "cpu_seconds": 2.2141999998837036e-05,
+            "delta_difference_l2_to_ridge": 4.965068306494546e-16,
+            "development": {
+              "accuracy": 0.6454849498327759,
+              "correct": 965,
+              "cross_entropy": 1.945041669009063,
+              "logit_mse": 59.176215537762516,
+              "probability_brier_per_row": 0.6057684715255092,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 0.0,
+            "fit": {
+              "accuracy": 0.6286047674612435,
+              "correct": 3771,
+              "cross_entropy": 1.997983031147427,
+              "logit_mse": 59.58401578712625,
+              "probability_brier_per_row": 0.6301444001944181,
+              "rows": 5999
+            },
+            "gradient_l2": 0.0,
+            "iterations": 1,
+            "normalized_gradient": 0.0,
+            "objective": 297.92007999682545,
+            "objective_gap_stable": 1.2325951767337825e-31
+          },
+          "hessian_condition": 1.0,
+          "lambda": 1e-08,
+          "lbfgsb": {
+            "candidate": "trained_anchored_folded__posttest_lbfgsb_bias_only.hcsnq",
+            "candidate_sha256": "915ae290d02bad43904f746552370a695a9bb069b53a8fb511c5d520adabce03",
+            "certified_converged": true,
+            "cpu_seconds": 0.00013853899999816122,
+            "delta_difference_l2_to_ridge": 7.891374353925598e-15,
+            "development": {
+              "accuracy": 0.6454849498327759,
+              "correct": 965,
+              "cross_entropy": 1.9450416690090615,
+              "logit_mse": 59.176215537762516,
+              "probability_brier_per_row": 0.6057684715255091,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 7.105427357601002e-15,
+            "fit": {
+              "accuracy": 0.6286047674612435,
+              "correct": 3771,
+              "cross_entropy": 1.9979830311474251,
+              "logit_mse": 59.584015787126255,
+              "probability_brier_per_row": 0.6301444001944178,
+              "rows": 5999
+            },
+            "function_gradient_calls": 4,
+            "gradient_l2": 7.793931690098967e-15,
+            "iterations": 2,
+            "normalized_gradient": 5.349881464990664e-16,
+            "objective": 297.9200799968255,
+            "objective_gap_stable": 3.1136894908266264e-29,
+            "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "scipy_success": true,
+            "wall_seconds": 0.00013805902563035488
+          },
+          "ridge_objective": 297.92007999682545
+        },
+        "full": {
+          "gradient_cg": {
+            "candidate": "trained_anchored_folded__posttest_gradient_cg_full.hcsnq",
+            "candidate_sha256": "1db4fefbbe1e93a10cb1e59e1b0a9b05a716318c673854f5f641019596befe73",
+            "certified_converged": true,
+            "cpu_seconds": 0.000135143000001392,
+            "delta_difference_l2_to_ridge": 2.671026672098999e-09,
+            "development": {
+              "accuracy": 0.8334448160535117,
+              "correct": 1246,
+              "cross_entropy": 1.9553807260358342,
+              "logit_mse": 0.053356751398174966,
+              "probability_brier_per_row": 0.8186446951549303,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 1.3105992664854549e-10,
+            "fit": {
+              "accuracy": 0.8466411068511419,
+              "correct": 5079,
+              "cross_entropy": 1.9512785190425306,
+              "logit_mse": 0.05293780257797664,
+              "probability_brier_per_row": 0.817588875252617,
+              "rows": 5999
+            },
+            "gradient_l2": 6.038146504150887e-12,
+            "iterations": 14,
+            "normalized_gradient": 3.6375738905333423e-13,
+            "objective": 0.266063941437452,
+            "objective_gap_stable": 2.3393642626521144e-21
+          },
+          "hessian_condition": 120091.73932892818,
+          "lambda": 1e-08,
+          "lbfgsb": {
+            "candidate": "trained_anchored_folded__posttest_lbfgsb_full.hcsnq",
+            "candidate_sha256": "8167014f3b20250c8bd958a44d6202362842e1639ae94cca7d3964e7c5bd27c4",
+            "certified_converged": true,
+            "cpu_seconds": 0.0027868929999996794,
+            "delta_difference_l2_to_ridge": 1.4230650002911063e-05,
+            "development": {
+              "accuracy": 0.8334448160535117,
+              "correct": 1246,
+              "cross_entropy": 1.9553807313477767,
+              "logit_mse": 0.0533567512421327,
+              "probability_brier_per_row": 0.8186446964951217,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 2.6939021568376067e-07,
+            "fit": {
+              "accuracy": 0.8466411068511419,
+              "correct": 5079,
+              "cross_entropy": 1.95127852418951,
+              "logit_mse": 0.05293780257051806,
+              "probability_brier_per_row": 0.817588876530884,
+              "rows": 5999
+            },
+            "function_gradient_calls": 91,
+            "gradient_l2": 7.638258285916418e-08,
+            "iterations": 56,
+            "normalized_gradient": 4.601532753618859e-09,
+            "objective": 0.2660639414374705,
+            "objective_gap_stable": 1.86323321206867e-14,
+            "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "scipy_success": true,
+            "wall_seconds": 0.002786254044622183
+          },
+          "ridge_objective": 0.2660639414374519
+        },
+        "no_bias": {
+          "gradient_cg": {
+            "candidate": "trained_anchored_folded__posttest_gradient_cg_no_bias.hcsnq",
+            "candidate_sha256": "0e3d1a1cc48a8746e52f2a36854308a0610961642358bd35c6294c7ba42371cd",
+            "certified_converged": true,
+            "cpu_seconds": 0.00010054799999892339,
+            "delta_difference_l2_to_ridge": 7.908273536591188e-11,
+            "development": {
+              "accuracy": 0.5050167224080268,
+              "correct": 755,
+              "cross_entropy": 1.9827828323055705,
+              "logit_mse": 0.21241390273984237,
+              "probability_brier_per_row": 0.8247527757733834,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 5.950784369282214e-12,
+            "fit": {
+              "accuracy": 0.49658276379396565,
+              "correct": 2979,
+              "cross_entropy": 1.9951572965974897,
+              "logit_mse": 0.21819064547709116,
+              "probability_brier_per_row": 0.8276336773285813,
+              "rows": 5999
+            },
+            "gradient_l2": 3.348828671022115e-13,
+            "iterations": 11,
+            "normalized_gradient": 4.209100594435844e-14,
+            "objective": 1.2510490726797403,
+            "objective_gap_stable": 6.727200998709812e-24
+          },
+          "hessian_condition": 1653.50276209417,
+          "lambda": 1e-06,
+          "lbfgsb": {
+            "candidate": "trained_anchored_folded__posttest_lbfgsb_no_bias.hcsnq",
+            "candidate_sha256": "60291ec32221aa9655dd82711736cad5576c19f34f45431dd91b2856e7086952",
+            "certified_converged": true,
+            "cpu_seconds": 0.001215864999998928,
+            "delta_difference_l2_to_ridge": 3.8012057451678155e-06,
+            "development": {
+              "accuracy": 0.5050167224080268,
+              "correct": 755,
+              "cross_entropy": 1.9827828370370526,
+              "logit_mse": 0.21241390344084624,
+              "probability_brier_per_row": 0.8247527775627465,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 1.4576645768542772e-07,
+            "fit": {
+              "accuracy": 0.49658276379396565,
+              "correct": 2979,
+              "cross_entropy": 1.9951573018089817,
+              "logit_mse": 0.21819064529817492,
+              "probability_brier_per_row": 0.8276336793197914,
+              "rows": 5999
+            },
+            "function_gradient_calls": 44,
+            "gradient_l2": 3.352445404091376e-08,
+            "iterations": 37,
+            "normalized_gradient": 4.213646420695476e-09,
+            "objective": 1.2510490726797463,
+            "objective_gap_stable": 6.141895750889116e-15,
+            "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "scipy_success": true,
+            "wall_seconds": 0.001215434167534113
+          },
+          "ridge_objective": 1.2510490726797403
+        }
+      },
+      "feature_cost": {
+        "examples": 5999,
+        "maximum_mass_error": 3.1086244689504383e-15,
+        "minimum_probability": 0.0,
+        "seconds": 18.766080469125882
+      }
+    },
+    "trained_raw": {
+      "arms": {
+        "bias_only": {
+          "gradient_cg": {
+            "candidate": "trained_raw__posttest_gradient_cg_bias_only.hcsnq",
+            "candidate_sha256": "93c4e4ec9c3db36b8c213bb18867065ef8755687ec4c518eec8442ca1ae4d375",
+            "certified_converged": true,
+            "cpu_seconds": 2.2382000000931157e-05,
+            "delta_difference_l2_to_ridge": 2.220446049250313e-16,
+            "development": {
+              "accuracy": 0.5959866220735786,
+              "correct": 891,
+              "cross_entropy": 1.4927491123336474,
+              "logit_mse": 10.222978211401509,
+              "probability_brier_per_row": 0.5933823591966076,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 2.220446049250313e-16,
+            "fit": {
+              "accuracy": 0.5704284047341224,
+              "correct": 3422,
+              "cross_entropy": 1.500698414788721,
+              "logit_mse": 10.25846989768691,
+              "probability_brier_per_row": 0.6105063608385748,
+              "rows": 5999
+            },
+            "gradient_l2": 0.0,
+            "iterations": 1,
+            "normalized_gradient": 0.0,
+            "objective": 51.29234964542458,
+            "objective_gap_stable": 2.465190353467565e-32
+          },
+          "hessian_condition": 1.0,
+          "lambda": 1e-08,
+          "lbfgsb": {
+            "candidate": "trained_raw__posttest_lbfgsb_bias_only.hcsnq",
+            "candidate_sha256": "45ccb3941dfd72af48d4b33a94ba8f78392322e211411657bd5af9df4fc32d85",
+            "certified_converged": true,
+            "cpu_seconds": 0.00012469300000006456,
+            "delta_difference_l2_to_ridge": 1.9484335006297032e-15,
+            "development": {
+              "accuracy": 0.5959866220735786,
+              "correct": 891,
+              "cross_entropy": 1.4927491123336474,
+              "logit_mse": 10.222978211401509,
+              "probability_brier_per_row": 0.5933823591966076,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 1.3322676295501878e-15,
+            "fit": {
+              "accuracy": 0.5704284047341224,
+              "correct": 3422,
+              "cross_entropy": 1.5006984147887208,
+              "logit_mse": 10.25846989768691,
+              "probability_brier_per_row": 0.6105063608385748,
+              "rows": 5999
+            },
+            "function_gradient_calls": 3,
+            "gradient_l2": 1.85775845048325e-15,
+            "iterations": 2,
+            "normalized_gradient": 3.3154174356000393e-16,
+            "objective": 51.29234964542458,
+            "objective_gap_stable": 1.8981965721700255e-30,
+            "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+            "scipy_success": true,
+            "wall_seconds": 0.0001241820864379406
+          },
+          "ridge_objective": 51.29234964542458
+        },
+        "full": {
+          "gradient_cg": {
+            "candidate": "trained_raw__posttest_gradient_cg_full.hcsnq",
+            "candidate_sha256": "ec95bfdfdea715a084839686f92b3b4785cb1535c2edb4781ed07c87a127dd8c",
+            "certified_converged": true,
+            "cpu_seconds": 0.00013898999999995,
+            "delta_difference_l2_to_ridge": 4.331352180593833e-11,
+            "development": {
+              "accuracy": 0.7331103678929766,
+              "correct": 1096,
+              "cross_entropy": 1.9620758981523185,
+              "logit_mse": 0.05375790315556281,
+              "probability_brier_per_row": 0.8180226571758147,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 5.740455684978722e-12,
+            "fit": {
+              "accuracy": 0.7141190198366394,
+              "correct": 4284,
+              "cross_entropy": 1.9629040473040846,
+              "logit_mse": 0.05408462701218635,
+              "probability_brier_per_row": 0.8181762987756652,
+              "rows": 5999
+            },
+            "gradient_l2": 1.1383961864417471e-12,
+            "iterations": 13,
+            "normalized_gradient": 1.2779701182131687e-13,
+            "objective": 0.2704273709419094,
+            "objective_gap_stable": 1.6187548713824847e-23
+          },
+          "hessian_condition": 8082.627009858671,
+          "lambda": 1e-08,
+          "lbfgsb": {
+            "candidate": "trained_raw__posttest_lbfgsb_full.hcsnq",
+            "candidate_sha256": "65c342ebc965c0f60fcccc6beee12a27de57b8180295c2860315562be31b667a",
+            "certified_converged": true,
+            "cpu_seconds": 0.0016486350000022298,
+            "delta_difference_l2_to_ridge": 3.5413437171803924e-07,
+            "development": {
+              "accuracy": 0.7331103678929766,
+              "correct": 1096,
+              "cross_entropy": 1.9620758990703364,
+              "logit_mse": 0.053757903170870376,
+              "probability_brier_per_row": 0.8180226574369278,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 1.2509514624049418e-08,
+            "fit": {
+              "accuracy": 0.7141190198366394,
+              "correct": 4284,
+              "cross_entropy": 1.962904048176034,
+              "logit_mse": 0.054084627012189156,
+              "probability_brier_per_row": 0.818176299023494,
+              "rows": 5999
+            },
+            "function_gradient_calls": 44,
+            "gradient_l2": 4.497377095492652e-09,
+            "iterations": 39,
+            "normalized_gradient": 5.048781440792405e-10,
+            "objective": 0.27042737094190933,
+            "objective_gap_stable": 3.661157197074477e-17,
+            "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "scipy_success": true,
+            "wall_seconds": 0.002166785066947341
+          },
+          "ridge_objective": 0.27042737094190933
+        },
+        "no_bias": {
+          "gradient_cg": {
+            "candidate": "trained_raw__posttest_gradient_cg_no_bias.hcsnq",
+            "candidate_sha256": "c127e1594b3a6c9351081354deca406e5244e45c80ba54107518b60f642944f4",
+            "certified_converged": true,
+            "cpu_seconds": 0.00010245200000014165,
+            "delta_difference_l2_to_ridge": 7.577142346624158e-11,
+            "development": {
+              "accuracy": 0.662876254180602,
+              "correct": 991,
+              "cross_entropy": 1.9862981466296117,
+              "logit_mse": 0.06440085257033158,
+              "probability_brier_per_row": 0.825787543436423,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 2.941694294667071e-11,
+            "fit": {
+              "accuracy": 0.650775129188198,
+              "correct": 3904,
+              "cross_entropy": 1.987001335519816,
+              "logit_mse": 0.06495139721697438,
+              "probability_brier_per_row": 0.8259127520845829,
+              "rows": 5999
+            },
+            "gradient_l2": 1.6294816221531785e-12,
+            "iterations": 11,
+            "normalized_gradient": 2.353137687554711e-13,
+            "objective": 0.3247641072585382,
+            "objective_gap_stable": 5.237906255206354e-23
+          },
+          "hessian_condition": 2190.3007848697926,
+          "lambda": 1e-08,
+          "lbfgsb": {
+            "candidate": "trained_raw__posttest_lbfgsb_no_bias.hcsnq",
+            "candidate_sha256": "22c916be0a06c18fd8be93edc5661bf0b03b478c5f79836051c391464963f21a",
+            "certified_converged": true,
+            "cpu_seconds": 0.00128467300000068,
+            "delta_difference_l2_to_ridge": 2.0204240860147767e-08,
+            "development": {
+              "accuracy": 0.662876254180602,
+              "correct": 991,
+              "cross_entropy": 1.9862981466997112,
+              "logit_mse": 0.06440085257382931,
+              "probability_brier_per_row": 0.8257875434565952,
+              "rows": 1495
+            },
+            "development_max_logit_difference_to_ridge": 1.266203699423982e-09,
+            "fit": {
+              "accuracy": 0.650775129188198,
+              "correct": 3904,
+              "cross_entropy": 1.9870013355842537,
+              "logit_mse": 0.06495139721697529,
+              "probability_brier_per_row": 0.8259127521032027,
+              "rows": 5999
+            },
+            "function_gradient_calls": 42,
+            "gradient_l2": 5.488858054684786e-10,
+            "iterations": 39,
+            "normalized_gradient": 7.926470955253794e-11,
+            "objective": 0.32476410725853816,
+            "objective_gap_stable": 6.48965379405587e-19,
+            "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "scipy_success": true,
+            "wall_seconds": 0.00128425401635468
+          },
+          "ridge_objective": 0.32476410725853816
+        }
+      },
+      "feature_cost": {
+        "examples": 5999,
+        "maximum_mass_error": 3.219646771412954e-15,
+        "minimum_probability": 0.0,
+        "seconds": 16.876747464062646
+      }
+    }
+  },
+  "root_files_opened": [
+    "FIT_DEV.json",
+    "PARITY.json",
+    "POSTTEST_CONVERGENCE_ATTEMPT.json",
+    "POSTTEST_CONVERGENCE_PROTOCOL.json",
+    "PREPARATION.json",
+    "PROTOCOL.json",
+    "model_format.py",
+    "numpy_oracle.py",
+    "original_anchored_selected.npz",
+    "original_raw_selected.npz",
+    "posttest_convergence.py",
+    "split.npz",
+    "study.py",
+    "train.npz",
+    "trained_anchored_folded.dev_features.npy",
+    "trained_anchored_folded.fit_features.npy",
+    "trained_anchored_folded.hcsnq",
+    "trained_anchored_folded.torch_logits.bin",
+    "trained_anchored_folded__posttest_gradient_cg_bias_only.hcsnq",
+    "trained_anchored_folded__posttest_gradient_cg_full.hcsnq",
+    "trained_anchored_folded__posttest_gradient_cg_no_bias.hcsnq",
+    "trained_anchored_folded__posttest_lbfgsb_bias_only.hcsnq",
+    "trained_anchored_folded__posttest_lbfgsb_full.hcsnq",
+    "trained_anchored_folded__posttest_lbfgsb_no_bias.hcsnq",
+    "trained_raw.dev_features.npy",
+    "trained_raw.fit_features.npy",
+    "trained_raw.hcsnq",
+    "trained_raw.torch_logits.bin",
+    "trained_raw__posttest_gradient_cg_bias_only.hcsnq",
+    "trained_raw__posttest_gradient_cg_full.hcsnq",
+    "trained_raw__posttest_gradient_cg_no_bias.hcsnq",
+    "trained_raw__posttest_lbfgsb_bias_only.hcsnq",
+    "trained_raw__posttest_lbfgsb_full.hcsnq",
+    "trained_raw__posttest_lbfgsb_no_bias.hcsnq"
+  ],
+  "source_sha256": "850797d67985d6412d0c4fc827661491f56025cc3e9b937359fcdc7d1f77f082",
+  "test_reopened": false
+}
