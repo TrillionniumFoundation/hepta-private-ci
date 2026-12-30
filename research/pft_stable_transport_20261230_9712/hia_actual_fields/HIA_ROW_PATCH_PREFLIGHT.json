@@ -1,0 +1,259 @@
+{
+  "schema": "hepta.hia.row_patch.preflight.v1",
+  "initial_failure": {
+    "status": "failed",
+    "source_sha256": "f1492996300f79ca3032b8f23c38d264416892371a4d201c50125048f43ea1c1",
+    "error_type": "FileNotFoundError",
+    "wall_seconds": 5.032654547001584,
+    "owned_native_calls": 0,
+    "error_resource": "tools/hia_artifact_publication_syscalls.S",
+    "raw_result_preserved_privately": true
+  },
+  "materialized_pinned_sources": [
+    {
+      "file": "tools/hia_artifact_publication_syscalls.S",
+      "sha256": "0042cf07a91f7a61ca2dd440ec838e0aaafc9d986d584acaa2c0c7dfbb80ddbf",
+      "bytes": 13554
+    },
+    {
+      "file": "tools/generate_hia_artifact_publication.py",
+      "sha256": "80f66021e7b3fdb97360bab5d2624561822937d3952a4d36972a17ffdffcf56b",
+      "bytes": 14842
+    },
+    {
+      "file": "tools/check_hia_arm64_scalar_object.py",
+      "sha256": "91e7b1dd2504f3c8de5025e92d33436153b7958818c219eed5b9edbb68fc7fdb",
+      "bytes": 15428
+    },
+    {
+      "file": "tools/check_hia_arm64_linked_function.py",
+      "sha256": "5ba2790d90e21081ac839ad30eeca5f6b3bc2efc578c6ed18439385c757492b6",
+      "bytes": 17792
+    }
+  ],
+  "synthetic_success": {
+    "active_leases": 0,
+    "binding": {
+      "bytes": 759,
+      "sha256": "076c910602c01c1735aa49fcc8868f32b47a182d79f52005c5d74f0cc7cd9c96"
+    },
+    "candidates": {
+      "bytes": 3332,
+      "sha256": "7063d76d828f621b3c6ce1fa56cfb33e50d58278396597cd73105448d78679bb"
+    },
+    "cpu_seconds": 7.07848657,
+    "every_available_exported_candidate_in_manifest_replayed": true,
+    "formal_workload_cases": 3,
+    "hia_program": {
+      "bytes": 8720,
+      "sha256": "71b61f0b1e3b99183e7543f688ea76056ef1d58e0ffff5fc01cbb32b8bf61e7d"
+    },
+    "input": {
+      "bytes": 2359564,
+      "sha256": "a7542a1db5fe5dc3a61c0c8d7fa4cad10d3017d144239617b4a1a35e4777c500"
+    },
+    "installation": {
+      "backend_sha256": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "worker_sha256": "e57c0f104c84890f5f4d231ab4d80bfb9d375b1a247058eb07734ce8825e5f41"
+    },
+    "installed_mcp_route_claimed": false,
+    "live_checkpoint_modified": false,
+    "mode": "in_process_domain_service_with_owned_native_worker",
+    "model_forward_calls": 0,
+    "model_quality_evaluated_here": false,
+    "native_image": {
+      "bytes": 22032,
+      "sha256": "bb9d73732aeace7d4f32a3810a81fd4bcb88e6ff25518cfd2a10e45ac455d8eb"
+    },
+    "owned_native_calls": 4,
+    "row_cases": [
+      {
+        "changed_words": 3,
+        "exact_rollback": true,
+        "name": "synthetic_first_sign_last",
+        "reloaded_dtype": "float32",
+        "row_index": 4,
+        "steps": [
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "byte_exact": true,
+            "code": 0,
+            "key": "synthetic_first_sign_last/stage"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "byte_exact": true,
+            "code": 13,
+            "key": "synthetic_first_sign_last/stale-stage"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "byte_exact": true,
+            "code": 0,
+            "key": "synthetic_first_sign_last/inverse"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "byte_exact": true,
+            "code": 13,
+            "key": "synthetic_first_sign_last/stale-inverse"
+          }
+        ],
+        "storage_dtype": "float32",
+        "word_count": 768
+      }
+    ],
+    "schema": "hepta.hia.actual_row_patch.v1",
+    "source_files_unchanged": true,
+    "source_sha256": "f1492996300f79ca3032b8f23c38d264416892371a4d201c50125048f43ea1c1",
+    "status": "passed",
+    "wall_seconds": 12.930577760002052
+  },
+  "cleanup_fault": {
+    "active_leases": 0,
+    "binding": {
+      "bytes": 759,
+      "sha256": "076c910602c01c1735aa49fcc8868f32b47a182d79f52005c5d74f0cc7cd9c96"
+    },
+    "candidates": {
+      "bytes": 3332,
+      "sha256": "7063d76d828f621b3c6ce1fa56cfb33e50d58278396597cd73105448d78679bb"
+    },
+    "cleanup_errors": [
+      {
+        "error": "INJECTED_CLOSE_FAILURE_AFTER_REAL_CLOSE",
+        "stage": "service.close",
+        "type": "RuntimeError"
+      }
+    ],
+    "cpu_seconds": 7.814269847,
+    "every_available_exported_candidate_in_manifest_replayed": true,
+    "formal_workload_cases": 3,
+    "hia_program": {
+      "bytes": 8720,
+      "sha256": "71b61f0b1e3b99183e7543f688ea76056ef1d58e0ffff5fc01cbb32b8bf61e7d"
+    },
+    "input": {
+      "bytes": 2359564,
+      "sha256": "a7542a1db5fe5dc3a61c0c8d7fa4cad10d3017d144239617b4a1a35e4777c500"
+    },
+    "installation": {
+      "backend_sha256": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "worker_sha256": "e57c0f104c84890f5f4d231ab4d80bfb9d375b1a247058eb07734ce8825e5f41"
+    },
+    "installed_mcp_route_claimed": false,
+    "live_checkpoint_modified": false,
+    "mode": "in_process_domain_service_with_owned_native_worker",
+    "model_forward_calls": 0,
+    "model_quality_evaluated_here": false,
+    "native_image": {
+      "bytes": 22032,
+      "sha256": "bb9d73732aeace7d4f32a3810a81fd4bcb88e6ff25518cfd2a10e45ac455d8eb"
+    },
+    "owned_native_calls": 4,
+    "row_cases": [
+      {
+        "changed_words": 3,
+        "exact_rollback": true,
+        "name": "synthetic_first_sign_last",
+        "reloaded_dtype": "float32",
+        "row_index": 4,
+        "steps": [
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "byte_exact": true,
+            "code": 0,
+            "key": "synthetic_first_sign_last/stage"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "byte_exact": true,
+            "code": 13,
+            "key": "synthetic_first_sign_last/stale-stage"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "ac3e6879125b5d336b03ad8b8f7e6d3ab2cfc5d1613db7f67859ad45f0524daa"
+            },
+            "byte_exact": true,
+            "code": 0,
+            "key": "synthetic_first_sign_last/inverse"
+          },
+          {
+            "after": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "before": {
+              "bytes": 3072,
+              "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293"
+            },
+            "byte_exact": true,
+            "code": 13,
+            "key": "synthetic_first_sign_last/stale-inverse"
+          }
+        ],
+        "storage_dtype": "float32",
+        "word_count": 768
+      }
+    ],
+    "schema": "hepta.hia.actual_row_patch.v1",
+    "source_files_unchanged": true,
+    "source_sha256": "a2afb1c41e996dd98bda00375562f73c55ec281d6a2ffbacc2637420ba4da143",
+    "status": "failed",
+    "wall_seconds": 12.871681682001508
+  },
+  "cleanup_fault_exit_code": 1,
+  "expected_cleanup_failure_detected": true,
+  "final_source_sha256": "a2afb1c41e996dd98bda00375562f73c55ec281d6a2ffbacc2637420ba4da143",
+  "old_source_sha256": "f1492996300f79ca3032b8f23c38d264416892371a4d201c50125048f43ea1c1"
+}
