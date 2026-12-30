@@ -43,7 +43,20 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 
 ### 与主干的关系
 
-最近一次核对固定至 [MAIN_DELTA_8.json](MAIN_DELTA_8.json)，69 个新增提交的 284 个变更与 GitHub 提交比较逐项一致。主干的计算前缀筛选有 8 个正例和 12 个拒绝例，无实际模型调用或 owner 路由资格。研究分支不继承主干以后的代码变化。
+[当前全文与分支审计](current_audit/README_ZH.md)核对主干 db55ef2 的 33,550 项文件和符号链接，其中 32,650 份正文按词组检索。最后两次主干增量为 [6 次提交、26 个变更](MAIN_DELTA_9.json) 与 [23 次提交、133 个变更](MAIN_DELTA_10.json)。新主干的有限总体区间检查不能代替模型验收。研究分支中的消费者和权重均按各自标明的源版本复现。
+
+### 第三阶段的可复查结论
+
+[完整说明、选择依据与待验条件](PHASE3_ZH.md)。以下各测量单独成立，不能串接成已获执行权的系统。
+
+| 目标 | 结论和证据 |
+|---|---|
+| 同样的权重能否由原生接口使用 | [神经元](neuron_consumer/README_ZH.md)、[时间](neuron_elapsed/README_ZH.md)、[三路草稿](neuron_task/README_ZH.md)已接入隔离进程。官方读出仍弃权。另一个 [MemoryRead 窗口](memory_role/README_ZH.md)在合成时限、真实路径的 512 项检查上通过，同信息过滤器也全对 |
+| 分裂后能否稳定长出新能力 | [词形生长](role_growth/README_ZH.md)经 [Rust 写入和撤回](role_bundle/README_ZH.md)完整复现。11,584 个问答中第一代多对 9 个，第三代少对 4 个。已隔离[时钟导致的遗忘](growth_law/README_ZH.md) |
+| 何时保留原历史 | [时钟状态机](clock_machine/README_ZH.md)与[可逆存储下界、手写注意力](clock_compare/README_ZH.md)。十代可逆列至少 16 位。无限历史若可改任意旧值并退回，就必须保存随历史增长的信息 |
+| 权重维数能否补齐语义 | [编辑余量](role_margin/README_ZH.md)、[句法作用域](role_scope/README_ZH.md)、[自然语言迁移](scope_transfer/README_ZH.md)显示，已有类型不够时不能只调末层。新任务 47/103，简单规则 71/103 |
+| 如何读取真实会话 | [餐厅确认](dialogue_confirm/README_ZH.md)在 755 份任务仅填对 27 份。[长历史固定检索](long_read/PROTOCOL_ZH.md)在 470 道正题完整覆盖 408 道，30 道负题误接 21 道，[预设门槛失败](long_read/S.json) |
+| 计算正确离能点对还有多远 | [整数解码](action_certificate/README_ZH.md)及[原生 HIA](action_integer/README_ZH.md)核对七个动作头。[像素单错修复](pixel_robust/README_ZH.md)与[跨运行时](pixel_pair/README_ZH.md)仅限试验面板。[公开安卓轨迹](action_history/README_ZH.md)中 5 次建议仅命中 1 次 |
 
 ## 新增的整体验证
 
