@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.codespell.root-publish-review.v1",
+  "reviewed_at_utc": "2026-12-30T01:25:42.946219+00:00",
+  "base_commit": "5bfbcde2c645cfd5c81d29393fbadc5a8096861a",
+  "reviewer": "/root",
+  "complete_final_source_reads": [
+    ".codespellrc",
+    ".github/workflows/codespell.yml",
+    "scripts/codespell_artifacts.py",
+    "scripts/test_codespell_artifacts.py"
+  ],
+  "manifest_records_read": 61,
+  "delivery_files_verified": 50,
+  "delivery_bytes_verified": 286175,
+  "checks": [
+    "Each delivery file matches its byte length, SHA256 and Git blob identity.",
+    "Each retained compressed original and its decompressed bytes match the recorded identities.",
+    "Both final Python ASTs equal their retained tested source ASTs; behavior tests were not repeated.",
+    "The current two existing control files were fetched at the exact parent commit and their diffs reviewed.",
+    "The guard checks every literal path and exact reviewed bytes before publishing any skip. Workflow failure is not suppressed.",
+    "New regular expressions match reviewed tokens in narrow contexts; the global word list and original action pins remain unchanged.",
+    "The root prior 20-path source classification and seven source bindings are retained among the compressed originals."
+  ],
+  "decompressed_originals_verified": 35,
+  "ast_equal_final_files": [
+    "codespell_artifacts.py",
+    "test_codespell_artifacts.py"
+  ],
+  "reported_validation_scope": {
+    "complete_scan_base": "3ad2b6b727bd698e1ea87f4f410a59b0d375a576",
+    "tracked_paths": 28858,
+    "original_diagnostics": 252,
+    "candidate_full_scan_exit_code": 0,
+    "incremental_coverage_head": "5bfbcde2c645cfd5c81d29393fbadc5a8096861a",
+    "versioned_incremental_files": 174,
+    "behavior_tests_passed": 12,
+    "behavior_tests_skipped": 0,
+    "root_repeated_behavior_tests": false
+  },
+  "limits": [
+    "This review does not authenticate source declarations or certify scientific claims.",
+    "Controlled checkout assumptions do not protect against a separate process replacing files after the identity step.",
+    "The exact action retains its existing unpinned transitive Codespell version constraint.",
+    "Later GitHub Actions results must be observed separately."
+  ],
+  "cache_recovery": {
+    "archive_sha256": "4c9d906669108665c487fe48040cf5c7b3d3b4aa234c25c54aedc8b228a3e559",
+    "all_65_recovery_files_verified": true,
+    "no_scientific_or_behavior_test_execution": true
+  }
+}

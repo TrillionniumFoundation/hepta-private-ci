@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.codespell.final-format-source.v1",
+  "base": "3ad2b6b727bd698e1ea87f4f410a59b0d375a576",
+  "format_exit_code": 0,
+  "format_seconds": 0.49882386000535917,
+  "tests_repeated": false,
+  "source": [
+    {
+      "path": ".codespellrc",
+      "tested_bytes": 1166,
+      "tested_sha256": "1a2d7b04aaa85c4f65c57456ec929fc43e0be9a48c76f15f0c46d58a28574bed",
+      "final_bytes": 1166,
+      "final_sha256": "1a2d7b04aaa85c4f65c57456ec929fc43e0be9a48c76f15f0c46d58a28574bed",
+      "ast_equal": null,
+      "bytes_equal": true
+    },
+    {
+      "path": ".github/workflows/codespell.yml",
+      "tested_bytes": 1532,
+      "tested_sha256": "1f5f31fe2eeda2c1649c50139e363d421d6d9e47c7d4e8fd46bb084488e1a63b",
+      "final_bytes": 1532,
+      "final_sha256": "1f5f31fe2eeda2c1649c50139e363d421d6d9e47c7d4e8fd46bb084488e1a63b",
+      "ast_equal": null,
+      "bytes_equal": true
+    },
+    {
+      "path": "scripts/codespell_artifacts.py",
+      "tested_bytes": 4874,
+      "tested_sha256": "a2b2d78ff480dc880c57fe5b7ec4900842242529b59eea70641e1fdb60e06bd3",
+      "final_bytes": 5318,
+      "final_sha256": "671a88388a5bc8424843649bf47a965acca4deb8d55477d40acf23c651752b60",
+      "ast_equal": true,
+      "bytes_equal": false
+    },
+    {
+      "path": "scripts/codespell_artifacts.json",
+      "tested_bytes": 37141,
+      "tested_sha256": "4ff5cc41e6b65130a052d920733d387bf3ce88491a220a2786f19ba6dcf03606",
+      "final_bytes": 37141,
+      "final_sha256": "4ff5cc41e6b65130a052d920733d387bf3ce88491a220a2786f19ba6dcf03606",
+      "ast_equal": null,
+      "bytes_equal": true
+    },
+    {
+      "path": "scripts/test_codespell_artifacts.py",
+      "tested_bytes": 10256,
+      "tested_sha256": "8482d7b5f58237a8a63588a0c0622cdeeed933f349845416ee455c4ce4f4778d",
+      "final_bytes": 11107,
+      "final_sha256": "2cf67ed13878d28fbeeb1796959c6ee853b8db290f9e5776af1a1bb58e72dadc",
+      "ast_equal": true,
+      "bytes_equal": false
+    }
+  ],
+  "source_lint": {
+    "argv": [
+      "/var/tmp/hepta-rsi-1596-recovery/codespell-3ad2-evidence/venv/bin/python",
+      "-m",
+      "codespell_lib",
+      "--count",
+      "--ignore-words",
+      ".codespellignore",
+      "--skip",
+      "./.git",
+      ".codespellrc",
+      ".github/workflows/codespell.yml",
+      "scripts/codespell_artifacts.py",
+      "scripts/codespell_artifacts.json",
+      "scripts/test_codespell_artifacts.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.07684316500672139,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "status_lines": [
+    " M .codespellrc",
+    " M .github/workflows/codespell.yml",
+    " M tools/hcsn/native_multilayer_trace_20261229/verify_archive.py",
+    "?? scripts/codespell_artifacts.json",
+    "?? scripts/codespell_artifacts.py",
+    "?? scripts/test_codespell_artifacts.py",
+    "?? tools/hcsn/native_multilayer_trace_20261229/test_verify_archive.py"
+  ],
+  "patch_sha256": "f22a1ebc135aef4f738cbddf5bef3d1e5e934eb52513cd37d2449798f951b2d1",
+  "format_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "format_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
