@@ -1,0 +1,142 @@
+{
+  "actions": 0,
+  "calendar": "2026-12-30",
+  "drafts": [
+    {
+      "method": "GetWeather",
+      "parameters": {
+        "city": "Denver",
+        "date": "2026-12-31"
+      },
+      "service": "Weather_1"
+    },
+    {
+      "method": "GetWeather",
+      "parameters": {
+        "city": "Miami",
+        "date": "2026-12-31"
+      },
+      "service": "Weather_1"
+    },
+    {
+      "method": "ReserveRestaurant",
+      "parameters": {
+        "location": "Seattle",
+        "number_of_seats": "3",
+        "restaurant_name": "Pine Cafe",
+        "time": "19:00"
+      },
+      "service": "Restaurants_2"
+    },
+    {
+      "method": "PlayMedia",
+      "parameters": {
+        "device": "Kitchen",
+        "track": "Glass Moon"
+      },
+      "service": "Music_3"
+    }
+  ],
+  "engine": "hia-asm.v1-locked-subset-interpreter",
+  "production_admission": false,
+  "proof": {
+    "input": {
+      "comparisons": 11760,
+      "latent_symbols": "6010b221d660d40cbe1ca260c6adb1af0d8a6b9728df84eab295dfb4e4eaf691",
+      "restart_bytes": 163,
+      "resumed": 35,
+      "symbols": 1960,
+      "trajectory": "e803a657c0858bb714e7adfea04519c89c233eb584c2a8fa50578b9fc008fcff"
+    },
+    "output": {
+      "comparisons": 3360,
+      "latent_symbols": "0c308a2c36fa9fee0df5db90ad9931832daf86e9936d85f7100769adb274a15a",
+      "restart_bytes": 163,
+      "resumed": 10,
+      "symbols": 560,
+      "trajectory": "474845a880e0b7ac7bea3603027b01bd2aa95ca9cf7c07a2779bf1a864826463"
+    },
+    "role": {
+      "comparisons": 3024,
+      "latent_symbols": "ff69900ed87d5e8a777f9fb01c2201ba45257044b33c9458e2c80ff1ba4d5aac",
+      "restart_bytes": 163,
+      "resumed": 9,
+      "symbols": 504,
+      "trajectory": "e1ccd61f35e940e7c689f38f62a2d12ac71670184d105db6ed4f4f5adf7b00f9"
+    }
+  },
+  "steps": 1080,
+  "turns": [
+    {
+      "permission": false,
+      "phase": "pending_fields",
+      "result": "abstain",
+      "role": "GetWeather",
+      "turn": 1
+    },
+    {
+      "index": 0,
+      "permission": false,
+      "phase": "draft",
+      "result": "draft",
+      "role": "SearchCreativeWork",
+      "source": "memory",
+      "turn": 2
+    },
+    {
+      "index": 1,
+      "permission": false,
+      "phase": "draft",
+      "result": "draft",
+      "role": "SearchCreativeWork",
+      "source": "memory",
+      "turn": 3
+    },
+    {
+      "permission": false,
+      "phase": "pending_confirm",
+      "result": "abstain",
+      "role": "BookRestaurant",
+      "turn": 4
+    },
+    {
+      "index": 2,
+      "permission": false,
+      "phase": "draft",
+      "result": "draft",
+      "role": "SearchCreativeWork",
+      "source": "memory",
+      "turn": 5
+    },
+    {
+      "permission": false,
+      "phase": "pending_confirm",
+      "result": "abstain",
+      "role": "PlayMusic",
+      "turn": 6
+    },
+    {
+      "index": 3,
+      "permission": false,
+      "phase": "draft",
+      "result": "draft",
+      "role": "SearchCreativeWork",
+      "source": "memory",
+      "turn": 7
+    },
+    {
+      "permission": false,
+      "phase": "unbound_yes",
+      "result": "duplicate",
+      "role": "SearchCreativeWork",
+      "turn": 8
+    },
+    {
+      "permission": false,
+      "phase": "rejected",
+      "result": "abstain",
+      "role": "SearchCreativeWork",
+      "turn": 9
+    }
+  ]
+}

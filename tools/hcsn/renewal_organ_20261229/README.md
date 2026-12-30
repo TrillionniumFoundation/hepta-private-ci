@@ -10,6 +10,8 @@
 
 **下一分区**　[预先登记的对照与结果](DIALOGUE_DEV_RESULT_ZH.md)核实首轮保护策略在同源另一分区的收益。多轮中双状态耦合没有胜过简单请求锁存。另见[单轮参数头](argument_head_ZH.md)、[完整请求计分](argument_score_ZH.md)和[评分前摘要](results/argument_seal.json)。
 
+**最新验证**　[92 组归档与布尔、长延迟对照](history_restore_ZH.md)单独复核，保留负例。见[核对句补入结果](CONFIRM_RESULT_ZH.md)、[最短时钟分叉与残余反例](woz_clock_bound_ZH.md)和[跨来源评分前摘要](results/woz_seal.json)。
+
 **新增控制**　[日期、接口和跨轮贡献](ARGUMENT_COMPARE_ZH.md)拆开计算。[日历变换的可行性](argument_calendar_ceiling_ZH.md)和[双句确认头](confirm_read_ZH.md)分别核实候选覆盖和核对流程。新增[三个服务与八个字段](WOZ_DESIGN_ZH.md)的跨来源检验。
 
 **从用户原话推断字段**　[单句完整请求](ARGUMENT_RESULT_ZH.md)在两个分区分别命中 62/2,190 和 33/1,370。[逐字复制上界](argument_observable_ZH.md)量化历史可见性的影响。[接口映射与日期](ARGUMENT_FIELD_ZH.md)和[跨轮暂存摘要](results/argument_dialogue_seal.json)用于独立验收。
