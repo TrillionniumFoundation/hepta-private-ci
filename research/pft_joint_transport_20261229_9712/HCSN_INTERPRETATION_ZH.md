@@ -50,7 +50,7 @@ hidden/boundary/ready 最大误差分别为 2.22e-16、9.99e-16、1.11e-15。
 这个表不构成同信息、同完整预算的“权重编辑优于 BP”比较。
 结果中的 elapsed_seconds 是整套种子流程时间，不是单一算法的时间。
 
-![All fixed seeds and candidates](hcsn_transport.png)
+![All fixed seeds and candidates](hcsn_transport.svg)
 
 ## 失败机制已经定位
 
