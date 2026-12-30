@@ -619,14 +619,20 @@ fn hia_remainder_operation(
         let fd = hia_shared_nested(&platform, "fd_transfer", "{", "}");
         assert_eq!(hia_json_hash(&fd, "adapter_object_recipe_sha256"), digest);
         let abi = hia_shared_nested(&fd, "fd_link_abi", "{", "}");
-        let commands = hia_shared_nested(&abi, "platform_commands", "[", "]");
-        let lines: Vec<_> = commands.lines().collect();
-        let starts: Vec<_> = lines.windows(2).filter(|pair| pair[0] == "  [").collect();
-        assert_eq!(starts.len(), 2, "fixed FD link command inventory");
-        assert!(
-            starts.iter().all(|pair| pair[1] == "    \"ld\","),
-            "FD object used an assembler"
-        );
+        if link.schema == "codex.hia.native-build.v6" {
+            hia_archive_expect(report, "shared_linking", &format!("\"{HIA_SHARED_MODE}\""));
+            hia_archive_expect(&abi, "platform_commands", "[]");
+        } else {
+            hia_archive_expect(report, "shared_linking", "\"gnu-ld-shared\"");
+            let commands = hia_shared_nested(&abi, "platform_commands", "[", "]");
+            let lines: Vec<_> = commands.lines().collect();
+            let starts: Vec<_> = lines.windows(2).filter(|pair| pair[0] == "  [").collect();
+            assert_eq!(starts.len(), 2, "fixed FD link command inventory");
+            assert!(
+                starts.iter().all(|pair| pair[1] == "    \"ld\","),
+                "FD object used an assembler"
+            );
+        }
         hia_archive_expect(&recipe, "assembler_invoked", "false");
     } else if operation == "fd_adapter" {
         assert_eq!(

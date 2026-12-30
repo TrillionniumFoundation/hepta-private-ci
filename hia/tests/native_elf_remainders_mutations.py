@@ -182,6 +182,21 @@ def rejected_cases(directory, check):
         ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"),
         build["platform_components"]["fd_transfer"]["fd_link_abi"]["platform_commands"]
         + [["as", "--64", "fd_transfer_syscalls.S"]])
+    if build["schema"] == "codex.hia.native-build.v6":
+        for label, value in (
+            ("legacy-linkers", [["ld", "-shared"], ["ld", "-shared"]]),
+            ("hidden-objcopy", [["objcopy", "--redefine-sym", "fd_transfer=hidden"]]),
+            ("empty-command", [[]]),
+            ("wrong-empty-type", {}),
+        ):
+            add("fd-object-native-shared-" + label, directory / "build.json",
+                ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"), value)
+        add("fd-object-native-shared-legacy-selection", directory / "build.json",
+            ("shared_linking",), "gnu-ld-shared")
+    else:
+        for label, value in (("missing-linkers", []), ("missing-linker", [["ld", "-shared"]])):
+            add("fd-object-legacy-shared-" + label, directory / "build.json",
+                ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"), value)
     if cli:
         for label, value in (("called", True), ("false-type", 0)):
             add("budget-object-assembler-" + label, root / "budget_object.json", ("assembler_invoked",), value)
