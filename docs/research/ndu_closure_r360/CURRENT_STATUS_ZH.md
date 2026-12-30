@@ -53,7 +53,7 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 
 ## 正在闭合的blocker
 
-1. **14F正常私有路线。** 冻结本run两theta0控制+12候选，14F/1120/0B。实际normal MAX_SOURCE=2MiB、artifact须相对路径；private CPU600继承FSIZE4MiB且不声称cgroup聚合内存。原内嵌私有单文件不兼容，正在改正常manifest纯数据容器和有界源码/产物；不改旧包、不提高正常硬限制、不重派科学。
+1. **14F正常私有路线。** 冻结本run两theta0控制+12候选，14F/1120/0B。实际Colab入口另有256KiB源码上限（通用MAX_SOURCE为2MiB）、artifact须相对路径；private CPU600继承FSIZE4MiB且不声称cgroup聚合内存。原内嵌私有单文件不兼容，正在改正常manifest纯数据容器和有界源码/产物；不改旧包、不提高正常硬限制、不重派科学。
 2. **完整typed Z0。** 一次编码/投影和仅从状态advance的kernel已SOURCE_ONLY；等价driver、owner、私有proposal准入待完成，尚无实际资格。
 3. **R359独立保存审核已闭合。** 2029项全部通过，完整包和报告已推送；前三阶段原START缺失仍明确保留，未凭后续记录重造。
 4. **旧R353 recenter。** 最新RECONCILIATION_REQUIRED/IntegrityError、cloud_execution_stopped=false；原cancel和后inspect已保，科学未知。旧FileNotFound为历史观察；无重派、强行释放或零入口声明。
@@ -63,7 +63,7 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 
 ## 源码覆盖与更正
 
-固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。普通发布至046：434新全文+385逐路径/blob精确独占继承=819；hepta/src917候选中571已读346未读；全树28851仍身份或未读。目录/hash清单不计语义阅读。
+固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。普通发布至051：452新全文+385逐路径/blob精确独占继承=837；hepta/src917候选中589已读328尚未计入全文账。全树28833为该canonical覆盖账的补集，另列的支持性全文未计入增量，不能把整个补集均称未读。目录/hash清单不计语义阅读。
 
 001–040原包不改，错位checkpointNNN_additional字段废止，累计数不变；935保存集合检查及Root127前缀/分类/增量检查已提交。041起明确checkpoint与reading_batch。实际主机时钟、外部frontier、authority/final-use/memory owner及qualification边界分别审阅，不能由trait推断全仓无实现，也不能把资格receipt当生产授权。
 
