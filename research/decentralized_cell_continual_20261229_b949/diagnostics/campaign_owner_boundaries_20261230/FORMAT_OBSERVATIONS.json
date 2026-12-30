@@ -1,0 +1,282 @@
+{
+  "schema": "hepta-isolated-format-observation-bundle-v1",
+  "observations": [
+    {
+      "commit": "860c21fb92f73ba69bd4e1155cc4fc30a3e2dc07",
+      "job_id": "1a2c7ff21e8-49c7-254c9",
+      "durable_stdout_bytes": 31142,
+      "durable_stderr_bytes": 0,
+      "all_log_bytes_read": true,
+      "export_sha256": "5968704c4afc7c509233ef01f3043d871904c350f7dbeafa6641f2df8845ffc3",
+      "summary": {
+        "schema": "hepta-native-source-window-format-observation-v1",
+        "source_parent": "e9920642b2f2acb6fed9d1dcb1d0e13771635294",
+        "format_exit": 0,
+        "format_command": [
+          "just",
+          "fmt"
+        ],
+        "test_execution": false,
+        "compilation_execution": false,
+        "partial_formatting_workspace": true,
+        "original_format_entrypoints": true,
+        "files": {
+          "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs": {
+            "sha256": "86a9d00cc1160047ba44bfe2111e2e317c719eacd5a33183b542f1fd7d2ede9f",
+            "bytes": 8813,
+            "lines": 246
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_source_expiry_tests.rs": {
+            "sha256": "4c97d1bffdcb2970f1ac626efa19d57d872604692fc2908e8fb59ffdbe2496b7",
+            "bytes": 9323,
+            "lines": 257
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_source_expiry_test_support.rs": {
+            "sha256": "5a0c7f83a42b1f03d06723b318fa4126b4bd4a51248841281441f73adbe13e46",
+            "bytes": 9571,
+            "lines": 228
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs": {
+            "sha256": "fa33250598e4e39a9a8d5c2834ff019f6fd6c790cf347e62bb3de87a9c6112df",
+            "bytes": 13285,
+            "lines": 388
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": {
+            "sha256": "d9ccb7ab1b079fabea4520c904b2cf6097ed6b03aa9d5882249be184102c19b0",
+            "bytes": 19824,
+            "lines": 507
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs": {
+            "sha256": "2a2ea469f18979a78dce55b6a84ead63408240b39dc64d49176578d2f09ca55e",
+            "bytes": 19056,
+            "lines": 500
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_clock.rs": {
+            "sha256": "6fc2ac70aeab2bf8daef2c2f004418adebd64a39f32a74daf1dc49f7038cf2be",
+            "bytes": 1467,
+            "lines": 39
+          },
+          "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": {
+            "sha256": "7461cf80fdc35b941acd2cf4facdc9e596031f8af9c66f931e65dbe57b535e3c",
+            "bytes": 21921,
+            "lines": 558
+          }
+        }
+      },
+      "execution": [
+        {
+          "args": [
+            "git",
+            "init"
+          ],
+          "cwd": "/Users/qianqi/hepta-native-source-window-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.07041591600000001,
+          "stdout": "Initialized empty Git repository in /Users/qianqi/hepta-native-source-window-format-20261230-b949/.git/\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "add",
+            "--",
+            "codex-rs/Cargo.toml",
+            "codex-rs/hepta-agentd/Cargo.toml",
+            "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+            "codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+            "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+            "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+            "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+            "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+            "codex-rs/rust-toolchain.toml",
+            "codex-rs/rustfmt.toml",
+            "justfile",
+            "scripts/format.py",
+            "scripts/just-shell.py"
+          ],
+          "cwd": "/Users/qianqi/hepta-native-source-window-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.05880437499999999,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "-c",
+            "user.name=Hepta Formatting Workspace",
+            "-c",
+            "user.email=local-formatting@invalid.example",
+            "commit",
+            "-m",
+            "Retain fixed formatting inputs; not a repository source release"
+          ],
+          "cwd": "/Users/qianqi/hepta-native-source-window-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.04969162499999999,
+          "stdout": "[main (root-commit) 1755caf] Retain fixed formatting inputs; not a repository source release\n 13 files changed, 3847 insertions(+)\n create mode 100644 codex-rs/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_cell.rs\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_clock.rs\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_runtime.rs\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs\n create mode 100644 codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs\n create mode 100644 codex-rs/rust-toolchain.toml\n create mode 100644 codex-rs/rustfmt.toml\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "/Users/qianqi/hepta-native-source-window-format-20261230-b949/codex-rs",
+          "exit": 0,
+          "elapsed_seconds": 1.005642292,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "cwd": "/Users/qianqi/hepta-native-source-window-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.032572500000000115,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "commit": "47b09f2bad27206a91bafb4b6885181c6b03a97f",
+      "job_id": "1a2c8124442-49c7-25895",
+      "durable_stdout_bytes": 25842,
+      "durable_stderr_bytes": 0,
+      "all_log_bytes_read": true,
+      "export_sha256": "5b5a0baa1f4926088bfa2405c6177adcdb46afbf195976cbb737bfd7eb67b170",
+      "summary": {
+        "schema": "hepta-cellhead-pen-current-format-observation-v1",
+        "source_parent": "860c21fb92f73ba69bd4e1155cc4fc30a3e2dc07",
+        "format_exit": 0,
+        "format_command": [
+          "just",
+          "fmt"
+        ],
+        "test_execution": false,
+        "compilation_execution": false,
+        "partial_formatting_workspace": true,
+        "original_format_entrypoints": true,
+        "files": {
+          "codex-rs/hepta-agentd/src/hcsn_pen_source_window_tests.rs": {
+            "sha256": "fc71b803cf4e6256b564da037d30d2ba867d0a7f7589d9a5d26e364f5a2f63b8",
+            "bytes": 6730,
+            "lines": 187
+          },
+          "codex-rs/hepta-agentd/src/cell_head_publication.rs": {
+            "sha256": "cabe2bdcf18208375ac63f883a19d2dcd7bf6148e7e3aa60f5f8f750914924ec",
+            "bytes": 18451,
+            "lines": 488
+          },
+          "codex-rs/hepta-agentd/src/hcsn_pen_model.rs": {
+            "sha256": "5e65a07f1c94ed68151ae75d1dafe357c612155d0a188e0482d4df75e2a0394a",
+            "bytes": 13314,
+            "lines": 324
+          },
+          "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs": {
+            "sha256": "62190d24695b66c8628f3c3423dc7ce8761b9cbe9d73478fca03b95c6bdca859",
+            "bytes": 9210,
+            "lines": 274
+          },
+          "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs": {
+            "sha256": "ae7d670f88e11c09269d5ace3ad14f260519a1c90e6581cff4c19652f032796d",
+            "bytes": 10362,
+            "lines": 274
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs": {
+            "sha256": "81aa22c25f905ee0d574ed63940f7981a061df65e8802da4fbcf38ab2208e998",
+            "bytes": 21920,
+            "lines": 668
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_publication.rs": {
+            "sha256": "28c4a75c50a27b6a9910b9d9365139f14f9f82a95f6257400da1f1076e1d233b",
+            "bytes": 8900,
+            "lines": 223
+          }
+        }
+      },
+      "execution": [
+        {
+          "args": [
+            "git",
+            "init"
+          ],
+          "cwd": "/Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.022345208,
+          "stdout": "Initialized empty Git repository in /Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949/.git/\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "add",
+            "--",
+            "codex-rs/Cargo.toml",
+            "codex-rs/hepta-agentd/Cargo.toml",
+            "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+            "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+            "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs",
+            "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_publication.rs",
+            "codex-rs/rust-toolchain.toml",
+            "codex-rs/rustfmt.toml",
+            "justfile",
+            "scripts/format.py",
+            "scripts/just-shell.py"
+          ],
+          "cwd": "/Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.025132625000000006,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "-c",
+            "user.name=Hepta Formatting Workspace",
+            "-c",
+            "user.email=local-formatting@invalid.example",
+            "commit",
+            "-m",
+            "Retain fixed formatting inputs; not a repository source release"
+          ],
+          "cwd": "/Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.023060167000000006,
+          "stdout": "[main (root-commit) 672be07] Retain fixed formatting inputs; not a repository source release\n 13 files changed, 3713 insertions(+)\n create mode 100644 codex-rs/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/src/cell_head_publication.rs\n create mode 100644 codex-rs/hepta-agentd/src/hcsn_pen_model.rs\n create mode 100644 codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs\n create mode 100644 codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_publication.rs\n create mode 100644 codex-rs/rust-toolchain.toml\n create mode 100644 codex-rs/rustfmt.toml\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "/Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949/codex-rs",
+          "exit": 0,
+          "elapsed_seconds": 0.46643333400000003,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "cwd": "/Users/qianqi/hepta-cellhead-pen-current-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.018794291000000074,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}
