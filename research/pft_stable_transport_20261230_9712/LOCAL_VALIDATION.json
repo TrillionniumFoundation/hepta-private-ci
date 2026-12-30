@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.stable-transport.local-validation.v1",
+  "source_commit": "f272a9abec43cc0cb55c3640589c1b1d993424c3",
+  "tests": {
+    "command": "python -m unittest tools.parameter_field.test_mergeable_readout tools.parameter_field.test_observable_readout tools.parameter_field.test_transported_readout tools.parameter_field.test_bounded_quadratic tools.parameter_field.test_stable_transport -v",
+    "passed": 46,
+    "test_runner_seconds": 0.33
+  },
+  "initial_invocation_error": {
+    "command": "python -m unittest discover -s tools/parameter_field -p 'test_*.py' -v",
+    "result": "Relative imports require package-qualified invocation; 4 loader errors. The corrected invocation passed."
+  },
+  "required_format": {
+    "command": "just fmt",
+    "cwd": "codex-rs",
+    "exit_code": 127,
+    "reason": "just not installed",
+    "rust_source_changed": false
+  },
+  "solver_sha256": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+  "python": "3.12.16"
+}
