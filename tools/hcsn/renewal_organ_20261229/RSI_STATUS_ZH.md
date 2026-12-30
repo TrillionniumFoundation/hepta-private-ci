@@ -4,6 +4,9 @@
 
 ## 优先核对的新增证据
 
+- **自编辑实际写入。** [第五组 1536 条独立校准](FILM_FIFTH_WRITE_ZH.md)在预测封存后抽一半，另外一半通过 375 条、拒写 393 条。写入 1175460 个整数坐标。伪标签上界只针对这一批，仍须看新问题。参见[累计访问费用](results/replayrisk/REPLAY_SELECT_ZH.md)、[下一组抽样](results/filmsixth/SIXTH_PROTOCOL_ZH.md)和[第四组同名问题](results/filmfourth/FOURTH_GRAPH_ZH.md)。
+- **真实 HIA 与控制算例。** [连续控制](JUMPEDIT_ZH.md)和[余数处理](JUMPCARRY_ZH.md)复核给定假设的 56 种选择，另有[解析判定](results/jumpcheck/JUMP_INDEPENDENT_ZH.md)。[两状态单步 HIA](results/bayes/BAYES_GATE_ZH.md)修复 6 个格点动作，反例限制多步迁移。
+
 - **第四组 768 条语音。** [预注册判定](results/filmfourth/FOURTH_GATES_ZH.md)中主臂 675 个集合正确，相对同前端初代净增 190，相对旧保护净增 14，一跳少 5，相对原始声学少 2。旧模板逐代保住原正确，全部样本逐代不损失未通过。另有[两套局部权重由 HIA 重建](TILE78_ZH.md)、[有限名册校准的边界](results/gatefive/FIFTH_GATE_ZH.md)与[模型复用限制](results/gatefive/CALIBRATION_GATE_ZH.md)。
 - **方法复核。** [允许逐条退化的前缀比较](results/signedprefix/SIGNED_PREFIX_ZH.md)与[语音费用敏感性](results/signedprefix/VOICE_PRICES_ZH.md)限定于给定成本和已观察分布。另见历史决策的[一位读出](HISTORY_BITROLE_ZH.md)和[两坐标精确投影](HISTORY_TWOWORD_ZH.md)。
 
@@ -83,6 +86,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,497 / 44,762 个不同对象已核，余 8,265 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)、[价格场档案](HISTORY_FIELD_TICKS_ZH.md)、[合成教师](HISTORY_TEACHER_ZH.md)、[信息价格](HISTORY_PRICING_ZH.md)、[历史动作](HISTORY_BITROLE_ZH.md)、[跨机策略](HISTORY_COSTPOL_ZH.md)和[分数残差](HISTORY_SCALARGEOM_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)和[随后 69 个提交](MAIN_PREFIX_69_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,695 / 44,762 个不同对象已核，余 8,067 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)、[价格场档案](HISTORY_FIELD_TICKS_ZH.md)、[合成教师](HISTORY_TEACHER_ZH.md)、[信息价格](HISTORY_PRICING_ZH.md)、[历史动作](HISTORY_BITROLE_ZH.md)、[跨机策略](HISTORY_COSTPOL_ZH.md)、[分数残差](HISTORY_SCALARGEOM_ZH.md)、[最小位宽](HISTORY_RIDGEGRID_ZH.md)和[谱编辑](HISTORY_SPECTRALPARTS_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 6b1c5f943748344b708a6752b5294dde3cdde307，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)、[随后 69 个提交](MAIN_PREFIX_69_ZH.md)和[连续控制 6 个提交](JUMPEDIT_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
