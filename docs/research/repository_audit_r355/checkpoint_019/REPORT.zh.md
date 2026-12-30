@@ -1,0 +1,11 @@
+# 固定85f审计检查点019：实际 Cognitive／federation 输入与写入能力
+
+固定85f378d4738b655294ff3b31647a2817ba87232c，父c6a8785694ad9a9205831f439e47be8c571bc99f。
+
+五件全部正文含983行本地contributor、1511行federation、1002行真实工具、结构化KG extractor和完整hash字典。接入真实CognitiveStore与ProductionCognitiveMutation；原始请求/源码/逐路径notes及ledger均保留。测试仅阅读，没有数据库/模型/网络执行。
+
+本地与federated当前性分别记：本地每发送重新取值但不挂final-use guard；federated真实挂guard，在发送前重新检验授权窗口/时钟及所有Current状态。组合输出只选双方首项及首citation，保留完整来源binding和peer失败coverage，不能称全部召回内容无损呈现。
+
+生产工具写入有独立capability与CAS，不是无条件write。Verified表示全文用户文本逐字来源，结构化KG仅结构校验，不冒充外部事实或NDU质量真值。具体资源缺口是完整JSON先deserialize、secret scan/normalize后才字段限制；不能把schema maxLength当已执行的输入上限。
+
+新增297+继承385=682全文；总29670中28988身份/未读。hepta/src434已读、483未读未变。0科学/H/测试/普通ref。Core控制策略、HCSN/媒体及统一效用费用仍各有独立接合义务。

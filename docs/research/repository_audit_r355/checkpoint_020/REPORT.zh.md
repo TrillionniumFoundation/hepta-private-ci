@@ -1,0 +1,11 @@
+# 固定85f审计检查点020：canonical Memory runtime、真实目的端与shadow learner
+
+固定85f378d4738b655294ff3b31647a2817ba87232c；父e6f2b739dac06899e0a08d5cb6fd97ac0e2e9fc3。
+
+八件hepta-memory正文全部读完，含1603行product federation runtime、源账本outbox target、私有原子commit marker/历史readback、terminal完整原记录和505行H5 shadow proposal。真实执行实现与纯plan/metadata明确分开，原请求/全字source/notes/coverage账附入。
+
+覆盖新增305+精确继承385=690唯一全文；29670总文件剩28980身份/未读。hepta/src新增257+继承185=442，剩475/917。四个本组checkpoint017–020新增30件，均不可变封存并全字fetch回核。
+
+可复用：canonical V2用真正owner读取及完成后authority观察，保留partial/failure/exhaustion；source destination在BEGIN IMMEDIATE下做真实append及重复语义/CAS核；historical readback要求原私有atomic marker，None不证明无在途提交。H5整数proposal确实存在但仅shadow，不冒充HCSN/全局NDU训练。
+
+具体资源缺口：owner enrollment先全Vec排序再128上限；public batch revalidation先克隆分组再启动deadline且无binding count本地cap。source-target decode依赖上游writer payload限额，接下来必须读真实dispatcher再判断absence使用，不能从NotApplied单词推断安全重试。0H/科学/测试/普通ref。

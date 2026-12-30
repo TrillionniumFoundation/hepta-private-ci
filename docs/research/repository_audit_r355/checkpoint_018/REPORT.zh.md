@@ -1,0 +1,9 @@
+# 固定85f审计检查点018：Memory 输入注册与源当前性边界
+
+固定85f378d4738b655294ff3b31647a2817ba87232c；父ea7aa83e11263d0e4138293abb6706b65f88b326。
+
+九件完整源码，接通扩展registry、真实同thread Stage1 summary读取、exact-turn ephemeral input、digest-only observation与本地开发只读lease边界。CognitiveRuntime存在时关闭legacy附件并注册cognitive/federated消费者；有真正的注册代码，不把纯导出当生产入口。四模态encoder和全局NDU账户仍不在这些实现中。
+
+新增292+精确继承385=677全文；29670总文件中28993仍身份/未读。hepta/src434已读、483未读保持。所有原GET/源码/notes/ledger附入，0测试/H/模型/ref。
+
+本批具体后继：legacy重复贡献忽略observation Conflict却可保留新版附件；legacy proposal的当前性到每次重新读取，不提供最后使用guard；public shadow拒绝envelope允许部分可选身份字段，局部构造器无此问题。均明确源码局部适用，不将未验证的并发或生产调用说成已发生事件。保持read-only、shadow、qualification-only负面能力边界。
