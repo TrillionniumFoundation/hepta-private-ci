@@ -1,0 +1,25 @@
+{
+  "adversarial_candidate_tests_executed": 0,
+  "decision": "ADMIT_CONDITIONAL_SOURCE_ONLY_WH_B01_WH_B02_CLOSED",
+  "findings": [
+    {
+      "closure": "Exact stdout/stderr and seen/stored keysets; strict int 0..262144 before equality; original full-log joins retained",
+      "file": "saved/whr_lifecycle.py",
+      "id": "WH-B01",
+      "state": "CLOSED_IN_A7E5_SOURCE_ONLY"
+    },
+    {
+      "closure": "Strict original JSON int 0..2^64-1; same integer included in lifecycle output without conversion or hash rederivation",
+      "file": "saved/whr_lifecycle.py",
+      "id": "WH-B02",
+      "state": "CLOSED_IN_A7E5_SOURCE_ONLY"
+    }
+  ],
+  "functional_actual": null,
+  "new_must_fix": [],
+  "prior_b90a_decision": "HOLD_SOURCE_REVISION_WH_B01_WH_B02",
+  "root_flags_written": false,
+  "saved_actual": null,
+  "schema": "ndu.wire-host.v1r1.independent-delta-findings.v1",
+  "subject_manifest_sha256": "a7e5c828c7f578093635623791ac114c8197b30d097f371626c96809d52eb483"
+}

@@ -1,0 +1,1088 @@
+--- /dev/null
++++ v1r1/WH_B01_B02_EXACT.patch
+@@ -0,0 +1,38 @@
++--- b90a/saved/whr_lifecycle.py
+++++ v1r1/saved/whr_lifecycle.py
++@@ -27,6 +27,9 @@
++         and type(start.get('launch')) is dict and start['launch'].get('ok') is True
++         and type(start.get('job')) is dict, 'One original actually confirmed local launch')
++     job = start['job']; job_id = job['id']
+++    H.need(type(job.get('request_fingerprint')) is int
+++        and 0 <= job['request_fingerprint'] < (1 << 64),
+++        'Original request fingerprint is a complete unsigned 64-bit JSON integer')
++     H.need(type(job_id) is str and job_id and job['args'] == normal['args'] and job['cwd'] == normal['cwd']
++         and job['executable'] == normal['executable'] and job['host'] == 'rog'
++         and job['idempotency_key'] == normal['idempotency_key']
++@@ -58,14 +61,23 @@
++             sizes[name] = row['size']; raw.extend(piece); eof[name] = row['eof']
++             H.need(len(raw) <= 256 << 10 and (not row['eof'] or row['next_offset'] == row['size']),
++                 'No truncation of the whole bounded local log')
+++    log_counts = status.get('log_bytes')
+++    H.need(type(log_counts) is dict and set(log_counts) == {'stdout', 'stderr'},
+++        'Exact terminal stdout/stderr count fields')
++     for name, raw in streams.items():
++-        H.need(eof[name] is True and len(raw) == sizes[name] == status['log_bytes'][name]['seen']
++-            == status['log_bytes'][name]['stored'] and status['log_errors'][name] is None
+++        counts = log_counts[name]
+++        H.need(type(counts) is dict and set(counts) == {'seen', 'stored'}
+++            and all(type(counts[k]) is int and 0 <= counts[k] <= (256 << 10)
+++                    for k in ('seen', 'stored')),
+++            'Exact nonnegative bounded integer terminal counts; bool is not a count')
+++        H.need(eof[name] is True and len(raw) == sizes[name] == counts['seen']
+++            == counts['stored'] and status['log_errors'][name] is None
++             and status['log_truncated'][name] is False and status['log_synced'][name] is True,
++             'Every local log byte to EOF, durable with no missing output')
++     H.need(bytes(streams['stdout']) == receipt_raw and bytes(streams['stderr']) == b'',
++         'Complete terminal stdout is exactly the saved local receipt and stderr is empty')
++     return {'passed': True, 'host': 'rog', 'job_id': job_id, 'idempotency_key': normal['idempotency_key'],
+++            'request_fingerprint': job['request_fingerprint'],
++             'read_pages': len(pages), 'normal': H.pin(normal_raw),
++             'normal_executable':normal['executable'], 'normal_args':normal['args'],
++             'stdout': H.pin(bytes(streams['stdout'])), 'stderr': H.pin(bytes(streams['stderr'])),
+--- b90a/STATUS.json
++++ v1r1/STATUS.json
+@@ -4,8 +4,14 @@
+   "actual_saved": null,
+   "author_H_cloud_Git_actions": 0,
+   "author_project_imports_or_calls": 0,
++  "old_b90a_unchanged": true,
+   "old_c017_unchanged": true,
++  "prior_host_actual_not_inherited": true,
++  "revision_findings": [
++    "WH-B01",
++    "WH-B02"
++  ],
+   "root_approval": null,
+-  "schema": "ndu.fresh-result-wire.host.v1.status",
++  "schema": "ndu.fresh-result-wire.host.v1r1.status",
+   "status": "SOURCE_ONLY_FOR_ROOT_REVIEW"
+ }
+--- b90a/FIELD_FILLING_CONTRACT.json
++++ v1r1/FIELD_FILLING_CONTRACT.json
+@@ -7,9 +7,9 @@
+       "producer"
+     ],
+     "producer_fixed_paths": {
+-      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/functional_once_v1/ORIGINALS.zip",
+-      "archive_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/functional_once_v1/ARCHIVE_REPORT.json",
+-      "receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/functional_once_v1/RECEIPT.json"
++      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/functional_once_v1/ORIGINALS.zip",
++      "archive_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/functional_once_v1/ARCHIVE_REPORT.json",
++      "receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/functional_once_v1/RECEIPT.json"
+     },
+     "required_lifecycle": [
+       "normal",
+@@ -33,7 +33,7 @@
+     ]
+   },
+   "NORMAL_RUN_HOST.template.json": {
+-    "key": "ndu-fresh-result-wire-host-29c21622-v1-run-once",
++    "key": "ndu-fresh-result-wire-host-29c21622-v1r1-run-once",
+     "only_fill": [
+       "__SOURCE_MANIFEST_SHA256__",
+       "__ROOT_REVIEW_SHA256__",
+@@ -53,7 +53,7 @@
+   },
+   "complete_raw_tool_envelopes_preserved_separately": true,
+   "no_automatic_dispatch_or_retry": true,
+-  "schema": "ndu.fresh-result-wire.host.v1.root-fill-contract",
++  "schema": "ndu.fresh-result-wire.host.v1r1.root-fill-contract",
+   "source": {
+     "actual": null,
+     "root_flags_filled_by_author": false
+--- b90a/SOURCE_LINEAGE.json
++++ v1r1/SOURCE_LINEAGE.json
+@@ -167,7 +167,16 @@
+     "bytes": 8772,
+     "sha256": "e03db8582d42aad9c344dfd2446c8d7092577a88ce757bd21b5a63bc698c42da"
+   },
+-  "schema": "ndu.fresh-result-wire.host.v1.source-lineage",
++  "prior_host_b90a": {
++    "manifest": {
++      "bytes": 16767,
++      "sha256": "b90a1f4e1c6b04e551810e9f47b1b670b4ce3c79be5278a11c5e7bd110e56bf4"
++    },
++    "prior_install_not_new_qualification": true,
++    "status": "HOLD_WH_B01_WH_B02",
++    "whole_source_zip_preserved_in_delivery": true
++  },
++  "schema": "ndu.fresh-result-wire.host.v1r1.source-lineage",
+   "seven_adapted_modules": [
+     {
+       "byte_equal": false,
+@@ -187,8 +196,8 @@
+       "byte_equal": false,
+       "new": "source/wh_common.py",
+       "new_pin": {
+-        "bytes": 32674,
+-        "sha256": "3db5c3a825a41c41cf797792a0865a69e6f4b44d34b6c63996b7c4729ac1f121"
++        "bytes": 32678,
++        "sha256": "322cbef4960e840c7f6971c42d1bfc159fadf7b8d6b4a0b4250419d67f9f2a0b"
+       },
+       "old": "source/hc_common.py",
+       "old_pin": {
+@@ -212,11 +221,11 @@
+       "preimage": "provenance/host_base/saved__hcr_input.py.original"
+     },
+     {
+-      "byte_equal": true,
++      "byte_equal": false,
+       "new": "saved/whr_lifecycle.py",
+       "new_pin": {
+-        "bytes": 5330,
+-        "sha256": "d45fb58975e21e62e5a012cf5a052587c82a500984f775cf47a966a23661de4e"
++        "bytes": 6046,
++        "sha256": "80bf7d4ca23e75926392bbdc04e8bb6f00b82f7e60b324e3d8018ffa0fffecd0"
+       },
+       "old": "saved/hcr_lifecycle.py",
+       "old_pin": {
+--- b90a/RESOURCE_CONTRACT.json
++++ v1r1/RESOURCE_CONTRACT.json
+@@ -265,7 +265,7 @@
+       75
+     ]
+   },
+-  "schema": "ndu.fresh-result-wire.host.v1.resource-contract",
++  "schema": "ndu.fresh-result-wire.host.v1r1.resource-contract",
+   "source": {
+     "depth_cap": 8,
+     "directory_cap": 128,
+--- b90a/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -1,6 +1,6 @@
+ # Fresh result wire：独立 HeptaRuntime ROG 主机资格载体
+ 
+-本包是新的 task `ndu-fresh-result-wire-host-29c21622-v1`，固定 ROG 根为 `/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1`。provider 明确为 `heptaruntime-host`，没有 cloud runtime、Colab attestation、账户切换或 release 动作。c017 Colab 包及其所有 BLOCKED/UNKNOWN 历史不改。
++本包是新的 task `ndu-fresh-result-wire-host-29c21622-v1r1`，固定 ROG 根为 `/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1`。provider 明确为 `heptaruntime-host`，没有 cloud runtime、Colab attestation、账户切换或 release 动作。c017 Colab 包及其所有 BLOCKED/UNKNOWN 历史不改。
+ 
+ ## 1. 完整保留的原资格问题
+ 
+--- /dev/null
++++ v1r1/REVISION_ZH.md
+@@ -0,0 +1,11 @@
++# wire-host v1r1：两项原始生命周期类型门修正
++
++父 b90a 保持冻结。根仅实际执行了它的 source install，job `1a2c7e95fed-49c7-250a7`，没有派发功能入口。独立同行发现 WH-B01 与 WH-B02 后，旧功能及 saved 准入保持 HOLD；不把安装成功改成 wire API 成功。
++
++本版唯一行为修正位于 `saved/whr_lifecycle.py`。WH-B01：原 `seen/stored` 只用 Python 数值相等，空 stderr 的 0 可被 false 冒充。新门先核 `log_bytes` 精确只有 stdout/stderr，每流精确只有 seen/stored，每值 `type is int` 且在 `[0,262144]`，然后保留原完整分页、EOF、原流字节、seen/stored 与最终 receipt 的等式。WH-B02：先核实际 `job.request_fingerprint` 为 `[0,2^64)` 的严格 JSON 整数，再把该原整数保存到 lifecycle 返回；不推算 fingerprint 算法、不重序列化 H 原文、不把 bool 或字符串转换为整数。
++
++新任务为 `ndu-fresh-result-wire-host-29c21622-v1r1`，profile 为 `ndu.fresh-result-wire.host.v1r1`，固定 ROG 独立根、installer/run/metadata/saved keys 全部派生自新任务。其余活动数值/调用/保全逻辑不变：完整 c017 37 成员、571b 的 11 原模块、12 正例、74/109 登记调用、三顺序 child、六完整流与 13 角色全部原字。所有 CPU、AS、wall、原始与 ZIP 帽不变。
++
++`WH_B01_B02_EXACT.patch` 是唯一行为补丁；完整身份/文稿/manifest/installer 差分在 delivery。父 MF 与 HOLD 保存在本源；旧完整源码 ZIP、旧独立 peer 和旧实际安装 normal/start/status/read/result 保存在 delivery，避免重复嵌档占用安装 stdin。新源与完整安装 stdin 都在 1 MiB 内，由静态整包核验给出确切字节。
++
++新 source 的四项 root flags 仍为 false，actual 全为 null。只有根审阅和实际新任务能够给出后续结果；原 b90a 的 peer 不自动批准本次修订。作者没有运行 payload、wire、数学、helper、H、云或 Git。对 bool、负数、越帽计数、缺/多键和越界 u64 的修复依据是严格源码分支和独立同行差分核验，不冒充已执行的对抗测试。
+--- b90a/HOST_BASE_TO_WIRE_HOST.patch
++++ v1r1/HOST_BASE_TO_WIRE_HOST.patch
+@@ -1,5 +1,5 @@
+ --- e03/RUN_HOST.py
+-+++ wire-host/RUN_HOST.py
+++++ wire-host-v1r1/RUN_HOST.py
+ @@ -1,100 +1,173 @@
+ -"""One new local finite-arithmetic workflow; never a Colab execution claim."""
+ +"""One owned local finite wire qualification; no model, service, cloud or retry."""
+@@ -263,15 +263,15 @@
+ -    main()
+ +if __name__=='__main__':main()
+ --- e03/source/hc_common.py
+-+++ wire-host/source/wh_common.py
+++++ wire-host-v1r1/source/wh_common.py
+ @@ -14,19 +14,21 @@
+  import traceback
+  import zipfile
+  
+ -TASK = 'ndu-hard-codec-finite-arithmetic-host-29c21622-v1'
+ -PROFILE = 'ndu.hard-codec-finite-arithmetic.host.v1'
+-+TASK = 'ndu-fresh-result-wire-host-29c21622-v1'
+-+PROFILE = 'ndu.fresh-result-wire.host.v1'
+++TASK = 'ndu-fresh-result-wire-host-29c21622-v1r1'
+++PROFILE = 'ndu.fresh-result-wire.host.v1r1'
+  ROOT = Path('/home/qian-qi/HeptaRuntimeTasks') / TASK
+  SOURCE = ROOT / 'source_package'
+ -PARENT_MF = 'a38cfbed428329c6efbf574d46e72150d91357060128c3a6c6516b4171a7eeaa'
+@@ -531,7 +531,7 @@
+      if out is not None:
+          try:
+ --- e03/saved/hcr_input.py
+-+++ wire-host/saved/whr_input.py
+++++ wire-host-v1r1/saved/whr_input.py
+ @@ -24,7 +24,7 @@
+          'archive','archive_report','receipt'}, 'All actual producer originals and full lifecycle')
+      rows = []
+@@ -549,8 +549,46 @@
+ +        and sum(r['bytes'] for _,r,_ in rows) <= 56 << 20,
+          'Distinct actual originals within full input cap; no truncated lifecycle')
+      return rows
++--- e03/saved/hcr_lifecycle.py
+++++ wire-host-v1r1/saved/whr_lifecycle.py
++@@ -27,6 +27,9 @@
++         and type(start.get('launch')) is dict and start['launch'].get('ok') is True
++         and type(start.get('job')) is dict, 'One original actually confirmed local launch')
++     job = start['job']; job_id = job['id']
+++    H.need(type(job.get('request_fingerprint')) is int
+++        and 0 <= job['request_fingerprint'] < (1 << 64),
+++        'Original request fingerprint is a complete unsigned 64-bit JSON integer')
++     H.need(type(job_id) is str and job_id and job['args'] == normal['args'] and job['cwd'] == normal['cwd']
++         and job['executable'] == normal['executable'] and job['host'] == 'rog'
++         and job['idempotency_key'] == normal['idempotency_key']
++@@ -58,14 +61,23 @@
++             sizes[name] = row['size']; raw.extend(piece); eof[name] = row['eof']
++             H.need(len(raw) <= 256 << 10 and (not row['eof'] or row['next_offset'] == row['size']),
++                 'No truncation of the whole bounded local log')
+++    log_counts = status.get('log_bytes')
+++    H.need(type(log_counts) is dict and set(log_counts) == {'stdout', 'stderr'},
+++        'Exact terminal stdout/stderr count fields')
++     for name, raw in streams.items():
++-        H.need(eof[name] is True and len(raw) == sizes[name] == status['log_bytes'][name]['seen']
++-            == status['log_bytes'][name]['stored'] and status['log_errors'][name] is None
+++        counts = log_counts[name]
+++        H.need(type(counts) is dict and set(counts) == {'seen', 'stored'}
+++            and all(type(counts[k]) is int and 0 <= counts[k] <= (256 << 10)
+++                    for k in ('seen', 'stored')),
+++            'Exact nonnegative bounded integer terminal counts; bool is not a count')
+++        H.need(eof[name] is True and len(raw) == sizes[name] == counts['seen']
+++            == counts['stored'] and status['log_errors'][name] is None
++             and status['log_truncated'][name] is False and status['log_synced'][name] is True,
++             'Every local log byte to EOF, durable with no missing output')
++     H.need(bytes(streams['stdout']) == receipt_raw and bytes(streams['stderr']) == b'',
++         'Complete terminal stdout is exactly the saved local receipt and stderr is empty')
++     return {'passed': True, 'host': 'rog', 'job_id': job_id, 'idempotency_key': normal['idempotency_key'],
+++            'request_fingerprint': job['request_fingerprint'],
++             'read_pages': len(pages), 'normal': H.pin(normal_raw),
++             'normal_executable':normal['executable'], 'normal_args':normal['args'],
++             'stdout': H.pin(bytes(streams['stdout'])), 'stderr': H.pin(bytes(streams['stderr'])),
+ --- e03/saved/hcr_archive.py
+-+++ wire-host/saved/whr_archive.py
+++++ wire-host-v1r1/saved/whr_archive.py
+ @@ -1,96 +1,179 @@
+ -"""Whole host artifacts and source joins only; independent numerical checker is a separate original."""
+ -from pathlib import Path
+@@ -825,7 +863,7 @@
+ +            'actual_child_pids':[c['pid'] for c in state['children']],'producer_pid':process['pid'],
+ +            'provider':'heptaruntime-host','cloud_claimed':False,'registered_direct_calls':[74,109]}
+ --- e03/saved/READ_HOST_SAVED.py
+-+++ wire-host/saved/READ_HOST_SAVED.py
+++++ wire-host-v1r1/saved/READ_HOST_SAVED.py
+ @@ -1,10 +1,10 @@
+ -"""Whole host originals plus unchanged independent arithmetic; no producer import or cloud call."""
+ +"""Whole new host originals and saved wire relations; no tested-wire or cloud call."""
+@@ -986,7 +1024,7 @@
+  
+  if __name__=='__main__':
+ --- e03/controls/MAKE_SAVED_INPUT.py
+-+++ wire-host/controls/MAKE_SAVED_INPUT.py
+++++ wire-host-v1r1/controls/MAKE_SAVED_INPUT.py
+ @@ -4,30 +4,30 @@
+  import os
+  import signal
+--- b90a/CLOUD_SCOPE.json
++++ v1r1/CLOUD_SCOPE.json
+@@ -12,6 +12,6 @@
+     "raw_tools_not_in_this_frozen_source": true,
+     "reports": 2
+   },
+-  "schema": "ndu.fresh-result-wire.host.v1.cloud-scope",
++  "schema": "ndu.fresh-result-wire.host.v1r1.cloud-scope",
+   "unknown_states_reclassified": false
+ }
+--- b90a/source/wh_common.py
++++ v1r1/source/wh_common.py
+@@ -14,8 +14,8 @@
+ import traceback
+ import zipfile
+ 
+-TASK = 'ndu-fresh-result-wire-host-29c21622-v1'
+-PROFILE = 'ndu.fresh-result-wire.host.v1'
++TASK = 'ndu-fresh-result-wire-host-29c21622-v1r1'
++PROFILE = 'ndu.fresh-result-wire.host.v1r1'
+ ROOT = Path('/home/qian-qi/HeptaRuntimeTasks') / TASK
+ SOURCE = ROOT / 'source_package'
+ PARENT_MF = 'c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db'
+--- b90a/data/UNCHANGED_PARENT.json
++++ v1r1/data/UNCHANGED_PARENT.json
+@@ -152,7 +152,7 @@
+     }
+   },
+   "project_functions_called_during_construction": 0,
+-  "schema": "ndu.fresh-result-wire.host.v1.unchanged-parent",
++  "schema": "ndu.fresh-result-wire.host.v1r1.unchanged-parent",
+   "source_manifest": {
+     "bytes": 6562,
+     "sha256": "c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db"
+--- b90a/saved/whr_lifecycle.py
++++ v1r1/saved/whr_lifecycle.py
+@@ -27,6 +27,9 @@
+         and type(start.get('launch')) is dict and start['launch'].get('ok') is True
+         and type(start.get('job')) is dict, 'One original actually confirmed local launch')
+     job = start['job']; job_id = job['id']
++    H.need(type(job.get('request_fingerprint')) is int
++        and 0 <= job['request_fingerprint'] < (1 << 64),
++        'Original request fingerprint is a complete unsigned 64-bit JSON integer')
+     H.need(type(job_id) is str and job_id and job['args'] == normal['args'] and job['cwd'] == normal['cwd']
+         and job['executable'] == normal['executable'] and job['host'] == 'rog'
+         and job['idempotency_key'] == normal['idempotency_key']
+@@ -58,14 +61,23 @@
+             sizes[name] = row['size']; raw.extend(piece); eof[name] = row['eof']
+             H.need(len(raw) <= 256 << 10 and (not row['eof'] or row['next_offset'] == row['size']),
+                 'No truncation of the whole bounded local log')
++    log_counts = status.get('log_bytes')
++    H.need(type(log_counts) is dict and set(log_counts) == {'stdout', 'stderr'},
++        'Exact terminal stdout/stderr count fields')
+     for name, raw in streams.items():
+-        H.need(eof[name] is True and len(raw) == sizes[name] == status['log_bytes'][name]['seen']
+-            == status['log_bytes'][name]['stored'] and status['log_errors'][name] is None
++        counts = log_counts[name]
++        H.need(type(counts) is dict and set(counts) == {'seen', 'stored'}
++            and all(type(counts[k]) is int and 0 <= counts[k] <= (256 << 10)
++                    for k in ('seen', 'stored')),
++            'Exact nonnegative bounded integer terminal counts; bool is not a count')
++        H.need(eof[name] is True and len(raw) == sizes[name] == counts['seen']
++            == counts['stored'] and status['log_errors'][name] is None
+             and status['log_truncated'][name] is False and status['log_synced'][name] is True,
+             'Every local log byte to EOF, durable with no missing output')
+     H.need(bytes(streams['stdout']) == receipt_raw and bytes(streams['stderr']) == b'',
+         'Complete terminal stdout is exactly the saved local receipt and stderr is empty')
+     return {'passed': True, 'host': 'rog', 'job_id': job_id, 'idempotency_key': normal['idempotency_key'],
++            'request_fingerprint': job['request_fingerprint'],
+             'read_pages': len(pages), 'normal': H.pin(normal_raw),
+             'normal_executable':normal['executable'], 'normal_args':normal['args'],
+             'stdout': H.pin(bytes(streams['stdout'])), 'stderr': H.pin(bytes(streams['stderr'])),
+--- b90a/templates/ACTUAL.template.json
++++ v1r1/templates/ACTUAL.template.json
+@@ -6,6 +6,6 @@
+   "metadata_saved": null,
+   "root_actual_admission": null,
+   "root_review": null,
+-  "schema": "ndu.fresh-result-wire.host.v1.actual",
++  "schema": "ndu.fresh-result-wire.host.v1r1.actual",
+   "whole_functional_readback": null
+ }
+--- b90a/templates/NORMAL_MAKE_SAVED_INPUT.template.json
++++ v1r1/templates/NORMAL_MAKE_SAVED_INPUT.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/source_package/controls/MAKE_SAVED_INPUT.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/source_package/controls/MAKE_SAVED_INPUT.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__",
+     "--input-sha256",
+     "__ROOT_ACTUAL_INPUT_SHA256__"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1-make-saved-input",
++  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1r1-make-saved-input",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "stdin": "__COMPLETE_ROOT_ACTUAL_INPUT_JSON__",
+--- b90a/templates/ROOT_REVIEW.template.json
++++ v1r1/templates/ROOT_REVIEW.template.json
+@@ -18,7 +18,7 @@
+   },
+   "passed": false,
+   "provider": "heptaruntime-host",
+-  "schema": "ndu.fresh-result-wire.host.v1.root-review",
++  "schema": "ndu.fresh-result-wire.host.v1r1.root-review",
+   "sequential_child_count": 3,
+   "source_archive": null,
+   "source_manifest": null
+--- b90a/templates/NORMAL_RUN_HOST.template.json
++++ v1r1/templates/NORMAL_RUN_HOST.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/source_package/RUN_HOST.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/source_package/RUN_HOST.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__",
+     "--root-review-sha256",
+     "__ROOT_REVIEW_SHA256__"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1-run-once",
++  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1r1-run-once",
+   "memory_max_bytes": 1073741824,
+   "nice": 15,
+   "stdin": "__COMPLETE_ROOT_REVIEW_JSON__",
+--- b90a/templates/INPUT.template.json
++++ v1r1/templates/INPUT.template.json
+@@ -41,6 +41,6 @@
+     },
+     "passed": false
+   },
+-  "schema": "ndu.fresh-result-wire.host.v1.saved-input",
++  "schema": "ndu.fresh-result-wire.host.v1r1.saved-input",
+   "source_manifest": null
+ }
+--- b90a/templates/NORMAL_READ_HOST_SAVED.template.json
++++ v1r1/templates/NORMAL_READ_HOST_SAVED.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1/source_package/saved/READ_HOST_SAVED.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1/source_package/saved/READ_HOST_SAVED.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__",
+     "--input-sha256",
+     "__ROOT_ACTUAL_INPUT_SHA256__"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-fresh-result-wire-host-29c21622-v1r1",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1-saved-once",
++  "idempotency_key": "ndu-fresh-result-wire-host-29c21622-v1r1-saved-once",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "timeout_seconds": 90
+--- /dev/null
++++ v1r1/provenance/b90a/HOLD.json
+@@ -0,0 +1,39 @@
++{
++  "findings": [
++    "WH-B01",
++    "WH-B02"
++  ],
++  "independent_peer": {
++    "complete_originals": "delivery/preserved_b90a_peer",
++    "decision": "HOLD_SOURCE_REVISION_WH_B01_WH_B02",
++    "does_not_approve_successor": true,
++    "manifest": {
++      "bytes": 11930,
++      "sha256": "d3ff4373ae6f03b4eaf24fe53dc9a9fca4a76311e26f2be0e4ae9856cdddd209"
++    },
++    "review": {
++      "bytes": 15429,
++      "sha256": "09b02946a5af8678a9e9d82189cceae9dac1c2edf21d7c8bf78aec4d371255bb"
++    },
++    "whole_zip": {
++      "bytes": 2363483,
++      "sha256": "8a363d7d43ddaf1d36c6bfc30c68386e11363013f59e3223379a15f7849c1b05"
++    }
++  },
++  "new_source_runtime_actual": null,
++  "old_full_archive_and_original_install_lifecycle": "delivery/preserved_b90a_source and delivery/preserved_b90a_install_actual; complete originals, not embedded in new source",
++  "old_source_archive": {
++    "bytes": 441586,
++    "sha256": "3144359661a2a58f932c8da8aa394cef036b1c6d3aff78d761ea919d737240b7"
++  },
++  "old_source_manifest": {
++    "bytes": 16767,
++    "sha256": "b90a1f4e1c6b04e551810e9f47b1b670b4ce3c79be5278a11c5e7bd110e56bf4"
++  },
++  "old_status": "HOLD_SOURCE_ONLY_AFTER_INSTALL_NO_FUNCTIONAL_DISPATCH_REPORTED_BY_ROOT",
++  "prior_install_is_not_new_source_or_wire_qualification": true,
++  "prior_install_job": "1a2c7e95fed-49c7-250a7",
++  "prior_install_terminal": "succeeded",
++  "schema": "ndu.fresh-result-wire.host.v1r1.prior-hold",
++  "source_or_old_actual_overwritten": false
++}
+--- /dev/null
++++ v1r1/provenance/b90a/SOURCE_MANIFEST.original.json
+@@ -0,0 +1,420 @@
++{
++  "actual": null,
++  "files": {
++    "ADAPTATION_CONTRACT_ZH.md": {
++      "bytes": 3024,
++      "sha256": "63a08bcd9132cfc5518cccb93831532b6d2acb91eefc8eb187772f8f4fca6ef8"
++    },
++    "CLOUD_SCOPE.json": {
++      "bytes": 778,
++      "sha256": "111fd31c4610bed5bb4f74a5a6b2903c0f7ef8cdafa4425afc537374459179db"
++    },
++    "FIELD_FILLING_CONTRACT.json": {
++      "bytes": 1897,
++      "sha256": "b78a4ad0a29d65d04a1106e380f090f09c6266f23daac7bf7708c316cb0fdbde"
++    },
++    "HOST_BASE_TO_WIRE_HOST.patch": {
++      "bytes": 71355,
++      "sha256": "887500f166e517febdc4ede1aacb1dff326411ce96885bebe262bc23968c898c"
++    },
++    "README_ZH.md": {
++      "bytes": 7198,
++      "sha256": "03f94444af764c9775da46635c63eab8bfe5146c4cea4280e4c01784a97cf41e"
++    },
++    "RESOURCE_CONTRACT.json": {
++      "bytes": 7325,
++      "sha256": "7c1582c676981bd22ef32a818b53611cbe82e42daf0ce9bcc6756deb942dd0ad"
++    },
++    "RESOURCE_PROOF_ZH.md": {
++      "bytes": 3928,
++      "sha256": "103a2870021474c0a666409835f6e7cd7bd6ac871e55ae29a796111d5d82d003"
++    },
++    "ROOT_REVIEW_ORDER_ZH.md": {
++      "bytes": 1969,
++      "sha256": "74c97c778e6e4222f266ff20bfed12900052a04adbc75e97f17811cb4a05e173"
++    },
++    "RUN_HOST.py": {
++      "bytes": 10953,
++      "sha256": "3481a9e09c109b8b8370d0e38d5cf065aa62617b6b42e28d3bbbebc58663abcf"
++    },
++    "SOURCE_LINEAGE.json": {
++      "bytes": 9472,
++      "sha256": "a3c232b37cb74a95d215bd7b763195d973b7561d2cc1f96a43e8d10574b75308"
++    },
++    "STATUS.json": {
++      "bytes": 307,
++      "sha256": "4c109d9117c3fbe59bb1e17300f044bba38f74431c06d011484beadf47429b11"
++    },
++    "controls/MAKE_SAVED_INPUT.py": {
++      "bytes": 3376,
++      "sha256": "7e9e6f27f47c2100d8339ba05cf595b1c76e3794f7a472d4f8ca909b397b17d6"
++    },
++    "data/UNCHANGED_PARENT.json": {
++      "bytes": 5971,
++      "sha256": "369072421370a66f82b0374ee5d59464baeaf4604ccc25b0b3fe72f1a26296c7"
++    },
++    "dependencies/wire_c017/COLAB_ENTRY.py": {
++      "bytes": 20068,
++      "sha256": "be7b3e0f36b4980cc980bde6b5b976bb63273a3c927a0ddfbe04476386eb8316"
++    },
++    "dependencies/wire_c017/COLAB_ENTRY.template.py": {
++      "bytes": 19970,
++      "sha256": "55b541f065c885d6570f289c6274ec7f1de7e12331571d956f79a3e6caa1792c"
++    },
++    "dependencies/wire_c017/CORE_BUNDLE.zip": {
++      "bytes": 90058,
++      "sha256": "92ad2294616165cdca6658543aa75d44885fbbbbb9ee55aa6459bee5d36bae39"
++    },
++    "dependencies/wire_c017/INPUT_AND_EXECUTION_ZH.md": {
++      "bytes": 2393,
++      "sha256": "37212708b0d18d4e348614c59fb0e16ef74c28c637ffcf4b55731bb523f0887b"
++    },
++    "dependencies/wire_c017/README_ZH.md": {
++      "bytes": 8963,
++      "sha256": "d9c3abcbad175893cfe6e965f63094c7157a069a0a771ace997f8fdb107ddb8c"
++    },
++    "dependencies/wire_c017/RESOURCE_CONTRACT.json": {
++      "bytes": 3011,
++      "sha256": "c450a7a444a7cf94fbe353a5fe53a10e09dda233d5b23f7af549e589cf9b7a7b"
++    },
++    "dependencies/wire_c017/SOURCE_MANIFEST.json": {
++      "bytes": 6562,
++      "sha256": "c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db"
++    },
++    "dependencies/wire_c017/STATUS.json": {
++      "bytes": 644,
++      "sha256": "b8ea8fc6fe68ffe53fcddcd154c12d294888456a4472066fa3ff41b63813baf1"
++    },
++    "dependencies/wire_c017/controls/MAKE_PRIVATE.py": {
++      "bytes": 3288,
++      "sha256": "e21a41b45b19439eb9bc3d83dd80a8a949dc3c246770c0b917373e91944780f9"
++    },
++    "dependencies/wire_c017/data/ORIGINAL_PINS.json": {
++      "bytes": 3587,
++      "sha256": "ddedf6bdea2b5ea1c107107c64c167d1fcdfbfc0e42996b3c2de015bbdbf76b5"
++    },
++    "dependencies/wire_c017/data/POSITIVES.json": {
++      "bytes": 1483,
++      "sha256": "22a0c653308289f85fa2c653344614796fe54d3ebdff0ae06c2c73b763c42ff3"
++    },
++    "dependencies/wire_c017/data/PROCESS_PROFILE.json": {
++      "bytes": 378,
++      "sha256": "083989835e1a24b542c6917ea0dcecbcbb44f990f7491b404b4237f0dc6f92ef"
++    },
++    "dependencies/wire_c017/originals/producer/ds_exposure.py": {
++      "bytes": 2078,
++      "sha256": "7bfc24edde0d65d57b21b313d6d83e5df9075f28b61e539e9593374aabd1beac"
++    },
++    "dependencies/wire_c017/originals/producer/fg_contract.py": {
++      "bytes": 3549,
++      "sha256": "76142a4399a71952e2f994fbda08eaf57776b02ba308c253343409e520a79080"
++    },
++    "dependencies/wire_c017/originals/producer/fg_result_wire.py": {
++      "bytes": 2710,
++      "sha256": "6a94a28afa51d9b386356187c0e49abc922eec17701ed4a8a987e08b1b884210"
++    },
++    "dependencies/wire_c017/originals/reader/dsr_exposure.py": {
++      "bytes": 5733,
++      "sha256": "f0f426ceff03926a21fca8cb5973031f4576b59c76bd44036a2980029ef293d5"
++    },
++    "dependencies/wire_c017/originals/reader/fgr_contract.py": {
++      "bytes": 3121,
++      "sha256": "77941db6b7653beef305b4194b7ad1698a0e7d227721aad100fc54ef9e00aa31"
++    },
++    "dependencies/wire_c017/originals/reader/fgr_result_wire.py": {
++      "bytes": 3700,
++      "sha256": "83a1c539d226e22b5b9258d3bb392d39a237fee56d38917ec4c2500ed309a3fe"
++    },
++    "dependencies/wire_c017/originals/support/bounded_archive.py": {
++      "bytes": 2104,
++      "sha256": "6f70cc5acaed6e3cbff4e9d36f9a9458f3be781ad5099b30a918ab09661b8923"
++    },
++    "dependencies/wire_c017/originals/support/inert_json.py": {
++      "bytes": 1067,
++      "sha256": "01c35441cd42e276bcb9c580684544dc56230489ed42aa0cc11f52e6f54ee83b"
++    },
++    "dependencies/wire_c017/originals/support/n4_fraction.py": {
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++    },
++    "dependencies/wire_c017/originals/support/reader_io.py": {
++      "bytes": 13014,
++      "sha256": "bf1349f532de7f4e875da35abcb431783841e63b022e80404c261c53cd6f6323"
++    },
++    "dependencies/wire_c017/originals/support/saved_words.py": {
++      "bytes": 2841,
++      "sha256": "a9e78fba67d5781a7a1ed3cc70352bb94fbca7f723ffb78491bd140e20dc9d76"
++    },
++    "dependencies/wire_c017/provenance/FOUR_MODAL_COLAB_ENTRY.py.original": {
++      "bytes": 18535,
++      "sha256": "f00f4be43ab55200d89b55da679d63d9c2248718a91931160c8162d0be1bc963"
++    },
++    "dependencies/wire_c017/provenance/FOUR_MODAL_RESOURCE_CONTRACT.json.original": {
++      "bytes": 1603,
++      "sha256": "152eeede052240b960f9fdcedfb91bcfa7b6d21ae69537f6afff326817e3f0ba"
++    },
++    "dependencies/wire_c017/provenance/ORIGINAL_CLOSURE_CHECK.json": {
++      "bytes": 3208,
++      "sha256": "a3eb5265464ee75b57a841662d6f2ef02ec247be2ff579cfeea99173bcf86548"
++    },
++    "dependencies/wire_c017/provenance/PARENT_571B_SOURCE_MANIFEST.original.json": {
++      "bytes": 204221,
++      "sha256": "571b4bf5692c9f7e5607cdd211da75b6a5190d455a1fdedc5e6cda86d3401be5"
++    },
++    "dependencies/wire_c017/provenance/PARENT_WIRE_PEER_HANDOFF.original.json": {
++      "bytes": 1274,
++      "sha256": "298d78987672cb618ce3371f0b0f3cb754ba1350a74ea3f211e57200de633afd"
++    },
++    "dependencies/wire_c017/provenance/resource_profiles.original.py": {
++      "bytes": 14926,
++      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
++    },
++    "dependencies/wire_c017/source/wq_cases.py": {
++      "bytes": 5255,
++      "sha256": "b5ea8e08bc15cb34aeeeb4347a4c050e7ca1f6375e1b3e824622f255653fbf42"
++    },
++    "dependencies/wire_c017/source/wq_collect.py": {
++      "bytes": 11671,
++      "sha256": "bb8079370620b10445b5823810acbee09ddd045c82dc001f709c1edb634ced9d"
++    },
++    "dependencies/wire_c017/source/wq_contract.py": {
++      "bytes": 1148,
++      "sha256": "a3cb32bf53e43faa6ab7031aab21201ab4b9ee26e2609ea8c2a3b4dbec11523e"
++    },
++    "dependencies/wire_c017/source/wq_io.py": {
++      "bytes": 6530,
++      "sha256": "56ac35f644103e22857171e4c134cc11d059b8cfd2c716300f3662c11bb6dbbb"
++    },
++    "dependencies/wire_c017/source/wq_reference.py": {
++      "bytes": 4730,
++      "sha256": "e253451727292ab7b0414fb189cd75052e36fa57583a33f09d071a4566277a34"
++    },
++    "dependencies/wire_c017/source/wq_suite.py": {
++      "bytes": 10641,
++      "sha256": "d050974e64ee245dfa578def0ebeb64c61ba4f2ef3a03f153728309b708ba03c"
++    },
++    "dependencies/wire_c017/source/wq_verify.py": {
++      "bytes": 9538,
++      "sha256": "a9eb75bf22cec86308c7daa4f6149e5b48bfd40f19c52ebee2c0dd89962830c2"
++    },
++    "dependencies/wire_c017/templates/ROOT_REVIEW.template.json": {
++      "bytes": 763,
++      "sha256": "bc77352aadacdfeaead4637c3503564fc6cf1328f0e9cba404e0977e6f77eee9"
++    },
++    "provenance/COLAB_SOURCE_MANIFEST.json": {
++      "bytes": 6562,
++      "sha256": "c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db"
++    },
++    "provenance/COLAB_SOURCE_ORIGINALS.zip": {
++      "bytes": 155452,
++      "sha256": "81f429827bdb52658ce542710fcb4fd5045f8cb9a3be028bb76ff1c5005866dd"
++    },
++    "provenance/cloud/ROOT_CLOUD_READINESS_BLOCKERS.json": {
++      "bytes": 2788,
++      "sha256": "b05ec8aa97c74cc2c6120f59bce10d21daa744b2d4a505b34fe75ea4fb478f09"
++    },
++    "provenance/cloud/ROOT_INSTALL_ADMISSION.json": {
++      "bytes": 414,
++      "sha256": "8f93f07b7419a278a24bd781ec7ebc74db440dd40f7af49b8c4651126a887c6d"
++    },
++    "provenance/cloud/assess/LOGS00.original.json": {
++      "bytes": 3253,
++      "sha256": "6d04bcc39e7eb28d9a1e59e78f88bb7fbc2be8e3a6c433c3cd9b583339eb918e"
++    },
++    "provenance/cloud/assess/NORMAL.original.json": {
++      "bytes": 524,
++      "sha256": "69d358b57dffa3e510c4b4ce9f47f8d6ca7825089ca66237ba6207ab69890c3b"
++    },
++    "provenance/cloud/assess/START.original.json": {
++      "bytes": 1449,
++      "sha256": "4da4564149ea0474c5650bd3d7fc5250c2a51ce03ba0b5575f97fe35e9a4ed5c"
++    },
++    "provenance/cloud/assess/STATUS00.original.json": {
++      "bytes": 911,
++      "sha256": "2ce05aaf70762012c0ccf44cb00abeb6715e1426258b53a4b401d8e3da6f7803"
++    },
++    "provenance/cloud/assess/stderr.original.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "provenance/cloud/assess/stdout.original.bin": {
++      "bytes": 847,
++      "sha256": "9ea380f3fa891ac8debc890b180e0cb2ab75ab68be05a38fe4a6d9889dd59768"
++    },
++    "provenance/cloud/assess_qiqian/LOGS00.original.json": {
++      "bytes": 2026,
++      "sha256": "fa48ddd448b36f749f2f35000c643d7bb6c22d2c332e11d7ddfbda568b83f49d"
++    },
++    "provenance/cloud/assess_qiqian/NORMAL.original.json": {
++      "bytes": 532,
++      "sha256": "c069d99d96ed5fd6e4f01d82bf46d8ad9eb9146b2ed691d6255317b743c9bd46"
++    },
++    "provenance/cloud/assess_qiqian/START.original.json": {
++      "bytes": 1457,
++      "sha256": "f5061acee8d0b5e6016e19ff01193b63bce2395a583c27949303ca27a7c2b660"
++    },
++    "provenance/cloud/assess_qiqian/STATUS00.original.json": {
++      "bytes": 911,
++      "sha256": "34db1389a3fd56ac572c995daa1411d2f05f3b8a91c67b146e95819c46c67f7f"
++    },
++    "provenance/cloud/assess_qiqian/stderr.original.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "provenance/cloud/assess_qiqian/stdout.original.bin": {
++      "bytes": 470,
++      "sha256": "6723e21158e60b38e2f2f5503ccc466c50a62dbd9497f089dc4403ed63e8c545"
++    },
++    "provenance/cloud/assess_sunfo/NORMAL.original.json": {
++      "bytes": 530,
++      "sha256": "5bf75923805788b7a17fe854d4f2e3a52fe6dae68c1ba93c19df1c202395da25"
++    },
++    "provenance/cloud/assess_sunfo/RECONCILE_START01.original.json": {
++      "bytes": 1555,
++      "sha256": "d321bb3d68fec9bca7364049162c87958cfccf3bc07562e8e17fef871858ec05"
++    },
++    "provenance/cloud/assess_sunfo/START.original.json": {
++      "bytes": 1581,
++      "sha256": "ab46cc439af2d6160aed9f1c1089801fc9ee7c35e8f3ab74e0fc7a46bfbe3504"
++    },
++    "provenance/cloud/assess_sunfo/STATUS00.original.json": {
++      "bytes": 454,
++      "sha256": "7fc5053cef4f2ee16085e11d377536d8de7a7df17448e37a8138c003e1556c25"
++    },
++    "provenance/host_base/INSTALL_SOURCE.py.original": {
++      "bytes": 10114,
++      "sha256": "6dd6fccd10e9e2ebfd2c5e5f8f89debed07beaa2e4949b3bf539799b3395aac9"
++    },
++    "provenance/host_base/RUN_HOST.py.original": {
++      "bytes": 6315,
++      "sha256": "8984aa0dab3fc8e173fa968177c986478ad23c6a3738b544c26f90f0678c8cd0"
++    },
++    "provenance/host_base/controls__MAKE_SAVED_INPUT.py.original": {
++      "bytes": 3323,
++      "sha256": "fa816abd4936321f2fb0df3c7e8f067b1311541f54b919b2f21b39a317d60247"
++    },
++    "provenance/host_base/saved__READ_HOST_SAVED.py.original": {
++      "bytes": 8198,
++      "sha256": "f67d27d6d8fff13c91465fb0448e408942b212b9986c6563c4c83f6bb9df10be"
++    },
++    "provenance/host_base/saved__hcr_archive.py.original": {
++      "bytes": 7976,
++      "sha256": "dc668cd5aac437172be9474ae6efff1a54e3bc3948c1faa6806a0dd2ef09cc7f"
++    },
++    "provenance/host_base/saved__hcr_input.py.original": {
++      "bytes": 2333,
++      "sha256": "6f76c38d48b1f959013876b1a5ff417b5bf072b56678fe6d76806929fc9539de"
++    },
++    "provenance/host_base/saved__hcr_lifecycle.py.original": {
++      "bytes": 5330,
++      "sha256": "d45fb58975e21e62e5a012cf5a052587c82a500984f775cf47a966a23661de4e"
++    },
++    "provenance/host_base/source__hc_common.py.original": {
++      "bytes": 29029,
++      "sha256": "898b346e33147a63b86d2b11761c2a05c384295878a24a751af21bdcfe38a985"
++    },
++    "provenance/kaggle/LOGS00.original.json": {
++      "bytes": 1312,
++      "sha256": "4e23ef2dd947f7bb78c2032656493a3f725c12d873a7db3e0e2d9bf81fa447bb"
++    },
++    "provenance/kaggle/NORMAL.original.json": {
++      "bytes": 350,
++      "sha256": "9292461542c61777b1fb09032a66cc24ed204afcdd481fcb2648e678eb417853"
++    },
++    "provenance/kaggle/ROOT_OBSERVATION.json": {
++      "bytes": 936,
++      "sha256": "c56f69ff3808e466db06af11e15ed32774bfa877b4a1dd1ba031b92a9291edbb"
++    },
++    "provenance/kaggle/START.original.json": {
++      "bytes": 1282,
++      "sha256": "f418d2777839c7f6e803be121349e1149141b68494067c945216a28fa90ee550"
++    },
++    "provenance/kaggle/STATUS00.original.json": {
++      "bytes": 950,
++      "sha256": "7e2d5758072cdacfe5a0cbdf38dea6f0651def851e7cdb0e297651fd748dff9e"
++    },
++    "provenance/kaggle/stderr.original.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "provenance/kaggle/stdout.original.bin": {
++      "bytes": 240,
++      "sha256": "fe751987fadb594eccce20cd7c7a6ef97007a6aa2df92a89604236a94b671447"
++    },
++    "provenance/peer/FINDINGS.json": {
++      "bytes": 2041,
++      "sha256": "c7c7ad24ccbc391bb7f963f7dd36edd5983359c8bd087c40cba99b097c9a46a5"
++    },
++    "provenance/peer/REVIEW_SCOPE.json": {
++      "bytes": 6773,
++      "sha256": "ae19bc2a0f14490199d296bc1cf7fc5bceaba293ac4bd0d33c046cc5f52f3e90"
++    },
++    "provenance/peer/REVIEW_ZH.md": {
++      "bytes": 19397,
++      "sha256": "62399579cd570ef0c936801ca3407258888efc34eb119f33d82c67ddb78c5cae"
++    },
++    "saved/READ_HOST_SAVED.py": {
++      "bytes": 8792,
++      "sha256": "5a599a8b9694741377ac205bb0b6e26fe8f946e7cd6fb6efec65cd6740444578"
++    },
++    "saved/whr_archive.py": {
++      "bytes": 15542,
++      "sha256": "00c120eebefc99c47bf86c31924fe619f1e3c0c10ebd425c37c1e3a21fd3e902"
++    },
++    "saved/whr_input.py": {
++      "bytes": 2334,
++      "sha256": "8843be229a72198ce65039a6771c3bde5c61a3bcca1fce3a88f8026c4667d522"
++    },
++    "saved/whr_lifecycle.py": {
++      "bytes": 5330,
++      "sha256": "d45fb58975e21e62e5a012cf5a052587c82a500984f775cf47a966a23661de4e"
++    },
++    "source/wh_common.py": {
++      "bytes": 32674,
++      "sha256": "3db5c3a825a41c41cf797792a0865a69e6f4b44d34b6c63996b7c4729ac1f121"
++    },
++    "templates/ACTUAL.template.json": {
++      "bytes": 280,
++      "sha256": "1d7c36903d1d3addf27059fed66385cb3b9bd19d0131b4c020e845c2459c014b"
++    },
++    "templates/INPUT.template.json": {
++      "bytes": 884,
++      "sha256": "945d7c986774c8cfbcbb053887b0ae57fc88ed307298d260ccf901d805ee0a7d"
++    },
++    "templates/NORMAL_MAKE_SAVED_INPUT.template.json": {
++      "bytes": 712,
++      "sha256": "2c684be9634bd65ceb4a485d38433b2fd03a63678d562632183868ec98175eef"
++    },
++    "templates/NORMAL_READ_HOST_SAVED.template.json": {
++      "bytes": 652,
++      "sha256": "871664e0d1027a956f18bf9a3d7e4b4958c2255ae0015c10fa2473041c0b5b66"
++    },
++    "templates/NORMAL_RUN_HOST.template.json": {
++      "bytes": 683,
++      "sha256": "fc1510004de07638d0ff95db9d59fb3f2c13c6a9cf4843af2937911ac0c5db80"
++    },
++    "templates/ROOT_REVIEW.template.json": {
++      "bytes": 677,
++      "sha256": "bb15d9ec74c77d07ce3d7e3f93fe09f37a668a16497e23fd7ba3a5cc185d617f"
++    }
++  },
++  "host": "rog",
++  "new_active_modules": [
++    "RUN_HOST.py",
++    "source/wh_common.py",
++    "saved/whr_input.py",
++    "saved/whr_lifecycle.py",
++    "saved/whr_archive.py",
++    "saved/READ_HOST_SAVED.py",
++    "controls/MAKE_SAVED_INPUT.py"
++  ],
++  "parent_c017": {
++    "bytes": 6562,
++    "sha256": "c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db"
++  },
++  "payload_count": 99,
++  "provider": "heptaruntime-host",
++  "python_AST_count": 29,
++  "schema": "ndu.fresh-result-wire.host.v1.source-manifest",
++  "task": "ndu-fresh-result-wire-host-29c21622-v1"
++}
+--- b90a/SOURCE_MANIFEST.json
++++ v1r1/SOURCE_MANIFEST.json
+@@ -6,29 +6,33 @@
+       "sha256": "63a08bcd9132cfc5518cccb93831532b6d2acb91eefc8eb187772f8f4fca6ef8"
+     },
+     "CLOUD_SCOPE.json": {
+-      "bytes": 778,
+-      "sha256": "111fd31c4610bed5bb4f74a5a6b2903c0f7ef8cdafa4425afc537374459179db"
++      "bytes": 780,
++      "sha256": "e6f43b4b10780e41646d5c73acc7b44502ecc5680d5aa264940d8e847b434d2a"
+     },
+     "FIELD_FILLING_CONTRACT.json": {
+-      "bytes": 1897,
+-      "sha256": "b78a4ad0a29d65d04a1106e380f090f09c6266f23daac7bf7708c316cb0fdbde"
++      "bytes": 1907,
++      "sha256": "3af59fb4d10557d437d8289c9aa03b6dbe4bb68e8f5ad5ffbc36021fa41972d5"
+     },
+     "HOST_BASE_TO_WIRE_HOST.patch": {
+-      "bytes": 71355,
+-      "sha256": "887500f166e517febdc4ede1aacb1dff326411ce96885bebe262bc23968c898c"
++      "bytes": 74084,
++      "sha256": "067dc8a0a2163797d59a314ce8b27b05563b67d005da970c4412ed2bb992e0e5"
+     },
+     "README_ZH.md": {
+-      "bytes": 7198,
+-      "sha256": "03f94444af764c9775da46635c63eab8bfe5146c4cea4280e4c01784a97cf41e"
++      "bytes": 7202,
++      "sha256": "16b51c43742f93c4885590f84ece26704040a77e787e439d2d6dfac32252e063"
+     },
+     "RESOURCE_CONTRACT.json": {
+-      "bytes": 7325,
+-      "sha256": "7c1582c676981bd22ef32a818b53611cbe82e42daf0ce9bcc6756deb942dd0ad"
++      "bytes": 7327,
++      "sha256": "030fdeadb5f7e6be8ac9d942469a635522b6fb41f20a76b68cfb4b77ff79b4ae"
+     },
+     "RESOURCE_PROOF_ZH.md": {
+       "bytes": 3928,
+       "sha256": "103a2870021474c0a666409835f6e7cd7bd6ac871e55ae29a796111d5d82d003"
+     },
++    "REVISION_ZH.md": {
++      "bytes": 2147,
++      "sha256": "81855917e6fdc8d435b5262703331c86bde816805d7270e57e1a620222f07fb9"
++    },
+     "ROOT_REVIEW_ORDER_ZH.md": {
+       "bytes": 1969,
+       "sha256": "74c97c778e6e4222f266ff20bfed12900052a04adbc75e97f17811cb4a05e173"
+@@ -38,20 +42,24 @@
+       "sha256": "3481a9e09c109b8b8370d0e38d5cf065aa62617b6b42e28d3bbbebc58663abcf"
+     },
+     "SOURCE_LINEAGE.json": {
+-      "bytes": 9472,
+-      "sha256": "a3c232b37cb74a95d215bd7b763195d973b7561d2cc1f96a43e8d10574b75308"
++      "bytes": 9769,
++      "sha256": "0e9023bf7fbd2634765e3ea1ce496313d4dcdaadb7c5e9bc87d939ad0aa65865"
+     },
+     "STATUS.json": {
+-      "bytes": 307,
+-      "sha256": "4c109d9117c3fbe59bb1e17300f044bba38f74431c06d011484beadf47429b11"
++      "bytes": 439,
++      "sha256": "9b1f8b15dfcb3f7e8bfdfcad0a0981de4a7206c19649b3c96452cfde58c7e64d"
++    },
++    "WH_B01_B02_EXACT.patch": {
++      "bytes": 2686,
++      "sha256": "11b21abd96a5a09c40e0abfdaf4fea47812a0bd5cefd8b4109c1085765dcc95c"
+     },
+     "controls/MAKE_SAVED_INPUT.py": {
+       "bytes": 3376,
+       "sha256": "7e9e6f27f47c2100d8339ba05cf595b1c76e3794f7a472d4f8ca909b397b17d6"
+     },
+     "data/UNCHANGED_PARENT.json": {
+-      "bytes": 5971,
+-      "sha256": "369072421370a66f82b0374ee5d59464baeaf4604ccc25b0b3fe72f1a26296c7"
++      "bytes": 5973,
++      "sha256": "d32155cd24eccd4b56796222c68559c724a3bd35bc3adf6a4bdf43feaa06ae0d"
+     },
+     "dependencies/wire_c017/COLAB_ENTRY.py": {
+       "bytes": 20068,
+@@ -209,6 +217,14 @@
+       "bytes": 155452,
+       "sha256": "81f429827bdb52658ce542710fcb4fd5045f8cb9a3be028bb76ff1c5005866dd"
+     },
++    "provenance/b90a/HOLD.json": {
++      "bytes": 1451,
++      "sha256": "b1a562e82ce7eda2ddc01bae30fe2d7695a8b7653f14e4f7d6694772ea3a3126"
++    },
++    "provenance/b90a/SOURCE_MANIFEST.original.json": {
++      "bytes": 16767,
++      "sha256": "b90a1f4e1c6b04e551810e9f47b1b670b4ce3c79be5278a11c5e7bd110e56bf4"
++    },
+     "provenance/cloud/ROOT_CLOUD_READINESS_BLOCKERS.json": {
+       "bytes": 2788,
+       "sha256": "b05ec8aa97c74cc2c6120f59bce10d21daa744b2d4a505b34fe75ea4fb478f09"
+@@ -366,36 +382,36 @@
+       "sha256": "8843be229a72198ce65039a6771c3bde5c61a3bcca1fce3a88f8026c4667d522"
+     },
+     "saved/whr_lifecycle.py": {
+-      "bytes": 5330,
+-      "sha256": "d45fb58975e21e62e5a012cf5a052587c82a500984f775cf47a966a23661de4e"
++      "bytes": 6046,
++      "sha256": "80bf7d4ca23e75926392bbdc04e8bb6f00b82f7e60b324e3d8018ffa0fffecd0"
+     },
+     "source/wh_common.py": {
+-      "bytes": 32674,
+-      "sha256": "3db5c3a825a41c41cf797792a0865a69e6f4b44d34b6c63996b7c4729ac1f121"
++      "bytes": 32678,
++      "sha256": "322cbef4960e840c7f6971c42d1bfc159fadf7b8d6b4a0b4250419d67f9f2a0b"
+     },
+     "templates/ACTUAL.template.json": {
+-      "bytes": 280,
+-      "sha256": "1d7c36903d1d3addf27059fed66385cb3b9bd19d0131b4c020e845c2459c014b"
++      "bytes": 282,
++      "sha256": "e3aa091ed60a3471ef969fd2766331cc98faa093dac9543e1715b5ea48ef1e6c"
+     },
+     "templates/INPUT.template.json": {
+-      "bytes": 884,
+-      "sha256": "945d7c986774c8cfbcbb053887b0ae57fc88ed307298d260ccf901d805ee0a7d"
++      "bytes": 886,
++      "sha256": "bbfd01b99776e09adbae889e5da99c74b336bb84f52667661d2f6631a4eb3d95"
+     },
+     "templates/NORMAL_MAKE_SAVED_INPUT.template.json": {
+-      "bytes": 712,
+-      "sha256": "2c684be9634bd65ceb4a485d38433b2fd03a63678d562632183868ec98175eef"
++      "bytes": 718,
++      "sha256": "c36b3ad3926111fa958cac0054c38d8d15875140c855adbaa75dc29d7f3c806e"
+     },
+     "templates/NORMAL_READ_HOST_SAVED.template.json": {
+-      "bytes": 652,
+-      "sha256": "871664e0d1027a956f18bf9a3d7e4b4958c2255ae0015c10fa2473041c0b5b66"
++      "bytes": 658,
++      "sha256": "5d80b06a1cf38fd0afb1c8eafd812157299eb3ba1f8eb106ce55766e5c355c63"
+     },
+     "templates/NORMAL_RUN_HOST.template.json": {
+-      "bytes": 683,
+-      "sha256": "fc1510004de07638d0ff95db9d59fb3f2c13c6a9cf4843af2937911ac0c5db80"
++      "bytes": 689,
++      "sha256": "d7798e963c4dd6eecb404d3630d7631656559a50dd4ead6a5d46560e73bda725"
+     },
+     "templates/ROOT_REVIEW.template.json": {
+-      "bytes": 677,
+-      "sha256": "bb15d9ec74c77d07ce3d7e3f93fe09f37a668a16497e23fd7ba3a5cc185d617f"
++      "bytes": 679,
++      "sha256": "97b8cd23f1cbfc94c9cd4fda8edd3e019f50bb9c6bc876f4503c90dc7c1fe515"
+     }
+   },
+   "host": "rog",
+@@ -412,9 +428,17 @@
+     "bytes": 6562,
+     "sha256": "c01795263d5fc949c8501b5d747c8b2dc2edde4bfbf1dac2a40eb59288e680db"
+   },
+-  "payload_count": 99,
++  "payload_count": 103,
++  "prior_host_manifest": {
++    "bytes": 16767,
++    "sha256": "b90a1f4e1c6b04e551810e9f47b1b670b4ce3c79be5278a11c5e7bd110e56bf4"
++  },
+   "provider": "heptaruntime-host",
+   "python_AST_count": 29,
+-  "schema": "ndu.fresh-result-wire.host.v1.source-manifest",
+-  "task": "ndu-fresh-result-wire-host-29c21622-v1"
++  "revision_findings": [
++    "WH-B01",
++    "WH-B02"
++  ],
++  "schema": "ndu.fresh-result-wire.host.v1r1.source-manifest",
++  "task": "ndu-fresh-result-wire-host-29c21622-v1r1"
+ }

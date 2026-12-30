@@ -1,0 +1,186 @@
+--- bb509/AUTHOR_SELF_REVIEW.json
++++ v2r1/AUTHOR_SELF_REVIEW.json
+@@ -11,8 +11,13 @@
+     "Positive-beta lower-tau zero branch keeps value/q and marks all divided-by-tau derivatives null",
+     "Old candidate_q retains original positive-beta strict interior and beta-zero singleton semantics",
+     "Final theory Stop/discount correction preserved without importing it as new outer policy theorem",
+-    "Entry authenticates complete source and input before one produce call; no host lifecycle or independent source admission is fabricated"
++    "Entry authenticates complete source and input before one produce call; no host lifecycle or independent source admission is fabricated",
++    "AS-B01: work handler arms once-only close before raising; outer ordinary exception arms before formatting; original absolute/CPU/memory bounds unchanged"
+   ],
++  "predecessor_manifest": {
++    "bytes": 4438,
++    "sha256": "bb509805deb409685d6b6f6021a2cc4f6e2f23d50d6fde65470a22decc23b447"
++  },
+   "producer_calls": 0,
+   "reader_calls": 0,
+   "remaining_actual_requirements": [
+@@ -23,6 +28,7 @@
+     "Preserve budget/close failures and all original b972 outcomes unchanged"
+   ],
+   "root_constructions": 0,
++  "runtime_revision": "v2r1",
+   "schema": "ndu.probability-dual.active-set.v2.author-self-review",
+   "scope": "Complete authored 4 active files, 20 original registered input objects, complete root theory and correction, common final result field contract; source only"
+ }
+--- bb509/FUTURE_EXECUTION_CONTRACT.json
++++ v2r1/FUTURE_EXECUTION_CONTRACT.json
+@@ -76,6 +76,19 @@
+     ]
+   },
+   "root_review_passed": false,
++  "runtime_revision": {
++    "actual": null,
++    "finding": "AS-B01",
++    "mathematical_schema": "ndu.probability-dual.active-set.v2",
++    "old_source_unchanged": true,
++    "predecessor_manifest": {
++      "bytes": 4438,
++      "sha256": "bb509805deb409685d6b6f6021a2cc4f6e2f23d50d6fde65470a22decc23b447"
++    },
++    "revision": "v2r1",
++    "same_resources": true,
++    "task_key": "ndu-probability-dual-active-set-29c21622-v2r1"
++  },
+   "saved_reader_executed": false,
+   "schema": "ndu.probability-dual.active-set.v2.execution-contract",
+   "source_install_and_H_lifecycle_carrier_included": false,
+--- bb509/NORMAL_PRODUCER.future.template.json
++++ v2r1/NORMAL_PRODUCER.future.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2/source_package/RUN_PRODUCER.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2r1/source_package/RUN_PRODUCER.py",
+     "--source-manifest-sha256",
+     "__SOURCE_MANIFEST_SHA256__",
+     "--output",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2/producer_once_v1"
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2r1/producer_once_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-probability-dual-active-set-29c21622-v2r1",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "executable": "/usr/bin/python3",
+   "host": "rog",
+-  "idempotency_key": "ndu-probability-dual-active-set-29c21622-v2-producer-once",
++  "idempotency_key": "ndu-probability-dual-active-set-29c21622-v2r1-producer-once",
+   "memory_max_bytes": 536870912,
+   "nice": 15,
+   "timeout_seconds": 210
+--- bb509/README_ZH.md
++++ v2r1/README_ZH.md
+@@ -1,4 +1,6 @@
+-# 概率约束 NDU：完整支持集 v2 producer
++# 概率约束 NDU：完整支持集 v2r1 producer
++
++本包是 bb5098 的独立关闭时钟修订；只改变运行入口的两处关闭启动次序和新任务 namespace。三份数学模块、固定输入、理论、资源值和数学结果 schema 全部原字不变。原包完整 ZIP、MF、正式待审 normal 保存在 provenance，旧包不修改也不派发。
+ 
+ 本包实现 root 的 active-set 内层方法：完整值组前缀、严格有理 KKT 判定、两个直接 Q96 根、最优值包围、精确可行 qhat 及价值/名义 law/h/β 导数区间。它是一个新的固定输入实验源码；原 b972 方法、旧实际 14 例/8 负例及其宽度状态不改。
+ 
+@@ -45,3 +47,9 @@
+ `INTERFACE_ZH.md`、独立 reader 同字 `RESULT_CONTRACT.original.json` 和 `RESULT.schema.json` 给完整来源、严格字段与分支合同；`FUTURE_EXECUTION_CONTRACT.json` 给有限调用/算术/保存帽。schema 只检查形状，独立 reader 仍须检查规范 Fraction、真实来源、所有前缀/KKT、根端点平方、可行概率及导数区间。
+ 
+ 最终理论 47d227 原字、初稿 fd85 原字及 Stop/折扣修正补丁全保留。旧组合输入 273d 和最终组合输入 3ac15 只在 theory 引用不同，14+6 数学行原字关系单列静态记录。完整 source manifest、whole ZIP、AST/JSON检查和原件 readset 在 delivery 中保全，actual 仍为 null，root/producer/reader flags 未填。
++
++## AS-B01 修订
++
++工作 SIGALRM/SIGXCPU 进入处理器后，先以 once-only close_clock 启动关闭时钟，再抛工作异常；因此 produce 内层失败字段和入口 traceback 格式化都在关闭闹钟之下。入口捕获其他异常时也先 close_clock 再格式化。finally 再调用不会延长期限。原+180秒总期限及最多60秒关闭预算不变；触发关闭闹钟直接 os._exit(124)，不被 BaseException 保存分支吞掉。
++
++普通数学异常在抵达入口前，数学层的原失败 journal 处理仍受原工作闹钟保护；若该阶段未完成，新的工作处理器会先启动关闭钟。没有修改数学层以伪造额外算术结果。完整两行源差分和 AST 去改动同一性见 REVISION_ZH.md/REVISION_METADATA.json。
+--- bb509/READSET.json
++++ v2r1/READSET.json
+@@ -8,8 +8,8 @@
+   "candidate_project_math_functions_executed": 0,
+   "full_text_active": {
+     "RUN_PRODUCER.py": {
+-      "bytes": 10422,
+-      "sha256": "29c584d53166a814f8da776e1e08cabf0ac923016b9d15743aa062bef7a904c7"
++      "bytes": 10462,
++      "sha256": "c9e420da759f4ea84228fc0fb46cf582f63d2bc4b3f0a7ff4ab8c02c749e1e77"
+     },
+     "source/as2_exact.py": {
+       "bytes": 5918,
+@@ -39,6 +39,11 @@
+     "sha256": "28bedaedd866c4bbc5a3ece706681af18b132409c8690f0929f27e3d4560faa7"
+   },
+   "reader_field_contract_scope": "Shared human draft fulltext, final machine contract fulltext/metadata field comparison, and reader field/literal grep only; no independent full-reader peer claimed",
++  "revision": "v2r1 AS-B01",
++  "runtime_delta_fulltext": {
++    "bytes": 561,
++    "sha256": "fd53687fc323343ccb1c52fd80fafc0765c53eabd1e81dcfa079b4a5a0b366d8"
++  },
+   "schema": "ndu.probability-dual.active-set.v2.author-readset",
+   "shared_final_machine_contract": {
+     "bytes": 8137,
+--- bb509/RUN_PRODUCER.py
++++ v2r1/RUN_PRODUCER.py
+@@ -114,6 +114,7 @@
+ def alarm(*_):
+     if CLOSING:
+         os._exit(124)
++    close_clock()
+     raise TimeoutError('Registered arithmetic work deadline')
+ 
+ 
+@@ -211,6 +212,7 @@
+         put('ARITHMETIC.json', encode(journal['arithmetic']))
+         result_pin = put('RESULT.json', encode(result))
+     except BaseException as exc:
++        close_clock()
+         error = {'type': type(exc).__name__, 'message': str(exc)[:2048],
+                  'traceback': traceback.format_exc()[-8192:]}
+     finally:
+--- bb509/STATIC_METADATA.json
++++ v2r1/STATIC_METADATA.json
+@@ -7,7 +7,7 @@
+     "sha256": "aca4b955968d53adc493044036f955f2603b8b5515db2e21da74a5559657ae04"
+   },
+   "candidate_functions_executed": 0,
+-  "checks": 94,
++  "checks": 103,
+   "exact_input_structure_counts": {
+     "atom_coordinates": 61,
+     "beta_zero_cases": 1,
+@@ -114,7 +114,17 @@
+     "Final AST only source/as2_exact.py",
+     "Final AST only source/as2_support.py",
+     "Final AST only source/as2_producer.py",
+-    "Old candidate exact strict-interior or singleton domain"
++    "Old candidate exact strict-interior or singleton domain",
++    "Three mathematical modules unchanged from bb509",
++    "Final whole inputs/theory/common contract/schema unchanged",
++    "Exactly two close_clock call statements added to runtime entry",
++    "Removing those two AST statements reproduces complete old entry AST",
++    "Once-only close_clock body unchanged",
++    "New task and path namespace only in future normal",
++    "Future normal resource literals unchanged",
++    "Original complete bb509 source ZIP/MF/normal preserved",
++    "No mathematical or runtime function executed during revision"
+   ],
++  "runtime_revision": "v2r1",
+   "schema": "ndu.probability-dual.active-set.v2.static-metadata"
+ }
+--- bb509/STATUS.json
++++ v2r1/STATUS.json
+@@ -4,10 +4,16 @@
+   "independent_producer_peer": null,
+   "legacy_candidate_q_not_used_as_new_qhat": true,
+   "old_b972_unchanged": true,
++  "predecessor_manifest": {
++    "bytes": 4438,
++    "sha256": "bb509805deb409685d6b6f6021a2cc4f6e2f23d50d6fde65470a22decc23b447"
++  },
++  "predecessor_status": "SOURCE_ONLY_WITH_KNOWN_AS_B01_NOT_DISPATCHED",
+   "producer_calls_executed": 0,
+   "reader_calls_executed": 0,
+   "root_constructions_executed": 0,
+   "root_review": null,
++  "runtime_revision": "v2r1",
+   "schema": "ndu.probability-dual.active-set.v2.status",
+   "status": "SOURCE_ONLY_PENDING_ROOT_REVIEW"
+ }

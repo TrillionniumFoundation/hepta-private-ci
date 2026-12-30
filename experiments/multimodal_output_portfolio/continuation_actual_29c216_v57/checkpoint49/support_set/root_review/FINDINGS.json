@@ -1,0 +1,13 @@
+{
+  "schema": "ndu.root.active-set-producer-source-review.v2",
+  "source_manifest_sha256": "bb509805deb409685d6b6f6021a2cc4f6e2f23d50d6fde65470a22decc23b447",
+  "decision": "HOLD_AS_B01_UNTIL_SEPARATE_RUNTIME_REVISION",
+  "four_active_sources_fully_read": true,
+  "arithmetic_source_new_must_fix": [],
+  "runtime_finding": "AS-B01",
+  "problem": "Work alarm raises before once-only close_clock; outer exception formats traceback before finally arms original absolute close",
+  "required_correction": "Arm same original absolute close before timeout exception/unwind and before ordinary exception formatting or I/O; no budget extension",
+  "producer_actual_dispatches": 0,
+  "source_parent_unchanged": true,
+  "source_review_is_not_an_arithmetic_actual": true
+}
