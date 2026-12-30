@@ -8,9 +8,11 @@ import os
 from pathlib import Path
 import resource
 import time
+import traceback
 import numpy as np
 
-from exact_margin_qp import dot, solve_margin_dual
+import exact_margin_qp as qp
+from exact_margin_qp import dot, solve_margin_dual, verify_kkt
 F = Fraction
 
 
@@ -83,6 +85,12 @@ def main():
     protocol = json.loads(args.protocol.read_text())
     source_manifest = json.loads(args.source_manifest.read_text())
     source_root = args.source_manifest.parent
+    source_names = [item['path'] for item in source_manifest['files']]
+    if len(set(source_names)) != len(source_names):
+        raise ValueError('duplicate source manifest entry')
+    for name, loaded in [('run_exact_head_bound.py', __file__), ('exact_margin_qp.py', qp.__file__)]:
+        if name not in source_names or Path(loaded).resolve() != (source_root/name).resolve():
+            raise ValueError('loaded module path is not the frozen source: '+name)
     for item in source_manifest['files']:
         relative = Path(item['path'])
         if relative.is_absolute() or '..' in relative.parts:
@@ -94,6 +102,10 @@ def main():
         raise ValueError('runner not present in frozen manifest')
     if sha(args.input) != protocol['input_sha256'] or sha(args.input_manifest) != protocol['input_manifest_sha256']:
         raise ValueError('input identity mismatch')
+    bound_paths = {'input': args.input, 'input_manifest': args.input_manifest,
+                   'protocol': args.protocol, 'source_manifest': args.source_manifest}
+    bound_paths.update({'source:'+item['path']: source_root/item['path'] for item in source_manifest['files']})
+    before = {name: sha(path) for name, path in bound_paths.items()}
     manifest = json.loads(args.input_manifest.read_text())
     with np.load(args.input, allow_pickle=False) as archive:
         data = {k: archive[k].copy() for k in archive.files}
@@ -144,8 +156,27 @@ def main():
     private_path = args.out/'EXACT_HEAD_OPTIMUM_WITNESS.private.json'
     if public_path.exists() or private_path.exists():
         raise ValueError('preserve prior results; no repeated run')
-    result = solve_margin_dual(gram, rhs, max_solves=protocol['max_working_set_solves'],
-                               time_budget=protocol['solver_time_budget_seconds'])
+    solver_started = time.perf_counter()
+    solver_exception = None
+    try:
+        result = solve_margin_dual(gram, rhs, max_solves=protocol['max_working_set_solves'],
+                                   time_budget=protocol['solver_time_budget_seconds'])
+    except Exception as error:
+        solver_exception = {'type': type(error).__name__, 'message': str(error),
+                            'traceback': traceback.format_exc()}
+        zero = [F(0)]*len(rhs)
+        result = {'status': 'solver_exception', 'alpha': zero, 'active': [],
+                  'working_set_solves': None, 'history': [], 'positive_ldl_pivots': [],
+                  'kkt': verify_kkt(gram, rhs, zero),
+                  'wall_seconds': time.perf_counter()-solver_started}
+    after, identity_errors = {}, {}
+    for name, path in bound_paths.items():
+        try:
+            after[name] = sha(path)
+        except Exception as error:
+            after[name] = None
+            identity_errors[name] = type(error).__name__
+    unchanged = before == after and not identity_errors
     norm0 = dot(w0, w0)
     if norm0 <= 0:
         raise ValueError('positive original physical head norm required')
@@ -154,37 +185,52 @@ def main():
                'source_manifest_sha256': args.source_manifest_sha256,
                'constraint_order': order, 'difference_integer_rows': rows,
                'difference_denominators': denominators, 'gram': gram, 'rhs': rhs,
-               'original_physical_head_norm_squared': norm0, 'margin': margin, 'solver': result}
+               'original_physical_head_norm_squared': norm0, 'margin': margin, 'solver': result,
+               'solver_exception': solver_exception,
+               'fallback_is_not_last_solver_iterate': solver_exception is not None,
+               'identities_before': before, 'identities_after': after,
+               'identity_errors': identity_errors}
     save(private_path, witness, private=True)
     usage = resource.getrusage(resource.RUSAGE_SELF)
     kkt = result['kkt']
-    passed = result['status'] == 'exact_optimum' and kkt['passed']
-    public = {'schema': 'hepta.exact_head.optimum.public.v1', 'status': result['status'],
+    passed = unchanged and result['status'] == 'exact_optimum' and kkt['passed']
+    status = result['status'] if unchanged else 'bound_identity_changed'
+    public = {'schema': 'hepta.exact_head.optimum.public.v1', 'status': status,
               'input_sha256': protocol['input_sha256'], 'protocol_sha256': args.protocol_sha256,
               'source_manifest_sha256': args.source_manifest_sha256, 'private_witness_sha256': sha(private_path),
               'scope': 'Exact real linear head with fixed captured H3 and original exact physical head. Already exposed training groups. No storage/native/global-model claim.',
               'margin': str(margin), 'constraints': len(rhs), 'head_dimension': len(w0),
-              'gram_positive_definite': all(x > 0 for x in result['positive_ldl_pivots']),
-              'working_set_solves': result['working_set_solves'], 'outer_steps': len(result['history']),
-              'removed_components': sum(len(v['indices']) for h in result['history'] for v in h['removals']),
+              'gram_positive_definite': (all(x > 0 for x in result['positive_ldl_pivots'])
+                                         if len(result['positive_ldl_pivots']) == len(rhs) else None),
+              'working_set_solves': result['working_set_solves'],
+              'outer_steps': len(result['history']) if solver_exception is None else None,
+              'removed_components': (sum(len(v['indices']) for h in result['history'] for v in h['removals'])
+                                     if solver_exception is None else None),
               'positive_multipliers': sum(x > 0 for x in result['alpha']),
               'active_constraint_indices': [i for i, x in enumerate(result['alpha']) if x > 0],
               'checks': kkt['checks'], 'exact_optimum_proved': passed,
-              'dual_lower_bound': interval(kkt['dual']),
+              'dual_lower_bound': interval(kkt['dual']) if unchanged else None,
               'optimal_objective': interval(kkt['primal']) if passed else None,
               'minimum_physical_update_norm': interval(2*kkt['primal'], True) if passed else None,
               'minimum_relative_to_original_head': interval(2*kkt['primal']/norm0, True) if passed else None,
               'minimum_slack': interval(min(kkt['slack'])),
               'original_head_norm': interval(norm0, True),
               'new_stored_model_candidates': 0, 'native_forwards': 0, 'production_writes': 0,
+              'input_and_source_identities_unchanged': unchanged,
+              'changed_identity_names': [name for name in before if before[name] != after[name]],
+              'solver_exception_type': solver_exception['type'] if solver_exception else None,
+              'dual_witness_type': 'zero_fallback_after_exception' if solver_exception else 'solver_output',
+              'partial_solver_state_available': solver_exception is None,
+              'solver_budget_scope': 'Soft budget checked between exact solves; outer supervisor enforces the frozen 240-second process limit.',
               'arithmetic': 'Exact Python integers/Fraction; exact LDL and Bareiss, no tolerance/clipping.',
               'cost': {'wall_seconds_after_import': time.perf_counter()-started,
                        'cpu_user_seconds': usage.ru_utime, 'cpu_system_seconds': usage.ru_stime,
                        'peak_rss_kib': usage.ru_maxrss, 'solver_seconds': result['wall_seconds']}}
     save(public_path, public)
     print(json.dumps({'public_sha256': sha(public_path), 'private_sha256': sha(private_path),
-                      'status': result['status'], 'exact_optimum_proved': passed, 'cost': public['cost']}))
+                      'status': status, 'exact_optimum_proved': passed, 'cost': public['cost']}))
+    return 0 if passed else 1
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

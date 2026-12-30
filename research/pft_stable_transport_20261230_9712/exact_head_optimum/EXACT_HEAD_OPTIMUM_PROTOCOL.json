@@ -10,6 +10,7 @@
   "solver": "Standard nonnegative dual active-set with exact LDL positive-definiteness check, Bareiss principal solves, smallest-index positive reduced-gradient entry and exact first-zero exits.",
   "max_working_set_solves": 256,
   "solver_time_budget_seconds": 120,
+  "solver_budget_scope": "Soft check between exact principal solves; initial LDL and an individual solve are not interrupted. The outer supervisor enforces the 240-second scientific-process timeout.",
   "scientific_process_timeout_seconds": 240,
   "required_result": "All 36 exact slacks >=0, all exact multipliers >=0, exact complementarity and exact primal-dual equality. Any limit or failed condition remains incomplete.",
   "forbidden_adaptations": [

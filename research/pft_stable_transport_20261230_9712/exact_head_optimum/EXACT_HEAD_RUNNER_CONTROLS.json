@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.exact_head.runner-controls.v1",
+  "checks": {
+    "full_shape_exact_closed_form": true,
+    "full_shape_kkt_and_exit": true,
+    "source_input_pre_post_binding": true,
+    "singular_is_structured_incomplete": true,
+    "unknown_counts_and_rank_not_filled": true,
+    "fallback_not_mislabelled_last_iterate": true,
+    "failure_keeps_exact_problem_witness": true,
+    "cap_retains_feasible_dual_without_optimality": true,
+    "loaded_core_path_gate": true
+  },
+  "passed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "name": "orthogonal",
+      "exit_code": 0,
+      "public_sha256": "7f72f36e25967a79ddde3a09762260c701dad846b070894d89b3a060694364b9",
+      "status": "exact_optimum"
+    },
+    {
+      "name": "singular",
+      "exit_code": 1,
+      "public_sha256": "8beaf86436a37bf2532d8688b5c9c8dcd8a02daed704b1b96358f84bb0323b52",
+      "status": "solver_exception"
+    },
+    {
+      "name": "capped",
+      "exit_code": 1,
+      "public_sha256": "31318f8d3e0e7367ceee53c7c3fcb6c3146f53e9a43d8f646bc21d32e9c1905d",
+      "status": "working_set_limit"
+    },
+    {
+      "name": "wrong_module",
+      "exit_code": 1,
+      "public_sha256": null,
+      "status": "rejected_before_input_load"
+    }
+  ],
+  "source_sha256": "570966a6b44cbad24da6ea65525839bc12f462f16dfd44c38761c2a93d454965",
+  "core_sha256": "20dc95bda7564090f5c329aa0abf3b7bc6a47f88bf34ca0feb4b07673712a60f",
+  "test_sha256": "a660863e7e740bcab5c07b797611f5115bf3a96fa13e064e77d3ed422e938d8c",
+  "real_private_inputs_read": 0,
+  "model_forwards": 0,
+  "synthetic_full_shape_cases": 4,
+  "wall_seconds": 2.9924741690047085
+}
