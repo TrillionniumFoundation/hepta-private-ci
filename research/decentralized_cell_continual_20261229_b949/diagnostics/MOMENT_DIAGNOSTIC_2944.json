@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.representation-sufficiency.moments.v1",
+  "input": {
+    "name": "ridge_statistics_2944.npz",
+    "bytes": 22811,
+    "sha256": "233175193a611afd65d6e85d47309479e6727eb28bab4409c18d8d3b1803c9e6"
+  },
+  "data_role": "exploratory diagnostic",
+  "numeric_moments": {
+    "observations": 51200,
+    "retained_centered_rank": 32,
+    "standardized_gram_eigenvalues": [
+      0.023964037478997478,
+      0.02678701682616665,
+      0.04310649816612865,
+      0.052654535764708243,
+      0.05555617682209673,
+      0.07023781609844985,
+      0.09785402485572249,
+      0.1161489545922975,
+      0.13412801919420844,
+      0.16598077625732652,
+      0.18292006025211907,
+      0.23664213851468863,
+      0.2643686861521725,
+      0.28731913699663086,
+      0.3364486357943103,
+      0.36494153800036644,
+      0.43579059756693694,
+      0.5119201977328435,
+      0.5775110100181644,
+      0.6954219741540133,
+      0.8045302723017898,
+      0.9126017717901286,
+      1.0828639942887648,
+      1.3009863984177235,
+      1.4024268356456553,
+      1.4293212832756834,
+      1.5595774114338308,
+      2.369883767973427,
+      2.4376872521187996,
+      3.2907644686744946,
+      4.321620805000452,
+      6.408033907840898
+    ],
+    "eigen_cutoff": 4.5531819437207574e-14,
+    "raw_affine_retained_subspace_residual": 0.8240279415535957,
+    "cross_outside_retained_range_norm": 6.211394687845435e-16,
+    "collision_floor_available": false,
+    "exact_linear_lower_bound_claimed": false,
+    "scope": "floating centered moments; raw affine scores, no nonlinear probability map"
+  },
+  "source_hidden_rows_available": false,
+  "production_adoption": false,
+  "useful_work_reward": false,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "diagnostic_sources": [
+    {
+      "name": "sufficiency.py",
+      "bytes": 10199,
+      "sha256": "75c013290ea9189c5678d8fdac1b0d1b1dc1018b89cea11b2068dc3a9ccb5b0b"
+    },
+    {
+      "name": "run_diagnostics.py",
+      "bytes": 8795,
+      "sha256": "a927d3a7fe44a932d6865edc8f097753591809262ea3c4c3214d4f99be07c5b8"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.representation-sufficiency.retained-moment-comparison.v1",
+  "previous_results": {
+    "path": "research/decentralized_cell_20261229/natural_text_zero_bp_results/collected/run/RESULTS.json",
+    "sha256": "ac6d74d2495af39cc131191e8f87ce48470a4251c3c59e3cf79dd2ed9f04ebdb"
+  },
+  "rows": [
+    {
+      "seed": 2941,
+      "statistics_sha256": "dbc829834bea4b2be9b951e7b2407bda9bfc17d9b26910d75e5114c6aa430f7d",
+      "training_exposures": 51200,
+      "label_prior_brier": 0.9402356719970704,
+      "unregularized_raw_affine_residual_from_eigendecomposition": 0.8269996152825285,
+      "independent_dense_solve_residual": 0.8269996152825284,
+      "dense_solve_absolute_difference": 1.1102230246251565e-16,
+      "selected_regularizer": 1e-06,
+      "saved_ridge_training_raw_surrogate_brier": 0.82699961528672,
+      "saved_ridge_minus_unregularized_raw_residual": 4.1914249848673535e-12,
+      "retained_centered_rank": 32,
+      "minimum_standardized_eigenvalue": 0.03147820848681633,
+      "maximum_standardized_eigenvalue": 5.128117101494763
+    },
+    {
+      "seed": 2942,
+      "statistics_sha256": "9250fdc22c58dde92747dc64b80f74d081e0e719fc2bb40c87761f722b76f95d",
+      "training_exposures": 51200,
+      "label_prior_brier": 0.9402695335388184,
+      "unregularized_raw_affine_residual_from_eigendecomposition": 0.8316176723215464,
+      "independent_dense_solve_residual": 0.8316176723215465,
+      "dense_solve_absolute_difference": 1.1102230246251565e-16,
+      "selected_regularizer": 1e-06,
+      "saved_ridge_training_raw_surrogate_brier": 0.8316176723266446,
+      "saved_ridge_minus_unregularized_raw_residual": 5.098255151381181e-12,
+      "retained_centered_rank": 32,
+      "minimum_standardized_eigenvalue": 0.030002518024950433,
+      "maximum_standardized_eigenvalue": 5.178930307784843
+    },
+    {
+      "seed": 2943,
+      "statistics_sha256": "3720f94cd02b902aab9b112989f7e9d5e155ccde47b07505810b8c58edaf09ee",
+      "training_exposures": 51200,
+      "label_prior_brier": 0.9408387977600098,
+      "unregularized_raw_affine_residual_from_eigendecomposition": 0.8318196147212297,
+      "independent_dense_solve_residual": 0.8318196147212296,
+      "dense_solve_absolute_difference": 1.1102230246251565e-16,
+      "selected_regularizer": 1e-06,
+      "saved_ridge_training_raw_surrogate_brier": 0.8318196147279835,
+      "saved_ridge_minus_unregularized_raw_residual": 6.753819725702215e-12,
+      "retained_centered_rank": 32,
+      "minimum_standardized_eigenvalue": 0.01606050211192529,
+      "maximum_standardized_eigenvalue": 4.681317536387148
+    },
+    {
+      "seed": 2944,
+      "statistics_sha256": "233175193a611afd65d6e85d47309479e6727eb28bab4409c18d8d3b1803c9e6",
+      "training_exposures": 51200,
+      "label_prior_brier": 0.9387269256591797,
+      "unregularized_raw_affine_residual_from_eigendecomposition": 0.8240279415535957,
+      "independent_dense_solve_residual": 0.8240279415535956,
+      "dense_solve_absolute_difference": 1.1102230246251565e-16,
+      "selected_regularizer": 1e-06,
+      "saved_ridge_training_raw_surrogate_brier": 0.824027941559819,
+      "saved_ridge_minus_unregularized_raw_residual": 6.2232441422338525e-12,
+      "retained_centered_rank": 32,
+      "minimum_standardized_eigenvalue": 0.023964037478997478,
+      "maximum_standardized_eigenvalue": 6.408033907840898
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "interpretation": [
+    "Numerical minimum of the raw affine squared surrogate on the actual 51200 retained training exposures.",
+    "No hidden rows or labels were fabricated. The source NPZ identities match the retained original artifact.",
+    "Dense unstandardized solves independently check standardized eigendecomposition on these full-rank moments.",
+    "The saved selected ridge raw training loss exceeds this numerical minimum by 4.2e-12 to 6.8e-12. More solving of this same fixed affine objective has almost no remaining training loss gain.",
+    "This is not a probability-head, validation/test, population Bayes, end-to-end HCSN, or foundation-model lower bound.",
+    "Projected probability calibration, nonlinear readout classes and changed encoders remain outside this calculation."
+  ],
+  "production_adoption": false,
+  "useful_work_reward": false
+}

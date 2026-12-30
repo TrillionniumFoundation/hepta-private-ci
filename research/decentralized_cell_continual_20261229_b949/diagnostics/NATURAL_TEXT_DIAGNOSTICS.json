@@ -1,0 +1,344 @@
+{
+  "schema": "hepta.representation-sufficiency.natural-text.v1",
+  "source": {
+    "name": "public-source-pg11.txt",
+    "bytes": 174311,
+    "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+  },
+  "parser": {
+    "name": "corpus.py",
+    "bytes": 4924,
+    "sha256": "62eddb7af667ad14783b1a55980739dfb5e336128d7ecf241d21435043fa2285"
+  },
+  "chapter_partition": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation": [
+      9,
+      10
+    ],
+    "test": [
+      11,
+      12
+    ]
+  },
+  "partition_ids": {
+    "unique_observations": 12,
+    "independence_verified": false
+  },
+  "history_lengths_predeclared": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "chunk_reset_length": 64,
+  "targets_shared_by_all_history_lengths": true,
+  "rows": [
+    {
+      "history_bytes": 1,
+      "train_empirical_oracle": {
+        "observations": 104061,
+        "distinct_keys": 74,
+        "singleton_keys": 3,
+        "singleton_record_fraction": 2.8829244385504656e-05,
+        "conflicting_keys": 69,
+        "records_in_conflicting_keys": 99894,
+        "empirical_brier_floor": {
+          "numerator": "2836339677915074839875765976938379686453554317458861253360197027614869002222097",
+          "denominator": "3553522051322262893734411313172015340185945574198846221308710545216574042035000",
+          "value": 0.7981770302676678
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "11107",
+          "denominator": "34687",
+          "value": 0.3202064173898002
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "validation_empirical_oracle": {
+        "observations": 26149,
+        "distinct_keys": 73,
+        "singleton_keys": 1,
+        "singleton_record_fraction": 3.824238020574401e-05,
+        "conflicting_keys": 64,
+        "records_in_conflicting_keys": 24743,
+        "empirical_brier_floor": {
+          "numerator": "4446105832222592510899242669434061192469646297096017",
+          "denominator": "5696890095422653537293891754689283283941394335430400",
+          "value": 0.7804443753961405
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "8869",
+          "denominator": "26149",
+          "value": 0.3391716700447436
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "train_fitted_validation": {
+        "brier": 0.7941294937964563,
+        "nll_nats_per_byte": 2.328929153447904,
+        "accuracy": 0.32804313740487206,
+        "seen_train_context_fraction": 0.9997705457187656,
+        "stored_train_contexts": 74,
+        "fit_targets": 104061,
+        "validation_targets": 26149,
+        "smoothing_per_class": 0.1,
+        "unseen_context_fallback": "train-only current-byte counts, otherwise uniform",
+        "matched_hcsn_parameter_or_exposure_budget": false
+      }
+    },
+    {
+      "history_bytes": 2,
+      "train_empirical_oracle": {
+        "observations": 104061,
+        "distinct_keys": 1138,
+        "singleton_keys": 181,
+        "singleton_record_fraction": 0.001739364411258781,
+        "conflicting_keys": 756,
+        "records_in_conflicting_keys": 98335,
+        "empirical_brier_floor": {
+          "numerator": "5650262547756954266309721913991980237286973703727943647020149513437006962933708726183820997374492193549357107644133134453469283592586094085946174870023549",
+          "denominator": "8416619727825237878752942417714379329531590079528687754812900327486650519578418708179895953394921776191869026197309607905145783075795658337962731107347000",
+          "value": 0.6713220663964724
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "15993",
+          "denominator": "34687",
+          "value": 0.461066105457376
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "validation_empirical_oracle": {
+        "observations": 26149,
+        "distinct_keys": 866,
+        "singleton_keys": 178,
+        "singleton_record_fraction": 0.006807143676622433,
+        "conflicting_keys": 522,
+        "records_in_conflicting_keys": 23873,
+        "empirical_brier_floor": {
+          "numerator": "50759793922131629274736207382901423282188139500247469208311952055515927",
+          "denominator": "81109784392296365319345343693083403377654986055645545857279359559865595",
+          "value": 0.6258159148423613
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "12988",
+          "denominator": "26149",
+          "value": 0.49669203411220314
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "train_fitted_validation": {
+        "brier": 0.7036338212926005,
+        "nll_nats_per_byte": 2.055159403255302,
+        "accuracy": 0.44487360893342004,
+        "seen_train_context_fraction": 0.9948372786722246,
+        "stored_train_contexts": 1138,
+        "fit_targets": 104061,
+        "validation_targets": 26149,
+        "smoothing_per_class": 0.1,
+        "unseen_context_fallback": "train-only current-byte counts, otherwise uniform",
+        "matched_hcsn_parameter_or_exposure_budget": false
+      },
+      "train_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "23072770561360863918054211853822467391259329145172725824534771179219413834052895867328444857185798010419150635879569243461579394941475216540490561827474407758491305564067296563579935059267",
+          "denominator": "181883072268171139231518640537638414019830192874155890189237008885087779490749148445656547036910444959664892809009419444042438784293284694830266609559372358402703108965429998920114703391250",
+          "value": 0.12685496387119535
+        },
+        "generalization_gain_claimed": false
+      },
+      "validation_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "302065885285956946108044711149074666046220959999205828308747721046257936390648460944904132547",
+          "denominator": "1953494746078128690440910276350620973790702911938017482665363740865781021001897400147457414400",
+          "value": 0.15462846055377927
+        },
+        "generalization_gain_claimed": false
+      }
+    },
+    {
+      "history_bytes": 4,
+      "train_empirical_oracle": {
+        "observations": 104061,
+        "distinct_keys": 16412,
+        "singleton_keys": 6772,
+        "singleton_record_fraction": 0.06507721432621251,
+        "conflicting_keys": 5737,
+        "records_in_conflicting_keys": 74660,
+        "empirical_brier_floor": {
+          "numerator": "22029789152399170455265260416294393883872592375468339505210089457454561310854303",
+          "denominator": "54488818290744730504498538477942722260873774319088913054603843119141620188897600",
+          "value": 0.40429926438946223
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "23525",
+          "denominator": "34687",
+          "value": 0.678207974168997
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "validation_empirical_oracle": {
+        "observations": 26149,
+        "distinct_keys": 7818,
+        "singleton_keys": 4252,
+        "singleton_record_fraction": 0.16260660063482352,
+        "conflicting_keys": 1965,
+        "records_in_conflicting_keys": 14773,
+        "empirical_brier_floor": {
+          "numerator": "40825328529846056941054661988385607",
+          "denominator": "134488663278479872139660599166650200",
+          "value": 0.30355962751530075
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "19714",
+          "denominator": "26149",
+          "value": 0.7539102833760373
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "train_fitted_validation": {
+        "brier": 0.6940935145689122,
+        "nll_nats_per_byte": 2.383757513015582,
+        "accuracy": 0.5527171211136181,
+        "seen_train_context_fraction": 0.8830165589506291,
+        "stored_train_contexts": 16412,
+        "fit_targets": 104061,
+        "validation_targets": 26149,
+        "smoothing_per_class": 0.1,
+        "unseen_context_fallback": "train-only current-byte counts, otherwise uniform",
+        "matched_hcsn_parameter_or_exposure_budget": false
+      },
+      "train_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "33390118802388082693857721374045566591717404696288103686801891405485107664421350792079403603570451314730543918241",
+          "denominator": "84772794239705669936158709894335659476452731036271649994771550600835559597450349009377129265300049192993913480000",
+          "value": 0.39387776587820555
+        },
+        "generalization_gain_claimed": false
+      },
+      "validation_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "10976413124743196751402898026843528689045307030991289587785626651",
+          "denominator": "23016909585638280656752233089959462129402335677388009929922796800",
+          "value": 0.47688474788083984
+        },
+        "generalization_gain_claimed": false
+      }
+    },
+    {
+      "history_bytes": 8,
+      "train_empirical_oracle": {
+        "observations": 104061,
+        "distinct_keys": 68609,
+        "singleton_keys": 55362,
+        "singleton_record_fraction": 0.5320148758901029,
+        "conflicting_keys": 5438,
+        "records_in_conflicting_keys": 24748,
+        "empirical_brier_floor": {
+          "numerator": "1375795931081307029134381571133625651",
+          "denominator": "10250198414698923414814939750737846000",
+          "value": 0.13422139508132808
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "92107",
+          "denominator": "104061",
+          "value": 0.8851250708718924
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "validation_empirical_oracle": {
+        "observations": 26149,
+        "distinct_keys": 19309,
+        "singleton_keys": 16665,
+        "singleton_record_fraction": 0.6373092661287239,
+        "conflicting_keys": 984,
+        "records_in_conflicting_keys": 4034,
+        "empirical_brier_floor": {
+          "numerator": "92064068557351",
+          "denominator": "1071376682611560",
+          "value": 0.0859306255694664
+        },
+        "empirical_accuracy_ceiling": {
+          "numerator": "24189",
+          "denominator": "26149",
+          "value": 0.9250449347967418
+        },
+        "scope": "empirical distribution; any predictor using only this complete key",
+        "population_lower_bound": false
+      },
+      "train_fitted_validation": {
+        "brier": 0.8096765084448976,
+        "nll_nats_per_byte": 2.6755231160163797,
+        "accuracy": 0.4381429500172091,
+        "seen_train_context_fraction": 0.4078932272744656,
+        "stored_train_contexts": 68609,
+        "fit_targets": 104061,
+        "validation_targets": 26149,
+        "smoothing_per_class": 0.1,
+        "unseen_context_fallback": "train-only current-byte counts, otherwise uniform",
+        "matched_hcsn_parameter_or_exposure_budget": false
+      },
+      "train_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "11575061796636902992557339158375485337423197925277955926531101291743036582961909108813",
+          "denominator": "17433486792213687377825784807727764786553404152434610391738779908358336619298617090000",
+          "value": 0.6639556351863397
+        },
+        "generalization_gain_claimed": false
+      },
+      "validation_refinement_from_current_byte": {
+        "empirical_oracle_gain": {
+          "numerator": "7481871038269909057572221875686642023786622348180878707",
+          "denominator": "10772819170444237839022749308117434689933176688298886400",
+          "value": 0.6945137498266741
+        },
+        "generalization_gain_claimed": false
+      }
+    }
+  ],
+  "evaluation_test_chapters_scored": false,
+  "automatic_candidate_selection": false,
+  "production_adoption": false,
+  "useful_work_reward": false,
+  "interpretation": [
+    "Actual public text, not generated tasks or user-agent trajectories.",
+    "Oracle floors fit labels of their own observed split.",
+    "Predictive controls fit training labels only; all four are reported, none selected.",
+    "Singleton training floors do not establish generalization.",
+    "History keys are not HCSN hidden states or its complete observable input.",
+    "Full source identity was checked; test targets were never scored.",
+    "This previously studied text supports exploration, not a new blind evaluation."
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "diagnostic_sources": [
+    {
+      "name": "sufficiency.py",
+      "bytes": 10199,
+      "sha256": "75c013290ea9189c5678d8fdac1b0d1b1dc1018b89cea11b2068dc3a9ccb5b0b"
+    },
+    {
+      "name": "run_diagnostics.py",
+      "bytes": 8795,
+      "sha256": "a927d3a7fe44a932d6865edc8f097753591809262ea3c4c3214d4f99be07c5b8"
+    }
+  ]
+}

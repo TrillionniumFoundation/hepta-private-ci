@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.representation-sufficiency.moments.v1",
+  "input": {
+    "name": "ridge_statistics_2943.npz",
+    "bytes": 22750,
+    "sha256": "3720f94cd02b902aab9b112989f7e9d5e155ccde47b07505810b8c58edaf09ee"
+  },
+  "data_role": "exploratory diagnostic",
+  "numeric_moments": {
+    "observations": 51200,
+    "retained_centered_rank": 32,
+    "standardized_gram_eigenvalues": [
+      0.01606050211192529,
+      0.03829011956823259,
+      0.05303828443388221,
+      0.06290992897464243,
+      0.07002657382940664,
+      0.08233727386036271,
+      0.08359957473540393,
+      0.10924117489551487,
+      0.1509758883309108,
+      0.1693054636951805,
+      0.223321615157634,
+      0.2558011685403319,
+      0.26451664058766444,
+      0.3014510443753713,
+      0.3577960110622536,
+      0.4105240676701457,
+      0.45215927586944726,
+      0.5213491921958664,
+      0.598567965900365,
+      0.7047398950476287,
+      0.8794562398073313,
+      0.9997396535534714,
+      1.1288041507927375,
+      1.1486461557007666,
+      1.3872000851434267,
+      1.7527373796639256,
+      1.9287778082291314,
+      2.2888815102771427,
+      2.8910449657897708,
+      3.636031735744388,
+      4.351351118068594,
+      4.681317536387148
+    ],
+    "eigen_cutoff": 3.3262761692662565e-14,
+    "raw_affine_retained_subspace_residual": 0.8318196147212297,
+    "cross_outside_retained_range_norm": 4.51192250887998e-16,
+    "collision_floor_available": false,
+    "exact_linear_lower_bound_claimed": false,
+    "scope": "floating centered moments; raw affine scores, no nonlinear probability map"
+  },
+  "source_hidden_rows_available": false,
+  "production_adoption": false,
+  "useful_work_reward": false,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "diagnostic_sources": [
+    {
+      "name": "sufficiency.py",
+      "bytes": 10199,
+      "sha256": "75c013290ea9189c5678d8fdac1b0d1b1dc1018b89cea11b2068dc3a9ccb5b0b"
+    },
+    {
+      "name": "run_diagnostics.py",
+      "bytes": 8795,
+      "sha256": "a927d3a7fe44a932d6865edc8f097753591809262ea3c4c3214d4f99be07c5b8"
+    }
+  ]
+}
