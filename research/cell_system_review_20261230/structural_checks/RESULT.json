@@ -1,0 +1,30 @@
+{
+  "base": "adb081b28a1daa46552f022510e37db7a520270b",
+  "checks": [
+    {
+      "name": "module_registry",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/hepta_module_registry.py",
+        "--strict",
+        "--pretty"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.5885903369999141
+    },
+    {
+      "name": "development_docs",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/hepta-docs.py",
+        "verify",
+        "--profile",
+        "development"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.8600512839984731
+    }
+  ]
+}
