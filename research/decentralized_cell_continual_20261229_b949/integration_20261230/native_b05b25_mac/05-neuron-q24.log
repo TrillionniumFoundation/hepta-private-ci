@@ -1,0 +1,260 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling codex-hepta-infer-core v0.0.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/hepta-neuron)
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:147:5
+    |
+147 |     assert_eq!(
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:157:5
+    |
+157 |     assert_eq!(rebuilt.solution(), direct.solution());
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:158:5
+    |
+158 |     assert_eq!(
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:162:5
+    |
+162 |     assert_eq!(rebuilt.window().statistics().expect("retained source").sample_count(), 1);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:163:5
+    |
+163 |     assert_eq!(rebuilt.anchor_declaration(), campaign.anchor_declaration());
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:164:5
+    |
+164 |     assert_eq!(rebuilt.step_squared_l2_q48(), 1);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:165:5
+    |
+165 |     assert_eq!(rebuilt.head().generation().get(), 9);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:169:5
+    |
+169 |     assert_eq!((old_logit, new_logit), (0, 3));
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:170:5
+    |
+170 |     assert_eq!(
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:180:5
+    |
+180 |     assert_eq!(rebuilt.authority(), AuthorityPosture::DENY_ALL);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:181:5
+    |
+181 |     assert_eq!(first.window().statistics().expect("unchanged parent").sample_count(), 1);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+error[E0659]: `assert_eq` is ambiguous
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:182:5
+    |
+182 |     assert_eq!(first.head().generation().get(), 8);
+    |     ^^^^^^^^^ ambiguous name
+    |
+    = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+   --> hepta-neuron/src/anchored_head_campaign_quantization_tests.rs:4:5
+    |
+  4 | use super::*;
+    |     ^^^^^^^^
+    = help: consider adding an explicit import of `assert_eq` to disambiguate
+    = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to the macro defined here
+   --> /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    |
+162 |     pub use super::v1::*;
+    |             ^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0659`.
+error: could not compile `codex-hepta-neuron` (lib test) due to 12 previous errors
+error: command `/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo '--color=never' test --manifest-path /Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/Cargo.toml --no-run --message-format json-render-diagnostics --package codex-hepta-neuron --lib` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

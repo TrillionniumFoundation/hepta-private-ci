@@ -1,0 +1,92 @@
+{
+  "head": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+  "tree": "07a27b662c6b43e68dc807b2ea6dc5eeb610bada",
+  "evidence_directory": "research/decentralized_cell_continual_20261229_b949/integration_20261230/native_b05b25_mac",
+  "commands": [
+    [
+      "01-artifact-registry",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--lib",
+        "-E",
+        "test(registry::tests)",
+        "--success-output",
+        "final"
+      ]
+    ],
+    [
+      "02-learning-artifacts",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--success-output",
+        "final"
+      ]
+    ],
+    [
+      "03-agentd-lib",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ]
+    ],
+    [
+      "04-agentd-owner-publication",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "cell_head_publication",
+        "--test",
+        "cell_head_update_publication",
+        "--test",
+        "cell_head_trajectory_publication",
+        "--test",
+        "cell_head_campaign_publication",
+        "--test",
+        "terminal_cell_owner",
+        "--test",
+        "decision_replay_binding"
+      ]
+    ],
+    [
+      "05-neuron-q24",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "-E",
+        "test(source_exact_rebuild_can_raise_q24_loss_without_granting_use_or_reward)"
+      ]
+    ],
+    [
+      "06-bellman-operator",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ]
+    ]
+  ],
+  "versions": {
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "just": "just 1.58.0",
+    "nextest": "cargo-nextest 0.9.146\nrelease: 0.9.146\nhost: aarch64-apple-darwin"
+  },
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "started_utc": "2026-12-30T20:19:33.744715+00:00",
+  "failure_policy": "record every stage, then continue independent scopes; do not alter repository timeout limits"
+}
