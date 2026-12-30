@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.v2-owner-io-static-audit.v1",
+  "source_commit": "7a9430da1589a6ed6802a0c65159cb0881472d06",
+  "parent_document_commit": "7bfba49c317c788f0df3ace89758373b6d904724",
+  "review_kind": "source-only",
+  "native_tests_run_by_this_review": false,
+  "performance_measurements_run": false,
+  "limits": {
+    "dag_nodes": 256,
+    "dag_edges": 4096,
+    "manifest_bytes": 65536,
+    "manifest_sources": 64,
+    "manifest_lineage_digests": 1024,
+    "manifest_parents": 64,
+    "registry_records": 4096,
+    "valid_head_records": 4096,
+    "checkpoint_and_head_bytes": 16384,
+    "registry_snapshot_bytes": 8388608,
+    "checkpoint_directory_entries": null,
+    "head_directory_total_entries": null
+  },
+  "successful_dag_record_reads_max": 1536,
+  "successful_dag_encoded_read_bytes_max": 37748736,
+  "whole_predict_fixed_io_bound_established": false,
+  "whole_predict_record_reads_expression": "H+C+6V+a+1",
+  "whole_predict_accepted_record_bytes_expression": "16384*(H+C+5V+a)+65536*V+8388608",
+  "additional_directory_enumeration_expression": "J_h+J_t",
+  "whole_predict_expression_scope": "writer service CellHead predict; no cold-load extra snapshot/payload; a=0 or 1 independent head floor",
+  "costs": {
+    "graph": "O((V+E) log(V+1)) plus registration queries",
+    "registry_event_binding": "O(VR)",
+    "registry_replay_worst_single_parent_chain": "O(R^2 log(R+1))"
+  },
+  "semantics": {
+    "ancestry": "same kind/objective version ancestry only",
+    "datasets": "exact retained target source set",
+    "artifact_state": "all actual parent edges",
+    "production_lifecycle_publisher": false,
+    "serving_adoption": false
+  },
+  "files": {
+    "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs": {
+      "blob_sha": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e"
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+      "blob_sha": "fb9b143c3b14f29416c1603b37260f8e2bd56d7f"
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service.rs": {
+      "blob_sha": "1b91e09dbe53bd2f618cc4083b8ae7051a658f5e"
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_dependency_view.rs": {
+      "blob_sha": "901cdb7ddaf1897b1167284a0514b1da4fc46407"
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs": {
+      "blob_sha": "56ff2c9f00a5139269dfedc61f639505332d64e9"
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs": {
+      "blob_sha": "0435b1dd49266bddbdf66a11e4c55370c62c962c"
+    },
+    "codex-rs/hepta-learning-artifacts/src/storage.rs": {
+      "blob_sha": "83c8c7ac939d059e024728343a9bb728ac7fa23f"
+    },
+    "codex-rs/hepta-learning-artifacts/src/registry.rs": {
+      "blob_sha": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42"
+    },
+    "codex-rs/hepta-learning-artifacts/src/pinned.rs": {
+      "blob_sha": "a4f6a2cd5a9c5a2496e1f272c49c20a341464fea"
+    },
+    "codex-rs/hepta-learning-artifacts/src/limits.rs": {
+      "blob_sha": "dd29d690593f07fbe7a4596cda209a4e24263ebc"
+    },
+    "codex-rs/hepta-learning-artifacts/src/closure_v2.rs": {
+      "blob_sha": "a847dcd71b355b05f36107de491bdbee8559d3d5"
+    },
+    "codex-rs/hepta-agentd/src/cell_head_publication.rs": {
+      "blob_sha": "743589053bb346f56ad1ed002f66e19adc63f5c2"
+    }
+  }
+}
