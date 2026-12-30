@@ -18,6 +18,10 @@ use crate::RegistrySnapshotReceipt;
 use crate::read_candidate_payload;
 use crate::read_registry_snapshot;
 
+#[path = "pinned_v2.rs"]
+mod current_v2;
+pub use current_v2::load_pinned_candidate_v2;
+
 /// A complete candidate pin supplied with an independently retained snapshot
 /// receipt. The receipt must not be reconstructed from the file being checked.
 #[derive(Clone, Debug, Eq, PartialEq)]

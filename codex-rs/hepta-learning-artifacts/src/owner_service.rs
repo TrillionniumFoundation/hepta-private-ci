@@ -35,6 +35,11 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_dependency_view.rs"]
+mod dependency_view;
+pub use dependency_view::ArtifactDependencyErrorV2;
+pub use dependency_view::VerifiedCurrentArtifactViewV2;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -203,6 +208,26 @@ impl LearningArtifactOwnerService {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict.into());
         }
         Ok(self.host.revalidate_current_registry_view(view, now)?)
+    }
+
+    /// Read the exact target and every declared parent from original owner
+    /// bodies. Missing legacy bodies and incomplete graphs fail closed.
+    pub fn current_artifact_view_v2(
+        &self,
+        artifact_id: &StableId,
+        now: u64,
+    ) -> Result<VerifiedCurrentArtifactViewV2, LearningArtifactOwnerServiceError> {
+        dependency_view::read(self, artifact_id, now)
+    }
+
+    /// Recheck exact owner state and retained target datasets with the trusted
+    /// clock sampled after waits and before read-only consumption.
+    pub fn revalidate_current_artifact_view_v2(
+        &self,
+        view: &VerifiedCurrentArtifactViewV2,
+        now: u64,
+    ) -> Result<(), LearningArtifactOwnerServiceError> {
+        dependency_view::revalidate(self, view, now)
     }
 
     #[must_use]
@@ -773,6 +798,7 @@ const fn phase_rank(phase: ArtifactPublicationPhaseV1) -> u8 {
 
 #[derive(Debug)]
 pub enum LearningArtifactOwnerServiceError {
+    Dependency(ArtifactDependencyErrorV2),
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
     InvalidConfiguration,
