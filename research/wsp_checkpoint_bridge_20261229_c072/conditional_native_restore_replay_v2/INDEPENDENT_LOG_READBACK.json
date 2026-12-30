@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.wsp.conditional-restore-v2-independent-log-readback.v1",
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "new_mutations": 0,
+  "event_rows": 43,
+  "event_sequence_and_timestamps_ordered": true,
+  "actual_abi_records_read": 15,
+  "abi_counts": {
+    "price_group_begin": 2,
+    "price_row_first": 6,
+    "price_group_add": 6,
+    "price_quality_decide": 1
+  },
+  "per_call_checks": [
+    {
+      "call": 1,
+      "function": "price_group_begin",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 2,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 3,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 4,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 5,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 6,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 7,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 8,
+      "function": "price_group_begin",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 9,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 10,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 11,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 12,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 13,
+      "function": "price_row_first",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 14,
+      "function": "price_group_add",
+      "arguments_and_return_match_independent_readback": true
+    },
+    {
+      "call": 15,
+      "function": "price_quality_decide",
+      "arguments_and_return_match_independent_readback": true
+    }
+  ],
+  "row_predictions_readback": [
+    {
+      "group": "child",
+      "measurement_index": 0,
+      "label": 3,
+      "winner": 0,
+      "correct": false
+    },
+    {
+      "group": "child",
+      "measurement_index": 15,
+      "label": 3,
+      "winner": 5,
+      "correct": false
+    },
+    {
+      "group": "child",
+      "measurement_index": 31,
+      "label": 1,
+      "winner": 0,
+      "correct": false
+    },
+    {
+      "group": "unprotected_direct_guarded_ball",
+      "measurement_index": 0,
+      "label": 3,
+      "winner": 0,
+      "correct": false
+    },
+    {
+      "group": "unprotected_direct_guarded_ball",
+      "measurement_index": 15,
+      "label": 3,
+      "winner": 5,
+      "correct": false
+    },
+    {
+      "group": "unprotected_direct_guarded_ball",
+      "measurement_index": 31,
+      "label": 1,
+      "winner": 0,
+      "correct": false
+    }
+  ],
+  "final_decision_word_hex": "0000000703000000",
+  "decision_status": 0,
+  "known_fixture_correct_counts": [
+    0,
+    0
+  ],
+  "ordered_stages": {
+    "candidate_verified": 6,
+    "quality_decision": 37,
+    "restore_branch_selected": 38,
+    "restore_dispatched": 39,
+    "restore_bytes_verified": 41,
+    "normal_eof": 42,
+    "terminal": 43
+  },
+  "source_and_input_identity_records_unchanged": 22,
+  "native_receipt_readback": {
+    "native_patch": {
+      "artifact_id": "wa1_a67e359966b102ae1107c9b898dd60a266103b2575b636a62f0631d6ab7ab4de",
+      "kind": "patch",
+      "sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68",
+      "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "source_modified": false,
+      "reused": false,
+      "behavior_evaluated": false,
+      "production_eligible": false,
+      "byte_length": 9988,
+      "changed_bytes": 3022
+    },
+    "native_restore": {
+      "artifact_id": "wa1_2cc2cfc776f98b0ca1f186b8a5f9b261953b4a27f1615b5a5e70929fe7aeec48",
+      "kind": "restore",
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "source_sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68",
+      "source_modified": false,
+      "reused": false,
+      "behavior_evaluated": false,
+      "production_eligible": false,
+      "byte_length": 9988,
+      "changed_bytes": 3022
+    }
+  },
+  "bound_files": {
+    "PROTOCOL.json": {
+      "bytes": 9891,
+      "sha256": "d537890d8bd066f48e57dfd0d4e7774e989018ed8e3dff8519d160936b9a9359"
+    },
+    "RESULT.public.json": {
+      "bytes": 18024,
+      "sha256": "7ccf5b7488124bc456b0f59187178ba99c24cafc5ea6cbcee8fd75fb1fd743e1"
+    },
+    "EVENTS.public.ndjson": {
+      "bytes": 9976,
+      "sha256": "e34c9ab2b1fa1e819d8edd2eb2fce84f484730b22dbceab9a6eb40a76d0d3529"
+    },
+    "QUALITY_DECISION.public.json": {
+      "bytes": 418,
+      "sha256": "19c928e8d0d4843e46dda3f342e2462037572e7ccc21396140ca66df40464f82"
+    }
+  },
+  "scope": "Read existing log and RPC bytes; independently decode already emitted ABI arguments/results without loading ELF, model or harness."
+}
