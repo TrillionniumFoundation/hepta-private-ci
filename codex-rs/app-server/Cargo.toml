@@ -27,9 +27,15 @@ workspace = true
 [features]
 default = []
 hia-native = [
+    "codex-arg0/hia-native",
     "codex-cloud-config/hia-native",
     "codex-core/hia-native",
+    "codex-goal-extension/hia-native",
     "codex-hepta-memory/hia-native",
+    "codex-hepta-memory-extension/hia-native",
+    "codex-memories-extension/hia-native",
+    "codex-memories-write/hia-native",
+    "codex-utils-cli/hia-native",
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/app-thread-status",
 ]

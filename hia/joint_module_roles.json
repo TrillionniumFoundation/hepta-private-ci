@@ -5416,6 +5416,69 @@
           "package": "codex-models-manager",
           "path": "codex-rs/models-manager",
           "link_feature": "model-cache-freshness"
+        },
+        {
+          "package": "codex-core",
+          "path": "codex-rs/core",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-cache-freshness"
+        },
+        {
+          "package": "codex-app-server",
+          "path": "codex-rs/app-server",
+          "via": [
+            {
+              "package": "codex-core",
+              "path": "codex-rs/core"
+            },
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-cache-freshness"
+        },
+        {
+          "package": "codex-exec",
+          "path": "codex-rs/exec",
+          "via": [
+            {
+              "package": "codex-core",
+              "path": "codex-rs/core"
+            },
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-cache-freshness"
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-cache-freshness"
+        },
+        {
+          "package": "codex-tui",
+          "path": "codex-rs/tui",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-cache-freshness"
         }
       ],
       "raw_abi_gate": "test_model_cache_freshness_abi.py",
@@ -5541,6 +5604,95 @@
       "source_sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
       "authored_from_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
       "historical_qualification_transferred": false
+    },
+    {
+      "abi_contract": "hia/model_metadata_lookup.buffer_contract.json",
+      "authored_from_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+      "consumer_packages": [
+        {
+          "link_feature": "model-metadata-lookup",
+          "package": "codex-models-manager",
+          "path": "codex-rs/models-manager"
+        },
+        {
+          "package": "codex-core",
+          "path": "codex-rs/core",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-metadata-lookup"
+        },
+        {
+          "package": "codex-app-server",
+          "path": "codex-rs/app-server",
+          "via": [
+            {
+              "package": "codex-core",
+              "path": "codex-rs/core"
+            },
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-metadata-lookup"
+        },
+        {
+          "package": "codex-exec",
+          "path": "codex-rs/exec",
+          "via": [
+            {
+              "package": "codex-core",
+              "path": "codex-rs/core"
+            },
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-metadata-lookup"
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-metadata-lookup"
+        },
+        {
+          "package": "codex-tui",
+          "path": "codex-rs/tui",
+          "via": [
+            {
+              "package": "codex-models-manager",
+              "path": "codex-rs/models-manager"
+            }
+          ],
+          "link_feature": "model-metadata-lookup"
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/model_metadata_lookup.hepta",
+      "historical_qualification_transferred": false,
+      "module": "model_metadata_lookup",
+      "production_entry": "construct_model_info_from_candidates: full-query longest prefix first; one eligible namespace retry only after no direct match. Preserve the original complete ModelInfo construction and overrides.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_model_metadata_lookup_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
+      "source_revision": "a339c923deb7bd548a2a295bc2d1d334860f5eac",
+      "source_sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2"
     }
   ],
   "platform_components": [
