@@ -1,0 +1,695 @@
+{
+  "schema": "hepta.cell.frozen-native-graph-replay.v1",
+  "status": "passed",
+  "host": {
+    "system": "linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "native_execution": true,
+  "graph_runs": 32,
+  "transitions": 13440,
+  "new_native_graph_calls": 53760,
+  "new_native_abort_probes": 0,
+  "pinned_inputs": {
+    "native.so": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31",
+    "canonical.core.json": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+    "NATIVE_EVIDENCE.json": "0c7b042bd2c4d17d7144d42522bf175aa307c2c66c86675041d31a70576150c8",
+    "CMOV_REVIEW.json": "31f80df4c1a533444c7e674fbaea42b691920a86564aad1f14a0a011dbe51b4c"
+  },
+  "frozen_archive_sha256": "8f9ce84c8a815fbed943225ddab1471c6e615686b2ae677d750896366f058654",
+  "source_sha256": "f5bfb296129b3cadd8deca7955c2213aec23dfe2ac41d4b4b590a5af71194fb5",
+  "graph_sources": {
+    "gain_bounds.py": {
+      "bytes": 7881,
+      "sha256": "8daf68668902208e48ce5d1846c7b25dee0e2817674b1cca8021e0282488e246"
+    },
+    "qualify.py": {
+      "bytes": 4218,
+      "sha256": "c8e8925885c528f50865e5bc99b32fcb51018da01e305183f34c6c2669ab1e96"
+    },
+    "test_gain_bounds.py": {
+      "bytes": 5776,
+      "sha256": "f8d7bfab2f79887d428cdcf27a371707b7f657fe4d381295850c102db695c6dd"
+    },
+    "build_hia.py": {
+      "bytes": 5766,
+      "sha256": "0d37bc766aaf2082665bafad98d899fe23d9366afd34cad43b5883c503a167e2"
+    }
+  },
+  "native_trace_digests_match": true,
+  "native_history_consumed": true,
+  "event_snapshot_atomic": true,
+  "observation_format": "little-endian x,y,qx,qy,mode,noise,result; seven uint64 per call",
+  "observation_bytes": 3010560,
+  "observation_sha256": "bded7187b8edb8cf84c24f72b7d7ba784f63c8a246a87fd46d69149a11a0c59f",
+  "observation_gzip_sha256": "6c44c18aacae25069241b021e691ec752f59b81763b95482f4111ef9a1247940",
+  "native_call_wall_ns_including_ffi": 238840480,
+  "qualification_wall_ns": 9923765116,
+  "new_independent_native_refinement": false,
+  "rsi_improvement_established": false,
+  "performance_advantage_established": false,
+  "scope": "frozen synthetic comparison graph; Python host and qualified HIA scalar updates",
+  "results": [
+    {
+      "trace": "trace_0_0_synchronous.json.gz",
+      "seed": 0,
+      "max_delay": 0,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "2446b8a1122eb85fbf9498e0d2ac11525934e824584c582531cb1f3a2f3c0114",
+      "native_state_sha256": "e98d5e630c46fca2d1a50f0eccbcaf4041fe38192071d174c8e3dff193b8d68d",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "65984034628166310614980878183186827882622887059903637581832727695017436103203869745173411937808007826155103265753611910052580466237264765037267699742753582935444106896959357491465025119751336125608191615626533378126932965175702625949669784365022790337703/1832889850782397517082802171755189663406191307018921761884252780947908096342585866198098193012776216027479008590015982084761399088452696108828481666660133095712823955710669574545075280734654641679682560526831695838459555430831205351382962374814354898944",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "79691783/88080393",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_0_round_robin.json.gz",
+      "seed": 0,
+      "max_delay": 0,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "fe463c3e7f01a2aaf6a7bf5226a6021fede0d5e756dfa37af2d5e93551882d2a",
+      "native_state_sha256": "97c0133ec618fa7478382b0ac4cff8b299090e9f29410a42cbae61a29f74bf67",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "13207661413572425342042166302342012103/332306998946228968225951765070086144",
+        "final_normalized_error": "23",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_1_synchronous.json.gz",
+      "seed": 0,
+      "max_delay": 1,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "b9f84181a64f806da88a341159f3ea5da173ff3d8cc4d6d41fa85ed189039ea9",
+      "native_state_sha256": "7f05c906f420c70f21e653393d7ce48c523ebe8a57252634929c7dcc7a503a35",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "97476668933934897408895589844347259136973792272663738532361653412117067300657354862916500546686924581216115614160355913067155813/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "318767396/352321863",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_1_round_robin.json.gz",
+      "seed": 0,
+      "max_delay": 1,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "a15e8403517fa1d93f71072da55480ba2280e48bb4ba753ba62fee265fe47d1a",
+      "native_state_sha256": "36f3503348e9900096e9fe79630e247904b2a5fa9e911f9d931ff54296d351cb",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "1488959905002163174372503717510669/20282409603651670423947251286016",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_3_synchronous.json.gz",
+      "seed": 0,
+      "max_delay": 3,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "fdc956275aa0080e71408dd7570290b118a1eb63088528d6c009a31dbd9eb47d",
+      "native_state_sha256": "51fb26da71fa8ee22c31e505eb09d53036d17e875f4d8fe90d397f1149533e8d",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "59238178771461930543751247787999329202123968092164660845385913245/1645504557321206042154969182557350504982735865633579863348609024",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "85983262/117440803",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_3_round_robin.json.gz",
+      "seed": 0,
+      "max_delay": 3,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "90eb5d972c39f2a3d0f137a34a96c8a9facfef37174140fc706c7f3f9b8070dd",
+      "native_state_sha256": "a981c60209f224e9dd78d2eea763b2bd7ceeda857c64bc268570238c51d8ca10",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "13546591280067501740115230679/19342813113834066795298816",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_9_synchronous.json.gz",
+      "seed": 0,
+      "max_delay": 9,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "797a6e2804d8151e8aab3b3231b0ad20126c636dc0e57294870e6f27f3a161b0",
+      "native_state_sha256": "ed3a9a4be81675fa21aac8ec393dec1e68dcaadf687ca00065fdeded12eb0005",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "13546654961919176280308290317/19342813113834066795298816",
+        "final_normalized_error": "19",
+        "peak_observed_to_bound_ratio": "85983379/117441385",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_0_9_round_robin.json.gz",
+      "seed": 0,
+      "max_delay": 9,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "58eed89c363241f0a4da3fad7257ef7036fb8d6e431949c43b55f67b44ac511d",
+      "native_state_sha256": "e79b9331dfcb101e0130f3db186eb175edacdd1e84368393b20d2e184f225688",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "298682281442545513677/4503599627370496",
+        "final_normalized_error": "119",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_0_synchronous.json.gz",
+      "seed": 1,
+      "max_delay": 0,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "6ece772f242da2d7e491f469e986aaf17c943ea92897226135435e7b62bf0e7e",
+      "native_state_sha256": "7b00cc68f7c7376e41a55429a0deeae58f176f61cc5fc3709085c160c867e04f",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "65984034628166310614980878183186827882622887059903637581832727695017436103203869745173411937808007826155103265753611910052580466237264765037267699742753582935444106896959357491465025119751336125608191615626533378126932965175702625949669784365022790337703/1832889850782397517082802171755189663406191307018921761884252780947908096342585866198098193012776216027479008590015982084761399088452696108828481666660133095712823955710669574545075280734654641679682560526831695838459555430831205351382962374814354898944",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "79691780/88080393",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_0_round_robin.json.gz",
+      "seed": 1,
+      "max_delay": 0,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "6893c2ad88eaeb3538c80e5d338feffbd6233c9d92a7b609486f95560e572bd4",
+      "native_state_sha256": "0ddddaed690c69026ace50558fbf3b54f6bf3d7cd0b6971936569bc4f0f16359",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "13207661413572425342042166302342012103/332306998946228968225951765070086144",
+        "final_normalized_error": "24",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_1_synchronous.json.gz",
+      "seed": 1,
+      "max_delay": 1,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "443cccc2077e64caccd7b7e0df1a2b549756355798f3adb8d9dc885676bfaf09",
+      "native_state_sha256": "5a05c4a79203bd41b813e18d529958e901dde5bffb640142c5fd6236ba725d61",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "97476668933934897408895589844347259136973792272663738532361653412117067300657354862916500546686924581216115614160355913067155813/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "106255808/117440621",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_1_round_robin.json.gz",
+      "seed": 1,
+      "max_delay": 1,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "e732bab9a8a6b59a508a55cba6a26a9bd04c2d5978c734503c4ef6413872b7b7",
+      "native_state_sha256": "2c1da49f2f97e9a6ae3ba8fcb07f2108d836389fd59aaf0bcd79e852dddb1e42",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "1488959905002163174372503717510669/20282409603651670423947251286016",
+        "final_normalized_error": "19",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_3_synchronous.json.gz",
+      "seed": 1,
+      "max_delay": 3,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "eb03027ac19420d923d3f196b9b0341d5bce74d74b58aae7e8144153b22a05c6",
+      "native_state_sha256": "aa1df2e8e8683f3f8c348513447fc2f43363f7e3b468b9ac7aa5f7d12fdd82eb",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "59238178771461930543751247787999329202123968092164660845385913245/1645504557321206042154969182557350504982735865633579863348609024",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "1122433257470133441180429951526105359095756193005568/1496733905667506724754911344662255951072571180307127",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_3_round_robin.json.gz",
+      "seed": 1,
+      "max_delay": 3,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "9e5af349843b95db019e90eda30115d233bf31a935cc53800aa5766a4f161714",
+      "native_state_sha256": "93a86974038582594afb714146a63af6f81d7938cdbdcb82fe09d8a501ed3487",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "13546591280067501740115230679/19342813113834066795298816",
+        "final_normalized_error": "21",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_9_synchronous.json.gz",
+      "seed": 1,
+      "max_delay": 9,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "abf91047aa9888b6d66147d58004f16823570fb2964b21a790ff89fd406cdc29",
+      "native_state_sha256": "4607142c780911f937153f023e8b40c33850df22ad160baaf0625ef37717559c",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "13546654961919176280308290317/19342813113834066795298816",
+        "final_normalized_error": "21",
+        "peak_observed_to_bound_ratio": "85983878/117441385",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_1_9_round_robin.json.gz",
+      "seed": 1,
+      "max_delay": 9,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "a4a96fb324944121ec265f85a112301a29c187a9400ec31cc0a8bebfeacf90f0",
+      "native_state_sha256": "1d60f71014de6646437853818f8323946cd32b3f2c50e1106fe5b81b4988e76f",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "298682281442545513677/4503599627370496",
+        "final_normalized_error": "129",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_0_synchronous.json.gz",
+      "seed": 17,
+      "max_delay": 0,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "ec711f67c7c6ec8c319f96604b801ce8e2ef180630270592614a24397d0370c3",
+      "native_state_sha256": "12b98c178e901de6c16799d808ae1da97884cee70a256e7c8c0e59cef7489ad1",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "65984034628166310614980878183186827882622887059903637581832727695017436103203869745173411937808007826155103265753611910052580466237264765037267699742753582935444106896959357491465025119751336125608191615626533378126932965175702625949669784365022790337703/1832889850782397517082802171755189663406191307018921761884252780947908096342585866198098193012776216027479008590015982084761399088452696108828481666660133095712823955710669574545075280734654641679682560526831695838459555430831205351382962374814354898944",
+        "final_normalized_error": "24",
+        "peak_observed_to_bound_ratio": "26563928/29360131",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_0_round_robin.json.gz",
+      "seed": 17,
+      "max_delay": 0,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "72eebe7ea97b127fc0187334dcff0f599b636fcd207a5bcae4892596b7ab23d6",
+      "native_state_sha256": "3090065ca7049d39dfc86fbe2712f6c14af07c2c1d0342d08454ede89b51f324",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "13207661413572425342042166302342012103/332306998946228968225951765070086144",
+        "final_normalized_error": "23",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_1_synchronous.json.gz",
+      "seed": 17,
+      "max_delay": 1,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "b218fc30bff25e6afb40365fd07ade65578773bb5c1273deb3b44be7d65fb05f",
+      "native_state_sha256": "30476c1796585f8b270a800d6c912eb0772cbe94fb04571482c21e3436e56e14",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "97476668933934897408895589844347259136973792272663738532361653412117067300657354862916500546686924581216115614160355913067155813/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+        "final_normalized_error": "25",
+        "peak_observed_to_bound_ratio": "293601584/352321863",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_1_round_robin.json.gz",
+      "seed": 17,
+      "max_delay": 1,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "37fe94b1e76af88bcc1b1077587e55004c121fe720b611ee1ec8c2c2b1cef8a6",
+      "native_state_sha256": "05a67f6799af0c20cd3230a76401efb59783a0fee84c053f06e63ac458abfbdc",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "1488959905002163174372503717510669/20282409603651670423947251286016",
+        "final_normalized_error": "19",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_3_synchronous.json.gz",
+      "seed": 17,
+      "max_delay": 3,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "83ab5d025d00c8f07709983ebc987b51a9080fb0cdd351276117ca820a1de0da",
+      "native_state_sha256": "7450339f1ba5b388eb6965ad937bfc9cb22961170ebf245c1c5b3acfff1d7ac8",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "59238178771461930543751247787999329202123968092164660845385913245/1645504557321206042154969182557350504982735865633579863348609024",
+        "final_normalized_error": "27",
+        "peak_observed_to_bound_ratio": "4936513671963618126464907547672051514948207596900739590045827072/6582019863495770060416805309777703244680440899129406760598434805",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_3_round_robin.json.gz",
+      "seed": 17,
+      "max_delay": 3,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "58b98e9b09b47a8d8d65e2687ba913bc3c964f9d80141b88802f0b092108aa97",
+      "native_state_sha256": "12b2ce3d357b205d5b3a500cfc0f826d1d6f2f3b504939051b2fa32ec636cbc0",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "13546591280067501740115230679/19342813113834066795298816",
+        "final_normalized_error": "24",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_9_synchronous.json.gz",
+      "seed": 17,
+      "max_delay": 9,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "7713991c6d47f66ecd743ed214262994cb6deac01521f68009e23628e586810a",
+      "native_state_sha256": "1e3dce017c4561602346652b45172ee9a78639192481b5c03ae7e6135a6029eb",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "13546654961919176280308290317/19342813113834066795298816",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "85983742/117441385",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_17_9_round_robin.json.gz",
+      "seed": 17,
+      "max_delay": 9,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "b9af2f1dd3840d80547979083b2ea3c0f4b9d1f369371b51946f1a1d77e8d329",
+      "native_state_sha256": "05d4712ce1cb74e14f4312b070f3e21bca80189c5daa8afe1fac6781fec51375",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "298682281442545513677/4503599627370496",
+        "final_normalized_error": "284",
+        "peak_observed_to_bound_ratio": "1",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_0_synchronous.json.gz",
+      "seed": 97,
+      "max_delay": 0,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "5d7643f347a03f25306d2ef20b5e14baa64077fc625f6d727f3a9d760d51585e",
+      "native_state_sha256": "4d9aee3a82c133bc0dd5aec12858eef46a3012ee5c0a63f6dd981553a875f87b",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "65984034628166310614980878183186827882622887059903637581832727695017436103203869745173411937808007826155103265753611910052580466237264765037267699742753582935444106896959357491465025119751336125608191615626533378126932965175702625949669784365022790337703/1832889850782397517082802171755189663406191307018921761884252780947908096342585866198098193012776216027479008590015982084761399088452696108828481666660133095712823955710669574545075280734654641679682560526831695838459555430831205351382962374814354898944",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "79691782/88080393",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_0_round_robin.json.gz",
+      "seed": 97,
+      "max_delay": 0,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "4c6fe7be607173f2eec91ee02873fa259a41f9ea37234cf97ce8d86c02162a06",
+      "native_state_sha256": "8b69b25f2fbe4b5bc0ff3676e03901f1a670e2fa43aa0fcf29bc5b6c9e046715",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440476",
+        "steady_radius": "36",
+        "final_envelope": "13207661413572425342042166302342012103/332306998946228968225951765070086144",
+        "final_normalized_error": "23",
+        "peak_observed_to_bound_ratio": "6/7",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_1_synchronous.json.gz",
+      "seed": 97,
+      "max_delay": 1,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "9574b3422963a42ee28f600a140a267946c2a6102b20c667f97142a8d2d717d2",
+      "native_state_sha256": "3868750f448b601ece953e5dc6df355664fddaa806df7716d8aadb82711dfc0d",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "97476668933934897408895589844347259136973792272663738532361653412117067300657354862916500546686924581216115614160355913067155813/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+        "final_normalized_error": "22",
+        "peak_observed_to_bound_ratio": "95770016/117440621",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_1_round_robin.json.gz",
+      "seed": 97,
+      "max_delay": 1,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "1522f423e5bfb00c783aea81b8457f943e535e0992ef80b0f3301b57a9d98e66",
+      "native_state_sha256": "3286a4bddc49d15c3d96ad3b15bc287a9c2a37f72ef9d506f4c92185ffe4ace9",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440573",
+        "steady_radius": "36",
+        "final_envelope": "1488959905002163174372503717510669/20282409603651670423947251286016",
+        "final_normalized_error": "25",
+        "peak_observed_to_bound_ratio": "100663393/117440609",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_3_synchronous.json.gz",
+      "seed": 97,
+      "max_delay": 3,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "98b88f0645c8caaf4503730a30bafb658c8982e07d581d43be78c2d8896b0a49",
+      "native_state_sha256": "ea2623af22ff3452c69d2adb76b2173ea42fcbd296bd81dc682330ee6a977986",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "59238178771461930543751247787999329202123968092164660845385913245/1645504557321206042154969182557350504982735865633579863348609024",
+        "final_normalized_error": "18",
+        "peak_observed_to_bound_ratio": "85983434/117440803",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_3_round_robin.json.gz",
+      "seed": 97,
+      "max_delay": 3,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "70d649781055fc584d3771da6191244228bb1b718722e04f56e887905fedb36f",
+      "native_state_sha256": "95d519a582456c080feb6a7bba832021005975b26d2a4ad9083884c0d4931c56",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117440767",
+        "steady_radius": "36",
+        "final_envelope": "13546591280067501740115230679/19342813113834066795298816",
+        "final_normalized_error": "23",
+        "peak_observed_to_bound_ratio": "100663587/117440803",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_9_synchronous.json.gz",
+      "seed": 97,
+      "max_delay": 9,
+      "schedule": "synchronous",
+      "native_calls": 2940,
+      "call_records_sha256": "929e8ae671a624bb935d5f292d7e8ac9bce8880db0935ad9b589d204bc5d19bf",
+      "native_state_sha256": "bbf408dc46f488dc56afb838e16415e49d5ad9a497b1c1c4a15b72f78653730d",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 2940,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "13546654961919176280308290317/19342813113834066795298816",
+        "final_normalized_error": "20",
+        "peak_observed_to_bound_ratio": "85983749/117441385",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    },
+    {
+      "trace": "trace_97_9_round_robin.json.gz",
+      "seed": 97,
+      "max_delay": 9,
+      "schedule": "round_robin",
+      "native_calls": 420,
+      "call_records_sha256": "991ff5ec671d50459b553fcc47608e84cc1fcf80a6cccf6ee31c99a9ea4da97f",
+      "native_state_sha256": "205c0aab37e4b0f196be8f2a260348f8a37ccfec6f98dcf1e455e393b17616ae",
+      "check": {
+        "schema": "hepta.cell.asynchronous-gain-trace.v1",
+        "transitions": 420,
+        "coordinate_updates": 420,
+        "initial_excess": "117441349",
+        "steady_radius": "36",
+        "final_envelope": "298682281442545513677/4503599627370496",
+        "final_normalized_error": "178",
+        "peak_observed_to_bound_ratio": "100664169/117441385",
+        "scope": "declared gain matrices and supplied finite trace only"
+      }
+    }
+  ]
+}
