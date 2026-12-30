@@ -1,0 +1,65 @@
+{
+  "schema": "pft-joint-transport-local-validation-v1",
+  "base_commit": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "date": "2026-12-29",
+  "time_zone": "America/New_York",
+  "parameter_field_suite": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s tools/parameter_field -t . -v",
+    "tests_run": 35,
+    "failures": 0,
+    "errors": 0,
+    "reported_test_seconds": 2.007,
+    "scope": "existing observable/mergeable tests plus 15 new transport/bounded-quadratic tests"
+  },
+  "independent_theory": {
+    "tests_passed": 36,
+    "tests_total": 36,
+    "result": "theory_checks_results.json"
+  },
+  "independent_summary_review": {
+    "configurations": 8,
+    "result": "bounded_quadratic_review.json"
+  },
+  "hcsn_holdout": {
+    "seeds": 3,
+    "candidates_per_seed": 6,
+    "result": "hcsn_transport_results.json",
+    "separate_metric_review": "hcsn_transport_review.json"
+  },
+  "format_gate": {
+    "command": "just fmt",
+    "working_directory": "codex-rs",
+    "exit_code": 127,
+    "observed_error": "just: command not found",
+    "completed": false
+  },
+  "rust_changes": false,
+  "whole_repository_tests_run": false,
+  "production_model_activated": false,
+  "cloud_results": "hia/public_results.json",
+  "final_audited_main": "62a978739b5d64685309c4c3f2dfed6d117d64a9",
+  "hia_gate": {
+    "valid_cases": 4108,
+    "invalid_input_controls": 25,
+    "false_accepts": 0,
+    "lower_bound_violations": 0,
+    "local_cloud_case_identity": true,
+    "result": "hia/public_results.json"
+  },
+  "original_hcsn_parity": {
+    "configurations": 8,
+    "checks": 56,
+    "result": "hia/hcsn_parity_results.json"
+  },
+  "official_weightcode_scan": {
+    "official_matches_paper": true,
+    "new_correct": 2563,
+    "new_total": 2568,
+    "old_correct": 996,
+    "old_total": 1000,
+    "changed_parameters": 257,
+    "frozen_control_count": 9,
+    "coordinate_reexecution_bitwise_matches_transport": true,
+    "result": "weightcode/scan_controls_completed.json"
+  }
+}
