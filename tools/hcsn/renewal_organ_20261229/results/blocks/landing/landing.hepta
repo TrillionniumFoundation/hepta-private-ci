@@ -1,0 +1,113 @@
+hia-asm.v2 hepta.hia.program.v9 q8landing
+fn land(a:readbuf,out:mutbuf,ex:usize,ez:usize,ob:usize,end:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(*)
+  posx:usize = const 0
+  hqx:u64 = buffer.load.u64.le(a,posx)
+  qx:i64 = int.cast(hqx) {"mode":"wrap"}
+  posy:usize = const 8
+  hqy:u64 = buffer.load.u64.le(a,posy)
+  qy:i64 = int.cast(hqy) {"mode":"wrap"}
+  posz:usize = const 16
+  hqz:u64 = buffer.load.u64.le(a,posz)
+  qz:i64 = int.cast(hqz) {"mode":"wrap"}
+  best:i64 = const 1099511627776
+  iy:usize = const 24
+  jump ny(a,out,ex,ez,ob,end,qx,qy,qz,best,qx,qy,qz,iy)
+block ny(ny_a:readbuf,ny_out:mutbuf,ny_ex:usize,ny_ez:usize,ny_ob:usize,ny_end:usize,ny_qx:i64,ny_qy:i64,ny_qz:i64,ny_best:i64,ny_rx:i64,ny_ry:i64,ny_rz:i64,ny_iy:usize)
+  ny_more:bool = compare.lt(ny_iy,ny_ex)
+  branch ny_more py(ny_a,ny_out,ny_ex,ny_ez,ny_ob,ny_end,ny_qx,ny_qy,ny_qz,ny_best,ny_rx,ny_ry,ny_rz,ny_iy) done(ny_a,ny_out,ny_ex,ny_ez,ny_ob,ny_end,ny_qx,ny_qy,ny_qz,ny_best,ny_rx,ny_ry,ny_rz,ny_iy)
+block py(py_a:readbuf,py_out:mutbuf,py_ex:usize,py_ez:usize,py_ob:usize,py_end:usize,py_qx:i64,py_qy:i64,py_qz:i64,py_best:i64,py_rx:i64,py_ry:i64,py_rz:i64,py_iy:usize)
+  py_hy:u64 = buffer.load.u64.le(py_a,py_iy)
+  py_y:i64 = int.cast(py_hy) {"mode":"wrap"}
+  py_stridenextp:usize = const 8
+  py_nextp:usize = int.add.checked(py_iy,py_stridenextp)
+  py_step:i64 = int.sub.checked(py_y,py_qy)
+  py_sq:i64 = int.mul.checked(py_step,py_step)
+  py_better:bool = compare.lt(py_sq,py_best)
+  branch py_better nx(py_a,py_out,py_ex,py_ez,py_ob,py_end,py_qx,py_qy,py_qz,py_best,py_rx,py_ry,py_rz,py_nextp,py_y,py_sq,py_ex) done(py_a,py_out,py_ex,py_ez,py_ob,py_end,py_qx,py_qy,py_qz,py_best,py_rx,py_ry,py_rz,py_iy)
+block nx(nx_a:readbuf,nx_out:mutbuf,nx_ex:usize,nx_ez:usize,nx_ob:usize,nx_end:usize,nx_qx:i64,nx_qy:i64,nx_qz:i64,nx_best:i64,nx_rx:i64,nx_ry:i64,nx_rz:i64,nx_iy:usize,nx_y:i64,nx_dy:i64,nx_ix:usize)
+  nx_more:bool = compare.lt(nx_ix,nx_ez)
+  branch nx_more px(nx_a,nx_out,nx_ex,nx_ez,nx_ob,nx_end,nx_qx,nx_qy,nx_qz,nx_best,nx_rx,nx_ry,nx_rz,nx_iy,nx_y,nx_dy,nx_ix) ny(nx_a,nx_out,nx_ex,nx_ez,nx_ob,nx_end,nx_qx,nx_qy,nx_qz,nx_best,nx_rx,nx_ry,nx_rz,nx_iy)
+block px(px_a:readbuf,px_out:mutbuf,px_ex:usize,px_ez:usize,px_ob:usize,px_end:usize,px_qx:i64,px_qy:i64,px_qz:i64,px_best:i64,px_rx:i64,px_ry:i64,px_rz:i64,px_iy:usize,px_y:i64,px_dy:i64,px_ix:usize)
+  px_hx:u64 = buffer.load.u64.le(px_a,px_ix)
+  px_x:i64 = int.cast(px_hx) {"mode":"wrap"}
+  px_stridenextp:usize = const 8
+  px_nextp:usize = int.add.checked(px_ix,px_stridenextp)
+  px_step:i64 = int.sub.checked(px_x,px_qx)
+  px_sq:i64 = int.mul.checked(px_step,px_step)
+  px_dxy:i64 = int.add.checked(px_dy,px_sq)
+  px_better:bool = compare.lt(px_dxy,px_best)
+  branch px_better nz(px_a,px_out,px_ex,px_ez,px_ob,px_end,px_qx,px_qy,px_qz,px_best,px_rx,px_ry,px_rz,px_iy,px_y,px_dy,px_nextp,px_x,px_dxy,px_ez) ny(px_a,px_out,px_ex,px_ez,px_ob,px_end,px_qx,px_qy,px_qz,px_best,px_rx,px_ry,px_rz,px_iy)
+block nz(nz_a:readbuf,nz_out:mutbuf,nz_ex:usize,nz_ez:usize,nz_ob:usize,nz_end:usize,nz_qx:i64,nz_qy:i64,nz_qz:i64,nz_best:i64,nz_rx:i64,nz_ry:i64,nz_rz:i64,nz_iy:usize,nz_y:i64,nz_dy:i64,nz_ix:usize,nz_x:i64,nz_dxy:i64,nz_iz:usize)
+  nz_more:bool = compare.lt(nz_iz,nz_ob)
+  branch nz_more pz(nz_a,nz_out,nz_ex,nz_ez,nz_ob,nz_end,nz_qx,nz_qy,nz_qz,nz_best,nz_rx,nz_ry,nz_rz,nz_iy,nz_y,nz_dy,nz_ix,nz_x,nz_dxy,nz_iz) nx(nz_a,nz_out,nz_ex,nz_ez,nz_ob,nz_end,nz_qx,nz_qy,nz_qz,nz_best,nz_rx,nz_ry,nz_rz,nz_iy,nz_y,nz_dy,nz_ix)
+block pz(pz_a:readbuf,pz_out:mutbuf,pz_ex:usize,pz_ez:usize,pz_ob:usize,pz_end:usize,pz_qx:i64,pz_qy:i64,pz_qz:i64,pz_best:i64,pz_rx:i64,pz_ry:i64,pz_rz:i64,pz_iy:usize,pz_y:i64,pz_dy:i64,pz_ix:usize,pz_x:i64,pz_dxy:i64,pz_iz:usize)
+  pz_hz:u64 = buffer.load.u64.le(pz_a,pz_iz)
+  pz_z:i64 = int.cast(pz_hz) {"mode":"wrap"}
+  pz_stridenextp:usize = const 8
+  pz_nextp:usize = int.add.checked(pz_iz,pz_stridenextp)
+  pz_step:i64 = int.sub.checked(pz_z,pz_qz)
+  pz_sq:i64 = int.mul.checked(pz_step,pz_step)
+  pz_cost:i64 = int.add.checked(pz_dxy,pz_sq)
+  pz_better:bool = compare.lt(pz_cost,pz_best)
+  branch pz_better nb(pz_a,pz_out,pz_ex,pz_ez,pz_ob,pz_end,pz_qx,pz_qy,pz_qz,pz_best,pz_rx,pz_ry,pz_rz,pz_iy,pz_y,pz_dy,pz_ix,pz_x,pz_dxy,pz_nextp,pz_z,pz_cost,pz_ob) nx(pz_a,pz_out,pz_ex,pz_ez,pz_ob,pz_end,pz_qx,pz_qy,pz_qz,pz_best,pz_rx,pz_ry,pz_rz,pz_iy,pz_y,pz_dy,pz_ix)
+block nb(nb_a:readbuf,nb_out:mutbuf,nb_ex:usize,nb_ez:usize,nb_ob:usize,nb_end:usize,nb_qx:i64,nb_qy:i64,nb_qz:i64,nb_best:i64,nb_rx:i64,nb_ry:i64,nb_rz:i64,nb_iy:usize,nb_y:i64,nb_dy:i64,nb_ix:usize,nb_x:i64,nb_dxy:i64,nb_iz:usize,nb_z:i64,nb_cost:i64,nb_ib:usize)
+  nb_more:bool = compare.lt(nb_ib,nb_end)
+  branch nb_more pb(nb_a,nb_out,nb_ex,nb_ez,nb_ob,nb_end,nb_qx,nb_qy,nb_qz,nb_best,nb_rx,nb_ry,nb_rz,nb_iy,nb_y,nb_dy,nb_ix,nb_x,nb_dxy,nb_iz,nb_z,nb_cost,nb_ib) win(nb_a,nb_out,nb_ex,nb_ez,nb_ob,nb_end,nb_qx,nb_qy,nb_qz,nb_best,nb_rx,nb_ry,nb_rz,nb_iy,nb_y,nb_dy,nb_ix,nb_x,nb_dxy,nb_iz,nb_z,nb_cost,nb_ib)
+block pb(pb_a:readbuf,pb_out:mutbuf,pb_ex:usize,pb_ez:usize,pb_ob:usize,pb_end:usize,pb_qx:i64,pb_qy:i64,pb_qz:i64,pb_best:i64,pb_rx:i64,pb_ry:i64,pb_rz:i64,pb_iy:usize,pb_y:i64,pb_dy:i64,pb_ix:usize,pb_x:i64,pb_dxy:i64,pb_iz:usize,pb_z:i64,pb_cost:i64,pb_ib:usize)
+  pb_stridexl:usize = const 0
+  pb_xl:usize = int.add.checked(pb_ib,pb_stridexl)
+  pb_stridexr:usize = const 8
+  pb_xr:usize = int.add.checked(pb_ib,pb_stridexr)
+  pb_hlox:u64 = buffer.load.u64.le(pb_a,pb_xl)
+  pb_lox:i64 = int.cast(pb_hlox) {"mode":"wrap"}
+  pb_hhix:u64 = buffer.load.u64.le(pb_a,pb_xr)
+  pb_hix:i64 = int.cast(pb_hhix) {"mode":"wrap"}
+  pb_ax:bool = compare.le(pb_lox,pb_x)
+  pb_bx:bool = compare.le(pb_x,pb_hix)
+  pb_inx:bool = bool.and(pb_ax,pb_bx)
+  pb_strideyl:usize = const 16
+  pb_yl:usize = int.add.checked(pb_ib,pb_strideyl)
+  pb_strideyr:usize = const 24
+  pb_yr:usize = int.add.checked(pb_ib,pb_strideyr)
+  pb_hloy:u64 = buffer.load.u64.le(pb_a,pb_yl)
+  pb_loy:i64 = int.cast(pb_hloy) {"mode":"wrap"}
+  pb_hhiy:u64 = buffer.load.u64.le(pb_a,pb_yr)
+  pb_hiy:i64 = int.cast(pb_hhiy) {"mode":"wrap"}
+  pb_ay:bool = compare.le(pb_loy,pb_y)
+  pb_by:bool = compare.le(pb_y,pb_hiy)
+  pb_iny:bool = bool.and(pb_ay,pb_by)
+  pb_stridezl:usize = const 32
+  pb_zl:usize = int.add.checked(pb_ib,pb_stridezl)
+  pb_stridezr:usize = const 40
+  pb_zr:usize = int.add.checked(pb_ib,pb_stridezr)
+  pb_hloz:u64 = buffer.load.u64.le(pb_a,pb_zl)
+  pb_loz:i64 = int.cast(pb_hloz) {"mode":"wrap"}
+  pb_hhiz:u64 = buffer.load.u64.le(pb_a,pb_zr)
+  pb_hiz:i64 = int.cast(pb_hhiz) {"mode":"wrap"}
+  pb_az:bool = compare.le(pb_loz,pb_z)
+  pb_bz:bool = compare.le(pb_z,pb_hiz)
+  pb_inz:bool = bool.and(pb_az,pb_bz)
+  pb_xy:bool = bool.and(pb_inx,pb_iny)
+  pb_hit:bool = bool.and(pb_xy,pb_inz)
+  pb_stridenextbox:usize = const 48
+  pb_nextbox:usize = int.add.checked(pb_ib,pb_stridenextbox)
+  branch pb_hit nz(pb_a,pb_out,pb_ex,pb_ez,pb_ob,pb_end,pb_qx,pb_qy,pb_qz,pb_best,pb_rx,pb_ry,pb_rz,pb_iy,pb_y,pb_dy,pb_ix,pb_x,pb_dxy,pb_iz) nb(pb_a,pb_out,pb_ex,pb_ez,pb_ob,pb_end,pb_qx,pb_qy,pb_qz,pb_best,pb_rx,pb_ry,pb_rz,pb_iy,pb_y,pb_dy,pb_ix,pb_x,pb_dxy,pb_iz,pb_z,pb_cost,pb_nextbox)
+block win(win_a:readbuf,win_out:mutbuf,win_ex:usize,win_ez:usize,win_ob:usize,win_end:usize,win_qx:i64,win_qy:i64,win_qz:i64,win_best:i64,win_rx:i64,win_ry:i64,win_rz:i64,win_iy:usize,win_y:i64,win_dy:i64,win_ix:usize,win_x:i64,win_dxy:i64,win_iz:usize,win_z:i64,win_cost:i64,win_ib:usize)
+  jump nx(win_a,win_out,win_ex,win_ez,win_ob,win_end,win_qx,win_qy,win_qz,win_cost,win_x,win_y,win_z,win_iy,win_y,win_dy,win_ix)
+block done(done_a:readbuf,done_out:mutbuf,done_ex:usize,done_ez:usize,done_ob:usize,done_end:usize,done_qx:i64,done_qy:i64,done_qz:i64,done_best:i64,done_rx:i64,done_ry:i64,done_rz:i64,done_iy:usize)
+  done_destbest:usize = const 0
+  done_portbest:u64 = int.cast(done_best) {"mode":"wrap"}
+  _ = buffer.store.u64.le(done_out,done_destbest,done_portbest)
+  done_destrx:usize = const 8
+  done_portrx:u64 = int.cast(done_rx) {"mode":"wrap"}
+  _ = buffer.store.u64.le(done_out,done_destrx,done_portrx)
+  done_destry:usize = const 16
+  done_portry:u64 = int.cast(done_ry) {"mode":"wrap"}
+  _ = buffer.store.u64.le(done_out,done_destry,done_portry)
+  done_destrz:usize = const 24
+  done_portrz:u64 = int.cast(done_rz) {"mode":"wrap"}
+  _ = buffer.store.u64.le(done_out,done_destrz,done_portrz)
+  done_ok:u32 = const 0
+  ret(done_ok)
+end
