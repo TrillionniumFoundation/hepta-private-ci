@@ -18,7 +18,7 @@
 
 ## 当前最小观察接线
 
-新增 worker 的显式 `NativeReplayTurnV1::observe_cell_head`，只接受 opaque Replay、同一实际 DurableInferenceControl、明确宿主 profile 和真实 SharedEncoderOwner。它把原 observation 与 owner 中的原 record 逐值核对：principal、worker generation、request ID、thread/turn、payload/request digest、source admission、home/session/connection、protocol/version、deadline、model 和完整 settled output。已取消、未完成、非成功或异值记录在调用 Encoder 前拒绝。
+新增 worker 的显式 `NativeReplayTurnV1::observe_cell_head`，只接受 opaque Replay、同一实际 DurableInferenceControl、明确宿主 profile 和真实 SharedEncoderOwner。它把原 observation 与 owner 中的原 record 逐值核对：principal、worker generation、request ID、thread/turn、payload/request digest、source admission、home/session/connection、protocol/version、deadline、model、request.payload_digest 与 source_admission 的相等关系、dispatch/output provider 相等关系和完整 settled output。已取消、未完成、非成功或异值记录在调用 Encoder 前拒绝。
 
 来源准入仍是实际 Memory owner 的 Replay consumer/workspace/parameter_scope 和原 revision，不生成新许可。请求绑定通过一个独立明确的 profile 完成：完整原 TurnStartParams UTF-8 序列化每个 byte 对应一个 Q24 byte/256 输入，最多 4096 bytes，超界拒绝。不截断、不散列成伪特征、不读 terminal label 作输入、不重贴 generation。这个 profile 不是自然语言 tokenizer；只能由明确接受该 profile 的已选择真实 backend 消费。前向前和后均校验来源，严格旧 trajectory parser 才能产生 one-hot 样本。
 
@@ -26,10 +26,16 @@ projection provenance 额外绑定 actual request bytes、原 observed digest、
 
 所有 source/Encoder/parser 失败保持失败。已进入 Encoder owner 后失败会保留 owner-call 次数与实际 elapsed micros；这些不是 GPU kernel 数、provider账单、整次工作成本或 RSS。dataset bytes 指保存的原 Memory document exact bytes；模型/feature/统计内存须另计。
 
-## 仍需闭合的后续接线和真实资源
+## 已完成的 Cell 更新 owner 接线
 
-正在新增的 Cell 更新 owner composition 必须使用 actual current artifact/bundle/semantic/head 和既有 writable CellStateOwner，再把这一 opaque observation 交给原 ridge update port。不得只转发 DTO、把 activation_index 当 action row、把非零 digest 当语义授权、或用旧 selected action/context 评价代替新权重独立 qualification。
+固定源码 `d97e7d577d803d2b1d386da422a81cff567c6f53` 已加入具体的 `CellHeadObservationHostV1`。它持有 actual artifact/bundle/semantic/current-head owners、独立 selection 和明确宿主 scope/row 配置；`current_contract` 复用同一真实记录读回路径，不制造旧 batch。原 opaque observation 经过 `NativeReplayCellObservationV1::propose`，以实际 writable CellStateOwner、CellDefinition、完整 CellUpdateRequest 和原 trajectory statistics 调用既有 `propose_cell_update` / `CellHeadRidgeUpdatePortV1`。action row 是明确的完整参数行（含 bias），并与语义记录有序 action IDs 相等；没有使用 activation_index 推断含义。
+
+同 proposal ID 只复用完整 request/declaration/statistics 均一致的原保留候选；每次仍经过原 source 与 writable Cell owner gates，单宿主只保留一个候选。真实 owner 的同步锁/快照等待结束后，内部 source-window port 在原求解/readback 的入口用真实时钟重新验证许可。完成后再次检查实际 source、current semantic/head 和 Cell scope/definition/frontier/writer epoch。它产生候选和非授权 lineage，不修改 live state、发布或采用。
+
+这关闭的是明确 opt-in 宿主的来源到数值候选接口。源 Replay 许可、语义内容选择、学习 owner 和最终采用是不同权限。通用 Agentd host 假定宿主已经准入 dataset 与 source 的关系；只有 worker opaque 入口在这里从原捕获与真实 durable record 建立 Native 关系。不能绕过该入口把任意统计 DTO 当作已认证 Native 观察。
+
+## 仍需真实资源和生产装配
 
 完整生产 encoder 仍缺明确装配：当前 CellSequenceReader 只解已经 admitted 的 Q24 sequence；PinnedQ24Projection 明确不加载 pretrained weights；population binary 的 IdentityEncoder 是 identity。HCSN research bridge 有真实固定数值/生产 frame 资格，但它不是普通 Native 文本请求的已安装模型 provider。不能以测试 Echo/数值 driver 声称这一资源已到位。
 
-本分支未安装 CLI、未生成用户来源许可、未自动发布/采用候选、未修改原 source grant 或旧 parser、未新建 Cargo/Bazel 依赖；没有重新投递四 seed 或 Mac 未知请求。原生集成回归将在后继完成并交统一资格队列，当前阶段**尚未运行 Rust**。
+本分支未安装 CLI、未生成用户来源许可、未自动发布/采用候选、未修改原 source grant 或旧 parser、未新建 Cargo/Bazel 依赖；没有重新投递四 seed 或 Mac 未知请求。已新增一个真实 Native/Memory/artifact/Cell owner integration target，以及四个独立 support 文件，见 `IMPLEMENTATION_ZH.md`。当前**尚未运行 Rust**，测试、编译和模型质量均不能从源码读回推定。完整源码与 blob 清单见 `SOURCE_SCOPE.json`。
