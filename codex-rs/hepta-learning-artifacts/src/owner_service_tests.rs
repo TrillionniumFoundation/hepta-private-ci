@@ -110,16 +110,30 @@ fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
     }
 }
 fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPublishRequestV1 {
+    publish_manifest_request(
+        service,
+        manifest(),
+        id("operation"),
+        Generation::new(/*value*/ 1).fixture("generation"),
+    )
+}
+
+fn publish_manifest_request(
+    service: &LearningArtifactOwnerService,
+    manifest: LearningArtifactManifestV2,
+    operation_id: StableId,
+    registry_generation: Generation,
+) -> LearningArtifactPublishRequestV1 {
     let predecessor = service.registry().snapshot().head_digest;
     let admission = admit_manifest_at_withdrawal_head_v3(
         service.withdrawal_registry(),
         service.withdrawal_registry().head_digest(),
-        manifest(),
+        manifest,
         20,
     )
     .fixture("admission");
     let preview = ArtifactPublicationTransactionV1::begin(
-        id("operation"),
+        operation_id.clone(),
         admission.clone(),
         service.withdrawal_registry(),
         service.registry(),
@@ -140,7 +154,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         binding: digest("binding"),
         witness: RegistryHeadWitnessV1 {
             registry_id: id("learning-artifacts"),
-            generation: Generation::new(/*value*/ 1).fixture("generation"),
+            generation: registry_generation,
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,
@@ -153,7 +167,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
     };
     signed.signature = key().sign(&signed.signing_bytes()).to_bytes();
     LearningArtifactPublishRequestV1 {
-        operation_id: id("operation"),
+        operation_id,
         admission,
         payload: b"payload".to_vec(),
         signed_current_head: signed,
@@ -704,3 +718,6 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+#[path = "owner_manifest_record_tests.rs"]
+mod manifest_record;
