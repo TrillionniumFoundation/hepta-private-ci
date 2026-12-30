@@ -239,6 +239,7 @@ fn map_operation_error(error: DurableOperationError) -> AutomationError {
         DurableOperationError::Capacity
         | DurableOperationError::ClockRollback
         | DurableOperationError::Authority(_)
+        | DurableOperationError::DispatchCleanup { .. }
         | DurableOperationError::Missing(_)
         | DurableOperationError::InvalidTransition { .. }
         | DurableOperationError::Unavailable(_) => AutomationError::Unavailable,

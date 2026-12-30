@@ -483,13 +483,20 @@ impl DurableOperationStore {
         let observation = match authorized.enter(effect) {
             Ok(observation) => observation,
             Err(error) => {
-                self.release_not_dispatched(
-                    &claim,
-                    Digest32::of_bytes(AUTHORITY_REJECTED_DIGEST_DOMAIN),
-                    Duration::ZERO,
-                )
-                .await?;
-                return Err(error);
+                let cleanup = self
+                    .release_not_dispatched(
+                        &claim,
+                        Digest32::of_bytes(AUTHORITY_REJECTED_DIGEST_DOMAIN),
+                        Duration::ZERO,
+                    )
+                    .await;
+                return Err(match cleanup {
+                    Ok(()) => error,
+                    Err(cleanup) => DurableOperationError::DispatchCleanup {
+                        primary: Box::new(error),
+                        cleanup: Box::new(cleanup),
+                    },
+                });
             }
         };
         match observation {

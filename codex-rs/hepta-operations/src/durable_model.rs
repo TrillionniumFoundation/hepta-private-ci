@@ -317,6 +317,12 @@ pub enum DurableOperationError {
     },
     ClockRollback,
     Authority(FinalUseError),
+    /// The original entry rejection and the subsequent lease-release failure.
+    /// A failed release does not establish a new durable outcome.
+    DispatchCleanup {
+        primary: Box<DurableOperationError>,
+        cleanup: Box<DurableOperationError>,
+    },
     Corrupt(String),
     Unavailable(String),
 }
@@ -339,6 +345,9 @@ impl fmt::Display for DurableOperationError {
             }
             Self::ClockRollback => formatter.write_str("wall clock moved behind durable state"),
             Self::Authority(error) => write!(formatter, "final-use authority rejected: {error}"),
+            Self::DispatchCleanup { primary, cleanup } => {
+                write!(formatter, "{primary}; lease release also failed: {cleanup}")
+            }
             Self::Corrupt(message) => {
                 write!(formatter, "durable operation store corrupt: {message}")
             }
@@ -349,7 +358,25 @@ impl fmt::Display for DurableOperationError {
     }
 }
 
-impl std::error::Error for DurableOperationError {}
+impl std::error::Error for DurableOperationError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::DispatchCleanup { primary, .. } => Some(primary.as_ref()),
+            Self::Invalid(_)
+            | Self::Missing(_)
+            | Self::Conflict(_)
+            | Self::Retired(_)
+            | Self::Capacity
+            | Self::StaleGeneration
+            | Self::StaleLease
+            | Self::InvalidTransition { .. }
+            | Self::ClockRollback
+            | Self::Authority(_)
+            | Self::Corrupt(_)
+            | Self::Unavailable(_) => None,
+        }
+    }
+}
 
 impl From<FinalUseError> for DurableOperationError {
     fn from(error: FinalUseError) -> Self {
