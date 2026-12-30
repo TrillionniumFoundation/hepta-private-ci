@@ -4,6 +4,9 @@
 
 ## 优先核对的新增证据
 
+- **可逆写入。** [HIA 价格场](PFT24_ZH.md)穷举非负约束下全部 16777217 个端点，2730 轮回到原始整数系数。旧的逐步最近解有零合计编辑仍漂移的反例。
+- **训练增量。** [保护下界](GUARD598_ZH.md)与[四代 HIA 权重](FILM_THIRD_PLAN_ZH.md)实际重放了每个旧决定。598 条训练内逐条排除，主体和路径同对从 247 到 274，放弃保护到 301。[按实体与程序保护](results/filmproto/FILM_PROTO_ZH.md)另做整组留出。
+
 - **同一组权重跨输入。** [六拍语音](HISTORY_VOICE_ZH.md)复用笔迹的 24 个通道与整数参数，反馈开关各 19586 次原生重算。手填听觉顺序模板 2075/4620，融合相位 2022，屏蔽反馈 2023。旧有监督模型的时序依赖和新权重增益须分开。
 
 - **语音到图查询。** [七臂独立评分](results/filmjoint/JOINT384_ZH.md)的 384 问中，实体与路径联合 228 条，集合全对 236 条，其中 224 条三项均正确。相对整句复制多对 230 个集合，相对同时关闭类型与联合重排多对 64 个。原始声学臂同为 236，额外时序门未通过。[独立发音不可辨识界](results/filmfactor/FILM_FACTOR_ZH.md)仅在指定观测下成立，参看[关键词误触发](results/filmfactor/FILM_FACTOR_KEYWORD_ZH.md)。
@@ -75,6 +78,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,371 / 44,762 个不同对象已核，余 8,391 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)与[原生声音](HISTORY_VOICE_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,373 / 44,762 个不同对象已核，余 8,389 个，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)与[价格场档案](HISTORY_FIELD_TICKS_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
