@@ -271,6 +271,51 @@ class ConsumerManifestRoutes(unittest.TestCase):
 
 
 
+class InferCoreTypesRouteTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hia-infer-core-types-route-")
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name).resolve()
+        for relative in ("codex-rs/Cargo.toml", "codex-rs/hepta-infer-core/Cargo.toml",
+                         "codex-rs/hepta-types/Cargo.toml",
+                         "codex-rs/utils/hia-native/Cargo.toml",
+                         "codex-rs/utils/hia-native/build.rs"):
+            target = self.repo / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / relative).read_bytes())
+        roles = json.loads((ROOT / "hia/joint_module_roles.json").read_text())
+        self.row = deepcopy(next(row for row in roles["modules"]
+                                 if row["module"] == "types_identity"))
+        consumers = [row for row in self.row["consumer_packages"]
+                     if row["package"] == "codex-hepta-infer-core"]
+        self.assertEqual(consumers, [{
+            "package": "codex-hepta-infer-core", "path": "codex-rs/hepta-infer-core",
+            "via": [{"package": "codex-hepta-types", "path": "codex-rs/hepta-types"}],
+        }])
+        self.row["consumer_packages"] = consumers
+        self.owners = {"bridge": {"package": "codex-utils-hia-native",
+                                  "path": "codex-rs/utils/hia-native"}}
+
+    def select(self):
+        return select_consumers(self.repo, [self.row], self.owners)
+
+    def test_standalone_infer_core_selects_the_existing_identity_owner(self):
+        self.assertEqual(self.select(), [{
+            "package": "codex-hepta-infer-core", "path": "codex-rs/hepta-infer-core",
+            "modules": ["types_identity"],
+        }])
+
+    def test_types_native_declaration_cannot_replace_the_missing_consumer_forward(self):
+        self.select()
+        cargo = self.repo / "codex-rs/hepta-infer-core/Cargo.toml"
+        source = cargo.read_text()
+        edge = '"codex-hepta-types/hia-native", '
+        self.assertEqual(source.count(edge), 1)
+        cargo.write_text(source.replace(edge, ""))
+        with self.assertRaisesRegex(ValueError, "does not enable.*codex-hepta-types"):
+            self.select()
+
+
 class OracleComponentRouteTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="hia-oracle-route-")

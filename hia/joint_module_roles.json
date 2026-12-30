@@ -864,7 +864,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state",
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state; inference core forwards its standalone hia-native feature to the existing StableId validation used by neuron feature journal recovery. Generation counters retain their existing implementation.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -963,6 +963,16 @@
         {
           "package": "codex-hepta-learning-ledger",
           "path": "codex-rs/hepta-learning-ledger",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
           "via": [
             {
               "package": "codex-hepta-types",
