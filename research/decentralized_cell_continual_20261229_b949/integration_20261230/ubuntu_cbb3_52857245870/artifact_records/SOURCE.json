@@ -1,0 +1,138 @@
+{
+  "binary": "/home/runner/work/_temp/hepta-cell-target/debug/codex",
+  "cpu_count": 4,
+  "format_base": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+  "job": "exact-source",
+  "locks": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "machine": "x86_64",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "request_blob": "3786fa02a6b225ad3ecf872149aecc6ad2695621",
+  "request_content_is_not_executed": true,
+  "run_attempt": "1",
+  "run_id": "52857245870",
+  "schema": "hepta.cell-ubuntu-qualification.v1",
+  "source": {
+    "commit": "cbb3af528ec0bba8b62988fe08da9ab83ae01b73",
+    "dirty": false,
+    "parents": [
+      "fe982933f3ac36c3f4d5097f01d910756136808b",
+      "5a45fbcab98904fd0e1d0dbc5b2aca02c7a10d70"
+    ],
+    "tree": "734c397c9e8c9f6333603e6066ea5a0350274ee7"
+  },
+  "stages": [
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "cell_head_semantics",
+        "--test",
+        "cell_head_publication",
+        "--test",
+        "cell_head_campaign_publication"
+      ],
+      "minimum_tests": 1,
+      "name": "01-semantic-publication"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "minimum_tests": 1,
+      "name": "02-neuron"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--success-output",
+        "final"
+      ],
+      "minimum_tests": 1,
+      "name": "03-artifacts"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "minimum_tests": 1,
+      "name": "04-agentd-lib"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "minimum_tests": 0,
+      "name": "05-cli-build"
+    },
+    {
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "cell_head_native_trajectory",
+        "--test",
+        "native_turn_replay",
+        "--test",
+        "native_replay_cell_head",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 3,
+      "name": "06-native-trajectory-replay"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::capture_tests",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 1,
+      "name": "07-worker-capture"
+    }
+  ],
+  "started_monotonic": 33.364049376,
+  "status": "initialized",
+  "total_seconds": 6600
+}
