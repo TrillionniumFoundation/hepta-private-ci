@@ -201,6 +201,7 @@ pub fn evaluate_candidates_with_policy(
 
 /// Returns the exact compatibility policy used by `evaluate_candidates`.
 pub fn legacy_evaluation_policy(profile: &UtilityProfile) -> Result<EvaluationPolicyV1, NduError> {
+    validate_profile_bounds(profile)?;
     Ok(EvaluationPolicyV1 {
         policy_id: stable_id("legacy-sum-max-zero-tolerance-v1")?,
         utility_rules: profile
@@ -248,6 +249,7 @@ pub fn legacy_evaluation_policy(profile: &UtilityProfile) -> Result<EvaluationPo
 
 /// Binds all utility directions, feasibility ceilings and required organs.
 pub fn canonical_utility_profile_digest(profile: &UtilityProfile) -> Result<Digest32, NduError> {
+    validate_profile_bounds(profile)?;
     let mut normalized = profile.clone();
     validate_profile(&mut normalized)?;
     Ok(digest_profile(&normalized))
@@ -257,6 +259,8 @@ pub fn canonical_evaluation_policy_digest(
     profile: &UtilityProfile,
     policy: &EvaluationPolicyV1,
 ) -> Result<Digest32, NduError> {
+    validate_profile_bounds(profile)?;
+    validate_evaluation_policy_bounds(policy)?;
     let mut normalized_profile = profile.clone();
     let mut normalized_policy = policy.clone();
     validate_profile(&mut normalized_profile)?;
@@ -265,10 +269,14 @@ pub fn canonical_evaluation_policy_digest(
 }
 
 /// Returns the canonical digest of a scalarization profile after validating and
-/// normalizing it. This does not register or authorize the profile.
+/// normalizing it. Rejects weights beyond the utility-axis bound before cloning.
+/// This does not register or authorize the profile.
 pub fn canonical_scalarization_digest(
     profile: &ScalarizationProfile,
 ) -> Result<Digest32, NduError> {
+    if profile.weights.len() > MAX_UTILITY_DIMENSIONS {
+        return Err(NduError::DimensionLimitExceeded);
+    }
     let mut normalized = profile.clone();
     normalize_axis_values(&mut normalized.weights)?;
     let mut bytes = Vec::new();
@@ -305,15 +313,9 @@ fn validate_contribution_envelope(set: &ContributionSet) -> Result<(), NduError>
     Ok(())
 }
 
-fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
-    if profile.axis_registry_digest.is_zero() {
-        return Err(NduError::EmptyProfileDigest("axis_registry"));
-    }
-    if profile.normalization_manifest_digest.is_zero() {
-        return Err(NduError::EmptyProfileDigest("normalization_manifest"));
-    }
-    if profile.dimensions.is_empty()
-        || profile.dimensions.len() > MAX_UTILITY_DIMENSIONS
+// Bound borrowed inputs before canonicalization clones or builds axis vectors.
+fn validate_profile_bounds(profile: &UtilityProfile) -> Result<(), NduError> {
+    if profile.dimensions.len() > MAX_UTILITY_DIMENSIONS
         || profile.risk_ceilings.len() > MAX_RISK_RESOURCE_DIMENSIONS
         || profile.resource_ceilings.len() > MAX_RISK_RESOURCE_DIMENSIONS
     {
@@ -322,6 +324,32 @@ fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
     if profile.required_organs.organ_ids.len() > MAX_REQUIRED_ORGANS {
         return Err(NduError::RequiredOrganLimitExceeded);
     }
+    Ok(())
+}
+
+fn validate_evaluation_policy_bounds(policy: &EvaluationPolicyV1) -> Result<(), NduError> {
+    if policy.utility_rules.len() > MAX_UTILITY_DIMENSIONS
+        || policy.risk_rules.len() > MAX_RISK_RESOURCE_DIMENSIONS
+        || policy.resource_rules.len() > MAX_RISK_RESOURCE_DIMENSIONS
+        || policy.uncertainty_rules.len() > MAX_UTILITY_DIMENSIONS
+        || policy.pareto_absolute_tolerances.len() > MAX_UTILITY_DIMENSIONS
+    {
+        return Err(NduError::DimensionLimitExceeded);
+    }
+    Ok(())
+}
+
+fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
+    if profile.axis_registry_digest.is_zero() {
+        return Err(NduError::EmptyProfileDigest("axis_registry"));
+    }
+    if profile.normalization_manifest_digest.is_zero() {
+        return Err(NduError::EmptyProfileDigest("normalization_manifest"));
+    }
+    if profile.dimensions.is_empty() {
+        return Err(NduError::DimensionLimitExceeded);
+    }
+    validate_profile_bounds(profile)?;
     profile.dimensions.sort_by(dimension_order);
     profile.risk_ceilings.sort();
     profile.resource_ceilings.sort();
@@ -346,6 +374,7 @@ fn validate_evaluation_policy(
     profile: &UtilityProfile,
     policy: &mut EvaluationPolicyV1,
 ) -> Result<ValidatedEvaluationPolicy, NduError> {
+    validate_evaluation_policy_bounds(policy)?;
     policy.utility_rules.sort();
     policy.risk_rules.sort();
     policy.resource_rules.sort();
