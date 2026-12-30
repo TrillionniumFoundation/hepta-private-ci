@@ -2,6 +2,7 @@
 import argparse
 import ast
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -148,6 +149,19 @@ def main():
               "input_files": {str(path): digest for path, digest in captured.items()},
               "original_limits_preserved": True, "inputs_unchanged": False,
               "cases": [], "skipped": 0, "product_qualified": False, "production_selected": False}
+    from native_source_transport_abi import ident, run_edges
+    transport_path = hia / "experimental/native_source_package_layout/transport_execute.py"
+    spec = importlib.util.spec_from_file_location("qualified_source_transport", transport_path)
+    transport_driver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(transport_driver)
+    for path in (transport_path, transport_path.with_name("transport_child.py"),
+                 Path(__file__).with_name("native_source_transport_abi.py")):
+        captured[path] = sha(path.read_bytes())
+    report["input_files"].update({str(path): digest for path, digest in captured.items()})
+    report["native_calls_scope"] = "original complete version-1 metadata population"
+    report["opaque_transport_cases"], report["opaque_raw_cases"] = [], []
+    transport_root = args.output / "complete-transport"
+    transport_root.mkdir(mode=0o700)
     started = time.monotonic()
 
     def run(label, sources=None, *, frame=None, error=None, capacity=None, workspace=0):
@@ -180,6 +194,18 @@ def main():
             produced = transport(output[:len(plan)], sources)
             if produced != wire:
                 raise AssertionError("complete package bytes differ: " + label)
+            evidence, native_wire = transport_driver.invoke(
+                library, selection["kernel_image_sha256"], b"".join(sources.values()),
+                output[:len(plan)], transport_root / label)
+            if native_wire != wire or evidence["status"] != "returned" or evidence["input_unchanged"] is not True:
+                raise AssertionError("complete native opaque transport differs: " + label)
+            invocation = json.loads((transport_root / label / "invocation.json").read_bytes())
+            report["opaque_transport_cases"].append(dict(label=label, wire_bytes=len(wire), wire_sha256=sha(wire),
+                windows=len(invocation["chunks"]), cpu_seconds=invocation["cpu_user_seconds"] + invocation["cpu_system_seconds"],
+                elapsed_seconds=evidence["elapsed_seconds"], complete_original_bytes_equal=True,
+                driver=ident(transport_root / label / "driver.json"),
+                invocation=ident(transport_root / label / "invocation.json"),
+                complete_output=ident(transport_root / label / "output.partial.bin")))
         report["cases"].append({"label": label, "expected_return": expected,
                                 "metadata_sha256": sha(frame), "native_output_sha256": sha(output),
                                 "wire_bytes": None if wire is None else len(wire),
@@ -248,12 +274,23 @@ def main():
         if len(labels) != 563 or len(set(labels)) != 563 or sha(
                 json.dumps(labels, separators=(",", ":")).encode()) != LABELS_SHA:
             raise AssertionError("the original complete 563-case population changed")
+        run_edges(args.output, library, invoke, package, expected_plan, transport_driver, started,
+                  report["opaque_raw_cases"], report["opaque_transport_cases"])
+        if len(report["opaque_transport_cases"]) != 72 or len(report["opaque_raw_cases"]) != 273:
+            raise AssertionError("the complete opaque native population changed")
+        if time.monotonic() - started >= 600:
+            raise TimeoutError("component qualification cumulative 600-second budget")
         if any(sha(path.read_bytes()) != digest for path, digest in captured.items()):
             raise AssertionError("source-layout qualification inputs changed")
         report["inputs_unchanged"] = True
         report["passed"] = True
     finally:
         report["case_count"] = report["native_calls"] = len(report["cases"])
+        report["opaque_transport_case_count"] = len(report["opaque_transport_cases"])
+        report["opaque_raw_case_count"] = len(report["opaque_raw_cases"])
+        report["opaque_transport_native_calls"] = sum(row["windows"] for row in report["opaque_transport_cases"])
+        report["complete_native_calls"] = (report["native_calls"] + report["opaque_transport_native_calls"]
+                                           + report["opaque_raw_case_count"])
         report["elapsed_seconds"] = time.monotonic() - started
         args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"passed": report["passed"], "cases": report["case_count"], "product_qualified": False}))

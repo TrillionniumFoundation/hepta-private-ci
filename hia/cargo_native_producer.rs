@@ -3,6 +3,7 @@
 // it is not authentication against a malicious owner of the entire build.
 const HIA_PRODUCER_MODE: &str = "native-selfhost-source-bundle-v1";
 include!("cargo_native_source_batches.rs");
+include!("cargo_native_source_transport.rs");
 
 fn hia_admit_source_layout(
     root: &std::path::Path,
@@ -58,6 +59,10 @@ fn hia_admit_source_layout(
     for (key, path) in [
         ("layout_driver_sha256", "native_source_layout_backend.py"),
         ("layout_cargo_helper_sha256", "cargo_native_producer.rs"),
+        ("layout_transport_driver_sha256", "experimental/native_source_package_layout/transport_execute.py"),
+        ("layout_transport_observer_sha256", "experimental/native_source_package_layout/transport_child.py"),
+        ("layout_transport_admission_sha256", "native_source_transport_admission.py"),
+        ("layout_transport_cargo_helper_sha256", "cargo_native_source_transport.rs"),
         (
             "layout_selection_sha256",
             "native_source_layout.selection.json",
@@ -256,7 +261,7 @@ fn hia_admit_source_layout(
     );
     let recipe = hia_archive_json(&directory.join("package.json"), &recipe_digest);
     if complete {
-        hia_admit_source_layout_batches(dir, producer, &backend, &selection, &recipe);
+        hia_admit_source_layout_batches(root, dir, producer, &backend, &selection, &recipe);
         return;
     }
     for (key, expected) in [
@@ -284,7 +289,7 @@ fn hia_admit_source_layout(
         hia_json_hash(&recipe, "source_package_sha256"),
         package_digest
     );
-    let wire = hia_checked(
+    let wire = hia_producer_pack_checked(
         &dir.join("native-producer/sources.hiapack"),
         &package_digest,
     );
@@ -351,6 +356,7 @@ fn hia_admit_source_layout(
     );
     assert_eq!(hia_json_hash(&invocation, "output_sha256"), layout_digest);
     hia_archive_limits(&invocation, layout.len(), 0);
+    hia_admit_source_transport(root, dir, "native-source-layout", &selection, &recipe, &layout, &wire);
 }
 
 fn hia_source_layout_wire(
@@ -469,6 +475,10 @@ fn hia_admit_producer(
     mode: &str,
     compiler: &str,
 ) {
+    hia_checked(
+        &root.join("cargo_native_link_receipt.rs"),
+        &hia_json_hash(report, "receipt_cargo_helper_sha256"),
+    );
     hia_checked(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
@@ -1250,6 +1260,9 @@ fn hia_admit_producer_batches(
     if native_layout {
         expected.push("native_source_layout_kernel".to_owned());
     }
+    if hia_link_receipt_selected(report) {
+        expected.push("native_link_receipt_kernel".to_owned());
+    }
     assert_eq!(
         expected.iter().collect::<BTreeSet<_>>().len(),
         expected.len(),
@@ -1523,6 +1536,9 @@ fn hia_admit_producer_batches(
                 .insert(name.to_owned(), object_hashes[name].clone())
                 .is_none());
             let path = match name {
+                "native_link_receipt_kernel" => {
+                    root.join("experimental/native_link_receipt/emit.hepta")
+                }
                 "native_archive_kernel" => {
                     root.join("experimental/native_archive/archive_emit.hepta")
                 }

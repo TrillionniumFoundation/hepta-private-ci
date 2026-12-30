@@ -13,6 +13,7 @@ from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as AR
 from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA, LEGACY as NAMING_LEGACY
 from native_elf_shared_backend import AUXILIARY as SHARED_AUXILIARY, MODE as SHARED_MODE, SCHEMA as SHARED_SCHEMA
 from native_source_layout_backend import AUXILIARY as LAYOUT_AUXILIARY, MODE as LAYOUT_MODE
+from native_link_receipt_backend import AUXILIARY as RECEIPT_AUXILIARY, MODE as RECEIPT_MODE
 
 
 def require(value, message):
@@ -146,12 +147,16 @@ def admit(directory, build, source_root=HIA):
         names = [*names, SHARED_AUXILIARY]
     if native_layout:
         names = [*names, LAYOUT_AUXILIARY]
+    if "link_receipt_backend" in build:
+        require(build["link_receipt_backend"] == RECEIPT_MODE, "unknown native link receipt selection")
+        names = [*names, RECEIPT_AUXILIARY]
     require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
             set(requests) == {n + ".hepta" for n in names} and
             set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
             "native source package inventory differs")
     for name in names:
         auxiliary_sources = {
+            RECEIPT_AUXILIARY: "experimental/native_link_receipt/emit.hepta",
             AUXILIARY: "experimental/native_archive/archive_emit.hepta",
             NAMING_AUXILIARY: "experimental/native_elf_naming/normalize.hepta",
             SHARED_AUXILIARY: "experimental/native_elf_shared_stream/link_shared_stream.hepta",
@@ -208,7 +213,7 @@ def compilation(build, row, name, directory):
 def fixture_inputs(artifacts, source, native):
     """Copy only files the actual Cargo admission reads; preserve rejection tests."""
     paths = {source / name: (HIA / name).read_bytes()
-             for name in ("cargo_native_producer.rs", "cargo_native_source_batches.rs")}
+             for name in ("cargo_native_producer.rs", "cargo_native_source_batches.rs", "cargo_native_source_transport.rs", "cargo_native_link_receipt.rs")}
     if native_mode(json.loads((artifacts / "build.json").read_bytes())):
         paths.update({source / name: (HIA / name).read_bytes() for name in SOURCES.values()})
         import native_source_batches as batches

@@ -21,6 +21,7 @@ import native_archive_backend as archive_backend
 import native_elf_naming_backend as naming_backend
 import native_elf_shared_backend as shared_backend
 import native_source_layout_backend as layout_backend
+import native_link_receipt_backend as receipt_backend
 
 
 ROOT = Path(__file__).resolve().parent
@@ -204,7 +205,7 @@ def archive_member(data):
     return members[0]
 
 
-def write_link_receipt(output, name, row, record, report_hash):
+def write_link_receipt(output, name, row, record, report_hash, *, emitter=None):
     abi = row["codex_link_abi"]
     fields = {
         "module": name, "target": record["toolchain"]["target"],
@@ -221,6 +222,9 @@ def write_link_receipt(output, name, row, record, report_hash):
     extra = archive_backend.link_fields(record, row)
     fields.update(extra)
     version = record["schema"].rsplit(".", 1)[1]
+    if emitter is not None:
+        emitter.emit(output, name, version, [(key, fields[key]) for key in (*LINK_FIELDS, *extra)], report_hash)
+        return
     raw = f"codex.hia.static-link.{version}\n" + "".join(f"{key}={fields[key]}\n" for key in (*LINK_FIELDS, *extra))
     (output / f"{name}.link").write_text(raw, encoding="ascii")
 
@@ -252,7 +256,11 @@ def main():
                         help="explicit repository HIA shared linker; independent of producer, archive and naming")
     parser.add_argument("--native-source-layout", type=Path,
                         help="explicit HIA source-package layout; requires native producer and ELF naming")
+    parser.add_argument("--native-link-receipt", type=Path,
+                        help="explicit HIA canonical static-link receipt emission; retains original grammar")
     args = parser.parse_args()
+    if args.seed_only and args.native_link_receipt:
+        parser.error("native link receipts require the actual native B1/B2/B3 build")
     if args.native_source_layout and (not args.native_source_producer or not args.native_elf_naming):
         parser.error("native source layout requires explicit native source producer and ELF naming")
     if args.seed_only and (args.native_archive or args.native_elf_naming or args.native_elf_shared):
@@ -268,6 +276,8 @@ def main():
     driver_bytes = driver_path.read_bytes()
     helper_path = ROOT / "cargo_build.rs"
     helper_bytes = helper_path.read_bytes()
+    receipt_helper_path = ROOT / "cargo_native_link_receipt.rs"
+    receipt_helper_bytes = receipt_helper_path.read_bytes()
     producer_helper_path = ROOT / "cargo_native_producer.rs"
     producer_helper_bytes = producer_helper_path.read_bytes()
     producer_batches_helper_path = ROOT / "cargo_native_source_batches.rs"
@@ -313,6 +323,7 @@ def main():
         "toolchain": lock, "toolchain_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
+        "receipt_cargo_helper_sha256": hashlib.sha256(receipt_helper_bytes).hexdigest(),
         "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
         "producer_native_batches_cargo_helper_sha256": hashlib.sha256(producer_batches_helper_bytes).hexdigest(),
         "archive_driver_sha256": hashlib.sha256(archive_inputs[archive_driver]).hexdigest(),
@@ -360,6 +371,7 @@ def main():
                 raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
+        source_inputs[receipt_helper_path] = receipt_helper_bytes
         source_inputs[producer_helper_path] = producer_helper_bytes
         source_inputs[producer_batches_helper_path] = producer_batches_helper_bytes
         source_inputs.update(archive_inputs)
@@ -390,6 +402,12 @@ def main():
             layout_engine.bootstrap(output, compiler, compile_stage, inspect_selfhost_object)
             source_inputs.update(layout_engine.inputs)
             record["source_package_framing"] = layout_backend.MODE
+        receipt_engine = receipt_backend.NativeLinkReceipt(
+            ROOT, args.native_link_receipt, hepta, lock, assemble_program,
+            selfhost_object_source, entry_profile, invoke, text_section) if args.native_link_receipt else None
+        if receipt_engine is not None:
+            source_inputs.update(receipt_engine.inputs)
+            record["link_receipt_backend"] = receipt_backend.MODE
         component_compile = compile_stage
         if args.native_source_producer:
             import native_source_producer as producer
@@ -413,6 +431,8 @@ def main():
                 prepared[shared_backend.AUXILIARY] = shared_engine.prepared
             if layout_engine is not None:
                 prepared[layout_backend.AUXILIARY] = layout_engine.prepared
+            if receipt_engine is not None:
+                prepared[receipt_backend.AUXILIARY] = receipt_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
                 args.native_source_producer, compiler, prepared, output,
                 text_builder=naming_engine.remainders if naming_engine is not None else None,
@@ -438,6 +458,11 @@ def main():
             shared_engine.build(output, compiler, component_compile, inspect_selfhost_object,
                                 record["build_mode"], record.get("native_producer_receipt_sha256"))
             source_inputs.update(shared_engine.inputs)
+        if receipt_engine is not None:
+            receipt_engine.build(output, compiler, component_compile, inspect_selfhost_object,
+                                 record["build_mode"], record.get("native_producer_receipt_sha256"))
+            record.update(receipt_engine.record_fields())
+            source_inputs.update(receipt_engine.inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -596,9 +621,36 @@ def main():
         report.write_text(json.dumps(record, indent=2) + "\n")
     if not args.seed_only:
         report_hash = digest(report)
-        for name, row in record["modules"].items():
-            write_link_receipt(output, name, row, record, report_hash)
-        fd_build.write_receipt(output, record, report_hash)
+        try:
+            for name, row in record["modules"].items():
+                write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)
+            fd_build.write_receipt(output, record, report_hash)
+            if receipt_engine is not None:
+                receipt_engine.finish(lock["modules"], report_hash)
+                if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes
+                        or helper_path.read_bytes() != helper_bytes
+                        or any(path.read_bytes() != raw for path, raw in source_inputs.items())):
+                    raise RuntimeError("native receipt source or build inputs changed during emission")
+        except BaseException as error:
+            record.update(status="failed", error=f"{type(error).__name__}: {error}")
+            raise
+        finally:
+            errors = []
+            if receipt_engine is not None:
+                captured = {lock_path: lock_bytes, driver_path: driver_bytes, helper_path: helper_bytes,
+                            **source_inputs, **receipt_engine.inputs}
+                for path, raw in captured.items():
+                    try:
+                        if path.read_bytes() != raw:
+                            raise RuntimeError("captured receipt input changed")
+                    except BaseException as error:
+                        errors.append({"path": str(path), "error": f"{type(error).__name__}: {error}"})
+            if errors:
+                record.update(status="failed", receipt_finally_errors=errors)
+            if record["status"] == "failed":
+                report.write_text(json.dumps(record, indent=2) + "\n")
+            if errors and sys.exc_info()[0] is None:
+                raise RuntimeError("native receipt input finally failed")
     print(json.dumps({"status": record["status"], "build_mode": record["build_mode"],
                       "report": str(report), "modules": list(record["modules"])}))
 

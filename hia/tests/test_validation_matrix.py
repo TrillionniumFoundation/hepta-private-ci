@@ -194,6 +194,35 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual((result["status"], result["consumer_modes"], result["whole_product_qualified"]),
                          ("passed", ["default", "native"], False))
 
+    def test_unselected_link_receipt_needs_no_fixture_admission_module(self):
+        self.assertFalse((self.repo / "hia/tests/native_link_receipt_admission.py").exists())
+        for path, summary in zip(self.paths, self.summaries):
+            with self.subTest(mode=summary["consumer_mode"]):
+                self.assertIsNone(matrix.admit_link_receipt(self.repo, path.parent, summary, False))
+
+    def test_unselected_link_receipt_rejects_selection_and_all_receipt_fields(self):
+        for path, summary in zip(self.paths, self.summaries):
+            mode = summary["consumer_mode"]
+            build_path = path.parent / "native/build.json"
+            original = build_path.read_bytes()
+            for claim in (None, False, {}, {"path": "/fixture/selection.json", "sha256": "0" * 64}):
+                with self.subTest(mode=mode, claim=claim), self.assertRaisesRegex(
+                        ValueError, "unselected matrix claims native receipts"):
+                    matrix.admit_link_receipt(self.repo, path.parent,
+                        {**summary, "native_link_receipt_selection": claim}, False)
+            for key in ("link_receipt_backend", "link_receipt_source_sha256",
+                        "link_receipt_unknown", "link_receipt_"):
+                build = json.loads(original)
+                build[key] = False
+                try:
+                    build_path.write_text(json.dumps(build))
+                    with self.subTest(mode=mode, key=key), self.assertRaisesRegex(
+                            ValueError, "unselected build claims native link receipts"):
+                        matrix.admit_link_receipt(self.repo, path.parent, summary, False)
+                finally:
+                    build_path.write_bytes(original)
+            self.assertEqual(build_path.read_bytes(), original)
+
     def test_agent_run_drain_is_required_only_with_its_selected_module(self):
         self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
         selected = {**self.data, "domain_abi_modules": ["agent_run_start_cancel"]}

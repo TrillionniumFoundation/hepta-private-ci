@@ -9,14 +9,17 @@ import struct
 from native_source_batches import batch_directory, decode, exact, require, sha
 from native_source_layout_backend import MODE
 from native_source_producer import unpack
+from native_source_transport_admission import FILES as TRANSPORT_FILES, admit_transport
 
 SCHEMA = "codex.hia.native-source-layout-emission-batches.v1"
 BACKEND_SCHEMA = "codex.hia.native-source-layout-backend-batches.v1"
 GROUP_FILES = ("package.json", "layout.bin", "calls/package.input.bin", "calls/package.output.bin",
-               "calls/package.request.json", "calls/package.receipt.json")
+               "calls/package.request.json", "calls/package.receipt.json",
+               *("transport/" + name for name in TRANSPORT_FILES))
 COMMON_FILES = ("backend.json", "selection.json", "observer.py", "observer-driver.py", "kernel.json",
                 "bootstrap-kernel.o", "bootstrap-kernel.input.bin", "kernel.image.bin",
-                "bootstrap-compilation.json", "batch.json", "batch-compilation.json", "package.json")
+                "bootstrap-compilation.json", "batch.json", "batch-compilation.json", "package.json",
+                "transport-execute.py", "transport-child.py")
 
 
 def evidence_paths(count):
@@ -132,6 +135,7 @@ def admit_packages(selected, producer_directory, producer, leaves, source_root):
                         "output_capacity": len(layout), "stack_bytes": 8 << 20, "workspace_bytes": 0}}
         require(all(exact(invocation.get(key), value) for key, value in expected.items()),
                 "native layout original invocation status, custody or budget differs")
+        inputs.update(admit_transport(selected, directory, selection, recipe, wire, source_root))
     require(observed == producer["module_order"] and len(set(observed)) == len(observed),
             "native layout packages omit, duplicate or reorder complete sources")
     return inputs

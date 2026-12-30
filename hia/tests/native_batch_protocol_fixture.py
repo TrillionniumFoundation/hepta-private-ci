@@ -104,6 +104,8 @@ def fixture(owner):
         return result, output
 
     layout.invoke = invoke
+    from native_source_transport_fixture import attach
+    attach(owner, f, layout, P.package, encoded)
     layout.begin_batches(list(f.sources))
     f.leaves = []
     f.receipt.update(schema=B.NATIVE_SCHEMA, **shared, module_count=len(f.sources), module_order=list(f.sources),

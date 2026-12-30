@@ -240,6 +240,8 @@ jobs:
           python3 hia/tests/test_qualification_policies.py
           python3 hia/tests/test_qualification_transport.py
           python3 hia/tests/test_target_provenance.py
+          python3 hia/tests/test_control_candidate_profile_admission.py
+          python3 hia/tests/test_consumer_cargo_artifacts.py
           python3 hia/tests/test_native_source_preparation.py
           python3 hia/tests/test_native_source_batches.py
           python3 hia/tests/test_native_producer_selection.py
@@ -314,6 +316,7 @@ jobs:
             --native-elf-naming source/hia/native_elf_naming.selection.json \
             --native-elf-shared source/hia/native_elf_shared.selection.json \
             --native-source-layout source/hia/native_source_layout.selection.json \
+            --native-link-receipt source/hia/native_link_receipt.selection.json \
             --consumer-mode "${{ matrix.consumer_mode }}" \
             --default-target-dir "$qualifier_default_target" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
@@ -582,6 +585,7 @@ jobs:
             --native-elf-naming \
             --native-elf-shared \
             --native-source-layout \
+            --native-link-receipt \
             --expected-revision "$EXPECTED_REVISION" \
             --job-result "$MATRIX_RESULT"
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1

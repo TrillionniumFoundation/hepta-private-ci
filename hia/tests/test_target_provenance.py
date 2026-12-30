@@ -24,7 +24,7 @@ class TargetProvenanceTests(unittest.TestCase):
         self.repo = self.root / "source"
         (self.repo / "codex-rs/execpolicy").mkdir(parents=True)
         (self.repo / "hia").mkdir()
-        for name in ("cargo_build.rs", "cargo_native_producer.rs", "cargo_native_source_batches.rs", "cargo_native_archive.rs",
+        for name in ("cargo_build.rs", "cargo_native_producer.rs", "cargo_native_source_batches.rs", "cargo_native_source_transport.rs", "cargo_native_archive.rs", "cargo_native_link_receipt.rs",
                      "cargo_native_elf_naming.rs", "cargo_native_elf_remainders.rs",
                      "cargo_native_elf_shared.rs", "cargo_native_elf_shared_fd.rs"):
             shutil.copyfile(REPO / "hia" / name, self.repo / "hia" / name)
@@ -277,7 +277,8 @@ class TargetProvenanceTests(unittest.TestCase):
         observed = provenance.products(self.repo, self.target)
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
-        self.assertEqual(len(entry["inputs"]), 9)
+        self.assertEqual(len(entry["inputs"]), 11)
+        self.assertIn("hia/cargo_native_link_receipt.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_source_batches.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
@@ -332,7 +333,9 @@ class TargetProvenanceTests(unittest.TestCase):
                         "utils/hia-native/../../../hia/cargo_build.rs",
                         "utils/hia-native/../../../hia/cargo_native_producer.rs",
                         "utils/hia-native/../../../hia/cargo_native_source_batches.rs",
+                        "utils/hia-native/../../../hia/cargo_native_source_transport.rs",
                         "utils/hia-native/../../../hia/cargo_native_archive.rs",
+                        "utils/hia-native/../../../hia/cargo_native_link_receipt.rs",
                         "utils/hia-native/../../../hia/cargo_native_elf_naming.rs",
                         "utils/hia-native/../../../hia/cargo_native_elf_remainders.rs",
                         "utils/hia-native/../../../hia/cargo_native_elf_shared.rs",
@@ -354,7 +357,8 @@ class TargetProvenanceTests(unittest.TestCase):
         self.clippy_products()
         lease.finish(True)
         entry = next(iter(lease.record["products"]["hia_build_scripts"].values()))
-        self.assertEqual(len(entry["inputs"]), 13)
+        self.assertEqual(len(entry["inputs"]), 15)
+        self.assertIn("hia/cargo_native_link_receipt.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_source_batches.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
@@ -396,7 +400,9 @@ class TargetProvenanceTests(unittest.TestCase):
         path = self.clippy_products()
         original = path.read_text()
         for label, changed in (
+            ("missing receipt helper", original.replace(" utils/hia-native/../../../hia/cargo_native_link_receipt.rs", "")),
             ("missing current source batch helper", original.replace(" utils/hia-native/../../../hia/cargo_native_source_batches.rs", "")),
+            ("missing native transport helper", original.replace(" utils/hia-native/../../../hia/cargo_native_source_transport.rs", "")),
             ("missing real remainder helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_remainders.rs", "")),
             ("missing real shared helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_shared.rs", "")),
             ("missing FD shared helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_shared_fd.rs", "")),
