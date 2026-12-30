@@ -56,7 +56,7 @@ fn reencode(value: &mut Fixture, head: &CellHeadV1) {
             input_digest: canonical_shared_encoder_input_digest_v1(&input),
             input_features_q24: input,
         },
-        &[head.cell_id().clone()],
+        &[head.cell_id().clone(), id("cell:unrelated")],
     ));
     value.projection.input_digest = value.features.input_digest();
     value.projection.feature_digest = value.features.feature_digest();
@@ -90,6 +90,8 @@ fn campaign_trajectory_real_encoder_advances_while_observation_contract_stays_fi
     let current = add(&initial, &first_batch, "partition:first");
     let (mut next_mcp, request, response) = mcp_fixture("campaign-next-mcp", -Q);
     reencode(&mut next_mcp, current.head());
+    let evaluated = must(current.head().evaluate(&next_mcp.features));
+    assert_eq!(evaluated.head_digest, current.head().head_digest());
     assert_eq!(
         TrajectoryHeadSampleV1::from_mcp(&next_mcp.observed(), &request, &response),
         Err(TrajectoryHeadErrorV1::ProjectionMismatch)
@@ -149,6 +151,16 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
         TrajectoryHeadSampleV1::from_campaign_mcp(&wrong_head, &request, &response),
         Err(TrajectoryHeadErrorV1::ContractMismatch)
     );
+    let other = fixture("campaign-other-head", Q, "right");
+    let other_batch = must(TrajectoryHeadBatchV1::from_samples(&other.contract, &[other.sample()]));
+    let other_head = add(&initial, &other_batch, "partition:other");
+    assert_eq!(other_head.head().generation(), current.head().generation());
+    let mut wrong_parameters = observed(&value, &current);
+    wrong_parameters.current_head = other_head.head();
+    assert_eq!(
+        TrajectoryHeadSampleV1::from_campaign_mcp(&wrong_parameters, &request, &response),
+        Err(TrajectoryHeadErrorV1::ContractMismatch)
+    );
     value.contract.normalization_digest = digest("different-normalization");
     assert_eq!(
         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
@@ -166,7 +178,7 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
     wrong_cell.observation.cell_id = &another_cell;
     assert_eq!(
         TrajectoryHeadSampleV1::from_campaign_mcp(&wrong_cell, &request, &response),
-        Err(TrajectoryHeadErrorV1::ProjectionMismatch)
+        Err(TrajectoryHeadErrorV1::ContractMismatch)
     );
 }
 
