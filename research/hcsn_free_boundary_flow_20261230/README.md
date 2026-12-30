@@ -1,0 +1,133 @@
+# HCSN 连续自由边界网络：审计、增量推导与实测
+
+日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。
+
+## 1. 结论与本次交付
+
+Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。有限维概率流可微，固定特征中的部分参数能直接构造或反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
+
+这次没有从零重复编写已有的 CTMC、Erlang 恢复、首达重置或原生静态传播。新增并运行了三项数值研究，完成全仓元数据盘点和关键模块内容审阅，保留全部负面结果，并通过 HeptaRuntime 在 Colab CPU 复核冻结源码。
+
+| 本轮新增 | 实际产出 | 验证范围 |
+|---|---|---|
+| 股权 killed-resolvent 等价表达 | [源码](../../tools/hcsn/resolvent_flow_20261230/)、[推导](RESOLVENT_THEORY.zh.md) | A7、Green 积分、接缝、高精度值与导数 |
+| Q4 正谱记忆与全时间后验界 | [源码](../../tools/hcsn/theta_variable_projection_20261230/)、[报告](THETA_PFT_REVIEW.zh.md) | 固定 F64 参数对应的精确实核、同状态数对照 |
+| 连续仿射时间传播与概率包络 | [源码及证明](../../tools/hcsn/time_ordered_flow_20261230/README.md)、[独立审查](TIME_FLOW_REVIEW.zh.md) | 保守有限生成元、指定初态、时间冻结及数值误差 |
+
+三个阶段分别发布为 [#8873](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8873)、[#8874](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8874)、[#8877](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8877)。总报告、完整盘点元数据、云端结果和专项工作流随整合提交发布。GitHub 必需检查与实际合并状态应查看对应 PR；计算通过不替代仓库门禁。
+
+## 2. 审计究竟覆盖什么
+
+完整固定 main 树含 **35,233 项：30,551 个文件和 4,682 个目录**，Git 元数据文件大小总计 623,107,288 字节。路径筛选命中 4,148 项，实际取得并阅读 53 份关键源码/报告，53/53 Git blob 身份相符；完整翻页取得 259 个 hcsn 分支名。
+
+这属于全仓元数据盘点与 HCSN/PFT/HIA 专项内容审阅。没有把它写成逐行读完全部 30,551 个文件、审查全部分支内容、全仓安全证明或重跑所有历史实验。完整树分为四个 gzip NDJSON，保留路径、mode、type、sha 和 size；去除可由 SHA 重建的重复 API URL。
+
+- [REPOSITORY_AUDIT.zh.md](REPOSITORY_AUDIT.zh.md)：实现地图、历史证据、去重与 blocker。
+- [FULL_TREE_MANIFEST.json](audit/FULL_TREE_MANIFEST.json)：35,233 项完整清单分块及哈希。
+- [CENSUS_SUMMARY.json](audit/CENSUS_SUMMARY.json)、[REVIEWED_SOURCES.json](audit/REVIEWED_SOURCES.json)、[HCSN_BRANCHES.json](audit/HCSN_BRANCHES.json)：覆盖范围和来源。
+
+重要既有结果：R12 完整分布模型已做 8 种子任务比较，收益与成本门没有通过；概率直接读出修复后，Alice 测试 NLL 约 2.995/2.997，仍弱于同池 bigram 的 2.377；PFT R17 的 119 次更新是手工梯度，独立 64 篇留出平均 ΔNLL=+0.01101750、尾部 CVaR ΔNLL=+0.07173769。它们来自已保存的仓库实验，本轮没有重跑或删去这些失败。
+
+## 3. 本轮数值结果
+
+![数值研究中的收益与成本](figures/summary.png)
+
+图中不同面板属于不同模块与环境，不是同任务架构排名。绘图程序、输入和图件身份见 [figures/source_manifest.json](figures/source_manifest.json)。
+
+### 3.1 股权表达式
+
+复用 R11 的边界和近边界 Taylor，只替换非局部表达。HeptaRuntime ROG 执行中，1,309 个 A7 值/导数对照的最大尺度误差分别为 7.03e-13、1.09e-10；20 个 Green 积分对照约 7.35e-14；32 个 80 位值对照约 1.01e-14，60 个导数方向约 3.19e-13。36 个流动性拼接对照也通过。[原始结果](RESOLVENT_RESULTS.json)
+
+计时必须保留参数依赖：在流动性参数 0、0.01、0.1 上，A7/new 的中位耗时比为 1.395、0.594、1.414。也就是中间一档新表达式慢约 1.68 倍；它不是全域加速结论。独立推导与审查确认了有限期限尾项与接缝处理，有限测试也没有升级成全域 F64 误差证明。
+
+### 3.2 正谱记忆
+
+ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态数几何网格比较如下。
+
+| 状态数 | Q4 采样误差 | 几何采样误差 | Q4 全时间误差上界 |
+|---:|---:|---:|---:|
+| 41 | 2.108013e-4 | 3.597291e-5 | 4.606644e-4 |
+| 71 | 3.867016e-6 | 1.437558e-6 | 6.367006e-6 |
+| 109 | 7.086883e-8 | 5.972559e-8 | 3.208611e-7 |
+| 201 | 2.377143e-11 | 1.592744e-10 | 本协议未计算 |
+
+前三档几何更准，201 状态 Q4 采样误差约小 6.70 倍。最后一行不是 1e-11 的全时间保证。上界控制存储 F64 系数代表的精确实函数；在线浮点/有限字长前向仍需另计。构造、几何间距搜索、验收与推进成本分别记录。[原始结果](THETA_PROJECTION_RESULTS.json)、[独立审阅](THETA_INDEPENDENT_REVIEW.zh.md)
+
+### 3.3 连续输入传播
+
+对 \(Q(t)=A+(t/T)\Delta\) 的 N 段 midpoint 乘积，新增实数误差界
+
+\[
+\|p(T)-\widehat p_N(T)\|_1\le
+\min\left\{2,\frac{\|\Delta\|_\infty T}{4N},
+\frac{\|[A,\Delta]\|_\infty T^2}{12N^2}
++\frac{\|\Delta^2\|_\infty T^2}{64N^3}\right\}.
+\]
+
+可交换族单独识别为零冻结误差。有理数规划选择最小合格 N；整数与有理 uniformization 同时包住量化、逐乘舍入和 Poisson 截断。时间界本身不包含 SciPy `expm` 舍入，严格入口 `enclose` 与浮点诊断入口 `propagate` 明确分开。
+
+本地修订 2 的 **218/218** 检查通过，另有独立 **17 个正控和 3 个拒绝控**。首次 3 个失败源于过窄二态包络与低精度参考的比较；原始结果及对应源码保留，生产 `flow.py` 未变。实际比较改用独立 80 位二态区间真值，没有放宽数值门槛。[v1](TIME_FLOW_RESULTS.local.v1.json)、[v1 源码](time_flow_archive_v1.zip)、[v2](TIME_FLOW_RESULTS.local.v2.json)、[独立结果](TIME_FLOW_INDEPENDENT_CONTROLS.json)
+
+36 条完整轨迹，每条六段 ramp，使用 R12 单内容 8 活动态加 2 恢复态的有限模型。下面是每个情景 12 条轨迹的平均最终 L1 误差；费用比包括规划和传播。
+
+| 情景 | 单次冻结 | 自适应传播 | 自适应/单次冻结总耗时 |
+|---|---:|---:|---:|
+| 一般 ramp | 0.0232613 | 0.000110945 | 15.16 倍 |
+| 较长间隔 | 0.0825083 | 0.0000812886 | 21.33 倍 |
+| 反向较快 ramp | 0.0368288 | 0.000144492 | 14.55 倍 |
+
+36/36 都更准确，也都更昂贵。这是数值方法对照，没有学习网络、没有 SNN/Transformer 任务排名，也未证明错误减少会改善真实任务收益。
+
+## 4. HeptaRuntime / Colab 跨环境复核
+
+使用原请求 `hcsn-fbd3-flow-20261230-v1` 完成计划、执行、收集与释放，未更换账号重放不确定任务。Colab CPU 执行使用 Python 3.13.18；三个子进程返回码均为零，总计算驱动墙钟 **388.388 秒**。分阶段墙钟约 8.492 秒、112.648 秒和 267.242 秒，分别对应时间流、股权和记忆。
+
+7 个结果文件的字节数和 SHA256 与 HeptaRuntime 清单一致，10 个冻结输入源码的 SHA256 与本地相符。时间流再次通过 218 项，记忆再次通过 55 项及所有预设上界，股权对照全部通过。跨平台通过不意味着每个浮点输出逐位相同；全部原始数值分别保留。
+
+- [云端汇总](cloud/colab/result_summary.json)、[来源清单](cloud/colab/source_manifest.json)、[逐文件核对](cloud/colab/VALIDATION.json)。
+- [执行收据](cloud/colab/RECEIPT.json)：计算成功、产物已收集、任务自有运行时已释放；省略账号与会话标识。
+- [时间流](cloud/colab/time_flow.json)、[股权](cloud/colab/resolvent.json)、[记忆](cloud/colab/theta/RESULTS.json)及[谱](cloud/colab/theta/SPECTRA.json)。
+- [build_bundle.py](cloud/build_bundle.py)：从列明源码生成携带逐文件哈希的可重放任务。ZIP 时间戳可能改变任务文件哈希，逐源码身份才是跨构建比较依据。
+
+此处用的是 CPU；未声称 GPU/NPU 或全模态预训练。Kaggle 预检当时返回 HTTP 错误，实际云端执行走已就绪的 Colab。
+
+## 5. 神经建模、BP 与直接编辑
+
+完整方案见 [MODELING.zh.md](MODELING.zh.md)：安全距离、恢复与风险读出、吸收通量、重置/年龄结构、移动边界和换钟、有限联合状态、包含记忆的敏感度方程、正速率候选与 HIA 执行条件。
+
+关键区别是：股权的 smooth-pasting 不自动属于触界风险通道；静态边界不是输入编码；默认吸收必须扩展为可重置 neuron；概率流的可微性与单路径跳跃不同。固定有限图可使用 BP，隐式边界需要非退化根。当前离散选步规划器没有 autograd，前向误差界也不是梯度误差界。
+
+直接赋权具有实际价值。可按公式构造正谱与解析核，利用已识别状态反解控制，在固定特征和可达残差上求保留约束的最小范数更新。最新 WeightCode 报告的安装新计算也值得复用其“保存构造程序、重新适配 checkpoint”的方法，而不是仅保存一个 delta。证据及新旧方法边界见 [THETA_PFT_REVIEW.zh.md](THETA_PFT_REVIEW.zh.md)。
+
+已有表示、目标信息、保留子空间、状态迁移和独立回放仍决定编辑是否可行。未知语义能力不能由不可辨识参数反演恢复；“不调用 backward”的手工梯度仍属梯度优化。端到端比较必须纳入特征生成、目标构造、编辑器推理、QR/SVD、候选搜索、回放和部署。
+
+## 6. Blocker 的实际状态
+
+| 工作 | 本轮状态 | 下一项可检查的完成标准 |
+|---|---|---|
+| 股权非局部等价式和数值接缝 | 已实现并复核 | 全域稳定误差与原生实现另计；不因部分更快替换所有路径 |
+| 正谱 Q4 的有限预算验收 | 已实现，三档全时间界通过 | 高精度全时间验收成本、前向舍入、学习后状态迁移 |
+| 有限仿射时间输入的传播误差 | 已推导、实现并跨环境复核 | 真实输入到 Q 的误差、非仿射驱动、移动边界和空间极限 |
+| 统一 HCSN 网络合同 | 明确建模条件并映射现有实现 | 选定一个完整可执行对象，串联观察、时间、reset、反馈、读出与费用 |
+| 可微训练的全过程 | 固定有限 ODE 条件明确 | 连续模型敏感度误差、边界退化处理及实际训练接口 |
+| 权重编程替代 BP 的普遍优势 | 未闭合 | 同信息、同可调支持、同保留目标的独立质量/总费用比较 |
+| Cell/全模态基础模型优势 | 未闭合 | 学到的表示、真实任务、强基线、独立留出和扩展规律 |
+| HIA 全链执行 | 本轮没有新增原生全链资格 | 浮点/整数范围、完整缓冲区和循环、状态迁移、真实设备结果 |
+| GitHub main 集成 | 由必需检查决定 | CI required 与 Architecture required 成功后实际合并 |
+
+最有信息量的后续实验应使用完整连续输入轨迹划分留出，比较粗冻结/有界传播是否改变动作与收益；内容任务先固定强简单条件均值，让 HX/theta 学动态残差，并用无状态、打乱状态、相同特征 GD 和学习表示的强基线做对照。当前 Alice/Oz 已反复查看，应采用新的冻结留出。
+
+## 7. 重放与文件身份
+
+从同时包含三个模块的仓库 ref 执行：
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.resolvent_flow_20261230.verify --output /tmp/hcsn-resolvent-new.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.theta_variable_projection_20261230.qualify --output /tmp/hcsn-theta-new
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify --output /tmp/hcsn-flow-new.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.independent_review --output /tmp/hcsn-independent-new.json
+```
+
+使用尚不存在的输出位置。三模块依赖 NumPy、SciPy、mpmath，无需 PyTorch；环境差异记录在各结果中。专项工作流固定 Python 和依赖版本，保存候选 SHA、结果和失败输出。它提供额外数值检查，不替代仓库现有两个必需门。
+
+本报告只计实际完成的研究、源码和运行，不将检查数、参数规模或数分钟计算兑换成已完成的 20 小时研究或全项目闭合。

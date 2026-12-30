@@ -1,0 +1,211 @@
+{
+  "inputs": {
+    "flow": {
+      "bytes": 119459,
+      "path": "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_RESULTS.local.v2.json",
+      "sha256": "aefff8d26354036f2f71fcd66763d220ecfee0a35ec7fdb134bb5eb37d182d03"
+    },
+    "flow_protocol": {
+      "bytes": 1834,
+      "path": "tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json",
+      "sha256": "003e8e4edce6b0afcc355daa5fcfd29c8c82971d394de03e695863fe36fa1817"
+    },
+    "memory": {
+      "bytes": 14913,
+      "path": "research/hcsn_free_boundary_flow_20261230/THETA_PROJECTION_RESULTS.json",
+      "sha256": "1783baecdb0f0c5b50cf20cd108a0d90ebebc7c053ba2721fdf2e98a46992144"
+    },
+    "resolvent": {
+      "bytes": 2201,
+      "path": "research/hcsn_free_boundary_flow_20261230/RESOLVENT_RESULTS.json",
+      "sha256": "698e283e817668e917e5bbeeacd0ea8b752759e6fdbd1af40cbb08c3b0aeadab"
+    }
+  },
+  "outputs": {
+    "summary.png": {
+      "bytes": 486814,
+      "sha256": "4fc64313eca5314fcf7d6ef9780bcbe882ffcf5fed0b56bc292e6f9a1b93d9fb"
+    },
+    "summary.svg": {
+      "bytes": 83151,
+      "sha256": "aefaa77940484072466a3bd3d125cb60c9b405d98c5bdc348091e3bb991048e3"
+    }
+  },
+  "panel_a": {
+    "aggregation": "median values already stored in the result; 5 batches of 18 calls",
+    "execution_environment": {
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "python": "3.14.4",
+      "scipy": "1.16.3"
+    },
+    "formula": "A7 median seconds / resolvent median seconds",
+    "liquidity": [
+      0.0,
+      0.01,
+      0.1
+    ],
+    "ratios": [
+      1.3949649806790823,
+      0.5944226653055336,
+      1.4141276601980086
+    ],
+    "resolvent_slower_profiles": [
+      0.01
+    ]
+  },
+  "panel_b": {
+    "all_time_upper_bounds": [
+      0.00046066440770416996,
+      6.3670053263729726e-06,
+      3.2086106823358494e-07
+    ],
+    "certified_modes": [
+      41,
+      71,
+      109
+    ],
+    "evaluation_log_time_points": 7003,
+    "execution_environment": {
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "scipy": "1.16.3"
+    },
+    "geometric_sampled_errors": [
+      3.5972908665471426e-05,
+      1.4375578598624372e-06,
+      5.972559219413753e-08,
+      1.592744408585034e-10
+    ],
+    "geometry_selection_candidates": 121,
+    "modes": [
+      41,
+      71,
+      109,
+      201
+    ],
+    "no_all_time_bound_computed_for_modes": [
+      201
+    ],
+    "q4_sampled_errors": [
+      0.00021080129085049304,
+      3.867016145520097e-06,
+      7.086882614082413e-08,
+      2.3771429269459077e-11
+    ],
+    "sampled_winners": [
+      "geometric",
+      "geometric",
+      "geometric",
+      "Q4"
+    ]
+  },
+  "panel_c": {
+    "displayed_pairs": 36,
+    "execution_environment": {
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "scipy": "1.17.0"
+    },
+    "jitter": "deterministic horizontal separation only; each connection preserves case identity",
+    "omitted_pairs": 0,
+    "regimes": [
+      {
+        "case_ids": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33
+        ],
+        "count": 12,
+        "equal_error": 0,
+        "higher_adaptive_error": 0,
+        "higher_adaptive_total_cost": 12,
+        "lower_adaptive_error": 12,
+        "name": "in-domain ramps",
+        "regime": 0,
+        "summed_adaptive_propagation_seconds": 0.5983601719744911,
+        "summed_coarse_seconds": 0.078024518017628,
+        "summed_planning_seconds": 0.5841179879826086,
+        "total_time_ratio_adaptive_over_coarse": 15.155212617781807
+      },
+      {
+        "case_ids": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34
+        ],
+        "count": 12,
+        "equal_error": 0,
+        "higher_adaptive_error": 0,
+        "higher_adaptive_total_cost": 12,
+        "lower_adaptive_error": 12,
+        "name": "long intervals",
+        "regime": 1,
+        "summed_adaptive_propagation_seconds": 1.3132905470010883,
+        "summed_coarse_seconds": 0.08661767602461623,
+        "summed_planning_seconds": 0.5340374639927177,
+        "total_time_ratio_adaptive_over_coarse": 21.32737907293664
+      },
+      {
+        "case_ids": [
+          2,
+          5,
+          8,
+          11,
+          14,
+          17,
+          20,
+          23,
+          26,
+          29,
+          32,
+          35
+        ],
+        "count": 12,
+        "equal_error": 0,
+        "higher_adaptive_error": 0,
+        "higher_adaptive_total_cost": 12,
+        "lower_adaptive_error": 12,
+        "name": "reversed fast ramps",
+        "regime": 2,
+        "summed_adaptive_propagation_seconds": 0.6799904640065506,
+        "summed_coarse_seconds": 0.08827822099556215,
+        "summed_planning_seconds": 0.6044982520179474,
+        "total_time_ratio_adaptive_over_coarse": 14.550459915691672
+      }
+    ],
+    "time_ratio_formula": "sum(planning + adaptive propagation) / sum(coarse propagation)"
+  },
+  "plot_environment": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  },
+  "plot_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/figures/make_summary.py",
+    "sha256": "e3b03a871129de5fe7ad539ac803ae068b1990ea7e4b87dc97b4f50d057da312"
+  },
+  "schema": "hepta.hcsn.summary-figure.v1",
+  "scope": "Different numerical modules and environments; not same-task architecture or training rankings.",
+  "study_date": "2026-12-30"
+}
