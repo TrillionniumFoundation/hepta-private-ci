@@ -1,0 +1,115 @@
+{
+  "cohort": {
+    "change_by_deleting_contrary_rows": 7,
+    "change_by_deleting_contrary_target_strings": 1,
+    "change_by_forced_precedence_rows": 7,
+    "change_by_forced_precedence_target_strings": 1,
+    "change_by_normal_priority_insert_rows": 0,
+    "change_by_normal_priority_insert_target_strings": 0,
+    "change_by_protected_residual_rows": 0,
+    "change_by_protected_residual_target_strings": 0,
+    "contrary": 7,
+    "cross_checks": 1200,
+    "exact_source_rows": 0,
+    "exact_source_target_strings": 0,
+    "existing_raw_overrides_recovered_key_rows": 7,
+    "existing_raw_overrides_recovered_key_target_strings": 1,
+    "raw_types": 2,
+    "rows": 116,
+    "source_routes": 2,
+    "strings": 2,
+    "support": 109
+  },
+  "global_projection": {
+    "active_levels_disagree": 0,
+    "active_raw": 1965,
+    "keys": 3956,
+    "normalized_bag_opposing_rows": 7,
+    "normalized_bag_training_rows": 116,
+    "original_bag_opposing_rows": 0,
+    "original_bag_training_rows": 109,
+    "protected_types": 2415,
+    "raw_types": 2087,
+    "rows": 329282,
+    "rows_with_active_key": 304229,
+    "several_active_levels": 1945,
+    "source_exact_raw_types": 521,
+    "source_exact_rows_opposing_projected_teacher": 477,
+    "source_exact_target_conflict_types": 3,
+    "source_exact_with_disagreeing_active_weight": 8,
+    "source_templates": 521,
+    "target_rows_also_source_exact": 63083
+  },
+  "interventions": {
+    "delete_rows": 7,
+    "lost_raw_weights": 1,
+    "normalized_bag": {
+      "known_active_agree": 1,
+      "known_active_oppose": 1,
+      "protected": 2,
+      "raw_tuples": 48,
+      "unseen_after_block": 46
+    },
+    "one_or_two_adjacent_swaps": {
+      "active_conflicting": 0,
+      "protected": 0,
+      "reachable": 8,
+      "unseen_after_block": 8
+    },
+    "original_bag": {
+      "known_active_agree": 1,
+      "known_active_oppose": 0,
+      "protected": 1,
+      "raw_tuples": 24,
+      "unseen_after_block": 23
+    },
+    "raw_tuples_at_same_order": 2,
+    "recovered_weights": 1,
+    "single_adjacent_swap": {
+      "active_conflicting": 0,
+      "protected": 0,
+      "reachable": 3,
+      "unseen_after_block": 3
+    },
+    "strict_residual_unseen_raw_tuples": 0
+  },
+  "pins": {
+    "film_adapt.py": "3ec5562542d66e4ecd3d468d6d64f619b3bb6f3eac9b0ac80b89c7de6226de3a",
+    "film_roles.py": "fe33f21e8459e615669a5d93b26521025bebbdc08357e56cf91f73c87a830eee",
+    "film_routes.txt": "4c0a870b2239aac6156fb657871d4b09ac1b27c4edc99dff5d9ee7604abfd0f2",
+    "template_pairs.jsonl": "1eaa757b1606030b1d9fb5e5f6ae642292c3e75fff83a5a397373b0c292bfee1",
+    "vanilla_train_templates.txt": "41643e0114149558471051a779642554143ad2d6e2280b48e18e415c33b95642",
+    "weights/mq_synapse.json": "e9cbc81fd3b4a6f0643d4648ee56c716a738dad7efe70474b72e13fb85c8028d"
+  },
+  "scope": "training projections only; no graph, answers, tests or held-out queries",
+  "stages": [
+    {
+      "contrary": 0,
+      "currently_active": true,
+      "rows": 41160,
+      "support": 16,
+      "total_active": 3494
+    },
+    {
+      "contrary": 1,
+      "currently_active": false,
+      "rows": 82320,
+      "support": 14,
+      "total_active": 3562
+    },
+    {
+      "contrary": 2,
+      "currently_active": false,
+      "rows": 164641,
+      "support": 28,
+      "total_active": 3616
+    },
+    {
+      "contrary": 4,
+      "currently_active": false,
+      "rows": 329282,
+      "support": 51,
+      "total_active": 3672
+    }
+  ]
+}
