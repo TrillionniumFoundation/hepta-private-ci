@@ -1,0 +1,32 @@
+--- v1/THEORY_AND_VERSIONED_UPDATE_V1_ZH.md
++++ v2/THEORY_AND_VERSIONED_UPDATE_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# 同一可行组合目录上的模型更新与重新选择：条件命题 V1
++# 同一可行组合目录上的模型更新与重新选择：条件命题 V2
+ 
+ 状态：SOURCE_ONLY；0 导入、权重/媒体读取、模型、求根、训练及原生执行。既有训练、同捕获功能链与条件选择器并非一次联合实测。源依据编号和逐字 SHA256 见 SOURCE_BASIS_V1.json。
+ 
+@@ -54,8 +54,8 @@
+ 
+ 对固定 \(\bar p\)，若 \(s=\langle\nabla J_{\bar p},v\rangle>0\)，可微性给
+ \(J_{\bar p}(\theta+\alpha v)-J_{\bar p}(\theta)=\alpha s+o(\alpha)\)。
+-任取 \(0<\sigma<1\)，足够小的可行 \(\alpha\) 满足 Armijo：增益至少 \(\sigma\alpha s\)。若另有梯度 \(L\)-Lipschitz，可用
+-\(\alpha\le2(1-\sigma)s/(L\|v\|^2)\) 作充分条件。
++任取 \(0<\sigma<1\)，足够小的可行 \(\alpha\) 满足 Armijo：增益至少 \(\sigma\alpha s\)。若 \(L>0\) 且梯度 \(L\)-Lipschitz，可用
++\(\alpha\le2(1-\sigma)s/(L\|v\|^2)\) 作充分条件；\(L=0\) 时直接用一阶式。
+ 
+ 这不保证预声明的六次试探中存在可接受步。原训练源固定 \(\alpha_j=2^{-6-j},j=0,\ldots,5\)；最小步仍可能太大，数值裕量可能压过信号，候选也可能不可行。六次可以全部拒绝，必须保留旧参数与所有已付成本，不追加试探直到通过。原源在单步 \(F\) 上使用浮点裕量，不能把它直接移植为多阶段完整 \(J\) 的严格界。[S4–S6]
+ 
+@@ -73,8 +73,10 @@
+ \alpha_i=\frac{p_i[1-\beta(Y_i-\mu)/\sqrt{1+v/\Delta}]}
+ {1+\rho\Delta+\lambda\Delta\tanh U}.
+ \]
+-同参数世代、同样本与 RNG 的分块重放可累加
+-\(\sum_i\operatorname{stopgrad}(\alpha_i)\nabla_\theta Y_i\)；每块各求一次根再平均一般是另一个目标。[S3,S6]
++当 \(r\) 对 \(\theta\) 固定，同世代、样本及 RNG 的分块重放给
++\(\sum_i\operatorname{stopgrad}(\alpha_i)\nabla_\theta Y_i\)。
++若 \(r=r(\theta)\) 可微，完整单步梯度还须加 \(\Delta\nabla_\theta r/[1+\rho\Delta+\lambda\Delta\tanh U]\)。
++每块独立求根后平均一般是另一个目标。[S3,S6]
+ 
+ 递归组合目标还要传播各节点继续值的导数，并保留联合回报原子的配对和实际时序。单终端任务混合梯度不能替代该图。冻结概率的公式也不包含训练概率、分区或路由本身的导数。改变这些对象必须声明新目标和新的梯度推导，不能继续沿用原 \(\alpha\)。
+ 

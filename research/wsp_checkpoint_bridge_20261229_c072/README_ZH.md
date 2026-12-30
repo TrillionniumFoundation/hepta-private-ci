@@ -24,6 +24,14 @@
 
 新的[固定表示NDU凸编辑推导](NDU_CONVEX_WEIGHT_EDITOR_DERIVATION_ZH.md)给出仿射继续值的精确SOCP形式，以及合法值域内仿射读出/二次误差分支的精确提升；同时推导有效权重域上的KKT充分条件与可核验差距界。它经过[独立数学审查](ndu_convex_math_review/INDEPENDENT_MATH_REVIEW_ZH.md)，但新solver、模型、候选执行均为0。参数相关Belief/Reset、一般非线性decoder、双LoRA因素与离散策略联合优化没有因此变成凸问题。
 
+补充[精确盒域单调性定理](NDU_SHARP_BOX_MONOTONICITY_ZH.md)及[独立数学审查](NDU_SHARP_BOX_INDEPENDENT_REVIEW_ZH.md)：固定正概率、非负β、正δ和独立盒[-M,0]上，保序充要条件为β²(1−p_min)²M²≤1+p_min(1−p_min)M²/δ。它替代较粗的βM≤1，且允许等号；均匀128原子、精确β=1/10、δ=1的最大盒宽为1280/√3429。逐参数通过不能自动保留参数相关概率律的联合凹性；实际值域与浮点参数上界仍须绑定。
+
+对应[HIA有理参数门](ndu_box_monotonicity_native/README_ZH.md)已完成唯一一次真实资格：13,728字节ELF，9,380次五u64 ABI全部与精确参考一致，返回1/0/2分别6,022/3,343/15，另32次host拒绝未进入原生调用。实际wall2.220747319秒、RSS25,068KiB，未提供cgroup OOM计数。完整18,760条原事件无损gzip、原Core/object/ELF及两轮独审保留；[根代理复核](NDU_BOX_NATIVE_ROOT_REVIEW_ZH.md)说明原归档与公开布局。新模型/solver/候选均0，真实模型域和正式MCP未由此认证。
+
+[原预算同倍放大的必要阈值](PRICE_COMMON_BUDGET_SCALE_DERIVATION_ZH.md)与[独立窄审](PRICE_COMMON_BUDGET_SCALE_REVIEW_ZH.md)仅使用已公开的严格区间整数。固定ACT费用a、原全局平方限额T、E=T−a>0时，要纠正任一原错行，层与全局预算共同倍数s必须满足s²≥1+(E/T)(rho_min−1)。它是必要条件，不能把旧margin/bound比直接称作预算倍数；未改变配置或生成新候选。
+
+[受控全新进程恢复](controlled_fresh_process_recovery/README_ZH.md)已取得唯一durable exit0终态：真实patch后确认原Rust正常EOF，原Python实际退出76；新的Python/Rust重读磁盘记录并真实restore，全部9,988字节恢复为原child。patch/restore各1次，HIA/model均0，quality_status=null，峰值69,246,976字节、wall2.24945秒。该已确认交接窗口与旧质量触发v2实验相互独立；未知RPC、断电和生产active-pointer恢复仍未验证。原记录、两类发布问题、独立结果审查及[根代理复核](CONTROLLED_FRESH_RECOVERY_ROOT_REVIEW_ZH.md)完整保留。
+
 ## 1. 实际驻留模型与研究模型
 
 读取实际 pocket4 后，需要区分三个对象：
@@ -57,6 +65,12 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 tokenizer v1 在逐行检查前因依赖间接导入 Torch 而触发审计程序的范围门，原失败源/协议/回执保留。v2 只放行该依赖导入，保持原样本、科学检查、无模型执行及1GiB资源边界，真实完成wall6.41875秒。cgroup峰值恰为1GiB，`memory.events max=1481`、OOM为0；这表明达到硬上限，不能解释成资源充足或可运行完整encoder。
 
 项目研究基线读取自 `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`。此前 [六模块状态](../wsp_continuation_20261226_29b5/SIX_MODULE_STATUS_20261227_ZH.md) 和 [谱系依赖审计](../wsp_continuation_20261226_29b5/laya_lineage_dependency/FINDINGS_ZH.md) 已经指出部分相关边界，本次将其落实到实际候选对照与新准入程序。最新 [HCSN 总报告](../hcsn_rollover_theta_20261229/FINAL_REPORT_ZH.md) 已包含有限非线性 NDU 与实际 affine HCSN 桥，不能再概括为完全没有接通。
+
+### 实际因子的精确放大量
+
+[一次原因子诊断](factor_amplification_diagnostic/README_ZH.md)仅重读固定parent/child两个小adapter及原job/manifest，精确处理4,692个F32标量、7,808个BA输出和13,952次乘法。parent/child W1的κF²=||A||F²||B||F²/||BA||F²分别约1.94929699、1.49807940；两个head与child ACT均精确为1，parent ACT adapter缺失。五组BA均非零，未出现非零因子精确相消为零。rank1比值1是恒等式，不能用来证明native数值安全；此BA也不替代child−parent或RNE有效预算。
+
+唯一pocket4作业durable exit0，wall0.00696秒、peak22,773,760 B/512MiB、0OOM，四个原输入前后SHA不变。base/旧32行/模型/训练/候选/重平衡均0。公开原有理数、冻结源/协议、完整耐久执行投影及根/peer窄审均已封包，私有因子和原生命周期不入Git。
 
 ## 2. 92 臂真实 checkpoint 对照
 

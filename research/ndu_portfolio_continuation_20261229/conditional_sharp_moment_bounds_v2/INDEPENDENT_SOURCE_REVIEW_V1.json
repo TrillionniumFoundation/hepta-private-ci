@@ -1,0 +1,145 @@
+{
+  "activity": {
+    "candidate_imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_samples": 0,
+    "numerical_experiments": 0,
+    "numerical_roots": 0,
+    "training_updates": 0
+  },
+  "mechanical_checks": {
+    "four_input_identities_exact": true,
+    "source_files_modified": 0,
+    "v1_v2_patch_regenerated_exact": true
+  },
+  "original_finding": {
+    "classification": "Missing target-sampling premise in V1 calibration statement",
+    "closed": true,
+    "counterexample": "For M>0, independent deterministic observations Y_i=0 concentrate exactly at zero. They do not estimate a separately specified target with Y=-M. For heterogeneous independent observations the concentration center is their average expectation, which need not equal the stated target law.",
+    "finding": "Independence of captures alone does not identify the common target cell-conditional first and second moments. The bounded-variable argument centers each observation at its own expectation.",
+    "id": "R1",
+    "location": "Independent capture calibration, first and concentration-proof paragraphs",
+    "original_preserved": true,
+    "requested_correction": "Fix the model, score, partition, and catalog independently of the calibration sample; use iid captures from the target joint law and condition on the complete fixed-partition membership vector. Independent nonidentical samples are enough only when their two target conditional moments agree.",
+    "v2_resolution": "The V2 introduction and final paragraph of the calibration proof state the target iid assumption, full membership conditioning, and the equal-target-moments weakening. They explicitly reject the heterogeneous-center inference."
+  },
+  "preserved_limits": [
+    "The moment ambiguity endpoints are sharp among laws with the supplied moment/support information, not among arbitrary executable decoder families.",
+    "Statistics require fixed or independently trained functions; adapting the model, partition, score, or plan catalog to the calibration observations needs a separate uniform or selection-aware result.",
+    "No positive net-generation benefit, full-history conditional law, or learned-model/global-neural optimum is established.",
+    "All floating, resource, and runtime qualification gates remain separate from this source-only proof review."
+  ],
+  "proof_checks": [
+    {
+      "argument": "For Y in [-M,0], Jensen gives mu^2<=m and Y^2<=-MY gives m<=-Mmu. For mu<0, mass mu^2/m at m/mu and the remainder at zero attain every feasible pair; mu=0 forces m=0.",
+      "id": "P01",
+      "result": "PASS",
+      "topic": "Attainable moment region"
+    },
+    {
+      "argument": "After clipping to the support ranges and rejecting inverted intervals, mu^2<=mU is mu>=-sqrt(mU), and mL<=-Mmu is mu<=-mL/M. Within [-M,0], these plus muL<=mu<=muU give exactly a<=mu<=b and the stated vertical sections. Thus a<=b is necessary and sufficient.",
+      "id": "P02",
+      "result": "PASS",
+      "topic": "Exact box intersection"
+    },
+    {
+      "argument": "With s>=1, F_mu=1+beta*mu/s>=1-beta*M>=0 and F_m=-beta/(2s)<=0. The hypotheses beta>=0 and beta*M<=1 cover the equality cases.",
+      "id": "P03",
+      "result": "PASS",
+      "topic": "Moment derivatives and monotonicity"
+    },
+    {
+      "argument": "At fixed mu the minimum uses min(mU,-Mmu), maximum max(mL,mu^2). Along the constant-m pieces the derivative is F_mu; along m=-Mmu it is 1+beta*(mu+M/2)/s>=1-beta*M/2>0; along m=mu^2 it is one. Continuity joins the pieces, establishing the stated endpoints a,b and attaining laws.",
+      "id": "P04",
+      "result": "PASS",
+      "topic": "Sharp lower and upper extrema"
+    },
+    {
+      "argument": "h'=(1+delta*rho)+delta*lambda*tanh(u)>=1+delta*(rho-lambda)>0 globally, so inverse h preserves sharp endpoint order after a common deterministic fee. The real-arithmetic result is correctly separated from any floating outward enclosure.",
+      "id": "P05",
+      "result": "PASS",
+      "topic": "Inverse utility and floating boundary"
+    },
+    {
+      "argument": "The full feasible moment set yields F in [-M,0], attained by two different constant laws. Zero empirical variance cannot identify the missing conditional mean. The frozen unsupported-cell behavior is not changed.",
+      "id": "P06",
+      "result": "PASS",
+      "topic": "Empty cell and support-only information"
+    },
+    {
+      "argument": "Every f(z-c) is increasing in z and decreasing in c. Propagating lower values with upper fees and vice versa is valid even for correlated uncertainty; independence is not needed. Joint attainability may fail and is explicitly not claimed.",
+      "id": "P07",
+      "result": "PASS",
+      "topic": "Fixed-plan interval propagation"
+    },
+    {
+      "argument": "For p_hat maximizing L, max J-J_p_hat <= max U-max L <= max_p(U_p-L_p). An epsilon error in maximizing the lower endpoint adds epsilon. This is restricted to the declared common catalog and includes setup consistently.",
+      "id": "P08",
+      "result": "PASS",
+      "topic": "Robust choice regret"
+    },
+    {
+      "argument": "The tilted variance bound R^2/4 gives the centered log-MGF bound s^2*R^2/8. Two-sided Hoeffding for Y and Y^2 and a union bound over at most C*K pairs gives 4*C*K*exp(-2*n_c*t_c^2)<=alpha, with the displayed cell-specific radii.",
+      "id": "P09",
+      "result": "PASS",
+      "topic": "Concentration constants"
+    },
+    {
+      "argument": "For fixed score/plan functions and iid draws from the target joint law, conditioning on the complete fixed-partition membership vector yields independent samples with the target cell-conditional law. Equal conditional first/second moments suffice for the stated nonidentical weakening. Counts alone are not silently used to identify a new target.",
+      "id": "P10",
+      "result": "PASS_AFTER_V2",
+      "topic": "Sampling and random membership"
+    },
+    {
+      "argument": "Cell-level moment errors alone do not control moments at an individual x. The two eta terms are explicitly extra assumptions, added before support intersection. A richer encoder or a more accurate numerical root does not establish them.",
+      "id": "P11",
+      "result": "PASS",
+      "topic": "Cell versus input conditional interpretation"
+    },
+    {
+      "argument": "For laws supported on [-M,0], y and y^2 have Lipschitz constants 1 and 2M. A coupling therefore gives |Delta mu|<=e and |Delta m|<=2M*e under a W1 bound e. This is conditional on that unverified bound.",
+      "id": "P12",
+      "result": "PASS",
+      "topic": "Wasserstein sufficient conditions"
+    },
+    {
+      "argument": "The current 21 train captures helped fit the decoders. Neither the V1/V2 theory nor this review turns them into independent calibration data. Four future frames remain one paired capture sample. A one-atom empirical cell can have sample variance zero without proving zero future conditional risk.",
+      "id": "P13",
+      "result": "PASS",
+      "topic": "Current natural data scope"
+    },
+    {
+      "argument": "The sharp moment theorem is for a bounded random payoff law. The selector's known-image cell-mean approximation has its separate pointwise image error; it is not supplied by the future-video calibration statement. No new confidence interval is assigned to the frozen ten-plan experiment.",
+      "id": "P14",
+      "result": "PASS_WITH_EXPLICIT_SCOPE",
+      "topic": "Hybrid image point prediction"
+    }
+  ],
+  "reviewed_files": [
+    {
+      "bytes": 8710,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/conditional_sharp_moment_bounds_source_v1/SHARP_MOMENT_BOUNDS_AND_POINTWISE_SCOPE_V1.md",
+      "sha256": "53277883d6730556b77d53c3d3734bf50bf142cf082d049326eec7352ca4a885"
+    },
+    {
+      "bytes": 9129,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/conditional_sharp_moment_bounds_source_v2/SHARP_MOMENT_BOUNDS_AND_POINTWISE_SCOPE_V2.md",
+      "sha256": "a2e5923a6e2f3ab3810758e0b3806a6c93751e3a94ce1aff6e44517c3a57d57c"
+    },
+    {
+      "bytes": 4054,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/conditional_sharp_moment_bounds_source_v2/V1_TO_V2.patch",
+      "sha256": "9a3694533c13ca0ac205da3252364827553e12954887e61481af2224b83bd558"
+    },
+    {
+      "bytes": 1347,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/conditional_sharp_moment_bounds_source_v2/SOURCE_FREEZE_V2.json",
+      "sha256": "b5e1ce5f5d2b0697e74f2b150ea6e292da54afb205c891e60f4bd4c1cbfa69bd"
+    }
+  ],
+  "schema": "hepta.sharp-conditional-moment-independent-source-review.v1",
+  "scope": "Complete mathematical review of V1 and exact V1-to-V2 delta review. No numerical roots, candidate imports, model execution, new data, or statistical experiment.",
+  "source_only": true,
+  "status": "PASS_V2_WITH_V1_FINDING_PRESERVED"
+}

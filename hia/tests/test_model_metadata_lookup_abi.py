@@ -59,7 +59,7 @@ EXTRA_SOURCE_PATHS = (
     "hia/tests/fixtures/model_metadata_lookup/originals.json",
     "hia/tests/fixtures/model_metadata_lookup/original-commit.raw",
 )
-INPUT_SHA256 = "23e761f6e5c973da29bdd0a8829d384a78e30d96f3809b49cf9cdc863f8644a9"
+INPUT_SHA256 = "f707a2864a3d5ef97621935a286e0030736f40c0e869f8a41326f70da084c042"
 
 def admit_sources(library, args, report):
     native_report = {}
@@ -220,10 +220,10 @@ def execute(args, report, work):
     inputs = work / "complete-model-lookup-input.jsonl"
     manifest = cases.write(inputs, FIXTURE / "originals/codex-rs/models-manager/models.json.txt")
     assert (manifest["cases"], manifest["candidate_objects"], manifest["bytes"], manifest["sha256"]) == (
-        CASES, 21936, 44384607, INPUT_SHA256)
+        CASES, 21936, 44387321, INPUT_SHA256)
     assert (manifest["model_info_field_count"], manifest["config_field_count"]) == (42, 7)
     assert (manifest["frames_over_one_mib"], manifest["largest_source_frame_bytes"]) == (5, 2_100_043)
-    assert manifest["largest_case_bytes"] == 11_340_976
+    assert manifest["largest_case_bytes"] == 11_341_022
     assert manifest["expected_results_embedded"] is False and manifest["selection_semantics_computed_by_python"] is False
     report["whole_object_input"] = track(report, inputs)
     report["whole_object_input_manifest"] = manifest

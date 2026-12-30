@@ -42,6 +42,7 @@ def remove_once(text, addition):
 def default_projection(report, original):
     values = {path: (ROOT / path).read_text() for path in original}
     timestamp_paths = {
+        "codex-rs/Cargo.toml",
         "codex-rs/utils/time/Cargo.toml", "codex-rs/utils/time/src/lib.rs",
         "codex-rs/utils/hia-native/Cargo.toml", "codex-rs/utils/hia-native/build.rs",
         "codex-rs/utils/hia-native/src/lib.rs", "codex-rs/Cargo.lock", "hia/toolchain.json",

@@ -210,6 +210,37 @@ def main():
             rejected = True
         check(name, rejected)
 
+    # Force a materialized retention change independently of dot-product
+    # fusion. Across a binary power B the two spacings are 2h and h. The
+    # requested increment (0.5 + h) is an odd multiple of h. Below B it
+    # is exact. At B it must round to an even multiple. The retained
+    # difference of these close coordinates is exact by Sterbenz's lemma.
+    edge_x = np.array([[0.0, 1.0]])
+    edge_k = np.array([[1.0, -1.0]])
+    for scale in (1e12, 1e14, 1e15):
+        boundary = float(1 << int(scale).bit_length())
+        half_step = math.ulp(boundary) / 2
+        increment = 0.5 + half_step
+        edge_theta = np.array([[boundary], [boundary - 2.0]])
+        edge_target = edge_x @ edge_theta + increment
+        exact_delta = np.full_like(edge_theta, increment)
+        independently_rounded = edge_theta + exact_delta
+        actual_drift = abs(float(
+            (independently_rounded[0, 0] - independently_rounded[1, 0]) - 2.0))
+        linearized_drift = float(np.linalg.norm(edge_k @ exact_delta))
+        rejection = ""
+        try:
+            preserved_readout_proposal(edge_theta, edge_x, edge_target, edge_k)
+        except ValueError as error:
+            rejection = str(error)
+        check(f"materialized_retention_rounding_scale_{scale:g}",
+              linearized_drift == 0.0 and actual_drift == half_step
+              and actual_drift > 2.0e-10
+              and rejection == "materialized candidate violates affine retention tolerance",
+              scale=scale, boundary=boundary, expected_drift=half_step,
+              independent_materialized_drift=actual_drift,
+              linearized_drift=linearized_drift, rejection=rejection)
+
     # Exact-arithmetic K Delta=0 is insufficient: adding a small update to a
     # large base readout rounds each coordinate differently. These independent
     # dyadic fixtures have nonzero materialized drift both with separately
@@ -278,7 +309,7 @@ def main():
 
     files = [Path(__file__), Path(__file__).with_name("memory.py")]
     result = dict(
-        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=5,
+        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=6,
         seed=20261229,
         source_theta_commit="787f82f0da061dcf0d4fec34ce8143e9784610d1",
         source_mode_count_blob="17421aa1315e6f5e8e05d8263c1574e5f0bae2c9",

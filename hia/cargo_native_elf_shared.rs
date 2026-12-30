@@ -686,18 +686,18 @@ fn hia_shared_call(
 
 fn hia_shared_raw_object(source: &[u8], named: &[u8], symbol: &str) {
     assert!(source.starts_with(b"\x7fELF\x02\x01\x01"), "shared raw ELF");
-    assert_eq!(hia_word(&source, 16, 2), 1);
-    assert_eq!(hia_word(&source, 18, 2), 62);
+    assert_eq!(hia_word(source, 16, 2), 1);
+    assert_eq!(hia_word(source, 18, 2), 62);
     assert!(
-        matches!(hia_word(&source, 60, 2), 6 | 7),
+        matches!(hia_word(source, 60, 2), 6 | 7),
         "shared raw sections"
     );
-    let header = hia_word(&source, 40, 8)
+    let header = hia_word(source, 40, 8)
         .checked_add(64)
         .unwrap_or_else(|| panic!("shared raw section table overflow"));
-    assert_eq!(hia_word(&source, header + 24, 8), 64);
+    assert_eq!(hia_word(source, header + 24, 8), 64);
     let end = 64usize
-        .checked_add(hia_word(&source, header + 32, 8))
+        .checked_add(hia_word(source, header + 32, 8))
         .unwrap_or_else(|| panic!("shared raw text extent overflow"));
     assert_eq!(
         source
@@ -726,8 +726,8 @@ fn hia_shared_stream_custody(
         library.starts_with(b"\x7fELF\x02\x01\x01"),
         "shared output ELF"
     );
-    assert_eq!(hia_word(&library, 16, 2), 3, "shared output ET_DYN");
-    assert_eq!(hia_word(&library, 18, 2), 62);
+    assert_eq!(hia_word(library, 16, 2), 3, "shared output ET_DYN");
+    assert_eq!(hia_word(library, 18, 2), 62);
     hia_archive_expect(recipe, "library_bytes", &library.len().to_string());
     let calls = context.directory.join("calls").join(call_name);
     assert_eq!(hia_checked(&calls.join("input.o"), source_digest), source);

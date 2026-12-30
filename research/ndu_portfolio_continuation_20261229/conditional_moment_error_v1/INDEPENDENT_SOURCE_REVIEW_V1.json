@@ -1,0 +1,68 @@
+{
+  "blocking_findings": [],
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "detail": "Y in [-M,0] gives convex domain mu in [-M,0], mu^2<=m2<=-M mu. The segment argument stays in valid nonnegative variance.",
+      "id": "M01",
+      "passed": true
+    },
+    {
+      "detail": "F_mu=1+beta mu/s in [1-beta M,1] and |F_m2|<=beta/2. Coefficient1 on mean error uses the nonpositive support; it cannot be transferred unchanged to support crossing zero.",
+      "id": "M02",
+      "passed": true
+    },
+    {
+      "detail": "h' >=1+delta(rho-lambda)>0 and h maps R onto R, hence global inverse c_delta. Different fees add c_delta*delta*|r-rhat|.",
+      "id": "M03",
+      "passed": true
+    },
+    {
+      "detail": "Tilted variance<=width^2/4 proves two-sided2exp(-2n e^2/width^2); union over two moments,Ccells,Kfunctions gives log(4CK/alpha). The sufficient n_c expression is correct.",
+      "id": "M04",
+      "passed": true
+    },
+    {
+      "detail": "Conditioning on fixed cell membership retains independent capture draws from the proper conditional law. Empty cells are excluded; learned splits/windows/models on the same data require different uniform calibration.",
+      "id": "M05",
+      "passed": true
+    },
+    {
+      "detail": "Deterministic internal backups and max have c_delta sup-Lipschitz bound. Equal-depth product and actual-leaf-path maximum for early stopping are correct; no second terminal lottery is introduced.",
+      "id": "M06",
+      "passed": true
+    },
+    {
+      "detail": "Uniform policy value error E in the same feasible policy family yields true regret<=2E for exact empirical optimum. Numerical solve/evaluation error and changed action sets are separate.",
+      "id": "M07",
+      "passed": true
+    },
+    {
+      "detail": "Ten fixed paired terminal scoring functions cover only image-absent/present and video prefixes with no content-driven branch and genuinely equal output-prefix semantics. Existing21 decoder-training captures are not independent frozen-model calibration.",
+      "id": "M08",
+      "passed": true
+    }
+  ],
+  "hybrid_selector_addendum": {
+    "definitions": "For fixed x,(i,k), Z_k=-sum_{j<=k}L_V,j/8 in [-k/8,0]; c(a)=-[i*a+(1-i)]/2-(4-k)/8; G=c(a(x))+Z_k.",
+    "not_implied": "Cell image mean consistency cannot remove |a(x)-abar|. It contains point-prediction/state-abstraction error; independent mean calibration could bound only a component. No existing21-sample confidence interval, zero condition-model error or new actual validation follows.",
+    "proof": "Variance is invariant to constant shift. |c(a)-c(abar)|=(i/2)|a-abar|. Apply feasible-domain moment bound to Z with M>=k/8 and beta*M<=1, then inverse Lipschitz: |U-Uhat|<=c_delta[(i/2)|a(x)-abar|+|mu_Z-muhat_Z|+(beta/2)|m2_Z-m2hat_Z|]. For k=0 video errors vanish. Seven prior deterministic equal-delta backups multiply by c_delta^7.",
+    "required": "Both point predictions in[0,1], exact same fees/profile/feasible plan family. Video moments are of Z itself, not the old random-image whole-G moment.",
+    "scope": "Root's proposed message formula independently checked; actual selector uses constant image point prediction, not the random-image empirical G example."
+  },
+  "model_calls": 0,
+  "native_calls": 0,
+  "numerical_experiments": 0,
+  "reviewed_files": [
+    {
+      "bytes": 7939,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/conditional_moment_error_source_v1/MOMENT_ERROR_AND_CAPTURE_SAMPLING_V1_ZH.md",
+      "sha256": "280623b7f0db48718fa9a42f930cbe87927044a198436bb95c4f077ea09860f2"
+    }
+  ],
+  "schema": "hepta.conditional-moment-error-independent-math-review.v1",
+  "source_edits": 0,
+  "source_original_unchanged": true,
+  "status": "PASS_WITH_APPLICATION_BOUNDARIES",
+  "torch_imports": 0
+}

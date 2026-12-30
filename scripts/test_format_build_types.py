@@ -107,6 +107,71 @@ class BuildLanguageTypeTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.output)
         self.assert_reports_unchanged()
 
+    def test_scoped_and_full_build_inventory_preserve_logs_and_format_starlark(self):
+        logs = (
+            "BUILD.stdout.log",
+            "BUILD.stderr.LOG",
+            "WORKSPACE.trace.log",
+            "rules.bzl.stdout.log",
+            "config.sky.stderr.log",
+        )
+        names = ("BUILD.bazel", "WORKSPACE.generated", "BUILD.log.bazel", "rules.bzl")
+        for scoped in (True, False):
+            with self.subTest(scoped=scoped):
+                retained = {}
+                for index, name in enumerate(logs):
+                    data = (
+                        b"build stdout: original diagnostic\n"
+                        if index % 2
+                        else b'filegroup(name="original",srcs=["b","a"])\n'
+                    )
+                    target = self.root / name
+                    target.write_bytes(data)
+                    retained[target] = data
+                for name in names:
+                    (self.root / name).write_bytes(
+                        b'filegroup(name="actual",srcs=["b","a"])\n'
+                    )
+                if scoped:
+                    (group,) = FMT.scoped_formatter_groups(
+                        [*names, *logs, *self.json_names], check=False
+                    )
+                else:
+                    group = FMT.buildifier_formatter_group(check=False)
+                self.assertEqual(list(group.commands[0].args[4:]), sorted(names))
+                result = self.run_group(group)
+                self.assertEqual(result.returncode, 0, result.output)
+                self.assertEqual(
+                    {path: path.read_bytes() for path in retained}, retained
+                )
+                self.assert_reports_unchanged()
+                for name in names:
+                    self.assertNotEqual(
+                        (self.root / name).read_bytes(),
+                        b'filegroup(name="actual",srcs=["b","a"])\n',
+                    )
+                checked = self.run_group(
+                    FMT.buildifier_formatter_group(
+                        check=True, paths=[*names, *logs, *self.json_names]
+                    )
+                )
+                self.assertEqual(checked.returncode, 0, checked.output)
+                self.assertEqual(
+                    {path: path.read_bytes() for path in retained}, retained
+                )
+
+    def test_log_only_changes_are_ignored_but_real_starlark_errors_still_fail(self):
+        name = "BUILD.stdout.log"
+        log = self.root / name
+        original = b"preserved stdout: unexpected EOF\n"
+        log.write_bytes(original)
+        self.assertEqual(FMT.scoped_formatter_groups([name], check=False), ())
+        (self.root / "BUILD.bazel").write_bytes(b"filegroup(\n")
+        (group,) = FMT.scoped_formatter_groups(["BUILD.bazel", name], check=True)
+        result = self.run_group(group)
+        self.assertNotEqual(result.returncode, 0, result.output)
+        self.assertEqual(log.read_bytes(), original)
+
 
 if __name__ == "__main__":
     unittest.main()

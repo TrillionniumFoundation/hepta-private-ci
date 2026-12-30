@@ -10,6 +10,7 @@ ORIGINAL_MANIFEST_SHA256 = "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27b
 REFERENCE_REVISION = "550ceb4bb925a9704f2d26bfef1199dcf87460ab"
 REFERENCE_TREE = "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0"
 PROJECTED_PATHS = {
+    "codex-rs/Cargo.toml",
     "codex-rs/models-manager/Cargo.toml",
     "codex-rs/models-manager/src/lib.rs",
     "codex-rs/models-manager/src/manager.rs",
@@ -86,7 +87,7 @@ def default_projection(report, original):
         assert raw == frozen, ("complete original source changed", path)
     report["default_full_file_projection"] = {
         "all_original_files_equal": True, "files": len(original),
-        "exact_twelve_current_file_inverse": restored,
+        "exact_thirteen_current_file_inverse": restored,
         "projection": record, "all_original_tests_preserved": True,
         "whole_manager_model_info_protocol_config_and_semantic_dependency_sources": True,
     }

@@ -57,9 +57,9 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
 
 
 def is_bazel_source(path: Path) -> bool:
-    """Select build-language files without treating JSON records as Starlark."""
+    """Select build-language files without treating records or logs as Starlark."""
     name = path.name
-    if path.suffix.lower() == ".json":
+    if path.suffix.lower() in {".json", ".log"}:
         return False
     return (
         name in {"BUILD", "WORKSPACE", "MODULE.bazel"}

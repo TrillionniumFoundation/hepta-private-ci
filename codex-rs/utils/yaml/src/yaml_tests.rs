@@ -114,3 +114,77 @@ fn typed_manifests_and_utf8_slices_share_the_same_parser() {
     assert!(from_slice::<Manifest>(&[0xff, 0xfe]).is_err());
     assert!(from_str::<Manifest>("name: demo\ndescription: [wrong]").is_err());
 }
+
+#[test]
+fn untrusted_metadata_rejects_tags_in_keys_roots_and_ignored_values() {
+    #[derive(Debug, serde::Deserialize)]
+    struct Metadata {
+        name: String,
+    }
+
+    assert_eq!(
+        super::from_str_untrusted::<Metadata>("name: reviewer")
+            .expect("ordinary metadata")
+            .name,
+        "reviewer"
+    );
+    for source in [
+        "!metadata\nname: reviewer",
+        "!metadata name: reviewer",
+        "name: !metadata reviewer",
+        "name: reviewer\nextra: !metadata ignored",
+        "name: reviewer\nextra:\n  nested: !metadata ignored",
+        "name: reviewer\nextra: [!metadata ignored]",
+        "name: reviewer\n[non, string]: !metadata ignored",
+        "name: reviewer\nextra: !<tag:example.com,2026:metadata> ignored",
+    ] {
+        assert!(
+            super::from_str_untrusted::<Metadata>(source).is_err(),
+            "{source}"
+        );
+        assert!(
+            super::from_slice_untrusted::<Metadata>(source.as_bytes()).is_err(),
+            "{source}"
+        );
+        assert!(super::validate_untrusted(source).is_err(), "{source}");
+        assert!(super::scalar_mapping_untrusted(source).is_err(), "{source}");
+    }
+}
+
+#[test]
+fn untrusted_scalar_mapping_keeps_compatibility_values_and_duplicate_checks() {
+    let source = "name: 42\ndescription: .nan\n[non, string]: ignored\nflag: true\ntext: NO";
+    assert_eq!(
+        super::scalar_mapping_untrusted(source).expect("ordinary scalar mapping"),
+        Some(vec![
+            ("name".to_string(), Some("42".to_string())),
+            ("description".to_string(), Some(".nan".to_string())),
+            ("flag".to_string(), Some("true".to_string())),
+            ("text".to_string(), Some("NO".to_string())),
+        ])
+    );
+    for source in [
+        "name: reviewer\nextra: {same: one, same: two}",
+        "name: one\nname: two",
+    ] {
+        assert!(super::validate_untrusted(source).is_err(), "{source}");
+        assert!(super::scalar_mapping_untrusted(source).is_err(), "{source}");
+    }
+}
+
+#[test]
+fn parser_error_classification_preserves_tag_and_duplicate_key_failures() {
+    for source in ["value: Build for AWS: ECS", "[next,@supabase/ssr]"] {
+        let error = super::validate_untrusted(source).expect_err("parser failure");
+        assert!(super::is_parser_error(&error), "{source}: {error}");
+    }
+    for source in [
+        "value: !secret hidden",
+        "value: first\nvalue: second\n",
+        "value: *missing",
+    ] {
+        let error = super::validate_untrusted(source).expect_err("semantic failure");
+        assert!(!super::is_parser_error(&error), "{source}: {error}");
+    }
+    assert!(super::validate_untrusted("value: [key: value]").is_ok());
+}

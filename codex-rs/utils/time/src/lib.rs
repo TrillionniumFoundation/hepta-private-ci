@@ -18,7 +18,15 @@ use time::Duration;
 use time::OffsetDateTime;
 
 #[cfg(feature = "hia-native")]
+mod hia_native_timestamp_arithmetic;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_calendar;
+#[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_epoch;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_format;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_validation;
 
@@ -112,11 +120,19 @@ impl Timestamp {
     }
 
     pub fn from_timestamp_millis(milliseconds: i64) -> Option<Self> {
-        let seconds = milliseconds.div_euclid(1_000);
-        let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;
-        Self::from_timestamp(seconds, nanoseconds)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::from_timestamp_millis(milliseconds)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let seconds = milliseconds.div_euclid(1_000);
+            let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;
+            Self::from_timestamp(seconds, nanoseconds)
+        }
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn from_ymd_hms(
         year: i32,
         month: u32,
@@ -138,28 +154,54 @@ impl Timestamp {
         Self::from_datetime(datetime)
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn from_ymd_hms(
+        year: i32,
+        month: u32,
+        day: u32,
+        hour: u32,
+        minute: u32,
+        second: u32,
+    ) -> Option<Self> {
+        hia_native_timestamp_calendar::from_ymd_hms(year, month, day, hour, minute, second)
+    }
+
     pub fn from_system_time(value: SystemTime) -> Option<Self> {
-        let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {
-            Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,
-            Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,
-        };
-        let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;
-        let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;
-        Self::from_timestamp(seconds, nanoseconds)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::from_system_time(value)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {
+                Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,
+                Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,
+            };
+            let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;
+            let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;
+            Self::from_timestamp(seconds, nanoseconds)
+        }
     }
 
     /// Convert to the platform clock, normalizing an explicit leap second to
     /// the following second. Return `None` outside the platform clock's range.
     pub fn to_system_time(self) -> Option<SystemTime> {
-        let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);
-        let duration = std::time::Duration::new(
-            u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,
-            u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,
-        );
-        if nanos < 0 {
-            SystemTime::UNIX_EPOCH.checked_sub(duration)
-        } else {
-            SystemTime::UNIX_EPOCH.checked_add(duration)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::to_system_time(self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);
+            let duration = std::time::Duration::new(
+                u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,
+                u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,
+            );
+            if nanos < 0 {
+                SystemTime::UNIX_EPOCH.checked_sub(duration)
+            } else {
+                SystemTime::UNIX_EPOCH.checked_add(duration)
+            }
         }
     }
 
@@ -168,11 +210,26 @@ impl Timestamp {
     }
 
     pub fn timestamp_millis(&self) -> i64 {
-        self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::timestamp_millis(*self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)
+        }
     }
 
     pub fn timestamp_nanos_opt(&self) -> Option<i64> {
-        i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds)).ok()
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_epoch::timestamp_nanos_opt(*self)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds))
+                .ok()
+        }
     }
 
     pub fn timestamp_subsec_nanos(&self) -> u32 {
@@ -195,28 +252,42 @@ impl Timestamp {
     }
 
     pub fn checked_add(self, duration: Duration) -> Option<Self> {
-        if self.nanoseconds < 1_000_000_000 {
-            return Self::from_datetime(self.calendar().checked_add(duration)?);
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::checked_add(self, duration)
         }
-        // An explicitly represented leap second remains distinct while a
-        // subsecond addition stays inside it. Leaving that boundary resumes
-        // ordinary calendar arithmetic, with no implicit leap-second table.
-        let seconds = duration.whole_seconds();
-        let fraction = duration.subsec_nanoseconds();
-        let combined = i64::from(self.nanoseconds) + i64::from(fraction);
-        if seconds == 0 && combined < 2_000_000_000 {
-            return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.nanoseconds < 1_000_000_000 {
+                return Self::from_datetime(self.calendar().checked_add(duration)?);
+            }
+            // An explicitly represented leap second remains distinct while a
+            // subsecond addition stays inside it. Leaving that boundary resumes
+            // ordinary calendar arithmetic, with no implicit leap-second table.
+            let seconds = duration.whole_seconds();
+            let fraction = duration.subsec_nanoseconds();
+            let combined = i64::from(self.nanoseconds) + i64::from(fraction);
+            if seconds == 0 && combined < 2_000_000_000 {
+                return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);
+            }
+            let base = if seconds < 0 {
+                self.calendar().checked_add(Duration::seconds(1))?
+            } else {
+                self.calendar()
+            };
+            Self::from_datetime(base.checked_add(duration)?)
         }
-        let base = if seconds < 0 {
-            self.calendar().checked_add(Duration::seconds(1))?
-        } else {
-            self.calendar()
-        };
-        Self::from_datetime(base.checked_add(duration)?)
     }
 
     pub fn checked_sub(self, duration: Duration) -> Option<Self> {
-        self.checked_add(duration.checked_neg()?)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::checked_sub(self, duration)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.checked_add(duration.checked_neg()?)
+        }
     }
 
     pub fn expires_after(self, duration: std::time::Duration) -> Option<Self> {
@@ -231,18 +302,27 @@ impl Timestamp {
     }
 
     pub fn signed_duration_since(self, earlier: Self) -> Duration {
-        let mut seconds = self.seconds - earlier.seconds;
-        // Preserve the arithmetic at an explicitly represented leap second,
-        // including a timestamp pair on different calendar dates.
-        let time_of_day = self.seconds.rem_euclid(86_400);
-        let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);
-        if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {
-            seconds += 1;
-        } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {
-            seconds -= 1;
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_arithmetic::signed_duration_since(self, earlier)
         }
-        Duration::seconds(seconds)
-            + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut seconds = self.seconds - earlier.seconds;
+            // Preserve the arithmetic at an explicitly represented leap second,
+            // including a timestamp pair on different calendar dates.
+            let time_of_day = self.seconds.rem_euclid(86_400);
+            let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);
+            if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {
+                seconds += 1;
+            } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {
+                seconds -= 1;
+            }
+            Duration::seconds(seconds)
+                + Duration::nanoseconds(
+                    i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds),
+                )
+        }
     }
 
     /// Parse the strict network form; serde also accepts the historical
@@ -257,6 +337,7 @@ impl Timestamp {
 
     /// Format a supported calendar layout without a fallible runtime format
     /// string. Canonical RFC3339 formatting has separate precision controls.
+    #[cfg(not(feature = "hia-native"))]
     pub fn format_utc(&self, layout: UtcFormat) -> String {
         let calendar = self.calendar();
         let year = calendar.year();
@@ -289,6 +370,11 @@ impl Timestamp {
         }
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn format_utc(&self, layout: UtcFormat) -> String {
+        hia_native_timestamp_format::format_utc(*self, layout)
+    }
+
     pub fn to_rfc3339(&self) -> String {
         self.to_rfc3339_opts(SecondsFormat::AutoSi, /*use_z*/ false)
     }
@@ -306,10 +392,17 @@ impl Timestamp {
 /// Preserve the existing refusal of durations outside the signed-millisecond
 /// range at cache and remote-clock boundaries.
 pub fn duration_from_std(duration: std::time::Duration) -> Option<Duration> {
-    if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {
-        return None;
+    #[cfg(feature = "hia-native")]
+    {
+        hia_native_timestamp_epoch::duration_from_std(duration)
     }
-    Duration::try_from(duration).ok()
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {
+            return None;
+        }
+        Duration::try_from(duration).ok()
+    }
 }
 
 /// Parse the date-only spelling used by persisted activity and announcement
@@ -363,11 +456,17 @@ impl FromStr for Timestamp {
 }
 
 impl fmt::Display for Timestamp {
+    #[cfg(not(feature = "hia-native"))]
     fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
         let canonical = self.to_rfc3339_opts(SecondsFormat::AutoSi, /*use_z*/ true);
         let (date, clock) = canonical.split_once('T').ok_or(fmt::Error)?;
         let clock = clock.strip_suffix('Z').ok_or(fmt::Error)?;
         write!(output, "{date} {clock} UTC")
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+        output.write_str(&hia_native_timestamp_format::display(*self))
     }
 }
 
@@ -391,6 +490,7 @@ struct Rfc3339 {
 }
 
 impl fmt::Display for Rfc3339 {
+    #[cfg(not(feature = "hia-native"))]
     fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
         let datetime = self.timestamp.calendar();
         let year = datetime.year();
@@ -427,6 +527,15 @@ impl fmt::Display for Rfc3339 {
         }
         output.write_str(if self.use_z { "Z" } else { "+00:00" })
     }
+
+    #[cfg(feature = "hia-native")]
+    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+        output.write_str(&hia_native_timestamp_format::rfc3339(
+            self.timestamp,
+            self.precision,
+            self.use_z,
+        ))
+    }
 }
 
 impl Serialize for Timestamp {
@@ -458,3 +567,11 @@ impl<'de> Deserialize<'de> for Timestamp {
 #[cfg(test)]
 #[path = "timestamp_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "timestamp_arithmetic_tests.rs"]
+mod arithmetic_tests;
+
+#[cfg(test)]
+#[path = "timestamp_epoch_tests.rs"]
+mod timestamp_epoch_tests;

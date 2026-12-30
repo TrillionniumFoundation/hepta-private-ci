@@ -1,0 +1,171 @@
+{
+  "commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "edges": [
+    {
+      "relationship": "source_call",
+      "source": "Agentd.main",
+      "source_refs": [
+        "S01",
+        "S03"
+      ],
+      "target": "AgentdConfig.from_process_environment"
+    },
+    {
+      "relationship": "source_call",
+      "source": "Agentd.main",
+      "source_refs": [
+        "S01",
+        "S02"
+      ],
+      "target": "runtime.run"
+    },
+    {
+      "relationship": "source_call",
+      "source": "runtime.run",
+      "source_refs": [
+        "S02",
+        "S04"
+      ],
+      "target": "AppServer.run_main_with_transport_options"
+    },
+    {
+      "relationship": "source_call",
+      "source": "state_control.CognitiveContext",
+      "source_refs": [
+        "S05",
+        "S06"
+      ],
+      "target": "cognitive_context_core"
+    },
+    {
+      "relationship": "source_call",
+      "source": "cognitive_context_core",
+      "source_refs": [
+        "S06",
+        "S07"
+      ],
+      "target": "planner_context.plan_observed_context"
+    },
+    {
+      "relationship": "source_call",
+      "source": "planner_context.plan_observed_context",
+      "source_refs": [
+        "S07",
+        "S08"
+      ],
+      "target": "planner_ndu.evaluate_prepared_plan_with_ndu"
+    },
+    {
+      "relationship": "source_call",
+      "source": "planner_ndu",
+      "source_refs": [
+        "S08",
+        "S31"
+      ],
+      "target": "hepta_ndu.evaluate_candidates_with_policy"
+    },
+    {
+      "relationship": "explicit_optional_composition",
+      "source": "AgentdConfig.with_shared_terminal_runtime",
+      "source_refs": [
+        "S03",
+        "S10"
+      ],
+      "target": "SharedTerminalRuntimeOwner"
+    },
+    {
+      "relationship": "source_call",
+      "source": "SharedTerminalRuntimeOwner.TrainBound",
+      "source_refs": [
+        "S10",
+        "S34",
+        "S33"
+      ],
+      "target": "owner_terminal.fit"
+    },
+    {
+      "relationship": "source_call",
+      "source": "SharedTerminalRuntimeOwner.Publish_Load",
+      "source_refs": [
+        "S10",
+        "S35"
+      ],
+      "target": "LearningArtifactOwnerService"
+    },
+    {
+      "relationship": "library_wrapper_not_default_startup",
+      "source": "AgentdNeuronOwner",
+      "source_refs": [
+        "S14"
+      ],
+      "target": "NeuronRuntime.tick_with_inference_control"
+    },
+    {
+      "relationship": "delegates_sealed_kernels",
+      "source": "CellRoleKernel",
+      "source_refs": [
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "target": "Sparse_TemporalV1_TemporalV2"
+    },
+    {
+      "relationship": "typed_host_trait",
+      "source": "SharedEncoderDriver",
+      "source_refs": [
+        "S23"
+      ],
+      "target": "Arc_shared_feature"
+    },
+    {
+      "relationship": "explicit_research_only",
+      "source": "ResearchJointPortfolio",
+      "source_refs": [
+        "S09",
+        "S27"
+      ],
+      "target": "JointEntropicActionTable_MP1"
+    },
+    {
+      "relationship": "static_pin_conflict",
+      "source": "direct_stem_program",
+      "source_refs": [
+        "S18",
+        "S19",
+        "S29"
+      ],
+      "target": "upstream_model"
+    },
+    {
+      "relationship": "bounded_native_core_only",
+      "source": "HIA_renewal",
+      "source_refs": [
+        "S30"
+      ],
+      "target": "two_state_affine_FFI"
+    },
+    {
+      "relationship": "integration_not_established_in_audited_scope",
+      "source": "research_python_94",
+      "source_refs": [
+        "S01",
+        "S02",
+        "S09"
+      ],
+      "target": "ordinary_Agentd_dispatch"
+    },
+    {
+      "relationship": "integration_not_established_in_audited_scope",
+      "source": "research_python_94",
+      "source_refs": [
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "target": "original_seven_cell_kernel_owner"
+    }
+  ],
+  "not_runtime_execution_evidence": true,
+  "status": "SOURCE_ONLY"
+}
