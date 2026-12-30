@@ -1,0 +1,532 @@
+{
+  "attempt": {
+    "actual_host_fee": null,
+    "arithmetic_retention_error": null,
+    "arithmetic_work": {
+      "elementary": {
+        "cosh_series_terms": 3280,
+        "h_evaluations": 41,
+        "inverse_calls": 2,
+        "inverse_iterations": 39,
+        "inverse_point_calls": 2,
+        "log_series_terms": 5248
+      },
+      "fixed": {
+        "integer_square_root_calls": 254
+      }
+    },
+    "attempted_units": 68,
+    "authority": "DENY_ALL",
+    "categories": {
+      "action_validations": 2,
+      "binding_actions": 2,
+      "binding_nodes": 3,
+      "child_validations": 2,
+      "completed_actions": 2,
+      "completed_nodes": 3,
+      "endpoint_validations": 19,
+      "feasibility_checks": 2,
+      "inverse_entries": 2,
+      "moment_boxes": 2,
+      "node_validations": 3,
+      "parent_checks": 2,
+      "policy_entries": 3,
+      "residual_edges": 3,
+      "residual_nodes": 3,
+      "risk_values": 4,
+      "square_root_entries": 4,
+      "target_bindings": 2,
+      "traversal_edges": 2,
+      "traversal_nodes": 3
+    },
+    "deadline_expired": false,
+    "elapsed_host_seconds": 0.04245825301040895,
+    "failure_tick_includes_rejected_attempt": true,
+    "host_time_scope": "begin_validation_to_final_gate_excludes_import_input_creation_and_external_recording",
+    "kind": "complete_critic_residual_bounds",
+    "limits": {
+      "action_validations": 64,
+      "binding_actions": 64,
+      "binding_nodes": 127,
+      "child_validations": 512,
+      "completed_actions": 64,
+      "completed_nodes": 127,
+      "endpoint_validations": 765,
+      "feasibility_checks": 64,
+      "inverse_entries": 64,
+      "moment_boxes": 64,
+      "node_validations": 127,
+      "parent_checks": 126,
+      "policy_entries": 127,
+      "residual_edges": 1024,
+      "residual_nodes": 127,
+      "risk_values": 128,
+      "square_root_entries": 128,
+      "target_bindings": 64,
+      "traversal_edges": 512,
+      "traversal_nodes": 127
+    },
+    "original_error": null,
+    "phase": "complete",
+    "status": "COMPLETE",
+    "total_limit": 8192,
+    "whole_cpu_or_native_W_measure": false
+  },
+  "call": "residual",
+  "call_id": "14_P11_residual",
+  "call_wall_seconds": 0.042478503004531376,
+  "case": "P11",
+  "failure": null,
+  "result": {
+    "action_count": 2,
+    "actual_host_fee": null,
+    "authority": "DENY_ALL",
+    "conditional_on_all_supplied_bounds": true,
+    "contraction": {
+      "denominator_bits": 256,
+      "hi_units": "114080876095878025012757838130496683037683803038457572687566294235075533858801",
+      "lo_units": "114080876095878025012757838130496683037683803038457572687566294235075533858800",
+      "width_units": "1"
+    },
+    "critic_sha256": "1f9a98e5011bb796f5e08630fc00d39046358ee0db170b7de8ab950a74645883",
+    "denominator_bits": 256,
+    "maximum_depth": 1,
+    "natural_population_coverage": null,
+    "node_count": 3,
+    "nodes": [
+      {
+        "E_minus": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "E_plus": {
+          "denominator_bits": 256,
+          "hi_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869",
+          "lo_units": "0",
+          "width_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869"
+        },
+        "actions": [
+          {
+            "action": 0,
+            "backup": {
+              "deterministic_fee": [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              "moment_set": {
+                "A": {
+                  "kind": "rational",
+                  "value": {
+                    "denominator": "2",
+                    "numerator": "-1"
+                  }
+                },
+                "B": {
+                  "denominator": "2",
+                  "numerator": "-1"
+                },
+                "a": {
+                  "denominator": "2",
+                  "numerator": "-1"
+                },
+                "b": {
+                  "denominator": "2",
+                  "numerator": "-1"
+                },
+                "c2": {
+                  "denominator": "4",
+                  "numerator": "1"
+                },
+                "d2": {
+                  "denominator": "4",
+                  "numerator": "1"
+                }
+              },
+              "phi_max": {
+                "denominator_bits": 256,
+                "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "width_units": "0"
+              },
+              "phi_min": {
+                "denominator_bits": 256,
+                "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "width_units": "0"
+              },
+              "rhs": {
+                "denominator_bits": 256,
+                "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+                "width_units": "0"
+              },
+              "value": {
+                "denominator_bits": 256,
+                "hi_units": "-56826602553485346220819240970923674485118169924972124762712301976238866575099",
+                "lo_units": "-56826602553485346220819240970923674485118169924976762774199885599031265602235",
+                "width_units": "4638011487583622792399027136"
+              }
+            },
+            "children": [
+              1
+            ],
+            "name": "first"
+          },
+          {
+            "action": 1,
+            "backup": {
+              "deterministic_fee": [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              "moment_set": {
+                "A": {
+                  "kind": "rational",
+                  "value": {
+                    "denominator": "4",
+                    "numerator": "-3"
+                  }
+                },
+                "B": {
+                  "denominator": "4",
+                  "numerator": "-3"
+                },
+                "a": {
+                  "denominator": "4",
+                  "numerator": "-3"
+                },
+                "b": {
+                  "denominator": "4",
+                  "numerator": "-3"
+                },
+                "c2": {
+                  "denominator": "16",
+                  "numerator": "9"
+                },
+                "d2": {
+                  "denominator": "16",
+                  "numerator": "9"
+                }
+              },
+              "phi_max": {
+                "denominator_bits": 256,
+                "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "width_units": "0"
+              },
+              "phi_min": {
+                "denominator_bits": 256,
+                "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "width_units": "0"
+              },
+              "rhs": {
+                "denominator_bits": 256,
+                "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+                "width_units": "0"
+              },
+              "value": {
+                "denominator_bits": 256,
+                "hi_units": "-85283006688419390354509638495485354147759721649412420348396626060025286831048",
+                "lo_units": "-85283006688419390354509638495485354147759721649415517840061552738464370446533",
+                "width_units": "3097491664926678439083615485"
+              }
+            },
+            "children": [
+              2
+            ],
+            "name": "second"
+          }
+        ],
+        "critic": {
+          "denominator_bits": 256,
+          "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "width_units": "0"
+        },
+        "level": 0,
+        "node": 0,
+        "optimal_upper_units": "-56826602553485346220819240970923674485118169924972124762712301976238866575099",
+        "policy_lower_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "root_or_subtree_regret_upper_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869",
+        "selected_action": 0,
+        "terminal": null
+      },
+      {
+        "E_minus": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "E_plus": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "actions": [],
+        "critic": {
+          "denominator_bits": 256,
+          "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "width_units": "0"
+        },
+        "level": 1,
+        "node": 1,
+        "optimal_upper_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "policy_lower_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "root_or_subtree_regret_upper_units": "0",
+        "selected_action": null,
+        "terminal": {
+          "payoff": {
+            "denominator_bits": 256,
+            "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+            "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+            "width_units": "0"
+          }
+        }
+      },
+      {
+        "E_minus": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "E_plus": {
+          "denominator_bits": 256,
+          "hi_units": "0",
+          "lo_units": "0",
+          "width_units": "0"
+        },
+        "actions": [],
+        "critic": {
+          "denominator_bits": 256,
+          "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+          "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+          "width_units": "0"
+        },
+        "level": 1,
+        "node": 2,
+        "optimal_upper_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+        "policy_lower_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+        "root_or_subtree_regret_upper_units": "0",
+        "selected_action": null,
+        "terminal": {
+          "payoff": {
+            "denominator_bits": 256,
+            "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+            "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+            "width_units": "0"
+          }
+        }
+      }
+    ],
+    "policy": [
+      0,
+      null,
+      null
+    ],
+    "policy_rule": "first_maximum_one_step_lower",
+    "profile_words": {
+      "M": "4010000000000000",
+      "beta": "3fb999999999999a",
+      "delta": "3ff0000000000000",
+      "lambda": "3f747ae147ae147b",
+      "rate": "3fa0000000000000",
+      "rho": "3f947ae147ae147b"
+    },
+    "regret_upper_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869",
+    "root": {
+      "E_minus": {
+        "denominator_bits": 256,
+        "hi_units": "0",
+        "lo_units": "0",
+        "width_units": "0"
+      },
+      "E_plus": {
+        "denominator_bits": 256,
+        "hi_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869",
+        "lo_units": "0",
+        "width_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869"
+      },
+      "actions": [
+        {
+          "action": 0,
+          "backup": {
+            "deterministic_fee": [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "moment_set": {
+              "A": {
+                "kind": "rational",
+                "value": {
+                  "denominator": "2",
+                  "numerator": "-1"
+                }
+              },
+              "B": {
+                "denominator": "2",
+                "numerator": "-1"
+              },
+              "a": {
+                "denominator": "2",
+                "numerator": "-1"
+              },
+              "b": {
+                "denominator": "2",
+                "numerator": "-1"
+              },
+              "c2": {
+                "denominator": "4",
+                "numerator": "1"
+              },
+              "d2": {
+                "denominator": "4",
+                "numerator": "1"
+              }
+            },
+            "phi_max": {
+              "denominator_bits": 256,
+              "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "width_units": "0"
+            },
+            "phi_min": {
+              "denominator_bits": 256,
+              "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "width_units": "0"
+            },
+            "rhs": {
+              "denominator_bits": 256,
+              "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "width_units": "0"
+            },
+            "value": {
+              "denominator_bits": 256,
+              "hi_units": "-56826602553485346220819240970923674485118169924972124762712301976238866575099",
+              "lo_units": "-56826602553485346220819240970923674485118169924976762774199885599031265602235",
+              "width_units": "4638011487583622792399027136"
+            }
+          },
+          "children": [
+            1
+          ],
+          "name": "first"
+        },
+        {
+          "action": 1,
+          "backup": {
+            "deterministic_fee": [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "moment_set": {
+              "A": {
+                "kind": "rational",
+                "value": {
+                  "denominator": "4",
+                  "numerator": "-3"
+                }
+              },
+              "B": {
+                "denominator": "4",
+                "numerator": "-3"
+              },
+              "a": {
+                "denominator": "4",
+                "numerator": "-3"
+              },
+              "b": {
+                "denominator": "4",
+                "numerator": "-3"
+              },
+              "c2": {
+                "denominator": "16",
+                "numerator": "9"
+              },
+              "d2": {
+                "denominator": "16",
+                "numerator": "9"
+              }
+            },
+            "phi_max": {
+              "denominator_bits": 256,
+              "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "width_units": "0"
+            },
+            "phi_min": {
+              "denominator_bits": 256,
+              "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "width_units": "0"
+            },
+            "rhs": {
+              "denominator_bits": 256,
+              "hi_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "lo_units": "-86844066927987146567678238756515930889952488499230423029593188005934847229952",
+              "width_units": "0"
+            },
+            "value": {
+              "denominator_bits": 256,
+              "hi_units": "-85283006688419390354509638495485354147759721649412420348396626060025286831048",
+              "lo_units": "-85283006688419390354509638495485354147759721649415517840061552738464370446533",
+              "width_units": "3097491664926678439083615485"
+            }
+          },
+          "children": [
+            2
+          ],
+          "name": "second"
+        }
+      ],
+      "critic": {
+        "denominator_bits": 256,
+        "hi_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "lo_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "width_units": "0"
+      },
+      "level": 0,
+      "node": 0,
+      "optimal_upper_units": "-56826602553485346220819240970923674485118169924972124762712301976238866575099",
+      "policy_lower_units": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "root_or_subtree_regret_upper_units": "1069442065172751490966251533420279441516822407848157257016490027717698244869",
+      "selected_action": 0,
+      "terminal": null
+    },
+    "schema": "hepta.complete-critic-residual-bounds.v1",
+    "task_sha256": "3dc9d91bbcc752f9794ac03e24d2a397542913ae32955c5220f4c11572335401"
+  }
+}

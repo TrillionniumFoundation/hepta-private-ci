@@ -1,0 +1,289 @@
+{
+  "attempt_before": {
+    "actual_host_fee": null,
+    "arithmetic_retention_error": null,
+    "arithmetic_work": null,
+    "attempted_units": 0,
+    "authority": "DENY_ALL",
+    "categories": {
+      "action_validations": 0,
+      "binding_actions": 0,
+      "binding_nodes": 0,
+      "child_validations": 0,
+      "completed_actions": 0,
+      "completed_nodes": 0,
+      "endpoint_validations": 0,
+      "feasibility_checks": 0,
+      "inverse_entries": 0,
+      "moment_boxes": 0,
+      "node_validations": 0,
+      "parent_checks": 0,
+      "policy_entries": 0,
+      "residual_edges": 0,
+      "residual_nodes": 0,
+      "risk_values": 0,
+      "square_root_entries": 0,
+      "target_bindings": 0,
+      "traversal_edges": 0,
+      "traversal_nodes": 0
+    },
+    "deadline_expired": false,
+    "elapsed_host_seconds": null,
+    "failure_tick_includes_rejected_attempt": true,
+    "host_time_scope": "begin_validation_to_final_gate_excludes_import_input_creation_and_external_recording",
+    "kind": null,
+    "limits": {
+      "action_validations": 64,
+      "binding_actions": 64,
+      "binding_nodes": 127,
+      "child_validations": 512,
+      "completed_actions": 64,
+      "completed_nodes": 127,
+      "endpoint_validations": 765,
+      "feasibility_checks": 64,
+      "inverse_entries": 64,
+      "moment_boxes": 64,
+      "node_validations": 127,
+      "parent_checks": 126,
+      "policy_entries": 127,
+      "residual_edges": 1024,
+      "residual_nodes": 127,
+      "risk_values": 128,
+      "square_root_entries": 128,
+      "target_bindings": 64,
+      "traversal_edges": 512,
+      "traversal_nodes": 127
+    },
+    "original_error": null,
+    "phase": "created",
+    "status": "CREATED",
+    "total_limit": 8192,
+    "whole_cpu_or_native_W_measure": false
+  },
+  "call": "residual",
+  "case": "P11",
+  "input": {
+    "declared_law": {
+      "maximum_depth": 1,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "first",
+              "probabilities": [
+                "1"
+              ]
+            },
+            {
+              "children": [
+                2
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "second",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-1/2",
+            "-1/2"
+          ]
+        },
+        {
+          "actions": [],
+          "critic": "-3/4",
+          "terminal": [
+            "-3/4",
+            "-3/4"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    },
+    "problem": {
+      "fields": {
+        "critic_sha256": "1f9a98e5011bb796f5e08630fc00d39046358ee0db170b7de8ab950a74645883",
+        "maximum_depth": 1,
+        "nodes": [
+          {
+            "actions": [
+              {
+                "children": [
+                  1
+                ],
+                "fee": {
+                  "lower": {
+                    "fraction": [
+                      "0",
+                      "1"
+                    ]
+                  },
+                  "upper": {
+                    "fraction": [
+                      "0",
+                      "1"
+                    ]
+                  }
+                },
+                "moments": {
+                  "box": {
+                    "mean_lower": {
+                      "fraction": [
+                        "-1",
+                        "2"
+                      ]
+                    },
+                    "mean_upper": {
+                      "fraction": [
+                        "-1",
+                        "2"
+                      ]
+                    },
+                    "second_lower": {
+                      "fraction": [
+                        "1",
+                        "4"
+                      ]
+                    },
+                    "second_upper": {
+                      "fraction": [
+                        "1",
+                        "4"
+                      ]
+                    }
+                  },
+                  "context_sha256": "5fb6ff1d141f6ab744fee1ff438b7d999336a9bc02d26ec2520df35e0a4daa8b",
+                  "critic_sha256": "1f9a98e5011bb796f5e08630fc00d39046358ee0db170b7de8ab950a74645883"
+                },
+                "name": "first"
+              },
+              {
+                "children": [
+                  2
+                ],
+                "fee": {
+                  "lower": {
+                    "fraction": [
+                      "0",
+                      "1"
+                    ]
+                  },
+                  "upper": {
+                    "fraction": [
+                      "0",
+                      "1"
+                    ]
+                  }
+                },
+                "moments": {
+                  "box": {
+                    "mean_lower": {
+                      "fraction": [
+                        "-3",
+                        "4"
+                      ]
+                    },
+                    "mean_upper": {
+                      "fraction": [
+                        "-3",
+                        "4"
+                      ]
+                    },
+                    "second_lower": {
+                      "fraction": [
+                        "9",
+                        "16"
+                      ]
+                    },
+                    "second_upper": {
+                      "fraction": [
+                        "9",
+                        "16"
+                      ]
+                    }
+                  },
+                  "context_sha256": "71cda707ebdb0ac48c086758415affe44a8ede9a7edb1393639ccc1f4895cd10",
+                  "critic_sha256": "1f9a98e5011bb796f5e08630fc00d39046358ee0db170b7de8ab950a74645883"
+                },
+                "name": "second"
+              }
+            ],
+            "critic": {
+              "fraction": [
+                "-1",
+                "2"
+              ]
+            },
+            "terminal": null
+          },
+          {
+            "actions": [],
+            "critic": {
+              "fraction": [
+                "-1",
+                "2"
+              ]
+            },
+            "terminal": {
+              "lower": {
+                "fraction": [
+                  "-1",
+                  "2"
+                ]
+              },
+              "upper": {
+                "fraction": [
+                  "-1",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "actions": [],
+            "critic": {
+              "fraction": [
+                "-3",
+                "4"
+              ]
+            },
+            "terminal": {
+              "lower": {
+                "fraction": [
+                  "-3",
+                  "4"
+                ]
+              },
+              "upper": {
+                "fraction": [
+                  "-3",
+                  "4"
+                ]
+              }
+            }
+          }
+        ],
+        "task_sha256": "3dc9d91bbcc752f9794ac03e24d2a397542913ae32955c5220f4c11572335401"
+      },
+      "nominal_type": "ResidualProblem"
+    },
+    "supplied_policy": null
+  }
+}

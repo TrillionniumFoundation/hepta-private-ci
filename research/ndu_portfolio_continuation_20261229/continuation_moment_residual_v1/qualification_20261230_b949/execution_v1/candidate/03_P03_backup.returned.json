@@ -1,0 +1,159 @@
+{
+  "attempt": {
+    "actual_host_fee": null,
+    "arithmetic_retention_error": null,
+    "arithmetic_work": {
+      "elementary": {
+        "cosh_series_terms": 1760,
+        "h_evaluations": 22,
+        "inverse_calls": 1,
+        "inverse_iterations": 21,
+        "inverse_point_calls": 1,
+        "log_series_terms": 2816
+      },
+      "fixed": {
+        "integer_square_root_calls": 136
+      }
+    },
+    "attempted_units": 14,
+    "authority": "DENY_ALL",
+    "categories": {
+      "action_validations": 0,
+      "binding_actions": 0,
+      "binding_nodes": 0,
+      "child_validations": 0,
+      "completed_actions": 1,
+      "completed_nodes": 0,
+      "endpoint_validations": 6,
+      "feasibility_checks": 1,
+      "inverse_entries": 1,
+      "moment_boxes": 1,
+      "node_validations": 0,
+      "parent_checks": 0,
+      "policy_entries": 0,
+      "residual_edges": 0,
+      "residual_nodes": 0,
+      "risk_values": 2,
+      "square_root_entries": 2,
+      "target_bindings": 0,
+      "traversal_edges": 0,
+      "traversal_nodes": 0
+    },
+    "deadline_expired": false,
+    "elapsed_host_seconds": 0.02727505400252994,
+    "failure_tick_includes_rejected_attempt": true,
+    "host_time_scope": "begin_validation_to_final_gate_excludes_import_input_creation_and_external_recording",
+    "kind": "moment_backup",
+    "limits": {
+      "action_validations": 64,
+      "binding_actions": 64,
+      "binding_nodes": 127,
+      "child_validations": 512,
+      "completed_actions": 64,
+      "completed_nodes": 127,
+      "endpoint_validations": 765,
+      "feasibility_checks": 64,
+      "inverse_entries": 64,
+      "moment_boxes": 64,
+      "node_validations": 127,
+      "parent_checks": 126,
+      "policy_entries": 127,
+      "residual_edges": 1024,
+      "residual_nodes": 127,
+      "risk_values": 128,
+      "square_root_entries": 128,
+      "target_bindings": 64,
+      "traversal_edges": 512,
+      "traversal_nodes": 127
+    },
+    "original_error": null,
+    "phase": "complete",
+    "status": "COMPLETE",
+    "total_limit": 8192,
+    "whole_cpu_or_native_W_measure": false
+  },
+  "call": "backup",
+  "call_id": "03_P03_backup",
+  "call_wall_seconds": 0.027298156986944377,
+  "case": "P03",
+  "failure": null,
+  "result": {
+    "actual_host_fee": null,
+    "authority": "DENY_ALL",
+    "backup": {
+      "deterministic_fee": [
+        {
+          "denominator": "32",
+          "numerator": "1"
+        },
+        {
+          "denominator": "32",
+          "numerator": "1"
+        }
+      ],
+      "moment_set": {
+        "A": {
+          "kind": "rational",
+          "value": {
+            "denominator": "1",
+            "numerator": "-1"
+          }
+        },
+        "B": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "a": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "b": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "c2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "d2": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "phi_max": {
+        "denominator_bits": 256,
+        "hi_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "lo_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "width_units": "0"
+      },
+      "phi_min": {
+        "denominator_bits": 256,
+        "hi_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "lo_units": "-115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "width_units": "0"
+      },
+      "rhs": {
+        "denominator_bits": 256,
+        "hi_units": "-119410592025982326530557578290209404973684671686441831665690633508160414941184",
+        "lo_units": "-119410592025982326530557578290209404973684671686441831665690633508160414941184",
+        "width_units": "0"
+      },
+      "value": {
+        "denominator_bits": 256,
+        "hi_units": "-117321154572140991631044147151157587016135006675870106461301140542378383733328",
+        "lo_units": "-117321154572140991631044147151157587016135006675870472335618451116597947017865",
+        "width_units": "365874317310574219563284537"
+      }
+    },
+    "natural_population_coverage": null,
+    "profile_words": {
+      "M": "4010000000000000",
+      "beta": "3fb999999999999a",
+      "delta": "3ff0000000000000",
+      "lambda": "3f747ae147ae147b",
+      "rate": "3fa0000000000000",
+      "rho": "3f947ae147ae147b"
+    },
+    "schema": "hepta.continuation-moment-backup.v1"
+  }
+}

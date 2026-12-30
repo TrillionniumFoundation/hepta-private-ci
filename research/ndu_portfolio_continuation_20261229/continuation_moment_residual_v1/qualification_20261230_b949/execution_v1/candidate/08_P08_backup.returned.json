@@ -1,0 +1,159 @@
+{
+  "attempt": {
+    "actual_host_fee": null,
+    "arithmetic_retention_error": null,
+    "arithmetic_work": {
+      "elementary": {
+        "cosh_series_terms": 2960,
+        "h_evaluations": 37,
+        "inverse_calls": 1,
+        "inverse_iterations": 36,
+        "inverse_point_calls": 2,
+        "log_series_terms": 4736
+      },
+      "fixed": {
+        "integer_square_root_calls": 226
+      }
+    },
+    "attempted_units": 14,
+    "authority": "DENY_ALL",
+    "categories": {
+      "action_validations": 0,
+      "binding_actions": 0,
+      "binding_nodes": 0,
+      "child_validations": 0,
+      "completed_actions": 1,
+      "completed_nodes": 0,
+      "endpoint_validations": 6,
+      "feasibility_checks": 1,
+      "inverse_entries": 1,
+      "moment_boxes": 1,
+      "node_validations": 0,
+      "parent_checks": 0,
+      "policy_entries": 0,
+      "residual_edges": 0,
+      "residual_nodes": 0,
+      "risk_values": 2,
+      "square_root_entries": 2,
+      "target_bindings": 0,
+      "traversal_edges": 0,
+      "traversal_nodes": 0
+    },
+    "deadline_expired": false,
+    "elapsed_host_seconds": 0.05598761199507862,
+    "failure_tick_includes_rejected_attempt": true,
+    "host_time_scope": "begin_validation_to_final_gate_excludes_import_input_creation_and_external_recording",
+    "kind": "moment_backup",
+    "limits": {
+      "action_validations": 64,
+      "binding_actions": 64,
+      "binding_nodes": 127,
+      "child_validations": 512,
+      "completed_actions": 64,
+      "completed_nodes": 127,
+      "endpoint_validations": 765,
+      "feasibility_checks": 64,
+      "inverse_entries": 64,
+      "moment_boxes": 64,
+      "node_validations": 127,
+      "parent_checks": 126,
+      "policy_entries": 127,
+      "residual_edges": 1024,
+      "residual_nodes": 127,
+      "risk_values": 128,
+      "square_root_entries": 128,
+      "target_bindings": 64,
+      "traversal_edges": 512,
+      "traversal_nodes": 127
+    },
+    "original_error": null,
+    "phase": "complete",
+    "status": "COMPLETE",
+    "total_limit": 8192,
+    "whole_cpu_or_native_W_measure": false
+  },
+  "call": "backup",
+  "call_id": "08_P08_backup",
+  "call_wall_seconds": 0.0560109649959486,
+  "case": "P08",
+  "failure": null,
+  "result": {
+    "actual_host_fee": null,
+    "authority": "DENY_ALL",
+    "backup": {
+      "deterministic_fee": [
+        {
+          "denominator": "96",
+          "numerator": "1"
+        },
+        {
+          "denominator": "96",
+          "numerator": "1"
+        }
+      ],
+      "moment_set": {
+        "A": {
+          "kind": "rational",
+          "value": {
+            "denominator": "3",
+            "numerator": "-1"
+          }
+        },
+        "B": {
+          "denominator": "3",
+          "numerator": "-1"
+        },
+        "a": {
+          "denominator": "3",
+          "numerator": "-1"
+        },
+        "b": {
+          "denominator": "3",
+          "numerator": "-1"
+        },
+        "c2": {
+          "denominator": "9",
+          "numerator": "1"
+        },
+        "d2": {
+          "denominator": "9",
+          "numerator": "1"
+        }
+      },
+      "phi_max": {
+        "denominator_bits": 256,
+        "hi_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546645",
+        "lo_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546646",
+        "width_units": "1"
+      },
+      "phi_min": {
+        "denominator_bits": 256,
+        "hi_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546645",
+        "lo_units": "-38597363079105398474523661669562635951089994888546854679819194669304376546646",
+        "width_units": "1"
+      },
+      "rhs": {
+        "denominator_bits": 256,
+        "hi_units": "-39803530675327442176852526096736468324561557228813943888563544502720138313727",
+        "lo_units": "-39803530675327442176852526096736468324561557228813943888563544502720138313729",
+        "width_units": "2"
+      },
+      "value": {
+        "denominator_bits": 256,
+        "hi_units": "-39054760708442738078598999803956808888195346289932363288465606219090271605380",
+        "lo_units": "-39054760708442738078598999803956808888195346289941933736426368337484650538506",
+        "width_units": "9570447960762118394378933126"
+      }
+    },
+    "natural_population_coverage": null,
+    "profile_words": {
+      "M": "4010000000000000",
+      "beta": "3fb999999999999a",
+      "delta": "3ff0000000000000",
+      "lambda": "3f747ae147ae147b",
+      "rate": "3fa0000000000000",
+      "rho": "3f947ae147ae147b"
+    },
+    "schema": "hepta.continuation-moment-backup.v1"
+  }
+}

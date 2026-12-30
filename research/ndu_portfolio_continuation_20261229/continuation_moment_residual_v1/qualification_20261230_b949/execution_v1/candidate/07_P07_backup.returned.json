@@ -1,0 +1,159 @@
+{
+  "attempt": {
+    "actual_host_fee": null,
+    "arithmetic_retention_error": null,
+    "arithmetic_work": {
+      "elementary": {
+        "cosh_series_terms": 1840,
+        "h_evaluations": 23,
+        "inverse_calls": 1,
+        "inverse_iterations": 22,
+        "inverse_point_calls": 2,
+        "log_series_terms": 2944
+      },
+      "fixed": {
+        "integer_square_root_calls": 142
+      }
+    },
+    "attempted_units": 14,
+    "authority": "DENY_ALL",
+    "categories": {
+      "action_validations": 0,
+      "binding_actions": 0,
+      "binding_nodes": 0,
+      "child_validations": 0,
+      "completed_actions": 1,
+      "completed_nodes": 0,
+      "endpoint_validations": 6,
+      "feasibility_checks": 1,
+      "inverse_entries": 1,
+      "moment_boxes": 1,
+      "node_validations": 0,
+      "parent_checks": 0,
+      "policy_entries": 0,
+      "residual_edges": 0,
+      "residual_nodes": 0,
+      "risk_values": 2,
+      "square_root_entries": 2,
+      "target_bindings": 0,
+      "traversal_edges": 0,
+      "traversal_nodes": 0
+    },
+    "deadline_expired": false,
+    "elapsed_host_seconds": 0.04216592300508637,
+    "failure_tick_includes_rejected_attempt": true,
+    "host_time_scope": "begin_validation_to_final_gate_excludes_import_input_creation_and_external_recording",
+    "kind": "moment_backup",
+    "limits": {
+      "action_validations": 64,
+      "binding_actions": 64,
+      "binding_nodes": 127,
+      "child_validations": 512,
+      "completed_actions": 64,
+      "completed_nodes": 127,
+      "endpoint_validations": 765,
+      "feasibility_checks": 64,
+      "inverse_entries": 64,
+      "moment_boxes": 64,
+      "node_validations": 127,
+      "parent_checks": 126,
+      "policy_entries": 127,
+      "residual_edges": 1024,
+      "residual_nodes": 127,
+      "risk_values": 128,
+      "square_root_entries": 128,
+      "target_bindings": 64,
+      "traversal_edges": 512,
+      "traversal_nodes": 127
+    },
+    "original_error": null,
+    "phase": "complete",
+    "status": "COMPLETE",
+    "total_limit": 8192,
+    "whole_cpu_or_native_W_measure": false
+  },
+  "call": "backup",
+  "call_id": "07_P07_backup",
+  "call_wall_seconds": 0.04218447099265177,
+  "case": "P07",
+  "failure": null,
+  "result": {
+    "actual_host_fee": null,
+    "authority": "DENY_ALL",
+    "backup": {
+      "deterministic_fee": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "32",
+          "numerator": "1"
+        }
+      ],
+      "moment_set": {
+        "A": {
+          "kind": "rational",
+          "value": {
+            "denominator": "1",
+            "numerator": "-4"
+          }
+        },
+        "B": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "a": {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        "b": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "c2": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "d2": {
+          "denominator": "1",
+          "numerator": "16"
+        }
+      },
+      "phi_max": {
+        "denominator_bits": 256,
+        "hi_units": "0",
+        "lo_units": "0",
+        "width_units": "0"
+      },
+      "phi_min": {
+        "denominator_bits": 256,
+        "hi_units": "-463168356949264781694283940034751631413079938662562256157830336031652518559744",
+        "lo_units": "-463168356949264781694283940034751631413079938662562256157830336031652518559744",
+        "width_units": "0"
+      },
+      "rhs": {
+        "denominator_bits": 256,
+        "hi_units": "0",
+        "lo_units": "-466786859737930912801270533316273128533494625683363523784063385531899803860992",
+        "width_units": "466786859737930912801270533316273128533494625683363523784063385531899803860992"
+      },
+      "value": {
+        "denominator_bits": 256,
+        "hi_units": "0",
+        "lo_units": "-459493361426144459884405902776353274347951146815510058681462975856761994488098",
+        "width_units": "459493361426144459884405902776353274347951146815510058681462975856761994488098"
+      }
+    },
+    "natural_population_coverage": null,
+    "profile_words": {
+      "M": "4010000000000000",
+      "beta": "3fb999999999999a",
+      "delta": "3ff0000000000000",
+      "lambda": "3f747ae147ae147b",
+      "rate": "3fa0000000000000",
+      "rho": "3f947ae147ae147b"
+    },
+    "schema": "hepta.continuation-moment-backup.v1"
+  }
+}
