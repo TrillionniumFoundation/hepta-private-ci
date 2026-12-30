@@ -144,47 +144,8 @@ impl TrajectoryHeadSampleV1 {
         observed: &TrajectoryHeadObservationV1<'_>,
         record: &NativeRunRecord,
     ) -> Result<Self, TrajectoryHeadErrorV1> {
-        use TrajectoryHeadErrorV1 as E;
-        let output = record.observation.as_ref().ok_or(E::MissingObservation)?;
-        if !output.succeeded() {
-            return Err(E::UnsuccessfulNative {
-                status: output.status,
-                boundary: output.boundary_status,
-            });
-        }
-        if record.state != NativeReservationState::Released
-            || record.cancel_requested
-            || record.pre_dispatch_stop.is_some()
-            || record.dispatch_rejection.is_some()
-        {
-            return Err(E::IncompleteNative);
-        }
-        let dispatch = record.dispatch.as_ref().ok_or(E::IncompleteNative)?;
-        // Count before calling the existing serializer/digest, without allocating
-        // an unbounded second copy of caller-owned source strings.
-        serde_json::to_writer(BoundedRecordWriter(0), record).map_err(|_| E::Capacity)?;
-        let source = observed.source;
-        if dispatch.protocol_id.as_deref() != Some("codex.app-server.v2")
-            || record.request.request_id != source.occurrence_id.as_str()
-            || record.request.principal_id != source.teacher_id.as_str()
-            || record.request.model != source.teacher_model.as_str()
-            || output.model != record.request.model
-            || output.model_provider != source.teacher_provider.as_str()
-            || output.model_provider != dispatch.model_provider
-            || dispatch.thread_id != source.episode_id.as_str()
-            || output.thread_id != dispatch.thread_id
-            || record.turn_id.as_deref() != Some(output.turn_id.as_str())
-            || dispatch.app_server_version.as_ref().is_none_or(|version| {
-                version.is_empty()
-                    || Digest32::of_bytes(version.as_bytes()) != source.host_version_digest
-            })
-            || !nonzero_digest(dispatch.codex_request_digest.as_deref())
-            || !nonzero_digest(output.codex_terminal_correlation_digest.as_deref())
-        {
-            return Err(E::SourceBindingMismatch);
-        }
-        let record_digest = native_capture_record_digest_v1(record).map_err(|_| E::InvalidWire)?;
-        Self::from_label(observed, record_digest, &output.output)
+        let (record_digest, label) = validated_native_label_v1(observed.source, record)?;
+        Self::from_label(observed, record_digest, label)
     }
 
     pub(crate) fn from_label(
@@ -285,6 +246,52 @@ impl TrajectoryHeadSampleV1 {
             },
         })
     }
+}
+
+pub(crate) fn validated_native_label_v1<'a>(
+    source: &TrajectorySourceV1,
+    record: &'a NativeRunRecord,
+) -> Result<(Digest32, &'a str), TrajectoryHeadErrorV1> {
+    use TrajectoryHeadErrorV1 as E;
+    let output = record.observation.as_ref().ok_or(E::MissingObservation)?;
+    if !output.succeeded() {
+        return Err(E::UnsuccessfulNative {
+            status: output.status,
+            boundary: output.boundary_status,
+        });
+    }
+    if record.state != NativeReservationState::Released
+        || record.cancel_requested
+        || record.pre_dispatch_stop.is_some()
+        || record.dispatch_rejection.is_some()
+    {
+        return Err(E::IncompleteNative);
+    }
+    let dispatch = record.dispatch.as_ref().ok_or(E::IncompleteNative)?;
+    // Count before calling the existing serializer/digest, without allocating
+    // an unbounded second copy of caller-owned source strings.
+    serde_json::to_writer(BoundedRecordWriter(0), record).map_err(|_| E::Capacity)?;
+    if dispatch.protocol_id.as_deref() != Some("codex.app-server.v2")
+        || record.request.request_id != source.occurrence_id.as_str()
+        || record.request.principal_id != source.teacher_id.as_str()
+        || record.request.model != source.teacher_model.as_str()
+        || output.model != record.request.model
+        || output.model_provider != source.teacher_provider.as_str()
+        || output.model_provider != dispatch.model_provider
+        || dispatch.thread_id != source.episode_id.as_str()
+        || output.thread_id != dispatch.thread_id
+        || record.turn_id.as_deref() != Some(output.turn_id.as_str())
+        || dispatch.app_server_version.as_ref().is_none_or(|version| {
+            version.is_empty()
+                || Digest32::of_bytes(version.as_bytes()) != source.host_version_digest
+        })
+        || !nonzero_digest(dispatch.codex_request_digest.as_deref())
+        || !nonzero_digest(output.codex_terminal_correlation_digest.as_deref())
+    {
+        return Err(E::SourceBindingMismatch);
+    }
+    let record_digest = native_capture_record_digest_v1(record).map_err(|_| E::InvalidWire)?;
+    Ok((record_digest, output.output.as_str()))
 }
 
 impl TrajectoryHeadBatchV1 {

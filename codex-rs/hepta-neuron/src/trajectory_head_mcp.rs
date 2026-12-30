@@ -10,6 +10,7 @@ use codex_hepta_types::Digest32;
 use crate::TrajectoryHeadErrorV1;
 use crate::TrajectoryHeadObservationV1;
 use crate::TrajectoryHeadSampleV1;
+use crate::TrajectorySourceV1;
 
 const REQUEST_LIMIT: usize = 64 * 1024;
 const RESPONSE_LIMIT: usize = 256 * 1024;
@@ -38,53 +39,62 @@ impl TrajectoryHeadSampleV1 {
         request: &str,
         response: &str,
     ) -> Result<Self, TrajectoryHeadErrorV1> {
-        use TrajectoryHeadErrorV1 as E;
-        let digest = trajectory_mcp_exchange_digest_v1(request, response)?;
-        let request: Request = serde_json::from_str(request).map_err(|_| E::InvalidWire)?;
-        let response: Response = serde_json::from_str(response).map_err(|_| E::InvalidWire)?;
-        let meta = &request.params.meta;
-        if request.jsonrpc != "2.0"
-            || request.method != "tools/call"
-            || meta.protocol_version != "2026-07-28"
-            || meta.client_info.name.is_empty()
-            || meta.client_info.version.is_empty()
-            || Digest32::of_bytes(meta.client_info.version.as_bytes())
-                != observed.source.host_version_digest
-        {
-            return Err(E::SourceBindingMismatch);
+        let (digest, label) = validated_mcp_label_v1(observed.source, request, response)?;
+        Self::from_label(observed, digest, &label)
+    }
+}
+
+pub(crate) fn validated_mcp_label_v1(
+    source: &TrajectorySourceV1,
+    request: &str,
+    response: &str,
+) -> Result<(Digest32, String), TrajectoryHeadErrorV1> {
+    use TrajectoryHeadErrorV1 as E;
+    let digest = trajectory_mcp_exchange_digest_v1(request, response)?;
+    let request: Request = serde_json::from_str(request).map_err(|_| E::InvalidWire)?;
+    let response: Response = serde_json::from_str(response).map_err(|_| E::InvalidWire)?;
+    let meta = &request.params.meta;
+    if request.jsonrpc != "2.0"
+        || request.method != "tools/call"
+        || meta.protocol_version != "2026-07-28"
+        || meta.client_info.name.is_empty()
+        || meta.client_info.version.is_empty()
+        || Digest32::of_bytes(meta.client_info.version.as_bytes())
+            != source.host_version_digest
+    {
+        return Err(E::SourceBindingMismatch);
+    }
+    match response {
+        Response::Error(error) => {
+            if error.jsonrpc != "2.0" || error.id != request.id {
+                return Err(E::InvalidWire);
+            }
+            Err(E::RpcError)
         }
-        match response {
-            Response::Error(error) => {
-                if error.jsonrpc != "2.0" || error.id != request.id {
-                    return Err(E::InvalidWire);
-                }
-                Err(E::RpcError)
+        Response::Result(result) => {
+            if result.jsonrpc != "2.0" || result.id != request.id {
+                return Err(E::InvalidWire);
             }
-            Response::Result(result) => {
-                if result.jsonrpc != "2.0" || result.id != request.id {
-                    return Err(E::InvalidWire);
-                }
-                match result.result.result_type.as_str() {
-                    "complete" => {}
-                    "input_required" if !result.result.is_error => return Err(E::IncompleteResult),
-                    _ => return Err(E::InvalidWire),
-                }
-                if result.result.is_error {
-                    return Err(E::ToolError);
-                }
-                let content = result.result.content.ok_or(E::InvalidWire)?;
-                if content.iter().any(|part| {
-                    part.as_object()
-                        .and_then(|object| object.get("type"))
-                        .and_then(Value::as_str)
-                        .is_none()
-                }) {
-                    return Err(E::InvalidWire);
-                }
-                // Content/tool-schema semantics remain the capture host's job.
-                // Only the exact requested tool name is a behavioral label.
-                Self::from_label(observed, digest, &request.params.name)
+            match result.result.result_type.as_str() {
+                "complete" => {}
+                "input_required" if !result.result.is_error => return Err(E::IncompleteResult),
+                _ => return Err(E::InvalidWire),
             }
+            if result.result.is_error {
+                return Err(E::ToolError);
+            }
+            let content = result.result.content.ok_or(E::InvalidWire)?;
+            if content.iter().any(|part| {
+                part.as_object()
+                    .and_then(|object| object.get("type"))
+                    .and_then(Value::as_str)
+                    .is_none()
+            }) {
+                return Err(E::InvalidWire);
+            }
+            // Content/tool-schema semantics remain the capture host's job.
+            // Only the exact requested tool name is a behavioral label.
+            Ok((digest, request.params.name))
         }
     }
 }
