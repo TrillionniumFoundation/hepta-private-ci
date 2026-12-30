@@ -42,8 +42,9 @@ pub enum NduProjectionStoreError {
     Journal(NduProjectionJournalError),
     Io(io::ErrorKind),
     /// A rename may have committed but directory durability was not
-    /// acknowledged. The open handle is poisoned and must be reopened before
-    /// authoritative reads, backup export, restore or further mutation.
+    /// acknowledged. The open handle is poisoned; reopening must validate the
+    /// image and synchronize its parent before authoritative reads, backup
+    /// export, restore or further mutation.
     Indeterminate,
 }
 
@@ -182,15 +183,19 @@ impl NduProjectionStoreV1 {
         reject_existing_symlink(&journal_path)?;
         let journal = match File::open(&journal_path) {
             Ok(mut file) => {
-                if !file.metadata()?.is_file() {
+                let metadata = file.metadata()?;
+                if !metadata.is_file() {
                     return Err(NduProjectionStoreError::NotRegular);
                 }
-                let mut bytes = Vec::new();
-                file.read_to_end(&mut bytes)?;
-                if bytes.len() > MAX_BACKUP_BYTES {
-                    return Err(NduProjectionStoreError::BackupTooLarge);
-                }
-                NduProjectionJournalV1::reopen(&bytes)?
+                let bytes = read_journal_image(&mut file, metadata.len())?;
+                let journal = NduProjectionJournalV1::reopen(&bytes)?;
+                // A prior rename may be visible after a failed directory sync.
+                // Validate the complete image, then acknowledge that namespace
+                // only after the same parent durability boundary succeeds.
+                persistence
+                    .sync_parent(&root)
+                    .map_err(|_| NduProjectionStoreError::Indeterminate)?;
+                journal
             }
             Err(error) if error.kind() == io::ErrorKind::NotFound => {
                 let journal = NduProjectionJournalV1::new();
@@ -359,6 +364,25 @@ impl Drop for NduProjectionStoreV1 {
     }
 }
 
+fn read_journal_image(
+    reader: &mut impl Read,
+    reported_len: u64,
+) -> Result<Vec<u8>, NduProjectionStoreError> {
+    if reported_len > MAX_BACKUP_BYTES as u64 {
+        return Err(NduProjectionStoreError::BackupTooLarge);
+    }
+    // The metadata check precedes allocation. The sentinel also bounds reads
+    // if the file grows after that observation.
+    let mut bytes = Vec::new();
+    reader
+        .take(MAX_BACKUP_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() > MAX_BACKUP_BYTES {
+        return Err(NduProjectionStoreError::BackupTooLarge);
+    }
+    Ok(bytes)
+}
+
 fn reject_existing_symlink(path: &Path) -> Result<(), NduProjectionStoreError> {
     match fs::symlink_metadata(path) {
         Ok(metadata) if metadata.file_type().is_symlink() => Err(NduProjectionStoreError::Symlink),
@@ -409,6 +433,10 @@ fn persist_image(
 #[cfg(all(test, unix))]
 #[path = "projection_store_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "projection_store_recovery_tests.rs"]
+mod recovery_tests;
 
 #[cfg(all(test, not(unix)))]
 #[path = "projection_store_unsupported_tests.rs"]
