@@ -220,6 +220,27 @@ impl DurableTopologyProposalRegistryV1 {
         maximum_records: usize,
         policy: RecoveryPolicy,
     ) -> Result<Self, DurableTopologyRegistryErrorV1> {
+        Self::open_with_recovery_barrier(
+            file,
+            scope,
+            writer_fence,
+            maximum_records,
+            policy,
+            File::sync_data,
+        )
+    }
+
+    fn open_with_recovery_barrier<F>(
+        file: File,
+        scope: Digest32,
+        writer_fence: u64,
+        maximum_records: usize,
+        policy: RecoveryPolicy,
+        sync_complete_tail: F,
+    ) -> Result<Self, DurableTopologyRegistryErrorV1>
+    where
+        F: FnOnce(&File) -> std::io::Result<()>,
+    {
         if scope.is_zero() {
             return Err(DurableTopologyRegistryErrorV1::InvalidScope);
         }
@@ -363,6 +384,11 @@ impl DurableTopologyProposalRegistryV1 {
                 .file
                 .set_len(offset)
                 .and_then(|_| store.file.sync_all())
+                .map_err(|_| DurableTopologyRegistryErrorV1::Indeterminate)?;
+        } else {
+            // A complete frame can remain readable after an append sync failed.
+            // Publish recovered receipts only after this same registry is durable.
+            sync_complete_tail(&store.file)
                 .map_err(|_| DurableTopologyRegistryErrorV1::Indeterminate)?;
         }
         Ok(store)
@@ -960,9 +986,9 @@ mod tests {
     use std::time::SystemTime;
     use std::time::UNIX_EPOCH;
 
-    struct TestFile(PathBuf);
+    pub(super) struct TestFile(PathBuf);
     impl TestFile {
-        fn new() -> Self {
+        pub(super) fn new() -> Self {
             let nonce = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .unwrap_or_default()
@@ -972,7 +998,7 @@ mod tests {
                 std::process::id()
             )))
         }
-        fn create(&self) -> File {
+        pub(super) fn create(&self) -> File {
             OpenOptions::new()
                 .create_new(true)
                 .read(true)
@@ -980,7 +1006,7 @@ mod tests {
                 .open(&self.0)
                 .expect("create")
         }
-        fn open(&self) -> File {
+        pub(super) fn open(&self) -> File {
             OpenOptions::new()
                 .read(true)
                 .write(true)
@@ -1004,7 +1030,7 @@ mod tests {
         Generation::new(value).expect("generation")
     }
 
-    fn governed(label: &str) -> GovernedTopologyProposalV1 {
+    pub(super) fn governed(label: &str) -> GovernedTopologyProposalV1 {
         let module_id = id(&format!("module:{label}"));
         let migration = digest(&format!("migration:{label}"));
         let rollback = digest(&format!("rollback:{label}"));
@@ -1151,3 +1177,7 @@ mod tests {
         assert_eq!(reopened.record_count(), Ok(2));
     }
 }
+
+#[cfg(all(test, any(unix, windows)))]
+#[path = "topology_registry_recovery_tests.rs"]
+mod recovery_tests;
