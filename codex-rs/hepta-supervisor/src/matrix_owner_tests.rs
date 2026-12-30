@@ -17,9 +17,9 @@ use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 
 use crate::AdoptSpec;
+use crate::Adoption;
 use crate::AgentCommand;
 use crate::AgentRelease;
-use crate::Adoption;
 use crate::ManagedProcess;
 use crate::MatrixAdoptSpec;
 use crate::MatrixSpawnSpec;
@@ -161,12 +161,14 @@ impl ProcessDriver for Driver {
         _spec: &MatrixSpawnSpec,
     ) -> Result<SpawnedProcess<Process>, ProcessDriverError> {
         self.matrix_spawns += 1;
-        let calls = self.matrix_calls.as_ref().ok_or_else(|| {
-            ProcessDriverError::new("unexpected Matrix spawn")
-        })?;
-        let identity = self.matrix_identity.clone().ok_or_else(|| {
-            ProcessDriverError::new("missing constructed Matrix identity")
-        })?;
+        let calls = self
+            .matrix_calls
+            .as_ref()
+            .ok_or_else(|| ProcessDriverError::new("unexpected Matrix spawn"))?;
+        let identity = self
+            .matrix_identity
+            .clone()
+            .ok_or_else(|| ProcessDriverError::new("missing constructed Matrix identity"))?;
         Ok(SpawnedProcess {
             identity,
             process: Process(Arc::clone(calls)),
@@ -178,9 +180,10 @@ impl ProcessDriver for Driver {
         spec: &MatrixAdoptSpec,
     ) -> Result<Adoption<Process>, ProcessDriverError> {
         self.matrix_adoptions += 1;
-        let calls = self.matrix_calls.as_ref().ok_or_else(|| {
-            ProcessDriverError::new("unexpected Matrix adoption")
-        })?;
+        let calls = self
+            .matrix_calls
+            .as_ref()
+            .ok_or_else(|| ProcessDriverError::new("unexpected Matrix adoption"))?;
         if self.matrix_identity.as_ref() != Some(&spec.identity) {
             return Err(ProcessDriverError::new("Matrix adoption identity differs"));
         }
@@ -307,11 +310,13 @@ impl Fixture {
             "allowed_senders": ["@operator:example.test"],
             "require_explicit_mention": true
         });
-        std::fs::write(layout.matrix_public_binding(), serde_json::to_vec(&binding)?)?;
+        std::fs::write(
+            layout.matrix_public_binding(),
+            serde_json::to_vec(&binding)?,
+        )?;
         let record = self.supervisor.record(&self.agent)?;
         let binding = super::load_binding(&record, &self.agent)?.expect("public binding");
-        self.lease.binding_digest =
-            codex_hepta_matrix_protocol::matrix_binding_digest(&binding)?;
+        self.lease.binding_digest = codex_hepta_matrix_protocol::matrix_binding_digest(&binding)?;
         let command = AgentCommand::new(std::env::current_exe()?.canonicalize()?, Vec::new())?;
         self.slot.active_release = Some(AgentRelease::with_matrixd(
             self.lease.release_id.as_str(),
@@ -324,17 +329,10 @@ impl Fixture {
 
     fn fail_publication_with_rejected_kill(&mut self, point: &str) {
         self.calls.lock().expect("calls").kill_failures = 1;
-        crate::durability::with_qualification_fault(
-            point,
-            std::io::ErrorKind::Other,
-            || {
-                self.supervisor.start_matrix_companion(
-                    &self.agent,
-                    &mut self.slot,
-                    self.now,
-                );
-            },
-        );
+        crate::durability::with_qualification_fault(point, std::io::ErrorKind::Other, || {
+            self.supervisor
+                .start_matrix_companion(&self.agent, &mut self.slot, self.now);
+        });
     }
 
     fn owned_lease(&self) -> MatrixProcessLease {

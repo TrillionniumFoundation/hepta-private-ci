@@ -44,13 +44,14 @@ fn matrix_failed_publication_retains_owner_until_terminal_cleanup() -> Result<()
             }
         );
         // A still-owned failed start cannot spawn a competing incarnation.
-        fixture.supervisor.start_matrix_companion(
-            &fixture.agent,
-            &mut fixture.slot,
-            fixture.now,
-        );
+        fixture
+            .supervisor
+            .start_matrix_companion(&fixture.agent, &mut fixture.slot, fixture.now);
         assert_eq!(fixture.supervisor.driver.matrix_spawns, 1);
-        let exit = ProcessExit { success: false, code: Some(19) };
+        let exit = ProcessExit {
+            success: false,
+            code: Some(19),
+        };
         fixture.calls.lock().expect("calls").exit = Some(exit);
         fixture.tick(fixture.now)?;
         assert!(fixture.slot.matrix.runtime.is_none());
@@ -60,9 +61,15 @@ fn matrix_failed_publication_retains_owner_until_terminal_cleanup() -> Result<()
         let calls = fixture.calls.lock().expect("calls");
         assert_eq!((calls.kills, calls.polls, calls.drops), (2, 1, 1));
         assert_eq!(
-            fixture.slot.events.items.iter().filter(|event| {
-                matches!(event.kind, SupervisorEventKind::MatrixExited(value) if value == exit)
-            }).count(),
+            fixture
+                .slot
+                .events
+                .items
+                .iter()
+                .filter(|event| {
+                    matches!(event.kind, SupervisorEventKind::MatrixExited(value) if value == exit)
+                })
+                .count(),
             1
         );
     }
@@ -84,7 +91,10 @@ fn matrix_failed_publication_refuses_foreign_lease_before_cleanup() -> Result<()
         foreign.plane_epoch + 1
     };
     write_matrix_lease(path, &foreign)?;
-    let exit = ProcessExit { success: false, code: Some(21) };
+    let exit = ProcessExit {
+        success: false,
+        code: Some(21),
+    };
     fixture.calls.lock().expect("calls").exit = Some(exit);
     assert!(fixture.tick(fixture.now).is_err());
     fixture.assert_owned();
@@ -114,7 +124,10 @@ fn matrix_failed_publication_remembers_absence_after_failed_directory_sync() -> 
     let lease = fixture.owned_lease();
     let layout = fixture.registry.layout().agent(&fixture.agent);
     let path = layout.matrixd_process_lease();
-    let exit = ProcessExit { success: false, code: Some(22) };
+    let exit = ProcessExit {
+        success: false,
+        code: Some(22),
+    };
     fixture.calls.lock().expect("calls").exit = Some(exit);
     crate::durability::with_qualification_fault(
         "matrix_process_lease.directory_sync",
@@ -165,8 +178,7 @@ fn matrix_rejected_adoption_retains_owner_and_lease_until_terminal_poll() -> Res
 
         // The parent can become exact again, but this rejected incarnation
         // remains fenced and retains its lease after a successful kill request.
-        fixture.slot.runtime.as_mut().expect("parent").generation =
-            record.lifecycle.generation;
+        fixture.slot.runtime.as_mut().expect("parent").generation = record.lifecycle.generation;
         fixture.tick(fixture.now)?;
         fixture.assert_owned();
         assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
@@ -174,7 +186,10 @@ fn matrix_rejected_adoption_retains_owner_and_lease_until_terminal_poll() -> Res
             fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
             MatrixRuntimePhase::Killing
         ));
-        let exit = ProcessExit { success: false, code: Some(23) };
+        let exit = ProcessExit {
+            success: false,
+            code: Some(23),
+        };
         fixture.calls.lock().expect("calls").exit = Some(exit);
         fixture.tick(fixture.now)?;
         assert!(fixture.slot.matrix.runtime.is_none());
@@ -193,15 +208,12 @@ fn matrix_deadline_overflow_precedes_spawn_and_exact_adoption() -> Result<()> {
     let mut fixture = Fixture::new()?;
     fixture.prepare_companion_creation()?;
     fixture.supervisor.config.health_timeout = std::time::Duration::MAX;
-    assert!(crate::runtime::deadline(
-        fixture.now,
-        fixture.supervisor.config.health_timeout
-    ).is_err());
-    fixture.supervisor.start_matrix_companion(
-        &fixture.agent,
-        &mut fixture.slot,
-        fixture.now,
+    assert!(
+        crate::runtime::deadline(fixture.now, fixture.supervisor.config.health_timeout).is_err()
     );
+    fixture
+        .supervisor
+        .start_matrix_companion(&fixture.agent, &mut fixture.slot, fixture.now);
     assert!(fixture.slot.matrix.runtime.is_none());
     assert_eq!(fixture.supervisor.driver.matrix_spawns, 0);
     let layout = fixture.registry.layout().agent(&fixture.agent);
@@ -230,7 +242,10 @@ fn matrix_deadline_overflow_precedes_spawn_and_exact_adoption() -> Result<()> {
 fn matrix_failed_termination_still_observes_terminal_process() -> Result<()> {
     let mut fixture = Fixture::new()?;
     fixture.slot.runtime.as_mut().expect("parent").healthy = false;
-    let exit = ProcessExit { success: false, code: Some(24) };
+    let exit = ProcessExit {
+        success: false,
+        code: Some(24),
+    };
     {
         let mut calls = fixture.calls.lock().expect("calls");
         calls.kill_failures = 1;
@@ -244,9 +259,15 @@ fn matrix_failed_termination_still_observes_terminal_process() -> Result<()> {
     let calls = fixture.calls.lock().expect("calls");
     assert_eq!((calls.kills, calls.polls, calls.drops), (1, 1, 1));
     assert_eq!(
-        fixture.slot.events.items.iter().filter(|event| {
-            matches!(event.kind, SupervisorEventKind::MatrixExited(value) if value == exit)
-        }).count(),
+        fixture
+            .slot
+            .events
+            .items
+            .iter()
+            .filter(|event| {
+                matches!(event.kind, SupervisorEventKind::MatrixExited(value) if value == exit)
+            })
+            .count(),
         1
     );
     Ok(())
@@ -256,7 +277,10 @@ fn matrix_failed_termination_still_observes_terminal_process() -> Result<()> {
 fn matrix_pending_terminal_logs_prevent_further_signals_after_failed_kill() -> Result<()> {
     let mut fixture = Fixture::new()?;
     fixture.slot.runtime.as_mut().expect("parent").healthy = false;
-    let exit = ProcessExit { success: false, code: Some(25) };
+    let exit = ProcessExit {
+        success: false,
+        code: Some(25),
+    };
     {
         let mut calls = fixture.calls.lock().expect("calls");
         calls.kill_failures = 1;
@@ -269,7 +293,9 @@ fn matrix_pending_terminal_logs_prevent_further_signals_after_failed_kill() -> R
         fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
         MatrixRuntimePhase::Killing
     ));
-    fixture.supervisor.kill_matrix_now(&fixture.agent, &mut fixture.slot)?;
+    fixture
+        .supervisor
+        .kill_matrix_now(&fixture.agent, &mut fixture.slot)?;
     fixture.tick(fixture.now)?;
     fixture.assert_owned();
     {

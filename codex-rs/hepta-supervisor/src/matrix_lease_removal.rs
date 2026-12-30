@@ -29,10 +29,7 @@ impl MatrixProcessLeaseRemoval {
     /// The caller retained this exact process after its lease publication failed.
     /// The final path may be absent, or may contain the exact lease if directory
     /// sync failed after publication. A foreign or reappearing lease is refused.
-    pub(crate) fn after_failed_publication(
-        path: &Path,
-        expected: &MatrixProcessLease,
-    ) -> Self {
+    pub(crate) fn after_failed_publication(path: &Path, expected: &MatrixProcessLease) -> Self {
         Self {
             allow_initial_absence: true,
             ..Self::new(path, expected)
