@@ -1,0 +1,867 @@
+{
+  "boundary": {
+    "after_delivery": 0,
+    "duplicate_identical_inert": true,
+    "invalid_inputs_rejected": 15,
+    "payload_copied": true,
+    "tie_before_delivery": 512
+  },
+  "clock": {
+    "f64": {
+      "cases": 1431,
+      "max_error": [
+        2.220446049250313e-16,
+        2.220446049250313e-16
+      ],
+      "max_theta_error_bound": 0.0,
+      "min_gate_gap": [
+        0.007452473315305741,
+        0.002344552633242236
+      ]
+    },
+    "q24": {
+      "cases": 1431,
+      "max_error": [
+        2.220446049250313e-16,
+        4.315527535325714e-08
+      ],
+      "max_theta_error_bound": 1.4679075448565403e-07,
+      "min_gate_gap": [
+        0.007452473315305741,
+        0.0023445169010272715
+      ]
+    }
+  },
+  "controls": {
+    "dense_clock_matches": true,
+    "q24_theta_matches": true,
+    "time_shift_matches": true
+  },
+  "count": 251904,
+  "detail": {
+    "blackout": {
+      "available_groups": 41,
+      "boundary_deliveries": 0,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "counter": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "missing_is_zero": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 13757317120,
+          "wrong_probabilities": 34816
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "no_pressure": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "oracle": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 13120,
+          "different_actions": 0,
+          "false_alarms": 13120,
+          "missed": 0,
+          "squared_error_numerator": 7988051968,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": null,
+      "posterior_sequence_sha256": "8f2a2ca03a05d2192e4747abd0ec2d975c114aa1402909b9e946ed3d0d1b0131",
+      "tie_groups": 0,
+      "within_group_redundant_worlds": 41943
+    },
+    "delayed": {
+      "available_groups": 14138,
+      "boundary_deliveries": 5,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 12080,
+          "different_actions": 2800,
+          "false_alarms": 5912,
+          "missed": 2056,
+          "squared_error_numerator": 5862064128,
+          "wrong_probabilities": 4592
+        },
+        "counter": {
+          "cost": 5568,
+          "different_actions": 0,
+          "false_alarms": 5568,
+          "missed": 0,
+          "squared_error_numerator": 3230662656,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 9408,
+          "different_actions": 2944,
+          "false_alarms": 6912,
+          "missed": 832,
+          "squared_error_numerator": 5067243520,
+          "wrong_probabilities": 18816
+        },
+        "missing_is_zero": {
+          "cost": 9472,
+          "different_actions": 3904,
+          "false_alarms": 3616,
+          "missed": 1952,
+          "squared_error_numerator": 5838471168,
+          "wrong_probabilities": 13632
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 5888,
+          "false_alarms": 7264,
+          "missed": 1952,
+          "squared_error_numerator": 5782896640,
+          "wrong_probabilities": 21248
+        },
+        "no_pressure": {
+          "cost": 12096,
+          "different_actions": 4864,
+          "false_alarms": 8064,
+          "missed": 1344,
+          "squared_error_numerator": 6142820352,
+          "wrong_probabilities": 22784
+        },
+        "oracle": {
+          "cost": 5568,
+          "different_actions": 0,
+          "false_alarms": 5568,
+          "missed": 0,
+          "squared_error_numerator": 3230662656,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 5568,
+          "different_actions": 0,
+          "false_alarms": 5568,
+          "missed": 0,
+          "squared_error_numerator": 3230662656,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": {
+        "alarm": [
+          false,
+          true
+        ],
+        "changed_slot": 0,
+        "heartbeat": [
+          0,
+          1
+        ],
+        "known_slots": [
+          0,
+          1
+        ],
+        "posterior_q1024": [
+          0,
+          1024
+        ],
+        "stress": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tick": 9
+      },
+      "posterior_sequence_sha256": "2ffcde8933e847f9793a050ef98d2d14c9c1e8b86994648fe0ffe98031e35aa8",
+      "tie_groups": 0,
+      "within_group_redundant_worlds": 27846
+    },
+    "immediate": {
+      "available_groups": 18689,
+      "boundary_deliveries": 5,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 1440,
+          "different_actions": 0,
+          "false_alarms": 1440,
+          "missed": 0,
+          "squared_error_numerator": 813694976,
+          "wrong_probabilities": 0
+        },
+        "counter": {
+          "cost": 1440,
+          "different_actions": 0,
+          "false_alarms": 1440,
+          "missed": 0,
+          "squared_error_numerator": 813694976,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 8512,
+          "different_actions": 5088,
+          "false_alarms": 5344,
+          "missed": 1056,
+          "squared_error_numerator": 4137680896,
+          "wrong_probabilities": 17920
+        },
+        "missing_is_zero": {
+          "cost": 2336,
+          "different_actions": 896,
+          "false_alarms": 992,
+          "missed": 448,
+          "squared_error_numerator": 1509949440,
+          "wrong_probabilities": 3328
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 6624,
+          "false_alarms": 4768,
+          "missed": 2784,
+          "squared_error_numerator": 4777312256,
+          "wrong_probabilities": 20096
+        },
+        "no_pressure": {
+          "cost": 11584,
+          "different_actions": 7328,
+          "false_alarms": 6976,
+          "missed": 1536,
+          "squared_error_numerator": 5327814656,
+          "wrong_probabilities": 21760
+        },
+        "oracle": {
+          "cost": 1440,
+          "different_actions": 0,
+          "false_alarms": 1440,
+          "missed": 0,
+          "squared_error_numerator": 813694976,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 1440,
+          "different_actions": 0,
+          "false_alarms": 1440,
+          "missed": 0,
+          "squared_error_numerator": 813694976,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": {
+        "alarm": [
+          false,
+          true
+        ],
+        "changed_slot": 0,
+        "heartbeat": [
+          0,
+          1
+        ],
+        "known_slots": [
+          0,
+          1
+        ],
+        "posterior_q1024": [
+          0,
+          1024
+        ],
+        "stress": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tick": 6
+      },
+      "posterior_sequence_sha256": "9be9a9058ea84fc22eb62c915d7b091e11f53bcef4b3d8b5ee78e2b1a877b77c",
+      "tie_groups": 0,
+      "within_group_redundant_worlds": 23295
+    },
+    "loss": {
+      "available_groups": 1277,
+      "boundary_deliveries": 3,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [
+        0,
+        2,
+        4
+      ],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 8000,
+          "different_actions": 0,
+          "false_alarms": 7136,
+          "missed": 288,
+          "squared_error_numerator": 4585947136,
+          "wrong_probabilities": 0
+        },
+        "counter": {
+          "cost": 8000,
+          "different_actions": 0,
+          "false_alarms": 7136,
+          "missed": 288,
+          "squared_error_numerator": 4585947136,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 9280,
+          "different_actions": 2176,
+          "false_alarms": 7168,
+          "missed": 704,
+          "squared_error_numerator": 5155323904,
+          "wrong_probabilities": 15360
+        },
+        "missing_is_zero": {
+          "cost": 16960,
+          "different_actions": 6912,
+          "false_alarms": 4192,
+          "missed": 4256,
+          "squared_error_numerator": 8858370048,
+          "wrong_probabilities": 21248
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 6272,
+          "false_alarms": 9280,
+          "missed": 1280,
+          "squared_error_numerator": 6675759104,
+          "wrong_probabilities": 26368
+        },
+        "no_pressure": {
+          "cost": 11584,
+          "different_actions": 4736,
+          "false_alarms": 8128,
+          "missed": 1152,
+          "squared_error_numerator": 6184763392,
+          "wrong_probabilities": 23552
+        },
+        "oracle": {
+          "cost": 8000,
+          "different_actions": 0,
+          "false_alarms": 7136,
+          "missed": 288,
+          "squared_error_numerator": 4585947136,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 8000,
+          "different_actions": 0,
+          "false_alarms": 7136,
+          "missed": 288,
+          "squared_error_numerator": 4585947136,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": {
+        "alarm": [
+          false,
+          true
+        ],
+        "changed_slot": 0,
+        "heartbeat": [
+          0,
+          1
+        ],
+        "known_slots": [
+          0,
+          2
+        ],
+        "posterior_q1024": [
+          0,
+          512
+        ],
+        "stress": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tick": 14
+      },
+      "posterior_sequence_sha256": "34b80c7e421472dfc0cd199b72b04e9c00c87230a05d21107f1de50a0c5c4fa9",
+      "tie_groups": 30,
+      "within_group_redundant_worlds": 40707
+    },
+    "mixed": {
+      "available_groups": 4346,
+      "boundary_deliveries": 4,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [
+        1,
+        0,
+        3,
+        4
+      ],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 12536,
+          "different_actions": 2264,
+          "false_alarms": 9332,
+          "missed": 1068,
+          "squared_error_numerator": 6764363776,
+          "wrong_probabilities": 7192
+        },
+        "counter": {
+          "cost": 9984,
+          "different_actions": 0,
+          "false_alarms": 9120,
+          "missed": 288,
+          "squared_error_numerator": 5443158016,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 11328,
+          "different_actions": 1472,
+          "false_alarms": 9216,
+          "missed": 704,
+          "squared_error_numerator": 6120013824,
+          "wrong_probabilities": 12928
+        },
+        "missing_is_zero": {
+          "cost": 16192,
+          "different_actions": 4928,
+          "false_alarms": 6976,
+          "missed": 3072,
+          "squared_error_numerator": 10536091648,
+          "wrong_probabilities": 24256
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 3904,
+          "false_alarms": 10432,
+          "missed": 896,
+          "squared_error_numerator": 6717177856,
+          "wrong_probabilities": 17152
+        },
+        "no_pressure": {
+          "cost": 13120,
+          "different_actions": 3776,
+          "false_alarms": 10432,
+          "missed": 896,
+          "squared_error_numerator": 7065567232,
+          "wrong_probabilities": 22528
+        },
+        "oracle": {
+          "cost": 9984,
+          "different_actions": 0,
+          "false_alarms": 9120,
+          "missed": 288,
+          "squared_error_numerator": 5443158016,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 9984,
+          "different_actions": 0,
+          "false_alarms": 9120,
+          "missed": 288,
+          "squared_error_numerator": 5443158016,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": {
+        "alarm": [
+          false,
+          true
+        ],
+        "changed_slot": 0,
+        "heartbeat": [
+          0,
+          1
+        ],
+        "known_slots": [
+          0,
+          1
+        ],
+        "posterior_q1024": [
+          0,
+          512
+        ],
+        "stress": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tick": 17
+      },
+      "posterior_sequence_sha256": "1a476fd89e31fcd1d83aa8a15a439641ad8b120ff402bcb0d0612e241119975e",
+      "tie_groups": 12,
+      "within_group_redundant_worlds": 37638
+    },
+    "reordered": {
+      "available_groups": 14966,
+      "boundary_deliveries": 5,
+      "count": 41984,
+      "danger": 28864,
+      "delivery_order": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "metrics": {
+        "arrival_as_origin": {
+          "cost": 13568,
+          "different_actions": 2960,
+          "false_alarms": 9020,
+          "missed": 1516,
+          "squared_error_numerator": 7354712064,
+          "wrong_probabilities": 6016
+        },
+        "counter": {
+          "cost": 8768,
+          "different_actions": 0,
+          "false_alarms": 8192,
+          "missed": 192,
+          "squared_error_numerator": 4800380928,
+          "wrong_probabilities": 0
+        },
+        "latest_pressure": {
+          "cost": 11328,
+          "different_actions": 1856,
+          "false_alarms": 8928,
+          "missed": 800,
+          "squared_error_numerator": 6066012160,
+          "wrong_probabilities": 15104
+        },
+        "missing_is_zero": {
+          "cost": 13760,
+          "different_actions": 4224,
+          "false_alarms": 6272,
+          "missed": 2496,
+          "squared_error_numerator": 9193914368,
+          "wrong_probabilities": 20608
+        },
+        "no_heartbeat": {
+          "cost": 13120,
+          "different_actions": 4864,
+          "false_alarms": 9472,
+          "missed": 1216,
+          "squared_error_numerator": 6301941760,
+          "wrong_probabilities": 18432
+        },
+        "no_pressure": {
+          "cost": 13120,
+          "different_actions": 4608,
+          "false_alarms": 10432,
+          "missed": 896,
+          "squared_error_numerator": 7021789184,
+          "wrong_probabilities": 22784
+        },
+        "oracle": {
+          "cost": 8768,
+          "different_actions": 0,
+          "false_alarms": 8192,
+          "missed": 192,
+          "squared_error_numerator": 4800380928,
+          "wrong_probabilities": 0
+        },
+        "organ": {
+          "cost": 8768,
+          "different_actions": 0,
+          "false_alarms": 8192,
+          "missed": 192,
+          "squared_error_numerator": 4800380928,
+          "wrong_probabilities": 0
+        }
+      },
+      "older_pulse_witness": {
+        "alarm": [
+          false,
+          true
+        ],
+        "changed_slot": 0,
+        "heartbeat": [
+          0,
+          1
+        ],
+        "known_slots": [
+          0,
+          1
+        ],
+        "posterior_q1024": [
+          0,
+          512
+        ],
+        "stress": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tick": 16
+      },
+      "posterior_sequence_sha256": "78d073c099617e86395cae6de4f1cf09d56ffafafa8e639f92a3f46458f60db9",
+      "tie_groups": 3,
+      "within_group_redundant_worlds": 27018
+    }
+  },
+  "informative_loss": {
+    "assumed_independent_cost": 512,
+    "assumed_missing_risk_q1024": 512,
+    "condition": "loss iff heartbeat is present",
+    "count": 1024,
+    "exact_cost": 0,
+    "missing": 512,
+    "tick": 1,
+    "true_missing_risk": 0
+  },
+  "metrics": {
+    "arrival_as_origin": {
+      "brier": 0.12632987169715448,
+      "cost": 60744,
+      "different_actions": 8024,
+      "excess_cost": 13864,
+      "false_alarms": 45960,
+      "missed": 4928,
+      "squared_error_numerator": 33368834048,
+      "wrong_probabilities": 17800
+    },
+    "counter": {
+      "brier": 0.10169548716971545,
+      "cost": 46880,
+      "different_actions": 0,
+      "excess_cost": 0,
+      "false_alarms": 44576,
+      "missed": 768,
+      "squared_error_numerator": 26861895680,
+      "wrong_probabilities": 0
+    },
+    "latest_pressure": {
+      "brier": 0.1307422668953252,
+      "cost": 62976,
+      "different_actions": 13536,
+      "excess_cost": 16096,
+      "false_alarms": 50688,
+      "missed": 4096,
+      "squared_error_numerator": 34534326272,
+      "wrong_probabilities": 80128
+    },
+    "missing_is_zero": {
+      "brier": 0.18813516260162602,
+      "cost": 71840,
+      "different_actions": 20864,
+      "excess_cost": 24960,
+      "false_alarms": 35168,
+      "missed": 12224,
+      "squared_error_numerator": 49694113792,
+      "wrong_probabilities": 117888
+    },
+    "no_heartbeat": {
+      "brier": 0.14478333015752032,
+      "cost": 78720,
+      "different_actions": 27552,
+      "excess_cost": 31840,
+      "false_alarms": 54336,
+      "missed": 8128,
+      "squared_error_numerator": 38243139584,
+      "wrong_probabilities": 103296
+    },
+    "no_pressure": {
+      "brier": 0.15041543603912602,
+      "cost": 74624,
+      "different_actions": 25312,
+      "excess_cost": 27744,
+      "false_alarms": 57152,
+      "missed": 5824,
+      "squared_error_numerator": 39730806784,
+      "wrong_probabilities": 113408
+    },
+    "oracle": {
+      "brier": 0.10169548716971545,
+      "cost": 46880,
+      "different_actions": 0,
+      "excess_cost": 0,
+      "false_alarms": 44576,
+      "missed": 768,
+      "squared_error_numerator": 26861895680,
+      "wrong_probabilities": 0
+    },
+    "organ": {
+      "brier": 0.10169548716971545,
+      "cost": 46880,
+      "different_actions": 0,
+      "excess_cost": 0,
+      "false_alarms": 44576,
+      "missed": 768,
+      "squared_error_numerator": 26861895680,
+      "wrong_probabilities": 0
+    }
+  },
+  "numpy": "2.3.5",
+  "query_ticks": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    50,
+    51,
+    52
+  ],
+  "scenarios": {
+    "blackout": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "delayed": [
+      1,
+      3,
+      2,
+      8,
+      4
+    ],
+    "immediate": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "loss": [
+      0,
+      null,
+      0,
+      null,
+      0
+    ],
+    "mixed": [
+      16,
+      1,
+      null,
+      7,
+      0
+    ],
+    "reordered": [
+      15,
+      1,
+      12,
+      1,
+      3
+    ]
+  },
+  "scope": "synthetic exhaustive population, no fitting",
+  "sha256": {
+    "PROTOCOL_ZH.md": "9f8b866b9e2e2345814554fb080e71c610a45e0848ea08a3c6190756b5f0c320",
+    "WEIGHTS.json": "8b905809d87ebee6beaf5991fb2dcb4b4eee6899451aeb9d9d6531973b1bde7e",
+    "check.py": "15dfe17d1ed8a3ca9f4bcbc71e59551aad05b41b154df3a612e22d957f869fe9",
+    "hia_theta.py": "f67fe08b53e875d30ea919b33634603a19daf5479293f7d3fd4b9ec586daa1e7",
+    "organ.py": "5ea1d39ba9b7535898a55ced1952258077e96953faac10ba2197958870e9a650",
+    "stem.py": "ceffc3bd724bc4c1ce120678b502d27782057e9fb0c225aae18881809f55da25"
+  },
+  "worlds": 1024
+}

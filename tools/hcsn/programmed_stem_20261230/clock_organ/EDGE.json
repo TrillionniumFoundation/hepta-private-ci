@@ -1,0 +1,95 @@
+{
+  "always_missing": {
+    "count": 41984,
+    "first_tick": {
+      "oracle_cost": 512,
+      "original_cost": 512,
+      "revised_cost": 1536
+    },
+    "totals": {
+      "oracle_cost": 13120,
+      "original_cost": 13120,
+      "original_probability_mismatch": 0,
+      "revised_cost": 24640,
+      "revised_probability_mismatch": 33792
+    }
+  },
+  "missing_iff_heartbeat": {
+    "count": 41984,
+    "first_tick": {
+      "oracle_cost": 0,
+      "original_cost": 512,
+      "revised_cost": 0
+    },
+    "totals": {
+      "oracle_cost": 9088,
+      "original_cost": 13120,
+      "original_probability_mismatch": 20224,
+      "revised_cost": 9088,
+      "revised_probability_mismatch": 0
+    }
+  },
+  "off_grid": {
+    "heartbeat": {
+      "accepts_off_grid": true,
+      "correct_on_grid_only": true,
+      "deadline": 1.5,
+      "grid_threshold": 0.6077406012426741,
+      "remaining": 0.6113182324296162,
+      "seconds": 1.53125
+    },
+    "pressure": {
+      "accepts_off_grid": true,
+      "correct_on_grid_only": true,
+      "deadline": 3.0,
+      "grid_threshold": 0.28458119892884376,
+      "remaining": 0.2857308976568419,
+      "seconds": 3.03125
+    }
+  },
+  "same_summary": [
+    {
+      "ages_ticks": [
+        1,
+        18,
+        44,
+        46
+      ],
+      "alarm": true,
+      "posterior_q1024": 1024,
+      "pulse_q24": [
+        11737610,
+        5389787,
+        3731843,
+        3659916
+      ],
+      "recent": 2,
+      "sum_q24": 24519156
+    },
+    {
+      "ages_ticks": [
+        1,
+        25,
+        32,
+        43
+      ],
+      "alarm": false,
+      "posterior_q1024": 0,
+      "pulse_q24": [
+        11737610,
+        4735145,
+        4276957,
+        3769444
+      ],
+      "recent": 1,
+      "sum_q24": 24519156
+    }
+  ],
+  "scope": "post-protocol synthetic counterexamples",
+  "sha256": {
+    "RESULTS.json": "76ed983701249017a5aa5c96bd5c9274a8796f2476e4a23be952fa13ae6d3040",
+    "check.py": "15dfe17d1ed8a3ca9f4bcbc71e59551aad05b41b154df3a612e22d957f869fe9",
+    "edge.py": "4af021081e6bd4f26ddd8a43d160e657ce95dff938a478e8d26cb60cb6984f55",
+    "organ.py": "5ea1d39ba9b7535898a55ced1952258077e96953faac10ba2197958870e9a650"
+  }
+}
