@@ -34,7 +34,7 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 |编辑会损伤什么|[新来源 CLINC](cross_intent/README_ZH.md) · [局部扰动](field_risk/README.md) · [事件风险](jump_ndu/README.md) · [逐代资格](lineage_risk/README.md)|旧面板全部保持也能新增范围外误收，未得到真实外部回执|
 |意图能否形成可消费的结构|[53 个槽位](slot_expansion/README_ZH.md) · [自然请求](slot_replay/README_ZH.md) · [多值记忆](slot_memory/README_ZH.md) · [事务回放](slot_replay/TRANSACTION_ZH.md)|严格事务条件下完整正确 8,376 / 13,765，草稿仍有 4,540 条错误|
 |跨语言如何分化|[双语词场](bilingual/README_ZH.md) · [新生与撤回](pair_edit/README_ZH.md) · [原生合并](hia_lineage/README_ZH.md) · [复核](pair_edit/NATIVE_ZH.md) · [256 个子集](pair_edit/SEARCH_ZH.md)|代理指标通过的 8 组与目标同时改善且误收未增加的 18 组没有交集|
-|能否比较候选真实损益|[封闭清单协议](finite_feedback/PROTOCOL_ZH.md) · [成对界与 NDU](finite_feedback/BOUND_ZH.md) · [新动作层](action_field/README_ZH.md) · [判决冻结](finite_feedback/TRAIN_LOCK.json)|清单内损益不同于未来服务风险，不得用于发放执行权|
+|能否比较候选真实损益|[封闭清单协议](finite_feedback/PROTOCOL_ZH.md) · [成对界与 NDU](finite_feedback/BOUND_ZH.md) · [新动作层](action_field/README_ZH.md) · [成对审查、全表和撤回](finite_feedback/README_ZH.md)|清单内损益不同于未来服务风险，不得用于发放执行权|
 |如何提取日期和时刻|[日期与时刻](bilingual_slots/README_ZH.md) · [首轮测量](calendar_eval/README_ZH.md) · [边界权重](clock_spans/README_ZH.md) · [六分区](transport_eval/README_ZH.md) · [循环权重](loop_field/README_ZH.md)|仅计日期与时间位置。新提取在六组无标注句中都增加了误报|
 |真实运行了哪些设备步骤|[临时窗口](calendar_form/README_ZH.md) · [双桌面](calendar_eval/LAB_ZH.md) · [手机 ART](android_calendar/DEVICE_ZH.md) · [Rust 四子细胞](organ_bridge/README_ZH.md) · [可恢复索引](closed_consumer/README_ZH.md)|11 条合成草稿与 6 次回退。未安装应用，未写入个人记录|
 
