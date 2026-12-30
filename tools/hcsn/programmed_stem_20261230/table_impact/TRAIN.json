@@ -1,0 +1,763 @@
+{
+ "authority": "DENY_ALL",
+ "external_actions": 0,
+ "fields": [
+  "op",
+  "column",
+  "pair",
+  "conditions",
+  "full",
+  "strict",
+  "value"
+ ],
+ "lock": "fd6eefa5618891a55922cc25dd00fe7ff885957cde9d78b32056968fa57ff816",
+ "members": {
+  "data/train.jsonl": "b52247eab1ea56bd5d181b54814449495740df52492193f36926bdc2ee822488",
+  "data/train.tables.jsonl": "5e65a734e355771d398b1e49049b40c98f78632616a2ee4171a4f5995f24eb50"
+ },
+ "n": 56355,
+ "notes": {
+  "active": 381,
+  "alignment_calls": 486,
+  "base_calls": 2678670,
+  "commits": {
+   "headers": {
+    "edit": "c92a79b67226a97aa9b84ea77543de017a1c484393169a2c6a5d85d7e69a0b23",
+    "edit_fixed": "ecfb81111a379928403275b2b047a9c201818f8d1bf003b1c6c0776e72e4714b",
+    "force": "1cdb392f410987dfc92df7901d1ce5da0642ee883f6f074627f468a727323889",
+    "force_fixed": "ebb9fdc6e0931675171d54712ced179bc806b7b54e30c59f37972b47ed853cec",
+    "parent": "fb55cc075474e3d85707571531e1fa3c17cfed796df5c2aee8bcd593cfdd5679"
+   },
+   "visible": {
+    "edit": "31f5e91c6b2e203f7e7be81c8c2af158d72e30f3c5b9a94ca5447998cb00a9f3",
+    "edit_fixed": "d4a3b4b88d0f4e61f6cb492ddc75a37019dede91bf453ea61a8a3e991f9d1e36",
+    "force": "d606d4f4b72dce0ed66339a6269813f7ea398f963c8360c64467c9be682e39a1",
+    "force_fixed": "bf0a07566edfa259298c83fad5b037243f0c2eedc0aef1dc0f8549b9aa7e70d3",
+    "parent": "7864303849e3e73a167311406e21d2c8a4c0946efa63e1b4667afd4f6c71495e"
+   }
+  },
+  "matrix": "0f85c1000512ce71b8c68af20664455ab2b96fabe5f73c6b755216a7c9c94bb4",
+  "old_pair_digest": "1d54f8a9b386d1d302c648048deb99a3e5c6eab92085fcf43661d1a975a7caf7",
+  "step_count": {
+   "3": 333,
+   "4": 48
+  }
+ },
+ "raw_pair": {
+  "edit": {
+   "gain": 96,
+   "loss": 0,
+   "op": 48626,
+   "op_gain": 337,
+   "op_loss": 0,
+   "pair": 27537
+  },
+  "force": {
+   "gain": 105,
+   "loss": 0,
+   "op": 48667,
+   "op_gain": 378,
+   "op_loss": 0,
+   "pair": 27546
+  },
+  "parent": {
+   "gain": 0,
+   "loss": 0,
+   "op": 48289,
+   "op_gain": 0,
+   "op_loss": 0,
+   "pair": 27441
+  }
+ },
+ "schema": "hepta.table_impact.v1",
+ "scores": {
+  "headers": {
+   "arms": {
+    "edit": {
+     "both": 37314,
+     "column": 49250,
+     "conditions": 22001,
+     "different_structure_equal_value": 1180,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 13699,
+      "nonplain_number": 70,
+      "text_order": 153,
+      "text_reduction": 510,
+      "untyped_column": 21
+     },
+     "full": 18257,
+     "op": 48626,
+     "pair": 42630,
+     "strict": 18237,
+     "value": 17882
+    },
+    "edit_fixed": {
+     "both": 37310,
+     "column": 49242,
+     "conditions": 22001,
+     "different_structure_equal_value": 1180,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 13699,
+      "nonplain_number": 70,
+      "text_order": 153,
+      "text_reduction": 514,
+      "untyped_column": 21
+     },
+     "full": 18254,
+     "op": 48626,
+     "pair": 42622,
+     "strict": 18234,
+     "value": 17880
+    },
+    "force": {
+     "both": 37301,
+     "column": 49252,
+     "conditions": 22001,
+     "different_structure_equal_value": 1178,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 13707,
+      "nonplain_number": 70,
+      "text_order": 153,
+      "text_reduction": 515,
+      "untyped_column": 21
+     },
+     "full": 18279,
+     "op": 48667,
+     "pair": 42660,
+     "strict": 18259,
+     "value": 17896
+    },
+    "force_fixed": {
+     "both": 37295,
+     "column": 49242,
+     "conditions": 22001,
+     "different_structure_equal_value": 1178,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 13707,
+      "nonplain_number": 70,
+      "text_order": 153,
+      "text_reduction": 521,
+      "untyped_column": 21
+     },
+     "full": 18274,
+     "op": 48667,
+     "pair": 42650,
+     "strict": 18254,
+     "value": 17892
+    },
+    "parent": {
+     "both": 37354,
+     "column": 49242,
+     "conditions": 22001,
+     "different_structure_equal_value": 1178,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 13660,
+      "nonplain_number": 70,
+      "text_order": 153,
+      "text_reduction": 509,
+      "untyped_column": 21
+     },
+     "full": 18098,
+     "op": 48289,
+     "pair": 42324,
+     "strict": 18078,
+     "value": 17787
+    }
+   },
+   "edges": {
+    "edit_fixed_to_edit": {
+     "changed": [
+      0,
+      8,
+      3
+     ],
+     "common_value": [
+      37310,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      8,
+      8,
+      0,
+      3,
+      3,
+      2
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "edit_to_force": {
+     "changed": [
+      41,
+      2,
+      0
+     ],
+     "common_value": [
+      37301,
+      14,
+      0
+     ],
+     "gain": [
+      41,
+      2,
+      30,
+      0,
+      22,
+      22,
+      14
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "force_fixed_to_force": {
+     "changed": [
+      0,
+      10,
+      3
+     ],
+     "common_value": [
+      37295,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      10,
+      10,
+      0,
+      5,
+      5,
+      4
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "parent_to_edit": {
+     "changed": [
+      337,
+      8,
+      3
+     ],
+     "common_value": [
+      37314,
+      105,
+      1
+     ],
+     "gain": [
+      337,
+      8,
+      306,
+      0,
+      159,
+      159,
+      105
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_edit_fixed": {
+     "changed": [
+      337,
+      0,
+      0
+     ],
+     "common_value": [
+      37310,
+      103,
+      1
+     ],
+     "gain": [
+      337,
+      0,
+      298,
+      0,
+      156,
+      156,
+      103
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force": {
+     "changed": [
+      378,
+      10,
+      3
+     ],
+     "common_value": [
+      37301,
+      119,
+      1
+     ],
+     "gain": [
+      378,
+      10,
+      336,
+      0,
+      181,
+      181,
+      119
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force_fixed": {
+     "changed": [
+      378,
+      0,
+      0
+     ],
+     "common_value": [
+      37295,
+      116,
+      1
+     ],
+     "gain": [
+      378,
+      0,
+      326,
+      0,
+      176,
+      176,
+      116
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    }
+   },
+   "gold": {
+    "eligible": 51767,
+    "empty": 4355,
+    "untyped_column": 233
+   }
+  },
+  "visible": {
+   "arms": {
+    "edit": {
+     "both": 49696,
+     "column": 50554,
+     "conditions": 51998,
+     "different_structure_equal_value": 1422,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 1271,
+      "text_order": 11,
+      "text_reduction": 770,
+      "untyped_column": 19
+     },
+     "full": 41502,
+     "op": 48626,
+     "pair": 43775,
+     "strict": 41251,
+     "value": 40496
+    },
+    "edit_fixed": {
+     "both": 49687,
+     "column": 50544,
+     "conditions": 51998,
+     "different_structure_equal_value": 1421,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 1271,
+      "text_order": 11,
+      "text_reduction": 779,
+      "untyped_column": 19
+     },
+     "full": 41492,
+     "op": 48626,
+     "pair": 43765,
+     "strict": 41241,
+     "value": 40487
+    },
+    "force": {
+     "both": 49687,
+     "column": 50557,
+     "conditions": 51998,
+     "different_structure_equal_value": 1420,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 1272,
+      "text_order": 11,
+      "text_reduction": 778,
+      "untyped_column": 19
+     },
+     "full": 41531,
+     "op": 48667,
+     "pair": 43805,
+     "strict": 41280,
+     "value": 40515
+    },
+    "force_fixed": {
+     "both": 49675,
+     "column": 50544,
+     "conditions": 51998,
+     "different_structure_equal_value": 1419,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 1272,
+      "text_order": 11,
+      "text_reduction": 790,
+      "untyped_column": 19
+     },
+     "full": 41518,
+     "op": 48667,
+     "pair": 43792,
+     "strict": 41267,
+     "value": 40503
+    },
+    "parent": {
+     "both": 49699,
+     "column": 50544,
+     "conditions": 51998,
+     "different_structure_equal_value": 1424,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 1269,
+      "text_order": 11,
+      "text_reduction": 769,
+      "untyped_column": 19
+     },
+     "full": 41224,
+     "op": 48289,
+     "pair": 43466,
+     "strict": 40977,
+     "value": 40336
+    }
+   },
+   "edges": {
+    "edit_fixed_to_edit": {
+     "changed": [
+      0,
+      12,
+      0
+     ],
+     "common_value": [
+      49687,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      10,
+      10,
+      0,
+      10,
+      10,
+      9
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "edit_to_force": {
+     "changed": [
+      41,
+      3,
+      0
+     ],
+     "common_value": [
+      49687,
+      19,
+      0
+     ],
+     "gain": [
+      41,
+      3,
+      30,
+      0,
+      29,
+      29,
+      19
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "force_fixed_to_force": {
+     "changed": [
+      0,
+      15,
+      0
+     ],
+     "common_value": [
+      49675,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      13,
+      13,
+      0,
+      13,
+      13,
+      12
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "parent_to_edit": {
+     "changed": [
+      337,
+      12,
+      0
+     ],
+     "common_value": [
+      49696,
+      161,
+      1
+     ],
+     "gain": [
+      337,
+      10,
+      309,
+      0,
+      278,
+      274,
+      161
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_edit_fixed": {
+     "changed": [
+      337,
+      0,
+      0
+     ],
+     "common_value": [
+      49687,
+      152,
+      1
+     ],
+     "gain": [
+      337,
+      0,
+      299,
+      0,
+      268,
+      264,
+      152
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force": {
+     "changed": [
+      378,
+      15,
+      0
+     ],
+     "common_value": [
+      49687,
+      180,
+      1
+     ],
+     "gain": [
+      378,
+      13,
+      339,
+      0,
+      307,
+      303,
+      180
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force_fixed": {
+     "changed": [
+      378,
+      0,
+      0
+     ],
+     "common_value": [
+      49675,
+      169,
+      1
+     ],
+     "gain": [
+      378,
+      0,
+      326,
+      0,
+      294,
+      290,
+      169
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    }
+   },
+   "gold": {
+    "eligible": 51767,
+    "empty": 4355,
+    "untyped_column": 233
+   }
+  }
+ },
+ "source": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881",
+ "split": "train",
+ "sql_execution": false,
+ "synthetic_checks": 12,
+ "tables": 17984
+}

@@ -1,0 +1,763 @@
+{
+ "authority": "DENY_ALL",
+ "external_actions": 0,
+ "fields": [
+  "op",
+  "column",
+  "pair",
+  "conditions",
+  "full",
+  "strict",
+  "value"
+ ],
+ "lock": "fd6eefa5618891a55922cc25dd00fe7ff885957cde9d78b32056968fa57ff816",
+ "members": {
+  "data/dev.jsonl": "61a857df71dc3c72185d57b3ea9b6df906e8a55fa78daa590edb87fc42871b7c",
+  "data/dev.tables.jsonl": "d029a11a4f35d36b4e867fd21b0cc0f22b5b9fa2d3b7ac28c7a57986e1325e30"
+ },
+ "n": 8421,
+ "notes": {
+  "active": 60,
+  "alignment_calls": 486,
+  "base_calls": 956016,
+  "commits": {
+   "headers": {
+    "edit": "5187349693c2c1218560aa021e9be04174b6aca1bf28b156a231bdc8ba16095c",
+    "edit_fixed": "fde86206e90d79f1f409cf9039689de04c95680d1e3cb18af5d91bd6503d7284",
+    "force": "2396afcccb6a5a75fd04a25fbe99729e81e2c0f45091636697119ca82f9f43aa",
+    "force_fixed": "c8097598755a2797520272296891a8a14b6e7479b37bcafff1baedf3b54e0003",
+    "parent": "299e09eb194d483e223eda748ed12610532552b71e13184f6fd6bf4483f57d51"
+   },
+   "visible": {
+    "edit": "d399420b8006fcc76513e781938ce70ab3b51c5aff692b5fcb9cf617300b320a",
+    "edit_fixed": "785c3d8131b02c8e45d9d0c4a1650e2cf7336258d0a0f35100579f35d6d28362",
+    "force": "7cae25b1a6e33ae27286431117fab835505dcc6532f96d5f3356182e8bed9862",
+    "force_fixed": "7a87abd420d1394340812a7ff6d984af27cc622ed3e3cd4ccbb7342067f8f70f",
+    "parent": "b13f9ad18e653f2a24acd22573460452376158d06434deb42432efdd1c05c0da"
+   }
+  },
+  "matrix": "0f85c1000512ce71b8c68af20664455ab2b96fabe5f73c6b755216a7c9c94bb4",
+  "old_pair_digest": "fba1f8c0ea2f5647d74fc65eee9ecd4ea2f7022f7fa70dbd5a4aeb8bfd60ee33",
+  "step_count": {
+   "3": 53,
+   "4": 7
+  }
+ },
+ "raw_pair": {
+  "edit": {
+   "gain": 15,
+   "loss": 0,
+   "op": 7223,
+   "op_gain": 53,
+   "op_loss": 0,
+   "pair": 4094
+  },
+  "force": {
+   "gain": 15,
+   "loss": 0,
+   "op": 7230,
+   "op_gain": 60,
+   "op_loss": 0,
+   "pair": 4094
+  },
+  "parent": {
+   "gain": 0,
+   "loss": 0,
+   "op": 7170,
+   "op_gain": 0,
+   "op_loss": 0,
+   "pair": 4079
+  }
+ },
+ "schema": "hepta.table_impact.v1",
+ "scores": {
+  "headers": {
+   "arms": {
+    "edit": {
+     "both": 5493,
+     "column": 7373,
+     "conditions": 3226,
+     "different_structure_equal_value": 186,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 2104,
+      "nonplain_number": 21,
+      "text_order": 21,
+      "text_reduction": 74,
+      "untyped_column": 2
+     },
+     "full": 2650,
+     "op": 7223,
+     "pair": 6366,
+     "strict": 2650,
+     "value": 2592
+    },
+    "edit_fixed": {
+     "both": 5492,
+     "column": 7372,
+     "conditions": 3226,
+     "different_structure_equal_value": 186,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 2104,
+      "nonplain_number": 21,
+      "text_order": 21,
+      "text_reduction": 75,
+      "untyped_column": 2
+     },
+     "full": 2649,
+     "op": 7223,
+     "pair": 6365,
+     "strict": 2649,
+     "value": 2591
+    },
+    "force": {
+     "both": 5492,
+     "column": 7375,
+     "conditions": 3227,
+     "different_structure_equal_value": 186,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 2105,
+      "nonplain_number": 20,
+      "text_order": 21,
+      "text_reduction": 75,
+      "untyped_column": 2
+     },
+     "full": 2652,
+     "op": 7230,
+     "pair": 6371,
+     "strict": 2652,
+     "value": 2594
+    },
+    "force_fixed": {
+     "both": 5490,
+     "column": 7372,
+     "conditions": 3226,
+     "different_structure_equal_value": 186,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 2105,
+      "nonplain_number": 21,
+      "text_order": 21,
+      "text_reduction": 76,
+      "untyped_column": 2
+     },
+     "full": 2650,
+     "op": 7230,
+     "pair": 6368,
+     "strict": 2650,
+     "value": 2592
+    },
+    "parent": {
+     "both": 5497,
+     "column": 7372,
+     "conditions": 3226,
+     "different_structure_equal_value": 184,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 2100,
+      "nonplain_number": 21,
+      "text_order": 21,
+      "text_reduction": 74,
+      "untyped_column": 2
+     },
+     "full": 2621,
+     "op": 7170,
+     "pair": 6318,
+     "strict": 2621,
+     "value": 2573
+    }
+   },
+   "edges": {
+    "edit_fixed_to_edit": {
+     "changed": [
+      0,
+      1,
+      0
+     ],
+     "common_value": [
+      5492,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "edit_to_force": {
+     "changed": [
+      7,
+      2,
+      2
+     ],
+     "common_value": [
+      5491,
+      1,
+      0
+     ],
+     "gain": [
+      7,
+      2,
+      5,
+      1,
+      2,
+      2,
+      2
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "force_fixed_to_force": {
+     "changed": [
+      0,
+      3,
+      2
+     ],
+     "common_value": [
+      5490,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      3,
+      3,
+      1,
+      2,
+      2,
+      2
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "parent_to_edit": {
+     "changed": [
+      53,
+      1,
+      0
+     ],
+     "common_value": [
+      5493,
+      20,
+      0
+     ],
+     "gain": [
+      53,
+      1,
+      48,
+      0,
+      29,
+      29,
+      20
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_edit_fixed": {
+     "changed": [
+      53,
+      0,
+      0
+     ],
+     "common_value": [
+      5492,
+      19,
+      0
+     ],
+     "gain": [
+      53,
+      0,
+      47,
+      0,
+      28,
+      28,
+      19
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force": {
+     "changed": [
+      60,
+      3,
+      2
+     ],
+     "common_value": [
+      5491,
+      21,
+      0
+     ],
+     "gain": [
+      60,
+      3,
+      53,
+      1,
+      31,
+      31,
+      22
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force_fixed": {
+     "changed": [
+      60,
+      0,
+      0
+     ],
+     "common_value": [
+      5490,
+      20,
+      0
+     ],
+     "gain": [
+      60,
+      0,
+      50,
+      0,
+      29,
+      29,
+      20
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    }
+   },
+   "gold": {
+    "eligible": 7715,
+    "empty": 662,
+    "untyped_column": 44
+   }
+  },
+  "visible": {
+   "arms": {
+    "edit": {
+     "both": 7382,
+     "column": 7578,
+     "conditions": 7774,
+     "different_structure_equal_value": 206,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 199,
+      "text_order": 4,
+      "text_reduction": 127,
+      "untyped_column": 3
+     },
+     "full": 6172,
+     "op": 7223,
+     "pair": 6531,
+     "strict": 6142,
+     "value": 5998
+    },
+    "edit_fixed": {
+     "both": 7381,
+     "column": 7577,
+     "conditions": 7774,
+     "different_structure_equal_value": 206,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 199,
+      "text_order": 4,
+      "text_reduction": 128,
+      "untyped_column": 3
+     },
+     "full": 6171,
+     "op": 7223,
+     "pair": 6530,
+     "strict": 6141,
+     "value": 5997
+    },
+    "force": {
+     "both": 7378,
+     "column": 7579,
+     "conditions": 7774,
+     "different_structure_equal_value": 204,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 202,
+      "text_order": 4,
+      "text_reduction": 128,
+      "untyped_column": 3
+     },
+     "full": 6175,
+     "op": 7230,
+     "pair": 6536,
+     "strict": 6145,
+     "value": 5997
+    },
+    "force_fixed": {
+     "both": 7377,
+     "column": 7577,
+     "conditions": 7774,
+     "different_structure_equal_value": 204,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 202,
+      "text_order": 4,
+      "text_reduction": 129,
+      "untyped_column": 3
+     },
+     "full": 6173,
+     "op": 7230,
+     "pair": 6534,
+     "strict": 6143,
+     "value": 5996
+    },
+    "parent": {
+     "both": 7384,
+     "column": 7577,
+     "conditions": 7774,
+     "different_structure_equal_value": 206,
+     "equal_structure_different_value": 0,
+     "excluded_if_gold_eligible": {
+      "empty": 197,
+      "text_order": 4,
+      "text_reduction": 127,
+      "untyped_column": 3
+     },
+     "full": 6129,
+     "op": 7170,
+     "pair": 6483,
+     "strict": 6100,
+     "value": 5973
+    }
+   },
+   "edges": {
+    "edit_fixed_to_edit": {
+     "changed": [
+      0,
+      1,
+      0
+     ],
+     "common_value": [
+      7381,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "edit_to_force": {
+     "changed": [
+      7,
+      1,
+      0
+     ],
+     "common_value": [
+      7378,
+      1,
+      0
+     ],
+     "gain": [
+      7,
+      1,
+      5,
+      0,
+      3,
+      3,
+      1
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "force_fixed_to_force": {
+     "changed": [
+      0,
+      2,
+      0
+     ],
+     "common_value": [
+      7377,
+      0,
+      0
+     ],
+     "gain": [
+      0,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "strict_progress": [
+      true,
+      true
+     ]
+    },
+    "parent_to_edit": {
+     "changed": [
+      53,
+      1,
+      0
+     ],
+     "common_value": [
+      7382,
+      26,
+      0
+     ],
+     "gain": [
+      53,
+      1,
+      48,
+      0,
+      43,
+      42,
+      26
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_edit_fixed": {
+     "changed": [
+      53,
+      0,
+      0
+     ],
+     "common_value": [
+      7381,
+      25,
+      0
+     ],
+     "gain": [
+      53,
+      0,
+      47,
+      0,
+      42,
+      41,
+      25
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force": {
+     "changed": [
+      60,
+      2,
+      0
+     ],
+     "common_value": [
+      7378,
+      27,
+      0
+     ],
+     "gain": [
+      60,
+      2,
+      53,
+      0,
+      46,
+      45,
+      27
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    },
+    "parent_to_force_fixed": {
+     "changed": [
+      60,
+      0,
+      0
+     ],
+     "common_value": [
+      7377,
+      26,
+      0
+     ],
+     "gain": [
+      60,
+      0,
+      51,
+      0,
+      44,
+      43,
+      26
+     ],
+     "loss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "strict_progress": [
+      true,
+      false
+     ]
+    }
+   },
+   "gold": {
+    "eligible": 7715,
+    "empty": 662,
+    "untyped_column": 44
+   }
+  }
+ },
+ "source": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881",
+ "split": "dev",
+ "sql_execution": false,
+ "synthetic_checks": 12,
+ "tables": 2630
+}
