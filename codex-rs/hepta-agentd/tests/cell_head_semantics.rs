@@ -116,3 +116,8 @@ fn semantic_record_cold_load_uses_reopened_real_artifact_owner() {
     let batch = cell_support::batch(fixture.candidate.head());
     assert_eq!(fixture.resolve(&mut loaded, RECORD, &batch).fixture().contract, *record.contract());
 }
+
+#[path = "cell_head_semantics/permission_tests.rs"]
+mod permission_tests;
+#[path = "cell_head_semantics/binding_tests.rs"]
+mod binding_tests;
