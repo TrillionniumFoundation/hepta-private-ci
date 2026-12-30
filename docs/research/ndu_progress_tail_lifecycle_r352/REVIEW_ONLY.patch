@@ -1,0 +1,173 @@
+--- a/research/ndu_portfolio_continuation_20261229/rust_moment_ndu/progress_tail_ndu_v1/qualify_tail.py
++++ b/research/ndu_portfolio_continuation_20261229/rust_moment_ndu/progress_tail_ndu_v1/qualify_tail.py
+@@ -34,29 +34,135 @@
+ 
+ def invoke(binary, path, raw):
+     path.mkdir()
+-    (path/"input.tsv").write_bytes(raw)
+-    began, timed_out, process, failure = time.perf_counter(), False, None, None
+-    with (path/"input.tsv").open("rb") as inp, (path/"stdout.tsv").open("xb") as out, (path/"stderr.log").open("xb") as err:
+-        try:
+-            # The qualified Rust probe creates no child processes. Inherit the
+-            # outer qualification process group so its whole-tree cap also applies.
+-            process = subprocess.Popen([str(binary)], stdin=inp, stdout=out, stderr=err)
++    process, primary, errors, cleanup = None, None, [], []
++    streams, launch_attempts, timed_out = [], 0, False
++
++    def remember(error, where):
++        nonlocal primary
++        item = (error, error.__traceback__, where)
++        if primary is None:
++            primary = item
++        errors.append(item)
++
++    def close(handle, where):
++        if handle is None:
++            return
++        confirmed = False
++        try:
++            handle.close()
++            confirmed = True
++        except BaseException as error:
++            remember(error, where)
++        finally:
++            cleanup.append(dict(where=where, returned=confirmed))
++
++    def describe(item):
++        error, tb, where = item
++        try:
++            return dict(error_type=type(error).__name__, error=str(error),
++                traceback="".join(traceback.format_exception(type(error), error, tb)), where=where)
++        except BaseException as rendering_error:
++            return dict(error_type=type(error).__name__, error="diagnostic rendering failed",
++                traceback=None, where=where, rendering_error_type=type(rendering_error).__name__)
++
++    # Manual ownership keeps a write/read error authoritative if close also fails.
++    writer = None
++    try:
++        writer = (path/"input.tsv").open("wb")
++        offset = 0
++        while offset < len(raw):
++            count = writer.write(raw[offset:])
++            if type(count) is not int or not 0 < count <= len(raw)-offset:
++                raise OSError("zero or invalid input write progress")
++            offset += count
++    except BaseException as error:
++        remember(error, "input-write")
++    finally:
++        close(writer, "input-write-close")
++    began = time.perf_counter()
++    try:
++        if primary is None:
++            for name, mode in (("input.tsv", "rb"), ("stdout.tsv", "xb"), ("stderr.log", "xb")):
++                streams.append((name, (path/name).open(mode)))
++            # Keep the qualified probe's existing process-group and timeout contract.
++            launch_attempts += 1
++            process = subprocess.Popen([str(binary)], stdin=streams[0][1],
++                stdout=streams[1][1], stderr=streams[2][1])
+             try:
+                 process.wait(timeout=45)
+-            except subprocess.TimeoutExpired:
+-                timed_out = True; process.kill(); process.wait()
+-        except Exception as error:
+-            failure = dict(error_type=type(error).__name__,error=str(error),traceback=traceback.format_exc())
++            except subprocess.TimeoutExpired as error:
++                timed_out = True
++                remember(error, "wait-timeout")
++    except BaseException as error:
++        remember(error, "launch-or-wait")
++    finally:
++        if process is not None:
++            running = True  # Failed poll does not establish that the child stopped.
++            try:
++                running = process.poll() is None
++                cleanup.append(dict(where="poll", returned=True))
++            except BaseException as error:
++                remember(error, "poll")
++                cleanup.append(dict(where="poll", returned=False))
++            if running:
++                for where, operation in (("kill", process.kill), ("wait-cleanup", process.wait)):
++                    confirmed = False
++                    try:
++                        operation()
++                        confirmed = True
++                    except BaseException as error:
++                        remember(error, where)
++                    finally:
++                        cleanup.append(dict(where=where, returned=confirmed))
++        for name, handle in reversed(streams):
++            close(handle, name+"-close")
++
++    receipt = dict(returncode=process.returncode if process is not None else None,
++        timed_out=timed_out, wall_seconds=time.perf_counter()-began,
++        launch_attempts=launch_attempts, process_started=process is not None,
++        failure=None, argv_has_options=False, external_seconds=45,
++        native_process_group_inherited=True)
++    for name in ("input.tsv", "stdout.tsv", "stderr.log"):
++        handle, data = None, None
++        try:
++            handle = (path/name).open("rb")
++            data = handle.read()
++        except BaseException as error:
++            remember(error, name+"-identity-read")
+         finally:
+-            if process is not None and process.poll() is None:
+-                process.kill(); process.wait()
+-    receipt = dict(returncode=process.returncode if process else None, timed_out=timed_out,
+-        wall_seconds=time.perf_counter()-began, launch_attempts=1, process_started=process is not None,
+-        failure=failure, argv_has_options=False,
+-        external_seconds=45, native_process_group_inherited=True)
+-    for name in ("input.tsv","stdout.tsv","stderr.log"):
+-        receipt[name] = identity((path/name).read_bytes())
+-    write_json(path/"RECEIPT.json",receipt)
++            close(handle, name+"-identity-close")
++        try:
++            receipt[name] = identity(data) if data is not None else None
++        except BaseException as error:
++            remember(error, name+"-identity")
++            receipt[name] = None
++
++    def snapshot_errors():
++        receipt["failure"] = describe(primary) if primary is not None else None
++        if primary is not None:
++            receipt["secondary_errors"] = [describe(item) for item in errors[1:]]
++            receipt["cleanup_attempts"] = list(cleanup)
++
++    snapshot_errors()
++    handle = None
++    try:
++        handle = (path/"RECEIPT.json").open("x")
++        json.dump(receipt, handle, indent=2, sort_keys=True, allow_nan=False)
++        handle.write("\n")
++    except BaseException as error:
++        remember(error, "receipt-write")
++    finally:
++        close(handle, "receipt-close")
++    snapshot_errors()
++    if primary is not None:
++        error, tb, _ = primary
++        # Raw receipt may be partial or precede a close failure. The outer failure
++        # report retains this final snapshot without rewriting the raw file.
++        try:
++            error.progress_tail_receipt = receipt
++        except BaseException:
++            pass  # Attachment failure must not replace the original exception.
++        raise error.with_traceback(tb)
+     return receipt
+ 
+ 
+@@ -154,7 +260,13 @@
+         report["passed"] = (stable and raw_stable and exact_policies == 85 and decimal_policies == 87
+             and all(x["passed"] for x in report["records"]) and all(x["passed"] for x in report["rejections"]))
+     except Exception as error:
+-        report.update(error_type=type(error).__name__,error=str(error),traceback=traceback.format_exc())
++        retained = getattr(error, "progress_tail_receipt", None)
++        if retained is not None:
++            first = retained["failure"]
++            report.update(error_type=first["error_type"], error=first["error"],
++                          traceback=first["traceback"], invocation_failure=retained)
++        else:
++            report.update(error_type=type(error).__name__,error=str(error),traceback=traceback.format_exc())
+     finally:
+         report["wall_seconds"] = time.perf_counter()-began
+         report["peak_self_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
