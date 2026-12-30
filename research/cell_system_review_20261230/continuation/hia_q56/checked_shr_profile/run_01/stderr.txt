@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/scripts/prepare_cases.py", line 182, in <module>
+    main()
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/scripts/prepare_cases.py", line 103, in main
+    image = emit_program_machine(checked)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/checkout/hepta/hia_program_native.py", line 784, in emit_program_machine
+    return _emit_program_machine_scoped(program, target=target, machine_plan=machine_plan,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/checkout/hepta/hia_program_native.py", line 800, in _emit_program_machine_scoped
+    return _emit_program_machine_with_encoding(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/checkout/hepta/hia_program_native.py", line 852, in _emit_program_machine_with_encoding
+    before = _implementation_hash()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/checkout/hepta/hia_program_native.py", line 106, in _implementation_hash
+    digest.update(b'core-lowering-abi\0' + _source_resource_path('docs/HIA_CORE_LOWERING_ABI.json').read_bytes() + b'\0')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qian/hepta-hia-shr-research-0a2c-20261230-r1/checkout/hepta/_data/docs/HIA_CORE_LOWERING_ABI.json'

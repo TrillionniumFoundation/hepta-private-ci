@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hia.u64-checked-shr-preparation-observations.v1",
+  "attempts": [
+    {
+      "stage": "build_patch.py initial local preparation",
+      "exit_code": 1,
+      "reason": "The strict replacement for types.extend was not unique in the baseline source.",
+      "resolution": "Bound the replacement to the complete existing checked-cast guard; retained the exact-one-match requirement.",
+      "solver_calls": 0,
+      "native_candidate_calls": 0,
+      "installed_files_changed": false
+    },
+    {
+      "stage": "build_patch.py second and third local preparations",
+      "exit_code": 1,
+      "reason": "The decoder signature and decoder-call continuation contexts each used an incorrect leading-space count.",
+      "resolution": "Matched the observed signature and unique keyword token without relaxing the exact-one-match or baseline SHA requirements.",
+      "solver_calls": 0,
+      "native_candidate_calls": 0,
+      "installed_files_changed": false
+    }
+  ]
+}

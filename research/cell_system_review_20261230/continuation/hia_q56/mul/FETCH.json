@@ -1,0 +1,87 @@
+{
+  "canonical.core.json": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "request_id": "r-c79c82a309a540768c6e989bf910159451adc1f86adb72cd99e37180bf1a0007",
+    "result": {
+      "artifact": {
+        "id": "a-1575da17df084bf3bde28334ee9e27a2",
+        "sha256": "50ab338fb091eb263d9c6dc5c2a080590aa340c553ab32b8b1929555f72b5115",
+        "uri": "hia://artifacts/2fa14250da794ab088fa4bc3ae9b2597"
+      },
+      "content": "{\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":72057594037927936},\"op\":\"const\",\"out\":[{\"name\":\"v0\",\"type\":\"u64\"}]},{\"args\":[\"x\",\"v0\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"v1\",\"type\":\"bool\"}]},{\"args\":[\"y\",\"v0\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"v2\",\"type\":\"bool\"}]},{\"args\":[\"v1\",\"v2\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"v3\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":268435455},\"op\":\"const\",\"out\":[{\"name\":\"v4\",\"type\":\"u64\"}]},{\"args\":[\"x\",\"v4\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"v5\",\"type\":\"u64\"}]},{\"args\":[\"y\",\"v4\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"v6\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":28},\"op\":\"const\",\"out\":[{\"name\":\"v7\",\"type\":\"u64\"}]},{\"args\":[\"x\",\"v7\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"v8\",\"type\":\"u64\"}]},{\"args\":[\"y\",\"v7\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"v9\",\"type\":\"u64\"}]},{\"args\":[\"v5\",\"v6\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"v10\",\"type\":\"u64\"}]},{\"args\":[\"v5\",\"v9\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"v11\",\"type\":\"u64\"}]},{\"args\":[\"v8\",\"v6\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"v12\",\"type\":\"u64\"}]},{\"args\":[\"v11\",\"v12\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"v13\",\"type\":\"u64\"}]},{\"args\":[\"v10\",\"v7\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"v14\",\"type\":\"u64\"}]},{\"args\":[\"v13\",\"v4\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"v15\",\"type\":\"u64\"}]},{\"args\":[\"v14\",\"v15\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"v16\",\"type\":\"u64\"}]},{\"args\":[\"v8\",\"v9\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"v17\",\"type\":\"u64\"}]},{\"args\":[\"v13\",\"v7\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"v18\",\"type\":\"u64\"}]},{\"args\":[\"v17\",\"v18\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"v19\",\"type\":\"u64\"}]},{\"args\":[\"v16\",\"v7\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"v20\",\"type\":\"u64\"}]},{\"args\":[\"v19\",\"v20\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"v21\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":18446744073709551615},\"op\":\"const\",\"out\":[{\"name\":\"v22\",\"type\":\"u64\"}]},{\"args\":[\"v3\",\"v21\",\"v22\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"v23\",\"type\":\"u64\"}]}],\"params\":[{\"name\":\"x\",\"type\":\"u64\"},{\"name\":\"y\",\"type\":\"u64\"}],\"term\":{\"op\":\"ret\",\"values\":[\"v23\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"hcsn_renewal_mul_q56\",\"params\":[{\"name\":\"x\",\"type\":\"u64\"},{\"name\":\"y\",\"type\":\"u64\"}],\"returns\":[\"u64\"]}],\"module\":\"hcsn_renewal_mul_q56_v1\",\"schema\":\"hepta.hia.program.v8\"}",
+      "encoding": "utf8",
+      "next_cursor": null
+    },
+    "status": "completed"
+  },
+  "native.o": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "request_id": "r-9fd91fba47d5edc897a2d7e279638442f119870356b90231807ada41422d47f6",
+    "result": {
+      "artifact": {
+        "id": "a-c20dbe9674ea43e293da358b5f1353a5",
+        "sha256": "c76c81bd3e1ccf975463ab812b4e4600f352ab2dcfcf5d2b7f80d9ef952f8738",
+        "uri": "hia://artifacts/72a89e3a57c64f3eaaee588447fb9902"
+      },
+      "content": "f0VMRgIBAQAAAAAAAAAAAAEAPgABAAAAAAAAAAAAAAAAAAAAAAAAALAEAAAAAAAAAAAAAEAAAAAAAEAABwAFAFVIieVIgewgAQAATIucJAAAAABIibX4////SIuHAAAAAEiJhfD///9Ii4cIAAAASImF6P///+kAAAAASLgAAAAAAAAAAUiJheD///9Ii4Xw////SIuN4P///0g5yEi4AAAAAAAAAABAD5bASImF2P///0iLhej///9Ii43g////SDnISLgAAAAAAAAAAEAPlsBIiYXQ////SIuF2P///0iLjdD///9IIchIiYXI////SLj///8PAAAAAEiJhcD///9Ii4Xw////SIuNwP///0ghyEiJhbj///9Ii4Xo////SIuNwP///0ghyEiJhbD///9IuBwAAAAAAAAASImFqP///0iLhfD///9Ii42o////SbtAAAAAAAAAAEw52Q+D6wEAAEjT6EiJhaD///9Ii4Xo////SIuNqP///0m7QAAAAAAAAABMOdkPg8ABAABI0+hIiYWY////SIuFuP///0iLjbD///9ID6/BSImFkP///0iLhbj///9Ii42Y////SA+vwUiJhYj///9Ii4Wg////SIuNsP///0gPr8FIiYWA////SIuFiP///0iLjYD///9IAchIiYV4////SIuFkP///0iLjaj///9Ju0AAAAAAAAAATDnZD4MyAQAASNPoSImFcP///0iLhXj///9Ii43A////SCHISImFaP///0iLhXD///9Ii41o////SAHISImFYP///0iLhaD///9Ii42Y////SA+vwUiJhVj///9Ii4V4////SIuNqP///0m7QAAAAAAAAABMOdkPg74AAABI0+hIiYVQ////SIuFWP///0iLjVD///9IAchIiYVI////SIuFYP///0iLjaj///9Ju0AAAAAAAAAATDnZD4N7AAAASNPoSImFQP///0iLhUj///9Ii41A////SAHISImFOP///0i4//////////9IiYUw////SIuFyP///0iFwA+FEwAAAEiLhTD///9IiYUo////6Q4AAABIi4U4////SImFKP///0yLlfj///9Ii4Uo////SYmCAAAAAMnD6AAAAAAPC1VIieVIgewgAAAATIucJAAAAABIifhIiYXg////SInwSImF6P///0iNveD///9IjbX4////6AAAAABIi4X4////ycMPAwAAAAAAAAQAAAAEAAAA/P////////9LAwAAAAAAAAQAAAACAAAA/P////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwABAAAAAAAAAAAAAAAAAAAAAAABAAAAAgIBAAAAAAAAAAAAFQMAAAAAAAAZAAAAEgABABUDAAAAAAAAQwAAAAAAAAATAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAX19oaWFfbmF0aXZlX2ZuXzAAYWJvcnQAaGNzbl9yZW5ld2FsX211bF9xNTYAAC50ZXh0AC5yZWxhLnRleHQALnN5bXRhYgAuc3RydGFiAC5zaHN0cnRhYgAubm90ZS5HTlUtc3RhY2sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAABgAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAWAMAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAHAAAABAAAAAAAAAAAAAAAAAAAAAAAAACYAwAAAAAAADAAAAAAAAAAAwAAAAEAAAAIAAAAAAAAABgAAAAAAAAAEgAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAyAMAAAAAAAB4AAAAAAAAAAQAAAADAAAACAAAAAAAAAAYAAAAAAAAABoAAAADAAAAAAAAAAAAAAAAAAAAAAAAAEAEAAAAAAAALgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAiAAAAAwAAAAAAAAAAAAAAAAAAAAAAAABuBAAAAAAAADwAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAALAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAqgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA==",
+      "encoding": "base64",
+      "next_cursor": null
+    },
+    "status": "completed"
+  },
+  "native.so": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2c7a2c0e7-49c7-24443",
+      "report_artifact": null,
+      "request_sha256": "e6344e75feef0beb74e722c998f9b577c1beee7868387efaf53a3e5d6e2ff2fa"
+    },
+    "request_id": "hia_e6344e75feef0beb74e722c998f9b577c1beee7868387efaf53a3e5d6e2ff2fa",
+    "status": "accepted"
+  },
+  "NATIVE_VERIFICATION_RECEIPT.json": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2c7a79135-49c7-244bd",
+      "report_artifact": null,
+      "request_sha256": "1da819494a9926cd248efa81aa9ef59f02c1344d924943df3496be061e63eec2"
+    },
+    "request_id": "hia_1da819494a9926cd248efa81aa9ef59f02c1344d924943df3496be061e63eec2",
+    "status": "accepted"
+  },
+  "ENCODING_EVIDENCE.json": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2c7a79135-49c7-244bc",
+      "report_artifact": null,
+      "request_sha256": "86720cc7b8d5228e2437dd620528e7d060955a71db278d2074cff2a25b15ca21"
+    },
+    "request_id": "hia_86720cc7b8d5228e2437dd620528e7d060955a71db278d2074cff2a25b15ca21",
+    "status": "accepted"
+  },
+  "CORE_VERIFICATION_RECEIPT.json": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2c7a7915d-49c7-244bf",
+      "report_artifact": null,
+      "request_sha256": "b09ba1f69a95c25098eb3739f5af636a433819565134edb8edce50bf46353570"
+    },
+    "request_id": "hia_b09ba1f69a95c25098eb3739f5af636a433819565134edb8edce50bf46353570",
+    "status": "accepted"
+  },
+  "CONTEXT_MANIFEST.json": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2c7a79135-49c7-244bb",
+      "report_artifact": null,
+      "request_sha256": "fdbab0c5445276bde06b36743bdba514fdbbcfa38d0251aa777f61a4844606f2"
+    },
+    "request_id": "hia_fdbab0c5445276bde06b36743bdba514fdbbcfa38d0251aa777f61a4844606f2",
+    "status": "accepted"
+  }
+}

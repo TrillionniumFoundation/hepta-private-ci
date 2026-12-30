@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.hcsn-renewal.hia-q56-preparation.v1",
+  "scale": 72057594037927936,
+  "limb_base": 268435456,
+  "rust_math_sha256": "171347c04bf5f66552fad78733cb18a7f766913f742f060bdf981b55608061fc",
+  "native_calls": 0,
+  "rust_calls": 0,
+  "model_calls": 0,
+  "adopted": false,
+  "modules": {
+    "mul": {
+      "entry": "hcsn_renewal_mul_q56",
+      "operations": 24,
+      "frozen_cases": 256,
+      "additional_interpreter_cases": 4096,
+      "finite_mismatches": 0,
+      "valid_input_wrapping_operations": 0,
+      "files": [
+        {
+          "path": "source.core.json",
+          "bytes": 2485,
+          "sha256": "319ab43ce79be0a9d4b68d443832170bd0af2e13d5959dc504e8dffd3845eff5"
+        },
+        {
+          "path": "WORKLOAD.json",
+          "bytes": 34458,
+          "sha256": "cfd988da27a3c62c59015c212641d93b8eec654280ee56d12a134495a403ecde"
+        },
+        {
+          "path": "OBJECTIVE.json",
+          "bytes": 221,
+          "sha256": "697ec210b521d6a6485d85a263ab7856d80e8bbe72c834ca6aa83ffaa74d6896"
+        },
+        {
+          "path": "COST_POLICY.json",
+          "bytes": 190,
+          "sha256": "a9909cb1c744583d530e84b24c21bde97873f03e5855be1e6d4cc29848357b5f"
+        }
+      ]
+    },
+    "ready": {
+      "entry": "hcsn_renewal_ready_q56",
+      "operations": 39,
+      "frozen_cases": 256,
+      "additional_interpreter_cases": 4096,
+      "finite_mismatches": 0,
+      "valid_input_wrapping_operations": 0,
+      "files": [
+        {
+          "path": "source.core.json",
+          "bytes": 3806,
+          "sha256": "854cbe24692eb5f16819f7c22755aacee04b24aeaed40c787a2cd25c85c64820"
+        },
+        {
+          "path": "WORKLOAD.json",
+          "bytes": 36597,
+          "sha256": "2f6f653e74e82ce7aefb2abc0731483999858eb4557d07a4e4535c4cb129d6cd"
+        },
+        {
+          "path": "OBJECTIVE.json",
+          "bytes": 221,
+          "sha256": "697ec210b521d6a6485d85a263ab7856d80e8bbe72c834ca6aa83ffaa74d6896"
+        },
+        {
+          "path": "COST_POLICY.json",
+          "bytes": 190,
+          "sha256": "a9909cb1c744583d530e84b24c21bde97873f03e5855be1e6d4cc29848357b5f"
+        }
+      ]
+    },
+    "boundary": {
+      "entry": "hcsn_renewal_boundary_q56",
+      "operations": 52,
+      "frozen_cases": 256,
+      "additional_interpreter_cases": 4096,
+      "finite_mismatches": 0,
+      "valid_input_wrapping_operations": 0,
+      "files": [
+        {
+          "path": "source.core.json",
+          "bytes": 5097,
+          "sha256": "fcb0f45ab2783567aa9f953eeac832396a63444ce6375abcd7848bb61eb80560"
+        },
+        {
+          "path": "WORKLOAD.json",
+          "bytes": 46914,
+          "sha256": "0c7007680655fffee37b08ace09422860656fe6333be97f789a684832b37a4d3"
+        },
+        {
+          "path": "OBJECTIVE.json",
+          "bytes": 221,
+          "sha256": "697ec210b521d6a6485d85a263ab7856d80e8bbe72c834ca6aa83ffaa74d6896"
+        },
+        {
+          "path": "COST_POLICY.json",
+          "bytes": 190,
+          "sha256": "a9909cb1c744583d530e84b24c21bde97873f03e5855be1e6d4cc29848357b5f"
+        }
+      ]
+    }
+  },
+  "discarded_remainder_mutations_detected": [
+    "ready",
+    "boundary"
+  ]
+}

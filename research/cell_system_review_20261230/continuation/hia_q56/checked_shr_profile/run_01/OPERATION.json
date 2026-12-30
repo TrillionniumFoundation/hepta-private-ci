@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import base64,gzip,hashlib,io,json,pathlib,subprocess,sys,tarfile\ndata=base64.b64decode(sys.stdin.buffer.read(),validate=True)\nexpected=\"dcf8372d7eab1cae522a60ef903a3d33cb660899a336ea898d02b29687a5e368\"\nassert hashlib.sha256(data).hexdigest()==expected\nroot=pathlib.Path(\"/home/qian/hepta-hia-shr-research-0a2c-20261230-r1\")\nroot.mkdir(exist_ok=False)\nwith tarfile.open(fileobj=io.BytesIO(gzip.decompress(data)),mode=\"r:\") as archive:\n for member in archive.getmembers():\n  name=pathlib.PurePosixPath(member.name)\n  assert member.isfile() and not name.is_absolute() and \"..\" not in name.parts\n  path=root/name\n  path.parent.mkdir(parents=True,exist_ok=True)\n  path.write_bytes(archive.extractfile(member).read())\nmanifest=json.loads((root/\"PAYLOAD.json\").read_text())\nfor name,want in manifest.items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==want,name\nresult=subprocess.run([sys.executable,\"-I\",\"-B\",str(root/\"scripts\"/\"run_remote.py\")])\nrecord={\"payload_sha256\":expected,\"return_code\":result.returncode,\"root\":str(root),\"native_candidate_calls\":0}\n(root/\"BOOTSTRAP_RESULT.json\").write_text(json.dumps(record,indent=2)+\"\\n\")\nprint(json.dumps(record),flush=True)\nraise SystemExit(result.returncode)\n"
+    ],
+    "created_unix_ms": 1798648639000,
+    "cwd": "/home/qian",
+    "env_keys": [],
+    "executable": "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+    "execution_mode": "operator",
+    "host": "x230",
+    "id": "1a2c7d02e18-49c7-24c07",
+    "idempotency_key": "cell-0a2c-hcsn-q56-shr-isolated-proof-run01",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a2c7d02e18-49c7-24c07",
+    "request_digest": "96f689a23fb406d508efeb08270d5147a7a797a09e2c99f52c345b66c1fb48e1",
+    "request_fingerprint": 10878033279906481877,
+    "ssh_target": "x230-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c7d02e18-49c7-24c07"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c7d02e18-49c7-24c07"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
