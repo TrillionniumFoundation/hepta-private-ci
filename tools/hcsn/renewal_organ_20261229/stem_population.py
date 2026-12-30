@@ -166,13 +166,14 @@ def capture(version,wire,folder,size):
             live=d.use_page(m,h,page)
             elapsed=time.monotonic()-begin
             ref=d.use_page(m,h,d.make_page(m,v,a))
-            check(bool((h[:,N]==torch.tensor(A,dtype=h.dtype)).all()),'anchor')
+            anchor=float(h[0,N])
+            check(bool((h[:,N]==anchor).all()) and abs(anchor-A)<=float(np.spacing(np.float32(A))),'anchor')
             drift=float(np.max(np.abs(live-scores)))
             g={'old':ref,'ideal_old':baseline,'new':live,'ungated':blank,'direct':scores,'average':averaged}
             check(all(np.isfinite(z).all() for z in g.values()),'finite')
             for tag,z in g.items():votes[key+'_'+tag]=z.argmax(1)
             results[key]=dict(physical_flips=d.counts(live,scores),old_flips=d.counts(ref,baseline),
-                absolute_error=drift,relative_to_peak=float(drift/abs(scores).max()),
+                observed_anchor=anchor,absolute_error=drift,relative_to_peak=float(drift/abs(scores).max()),
                 live_min=float(live.min()),live_max=float(live.max()),
                 direct_seconds=small,full_seconds=elapsed,
                 ungated_unique=len(np.unique(blank.argmax(1))),items=len(x))
