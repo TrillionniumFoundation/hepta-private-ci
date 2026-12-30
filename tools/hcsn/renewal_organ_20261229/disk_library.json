@@ -1,0 +1,34 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--",
+    "--test-threads=4"
+  ],
+  "counts": {
+    "FAILED": 0,
+    "ignored": 0,
+    "ok": 380
+  },
+  "exit_code": 0,
+  "failed": [],
+  "gated": {
+    "cell_journal::gated::tests::gated_abort_is_local_idempotent_and_cannot_reissue": "ok",
+    "cell_journal::gated::tests::gated_ambiguous_after_dispatch_never_calls_again": "ok",
+    "cell_journal::gated::tests::gated_backend_failure_and_legacy_pending_are_never_proof": "ok",
+    "cell_journal::gated::tests::gated_read_only_file_rechecks_real_witness_and_never_calls_cas": "ok",
+    "cell_journal::gated::tests::gated_reservation_cannot_consume_unreserved_space": "ok",
+    "cell_journal::gated::tests::gated_reset_does_not_forget_a_cancelled_operation": "ok",
+    "cell_journal::gated::tests::gated_unwitnessed_control_suffix_is_not_adopted": "ok",
+    "cell_journal::gated::tests::gated_witness_stored_despite_lost_ack_replays_exactly": "ok"
+  },
+  "summary": [
+    "test result: ok. 380 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 284.48s"
+  ]
+}
