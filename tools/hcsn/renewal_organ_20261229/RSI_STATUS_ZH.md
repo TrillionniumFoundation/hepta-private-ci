@@ -4,6 +4,9 @@
 
 ## 优先核对的新增证据
 
+- **新增单问与物理赋权。** [去重补集](MQUAKE_REMAINDER_RESULT_ZH.md)的 14301 问，输入原解析器、只读原图与本世界请求，要求恰好消费每条更新后重排，实体正确 9389→10747，未损失原正确项。仅凭编辑关系可得 9036，故仍需去掉每问专属的编辑集合。[五拍时序角色](MQ_PHYSICAL_ZH.md)在三档完整模型中复现整数法读出，先前 960 个传感器分类及分数保持，未超过宿主算法。逐问和共用版本不可混同。另见[句法回退与旧拒答修补](results/mqsyntax/MQ_SYNTAX_ZH.md)。
+- **消费与撤回。** [原始双输入复核](results/avverify/AV_VERIFY_ZH.md)让两代草稿的误放从 88 降至 6，也把正确放行从 51 降至 23。[私有预览](results/avlife/AV_LIFE_ZH.md)覆盖 12 代、133 个消费进程，拒绝旧授权与重复提交，权威记录损坏仍需隔离。前台真实设备与独立第三方消费未闭合。
+
 - **分裂与部署。** [子代分化](JOINT_SPLIT_ZH.md)与[三档实际补丁](JOINT_CHECKPOINT_ZH.md)可复核。[裁剪依赖](COMPACT_SENSOR_ZH.md)保留 1,023,492 字节数组，在 ROG 与 Pocket4 的 120 组人工配对上重现三档输出。[实机回读](COMPACT_PANEL_ZH.md)在桌机与手机的 Linux 私有窗口各完成 480 条双字段草稿重开。单代语义最好 43/120，尚缺手机前台应用和授权服务的独立消费。
 - **时间、事实与英语。** [反事实 2400 个世界](MQUAKE_RESULT_ZH.md)在 7200 个问题答对 4586 个，[补充原知识](MQUAKE_EXPAND_ZH.md)后 5011 个。[0.1B 时序寻址](MQUAKE_CLOCK_ZH.md)更慢且无法拒绝完整重放。[局部保持核查](results/mqlocal/MQ_LOCAL_ZH.md)与[时间更新](MQUAKE_T_RESULT_ZH.md)区分事实与请求。后者 4966/5604，逐跳多出的 3 问全属同一更新键。共享版本多改对 77 问也改坏 3 问。[同页双列](MQUAKE_DUPLEX_ZH.md)已复现隔离输出。[最坏查询数](results/mqbound/MQ_IDENTIFIABILITY_ZH.md)以实体编号为准，扩大图 5010 个编号正确，另有 1 个仅别名匹配。模型读写外给的旧图，尚无脱离题设的开放生成。
 - **跨语音库。** [原尺度留出](COMMAND_RESULT_ZH.md)中首代 2417/4107。见反馈后的[按有序对路由](COMMAND_ROUTE_ZH.md)在同一测试集达到 2529/4107，仍有 41 问退化。[精确容量](COMMAND_REAL_CAPACITY_ZH.md)只适用于限定的偏置和保护集。[回测](COMMAND_ROUTE_BACK_ZH.md)中 AudioMNIST 为 23229/30000，低于无序对的 23297。FSDD B 总数提高 4，组效用没有严格为正。[漂移反例](results/speechguard/SPEECH_DRIFT_ZH.md)保留在案。
@@ -45,6 +48,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)和[历史小网络批次](HISTORY_SMALL_ZH.md)累计有 35,371 / 44,762 个不同对象已核，余 9,391 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)累计有 35,576 / 44,762 个不同对象已核，余 9,186 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
