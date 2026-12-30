@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.finite_bvp.manifest.v2",
+  "files": [
+    {
+      "file": "KNOWN_FINITE_BVP_ZH.md",
+      "bytes": 12281,
+      "sha256": "b5f45622b7f4edb9a6219488e71c3bf0d25713e5a16dbe48eb0b7037fec09640"
+    },
+    {
+      "file": "finite_bvp_exact_checks.py",
+      "bytes": 6860,
+      "sha256": "f4279f9131969352ce4d9b5d8979a2416d8f8821b56e5cd723d1c8972b658beb"
+    },
+    {
+      "file": "finite_bvp_exact_results.json",
+      "bytes": 7339,
+      "sha256": "8d6edfa4e3b9c635e082b50cb7a6c91b0f999b819e950b5489613c53c7114f1c"
+    }
+  ],
+  "exact_arithmetic_checks_passed": 43,
+  "unknown_operator_or_full_field_identification_claimed": false,
+  "stochastic_general_obstruction_requires_finite_relative_entropy": true,
+  "actual_model_experiments": 0,
+  "supersedes_manifest_sha256": "ed09a2ef7d180f277a0336311ee5d9171556735ddbad5cc5fd22050fb2eed639",
+  "correction": "State path relative entropy is at most driving-noise entropy/energy by data processing; equality needs recoverability. Added exact noninjective Sigma=(1,0), v=(0,1) negative control. Deterministic BVP and scalar bridge results unchanged."
+}

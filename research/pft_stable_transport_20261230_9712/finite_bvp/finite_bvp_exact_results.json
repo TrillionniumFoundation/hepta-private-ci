@@ -1,0 +1,257 @@
+{
+  "schema": "hepta.known_finite_bvp.exact_checks.v1",
+  "source_sha256": "f4279f9131969352ce4d9b5d8979a2416d8f8821b56e5cd723d1c8972b658beb",
+  "passed": true,
+  "check_count": 43,
+  "checks": [
+    {
+      "name": "metric_positive_definite",
+      "passed": true
+    },
+    {
+      "name": "terminal_constraint",
+      "passed": true
+    },
+    {
+      "name": "constant_adjoint_stationarity_and_transversality",
+      "passed": true
+    },
+    {
+      "name": "minimum_metric_energy",
+      "passed": true
+    },
+    {
+      "name": "ignoring_metric_changes_the_optimum",
+      "passed": true
+    },
+    {
+      "name": "endpoint_does_not_identify_the_field",
+      "passed": true
+    },
+    {
+      "name": "nonconstant_path_has_same_endpoint",
+      "passed": true
+    },
+    {
+      "name": "exact_path_energy_decomposition",
+      "passed": true
+    },
+    {
+      "name": "constant_path_protects_at_0",
+      "passed": true
+    },
+    {
+      "name": "constant_path_protects_at_1/3",
+      "passed": true
+    },
+    {
+      "name": "constant_path_protects_at_1",
+      "passed": true
+    },
+    {
+      "name": "constant_path_protects_at_2",
+      "passed": true
+    },
+    {
+      "name": "protection_can_raise_energy",
+      "passed": true
+    },
+    {
+      "name": "redundant_constraints_feasible_target",
+      "passed": true
+    },
+    {
+      "name": "inconsistent_endpoint_negative_control",
+      "passed": true
+    },
+    {
+      "name": "nonunique_multiplier_same_costate",
+      "passed": true
+    },
+    {
+      "name": "horizon_energy_scaling_1",
+      "passed": true
+    },
+    {
+      "name": "horizon_energy_scaling_2",
+      "passed": true
+    },
+    {
+      "name": "horizon_energy_scaling_4",
+      "passed": true
+    },
+    {
+      "name": "zero_horizon_excluded",
+      "passed": true
+    },
+    {
+      "name": "mean_endpoint_not_pathwise_endpoint",
+      "passed": true
+    },
+    {
+      "name": "unobserved_noise_drift_has_zero_state_drift",
+      "passed": true
+    },
+    {
+      "name": "positive_noise_energy_despite_identical_state_law",
+      "passed": true
+    },
+    {
+      "name": "positive_log_two_interval",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k1",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k1",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k1",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k2",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k2",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k2",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k4",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k4",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k4",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k8",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k8",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k8",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k16",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k16",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k16",
+      "passed": true
+    },
+    {
+      "name": "bridge_mean_noise_energy_sum_k32",
+      "passed": true
+    },
+    {
+      "name": "bridge_energy_increases_k32",
+      "passed": true
+    },
+    {
+      "name": "finite_cutoff_still_has_terminal_variance_k32",
+      "passed": true
+    },
+    {
+      "name": "bridge_logarithmic_lower_growth",
+      "passed": true
+    }
+  ],
+  "metric_optimal_endpoint": [
+    "2",
+    "1"
+  ],
+  "metric_optimal_energy": "15/4",
+  "protected_energy": "63/16",
+  "mean_only_scalar_example": {
+    "T": "2",
+    "sigma": "3/2",
+    "constant_drift": "5/8",
+    "expected_endpoint": "5/4",
+    "endpoint_variance": "9/2"
+  },
+  "noninjective_noise_negative_control": {
+    "Sigma": [
+      "1",
+      "0"
+    ],
+    "v": [
+      "0",
+      "1"
+    ],
+    "T": "1",
+    "state_drift": "0",
+    "state_path_relative_entropy": "0",
+    "driving_noise_energy": "1/2",
+    "reason": "The shifted second Brownian coordinate is not observed by the state; state laws are identical."
+  },
+  "bridge_example": {
+    "x0": 0,
+    "target": 1,
+    "T": 1,
+    "sigma": 1,
+    "energy_formula": "k*log(2)/2 at epsilon=2^-k",
+    "cutoffs": [
+      {
+        "epsilon": "1/2",
+        "energy_lower": "320501065652886554013239703796536677041653887230846364850130881189152/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "207684690543070487000579328060155766723010488520064598348180889003802921/599251346230093576255559480153590172989854128189438625523197471389083800",
+        "variance_at_cutoff": "1/4"
+      },
+      {
+        "epsilon": "1/4",
+        "energy_lower": "641002131305773108026479407593073354083307774461692729700261762378304/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "207684690543070487000579328060155766723010488520064598348180889003802921/299625673115046788127779740076795086494927064094719312761598735694541900",
+        "variance_at_cutoff": "3/16"
+      },
+      {
+        "epsilon": "1/16",
+        "energy_lower": "1282004262611546216052958815186146708166615548923385459400523524756608/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "207684690543070487000579328060155766723010488520064598348180889003802921/149812836557523394063889870038397543247463532047359656380799367847270950",
+        "variance_at_cutoff": "15/256"
+      },
+      {
+        "epsilon": "1/256",
+        "energy_lower": "2564008525223092432105917630372293416333231097846770918801047049513216/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "207684690543070487000579328060155766723010488520064598348180889003802921/74906418278761697031944935019198771623731766023679828190399683923635475",
+        "variance_at_cutoff": "255/65536"
+      },
+      {
+        "epsilon": "1/65536",
+        "energy_lower": "5128017050446184864211835260744586832666462195693541837602094099026432/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "415369381086140974001158656120311533446020977040129196696361778007605842/74906418278761697031944935019198771623731766023679828190399683923635475",
+        "variance_at_cutoff": "65535/4294967296"
+      },
+      {
+        "epsilon": "1/4294967296",
+        "energy_lower": "10256034100892369728423670521489173665332924391387083675204188198052864/924770596034095025085739938508626810169527975600985533214810912637475",
+        "energy_upper": "830738762172281948002317312240623066892041954080258393392723556015211684/74906418278761697031944935019198771623731766023679828190399683923635475",
+        "variance_at_cutoff": "4294967295/18446744073709551616"
+      }
+    ]
+  },
+  "model_or_private_inputs_read": false,
+  "model_forwards": 0,
+  "stochastic_simulations": 0,
+  "unknown_full_field_recovery_claimed": false
+}
