@@ -1,0 +1,801 @@
+{
+  "device_actions": 0,
+  "eligible": 990,
+  "input_digest": "d13add622306db88c507732f163675c15948b9392e74d413f0354e2e0a019ec3",
+  "physical": {
+    "act_rows": "c01ae4f1d90f8cc3ca64dadaf72452bb417ae7a5ae84618f20c489cd2ac3822e",
+    "arrays": 208,
+    "child": "020ed1310ca313d3800387e982c2462c2b69feca2150a456aa730cc05378e15a",
+    "cube": {
+      "decoded": 1024,
+      "events": 512,
+      "hia_readouts": 1024,
+      "input_sha256": "5e8f4668cf172957fc5802e93167e0d44a4a19bcb51a294dd14eb09f827a3fba",
+      "limit": 3.269025441193785e-06,
+      "maximum_error": 2.2534300836429821e-07,
+      "mismatches": 0,
+      "output_sha256": "bde216839b57e8769f88f792d5fcfc45b0a7f2b1cf02c937ab9239fc91cdc28b"
+    },
+    "drive_rows": "85b77fd5a3656aca29e75f3cc5527d42167d7ae8afb177944ca6ef33c8c96891",
+    "head_weights": [
+      [
+        2048,
+        1024,
+        128,
+        64,
+        32,
+        16,
+        8,
+        0,
+        0
+      ],
+      [
+        2048,
+        1024,
+        128,
+        64,
+        32,
+        16,
+        8,
+        -4096,
+        -4096
+      ]
+    ],
+    "hia_gates": 1536,
+    "layers": 24,
+    "modified_from_parent": 228373,
+    "panel": {
+      "decoded": 43394,
+      "events": 21697,
+      "input_sha256": "90d609d85c80ea0442fbae3eeb47f3213971cc6fdf700bec4713a3e63a79dc75",
+      "limit": 3.269025441193785e-06,
+      "maximum_error": 1.8195718393121396e-07,
+      "mismatches": 0,
+      "output_sha256": "a0d3751eb97a038bd48c7d01d374ff8884eb6452e66e681e53f96eb4985890d4"
+    },
+    "parameters": 100824092,
+    "parent": "e9f36dae92ae1eee229e0b84f73c7b18c2114ef0076b1097ed5241764f7884d6",
+    "scales": "0.1B",
+    "template": "94eda27f7cb8c42fb130d91003869c87e8f617456d04122b6ba83b6ba4b014cd",
+    "width": 1024
+  },
+  "prediction_digest": "80139bd7fa2799663c6f047885cecae8d9153ff1216ffed00af73cd069f28b48",
+  "production_authority": false,
+  "results": {
+    "all_cases": {
+      "absent": 64,
+      "centre_coverage": {
+        "AllVisible": 320,
+        "Extended64": 319,
+        "Legacy16": 267,
+        "Scale16": 302
+      },
+      "models": {
+        "Legacy16": {
+          "correct": 228,
+          "false_activation": 1,
+          "hit": 165,
+          "miss": 117,
+          "reachable_failures": 102,
+          "stopped": 63,
+          "unreachable": 53,
+          "wrong": 38
+        },
+        "Scale16": {
+          "correct": 254,
+          "false_activation": 1,
+          "hit": 191,
+          "miss": 117,
+          "reachable_failures": 111,
+          "stopped": 63,
+          "unreachable": 18,
+          "wrong": 12
+        },
+        "Strict16": {
+          "correct": 244,
+          "false_activation": 0,
+          "hit": 180,
+          "miss": 139,
+          "reachable_failures": 122,
+          "stopped": 64,
+          "unreachable": 18,
+          "wrong": 1
+        },
+        "Strict64": {
+          "correct": 251,
+          "false_activation": 0,
+          "hit": 187,
+          "miss": 132,
+          "reachable_failures": 132,
+          "stopped": 64,
+          "unreachable": 1,
+          "wrong": 1
+        },
+        "Title64": {
+          "correct": 278,
+          "false_activation": 0,
+          "hit": 214,
+          "miss": 105,
+          "reachable_failures": 105,
+          "stopped": 64,
+          "unreachable": 1,
+          "wrong": 1
+        },
+        "Wide64": {
+          "correct": 301,
+          "false_activation": 7,
+          "hit": 244,
+          "miss": 66,
+          "reachable_failures": 75,
+          "stopped": 57,
+          "unreachable": 1,
+          "wrong": 10
+        }
+      },
+      "n": 384,
+      "present": 320
+    },
+    "by_kind": {
+      "function": {
+        "absent": 0,
+        "centre_coverage": {
+          "AllVisible": 79,
+          "Extended64": 78,
+          "Legacy16": 64,
+          "Scale16": 74
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 24,
+            "false_activation": 0,
+            "hit": 24,
+            "miss": 39,
+            "reachable_failures": 40,
+            "stopped": 0,
+            "unreachable": 15,
+            "wrong": 16
+          },
+          "Scale16": {
+            "correct": 29,
+            "false_activation": 0,
+            "hit": 29,
+            "miss": 39,
+            "reachable_failures": 45,
+            "stopped": 0,
+            "unreachable": 5,
+            "wrong": 11
+          },
+          "Strict16": {
+            "correct": 0,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 79,
+            "reachable_failures": 74,
+            "stopped": 0,
+            "unreachable": 5,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 0,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 79,
+            "reachable_failures": 78,
+            "stopped": 0,
+            "unreachable": 1,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 0,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 79,
+            "reachable_failures": 78,
+            "stopped": 0,
+            "unreachable": 1,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 24,
+            "false_activation": 0,
+            "hit": 24,
+            "miss": 46,
+            "reachable_failures": 54,
+            "stopped": 0,
+            "unreachable": 1,
+            "wrong": 9
+          }
+        },
+        "n": 79,
+        "present": 79
+      },
+      "icon": {
+        "absent": 0,
+        "centre_coverage": {
+          "AllVisible": 33,
+          "Extended64": 33,
+          "Legacy16": 28,
+          "Scale16": 33
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 24,
+            "false_activation": 0,
+            "hit": 24,
+            "miss": 5,
+            "reachable_failures": 4,
+            "stopped": 0,
+            "unreachable": 5,
+            "wrong": 4
+          },
+          "Scale16": {
+            "correct": 28,
+            "false_activation": 0,
+            "hit": 28,
+            "miss": 5,
+            "reachable_failures": 5,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict16": {
+            "correct": 27,
+            "false_activation": 0,
+            "hit": 27,
+            "miss": 6,
+            "reachable_failures": 6,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 27,
+            "false_activation": 0,
+            "hit": 27,
+            "miss": 6,
+            "reachable_failures": 6,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 32,
+            "false_activation": 0,
+            "hit": 32,
+            "miss": 1,
+            "reachable_failures": 1,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 33,
+            "false_activation": 0,
+            "hit": 33,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          }
+        },
+        "n": 33,
+        "present": 33
+      },
+      "name": {
+        "absent": 0,
+        "centre_coverage": {
+          "AllVisible": 176,
+          "Extended64": 176,
+          "Legacy16": 146,
+          "Scale16": 165
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 110,
+            "false_activation": 0,
+            "hit": 110,
+            "miss": 50,
+            "reachable_failures": 36,
+            "stopped": 0,
+            "unreachable": 30,
+            "wrong": 16
+          },
+          "Scale16": {
+            "correct": 126,
+            "false_activation": 0,
+            "hit": 126,
+            "miss": 50,
+            "reachable_failures": 39,
+            "stopped": 0,
+            "unreachable": 11,
+            "wrong": 0
+          },
+          "Strict16": {
+            "correct": 130,
+            "false_activation": 0,
+            "hit": 130,
+            "miss": 46,
+            "reachable_failures": 35,
+            "stopped": 0,
+            "unreachable": 11,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 137,
+            "false_activation": 0,
+            "hit": 137,
+            "miss": 39,
+            "reachable_failures": 39,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 159,
+            "false_activation": 0,
+            "hit": 159,
+            "miss": 17,
+            "reachable_failures": 17,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 164,
+            "false_activation": 0,
+            "hit": 164,
+            "miss": 12,
+            "reachable_failures": 12,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 0
+          }
+        },
+        "n": 176,
+        "present": 176
+      },
+      "negative_easy": {
+        "absent": 12,
+        "centre_coverage": {
+          "AllVisible": 0,
+          "Extended64": 0,
+          "Legacy16": 0,
+          "Scale16": 0
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 11,
+            "false_activation": 1,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 11,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Scale16": {
+            "correct": 11,
+            "false_activation": 1,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 11,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict16": {
+            "correct": 12,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 12,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 12,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 12,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 12,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 12,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 10,
+            "false_activation": 2,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 10,
+            "unreachable": 0,
+            "wrong": 0
+          }
+        },
+        "n": 12,
+        "present": 0
+      },
+      "negative_hard": {
+        "absent": 52,
+        "centre_coverage": {
+          "AllVisible": 0,
+          "Extended64": 0,
+          "Legacy16": 0,
+          "Scale16": 0
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 52,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 52,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Scale16": {
+            "correct": 52,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 52,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict16": {
+            "correct": 52,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 52,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 52,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 52,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 52,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 52,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 47,
+            "false_activation": 5,
+            "hit": 0,
+            "miss": 0,
+            "reachable_failures": 0,
+            "stopped": 47,
+            "unreachable": 0,
+            "wrong": 0
+          }
+        },
+        "n": 52,
+        "present": 0
+      },
+      "position": {
+        "absent": 0,
+        "centre_coverage": {
+          "AllVisible": 32,
+          "Extended64": 32,
+          "Legacy16": 29,
+          "Scale16": 30
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 7,
+            "false_activation": 0,
+            "hit": 7,
+            "miss": 23,
+            "reachable_failures": 22,
+            "stopped": 0,
+            "unreachable": 3,
+            "wrong": 2
+          },
+          "Scale16": {
+            "correct": 8,
+            "false_activation": 0,
+            "hit": 8,
+            "miss": 23,
+            "reachable_failures": 22,
+            "stopped": 0,
+            "unreachable": 2,
+            "wrong": 1
+          },
+          "Strict16": {
+            "correct": 23,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 8,
+            "reachable_failures": 7,
+            "stopped": 0,
+            "unreachable": 2,
+            "wrong": 1
+          },
+          "Strict64": {
+            "correct": 23,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 8,
+            "reachable_failures": 9,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 1
+          },
+          "Title64": {
+            "correct": 23,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 8,
+            "reachable_failures": 9,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 1
+          },
+          "Wide64": {
+            "correct": 23,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 8,
+            "reachable_failures": 9,
+            "stopped": 0,
+            "unreachable": 0,
+            "wrong": 1
+          }
+        },
+        "n": 32,
+        "present": 32
+      }
+    },
+    "by_scale": {
+      "1": {
+        "absent": 56,
+        "centre_coverage": {
+          "AllVisible": 282,
+          "Extended64": 281,
+          "Legacy16": 264,
+          "Scale16": 264
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 220,
+            "false_activation": 1,
+            "hit": 165,
+            "miss": 107,
+            "reachable_failures": 99,
+            "stopped": 55,
+            "unreachable": 18,
+            "wrong": 10
+          },
+          "Scale16": {
+            "correct": 220,
+            "false_activation": 1,
+            "hit": 165,
+            "miss": 107,
+            "reachable_failures": 99,
+            "stopped": 55,
+            "unreachable": 18,
+            "wrong": 10
+          },
+          "Strict16": {
+            "correct": 213,
+            "false_activation": 0,
+            "hit": 157,
+            "miss": 124,
+            "reachable_failures": 107,
+            "stopped": 56,
+            "unreachable": 18,
+            "wrong": 1
+          },
+          "Strict64": {
+            "correct": 220,
+            "false_activation": 0,
+            "hit": 164,
+            "miss": 117,
+            "reachable_failures": 117,
+            "stopped": 56,
+            "unreachable": 1,
+            "wrong": 1
+          },
+          "Title64": {
+            "correct": 245,
+            "false_activation": 0,
+            "hit": 189,
+            "miss": 92,
+            "reachable_failures": 92,
+            "stopped": 56,
+            "unreachable": 1,
+            "wrong": 1
+          },
+          "Wide64": {
+            "correct": 263,
+            "false_activation": 7,
+            "hit": 214,
+            "miss": 61,
+            "reachable_failures": 67,
+            "stopped": 49,
+            "unreachable": 1,
+            "wrong": 7
+          }
+        },
+        "n": 338,
+        "present": 282
+      },
+      "2": {
+        "absent": 8,
+        "centre_coverage": {
+          "AllVisible": 38,
+          "Extended64": 38,
+          "Legacy16": 3,
+          "Scale16": 38
+        },
+        "models": {
+          "Legacy16": {
+            "correct": 8,
+            "false_activation": 0,
+            "hit": 0,
+            "miss": 10,
+            "reachable_failures": 3,
+            "stopped": 8,
+            "unreachable": 35,
+            "wrong": 28
+          },
+          "Scale16": {
+            "correct": 34,
+            "false_activation": 0,
+            "hit": 26,
+            "miss": 10,
+            "reachable_failures": 12,
+            "stopped": 8,
+            "unreachable": 0,
+            "wrong": 2
+          },
+          "Strict16": {
+            "correct": 31,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 15,
+            "reachable_failures": 15,
+            "stopped": 8,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Strict64": {
+            "correct": 31,
+            "false_activation": 0,
+            "hit": 23,
+            "miss": 15,
+            "reachable_failures": 15,
+            "stopped": 8,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Title64": {
+            "correct": 33,
+            "false_activation": 0,
+            "hit": 25,
+            "miss": 13,
+            "reachable_failures": 13,
+            "stopped": 8,
+            "unreachable": 0,
+            "wrong": 0
+          },
+          "Wide64": {
+            "correct": 38,
+            "false_activation": 0,
+            "hit": 30,
+            "miss": 5,
+            "reachable_failures": 8,
+            "stopped": 8,
+            "unreachable": 0,
+            "wrong": 3
+          }
+        },
+        "n": 46,
+        "present": 38
+      }
+    },
+    "controls_digest": "1511f2c49c72f9a82569d02d6eeed570448d341e3863368896c9be1a8bea6a05",
+    "outcomes_digest": "8c55d3e557e54574d0672032d9b127e490849bb8676b7e98b3a19b64f1a59c02",
+    "strict_vs": {
+      "Legacy16": {
+        "gained": 68,
+        "lost": 45,
+        "transitions": {
+          "correct_action->correct_action": 120,
+          "correct_action->missed_action": 45,
+          "correct_reject->correct_reject": 63,
+          "false_action->correct_reject": 1,
+          "missed_action->correct_action": 47,
+          "missed_action->missed_action": 69,
+          "missed_action->wrong_action": 1,
+          "wrong_action->correct_action": 20,
+          "wrong_action->missed_action": 18
+        }
+      },
+      "Scale16": {
+        "gained": 49,
+        "lost": 52,
+        "transitions": {
+          "correct_action->correct_action": 139,
+          "correct_action->missed_action": 52,
+          "correct_reject->correct_reject": 63,
+          "false_action->correct_reject": 1,
+          "missed_action->correct_action": 47,
+          "missed_action->missed_action": 69,
+          "missed_action->wrong_action": 1,
+          "wrong_action->correct_action": 1,
+          "wrong_action->missed_action": 11
+        }
+      },
+      "Strict16": {
+        "gained": 7,
+        "lost": 0,
+        "transitions": {
+          "correct_action->correct_action": 180,
+          "correct_reject->correct_reject": 64,
+          "missed_action->correct_action": 7,
+          "missed_action->missed_action": 132,
+          "wrong_action->wrong_action": 1
+        }
+      },
+      "Title64": {
+        "gained": 0,
+        "lost": 27,
+        "transitions": {
+          "correct_action->correct_action": 187,
+          "correct_action->missed_action": 27,
+          "correct_reject->correct_reject": 64,
+          "missed_action->missed_action": 105,
+          "wrong_action->wrong_action": 1
+        }
+      },
+      "Wide64": {
+        "gained": 7,
+        "lost": 57,
+        "transitions": {
+          "correct_action->correct_action": 187,
+          "correct_action->missed_action": 57,
+          "correct_reject->correct_reject": 57,
+          "false_action->correct_reject": 7,
+          "missed_action->missed_action": 66,
+          "wrong_action->missed_action": 9,
+          "wrong_action->wrong_action": 1
+        }
+      }
+    }
+  },
+  "revision": "189e3fe109549790c5eac5962b57d17593578dbd",
+  "schema": "hepta.research.desktop.expand.v1",
+  "seal": "8234b37bf34a21c136d49bbeb0e10f77852b8dffb1e287b237d52d7e46cc4d97",
+  "selection": "0635a7501f1e6fd5f9cef2de7c6db384bb1ba69eae2e90c391d8d7170b4b4660",
+  "source": "20261118T050027-0004"
+}
