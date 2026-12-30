@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.composition.scan.v1",
+  "vocabulary": [
+    "walk",
+    "run",
+    "look",
+    "jump",
+    "turn",
+    "left",
+    "right",
+    "opposite",
+    "around",
+    "twice",
+    "thrice",
+    "and",
+    "after"
+  ],
+  "outputs": [
+    "I_WALK",
+    "I_RUN",
+    "I_LOOK",
+    "I_JUMP",
+    "I_TURN_LEFT",
+    "I_TURN_RIGHT"
+  ],
+  "roles": [
+    "M",
+    "M",
+    "M",
+    "M",
+    "T",
+    "D",
+    "D",
+    "Q",
+    "Q",
+    "R",
+    "R",
+    "C",
+    "C"
+  ],
+  "templates": [
+    "M",
+    "MD",
+    "TD",
+    "MR",
+    "MQD",
+    "TQD",
+    "MDR",
+    "TDR",
+    "MQDR",
+    "TQDR"
+  ],
+  "clock": {
+    "amplitude": 0.8,
+    "dt": 1.5,
+    "feature_weights": [
+      0,
+      1,
+      0.2
+    ],
+    "cutoffs": [
+      0.02,
+      0.07,
+      0.2,
+      0.5
+    ]
+  },
+  "action_selector": [
+    0,
+    1,
+    2,
+    3,
+    -1,
+    4,
+    5,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "connector": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1
+  ],
+  "outer_requires": [
+    [],
+    [
+      9,
+      10
+    ],
+    [
+      10
+    ]
+  ],
+  "orbit_requires": [
+    [],
+    [
+      8
+    ],
+    [
+      8
+    ],
+    [
+      8
+    ]
+  ],
+  "steps": [
+    {
+      "content": [
+        5,
+        6
+      ],
+      "require": []
+    },
+    {
+      "content": [
+        5,
+        6
+      ],
+      "require": [
+        7
+      ]
+    },
+    {
+      "content": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "require": []
+    }
+  ],
+  "threshold_gap": 0.5,
+  "max_clauses": 32,
+  "max_tokens": 159,
+  "safety": "DENY_ALL"
+}
