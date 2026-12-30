@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.nonautonomous-linear-source-review.v1",
+  "status": "no_must_fix_static_findings",
+  "review_date": "2026-12-30",
+  "scope": "independent mathematical derivation and full static source/protocol review; no scientific execution",
+  "protocol_reviewed": {
+    "path": "tools/hcsn/nonautonomous_linear_20261230/PROTOCOL.json",
+    "bytes": 14855,
+    "sha256": "8c84ee44805501642c81ea5989fde633d91a8bbc3725eb909eb3eb49ab95130e",
+    "frozen": false,
+    "next_step": "root verifies unchanged source and protocol fields, changes only frozen to true, prepublishes, then authorizes unique qualification"
+  },
+  "source_identities": [
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/operator.py",
+      "bytes": 5331,
+      "sha256": "2dc81578f95aa8964a986f07a68b824bd03892d09fffa94aa84ee6f62e5d4a91",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/reference.py",
+      "bytes": 6095,
+      "sha256": "49db3e7b5eda20d5d6ed9ff68191c29fc22ef5bb8291a3fe70673c7c76ecc24f",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/cases.py",
+      "bytes": 1400,
+      "sha256": "0f53265eec6cdb720f85818fc14f7fd4f97b3961c81633e849475dbc4b9af9a9",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/rejections.py",
+      "bytes": 5858,
+      "sha256": "1ff9b5b9ef714f4f010681ad60bf3533fb84d985a1f51ad4b8618da02cfb294a",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/qualify.py",
+      "bytes": 25449,
+      "sha256": "16eec5804c517fd51dbe3d5a08791d4e43d7fee2a661922ccf97ad4cdafee371",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/nonautonomous_linear_20261230/README.md",
+      "bytes": 10138,
+      "sha256": "756c6065fe1f19815f10d1749ba455f92aa3ab1e5bebeb4d1ff279514a4501a8",
+      "matches_protocol": true
+    },
+    {
+      "path": "tools/hcsn/renewal_boundary_20261230/reference.py",
+      "bytes": 15453,
+      "sha256": "b76d350ebca15e3c3fb2e09afdf83e621fc8cf57b40d29860856d2564082dc5f",
+      "matches_protocol": true
+    }
+  ],
+  "static_findings": {
+    "blocking": [],
+    "mathematics": [
+      "boundary-density cancellation has correct signs and factors",
+      "causal F orientation and absolute release clock correct",
+      "first event has no refractory",
+      "reset A shift and A^8=0 correct",
+      "all four parameter chains include dK F and dA J",
+      "b=0 retains nonzero b derivative of K",
+      "reference uses neither Torch nor AD nor finite differences",
+      "scale gauge is an ambient formula identity and not a unique inverse",
+      "K absolute row norm bound 1/(6 sqrt(pi)); no probability positivity follows solely from this",
+      "first-order continuous consistency is conditional, not a computed interval guarantee"
+    ],
+    "qualification": [
+      "all seven pinned sources match",
+      "779 expected checks independently decomposed",
+      "120 gauge checks reuse 60 existing BP calls",
+      "constant-node full-matrix gate is distinct from continuous renewal diagnostics",
+      "variable-drift cross-N comparisons are self-convergence only",
+      "rejections must occur before scientific construction",
+      "create-only output and source-unchanged checks present"
+    ]
+  },
+  "expected_total_checks": 779,
+  "check_count_derivation": {
+    "setup_identity_and_layout": 4,
+    "twenty_cases_times_33_including_scale_gauges_and_completion": 660,
+    "eight_constant_cases_times_2": 16,
+    "rejections": 58,
+    "counter_fields": 38,
+    "source_unchanged_unique_identity_final_count": 3
+  },
+  "expected_execution_counts": {
+    "operator": {
+      "evaluate_attempts": 64,
+      "evaluate_completed": 20,
+      "gk_build_attempts": 20,
+      "gk_build_completed": 20,
+      "reset_build_attempts": 20,
+      "reset_build_completed": 20,
+      "torch_exp_attempts": 40,
+      "torch_exp_completed": 40,
+      "torch_solve_triangular_attempts": 40,
+      "torch_solve_triangular_completed": 40
+    },
+    "reference": {
+      "evaluate_attempts": 34,
+      "evaluate_completed": 20,
+      "gk_build_attempts": 20,
+      "gk_build_completed": 20,
+      "reset_build_attempts": 20,
+      "reset_build_completed": 20,
+      "numpy_exp_attempts": 40,
+      "numpy_exp_completed": 40,
+      "numpy_matmul_attempts": 160,
+      "numpy_matmul_completed": 160,
+      "scipy_solve_triangular_attempts": 80,
+      "scipy_solve_triangular_completed": 80
+    },
+    "qualification": {
+      "autograd_attempts": 60,
+      "autograd_completed": 60,
+      "inverse_gaussian_grid_attempts": 8,
+      "inverse_gaussian_grid_completed": 8,
+      "inverse_gaussian_density_attempts": 960,
+      "inverse_gaussian_density_completed": 960,
+      "continuous_renewal_attempts": 2,
+      "continuous_renewal_completed": 2,
+      "continuous_first_passage_attempts": 130,
+      "continuous_first_passage_completed": 130,
+      "diagnostic_matmul_attempts": 80,
+      "diagnostic_matmul_completed": 80,
+      "model_training_calls": 0,
+      "optimizer_updates": 0,
+      "training_sample_reads": 0,
+      "checkpoint_reads": 0
+    }
+  },
+  "gauge_checks": {
+    "total": 120,
+    "existing_autograd_calls": 60,
+    "additional_forward_calls": 0,
+    "additional_backward_calls": 0
+  },
+  "scientific_activity_by_reviewer": {
+    "scientific_imports": 0,
+    "operator_calls": 0,
+    "qualification_runs": 0,
+    "training_calls": 0,
+    "model_edits": 0
+  },
+  "not_established": [
+    "actual numerical pass/failure",
+    "continuous nonautonomous value or gradient accuracy at discrete comparison tolerance",
+    "rigorous floating-point interval enclosure",
+    "uniform-box nonnegative discrete density",
+    "training or generalization advantage",
+    "unique inverse for four scale-redundant parameters"
+  ],
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_LINEAR_SOURCE_REVIEW.zh.md",
+    "bytes": 13096,
+    "sha256": "5e95e658e3d831118cef3c33ade315e107d07c646e45c988236974c65fbe358c"
+  }
+}

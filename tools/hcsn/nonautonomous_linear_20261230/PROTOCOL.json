@@ -1,0 +1,499 @@
+{
+  "schema": "hepta.hcsn.nonautonomous-linear-protocol.v1",
+  "frozen": true,
+  "T": 2.0,
+  "r": 0.25,
+  "N_values": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "parameter_order": [
+    "x",
+    "sigma",
+    "a",
+    "b"
+  ],
+  "output_order": [
+    "M",
+    "JT",
+    "F1"
+  ],
+  "parameter_boxes": {
+    "x": [
+      0.25,
+      1.0
+    ],
+    "sigma": [
+      0.5,
+      1.0
+    ],
+    "a": [
+      -0.25,
+      0.25
+    ],
+    "b": [
+      -0.25,
+      0.25
+    ]
+  },
+  "drift": "mu(t)=a+b*t/T; deterministic linear calendar drift",
+  "torch_contract": "Original scalar 0-D strided CPU float64 tensors; x/sigma/a/b retain their graphs. N is a Python int in the declared set. T and r are fixed and do not differentiate.",
+  "reference_contract": "Independent NumPy/SciPy forward plus explicit analytic derivatives of the same discrete equations; no Torch import, autograd or finite differences. Inputs are Python float or numpy.float64.",
+  "matrix_layout": "F[i,j]=f(t_j,t_i): arrival row i, release column j. Upper triangle including diagonal is exactly zero.",
+  "discretization": {
+    "first_passage": "(I-K)F=G with declared product-integration K",
+    "reset_steps": "R=N/8 exactly",
+    "renewal": "A[:, :N+1-R]=h*F[:, R:]; (I-A)J=F[:,0]",
+    "readouts": {
+      "M": "h*sum(J[:-1])",
+      "JT": "J[-1]",
+      "F1": "h*sum(F[:-1,0])"
+    },
+    "quadrature": "Left rectangles; no clamp, renormalization, or adaptive grid."
+  },
+  "discrete_scaled_tolerance": 2e-10,
+  "gradient_scaled_tolerance": 2e-10,
+  "residual_scaled_tolerance": 2e-10,
+  "constant_node_scaled_tolerance": 2e-10,
+  "scale_gauge_scaled_tolerance": 2e-10,
+  "scaled_error": "abs(observed-reference)/max(1,abs(observed),abs(reference)); full-array maximum, not a relative guarantee for small quantities.",
+  "structural_gates": {
+    "nonnegative_slack": 0.0,
+    "F": "finite and entrywise nonnegative; upper triangle including diagonal zero",
+    "J": "finite and entrywise nonnegative; J[0]=0",
+    "F1": "0<=F1<=1",
+    "M": "0<=M<=ceil(T/r)=8 and M>=F1",
+    "residuals": "Compare F to G+K@F and J to F[:,0]+A@J separately for both implementations using the frozen scaled gate."
+  },
+  "scale_gauge": {
+    "identity": "x*d_x+sigma*d_sigma+a*d_a+b*d_b=0 for each M/JT/F1",
+    "denominator": "max(1,sum(abs(parameter_i*gradient_i)))",
+    "per_backend_checks": 60,
+    "backends": [
+      "torch",
+      "reference"
+    ],
+    "additional_forward_or_backward_calls": 0,
+    "scope": "Read the existing 60 readout gradients. Positive common scaling leaves the formula unchanged. Scaling is an admissible API perturbation only while the box remains satisfied; at a boundary this is an ambient formula identity. The output family has at most three scale-invariant parameter ratios, not a unique four-parameter inverse."
+  },
+  "expected_cases": 20,
+  "cases": [
+    {
+      "name": "neutral_N32",
+      "family": "neutral",
+      "parameters": [
+        0.5,
+        0.75,
+        0.0,
+        0.0
+      ],
+      "N": 32,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "neutral_N64",
+      "family": "neutral",
+      "parameters": [
+        0.5,
+        0.75,
+        0.0,
+        0.0
+      ],
+      "N": 64,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "neutral_N128",
+      "family": "neutral",
+      "parameters": [
+        0.5,
+        0.75,
+        0.0,
+        0.0
+      ],
+      "N": 128,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "neutral_N256",
+      "family": "neutral",
+      "parameters": [
+        0.5,
+        0.75,
+        0.0,
+        0.0
+      ],
+      "N": 256,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "constant_negative_N32",
+      "family": "constant_negative",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.25,
+        0.0
+      ],
+      "N": 32,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "constant_negative_N64",
+      "family": "constant_negative",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.25,
+        0.0
+      ],
+      "N": 64,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "constant_negative_N128",
+      "family": "constant_negative",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.25,
+        0.0
+      ],
+      "N": 128,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "constant_negative_N256",
+      "family": "constant_negative",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.25,
+        0.0
+      ],
+      "N": 256,
+      "constant_drift": true,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_up_N32",
+      "family": "ramp_up",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.125,
+        0.25
+      ],
+      "N": 32,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_up_N64",
+      "family": "ramp_up",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.125,
+        0.25
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_up_N128",
+      "family": "ramp_up",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.125,
+        0.25
+      ],
+      "N": 128,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_up_N256",
+      "family": "ramp_up",
+      "parameters": [
+        0.5,
+        0.75,
+        -0.125,
+        0.25
+      ],
+      "N": 256,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_down_N32",
+      "family": "ramp_down",
+      "parameters": [
+        0.5,
+        0.75,
+        0.125,
+        -0.25
+      ],
+      "N": 32,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_down_N64",
+      "family": "ramp_down",
+      "parameters": [
+        0.5,
+        0.75,
+        0.125,
+        -0.25
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_down_N128",
+      "family": "ramp_down",
+      "parameters": [
+        0.5,
+        0.75,
+        0.125,
+        -0.25
+      ],
+      "N": 128,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "ramp_down_N256",
+      "family": "ramp_down",
+      "parameters": [
+        0.5,
+        0.75,
+        0.125,
+        -0.25
+      ],
+      "N": 256,
+      "constant_drift": false,
+      "grid_family": true
+    },
+    {
+      "name": "corner_small_slow_up_N64",
+      "family": "corner_small_slow_up",
+      "parameters": [
+        0.25,
+        0.5,
+        -0.25,
+        0.25
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": false
+    },
+    {
+      "name": "corner_far_slow_positive_N64",
+      "family": "corner_far_slow_positive",
+      "parameters": [
+        1.0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": false
+    },
+    {
+      "name": "corner_small_fast_negative_N64",
+      "family": "corner_small_fast_negative",
+      "parameters": [
+        0.25,
+        1.0,
+        -0.25,
+        -0.25
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": false
+    },
+    {
+      "name": "corner_far_fast_up_N64",
+      "family": "corner_far_fast_up",
+      "parameters": [
+        1.0,
+        1.0,
+        0.0,
+        0.125
+      ],
+      "N": 64,
+      "constant_drift": false,
+      "grid_family": false
+    }
+  ],
+  "expected_outputs_per_case": 3,
+  "expected_gradient_coordinates_per_output": 4,
+  "continuous_diagnostics": {
+    "constant_families": [
+      "neutral",
+      "constant_negative"
+    ],
+    "inverse_gaussian": "At b=0 K=0, so the first-passage matrix nodes equal the independent inverse-Gaussian density. One formula value per positive grid lag forms the whole matrix; this exact node identity is gated.",
+    "integrated_readouts": "M/JT/F1 remain discretizations. Compare to frozen renewal reference and report absolute/scaled errors and observed orders, without a pass/fail continuous-error threshold.",
+    "continuous_gradient_coordinates": [
+      "x",
+      "sigma",
+      "a"
+    ],
+    "excluded_continuous_gradient": "b is a varying-drift direction and has no constant-drift reference here.",
+    "reference_cache": "Exactly one continuous renewal evaluation per constant family, reused at all four N levels. Failed calls are recorded and not retried.",
+    "variable_families": [
+      "ramp_up",
+      "ramp_down"
+    ],
+    "variable_scope": "Successive-grid values and four-coordinate gradients only; no independent continuous variable-drift truth, and self-difference orders are not rigorous error bounds.",
+    "order": "log2(coarse_absolute_error)-log2(fine_absolute_error), or successive-difference analogue; zero/nonfinite cases return explicit undefined reasons."
+  },
+  "rejection_names": [
+    "operator_x_plain",
+    "operator_sigma_plain",
+    "operator_a_plain",
+    "operator_b_plain",
+    "operator_x_float32",
+    "operator_sigma_float32",
+    "operator_a_float32",
+    "operator_b_float32",
+    "operator_x_shape",
+    "operator_sigma_shape",
+    "operator_a_shape",
+    "operator_b_shape",
+    "operator_x_meta",
+    "operator_sigma_meta",
+    "operator_a_meta",
+    "operator_b_meta",
+    "operator_x_nan",
+    "operator_sigma_nan",
+    "operator_a_nan",
+    "operator_b_nan",
+    "operator_x_below",
+    "operator_x_above",
+    "operator_sigma_below",
+    "operator_sigma_above",
+    "operator_a_below",
+    "operator_a_above",
+    "operator_b_below",
+    "operator_b_above",
+    "operator_x_positive_infinity",
+    "operator_b_negative_infinity",
+    "operator_x_integer_dtype",
+    "operator_x_boolean_dtype",
+    "operator_b_complex_dtype",
+    "operator_x_sparse",
+    "operator_N_bool",
+    "operator_N_zero",
+    "operator_N_negative",
+    "operator_N_31",
+    "operator_N_33",
+    "operator_N_512",
+    "operator_N_float",
+    "operator_N_tensor",
+    "operator_N_numpy_integer",
+    "operator_N_none",
+    "reference_x_integer",
+    "reference_sigma_bool",
+    "reference_a_float32",
+    "reference_b_array",
+    "reference_x_tensor",
+    "reference_sigma_meta",
+    "reference_a_nan",
+    "reference_b_infinity",
+    "reference_x_below",
+    "reference_sigma_above",
+    "reference_a_below",
+    "reference_b_above",
+    "reference_N_float",
+    "reference_N_numpy_integer"
+  ],
+  "expected_operator_rejections": 44,
+  "expected_reference_rejections": 14,
+  "rejection_contract": "Each invalid call must raise a recognized validation exception, increase only evaluate_attempts by one, and leave every build/native/completed counter unchanged. Device rejection uses meta tensors, no GPU computation.",
+  "expected_execution_counts": {
+    "operator": {
+      "evaluate_attempts": 64,
+      "evaluate_completed": 20,
+      "gk_build_attempts": 20,
+      "gk_build_completed": 20,
+      "reset_build_attempts": 20,
+      "reset_build_completed": 20,
+      "torch_exp_attempts": 40,
+      "torch_exp_completed": 40,
+      "torch_solve_triangular_attempts": 40,
+      "torch_solve_triangular_completed": 40
+    },
+    "reference": {
+      "evaluate_attempts": 34,
+      "evaluate_completed": 20,
+      "gk_build_attempts": 20,
+      "gk_build_completed": 20,
+      "reset_build_attempts": 20,
+      "reset_build_completed": 20,
+      "numpy_exp_attempts": 40,
+      "numpy_exp_completed": 40,
+      "numpy_matmul_attempts": 160,
+      "numpy_matmul_completed": 160,
+      "scipy_solve_triangular_attempts": 80,
+      "scipy_solve_triangular_completed": 80
+    },
+    "qualification": {
+      "autograd_attempts": 60,
+      "autograd_completed": 60,
+      "inverse_gaussian_grid_attempts": 8,
+      "inverse_gaussian_grid_completed": 8,
+      "inverse_gaussian_density_attempts": 960,
+      "inverse_gaussian_density_completed": 960,
+      "continuous_renewal_attempts": 2,
+      "continuous_renewal_completed": 2,
+      "continuous_first_passage_attempts": 130,
+      "continuous_first_passage_completed": 130,
+      "diagnostic_matmul_attempts": 80,
+      "diagnostic_matmul_completed": 80,
+      "model_training_calls": 0,
+      "optimizer_updates": 0,
+      "training_sample_reads": 0,
+      "checkpoint_reads": 0
+    }
+  },
+  "expected_total_checks": 779,
+  "check_count_derivation": {
+    "setup_identity_and_layout": 4,
+    "twenty_cases_times_33_including_scale_gauges_and_completion": 660,
+    "eight_constant_cases_times_2": 16,
+    "rejections": 58,
+    "counter_fields": 38,
+    "source_unchanged_unique_identity_final_count": 3
+  },
+  "count_scope": "Actual entry attempts/completions; no inferred backward-internal kernel count. Diagnostic NumPy products are counted separately from reference tangent products. Rejection construction and uninstrumented scalar arithmetic remain in wall/CPU time.",
+  "storage": "Save all checks/failures, cases/parameters, full f0/J trajectories from both implementations, all readout gradients and gauge products, maxima with coordinates, complete F/dF byte lengths and canonical little-endian f64 SHA, and residual summaries. Do not serialize full matrices. Strict JSON marks nonfinite diagnostics explicitly. Output is create-only.",
+  "failure_policy": "No threshold changes, clamping, sample dropping or reruns. Attempt all declared cases after a case failure; preserve available partial records and actual counters. A failing gate gives a nonzero exit status.",
+  "environment_policy": "Record actual Python/platform/NumPy/SciPy/Torch versions, CPU/float64 and one Torch thread. The outer runtime must compare its pre-scientific distribution metadata to loaded versions. No inherited exact Torch-version numerical claim.",
+  "source_sha256": {
+    "operator.py": "2dc81578f95aa8964a986f07a68b824bd03892d09fffa94aa84ee6f62e5d4a91",
+    "reference.py": "49db3e7b5eda20d5d6ed9ff68191c29fc22ef5bb8291a3fe70673c7c76ecc24f",
+    "cases.py": "0f53265eec6cdb720f85818fc14f7fd4f97b3961c81633e849475dbc4b9af9a9",
+    "rejections.py": "1ff9b5b9ef714f4f010681ad60bf3533fb84d985a1f51ad4b8618da02cfb294a",
+    "qualify.py": "16eec5804c517fd51dbe3d5a08791d4e43d7fee2a661922ccf97ad4cdafee371",
+    "README.md": "756c6065fe1f19815f10d1749ba455f92aa3ab1e5bebeb4d1ff279514a4501a8",
+    "frozen_renewal_reference.py": "b76d350ebca15e3c3fb2e09afdf83e621fc8cf57b40d29860856d2564082dc5f"
+  },
+  "scope": "Fixed-grid linear-drift first-passage/renewal forward and four-parameter backward qualification on the declared box only. No learning, data fitting, checkpoint editing, architecture comparison, moving boundary, implicit financial root, or finite-random-network closure. Continuous diagnostics do not establish an outward floating-point enclosure or training advantage."
+}

@@ -2,6 +2,8 @@
 
 日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。再固定审查至 main@cbb73c85bbee1fc699976cb714ede78dcd5d0a9b 的192件新增和3件修改。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)、[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)与[第四次差量](MAIN_ADVANCE_4_REVIEW.zh.md)。
 
+theta-theory 另固定审读至 `2b18bd0872dbaff354e18c80c4a599be6c37a8e7`：115个提交的比较列表触及300项上限，相关clock子树完全未变；四篇增量全文审读及参数尺度零方向见[最新增量](THETA_LATEST_INCREMENT.zh.md)。
+
 ## 1. 结论与本次交付
 
 Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。在固定状态布局、完整向量场对状态与参数连续可微、解在有限观察时域内保持于声明域等条件下，连续状态流可微。本轮已验证的敏感度接口固定 T、N，覆盖外部仿射生成元的单个方向。部分固定特征参数可直接构造或在明确可达条件下反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
@@ -21,6 +23,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 连续与离散完整切向误差 | [显式有限时间界](CLOSED_LOOP_TANGENT_ERROR.zh.md) | 独立增广缺陷与混合项推导，覆盖 p/q/W/H；实数界，非浮点包含界 |
 | 实际首达、reset 与定长不应期 | [理论](RENEWAL_FREE_BOUNDARY.zh.md)、[源码](../../tools/hcsn/renewal_boundary_20261230/) | 固定窗的有限计数和、完整BP、边界链及单调反解；单次Colab 568项通过，见[实测](RENEWAL_RESULTS.zh.md) |
 | 确定时变首达与人口反馈 | [完整理论](NONAUTONOMOUS_RENEWAL.zh.md)、[独立复核](NONAUTONOMOUS_RENEWAL_INDEPENDENT_REVIEW.zh.md) | 两时刻Volterra、有限更新和、期望导数、有限窗滤波反馈；数学结果，未计作数值资格 |
+| 仿射时间漂移首达/更新的四参数图 | [冻结源码](../../tools/hcsn/nonautonomous_linear_20261230/)、[独立静审](NONAUTONOMOUS_LINEAR_SOURCE_REVIEW.zh.md)、[执行计划](NONAUTONOMOUS_LINEAR_EXECUTION_PLAN.v1.json) | 预声明20案例、779项与60次BP；当前源码阶段，尚无数值通过声明 |
 | HIA 原生条件位型编辑 | [集成报告](HIA_OPERATOR_INTEGRATION.zh.md)、[24件功能资格包](hia_pair_edit_v1/README.zh.md) | 32 native＋32 VM，64组完整范围长度/SHA与返回码匹配；没有F64算子或checkpoint部署 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
 | 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
