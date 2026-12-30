@@ -1,0 +1,55 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking codex-hepta-neuron v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron)
+warning: the loop variable `k` is only used to index `logits`
+   --> hepta-neuron/examples/hcsn_pen_phase_ablation.rs:144:22
+    |
+144 |             for k in 0..10 {
+    |                      ^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_range_loop
+    = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator
+    |
+144 -             for k in 0..10 {
+144 +             for <item> in &logits {
+    |
+
+warning: the loop variable `k` is only used to index `logits`
+   --> hepta-neuron/examples/hcsn_pen_phase_ablation.rs:150:18
+    |
+150 |         for k in 0..10 {
+    |                  ^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_range_loop
+help: consider using an iterator
+    |
+150 -         for k in 0..10 {
+150 +         for <item> in &logits {
+    |
+
+warning: `codex-hepta-neuron` (example "hcsn_pen_phase_ablation") generated 2 warnings
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:47:18
+   |
+47 |     let changes: &[(&str, fn(&mut [CellTemporalSplitChildV1]))] = &[
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity
+   = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: this call to `clone` can be replaced with `std::slice::from_ref`
+   --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:435:51
+    |
+435 |     let history = checked(owner.witnessed_history(&[query.clone()]));
+    |                                                   ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&query)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#cloned_ref_to_slice_refs
+    = note: `#[warn(clippy::cloned_ref_to_slice_refs)]` on by default
+
+warning: `codex-hepta-neuron` (lib test) generated 2 warnings
+    Finished `dev` profile [unoptimized] target(s) in 5.12s

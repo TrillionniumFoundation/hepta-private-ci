@@ -16,6 +16,9 @@ use serde_json::json;
 #[path = "hcsn_pen_phase_ablation/model.rs"]
 mod model;
 
+#[path = "hcsn_pen_phase_ablation/trace_parts.rs"]
+mod trace_parts;
+
 const EXPECTED_ROWS: usize = 3498;
 const VARIANT_NAMES: [&str; 3] = ["original", "same_events_without_bump", "reset_free_base"];
 
@@ -90,16 +93,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             .create_new(true)
             .open(output_dir.join("PREDICTIONS.bin"))?,
     );
-    let mut traces = BufWriter::new(
-        OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(output_dir.join("TRACES.bin"))?,
-    );
+    let mut traces = trace_parts::TracePartsWriter::new(output_dir, rows.len())?;
     predictions.write_all(b"HCPABL01")?;
     predictions.write_all(&(EXPECTED_ROWS as u32).to_le_bytes())?;
-    traces.write_all(b"HCPABT01")?;
-    traces.write_all(&(EXPECTED_ROWS as u32).to_le_bytes())?;
     let mut correct = [0_usize; 3];
     let mut confusion = [[[0_usize; 10]; 10]; 3];
     let mut paired_correctness = [[[0_usize; 2]; 2]; 2];
@@ -172,25 +168,34 @@ fn main() -> Result<(), Box<dyn Error>> {
         {
             predictions.write_all(&value.to_le_bytes())?;
         }
-        traces.write_all(&(index as u32).to_le_bytes())?;
         for entry in &observed.trace {
             maximum_reduction_state_delta =
                 maximum_reduction_state_delta.max((entry[3] - entry[4]).abs());
             maximum_bump = maximum_bump.max(entry[5]);
-            for value in entry {
-                traces.write_all(&value.to_le_bytes())?;
-            }
         }
+        traces.write_row(index, &observed.trace)?;
     }
     predictions.flush()?;
     predictions.get_ref().sync_all()?;
-    traces.flush()?;
-    traces.get_ref().sync_all()?;
+    let trace_parts = traces.finish()?;
     let elapsed = start.elapsed().as_secs_f64();
     let summary = json!({
         "schema": "hepta.hcsn-pen-phase.fixed-checkpoint-ablation.v1",
         "model_sha256": model_pin.to_string(), "test_csv_sha256": data_pin.to_string(),
         "rows": rows.len(), "variants": VARIANT_NAMES, "correct": correct,
+        "trace_parts": trace_parts,
+        "trace_format": {
+            "magic": "HCPABT01", "header_bytes": 12,
+            "header_row_count": "little-endian u32 rows in this part",
+            "max_rows_per_part": trace_parts::ROWS_PER_PART,
+            "row_record_bytes": trace_parts::ROW_BYTES,
+            "row_index": "little-endian u32 original global index",
+            "entries_per_row": trace_parts::ENTRIES_PER_ROW,
+            "values_per_entry": trace_parts::VALUES_PER_ENTRY,
+            "value_encoding": "original f32 little-endian bits",
+            "entry_order": "step-major then cell-major",
+            "fields": ["drive", "voltage", "filtered", "raw_base", "reduced_base", "bump", "original_output"]
+        },
         "confusion_truth_then_prediction": confusion,
         "paired_correctness_original_then_ablation": paired_correctness,
         "class_disagreements_from_original": changed_classes,

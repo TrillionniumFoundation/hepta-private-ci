@@ -1,0 +1,112 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Blocking waiting for file lock on package cache
+warning: patch `imbl v6.1.0 (/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling codex-hepta-neuron v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 10.03s
+────────────
+ Nextest run ID 0e43a519-0e81-4366-a317-d1976b5f74b5 with nextest profile: local
+    Starting 10 tests across 1 binary
+        PASS [   0.003s] ( 1/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::incomplete_stream_cannot_return_completed_metadata
+  stdout ───
+
+    running 1 test
+    test trace_parts::tests::incomplete_stream_cannot_return_completed_metadata ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 2/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::one_row_preserves_exact_record_and_header
+  stdout ───
+
+    running 1 test
+    TRACE_PARTS_BOUNDARY rows=1 parts=1 raw_record_bytes=5380 reconstructed_exact=true metadata_exact=true
+    test trace_parts::tests::one_row_preserves_exact_record_and_header ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 3/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation tests::csv_uses_original_seventeenth_label_and_rejects_invalid_rows
+  stdout ───
+
+    running 1 test
+    test tests::csv_uses_original_seventeenth_label_and_rejects_invalid_rows ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 4/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation tests::frozen_scalar_rows_match_production_without_using_scalar_classes_as_labels
+  stdout ───
+
+    running 1 test
+    test tests::frozen_scalar_rows_match_production_without_using_scalar_classes_as_labels ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 5/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::zero_rows_create_no_trace_files
+  stdout ───
+
+    running 1 test
+    TRACE_PARTS_BOUNDARY rows=0 parts=0 raw_record_bytes=0 reconstructed_exact=true metadata_exact=true
+    test trace_parts::tests::zero_rows_create_no_trace_files ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 6/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::invalid_order_shape_and_overrun_do_not_publish_extra_records
+  stdout ───
+
+    running 1 test
+    test trace_parts::tests::invalid_order_shape_and_overrun_do_not_publish_extra_records ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 7/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::existing_part_is_not_overwritten_and_io_failure_is_terminal
+  stdout ───
+
+    running 1 test
+    test trace_parts::tests::existing_part_is_not_overwritten_and_io_failure_is_terminal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+
+        PASS [   0.036s] ( 8/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::row_513_starts_second_part_with_global_index
+  stdout ───
+
+    running 1 test
+    TRACE_PARTS_BOUNDARY rows=513 parts=2 raw_record_bytes=2759940 reconstructed_exact=true metadata_exact=true
+    test trace_parts::tests::row_513_starts_second_part_with_global_index ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.03s
+
+
+        PASS [   0.046s] ( 9/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::exact_512_boundary_uses_one_part
+  stdout ───
+
+    running 1 test
+    TRACE_PARTS_BOUNDARY rows=512 parts=1 raw_record_bytes=2754560 reconstructed_exact=true metadata_exact=true
+    test trace_parts::tests::exact_512_boundary_uses_one_part ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.04s
+
+
+        PASS [   0.218s] (10/10) codex-hepta-neuron::example/hcsn_pen_phase_ablation trace_parts::tests::full_3498_synthetic_records_reconstruct_in_seven_parts
+  stdout ───
+
+    running 1 test
+    TRACE_PARTS_BOUNDARY rows=3498 parts=7 raw_record_bytes=18819240 reconstructed_exact=true metadata_exact=true
+    test trace_parts::tests::full_3498_synthetic_records_reconstruct_in_seven_parts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.21s
+
+
+────────────
+     Summary [   0.218s] 10 tests run: 10 passed, 0 skipped

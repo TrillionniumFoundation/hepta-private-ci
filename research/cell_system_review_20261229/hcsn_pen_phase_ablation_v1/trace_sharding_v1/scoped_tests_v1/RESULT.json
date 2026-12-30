@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.hcsn-pen-trace-sharding.actual-scoped-test.v1",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "base_final_receipt_sha256": "ab33a87f1b0806452a181160df5d54c94df6347c5d82a42480b4626ded2cd7d2",
+  "host": "rog",
+  "cwd": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--example",
+    "hcsn_pen_phase_ablation",
+    "--success-output",
+    "immediate"
+  ],
+  "settings": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target"
+  },
+  "source_records": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "git_blob": "5afd6e4907b7e84cec561c3e48faf5cef76c19d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 10048,
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "git_blob": "df47693f97347b2338eb64f2ca19469611357c32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "bytes": 2112,
+      "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a",
+      "git_blob": "1e7f2f11c2f2663088a336e92ab47d908c6cd036"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs",
+      "bytes": 4063,
+      "sha256": "5b1dbebe93cc901e877989393935437709cbfe149cc7d57544b2d2ede5be3283",
+      "git_blob": "b48cbb28d7875b0813d46ed75733ba3e65dd1aa5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "bytes": 5544,
+      "sha256": "e0b8762de8c50a2a65ff7b9e287839602190c8e2fb8fe24b585a7e9905969d48",
+      "git_blob": "1fe7d22428dcb7ad2b6ab02b18b7f35f8c20c9cd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 18447,
+      "sha256": "7a8f23651294665d7f07aea5e108ddd3e72ba9f1b6c5675919823ce9bd88adc1",
+      "git_blob": "b604c2ce37a58920c7d7cc322a76c644888a2d5f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "bytes": 5770,
+      "sha256": "6fba223f69e7d575c8b82a0b192f66752ae6e0f79389b9c0cc28d155e9659708",
+      "git_blob": "783fb4da180b4edf500898da86efbf7a3264af6d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "git_blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "git_blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed"
+    }
+  ],
+  "started_at_utc": "2026-12-30T01:34:21.485870+00:00",
+  "formal_3498_sample_scientific_run": false,
+  "synthetic_3498_storage_boundary_test": true,
+  "return_code": 0,
+  "elapsed_ns": 10505378945,
+  "finished_at_utc": "2026-12-30T01:34:31.991466+00:00",
+  "stdout.txt": {
+    "path": "stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "stderr.txt": {
+    "path": "stderr.txt",
+    "bytes": 5544,
+    "sha256": "0bf6932d34a46facc884a084d88cbddd3e9416bee105687655702d047ab3d095",
+    "git_blob": "2aa696e086d739d7afda1a2937d1dc6980cf4b3a"
+  },
+  "TESTED_SOURCE.zip": {
+    "path": "TESTED_SOURCE.zip",
+    "bytes": 31127,
+    "sha256": "7122182b22f083a1bf5e4495408813ceffee7c9e16de11c08bc8b4793bf280de",
+    "git_blob": "e274dac651add81c46ff785f9f18005b326da168"
+  }
+}

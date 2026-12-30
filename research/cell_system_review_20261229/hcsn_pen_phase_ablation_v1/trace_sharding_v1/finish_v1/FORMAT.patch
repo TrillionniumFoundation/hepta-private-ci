@@ -1,0 +1,124 @@
+--- tested/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs
+@@ -40,7 +40,10 @@
+ impl TracePartsWriter {
+     pub fn new(directory: &Path, expected_rows: usize) -> io::Result<Self> {
+         if u32::try_from(expected_rows).is_err() {
+-            return Err(io::Error::new(io::ErrorKind::InvalidInput, "trace row count exceeds u32"));
++            return Err(io::Error::new(
++                io::ErrorKind::InvalidInput,
++                "trace row count exceeds u32",
++            ));
+         }
+         Ok(Self {
+             directory: directory.to_path_buf(),
+@@ -57,7 +60,10 @@
+             return Err(io::Error::other("trace writer failed"));
+         }
+         if index != self.next_row || index >= self.expected_rows || trace.len() != ENTRIES_PER_ROW {
+-            return Err(io::Error::new(io::ErrorKind::InvalidInput, "trace row order or shape mismatch"));
++            return Err(io::Error::new(
++                io::ErrorKind::InvalidInput,
++                "trace row order or shape mismatch",
++            ));
+         }
+         // I/O errors poison this writer; partial parts are never returned as complete.
+         self.failed = true;
+@@ -72,14 +78,19 @@
+                 format: FORMAT,
+             };
+             let mut writer = BufWriter::new(
+-                OpenOptions::new().write(true).create_new(true)
++                OpenOptions::new()
++                    .write(true)
++                    .create_new(true)
+                     .open(self.directory.join(&metadata.filename))?,
+             );
+             writer.write_all(FORMAT.as_bytes())?;
+             writer.write_all(&metadata.rows.to_le_bytes())?;
+             self.current = Some(OpenPart { metadata, writer });
+         }
+-        let part = self.current.as_mut().ok_or_else(|| io::Error::other("trace part missing"))?;
++        let part = self
++            .current
++            .as_mut()
++            .ok_or_else(|| io::Error::other("trace part missing"))?;
+         part.writer.write_all(&(index as u32).to_le_bytes())?;
+         for entry in trace {
+             for value in entry {
+@@ -87,9 +98,13 @@
+             }
+         }
+         self.next_row += 1;
+-        let complete = self.next_row == part.metadata.first_row as usize + part.metadata.rows as usize;
++        let complete =
++            self.next_row == part.metadata.first_row as usize + part.metadata.rows as usize;
+         if complete {
+-            let mut part = self.current.take().ok_or_else(|| io::Error::other("trace part missing"))?;
++            let mut part = self
++                .current
++                .take()
++                .ok_or_else(|| io::Error::other("trace part missing"))?;
+             part.writer.flush()?;
+             part.writer.get_ref().sync_all()?;
+             if part.writer.get_ref().metadata()?.len() != part.metadata.bytes {
+--- tested/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs
+@@ -28,14 +28,25 @@
+ }
+ 
+ fn row_trace(index: usize) -> Vec<[f32; 7]> {
+-    (0..192).map(|entry| {
+-        std::array::from_fn(|field| {
+-            // Raw storage tests include signed zero and NaN payloads.
+-            let special = [0, 0x8000_0000, 0x3f80_0000, 0x7f80_0000, 0x7fc0_0001, 1, 0xff80_0000];
+-            let bits = special[field] ^ (index as u32).wrapping_mul(0x0001_0001) ^ (entry as u32);
+-            f32::from_bits(bits)
++    (0..192)
++        .map(|entry| {
++            std::array::from_fn(|field| {
++                // Raw storage tests include signed zero and NaN payloads.
++                let special = [
++                    0,
++                    0x8000_0000,
++                    0x3f80_0000,
++                    0x7f80_0000,
++                    0x7fc0_0001,
++                    1,
++                    0xff80_0000,
++                ];
++                let bits =
++                    special[field] ^ (index as u32).wrapping_mul(0x0001_0001) ^ (entry as u32);
++                f32::from_bits(bits)
++            })
+         })
+-    }).collect()
++        .collect()
+ }
+ 
+ fn round_trip(row_count: usize) -> Result<(), Box<dyn Error>> {
+@@ -72,7 +83,10 @@
+         assert_eq!(bytes.len() as u64, part.bytes);
+         assert!(bytes.len() < 4 * 1024 * 1024);
+         for (offset, record) in bytes[12..].chunks_exact(5380).enumerate() {
+-            assert_eq!(u32::from_le_bytes(record[..4].try_into()?), (first_row + offset) as u32);
++            assert_eq!(
++                u32::from_le_bytes(record[..4].try_into()?),
++                (first_row + offset) as u32
++            );
+         }
+         reconstructed.extend_from_slice(&bytes[12..]);
+         first_row += count;
+@@ -80,7 +94,11 @@
+     assert_eq!(first_row, row_count);
+     assert_eq!(reconstructed, expected);
+     assert_eq!(fs::read_dir(&directory.0)?.count(), parts.len());
+-    println!("TRACE_PARTS_BOUNDARY rows={row_count} parts={} raw_record_bytes={} reconstructed_exact=true metadata_exact=true", parts.len(), reconstructed.len());
++    println!(
++        "TRACE_PARTS_BOUNDARY rows={row_count} parts={} raw_record_bytes={} reconstructed_exact=true metadata_exact=true",
++        parts.len(),
++        reconstructed.len()
++    );
+     Ok(())
+ }
+ 

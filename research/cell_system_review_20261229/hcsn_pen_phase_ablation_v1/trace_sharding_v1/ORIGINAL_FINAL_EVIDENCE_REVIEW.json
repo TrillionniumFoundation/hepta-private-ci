@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.hcsn-pen-phase-original-final-evidence-review.v1",
+  "scope": "Read-only closure of root's original 408-test execution and final three-source formatting; separate from the later trace-sharding changes and 10-test run.",
+  "reviewer": "neuroscience_research",
+  "result": {
+    "bytes": 3266,
+    "sha256": "53fdcd5207e278fcc66645f573267f7d094fa54877fa616feb818031a02e9aa6",
+    "passed": 408,
+    "skipped": 0,
+    "nextest_seconds": "6.764",
+    "outer_seconds": "18.9619960370037",
+    "job_id": "1a2c48444f1-49c7-1bba4"
+  },
+  "tested_source": {
+    "bytes": 27182,
+    "sha256": "894958b89891a0189260fbb86c4c6ba8acb428503761350fa6d18b09a171feff",
+    "members": 8
+  },
+  "stderr": {
+    "bytes": 174907,
+    "sha256": "07ce01d5c6eb8cc5e7e996e6f4b39c4c26fa33c1b7fdc585a2a4d7ae6a4ce29b"
+  },
+  "finish": {
+    "bytes": 3519,
+    "sha256": "ab33a87f1b0806452a181160df5d54c94df6347c5d82a42480b4626ded2cd7d2",
+    "fix_return_code": 0,
+    "fix_changes": [],
+    "fmt_return_code": 0,
+    "format_patch_bytes": 10208,
+    "format_patch_sha256": "57687e608315442cdb47610a8d52cfd40b7ada86afd13f8ffe2ca99e255f1207",
+    "final_source_members": 3,
+    "test_rerun_after_finish": false
+  },
+  "checks": [
+    "Actual original result and final receipt read from ROG and restored exact bytes.",
+    "All 8 tested ZIP members checked against reported length/SHA256; original model and row-fixture binary identities included.",
+    "All 3 final ZIP members checked and the entire FORMAT.patch reconstructed byte for byte from the tested and final ZIPs.",
+    "Complete diff read: only layout, trailing comma and final blank line changes; no observed semantic change.",
+    "The two new example tests are actually PASS in the original stderr; no formal 3498-row ablation is claimed by that execution."
+  ],
+  "limits": [
+    "No rerun of the original 408 tests by this review.",
+    "The later author-run scoped 10 tests, including the old two fixture tests, are separately identified and not attributed to this original execution.",
+    "Original pre-sharding source review remains unchanged; this record binds only its original final version."
+  ]
+}

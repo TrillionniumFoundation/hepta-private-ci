@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.pen-trace-sharding-final-format-binding.v1",
+  "initial_review_sha256": "ffe79e8c837804d2e6d8a7d15097820f543c5dc2b74e110b1bc69b080863c559",
+  "scope": "Only the complete 5366-byte post-test FORMAT.patch and current three source identities were read. No test or model was executed, and original review is unchanged.",
+  "format_patch": {
+    "path": "review/finish_v1/FORMAT.patch",
+    "bytes": 5366,
+    "sha256": "5ce2cce5ad144b6070feaa06a8d389e41ebcd22621f2e036918241188db8b97f"
+  },
+  "files": [
+    {
+      "path": "hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "change": "unchanged from initial read"
+    },
+    {
+      "path": "hcsn_pen_phase_ablation/trace_parts.rs",
+      "bytes": 4301,
+      "sha256": "efe7f18c212d5c62735b5589fffd32cc5708426b55f7ab54c133b4b8fca25edc",
+      "change": "line layout and trailing commas"
+    },
+    {
+      "path": "hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "bytes": 5845,
+      "sha256": "fad2dbfbeb1221fc4d0d5ee0fa4b34d1c15949af3417cd8e61735f09f2af4043",
+      "change": "line layout and trailing commas"
+    }
+  ],
+  "conclusion": "The reviewed full formatting diff introduces no observed behavior change; the limited initial source-review conclusion carries to these final identities.",
+  "limitations": [
+    "Author-reported 10 tests are not independent execution by this reviewer.",
+    "No byte-for-byte patch reconstruction from the tested ZIP was performed by this reviewer in this addendum.",
+    "The initial review's partial-file and later artifact-hash limitations remain."
+  ]
+}

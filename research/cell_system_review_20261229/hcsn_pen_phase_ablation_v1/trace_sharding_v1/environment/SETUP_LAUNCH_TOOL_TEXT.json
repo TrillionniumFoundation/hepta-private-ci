@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport subprocess,json,hashlib\norigin=Path('/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2')\np=Path('/var/tmp/hepta-rsi-1596-recovery/pen-trace-sharding-22e2-v1')\ne=Path('/var/tmp/hepta-rsi-1596-recovery/pen-trace-sharding-22e2-v1-evidence');e.mkdir(exist_ok=False)\ncommands=[['git','-C',str(origin),'worktree','add','--detach','--no-checkout',str(p),'22e2aa9fac5d6c4aa230210d52a49c5645db86cc'],['git','-C',str(p),'sparse-checkout','set','codex-rs','scripts','docs']]\nreceipts=[]\nfor c in commands:\n r=subprocess.run(c,capture_output=True,text=True);receipts.append({'command':c,'return_code':r.returncode,'stdout':r.stdout,'stderr':r.stderr});(e/'WORKTREE_SETUP.json').write_text(json.dumps(receipts,indent=2)+'\\n');assert r.returncode==0,receipts[-1]\nprint(json.dumps({'worktree':str(p),'evidence':str(e),'instructions':[str(x) for x in (p/'codex-rs/hepta-neuron').rglob('AGENTS.md')],'head':subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip(),'setup_records':receipts}))\n"
+    ],
+    "created_unix_ms": 1798594111608,
+    "cwd": "/var/tmp/hepta-rsi-1596-recovery",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c4902878-49c7-1bd3b",
+    "idempotency_key": "neuro-pen-trace-sharding-isolated-worktree-20261229-v1",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c4902878-49c7-1bd3b",
+    "request_digest": "8498ff271e3479ad3820bcdf877034e7ad9f0287518c80c01401a06ff41bc7a8",
+    "request_fingerprint": 9554667152942070189,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c4902878-49c7-1bd3b"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a2c4902878-49c7-1bd3b",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}
