@@ -1,0 +1,83 @@
+{
+  "schema": "pft-gelu-synthetic-qualification-v1",
+  "scope": "Synthetic inputs only; no Fashion data, no private real-model tensors, no fitting or candidate selection.",
+  "source_files": {
+    "tools/parameter_field/gelu_scorer.py": "75cdce8259112766a83bf6854e26c7008c3b584e3415a59b80363b6f06cae24a",
+    "tools/parameter_field/test_gelu_scorer.py": "2754c1f2fced168721376cda7345f1a54bc6cea9b9f98b32453e95bbe6577ba5"
+  },
+  "unit_tests_passed": 7,
+  "unit_tests_skipped": 1,
+  "native_float32_qualification": "not executed: Torch unavailable locally",
+  "jacobian_max_abs_error_vs_central_difference": 8.384972403907565e-11,
+  "taylor_random_records": [
+    {
+      "max_abs_remainder": 0.05671346901442287,
+      "min_analytic_bound_slack": 0.016560979598611986,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.10271226557371543,
+      "min_analytic_bound_slack": 0.06306468378897263,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.14378923787393827,
+      "min_analytic_bound_slack": 0.03124698859697375,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.07661139824268329,
+      "min_analytic_bound_slack": 0.060719954173984625,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.11716871726268774,
+      "min_analytic_bound_slack": 0.03670450076055252,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.12585802287900888,
+      "min_analytic_bound_slack": 0.022843400394310903,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.08120670270905289,
+      "min_analytic_bound_slack": 0.04025623002159953,
+      "all_rows_within_bound": true
+    },
+    {
+      "max_abs_remainder": 0.19549969896598263,
+      "min_analytic_bound_slack": 0.024725813141376285,
+      "all_rows_within_bound": true
+    }
+  ],
+  "basis_gauge_control": {
+    "max_abs_physical_delta_error": 1.1102230246251565e-16,
+    "max_abs_logits_error": 1.1102230246251565e-16,
+    "original_adapter_delta_norm": 1.0286138793564519,
+    "transformed_adapter_delta_norm": 11.626860445287287,
+    "original_physical_delta_norm": 0.5299504747038536,
+    "transformed_physical_delta_norm": 0.5299504747038536
+  },
+  "actual_width_oracle": {
+    "observations": 42,
+    "input_features": 768,
+    "body_coordinates": [
+      2,
+      42
+    ],
+    "head_basis_columns": 46,
+    "total_coordinates": 130,
+    "passed": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "measurement_wall_seconds_excluding_unit_test_run": 0.009114001004491001,
+  "interval_certification": false,
+  "population_quality_evaluated": false,
+  "global_optimality_claimed": false,
+  "unit_tests_discovered": 8
+}

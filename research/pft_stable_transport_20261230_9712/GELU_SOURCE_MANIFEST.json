@@ -1,0 +1,39 @@
+{
+  "schema": "pft-gelu-prototype-source-v1",
+  "stage": "synthetic qualification only; no real-model results",
+  "files": [
+    {
+      "path": "tools/parameter_field/gelu_scorer.py",
+      "bytes": 11107,
+      "sha256": "75cdce8259112766a83bf6854e26c7008c3b584e3415a59b80363b6f06cae24a"
+    },
+    {
+      "path": "tools/parameter_field/test_gelu_scorer.py",
+      "bytes": 8092,
+      "sha256": "2754c1f2fced168721376cda7345f1a54bc6cea9b9f98b32453e95bbe6577ba5"
+    }
+  ],
+  "entry": "python3 -m unittest tools.parameter_field.test_gelu_scorer -v",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "dependencies": [
+    "Python >= 3.10",
+    "NumPy",
+    "SciPy",
+    "Torch CPU for separate native float32 test"
+  ],
+  "local_test_accounting": {
+    "discovered": 8,
+    "passed": 7,
+    "skipped_native_torch": 1
+  },
+  "independent_read_review": {
+    "agent": "inverse_theory",
+    "conclusion": "No deterministic mathematical defect found in Jacobian, remainder bound, containing QR spaces, anchored baseline and stored physical update accounting.",
+    "remaining_caller_obligation": "Stored deltas use cast baseline as their center; nonzero cast drift must be accounted separately. Group centering must act on scores, Jacobian and targets alike."
+  },
+  "synthetic_qualification_sha256": "1dcb8fee813ebff331bcc8dda5cf4f367197d03fb4319befed90b1a9441cd7d5",
+  "native_gate": "Import Torch explicitly and require zero skipped tests before claiming native qualification; do not substitute NumPy float64 for Torch float32."
+}
