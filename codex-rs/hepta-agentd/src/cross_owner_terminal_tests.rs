@@ -11,6 +11,8 @@ use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_types::FixedQ32;
 use std::sync::Arc;
 
+#[path = "cognitive_ranker_admission_tests.rs"]
+mod cognitive_ranker_admission_tests;
 #[path = "cross_owner_terminal_test_evaluation.rs"]
 mod evaluation;
 #[path = "cross_owner_terminal_test_fixture.rs"]

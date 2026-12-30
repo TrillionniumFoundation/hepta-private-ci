@@ -403,6 +403,27 @@ pub(super) fn qualify(
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
 ) {
+    qualify_with_predecessor(
+        root,
+        candidate,
+        dataset,
+        snapshot,
+        signing,
+        digest("baseline-model"),
+    )
+}
+
+pub(super) fn qualify_with_predecessor(
+    root: &Path,
+    candidate: &crate::SharedTerminalCandidateV1,
+    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
+    snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
+    signing: &super::owners::Signing,
+    predecessor_digest: Digest32,
+) -> (
+    ProductQualificationReceiptV1,
+    VerifiedSelfEvolutionSelectionV1,
+) {
     let additional =
         additional_observation(root, candidate.artifact(), dataset.snapshot.dataset_digest);
     let mut fixture = fixture(candidate.artifact(), dataset.snapshot.dataset_digest);
@@ -533,7 +554,7 @@ pub(super) fn qualify(
     );
     let policy = SelfEvolutionSelectionPolicyV1 {
         no_change_baseline_id: id("baseline"),
-        no_change_baseline_digest: digest("baseline-model"),
+        no_change_baseline_digest: predecessor_digest,
         minimum_dataset_records: 2,
         minimum_future_window_micros: minimum,
     };
@@ -541,7 +562,7 @@ pub(super) fn qualify(
         selection_id: id("recipient-independent-selection"),
         predecessor_id: id("baseline"),
         predecessor_generation: codex_hepta_types::Generation::new(1).expect("generation"),
-        predecessor_artifact_digest: digest("baseline-model"),
+        predecessor_artifact_digest: predecessor_digest,
         candidate_id: candidate.artifact().artifact_id.clone(),
         candidate_generation: candidate.artifact().generation,
         candidate_artifact_digest: candidate.artifact().artifact_digest,
