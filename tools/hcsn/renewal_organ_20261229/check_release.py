@@ -153,6 +153,17 @@ def check():
         cm = arm["confusion"]
         require(sum(map(sum,cm)) == 700 and
                 sum(row[i] for i,row in enumerate(cm)) == arm["correct"], "language totals")
+    clock = records["clock_joint"]
+    require(clock["reference_cases"] == 36 and clock["checkpoint_cases"] == 216 and
+            clock["max_reference_l1"] < 1e-12 and clock["max_bound_fraction"] <= 1 and
+            clock["materialized"]["rate_readout"]["calls"] == 8 and
+            clock["materialized"]["altered_record_rejected"], "shared-clock replay")
+    for k, ix in (("hia_project",0),("hia_project_margin",227)):
+        project = records[k]
+        require(project["sample"] == ix and project["q24"]["correct"] == (ix == 0) and
+                all(sha(n) == val for n,val in project["sources"].items()) and
+                project["native_summary"]["matrix_sites"] == len(project["sites"]) == 98 and
+                project["native_summary"]["exact_affine_outputs"] == 198720, k)
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
