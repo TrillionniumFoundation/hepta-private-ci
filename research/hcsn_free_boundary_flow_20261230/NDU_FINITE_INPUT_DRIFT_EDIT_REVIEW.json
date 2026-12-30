@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.ndu-finite-input-drift-edit-independent-review.v1",
+  "reviewer": "rollover_theory",
+  "source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_FINITE_INPUT_DRIFT_EDIT.zh.md",
+    "bytes": 16882,
+    "lines": 428,
+    "sha256": "7c55acf5336a00a2aea12953603a1c3070f6196b25040104a11b9e0748188b7e"
+  },
+  "review": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_FINITE_INPUT_DRIFT_EDIT_REVIEW.zh.md",
+    "bytes": 7978,
+    "lines": 148,
+    "sha256": "c473981ef83a5c8202dca1614e67d0e090726eb9edd5c3364f489d96372abc2f"
+  },
+  "verdict": "no_must_fix_findings; frozen_conditional_theory_publishable",
+  "full_source_reviewed": true,
+  "verified_claims": [
+    "Fixed finite input probabilities and fixed deterministic input-dependent L2 features with shared weights.",
+    "Conditional Gaussian score and conditional Hessian subtraction preserved before averaging.",
+    "Mean bounds by conditional Gaussian moments and Jensen without treating mixture as one Gaussian.",
+    "Variance uses two independent whole input/path copies and retains between-input variance.",
+    "LF/BF/BU unchanged with weighted Gram and correct risk/root outer-product signs.",
+    "Weighted Gram kernel intersection over positive-probability support and gradient kernel annihilation.",
+    "Pseudoinverse representative versus full kernel-equivalence class under box constraints.",
+    "Actual weighted Gram in box geometry, protected subspace and finite-response remainder.",
+    "Actual parameter increments and conditional moment/gradient inclusion requirements.",
+    "No assumption of independent cell marginals and no real checkpoint payoff identity inferred."
+  ],
+  "must_fix_findings": [],
+  "remaining_limits": [
+    "Joint target gain need not improve every input or unseen distributions.",
+    "Finite inputs do not make conditional path expectations exact finite-sample quantities.",
+    "Predictable random features require a separate proof; Gaussian phi(1) constants are not automatically inherited.",
+    "No actual original-task gradient enclosure or new edit evaluated."
+  ],
+  "activities": {
+    "scientific_evaluations": 0,
+    "scientific_module_imports": 0,
+    "oracle_calls": 0,
+    "forward_calls": 0,
+    "fits": 0,
+    "training_calls": 0,
+    "native_calls": 0,
+    "parameter_writes": 0,
+    "remote_pushes": 0
+  }
+}
