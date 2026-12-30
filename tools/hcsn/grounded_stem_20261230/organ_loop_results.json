@@ -1,0 +1,792 @@
+{
+  "budget_calls": 24,
+  "budget_traps": 0,
+  "external_actions": 0,
+  "lock": "eef4846477a9b704f315e9ad983e7d9e3e9f636fde56a825b659d2c64e322795",
+  "organ": "31e325f2332679fc57b1675d8ae7973bf2b464cddbeefe9840bae906a30d833e",
+  "outcome_counts": {
+    "absent_target": {
+      "completed": 6
+    },
+    "normal": {
+      "completed": 6
+    },
+    "without_head": {
+      "completed": 6
+    },
+    "wrong_row": {
+      "completed": 6
+    }
+  },
+  "plans": [
+    {
+      "case": 0,
+      "cell_count": 40,
+      "chain": "618ddd5dbbdacb27b3288b35b1a2db8fcbeb27c1090aebc04fe965250a80e0ae",
+      "completed": true,
+      "first": {
+        "left": 755037,
+        "physical": "c32ba88147dce258d2fe227a81a3525a07da1049ce933d2cfb17da37f603cc4e",
+        "receipt": "9921952d6ac77df263d7ddbdb41a7831b284efa4d7379a11deca4e5d9e6e1f1d",
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "intended": "36fc23c41fd1b3887a9f00e1782e4cf7714c45ca130a1608d5223d10b8004173",
+      "mode": "normal",
+      "remaining": 441754,
+      "restored": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "row_match": true,
+      "saved": "36fc23c41fd1b3887a9f00e1782e4cf7714c45ca130a1608d5223d10b8004173",
+      "selection": {
+        "error": 1.306082877960968e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 4,
+        "projection": "d10b9fa621fea15d10abd11d12fd1b85d8997daaf9ec1f4a49b863afd2d49675",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 441754,
+        "physical": "72f585d6be8509ddb8faa00dcbe3684e8edefb7cc06a5b878fed1cbe64ab2f76",
+        "receipt": "893bf1c438e3dd6559ef76e63b4b6702a2307dfa3a770a2b752707143a8cfb84",
+        "state": [
+          1,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 0,
+      "cell_count": 40,
+      "chain": "50629e5aba5bf6f18eac5020c8089a9233af33d1e6b7f15cfd2b83ae20caba29",
+      "completed": true,
+      "first": {
+        "left": 755292,
+        "physical": "b4758fe1c8d63921b53e7f4c2213dcd89bb12c8c1e4ac91730981aa01665471a",
+        "receipt": "f8192bbf15139aeb5799c4ad54ff79aa09b3c037be44a76d9fb7b0820bc43f3f",
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "intended": "36fc23c41fd1b3887a9f00e1782e4cf7714c45ca130a1608d5223d10b8004173",
+      "mode": "wrong_row",
+      "remaining": 442009,
+      "restored": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "row_match": false,
+      "saved": "32677f78339076eb8552b7e0cb3b29b4caf512b597b302dc6e2d5776e16dc1bb",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 10,
+        "projection": "124a36332d57587702110584e72163ccd09ad5f05fc8280f31852a146ab4d73d",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 442009,
+        "physical": "72f585d6be8509ddb8faa00dcbe3684e8edefb7cc06a5b878fed1cbe64ab2f76",
+        "receipt": "ef5b8309ed8aac514c2465333a1baf14cf9d397c77d0b6cdcc740469c6561148",
+        "state": [
+          1,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 0,
+      "completed": true,
+      "initial": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 0,
+      "completed": true,
+      "initial": "98239175a0ba8396e9da4d8b317e04d4b3688fe7210bd063e06833b66894f6fb",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    },
+    {
+      "case": 1,
+      "cell_count": 40,
+      "chain": "a94a5ada2d1685a688bbc0e35af0b1fe49b800823f9d659aef84be5b57661029",
+      "completed": true,
+      "first": {
+        "left": 755858,
+        "physical": "a094a2bbff7af956713b5b49c0812e1b388e6310ee3b2363d8507bcc99d926ed",
+        "receipt": "58a6cab8023e996651bb1f6114e194877df3e9ff62479622f94448ed9787d450",
+        "state": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "intended": "62eb1452a1ed021b37646f9dc506257893df656ae8e93a277e2827537105b7bc",
+      "mode": "normal",
+      "remaining": 444249,
+      "restored": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "row_match": true,
+      "saved": "62eb1452a1ed021b37646f9dc506257893df656ae8e93a277e2827537105b7bc",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 16,
+        "projection": "4b5d9729ed9d3f6f829fb01e24bca40a61333d231e55b53dcfe3bfe0b2ab5e43",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 444249,
+        "physical": "67d522275b4bf4ea9b31d19c6194af436434171548935c0289357e73518fb66c",
+        "receipt": "160ccbedfe097210bf84273c99f16d9660386de777b9c05b65dc04d58d58d7fa",
+        "state": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "cell_count": 40,
+      "chain": "8071e4111869b8f49d91eed8cb250826910c2f2fd887447ab2367d3b20718064",
+      "completed": true,
+      "first": {
+        "left": 756128,
+        "physical": "9020f7b6d7f2fe5636aa1c3547841c209a255dae3a19db35758f03ba266a54d5",
+        "receipt": "0d66e0efc28084bbbc08e30d60dc872c389d37f7c8dce2122cb3a46b8fa5d46c",
+        "state": [
+          1,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "intended": "62eb1452a1ed021b37646f9dc506257893df656ae8e93a277e2827537105b7bc",
+      "mode": "wrong_row",
+      "remaining": 444519,
+      "restored": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "row_match": false,
+      "saved": "85aa759d51c2fcb705b2a44a4840223a0b0dca1e8e125522dd646ddda39822b7",
+      "selection": {
+        "error": 1.391511042503346e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 7,
+        "projection": "8caff8313617ed146b73ab7efaa792b385bf9840a296be279c4b7c4967f373d1",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 444519,
+        "physical": "67d522275b4bf4ea9b31d19c6194af436434171548935c0289357e73518fb66c",
+        "receipt": "abeb332e3c183c33a4afa1d0bc00d2b617e7e8225b1848e2fd92c8f4e9165820",
+        "state": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "completed": true,
+      "initial": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 1,
+      "completed": true,
+      "initial": "2bc543756ac214b651c44a8dafa2f5a6b0fd0a52f8814e425e02bbd438b2a012",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    },
+    {
+      "case": 2,
+      "cell_count": 40,
+      "chain": "6442592a94b8702cf863383363eb16abba45dfbc9c54955db8f181369de080ff",
+      "completed": true,
+      "first": {
+        "left": 787997,
+        "physical": "b2897ac7f311bc60329b735e4492fba1d9155aa7c4d1934dadd01c8791d551cf",
+        "receipt": "10125658fd4149eb4cbc615f20f36f04b24142b55ecfaae05ddcead89bbab8c7",
+        "state": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "intended": "3c20ec49128699a5eace484419cbd976d57065b3512545d52bc030cc190f19cd",
+      "mode": "normal",
+      "remaining": 520139,
+      "restored": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "row_match": true,
+      "saved": "3c20ec49128699a5eace484419cbd976d57065b3512545d52bc030cc190f19cd",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 8,
+        "projection": "3675f09b103617ba0e2c53aa6d2ef48ad1e89a0e9890b11509f855d75f36465c",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 520139,
+        "physical": "5b11608fef64684738e8fb2b1ead20105d2c61202731fb61d77bde613065f02c",
+        "receipt": "1eb5126b819ee73bb745a3a69494ace86ab97c9f2a54d77f70ad0c53b5b46de0",
+        "state": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "cell_count": 40,
+      "chain": "9a32d1db064174aa34b6f93709f033c15ea8f3da552ddfc1d90c0d8c331f676c",
+      "completed": true,
+      "first": {
+        "left": 780961,
+        "physical": "246997e2985c0ea77adc79928aa8c4cd11c0c555c56e96bd44b7de722f9776f0",
+        "receipt": "83c97713179e5ed5d8d3d97fca609780b4259fd2d45fe5a9b90793bc902c8c80",
+        "state": [
+          2,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "intended": "3c20ec49128699a5eace484419cbd976d57065b3512545d52bc030cc190f19cd",
+      "mode": "wrong_row",
+      "remaining": 513103,
+      "restored": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "row_match": false,
+      "saved": "dc3ace4229e8612f5b96209b00ea348326f5d6cbaff1c40a2faef87afe0fab6e",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 17,
+        "projection": "64f851c97588ec03d4680a3e7ed3cd3546b9dfee65f60b8b3787cb717c5f4f38",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 513103,
+        "physical": "5b11608fef64684738e8fb2b1ead20105d2c61202731fb61d77bde613065f02c",
+        "receipt": "dd276291ea3d80598bf7112b124b16b2ee7b2fc7ae90e63e636666aa96281a8f",
+        "state": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "completed": true,
+      "initial": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 2,
+      "completed": true,
+      "initial": "2804c5ab8cb5c5caf631666582643e71070bb4ba27fdf230d147e15927c25492",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    },
+    {
+      "case": 3,
+      "cell_count": 40,
+      "chain": "177155b0e5bf252c56546ab8e268f830247dded0c0d4fd5a284047945db137d2",
+      "completed": true,
+      "first": {
+        "left": 789493,
+        "physical": "4417500c10c8cda8a0b40ea0e474c63c710fe8534381da7dcf370da38d731df8",
+        "receipt": "344b8b70d421d95f4be1428074628a818deea917a2596b0adb2ad5feb9d5f8a2",
+        "state": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "intended": "aef96d72042cf61f475d75520139da00b9e35e2db09b5fe5d7dea3cb8882b9c0",
+      "mode": "normal",
+      "remaining": 524035,
+      "restored": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "row_match": true,
+      "saved": "aef96d72042cf61f475d75520139da00b9e35e2db09b5fe5d7dea3cb8882b9c0",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 0,
+        "projection": "c385e081c1c7df88d7bb33a494a0cf6655f54bbebbfd962c99697f1136adb2ee",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 524035,
+        "physical": "a0cbf3f84d80be692b962aa1b526a0083efeb4253619208617bc84f386e86dae",
+        "receipt": "6b4f40931b3894d2041601b757c5193a29e6e7c02da627f9872cec602fb9d43e",
+        "state": [
+          2,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "cell_count": 40,
+      "chain": "716c791b72ad2613dae7a1ab89524a91266941f8b0bedc08c822558c3e2c50f3",
+      "completed": true,
+      "first": {
+        "left": 782487,
+        "physical": "13d2e4f8bba59863b1d52c52234831c0e7173bd2ba44ba47cf71ad77ef743244",
+        "receipt": "5e85bab8fa94846de4d2b09100a6010f8ca6e27cf0443806a34db766ae3cb272",
+        "state": [
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "intended": "aef96d72042cf61f475d75520139da00b9e35e2db09b5fe5d7dea3cb8882b9c0",
+      "mode": "wrong_row",
+      "remaining": 517029,
+      "restored": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "row_match": false,
+      "saved": "0f920fef7d7f33dd4b3ec7f73d1e45344f0b94f89c342d5f166b7b3716c1e3be",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 3,
+        "projection": "ade6a18efc37cf6b1dd45f5d4860344e35be5776f2081fd529aa759dc14722f1",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 517029,
+        "physical": "a0cbf3f84d80be692b962aa1b526a0083efeb4253619208617bc84f386e86dae",
+        "receipt": "4f2d2808e948616199cace29d512564e1c578aa61d64ac5db474001ae6b75b90",
+        "state": [
+          2,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "initial": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 3,
+      "completed": true,
+      "initial": "4176bc866a6bb6589261962c7b7531c5a24ea4f4f981abb47af0b537b6b48821",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    },
+    {
+      "case": 4,
+      "cell_count": 40,
+      "chain": "05d67aa24aef2ba3023ed46ae8c176e96a712229ce6a7b64702e2cb25d2780c6",
+      "completed": true,
+      "first": {
+        "left": 766907,
+        "physical": "772351e521d0d096f9abd758cd0cc0707e146709e00068991f1b61601d327620",
+        "receipt": "8e56ce6609a71c5b5d5f8499b7505b546bb797d2537ba41f09e6c1d783b12069",
+        "state": [
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "intended": "2ab1b55b7bc333f040f550e3994ba28a3c72928ed68a9d5a884b80c089793f98",
+      "mode": "normal",
+      "remaining": 483157,
+      "restored": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "row_match": true,
+      "saved": "2ab1b55b7bc333f040f550e3994ba28a3c72928ed68a9d5a884b80c089793f98",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 16,
+        "projection": "4b5d9729ed9d3f6f829fb01e24bca40a61333d231e55b53dcfe3bfe0b2ab5e43",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 483157,
+        "physical": "945620a939f3343b1a4a3de84eb9daa1e3ec8cb1a7e9d7cc56900bf55b08cebf",
+        "receipt": "6d930906ee2ebe5a8683d8b655e982a041fa0f6f14e993a90df404e61d6c68ee",
+        "state": [
+          3,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "cell_count": 40,
+      "chain": "59c26998fcdb5c512c0cefac4c4bbb0b686da3aba5df2f3c46e99aad7088d400",
+      "completed": true,
+      "first": {
+        "left": 765488,
+        "physical": "e6093314df500f223978503da9866d62f79229b34d27f34463a6478a06e0ae70",
+        "receipt": "5a8ef9add3333b129fa08ca39f8ddf9ef0c63c75677d098cb23c58aeb2f5abdf",
+        "state": [
+          3,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "intended": "2ab1b55b7bc333f040f550e3994ba28a3c72928ed68a9d5a884b80c089793f98",
+      "mode": "wrong_row",
+      "remaining": 481738,
+      "restored": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "row_match": false,
+      "saved": "a1e11142dcb41d83dc5f04feb59e9a4990249e16d23aeed4658daf8bd3d49bb8",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 10,
+        "projection": "124a36332d57587702110584e72163ccd09ad5f05fc8280f31852a146ab4d73d",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 481738,
+        "physical": "945620a939f3343b1a4a3de84eb9daa1e3ec8cb1a7e9d7cc56900bf55b08cebf",
+        "receipt": "080679d9c05c2afc1b32c009ee0110d1a473a33a9ccef54be9bb77a19890bc87",
+        "state": [
+          3,
+          1,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "completed": true,
+      "initial": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 4,
+      "completed": true,
+      "initial": "e67da8feabe8cabe49ce4cae8cbf1d3e9dd939d905d879e1ee4a9b7ba93eeb77",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    },
+    {
+      "case": 5,
+      "cell_count": 40,
+      "chain": "bc59546f3dea64147cfdedaf0d35d4d0fd7e92b7ca71024c2186b7d80a5d0c82",
+      "completed": true,
+      "first": {
+        "left": 761463,
+        "physical": "67278f1616537337bc5076fc8970b65fa74f5ef739161f190c5fd8761b3a12ba",
+        "receipt": "ab652d851e7f6a4d020cc986259d0b92effa1ead6d8986b67e88052477299bde",
+        "state": [
+          3,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "intended": "8a6f722cc41e3b17cbc8982d70f324e354d738cd09f3cbe81e0add4d3373a0cf",
+      "mode": "normal",
+      "remaining": 473115,
+      "restored": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "row_match": true,
+      "saved": "8a6f722cc41e3b17cbc8982d70f324e354d738cd09f3cbe81e0add4d3373a0cf",
+      "selection": {
+        "error": 1.3439434942696948e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 5,
+        "projection": "732d75b07ea5726c335b3f299e5518c4cc0737ddc5638eef87d265904ff84b66",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 473115,
+        "physical": "af136dd05fc051f84d51e9f7985542da59e84158043e8793b8e07569a508668d",
+        "receipt": "bf9b3b527d9e04d167a3ea70e4ee2516a535ee1441a68009d4eed180445d5ea8",
+        "state": [
+          3,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "cell_count": 40,
+      "chain": "fcb14084d212c2b4ce36dd5f793f7b6e2d167014be548079b72dc683d993623c",
+      "completed": true,
+      "first": {
+        "left": 760045,
+        "physical": "6ec87b87977612eddf6e8dc37365c84609927668219776e7ddc3087d2f0bae20",
+        "receipt": "b6a25c2ff6f531facb5a03d9c7d47b5fab1d8cd147243b91252b13da73066e4e",
+        "state": [
+          3,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "formula_count": 10,
+      "grand_total_match": true,
+      "initial": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "intended": "8a6f722cc41e3b17cbc8982d70f324e354d738cd09f3cbe81e0add4d3373a0cf",
+      "mode": "wrong_row",
+      "remaining": 471697,
+      "restored": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "row_match": false,
+      "saved": "57b525f2b8cdbc39aa55eec49238466ee49ca8ecaf6cd867671644c4d48cca11",
+      "selection": {
+        "error": 1.3740057469568967e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": 11,
+        "projection": "bcf38b2053392474b1524ba53bfc89c3c1be840bcd06c9b375b81e9985d3b6ec",
+        "why": "chosen"
+      },
+      "stopped": false,
+      "undo_callback": false,
+      "withdrawn": {
+        "left": 471697,
+        "physical": "af136dd05fc051f84d51e9f7985542da59e84158043e8793b8e07569a508668d",
+        "receipt": "2f5cfa211e63fb617efa756556c0668e031d2febd070b8b527234cddc02c2220",
+        "state": [
+          3,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "completed": true,
+      "initial": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "mode": "without_head",
+      "selection": {
+        "events": 18,
+        "hia_calls": 0,
+        "projection": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+        "why": "invalid_empty_head"
+      },
+      "stopped": true
+    },
+    {
+      "case": 5,
+      "completed": true,
+      "initial": "135da5c18e83f4e8ef46f512c20daca2b346856e9fefcbfbbd6d12f5cb021077",
+      "mode": "absent_target",
+      "selection": {
+        "error": 1.2276549971046435e-07,
+        "events": 18,
+        "hia_calls": 1,
+        "index": -1,
+        "projection": "dd5a26a4b20ff8ab5dae53f78b93af6a3192c81e64b4a88e041f315fca2cfd7e",
+        "why": "no_match"
+      },
+      "stopped": true
+    }
+  ],
+  "point": "94eda27f7cb8c42fb130d91003869c87e8f617456d04122b6ba83b6ba4b014cd",
+  "production_authority": false,
+  "profiles": [
+    {
+      "BuildId": "2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+      "ProductExtension": ".0.0.alpha0",
+      "ProductName": "LibreOfficeDev",
+      "ProductVersion": "26.8"
+    }
+  ],
+  "schema": "hepta.research.calc.loop.v1",
+  "seed": 914726,
+  "shutdown_failures": []
+}
