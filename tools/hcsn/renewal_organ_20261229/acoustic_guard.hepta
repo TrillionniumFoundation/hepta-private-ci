@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_acoustic_guard_v1
+fn acoustic_q31(x:readbuf,w:readbuf,y:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(x:readbuf,w:readbuf,y:mutbuf)
+  xl:usize = buffer.len(x)
+  wl:usize = buffer.len(w)
+  yl:usize = buffer.len(y)
+  sx:usize = const() {"value":968}
+  sw:usize = const() {"value":9680}
+  sy:usize = const() {"value":88}
+  bx:bool = compare.eq(xl,sx)
+  bw:bool = compare.eq(wl,sw)
+  by:bool = compare.eq(yl,sy)
+  b1:bool = bool.and(bx,bw)
+  b2:bool = bool.and(b1,by)
+  neg:i64 = const() {"value":-4611686018427387904}
+  z:usize = const() {"value":0}
+  branch b2 row(x,w,y,z,z,neg) reject()
+block row(rx:readbuf,rw:readbuf,ry:mutbuf,cl:usize,index:usize,top:i64)
+  ten:usize = const() {"value":10}
+  width:usize = const() {"value":968}
+  base:usize = int.mul.checked(cl,width)
+  more:bool = compare.lt(cl,ten)
+  initial:usize = const() {"value":0}
+  sum0:i64 = const() {"value":0}
+  branch more dot(rx,rw,ry,cl,index,top,base,initial,sum0) emit(ry,index)
+block dot(px:readbuf,pw:readbuf,py:mutbuf,pc:usize,pi:usize,pt:i64,pb:usize,off:usize,acc:i64)
+  at:usize = int.add.checked(pb,off)
+  xu:u64 = buffer.load.u64.le(px,off)
+  wu:u64 = buffer.load.u64.le(pw,at)
+  xi:i64 = int.cast(xu) {"mode":"wrap"}
+  wi:i64 = int.cast(wu) {"mode":"wrap"}
+  term:i64 = int.mul.checked(xi,wi)
+  total:i64 = int.add.checked(acc,term)
+  stride:usize = const() {"value":8}
+  next:usize = int.add.checked(off,stride)
+  size:usize = const() {"value":968}
+  inner:bool = compare.lt(next,size)
+  branch inner dot(px,pw,py,pc,pi,pt,pb,next,total) score(px,pw,py,pc,pi,pt,total)
+block score(cx:readbuf,cw:readbuf,cy:mutbuf,cc:usize,ci:usize,ct:i64,cs:i64)
+  raw:u64 = int.cast(cs) {"mode":"wrap"}
+  step:usize = const() {"value":8}
+  loc:usize = int.mul.checked(cc,step)
+  _ = buffer.store.u64.le(cy,loc,raw)
+  better:bool = compare.gt(cs,ct)
+  win:usize = select(better,cc,ci)
+  updated:i64 = select(better,cs,ct)
+  one:usize = const() {"value":1}
+  later:usize = int.add.checked(cc,one)
+  jump row(cx,cw,cy,later,win,updated)
+block emit(out:mutbuf,winner:usize)
+  offset:usize = const() {"value":80}
+  result:u64 = int.cast(winner) {"mode":"wrap"}
+  _ = buffer.store.u64.le(out,offset,result)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
