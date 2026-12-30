@@ -1,0 +1,353 @@
+{
+  "actual_host_fee": null,
+  "actual_retained_calls": {
+    "coupled": 22,
+    "direct": 16
+  },
+  "authority": "DENY_ALL",
+  "checks": 1900,
+  "checks_passed": 1900,
+  "expected_calls": {
+    "coupled": 22,
+    "direct": 16
+  },
+  "failed_checks": [],
+  "fixed_denominator_bits": 256,
+  "model_forwards": 0,
+  "native_runs": 0,
+  "natural_population_coverage": null,
+  "passed": true,
+  "reference_work": {
+    "bisection_steps": 13440,
+    "decimal_digits": 110,
+    "h_evaluations": 13536,
+    "inverse_calls": 48
+  },
+  "representative_fee_rule": "same frozen lower fee for optimal and policy; whole fee interval bounds also checked",
+  "representative_terminal_rule": "one shared midpoint in each frozen terminal interval; full interval also checked",
+  "schema": "hepta.coupled-policy-regret-independent-result.v1",
+  "strict_root_regret_reductions": 1,
+  "training_runs": 0,
+  "tree_comparisons": [
+    {
+      "actual_root_optimal_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+      "actual_root_policy_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+      "actual_root_regret": "0E-109",
+      "case": "T01",
+      "coupled_root_regret_bound": "0",
+      "coupled_root_regret_units": "0",
+      "direct_root_regret_bound": "2.7171148916346120467783749261656996764856595663028879242200452522265305773540464684755219419845376203591257721E-50",
+      "direct_root_regret_units": "3146204100001957222124882450",
+      "node_count": 3,
+      "node_regrets": [
+        {
+          "actual_regret": "0E-109",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "3146204100001957222124882450",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        0,
+        null,
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_policy_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_regret": "0E-109",
+      "case": "T02",
+      "coupled_root_regret_bound": "0",
+      "coupled_root_regret_units": "0",
+      "direct_root_regret_bound": "5.6758529335385959560138703884425731390900924534287208238746344221538704224449461921810083246956350197390100896E-51",
+      "direct_root_regret_units": "657218869378184011844892261",
+      "node_count": 4,
+      "node_regrets": [
+        {
+          "actual_regret": "0E-109",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "657218869378184011844892261",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0.0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 3,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_policy_value": "-1.4746694664311927123487674754321425287301593662537449533374526159898181684371955928120466262175047412021405504",
+      "actual_root_regret": "0.3938033590545337218739047397108503392826275656550602955202222248911790484148369086591747543658939256428864812",
+      "case": "T03",
+      "coupled_root_regret_bound": "0.39380335905453372187390473971085033928262756565509675512719532869236392546265602559865985847833862742438659415",
+      "coupled_root_regret_units": "45599313693597439492568841466882803958158469410438087792173487893509774944184",
+      "direct_root_regret_bound": "0.39380335905453372187390473971085033928262756565509675512719532869236392546265602559865985847833862742438659415",
+      "direct_root_regret_units": "45599313693597439492568841466882803958158469410438087792173487893509774944184",
+      "node_count": 4,
+      "node_regrets": [
+        {
+          "actual_regret": "0.3938033590545337218739047397108503392826275656550602955202222248911790484148369086591747543658939256428864812",
+          "coupled_bound_units": "45599313693597439492568841466882803958158469410438087792173487893509774944184",
+          "direct_bound_units": "45599313693597439492568841466882803958158469410438087792173487893509774944184",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0.0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 3,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+      "actual_root_policy_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+      "actual_root_regret": "0E-110",
+      "case": "T04",
+      "coupled_root_regret_bound": "0",
+      "coupled_root_regret_units": "0",
+      "direct_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+      "direct_root_regret_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+      "node_count": 4,
+      "node_regrets": [
+        {
+          "actual_regret": "0E-110",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0E-110",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "73838796633833972045258282438",
+          "node": 3,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        0,
+        null,
+        null,
+        0
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+      "actual_root_policy_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+      "actual_root_regret": "0E-110",
+      "case": "T05",
+      "coupled_root_regret_bound": "6.3768429363513047595507008407286086705898476407015512934028047823207417398596925362117245497997127114709815780E-49",
+      "coupled_root_regret_units": "73838796633833972045258282438",
+      "direct_root_regret_bound": "6.3768429363513047595507008407286086705898476407015512934028047823207417398596925362117245497997127114709815780E-49",
+      "direct_root_regret_units": "73838796633833972045258282438",
+      "node_count": 3,
+      "node_regrets": [
+        {
+          "actual_regret": "0E-110",
+          "coupled_bound_units": "73838796633833972045258282438",
+          "direct_bound_units": "73838796633833972045258282438",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        0,
+        null,
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-1",
+      "actual_root_policy_value": "-1",
+      "actual_root_regret": "0",
+      "case": "T06",
+      "coupled_root_regret_bound": "0",
+      "coupled_root_regret_units": "0",
+      "direct_root_regret_bound": "0",
+      "direct_root_regret_units": "0",
+      "node_count": 1,
+      "node_regrets": [
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-2.5",
+      "actual_root_policy_value": "-2.5",
+      "actual_root_regret": "0.0",
+      "case": "T07",
+      "coupled_root_regret_bound": "0",
+      "coupled_root_regret_units": "0",
+      "direct_root_regret_bound": "0",
+      "direct_root_regret_units": "0",
+      "node_count": 1,
+      "node_regrets": [
+        {
+          "actual_regret": "0.0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 0,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        null
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "0",
+      "actual_root_policy_value": "-0.9651872348250963681092144126744506714959695233471642931539564667471637239747224784799888833819434409737821282",
+      "actual_root_regret": "0.9651872348250963681092144126744506714959695233471642931539564667471637239747224784799888833819434409737821282",
+      "case": "T08",
+      "coupled_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+      "coupled_root_regret_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+      "direct_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+      "direct_root_regret_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+      "node_count": 4,
+      "node_regrets": [
+        {
+          "actual_regret": "0.9651872348250963681092144126744506714959695233471642931539564667471637239747224784799888833819434409737821282",
+          "coupled_bound_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+          "direct_bound_units": "111865302967316090115627321082020878554921825283393737944121131703645248015610",
+          "node": 0,
+          "selected_branch_bound_units": "112079138461769756401186999176345545588645556877645761513704393222151749342775"
+        },
+        {
+          "actual_regret": "0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+          "coupled_bound_units": "113760325538696302782201540442230403903131904821241224228846261310884502741565",
+          "direct_bound_units": "113760325538696302782201540442230403903131904821241224228846261310884502741565",
+          "node": 1,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 2,
+          "selected_branch_bound_units": "0"
+        },
+        {
+          "actual_regret": "0",
+          "coupled_bound_units": "0",
+          "direct_bound_units": "0",
+          "node": 3,
+          "selected_branch_bound_units": "0"
+        }
+      ],
+      "policy": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "strict_reduction": false
+    }
+  ]
+}
