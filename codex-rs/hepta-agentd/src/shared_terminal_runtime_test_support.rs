@@ -32,7 +32,7 @@ pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -66,7 +66,7 @@ pub(crate) fn id(value: &str) -> codex_hepta_types::StableId {
     owners::id(value).expect("fixture stable ID")
 }
 
-pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
+pub(crate) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
     owners::decision(name).expect("fixture Decision")
 }
 
