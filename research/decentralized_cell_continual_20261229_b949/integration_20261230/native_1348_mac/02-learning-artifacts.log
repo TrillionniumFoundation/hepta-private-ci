@@ -1,0 +1,269 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling libc v0.2.186
+   Compiling hybrid-array v0.4.15
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling zeroize v1.9.1
+   Compiling generic-array v0.14.7
+   Compiling der v0.8.2
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.0
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+   Compiling digest v0.10.7
+   Compiling pkcs8 v0.11.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+   Compiling cpufeatures v0.3.0
+   Compiling errno v0.3.14
+   Compiling cpufeatures v0.2.17
+   Compiling signature v3.0.0
+   Compiling subtle v2.6.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling ed25519 v3.0.0
+   Compiling sha2 v0.10.9
+   Compiling sha2 v0.11.0
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling tempfile v3.27.0
+   Compiling codex-hepta-types v0.0.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/hepta-types)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/Users/qianqi/hepta-continuation-b949-provider-library-20261230/codex-rs/hepta-learning-artifacts)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.64s
+────────────
+ Nextest run ID 687d3f98-58c3-43d0-8350-d3cbc20827d8 with nextest profile: local
+    Starting 201 tests across 1 binary (2 tests skipped)
+        PASS [   0.034s] (  1/201) codex-hepta-learning-artifacts cell_bundle::tests::rollback_is_a_new_generation_bound_to_the_actual_current_bundle
+        PASS [   0.037s] (  2/201) codex-hepta-learning-artifacts cell_bundle::tests::readback_rejects_other_partition_owner_operation_version_or_checkpoint
+        PASS [   0.037s] (  3/201) codex-hepta-learning-artifacts admission_v3::tests::art_05_withdrawal_race_invalidates_admission
+        PASS [   0.037s] (  4/201) codex-hepta-learning-artifacts admin::tests::owner_status_is_bounded_read_only_and_scope_specific
+        PASS [   0.040s] (  5/201) codex-hepta-learning-artifacts cell_bundle::tests::bundle_binds_every_component_and_rejects_missing_lineage
+        PASS [   0.041s] (  6/201) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_is_domain_registry_and_scope_bound
+        PASS [   0.047s] (  7/201) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_rejects_unscoped_withdrawal_registry
+        PASS [   0.050s] (  8/201) codex-hepta-learning-artifacts cell_bundle::tests::changed_computation_requires_explicit_reset_or_qualified_migration
+        PASS [   0.015s] (  9/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::malformed_inheritance_fails_closed
+        PASS [   0.056s] ( 10/201) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_binds_exact_withdrawal_head
+        PASS [   0.016s] ( 11/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_cannot_claim_restoration_while_replacing_components_or_state
+        PASS [   0.016s] ( 12/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::owner_cas_append_receipt_replay_and_predecessor_check
+        PASS [   0.056s] ( 13/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::digest_mismatch_and_missing_predecessor_fail_closed
+        PASS [   0.025s] ( 14/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::manifest_references_must_match_the_entire_artifact
+        PASS [   0.023s] ( 15/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_is_a_new_generation_and_conflicts_fail_closed
+        PASS [   0.024s] ( 16/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_request_replay_survives_lost_acknowledgement_and_later_successor
+        PASS [   0.018s] ( 17/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::schema_and_owner_are_static_and_authority_free
+        PASS [   0.018s] ( 18/201) codex-hepta-learning-artifacts closure_v2::tests::art_01_manifest_v2_normalizes_complete_lineage
+        PASS [   0.019s] ( 19/201) codex-hepta-learning-artifacts cell_parameter_bundle::tests::sealed_bundle_round_trip_binds_lineage_manifest_and_bundle_digest
+        PASS [   0.017s] ( 20/201) codex-hepta-learning-artifacts closure_v2::tests::art_02_persistent_withdrawal_blocks_future_admission_and_replays
+        PASS [   0.020s] ( 21/201) codex-hepta-learning-artifacts closure_v2::tests::art_04_lifecycle_forbids_self_selection_and_state_skips
+        PASS [   0.023s] ( 22/201) codex-hepta-learning-artifacts closure_v2::tests::art_03_registry_head_witness_rejects_rollback
+        PASS [   0.024s] ( 23/201) codex-hepta-learning-artifacts closure_v2::tests::artifact_manifest_rejects_duplicate_lineage_and_missing_rollback_parent
+        PASS [   0.020s] ( 24/201) codex-hepta-learning-artifacts dataset_revocation::tests::batch_revokes_direct_targets_and_blocks_descendants_without_mutating_input
+        PASS [   0.017s] ( 25/201) codex-hepta-learning-artifacts dataset_revocation::tests::quarantined_targets_revoke_and_previously_revoked_targets_are_reported
+        PASS [   0.022s] ( 26/201) codex-hepta-learning-artifacts dataset_revocation::tests::later_target_role_collision_discards_entire_preparation
+        PASS [   0.027s] ( 27/201) codex-hepta-learning-artifacts dataset_revocation::tests::changed_notice_or_evaluator_under_same_operation_conflicts
+        PASS [   0.027s] ( 28/201) codex-hepta-learning-artifacts dataset_revocation::tests::identical_retry_reuses_existing_events_and_history
+        PASS [   0.023s] ( 29/201) codex-hepta-learning-artifacts dataset_revocation::tests::stale_snapshot_missing_dataset_and_empty_notice_reject
+        PASS [   0.030s] ( 30/201) codex-hepta-learning-artifacts durable_snapshots::tests::art_08_lifecycle_snapshot_recovers_after_historical_actor_expiry
+        PASS [   0.036s] ( 31/201) codex-hepta-learning-artifacts dataset_revocation::tests::target_quota_rejects_without_partial_registry_mutation
+        PASS [   0.038s] ( 32/201) codex-hepta-learning-artifacts durable_snapshots::tests::art_08_scoped_withdrawal_snapshot_round_trips_and_rejects_cross_scope_receipt
+        PASS [   0.011s] ( 33/201) codex-hepta-learning-artifacts invariant_tests::property_identity_drift_is_never_idempotent
+        PASS [   0.075s] ( 34/201) codex-hepta-learning-artifacts dataset_revocation::tests::persisted_batch_reopens_and_blocks_candidate_but_keeps_clean_rollback
+        PASS [   0.019s] ( 35/201) codex-hepta-learning-artifacts invariant_tests::property_revoked_dependency_never_reactivates
+        PASS [   0.006s] ( 36/201) codex-hepta-learning-artifacts iteration::invariant_tests::direct_transition_rejects_self_rollback_without_mutation
+        PASS [   0.012s] ( 37/201) codex-hepta-learning-artifacts iteration::invariant_tests::direct_transition_rejects_missing_rollback_without_mutation
+        PASS [   0.008s] ( 38/201) codex-hepta-learning-artifacts iteration::invariant_tests::recovered_history_cannot_promote_a_candidate_without_rollback
+        PASS [   0.009s] ( 39/201) codex-hepta-learning-artifacts iteration::invariant_tests::ledger_rejection_preserves_snapshot_and_does_not_consume_evidence
+        PASS [   0.007s] ( 40/201) codex-hepta-learning-artifacts iteration::invariant_tests::valid_candidate_and_ledger_share_every_transition_and_recover_exactly
+        PASS [   0.008s] ( 41/201) codex-hepta-learning-artifacts iteration::tests::candidate_requires_predecessor_after_draft
+        PASS [   0.062s] ( 42/201) codex-hepta-learning-artifacts invariant_tests::property_exact_duplicate_has_one_successful_mutation
+        PASS [   0.098s] ( 43/201) codex-hepta-learning-artifacts hcsn_candidate::tests::credit_and_local_plasticity_are_not_task_gradients
+        PASS [   0.008s] ( 44/201) codex-hepta-learning-artifacts iteration_ledger::tests::snapshot_replay_is_exact_and_duplicate_receipts_fail
+        PASS [   0.012s] ( 45/201) codex-hepta-learning-artifacts iteration::tests::transitions_are_monotonic_and_terminal
+        PASS [   0.012s] ( 46/201) codex-hepta-learning-artifacts iteration_ledger::tests::records_bounded_external_transitions
+        PASS [   0.009s] ( 47/201) codex-hepta-learning-artifacts learning_iteration::profile_tests::frozen_profile_is_required_and_committed_before_any_owner_work
+        PASS [   0.010s] ( 48/201) codex-hepta-learning-artifacts learning_iteration::profile_tests::frozen_scope_preserves_the_owner_profile_across_request_and_snapshot_readback
+        PASS [   0.009s] ( 49/201) codex-hepta-learning-artifacts learning_iteration::profile_tests::trainer_and_evaluator_cannot_replace_the_frozen_profile
+        PASS [   0.010s] ( 50/201) codex-hepta-learning-artifacts learning_iteration::retained_tests::existing_cutover_signing_bytes_are_preserved_and_retained_use_has_its_own_tag
+        PASS [   0.007s] ( 51/201) codex-hepta-learning-artifacts learning_iteration::tests::failed_validation_never_advances_checkpoint
+        PASS [   0.014s] ( 52/201) codex-hepta-learning-artifacts learning_iteration::retained_tests::retained_task_and_model_cutover_are_not_interchangeable
+        PASS [   0.011s] ( 53/201) codex-hepta-learning-artifacts learning_iteration::retained_tests::retained_use_rejects_wrong_partition_selection_and_missing_owner_receipts
+        PASS [   0.011s] ( 54/201) codex-hepta-learning-artifacts learning_iteration::tests::completes_only_after_next_task_and_replays_every_durable_boundary
+        PASS [   0.010s] ( 55/201) codex-hepta-learning-artifacts learning_iteration::tests::over_budget_dataset_and_cross_dataset_training_are_rejected
+        PASS [   0.012s] ( 56/201) codex-hepta-learning-artifacts learning_iteration::tests::no_update_cannot_skip_selection_or_substitute_a_no_admissible_proposal
+        PASS [   0.010s] ( 57/201) codex-hepta-learning-artifacts learning_iteration::tests::owner_independence_is_checked_before_any_stage
+        PASS [   0.014s] ( 58/201) codex-hepta-learning-artifacts learning_iteration::tests::no_update_keeps_baseline_and_replays_selection_and_actual_next_use
+        PASS [   0.011s] ( 59/201) codex-hepta-learning-artifacts learning_iteration_scope::tests::organ_scope_preserves_cell_and_both_scopes_freeze_original_training_rule
+        PASS [   0.014s] ( 60/201) codex-hepta-learning-artifacts learning_iteration::tests::replay_rejects_missing_receipts_changed_budget_and_false_next_use
+        PASS [   0.012s] ( 61/201) codex-hepta-learning-artifacts learning_iteration_scope::tests::scope_is_exactly_bound_and_base_release_requires_a_different_owner
+        PASS [   0.016s] ( 62/201) codex-hepta-learning-artifacts learning_iteration_scope::tests::cell_scope_rejects_every_frozen_component_before_evaluation
+        PASS [   0.011s] ( 63/201) codex-hepta-learning-artifacts lifecycle_journal::producer_binding_tests::changing_declared_producer_cannot_authorize_self_evaluation
+        PASS [   0.012s] ( 64/201) codex-hepta-learning-artifacts lifecycle_journal::producer_binding_tests::producer_binding_is_per_artifact_and_survives_credential_rotation
+        PASS [   0.011s] ( 65/201) codex-hepta-learning-artifacts lifecycle_journal::producer_binding_tests::snapshot_recovery_rejects_changed_historical_producer
+        PASS [   0.014s] ( 66/201) codex-hepta-learning-artifacts lifecycle_journal::tests::art_06_lifecycle_journal_enforces_head_state_and_role
+        PASS [   0.154s] ( 67/201) codex-hepta-learning-artifacts hcsn_candidate::tests::payload_receipt_or_model_identity_changes_are_rejected_before_writing
+        PASS [   0.160s] ( 68/201) codex-hepta-learning-artifacts hcsn_candidate::tests::handoff_rejects_unknown_schema_trailing_data_and_operation_rebinding
+        PASS [   0.159s] ( 69/201) codex-hepta-learning-artifacts hcsn_candidate::tests::partial_steps_or_disconnected_cells_cannot_be_published_as_complete
+        PASS [   0.012s] ( 70/201) codex-hepta-learning-artifacts lifecycle_journal::tests::art_06_lifecycle_journal_replays_exact_snapshot
+        PASS [   0.013s] ( 71/201) codex-hepta-learning-artifacts lifecycle_journal::tests::art_06_lifecycle_snapshot_replay_survives_actor_expiry
+        PASS [   0.021s] ( 72/201) codex-hepta-learning-artifacts owner_host::current_reader_tests::current_reader_does_not_initialize_a_missing_owner
+        PASS [   0.211s] ( 73/201) codex-hepta-learning-artifacts hcsn_candidate::tests::withdrawal_after_preparation_blocks_publication
+        PASS [   0.255s] ( 74/201) codex-hepta-learning-artifacts owner_host::tests::authenticated_current_head_is_discovered_and_signature_drift_rejects
+        PASS [   0.240s] ( 75/201) codex-hepta-learning-artifacts owner_host::tests::owner_host_exclusively_fences_writer_lease
+        PASS [   0.345s] ( 76/201) codex-hepta-learning-artifacts owner_host::tests::independent_current_head_anchor_rejects_restored_old_backup
+        PASS [   0.345s] ( 77/201) codex-hepta-learning-artifacts owner_host::tests::owner_host_checkpoint_recovery_requires_exact_snapshot
+        PASS [   0.373s] ( 78/201) codex-hepta-learning-artifacts owner_host::tests::current_head_rotation_preserves_history_and_requires_current_key_epoch
+        PASS [   0.578s] ( 79/201) codex-hepta-learning-artifacts hcsn_candidate::tests::task_bp_candidate_uses_fenced_owner_retries_and_reopens
+        PASS [   0.586s] ( 80/201) codex-hepta-learning-artifacts hcsn_candidate::tests::publication_still_revalidates_owner_authority
+        PASS [   0.546s] ( 81/201) codex-hepta-learning-artifacts owner_host::current_reader_tests::current_reader_rejects_revoked_expired_or_unbacked_current
+        PASS [   0.596s] ( 82/201) codex-hepta-learning-artifacts owner_host::current_reader_tests::current_reader_reads_while_owner_retains_exclusive_writer_fence
+        PASS [   1.044s] ( 83/201) codex-hepta-learning-artifacts owner_host::current_reader_tests::current_reader_follows_head_advance_and_keeps_independent_floor
+        PASS [   1.379s] ( 84/201) codex-hepta-learning-artifacts owner_service::tests::current_view::current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation
+        PASS [   1.354s] ( 85/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::owner_v2_current_change_requires_refresh_and_cache_remains_target_scoped
+        PASS [   1.425s] ( 86/201) codex-hepta-learning-artifacts owner_service::tests::current_view::current_view_rejects_advanced_head_and_real_reopened_recovery_fence
+        PASS [   1.645s] ( 87/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::owner_v2_missing_or_corrupt_parent_body_never_becomes_a_genesis
+        PASS [   1.717s] ( 88/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::owner_v2_later_parent_cannot_retroactively_satisfy_a_committed_ancestry_claim
+        PASS [   0.935s] ( 89/201) codex-hepta-learning-artifacts owner_service::tests::manifest_record::current_body_requires_the_original_ack_checkpoint
+        PASS [   0.763s] ( 90/201) codex-hepta-learning-artifacts owner_service::tests::manifest_record::failed_body_durability_keeps_prepared_recovery_fence_before_payload
+        PASS [   2.871s] ( 91/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::owner_v2_diamond_checks_retained_sources_without_unioning_historical_datasets
+        PASS [   0.651s] ( 92/201) codex-hepta-learning-artifacts owner_service::tests::manifest_record::owner_body_read_refuses_symlinks_hardlinks_and_nonprivate_modes
+        PASS [   1.114s] ( 93/201) codex-hepta-learning-artifacts owner_service::tests::manifest_record::original_owner_body_read_refuses_missing_changed_noncanonical_and_oversized_input
+        PASS [   0.415s] ( 94/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_durable_drain_survives_reopen_and_exact_retry
+        PASS [   3.597s] ( 95/201) codex-hepta-learning-artifacts owner_service::tests::current_view::current_view_is_bound_to_live_storage_trust_key_and_epoch
+        PASS [   0.597s] ( 96/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_bad_signature_has_no_durable_side_effect
+        PASS [   0.793s] ( 97/201) codex-hepta-learning-artifacts owner_service::tests::named_owner_service_publishes_retries_and_reopens_from_current_head
+        PASS [   0.148s] ( 98/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_payload_drift_has_no_durable_side_effect
+        PASS [   0.384s] ( 99/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen
+        PASS [   2.554s] (100/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::state::verified_proxy_artifact_revoke_and_quarantine_propagate_through_all_v2_parent_edges
+        PASS [   0.373s] (101/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_proposed_head_mismatch_is_rejected_before_prepare
+        PASS [   0.392s] (102/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_readiness_requires_a_live_writer_lease
+        PASS [   0.857s] (103/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_fences_current_view_until_interrupted_publication_is_reconciled
+        PASS [   0.373s] (104/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_refuses_new_id_after_corrupt_checkpoint
+        PASS [   1.714s] (105/201) codex-hepta-learning-artifacts owner_service::tests::manifest_record::signed_owner_retains_full_multi_parent_body_across_cold_restart
+        PASS [   0.217s] (106/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_time_cannot_regress
+        PASS [   0.693s] (107/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation
+        PASS [   0.353s] (108/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_shutdown_closes_admission_without_losing_fence
+        PASS [   0.262s] (109/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::all_four_evidence_records_and_candidate_bytes_are_bound
+        PASS [   0.738s] (110/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_reopens_registry_before_resuming_publication
+        PASS [   0.210s] (111/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::failed_or_incomplete_coupled_solves_are_not_complete_candidates
+        PASS [   0.726s] (112/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_rotation_resumes_without_recreating_prepared
+        PASS [   0.547s] (113/201) codex-hepta-learning-artifacts owner_service::tests::owner_service_terminal_retry_rejects_payload_and_head_drift
+        PASS [   5.118s] (114/201) codex-hepta-learning-artifacts owner_host::tests::owner_host_process_kill_reopen_matrix
+        PASS [   0.182s] (115/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::handoff_rejects_bp_schema_trailing_data_unknown_status_and_wrong_operation
+        PASS [   0.230s] (116/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::metric_layout_measure_and_boundary_cannot_be_rebound
+        PASS [   1.068s] (117/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::boundary_candidate_uses_fenced_owner_retries_and_reopens
+        PASS [   0.974s] (118/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::historical_sharded_ack_requires_stored_manifest_and_never_repairs_it
+        PASS [   1.171s] (119/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::publication_still_requires_owner_authority_and_current_dataset_frontier
+        PASS [   1.108s] (120/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::historical_sharded_ack_rechecks_disk_and_never_repairs_or_rebinds_it
+        PASS [   1.178s] (121/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process
+        PASS [   0.091s] (122/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::complete_real_files_reopen_with_exact_external_receipt
+        PASS [   0.265s] (123/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes
+        PASS [   0.049s] (124/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::invalid_owner_limit_cannot_write_admitted_files
+        PASS [   1.536s] (125/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::complete_shards_publish_through_the_same_fenced_owner
+        PASS [   0.050s] (126/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::last_payload_corruption_prevents_every_file_write
+        PASS [   0.068s] (127/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::partial_write_interference_returns_no_complete_receipt
+        PASS [   0.125s] (128/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::rejects_external_receipt_job_generation_and_layout_rebinding
+        PASS [   6.528s] (129/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::owner_v2_checks_every_parent_generation_kind_objective_and_cycle
+        PASS [   0.015s] (130/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::manifest_binds_mixed_encodings_and_independently_admitted_layouts
+        PASS [   0.019s] (131/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::preserves_io_failure_without_returning_partial_proof
+        PASS [   0.097s] (132/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::total_owned_byte_budget_and_owner_coverage_are_enforced
+        PASS [   0.010s] (133/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::rejects_owner_coverage_before_consuming_any_stream
+        PASS [   0.020s] (134/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::rejects_noncanonical_metadata_overflow_and_rebinding
+        PASS [   0.011s] (135/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::rejects_truncated_changed_and_oversized_actual_streams
+        PASS [   0.113s] (136/201) codex-hepta-learning-artifacts pinned::tests::cached_consumer_observes_revocation_before_use_and_cannot_revive_from_backup
+        PASS [   0.363s] (137/201) codex-hepta-learning-artifacts pft_parameter_shard_storage::tests::rejects_real_file_mutation_truncation_and_growth
+        PASS [   0.241s] (138/201) codex-hepta-learning-artifacts pinned::tests::cached_consumer_rejects_longer_fork_and_backwards_frontier
+        PASS [   0.844s] (139/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease
+        PASS [   0.199s] (140/201) codex-hepta-learning-artifacts pinned::tests::cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_consumer
+        PASS [   0.070s] (141/201) codex-hepta-learning-artifacts pinned::tests::loads_exact_pinned_manifest_and_payload
+        PASS [   0.086s] (142/201) codex-hepta-learning-artifacts pinned::tests::current_view_acquisition_failure_permanently_closes_cached_consumer
+        PASS [   0.078s] (143/201) codex-hepta-learning-artifacts pinned::tests::objective_and_compatibility_drift_are_pin_mismatches
+        PASS [   0.988s] (144/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::partial_sidecar_io_retains_prepared_and_fences_unrelated_operations
+        PASS [   1.303s] (145/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_preflight_rejects_bad_signature_lease_bytes_and_generic_route_without_writes
+        PASS [   0.019s] (146/201) codex-hepta-learning-artifacts publication::tests::art_07_crash_snapshots_never_promote_partial_publication
+        PASS [   0.058s] (147/201) codex-hepta-learning-artifacts pinned::tests::wrong_epoch_binding_is_rejected
+        PASS [   0.125s] (148/201) codex-hepta-learning-artifacts pinned::tests::revoked_ancestor_blocks_loading
+        PASS [   0.019s] (149/201) codex-hepta-learning-artifacts publication::tests::art_07_publication_requires_ordered_durable_phases_before_ack
+        PASS [   0.136s] (150/201) codex-hepta-learning-artifacts pinned::tests::tampered_payload_is_rejected
+        PASS [   0.034s] (151/201) codex-hepta-learning-artifacts registry::tests::ancestor_revocation_makes_derived_artifacts_ineligible
+        PASS [   0.042s] (152/201) codex-hepta-learning-artifacts publication::tests::art_07_registry_projection_cannot_swap_payload_or_identity
+        PASS [   0.160s] (153/201) codex-hepta-learning-artifacts pinned::tests::quarantined_candidate_blocks_loading
+        PASS [   0.036s] (154/201) codex-hepta-learning-artifacts publication::tests::art_07_withdrawal_advance_blocks_recovered_publication
+        PASS [   0.031s] (155/201) codex-hepta-learning-artifacts registry::tests::derived_artifact_requires_monotonic_matching_lineage
+        PASS [   0.035s] (156/201) codex-hepta-learning-artifacts registry::tests::artifact_producer_cannot_self_evaluate
+        PASS [   0.019s] (157/201) codex-hepta-learning-artifacts registry::tests::snapshot_replay_preserves_lineage_and_state
+        PASS [   0.022s] (158/201) codex-hepta-learning-artifacts registry::tests::registration_is_immutable_and_idempotent
+        PASS [   0.024s] (159/201) codex-hepta-learning-artifacts registry::tests::event_identity_reuse_with_drift_fails
+        PASS [   0.027s] (160/201) codex-hepta-learning-artifacts registry::tests::quarantine_and_revoke_remove_candidate_eligibility
+        PASS [   0.014s] (161/201) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_has_one_physical_owner
+        PASS [   0.015s] (162/201) codex-hepta-learning-artifacts sensor_core_registry::tests::operator_sensor_core_projection_tracks_revocation_without_second_write
+        PASS [   0.022s] (163/201) codex-hepta-learning-artifacts selection::tests::art_12_verified_selection_records_only_selected_transition
+        PASS [   0.041s] (164/201) codex-hepta-learning-artifacts selection::tests::art_12_selection_rejects_self_selection_and_revoked_selector
+        PASS [   0.011s] (165/201) codex-hepta-learning-artifacts storage::budget_tests::pre_read_and_post_read_metadata_use_the_same_error_priority
+        PASS [   0.019s] (166/201) codex-hepta-learning-artifacts storage::budget_tests::exact_file_is_read_from_start_even_with_a_nonzero_cursor
+        PASS [   0.046s] (167/201) codex-hepta-learning-artifacts selection::tests::art_12_independent_selector_binds_exact_current_and_manifest
+        PASS [   0.029s] (168/201) codex-hepta-learning-artifacts storage::budget_tests::empty_snapshot_keeps_corrupt_semantics
+        PASS [   0.013s] (169/201) codex-hepta-learning-artifacts storage::budget_tests::short_nonempty_file_is_also_rejected_without_reading
+        PASS [   0.028s] (170/201) codex-hepta-learning-artifacts storage::budget_tests::global_ceiling_and_empty_payload_keep_capacity_semantics
+        PASS [   0.015s] (171/201) codex-hepta-learning-artifacts storage::lock_tests::created_target_held_by_another_writer_fails_busy_without_writing
+        PASS [   0.027s] (172/201) codex-hepta-learning-artifacts storage::budget_tests::wrong_exact_length_is_rejected_before_any_seek_or_read
+        PASS [   0.079s] (173/201) codex-hepta-learning-artifacts storage::lock_tests::shared_readers_coexist_and_existing_path_cannot_be_recreated
+        PASS [   0.071s] (174/201) codex-hepta-learning-artifacts storage::tests::concurrent_creation_has_exactly_one_winner
+        PASS [   0.057s] (175/201) codex-hepta-learning-artifacts storage::tests::contained_write_rejects_symlink_ancestor
+        PASS [   0.074s] (176/201) codex-hepta-learning-artifacts storage::tests::bytes_appearing_after_atomic_creation_are_indeterminate
+        PASS [   0.090s] (177/201) codex-hepta-learning-artifacts storage::lock_tests::readonly_handles_load_registry_and_payload
+        PASS [   0.076s] (178/201) codex-hepta-learning-artifacts storage::tests::contained_write_rejects_escape_and_validates_before_create
+        PASS [   0.056s] (179/201) codex-hepta-learning-artifacts storage::tests::current_head_witness_rejects_stale_or_tampered_receipts
+        PASS [   0.064s] (180/201) codex-hepta-learning-artifacts storage::tests::created_target_permissions_are_never_wider_than_owner_read_write
+        PASS [   0.061s] (181/201) codex-hepta-learning-artifacts storage::tests::existing_empty_and_truncated_files_are_never_adopted
+        PASS [   0.076s] (182/201) codex-hepta-learning-artifacts storage::tests::current_head_witness_round_trips_only_with_current_requirement
+        PASS [   0.031s] (183/201) codex-hepta-learning-artifacts storage::tests::existing_nonempty_file_is_never_reopened_for_writing
+        PASS [   0.091s] (184/201) codex-hepta-learning-artifacts storage::tests::create_only_capability_debug_is_opaque
+        PASS [   0.038s] (185/201) codex-hepta-learning-artifacts storage::tests::existing_symlinks_are_never_followed_for_creation
+        PASS [   0.036s] (186/201) codex-hepta-learning-artifacts storage::tests::payload_corruption_and_invalid_receipt_reject
+        PASS [   0.036s] (187/201) codex-hepta-learning-artifacts storage::tests::revoked_payload_cannot_be_loaded_from_current_registry
+        PASS [   0.037s] (188/201) codex-hepta-learning-artifacts storage::tests::payload_rejects_wrong_bytes_without_reusing_its_created_target
+        PASS [   0.057s] (189/201) codex-hepta-learning-artifacts storage::tests::noncanonical_encoding_rejects_even_with_rehashed_file_receipt
+        PASS [   0.016s] (190/201) codex-hepta-learning-artifacts storage::tests::zero_binding_leaves_created_file_empty_for_host_reconciliation
+        PASS [   0.031s] (191/201) codex-hepta-learning-artifacts storage::tests::snapshot_reopens_exact_history_and_revoked_ancestors
+        PASS [   0.049s] (192/201) codex-hepta-learning-artifacts storage::tests::sensor_core_kind_survives_durable_registry_roundtrip
+        PASS [   0.021s] (193/201) codex-hepta-learning-artifacts storage_hygiene::tests::orphan_cleanup_rejects_path_escape
+        PASS [   0.040s] (194/201) codex-hepta-learning-artifacts storage_hygiene::tests::orphan_cleanup_preserves_a_target_held_by_an_active_writer_or_reader
+        PASS [   0.055s] (195/201) codex-hepta-learning-artifacts storage_hygiene::tests::orphan_cleanup_never_follows_final_symlink
+        PASS [   0.063s] (196/201) codex-hepta-learning-artifacts storage_hygiene::tests::orphan_cleanup_removes_only_zero_length_regular_file
+        PASS [   0.758s] (197/201) codex-hepta-learning-artifacts storage::tests::every_truncation_and_wrong_external_witness_rejects_without_repair
+        PASS [   6.102s] (198/201) codex-hepta-learning-artifacts pft_boundary_candidate::tests::shard_publication_tests::every_recovery_phase_requires_original_contract_and_complete_sidecars
+        PASS [  12.533s] (199/201) codex-hepta-learning-artifacts pft_parameter_shards::tests::verifies_full_pythia_shard_sizes_with_bounded_streaming_space
+        SLOW [> 30.000s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_edge_bound_without_counting_shared_nodes_twice
+        SLOW [> 30.000s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+        PASS [  35.056s] (200/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_edge_bound_without_counting_shared_nodes_twice
+TRY 1 TRMNTG [> 60.000s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+   TRY 1 TMT [  60.009s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+  stdout ───
+
+    running 1 test
+
+    (test timed out)
+
+  TRY 2 SLOW [> 30.000s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+TRY 2 TRMNTG [> 60.000s] (───────) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+   TRY 2 TMT [  60.043s] (201/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+  stdout ───
+
+    running 1 test
+
+    (test timed out)
+
+────────────
+     Summary [ 122.054s] 201 tests run: 200 passed (1 slow), 1 timed out, 2 skipped
+   TRY 2 TMT [  60.043s] (201/201) codex-hepta-learning-artifacts owner_service::tests::dependency_view::real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

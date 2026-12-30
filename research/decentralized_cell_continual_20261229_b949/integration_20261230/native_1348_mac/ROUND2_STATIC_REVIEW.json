@@ -1,0 +1,86 @@
+{
+  "phase1": {
+    "source_sha": "97a941f8019abdf1e536169c43df4e675a3d921c",
+    "reviewed_paths": [
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "git_blob": "fb9b143c3b14f29416c1603b37260f8e2bd56d7f"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs",
+        "git_blob": "0435b1dd49266bddbdf66a11e4c55370c62c962c"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs",
+        "git_blob": "56ff2c9f00a5139269dfedc61f639505332d64e9"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_record_tests.rs",
+        "git_blob": "6374ec3ee07ca349b74d2abf0b38176957994669"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+        "git_blob": "2ca3d0feba6ae33244dd5fe53bd0ee4d97d3bf98"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+        "git_blob": "0cadd2f67574eafa07f39f63e769231a26f3cfdc"
+      }
+    ],
+    "result": "No blocking correctness issue found in static review. Prepared intent retention precedes payload; exact checkpoint binding for non-ACK recovery; no body fabrication from legacy ACK; CURRENT projection/event/predecessor and original ACK/receipt binding verified in source.",
+    "native_status": "not executed",
+    "operational_limit": "Corrupted or partial immutable body remains a fail-closed recovery barrier; automatic repair was not claimed.",
+    "native_followup": {
+      "source_sha": "1348b181d54615afa0bd6aba4c30b104e034c953",
+      "manifest_and_dag_tests": "Executed within full learning-artifacts suite; 200 passed, 1 distinct 256-node boundary timed out, 2 skipped. See exact test names and results in 02-learning-artifacts.log.",
+      "agentd_owner_tests": "24 passed in six integration targets, including actual V2 multi-parent cold load and withdrawal/corrupt-body consumption refusal; one existing ignored test."
+    }
+  },
+  "selected_evaluation": {
+    "source_sha": "ebf7585bd69c062fbe4cd9a8b6d608a3820ce14c",
+    "reviewed_paths": [
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs",
+        "git_blob": "d9334fd9dfd825ef5b0d1812216feda384b80314"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "git_blob": "b4cd0d2c42b9f562dc6e02a2d6b694dc56390870"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+        "git_blob": "e88de8af64ff642119a3f5a4b96cbb43e906ff5f"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "git_blob": "49c863ab1bad6ab1a8c51705628c25862b0e9c4d"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_selected_evaluation_tests.rs",
+        "git_blob": "0fdeccfd062eb52bfa506a602d731c59be4aee50"
+      }
+    ],
+    "result": "No static borrowing/import/enum mismatch found. Current owner checks before/after call and at Ready, ActivatedTrust and original qualification checks retained. Positive fixture re-signs only use attestation for actual context.",
+    "finding": "Callback remaining_micros currently subtracts evaluation preparation only from stage budget. Existing non-continuation canonical path has no global Window; outer timeout rejects late result but is not a hard callback deadline.",
+    "native_status": "not executed",
+    "followup": {
+      "source": "1348b181d54615afa0bd6aba4c30b104e034c953",
+      "absolute_deadline_scope": "owner preparation, including current-owner I/O and worker queueing",
+      "repair_source": "37dcc39fbebddf6d55acb33de2aeef69c517ea9e",
+      "guards": [
+        "callback uses minimum of stage and shared total monotonic deadlines",
+        "callback and signed evidence return rechecked",
+        "late-polled ready worker rechecked",
+        "final Ready after freshness I/O and construction rechecked"
+      ],
+      "limits": [
+        "provider construction and evaluator factory before runner remain separate boundaries",
+        "final run admission after prepared envelope remains separate boundary",
+        "timeout rejects late results; it cannot forcibly terminate an already running evaluator callback"
+      ],
+      "new_regression": "ready_owner_work_polled_after_the_shared_deadline_cannot_prepare_a_run",
+      "native_status": "Passed at 1348: selected scope 31/31, including real late-poll deadline regression (2.101 seconds).",
+      "entry_scope_status": "Actual ObjectiveStart socket tests were separately executed and all 10 failed before business assertions with macOS SUN_LEN; they are not covered by the 31-test claim."
+    }
+  }
+}
