@@ -1,0 +1,1112 @@
+{
+  "fixtures": [
+    {
+      "id": "T01_basic",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "2"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "dual_L": [
+          [
+            "2"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "4",
+        "budgets": [
+          {
+            "squared": "4",
+            "within": true
+          },
+          {
+            "squared": "399/100",
+            "within": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02_zero_target",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 2,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "Y": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "0",
+        "budgets": [
+          {
+            "squared": "0",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03_capacity_exhausted_zero_target",
+      "shape": {
+        "d": 2,
+        "p": 2,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "0"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [
+            "0"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "0",
+        "budgets": [
+          {
+            "squared": "0",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04_capacity_exhausted_nonzero_target",
+      "shape": {
+        "d": 2,
+        "p": 2,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": false,
+        "relation_v": [
+          [
+            "1"
+          ]
+        ],
+        "relation_c": [
+          [
+            "1"
+          ],
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T05_target_in_protected_span",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": false,
+        "relation_v": [
+          [
+            "1"
+          ]
+        ],
+        "relation_c": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T06_compatible_targets",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 2,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "Y": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "1",
+        "budgets": [
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07_incompatible_targets",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 2,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "Y": [
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "expected": {
+        "feasible": false,
+        "relation_v": [
+          [
+            "-2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "relation_c": [
+          [
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T08_conflict_after_projection",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 2,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "expected": {
+        "feasible": false,
+        "relation_v": [
+          [
+            "-1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "relation_c": [
+          [
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T09_multiple_outputs",
+      "shape": {
+        "d": 3,
+        "p": 1,
+        "n": 2,
+        "r": 2
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "-3",
+          "4"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "-3",
+            "4"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "-3",
+            "4"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "30",
+        "budgets": [
+          {
+            "squared": "30",
+            "within": true
+          },
+          {
+            "squared": "29",
+            "within": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10_redundant_protection",
+      "shape": {
+        "d": 2,
+        "p": 2,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "2"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "dual_L": [
+          [
+            "2"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "4",
+        "budgets": [
+          {
+            "squared": "4",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11_free_direction_minimum",
+      "shape": {
+        "d": 3,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "1",
+        "budgets": [
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12_near_zero_large_edit",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "1/1000000000000"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1000000000000"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1000000000000000000000000"
+          ]
+        ],
+        "dual_K": [
+          [
+            "-1000000000000000000000000"
+          ]
+        ],
+        "minimum_norm_squared": "1000000000000000000000000",
+        "budgets": [
+          {
+            "squared": "1000000000000000000000000",
+            "within": true
+          },
+          {
+            "squared": "999999999999999999999999",
+            "within": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T13_near_zero_small_target",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "1/1000000000000"
+        ]
+      ],
+      "Y": [
+        [
+          "1/1000000000000"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1000000000000"
+          ]
+        ],
+        "dual_K": [
+          [
+            "-1000000000000"
+          ]
+        ],
+        "minimum_norm_squared": "1",
+        "budgets": [
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T14_no_protection",
+      "shape": {
+        "d": 2,
+        "p": 0,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [],
+        []
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "3"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "3",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [
+            "3"
+          ]
+        ],
+        "dual_K": [
+          []
+        ],
+        "minimum_norm_squared": "9",
+        "budgets": [
+          {
+            "squared": "9",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T15_no_targets",
+      "shape": {
+        "d": 3,
+        "p": 1,
+        "n": 0,
+        "r": 2
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [],
+        [],
+        []
+      ],
+      "Y": [
+        [],
+        []
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [],
+          []
+        ],
+        "dual_K": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "0",
+        "budgets": [
+          {
+            "squared": "0",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "T16_zero_budget_nonzero_target",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "Y": [
+        [
+          "2"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "dual_L": [
+          [
+            "2"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "4",
+        "budgets": [
+          {
+            "squared": "0",
+            "within": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "T18_zero_protection_columns",
+      "shape": {
+        "d": 2,
+        "p": 3,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "1",
+        "budgets": [
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q01_exact_before_quantization",
+      "shape": {
+        "d": 2,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "X": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "1/3"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "1/3",
+            "-1/6"
+          ]
+        ],
+        "dual_L": [
+          [
+            "5/12"
+          ]
+        ],
+        "dual_K": [
+          [
+            "-1/12"
+          ]
+        ],
+        "minimum_norm_squared": "5/36",
+        "budgets": [
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q02_exact_before_quantization",
+      "shape": {
+        "d": 3,
+        "p": 1,
+        "n": 1,
+        "r": 1
+      },
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "X": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "Y": [
+        [
+          "1"
+        ]
+      ],
+      "expected": {
+        "feasible": true,
+        "delta": [
+          [
+            "0",
+            "1/5",
+            "2/5"
+          ]
+        ],
+        "dual_L": [
+          [
+            "1/5"
+          ]
+        ],
+        "dual_K": [
+          [
+            "0"
+          ]
+        ],
+        "minimum_norm_squared": "1/5",
+        "budgets": [
+          {
+            "squared": "11/50",
+            "within": true
+          },
+          {
+            "squared": "1",
+            "within": true
+          }
+        ]
+      }
+    }
+  ]
+}

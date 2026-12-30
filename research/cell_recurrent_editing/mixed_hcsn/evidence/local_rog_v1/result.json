@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.hcsn.actual-mixed-words.result.v1",
+  "request_id": "cell-rsi-15a3-mixed-hcsn-20261230-v1",
+  "passed": true,
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "training_steps": 0,
+  "native_hia_calls": 0,
+  "production_adoption": false,
+  "unbounded_float_protection": false,
+  "task_quality_improvement": false,
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "2.3.5",
+    "torch": "2.9.1+cpu",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "torch_threads": 1,
+    "torch_interop_threads": 1
+  },
+  "source_before": {
+    "PROTOCOL.json": "1b550338221170d5e1ff46bf13b167d354d503c47bdf3f4725cce48c7b90b759",
+    "experiment.py": "d49c3e2db4673eb7bea317e46dccf41ec9bcf42e6e7c890bbf071ec8b0242d03",
+    "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "source_total_bytes": 32778,
+  "discovered_tests": 6,
+  "source_after": {
+    "PROTOCOL.json": "1b550338221170d5e1ff46bf13b167d354d503c47bdf3f4725cce48c7b90b759",
+    "experiment.py": "d49c3e2db4673eb7bea317e46dccf41ec9bcf42e6e7c890bbf071ec8b0242d03",
+    "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "source_unchanged": true,
+  "observations": {
+    "actual_mixed_parity": [
+      {
+        "symmetric": false,
+        "max_absolute_gaps": {
+          "state": 0.0,
+          "hidden": 1.1102230246251565e-16,
+          "head": 2.7755575615628914e-17
+        },
+        "exhaustive_words": 254,
+        "exhaustive_tokens": 1538,
+        "long_words": 16,
+        "long_length": 256
+      },
+      {
+        "symmetric": true,
+        "max_absolute_gaps": {
+          "state": 0.0,
+          "hidden": 1.1102230246251565e-16,
+          "head": 6.938893903907228e-18
+        },
+        "exhaustive_words": 254,
+        "exhaustive_tokens": 1538,
+        "long_words": 16,
+        "long_length": 256
+      }
+    ],
+    "capacity_exhaustion": {
+      "state_rank": 5,
+      "feature_rank": 3,
+      "head_edit_dimensions": 0,
+      "max_rational_bits": 214
+    },
+    "constant_only_false_assurance": {
+      "constant_tokens_per_symbol": 256,
+      "constant_max_abs_head_shift": 0.0,
+      "mixed_word": [
+        1,
+        0
+      ],
+      "mixed_head_shifts": [
+        0.0,
+        -0.0642812526330867
+      ],
+      "claim": "finite tolerance pass for constant words does not protect switching"
+    },
+    "nonzero_protected_edit": {
+      "feature_rank": 2,
+      "head_edit_dimensions": 1,
+      "delta_weight": [
+        0.03125,
+        -0.03125
+      ],
+      "delta_bias": 0.0,
+      "max_finite_protected_gap": 2.7755575615628914e-17,
+      "outside_input": [
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      "outside_head_shift": 0.03125,
+      "expected_outside_shift": 0.03125,
+      "exact_binary64_coefficient_layer_annihilation": true
+    },
+    "complete_state_serialization": {
+      "split_after": 37,
+      "tokens": 128,
+      "serialized_bytes": 125,
+      "bitwise_equal": true,
+      "separate_process_or_production_checkpoint": false
+    },
+    "negative_controls": {
+      "pre_update_feature_gap": 0.36214866060958784,
+      "wrong_symbol_feature_gap": 0.75
+    }
+  },
+  "counted_work": {
+    "actual_torch_forwards": 40,
+    "actual_torch_token_steps": 23309,
+    "reference_token_steps": 11268,
+    "exact_state_images": 16
+  },
+  "protocol": {
+    "schema": "hepta.hcsn.actual-mixed-words.protocol.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "base_commit": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+    "request_id": "cell-rsi-15a3-mixed-hcsn-20261230-v1",
+    "upstream_git_blobs": {
+      "upstream/model.py": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "upstream/config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+    },
+    "cases": "Two d=2 single-block frozen models; two-symbol alphabet; lengths 1..7 exhaustive and 16 x 256 long mixed words per model",
+    "expected_tests": 6,
+    "required_skips": 0,
+    "parity_atol": 2e-13,
+    "constant_only_atol": 1e-12,
+    "mixed_word_minimum_absolute_shift": 0.01,
+    "positive_external_target_shift": 0.03125,
+    "seed": 2026123015,
+    "scope": [
+      "actual Torch CPU FP64 state/feature/head finite checks",
+      "exact rational closure for captured binary64 coefficient matrices",
+      "same-process complete-state JSON roundtrip"
+    ],
+    "excluded_claims": [
+      "unbounded floating-point trajectory protection",
+      "task quality improvement",
+      "multi-layer affine reduction",
+      "HIA native qualification",
+      "production CellKernel adoption",
+      "recursive self improvement"
+    ],
+    "costs_counted": [
+      "actual Torch forwards/token steps",
+      "reference token steps",
+      "exact state images",
+      "runner elapsed and process CPU",
+      "Linux peak RSS",
+      "source bytes"
+    ],
+    "resource": {
+      "provider": "colab",
+      "account": "qiqian",
+      "accelerator": "cpu",
+      "timeout_seconds": 180,
+      "profile": "public-ml-600s-work1g-art32m-v1"
+    }
+  },
+  "fixtures_sha256": "cd93047002eeefbe2880db5fc4af70f337e32fcac43dfe0a9a21f4f1ce6ae381",
+  "runner_elapsed_seconds": 1.0183433030033484,
+  "process_cpu_seconds": 0.846944415,
+  "linux_peak_rss_kib": 235528,
+  "cost_exclusions": "provider queue/startup, payload transport, final artifact collection and release"
+}

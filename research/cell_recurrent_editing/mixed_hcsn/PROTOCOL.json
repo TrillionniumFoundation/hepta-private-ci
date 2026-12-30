@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.hcsn.actual-mixed-words.protocol.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+  "request_id": "cell-rsi-15a3-mixed-hcsn-20261230-v1",
+  "upstream_git_blobs": {
+    "upstream/model.py": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+    "upstream/config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+  },
+  "cases": "Two d=2 single-block frozen models; two-symbol alphabet; lengths 1..7 exhaustive and 16 x 256 long mixed words per model",
+  "expected_tests": 6,
+  "required_skips": 0,
+  "parity_atol": 2e-13,
+  "constant_only_atol": 1e-12,
+  "mixed_word_minimum_absolute_shift": 0.01,
+  "positive_external_target_shift": 0.03125,
+  "seed": 2026123015,
+  "scope": [
+    "actual Torch CPU FP64 state/feature/head finite checks",
+    "exact rational closure for captured binary64 coefficient matrices",
+    "same-process complete-state JSON roundtrip"
+  ],
+  "excluded_claims": [
+    "unbounded floating-point trajectory protection",
+    "task quality improvement",
+    "multi-layer affine reduction",
+    "HIA native qualification",
+    "production CellKernel adoption",
+    "recursive self improvement"
+  ],
+  "costs_counted": [
+    "actual Torch forwards/token steps",
+    "reference token steps",
+    "exact state images",
+    "runner elapsed and process CPU",
+    "Linux peak RSS",
+    "source bytes"
+  ],
+  "resource": {
+    "provider": "colab",
+    "account": "qiqian",
+    "accelerator": "cpu",
+    "timeout_seconds": 180,
+    "profile": "public-ml-600s-work1g-art32m-v1"
+  }
+}

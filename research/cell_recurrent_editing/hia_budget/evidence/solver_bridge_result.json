@@ -1,0 +1,770 @@
+{
+  "adoption_performed": false,
+  "future_trajectory_protection_proved": false,
+  "native_calls": 7,
+  "native_image_sha256": "f531eb2b78ac1ceb032657bf8a57f634851fe616ea8ae27c25d2470d84c91d2a",
+  "passed": true,
+  "platform": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "pre_dispatch_rejections": [
+    {
+      "error_type": "TypeError",
+      "input_repr": "True"
+    },
+    {
+      "error_type": "TypeError",
+      "input_repr": "0.5"
+    },
+    {
+      "error_type": "ValueError",
+      "input_repr": "'-1'"
+    }
+  ],
+  "python": "3.12.16",
+  "rsi_proved": false,
+  "scenario_count": 10,
+  "scenarios": [
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "within_budget_for_valid_in_profile_fractions",
+        "minimum_feasible": true,
+        "native_status": 1,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "1/2"
+      },
+      "name": "minimum_half_exact_budget",
+      "native_status": 1,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "1",
+          "2",
+          "1",
+          "2"
+        ],
+        "budget_squared": "1/2",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": true,
+        "minimum_norm_squared": "1/2",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1/2",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "editable_dimensions_per_output": 2,
+        "free_dimensions_after_targets_per_output": 1,
+        "minimum_norm_squared": "1/2",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "feasible",
+        "within_budget": true,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "budget_exceeded_for_valid_in_profile_fractions",
+        "minimum_feasible": false,
+        "native_status": 0,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "1/4"
+      },
+      "name": "minimum_half_exceeds_budget",
+      "native_status": 0,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
+        "budget_squared": "1/4",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": true,
+        "minimum_norm_squared": "1/2",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1/4",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "editable_dimensions_per_output": 2,
+        "free_dimensions_after_targets_per_output": 1,
+        "minimum_norm_squared": "1/2",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "budget_exceeded",
+        "within_budget": false,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "within_budget_for_valid_in_profile_fractions",
+        "minimum_feasible": true,
+        "native_status": 1,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            0
+          ]
+        ],
+        "budget_squared": "0"
+      },
+      "name": "zero_edit_zero_budget",
+      "native_status": 1,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "budget_squared": "0",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": true,
+        "minimum_norm_squared": "0",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "0",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "editable_dimensions_per_output": 2,
+        "free_dimensions_after_targets_per_output": 1,
+        "minimum_norm_squared": "0",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "feasible",
+        "within_budget": true,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "within_budget_for_valid_in_profile_fractions",
+        "minimum_feasible": true,
+        "native_status": 1,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "4294967296/8589934592"
+      },
+      "name": "nonreduced_budget_is_reduced_losslessly",
+      "native_status": 1,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "1",
+          "2",
+          "1",
+          "2"
+        ],
+        "budget_squared": "1/2",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": true,
+        "minimum_norm_squared": "1/2",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1/2",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "editable_dimensions_per_output": 2,
+        "free_dimensions_after_targets_per_output": 1,
+        "minimum_norm_squared": "1/2",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "feasible",
+        "within_budget": true,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "outside_u32_factor_profile_not_a_mathematical_infeasibility_result",
+        "minimum_feasible": null,
+        "native_status": 3,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            65536
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "1"
+      },
+      "name": "feasible_minimum_denominator_outside_u32",
+      "native_status": 3,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "1",
+          "4294967296",
+          "1",
+          "1"
+        ],
+        "budget_squared": "1",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": false,
+        "minimum_norm_squared": "1/4294967296",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1/65536"
+          ]
+        ],
+        "editable_dimensions_per_output": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": "1/4294967296",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "feasible",
+        "within_budget": true,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "outside_u32_factor_profile_not_a_mathematical_infeasibility_result",
+        "minimum_feasible": null,
+        "native_status": 3,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "1/4294967296"
+      },
+      "name": "feasible_budget_denominator_outside_u32",
+      "native_status": 3,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "1",
+          "1",
+          "1",
+          "4294967296"
+        ],
+        "budget_squared": "1/4294967296",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": false,
+        "minimum_norm_squared": "1",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1/4294967296",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1"
+          ]
+        ],
+        "editable_dimensions_per_output": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": "1",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "budget_exceeded",
+        "within_budget": false,
+        "witness": null
+      }
+    },
+    {
+      "comparison": {
+        "adoption_performed": false,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "meaning": "outside_u32_factor_profile_not_a_mathematical_infeasibility_result",
+        "minimum_feasible": null,
+        "native_status": 3,
+        "stored_edit_verification_still_required": true
+      },
+      "input": {
+        "F": [
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            4294967295
+          ]
+        ],
+        "budget_squared": "1"
+      },
+      "name": "feasible_minimum_numerator_outside_u32",
+      "native_status": 3,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": [
+          "18446744065119617025",
+          "1",
+          "1",
+          "1"
+        ],
+        "budget_squared": "1",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": true,
+        "inside_u32_factor_profile": false,
+        "minimum_norm_squared": "18446744065119617025",
+        "native_status": null,
+        "reason": "ready"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "4294967295"
+          ]
+        ],
+        "editable_dimensions_per_output": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": "18446744065119617025",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "budget_exceeded",
+        "within_budget": false,
+        "witness": null
+      }
+    },
+    {
+      "comparison": null,
+      "input": {
+        "F": [
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            4294967296
+          ]
+        ],
+        "budget_squared": "1"
+      },
+      "name": "minimum_larger_than_u64_no_dispatch",
+      "native_status": null,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": null,
+        "budget_squared": "1",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": false,
+        "minimum_norm_squared": "18446744073709551616",
+        "native_status": null,
+        "reason": "outside_u64_input_domain"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "4294967296"
+          ]
+        ],
+        "editable_dimensions_per_output": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": "18446744073709551616",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "budget_exceeded",
+        "within_budget": false,
+        "witness": null
+      }
+    },
+    {
+      "comparison": null,
+      "input": {
+        "F": [
+          [
+            0
+          ]
+        ],
+        "X": [
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "18446744073709551616"
+      },
+      "name": "budget_larger_than_u64_no_dispatch",
+      "native_status": null,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": null,
+        "budget_squared": "18446744073709551616",
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": false,
+        "minimum_norm_squared": "1",
+        "native_status": null,
+        "reason": "outside_u64_input_domain"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "18446744073709551616",
+        "constraints_feasible": true,
+        "delta": [
+          [
+            "1"
+          ]
+        ],
+        "editable_dimensions_per_output": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": "1",
+        "projected_target_rank": 1,
+        "protected_rank": 0,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "feasible",
+        "within_budget": true,
+        "witness": null
+      }
+    },
+    {
+      "comparison": null,
+      "input": {
+        "F": [
+          [
+            1
+          ]
+        ],
+        "X": [
+          [
+            1
+          ]
+        ],
+        "Y": [
+          [
+            1
+          ]
+        ],
+        "budget_squared": "1"
+      },
+      "name": "infeasible_constraints_no_dispatch",
+      "native_status": null,
+      "passed": true,
+      "prepared": {
+        "adoption_performed": false,
+        "arguments_decimal": null,
+        "comparison_scope": "verified_exact_minimum_squared_norm_against_budget",
+        "dispatch": false,
+        "native_status": null,
+        "reason": "solver_constraints_infeasible"
+      },
+      "solver_result": {
+        "adoption_performed": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "budget_checked": true,
+        "budget_squared": "1",
+        "constraints_feasible": false,
+        "delta": null,
+        "editable_dimensions_per_output": 0,
+        "free_dimensions_after_targets_per_output": 0,
+        "minimum_norm_squared": null,
+        "projected_target_rank": 0,
+        "protected_rank": 1,
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 1,
+          "n": 1,
+          "p": 1,
+          "r": 1
+        },
+        "status": "constraints_infeasible",
+        "within_budget": null,
+        "witness": {
+          "identity": "X v = F c and Y v != 0",
+          "nonzero_target_change": [
+            [
+              "1"
+            ]
+          ],
+          "protected_relation": [
+            "1"
+          ],
+          "target_relation": [
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "schema": "hepta.rational-budget.solver-bridge-witness.v1",
+  "solver_sha256": "40c350e6ad48f01de8a2ce3e9b65cbaea065c2ccebc91c82c39c25d3b3209cea",
+  "stored_edit_verification_still_required": true,
+  "universal_solver_correctness_proved": false
+}
