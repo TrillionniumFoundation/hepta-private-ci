@@ -22,6 +22,7 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | 统计驱动坐标候选 | 原始有序行→精确 Gram/RHS→整数最优步→物化/解码；真实 evaluate 保留损失上升与不变结果 | [cell_head_coordinate_learning_v1](cell_head_coordinate_learning_v1/HEAD_COORDINATE_REVIEW_ZH.md)；两 crate 524/524 |
 | 无候选训练流程 | 保留原模型仍经过独立评价、选择和下一次使用；冻结规则与预算在实时/恢复时检查 | [retained_training_v1](retained_training_v1/README_ZH.md)；195 通过、2 个原 worker 跳过，其父测试通过 |
 | 归档读取快照 | 对外部摘要验证过的同一份 bytes 做 ZIP 校验和提取；确定性路径替换回归从失败到通过 | [archive_snapshot_v1](archive_snapshot_v1/README_ZH.md)；修复后4/4，原失败完整保留 |
+| 精确拼写证据边界 | 固定原件逐字校验后才排除；普通新正文继续扫描，12 个边界测试通过 | [codespell_evidence_boundary_v1](codespell_evidence_boundary_v1/README_ZH.md)；全树与至 5bf 增量检查通过 |
 | 格式识别 | JSON 证据不再送入 Starlark formatter；错误 Starlark 继续失败 | [format_json_evidence_v1](format_json_evidence_v1/README_ZH.md) |
 | Windows checkout | 在 checkout 前启用 Git 长路径，并显式使用 runner.temp 工作目录 | [windows_checkout_longpaths](windows_checkout_longpaths/) |
 
@@ -40,6 +41,7 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | 多层扰动 | 从实际 ODE 到不同输入下的完整 residual/head 条件误差界；独立审阅和一次精确有理检查 | [multilayer_perturbation_v1](multilayer_perturbation_v1/README_ZH.md) |
 | 新有限轨迹与局部区间 | 新 Colab 保存 200 个参数、128 次 native 调用；独立向外区间验证通过 48 项包络及 8 项严格分类间隔 | [原轨迹](native_multilayer_trace_v1/README_ZH.md)、[数值合同与图](numerical_contract_v1/README_ZH.md) |
 | head 参数差解析界 | 完整 signed Q24 输入盒的精确行端点及差界；实际输出还须两代 head 全域成功与身份/语义前提 | [cell_head_uniform_bounds_v1](cell_head_uniform_bounds_v1/THEOREM_ZH.md) |
+| HCSN Pen Phase | 一状态基底严格归约；完整相位有零初态八步阈值敏感性反例，已独立数学审阅 | [基底与相位](hcsn_pen_phase_reduction_v1/THEOREM_ZH.md)、[掠过阈值](hcsn_pen_phase_reduction_v1/GRAZING_STABILITY_ZH.md) |
 | 配对风险 | 恢复原方法，新有限整数枚举与稀有转移解析收紧；覆盖通过与正收益分开 | [paired v2](paired_encoder_risk_bridge_v1/independent_finite_verification_v2/README_ZH.md)、[paired rare](paired_rare_transition_verification_v1/README_ZH.md) |
 
 host 系数、量化、商提议、张量编排与学习并未因局部 HIA 核通过而全部成为原生。
@@ -56,6 +58,8 @@ TAIL 提交后恢复、隐式 NDU 的一阶梯度参考及计算成本推导。
 [32d2a1fe 增量审阅](upstream_run_cpu_review_32d2a1fe/REVIEW_ZH.md) 已整合 CPU
 异常路径的原始日志、结果及 SUMMARY 保留修复。17 项原故障夹具通过；这次整合
 核对 26 个文件与 12 个输入 tree，没有重新运行科学入口。
+
+[036e737c 增量审阅](upstream_main_036e_review/REVIEW_ZH.md) 已整合真实图像/语音内容图的隐式 NDU 梯度资格及两份条件配置理论。175 个新增文件逐项核对字节与 Git 身份；原科学执行为 28 次 forward、0 次参数更新，没有因本次整合重跑。
 
 ## 审计范围与历史记录
 

@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.main-036e.root-source-review.v1",
+  "reviewed_main": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "previous_main": "32d2a1fe6bc3df3c00d387a9cafff9a6657791dd",
+  "work_parent": "396788b43cc01f2cb268b9d65fb6c2c9d2d7ee1b",
+  "merge_commit": "8a6080f67e119bd43a7c7a7893b4d2f492e5677f",
+  "commits": 21,
+  "added_files": 175,
+  "added_bytes": 2073729,
+  "complete_subtrees": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/output_allocation_envelope_v1",
+      "tree": "5ff04b4ea318d308c66d231de8c9cf850ddd095e",
+      "blobs": 6
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/output_allocation_error_v1",
+      "tree": "e151bd9a4f36ecb5be6f73ba2d5c4943c7e9d7b9",
+      "blobs": 6
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1",
+      "tree": "e83775ffcb2a7531c8505dbaab8e1efe902a333a",
+      "blobs": 163
+    }
+  ],
+  "all_three_subtrees_nontruncated": true,
+  "complete_tree_and_compare_paths_and_git_blobs_agree": true,
+  "all_175_actual_downloads_verified": true,
+  "destination_directories_absent_in_work_parent": true,
+  "production_rust_source_changes": 0,
+  "full_text_reads": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/README_ZH.md",
+      "bytes": 11480,
+      "sha256": "142b743a40c8a45d977697897bd04b721915bae4ba8fad4dd2a3c0f6598db7e2",
+      "git_blob": "ba1ac8147804bc187ece36f4f8e650bae32720f2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/tensor_review/actual/REVIEW_SUMMARY.json",
+      "bytes": 5911,
+      "sha256": "b2f3b911aecc23ad566286f03a9aa7f4dd59e6e30f6e631d1bb034683548e61a",
+      "git_blob": "e589ae4b871c73df24c66803b0bb39fc8f1aa510"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/output_allocation_error_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 14492,
+      "sha256": "4a714a6073be95f574e446f03e3de9a628719bed5518bcc3066f117f909fc506",
+      "git_blob": "efd3aa35adecd0b263cacbde210fe52f8ac62764"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/output_allocation_envelope_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 13553,
+      "sha256": "6266c5335e9c554dfb8113d19e8c81819458eedf1edcb34a3720297b79c30e4f",
+      "git_blob": "2053f840a833a32eadc561c424ac2fc36d89f193"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/frozen_repo/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/qualified_implicit_ndu.py",
+      "bytes": 6398,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535",
+      "git_blob": "1dbd1e2f1a2c53b5c91ac08be323028d7bf48dd8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/frozen_repo/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/gradient_checks.py",
+      "bytes": 15971,
+      "sha256": "0719a44c830477c5719c2941cf01794b59d4b541f43b228a7e6680b025ec718c",
+      "git_blob": "c90fa83e624be5295a71ca3d2ac825d5abeb5093"
+    }
+  ],
+  "targeted_execution_receipt": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/actual_rog_v1/RUN_RECEIPT.json",
+      "bytes": 21190,
+      "sha256": "a7d8f4e98ad393cfa5c55276eb7eadaf9c7ab4aa9aeb46080a294bd6121e9d13",
+      "git_blob": "5d5fbebe68fe082071e602791036c19303e0f51d",
+      "fields": [
+        "passed",
+        "scientific_passed",
+        "scientific_execution_attempts",
+        "training_updates",
+        "native_calls",
+        "actual_forward_counts",
+        "elapsed_through_supervision_seconds",
+        "sources_unchanged",
+        "inputs_unchanged",
+        "supervisor_returncode",
+        "whole_tree_quiescent_before_artifact_io"
+      ]
+    }
+  ],
+  "source_findings": [
+    "The content qualification uses real frozen models, first-order implicit differentiation, and fixed plus/minus directions. It explicitly records optimizer_steps=0.",
+    "The explicit-chain comparison retains the same forward graph and fixed continuation weights; it is not an independent full neural derivative implementation.",
+    "All perturbations restore original parameters in finally blocks; retained results record exact restoration and unchanged input/source identities.",
+    "The existing execution has 28 full forwards, 69,357,568 dense forward MACs, 10,304 block events, and 2,186,240 output bytes. These are original-run observations, not new executions in this review.",
+    "The 3331 saved-tensor checks are a separate arithmetic audit, not additional neural forward/backward experiments.",
+    "The allocation error and envelope manuscripts explicitly require common task semantics, implementable actions, complete costs, and established approximation or derivative bounds.",
+    "The new data remain separate image/speech training batches with fixed .5 initial states; no joint multimodal task or trained initializer is established."
+  ],
+  "limits": [
+    "Six listed files were read in full and one execution receipt was inspected at the listed fields; byte verification of all 175 files is not a line-by-line audit of all their contents.",
+    "No model, gradient, scalar solve, optimizer, saved-tensor audit or Rust test suite was rerun.",
+    "The 175 new paths passed Codespell 2.4.3 with no new exclusions; later GitHub CI is separate."
+  ],
+  "lint_job_id": "1a2c497ac2a-49c7-1bdc8",
+  "lint_result_sha256": "bd95c02c79a33645e2fcb0aa37a3e35c25c874f6e20f8ce3965a071037a41ac8"
+}

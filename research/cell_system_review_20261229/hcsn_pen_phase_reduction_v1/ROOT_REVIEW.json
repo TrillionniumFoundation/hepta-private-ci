@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.hcsn-pen-phase.root-theory-review.v1",
+  "source_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "source_git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+  "base_theorem": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_reduction_v1/THEOREM_ZH.md",
+    "bytes": 12732,
+    "sha256": "83e5d3054a42a6811ff05597c96496790452a1cf5ba92dc516020ea3d6bb3646",
+    "git_blob": "d335eb11cbc9d7ed592a18d25c84d8a73662f88f"
+  },
+  "final_grazing_theorem": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_reduction_v1/GRAZING_STABILITY_ZH.md",
+    "bytes": 6735,
+    "sha256": "6bd66117833df427cd50ecee1337df333ed4b2d7093340bcd1c7371bd9e060c7",
+    "git_blob": "9784dd1b5c8056fa570d58155b830885862c45a2"
+  },
+  "reviewed_grazing_original": {
+    "bytes": 6697,
+    "sha256": "0a71973cdee2c136472750ecaec4b298ca45742b5c757dc2ec4bed93bc2bc943",
+    "git_blob": "772a0568c8ec60b41014d9b4cfa7c4d159f23549"
+  },
+  "independent_review_git_blob": "dd9e0b869407922091fd73dfcc9aec06b18426e4",
+  "final_notation_change": "Use the supremum over differentiable q in equation (1), implementing the independent review's notation note. No other theorem text or proof changed.",
+  "root_checks": [
+    "The base jump 1+2*(0-1/2) cancels, and the equal decay rates close z in one dimension.",
+    "The stated drive/step bounds allow at most one event per step in the ideal model.",
+    "The base theorem counterexample preserves terminal z and current drive but has different phase output; it does not assert equality of all pooled features.",
+    "The grazing theorem starts from zero, stays within legal drives for eight steps, and has two input paths approaching the same D0 with distinct terminal-output limits.",
+    "The instantaneous slope bound is compatible with finite-time sensitivity of event times and does not prove full-system contraction.",
+    "Both manuscripts distinguish real arithmetic from actual f32, and make no frozen-embedding reachability or classification-quality claim."
+  ],
+  "scientific_execution": false,
+  "production_numerical_changes": false,
+  "formal_proof_assistant": false
+}

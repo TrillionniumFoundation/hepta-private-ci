@@ -1,6 +1,6 @@
 # Hepta 七族 Cell：研究依据、实际交付与下一项验收
 
-日期：2026-12-29（America/New_York）。本稿 v4 综合已经读取的固定源码、原始执行记录及当前 [PR #8841](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8841)。本次更新纳入新冻结云 trace 的严格区间核验、canonical decoder、全盒 head 输出差界及真实统计驱动的单坐标候选；本稿作者只读复核原执行，没有重新运行这些实验，也不另设计划 owner。
+日期：2026-12-29（America/New_York）。本稿 v5 综合已经读取的固定源码、原始执行记录及当前 [PR #8841](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8841)。本次更新纳入新冻结云 trace 的严格区间核验、canonical decoder、全盒 head 输出差界及真实统计驱动的单坐标候选；本稿复核原执行，并继续纳入 main 036e737c 的真实内容梯度资格、精确证据拼写边界和 HCSNPenPhaseV1 的基底归约及八步阈值反例。报告更新没有重跑原科学实验，也不另设计划 owner。
 
 **结论：以 Cell 为基本单位继续发展是可行的工程方向；现有 framework 的类型、状态、所有权与恢复基础应保留，重点补齐真实任务、学习和后继采用的连接。当前证据尚未建立一般 RSI，更不能证明全面超越现存 agent。** 仿生机制应落实为可执行状态、局部更新和有对照的实验；名称、运行时长、内核通过数及自修改次数不代替改进器有效性。
 
@@ -11,6 +11,8 @@
 主线研究增量已跟进 db05、ef8、bfc、57d、0994，并整合到 32d2a1fe6bc3df3c00d387a9cafff9a6657791dd。截至 0994 的 32 个提交已通过完整 Git tree 核对，变化在 NDU research 子树；compare 返回的 300 文件上限不是完整差异数。之后的 6 提交、26 路径新增 CPU 异常证据保留及 17 项故障夹具，并修改一份 run_cpu.py；主审核验 26 项实际 blob 和 12 个三方 tree 对象，独审完整读取这批变更。它们没有重新执行科学入口。[C27] 57d 的稀有转移与 27 基线、0994 的 Calls4、隐式导数和计算成本分别使用已实读的原源码与回执。[C2,C3,C12,C13]
 
 本 PR 的生产接口已独立审到 objective handoff、94511c77c6eb6cffea8bc877f3e442018161345a 的指定模型代际消费，以及 e3a5030 基线的单 Cell 参数候选物化。随后核对了 canonical decoder 的 510 项测试、全盒数值分析的 517 项测试，以及基于 511b648473c7c4adf1e1a2b227de03ae0963ac9c 的统计驱动坐标提案 524 项测试；这些是各自版本的重叠套件，不能相加。[C20–C22,C25] 新 B1/T8/d4/L2 云捕获与唯一一次冻结 checker 为一个具体未训练网络 trace 提供了实际数值合同。[C23,C24] 原生 phase、投影、切换、持久 session、affine 商见证的原执行身份保持。paired v2 与 paired rare 是独立新执行；原 METHOD 按原 SHA 恢复，未恢复的旧结果没有补造。[C4–C9,C11,C14–C18] 无候选生命周期增量也已核对全部源码与真实 195 项通过/2 原 worker skip 的回执，范围是 coordinator 协议与 synthetic receipts，未记作生产 owner 已执行。[C26]
+
+新增主线固定到 036e737ce7c5ba3c811ff5eaef6444c1569acd3a：21 个提交、三个完整子树、175 个新增文件的实际字节与 Git 身份均已核对。原真实图像/语音内容资格已有 28 次完整 forward，参数更新仍为零；两份配置误差与包络稿保持条件性理论身份。[C28] 新 HCSNPenPhaseV1 数学分析明确区分泄漏基底、完整相位输出与浮点执行：八步掠过阈值反例只针对理想驱动接口，不改写其他 profile 的定理。[C29]
 
 ### 1.1 Cell 系统能否支持 RSI？
 
@@ -88,7 +90,7 @@ Communication 绑定仍须指定 family；它不是通配符，也不是第八�
 | **CTRL** | Value/Decision/Planner/Router 的身份绑定和决策合同；上游有有限 NDU 规划器及约束。角色名称本身不产生完整规划算法。[C1,C2] | 真实规划/执行/恢复及新 Calls4 TAIL；27 策略保留 NDU 计声明 setup 后输 3 赢 23 的结果，计算成本给出条件性 416,211 工作单位门。双 native 8 图、3,360 transitions 及不收缩反例另有执行。现有整数 readout 已有精确全盒端点/参数差接口，但它不赋予 NDU 继续值语义。[C6,C12,C13,C22] | 内容质量是否进入收益/成本/后继；真实状态充分性、在线可部署性与全策略 gap；共同幅度界不推出两闭环增量收缩。 | 保持原目标、合法性与计价，实际减少收费规划工作或接入计算—执行控制；同时让真实内容参数改变质量或联合后继，比较强基线与完整策略误差。 |
 | **VERIFY** | typed 身份、当前 witness、预算、OOD/校准与外部评价边界；已有冻结四格消费者及全局尝试预算。[C1,C9] | 原 57 文件原字节保留；薄入口拒绝身份坏类型、未知成本与 final batch 复用，真实写失败无截断最终文件；严格有限概率核验、原生生命周期和错误注入各有回执；新 decoder 检验畸形长度分配前拒绝，新 trace 使用全端点区间而非浮点差，坐标评估另钉完整原行并保留真实损失上升反例。[C5,C7,C9,C14–C18,C21,C24,C25] | 真正独立采样、数据未泄漏、完整 costs、跨分支全局尝试账本；schema 合法不等于结果真实。 | 为一次真实候选提供独立新鲜评价批和可追溯费用；注入 identity 替换、holdout 复用、未知成本及失败轨迹，确认拒绝后再评价真实质量。 |
 | **ACT** | ActionProposal 与 DENY_ALL advisory receipt；实际效果属于宿主授权及 driver，不由认知输出自行取得。[C1,C10] | 真实完成、setup 失败和冷恢复；Calls4 保留已准入 native 失败及 null 工作量/效用。数值消费者实际调用 ELF，未借 Python fallback 替代 native 成功。[C3,C5,C6,C13,C15] | 普通请求的实际 driver/outcome 闭环、跨进程外部效果语义和原端到端时限；提议不是已发生效果。 | 将一个普通请求从决策交给真实 driver，保存成功/失败/超时与成本；实际掉电/重试后验证效果与账本对应，再把 outcome 回流 MEM/PRED/LEARN。 |
-| **LEARN** | 三因子统计、精确 Gram/RHS、受限读出与泛型 propose_cell_update<K>；mask、相邻代际、预算和 parent freeze/fence 已有检查。真实 SharedReplay→Ledger→发布/加载/预测链已存在。[C1,C18] | 已从实际 HeadStatistics 的 Gram/RHS 求出受全盒与输出差预算约束的单坐标整数提案，经过原 materializer→canonical bytes→decoder，再用各自合法代际 batch 调用真实 evaluate。524 项测试含相同 moments 下真实损失 2→0 与 22→24 两种结果；完整原行独立绑定；无候选的协议路径另经 195 项通过/2 原 worker skip，仍需独立评价。隐式 NDU 参考仍为 0 次参数更新。[C13,C20–C22,C25,C26] | 真实目标/教师与未来任务收益；完整 runtime bundle/profile/policy、learner/独立采用/普通后继消费接线；统计提案的合成数据经验损失不等于泛化或 improver 进步。 | 用有来源的实际任务行驱动同一提案路径，以冻结后的独立新数据和完整成本评价，再交原 owner 进行兼容制品发布/后继消费；保留无候选和被拒候选，再做同父代四格实验。 |
+| **LEARN** | 三因子统计、精确 Gram/RHS、受限读出与泛型 propose_cell_update<K>；mask、相邻代际、预算和 parent freeze/fence 已有检查。真实 SharedReplay→Ledger→发布/加载/预测链已存在。[C1,C18] | 已从实际 HeadStatistics 的 Gram/RHS 求出受全盒与输出差预算约束的单坐标整数提案，经过原 materializer→canonical bytes→decoder，再用各自合法代际 batch 调用真实 evaluate。524 项测试含相同 moments 下真实损失 2→0 与 22→24 两种结果；完整原行独立绑定；无候选的协议路径另经 195 项通过/2 原 worker skip，仍需独立评价。另有真实图像/语音 HCSN 内容图的 28 次 forward 与一阶梯度资格，仍为 0 次参数更新。[C13,C20–C22,C25,C26,C28] | 真实目标/教师与未来任务收益；完整 runtime bundle/profile/policy、learner/独立采用/普通后继消费接线；统计提案的合成数据经验损失不等于泛化或 improver 进步。 | 用有来源的实际任务行驱动同一提案路径，以冻结后的独立新数据和完整成本评价，再交原 owner 进行兼容制品发布/后继消费；保留无候选和被拒候选，再做同父代四格实验。 |
 
 ## 4. 四模态与 NDU：必须更新的结论
 
@@ -114,13 +116,17 @@ normal 有 2,532,864 MAC、20 次 neural 调用；resume 后缀有 304,128 MAC�
 
 关闭的是**新 Calls4 的指定提交后故障点**。原 H36 的 false 不改写；Calls4 最终 (0,2,2,0)，文字、视频未初始化，无共同语义/质量改善或训练更新。提交前执行状态不明的 pending 崩溃、任意掉电与外部效果 exactly-once 未由此全部证明。
 
-### 4.4 隐式 NDU 已有一阶原语，尚未训练内容网络
+### 4.4 隐式 NDU 已接通真实内容图，参数更新仍待验收
 
-implicit_ndu_autograd_v3 是 research 内固定支持、CPU float64 参考。它实现隐式方程的一阶 continuation、softmax logits、rate 导数，不是对 80 次二分比较分支逐条求导；不支持 profile 参数、二阶导或离散 argmax 切换。[C13]
+implicit_ndu_autograd_v3 是固定支持、CPU float64 的一阶参考；不对 80 次二分比较分支逐条求导，也不支持 profile 参数、二阶导或离散 argmax 切换。原原语资格包含 172 个梯度分量、8 个值比较、7 次 gradcheck 和 10 个拒绝案；64 原子案的 gradcheck=null 保留，另有独立梯度比较。该原语阶段自身没有神经模型执行。[C13]
 
-原资格有 7 个固定单步案例、长度 3 的共享参数链、172 个梯度分量、8 个值比较、7 次 gradcheck、10 个拒绝案。64 原子案的 gradcheck=null 保留，另有独立梯度比较。**神经模型执行、native 执行和参数更新均为 0。** 因而“没有任何 NDU 梯度实现”已过时，“已用全局 NDU 训练完整 HCSN”仍不成立。
+main 036e737c 增量已进一步保存真实图像和语音 HCSN 的内容梯度资格。每个模态使用四个预先指定的训练样本、原 checkpoint 的 FP64 副本，初态仍为 boundary=ready=0.5。原唯一执行共 28 次完整 forward：隐式反传与显式 alpha 加权内容链式反传一致，输入投影、主体、decoder 三组梯度均有限非零；六条预定方向各用两个步长，12 项差分通过，原权重与输入最终恢复。[C28]
 
-有限 DAG 梯度误差证明已给出条件：固定支持/离散分支、可信真实根残差、模型 Jacobian 与局部算术误差等须保留。float 残差和有限差分一致性不能把未测项填零。PRED/LEARN 下一步是接通真实内容参数、收益与完整依赖路径，再用独立未来数据验收。
+图像、语音的方向差分最大绝对误差分别为 8.369519514288618e-11 与 2.348010260411226e-10。这是固定点的一阶数值资格，不是完整 Jacobian 的严格误差证明。原 994 项公开记录审阅与 3331 项已存 Tensor 算术审阅没有额外运行模型或反传，不能与 28 次 forward 相加计作独立科学实验。[C28]
+
+该执行的训练更新、native 调用均为 0。两模态分别声明了效用单位，不能比较 NDU 数值大小来宣称共同语义质量。先前图像时间劣势、语音重建负结果及视频 MLP 对照继续保留。因此“真实内容参数与 NDU 完全未连接”已过时，“已用全局 NDU 训练并提升完整 HCSN”仍未成立。下一步应完成有来源的真实参数更新、输入到初态与持久 context 路径、固定目标及完整费用下的独立后继评价。[C28]
+
+新增配置理论已给采样/求解/根残差到策略损失的连接，以及固定可行集的包络梯度、参数依赖硬约束乘子项和近似配置梯度误差。这些论证要求真实共同联合场景、可实现动作及各自的导数/误差前提；现有独立模态训练批次尚未满足完整联合配置条件。[C28]
 
 ### 4.5 encoder 与 CTMC 的理论进展
 
@@ -355,6 +361,14 @@ RHS 前的 S 必须存在。可行区间同时满足全盒输出、原参数、�
 
 这关闭了**协议上必须捏造候选才能继续**的局部缺口。观察的签名/来源认证、实际成本、durable owner、普通 Agentd learner 与真实下一任务执行仍属于既有外部 owner 合同；synthetic receipt 通过不等于这些生产行为已经发生。
 
+### 7.12 HCSNPenPhaseV1：基底归约与完整相位的稳定性条件
+
+对固定源码对应的理想系统 \(v'=d-v,\ f'=-f\)，阈值 \(v=1/2\) 时执行 \(v\to0,\ f\to f+1\)。因此 \(z=f+2v\) 跨重置连续，满足 \(z'=2d-z\)；它的输出基底可由一个泄漏状态精确生成。完整输出还包含 \(\tfrac15\psi(2v)\)，不能从该归约推出相位无用。[C29]
+
+已有两个精确反例：其一让两条八步驱动具有相同末基底与当前驱动、却有不同相位输出；其二从零状态出发，构造两条共同趋近合法输入的八步路径，使输入距离趋于零而完整末输出差趋向严格正数。这证明理想驱动层面的完整八步映射在该域上不连续，不能共享基底的全局收缩率。瞬时 \(q+\tfrac15\psi(q)\) 仍严格单调，并有 \(4/85\) 与 \(166/85\) 的双侧斜率界；事件时间的敏感性是另一个问题。[C29]
+
+该结论未声称冻结坐标 embedding 能生成反例驱动，未声称固定 readout 必然区分它们，也不是已观测的 f32 故障。当前生产数值代码保持原样。它为 stem 选择增加一个具体要求：需要统一扰动界的 profile，必须证明可达域与阈值条件，不能把稳定基底直接替换成完整细胞的稳定性结论。固定模型在真实数据上的相位消融仍须以另外的冻结协议与实际执行判断质量和成本。[C29]
+
 ## 8. Framework 应保留什么、改变什么
 
 **保留**现有 single-owner、typed kernel/checkpoint、journal/witness、不可变制品、scope/source frontier、parent freeze/fence、explicit admission、DENY_ALL 认知边界，以及 Codex App Server 与既有 runtime 执行主干。它们支撑状态真实性、故障恢复和代际可比性。不要增加一个同时拥有学习、执行、数据和最终评分的总控制器。[C1,C10]
@@ -426,6 +440,10 @@ RHS 前的 S 必须存在。可行区间同时满足全盒输出、原参数、�
 [C26] [保留原模型的训练/独评协议与原执行交付](retained_training_v1/)。基线 22e2aa9fac5d6c4aa230210d52a49c5645db86cc；原 RESULT SHA-256 70a7bafddf5a4734a2cc9f6dbb0aaf8ed81d00bde9383c2933a338f871bd45ad，原 stderr 9a14ff02250a9d8073abba071f7a60a1b73277431731908e81ea341929e7ab1b。原受测源码 ZIP e86e35a64c7d0a0269b96fe14350c248e39e7535af62fa9a80eee888c9ea6b2a；最终源码 ZIP a4c6ec99b293314aaf71c8a68ecdfb53ca98da3969b82eed84e215e2d2f3e798。独审 [INDEPENDENT_REVIEW.json](retained_training_v1/INDEPENDENT_REVIEW.json) 为 aba551865f9cb6012a085ee774c17455005410045b1f8ecbfdaedfadff22b6e7；两个原 worker 的源码读取与保留的失败路径查找见 SKIP_SOURCE_READ.json，SHA-256 3d2388f9717e169f387591b2f169174bbc0c02c729d782ce7b3d1203d9089d6e。
 
 [C27] [main 32d2a1fe 的 CPU 失败证据保留增量独审](upstream_run_cpu_review_32d2a1fe/REVIEW_ZH.md)；[三方 tree 与 26 路径核验](upstream_run_cpu_review_32d2a1fe/ROOT_MERGE_CHECK.json)。新 run_cpu.py SHA-256：0432f6a12e070219bf42f56504ed99c9d5855d3d00b93d0212a259ff3c041dae；原 17 故障夹具 RESULT：82da05b5ecb55226377382a9673983251dc3c33f74e6ee9865917e0182323057。原科学入口的命令、预算及 gate 保留；这批异常夹具不等于重跑科学 qualification。
+
+[C28] [main 036e737c 的增量审阅](upstream_main_036e_review/REVIEW_ZH.md)、[精确 175 文件清单](upstream_main_036e_review/SOURCE_INVENTORY.json) 与 [根审范围](upstream_main_036e_review/ROOT_REVIEW.json)。原内容梯度执行及摘要在 [content_ndu_gradient_v1](../ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/README_ZH.md)；两份理论在 [配置误差](../ndu_portfolio_continuation_20261229/output_allocation_error_v1/THEORY_SOURCE_ONLY_V1_ZH.md) 与 [包络梯度](../ndu_portfolio_continuation_20261229/output_allocation_envelope_v1/THEORY_SOURCE_ONLY_V1_ZH.md)。本次 Codespell 原 RESULT SHA256 bd95c02c79a33645e2fcb0aa37a3e35c25c874f6e20f8ce3965a071037a41ac8；没有重跑原科学。
+
+[C29] [HCSN Pen Phase 基底与相位分析](hcsn_pen_phase_reduction_v1/THEOREM_ZH.md)、[八步掠过阈值反例](hcsn_pen_phase_reduction_v1/GRAZING_STABILITY_ZH.md)、[独立数学审阅](hcsn_pen_phase_reduction_v1/GRAZING_INDEPENDENT_REVIEW.json) 与 [最终记号说明](hcsn_pen_phase_reduction_v1/ROOT_REVIEW.json)。原生产源 SHA256 3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69，基底文稿 SHA256 83e5d3054a42a6811ff05597c96496790452a1cf5ba92dc516020ea3d6bb3646。未执行数据集消融，未改生产数值。
 
 ### 原始论文
 
