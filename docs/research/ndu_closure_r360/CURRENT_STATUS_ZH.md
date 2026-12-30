@@ -1,4 +1,4 @@
-# 多模态NDU输出组合：当前闭合账 R365
+# 多模态NDU输出组合：当前闭合账 R366
 
 本账替代较早CURRENT_STATUS的执行状态；历史原件、失败和负结果保留。客户端日期为2026-12-22 America/New_York，运行器原时间戳按原字保存。条件证明、固定实验、源码修复分别记账，不合并成全仓或所有blocker已完成。
 
@@ -61,28 +61,30 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 |8889|完整payload历史的有界keyset与同一SQL快照|75通过2原有跳过，三新回归；正常FIX/FMT、2文件234行|
 |8890|child stdout协议读取在newline/EOF前有界|42通过1原有跳过，四新回归；正常FIX/FMT、2文件190行|
 |8891|可见receipt重放前恢复文件及父目录同步屏障|48通过0跳过，四新回归；正常FIX/FMT、5文件384行|
+|8893|Browser满帧队列退出时先断开receiver再join|333通过6原有跳过，23binaries、两真实子进程回归；正常FIX/FMT、2文件176行|
 
-合并、部署和下一请求消费仍分别待核。8887–8891均已推送、完整源码/commit/tree/ref读回；当前main新鲜读取为d055b89b582a6d303f315ab3dfe557a8c530f313。Compact/Shadow受影响before源与该main逐字相同；Operator以该main为实际测试基点。AuthBus两次普通Git失败原件、Compact首次SQLx编译失败及Shadow首次/tmp编译配额错误均保留。没有依赖升级或force push。
+合并、部署和下一请求消费分别记账。8887–8891及8893均已推送、完整源码/commit/tree/ref读回；最新观察main为4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，8893该次观察mergeable=true、尚未合并。各PR保留自己的实际测试基点，不能称已测试最新main。Browser原生产文件与最新main原字相同；其10项构建/模块/lock输入在前一main 82165f逐件相同。AuthBus普通Git失败、Compact首次SQLx失败、Shadow首次/tmp失败和Browser早期失败均保留。没有依赖升级或force push。
 
 ## 正在闭合的blocker
 
-1. **原14F私有路线与版本升级。** 原第七PUT超时和被覆盖主错均保留，原阶段未进入科学wrapper；partial upload与remote停止仍须正常owner收口。已修复首错保留和严格inventory诊断，当前冻结契约真实Router63/63、Colab93/93通过，0skip；测试后65源码/测试逐件核同。原124与中间156失败完整保留。新的adapter必须配新的独立base/control和runner，不能重新绑定旧key。v24的134成员版本包与224方法菜单已成SOURCE_ONLY；后续对抗审阅发现旧只读ABI尚缺新adapter的准确配对，正在修正。尚未安装，也未把父156/旧48资格扩张给新版本。正常新门通过后才进入原14F既有plan-close流程。
-2. **完整typed Z0。** 原37件与输入23纯数据成员绑定已完成；原10F/8B/0训练菜单只执行了一次正常execute。第七次正常inspect仍RECONCILIATION_REQUIRED/ALLOCATION_NOT_CONFIRMED：runtime提交1、kernel0、owned=false、无绑定endpoint。新鲜原inventory观察为assignments=[]而active assignments_count=1，单独空列表不能满足严格absence。两接口非原子观察，且与R363分配窗口重叠，不能推定占用者。原请求不重放，不另造成功或释放记录。
+1. **原14F私有路线与版本升级。** 原第七PUT超时和被覆盖主错均保留，原阶段未进入科学wrapper；partial upload与remote停止仍须正常owner收口。当前冻结契约真实Router63/63、Colab93/93通过，0skip；测试后65源码/测试逐件核同。v24 R2完整222成员包24ca9b6762e86482547c8831d48ac6d3562ac073已immutable全文回读，Root独立核同全部成员。后继加入精确readonly ABI配对、安装helper已审字节执行及同一SQLite事务核验、normal reconcile有界首错诊断；保留旧15条release并恰追加第16条。八组261项隔离资格正在正常执行准备，尚无本后继PASS；0安装/0provider，父156不能继承成261。实际资格、当次身份及pending-control归属通过后，才进入正常切换和原14F既有plan-close流程。
+2. **完整typed Z0。** 原37件与输入23纯数据成员绑定已完成；原10F/8B/0训练菜单只有一次正常execute。第八次inspect仍RECONCILIATION_REQUIRED/ALLOCATION_NOT_CONFIRMED：runtime提交1、kernel0、owned=false、无绑定endpoint；15:20原回执为BOOTSTRAP_OPERATION_FAILED。记录保留的14:31三读结果为assignments=[]且消费count精确int0，它只是那一份旧accepted observation，不能当15:20新观察或重复计两次。13:12的count1冲突是更早历史。原键不重放、不改身份，新诊断须经实际正常路径定位根因；未取得两份满足原时间窗及scope合同的独立观察，不宣称absence或释放。
 3. **R361有限改进界与预约收口。** 科学、Root保存审核与独立同行67,191项核验均通过；后续正常inspect按原endpoint/account、输出完整性和时间门取得缺席证据并收口预约。历史release未知保持原样，原请求不能重放。
 4. **旧R353 recenter。** RECONCILIATION_REQUIRED/IntegrityError、cloud_execution_stopped=false；原cancel和后inspect保留，科学未知。无重派或强行释放。
 5. **共同多模态目标。** 联合条件law、质量量纲、完整费用、deadline、STOP和预算须同controller实测。四历史输入不构成共同语义world或新holdout。已有共享capture选择器仍须完整读回其真实结果，不能把经验联合law等同生成优势。
-6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第二次inspect仍kernel0。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet参考源码及固定196曲线菜单已封存，未编译/未科学执行；其forward同义对象为实际native Model，不替未审Python入口作保证。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
+6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第三次inspect仍kernel0，15:20同为BOOTSTRAP_OPERATION_FAILED且仅保留一份14:31有效观察。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet固定196曲线菜单已封存，v1.2将同一18140264逻辑字节向量拆成9个不超过2MiB的物理片，ZIP也按固定上限分片；v1.2.1另修8个实际fixture路径。数学模块和科学菜单未变，未编译/未科学执行；其forward同义对象为实际native Model，不替未审Python入口作保证。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
 7. **全仓与实时main。** 未读源码、实际owner、当前main适用性、合并与平台资格继续审计。R359独立保存审核2029项已经闭合；前三阶段原START缺失仍按原件保留。
+8. **嵌入式停机与Exec预留。** 停机选择器的3文件409行候选已正常stage，22项固定输入核同；完整app-server测试尚未开始。同基点CLI/code-mode-host前置构建因v8 150.4.0要求的sandbox预编译URL404退出101，完整53801B日志保留，正在核同版本正常源构建，不换ABI、不减测试。Exec process-id准入顺序的2文件147行候选已封存，Root尚未完成源码/实际core及全workspace资格，不能计已修闭合。
 
 ## 源码覆盖与更正
 
 固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。hepta/src917全部完成，732新全文+185精确继承。checkpoint159累计支持账780新全文+385独占继承=1165，112→159的136新增及原112全部记录已独立接合并发布。
 
-原始canonical分类分母3898必须另算：159累计1165中，域内957、域外208，原canonical剩2941；160–163新增18后，域内975、剩2923，总支持账1183。**不能写1165/3898或剩2733。** 后续代理阅读继续推进，未作完整Root接合的批次不增加本账分子。
+原始canonical分类分母3898必须另算：159累计1165中，域内957、域外208、原canonical剩2941。Root现已把160–175逐包所有成员pin、新语义行、原累积行逐字不变及完整29670路径身份表接合：域内1033/3898、域外209、余2865，总支持账1242。**不能写1165/3898或剩2733。** 176–187后续包已封存但尚未完成Root接合，不增加本账分子；selected917仍单列。
 
 Root已完整读取并核验原24,062,191B分类表，逐字段核同3898及其中201原semantic_status；与29670路径身份表接合，原159的1165全文记录逐字保持，四个新增原包所有成员pin和18完整语义行核同。更正详见research/ndu_portfolio_continuation_20261229/repository_audit/canonical_membership_correction_v1/；完整映射和补集在所指immutable包。集合检查不增加语义阅读信用，59条旧SHA256缺失保持null。
 
-Browser Drop修复的TEST12实际被取消（不是timeout）；TEST13为正常构建timeout、0实际测试。两次完整日志保留，11固定输入再次核同；TEST14使用原正常命令、私有TMPDIR与四核构建继续。没有把正常编译中的警告当成测试结果。
+Browser TEST14实际304通过/28失败/1超时/6原有跳过；短TMP路径和同源原CLI准备完成后，TEST15完整333通过/6原有跳过、23binaries，两新回归通过。FIX原启动结果未知，经正常retirement封住未来原启动后，新的FIX2和FMT均0；历史未知不改写。最终生产文件与被测候选相同，新测试仅空白格式变化；两处无关Clippy改写恢复原字，H生成的空锁只记工具元数据，最终提交只含两源文件。FIX/FMT后未再测试。详见fixes/browser_drop_v1/QUALIFICATION.json和PR8893。
 
 001–040原包不改，错位checkpointNNN_additional字段废止。原八分片存在，whole重建计算身份不冒充已创建Git blob。目录/hash列表、trait、资格receipt、仅构造函数阅读均不冒称完整实现或生产授权。
 

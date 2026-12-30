@@ -1,0 +1,220 @@
+{
+  "schema": "hepta.browser-transport-drop.qualification.v1",
+  "scope": "Exact two-file source candidate; full codex-hepta-agentd package test followed by FIX and FMT",
+  "client_date": "2026-12-22",
+  "client_timezone": "America/New_York",
+  "run_timestamps": "Original host timestamps are retained in the private raw archive; not substituted for client dates.",
+  "source_bundle": {
+    "blob": "7e77f4064517a0404a0979dc8ed13cc6c21fc60e",
+    "bytes": 447121,
+    "sha256": "91fa25ff5f6b0ca60a2ef0b8bb185bbe97ace3d7059ca94849e8e14432f0b599"
+  },
+  "tested_parent": "0b827fdb5ea2a6873b87e044af68d26e912bcf76",
+  "tested_tree": "652b357396b68d1964d8dcfe3c8bd61d492903d8",
+  "full_test": {
+    "passed": 333,
+    "failed": 0,
+    "existing_nextest_skipped": 6,
+    "binaries": 23,
+    "log": {
+      "bytes": 245239,
+      "sha256": "806816594f7d8adb3ca5d3376fd2f4630cd99b167c66eb4c75e093ab396f47d7"
+    },
+    "junit": {
+      "bytes": 71795,
+      "sha256": "1a3ba6134e523df1575883608bf9a57b32cd8781e95344a501769ca0fe95f7d0"
+    },
+    "regressions": [
+      "browser_servo::transport_tests::drop_with_unread_child_frames_completes",
+      "browser_servo::transport_tests::ordinary_child_frames_remain_readable_before_drop"
+    ],
+    "source": [
+      {
+        "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
+        "bytes": 41151,
+        "sha256": "56b1686b9e8893c2b52103a56294204cce0eab3c4b4e9a20538cce44b1fec4a1"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/browser_servo_transport_tests.rs",
+        "bytes": 5822,
+        "sha256": "d47ee45b006c0f2782cb192f79edcb11ee1e9104e0a86043688a2cd96059e8d8"
+      }
+    ],
+    "whole_menu": true
+  },
+  "test_command": "just test --locked -p codex-hepta-agentd --success-output final",
+  "fix": {
+    "command": "just fix -p codex-hepta-agentd",
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 100288,
+      "sha256": "ebdebec83585eeebd78434e10b19bdfbab63a0a7fa2e5b76cf1d6cff82a9460a"
+    },
+    "original_unobserved_launch": {
+      "state": "launch_unknown",
+      "future_original_launch_fenced": true,
+      "historical_exit_code": null
+    }
+  },
+  "fmt": {
+    "command": "just fmt",
+    "exit_code": 0,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  "final_semantics": {
+    "production_exact": true,
+    "tests_whitespace_only": true,
+    "unrelated_compaction_exactly_two_closure_to_function_references_restored": true,
+    "no_test_after_fix_fmt": true
+  },
+  "final_metadata": {
+    "bytes": 13376,
+    "sha256": "557e59182621034cc54ead8c87b8b8b4f967ad675b3431e4a4b28bbf5b0c0add"
+  },
+  "final_source": [
+    {
+      "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
+      "bytes": 41151,
+      "sha256": "56b1686b9e8893c2b52103a56294204cce0eab3c4b4e9a20538cce44b1fec4a1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/browser_servo_transport_tests.rs",
+      "bytes": 6018,
+      "sha256": "b3183af1ac124db9b1f2625ad366f27a1f26984dffa3a227e3083383e89d6080"
+    }
+  ],
+  "fixed_inputs_checked": 11,
+  "main_compatibility": {
+    "observed_main": "82165fa95b6b703256419d9e8ec070bcde0c8c90",
+    "ten_fixed_inputs": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 22519,
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+        "matches_fixed": true
+      },
+      {
+        "path": "justfile",
+        "bytes": 7838,
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/Cargo.toml",
+        "bytes": 4856,
+        "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/BUILD.bazel",
+        "bytes": 5902,
+        "sha256": "997cc497f51b4ee9646f78a56e94c52475ecef667c73eb2506d355340622fadb",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "bytes": 16735,
+        "sha256": "7d8ef81ae9df7e94e9d2fa7472411a9cefea96ac0b5f77cfaa0080f8f3b7ee9d",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "bytes": 6460,
+        "sha256": "1d13b8f141dde8de5c8709c8371681d17204e6d50c1bf356f3ecebfe306d3211",
+        "matches_fixed": true
+      },
+      {
+        "path": "defs.bzl",
+        "bytes": 35262,
+        "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/cli/Cargo.toml",
+        "bytes": 4249,
+        "sha256": "51a56fff741e518c59fb57205e6ac7c95b1b596dc19529adc77eb86182ffaaea",
+        "matches_fixed": true
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "bytes": 419825,
+        "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+        "matches_fixed": true
+      },
+      {
+        "path": "docs/modules/MODULES.json",
+        "bytes": 60117,
+        "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
+        "matches_fixed": true
+      }
+    ],
+    "original_source_matches": true,
+    "new_test_path_absent": true,
+    "later_observed_main": "4a7ab4e339eb57cb34ab05e382aa68b0bb58290f",
+    "later_original_source_matches": true
+  },
+  "publication": {
+    "commit": "220d639874215819b33a5efafdb48e4bc43c0393",
+    "tree": "ac67eabd72a0abe5259bdd407640e0697bf4e28e",
+    "parent": "0b827fdb5ea2a6873b87e044af68d26e912bcf76",
+    "files": [
+      {
+        "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
+        "additions": 13,
+        "deletions": 3,
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/browser_servo_transport_tests.rs",
+        "additions": 160,
+        "deletions": 0,
+        "status": "added"
+      }
+    ],
+    "stats": {
+      "total": 176,
+      "additions": 173,
+      "deletions": 3
+    },
+    "full_readbacks": 2,
+    "branch": "fix/browser-drop-0b827-282018-v1",
+    "pr": 8893,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8893",
+    "mergeable_at_observation": true,
+    "merged_at_observation": false
+  },
+  "preserved_history": {
+    "test12": "cancelled, not timeout",
+    "test13": "build timeout, zero tests",
+    "test14": {
+      "passed": 304,
+      "failed": 28,
+      "timed_out": 1,
+      "existing_skips": 6,
+      "stderr": {
+        "bytes": 276656,
+        "sha256": "5ed29c19d476f6181e9b1b3ccc31e5a5160e5fe2fe221243d0bd9470241e0772"
+      },
+      "junit": {
+        "bytes": 176700,
+        "sha256": "010795755b7e09c1a3a582674f41840cafa9317af3e8e47cc107b3c372d7e47f"
+      }
+    },
+    "resolution": "Original CLI prerequisite built from the same source; short private TMP path; fixed test menu and no dependency/lock change.",
+    "initial_final_readback_refusals_retained": true,
+    "tool_lock": "The exact empty H CAS lock was recorded as tool metadata; it is not part of the source commit."
+  },
+  "private_archive": {
+    "name": "Hepta_NDU_R366_Resume_I_282018.private.zip",
+    "bytes": 251363,
+    "sha256": "632c2851f2b2db837b1e15e49c60740f3d0042fe5809fe37ade2f9972298f3e9"
+  },
+  "scope_limits": {
+    "no_tests_after_fix_fmt": true,
+    "no_new_skips": true,
+    "no_browser_engine_execution_claim": true,
+    "no_full_repository_ci_claim": true,
+    "no_merge_or_deployment_claim": true
+  }
+}
