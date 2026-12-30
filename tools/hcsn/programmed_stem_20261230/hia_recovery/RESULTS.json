@@ -1,0 +1,634 @@
+{
+ "dependencies": "d1c1202f8a9f1a230733c7fdfa6b2d26c956b3b9aa0d6dfe2821f2613c8f7156",
+ "mode": "synthetic-only",
+ "pinned_files": 54,
+ "rejections": {
+  "budget": 2,
+  "dependency_drift": 5,
+  "exists": 1,
+  "interval": 10,
+  "lost_race": 1,
+  "missing_anchor": 1,
+  "missing_packet": 1,
+  "operator_rejected": 6,
+  "packet_digest": 7,
+  "request": 1,
+  "stale_ticket": 9,
+  "ticket": 1,
+  "wrong_input": 2,
+  "wrong_plan": 1,
+  "wrong_version": 1
+ },
+ "schema": "hepta.hia-clock.cold-restart.v1",
+ "tests": {
+  "ack_loss": {
+   "binding": {
+    "input": "83153a7715bd098815711258399ca0c93c28538983cbbbbd1357f2899368863d",
+    "plan": "caf3beec0593d0bbc5e4887d963d68fb03cea5f1bcdcd2a1d6be1753c5ec7274",
+    "total": 52,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    10166,
+    12512
+   ],
+   "checks": [
+    {
+     "cut": "after_commit",
+     "durable_tick": 36,
+     "missing_trace": [
+      30,
+      36
+     ],
+     "registers_and_pulses_checked_at": 36,
+     "worker_exit": 72
+    }
+   ],
+   "cuts": [
+    0,
+    30,
+    36,
+    52
+   ],
+   "frames_compared": 46,
+   "m": 6,
+   "max_object_bytes": 746,
+   "n": 23,
+   "refusals": {
+    "stale_ticket": 1
+   },
+   "segments": [
+    [
+     0,
+     30,
+     "9b37c0eb3e2697d4d97a13d1f7597fba8c241242231ba5ed931508e91d23678e"
+    ],
+    [
+     36,
+     52,
+     "1a3a759740a085656cdcdb81d129f6d4719110ec2ad745a360612e547a44ba7f"
+    ]
+   ],
+   "state_words_compared": 3404,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "total": 52,
+   "workers": 8
+  },
+  "binding": {
+   "binding": {
+    "input": "32ceffdaa59e7139661f616b3b31b553a66b29a1e2aa1a2f1ff3b02579abf5b4",
+    "plan": "e877e10e586e8b036df7f46b5e644e4325f35250cb49439a2cfb6cb2379b50b7",
+    "total": 52,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    11492,
+    14144
+   ],
+   "checks": [
+    "same_plan_different_case",
+    "same_shape_different_plan_and_outputs",
+    "refused_changed_loop_field/WEIGHTS.json",
+    "refused_changed_loop_action/WEIGHTS.json",
+    "refused_changed_hia_feedback/gate_q48.core.json",
+    "refused_changed_hia_feedback/mass_q24.so.base64",
+    "refused_changed_hia_loop_batch/dispatch.c",
+    "deleted_empty_two_truncations_extension_bitflip_replay_oversize"
+   ],
+   "cuts": [
+    0,
+    23,
+    52
+   ],
+   "frames_compared": 52,
+   "m": 6,
+   "max_object_bytes": 737,
+   "n": 23,
+   "refusals": {
+    "budget": 1,
+    "dependency_drift": 5,
+    "exists": 1,
+    "interval": 7,
+    "missing_anchor": 1,
+    "missing_packet": 1,
+    "packet_digest": 7,
+    "request": 1,
+    "stale_ticket": 6,
+    "ticket": 1,
+    "wrong_input": 2,
+    "wrong_plan": 1,
+    "wrong_version": 1
+   },
+   "segments": [
+    [
+     0,
+     23,
+     "a2ad517a707d02430d1c5244eb365d400c34354e8f1d62ce991d7bd0ab40ccb9"
+    ],
+    [
+     23,
+     52,
+     "5eeae257e07f96670f88fb817745d3fbbec9d8f71f65c543a1df3311de8a5e5b"
+    ]
+   ],
+   "state_words_compared": 3848,
+   "terminal_ids": [
+    3
+   ],
+   "total": 52,
+   "workers": 44
+  },
+  "chinese": {
+   "binding": {
+    "input": "45a430c0893770eb3c181a314f37f6bd6154fe76872b6c6986f3303e7bb924f8",
+    "plan": "abd0acd0ccc776beb113323215c326ca7e13f5b3401df60e968892e046e7d74e",
+    "total": 33,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    4917,
+    6072
+   ],
+   "checks": [],
+   "cuts": [
+    0,
+    7,
+    15,
+    18,
+    21,
+    23,
+    32,
+    33
+   ],
+   "frames_compared": 33,
+   "m": 3,
+   "max_object_bytes": 657,
+   "n": 15,
+   "refusals": {
+    "interval": 1
+   },
+   "segments": [
+    [
+     0,
+     7,
+     "cfbf70919e72fbe9ca9465cf08d4d96f2fda7702b18dcaad95049d53661910f2"
+    ],
+    [
+     7,
+     15,
+     "5dc46ff648191502889e114a99e4ae5121bb5b416e01d0b854982c6a20320a03"
+    ],
+    [
+     15,
+     18,
+     "28cb6e646c2138b4f7e349aeead64b7e822f61f369466029c2ccacb9c700bf53"
+    ],
+    [
+     18,
+     21,
+     "44ed804c5cfb4cc209eecbd3aaf38eed916c96138f473eea824cc7b64d0b5781"
+    ],
+    [
+     21,
+     23,
+     "89f0880d023515ed35e33d2d2d1539797386807e11168b94cb697f76d72a1b3e"
+    ],
+    [
+     23,
+     32,
+     "e660183d69d74a06d11cddd4173995745af497361ff3313acc6a67f4e8f2850a"
+    ],
+    [
+     32,
+     33,
+     "f11c8fd89d81030bd25f3e4f50059df591296df8aed25643071c9fc7c3e82532"
+    ]
+   ],
+   "state_words_compared": 1650,
+   "terminal_ids": [
+    0,
+    2
+   ],
+   "total": 33,
+   "workers": 11
+  },
+  "english": {
+   "binding": {
+    "input": "83153a7715bd098815711258399ca0c93c28538983cbbbbd1357f2899368863d",
+    "plan": "caf3beec0593d0bbc5e4887d963d68fb03cea5f1bcdcd2a1d6be1753c5ec7274",
+    "total": 52,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    11492,
+    14144
+   ],
+   "checks": [],
+   "cuts": [
+    0,
+    1,
+    23,
+    28,
+    29,
+    30,
+    35,
+    36,
+    51,
+    52
+   ],
+   "frames_compared": 52,
+   "m": 6,
+   "max_object_bytes": 746,
+   "n": 23,
+   "refusals": {
+    "interval": 1
+   },
+   "segments": [
+    [
+     0,
+     1,
+     "168d3fc13da57825c3b32d13594b2f6ce08f0b2d06f47789123f7f4c76e9e5e6"
+    ],
+    [
+     1,
+     23,
+     "ad04fe7c22143cd2f3c4d20e5a9f4f9aa777bd4a558dbe77046265802bfeccb1"
+    ],
+    [
+     23,
+     28,
+     "90630cfcbeb64b8457d6b4f3773d3b8576f34ed429ce3769d0ad4a85b18261ec"
+    ],
+    [
+     28,
+     29,
+     "9a9c3acc3aecab9318894b3c8e4b29447246621e0a4ef68725344ab27469f2fc"
+    ],
+    [
+     29,
+     30,
+     "02ba674b9fc52c7f73fb404c092f4bef29ce985f103ff1d8c51b2240c045970e"
+    ],
+    [
+     30,
+     35,
+     "34b3b1bc00585e8cbbbc9cfcac42646ad929eea3a219e624e93254d5a9bcf69a"
+    ],
+    [
+     35,
+     36,
+     "41b0e28695f960cfc7aa7e597c939b6a8153348094fc93e3afa75014f90a4e0b"
+    ],
+    [
+     36,
+     51,
+     "42415c54ab0e24abb92e1e4fd078bae43a7bcb89f222b49fe7ba5ab5c9a7a6c7"
+    ],
+    [
+     51,
+     52,
+     "4f7dfdc7a05edc49e8b8c4a288f122d5a455dbe8600e6c9e01a0f2d1b67332e0"
+    ]
+   ],
+   "state_words_compared": 3848,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "total": 52,
+   "workers": 13
+  },
+  "no_hits": {
+   "binding": {
+    "input": "33918d8be5f622bb8238f74da126e44e5e0bbc1e9410c127da4279138f7919b8",
+    "plan": "9119849f87f06b6c927d16463b3d3e5948dcd592bf0f1d8c602f2f2d031f2aa6",
+    "total": 14,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    1078,
+    1344
+   ],
+   "checks": [],
+   "cuts": [
+    0,
+    6,
+    7,
+    8,
+    14
+   ],
+   "frames_compared": 14,
+   "m": 0,
+   "max_object_bytes": 553,
+   "n": 7,
+   "refusals": {
+    "interval": 1
+   },
+   "segments": [
+    [
+     0,
+     6,
+     "c696251c59a00bd9ae7a3d0f1b546dc651f71ae3facee2265b29863aea7b18c0"
+    ],
+    [
+     6,
+     7,
+     "70ff28cd36c2c1846c8dd96fa7810c85b5e4eee80a545313dd4c5d052eb7b051"
+    ],
+    [
+     7,
+     8,
+     "828d7205dac618678647f0ca882423c668dbc242ed6659c932d09a75509dea6f"
+    ],
+    [
+     8,
+     14,
+     "6367ec38b4570dca1b9992614e4e8159437d80b77555d8b8903cb3a3d4238b9c"
+    ]
+   ],
+   "state_words_compared": 364,
+   "terminal_ids": [],
+   "total": 14,
+   "workers": 8
+  },
+  "precommit": {
+   "binding": {
+    "input": "83153a7715bd098815711258399ca0c93c28538983cbbbbd1357f2899368863d",
+    "plan": "caf3beec0593d0bbc5e4887d963d68fb03cea5f1bcdcd2a1d6be1753c5ec7274",
+    "total": 52,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    11492,
+    14144
+   ],
+   "checks": [
+    {
+     "cut": "object_durable",
+     "durable_tick": 23,
+     "worker_exit": 70
+    },
+    {
+     "cut": "before_commit",
+     "durable_tick": 23,
+     "worker_exit": 71
+    },
+    "retry_reused_exact_orphan_digest"
+   ],
+   "cuts": [
+    0,
+    23,
+    30,
+    52
+   ],
+   "frames_compared": 52,
+   "m": 6,
+   "max_object_bytes": 746,
+   "n": 23,
+   "refusals": {},
+   "segments": [
+    [
+     0,
+     23,
+     "462e3b1243f87bc855ea69cbd5de6cd19bf4eaf0f8c9579749222ea1d808c45b"
+    ],
+    [
+     23,
+     30,
+     "16fe2e684452933cb795c61d473255841b34bfa6d393f654dbc801f2baf34f76"
+    ],
+    [
+     30,
+     52,
+     "5ba86598105d4e62fc223c405dd48e428172f8bef2e5aa7d70150d927b4f7226"
+    ]
+   ],
+   "state_words_compared": 3848,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "total": 52,
+   "workers": 10
+  },
+  "race": {
+   "binding": {
+    "input": "45a430c0893770eb3c181a314f37f6bd6154fe76872b6c6986f3303e7bb924f8",
+    "plan": "abd0acd0ccc776beb113323215c326ca7e13f5b3401df60e968892e046e7d74e",
+    "total": 33,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    4917,
+    6072
+   ],
+   "checks": [
+    "two_trials_completed_one_head_update"
+   ],
+   "cuts": [
+    0,
+    15,
+    21,
+    33
+   ],
+   "frames_compared": 33,
+   "m": 3,
+   "max_object_bytes": 657,
+   "n": 15,
+   "refusals": {
+    "lost_race": 1,
+    "stale_ticket": 1
+   },
+   "segments": [
+    [
+     0,
+     15,
+     "727b431e22445ba031b860233ee91c416ff29430bd27b1a66579baf22bf174a0"
+    ],
+    [
+     15,
+     21,
+     "adc52de2f7a35db999b9e6d6ebe1135d7447d0aaa6b83e6848d3231b1e1d1d17"
+    ],
+    [
+     21,
+     33,
+     "2f1d10840166de6979b475525bf47ed90d74bed31e4274177f4e7db09286a953"
+    ]
+   ],
+   "state_words_compared": 1650,
+   "terminal_ids": [
+    0,
+    2
+   ],
+   "total": 33,
+   "workers": 9
+  },
+  "rollback_counterexample": {
+   "binding": {
+    "input": "79cbd5d459ee50019ce0696e12abdae31966f48b1e098fa08124d4d6d4d818c5",
+    "plan": "0e68f7293fc1443cf49cbcd8f81cf80db9b4034c7b1688b0a6d02d41abe78880",
+    "total": 33,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    4917,
+    6072
+   ],
+   "checks": [
+    {
+     "newest_external_ticket_refused": true,
+     "trusted_storage_reset": true,
+     "undetected_by_local_status": [
+      21,
+      15
+     ]
+    }
+   ],
+   "cuts": [
+    0,
+    15,
+    21,
+    33
+   ],
+   "frames_compared": 33,
+   "m": 3,
+   "max_object_bytes": 651,
+   "n": 15,
+   "refusals": {
+    "stale_ticket": 1
+   },
+   "segments": [
+    [
+     0,
+     15,
+     "2b7c595b49213e42f73835839dbb8157c212794665da78a4c074510a113f9ad1"
+    ],
+    [
+     15,
+     21,
+     "6e3674119249c80e218ba1ba300e8642bd7b6b234ddfe22b3b2d36fdfe213500"
+    ],
+    [
+     21,
+     33,
+     "2c31db4d80e931593f534db3532548d3e0be509e14cf25ac2290b89d8c3b79b3"
+    ]
+   ],
+   "state_words_compared": 1650,
+   "terminal_ids": [
+    1
+   ],
+   "total": 33,
+   "workers": 9
+  },
+  "scalar_cuts": {
+   "binding": {
+    "input": "83153a7715bd098815711258399ca0c93c28538983cbbbbd1357f2899368863d",
+    "plan": "caf3beec0593d0bbc5e4887d963d68fb03cea5f1bcdcd2a1d6be1753c5ec7274",
+    "total": 52,
+    "version": "75528a3c2bc7b48d141a709ec379c0b800936feb17b33148d8d6c1f01907f50e"
+   },
+   "calls_compared": [
+    11492,
+    14144
+   ],
+   "checks": [
+    {
+     "budget": 0,
+     "completed_calls": [
+      0,
+      0
+     ]
+    },
+    {
+     "budget": 1,
+     "completed_calls": [
+      0,
+      1
+     ]
+    },
+    {
+     "budget": 492,
+     "completed_calls": [
+      221,
+      271
+     ]
+    },
+    {
+     "budget": 493,
+     "completed_calls": [
+      221,
+      272
+     ]
+    },
+    {
+     "budget": 3453,
+     "completed_calls": [
+      1548,
+      1905
+     ]
+    },
+    {
+     "budget": 6408,
+     "completed_calls": [
+      2873,
+      3535
+     ]
+    }
+   ],
+   "cuts": [
+    0,
+    23,
+    36,
+    52
+   ],
+   "frames_compared": 52,
+   "m": 6,
+   "max_object_bytes": 746,
+   "n": 23,
+   "refusals": {
+    "budget": 1,
+    "operator_rejected": 6
+   },
+   "segments": [
+    [
+     0,
+     23,
+     "462e3b1243f87bc855ea69cbd5de6cd19bf4eaf0f8c9579749222ea1d808c45b"
+    ],
+    [
+     23,
+     36,
+     "17e308173f63ad3d5295097249fd707037fc9c2603f7cf030b14898b54cf1c80"
+    ],
+    [
+     36,
+     52,
+     "1a3a759740a085656cdcdb81d129f6d4719110ec2ad745a360612e547a44ba7f"
+    ]
+   ],
+   "state_words_compared": 3848,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "total": 52,
+   "workers": 19
+  }
+ },
+ "totals": {
+  "frames_compared": 367,
+  "native_calls_compared": [
+   71963,
+   88648
+  ],
+  "rejected": 49,
+  "state_words_compared": 24110,
+  "total": 373,
+  "workers": 131
+ }
+}
