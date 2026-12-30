@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.rational-calibration.source-draft.v2",
+  "status": "DRAFT_NOT_AST_OR_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author": "/root",
+  "files": [
+    {
+      "path": "rational_calibration_v2.py",
+      "bytes": 5513,
+      "sha256": "b9c4dfa0b68c606dfc096eb0f77801e7d30aeb0f84c964956f5d5b2faec505f3",
+      "lines": 150,
+      "git_blob": "a4cdf2cfd14213e10e8c76d420fca9ba763a23a8"
+    },
+    {
+      "path": "RATIONAL_CALIBRATION_V2_ZH.md",
+      "bytes": 8676,
+      "sha256": "c33a88d997d7a3082ab1b38f3d09ff5cc25ffb20d9571257371abb29299411b6",
+      "lines": 163,
+      "git_blob": "ede875af78d20687cdf613ddd2cca25f129388ff"
+    }
+  ],
+  "source_lines": 313,
+  "repairs": [
+    {
+      "id": "R1",
+      "change": "Type check, then bit-width rejection, then sign/range/gcd; no valid-input numerical formula changed."
+    },
+    {
+      "id": "S01",
+      "change": "Discrete integer empirical completions D and continuous outer hull C=conv(D) are distinguished. Exact distance is for C; true empirical law in D subset C preserves coverage and eta."
+    }
+  ],
+  "preserved_v1": {
+    "manifest": "d8f6c6ddb94b5d2f333f4ec763ba4822be625e62",
+    "module": "59fc2cc6f41bcb571bfc15ac1bf24bcb51b56844",
+    "theory": "00708dbb65ca1771285e3e726c8ce9138d922da7",
+    "peer": "bb25e2f1ff56a3f80312711b3a04e4058fb80e38",
+    "peer_verdict": "MATHEMATICAL_FORMULAS_PASS_BOUNDED_ADMISSION_BLOCKED_R1"
+  },
+  "not_added": "Combined row-identity wrapper remains a nonblocking suggestion, not an implemented endpoint.",
+  "execution": {
+    "ast": 0,
+    "python_imports": 0,
+    "radius_calls": 0,
+    "completion_calls": 0,
+    "numerical_references": 0,
+    "scientific_runs": 0
+  },
+  "natural_coverage": null,
+  "physical_cost": null
+}
