@@ -1138,3 +1138,6 @@ pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvoca
 mod published_fixture;
 pub(crate) use published_fixture::PreparedPublishedFixture;
 pub(crate) use published_fixture::prepare_published_fixture;
+
+#[path = "intelligence_bootstrap_tests.rs"]
+mod atomic_bootstrap;
