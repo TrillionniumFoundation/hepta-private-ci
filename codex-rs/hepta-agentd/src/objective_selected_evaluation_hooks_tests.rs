@@ -211,3 +211,6 @@ async fn signed_objective_opens_evaluation_only_for_exact_current_invocation_and
         task.await.unwrap().unwrap();
     }
 }
+
+#[path = "objective_provider_budget_tests.rs"]
+mod provider_budget;

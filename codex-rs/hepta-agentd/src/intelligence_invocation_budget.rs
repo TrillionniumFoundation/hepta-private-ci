@@ -206,3 +206,10 @@ fn wall_clock_micros() -> Result<u64, AgentdIntelligenceProductError> {
 #[cfg(test)]
 #[path = "intelligence_invocation_budget_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) fn available_slots_for_test(&self) -> usize {
+        self.worker_slots.available_permits()
+    }
+}

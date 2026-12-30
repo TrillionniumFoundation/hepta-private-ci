@@ -333,9 +333,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         match self.prepare(coordinator, request, inputs).await? {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let snapshot = prepared.run_snapshot();
+                let start_now_ms = wall_clock_ms()?;
+                prepared.require_live_budget()?;
                 let admitted = coordinator
                     .start_run(
-                        wall_clock_ms()?,
+                        start_now_ms,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
                             request_digest: snapshot.request_digest,
@@ -350,8 +352,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
                 let attachment = prepared.context_attachment();
-                let run_receipt = coordinator
-                    .attach_context(
+                let attached = (|| {
+                    prepared.require_live_budget()?;
+                    coordinator.attach_context(
                         wall_clock_ms()?,
                         admitted.revision,
                         crate::ContextAttachment {
@@ -368,7 +371,17 @@ impl AgentdIntelligenceProductRunnerV1 {
                             compilation_receipt_digest: attachment.compilation_receipt_digest,
                         },
                     )
-                    .map_err(AgentdIntelligenceProductError::Run)?;
+                    .map_err(AgentdIntelligenceProductError::Run)
+                })();
+                let run_receipt = coordinator
+                    .complete_context_admission(start_now_ms, &admitted, attached)
+                    .map_err(|failure| match failure.cleanup {
+                        None => failure.source,
+                        Some(cleanup) => AgentdIntelligenceProductError::ContextAdmissionCleanup {
+                            source: Box::new(failure.source),
+                            cleanup,
+                        },
+                    })?;
                 Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,

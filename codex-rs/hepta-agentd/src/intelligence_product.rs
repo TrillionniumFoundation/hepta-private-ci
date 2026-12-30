@@ -621,6 +621,10 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
+    ContextAdmissionCleanup {
+        source: Box<AgentdIntelligenceProductError>,
+        cleanup: crate::AgentRunError,
+    },
 }
 
 impl fmt::Display for AgentdIntelligenceProductError {
