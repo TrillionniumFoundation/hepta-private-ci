@@ -5451,6 +5451,32 @@
       "source_sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
       "authored_from_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::from_timestamp -> typed timestamp_validation bridge -> native HIA constructor decision",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-validation"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_validation_abi.py",
+      "abi_contract": "hia/timestamp_validation.buffer_contract.json",
+      "source_revision": "2700a28adb927dc95829c815b7935bbd339c8f7a",
+      "source_git_blob": "51ecf57e2a4ab60ad3905820c061e72feeaaf2fc",
+      "source_sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
+      "authored_from_revision": "2a2bdb714d2f6b261f022053ebd83367c81f0760",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
