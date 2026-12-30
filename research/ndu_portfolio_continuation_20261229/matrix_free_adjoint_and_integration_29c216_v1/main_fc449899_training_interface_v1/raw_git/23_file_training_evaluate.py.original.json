@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Fixed development-heldout evaluation; never used to select an update.\"\"\"\nfrom training_models import KINDS\nfrom training_passes import forward_dataset\nfrom training_law import value, common_value, content_summary\n\n\ndef evaluate(predictors, dataset, split, beta, meter, trace, evidence, arm, phase):\n    label = arm + \".\" + phase + \".\" + split\n    result = forward_dataset(predictors, dataset, split, meter, evidence, label,\n                             retain_predictions=phase == \"final\")\n    own_u, own = value(result[\"y\"], beta, trace, evidence, label + \".own\")\n    _, common = common_value(result[\"y\"], beta, own_u, own, trace, evidence, label)\n    record = dict(label=label, generation=result[\"generation\"], split=split, phase=phase,\n        own_objective=own, common_ndu_objective=common,\n        content=content_summary(result[\"y\"], result[\"losses\"]),\n        heldout_kind=\"development_heldout\", used_for_step_selection=False)\n    if phase == \"final\":\n        artifacts = {}\n        for index, kind in enumerate(KINDS):\n            name = \"FINAL.\" + arm + \".\" + kind + \".\" + split + \".pt\"\n            artifacts[kind] = evidence.tensors(name, dict(\n                reconstruction=result[\"predictions\"][kind],\n                per_example_mse=result[\"losses\"][kind],\n                continuation=result[\"y\"][index * 64:(index + 1) * 64],\n                lengths=dataset[kind][\"lengths\"], rows=list(dataset[kind][\"rows\"]),\n                generation=result[\"generation\"]))\n        record[\"private_predictions\"] = artifacts\n    evidence.document(\"EVALUATION.\" + label + \".json\", record)\n    return record\n",
+    "encoding": "utf-8",
+    "sha": "4a0c2f8e8c3373d087cefbe3ad2b173ffa8f7c06",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py",
+    "display_title": "training_evaluate.py"
+  },
+  "isError": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.matrix-free-adjoint.independent-paper-peer-binding.v1",
+  "reviewer": "/root/repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author_final": {
+    "git_blob": "aa7acb2f35a74c48f6967e1b75e46d6db494c536",
+    "utf8_bytes": 7864,
+    "lines": 143,
+    "full_read": true
+  },
+  "original": {
+    "git_blob": "eefbfa552def9aa039b59751413d20c30f7774d8",
+    "utf8_bytes": 6774,
+    "lines": 135,
+    "full_read": true
+  },
+  "intermediate": {
+    "git_blob": "344a51f9d1e69866d4925f92cc0740db983b2b2a",
+    "utf8_bytes": 7770,
+    "lines": 143,
+    "full_read": true
+  },
+  "exact_text_checks": {
+    "sections_2_to_4_original_to_final": true,
+    "sections_6_to_7_original_to_final": true,
+    "all_sections_from_2_intermediate_to_final": true
+  },
+  "verdict": "ADMIT_CONDITIONAL_PAPER_THEOREM_AND_ALGORITHM_ONLY",
+  "remaining_must_fix": [],
+  "findings": [
+    {
+      "id": "MFA-B01",
+      "original": "Sparse O(n E_F+E_R+N) lacked no-nN implementation contract",
+      "closure": "Explicit target-support delta recurrence, empty-block handling, index cost and dense oracle cost in 344a; retained in aa7ac",
+      "status": "CLOSED_IN_AUTHOR_FINAL"
+    },
+    {
+      "id": "MFA-B02",
+      "origin": "Author final clarification independently checked with all-Stop counterexample",
+      "original": "Without Flow, negative kappa was not explicitly excluded",
+      "closure": "Common 0 <= kappa < 1 even without Flow, in aa7ac",
+      "status": "CLOSED_IN_AUTHOR_FINAL"
+    }
+  ],
+  "independent_verification": [
+    "Block triangular inverse",
+    "Algebraic potentials fuel+c and fuel",
+    "Reverse-fuel residual and nonnegative under-approximation",
+    "Total injection mass",
+    "Dual-norm gradient tail",
+    "Sparse delta identity and declared oracle cost",
+    "All-Stop and pure-Reset boundaries"
+  ],
+  "optional_extension": {
+    "author_final_modified": false,
+    "status": "INDEPENDENT_PAPER_PROOF_ONLY",
+    "claim": "Uniform n gives ||r||_1 <= kappa^n and gradient tail <= B_b C_K kappa^n",
+    "method": "Disjoint first-cut prefixes and normalized substochastic Flow kernel"
+  },
+  "artifacts": [
+    {
+      "suggested_filename": "REVIEW_ZH.md",
+      "bytes": 12519,
+      "git_blob_sha": "51ce53ddf88e18646a06f5bcf726ba14aafa1a5e",
+      "complete_GET_content_equal": true
+    },
+    {
+      "suggested_filename": "GITHUB_READ_ORIGINALS.json",
+      "bytes": 52165,
+      "git_blob_sha": "16ed0d25fb0168f726dbf457cc03b65ae7d3482a",
+      "complete_GET_content_equal": true
+    },
+    {
+      "suggested_filename": "UNIFORM_TRUNCATION_STRENGTHENING_PEER_ZH.md",
+      "bytes": 3857,
+      "git_blob_sha": "3e35b931e6052b94018f4c963edba6f19182e85a",
+      "complete_GET_content_equal": true
+    }
+  ],
+  "execution": {
+    "local_commands": 0,
+    "H_calls": 0,
+    "project_imports": 0,
+    "mathematical_algorithm_runs": 0,
+    "models": 0,
+    "training": 0,
+    "actual_result": null
+  },
+  "storage": {
+    "local_files_written": false,
+    "immutable_blobs_only": true,
+    "root_authorized_create_blob": true,
+    "tree_writes": 0,
+    "commit_writes": 0,
+    "ref_writes": 0,
+    "PR_writes": 0
+  },
+  "byte_metadata": {
+    "UTF8_byte_counts_only": true,
+    "SHA256_recomputed": false,
+    "Git_SHA_from_api": true
+  },
+  "scope_exclusions": [
+    "Nonlinear forward-value existence",
+    "Machine accuracy qualification",
+    "Wall-time speedup",
+    "State sufficiency",
+    "Law calibration",
+    "Generalization",
+    "Global neural-parameter optimum",
+    "Canonical saved-reader closure"
+  ]
+}

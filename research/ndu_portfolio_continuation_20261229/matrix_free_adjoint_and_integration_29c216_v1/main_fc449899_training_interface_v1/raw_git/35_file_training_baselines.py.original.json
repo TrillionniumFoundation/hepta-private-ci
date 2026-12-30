@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Actual train-fitted non-neural references, with all original negative comparisons kept.\"\"\"\nimport torch\nfrom training_models import terminal\nfrom training_law import value, content_summary\n\n\ndef baselines(datasets, trace, evidence):\n    evidence.guard()\n    train = datasets[\"train\"]\n    image_mean = train[\"image\"][\"source\"].mean(0)\n    speech = train[\"speech\"][\"source\"]\n    mask = torch.arange(4096)[None, :] < train[\"speech\"][\"lengths\"][:, None]\n    counts = mask.sum(0)\n    speech_mean = torch.where(counts > 0, (speech * mask).sum(0) / counts.clamp_min(1), 0.)\n    report = dict(training_samples_per_modality=64, fitted_from_split=\"train\",\n                  neural_calls=0, dataset_cpu_work_in_host_time=True, rows=[])\n    for split, data in datasets.items():\n        for name, waveform in ((\"mean_image_silence\", torch.zeros_like(speech_mean)),\n                               (\"mean_image_mean_speech\", speech_mean)):\n            evidence.guard()\n            ys, errors = [], {}\n            for kind, prediction in ((\"image\", image_mean.expand(64, 28, 28)),\n                                     (\"speech\", waveform.expand(64, 4096))):\n                y, loss = terminal(kind, prediction, data[kind][\"target\"], data[kind][\"lengths\"])\n                ys.append(y.detach())\n                errors[kind] = loss.detach()\n            y = torch.cat(ys)\n            _, utility = value(y, .1, trace, evidence, \"baseline.\" + name + \".\" + split)\n            report[\"rows\"].append(dict(name=name, split=split, common_ndu_objective=utility,\n                                       content=content_summary(y, errors)))\n    copy_y = torch.full((128,), -.25, dtype=torch.float64)\n    _, utility = value(copy_y, .1, trace, evidence, \"baseline.target_copy_upper_bound\")\n    report[\"target_copy_upper_bound\"] = dict(common_ndu_objective=utility,\n        per_example_mse=0., neural_calls=0,\n        meaning=\"Identity reconstruction without a bottleneck; not a learned-model result.\",\n        constant_distribution_scalar_reused_across_splits=True)\n    evidence.document(\"BASELINES.json\", report)\n    return report\n",
+    "encoding": "utf-8",
+    "sha": "bfcf27c87700871db07e5e018c441f1a3f041ee8",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py",
+    "display_title": "training_baselines.py"
+  },
+  "isError": false
+}

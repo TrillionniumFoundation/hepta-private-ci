@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Fixed ascent direction and task-owned checkpoint helpers.\"\"\"\nimport math\nimport torch\nfrom training_models import group, parameters\n\nARMS = {\n    \"original_mean\": (\"original\", 0.),\n    \"original_ndu\": (\"original\", .1),\n    \"context_mean\": (\"context\", 0.),\n    \"context_ndu\": (\"context\", .1),\n}\n\n\ndef checkpoint(predictors):\n    return {kind: predictor.checkpoint() for kind, predictor in predictors.items()}\n\n\ndef retain_current(evidence, arm, predictors, accepted_steps, generation):\n    name = \"CURRENT.\" + arm + \".pt\"\n    return evidence.tensors(name, dict(models=checkpoint(predictors),\n        accepted_steps=accepted_steps, generation=generation),\n        replace=name in evidence.private_files)\n\n\ndef direction(active, gradient_u, denominator):\n    grouped = {}\n    for name in active:\n        grouped.setdefault(group(name), []).append(name)\n    gradient_f = {name: gradient_u[name] * denominator for name in active}\n    result, records = {}, {}\n    for label, names in grouped.items():\n        norm2 = sum(float(gradient_f[name].square().sum()) for name in names)\n        parameter_norm2 = sum(float(active[name].detach().square().sum()) for name in names)\n        if not math.isfinite(norm2) or not math.isfinite(parameter_norm2):\n            raise ArithmeticError(\"finite grouped gradient and parameter norms\")\n        norm, scale = math.sqrt(norm2), max(1., math.sqrt(parameter_norm2))\n        multiplier = scale / max(norm, 1e-8)\n        for name in names:\n            result[name] = gradient_f[name] * multiplier\n        records[label] = dict(gradient_f_l2=norm, parameter_l2=math.sqrt(parameter_norm2),\n                              scale=scale, direction_l2=norm * multiplier)\n    slope = sum(float((gradient_f[name] * result[name]).sum()) for name in active)\n    if not math.isfinite(slope) or any(not bool(torch.isfinite(d).all()) for d in result.values()):\n        raise ArithmeticError(\"finite predeclared ascent direction\")\n    return result, slope, records\n\n\ndef restore(active, original):\n    with torch.no_grad():\n        for name, parameter in active.items():\n            parameter.copy_(original[name])\n    if any(not torch.equal(p.detach(), original[name]) for name, p in active.items()):\n        raise RuntimeError(\"exact rejected-step parameter restoration\")\n",
+    "encoding": "utf-8",
+    "sha": "a906e1a8a9a38a63fdd4a61498610ba55988af9a",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py",
+    "display_title": "training_update_utils.py"
+  },
+  "isError": false
+}

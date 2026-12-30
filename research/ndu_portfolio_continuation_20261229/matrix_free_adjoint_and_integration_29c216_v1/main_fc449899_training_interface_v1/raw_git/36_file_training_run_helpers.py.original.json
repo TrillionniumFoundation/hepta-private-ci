@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Final-value reuse and parameter-movement checks.\"\"\"\nimport torch\nfrom training_models import parameters, value_identity, tensor_identity, group, configuration, canonical\nfrom training_data import flat_tensors\n\n\ndef check_reusable_values(predictors, dataset, previous):\n    fence = previous[\"fence\"]\n    if any(module.training for predictor in predictors.values() for module in predictor.modules()):\n        raise ValueError(\"cached training values require deterministic eval mode\")\n    if (value_identity(predictors) != fence.values\n            or {name: tensor_identity(p) for name, p in flat_tensors(dataset).items()} != fence.inputs\n            or canonical(configuration(predictors)) != fence.configuration\n            or not torch.equal(torch.get_rng_state(), fence.rng)):\n        raise ValueError(\"cached training values no longer bind state/input/RNG\")\n\n\ndef movements(predictors, initial):\n    active, inactive = {}, {}\n    for name, p in parameters(predictors).items():\n        squared = float((p.detach() - initial[name]).square().sum())\n        target, key = (active, group(name)) if p.requires_grad else (inactive, name)\n        target[key] = target.get(key, 0.) + squared\n    if any(value != 0. for value in inactive.values()):\n        raise ValueError(\"inactive terminal gate/out changed\")\n    return dict(active_squared_l2_by_group=active, inactive_squared_l2_by_tensor=inactive,\n                inactive_unchanged=True)\n",
+    "encoding": "utf-8",
+    "sha": "475d6f9cb78245d77ac67d86cb994fb276e60dd9",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py",
+    "display_title": "training_run_helpers.py"
+  },
+  "isError": false
+}

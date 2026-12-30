@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Explicit source-bound HIA decimal conversion; Python only boxes IEEE bits.\"\"\"\nimport ctypes\nimport struct\n\nfrom .hia_agent_store import _agent_resource_path\nfrom .hia_json_preflight_native import NativeHiaJsonImage, _installed_json_image\n\nSOURCE = _agent_resource_path('examples/hia_bootstrap/agent_binary64.hepta')\nSCHEMA = 'hepta.hia.agent-binary64-native.v1'\nSELECTOR = 'HEPTA_HIA_AGENT_BINARY64_MANIFEST'\n\n\nclass NativeAgentBinary64(NativeHiaJsonImage):\n    def bits(self, wire):\n        if type(wire) is not bytes or not 1 <= len(wire) <= 8388608:\n            raise ValueError('outside native decimal binary64 byte profile')\n        source = ctypes.create_string_buffer(wire, len(wire))\n        output = ctypes.create_string_buffer(8)\n        workspace = ctypes.create_string_buffer(4096)\n        status = self._entry(source, len(wire), output, 8, workspace, 4096)\n        if status == 0xffffffff:\n            raise ValueError('invalid JSON number syntax')\n        if status == 0xfffffffc:\n            raise ValueError('nonfinite JSON number')\n        if status != 8:\n            raise RuntimeError('native decimal conversion private profile refused')\n        return output.raw\n\n    def convert(self, text):\n        if type(text) is not str:\n            raise ValueError('JSON numeric lexeme must be text')\n        # Binary boxing is not decimal conversion. No float()/strtod, decimal\n        # parser, host arbitrary integer arithmetic or host rounding is used.\n        return struct.unpack('<d', self.bits(text.encode('ascii')))[0]\n\n\ndef installed_agent_binary64(path):\n    return _installed_json_image(path, SOURCE, SCHEMA, NativeAgentBinary64)\n",
+    "encoding": "utf-8",
+    "sha": "1a7a62784c08955a57076131f2c7541b51196915",
+    "display_url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_agent_binary64_native.py",
+    "display_title": "hia_agent_binary64_native.py"
+  },
+  "isError": false
+}

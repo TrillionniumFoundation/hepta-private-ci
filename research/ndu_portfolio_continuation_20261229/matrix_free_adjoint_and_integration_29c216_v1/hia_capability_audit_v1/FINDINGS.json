@@ -1,0 +1,45 @@
+{
+  "conclusion": "Useful implemented native substrate; no current public end-to-end NDU probability-root/gradient training interface established.",
+  "fixed_refs": [
+    [
+      "runtime",
+      "TrillionniumFoundation/hepta-runtime",
+      "41091c355af0eb91dc3d9eff1bc72ef3944e4ac2"
+    ],
+    [
+      "hepta",
+      "TrillionniumFoundation/Hepta",
+      "809f3523b585a33f2229db941de052cce9b35be8"
+    ]
+  ],
+  "public_current_float_profile_exposed": false,
+  "float_source_implementations": [
+    "closed SSE2 u64-word add64/mul64",
+    "closed F32-lifted fixed2x128xN GEMM",
+    "runtime integer-Core software binary64 add/sub/mul/div/compare"
+  ],
+  "absent_in_reviewed_public_scope": [
+    "sqrt enclosure",
+    "logcosh/tanh",
+    "general FMA",
+    "automatic JVP/VJP",
+    "probability-constrained q/psi solver",
+    "cyclic adjoint"
+  ],
+  "not_established": [
+    "deployment identity",
+    "universal float refinement",
+    "current benchmark speedup",
+    "new model quality/adoption"
+  ],
+  "current_actions": {
+    "H": 0,
+    "local": 0,
+    "project_or_math": 0,
+    "git_write": 0
+  },
+  "cached_complete_files": 46,
+  "cached_utf8_bytes": 1556874,
+  "report_cache_key": "hia_current_audit.REPORT_ZH.md",
+  "readset_cache_key": "hia_current_audit.READSET"
+}

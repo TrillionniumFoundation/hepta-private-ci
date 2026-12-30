@@ -1,0 +1,115 @@
+{
+  "scope": "Selected existing RESULT fields only; not a rerun or independent whole-result admission",
+  "status": "PASSED_FUNCTIONAL_UPDATE",
+  "work": {
+    "block_events": 1601536,
+    "dense_macs": 11105730560,
+    "model_backward_attempts": 384,
+    "model_backward_completed": 384,
+    "output_bytes": 339804160,
+    "prediction_attempts": 2176,
+    "prediction_completed": 2176
+  },
+  "scalar_forwards": 135,
+  "scalar_backwards": 28,
+  "accepted_updates": 24,
+  "heldout_kind": "development_heldout",
+  "arms": [
+    {
+      "arm": "original_mean",
+      "accepted_updates": 6,
+      "trials_by_update": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "final_validation_common_u": -0.2775873822391294,
+      "final_test_common_u": -0.27712947687622347,
+      "initial_test_speech_mse": 0.00023034214739253136,
+      "final_test_speech_mse": 0.0007522108317642969,
+      "parameter_movement_keys": [
+        "active_squared_l2_by_group",
+        "inactive_squared_l2_by_tensor",
+        "inactive_unchanged"
+      ]
+    },
+    {
+      "arm": "original_ndu",
+      "accepted_updates": 6,
+      "trials_by_update": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "final_validation_common_u": -0.27758901955210136,
+      "final_test_common_u": -0.2771299194832766,
+      "initial_test_speech_mse": 0.00023034214739253136,
+      "final_test_speech_mse": 0.0007522147484893148,
+      "parameter_movement_keys": [
+        "active_squared_l2_by_group",
+        "inactive_squared_l2_by_tensor",
+        "inactive_unchanged"
+      ]
+    },
+    {
+      "arm": "context_mean",
+      "accepted_updates": 6,
+      "trials_by_update": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "final_validation_common_u": -0.27876764816264277,
+      "final_test_common_u": -0.278047655408285,
+      "initial_test_speech_mse": 0.01693989678686244,
+      "final_test_speech_mse": 0.0011199199358114587,
+      "parameter_movement_keys": [
+        "active_squared_l2_by_group",
+        "inactive_squared_l2_by_tensor",
+        "inactive_unchanged"
+      ]
+    },
+    {
+      "arm": "context_ndu",
+      "accepted_updates": 6,
+      "trials_by_update": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "final_validation_common_u": -0.2787770823139518,
+      "final_test_common_u": -0.2780505511791248,
+      "initial_test_speech_mse": 0.01693989678686244,
+      "final_test_speech_mse": 0.0011199513179730553,
+      "parameter_movement_keys": [
+        "active_squared_l2_by_group",
+        "inactive_squared_l2_by_tensor",
+        "inactive_unchanged"
+      ]
+    }
+  ],
+  "test_baselines": [
+    {
+      "name": "mean_image_silence",
+      "speech_mse": 0.0001626565077991375,
+      "common_u": -0.2886947039850407
+    },
+    {
+      "name": "mean_image_mean_speech",
+      "speech_mse": 0.0002494866699258588,
+      "common_u": -0.2887159214668188
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "ndu.main-training-to-recursive-adjoint.interface-proposal.v1",
+  "status": "READ_ONLY_SOURCE_REVIEW_AND_INTERFACE_PROPOSAL",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_commit": "fc44989916a2832869db235845924ad403825b2d",
+  "fixed_tree": "3761e64f103152d267521914e425b8270e01a65c",
+  "research_branch_substituted": false,
+  "actual": null,
+  "implementation_created": false,
+  "new_filesystem_artifact": false,
+  "mathematical_or_model_execution": false,
+  "H_or_cloud_execution": false,
+  "git_mutation": false,
+  "complete_source_readset_cache": "MAIN_FC449899_TRAINING_INTERFACE_READSET",
+  "selected_existing_actual_cache": "main_fc449899_selected_actual_fields",
+  "current_objective": {
+    "task_measure": "64 image and 64 speech atoms; fixed p_i=1/128; task masses 1/2 and 1/2",
+    "image_continuation": "-1/4 - image MSE",
+    "speech_continuation": "-1/4 - (1/2)*valid-sample speech MSE",
+    "aggregation": "One pooled empirical terminal-law risk backup, not one recursive NDU backup per HCSN step",
+    "H": "(1+h*rho)*U+h*lambda*logcosh(U)",
+    "F": "mean-h*beta*(sqrt(1+variance/h)-1)+h*rate",
+    "profile": {
+      "h": 1,
+      "rho": 0.02,
+      "lambda": 0.005,
+      "beta_options": [
+        0,
+        0.1
+      ],
+      "bound": 4,
+      "rate_bound": 0.02,
+      "actual_rate": 0
+    },
+    "low_level_backward": [
+      "continuation q/D",
+      "softmax-logit p*(psi-E_p psi)/D",
+      "rate h/D"
+    ],
+    "current_wrapper": "logits=zeros, rate=0 are frozen; only continuation cotangents are replayed",
+    "interpretation": "Correct fixed-empirical-law value-path training; no missing-Dp bug for this declared target"
+  },
+  "interfaces": [
+    {
+      "id": "I01",
+      "current": "training_law.profile/law/value",
+      "proposal": "Explicit operator_id and root_aggregation; preserve the old pooled task-risk metric; distinguish a new fixed-task expectation objective",
+      "required_records": [
+        "h",
+        "beta",
+        "rho",
+        "lambda",
+        "root aggregation",
+        "fixed external task weights"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I02",
+      "current": "Predictor.forward and terminal",
+      "proposal": "Source-bound finite ConditionalNodeRecord and physical primitive graph, with actual state/history/fuel, ordered children, conditional p/logits, continuation and fees",
+      "required_records": [
+        "node identity",
+        "action/mask",
+        "parent state",
+        "duplicate child links",
+        "operator profile",
+        "exact source/generation"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I03",
+      "current": "training_cotangents.build_cotangents",
+      "proposal": "GraphCotangents with separate value, law/logit and rate seeds plus accumulated node occupancies",
+      "required_records": [
+        "q",
+        "centered psi",
+        "H denominator or declared gamma",
+        "root seed",
+        "reset edge"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I04",
+      "current": "training_passes.replay_gradient/chunk_surrogate",
+      "proposal": "Replay the same primitive graph and sum detached value/logit/rate seeds; retain all shared uses and avoid double counting continuation edges",
+      "required_records": [
+        "primitive operands",
+        "generation",
+        "value/logit/rate bytes",
+        "parameter aliases",
+        "root objective"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I05",
+      "current": "training_models.parameters/Fence",
+      "proposal": "Deduplicate shared parameter identities and bind state/cache/history/action-mask/noise provenance as well as existing parameter/input/RNG fences",
+      "required_records": [
+        "parameter aliases",
+        "physical state",
+        "cache",
+        "RNG/noise keys",
+        "clock",
+        "budget",
+        "fuel"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I06",
+      "current": "training_updates.update and direction",
+      "proposal": "Candidate acceptance on the complete newly declared recursive objective; do not cancel internal node denominators using the old single outer denominator",
+      "required_records": [
+        "same fixed task measure",
+        "actual fees",
+        "same objective baseline",
+        "complete rejected trials",
+        "error or interval scope"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "I07",
+      "current": "training_meter and evaluation",
+      "proposal": "New finite graph budget and complete replay accounting; preserve old common-U/MSE and adverse heldout baselines; distinguish conditional model calibration from controlled generation",
+      "required_records": [
+        "nodes",
+        "atoms",
+        "retained states",
+        "reverse calls",
+        "all candidates",
+        "heldout baseline"
+      ],
+      "implemented": false
+    }
+  ],
+  "new_scope_boundaries": [
+    "Current image and speech networks are separate; sharing occurs across samples/time within each model.",
+    "Current context_head is an input feature encoder, not an actor or a conditional probability head.",
+    "The decoder is updated and changes actual reconstructed output and its loss; the external task measure remains fixed.",
+    "A fixed-task expected conditional value differs from the old pooled task-risk objective.",
+    "Current h/beta/rho/lambda are Python profile constants; a learned-profile successor requires additional implicit-profile derivatives.",
+    "No finite-logit softmax representation of zero nominal probabilities is claimed.",
+    "No hard-codec, argmax, max-tie, global-optimum, learned-world-law truth, or continuous-time qualification follows from this mapping."
+  ],
+  "references": {
+    "entry": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py",
+    "experiment": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py",
+    "runner": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py",
+    "implicit": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py",
+    "law": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py",
+    "cotangents": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py",
+    "passes": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py",
+    "models": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+    "context": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py",
+    "updates": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py",
+    "direction": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py",
+    "meter": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py",
+    "data": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py",
+    "hcsn": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "evaluate": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py",
+    "protocol": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+    "result": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/results/RESULT.json",
+    "prior_theory": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_law_gradient_v1/theory/THEORY_SOURCE_ONLY_V1_ZH.md",
+    "freeze": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/sources/metadata/SOURCE_FREEZE.json",
+    "source_before": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/results/SOURCE_BEFORE.json",
+    "command": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc44989916a2832869db235845924ad403825b2d/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/CHILD_COMMAND.json"
+  }
+}

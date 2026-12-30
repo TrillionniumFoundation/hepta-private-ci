@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "\"\"\"Explicit closed research profile dispatch; no implicit fallback.\"\"\"\ndef owner(selection):\n if type(selection)is str and selection==\"r50-scalar-rne-canonical-v1\":\n  from . import hia_binary64_sse2 as module\n elif type(selection)is str and selection==\"r50-gemm2x128-f32lifted-rne-v1\":\n  from . import hia_binary64_gemm as module\n else:\n  from .hia_program_native import HIAProgramNativeRejected\n  raise HIAProgramNativeRejected(\"E_HIA_BINARY64_PROFILE: unknown explicit selection\")\n return module\ndef emit_checked(program,exports,selection,plan,scan_simd):\n return owner(selection).emit_checked(program,exports,selection,plan,scan_simd)\ndef implementation_hash(base,selection):\n return owner(selection).implementation_hash(base,selection)\ndef inspect_image(data,image,program,selection,kind):\n return owner(selection).inspect_image(data,image,program,selection,kind)\ndef uses_core_abort(selection):\n return selection==\"r50-gemm2x128-f32lifted-rne-v1\"\ndef runtime_assumptions(selection):\n if selection==\"r50-gemm2x128-f32lifted-rne-v1\":\n  return list(owner(selection).RUNTIME_ASSUMPTIONS)\n owner(selection)\n return [\n  \"Linux x86-64 LP64 SysV scalar ABI and SSE2 on every available CPU\",\n  \"caller provides a valid ordinary call stack; the only memory used is 16 local bytes and saved RBP\",\n  \"MXCSR is explicitly saved, set to 0x1f80 for the one operation, and restored exactly\",\n  \"RNE, gradual underflow, no FMA; all NaN results canonicalized\",\n  \"linker, loader and IEEE-754 SSE2 hardware semantics are trusted; no external arithmetic imports\",\n  \"source matching and qualification are not a universal machine-checked refinement proof\"]\n",
+    "encoding": "utf-8",
+    "sha": "aa7342c2bb00507b78a2de7d6bd828045e555d35",
+    "display_url": "https://github.com/TrillionniumFoundation/Hepta/blob/809f3523b585a33f2229db941de052cce9b35be8/hepta/hia_binary64_profile_dispatch.py",
+    "display_title": "hia_binary64_profile_dispatch.py"
+  },
+  "isError": false
+}
