@@ -1,0 +1,247 @@
+{
+ "schema": "hepta.loop-field.relu.v1",
+ "inputs": {
+  "score": 1025,
+  "left": 1025,
+  "ident": 1025,
+  "cursor": 1,
+  "pulse": 1,
+  "one": 1,
+  "start": 1,
+  "end": 1,
+  "weight": 1,
+  "is_hit": 1,
+  "tag": 1,
+  "reverse": 1
+ },
+ "layers": [
+  {
+   "return_cursor": [
+    1,
+    {
+     "cursor": 1,
+     "reverse": 1024,
+     "one": -1024
+    }
+   ],
+   "hold_cursor": [
+    1,
+    {
+     "cursor": 1,
+     "reverse": -1024
+    }
+   ],
+   "src_hi": [
+    1025,
+    {
+     "start": 1,
+     "one": "-index"
+    }
+   ],
+   "src_lo": [
+    1025,
+    {
+     "start": -1,
+     "one": "index"
+    }
+   ]
+  },
+  {
+   "src": [
+    1025,
+    {
+     "one": 1,
+     "src_hi": -1,
+     "src_lo": -1
+    }
+   ],
+   "dst_hi": [
+    1025,
+    {
+     "end": 1,
+     "return_cursor": 1,
+     "one": "-index"
+    }
+   ],
+   "dst_lo": [
+    1025,
+    {
+     "end": -1,
+     "return_cursor": -1,
+     "one": "index"
+    }
+   ]
+  },
+  {
+   "dst": [
+    1025,
+    {
+     "one": 1,
+     "dst_hi": -1,
+     "dst_lo": -1
+    }
+   ],
+   "read_score": [
+    1025,
+    {
+     "score": 1,
+     "src": 8396801,
+     "one": -8396801
+    }
+   ]
+  },
+  {
+   "old": [
+    1025,
+    {
+     "score": 1,
+     "dst": 8396801,
+     "one": -8396801
+    }
+   ],
+   "back_left": [
+    1025,
+    {
+     "left": 1,
+     "dst": 1024,
+     "reverse": 1024,
+     "one": -2048
+    }
+   ],
+   "back_tag": [
+    1025,
+    {
+     "ident": 1,
+     "dst": 1049600,
+     "reverse": 1049600,
+     "one": -2099200
+    }
+   ],
+   "offer": [
+    1,
+    {
+     "read_score": 1,
+     "end": 1025,
+     "start": -1025,
+     "weight": 1025,
+     "one": -1025,
+     "is_hit": -8201
+    }
+   ]
+  },
+  {
+   "gain": [
+    1,
+    {
+     "offer": 1,
+     "old": -1
+    }
+   ],
+   "above": [
+    1,
+    {
+     "offer": 1,
+     "old": -1,
+     "one": -1
+    }
+   ]
+  },
+  {
+   "write": [
+    1025,
+    {
+     "dst": 1,
+     "gain": 1,
+     "above": -1,
+     "one": -1
+    }
+   ]
+  },
+  {
+   "keep_score": [
+    1025,
+    {
+     "score": 1,
+     "write": -8396801
+    }
+   ],
+   "put_score": [
+    1025,
+    {
+     "offer": 1,
+     "write": 8396801,
+     "one": -8396801
+    }
+   ],
+   "keep_left": [
+    1025,
+    {
+     "left": 1,
+     "write": -1024
+    }
+   ],
+   "put_left": [
+    1025,
+    {
+     "start": 1,
+     "write": 1024,
+     "one": -1024
+    }
+   ],
+   "keep_tag": [
+    1025,
+    {
+     "ident": 1,
+     "write": -1049600
+    }
+   ],
+   "put_tag": [
+    1025,
+    {
+     "tag": 1,
+     "write": 1049600,
+     "one": -1049600
+    }
+   ]
+  },
+  {
+   "next_score": [
+    1025,
+    {
+     "keep_score": 1,
+     "put_score": 1
+    }
+   ],
+   "next_left": [
+    1025,
+    {
+     "keep_left": 1,
+     "put_left": 1
+    }
+   ],
+   "next_ident": [
+    1025,
+    {
+     "keep_tag": 1,
+     "put_tag": 1
+    }
+   ],
+   "next_cursor": [
+    1,
+    {
+     "hold_cursor": 1,
+     "back_left": 1
+    }
+   ],
+   "next_pulse": [
+    1,
+    {
+     "back_tag": 1
+    }
+   ]
+  }
+ ],
+ "capacity": 1024,
+ "hit_capacity": 1049600,
+ "score_bound": 8396801
+}
