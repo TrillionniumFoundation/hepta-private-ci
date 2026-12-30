@@ -613,7 +613,7 @@ fn campaign_manifest_requires_real_datasets_and_complete_revision_lineage() {
 }
 
 #[test]
-fn campaign_cold_load_refuses_multi_parent_graph_while_retaining_all_source_datasets() {
+fn campaign_cold_load_refuses_missing_multi_parent_bodies_while_retaining_all_source_datasets() {
     let case = CampaignFixture::new();
     let fixture = PublicationFixture::new(id("fixture:producer"));
     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
@@ -658,10 +658,13 @@ fn campaign_cold_load_refuses_multi_parent_graph_while_retaining_all_source_data
             &case.both_sources,
             /*now*/ 50
         ),
-        Err(CellHeadPublicationErrorV1::Binding(
-            "compatibility predecessor graph"
+        Err(CellHeadPublicationErrorV1::Owner(
+            codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError::Dependency(
+                codex_hepta_learning_artifacts::ArtifactDependencyErrorV2::MissingArtifact(_)
+            )
         ))
     ));
     assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack));
     assert_eq!(owner.registry().records().len(), 1);
 }
+
