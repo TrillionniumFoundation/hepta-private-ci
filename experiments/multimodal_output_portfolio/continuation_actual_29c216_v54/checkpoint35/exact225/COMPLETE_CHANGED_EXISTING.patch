@@ -1,0 +1,83 @@
+--- v1/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -1,6 +1,6 @@
+ # 225-bit 原 checker：owned ROG 有限功能载体
+ 
+-这是独立 host profile `ndu.exact225.owned-rog.original-functional.v1`。根已先检查 Colab/Kaggle 现实入场：本轮三个 Colab 无可直接分配的 owned runtime，Kaggle 返回认证错误；根保留原件并明确选择 ROG fallback。本包不查询、分配、终止或借用任何云 runtime，不产生 Colab attestation，也不改云门。
++这是独立 host profile `ndu.exact225.owned-rog.original-functional.v1r1`。根已先检查 Colab/Kaggle 现实入场：本轮三个 Colab 无可直接分配的 owned runtime，Kaggle 返回认证错误；根保留原件并明确选择 ROG fallback。本包不查询、分配、终止或借用任何云 runtime，不产生 Colab attestation，也不改云门。
+ 
+ ## 真正运行的代码
+ 
+--- v1/RESOURCE_CONTRACT.json
++++ v1r1/RESOURCE_CONTRACT.json
+@@ -26,13 +26,13 @@
+   "maximum_line_bytes": 4096,
+   "maximum_pairs": 6724,
+   "minimum_free_disk": 201326592,
+-  "namespace": "/home/qian-qi/HeptaRuntimeTasks/ndu-exact225-functional-host-29c21622-v1",
++  "namespace": "/home/qian-qi/HeptaRuntimeTasks/ndu-exact225-functional-host-29c21622-v1r1",
+   "new_random_draws": 0,
+   "nice": 15,
+   "normal_memory_bytes": 536870912,
+   "normal_seconds": 300,
+   "original_checker_call_count_maximum": 1,
+-  "profile": "ndu.exact225.owned-rog.original-functional.v1",
++  "profile": "ndu.exact225.owned-rog.original-functional.v1r1",
+   "run_content_cap": 41943040,
+   "single_allowed_CPU": true,
+   "work_close_absolute_seconds": [
+--- v1/ROOT_SEQUENCE_ZH.md
++++ v1r1/ROOT_SEQUENCE_ZH.md
+@@ -1,7 +1,7 @@
+ # 根执行顺序
+ 
+ 1. 全文审 RUN_FUNCTIONAL.py、host_io.py、saved_relations.py、READ_SAVED.py、外部INSTALL_SOURCE.py；核SOURCE_MANIFEST、完整source ZIP和三个normal。没有候选函数在源码封存阶段被调用。
+-2. 只执行一次 NORMAL_INSTALL_SOURCE.json，建立全新 `ndu-exact225-functional-host-29c21622-v1`；原Colab根与其参考文件不写。安装实际失败保留，不改key盲重试。
++2. 只执行一次 NORMAL_INSTALL_SOURCE.json，建立全新 `ndu-exact225-functional-host-29c21622-v1r1`；原Colab根与其参考文件不写。安装实际失败保留，不改key盲重试。
+ 3. 从 ROOT_REVIEW.source_bound.template.json 原字出发，仅依据真实审阅填写passed/三flags和已保存cloud evidence descriptors。保留根签字原文；将原文原样放进 NORMAL_FUNCTIONAL.template.json.stdin。其余字段固定。唯一功能normal输出 `first_functional_v1`，不能复用旧输出。
+ 4. 收完整request/start/status/logs、RECEIPT/ARCHIVE_REPORT/ORIGINALS.zip及无损gzip。以实际exit和preservation errors判定，不把原RESULT passed当外层成功。
+ 5. 填 SAVED_INPUT.source_bound.template.json 的真实四输出descriptor、normal四原件descriptor、job_id、两项root review+passed；new_scientific_execution_authorized保持false，actual_reader_execution保持null。整份INPUT原字放入 NORMAL_READ_SAVED.template.json.stdin。唯一saved-only输出 `first_saved_v1`。
+--- v1/RUN_FUNCTIONAL.py
++++ v1r1/RUN_FUNCTIONAL.py
+@@ -84,7 +84,7 @@
+         H.put(work/'FUNCTIONAL_RETURN.json',H.encode(ret),clock.check)
+         result_raw,_=H.read(work/'functional/RESULT.json',128<<10,clock.check)
+         cases_raw,_=H.read(work/'functional/EXACT_CASES.jsonl',H.CASE_CAP,clock.check)
+-        H.need(H.parse(result_raw)==ret and ret.get('passed') is True
++        H.need(H.parse(result_raw)==H.parse(H.encode(ret)) and ret.get('passed') is True
+             and ret['complete_cases']==H.pin(cases_raw) and len(cases_raw)<=27541504
+             and ret['pair_cases']==ret['anchor_words']**2<=6724 and ret['new_random_draws']==0
+             and ret['model_codec_target_or_native_calls']==0 and ret['HIA_execution'] is False,
+--- v1/host_io.py
++++ v1r1/host_io.py
+@@ -12,8 +12,8 @@
+ import time
+ import zipfile
+ 
+-PROFILE = 'ndu.exact225.owned-rog.original-functional.v1'
+-KEY = 'ndu-exact225-functional-host-29c21622-v1'
++PROFILE = 'ndu.exact225.owned-rog.original-functional.v1r1'
++KEY = 'ndu-exact225-functional-host-29c21622-v1r1'
+ ROOT = Path('/home/qian-qi/HeptaRuntimeTasks') / KEY
+ SOURCE = ROOT / 'source_package'
+ AUTHOR = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-exact225-functional-colab-29c21622-v1/source_package/provenance/author')
+--- v1/templates/ROOT_REVIEW.template.json
++++ v1r1/templates/ROOT_REVIEW.template.json
+@@ -11,6 +11,6 @@
+     "bytes": 1421,
+     "sha256": "5b59505e9d594a9e701151b61fe6d0d44ab2b2500ad0e1ae281b5541104b3d6f"
+   },
+-  "schema": "ndu.exact225.owned-rog.original-functional.v1.root-review",
++  "schema": "ndu.exact225.owned-rog.original-functional.v1r1.root-review",
+   "source_manifest": null
+ }
+--- v1/templates/SAVED_INPUT.template.json
++++ v1r1/templates/SAVED_INPUT.template.json
+@@ -17,6 +17,6 @@
+     "passed": false,
+     "source_reviewed": false
+   },
+-  "schema": "ndu.exact225.owned-rog.original-functional.v1.saved-input",
++  "schema": "ndu.exact225.owned-rog.original-functional.v1r1.saved-input",
+   "source_manifest": null
+ }

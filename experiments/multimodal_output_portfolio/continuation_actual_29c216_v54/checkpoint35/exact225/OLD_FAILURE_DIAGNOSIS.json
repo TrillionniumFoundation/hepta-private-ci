@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.exact225.wrapper-failure-diagnosis.v1",
+  "actual_job": "1a2c4be12d6-49c7-1c1b0",
+  "original_wrapper_passed": false,
+  "original_checker_passed": true,
+  "actual_anchor_words": 44,
+  "actual_pair_cases": 1936,
+  "actual_assertions": 71762,
+  "functional_original_result": {
+    "bytes": 2190,
+    "sha256": "9d4b862262dbc982983820d9e1ae3a286bb2672ebac0c5a8eb6b9bc0c8d3c52f"
+  },
+  "saved_return_equals_saved_result_after_JSON_parse": true,
+  "cause": "The live return contains descriptor tuples; JSON preserves their values as arrays parsed as lists. The original wrapper compared those different Python container types directly.",
+  "correction": "Compare both in the declared JSON data model; scientific sources and all other gates unchanged.",
+  "complete_original_archive": {
+    "bytes": 3719620,
+    "sha256": "ff305866348f41a89b25fddb8f9f33694d520b4f5a9589281daa28f43858cc6a",
+    "members": 35
+  },
+  "preservation_errors": [],
+  "new_scientific_calls_for_this_diagnosis": 0
+}
