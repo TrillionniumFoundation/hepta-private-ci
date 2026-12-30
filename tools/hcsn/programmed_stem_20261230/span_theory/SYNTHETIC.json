@@ -1,0 +1,621 @@
+{
+ "calibration": {
+  "calibrated_beta": 0.8500000000000001,
+  "candidates": 516,
+  "count": 129,
+  "disagreement": {
+   "convolved": 0,
+   "padded": 0,
+   "sentinel": 0
+  },
+  "errors": {
+   "convolved": 0,
+   "fast": 2.7755575615628914e-16,
+   "flow": 4.440892098500626e-16,
+   "padded": 1.1102230246251565e-16,
+   "sentinel": 1.1102230246251565e-16,
+   "theta": 2.220446049250313e-16
+  },
+  "representative": {
+   "0": {
+    "fast": 1.308147545195113,
+    "flow": 1.2886658556792678,
+    "theta": 1.2560899158331003
+   },
+   "1": {
+    "fast": 1.0676604598601713,
+    "flow": 1.1577233523760464,
+    "theta": 1.308147545195113
+   },
+   "44": {
+    "fast": 0.0003193719592760047,
+    "flow": 0.011816762493217503,
+    "theta": 0.030979080049786667
+   },
+   "45": {
+    "fast": 0.0,
+    "flow": 0.011497390533941498,
+    "theta": 0.03002096417195821
+   },
+   "128": {
+    "fast": 0.0,
+    "flow": 0.002235603714932921,
+    "theta": 0.006068067226246754
+   }
+  }
+ },
+ "examples": {
+  "denominator": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": -0.3665628943159689,
+    "convolved": 0.13094250330322144,
+    "distance": 0.21802459086585202,
+    "fast": 0.24048708533494167,
+    "flow": 0.13094250330322144,
+    "mixed_after": 0.13078281732358388,
+    "padded": 0.13094250330322144,
+    "sentence": 0.0,
+    "sentinel": 0.13094250330322144,
+    "shape": 0.0,
+    "squared": 0.24487782600163044,
+    "theta": -0.05205762936201275
+   },
+   "doc": "amber 17 the the the the the the the the the the . amber the 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 1.1102230246251565e-16,
+    "sentinel": 1.1102230246251565e-16
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "mixture_ambiguity": {
+   "count": 6,
+   "delta_17_minus_29": {
+    "attention": -0.003519991354245633,
+    "convolved": -0.2542200795838161,
+    "distance": 0.0317570832633729,
+    "fast": -0.02970159221268176,
+    "flow": -0.2542200795838161,
+    "mixed_after": -0.25437976556345365,
+    "padded": -0.2542200795838161,
+    "sentence": 0.0,
+    "sentinel": -0.2542200795838161,
+    "shape": 0.0,
+    "squared": 0.11254929829701865,
+    "theta": -0.6288433878147401
+   },
+   "doc": "amber 17 the the the the the the the the the the the the cedar. amber the the 29 the the the the cedar.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 2.220446049250313e-16,
+    "sentinel": 1.1102230246251565e-16
+   },
+   "query": "How many amber cedar?",
+   "total": [
+    1.414213562373095,
+    1.414213562373095
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "29",
+    "distance": "17",
+    "fast": "29",
+    "flow": "29",
+    "mixed_after": "29",
+    "padded": "29",
+    "sentence": "17",
+    "sentinel": "29",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "order_ab": {
+   "count": 6,
+   "delta_17_minus_29": {
+    "attention": 0.0,
+    "convolved": 0.0,
+    "distance": 0.0,
+    "fast": 0.0,
+    "flow": 0.0,
+    "mixed_after": 0.0,
+    "padded": 0.0,
+    "sentence": 0.0,
+    "sentinel": 0.0,
+    "shape": 0.0,
+    "squared": 0.0,
+    "theta": 0.0
+   },
+   "doc": "amber 17 cedar. cedar 29 amber.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 2.220446049250313e-16,
+    "sentinel": 2.220446049250313e-16
+   },
+   "query": "How many amber before cedar?",
+   "total": [
+    1.414213562373095,
+    1.414213562373095
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "17"
+   }
+  },
+  "order_ba": {
+   "count": 6,
+   "delta_17_minus_29": {
+    "attention": 0.0,
+    "convolved": 0.0,
+    "distance": 0.0,
+    "fast": 0.0,
+    "flow": 0.0,
+    "mixed_after": 0.0,
+    "padded": 0.0,
+    "sentence": 0.0,
+    "sentinel": 0.0,
+    "shape": 0.0,
+    "squared": 0.0,
+    "theta": 0.0
+   },
+   "doc": "amber 17 cedar. cedar 29 amber.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 2.220446049250313e-16,
+    "sentinel": 2.220446049250313e-16
+   },
+   "query": "How many cedar before amber?",
+   "total": [
+    1.414213562373095,
+    1.414213562373095
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "17"
+   }
+  },
+  "outside_kernel": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": -3.61666252501891e-12,
+    "convolved": 0.0,
+    "distance": -0.00036156648568130834,
+    "fast": 0.0,
+    "flow": 0.0,
+    "mixed_after": 0.0,
+    "padded": 0.0,
+    "sentence": 0.0,
+    "sentinel": 0.0,
+    "shape": 0.0,
+    "squared": 0.0,
+    "theta": 0.0
+   },
+   "doc": "amber the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the 17. amber the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 0.0,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "17",
+    "distance": "29",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "17"
+   }
+  },
+  "plateau": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": -1.4441252698116358e-05,
+    "convolved": 0.0,
+    "distance": -0.0019113786458140325,
+    "fast": 0.0,
+    "flow": 0.0,
+    "mixed_after": -0.00023952896945722557,
+    "padded": 0.0,
+    "sentence": 0.0,
+    "sentinel": 0.0,
+    "shape": 0.0,
+    "squared": 0.0,
+    "theta": -0.0006387439185524535
+   },
+   "doc": "amber the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the 17. amber the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 5.204170427930421e-18,
+    "sentinel": 5.204170427930421e-18
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "17",
+    "distance": "29",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "29",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "quant_order": {
+   "count": 6,
+   "delta_17_minus_29": {
+    "attention": 0.026026327610300548,
+    "convolved": 0.0003193719592768929,
+    "distance": -0.03435261410701518,
+    "fast": 0.018523573638016266,
+    "flow": 0.0003193719592768929,
+    "mixed_after": -3.9921494909833655e-05,
+    "padded": 0.0003193719592768929,
+    "sentence": 0.0,
+    "sentinel": 0.0003193719592768929,
+    "shape": 0.0,
+    "squared": 0.048081464063358226,
+    "theta": -0.030979080049786667
+   },
+   "doc": "amber the the the the the the the 17 the the the the the the the the the the the the the the the the the the the cedar. amber the the the the the the the the the 29 the the the the the the the the the the the the cedar.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 5.551115123125783e-17,
+    "sentinel": 5.551115123125783e-17
+   },
+   "query": "How many amber cedar?",
+   "total": [
+    1.414213562373095,
+    1.414213562373095
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "29",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "29",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "roundoff_tie": {
+   "count": 6,
+   "delta_17_minus_29": {
+    "attention": 0.08307738750721949,
+    "convolved": 0.0,
+    "distance": -0.07451685325292257,
+    "fast": 0.06163878814029733,
+    "flow": 0.0,
+    "mixed_after": -3.9921494909833655e-05,
+    "padded": -8.881784197001252e-16,
+    "sentence": 0.0,
+    "sentinel": 8.881784197001252e-16,
+    "shape": 0.0,
+    "squared": 0.18175196217595335,
+    "theta": -0.10283777088692059
+   },
+   "doc": "amber the the the the 17 the the the the the the the the the the the the the the the the the the the the the the the the the the cedar. amber the the the the the the the 29 the the the the the the the the the cedar.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 5.551115123125783e-17,
+    "sentinel": 1.1102230246251565e-16
+   },
+   "query": "How many amber cedar?",
+   "total": [
+    1.414213562373095,
+    1.414213562373095
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "29",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "29",
+    "padded": "29",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "sentence_barrier": {
+   "count": 3,
+   "delta_17_minus_29": {
+    "attention": 0.0,
+    "convolved": 0.0,
+    "distance": 0.0,
+    "fast": 0.0,
+    "flow": 0.0,
+    "mixed_after": 0.0,
+    "padded": 0.0,
+    "sentence": 0.0,
+    "sentinel": 0.0,
+    "shape": 0.0,
+    "squared": 0.0,
+    "theta": 0.0
+   },
+   "doc": "amber. 17. 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 0.0,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.0,
+    0.0
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "17"
+   }
+  },
+  "shape_sentence_tie": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": -0.38541355351118245,
+    "convolved": -0.13094250330322144,
+    "distance": -0.21802459086585202,
+    "fast": -0.24048708533494167,
+    "flow": -0.13094250330322144,
+    "mixed_after": -0.13078281732358388,
+    "padded": -0.13094250330322144,
+    "sentence": 0.0,
+    "sentinel": -0.13094250330322144,
+    "shape": 0.0,
+    "squared": -0.24487782600163044,
+    "theta": 0.05205762936201275
+   },
+   "doc": "amber the 17. amber 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 1.1102230246251565e-16,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "29",
+    "distance": "29",
+    "fast": "29",
+    "flow": "29",
+    "mixed_after": "29",
+    "padded": "29",
+    "sentence": "17",
+    "sentinel": "29",
+    "shape": "17",
+    "squared": "29",
+    "theta": "17"
+   }
+  },
+  "short_context": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": 0.38541355351118245,
+    "convolved": 0.13094250330322144,
+    "distance": 0.21802459086585202,
+    "fast": 0.24048708533494167,
+    "flow": 0.13094250330322144,
+    "mixed_after": 0.13078281732358388,
+    "padded": 0.13094250330322144,
+    "sentence": 0.0,
+    "sentinel": 0.13094250330322144,
+    "shape": 0.0,
+    "squared": 0.24487782600163044,
+    "theta": -0.05205762936201275
+   },
+   "doc": "amber 17. amber the 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 1.1102230246251565e-16,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  },
+  "static_strict": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": -1.3945349581962994,
+    "convolved": -0.556777018887332,
+    "distance": -0.49831743343255663,
+    "fast": -0.7435840653071377,
+    "flow": -0.556777018887332,
+    "mixed_after": -0.5568784194844021,
+    "padded": -0.556777018887332,
+    "sentence": 0.19728279195104648,
+    "sentinel": -0.556777018887332,
+    "shape": 0.0,
+    "squared": -0.9092786650110125,
+    "theta": -0.24570234311317574
+   },
+   "doc": "Amber the the the the the the 17. amber 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 1.1102230246251565e-16,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.834386001800126,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "29",
+    "convolved": "29",
+    "distance": "29",
+    "fast": "29",
+    "flow": "29",
+    "mixed_after": "29",
+    "padded": "29",
+    "sentence": "17",
+    "sentinel": "29",
+    "shape": "17",
+    "squared": "29",
+    "theta": "29"
+   }
+  },
+  "theta_turn": {
+   "count": 4,
+   "delta_17_minus_29": {
+    "attention": 0.38541355351118245,
+    "convolved": 0.13094250330322144,
+    "distance": 0.21802459086585202,
+    "fast": 0.24048708533494167,
+    "flow": 0.13094250330322144,
+    "mixed_after": 0.13078281732358388,
+    "padded": 0.13094250330322144,
+    "sentence": 0.0,
+    "sentinel": 0.13094250330322144,
+    "shape": 0.0,
+    "squared": 0.24487782600163044,
+    "theta": -0.05205762936201275
+   },
+   "doc": "amber 17. amber the 29.",
+   "max_abs_error": {
+    "convolved": 0.0,
+    "padded": 1.1102230246251565e-16,
+    "sentinel": 0.0
+   },
+   "query": "How many amber?",
+   "total": [
+    0.7071067811865475,
+    0.7071067811865475
+   ],
+   "winner": {
+    "attention": "17",
+    "convolved": "17",
+    "distance": "17",
+    "fast": "17",
+    "flow": "17",
+    "mixed_after": "17",
+    "padded": "17",
+    "sentence": "17",
+    "sentinel": "17",
+    "shape": "17",
+    "squared": "17",
+    "theta": "29"
+   }
+  }
+ },
+ "intervals": {
+  "first_zero": [
+   null,
+   45,
+   null
+  ],
+  "lower": "805/1289",
+  "lower_lag": 4,
+  "nonincrease": {
+   "fast": true,
+   "flow": true,
+   "theta": false
+  },
+  "peaks": [
+   0,
+   0,
+   1
+  ],
+  "residual_extrema": [
+   -5,
+   6
+  ],
+  "residual_nonzero": 115,
+  "upper": "783/1252",
+  "upper_lag": 5
+ }
+}
