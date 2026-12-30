@@ -31,7 +31,11 @@ Rust 共 1043 个唯一测试执行，1042 passed、1 failed。失败测试按�
 `JOB_163629537656.log` 是 GitHub 工具取回的完整解码作业日志。
 `*.from_job_log.json` 从真实标准输出逐行提取原始 JSON 字符串，保留原命令、源/树、时限、耗时、退出码、计数及阶段日志 SHA256；未声称从 ZIP 解包得到这些文件的原字节。
 artifact 18286172594 为 103309 bytes，GitHub 报告的 ZIP SHA256 和下载回执身份单独保留。
-ZIP 下载成功，但当前云执行器离线、Mac 新启动索引拒绝，此封存点尚未独立解包或哈希 ZIP。JUnit、CLI 二进制身份等仍在原 ZIP；不由 stdout 重造。ZIP 保留至 2027-01-13 23:15:06 UTC，需在可用执行器核验后固化原字节。
+云执行器恢复后，已从官方 artifact 下载实际 ZIP，独立核验 103309 bytes 和 SHA256 `d838c9c288a4fdeec79078a425e6151c359e55d7d28340bfa9c9cc3bc7572f1b`，并逐项校验 28 个成员的 CRC/长度/SHA256。原 ZIP 已作为 `cell_ubuntu_cbb3_52857245870.zip` 固化，15 个原 JSON 文件原字节另存 `artifact_records/`；完整阶段日志保留在 ZIP，核对与各阶段原记录的长度和摘要相同。8 个原阶段 JSON 与此前 stdout 记录解析值全部一致。
+
+**纠正上一封存点的未验证假设：原 ZIP 没有 JUnit/XML。** 本 workflow 以原 nextest stdout 汇总计数，未收存 JUnit；因此这里不声明 JUnit 已保存或由日志重造 XML。该证据缺口不改变原日志中的 1042 passed / 1 failed，但不能回填为现存的 JUnit 原件。
+
+原 `CLI_BINARY.json` 与 `CLI_AFTER_NATIVE.json` 一致：同源 CLI 为 563573520 bytes，SHA256 `07cf57528cc502636478cf98e9b59210d7231b55f939323076f8d42c0539d565`。本库保存的是原身份回执，未把该 563 MB 可执行文件本体加入证据。完整独立回读见 `ARTIFACT_VERIFICATION.json`。
 
 全部阶段结束后源码仍 clean，提交/树、Cargo.lock 和 MODULE.bazel.lock 未变。
 Native 阶段失败，因此 scoped fix / fmt **未启动**，最终 patch 为空；没有格式化后再测试。
