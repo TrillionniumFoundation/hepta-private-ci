@@ -1,0 +1,199 @@
+{
+ "artifacts": {
+  "tile_app.py": "04a99ba531ac3485a7a5794d9604f7877aa71a6beee4561c748345963351fe2c",
+  "tile_bilingual.py": "1d8e7fa084037d93db3ff45d9a5e8d1a3df850c63fe69f885bd52456f90ce9cf",
+  "tile_gate.py": "955415fcc85ad0ab5ceb88ced078c17823aa96c680b0266b23de9953e8041b88",
+  "tile_language.py": "99c8208d2603d9b75fb730c86634ac35f906d09243ca87ff14f041126011007f",
+  "tile_runner.py": "db1e298efd62a2352092edaf66c4110c2efd24dc0c5c162df8b32033c91c1e24"
+ },
+ "board_digests": {
+  "en": "9bb3ee3c149560dbb8408177c3ae6c525235f8beffc67350a7eabef9776dee19",
+  "zh": "9bb3ee3c149560dbb8408177c3ae6c525235f8beffc67350a7eabef9776dee19"
+ },
+ "by_failure": {},
+ "gates": {
+  "0.1B": {
+   "sha256": "d36cfb52b4920e06ff84e0adafb187e9c1260801019aa069fa8e4727af0b0fb9",
+   "worst": 0.000011444091796875,
+   "margin": 0.9999909400939941,
+   "verified": 24576,
+   "erased_positive": 0
+  },
+  "0.5B": {
+   "sha256": "d1ec1b2952aab6a58544981953780f6cd0754556c347a6cf6789df2e19ecd663",
+   "worst": 0.000018835067749023438,
+   "margin": 0.9999879002571106,
+   "verified": 24576,
+   "erased_positive": 0
+  },
+  "1B": {
+   "sha256": "4447314269d31838e969300b15d0947f909d0abe7efd68d25d9b7c3a1ca73cfb",
+   "worst": 0.000016927719116210938,
+   "margin": 0.9999860525131226,
+   "verified": 24576,
+   "erased_positive": 0
+  }
+ },
+ "phrases": {
+  "en": {
+   "negative": 5,
+   "negative_stage": 0,
+   "positive": 7,
+   "positive_stage": 4,
+   "tie_rejected": true,
+   "tie_without_uniqueness": true
+  },
+  "zh": {
+   "negative": 5,
+   "negative_stage": 0,
+   "positive": 7,
+   "positive_stage": 4,
+   "tie_rejected": true,
+   "tie_without_uniqueness": true
+  }
+ },
+ "reads": 255,
+ "results": {
+  "en": {
+   "both": 104,
+   "cancel": 8,
+   "clicks": 40,
+   "commit": 8,
+   "complete": 4,
+   "decision": 104,
+   "expected_action": 56,
+   "expected_stop": 48,
+   "full_board": 104,
+   "mouse_presses": 24,
+   "redo": 4,
+   "refusal": 48,
+   "replace": 8,
+   "scenes": 4,
+   "stage": 16,
+   "turns": 104,
+   "undo": 12
+  },
+  "zh": {
+   "both": 104,
+   "cancel": 8,
+   "clicks": 40,
+   "commit": 8,
+   "complete": 4,
+   "decision": 104,
+   "expected_action": 56,
+   "expected_stop": 48,
+   "full_board": 104,
+   "mouse_presses": 24,
+   "redo": 4,
+   "refusal": 48,
+   "replace": 8,
+   "scenes": 4,
+   "stage": 16,
+   "turns": 104,
+   "undo": 12
+  }
+ },
+ "retained": {
+  "both": 23,
+  "correct": 47,
+  "moves": 47,
+  "n": 48,
+  "old_negation_prevented": 1
+ },
+ "sequence_digests": {
+  "en": "e710f6f94a624e6b418ac264c0e7be71038dccce3468094e4d069bbfda500e9f",
+  "zh": "e710f6f94a624e6b418ac264c0e7be71038dccce3468094e4d069bbfda500e9f"
+ },
+ "stream": "8abe99f54737877083baf1f280d0e6339a0022dcadd64279604ddfae913d0ab3",
+ "teacher_forced_gate": {
+  "en": {
+   "erase": {
+    "agree": 48,
+    "false_negative": 56,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "logic": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "no_negation": {
+    "agree": 84,
+    "false_negative": 0,
+    "false_positive": 20,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "no_referent": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "reset": {
+    "agree": 60,
+    "false_negative": 40,
+    "false_positive": 4,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "weights": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   }
+  },
+  "zh": {
+   "erase": {
+    "agree": 48,
+    "false_negative": 56,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "logic": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "no_negation": {
+    "agree": 84,
+    "false_negative": 0,
+    "false_positive": 20,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "no_referent": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "reset": {
+    "agree": 60,
+    "false_negative": 40,
+    "false_positive": 4,
+    "n": 104,
+    "wrong_action": 0
+   },
+   "weights": {
+    "agree": 104,
+    "false_negative": 0,
+    "false_positive": 0,
+    "n": 104,
+    "wrong_action": 0
+   }
+  }
+ },
+ "wall_ms": 24203
+}
