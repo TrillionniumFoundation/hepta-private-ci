@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hcsn-pen-phase.artifact-analyzer-independent-static-review.v1",
+  "reviewer": "neuroscience_research",
+  "status": "no_observed_blocker_in_scoped_static_review",
+  "subject": {
+    "path": "tools/hcsn/pen_phase_ablation_v1/analyze_results.py",
+    "bytes": 15022,
+    "sha256": "80ad2595b793fb546835e877f821c5a0d9cae96e5b6a213f32a613d7b3d8cf23",
+    "git_sha": "f486aa4cc02b3ad46efccbdf6c728005e67f375a"
+  },
+  "producer_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "git_sha": "5afd6e4907b7e84cec561c3e48faf5cef76c19d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 10048,
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "git_sha": "df47693f97347b2338eb64f2ca19469611357c32"
+    }
+  ],
+  "method": [
+    "Read the entire analyzer without importing or executing it.",
+    "Read the actual frozen Rust main and model output/trace/pooling implementation.",
+    "Manually checked byte counts, struct positions, variant ordering, rounding stages, aggregate comparisons and caller-pin scope."
+  ],
+  "checks": [
+    {
+      "item": "prediction_layout",
+      "result": "<I4BH174f has 706 bytes with no alignment padding: index at tuple 0, truth/classes at 1..4, spike u16 at 5, thirty logits at 6..35, and three consecutive 48-feature blocks at 36..179. The slices 36+48k:84+48k agree with the producer flatten order."
+    },
+    {
+      "item": "labels_and_argmax",
+      "result": "The full original CSV bytes are pinned; labels come from its seventeenth field. The historical coordinate-only packet digest checks ordering and is not used as labels. Python max over range(10) selects the first exact maximum, matching the lowest-index Rust > rule."
+    },
+    {
+      "item": "trace_layout_and_pooling",
+      "result": "Seven files are independently byte-pinned, with 12-byte HCPABT01 headers, 5380-byte records, 192 seven-float entries per row, and unchanged global indices. entry modulo 24 reproduces step-major/cell-major order. Every row starts zero accumulators; all three variants use eight sequential rounded f32 additions and then division by eight, followed by the final per-cell output."
+    },
+    {
+      "item": "stored_value_relations",
+      "result": "Raw base is rounded filtered + rounded 2*voltage without clamp; the no-bump base uses clamped phase. Full output is rounded no-bump plus the stored rounded bump. These distinctions match the producer, including signed-zero numeric clamp comparison."
+    },
+    {
+      "item": "reduced_variant",
+      "result": "From stored drive, the replay inserts f32 rounding after twice_drive, subtraction, multiplication by the f32 decay, and final addition. This matches the unfused scalar source order and each stored recurrence result is compared by f32 bits. It does not replace the frozen Rust execution."
+    },
+    {
+      "item": "JSON_f32",
+      "result": "Comparing struct-packed binary32 bits after parsing JSON handles a shortest-roundtrip f32 decimal spelling without requiring Python binary64 decimal values to equal the widened stored binary32 number directly. No tolerance is introduced. Integer counts/matrices are compared directly."
+    },
+    {
+      "item": "metrics",
+      "result": "All three variants and all three pairs are kept; the first two paired matrices match original-versus-ablation order. Correct/confusion/disagreement counts, rounded f32 logit deltas, raw-base delta, bump maximum, clamp count and stored spike sum are compared with the original summary."
+    },
+    {
+      "item": "file_binding",
+      "result": "The caller pins exact EXECUTION bytes; the analyzer requires its successful state and input-stability record, exact declared model/CSV identities, and exactly nine output identities. Subsequent required-key reads cover RESULT, PREDICTIONS and all seven trace files. Missing required outputs fail rather than reducing the sample set."
+    }
+  ],
+  "explicitly_not_reverified": [
+    "The model binary is not loaded: coordinate-to-drive formation, embedding/table/gains, shape evaluation, readout dot products and complete voltage/filter event evolution are not recomputed.",
+    "Per-row spike counts are summed, not derived from reconstructed events. The production_reference_bitwise_parity_rows field is checked as a producer assertion, not independently rerun.",
+    "The caller-provided EXECUTION pin is a trust input. The analyzer does not independently prove the provider ran the recorded program or authenticate its source/build chain.",
+    "No interval enclosure, ideal-real error bound, universal cross-platform libm agreement or model-quality sample independent of the original reused test is supplied.",
+    "Descriptive trace_format/part.format strings and timing fields are not all cross-validated; the actual binary extents, header counts, global indices and stored numerical identities carry the readback checks.",
+    "No analyzer invocation, model run, test run or original scientific-data read was performed in this review. The author AST parse is not a completed result analysis."
+  ],
+  "publication_limit": "ANALYSIS.json is written create-only but not atomically. A write interruption can leave partial bytes; consume it only with a successful complete execution receipt and complete JSON, never from file presence alone.",
+  "reviewer_executions": {
+    "analyzer": 0,
+    "model": 0,
+    "tests": 0,
+    "scientific_dataset": 0
+  },
+  "source_mutated": false
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.hcsn-pen-phase.frozen-run-binding.v1",
+  "status": "prospective_frozen_invocation; not an execution result",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "numerical_sources_commit": "b6d202b1ba41c78b0b3947437b3a59d3c6965888",
+  "binary_base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "numerical_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "bytes": 2112,
+      "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a",
+      "git_sha": "1e7f2f11c2f2663088a336e92ab47d908c6cd036"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 10048,
+      "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad",
+      "git_sha": "df47693f97347b2338eb64f2ca19469611357c32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs",
+      "bytes": 4301,
+      "sha256": "efe7f18c212d5c62735b5589fffd32cc5708426b55f7ab54c133b4b8fca25edc",
+      "git_sha": "57efa9da6dd2041fac40b615b42d569a576a9045"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "bytes": 5845,
+      "sha256": "fad2dbfbeb1221fc4d0d5ee0fa4b34d1c15949af3417cd8e61735f09f2af4043",
+      "git_sha": "1c3268caadf502c067a6cb632cb7aa8f919dee8e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d",
+      "git_sha": "5afd6e4907b7e84cec561c3e48faf5cef76c19d2"
+    }
+  ],
+  "program": {
+    "bytes": 1410336,
+    "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f",
+    "build_receipt_sha256": "ae3a712619a68382c6ca4b52720ef246ca06e77e9bb2187bcd96209c882760c2",
+    "build_receipt_git_blob": "f1f37a81eb234755d683ab73aeb98b12bc43ffd2"
+  },
+  "prepared_submission": {
+    "bytes": 13825,
+    "sha256": "43b7e0ebaf808ccb0ff7f05f7c7fb475252128bc9942d860d6789279248ef2ea",
+    "rog_path": "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/prepared_v1/submission.py"
+  },
+  "private_input_manifest": {
+    "bytes": 1524,
+    "sha256": "05332c25ba442fccd7a23ab28a892af3240b54ec5b818d7b6827586bad3dbba7",
+    "rog_path": "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/prepared_v1/PRIVATE_INPUT_MANIFEST.json"
+  },
+  "inputs": {
+    "program.bin": {
+      "bytes": 1410336,
+      "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f"
+    },
+    "model.bin": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "pendigits.tes": {
+      "bytes": 234366,
+      "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+    },
+    "BUILD_RECEIPT.json": {
+      "bytes": 9655,
+      "sha256": "ae3a712619a68382c6ca4b52720ef246ca06e77e9bb2187bcd96209c882760c2"
+    },
+    "INPUT_PROVENANCE.json": {
+      "bytes": 4242,
+      "sha256": "52481675d32f91e6a3c171cb175e66ddc9892eefbb41a7a56ebeac393bcf4bad"
+    }
+  },
+  "total_private_input_bytes": 1669263,
+  "runtime": {
+    "entry": "/home/qian-qi/.local/bin/hepta-compute",
+    "provider": "colab",
+    "account": "sunfo",
+    "accelerator": "cpu",
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "request_id": "cell-rsi-pen-phase-ablation-1596-v1",
+    "plan_timeout_seconds": 600,
+    "loader_child_wait_seconds": 540,
+    "resource_cpu_soft_hard_seconds": [
+      550,
+      560
+    ],
+    "resource_address_space_bytes": 17179869184,
+    "file_limit_bytes": 4194304,
+    "input_limit_bytes": 8388608,
+    "artifact_limit_bytes": 100663296,
+    "affinity_cpus": 1,
+    "minimum_nice": 15,
+    "submission_limit_bytes": 262144,
+    "colab_resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+    "private_input_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "rlimit_scope": "per scientific process; no aggregate cgroup CPU or memory quota claim",
+    "cgroup_enforced": false
+  },
+  "preparation_observation": {
+    "job_id": "1a2c4b21a47-49c7-1c019",
+    "package_exit": 0,
+    "plan_exit": 0,
+    "plan_ok": true,
+    "formal_allocations": 0,
+    "formal_dispatches": 0,
+    "source_of_claim": "Author original package and plan receipts, published alongside this binding."
+  },
+  "scientific_binary_outputs": {
+    "PREDICTIONS.bin": 2469600,
+    "TRACES.part000.bin": 2754572,
+    "TRACES.part001.bin": 2754572,
+    "TRACES.part002.bin": 2754572,
+    "TRACES.part003.bin": 2754572,
+    "TRACES.part004.bin": 2754572,
+    "TRACES.part005.bin": 2754572,
+    "TRACES.part006.bin": 2291892
+  },
+  "scientific_binary_output_total_bytes": 21288924,
+  "other_outputs": [
+    "results/RESULT.json",
+    "EXECUTION.json",
+    "program.stdout.txt",
+    "program.stderr.txt",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "post_analysis": {
+    "path": "tools/hcsn/pen_phase_ablation_v1/analyze_results.py",
+    "bytes": 15022,
+    "sha256": "80ad2595b793fb546835e877f821c5a0d9cae96e5b6a213f32a613d7b3d8cf23",
+    "scope": "Raw output readback, classification and scalar recurrence/pooling arithmetic; no full model rerun or new independent sample.",
+    "independent_static_review_git_blob": "48515306d37ecb77e26fac8eeb39c1c156152be9"
+  },
+  "science_rules": {
+    "rows": 3498,
+    "training_updates": 0,
+    "native_hia_calls": 0,
+    "adoptions": 0,
+    "test_previously_observed_by_project": true,
+    "label": "original official CSV column 17",
+    "argmax_tie": "smallest class index",
+    "no_outcome_conditioned_exclusion": true,
+    "no_automatic_scientific_retry": true,
+    "failed_or_missing_artifacts": "Keep original errors and present partial bytes. Missing results remain missing."
+  },
+  "timings": "Original program, wrapper, compile, preparation, transport and analysis times have separate scopes; nested measurements are not added.",
+  "freeze_identity": "The Git commit containing this binding, protocol and exact prepared artifacts is the prospective execution freeze; its hash is recorded by the dispatch driver.",
+  "plan": {
+    "state": "PLANNED",
+    "intent_digest": "6972e7b0d59258ac4dc6adae6f1a1e756412ad5138b38f9d5827dc7bc9ff6c38",
+    "observation_sha256": "eb678e52d62d9693efa96d0a04ca3e9ef359c3e345a4990e15d3ddc453306768",
+    "original_full_response_bytes": 4176,
+    "original_full_response_sha256": "99fcb4b8146e4d9ab768b926338ffc5392999f2b12430b0d9755289eea3c6dfd",
+    "private_input_archive_bytes": 1671435,
+    "private_input_archive_sha256": "9c81dab8ccbe9a990949ab8aad65906e46e7bd3c7257c4187682f65421bd7d49"
+  },
+  "protocol": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_cloud_v1/RUN_PROTOCOL_ZH.md",
+    "bytes": 8563,
+    "sha256": "36148d2e8ec749ae84a74ba4bfac28189d48e50796894c5d1e7950cf36faa4dc"
+  }
+}
