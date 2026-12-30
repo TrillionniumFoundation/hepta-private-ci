@@ -45,6 +45,7 @@ pub struct FrozenTerminalCellV1 {
     plan: TabularOperatorPlanV1,
     dataset: DatasetSnapshotReceiptV3,
     frozen_at: u64,
+    unit_profile_digest: Digest32,
 }
 
 impl FrozenTerminalCellV1 {
@@ -53,6 +54,29 @@ impl FrozenTerminalCellV1 {
     }
     pub fn sample_count(&self) -> usize {
         self.plan.samples.len()
+    }
+
+    pub fn unit_profile_digest(&self) -> Digest32 {
+        self.unit_profile_digest
+    }
+
+    /// Borrow only the selected-action observations admitted by the ledger.
+    ///
+    /// The source is revalidated at this read. The borrow cannot relabel the
+    /// frozen plan; callers must revalidate again before releasing a candidate.
+    /// Unobserved actions have no target and must not be filled with zero.
+    pub fn current_plan(
+        &self,
+        owner: &LedgerWriter,
+        now: u64,
+    ) -> Result<&TabularOperatorPlanV1, TerminalCellError> {
+        if now < self.frozen_at {
+            return Err(TerminalCellError::Unsupported(
+                "read predates dataset freeze",
+            ));
+        }
+        owner.revalidate_dataset_snapshot(&self.dataset, now)?;
+        Ok(&self.plan)
     }
 }
 
@@ -202,6 +226,7 @@ pub fn freeze_terminal_cell_from_owner_v1(
         plan,
         dataset: dataset.clone(),
         frozen_at: now,
+        unit_profile_digest: profile.unit_profile_digest,
     })
 }
 

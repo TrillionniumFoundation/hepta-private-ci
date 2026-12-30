@@ -53,7 +53,14 @@ mod evaluated_shadow;
 mod ndu_stochastic_admission;
 mod neuron_observation;
 mod neuron_runtime;
+mod observed_action_bias;
 mod outcome_credit_v2;
+
+pub use observed_action_bias::ObservedActionBiasErrorV1;
+pub use observed_action_bias::ObservedActionBiasProposalV1;
+pub use observed_action_bias::ObservedActionRowsV1;
+pub use observed_action_bias::ObservedActionTargetV1;
+pub use observed_action_bias::propose_observed_action_bias_v1;
 
 pub use cell_circuit_route::CellCircuitBranchV1;
 pub use cell_circuit_route::CellCircuitDecisionV1;
