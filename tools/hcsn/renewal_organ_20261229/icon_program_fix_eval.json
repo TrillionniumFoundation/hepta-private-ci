@@ -1,0 +1,59 @@
+{
+  "backend": "hia-direct-native-linux-x86_64",
+  "case_digest": "cf0755d98fa7102e14216fdfb9bab94fc27c378077445cfdec95478443085757",
+  "native_calls": 152010,
+  "old_ast_counts_at_most_depth": [
+    7,
+    420,
+    1412467,
+    15960500969357,
+    2037888606101966354398634427
+  ],
+  "pins": {
+    "icon_program.py": "470a2f3be23463b132d37a582c95f7334751d5bc170ec3677750946ad0cc5a7e",
+    "icon_program_exact.py": "406087c8213c1e8481a09564bbe568991226dbd69589372657270d74fa077cb1",
+    "icon_program_fix_eval.py": "8437ebeab0685a975c851de451f61e1750b157a04cf75290358e9696843dcc73",
+    "icon_program_ref.py": "b4177dc45aa51225ea7001322533c3616667eee66d132ddc2d389a874db26f14"
+  },
+  "safe_templates": 56,
+  "score": {
+    "overflow_possible": 1960,
+    "overflow_possible_new_exact": 1960,
+    "overflow_possible_old_exact": 1960,
+    "refused_due_to_other_focus": 1274,
+    "regression_invalid": 110,
+    "regression_invalid_exact": 110,
+    "regression_valid": 4620,
+    "regression_valid_exact": 4620,
+    "safe": 784,
+    "safe_new_exact": 784,
+    "safe_old_exact": 0
+  },
+  "seed": 837512,
+  "symbolic_new_safe_asts": 6588344,
+  "symbolic_overflow_asts": 16470860,
+  "total_templates": 196,
+  "weights": "150273f63ecfabf443b31fceec2e140d990d7c69ae8e47f2922bfd289fe1360f",
+  "witness": {
+    "new_if_1": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      6
+    ],
+    "new_if_2": [
+      3,
+      4,
+      5,
+      4,
+      5,
+      4,
+      5
+    ],
+    "old": [],
+    "text": "seq(if_selected(play,repeat(3,seq(play,pause)),stop),if_selected(play,previous,repeat(3,seq(plus,minus))))"
+  }
+}
