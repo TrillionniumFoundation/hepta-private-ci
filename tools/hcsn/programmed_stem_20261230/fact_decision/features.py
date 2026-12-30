@@ -78,10 +78,11 @@ def lexical(tokens,start,end,rels):
         bool(required and rels[-1] in required[0]),strong]
 
 class Basis:
-    def __init__(self,groups):
+    def __init__(self,groups,*,prior=None):
         edges=sorted({tuple(t) for g in groups for t in g})
-        self.lex=Dictionary([*manual(),*edges])
-        self.parent,_=self.lex.encode(manual())
+        base=list(manual() if prior is None else prior)
+        self.lex=Dictionary([*base,*edges])
+        self.parent,_=self.lex.encode(base)
         self.all=set()
         for g in groups:
             d,skip=self.lex.encode(g)

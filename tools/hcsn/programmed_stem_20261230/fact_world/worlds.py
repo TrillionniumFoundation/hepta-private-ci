@@ -37,13 +37,13 @@ def mix(groups):
     return result
 class Weights:
     """Per edge e record masks for worlds where e is readable and where it is a write."""
-    def __init__(self,lex,groups,op,seg):
+    def __init__(self,lex,groups,op,seg,*,prior=None):
         self.op,self.seg=op,seg
         self.n=len(groups)
         self.full=(1<<self.n)-1
         assert 0<self.n<=65536
         edits=[lex.encode(g)[0] for g in groups]
-        parent,_=lex.encode(manual())
+        parent,_=lex.encode(manual() if prior is None else prior)
         touched=defaultdict(int)
         owned=defaultdict(int)
         for i,m in enumerate(edits):
