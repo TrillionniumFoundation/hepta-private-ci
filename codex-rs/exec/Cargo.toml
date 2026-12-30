@@ -21,6 +21,9 @@ path = "tests/all.rs"
 [lints]
 workspace = true
 
+[features]
+hia-native = ["codex-cloud-config/hia-native"]
+
 [dependencies]
 anyhow = { workspace = true }
 clap = { workspace = true, features = ["derive"] }

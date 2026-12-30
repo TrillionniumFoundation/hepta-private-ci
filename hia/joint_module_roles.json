@@ -5455,11 +5455,82 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "codex_utils_time::Timestamp::expires_after -> typed timestamp_deadline bridge -> native HIA; no host deadline recalculation",
+      "production_entry": "CloudConfigBundleCache::save -> codex_utils_time::Timestamp::expires_after -> typed timestamp_deadline bridge -> native HIA; CLI, app-server, exec and TUI forward hia-native through cloud-config; no host deadline recalculation",
       "consumer_packages": [
         {
           "package": "codex-utils-time",
           "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-deadline"
+        },
+        {
+          "package": "codex-cloud-config",
+          "path": "codex-rs/cloud-config",
+          "via": [
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ],
+          "link_feature": "timestamp-deadline"
+        },
+        {
+          "package": "codex-app-server",
+          "path": "codex-rs/app-server",
+          "via": [
+            {
+              "package": "codex-cloud-config",
+              "path": "codex-rs/cloud-config"
+            },
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ],
+          "link_feature": "timestamp-deadline"
+        },
+        {
+          "package": "codex-cli",
+          "path": "codex-rs/cli",
+          "via": [
+            {
+              "package": "codex-cloud-config",
+              "path": "codex-rs/cloud-config"
+            },
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ],
+          "link_feature": "timestamp-deadline"
+        },
+        {
+          "package": "codex-exec",
+          "path": "codex-rs/exec",
+          "via": [
+            {
+              "package": "codex-cloud-config",
+              "path": "codex-rs/cloud-config"
+            },
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ],
+          "link_feature": "timestamp-deadline"
+        },
+        {
+          "package": "codex-tui",
+          "path": "codex-rs/tui",
+          "via": [
+            {
+              "package": "codex-cloud-config",
+              "path": "codex-rs/cloud-config"
+            },
+            {
+              "package": "codex-utils-time",
+              "path": "codex-rs/utils/time"
+            }
+          ],
           "link_feature": "timestamp-deadline"
         }
       ],
