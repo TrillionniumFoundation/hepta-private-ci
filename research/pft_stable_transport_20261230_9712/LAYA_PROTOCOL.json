@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.laya-shared-scorer-fixed-history.v1",
+  "purpose": "Shared-row reachability and represented LoRA replay on captured historical TRAIN features",
+  "input_npz_sha256": "d39444f8d7de6ce91c12d92f35cabd2a826b2cbac713ab18ce3ca57ace6b2850",
+  "groups": 6,
+  "candidates_per_group": 7,
+  "features": 768,
+  "unique_historical_samples": 3,
+  "group_mass": "1/6; candidate mass 1/7 within each group",
+  "objectives": [
+    "retain captured parent logits on fixed child hidden features",
+    "fit known historical semantic target with probability 0.9 and each other probability 0.1/6"
+  ],
+  "prior": "base_f32 weight plus fixed child_B_f32 times child_A_f32, computed in float64",
+  "ridge_unit": "sum of squared group-centered features divided by 42*768",
+  "radius_unit": "Euclidean norm of the merged physical prior",
+  "candidates": [
+    {"id": "unchanged", "kind": "baseline"},
+    {"id": "undamped", "ridge_eta": 0.0, "radius_fraction": null},
+    {"id": "ridge_1e-4", "ridge_eta": 0.0001, "radius_fraction": null},
+    {"id": "ridge_1e-2", "ridge_eta": 0.01, "radius_fraction": null},
+    {"id": "radius_1pct", "ridge_eta": 0.0, "radius_fraction": 0.01},
+    {"id": "radius_10pct", "ridge_eta": 0.0, "radius_fraction": 0.1},
+    {"id": "hybrid_1pct", "ridge_eta": 0.0001, "radius_fraction": 0.01},
+    {"id": "hybrid_10pct", "ridge_eta": 0.0001, "radius_fraction": 0.1}
+  ],
+  "storage": "solve float64; also store one physical float32 row and fixed-B reconstructed float32 A=(candidate-base)/B",
+  "lora_reachability": "B must be nonzero to change A with fixed B; preserve original base and scalar bias",
+  "budget_atol": 1e-10,
+  "budget_rtol": 1e-10,
+  "gates": ["finite candidates", "physical float32 stored update radius", "represented LoRA effective update radius", "finite actual NumPy and Torch float32 captured-feature replay"],
+  "reported_for_every_candidate": ["centered target residual", "target-to-candidate KL", "historical target accuracy and NLL", "physical radius", "LoRA represented radius", "native replay deviation", "KKT diagnostic", "all failures"],
+  "selection": "none; no post-result retuning",
+  "evaluation_scope": "Six exposed historical groups only; no unseen generalization, new encoder forward, production activation or cost superiority claim",
+  "private_outputs": "candidate and reconstructed adapter tensors remain in private evidence"
+}
