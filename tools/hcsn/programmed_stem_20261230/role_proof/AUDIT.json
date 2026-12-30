@@ -1,0 +1,2450 @@
+{
+ "counter": {
+  "active_only_parser": {
+   "bound_equal": true,
+   "doc": "Alba invited Grant. Grant invited Dara.",
+   "dynamic_after": "Dara",
+   "dynamic_positive": 1,
+   "enabled_after": [
+    "invite"
+   ],
+   "enabled_before": [
+    "grant",
+    "invite"
+   ],
+   "parent": "Alba",
+   "q": "Who did Grant invite?"
+  },
+  "score_and_winner": [
+   {
+    "doc": "Miro invited.",
+    "n": 1,
+    "nonzero_bonus": false,
+    "positive_candidates": 0,
+    "q": "Who did Miro invite?",
+    "winner": "invited",
+    "winner_change": false,
+    "withdrawn": "invited"
+   },
+   {
+    "doc": "Miro invited Alba.",
+    "n": 1,
+    "nonzero_bonus": true,
+    "positive_candidates": 1,
+    "q": "Who did Miro invite?",
+    "winner": "Alba",
+    "winner_change": false,
+    "withdrawn": "Alba"
+   },
+   {
+    "doc": "Alba invited Miro. Miro invited Dara.",
+    "n": 2,
+    "nonzero_bonus": true,
+    "positive_candidates": 1,
+    "q": "Who did Miro invite?",
+    "winner": "Dara",
+    "winner_change": true,
+    "withdrawn": "Alba"
+   }
+  ]
+ },
+ "limits": [
+  {
+   "doc": "Rangers found Delta. Miners found Delta.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Rangers",
+   "label": "polysemy_A",
+   "predictions": {
+    "bound_direct": "Rangers",
+    "bound_flow": "Rangers",
+    "direct": "Rangers",
+    "exp": "Rangers",
+    "exp_both": "Rangers",
+    "exp_role": "Rangers",
+    "flow": "Rangers",
+    "literal": "Rangers",
+    "parent": "Rangers",
+    "reversed": "Rangers",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Rangers",
+    "withdraw": "Rangers"
+   },
+   "q": "Who established Delta?"
+  },
+  {
+   "doc": "Rangers found Delta. Miners found Delta.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": "Miners",
+   "label": "polysemy_B",
+   "predictions": {
+    "bound_direct": "Rangers",
+    "bound_flow": "Rangers",
+    "direct": "Rangers",
+    "exp": "Rangers",
+    "exp_both": "Rangers",
+    "exp_role": "Rangers",
+    "flow": "Rangers",
+    "literal": "Rangers",
+    "parent": "Rangers",
+    "reversed": "Rangers",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Rangers",
+    "withdraw": "Rangers"
+   },
+   "q": "Who established Delta?"
+  },
+  {
+   "doc": "Grant invited Miro. Miro invited Dara.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Miro",
+   "label": "ambiguous_name",
+   "predictions": {
+    "bound_direct": "Miro",
+    "bound_flow": "Miro",
+    "direct": "Miro",
+    "exp": "Miro",
+    "exp_both": "Miro",
+    "exp_role": "Miro",
+    "flow": "Miro",
+    "literal": "Miro",
+    "parent": "Miro",
+    "reversed": "Miro",
+    "strict_direct": "Miro",
+    "strict_flow": "Miro",
+    "undirected": "Miro",
+    "withdraw": "Miro"
+   },
+   "q": "Who did Grant invite?"
+  },
+  {
+   "doc": "Miro invited Ada Lane.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Ada Lane",
+   "label": "phrase",
+   "predictions": {
+    "bound_direct": "Ada Lane",
+    "bound_flow": "Ada Lane",
+    "direct": "Ada Lane",
+    "exp": "Ada Lane",
+    "exp_both": "Ada Lane",
+    "exp_role": "Ada Lane",
+    "flow": "Ada Lane",
+    "literal": "Ada Lane",
+    "parent": "Ada Lane",
+    "reversed": "Ada Lane",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Ada Lane",
+    "withdraw": "Ada Lane"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Miro often often often often often often often often invited Dara.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 0,
+    "exp": 1,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 0,
+    "withdraw": 1
+   },
+   "expected": "Miro",
+   "label": "long",
+   "predictions": {
+    "bound_direct": "Miro",
+    "bound_flow": "Miro",
+    "direct": "often",
+    "exp": "Miro",
+    "exp_both": "often",
+    "exp_role": "often",
+    "flow": "often",
+    "literal": "often",
+    "parent": "Miro",
+    "reversed": "Miro",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "often",
+    "withdraw": "Miro"
+   },
+   "q": "Who invited Dara?"
+  },
+  {
+   "doc": "Miro invited Dara. Miro invited Dara.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Dara",
+   "label": "copied",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": "Dara",
+    "strict_flow": "Dara",
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Miro invited Dara. Miro invited Vera.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": null,
+   "label": "conflicting",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Miro never invited Dara.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": null,
+   "label": "negative",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Miro invited Dara and defeated Vera.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": null,
+   "label": "joint",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro invite and defeat?"
+  },
+  {
+   "doc": "Miro invited Dara and Alba invited Vera.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Dara",
+   "label": "occlusion",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": "Dara",
+    "strict_flow": "Dara",
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Miro invited Dara and Alba defeated Vera.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": null,
+   "label": "unrelated",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Vera",
+    "exp": "Dara",
+    "exp_both": "Vera",
+    "exp_role": "Vera",
+    "flow": "Vera",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Alba",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro defeat?"
+  },
+  {
+   "doc": "Miro invited Miro.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 1,
+    "strict_flow": 1,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": "Miro",
+   "label": "repeated",
+   "predictions": {
+    "bound_direct": "Miro",
+    "bound_flow": "Miro",
+    "direct": "invited",
+    "exp": "invited",
+    "exp_both": "invited",
+    "exp_role": "invited",
+    "flow": "invited",
+    "literal": "invited",
+    "parent": "invited",
+    "reversed": "invited",
+    "strict_direct": "Miro",
+    "strict_flow": "Miro",
+    "undirected": "invited",
+    "withdraw": "invited"
+   },
+   "q": "Who did Miro invite?"
+  },
+  {
+   "doc": "Will invited Vera and Alba invited Miro.",
+   "exact_text": {
+    "bound_direct": 0,
+    "bound_flow": 0,
+    "direct": 0,
+    "exp": 0,
+    "exp_both": 0,
+    "exp_role": 0,
+    "flow": 0,
+    "literal": 0,
+    "parent": 0,
+    "reversed": 0,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 0,
+    "withdraw": 0
+   },
+   "expected": "Vera",
+   "label": "modal",
+   "predictions": {
+    "bound_direct": null,
+    "bound_flow": null,
+    "direct": null,
+    "exp": null,
+    "exp_both": null,
+    "exp_role": null,
+    "flow": null,
+    "literal": null,
+    "parent": null,
+    "reversed": null,
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": null,
+    "withdraw": null
+   },
+   "q": "Who did Will invite?"
+  },
+  {
+   "doc": "Miro persuaded Dara.",
+   "exact_text": {
+    "bound_direct": 1,
+    "bound_flow": 1,
+    "direct": 1,
+    "exp": 1,
+    "exp_both": 1,
+    "exp_role": 1,
+    "flow": 1,
+    "literal": 1,
+    "parent": 1,
+    "reversed": 1,
+    "strict_direct": 0,
+    "strict_flow": 0,
+    "undirected": 1,
+    "withdraw": 1
+   },
+   "expected": "Dara",
+   "label": "other",
+   "predictions": {
+    "bound_direct": "Dara",
+    "bound_flow": "Dara",
+    "direct": "Dara",
+    "exp": "Dara",
+    "exp_both": "Dara",
+    "exp_role": "Dara",
+    "flow": "Dara",
+    "literal": "Dara",
+    "parent": "Dara",
+    "reversed": "Dara",
+    "strict_direct": null,
+    "strict_flow": null,
+    "undirected": "Dara",
+    "withdraw": "Dara"
+   },
+   "q": "Who did Miro persuade?"
+  }
+ ],
+ "lock": "cf45a7a599e74c18cf6b3a9440289bc782d906b10271b816c04ecf365efcee86",
+ "matrix": {
+  "aliases": {
+   "bound_parsed": 623,
+   "source_parsed": 623,
+   "tested": 623
+  },
+  "columns": 109,
+  "cross": {
+   "actual_flow_change": 108,
+   "cases": 11881,
+   "outside": 11772,
+   "restored": 109,
+   "withdrawn": 109
+  }
+ },
+ "original": {
+  "failed_by_question": {
+   "Who did Miro appoint?": 108,
+   "Who did Miro defeat?": 108,
+   "Who did Miro invite?": 108,
+   "Who invited Miro?": 108
+  },
+  "original": {
+   "outside": 650,
+   "probes": 654,
+   "restored": 109,
+   "unexpected": 0,
+   "withdrawn": 4
+  },
+  "probes": [
+   "Who did Miro defeat?",
+   "Who invited Miro?",
+   "Who did Miro invite?",
+   "Who did Miro appoint?",
+   "Who did Miro invite and defeat?",
+   "How tall was the hill?"
+  ],
+  "readonly_held_outside": 650,
+  "whole_interface": {
+   "nested_rejected": 432,
+   "off": 650,
+   "on": 4,
+   "success": 222
+  }
+ },
+ "panel": {
+  "baseline_events": {
+   "changed": 222,
+   "events": 1152,
+   "parsed": 1152,
+   "positive": 1152
+  },
+  "cases": {
+   "conjunction": {
+    "doc": "Miro quietly invited Dara and Vera was invited by Alba.",
+    "predictions": {
+     "bound_direct": "Miro",
+     "bound_flow": "Miro",
+     "direct": "Alba",
+     "exp": "Vera",
+     "exp_both": "Alba",
+     "exp_role": "Alba",
+     "flow": "Alba",
+     "literal": "Alba",
+     "parent": "Vera",
+     "reversed": "Vera",
+     "strict_direct": "Miro",
+     "strict_flow": "Miro",
+     "undirected": "Alba",
+     "withdraw": "Vera"
+    },
+    "q": "Who invited Dara?",
+    "target": "Miro"
+   },
+   "word_collision": {
+    "doc": "Alba invited Dara and Grant quietly invited Vera.",
+    "predictions": {
+     "bound_direct": "Vera",
+     "bound_flow": "Vera",
+     "direct": "Dara",
+     "exp": "Dara",
+     "exp_both": "Dara",
+     "exp_role": "Dara",
+     "flow": "Dara",
+     "literal": "Dara",
+     "parent": "Dara",
+     "reversed": "Dara",
+     "strict_direct": "Vera",
+     "strict_flow": "Vera",
+     "undirected": "Dara",
+     "withdraw": "Dara"
+    },
+    "q": "Who did Grant invite?",
+    "target": "Vera"
+   }
+  },
+  "disagreements": {
+   "old_flow_direct_disagree": 94,
+   "soft_flow_direct_disagree": 0,
+   "strict_flow_direct_disagree": 0
+  },
+  "pairs": {
+   "actor_exchange": {
+    "bound_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 0
+    },
+    "bound_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 0
+    },
+    "direct": {
+     "both_abstain": 0,
+     "both_correct": 658,
+     "n": 768,
+     "same_text": 24
+    },
+    "exp": {
+     "both_abstain": 0,
+     "both_correct": 592,
+     "n": 768,
+     "same_text": 88
+    },
+    "exp_both": {
+     "both_abstain": 0,
+     "both_correct": 668,
+     "n": 768,
+     "same_text": 60
+    },
+    "exp_role": {
+     "both_abstain": 0,
+     "both_correct": 674,
+     "n": 768,
+     "same_text": 54
+    },
+    "flow": {
+     "both_abstain": 0,
+     "both_correct": 674,
+     "n": 768,
+     "same_text": 42
+    },
+    "literal": {
+     "both_abstain": 0,
+     "both_correct": 616,
+     "n": 768,
+     "same_text": 58
+    },
+    "parent": {
+     "both_abstain": 0,
+     "both_correct": 584,
+     "n": 768,
+     "same_text": 64
+    },
+    "reversed": {
+     "both_abstain": 0,
+     "both_correct": 500,
+     "n": 768,
+     "same_text": 178
+    },
+    "strict_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 0
+    },
+    "strict_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 0
+    },
+    "undirected": {
+     "both_abstain": 0,
+     "both_correct": 546,
+     "n": 768,
+     "same_text": 88
+    },
+    "withdraw": {
+     "both_abstain": 0,
+     "both_correct": 584,
+     "n": 768,
+     "same_text": 64
+    }
+   },
+   "rewrite": {
+    "bound_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "bound_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "direct": {
+     "both_abstain": 0,
+     "both_correct": 666,
+     "n": 768,
+     "same_text": 718
+    },
+    "exp": {
+     "both_abstain": 0,
+     "both_correct": 604,
+     "n": 768,
+     "same_text": 708
+    },
+    "exp_both": {
+     "both_abstain": 0,
+     "both_correct": 678,
+     "n": 768,
+     "same_text": 722
+    },
+    "exp_role": {
+     "both_abstain": 0,
+     "both_correct": 684,
+     "n": 768,
+     "same_text": 728
+    },
+    "flow": {
+     "both_abstain": 0,
+     "both_correct": 684,
+     "n": 768,
+     "same_text": 722
+    },
+    "literal": {
+     "both_abstain": 0,
+     "both_correct": 612,
+     "n": 768,
+     "same_text": 660
+    },
+    "parent": {
+     "both_abstain": 0,
+     "both_correct": 604,
+     "n": 768,
+     "same_text": 712
+    },
+    "reversed": {
+     "both_abstain": 0,
+     "both_correct": 526,
+     "n": 768,
+     "same_text": 718
+    },
+    "strict_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "strict_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "undirected": {
+     "both_abstain": 0,
+     "both_correct": 568,
+     "n": 768,
+     "same_text": 702
+    },
+    "withdraw": {
+     "both_abstain": 0,
+     "both_correct": 604,
+     "n": 768,
+     "same_text": 712
+    }
+   },
+   "sentence_order": {
+    "bound_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "bound_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "direct": {
+     "both_abstain": 0,
+     "both_correct": 642,
+     "n": 768,
+     "same_text": 664
+    },
+    "exp": {
+     "both_abstain": 0,
+     "both_correct": 528,
+     "n": 768,
+     "same_text": 528
+    },
+    "exp_both": {
+     "both_abstain": 0,
+     "both_correct": 640,
+     "n": 768,
+     "same_text": 640
+    },
+    "exp_role": {
+     "both_abstain": 0,
+     "both_correct": 646,
+     "n": 768,
+     "same_text": 646
+    },
+    "flow": {
+     "both_abstain": 0,
+     "both_correct": 658,
+     "n": 768,
+     "same_text": 664
+    },
+    "literal": {
+     "both_abstain": 0,
+     "both_correct": 582,
+     "n": 768,
+     "same_text": 592
+    },
+    "parent": {
+     "both_abstain": 0,
+     "both_correct": 544,
+     "n": 768,
+     "same_text": 556
+    },
+    "reversed": {
+     "both_abstain": 0,
+     "both_correct": 420,
+     "n": 768,
+     "same_text": 500
+    },
+    "strict_direct": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "strict_flow": {
+     "both_abstain": 0,
+     "both_correct": 768,
+     "n": 768,
+     "same_text": 768
+    },
+    "undirected": {
+     "both_abstain": 0,
+     "both_correct": 508,
+     "n": 768,
+     "same_text": 548
+    },
+    "withdraw": {
+     "both_abstain": 0,
+     "both_correct": 544,
+     "n": 768,
+     "same_text": 556
+    }
+   }
+  },
+  "summary": {
+   "actor": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 32,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 32,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 704,
+     "loss": 48,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 656,
+     "loss": 96,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 736,
+     "loss": 0,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 736,
+     "loss": 0,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 736,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 688,
+     "loss": 48,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 640,
+     "loss": 112,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 544,
+     "loss": 208,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 32,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 32,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 600,
+     "loss": 136,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 640,
+     "loss": 112,
+     "n": 768
+    }
+   },
+   "all": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 1536,
+     "loss": 0,
+     "n": 1536
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 1536,
+     "loss": 0,
+     "n": 1536
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 1382,
+     "loss": 60,
+     "n": 1536
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 1268,
+     "loss": 168,
+     "n": 1536
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 1402,
+     "loss": 18,
+     "n": 1536
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 1408,
+     "loss": 12,
+     "n": 1536
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 1414,
+     "loss": 0,
+     "n": 1536
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 1322,
+     "loss": 96,
+     "n": 1536
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 1264,
+     "loss": 172,
+     "n": 1536
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 1102,
+     "loss": 334,
+     "n": 1536
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 1536,
+     "loss": 0,
+     "n": 1536
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 1536,
+     "loss": 0,
+     "n": 1536
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 1188,
+     "loss": 226,
+     "n": 1536
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 1264,
+     "loss": 172,
+     "n": 1536
+    }
+   },
+   "base_form": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 18,
+     "hit": 682,
+     "loss": 32,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 628,
+     "loss": 84,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 690,
+     "loss": 10,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 694,
+     "loss": 6,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 696,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 668,
+     "loss": 32,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 632,
+     "loss": 80,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 552,
+     "loss": 160,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 590,
+     "loss": 106,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 632,
+     "loss": 80,
+     "n": 768
+    }
+   },
+   "coordinated": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 614,
+     "loss": 60,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 500,
+     "loss": 168,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 634,
+     "loss": 18,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 640,
+     "loss": 12,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 646,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 554,
+     "loss": 96,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 496,
+     "loss": 172,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 334,
+     "loss": 334,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 122,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 420,
+     "loss": 226,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 496,
+     "loss": 172,
+     "n": 768
+    }
+   },
+   "grant": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 88,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 88,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 8,
+     "hit": 664,
+     "loss": 24,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 14,
+     "hit": 634,
+     "loss": 60,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 674,
+     "loss": 12,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 674,
+     "loss": 12,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 680,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 656,
+     "loss": 24,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 8,
+     "hit": 632,
+     "loss": 56,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 8,
+     "hit": 584,
+     "loss": 104,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 88,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 88,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 612,
+     "loss": 68,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 8,
+     "hit": 632,
+     "loss": 56,
+     "n": 768
+    }
+   },
+   "lexical_collision": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 306,
+     "loss": 12,
+     "n": 384
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 306,
+     "loss": 12,
+     "n": 384
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 306,
+     "loss": 12,
+     "n": 384
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 72,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 312,
+     "loss": 0,
+     "n": 384
+    }
+   },
+   "no_collision": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 1152,
+     "loss": 0,
+     "n": 1152
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 1152,
+     "loss": 0,
+     "n": 1152
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 1070,
+     "loss": 60,
+     "n": 1152
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 962,
+     "loss": 156,
+     "n": 1152
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 1096,
+     "loss": 6,
+     "n": 1152
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 1102,
+     "loss": 0,
+     "n": 1152
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 1102,
+     "loss": 0,
+     "n": 1152
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 1010,
+     "loss": 96,
+     "n": 1152
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 952,
+     "loss": 172,
+     "n": 1152
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 790,
+     "loss": 334,
+     "n": 1152
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 1152,
+     "loss": 0,
+     "n": 1152
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 1152,
+     "loss": 0,
+     "n": 1152
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 876,
+     "loss": 226,
+     "n": 1152
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 22,
+     "hit": 952,
+     "loss": 172,
+     "n": 1152
+    }
+   },
+   "ordinary": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 34,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 34,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 20,
+     "hit": 718,
+     "loss": 36,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 8,
+     "hit": 634,
+     "loss": 108,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 728,
+     "loss": 6,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 734,
+     "loss": 0,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 734,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 666,
+     "loss": 72,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 14,
+     "hit": 632,
+     "loss": 116,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 14,
+     "hit": 518,
+     "loss": 230,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 34,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 34,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 576,
+     "loss": 158,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 14,
+     "hit": 632,
+     "loss": 116,
+     "n": 768
+    }
+   },
+   "patient": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 90,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 90,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 12,
+     "hit": 678,
+     "loss": 12,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 612,
+     "loss": 72,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 666,
+     "loss": 18,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 672,
+     "loss": 12,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 678,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 4,
+     "hit": 634,
+     "loss": 48,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 624,
+     "loss": 60,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 558,
+     "loss": 126,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 90,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 90,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 588,
+     "loss": 90,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 624,
+     "loss": 60,
+     "n": 768
+    }
+   },
+   "rewrite": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 10,
+     "hit": 700,
+     "loss": 28,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 640,
+     "loss": 84,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 2,
+     "hit": 712,
+     "loss": 8,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 2,
+     "hit": 714,
+     "loss": 6,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 718,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 654,
+     "loss": 64,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 632,
+     "loss": 92,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 550,
+     "loss": 174,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 50,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 598,
+     "loss": 120,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 632,
+     "loss": 92,
+     "n": 768
+    }
+   },
+   "separate": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 768,
+     "loss": 0,
+     "n": 768
+    }
+   },
+   "voice_00": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 372,
+     "loss": 0,
+     "n": 384
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 360,
+     "loss": 12,
+     "n": 384
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 356,
+     "loss": 0,
+     "n": 384
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 356,
+     "loss": 0,
+     "n": 384
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 356,
+     "loss": 0,
+     "n": 384
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 346,
+     "loss": 10,
+     "n": 384
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 360,
+     "loss": 12,
+     "n": 384
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 300,
+     "loss": 72,
+     "n": 384
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 28,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 320,
+     "loss": 36,
+     "n": 384
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 16,
+     "hit": 360,
+     "loss": 12,
+     "n": 384
+    }
+   },
+   "voice_01": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 40,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 40,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 299,
+     "loss": 51,
+     "n": 384
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 292,
+     "loss": 55,
+     "n": 384
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 341,
+     "loss": 6,
+     "n": 384
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 344,
+     "loss": 3,
+     "n": 384
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 344,
+     "loss": 0,
+     "n": 384
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 2,
+     "hit": 310,
+     "loss": 36,
+     "n": 384
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 276,
+     "loss": 71,
+     "n": 384
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 255,
+     "loss": 92,
+     "n": 384
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 40,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 40,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 267,
+     "loss": 77,
+     "n": 384
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 276,
+     "loss": 71,
+     "n": 384
+    }
+   },
+   "voice_10": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 24,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 24,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 6,
+     "hit": 363,
+     "loss": 3,
+     "n": 384
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 340,
+     "loss": 23,
+     "n": 384
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 357,
+     "loss": 6,
+     "n": 384
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 360,
+     "loss": 3,
+     "n": 384
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 360,
+     "loss": 0,
+     "n": 384
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 2,
+     "hit": 342,
+     "loss": 20,
+     "n": 384
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 340,
+     "loss": 23,
+     "n": 384
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 271,
+     "loss": 92,
+     "n": 384
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 24,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 24,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 331,
+     "loss": 29,
+     "n": 384
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 3,
+     "hit": 340,
+     "loss": 23,
+     "n": 384
+    }
+   },
+   "voice_11": {
+    "bound_direct": {
+     "abstain": 0,
+     "gain": 30,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "bound_flow": {
+     "abstain": 0,
+     "gain": 30,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "direct": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 348,
+     "loss": 6,
+     "n": 384
+    },
+    "exp": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 276,
+     "loss": 78,
+     "n": 384
+    },
+    "exp_both": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 348,
+     "loss": 6,
+     "n": 384
+    },
+    "exp_role": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 348,
+     "loss": 6,
+     "n": 384
+    },
+    "flow": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 354,
+     "loss": 0,
+     "n": 384
+    },
+    "literal": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 324,
+     "loss": 30,
+     "n": 384
+    },
+    "parent": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 288,
+     "loss": 66,
+     "n": 384
+    },
+    "reversed": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 276,
+     "loss": 78,
+     "n": 384
+    },
+    "strict_direct": {
+     "abstain": 0,
+     "gain": 30,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "strict_flow": {
+     "abstain": 0,
+     "gain": 30,
+     "hit": 384,
+     "loss": 0,
+     "n": 384
+    },
+    "undirected": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 270,
+     "loss": 84,
+     "n": 384
+    },
+    "withdraw": {
+     "abstain": 0,
+     "gain": 0,
+     "hit": 288,
+     "loss": 66,
+     "n": 384
+    }
+   }
+  }
+ }
+}
