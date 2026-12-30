@@ -85,11 +85,11 @@ async fn run_fixture() -> TestResult<()> {
         &CancellationToken::new(),
     ).await?;
     assert!(output.succeeded(), "{output:?}");
-    pretty_assertions::assert_eq!(response.requests().len(), 1);
+    std::assert_eq!(response.requests().len(), 1);
     let captured = capture.get(request_id)?.ok_or("missing live capture")?;
-    pretty_assertions::assert_eq!(serde_json::from_slice::<NativeRunOutput>(captured.output_payload())?, output);
+    std::assert_eq!(serde_json::from_slice::<NativeRunOutput>(captured.output_payload())?, output);
     let record = control.native_record(request_id).ok_or("missing actual settled record")?;
-    pretty_assertions::assert_eq!(record.observation.as_ref(), Some(&output));
+    std::assert_eq!(record.observation.as_ref(), Some(&output));
     let dispatch = record.dispatch.as_ref().ok_or("missing actual dispatch")?;
 
     let mut fixture = SemanticFixture::new(/*canonical_profile*/ true);
@@ -137,19 +137,19 @@ async fn run_fixture() -> TestResult<()> {
     let batch = TrajectoryHeadBatchV1::from_samples(
         &declaration.contract, std::slice::from_ref(&sample),
     )?;
-    pretty_assertions::assert_eq!(batch.authority(), AuthorityPosture::DENY_ALL);
-    pretty_assertions::assert_eq!(sample.provenance().source_record_digest, projection.source_record_digest);
-    pretty_assertions::assert_eq!(sample.provenance().action_id, declaration.contract.action_ids[0]);
+    std::assert_eq!(batch.authority(), AuthorityPosture::DENY_ALL);
+    std::assert_eq!(sample.provenance().source_record_digest, projection.source_record_digest);
+    std::assert_eq!(sample.provenance().action_id, declaration.contract.action_ids[0]);
     let next = propose_cell_head_ridge_v1(
         fixture.candidate.head(), &declaration, batch.statistics(), Q, 8 * Q as u64,
     )?;
-    pretty_assertions::assert_eq!(next.head().generation().get(), declaration.contract.generation.get() + 1);
+    std::assert_eq!(next.head().generation().get(), declaration.contract.generation.get() + 1);
 
     // Equal numerical units do not permit silent aliasing of an old wrong pin.
     let mut wrong = declaration.contract.clone();
     wrong.target_units_digest = Digest32::of_bytes(b"hepta.cell-head.target.one-hot-q24.v1\0");
     let rejected = TrajectoryHeadObservationV1 { contract: &wrong, ..observed };
-    pretty_assertions::assert_eq!(TrajectoryHeadSampleV1::from_native(&rejected, record),
+    std::assert_eq!(TrajectoryHeadSampleV1::from_native(&rejected, record),
         Err(TrajectoryHeadErrorV1::ContractMismatch));
     host.shutdown().await;
     issuer.abort();

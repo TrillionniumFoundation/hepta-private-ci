@@ -25,7 +25,7 @@ fn publication_ack_cannot_replace_an_independent_valid_selection() {
     let mut loaded = load_with_signature(&mut fixture, &signed, /*now*/ 50).fixture();
     let batch = cell_support::batch(fixture.candidate.head());
     assert!(fixture.resolve(&mut loaded, RECORD, &batch).is_ok());
-    pretty_assertions::assert_eq!(loaded.authority(), AuthorityPosture::DENY_ALL);
+    std::assert_eq!(loaded.authority(), AuthorityPosture::DENY_ALL);
 }
 
 #[test]
