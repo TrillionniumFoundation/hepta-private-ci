@@ -189,6 +189,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
         self.journal.recover()
     }
 
+    #[cfg(test)]
+    pub(crate) fn journal_for_test(&mut self) -> &mut CellOwnerJournalV1<W, K> {
+        &mut self.journal
+    }
+
     pub fn snapshot(
         &self,
         scope: &CellScopeV1,

@@ -1,6 +1,5 @@
 use super::*;
 use pretty_assertions::assert_eq;
-use std::fs;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::slice;
@@ -33,8 +32,6 @@ fn capture_typed<K: CellKernelV1>(
 }
 
 fn assert_history_is_read_only<K: CellKernelV1>(
-    fixture: &Fixture,
-    file_name: &str,
     journal: &mut CellOwnerJournalV1<FileAnchorWitnessStore, K>,
     queries: &[CellHistoricalCheckpointQueryV1],
     checkpoints: &[CellHistoricalCheckpointV1<K>],
@@ -42,8 +39,8 @@ fn assert_history_is_read_only<K: CellKernelV1>(
     checked(journal.file.seek(SeekFrom::Start(7)));
     let observe = |owner: &mut CellOwnerJournalV1<FileAnchorWitnessStore, K>| {
         (
-            checked(fs::read(fixture.0.join(file_name))),
-            checked(fs::read(fixture.0.join("witness"))),
+            journal_bytes(owner),
+            checked(owner.witness.snapshot_bytes()),
             checked(owner.witness.current()),
             checked(owner.file.stream_position()),
             queries
@@ -120,8 +117,6 @@ fn v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen()
         Err(CellExecutionError::CommitConflict)
     );
     assert_history_is_read_only(
-        &fixture,
-        JOURNAL_FILE,
         &mut journal,
         slice::from_ref(&query),
         slice::from_ref(&historical),
@@ -160,8 +155,6 @@ fn v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen()
     ));
     let pending = checked(decide_cell(inferred, /*now_micros*/ 8224));
     assert_history_is_read_only(
-        &fixture,
-        JOURNAL_FILE,
         &mut journal,
         slice::from_ref(&query),
         slice::from_ref(&historical),
@@ -178,8 +171,6 @@ fn v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen()
         Err(CellExecutionError::InferencePending)
     );
     assert_history_is_read_only(
-        &fixture,
-        JOURNAL_FILE,
         &mut journal,
         slice::from_ref(&query),
         slice::from_ref(&historical),
@@ -199,13 +190,7 @@ fn v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen()
         ),
         Err(CellExecutionError::CommitConflict)
     );
-    assert_history_is_read_only(
-        &fixture,
-        JOURNAL_FILE,
-        &mut journal,
-        &[latest_query, query],
-        &[latest, historical],
-    );
+    assert_history_is_read_only(&mut journal, &[latest_query, query], &[latest, historical]);
     assert_eq!((model.calls, model.reads, encoder.0.get()), (4, 0, 4));
 }
 
@@ -278,13 +263,7 @@ fn mixed_history_keeps_sparse_v1_and_v2_kinds_after_later_commits_and_reopen() {
     for (snapshot, old) in current.iter().zip(&expected) {
         assert_ne!(snapshot, &old.partition_snapshot);
     }
-    assert_history_is_read_only(
-        &fixture,
-        "mixed-versions",
-        &mut journal,
-        &queries,
-        &expected,
-    );
+    assert_history_is_read_only(&mut journal, &queries, &expected);
     drop(journal);
     let mut journal = open_versions(&fixture, table);
     assert_eq!(
@@ -294,13 +273,7 @@ fn mixed_history_keeps_sparse_v1_and_v2_kinds_after_later_commits_and_reopen() {
             .collect::<Vec<_>>(),
         current
     );
-    assert_history_is_read_only(
-        &fixture,
-        "mixed-versions",
-        &mut journal,
-        &queries,
-        &expected,
-    );
+    assert_history_is_read_only(&mut journal, &queries, &expected);
     assert_eq!(
         (
             model.trace.calls,

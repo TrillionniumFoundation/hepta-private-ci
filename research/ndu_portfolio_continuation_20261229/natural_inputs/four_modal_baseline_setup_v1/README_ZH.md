@@ -1,5 +1,24 @@
 # 四模态真实策略：完整启动费比较与独立原件审阅
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot four-modal-baseline-setup-v1 --destination /tmp/four-modal-baseline-setup-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `four-modal-baseline-setup-v1` | `frozen_repo` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 ## 已确认的结果
 
 本次原始实验完整执行了 26 条固定基线，复用已封存 NDU 路径 A，得到 27 条策略的比较。**NDU 在生成阶段的继续值较高，但加入本次声明的求解器启动工作费后，严格落后于三个固定优先级基线，严格优于其余 23 个。** 实验通过不等于 NDU 在完整任务上占优。

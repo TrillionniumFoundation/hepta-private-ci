@@ -101,6 +101,14 @@ jobs:
         shell: bash
         run: python3 -m unittest discover -v -s scripts -p 'test_hepta_implementation_source_identity.py'
 
+      - name: Verify portable research sources and retained snapshot identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -v -s scripts -p 'test_hepta_research_snapshots.py'
+          python3 scripts/hepta_research_snapshots.py check-paths
+          python3 scripts/hepta_research_snapshots.py verify
+
       - name: Verify repository integrity policy
         shell: bash
         run: |

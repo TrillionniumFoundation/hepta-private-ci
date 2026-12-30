@@ -24,6 +24,7 @@ NATIVE_CI_CONFIGS = {
     "ci",
     "ci-bazel",
     "ci-linux-native",
+    "ci-v8-native",
     "ci-macos-native",
     "ci-windows",
     "clippy",

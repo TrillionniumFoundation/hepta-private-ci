@@ -49,62 +49,35 @@ jobs:
             args+=(--commit "$BASE_SHA")
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
+      - name: Prospective merge identity regressions
+        env:
+          TESTED_SHA: ${{ env.SOURCE_SHA }}
+          HEPTA_CI_LANE: source-head
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/prospective-merge-tests.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_ci_merge
       - name: Verify GitHub prospective merge ref matches this exact candidate
+        id: merge_identity
         if: matrix.lane == 'base-merge'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$PR_NUMBER"
-          # Record the exact event identity before any network call: even
-          # stale/missing GitHub merge refs must leave a non-authorizing
-          # diagnostic artifact instead of an opaque exit 1 / empty upload.
-          mkdir -p "$RUNNER_TEMP/hepta-command-records"
-          identity_log="$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.txt"
-          printf 'evidence_type=diagnostic_only\npr_number=%s\nsource_sha=%s\nbase_sha=%s\n' \
-            "$PR_NUMBER" "$SOURCE_SHA" "$BASE_SHA" > "$identity_log"
-          ref_json="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
-          actual_sha="$(jq -er '.object.sha' <<<"$ref_json")"
-          commit_json="$(gh api "repos/$REPO/git/commits/$actual_sha")"
-          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$commit_json")
-          printf 'actual_merge_sha=%s\nactual_parent_count=%s\n' \
-            "$actual_sha" "${#parents[@]}" >> "$identity_log"
-          if ! test "${#parents[@]}" -eq 2; then
-            echo "::error title=Architecture merge-ref parent mismatch::Expected exactly 2 parents; found ${#parents[@]} for $actual_sha"
-            exit 1
-          fi
-          printf 'actual_base_sha=%s\nactual_source_sha=%s\n' \
-            "${parents[0]}" "${parents[1]}" >> "$identity_log"
-          if ! test "${parents[0]}" = "$BASE_SHA"; then
-            echo "::error title=Architecture base SHA drift::Frozen event base $BASE_SHA differs from live GitHub merge base ${parents[0]}; reject this event and requalify the new exact base"
-            exit 1
-          fi
-          if ! test "${parents[1]}" = "$SOURCE_SHA"; then
-            echo "::error title=Architecture source SHA drift::Frozen event source $SOURCE_SHA differs from live GitHub merge source ${parents[1]}; reject this event and requalify the new exact source"
-            exit 1
-          fi
-          actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
-          if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
-            echo "::error title=Architecture merge tree computation failed::Cannot construct the frozen source/base merge; keep this gate failed"
-            exit 1
-          fi
-          printf 'actual_tree=%s\nexpected_tree=%s\n' "$actual_tree" "$expected_tree" >> "$identity_log"
-          if ! test "$actual_tree" = "$expected_tree"; then
-            echo "::error title=Architecture merge tree mismatch::GitHub merge tree is not the deterministic frozen source/base merge; keep this gate failed"
-            exit 1
-          fi
-          printf 'exact_merge_identity_match=true\n' >> "$identity_log"
-          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$actual_sha" >> "$GITHUB_ENV"
-          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
+          python3 scripts/hepta_ci_merge.py --repository "$REPO" --pr-number "$PR_NUMBER" \
+            --source "$SOURCE_SHA" --event-base "$BASE_SHA" --base-ref "$BASE_REF" \
+            --record "$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.json" \
+            --github-env "$GITHUB_ENV" --github-output "$GITHUB_OUTPUT"
       - name: Construct the canonical prospective merge
         id: synthetic
         if: matrix.lane == 'base-merge'
         uses: ./.github/actions/hepta-synthetic-merge
         with:
-          base-sha: ${{ env.BASE_SHA }}
+          base-sha: ${{ steps.merge_identity.outputs.base_sha }}
           source-sha: ${{ env.SOURCE_SHA }}
           pr-number: ${{ github.event.pull_request.number }}
           author-name: Hepta Docs CI
@@ -133,7 +106,7 @@ jobs:
       - name: Select affected architecture boundaries
         id: scope
         env:
-          FULL_SCOPE: ${{ github.event_name != 'pull_request' }}
+          FULL_SCOPE: ${{ github.event_name != 'pull_request' || env.HEPTA_CI_BASE_REFRESHED == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
