@@ -246,6 +246,12 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 
 该成功关闭同checkpoint的Rust原生文件编辑/恢复缺口，原Mac拒绝包保持冻结。实际完整binary源为`2d6af0fc`，其artifact/tensor组件与新`0d1ca654`相同；没有继承新版本CI或FirstPassageMass资格，也没有新增模型质量评估、生产激活或HIA全栈资格。完整 [独立审查](NATIVE_ARTIFACT_CHAIN_INDEPENDENT_REVIEW_ZH.md) 区分了这些范围。
 
+随后在单独冻结的[条件恢复v2](conditional_native_restore_replay_v2/README_ZH.md)中，一次真实native patch产生同一候选，15次HIA调用从旧CPU三行输出得到0/3→0/3和status0，外层程序据此将本次真实patch ID送入native restore，全部9,988字节恢复。43条事件、22项前后身份、实际RPC、原H file_info和15条ABI参数/返回经独立只读核对。该次执行wall0.69575秒、峰值51,920,896 B、0 OOM，正常EOF退出。
+
+[v1原失败](conditional_native_restore_replay/)与[旧parser限额诊断](conditional_parser_limit_audit/)保留不变；[当前继承限额快照](conditional_inherited_limits_snapshot/)是另一个只读作业。v2仅使自身FSIZE soft16/hard64MiB与旧parser合同兼容，原binary/config/policy不变。旧公开执行投影曾移除私有launch_nonce，原SHA与新投影的对应关系在[版本说明](CONDITIONAL_EXECUTION_PROJECTION_HISTORY.json)中保存，未改写科学结果或旧输入绑定。
+
+条件链组合为Python控制、HIA质量数值核和Rust工件操作，复用已知历史TRAIN输出，新增模型/拟合/行情为0。Rust receipt仍为behavior_evaluated=false、production_eligible=false；没有切换active pointer、注册正式MCP PRICE图评价或取得生产crash recovery资格。它补齐受控历史条件接线，不改变真实模型质量与完整原生WSP边界。
+
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
 提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
