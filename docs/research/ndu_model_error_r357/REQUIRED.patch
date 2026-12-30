@@ -1,0 +1,22 @@
+--- a/CONDITIONAL_KERNELS_ENCODER_ZH.md
++++ b/CONDITIONAL_KERNELS_ENCODER_ZH.md
+@@ -123,1 +123,1 @@
+-终端为 $g=J\bar g$ 时，有限期后向归纳给 $V_{\mathcal S,t}^\star=JV_{\mathcal Z,t}^\star$。无限期将压缩不动点提升，M8使其成为完整算子不动点；唯一性给相同结论。压缩状态上的最优selector也是完整问题的合法最优反馈。
++终端为 $g=J\bar g$ 时，有限期后向归纳给 $V_{\mathcal S,t}^\star=JV_{\mathcal Z,t}^\star$。无限期将压缩不动点提升，M8使其成为完整算子不动点；唯一性给相同结论。压缩状态上的Bellman最大动作可提升为完整问题的合法反馈。若还要求实际交付，有限期保留终端强制STOP；无限期明确在 $V^\star=g$ 时选择STOP，仅在正优势处选择最大继续动作。有限状态下，若继续状态非空，$a_\star=\min\{V^\star(s)-g(s):V^\star(s)>g(s)\}>0$，M6–M7以 $\eta=0$ 给 $E\tau\le B/(\delta_{\min}\rho a_\star)$；若无继续状态则立即STOP。任意总在零优势平局处继续的selector不自动交付。
+
+--- a/DIFFUSION_LIMIT_ZH.md
++++ b/DIFFUSION_LIMIT_ZH.md
+@@ -132,6 +132,7 @@
+-若每一步的实现误差在整个合法continuation类上一致不超过 $\varepsilon_h$，反向递推给出
+-\[
+-\|\widetilde V_n^h-V_n^h\|_\infty
+-\le \varepsilon_h\frac{1-\alpha_h^{N-n}}{1-\alpha_h}.
+-\]
+-同样终端条件下，$\varepsilon_h=o(h)$ 是使总实现误差消失的充分条件。若误差以Bellman残差单位给出，必须先换算为单步值误差。只报告固定一步近似误差，没有说明它相对 $h$ 的量级，不能推出连续极限。
++令 $\mathcal D_n=\{f:g(t_n,\cdot)\le f\le0\}$。要求近似算子把 $\mathcal D_{n+1}$ 映到 $\mathcal D_n$，且在整个 $\mathcal D_{n+1}$ 上与精确算子的单步值误差一致不超过 $\varepsilon_h$。同样终端条件下，反向递推给出
++\[
++\|\widetilde V_n^h-V_n^h\|_\infty
++\le \varepsilon_h\frac{1-\alpha_h^{N-n}}{1-\alpha_h}.
++\]
++一个充分的域保持实现是将近似输出投影为 $\Pi_n f=\max\{g(t_n,\cdot),\min(0,f)\}$；该投影在sup范数下非扩张并固定精确输出，所以不增大原合法输入上的误差界。只有合法输入误差界而允许近似后继离域，不足以推出上述递推。
++因此 $\varepsilon_h=o(h)$ 是使总实现误差消失的充分条件。若误差以Bellman残差单位给出，必须先换算为单步值误差。只报告固定一步近似误差，没有说明它相对 $h$ 的量级，不能推出连续极限。
