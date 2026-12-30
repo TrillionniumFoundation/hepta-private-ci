@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.numerical-contract.preexecution-freeze.v1",
+  "created_at_utc": "2026-12-30T00:02:30.858535+00:00",
+  "date_label": "2026-12-29 America/New_York",
+  "parent_commit": "db82b5af77c018c494a44560387b2a820bea6e40",
+  "files": [
+    {
+      "path": "interval_core.py",
+      "bytes": 8746,
+      "sha256": "b391697ececdd7099eaf559b743ff5f64fb93ed402dce2cf553e442fee609147",
+      "git_blob": "6a566f45ea17f9510fde5edee67494aa87c4f17d"
+    },
+    {
+      "path": "verify_trace.py",
+      "bytes": 26965,
+      "sha256": "cf53274fb3ecff241a3a8e5ba9f0e1956bd7dbeebaad86b1e202d9e3163293fc",
+      "git_blob": "1fbc25671203edb5b3b23ec24b3fbe9de7246e06"
+    },
+    {
+      "path": "LOCAL_BOUND_ZH.md",
+      "bytes": 4996,
+      "sha256": "05252077b5ee9f8d66924a0045d34e741ff9a03f5b1ba5f54e7f728e354e2653",
+      "git_blob": "07655cbbd5184d8e712a3fef90b66d9808317af8"
+    }
+  ],
+  "collector_source_sha256": "c6cecc1f45375472e7c2c8b32bfe1ad20872b21f18caf374165597fda5547557",
+  "submitted_source_sha256": "d82c215ce71939b9bb30e55feaec73e9aa7e28afc2ace9221472b3ec1893e3c2",
+  "trace_schema": "hepta.hcsn.numerical-contract.trace.v1",
+  "request_id": "cell-rsi-bready-multilayer-1596-v1",
+  "capture_not_yet_executed": true,
+  "checker_not_yet_executed": true,
+  "existing_global_theorem_sha256": "7d99a74e0e935d0682252c1124b419a6608eb87c047b080dc2adec1b869d6cda",
+  "fixed_experiment": {
+    "model_seed": 2026122901,
+    "input_seed": 2026122902,
+    "batch": 1,
+    "tokens": 8,
+    "width": 4,
+    "layers": 2,
+    "parameters": 200,
+    "training": false
+  },
+  "qualification_rule": "Require exact source/tensor/ABI identities, integer domain and full outward-error enclosures inside the independently propagated bound. Record unresolved cases without inferring a violation from overlap. Argmax requires strict ideal interval margin greater than twice the propagated head radius.",
+  "previous_experiments_reused": false,
+  "future_input_uniform_contract_claimed": false,
+  "task_improvement_claimed": false,
+  "independent_reviews": {
+    "interval": "84e16c5a956ea37c99a6cf420de9598453b98243",
+    "consumer": "Static review and final metadata clarification completed; final binding recorded separately."
+  }
+}

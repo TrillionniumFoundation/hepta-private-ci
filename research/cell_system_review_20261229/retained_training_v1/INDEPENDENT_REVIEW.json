@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.learning-retained.independent-review.v1",
+  "reviewer": "/root/neuroscience_research",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "created_after_recorded_execution": true,
+  "conclusion": "No blocking issue found in the added no-candidate coordinator path, its final source delta, or the recorded evidence identities within this review scope.",
+  "review_scope": [
+    "Read the original four protocol/type/scope/encoding modules, the existing test helper and retained-use tests; independently saved the original four modules before the edit.",
+    "Read all six initial changed/new files and their complete delta. Independently saved baseline bytes match the author's fixed-commit base.",
+    "Read the original test and finish receipts, all five new PASS records, the lifecycle observation, summary and existing worker parent PASS records.",
+    "Checked all nine tested-source ZIP members against recorded bytes, SHA256 and Git blob identities; the six initial read source identities match the actual tested versions.",
+    "Read the complete post-test FORMAT.patch and the fix stderr. Checked all six final sources against the final manifest and ZIP; reconstructed both FORMAT.patch and SOURCE.patch exactly, using /dev/null for the two new files.",
+    "Read the captured fixed-commit source excerpts explaining the two existing ignored subprocess worker entry points. Did not independently execute or fetch complete worker source files."
+  ],
+  "protocol_findings": [
+    {
+      "subject": "No fabricated candidate",
+      "finding": "TrainingRetained is mapped to the existing Training owner/stage and records the exact retained bundle, dataset, nonzero update-rule identity and explicit counters. It creates no successor bundle. After accepting it, candidate() and next_task_bundle() remain None, disposition remains InProgress, and the required next stage is Evaluation."
+    },
+    {
+      "subject": "Independent retained-model evaluation",
+      "finding": "RetainedModelEvaluation maps to the existing evaluator identity and is valid only after the third receipt is TrainingRetained for the same selected bundle. It checks the originally frozen evaluation profile and absence of a candidate. Only this observation establishes the no-update decision and retained next-task bundle. The old candidate Evaluation and the new retained evaluation reject substitution in both directions."
+    },
+    {
+      "subject": "Selection and actual-use boundary",
+      "finding": "After retained evaluation the path requires the existing Selection and then RetainedModelNextUse. A proposal-stage receipt is out of order, premature selection/next-use is rejected, and cutover NextUse is invalid because no candidate exists. The successful synthetic regression contains six receipts and keeps generation 1; this does not remove the seven-stage type or create a new owner."
+    },
+    {
+      "subject": "Dataset, update rule, quotas and scope",
+      "finding": "TrainingRetained must match the accepted Dataset snapshot and selected bundle. Its counters may explicitly be zero or at the original quota and may not exceed it. Nonzero evidence and the correct trainer still pass through the original record checks. FrozenLearningScopeV2 checks the actual retained training update rule both live and when a restored snapshot is attached to the scope. A wrong live/recovered rule is rejected without widening the scope."
+    },
+    {
+      "subject": "Encoding and atomic state advance",
+      "finding": "Existing observation tags 0 through 7 and their payload branches are unchanged; the new payloads use tags 8 and 9 and include all six/two new observation fields. Operation, actor, predecessor, evidence and timestamp remain in the original outer signing payload. Validation still completes before checkpoint mutation; rejected examples check snapshot equality, and exact-last-receipt replay remains idempotent after expiry."
+    }
+  ],
+  "actual_execution_read": {
+    "executor": "root on ROG, not this reviewer",
+    "job_id": "1a2c46ce9e7-49c7-1b8ce",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-learning-artifacts",
+      "--success-output",
+      "immediate"
+    ],
+    "result": {
+      "path": "collected/full_tests_v1/RESULT.json",
+      "bytes": 3619,
+      "sha256": "70a7bafddf5a4734a2cc9f6dbb0aaf8ed81d00bde9383c2933a338f871bd45ad"
+    },
+    "started_at_utc": "2026-12-30T00:50:03.959596+00:00",
+    "finished_at_utc": "2026-12-30T00:50:10.918208+00:00",
+    "return_code": 0,
+    "tests_passed": 195,
+    "tests_skipped": 2,
+    "new_tests_passed": 5,
+    "nextest_seconds": 2.648,
+    "outer_elapsed_seconds": 6.9459193689981475,
+    "stdout_bytes": 0,
+    "stderr": {
+      "bytes": 77951,
+      "sha256": "9a14ff02250a9d8073abba071f7a60a1b73277431731908e81ea341929e7ab1b"
+    },
+    "tested_source": {
+      "members": 9,
+      "bytes": 19361,
+      "sha256": "e86e35a64c7d0a0269b96fe14350c248e39e7535af62fa9a80eee888c9ea6b2a"
+    },
+    "new_test_names": [
+      "every_retained_training_and_evaluation_field_is_in_the_canonical_payload",
+      "candidate_and_retained_evaluations_cannot_substitute_for_each_other",
+      "no_candidate_requires_independent_evaluation_selection_and_retained_next_use",
+      "frozen_update_rule_is_checked_live_and_after_retained_snapshot_recovery",
+      "retained_training_preserves_dataset_rule_budget_and_failure_atomicity"
+    ],
+    "lifecycle_observation": "HEPTA_NO_CANDIDATE_LIFECYCLE receipts=6 candidate_present=false retained_generation=1 completed=true synthetic_receipts=true",
+    "observation_kind": "Synthetic protocol receipts exercised through the real coordinator; not authenticated execution of this new path by a production owner.",
+    "ignored_workers": [
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs",
+        "test": "owner_sharded_cold_worker",
+        "captured_ignore_reason": "called only by the new-process owner parent test",
+        "parent_pass": "owner_sharded_ack_is_rechecked_in_a_fresh_process"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "test": "owner_host_process_fault_worker",
+        "captured_ignore_reason": "worker is invoked only by owner_host_process_kill_reopen_matrix",
+        "parent_pass": "owner_host_process_kill_reopen_matrix"
+      }
+    ],
+    "skip_evidence": {
+      "path": "collected/SKIP_SOURCE_READ.json",
+      "bytes": 8303,
+      "sha256": "3d2388f9717e169f387591b2f169174bbc0c02c729d782ce7b3d1203d9089d6e",
+      "git_blob": "0d4b858fc11c8188fef0ba05989d882b51c12a9e"
+    },
+    "skip_scope": "The two named worker annotations are existing fixed-commit source excerpts, and both invoking parent tests are present as PASS in the actual log. No new no-candidate test was skipped. Skipped worker entries are not counted as independent passing tests.",
+    "preserved_read_error": "SKIP_SOURCE_READ.json retains rg exit 2 for the nonexistent repository-root .config/nextest.toml attempt; its same captured command also read the actual codex-rs/.config/nextest.toml. This was a read-only source lookup, not a test failure or a silently dropped test."
+  },
+  "post_test_changes": {
+    "finish_result": {
+      "path": "collected/finish_v1/RESULT.json",
+      "bytes": 4722,
+      "sha256": "6aaab648ea01ae03cc2f6ae55ed2c8d9d4c5e1644af4aa3d2869646951733bcb"
+    },
+    "fix_exit_code": 0,
+    "fix_change": "Only a test expression changed from before.request.operation_id.clone() to before.request.operation_id. The old local field is not accessed later; receipt value and assertions are unchanged. No production source was changed by fix.",
+    "fmt_exit_code": 0,
+    "fmt_change": "Three files changed layout/blocks only: learning_iteration.rs, learning_iteration_types.rs and learning_iteration_no_candidate_tests.rs. Full combined post-test delta was read.",
+    "diff_check_exit_code": 0,
+    "format_patch": {
+      "bytes": 26098,
+      "sha256": "a53ea7ec97450974f7a9996ba35c4397fb2fbfb6f3a7830566fe90a74d555ca6"
+    },
+    "source_patch": {
+      "bytes": 27120,
+      "sha256": "98444bcfb6644ff52cd8afb67f86acc086839f5b3ad873a6348f1fcf6310a404"
+    },
+    "both_patches_reconstructed_exactly": true,
+    "final_zip": {
+      "members": 6,
+      "bytes": 13408,
+      "sha256": "a4c6ec99b293314aaf71c8a68ecdfb53ca98da3969b82eed84e215e2d2f3e798"
+    },
+    "final_sources": [
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+        "bytes": 20384,
+        "sha256": "848093c1f17d45dcbeb246ef25f9acb2f7d96e2800f200a600b9bcded8792ed9",
+        "git_blob": "9dc7c3cca6701390e9b7fed15d53d253bcf3792f"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+        "bytes": 7365,
+        "sha256": "a54fadf9682a4e07870a0e57fc2eac9d7f9c746544c42c96376f04dee9a768b0",
+        "git_blob": "702d905dfdc4be3762da8c3c44338bc350405cc1"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+        "bytes": 5178,
+        "sha256": "184bb4ee8830d3e72694463cf2c7a8b83de047ed292440aae5b9f9ca0649d3db",
+        "git_blob": "613894b554436ca2396740fe4ad2a11a35b06ea1"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs",
+        "bytes": 8434,
+        "sha256": "d5b8045ca7c64b3e5d8bf0ee507255e6c1932717ba846f3619105780061c2d66",
+        "git_blob": "26ee5fba42860cabbf76793828f24a3686af3339"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate.rs",
+        "bytes": 2411,
+        "sha256": "52a0bc7756842f38a51466b3990fc56770a891b38b660b3971f690711bcb54a8",
+        "git_blob": "a95fc09a215942ddcc6155fec87282cf1d9dcbeb"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs",
+        "bytes": 15846,
+        "sha256": "0eaf8e1c8219b754dc44e1e74b1cf36765e8b076150b96de01d774593c75afb3",
+        "git_blob": "d90c0d8a7e7164655e76195cad885143fe483008"
+      }
+    ],
+    "tests_rerun_after_fix_or_format": false
+  },
+  "limits": [
+    "This is the authority-free artifacts coordinator and its typed receipt path. It does not install a real ordinary Agentd trainer/provider or prove that a production owner executed the new retained path.",
+    "Actor identity equality, nonzero evidence digests and payload coverage do not authenticate the underlying work. Existing external owner authentication, durable checkpoint rollback protection, independent evaluation, selection and committed-use evidence remain required.",
+    "An explicit zero counter is an owner's claimed observation; the core does not infer that retaining a model incurred zero work or prove the truth of any cost.",
+    "The synthetic six-receipt test is protocol behavior, not task quality, semantic improvement, a valid improver episode or RSI.",
+    "Existing subprocess parent tests passed in the same suite, but that does not turn this new fixture path into authenticated production execution.",
+    "No Rust compilation, tests, native/HIA/cloud work or scientific experiment was executed by this reviewer. Only source/evidence reading, hashes, archive comparisons and deterministic diff reconstruction were performed.",
+    "The 195 passing suite items and two ignored worker entries are reported separately and are not added to other overlapping crate-suite totals."
+  ],
+  "reviewer_executed_tests": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.paired-risk-independent-finite-delivery.v2",
+  "date": "2026-12-29",
+  "destination": "research/cell_system_review_20261229/paired_encoder_risk_bridge_v1/independent_finite_verification_v2",
+  "delivery_scope": "Eight artifacts from this new independent verification and a separate focused peer review, plus this manifest.",
+  "new_execution_not_old_result_recovery": true,
+  "method_source": {
+    "path": "../METHOD_ZH.md",
+    "git_blob": "badc7fb2112b87556065d5a9acfd15e7b1338b8c",
+    "sha256": "7381545df463e3d20fedc31e9d3793fd838c9dabf8306b07c8d09cd670614895"
+  },
+  "source_and_input_uploaded_before_execution": true,
+  "scientific_execution": {
+    "host": "rog",
+    "job_id": "1a2c3c48dc2-49c7-1a5c7",
+    "status": "succeeded",
+    "exit_code": 0,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 10,
+    "timeout_seconds": 120,
+    "wall_elapsed_ns": 1021359602,
+    "cpu_elapsed_ns": 1018321503
+  },
+  "result_summary": {
+    "r": "1/50",
+    "r_strictly_below_original_xi": true,
+    "unique_count_vectors": 366145,
+    "action_count_classifications": 732290,
+    "unresolved_mass": "0/1",
+    "original_xi_tail_upper": {
+      "decimal_upper_30_places": "0.000000960220658594202093544605",
+      "denominator": "1231312693637327475383720003129487931408741852202045208373384168882678805359287831606695820465153613775207124697088",
+      "numerator": "1182331885619835582141780207594695090788649654170128303066292673052665027975291243004729708136585757849911201"
+    },
+    "pair_budget": "1/100",
+    "strict_improvement_admission": false,
+    "four_arm_admission_runs": 0,
+    "random_sampling_runs": 0,
+    "model_training_runs": 0,
+    "native_calls": 0,
+    "HIA_calls": 0
+  },
+  "independent_review": {
+    "file": "INDEPENDENT_REVIEW_V2.json",
+    "reviewer": "cell_architecture_audit",
+    "scope": "Focused actual source/proof/receipt read; no scientific re-execution or full METHOD formalization.",
+    "no_blocking_defect_reported": true
+  },
+  "listed_files_excluding_this_manifest": 8,
+  "listed_bytes_excluding_this_manifest": 59920,
+  "files": [
+    {
+      "path": "INPUT_V2.json",
+      "sha256": "aa219439f8702d996a5c8e90b603109cbb47004df94d910802a3978c8be316d4",
+      "bytes": 2332,
+      "git_blob": "d6fac8a08cc1ff8e5d5d0ffa19c559748617c4f3",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_v2.py",
+      "sha256": "a285c1f9fd022b6eacbb011612f1c029c1c578610c87c3f3b8818bc216e8f2c6",
+      "bytes": 23757,
+      "git_blob": "d2ad1b06685cccc6dd3355b718a3c446957c655b",
+      "mode": "100644"
+    },
+    {
+      "path": "PROOF_V2_ZH.md",
+      "sha256": "094c943635809d316b6268dc90f74082bc357990da3f0c48be47abd1fdb2573f",
+      "bytes": 9551,
+      "git_blob": "218146b404bd909a3ca0ffacda94043b2cce3b34",
+      "mode": "100644"
+    },
+    {
+      "path": "RESULT_V2.json",
+      "sha256": "f68517296d60c84f72224205dd080bb6e2085380e78d569a3a5f3edae220115f",
+      "bytes": 11621,
+      "git_blob": "0fbb731d988177fcda809323ef6f50fb394c8cdf",
+      "mode": "100644"
+    },
+    {
+      "path": "RUN_RECEIPT_V2.json",
+      "sha256": "78ba33a98080e65233bf0ba5b97487c2f68969608aff90229c8e8870b68416d3",
+      "bytes": 1310,
+      "git_blob": "a32051c50dc97fb6bd01d4197c13ca4aa20b4485",
+      "mode": "100644"
+    },
+    {
+      "path": "EXECUTION_STATUS_V2.json",
+      "sha256": "d9e44791e28159875f1e869b3f9d09d4ed3e69383d1637fc054fc1a6bfa7013c",
+      "bytes": 3453,
+      "git_blob": "cd1a2171bdd5242b766eabdbfa0a36c2875a19ba",
+      "mode": "100644"
+    },
+    {
+      "path": "README_ZH.md",
+      "sha256": "fc1c8cc3d1f30afd7c5e08daa84ce0fd1096af5a41111f63e2399da8ac743adc",
+      "bytes": 4617,
+      "git_blob": "84d0130174b642f44d04d8aeac283944ebbdbad3",
+      "mode": "100644"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_V2.json",
+      "sha256": "938b56b5d46d986c29df83a31069e97483b8e14a8df34a4f0f3ccaa27815222b",
+      "bytes": 3279,
+      "git_blob": "b991a208d7e6e96df60023e916b909282d15dcec",
+      "mode": "100644"
+    }
+  ],
+  "manifest_excludes_its_own_hash": true,
+  "missing_old_output_bytes_recreated": false,
+  "no_repository_ref_mutation_by_this_agent": true
+}

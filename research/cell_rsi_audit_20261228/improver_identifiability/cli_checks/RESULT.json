@@ -1,0 +1,66 @@
+{
+  "admission_sha256": "a2f1713527bcbd5d2b5f322d46bdd084c7619850533c88dc0076ed03803f6f49",
+  "cases": [
+    {
+      "case": "valid_format",
+      "elapsed_seconds": 0.04770681900117779,
+      "input": "FORMAT_EXAMPLE.json",
+      "input_sha256": "578ad0638269ce71c008a97516258b857c8ec34cbe44fedaec6a24c4a44639f9",
+      "mode": "normal",
+      "result_created": true,
+      "result_sha256": "e333e443c60bfefbf4661364cb1184d8b0724877f07f5b69d6550b31bdd6d09e",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "unknown_cost",
+      "elapsed_seconds": 0.06762953299767105,
+      "input": "FORMAT_EXAMPLE_UNKNOWN_COST.json",
+      "input_sha256": "be30031553f1a7cdff662b6768088f8e329f6eaefe3bbd6e571a4c7eb8907730",
+      "mode": "normal",
+      "result_created": false,
+      "result_sha256": null,
+      "returncode": 1,
+      "stderr_bytes": 1112,
+      "stderr_sha256": "9a0548837d029930d73ec2be3800dd4e34ec0bdc3cf34bbcc6e6cc22fb02a9ce",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "valid_format",
+      "elapsed_seconds": 0.20100694400025532,
+      "input": "FORMAT_EXAMPLE.json",
+      "input_sha256": "578ad0638269ce71c008a97516258b857c8ec34cbe44fedaec6a24c4a44639f9",
+      "mode": "optimized",
+      "result_created": true,
+      "result_sha256": "e333e443c60bfefbf4661364cb1184d8b0724877f07f5b69d6550b31bdd6d09e",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "unknown_cost",
+      "elapsed_seconds": 0.217033373999584,
+      "input": "FORMAT_EXAMPLE_UNKNOWN_COST.json",
+      "input_sha256": "be30031553f1a7cdff662b6768088f8e329f6eaefe3bbd6e571a4c7eb8907730",
+      "mode": "optimized",
+      "result_created": false,
+      "result_sha256": null,
+      "returncode": 1,
+      "stderr_bytes": 1112,
+      "stderr_sha256": "9a0548837d029930d73ec2be3800dd4e34ec0bdc3cf34bbcc6e6cc22fb02a9ce",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "new_scientific_task_samples": 0,
+  "schema": "hepta.improver-identifiability.actual-cli-checks.v1",
+  "scope": "Real execution of the mathematical JSON consumer on declared synthetic format fixtures only. No model, training, native calls, new scientific tasks or authentic provenance asserted."
+}

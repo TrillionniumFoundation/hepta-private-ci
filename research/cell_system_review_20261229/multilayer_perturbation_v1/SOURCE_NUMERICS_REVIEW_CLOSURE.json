@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.hcsn.multilayer.source-numerics-review-closure.v1",
+  "reviewer": "hia_rsi_audit",
+  "original_review": {
+    "path": "research/cell_system_review_20261229/multilayer_perturbation_v1/SOURCE_NUMERICS_REVIEW.json",
+    "git_blob_sha": "c9bb0364b2b266e13798b18d5627f0fa7284b44b",
+    "bytes": 8316,
+    "sha256": "dea20a297b987b528c4bc0b72fa28d3f18452e3e1c6db274c8c00b8c0556f817",
+    "original_bytes_retained": true
+  },
+  "final_theorem": {
+    "path": "research/cell_system_review_20261229/multilayer_perturbation_v1/THEOREM_ZH.md",
+    "git_blob_sha": "c3111bbd6e1fe1b7927f4ad87913064b3ddad3a4",
+    "bytes": 15082,
+    "sha256": "701618a358b0905922928e6e29bf77f8e7c0cbef5f493f32b0c713d9f07ea322"
+  },
+  "review_scope": "Complete diff from the originally reviewed theorem to the clarified final theorem; source hash recheck of the same model.py and config.py. No theorem, source or original experimental bytes were modified by the reviewer.",
+  "final_source_hashes": [
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "SRC-NUM-01",
+      "status": "resolved",
+      "finding": "The text now explicitly requires a to enclose the ideal real gap. Selecting a=t_upper+zeta additionally requires an independently valid |rounded_gap-ideal_gap|<=zeta bound. Without it, equation (8) must receive a valid coefficient-defect enclosure directly."
+    },
+    {
+      "id": "SRC-NUM-02",
+      "status": "resolved",
+      "finding": "Both initial states must belong to the unit square. All error-contract inputs are explicitly nonnegative and finite; unsupported nonfinite intermediates or invalid gate/integer states are excluded. The finiteness statement now includes finite initial, eta and a inputs and no longer infers floating-point safety from finite parameters alone."
+    }
+  ],
+  "additional_scope_clarification": "Sequential Q24 token recurrence is explicit. Parallel scan or altered rounding locations need their own local numerical contract.",
+  "mathematical_formulas_changed": false,
+  "source_bytes_changed": false,
+  "final_conclusion": "No remaining blocking source-alignment or numerical-contract issue found within this review. The result remains a conditional mathematical propagation bound, not an executed whole-network numerical certification.",
+  "prior_colab_full_numerical_contracts_certified": false,
+  "original_weights_reconstructed": false,
+  "original_experiments_reexecuted": false,
+  "independent_exact_checks_script_executed_by_this_reviewer": false,
+  "native_solver_torch_cloud_executions": 0,
+  "new_hia_compilation_or_machine_proof": false,
+  "reference_updated": false
+}

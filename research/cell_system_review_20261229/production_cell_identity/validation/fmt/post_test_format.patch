@@ -1,0 +1,165 @@
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -42,13 +42,13 @@
+ mod bound_training;
+ #[path = "shared_terminal_model_pin.rs"]
+ mod model_pin;
+-pub use model_pin::SharedTerminalBoundPredictionV1;
+-pub use model_pin::SharedTerminalModelPinV1;
+ use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
+ use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
+ use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
+ use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
+ use bound_training::SharedTerminalSourceRelationV1;
++pub use model_pin::SharedTerminalBoundPredictionV1;
++pub use model_pin::SharedTerminalModelPinV1;
+ 
+ #[derive(Debug, thiserror::Error)]
+ pub enum SharedTerminalCellError {
+--- tested/codex-rs/hepta-agentd/src/lib.rs
++++ final/codex-rs/hepta-agentd/src/lib.rs
+@@ -82,9 +82,9 @@
+ pub use shared_terminal_cell::AgentdSharedReplayHostV1;
+ pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
+ pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
++pub use shared_terminal_cell::SharedTerminalBoundPredictionV1;
+ pub use shared_terminal_cell::SharedTerminalCandidateV1;
+ pub use shared_terminal_cell::SharedTerminalCellError;
+-pub use shared_terminal_cell::SharedTerminalBoundPredictionV1;
+ pub use shared_terminal_cell::SharedTerminalModelPinV1;
+ pub use shared_terminal_cell::SharedTerminalModelV1;
+ pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -28,9 +28,9 @@
+ use crate::HcsnPenModelErrorV1;
+ use crate::HcsnPenModelPredictionV1;
+ use crate::PublishedSharedTerminalCandidateV1;
++use crate::SharedTerminalBoundPredictionV1;
+ use crate::SharedTerminalCandidateV1;
+ use crate::SharedTerminalCellError;
+-use crate::SharedTerminalBoundPredictionV1;
+ use crate::SharedTerminalModelPinV1;
+ use crate::SignedDecisionReplayBindingV1;
+ 
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -470,10 +470,22 @@
+                 self.models.push(resident);
+                 Reply::Prediction(prediction)
+             }
+-            Request::PredictBound { model, expected, sensor, action } => {
++            Request::PredictBound {
++                model,
++                expected,
++                sensor,
++                action,
++            } => {
+                 self.predict_bound(
+-                    &model, &expected, &sensor, &action, state, cancellation, check_ledger,
+-                ).await?
++                    &model,
++                    &expected,
++                    &sensor,
++                    &action,
++                    state,
++                    cancellation,
++                    check_ledger,
++                )
++                .await?
+             }
+             Request::LoadPenPhase {
+                 manifest,
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+@@ -359,9 +359,12 @@
+             }
+         );
+ 
+-        println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
+-            "event": "generation_one_prediction", "result": bound_record(&bound)
+-        }));
++        println!(
++            "HEPTA_BOUND_OBSERVATION {}",
++            serde_json::json!({
++                "event": "generation_one_prediction", "result": bound_record(&bound)
++            })
++        );
+ 
+         // Refit the same real frozen owner records as generation two. This
+         // exercises version consumption, not a claim of numerical improvement.
+@@ -436,9 +439,10 @@
+                 .expect("registry directory")
+                 .map(|entry| entry.expect("entry").path())
+                 .find(|path| {
+-                    path.file_name().expect("file").to_string_lossy().starts_with(
+-                        &format!("{}-", published.receipt().registry_head_digest),
+-                    )
++                    path.file_name()
++                        .expect("file")
++                        .to_string_lossy()
++                        .starts_with(&format!("{}-", published.receipt().registry_head_digest))
+                 })
+                 .expect("next registry bytes");
+             let next_payload = root.join("payloads").join(format!(
+@@ -474,10 +478,13 @@
+             let mut expected_prediction = prediction.clone();
+             expected_prediction.artifact_id = expected.artifact_id.clone();
+             assert_eq!(bound.prediction, expected_prediction);
+-            println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
+-                "event": "generation_two_prediction", "case": field,
+-                "result": bound_record(&bound)
+-            }));
++            println!(
++                "HEPTA_BOUND_OBSERVATION {}",
++                serde_json::json!({
++                    "event": "generation_two_prediction", "case": field,
++                    "result": bound_record(&bound)
++                })
++            );
+             assert!(matches!(
+                 fixture
+                     .handle
+@@ -488,7 +495,9 @@
+                         action: id("read"),
+                     })
+                     .await,
+-                Err(Error::Cell(SharedTerminalCellError::Binding("expected terminal model")))
++                Err(Error::Cell(SharedTerminalCellError::Binding(
++                    "expected terminal model"
++                )))
+             ));
+             assert!(matches!(
+                 fixture
+@@ -502,11 +511,14 @@
+                     .await,
+                 Err(Error::Binding("model is not resident"))
+             ));
+-            println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
+-                "event": "pin_substitution_rejected", "field": field,
+-                "rejection": "expected terminal model",
+-                "correct_pin_retry": "model is not resident"
+-            }));
++            println!(
++                "HEPTA_BOUND_OBSERVATION {}",
++                serde_json::json!({
++                    "event": "pin_substitution_rejected", "field": field,
++                    "rejection": "expected terminal model",
++                    "correct_pin_retry": "model is not resident"
++                })
++            );
+         }
+     }
+     let mut other = Fixture::new(WitnessMode::Writable).await;
+@@ -619,7 +631,10 @@
+     head_generation: Generation,
+     predecessor_ids: Vec<StableId>,
+     now: u64,
+-) -> (artifacts::LearningArtifactPublishRequestV1, artifacts::ArtifactRegistry) {
++) -> (
++    artifacts::LearningArtifactPublishRequestV1,
++    artifacts::ArtifactRegistry,
++) {
+     let artifact = candidate.artifact();
+     let payload = encode_tabular_payload_v1(artifact).expect("payload");
+     let withdrawals =

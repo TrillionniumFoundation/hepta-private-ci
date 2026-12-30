@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn-pen-phase-ablation.actual-test.v1",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "host": "rog",
+  "cwd": "/var/tmp/hepta-rsi-1596-recovery/pen-phase-ablation-22e2/codex-rs",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--all-targets",
+    "--success-output",
+    "immediate"
+  ],
+  "settings": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target"
+  },
+  "started_at_utc": "2026-12-30T01:15:33.115200+00:00",
+  "source_records": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+      "bytes": 8183,
+      "sha256": "3884dfa9904121618aaf98e4424a8d49d99e2f0bd2bdf397cc68b5f493e30737",
+      "git_blob": "acad318015542ab400ede2b3c67b73ddb0015d53"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+      "bytes": 9890,
+      "sha256": "655c2d9edcd8c262af405d9a88a17b174d3cbf98bb5d9a0308528c227a3cc0d2",
+      "git_blob": "ae0e8e041a3cb130efe0e9a6e518b7282a1495d6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+      "bytes": 1952,
+      "sha256": "6783f0afc0ed04b0ac8895c01a68a2a25a356cded515194fdf392893ac628211",
+      "git_blob": "47c4ea810980089afcdda7b387d16c160e2b1629"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 18447,
+      "sha256": "7a8f23651294665d7f07aea5e108ddd3e72ba9f1b6c5675919823ce9bd88adc1",
+      "git_blob": "b604c2ce37a58920c7d7cc322a76c644888a2d5f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "bytes": 5770,
+      "sha256": "6fba223f69e7d575c8b82a0b192f66752ae6e0f79389b9c0cc28d155e9659708",
+      "git_blob": "783fb4da180b4edf500898da86efbf7a3264af6d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "git_blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "git_blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed"
+    }
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "just": "just 1.58.0",
+  "return_code": 0,
+  "elapsed_seconds": 18.9619960370037,
+  "finished_at_utc": "2026-12-30T01:15:52.186416+00:00",
+  "stdout.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr.txt": {
+    "bytes": 174907,
+    "sha256": "07ce01d5c6eb8cc5e7e996e6f4b39c4c26fa33c1b7fdc585a2a4d7ae6a4ce29b"
+  },
+  "TESTED_SOURCE.zip": {
+    "bytes": 27182,
+    "sha256": "894958b89891a0189260fbb86c4c6ba8acb428503761350fa6d18b09a171feff"
+  }
+}

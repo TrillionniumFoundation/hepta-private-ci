@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.git-main-disjoint-merge-review.v1",
+  "base_commit": "0994c51b266e705eb1a9a6b07e2168c19358c9ea",
+  "branch_parent": "3ad2b6b727bd698e1ea87f4f410a59b0d375a576",
+  "main_parent": "32d2a1fe6bc3df3c00d387a9cafff9a6657791dd",
+  "main_commits": 6,
+  "main_changed_paths": 26,
+  "root_verified_changed_blob_bytes": 26,
+  "root_verified_input_tree_objects": 12,
+  "conflicts": 0,
+  "root_preserved_branch_changes": true,
+  "pure_three_way_merged_tree": "d047242dd822b0097819fea867bd4536aa76e219",
+  "selected_main_subtrees": [
+    "research/ndu_portfolio_continuation_20261229",
+    "tools/hcsn/qualification_20261229"
+  ],
+  "merge_rule": "For every entry, preserve the branch if main equals base, choose main if the branch equals base, preserve identical simultaneous changes, and recursively merge directories only. Any incompatible simultaneous file change aborts.",
+  "source_bytes_rewritten_by_merge": false,
+  "scientific_experiments_reexecuted": false,
+  "agent_review": "REVIEW_ZH.md",
+  "root_scope": "Read the complete modified run_cpu.py, original RESULT, all three review records; verified the 26 local source/evidence bytes against the remote compare response and recomputed all 12 Git input tree object identities. The child reviewer read all 26 changed files.",
+  "limits": [
+    "The 17 upstream tests are exception-handling fixtures with scientific stubs, not renewed numerical-model qualification.",
+    "Preflight-denial stdout shape changed and was not asserted by those 17 tests; file evidence and nonzero exit gates remain.",
+    "This merge does not establish all required CI passed."
+  ]
+}

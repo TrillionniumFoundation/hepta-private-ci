@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.cell-head-analysis.observations.v1",
+  "source_log": "full_tests_v1/stderr.txt",
+  "source_log_identity": {
+    "size": 218900,
+    "sha256": "cd0aa2a1d46ce100ad64ed55d1d8f18395586ef52311aa8a70e4e31ab2866951",
+    "git_blob": "163f407fb97b71f7a129ccede64b7a39f5d7738e"
+  },
+  "rust_observations": {
+    "materializer": [
+      {
+        "base_digest": "043a15485fca1aad6ec50a50ead705d16e1e1c89ef2a4aa84adabc04137653fa",
+        "candidate_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe",
+        "base_full_domain": true,
+        "candidate_full_domain": false,
+        "candidate_actual_input_succeeded": true,
+        "action_algebraic_min_q24": -201326592,
+        "action_algebraic_max_q24": 201326592,
+        "action_difference_bound_q24": 67108864
+      }
+    ],
+    "counterexample": [
+      {
+        "base_endpoint_raw_q24": 134217728,
+        "candidate_evaluate": "OutputRangeViolation",
+        "candidate_mathematical_endpoint_raw_q24": 134217736,
+        "difference_bound_raw_q24": 8,
+        "feature_raw_q24": 134217728,
+        "parameter_delta_raw_q24": 1,
+        "role": 0
+      },
+      {
+        "base_endpoint_raw_q24": 134217728,
+        "candidate_evaluate": "OutputRangeViolation",
+        "candidate_mathematical_endpoint_raw_q24": 134217736,
+        "difference_bound_raw_q24": 8,
+        "feature_raw_q24": 134217728,
+        "parameter_delta_raw_q24": 1,
+        "role": 1
+      },
+      {
+        "base_endpoint_raw_q24": 134217728,
+        "candidate_evaluate": "OutputRangeViolation",
+        "candidate_mathematical_endpoint_raw_q24": 134217736,
+        "difference_bound_raw_q24": 8,
+        "feature_raw_q24": 134217728,
+        "parameter_delta_raw_q24": 1,
+        "role": 2
+      }
+    ],
+    "endpoints": [
+      {
+        "actual_max_difference_q24": [
+          11,
+          0,
+          1,
+          0
+        ],
+        "actual_maxima_q24": [
+          [
+            58720256,
+            41943040,
+            33554432,
+            33554432
+          ],
+          [
+            58720261,
+            41943040,
+            33554433,
+            33554432
+          ]
+        ],
+        "actual_minima_q24": [
+          [
+            -41943040,
+            -58720256,
+            -33554432,
+            0
+          ],
+          [
+            -41943051,
+            -58720256,
+            -33554431,
+            0
+          ]
+        ],
+        "base_digest": "44c6fee4f6e3ae957950314955df23bd84d73c5e4d97db3e90e08c430ada4656",
+        "candidate_digest": "f2270c1a53c45e4e9dd8aacfceb1fe052d78422012f8c68ed5b7b8e4eb99004a",
+        "vertices": 4
+      }
+    ],
+    "truncation": [
+      {
+        "actual_asserted_cases": [
+          [
+            -16777217,
+            -2,
+            -3
+          ],
+          [
+            -16777216,
+            -2,
+            -3
+          ],
+          [
+            -16777215,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            16777215,
+            0,
+            0
+          ],
+          [
+            16777216,
+            0,
+            1
+          ],
+          [
+            16777217,
+            0,
+            1
+          ]
+        ],
+        "single_final_division": true
+      }
+    ]
+  },
+  "independent_fixture_arithmetic": {
+    "vertices": [
+      [
+        -134217728,
+        -134217728
+      ],
+      [
+        -134217728,
+        134217728
+      ],
+      [
+        134217728,
+        -134217728
+      ],
+      [
+        134217728,
+        134217728
+      ]
+    ],
+    "outputs": [
+      [
+        [
+          -8388608,
+          -25165824,
+          -33554432,
+          0
+        ],
+        [
+          -41943040,
+          41943040,
+          0,
+          0
+        ],
+        [
+          58720256,
+          -58720256,
+          0,
+          33554432
+        ],
+        [
+          25165824,
+          8388608,
+          33554432,
+          33554432
+        ]
+      ],
+      [
+        [
+          -8388619,
+          -25165824,
+          -33554431,
+          0
+        ],
+        [
+          -41943051,
+          41943040,
+          1,
+          0
+        ],
+        [
+          58720261,
+          -58720256,
+          1,
+          33554432
+        ],
+        [
+          25165829,
+          8388608,
+          33554433,
+          33554432
+        ]
+      ]
+    ],
+    "maximum_difference_raw_q24": [
+      11,
+      0,
+      1,
+      0
+    ],
+    "truncation_cases_checked": 9
+  },
+  "scope": "Finite fixture checks alongside the separate analytic proof, not a model-quality or adoption claim."
+}

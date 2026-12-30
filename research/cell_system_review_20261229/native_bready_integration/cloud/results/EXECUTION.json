@@ -1,0 +1,44 @@
+{
+  "all_commands_passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.hcsn.native_bready_20261229.test_driver",
+        "-v"
+      ],
+      "return_code": 0,
+      "stderr_bytes": 1170,
+      "stdout_bytes": 0,
+      "wall_ns": "177813788"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.native_bready_20261229.qualify",
+        "--image",
+        "research/cell_system_review_20261229/native_bready_integration/witness/candidate.so",
+        "--fixture",
+        "research/cell_system_review_20261229/native_bready_integration/witness/inputs/workload.json",
+        "--output",
+        "result/qualification"
+      ],
+      "return_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 3493,
+      "wall_ns": "15139809545"
+    }
+  ],
+  "error": null,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "request_id": "cell-rsi-bready-witness-1596-v1",
+  "rsi_established": false,
+  "schema": "hepta.affine-witness.cloud-execution.v1",
+  "source_payload_sha256": "11cbe835e0b809a163d6e9104a82df39a76673a995c71c2018151d45132cb6ed"
+}

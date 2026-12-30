@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.hcsn.numerical-check-execution.v1",
+  "frozen_commit": "c256658982b2d25a8e41ab06865272cc15ccc945",
+  "date_label": "2026-12-29 America/New_York",
+  "started_at_utc": "2026-12-30T00:10:29.289742+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/tmp/hepta_rsi_1596/root_worktree/hepta-private-ci/research/cell_system_review_20261229/numerical_contract_v1/verify_trace.py",
+    "--trace",
+    "/tmp/hepta_rsi_1596/multilayer_trace_preparation/source/research/cell_system_review_20261229/native_multilayer_trace_v1/collected/capture/TRACE.json",
+    "--expected-trace-sha256",
+    "ea488816c2f188b498ef11803f9fd7e3cbac873a22d848282512220745b758f4",
+    "--output",
+    "/tmp/hepta_rsi_1596/root_worktree/hepta-private-ci/research/cell_system_review_20261229/numerical_contract_v1/execution_v1/RESULT.json"
+  ],
+  "source_files_verified": [
+    {
+      "path": "interval_core.py",
+      "bytes": 8746,
+      "sha256": "b391697ececdd7099eaf559b743ff5f64fb93ed402dce2cf553e442fee609147",
+      "git_blob": "6a566f45ea17f9510fde5edee67494aa87c4f17d"
+    },
+    {
+      "path": "verify_trace.py",
+      "bytes": 26965,
+      "sha256": "cf53274fb3ecff241a3a8e5ba9f0e1956bd7dbeebaad86b1e202d9e3163293fc",
+      "git_blob": "1fbc25671203edb5b3b23ec24b3fbe9de7246e06"
+    },
+    {
+      "path": "LOCAL_BOUND_ZH.md",
+      "bytes": 4996,
+      "sha256": "05252077b5ee9f8d66924a0045d34e741ff9a03f5b1ba5f54e7f728e354e2653",
+      "git_blob": "07655cbbd5184d8e712a3fef90b66d9808317af8"
+    }
+  ],
+  "trace_sha256": "ea488816c2f188b498ef11803f9fd7e3cbac873a22d848282512220745b758f4",
+  "output_manifest_entries_verified": 213,
+  "timeout_seconds": 180,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "training_steps": 0
+}

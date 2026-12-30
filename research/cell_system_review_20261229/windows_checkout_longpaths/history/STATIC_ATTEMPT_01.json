@@ -1,0 +1,9 @@
+{
+  "kind": "initial static validator run",
+  "exit_code": 1,
+  "source_sha256": "77a0f4e87e420990edee42316e07ea6df7d224c71d26ccc16997ee9097ef6718",
+  "failure": "AssertionError at whitespace.returncode == 0; git diff --no-index --check returned 1 with empty stdout/stderr because files differ",
+  "scope_assertions_before_failure": "all 74 workflows, 186 jobs, 11 changed workflows, 17 Windows-capable checkout jobs, 7 default-directory overrides; YAML and byte preservation assertions had passed",
+  "workflow_source_changed_by_run": false,
+  "correction": "Record no-index comparison exit 1 explicitly and require both diagnostic streams empty; do not label the comparison exit code as 0."
+}

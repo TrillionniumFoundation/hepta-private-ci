@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.ci.observation.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 8841,
+  "requested_and_observed_head": "6ba9aa3dfcee4c80dc3419bd50deebd1d9ae9678",
+  "collection_started_utc": "2026-12-29 23:36:59 UTC",
+  "atomic_snapshot": false,
+  "check_runs_count": 42,
+  "initial_check_counts": {
+    "neutral": 1,
+    "skipped": 2,
+    "in_progress": 9,
+    "queued": 21,
+    "success": 8,
+    "failure": 1
+  },
+  "current_run_ids": [
+    52636986957,
+    52636986794,
+    52636986835
+  ],
+  "windows": {
+    "successful_job_id": 162891519139,
+    "run_id": 52636986957,
+    "runner_label": "windows-latest",
+    "checkout_ref": "refs/pull/8841/merge",
+    "actual_checkout_sha": "506f4ae7365846f1e3603c4da0379ef672c88380",
+    "merged_base_sha": "0994c51b266e705eb1a9a6b07e2168c19358c9ea",
+    "long_paths_step": "success",
+    "checkout_step": "success",
+    "job_conclusion": "success",
+    "completed_utc": "2026-12-29T23:36:37Z",
+    "python_test_command": "python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'",
+    "python_tests": 72,
+    "python_result": "OK",
+    "rust_test_command": "just test --locked -p codex-hepta-paths",
+    "rust_tests": 9,
+    "rust_passed": 9,
+    "rust_skipped": 0,
+    "other_successful_checkout_steps_observed": [
+      162891519710,
+      162891519714,
+      162891519847,
+      162891520041
+    ],
+    "all_windows_jobs_claimed_complete": false
+  },
+  "cargo_deny": {
+    "current_head_job_id": 162891518912,
+    "current_head_snapshot_status": "queued",
+    "current_head_steps_count": 0,
+    "historical_failed_job_id": 162884370717,
+    "historical_failed_head": "e3a50300889b060d951a11b6919aeb951e90e157",
+    "historical_run_id": 52635268542,
+    "failed_step": "Run cargo-deny",
+    "historical_completed_utc": "2026-12-29T23:27:54Z",
+    "prior_policy_step": "success",
+    "raw_historical_log_recovered": false,
+    "failure_cause": "not established",
+    "access_observations": [
+      "Supported job-log reader returned Transport closed for the latest historical failure.",
+      "Earlier failed job 162871947386 also returned Transport closed.",
+      "Generic fetch rejected job-log and standalone check-run endpoints as unsupported; no policy was changed."
+    ],
+    "unsubstantiated_source_fix_proposed": false
+  },
+  "codespell": {
+    "current_failed_job_id": 162889242900,
+    "completed_utc": "2026-12-29T23:37:06Z",
+    "original_error_annotations": 250,
+    "distinct_annotated_paths": 85,
+    "bready_cloud_submission_payloads_flagged": 2,
+    "conclusion": "Raw findings include encoded original source, frozen upstream material, historical stderr, generated PDF bytes and research text. Provenance review is required before any correction.",
+    "minimum_reviewable_action": "Preserve raw findings; fix only demonstrable mutable owned-text typos after provenance checks. Any representation change for frozen machine bytes needs an exact restore map and manifest review. No broad exclusion is proposed.",
+    "frozen_material_modified": false
+  },
+  "polling_policy": "One primary head/job/check-run snapshot, completed log reads and bounded historical run selection; no queue polling or workflow rerun.",
+  "workflow_gate_or_ref_changes": false,
+  "new_scientific_executions": 0
+}

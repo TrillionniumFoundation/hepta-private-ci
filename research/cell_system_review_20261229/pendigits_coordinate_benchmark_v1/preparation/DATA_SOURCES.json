@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.pendigits-data-sources.v2",
+  "scope": "Read-only provenance and byte recovery; no model evaluation or training.",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "code_route_baseline": "3e0477e9467bc3aeef00461a71d8bdc1f6c6c34b",
+  "old_source_reads_baseline": "511b648473c7c4adf1e1a2b227de03ae0963ac9c",
+  "official_source": {
+    "page": "https://archive.ics.uci.edu/dataset/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits",
+    "archive_url": "https://archive.ics.uci.edu/static/public/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits.zip",
+    "license": "CC BY 4.0",
+    "citation": "Alpaydin, E. and Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits. UCI Machine Learning Repository. DOI: 10.24432/C5MG6K"
+  },
+  "sources": [
+    {
+      "name": "official_zip",
+      "bytes": 1668118,
+      "sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+      "pin_evidence": "tools/hcsn/fixed_upper_pilot_20261222/CLOUD_PREPARATION.json; codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+      "bytes_verified_this_route": true,
+      "available_local_path": null,
+      "available_rog_path": null,
+      "available_desktop_path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/public_source.zip",
+      "successful_fetch_job_id": "1a2c488b2b4-49c7-1bc3a",
+      "last_fetch_failures_retained": true
+    },
+    {
+      "name": "official_training_text",
+      "archive_member": "pendigits.tra",
+      "bytes": 502098,
+      "sha256": "e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3",
+      "rows": 7494,
+      "columns": 17,
+      "pin_evidence": "tools/hcsn/fixed_upper_pilot_20261222/CLOUD_PREPARATION.json",
+      "bytes_verified_this_route": true,
+      "available_local_path": null,
+      "available_rog_path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/pendigits.tra",
+      "available_desktop_path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/pendigits.tra",
+      "transfer_publication": {
+        "mode": 384,
+        "sha256": "e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3",
+        "size": 502098,
+        "version": "66306:41864487:502098:1798594079883158312:1798594079885295568",
+        "written": 502098
+      },
+      "all_original_train_npz_rows_equal": true
+    },
+    {
+      "name": "official_test_text",
+      "archive_member": "pendigits.tes",
+      "rows": 3498,
+      "columns": 17,
+      "bytes": 234366,
+      "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+      "bytes_verified_this_route": true,
+      "available_local_path": null,
+      "available_rog_path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/pendigits.tes",
+      "scope": "Original official test bytes hashed and copied only. No label parsing, statistics or model evaluation in this input-availability work. Public test was exposed in older HCSNPen work.",
+      "available_desktop_path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/pendigits.tes",
+      "transfer_publication": {
+        "mode": 384,
+        "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+        "size": 234366,
+        "version": "66306:41879857:234366:1798594143393811694:1798594143396800921",
+        "written": 234366
+      }
+    },
+    {
+      "name": "original_training_archive",
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/training_seed271_initial.tar.gz",
+      "bytes": 287343,
+      "sha256": "1ab993099dd0be33c78316837a4edd29f5377957fa7f7ae4f188a9eae40f4fd6",
+      "available_rog_path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/training_seed271_initial.tar.gz",
+      "available_local_path": null,
+      "bytes_verified_this_route": true,
+      "recovery_job_id": "1a2c47fca4b-49c7-1bb10",
+      "source_archive_commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+      "source_archive_path": "research/hcsn_continuous_boundary/experiments/primary_training/archives/training_seed271_initial.tar.gz",
+      "source_archive_git_blob": "dbdd66350c6dedaabffefd7b6e2fbe941eccba26",
+      "official_current_http_equality_check_completed": true
+    },
+    {
+      "name": "original_train_only_npz",
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/pendigits_train_only.npz",
+      "bytes": 98647,
+      "sha256": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+      "available_rog_path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/pendigits_train_only.npz",
+      "available_local_path": null,
+      "bytes_verified_this_route": true,
+      "recovery_job_id": "1a2c47fca4b-49c7-1bb10",
+      "source_archive_commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+      "source_archive_path": "research/hcsn_continuous_boundary/experiments/primary_training/archives/training_seed271_initial.tar.gz",
+      "source_archive_git_blob": "dbdd66350c6dedaabffefd7b6e2fbe941eccba26",
+      "official_current_http_equality_check_completed": true
+    },
+    {
+      "name": "recovered_original_train_rows_u8",
+      "path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/train_rows.u8",
+      "bytes": 127398,
+      "sha256": "cbc52923bac9f4b90a33acb326ca5fe2147eee4ab0ad272cc6bf195f58aefbc9",
+      "available_rog_path": "/var/tmp/hepta-rsi-1596-recovery/pendigits-route-511/recovered_train/train_rows.u8",
+      "available_local_path": null,
+      "bytes_verified_this_route": true,
+      "recovery_job_id": "1a2c47fca4b-49c7-1bb10",
+      "source_archive_commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+      "source_archive_path": "research/hcsn_continuous_boundary/experiments/primary_training/archives/training_seed271_initial.tar.gz",
+      "source_archive_git_blob": "dbdd66350c6dedaabffefd7b6e2fbe941eccba26",
+      "official_current_http_equality_check_completed": true
+    },
+    {
+      "name": "frozen_hcsn_pen_model",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "size": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "git_blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "available_rog_path": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "available_local_path": null,
+      "bytes_verified_this_route": true,
+      "verification_job_id": "1a2c478a71c-49c7-1ba24"
+    },
+    {
+      "name": "frozen_eight_scalar_output_fixture",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "size": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "git_blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "available_rog_path": "/var/tmp/hepta-rsi-1596-recovery/head-coordinate-511/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "available_local_path": null,
+      "bytes_verified_this_route": true,
+      "verification_job_id": "1a2c478a71c-49c7-1ba24",
+      "ground_truth": false,
+      "warning": "Within each 61-byte row, offset 18 is frozen scalar predicted class, not the digit label."
+    }
+  ],
+  "boundaries": {
+    "test_members_opened_this_route": true,
+    "model_executed_this_route": false,
+    "training_executed_this_route": false,
+    "prior_official_test_exposure": true,
+    "old_development_1495_previously_exposed": true,
+    "old_archive_code_executed": false,
+    "cloud_execution_claimed": false,
+    "test_member_access_scope": "Raw bytes retained, hashed and copied for identity only; not parsed as numerical labels, summarized statistically or evaluated.",
+    "test_labels_parsed_this_route": false,
+    "new_original_npz_vs_official_train_7494_row_equality": true
+  },
+  "revision_note": "Created after local workspace replacement, using retained functions-store receipts and durable host files. The original v1 JSON is restored separately at its previously reported SHA256; this v2 incorporates the new official fetch and exact transfer.",
+  "source_observation_jobs": {
+    "desktop_official_fetch": "1a2c488b2b4-49c7-1bc3a",
+    "rog_urllib_failure": "1a2c47c14ca-49c7-1ba8f",
+    "rog_curl_failure": "1a2c485b002-49c7-1bbd0",
+    "original_train_recovery": "1a2c47fca4b-49c7-1bb10",
+    "desktop_verified_copy": "1a2c48cb73d-49c7-1bccb"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.hcsn-pen-phase.private-runner-final-source-binding.v1",
+  "reviewer": "neuroscience_research",
+  "previous_review": {
+    "filename": "RUNNER_INDEPENDENT_REVIEW.json",
+    "bytes": 5218,
+    "sha256": "68e3a99c1101f2593a574a7730c4016f99d7756dc9115a115b77915f4741d737",
+    "git_sha": "ca68ac4c81706e9e5cc1291375b16b2722dd83e1"
+  },
+  "status": "same_byte_final_source_binding_closed",
+  "final_sources": [
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/run_private.py",
+      "bytes": 12693,
+      "sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292",
+      "git_sha": "a98bbc6186a455920335d6acf7932bfd4d5f5fb7"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/package.py",
+      "bytes": 8046,
+      "sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d",
+      "git_sha": "58db5d12ee4be009779b18a824f7726012eb63bd"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/test_run_private.py",
+      "bytes": 6525,
+      "sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f",
+      "git_sha": "268bccde98fd7124fdae948b52932c9c786d91b4"
+    }
+  ],
+  "direct_observations": [
+    "Re-read the final local source identities and matched all three against the complete earlier static review.",
+    "Read PACKAGING_UNIT_RESULT.json and matched each recorded test-subject length and SHA256 against those same exact source bytes."
+  ],
+  "author_unit_observation": {
+    "filename": "PACKAGING_UNIT_RESULT.json",
+    "bytes": 953,
+    "sha256": "df13584d176f85931ac2a960d367d7e067f5cdcff6fde60899e2944f2da4da6c",
+    "git_sha": "dbbb29f4702fa2bfecd0348453af0797b096eba5",
+    "reported_tests": 7,
+    "reported_passed": 7,
+    "reported_failed": 0,
+    "reported_exit_code": 0,
+    "scope": "Failure-boundary unit tests using structural ELF fixtures and mocked child processes; no Rust model, public dataset or cloud job execution.",
+    "reviewer_reran_tests": false,
+    "raw_underlying_tool_stderr_retrieved_by_this_binding": false
+  },
+  "format_scope": {
+    "author_report": "Author reports just fmt exit 0 with all three source bytes and AST unchanged; tools/hcsn is outside the fixed formatter Python roots sdk/python, scripts and .github.",
+    "independently_read_remote_format_receipt": false,
+    "claims_actual_formatter_coverage_of_these_files": false,
+    "source_identity_verified_independently": true
+  },
+  "limits": [
+    "This is an additive final-source identity record; it does not overwrite the earlier review.",
+    "No new numerical, model, dataset or cloud execution; no test rerun.",
+    "The original review limits remain. Input/output byte pins do not independently authenticate external execution."
+  ],
+  "reviewer_executions": {
+    "tests": 0,
+    "scientific_runs": 0,
+    "cloud_runs": 0
+  }
+}

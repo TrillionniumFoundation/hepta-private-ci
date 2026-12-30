@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.rust-private-runner.format-scope-clarification.v1",
+  "source_unchanged": true,
+  "all_three_python_ast_equal": true,
+  "just_fmt_exit_code": 0,
+  "actual_stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+  "formatter_source": {
+    "commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+    "path": "scripts/format.py",
+    "git_blob": "f09e34353c7b2dd0def6b6db844b5c04d0efc203"
+  },
+  "actual_python_scopes": [
+    "sdk/python",
+    "scripts",
+    ".github"
+  ],
+  "owned_source_scope": "tools/hcsn/rust_private_runner_20261229",
+  "conclusion": "The repository command was run. This tool directory is outside its declared Python formatter groups; no actual Python formatting coverage is claimed. Tested and independently reviewed source bytes remain unchanged.",
+  "attempts": [
+    {
+      "directory": "package_format_v1",
+      "outcome": "New --no-checkout worktree lacked an initialized index. Stopped before edits or formatter."
+    },
+    {
+      "directory": "package_format_v2",
+      "outcome": "Initialized sparse index; just fmt returned zero with no eligible groups. No source bytes changed."
+    },
+    {
+      "directory": "package_format_v3",
+      "outcome": "Intent-to-add was rejected because the new owned directory was outside the sparse cone; formatter was not invoked."
+    },
+    {
+      "directory": "package_format_v4",
+      "outcome": "Included the owned source directory; sparse update removed an empty codex-rs directory. Stopped before formatter because cwd was absent."
+    },
+    {
+      "directory": "package_format_v5",
+      "outcome": "Recreated cwd; just fmt returned zero. Preparation wrapper's mistaken assertion that this tools path must have a formatter stopped packaging. Fixed the orchestration assumption after reading actual formatter source; repository policy unchanged."
+    }
+  ],
+  "final_preparation": {
+    "job_id": "1a2c4b21a47-49c7-1c019",
+    "package_exit_code": 0,
+    "plan_exit_code": 0
+  },
+  "scientific_reruns": 0,
+  "tests_repeated_after_fmt": false,
+  "repository_formatter_or_policy_changed": false
+}

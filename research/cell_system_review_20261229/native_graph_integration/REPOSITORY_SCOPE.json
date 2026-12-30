@@ -1,0 +1,794 @@
+{
+  "schema": "hepta.cell.repository-scope-audit.v1",
+  "base_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+  "tracked_entries": 27033,
+  "tracked_blobs": 27033,
+  "gitlinks": 0,
+  "top_level_counts": {
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".cargo": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".codex": 18,
+    ".devcontainer": 11,
+    ".g1": 6,
+    ".gitattributes": 1,
+    ".github": 160,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".vscode": 3,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "apps": 93,
+    "bazel": 18,
+    "codex-cli": 7,
+    "codex-rs": 10498,
+    "defs.bzl": 1,
+    "docs": 244,
+    "evidence": 16,
+    "experiments": 696,
+    "external": 2,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "justfile": 1,
+    "package.json": 1,
+    "patches": 28,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "qa": 31,
+    "qualification": 683,
+    "rbe.bzl": 1,
+    "research": 12656,
+    "scratch": 1,
+    "scripts": 194,
+    "sdk": 118,
+    "third_party": 15,
+    "tools": 1501,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "extensions": {
+    "(none)": 252,
+    ".toml": 280,
+    ".md": 2290,
+    ".yaml": 17,
+    ".py": 3476,
+    ".secure": 1,
+    ".json": 8058,
+    ".sh": 73,
+    ".yml": 102,
+    ".ps1": 8,
+    ".txt": 609,
+    ".png": 42,
+    ".plist": 4,
+    ".rs": 7053,
+    ".bazel": 233,
+    ".lock": 42,
+    ".js": 44,
+    ".bzl": 11,
+    ".zst": 2,
+    ".ts": 717,
+    ".h": 5,
+    ".snap": 751,
+    ".proto": 3,
+    ".zip": 62,
+    ".lark": 1,
+    ".nix": 2,
+    ".codexpolicy": 1,
+    ".sql": 241,
+    ".csv": 33,
+    ".model": 1,
+    ".bin": 16,
+    ".hcsnq": 4,
+    ".part1": 1,
+    ".part2": 1,
+    ".golden": 157,
+    ".zsh": 1,
+    ".mjs": 6,
+    ".pem": 3,
+    ".html": 5,
+    ".xml": 6,
+    ".sbpl": 4,
+    ".patch": 108,
+    ".svg": 46,
+    ".cjs": 2,
+    ".orig": 16,
+    ".ftl": 7,
+    ".age": 3,
+    ".gz": 243,
+    ".stderr": 85,
+    ".star": 11,
+    ".jpeg": 1,
+    ".css": 1,
+    ".jsonl": 137,
+    ".marker": 1,
+    ".el": 1,
+    ".c": 7,
+    ".jpg": 1,
+    ".build": 6,
+    ".bpf": 1,
+    ".spec": 1,
+    ".in": 6,
+    ".cfg": 1,
+    ".manifest": 1,
+    ".part": 13,
+    ".log": 720,
+    ".npz": 145,
+    ".hia": 32,
+    ".diff": 99,
+    ".pdf": 6,
+    ".source": 4,
+    ".b64": 3,
+    ".stdout": 82,
+    ".xz": 6,
+    ".cpp": 1,
+    ".exit": 6,
+    ".part000": 1,
+    ".part001": 1,
+    ".part002": 1,
+    ".part003": 1,
+    ".part004": 1,
+    ".part005": 1,
+    ".part006": 1,
+    ".part007": 1,
+    ".part008": 1,
+    ".part009": 1,
+    ".part010": 1,
+    ".part011": 1,
+    ".part012": 1,
+    ".part013": 1,
+    ".part014": 1,
+    ".part015": 1,
+    ".part016": 1,
+    ".part017": 1,
+    ".part018": 1,
+    ".part019": 1,
+    ".part020": 1,
+    ".part021": 1,
+    ".part022": 1,
+    ".part023": 1,
+    ".part024": 1,
+    ".part025": 1,
+    ".part026": 1,
+    ".part027": 1,
+    ".part028": 1,
+    ".part029": 1,
+    ".part030": 1,
+    ".part031": 1,
+    ".part032": 1,
+    ".part033": 1,
+    ".part034": 1,
+    ".part035": 1,
+    ".part036": 1,
+    ".part037": 1,
+    ".part038": 1,
+    ".part039": 1,
+    ".part040": 1,
+    ".part041": 1,
+    ".part042": 1,
+    ".part043": 1,
+    ".part044": 1,
+    ".part045": 1,
+    ".part046": 1,
+    ".part047": 1,
+    ".sqlite": 2,
+    ".elf": 3,
+    ".o": 9,
+    ".so": 8,
+    ".part-000": 1,
+    ".part-001": 1,
+    ".part-002": 1,
+    ".part-003": 1,
+    ".npy": 86,
+    ".tsv": 331,
+    ".base64": 4,
+    ".f64be": 1,
+    ".parquet": 1,
+    ".f64le": 46,
+    ".T_f64le": 2,
+    ".words": 6,
+    ".safetensors": 6,
+    ".smt2": 28,
+    ".WeightCode": 1,
+    ".WeightLoop": 1,
+    ".EXECUTE_ONCE": 3,
+    ".raw": 8,
+    ".u8": 5,
+    ".ipynb": 1,
+    ".typed": 2,
+    ".sha256": 1,
+    ".portable_v2": 1,
+    ".hepta": 1,
+    ".hiaasm": 1,
+    ".tpl": 2
+  },
+  "remote_branch_count": 6312,
+  "hia_named_branches": 385,
+  "module_count": 40,
+  "modules": [
+    {
+      "module": "platform.types",
+      "owner": "kernel-contracts",
+      "plane": "foundation",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-types"
+      ],
+      "tracked_entries": 54,
+      "rust_files": 38,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "platform.wire",
+      "owner": "kernel-contracts",
+      "plane": "foundation",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "tracked_entries": 18,
+      "rust_files": 15,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "kernel.authority",
+      "owner": "security-authority",
+      "plane": "kernel",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "tracked_entries": 53,
+      "rust_files": 46,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "kernel.operations",
+      "owner": "durability-kernel",
+      "plane": "kernel",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "tracked_entries": 24,
+      "rust_files": 20,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "kernel.evidence",
+      "owner": "qualification-plane",
+      "plane": "qualification",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "tracked_entries": 54,
+      "rust_files": 38,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "runtime.supervisor",
+      "owner": "runtime-control",
+      "plane": "control",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "tracked_entries": 84,
+      "rust_files": 77,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "runtime.fleet",
+      "owner": "fleet-runtime",
+      "plane": "control",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "tracked_entries": 23,
+      "rust_files": 21,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "runtime.agentd",
+      "owner": "agent-runtime",
+      "plane": "composition",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "tracked_entries": 175,
+      "rust_files": 170,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "runtime.codex",
+      "owner": "codex-integration",
+      "plane": "execution",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "tracked_entries": 17,
+      "rust_files": 12,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "auth.authbus",
+      "owner": "identity-access",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "tracked_entries": 33,
+      "rust_files": 24,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "secrets.heptabao",
+      "owner": "secrets-platform",
+      "plane": "external_control",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "tracked_entries": 21,
+      "rust_files": 11,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "inference.control",
+      "owner": "inference-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "tracked_entries": 32,
+      "rust_files": 28,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "inference.worker",
+      "owner": "inference-platform",
+      "plane": "adapter",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "tracked_entries": 70,
+      "rust_files": 64,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "objective.compiler",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": true,
+      "roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "tracked_entries": 25,
+      "rust_files": 23,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "utility.ndu",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "tracked_entries": 60,
+      "rust_files": 56,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "neuron.runtime",
+      "owner": "learning-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "tracked_entries": 172,
+      "rust_files": 143,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "intuition.policy",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "tracked_entries": 17,
+      "rust_files": 13,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "prompt.registry",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "tracked_entries": 14,
+      "rust_files": 12,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "prompt.optimizer",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "tracked_entries": 26,
+      "rust_files": 24,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "context.compiler",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "tracked_entries": 17,
+      "rust_files": 14,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "intelligence.control",
+      "owner": "intelligence-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "tracked_entries": 50,
+      "rust_files": 44,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "cognitive.types",
+      "owner": "cognitive-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "tracked_entries": 22,
+      "rust_files": 19,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "cognitive.store",
+      "owner": "cognitive-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": true,
+      "roots": [
+        "codex-rs/hepta-cognitive-store"
+      ],
+      "tracked_entries": 9,
+      "rust_files": 7,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "cognitive.read",
+      "owner": "cognitive-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "tracked_entries": 11,
+      "rust_files": 9,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "memory.retrieval",
+      "owner": "cognitive-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "tracked_entries": 19,
+      "rust_files": 17,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "memory.federation",
+      "owner": "cognitive-platform",
+      "plane": "adapter",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "tracked_entries": 7,
+      "rust_files": 5,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "knowledge.graph",
+      "owner": "knowledge-graph",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "tracked_entries": 9,
+      "rust_files": 7,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "compact.engine",
+      "owner": "cognitive-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "tracked_entries": 28,
+      "rust_files": 25,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "learning.ledger",
+      "owner": "learning-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "tracked_entries": 56,
+      "rust_files": 46,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "learning.operator",
+      "owner": "learning-platform",
+      "plane": "qualification",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "tracked_entries": 58,
+      "rust_files": 55,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "learning.eval",
+      "owner": "learning-platform",
+      "plane": "qualification",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "tracked_entries": 73,
+      "rust_files": 67,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "learning.artifacts",
+      "owner": "learning-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "tracked_entries": 72,
+      "rust_files": 63,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "learning.plasticity",
+      "owner": "learning-platform",
+      "plane": "qualification",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "tracked_entries": 26,
+      "rust_files": 24,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "automation.taskflow",
+      "owner": "automation-platform",
+      "plane": "domain",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "tracked_entries": 73,
+      "rust_files": 49,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "channel.matrix",
+      "owner": "channels-platform",
+      "plane": "adapter",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "tracked_entries": 67,
+      "rust_files": 61,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "browser.servo",
+      "owner": "browser-platform",
+      "plane": "adapter",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "tracked_entries": 34,
+      "rust_files": 1,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "ui.control",
+      "owner": "ui-platform",
+      "plane": "presentation",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "apps/hepta-control-ui"
+      ],
+      "tracked_entries": 51,
+      "rust_files": 38,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "ui.native",
+      "owner": "ui-platform",
+      "plane": "presentation",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "apps/hepta-native"
+      ],
+      "tracked_entries": 6,
+      "rust_files": 0,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "control.runtime",
+      "owner": "runtime-control",
+      "plane": "control",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "tracked_entries": 66,
+      "rust_files": 61,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    },
+    {
+      "module": "control.engineering",
+      "owner": "developer-productivity",
+      "plane": "engineering",
+      "declared_source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "tracked_entries": 77,
+      "rust_files": 0,
+      "missing_roots": [],
+      "note": "Registry declarations and Git tree counts are not runtime evidence."
+    }
+  ],
+  "coverage": "All main tree entry identities and remote head identities inventoried; complete codex-rs text search for integration symbols; focused semantic review in current_source_matrix.json. Not all branches or files received full semantic review.",
+  "inventory_sha256": "f96d88f6f376f8585fc758603ca41bb6b00a5577df0f102e23537a97fae71eec",
+  "branch_inventory_sha256": "eb378a1abe5668491529b0437beb0591bdca815e0030f03d9a2f5a155ee13ca9"
+}

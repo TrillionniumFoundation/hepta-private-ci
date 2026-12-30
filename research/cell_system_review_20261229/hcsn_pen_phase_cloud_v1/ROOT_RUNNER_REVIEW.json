@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hcsn-pen-phase.runner-root-review.v1",
+  "reviewer": "root",
+  "readback": {
+    "exact_delivery_files_verified_by_length_sha256_git_blob": 36,
+    "whole_loader_package_tests_read": true,
+    "generated_submission_starts_with_exact_tested_loader": true,
+    "generated_suffix_ast_config_equals_prospective_run_binding": true,
+    "build_receipt_and_streams_verified": 15,
+    "final_source_equals_tested_source": true
+  },
+  "validation": {
+    "unit_tests_author_observation": 7,
+    "model_runs": 0,
+    "root_repeated_unit_tests": false,
+    "actual_just_fmt_exit": 0,
+    "formatter_does_not_cover_tools_python": true,
+    "fmt_source_changes": [],
+    "tests_after_format": false
+  },
+  "formatting_evidence": "Original format receipt is retained with its original status. FORMAT_SCOPE_CLARIFICATION.json states actual empty formatter coverage and preserves prior environment failures; no Python formatting coverage is inferred.",
+  "functional_review": [
+    "Bounded input snapshots and exact byte pins",
+    "Task-specific input attestation and environment checks",
+    "Static ELF suitability, five CLI arguments, single child execution",
+    "Failure, spawn error, timeout and partial-output retention",
+    "Prediction/shard extents and row identities",
+    "Successful-result scope and unchanged input checks",
+    "Generated plan source, inputs and output limits"
+  ],
+  "phase": "Packaging and non-allocating plan succeeded. Formal dispatch awaits the next unified protocol commit.",
+  "not_claimed": [
+    "A full malicious-OS security proof",
+    "Scientific experiment already executed",
+    "Private UCI origin; the UCI component remains public-source data",
+    "Aggregate cgroup resource enforcement"
+  ],
+  "source_pins": [
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/package.py",
+      "sha": "58db5d12ee4be009779b18a824f7726012eb63bd",
+      "bytes": 8046,
+      "sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/run_private.py",
+      "sha": "a98bbc6186a455920335d6acf7932bfd4d5f5fb7",
+      "bytes": 12693,
+      "sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/test_run_private.py",
+      "sha": "268bccde98fd7124fdae948b52932c9c786d91b4",
+      "bytes": 6525,
+      "sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f"
+    }
+  ]
+}

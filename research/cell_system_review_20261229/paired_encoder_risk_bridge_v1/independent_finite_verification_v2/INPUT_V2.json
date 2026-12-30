@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.paired-risk-independent-finite-verification.v2",
+  "method_source": {
+    "git_blob": "badc7fb2112b87556065d5a9acfd15e7b1338b8c",
+    "sha256": "7381545df463e3d20fedc31e9d3793fd838c9dabf8306b07c8d09cd670614895"
+  },
+  "execution_scope": "New exact finite verification; not recovery or continuation of a lost result file.",
+  "parameters": {
+    "M": "1",
+    "delta_time": "1",
+    "rho": "1",
+    "lambda": "0",
+    "beta": "1/10",
+    "continuation_drift": "1/20"
+  },
+  "fixed_contract": {
+    "n_per_action": 128,
+    "continuation_families": 2,
+    "action_rows": 2,
+    "J": 4,
+    "alpha_total": "1/20",
+    "pair_weight": "2/5",
+    "candidate_test_index": 1,
+    "zeta": "1/100",
+    "rational_threshold": "1/50",
+    "sqrt_precision_bits": [
+      32,
+      64,
+      96
+    ]
+  },
+  "old_continuation": [
+    "-17/20",
+    "-17/20",
+    "-3/20",
+    "-3/20"
+  ],
+  "new_continuation": [
+    "-9/10",
+    "-4/5",
+    "-1/5",
+    "-1/10"
+  ],
+  "actions": {
+    "A": {
+      "probability_numerators": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "probability_denominator": 8
+    },
+    "B": {
+      "probability_numerators": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "probability_denominator": 8
+    }
+  },
+  "policy": {
+    "old_tie_action": "B",
+    "new_action": "A",
+    "shared_rate": "-1/50",
+    "legal_actions": [
+      "B",
+      "A"
+    ],
+    "fixed_physical_law": true,
+    "terminal_error": "0",
+    "full_policy_gap": "0"
+  },
+  "historical_count_fixture": {
+    "provenance": "Counts were fully printed in the earlier tool transcript. This is an explicitly declared deterministic fixture, not recovered RESULTS.json and not a new random sample.",
+    "A": [
+      23,
+      51,
+      10,
+      44
+    ],
+    "B": [
+      48,
+      16,
+      56,
+      8
+    ]
+  },
+  "sampling": {
+    "random_sampling": false,
+    "seed": null,
+    "enumeration": "all nonnegative four-state count vectors summing to 128"
+  },
+  "counterexamples": {
+    "changed_law": {
+      "continuation": [
+        "-1",
+        "0"
+      ],
+      "old_probabilities": [
+        "0",
+        "1"
+      ],
+      "new_probabilities": [
+        "1",
+        "0"
+      ]
+    },
+    "small_embedding": {
+      "epsilon": "1/1000000",
+      "wrong_action_terminal_loss": "2/5"
+    }
+  }
+}

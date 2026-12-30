@@ -3,5 +3,8 @@
 skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+# Preserve the exact mathematical symbols, author names, and citation domain below.
+# These expressions match only their reviewed contexts; other words on each line are checked.
+# codespell:ignore-next-line nd,tje,statics,retuned,bu,gool,mannor,enew,dout,nowe
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|(?<=O\()nd(?=[+^])|(?<=E\^)TJE\b|(?<=comparative )statics\b|(?<=was )retuned(?= after the\b)|(?<=no )retuned(?= tolerance\b)|(?<=Az\+)Bu(?=,)|(?<=X=)bu\b|(?<==)nD(?=\(p\\Vert q\))|(?<=Luc Van )Gool\b|(?<=https://people\.)bu(?=\.edu/lepstein/)|(?<=Chow–Tamar–)Mannor(?=–Pavone)|\bEnew(?=\s*(?:<=|−|=))|(?<=let )dout(?=\s*=)|(?<=mass \* DT \* )dout(?=;)|(?<=Müller、)Nowe(?=，ICML 2026)|(?<=Müller & )Nowe(?=, \*Preserving Plasticity)
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness

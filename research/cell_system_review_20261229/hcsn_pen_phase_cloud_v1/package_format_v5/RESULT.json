@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.rust-private-runner.format.v1",
+  "formal_data_executions": 0,
+  "status": "formatted",
+  "source_comparison": [
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/package.py",
+      "before_bytes": 8046,
+      "before_sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d",
+      "after_bytes": 8046,
+      "after_sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d",
+      "python_ast_equal": true
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/run_private.py",
+      "before_bytes": 12693,
+      "before_sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292",
+      "after_bytes": 12693,
+      "after_sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292",
+      "python_ast_equal": true
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/test_run_private.py",
+      "before_bytes": 6525,
+      "before_sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f",
+      "after_bytes": 6525,
+      "after_sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f",
+      "python_ast_equal": true
+    }
+  ],
+  "all_python_ast_equal": true,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/rust-private-runner-format-22e2",
+      "exit_code": 0,
+      "seconds": 0.0037761429994134232,
+      "stdout_sha256": "af72b03ce2716f8a5a4d94da0b717842935b4694162f7bfd6353dff46f06eb3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=all"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/rust-private-runner-format-22e2",
+      "exit_code": 0,
+      "seconds": 0.022905746998731047,
+      "stdout_sha256": "e3a2c9fd24000534ae23b7251dea4df8a600023599431c2eaa47a5edb51d3527",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/rust-private-runner-format-22e2/codex-rs",
+      "exit_code": 0,
+      "seconds": 0.0701971520029474,
+      "stdout_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=all"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/rust-private-runner-format-22e2",
+      "exit_code": 0,
+      "seconds": 0.007270329995662905,
+      "stdout_sha256": "e3a2c9fd24000534ae23b7251dea4df8a600023599431c2eaa47a5edb51d3527",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.cell-head-analysis.independent-review.v1",
+  "reviewer": "/root/neuroscience_research",
+  "base_commit": "76985a647e30fd2144ee9ae471a1fa606c22fe4c",
+  "theorem_sha256": "719bb2425fe5a1432c305d387d2fc058c5a9e4bf08bcaaa7fc85b50b6272db48",
+  "theorem_git_blob": "5da8006acd0e9f5153dc4d3d9c2ce7a4a84373a0",
+  "conclusion": "No blocking numerical, domain-classification or identity-wiring defect found in the reviewed implementation. The implementation preserves the distinction between algebraic bounds and successful evaluate outputs.",
+  "scope": [
+    "Complete initial production function, all seven new test functions and the materializer/codec integration delta were read.",
+    "Only pub(crate) visibility was added to the existing scale and shared-feature-cap constants; the existing constructor, evaluate arithmetic and generation checks were not changed.",
+    "Read the full final formatting delta, including the closure-block and trailing-comma changes. Independently reconstructed that exact patch from the successful tested-source archive and final files.",
+    "Independently matched the original logs and all eight tested-source ZIP members to the run receipt, and all six final sources to their final manifest and archive.",
+    "This reviewer did not compile, run tests, run a model/native artifact or execute the author's evidence validator."
+  ],
+  "static_findings": [
+    "The function rejects cell identity, encoder identity and both shape mismatches, but correctly permits different generations. Both full validated heads are retained immutably in the result.",
+    "row_range computes the actual cap-weight L1 radius and scaled bias in i128, then divides the signed endpoints once. Current cap=8S makes endpoints exact integers b +/- 8*sum(abs(w)).",
+    "The paired numerator is S*abs(delta_bias)+feature_cap*sum(abs(delta_weight)); checked positive ceil division yields the exact full-box algebraic maximum for the current cap. No separate 2/S rounding slack is introduced.",
+    "Full-domain flags conjunct every row's output range and use zero, rather than -8S, as the lower threshold for uncertainty. A false flag retains useful algebraic bounds and does not invent a successful output.",
+    "The abstention-gap bound adds the actual threshold difference to the uncertainty difference. Documentation preserves the integer boundary g >= D+1 for true and g <= -D for false; it does not promise the abstain bit from a score bound alone.",
+    "The implementation uses wide intermediates, bounded validated shapes and checked conversions. abs is taken after i128 conversion, and current source parameter limits keep its arguments away from i128::MIN.",
+    "The new materializer integration analyzes the actual decoded candidate. Its existing successful finite-input evaluation remains distinct from the newly demonstrated failure of the candidate's full-box condition."
+  ],
+  "actual_author_run": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence",
+      "--success-output",
+      "immediate"
+    ],
+    "host": "rog",
+    "return_code": 0,
+    "total": 517,
+    "passed": 517,
+    "skipped": 0,
+    "new_analysis_tests": 7,
+    "nextest_seconds": "9.411",
+    "outer_seconds": "32.85606798500521",
+    "receipt_bytes": 3323,
+    "receipt_sha256": "80cfe0facafce1d6d7fd794bff195a4638ec63c92219cf193b87521bb4aeca50",
+    "stderr_bytes": 218900,
+    "stderr_sha256": "cd0aa2a1d46ce100ad64ed55d1d8f18395586ef52311aa8a70e4e31ab2866951",
+    "tested_source_zip_bytes": 24920,
+    "tested_source_zip_sha256": "f632b585edea2515a89fb734d3907a863eda5be805ff01197fe8056760499c0d",
+    "actual_log_observations": {
+      "extrema": {
+        "vertices": 4,
+        "actual_max_difference_q24": [
+          11,
+          0,
+          1,
+          0
+        ],
+        "scope": "Both heads were evaluated at every signed two-dimensional vertex; all four rows' minima/maxima and differences were checked."
+      },
+      "rejection": {
+        "roles": [
+          0,
+          1,
+          2
+        ],
+        "parameter_delta_raw_q24": 1,
+        "feature_raw_q24": 134217728,
+        "base_endpoint_raw_q24": 134217728,
+        "candidate_mathematical_endpoint_raw_q24": 134217736,
+        "actual_candidate_result": "OutputRangeViolation"
+      },
+      "truncation": {
+        "asserted_cases": 9,
+        "features_raw_q24": [
+          -16777217,
+          -16777216,
+          -16777215,
+          -1,
+          0,
+          1,
+          16777215,
+          16777216,
+          16777217
+        ],
+        "scope": "Actual once-divided signed/bias outputs were checked against explicit expected integers."
+      },
+      "materialized_decoded_candidate": {
+        "base_full_domain": true,
+        "candidate_full_domain": false,
+        "candidate_actual_input_succeeded": true,
+        "action_algebraic_min_q24": -201326592,
+        "action_algebraic_max_q24": 201326592,
+        "action_difference_bound_q24": 67108864,
+        "base_digest": "043a15485fca1aad6ec50a50ead705d16e1e1c89ef2a4aa84adabc04137653fa",
+        "candidate_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe"
+      }
+    }
+  },
+  "post_test": {
+    "fix_exit_code": 0,
+    "fix_changed_source": false,
+    "fmt_exit_code": 0,
+    "diff_check_exit_code": 0,
+    "format_patch_bytes": 29811,
+    "format_patch_sha256": "7c095915da0f46e1ae0662f646c6e636cc41d51f2bca51c56dfb6f81a0676f3e",
+    "final_source_zip_bytes": 20607,
+    "final_source_zip_sha256": "f5b762b11d492b6af7aeac0898b3d17af83b7f1c491714432b4a9fc9512d3516",
+    "tests_rerun_after_format": false
+  },
+  "limits": [
+    "517 is this complete crate-suite total, not 517 new tests and not additive unique coverage with earlier 510/503 runs.",
+    "The endpoint examples, threshold example and decoded materializer fixture are synthetic numerical data. They establish no learned task gain, label truth or RSI.",
+    "The exact algebraic maximum concerns the full syntactically legal integer feature box. A concrete encoder may reach a smaller set; equal encoder identity alone does not prove cross-generation equal features.",
+    "If a head fails the full-domain flag, the algebraic result is not a promise of actual evaluate success. The materializer observation explicitly demonstrates this distinction.",
+    "The result does not identify a readout with a complete continuation value, validate a future sampling distribution, or grant publication/owner/selection/adoption authority."
+  ],
+  "reviewer_execution": {
+    "source_reads": true,
+    "hash_and_zip_checks": true,
+    "patch_reconstruction": true,
+    "rust_compile": false,
+    "rust_tests": false,
+    "author_validator": false,
+    "scientific_experiments": false,
+    "native_calls": 0,
+    "git_ref_changes": false
+  },
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "size": 17262,
+      "sha256": "c890a9ce7ef4974a378736fe21d2c80a1a90c6b5aa50bee3ba0043188322fc40",
+      "git_blob": "4fada2c14dfb70134631279c37e31e61d69dc49b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "size": 12394,
+      "sha256": "864228d56261c3b5f7a96ee39329f619d0890f130d299e57de224839b1588604",
+      "git_blob": "da1df404c04d6967f070272797e180768331fcd8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_analysis.rs",
+      "size": 8197,
+      "sha256": "c796570adedba95a05388ae781dd21190a4a2d687f620f33256a5fb85da8b4fe",
+      "git_blob": "157f132aef72e4ab21df3700843c8e9fca8f3872"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs",
+      "size": 14731,
+      "sha256": "ee360719a6ef66ac408326b6bc5d4fe0eb07e2be83467b525cc9fa042ed5829c",
+      "git_blob": "f580da351e498fa872890b8052211b9352e82f95"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "size": 18447,
+      "sha256": "7a8f23651294665d7f07aea5e108ddd3e72ba9f1b6c5675919823ce9bd88adc1",
+      "git_blob": "b604c2ce37a58920c7d7cc322a76c644888a2d5f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "size": 11157,
+      "sha256": "5e3e2e179fa5dab20dbc19e4789580b9eca11ddb2281dc6f2a6aac32d9e30095",
+      "git_blob": "be0b3f9702ae6362df97235196f04edc4ea0bcea"
+    }
+  ]
+}

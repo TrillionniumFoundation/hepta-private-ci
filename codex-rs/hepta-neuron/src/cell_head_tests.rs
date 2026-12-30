@@ -1,5 +1,7 @@
 use std::fmt::Debug;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 use crate::SharedEncoderDriver;
@@ -121,6 +123,18 @@ fn each_cell_gets_private_head_outputs_from_one_shared_feature_artifact() {
     assert_ne!(first.action_digest, second.action_digest);
     assert_eq!(first.cell_id, id("cell:0"));
     assert_eq!(second.cell_id, id("cell:1"));
+}
+
+#[test]
+fn canonical_head_bytes_preserve_the_existing_v1_digest_preimage() {
+    let head = head_for(id("cell:0"));
+    let bytes = head.canonical_bytes();
+    assert_eq!(bytes.len(), 247);
+    assert_eq!(Digest32::of_bytes(&bytes), head.head_digest());
+    assert_eq!(
+        head.head_digest().to_string(),
+        "8d3ba669c568bb8d9588a13b48d4cb6182514d56e4d1490010b36e7f4e0818be"
+    );
 }
 
 #[test]

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.cell-head-codec.observations.v1",
+  "source_log": "full_tests_v2/stderr.txt",
+  "source_log_identity": {
+    "size": 211871,
+    "sha256": "d5a740680ff2133d6a6b4615449b4aa783d11abc74a8c3a2019b2a41b712f5f8",
+    "git_blob": "a13a1c519f311d42cdacbc188f54596f133ba131"
+  },
+  "rust_observations": {
+    "roundtrip": {
+      "generation": 8,
+      "head_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe",
+      "bytes_hex": "68657074612e6e6575726f6e2e63656c6c2d686561642e7631000000000000001163656c6c3a6d6174657269616c697a657200000000000000087b686ec9787b9f5fe6a34149d6f457b1793761c6ac871a431a12feb61a2d8f63000000000000000200000000000000010000000001000000000000000000000600000000010000000000000000800000000000000000000000000000010000000000000000000000000000000000000000000000000000030000000000000000ffffffffffc000000000000000800000",
+      "action_logits_q24": [
+        10485760
+      ],
+      "value_q24": 0,
+      "uncertainty_q24": 8388608,
+      "old_batch_rejected": true
+    },
+    "allocation": {
+      "malformed_allocations_each": 0,
+      "malformed_cases": 207,
+      "malformed_requested_bytes_each": 0,
+      "schema": "hepta.cell-head-codec.allocation-probe.v1",
+      "valid_input_bytes": 201,
+      "valid_requested_bytes": 1870,
+      "valid_requests": 18
+    }
+  },
+  "independent_fixture_check": {
+    "bytes": 202,
+    "domain_bytes": 25,
+    "cell_id": "cell:materializer",
+    "generation": 8,
+    "encoder_digest": "7b686ec9787b9f5fe6a34149d6f457b1793761c6ac871a431a12feb61a2d8f63",
+    "input_width": 2,
+    "action_width": 1,
+    "threshold_q24": 16777216,
+    "weights_q24": [
+      16777216,
+      8388608,
+      0,
+      16777216,
+      0,
+      0
+    ],
+    "bias_q24": [
+      0,
+      -4194304,
+      8388608
+    ],
+    "features_q24": [
+      8388608,
+      4194304
+    ],
+    "independent_exact_outputs_q24": [
+      10485760,
+      0,
+      8388608
+    ],
+    "head_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe"
+  },
+  "scope": "Synthetic fixture; no owner, adoption, task-quality or RSI claim."
+}

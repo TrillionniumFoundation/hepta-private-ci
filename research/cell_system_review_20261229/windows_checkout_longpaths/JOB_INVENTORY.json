@@ -1,0 +1,3134 @@
+[
+  {
+    "workflow": "automation-taskflow-focused.yml",
+    "job": "focused",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "test",
+    "runs-on": "${{ matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "os": "xcode-27",
+          "target": "aarch64-apple-darwin"
+        },
+        {
+          "os": "macos-15-intel",
+          "target": "x86_64-apple-darwin"
+        },
+        {
+          "os": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        {
+          "os": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-musl"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "test-windows-shard",
+    "runs-on": "windows-latest",
+    "uses": null,
+    "matrix": {
+      "shard": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "test-windows",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "test-windows-native-main",
+    "runs-on": "windows-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "clippy",
+    "runs-on": "${{ matrix.runs_on || matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "os": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        {
+          "os": "xcode-27",
+          "target": "aarch64-apple-darwin"
+        },
+        {
+          "os": "windows-latest",
+          "target": "x86_64-pc-windows-msvc"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "bazel.yml",
+    "job": "verify-release-build",
+    "runs-on": "${{ matrix.runs_on || matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "os": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        {
+          "os": "xcode-27",
+          "target": "aarch64-apple-darwin"
+        },
+        {
+          "os": "windows-latest",
+          "target": "x86_64-pc-windows-msvc"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "blob-size-policy.yml",
+    "job": "check",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 1,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "scope",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "hepta-contract-gate",
+    "runs-on": null,
+    "uses": "./.github/workflows/hepta-contract-gate.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "bazel",
+    "runs-on": null,
+    "uses": "./.github/workflows/bazel.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "blob-size-policy",
+    "runs-on": null,
+    "uses": "./.github/workflows/blob-size-policy.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "cargo-deny",
+    "runs-on": null,
+    "uses": "./.github/workflows/cargo-deny.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "codespell",
+    "runs-on": null,
+    "uses": "./.github/workflows/codespell.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "repo-checks",
+    "runs-on": null,
+    "uses": "./.github/workflows/repo-checks.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "rust-ci",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "sdk",
+    "runs-on": null,
+    "uses": "./.github/workflows/sdk.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "hepta-scoped",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "shard": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "windows-scope-wal",
+    "runs-on": null,
+    "uses": "./.github/workflows/hepta-windows-scope-lane-wal.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "lightweight",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "blocking-ci.yml",
+    "job": "required",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "cargo-deny.yml",
+    "job": "cargo-deny",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "cla.yml",
+    "job": "cla",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "close-stale-contributor-prs.yml",
+    "job": "close-stale-contributor-prs",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "codespell.yml",
+    "job": "codespell",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hcsn-numerics.yml",
+    "job": "cpu",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@v4"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-algorithm-docs.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-algorithm-docs.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source for deterministic merge construction",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-architecture-convergence.yml",
+    "job": "qualification",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-architecture-convergence.yml",
+    "job": "required",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "hepta-artifact-storage.yml",
+    "job": "artifact-storage",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-assimilation-discovery.yml",
+    "job": "discovery",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source without credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-audit-remediation.yml",
+    "job": "rust-evaluation",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"synthetic-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-browser-agentd-composition.yml",
+    "job": "exact-composition",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-browser-servo-deployment-qualification.yml",
+    "job": "linux-target",
+    "runs-on": {
+      "group": "trillionnium-android-gpu",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64"
+      ]
+    },
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 2,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-browser-servo-worker-dev.yml",
+    "job": "worker-evidence",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-cns-embodiment.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-cns-embodiment.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "workspace-regression",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "engineering-sandbox",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "os-evidence",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "qualification",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "engineering-product-gate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-consolidated-source.yml",
+    "job": "engineering-product-evidence",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-contract-gate.yml",
+    "job": "contract",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-converged-learning.yml",
+    "job": "formatting",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"synthetic-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-converged-learning.yml",
+    "job": "qualification",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"synthetic-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout exact candidate without retained credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-converged-learning.yml",
+    "job": "qualification-result",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-deployment-handoff.yml",
+    "job": "inventory",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-development-docs.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-development-docs.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source for merge construction",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-diagnostic-source-export.yml",
+    "job": "export-exact-source",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-diagnostic-source-export.yml",
+    "job": "rust-policy-diagnostics",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-diagnostic-source-export.yml",
+    "job": "bazel-lock-diagnostics",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-diagnostic-source-export.yml",
+    "job": "python-sdk-diagnostics",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-diagnostic-source-export.yml",
+    "job": "python-format-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-durable-learning-roundtrip.yml",
+    "job": "roundtrip",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-gap-agentd-process.yml",
+    "job": "derived-projections",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-gap-agentd-process.yml",
+    "job": "owner-formatting",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-gap-agentd-process.yml",
+    "job": "catalog-admission",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-gap-agentd-process.yml",
+    "job": "process-qualification",
+    "runs-on": "${{ matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"merge-candidate\"]' || '[\"source-head\"]') }}",
+      "os": "${{ fromJSON('[\"ubuntu-24.04\",\"macos-15\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-gap-agentd-process.yml",
+    "job": "qualification-result",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-implementation-readiness.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-implementation-readiness.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source for deterministic merge construction",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-inference-maintenance.yml",
+    "job": "owner-regression",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-integration-diagnostics.yml",
+    "job": "source-preflight",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-integration-diagnostics.yml",
+    "job": "merge-diagnostics",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-intuition-qualification.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-intuition-qualification.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source for merge construction",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-kernel-evidence-qualification.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-kernel-evidence-qualification.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-knowledge-graph-qualification.yml",
+    "job": "qualification",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"base-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-b-truth.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-b-truth.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-d-semantic-conformance.yml",
+    "job": "semantic-contract",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-d-semantic-conformance.yml",
+    "job": "rust-package-contract",
+    "runs-on": "${{ matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "os": [
+        "ubuntu-24.04",
+        "macos-15",
+        "windows-2025"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-e-gap-closure.yml",
+    "job": "rust-closure",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-e-gap-closure.yml",
+    "job": "synthetic-merge",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-e-gap-closure.yml",
+    "job": "learning-eval-qualification",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-f-shadow-qualification.yml",
+    "job": "exact-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-lane-f-shadow-qualification.yml",
+    "job": "synthetic-merge",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-learning-ledger-durable.yml",
+    "job": "ledger",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source without credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-memory-retrieval-qualification-host.yml",
+    "job": "qualification-host",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-ndu-recursion.yml",
+    "job": "ndu",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source without credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-objective-admission.yml",
+    "job": "qualify",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-objective-product-composition.yml",
+    "job": "product-composition",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": "${{ fromJSON(github.event_name == 'pull_request' && '[\"source-head\",\"synthetic-merge\"]' || '[\"source-head\"]') }}"
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-offline-build-inputs.yml",
+    "job": "inputs",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-organ-implementation.yml",
+    "job": "neuron",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "lane": [
+        "source-head",
+        "synthetic-merge"
+      ],
+      "profile": [
+        {
+          "name": "Neuron",
+          "packages": "codex-hepta-neuron"
+        },
+        {
+          "name": "Hierarchy and live consumer",
+          "packages": "codex-hepta-control-plane codex-hepta-runtime"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source without credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-repository-integrity.yml",
+    "job": "workspace-preflight",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-repository-integrity.yml",
+    "job": "source-integrity",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-self-iteration-activation.yml",
+    "job": "repository-control",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-vnext-qualification.yml",
+    "job": "portable-product",
+    "runs-on": "${{ matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "os": [
+        "ubuntu-24.04",
+        "windows-latest"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-vnext-qualification.yml",
+    "job": "authbus-local-qualification",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-vnext-qualification.yml",
+    "job": "generated-and-locks",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hepta-windows-scope-lane-wal.yml",
+    "job": "windows-crash-tail",
+    "runs-on": "windows-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "hnmf-qualification.yml",
+    "job": "reference-closure",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "gather-duplicates-all",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "normalize-duplicates-all",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "gather-duplicates-open",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "normalize-duplicates-open",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "select-final",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-deduplicator.yml",
+    "job": "comment-on-issue",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-labeler.yml",
+    "job": "gather-labels",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-labeler.yml",
+    "job": "apply-labels",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-translator.yml",
+    "job": "translate-issue",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "issue-translator.yml",
+    "job": "apply-translation",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "lane-a-foundation.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "lane-a-foundation.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out source",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "memory-federation-v2-final-verify.yml",
+    "job": "source-head",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source head",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "memory-federation-v2-final-verify.yml",
+    "job": "merge-candidate",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact source for merge construction",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "openbao-compatibility.yml",
+    "job": "compatibility",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact candidate",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "postmerge-ci.yml",
+    "job": "rust-ci-full",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "postmerge-ci.yml",
+    "job": "v8-canary",
+    "runs-on": null,
+    "uses": "./.github/workflows/v8-canary.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "postmerge-ci.yml",
+    "job": "results",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "python-runtime-build.yml",
+    "job": "build-python-runtime",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "python-runtime-release.yml",
+    "job": "prepare-python-runtime",
+    "runs-on": null,
+    "uses": "./.github/workflows/python-runtime-build.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "python-runtime-release.yml",
+    "job": "publish-python-runtime",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "python-sdk-release.yml",
+    "job": "resolve-python-release",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "python-sdk-release.yml",
+    "job": "prepare-python-runtime",
+    "runs-on": null,
+    "uses": "./.github/workflows/python-runtime-build.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "python-sdk-release.yml",
+    "job": "publish-python-runtime",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "python-sdk-release.yml",
+    "job": "build-python-sdk",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "python-sdk-release.yml",
+    "job": "publish-python-sdk",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "r2-release.yml",
+    "job": "publish",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "repo-checks.yml",
+    "job": "build-test",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "repo-checks.yml",
+    "job": "native-paths",
+    "runs-on": "${{ matrix.os }}",
+    "uses": null,
+    "matrix": {
+      "os": [
+        "ubuntu-24.04",
+        "windows-latest",
+        "xcode-27"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full-nextest-platform.yml",
+    "job": "archive",
+    "runs-on": "${{ inputs.archive_runner_group != '' && fromJSON(format('{{\"group\":\"{0}\",\"labels\":\"{1}\"}}', inputs.archive_runner_group, inputs.archive_runner_labels)) || inputs.archive_runner != '' && inputs.archive_runner || inputs.runner_group != '' && fromJSON(format('{{\"group\":\"{0}\",\"labels\":\"{1}\"}}', inputs.runner_group, inputs.runner_labels)) || inputs.runner }}",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full-nextest-platform.yml",
+    "job": "shard",
+    "runs-on": "${{ inputs.runner_group != '' && fromJSON(format('{{\"group\":\"{0}\",\"labels\":\"{1}\"}}', inputs.runner_group, inputs.runner_labels)) || inputs.runner }}",
+    "uses": null,
+    "matrix": {
+      "shard": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full-nextest-platform.yml",
+    "job": "result",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "general",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "cargo_shear",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "argument_comment_lint_package",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "argument_comment_lint_prebuilt",
+    "runs-on": "${{ matrix.runs_on || matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "name": "Linux",
+          "runner": "ubuntu-24.04"
+        },
+        {
+          "name": "macOS",
+          "runner": "macos-15"
+        },
+        {
+          "name": "Windows",
+          "runner": "windows-latest"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "lint_build",
+    "runs-on": "${{ matrix.runs_on || matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "macos-15",
+          "target": "aarch64-apple-darwin",
+          "profile": "dev"
+        },
+        {
+          "runner": "macos-15",
+          "target": "x86_64-apple-darwin",
+          "profile": "dev"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-musl",
+          "profile": "dev"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-gnu",
+          "profile": "dev"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "target": "aarch64-unknown-linux-musl",
+          "profile": "dev"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "target": "aarch64-unknown-linux-gnu",
+          "profile": "dev"
+        },
+        {
+          "runner": "windows-latest",
+          "target": "x86_64-pc-windows-msvc",
+          "profile": "dev"
+        },
+        {
+          "runner": "windows-11-arm",
+          "target": "aarch64-pc-windows-msvc",
+          "profile": "dev"
+        },
+        {
+          "runner": "macos-15",
+          "target": "aarch64-apple-darwin",
+          "profile": "release"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-musl",
+          "profile": "release"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "target": "aarch64-unknown-linux-musl",
+          "profile": "release"
+        },
+        {
+          "runner": "windows-latest",
+          "target": "x86_64-pc-windows-msvc",
+          "profile": "release"
+        },
+        {
+          "runner": "windows-11-arm",
+          "target": "aarch64-pc-windows-msvc",
+          "profile": "release"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "tests_macos_aarch64",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full-nextest-platform.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "tests_linux_x64_remote",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full-nextest-platform.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "tests_linux_arm64",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full-nextest-platform.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "tests_windows_x64",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full-nextest-platform.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "tests_windows_arm64",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-ci-full-nextest-platform.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci-full.yml",
+    "job": "results",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "changed",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "workspace_manifest",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "general",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "benchmark_smoke",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "cargo_shear",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "argument_comment_lint_package",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-ci.yml",
+    "job": "results",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release-argument-comment-lint.yml",
+    "job": "skip",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release-argument-comment-lint.yml",
+    "job": "build",
+    "runs-on": "${{ matrix.runs_on || matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "macos-15-xlarge",
+          "target": "aarch64-apple-darwin",
+          "archive_name": "argument-comment-lint-aarch64-apple-darwin.tar.gz",
+          "lib_name": "libargument_comment_lint@nightly-2025-09-18-aarch64-apple-darwin.dylib",
+          "runner_binary": "argument-comment-lint",
+          "cargo_dylint_binary": "cargo-dylint"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-gnu",
+          "archive_name": "argument-comment-lint-x86_64-unknown-linux-gnu.tar.gz",
+          "lib_name": "libargument_comment_lint@nightly-2025-09-18-x86_64-unknown-linux-gnu.so",
+          "runner_binary": "argument-comment-lint",
+          "cargo_dylint_binary": "cargo-dylint"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "target": "aarch64-unknown-linux-gnu",
+          "archive_name": "argument-comment-lint-aarch64-unknown-linux-gnu.tar.gz",
+          "lib_name": "libargument_comment_lint@nightly-2025-09-18-aarch64-unknown-linux-gnu.so",
+          "runner_binary": "argument-comment-lint",
+          "cargo_dylint_binary": "cargo-dylint"
+        },
+        {
+          "runner": "windows-x64",
+          "target": "x86_64-pc-windows-msvc",
+          "archive_name": "argument-comment-lint-x86_64-pc-windows-msvc.zip",
+          "lib_name": "argument_comment_lint@nightly-2025-09-18-x86_64-pc-windows-msvc.dll",
+          "runner_binary": "argument-comment-lint.exe",
+          "cargo_dylint_binary": "cargo-dylint.exe",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-prepare.yml",
+    "job": "prepare",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-windows.yml",
+    "job": "build-windows-binaries",
+    "runs-on": "${{ matrix.runs_on }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "windows-x64",
+          "target": "x86_64-pc-windows-msvc",
+          "bundle": "primary",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        },
+        {
+          "runner": "windows-arm64",
+          "target": "aarch64-pc-windows-msvc",
+          "bundle": "primary",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-arm64"
+          }
+        },
+        {
+          "runner": "windows-x64",
+          "target": "x86_64-pc-windows-msvc",
+          "bundle": "helpers",
+          "binaries": "codex-windows-sandbox-setup codex-command-runner codex-fs-helper",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        },
+        {
+          "runner": "windows-arm64",
+          "target": "aarch64-pc-windows-msvc",
+          "bundle": "helpers",
+          "binaries": "codex-windows-sandbox-setup codex-command-runner codex-fs-helper",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-arm64"
+          }
+        },
+        {
+          "runner": "windows-x64",
+          "target": "x86_64-pc-windows-msvc",
+          "bundle": "app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        },
+        {
+          "runner": "windows-arm64",
+          "target": "aarch64-pc-windows-msvc",
+          "bundle": "app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-arm64"
+          }
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-windows.yml",
+    "job": "build-windows-symbols",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": {
+      "target": [
+        "aarch64-pc-windows-msvc",
+        "x86_64-pc-windows-msvc"
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-windows.yml",
+    "job": "build-windows",
+    "runs-on": "${{ matrix.runs_on }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "windows-x64",
+          "target": "x86_64-pc-windows-msvc",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        },
+        {
+          "runner": "windows-x64",
+          "target": "aarch64-pc-windows-msvc",
+          "runs_on": {
+            "group": "${{ github.event.repository.name }}-runners",
+            "labels": "${{ github.event.repository.name }}-windows-x64"
+          }
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-zsh.yml",
+    "job": "metadata",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release-zsh.yml",
+    "job": "linux",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "ubuntu-24.04",
+          "target": "x86_64-unknown-linux-musl",
+          "variant": "ubuntu-24.04",
+          "image": "ubuntu:24.04",
+          "archive_name": "codex-zsh-x86_64-unknown-linux-musl.tar.gz"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "target": "aarch64-unknown-linux-musl",
+          "variant": "ubuntu-24.04",
+          "image": "arm64v8/ubuntu:24.04",
+          "archive_name": "codex-zsh-aarch64-unknown-linux-musl.tar.gz"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 1,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-zsh.yml",
+    "job": "darwin",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "macos-15-large",
+          "target": "x86_64-apple-darwin",
+          "variant": "macos-15",
+          "archive_name": "codex-zsh-x86_64-apple-darwin.tar.gz"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "target": "aarch64-apple-darwin",
+          "variant": "macos-15",
+          "archive_name": "codex-zsh-aarch64-apple-darwin.tar.gz"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 1,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release-zsh.yml",
+    "job": "publish-release",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "tag-check",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "build",
+    "runs-on": "${{ matrix.runs_on || matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "macos-15-xlarge",
+          "target": "aarch64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "aarch64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "build_dmg": "true"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "target": "aarch64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "aarch64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "target": "x86_64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "x86_64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "build_dmg": "true"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "target": "x86_64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "x86_64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        },
+        {
+          "runner": "${{ github.event.repository.name }}-linux-x64-xl",
+          "target": "x86_64-unknown-linux-musl",
+          "bundle": "primary",
+          "artifact_name": "x86_64-unknown-linux-musl",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy bwrap",
+          "build_dmg": "false"
+        },
+        {
+          "runner": "${{ github.event.repository.name }}-linux-x64-xl",
+          "target": "x86_64-unknown-linux-musl",
+          "bundle": "app-server",
+          "artifact_name": "x86_64-unknown-linux-musl-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        },
+        {
+          "runner": "${{ github.event.repository.name }}-linux-arm64",
+          "target": "aarch64-unknown-linux-musl",
+          "bundle": "primary",
+          "artifact_name": "aarch64-unknown-linux-musl",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy bwrap",
+          "build_dmg": "false"
+        },
+        {
+          "runner": "${{ github.event.repository.name }}-linux-arm64",
+          "target": "aarch64-unknown-linux-musl",
+          "bundle": "app-server",
+          "artifact_name": "aarch64-unknown-linux-musl-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "sign-macos-binaries",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "aarch64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy"
+        },
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "aarch64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "x86_64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "x86_64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "package-macos",
+    "runs-on": "macos-15-xlarge",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "aarch64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "build_dmg": "true"
+        },
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "aarch64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "x86_64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "build_dmg": "true"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "x86_64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "build_dmg": "false"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "sign-macos-dmg",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "target": "aarch64-apple-darwin",
+          "artifact_name": "aarch64-apple-darwin"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "artifact_name": "x86_64-apple-darwin"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "finalize-macos",
+    "runs-on": "macos-15-xlarge",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "aarch64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "verify_dmg": "true"
+        },
+        {
+          "target": "aarch64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "aarch64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "verify_dmg": "false"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "primary",
+          "artifact_name": "x86_64-apple-darwin",
+          "binaries": "codex codex-code-mode-host codex-responses-api-proxy",
+          "verify_dmg": "true"
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "bundle": "app-server",
+          "artifact_name": "x86_64-apple-darwin-app-server",
+          "binaries": "codex-app-server codex-code-mode-host",
+          "verify_dmg": "false"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "build-windows",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-release-windows.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "argument-comment-lint-release-assets",
+    "runs-on": null,
+    "uses": "./.github/workflows/rust-release-argument-comment-lint.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "release",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "publish-r2-assets",
+    "runs-on": null,
+    "uses": "./.github/workflows/r2-release.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "publish-r2",
+    "runs-on": null,
+    "uses": "./.github/workflows/r2-release.yml",
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "publish-dotslash",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "publish-npm",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "deploy-dev-website",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "winget",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rust-release.yml",
+    "job": "update-branch",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "rusty-v8-release.yml",
+    "job": "metadata",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rusty-v8-release.yml",
+    "job": "build",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64",
+          "sandbox": "false",
+          "target": "x86_64-unknown-linux-gnu",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64",
+          "sandbox": "true",
+          "target": "x86_64-unknown-linux-gnu",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64",
+          "sandbox": "false",
+          "target": "aarch64-unknown-linux-gnu",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64",
+          "sandbox": "true",
+          "target": "aarch64-unknown-linux-gnu",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "bazel_config": "ci-macos",
+          "platform": "macos_amd64",
+          "sandbox": "false",
+          "target": "x86_64-apple-darwin",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "bazel_config": "ci-macos",
+          "platform": "macos_amd64",
+          "sandbox": "true",
+          "target": "x86_64-apple-darwin",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "bazel_config": "ci-macos",
+          "platform": "macos_arm64",
+          "sandbox": "false",
+          "target": "aarch64-apple-darwin",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "macos-15-xlarge",
+          "bazel_config": "ci-macos",
+          "platform": "macos_arm64",
+          "sandbox": "true",
+          "target": "aarch64-apple-darwin",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64_musl",
+          "sandbox": "false",
+          "target": "x86_64-unknown-linux-musl",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64_musl",
+          "sandbox": "false",
+          "target": "aarch64-unknown-linux-musl",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64_musl",
+          "sandbox": "true",
+          "target": "x86_64-unknown-linux-musl",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64_musl",
+          "sandbox": "true",
+          "target": "aarch64-unknown-linux-musl",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rusty-v8-release.yml",
+    "job": "build-windows-source",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "windows-2022",
+          "target": "x86_64-pc-windows-msvc"
+        },
+        {
+          "runner": "windows-2022",
+          "target": "aarch64-pc-windows-msvc"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      },
+      {
+        "index": 2,
+        "name": "Check out upstream rusty_v8",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "rusty-v8-release.yml",
+    "job": "publish-release",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "sdk.yml",
+    "job": "python-sdk",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "sdk.yml",
+    "job": "sdks",
+    "runs-on": "ubuntu-24.04",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Checkout repository",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "self-hosted-desktop-availability.yml",
+    "job": "runner-probe",
+    "runs-on": {
+      "group": "trillionnium-android-gpu",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64"
+      ]
+    },
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "self-hosted-fleet-availability.yml",
+    "job": "rog",
+    "runs-on": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "rog"
+    ],
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "self-hosted-fleet-availability.yml",
+    "job": "pocket4",
+    "runs-on": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "pocket4"
+    ],
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "self-hosted-fleet-availability.yml",
+    "job": "macbook",
+    "runs-on": [
+      "self-hosted",
+      "macOS",
+      "ARM64",
+      "macbook"
+    ],
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": []
+  },
+  {
+    "workflow": "trillionnium-os-attestation-handoff-check.yml",
+    "job": "verify-handoff",
+    "runs-on": "ubuntu-24.04-arm",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": "Check out exact pull-request head without credentials",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "v8-canary.yml",
+    "job": "metadata",
+    "runs-on": "ubuntu-latest",
+    "uses": null,
+    "matrix": null,
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "v8-canary.yml",
+    "job": "build",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64",
+          "sandbox": "false",
+          "target": "x86_64-unknown-linux-gnu",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64",
+          "sandbox": "true",
+          "target": "x86_64-unknown-linux-gnu",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64",
+          "sandbox": "false",
+          "target": "aarch64-unknown-linux-gnu",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64",
+          "sandbox": "true",
+          "target": "aarch64-unknown-linux-gnu",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "macos-15-intel",
+          "bazel_config": "ci-macos",
+          "platform": "macos_amd64",
+          "sandbox": "false",
+          "target": "x86_64-apple-darwin",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "macos-15-intel",
+          "bazel_config": "ci-macos",
+          "platform": "macos_amd64",
+          "sandbox": "true",
+          "target": "x86_64-apple-darwin",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "macos-15",
+          "bazel_config": "ci-macos",
+          "platform": "macos_arm64",
+          "sandbox": "false",
+          "target": "aarch64-apple-darwin",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "macos-15",
+          "bazel_config": "ci-macos",
+          "platform": "macos_arm64",
+          "sandbox": "true",
+          "target": "aarch64-apple-darwin",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64_musl",
+          "sandbox": "false",
+          "target": "x86_64-unknown-linux-musl",
+          "v8_cpu": "x64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04",
+          "bazel_config": "ci-v8",
+          "platform": "linux_amd64_musl",
+          "sandbox": "true",
+          "target": "x86_64-unknown-linux-musl",
+          "v8_cpu": "x64",
+          "variant": "ptrcomp-sandbox"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64_musl",
+          "sandbox": "false",
+          "target": "aarch64-unknown-linux-musl",
+          "v8_cpu": "arm64",
+          "variant": "release"
+        },
+        {
+          "runner": "ubuntu-24.04-arm",
+          "bazel_config": "ci-v8",
+          "platform": "linux_arm64_musl",
+          "sandbox": "true",
+          "target": "aarch64-unknown-linux-musl",
+          "v8_cpu": "arm64",
+          "variant": "ptrcomp-sandbox"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  },
+  {
+    "workflow": "v8-canary.yml",
+    "job": "build-windows-source",
+    "runs-on": "${{ matrix.runner }}",
+    "uses": null,
+    "matrix": {
+      "include": [
+        {
+          "runner": "windows-2025",
+          "target": "x86_64-pc-windows-msvc"
+        },
+        {
+          "runner": "windows-2025",
+          "target": "aarch64-pc-windows-msvc"
+        }
+      ]
+    },
+    "checkout_steps": [
+      {
+        "index": 0,
+        "name": null,
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      },
+      {
+        "index": 3,
+        "name": "Check out upstream rusty_v8",
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ]
+  }
+]

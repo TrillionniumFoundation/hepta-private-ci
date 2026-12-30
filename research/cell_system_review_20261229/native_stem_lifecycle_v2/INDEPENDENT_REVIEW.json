@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.hcsn.managed-phase.independent-read-review.v1",
+  "date": "2026-12-29",
+  "reviewer": "cell_architecture_audit",
+  "review_mode": "Read source, frozen wrapper, old-to-new diff, counterexample log, and existing execution artifacts; no native/test/qualification re-execution.",
+  "source_and_evidence_files": {
+    "tools/hcsn/native_stem_20261229/session_v2.py": {
+      "sha256": "f6fe761a17d3a41ad8b13090ee70ff754509768a853c29d68ab6343694b62460",
+      "bytes": 16712
+    },
+    "tools/hcsn/native_stem_20261229/test_session_v2.py": {
+      "sha256": "5150dfc10419e103d4b6b3c8a1b0e44eb49619f8d0218fbe9b628236ad63fe1c",
+      "bytes": 14197
+    },
+    "tools/hcsn/native_stem_20261229/qualify_session_v2.py": {
+      "sha256": "555c122e9083d612702ec2285b4a5acc2a3ed7c2e914354fe0ec0f3717e0a445",
+      "bytes": 12615
+    },
+    "tools/hcsn/native_stem_20261229/state.py": {
+      "sha256": "844cfc64faf24a5df92d8874875d7e8c30ad2b8604bcc76c1666de9ecc521f0d",
+      "bytes": 13377
+    },
+    "tools/hcsn/foundation_20261227/hia_phase_operator.py": {
+      "sha256": "97dde998d2218f29d33a57f532384c4ca18576855fa95478835b19076674deca",
+      "bytes": 8343
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/history/session_v2.initial.py": {
+      "sha256": "da60953df196bb7f7e1473b85c6aeaf9f8ba204f06ae90d3df61ca647716106c",
+      "bytes": 16708
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/history/test_session_v2.initial.py": {
+      "sha256": "ece40b3d43349a0996a692cca77bea6b0c815f2a83d04d341f96de1c8aa04275",
+      "bytes": 12415
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/review_counterexample_v1/RESULT.json": {
+      "sha256": "e8c5759f79aa38336d40c3d1fe0c7e79b6def7714b201137dcf898bf0c626a5e",
+      "bytes": 527
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/review_counterexample_v1/unittest.log": {
+      "sha256": "37a92a5ce46bfdaa819b8fed7e7694ebedbba1ae632eb6d4c7450a70514cdf72",
+      "bytes": 901
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v1/RESULT.json": {
+      "sha256": "f7004edf9c7227288fcc6424e9a4355e744b900035b3c0f0c53207e0955bbfcb",
+      "bytes": 1131
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_migration_run_v1/RESULT.json": {
+      "sha256": "bf3f142c224fa29939202b85205282a6734e52735a43d25afe356bdcbe46a0de",
+      "bytes": 15776
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v2/RESULT.json": {
+      "sha256": "254626ae837ccc5cb8b01dfc80afbff2ed9ce89eb2672689bc210007a1649fa4",
+      "bytes": 1232
+    },
+    "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_migration_run_v2/RESULT.json": {
+      "sha256": "47ec9707e21c251626e1d56338de2fb118f44ade588ad50c6325a1b5741e3a40",
+      "bytes": 15774
+    }
+  },
+  "finding": {
+    "id": "session-v2-post-return-validation-close",
+    "initial_source_sha256": "da60953df196bb7f7e1473b85c6aeaf9f8ba204f06ae90d3df61ca647716106c",
+    "initial_location": "session_v2.py:357-365",
+    "description": "The additional _output_words validation was outside the exception handler that closes the session. A rejected returned state did not commit but retained an open session and native image.",
+    "status": "closed",
+    "fixed_source_sha256": "f6fe761a17d3a41ad8b13090ee70ff754509768a853c29d68ab6343694b62460",
+    "fixed_location": "session_v2.py:357-365",
+    "fix": "Validation is now inside the same try/except as the native step. The finally table check remains.",
+    "counterexample": {
+      "actual_native_call_before_injected_invalid_output": true,
+      "driver_source_sha256": "da60953df196bb7f7e1473b85c6aeaf9f8ba204f06ae90d3df61ca647716106c",
+      "errors": 0,
+      "expected_test_failure_reproduced": true,
+      "failures": 1,
+      "log_sha256": "37a92a5ce46bfdaa819b8fed7e7694ebedbba1ae632eb6d4c7450a70514cdf72",
+      "schema": "hepta.hcsn.managed-phase-output-rejection-before-fix.v1",
+      "skipped": 0,
+      "test_cleanup_closes_session": true,
+      "test_source_sha256": "5150dfc10419e103d4b6b3c8a1b0e44eb49619f8d0218fbe9b628236ad63fe1c",
+      "tests_run": 1,
+      "wall_ns": 5221885
+    },
+    "regression_scope": "One actual native call returns, then the test injects an out-of-domain x with a consistent margin. The guard rejects; old state/cursor remain, one dlclose removes mappings, and further checkpointing is rejected."
+  },
+  "reviewed_invariants": [
+    "Caller-held checkpoint digest and session/branch/generation/cursor are validated before constructing _ManagedPhase.",
+    "Normal restore rejects the retained-v1 driver. Explicit migration admits exactly the retained driver SHA and otherwise identical kernel/profile/table/wrapper binding.",
+    "Migration changes branch, increments generation by one, records the original independent reference as forked_from, and preserves state, last eight outputs, cursor and session identity.",
+    "Session and native lifetime RLocks use a consistent call order. Close waits for active public calls; handles are detached before exactly-once dlclose and temporary cleanup.",
+    "Post-load symbol failures and native exceptions share cleanup. No numerical Python fallback was added.",
+    "Original v1 driver/wrapper bytes and the initial v2 driver/test snapshots are retained with distinct hashes."
+  ],
+  "artifact_checks": {
+    "performed": "Read-only SHA, count and complete trace/checkpoint comparisons against the existing results.",
+    "initial_tests_reported": 9,
+    "initial_test_returned_native_calls_reported": 3,
+    "initial_workers_reported": 16,
+    "initial_worker_returned_native_calls_reported": 384,
+    "final_tests_reported": 10,
+    "final_test_returned_native_calls_reported": 4,
+    "final_workers_reported": 16,
+    "final_worker_returned_native_calls_reported": 384,
+    "final_managed_calls_reported": 256,
+    "final_legacy_reference_calls_reported": 128,
+    "full_eight_word_traces_equal": true,
+    "new_driver_final_checkpoint_bytes_equal": true,
+    "all_workers_in_this_v2_qualification_are_local": true,
+    "cloud_label_means_retained_colab_checkpoint_origin": true
+  },
+  "reviewer_execution_counts": {
+    "native_calls": 0,
+    "test_runs": 0,
+    "qualification_runs": 0,
+    "HIA_proof_runs": 0
+  },
+  "remaining_blocking_findings": [],
+  "limits": [
+    "Only the retained Linux x86_64 fixed-Q24 phase and research-local lifecycle are covered.",
+    "This review does not establish canonical floating-point stem equivalence or independent native refinement.",
+    "The v2 qualification is local migration/restart using retained Colab-origin input, not a fresh v2 cross-host run.",
+    "No owner/adoption authority, runtime slot, weights, general learning or RSI-improvement claim is added."
+  ]
+}

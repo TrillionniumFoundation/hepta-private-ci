@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.pendigits.official-to-pen8raw1-check.v1",
+  "scope": "This run deterministically reconstructs a packet from the official CSV; it is not recovery or fabrication of a historical file. No model or predictions executed.",
+  "input": {
+    "path": "/home/qian-qi/work/hepta-pendigits-official-1596-v1/pendigits.tes",
+    "bytes": 234366,
+    "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+  },
+  "format": "ASCII CSV has exactly 17 unsigned decimal columns; columns 1..16 are coordinate u8 0..100, column 17 is original true digit label 0..9. Original row order is retained.",
+  "true_label_rule": "Only range/field validation of original column 17; labels are omitted from PEN8RAW1. No label counts, model selection or scientific quality measurement.",
+  "rows": 3498,
+  "packet": {
+    "format": "PEN8RAW1 (8 ASCII bytes) + little-endian u32 row count + row-major 16 coordinate u8 per row",
+    "bytes": 55980,
+    "sha256": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+    "historical_expected_sha256": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+    "matches_historical_digest": true
+  },
+  "historical_reader": {
+    "commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+    "git_blob": "c7f20c58748e950ba6cd55e512672c3285c519ff"
+  },
+  "model_execution": false
+}

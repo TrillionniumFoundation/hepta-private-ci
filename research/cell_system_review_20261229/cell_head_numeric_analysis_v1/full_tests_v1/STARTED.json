@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.cell-head-analysis.test-run.v1",
+  "base_commit": "76985a647e30fd2144ee9ae471a1fa606c22fe4c",
+  "host": "rog",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "cwd": "/var/tmp/hepta-rsi-1596-recovery/head-numeric-76985/codex-rs",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "-p",
+    "codex-hepta-intelligence",
+    "--success-output",
+    "immediate"
+  ],
+  "settings": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target"
+  },
+  "path_prefix": "/home/qian-qi/.cargo/bin",
+  "started_at_utc": "2026-12-30T00:23:39.529517+00:00",
+  "source_records": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "size": 17116,
+      "sha256": "bf91232168675751c060218c92f6c007535f52ffd983969dbde2f04fe271c87c",
+      "git_blob": "ac023d0a7e90ce2bd2a54187382e6f12c92beb81"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "size": 12394,
+      "sha256": "864228d56261c3b5f7a96ee39329f619d0890f130d299e57de224839b1588604",
+      "git_blob": "da1df404c04d6967f070272797e180768331fcd8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_analysis.rs",
+      "size": 7878,
+      "sha256": "5cd5ec0d8fdd4d0d81d8e3d22c3cf1ce7f17f993be1c515432a3e27d4c75e461",
+      "git_blob": "57b8f34bfbced6b379a7bd3e71b10ca3d343f5e6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs",
+      "size": 12077,
+      "sha256": "e4639f32388b5f8e1e833a5cfce71fb0561862ca2dd86c6778e34bc1368f271d",
+      "git_blob": "a24925973ba58c71d085241c7b88f9d2535b76a5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "size": 18447,
+      "sha256": "7a8f23651294665d7f07aea5e108ddd3e72ba9f1b6c5675919823ce9bd88adc1",
+      "git_blob": "b604c2ce37a58920c7d7cc322a76c644888a2d5f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "size": 11157,
+      "sha256": "5e3e2e179fa5dab20dbc19e4789580b9eca11ddb2281dc6f2a6aac32d9e30095",
+      "git_blob": "be0b3f9702ae6362df97235196f04edc4ea0bcea"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_codec.rs",
+      "size": 5181,
+      "sha256": "b799d314dacc6a25477d08957765e99cec40ad4812537ec13d5b339ae60888c9",
+      "git_blob": "837aa29ce99de402a0cbb1a1150ef9cc54a7487a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate.rs",
+      "size": 7903,
+      "sha256": "60a9d1d460cc3430cfedf78f46e3898f8f77a0f09446021b57fa4b862ee8d9ca",
+      "git_blob": "3a4ee86d40ba7722c463a5f5ab0ada46292f9139"
+    }
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "just": "just 1.58.0"
+}

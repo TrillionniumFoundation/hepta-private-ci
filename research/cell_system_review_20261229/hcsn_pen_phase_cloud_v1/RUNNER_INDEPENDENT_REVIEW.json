@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.hcsn-pen-phase.private-runner-independent-review.v1",
+  "reviewer": "neuroscience_research",
+  "status": "no_observed_blocker_in_scoped_static_review",
+  "stage": "actual source read before author final format binding",
+  "sources": [
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/run_private.py",
+      "bytes": 12693,
+      "sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/package.py",
+      "bytes": 8046,
+      "sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d"
+    },
+    {
+      "path": "tools/hcsn/rust_private_runner_20261229/test_run_private.py",
+      "bytes": 6525,
+      "sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f"
+    }
+  ],
+  "protocol": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_ablation_v1/trace_sharding_v1/TRACE_PARTS_PROTOCOL_ZH.md",
+    "bytes": 4697,
+    "sha256": "4cbcbd0487391dab3817af44731e66ff07c366db96ecf9806838d90ff35f87ae",
+    "git_sha": "67728a2fcebb1b47a5010b22f99d781177091f0a"
+  },
+  "method": [
+    "Read all three Python sources without importing or executing them.",
+    "Read the actual final Rust example main and final trace-part protocol.",
+    "Checked invocation, output byte formulas, row order, metadata and failure retention against those sources."
+  ],
+  "findings": [
+    {
+      "id": "input_pins",
+      "result": "package checks exact build receipt and binary, caller model pin, explicit provenance, and public official test bytes; run checks task-bound private input declaration and all original input lengths and SHA256 before Popen, then checks original inputs again after success.",
+      "limits": "File digests and local declarations bind bytes; they do not independently establish an external execution or dataset licensing claim."
+    },
+    {
+      "id": "five_arguments",
+      "result": "The generated argv passes MODEL, MODEL_SHA256, TEST_CSV, TEST_SHA256, OUTPUT_DIRECTORY in the actual frozen Rust entry order."
+    },
+    {
+      "id": "output_layout",
+      "result": "PREDICTIONS.bin is 12 + 3498*706 = 2469600 bytes. The seven trace files use 12-byte HCPABT01 headers and 5380-byte complete records: six 512-row parts of 2754572 bytes and one 426-row part of 2291892 bytes. Header counts and each original global row index are checked."
+    },
+    {
+      "id": "report_binding",
+      "result": "check_outputs checks RESULT schema, model/test pins, 3498 rows and production parity rows, zero training/native-HIA counts, and exact seven filename/first_row/rows/bytes entries. It hashes every declared output; each is below the unchanged 4 MiB per-file cap."
+    },
+    {
+      "id": "one_attempt_failure_retention",
+      "result": "Only one Popen exists. Nonzero return and timeout remain failed; timeout kills and waits for that same child. Spawn errors do not mark the program started. The finally path records presence, byte count and digest of remaining originals including partial outputs; it neither rewrites scientific outputs nor retries the model."
+    },
+    {
+      "id": "static_binary_scope",
+      "result": "The bounded ELF parser checks ELF64 little-endian x86_64, executable entry, no INTERP, no NEEDED and no symbol-version dependency metadata. The runtime checks the installed Linux/CPU600 resource and affinity conditions.",
+      "limits": "These are narrow compatibility and input-boundary checks, not a machine-code proof or isolation guarantee."
+    },
+    {
+      "id": "unit_test_scope",
+      "result": "All seven test definitions were read. The ELF structures are non-executed byte fixtures; subprocess/model/environment paths are mocked for failure-boundary tests.",
+      "limits": "The author-reported seven passed tests were not rerun by this reviewer; this record does not independently validate their execution receipt."
+    }
+  ],
+  "limits": [
+    "No Rust compile, Python unit test, model inference, cloud plan, dispatch or scientific program was executed for this review.",
+    "The returned JSON statistics and floating values are not independently recomputed by the loader; the intended evidence is a frozen successful program plus original output collection and later read-only analysis.",
+    "check_outputs checks the critical record layout and part identity fields, not every descriptive trace_format or part.format string. The exact frozen binary and protocol define those strings.",
+    "Partial named outputs can remain after failure. Success requires the complete successful receipt and complete verified output set; file presence alone is not completion.",
+    "Concurrent hostile same-host mutation, process termination before finally, disk/resource failure while writing EXECUTION.json and external provider provenance are outside this scoped review.",
+    "Later formatting or source edits require an explicit byte/diff binding; this review binds only the listed three source identities.",
+    "No training, quality improvement, owner authority, timing benefit or RSI conclusion is established."
+  ],
+  "scientific_executions_by_reviewer": 0,
+  "tests_executed_by_reviewer": 0
+}

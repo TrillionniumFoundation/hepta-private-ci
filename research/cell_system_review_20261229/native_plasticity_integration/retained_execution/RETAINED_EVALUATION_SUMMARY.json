@@ -1,0 +1,99 @@
+{
+  "all_512_native_and_vm_observations_agree": true,
+  "artifacts": {
+    "cost_ledger": {
+      "gzip_bytes": 343156,
+      "gzip_path": "cost_ledger.json.gz",
+      "gzip_sha256": "c81983eb3e2e7269b0dd145617510133501bedbe61106a527322e0611fa91c64",
+      "raw_bytes": 1501776,
+      "raw_sha256": "88d1cdd26260ea0bfcfacb4ba4f33dfeb62953ea2fc3116deb055b0917b20e00"
+    },
+    "measurements": {
+      "gzip_bytes": 31033,
+      "gzip_path": "measurements.json.gz",
+      "gzip_sha256": "d7693416bc420bc245857a67d5f25872db38586985c98e5d6f1be14ebe8ab024",
+      "raw_bytes": 1925145,
+      "raw_sha256": "4ef46da88188b996563ff46d82374cab3c46f4d2172d961eb8bfb897bb80da6f"
+    }
+  },
+  "baseline_value": "13728",
+  "candidate_value": "13728",
+  "context": {
+    "id": "ctx-1cf4765703b442228e54440a2bc7e311",
+    "sha256": "1cb19c738e85644e8fff96ae99b125d070253ad5ee1e74a405fce7d4e2a2727c"
+  },
+  "cost_entry_attribution": {
+    "all_entries_attributable_to_this_task": false,
+    "entries": 6772,
+    "matching_context_entries": 4,
+    "matching_context_tool_counts": {
+      "hia_candidate": 1,
+      "hia_emit": 1,
+      "hia_verify": 2
+    },
+    "other_context_entries": 0,
+    "unscoped_entries": 6768
+  },
+  "cost_interpretation": "The observed request prefix contains unscoped history. Its entries and unattributed discovery/artifact-read cost cannot be charged uniquely to this context. Unknown external costs remain null. future_execution_count is a declared cost horizon, not observed future execution.",
+  "cost_ledger": {
+    "adoption_wall_ns": null,
+    "context": {
+      "id": "ctx-1cf4765703b442228e54440a2bc7e311",
+      "sha256": "1cb19c738e85644e8fff96ae99b125d070253ad5ee1e74a405fce7d4e2a2727c"
+    },
+    "context_tool_wall_ns_before_evaluation": "10067794902",
+    "entries_truncated": false,
+    "evaluation_wall_ns_through_report": "10215895120",
+    "external_cost_source": "caller-supplied report, independently unmeasured",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "failed_attempts_retained": true,
+    "full_search_cost_complete": false,
+    "future_execution_count": "512",
+    "native_child_wall_ns": "6425351857",
+    "net_optimization_benefit_proved": false,
+    "schema": "hepta.hia.agent.cost-ledger.v1",
+    "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+    "unattributed_discovery_artifact_read_wall_ns": "2410172881797"
+  },
+  "cost_ledger_read_pages": 23,
+  "empirical_timing_establishes_speedup": false,
+  "measurement_read_pages": 30,
+  "metric": "artifact_bytes",
+  "native_image_sha256": "6538729a9b496df07653e073ff16a0f86d7e2c6c5b576be528321457baf03cc6",
+  "native_runs": {
+    "baseline": {
+      "all_process_terminations_confirmed": true,
+      "normal_process_wall_ns": "488198827",
+      "repetitions": 1,
+      "reported_sum_native_call_ns": "2146970",
+      "returned_native_calls": 500,
+      "trap_processes": 12,
+      "warmup": 0
+    },
+    "candidate": {
+      "all_process_terminations_confirmed": true,
+      "normal_process_wall_ns": "285833992",
+      "repetitions": 1,
+      "reported_sum_native_call_ns": "1072437",
+      "returned_native_calls": 500,
+      "trap_processes": 12,
+      "warmup": 0
+    }
+  },
+  "new_adoption_or_rsi_improvement": false,
+  "new_execution_during_artifact_collection": false,
+  "new_native_refinement_proof": false,
+  "outcome": "unchanged",
+  "planned_cases": 512,
+  "same_native_image_compared": true,
+  "schema": "hepta.hcsn.projected-edit.retained-evaluation-audit.v1",
+  "status": "verified_original_bytes",
+  "total_returned_native_calls_in_original_evaluation": 1000,
+  "total_trap_processes_in_original_evaluation": 24,
+  "unique_function_argument_cases": 506
+}

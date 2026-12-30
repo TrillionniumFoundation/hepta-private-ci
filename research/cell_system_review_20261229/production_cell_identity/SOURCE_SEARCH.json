@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.owner-cell.source-search.v1",
+  "base_commit": "db72253410bd6a678259e3ae6725561383e39f15",
+  "records": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "db72253410bd6a678259e3ae6725561383e39f15\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "CellUpdatePortV1|propose_cell_update|AgentdIntelligenceInvocationProviderV1",
+        "codex-rs"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-agentd/src/intelligence_ingress.rs:131:pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {\ncodex-rs/hepta-agentd/src/objective_canonical_input_tests.rs:17:use crate::AgentdIntelligenceInvocationProviderV1;\ncodex-rs/hepta-agentd/src/objective_canonical_input_tests.rs:38:impl AgentdIntelligenceInvocationProviderV1 for ObservingProvider {\ncodex-rs/hepta-agentd/src/objective_canonical_input_tests.rs:257:    impl AgentdIntelligenceInvocationProviderV1 for SubstitutingProvider {\ncodex-rs/hepta-agentd/src/lib.rs:215:pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;\ncodex-rs/hepta-agentd/src/config.rs:97:        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\ncodex-rs/hepta-agentd/src/config.rs:554:        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,\ncodex-rs/hepta-agentd/src/config.rs:567:    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {\ncodex-rs/hepta-agentd/src/state.rs:38:        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\ncodex-rs/hepta-neuron/src/cell_update.rs:63:pub trait CellUpdatePortV1 {\ncodex-rs/hepta-neuron/src/cell_update.rs:70:pub fn propose_cell_update<K: CellKernelV1>(\ncodex-rs/hepta-neuron/src/cell_update.rs:73:    learner: &mut impl CellUpdatePortV1,\ncodex-rs/hepta-neuron/src/cell_parent_fence_process_tests.rs:183:        propose_cell_update(\ncodex-rs/hepta-neuron/src/lib.rs:140:pub use cell_update::CellUpdatePortV1;\ncodex-rs/hepta-neuron/src/lib.rs:142:pub use cell_update::propose_cell_update;\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:6:use crate::CellUpdatePortV1;\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:8:use crate::propose_cell_update;\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:67:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:156:        checked(propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:245:            propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_tests.rs:444:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_tests.rs:476:    let result = checked(propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_tests.rs:488:        propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_tests.rs:500:        propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:103:impl CellUpdatePortV1 for RecordingLearner {\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:148:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:217:            propose_cell_update(&spec.definition, owner, &mut learner, &rejected),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:231:        propose_cell_update(&changed_definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:279:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:297:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:406:                propose_cell_update(&definition, &owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:477:        propose_cell_update(&table[0].definition, &owner, &mut learner, &crossed),\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "parameter_deltas|ParameterPlasticityProductReceiptV1",
+        "codex-rs",
+        "-g",
+        "*.rs",
+        "-g",
+        "!*tests*",
+        "-g",
+        "!*test_support*"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-intelligence/src/lib.rs:93:pub use plasticity_product::ParameterPlasticityProductReceiptV1;\ncodex-rs/hepta-intelligence/src/plasticity_product.rs:122:pub struct ParameterPlasticityProductReceiptV1 {\ncodex-rs/hepta-intelligence/src/plasticity_product.rs:383:) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {\ncodex-rs/hepta-intelligence/src/plasticity_product.rs:668:    Ok(ParameterPlasticityProductReceiptV1 {\ncodex-rs/hepta-agentd/src/plasticity_learning_producer.rs:10:use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;\ncodex-rs/hepta-agentd/src/plasticity_learning_producer.rs:36:    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {\ncodex-rs/hepta-agentd/src/state.rs:250:        codex_hepta_intelligence::ParameterPlasticityProductReceiptV1,\ncodex-rs/hepta-agentd/src/plasticity_host.rs:17:use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;\ncodex-rs/hepta-agentd/src/plasticity_host.rs:735:) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {\ncodex-rs/hepta-agentd/src/plasticity_host.rs:1146:                parameter_deltas: Vec::new(),\ncodex-rs/hepta-agentd/src/plasticity_runtime.rs:14:use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;\ncodex-rs/hepta-agentd/src/plasticity_runtime.rs:59:            Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>,\ncodex-rs/hepta-agentd/src/plasticity_runtime.rs:83:    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {\ncodex-rs/hepta-plasticity/src/durable_registry.rs:657:        writer.len(candidate.parameter_deltas.len())?;\ncodex-rs/hepta-plasticity/src/durable_registry.rs:658:        for delta in &candidate.parameter_deltas {\ncodex-rs/hepta-plasticity/src/durable_registry.rs:767:            parameter_deltas: deltas,\ncodex-rs/hepta-plasticity/src/generator_v3.rs:207:        parameter_deltas: Vec::new(),\ncodex-rs/hepta-plasticity/src/generator_v3.rs:248:            parameter_deltas: deltas,\ncodex-rs/hepta-plasticity/src/generator_v3.rs:714:        push_deltas(&mut bytes, &candidate.parameter_deltas)?;\ncodex-rs/hepta-plasticity/src/generator_v3.rs:837:            assert_eq!(candidate.parameter_deltas.len(), 1);\ncodex-rs/hepta-plasticity/src/types.rs:62:    pub parameter_deltas: Vec<ParameterDelta>,\ncodex-rs/hepta-plasticity/src/types.rs:80:    pub parameter_deltas: Vec<ParameterDelta>,\ncodex-rs/hepta-plasticity/src/types.rs:134:    pub parameter_deltas: Vec<ParameterDeltaV2>,\ncodex-rs/hepta-plasticity/src/types.rs:186:    pub parameter_deltas: Vec<ParameterDeltaV2>,\ncodex-rs/hepta-plasticity/src/legacy.rs:21:    if proposal.parameter_deltas.len() > MAX_PARAMETER_DELTAS {\ncodex-rs/hepta-plasticity/src/legacy.rs:28:        .parameter_deltas\ncodex-rs/hepta-plasticity/src/legacy.rs:34:    for delta in &proposal.parameter_deltas {\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:97:            parameter_deltas: candidate.parameter_deltas.clone(),\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:204:            .checked_add(request.parameter_deltas.len())\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:210:                if !request.parameter_deltas.is_empty() {\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:215:                if request.parameter_deltas.is_empty() {\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:220:        request.parameter_deltas.sort_by(|left, right| {\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:225:        validate_parameter_deltas_v2(&request.parameter_deltas, profile)?;\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:227:            compute_norm_metrics(&request.candidate_id, &request.parameter_deltas, profile)?;\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:231:            parameter_deltas: request.parameter_deltas,\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:242:fn validate_parameter_deltas_v2(\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:400:        push_len(&mut bytes, candidate.parameter_deltas.len())?;\ncodex-rs/hepta-plasticity/src/parameter_v2.rs:401:        for delta in &candidate.parameter_deltas {\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "fn (build|collect_neural_signal)|neural_config|neural_tick|neural_previous|sparse_tick",
+        "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product.rs"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-agentd/src/intelligence_product.rs:83:use codex_hepta_neuron::sparse_tick;\ncodex-rs/hepta-agentd/src/intelligence_product.rs:223:    pub neural_config: SparseConfig,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:224:    pub neural_tick: SparseTick,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:225:    pub neural_previous: Option<SparseCheckpoint>,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:241:    neural_config: Option<SparseConfig>,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:242:    neural_tick: Option<SparseTick>,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:243:    neural_previous: Option<Option<SparseCheckpoint>>,\ncodex-rs/hepta-agentd/src/intelligence_product.rs:265:            neural_config: Some(value.neural_config),\ncodex-rs/hepta-agentd/src/intelligence_product.rs:266:            neural_tick: Some(value.neural_tick),\ncodex-rs/hepta-agentd/src/intelligence_product.rs:267:            neural_previous: Some(value.neural_previous),\ncodex-rs/hepta-agentd/src/intelligence_product.rs:413:    fn collect_neural_signal(\ncodex-rs/hepta-agentd/src/intelligence_product.rs:417:        let config = Self::take(&mut self.neural_config, input.stage, \"neural config\")?;\ncodex-rs/hepta-agentd/src/intelligence_product.rs:418:        let tick = Self::take(&mut self.neural_tick, input.stage, \"neural tick\")?;\ncodex-rs/hepta-agentd/src/intelligence_product.rs:419:        let previous = Self::take(&mut self.neural_previous, input.stage, \"neural previous\")?;\ncodex-rs/hepta-agentd/src/intelligence_product.rs:426:        let (_, receipt) = sparse_tick(&config, &tick, previous.as_ref())\ncodex-rs/hepta-agentd/src/intelligence_product.rs:440:    fn build_prompt_portfolio(\ncodex-rs/hepta-agentd/src/intelligence_ingress.rs:132:    fn build(\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "submit_parameter_plasticity_v1|submit_topology_plasticity_v1|propose_parameter|propose_topology",
+        "codex-rs/hepta-agentd/src"
+      ],
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722",
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs:37:        self.handle.propose_parameter(request, now).await\ncodex-rs/hepta-agentd/src/plasticity_learning_producer.rs:45:        self.handle.propose_topology(request, now).await\ncodex-rs/hepta-agentd/src/state.rs:245:    pub(crate) async fn submit_parameter_plasticity_v1(\ncodex-rs/hepta-agentd/src/state.rs:262:    pub(crate) async fn submit_topology_plasticity_v1(\ncodex-rs/hepta-agentd/src/topology_plasticity_host.rs:447:        let proposal = codex_hepta_plasticity::propose_topology_v2(\ncodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1000:        .submit_parameter_plasticity_v1(request.clone(), 50)\ncodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1011:        .submit_topology_plasticity_v1(topology_request.clone(), 50)\ncodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1076:        .submit_parameter_plasticity_v1(request, 50)\ncodex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1087:        .submit_topology_plasticity_v1(topology_request, 50)\ncodex-rs/hepta-agentd/src/plasticity_runtime.rs:79:    pub async fn propose_parameter(\ncodex-rs/hepta-agentd/src/plasticity_runtime.rs:98:    pub async fn propose_topology(\ncodex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs:123:            state.submit_parameter_plasticity_v1(request, /*now*/ 50),\ncodex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs:138:            state.submit_topology_plasticity_v1(topology_request, /*now*/ 50),\n",
+      "stderr": ""
+    }
+  ]
+}

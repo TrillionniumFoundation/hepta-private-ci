@@ -71,6 +71,52 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertIn("--frozen", groups[0].commands[0].args)
         self.assertNotIn("sdk/python", groups[0].commands[0].args)
 
+    def test_json_build_evidence_keeps_ordinary_json_formatting_scope(self):
+        paths = [
+            "research/example/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "evidence/module.bzl.json",
+            "evidence/module.sky.json",
+        ]
+        originals = {}
+        for path in paths:
+            originals[path] = self.write(
+                path, '{\n  "status": "passed",\n  "ready": true\n}\n'
+            ).read_bytes()
+        self.assertEqual(FMT.scoped_formatter_groups(paths, check=True), ())
+        self.assertEqual(FMT.scoped_formatter_groups(paths, check=False), ())
+        for path in paths:
+            self.assertEqual((self.root / path).read_bytes(), originals[path])
+
+    def test_full_and_scoped_buildifier_share_precise_language_selection(self):
+        starlark = [
+            "BUILD",
+            "BUILD.bazel",
+            "BUILD.custom",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "WORKSPACE.custom",
+            "MODULE.bazel",
+            "defs.bzl",
+            "defs.bzl.oss",
+            "defs.sky",
+            "defs.sky.oss",
+            "component.BUILD.bazel",
+            "component.MODULE.bazel",
+            "BUILD.json.bzl",
+        ]
+        data = ["BUILD.json", "WORKSPACE.json", "defs.bzl.json", "defs.sky.json"]
+        for path in starlark:
+            self.write(path, "value = 1\n")
+        for path in data:
+            self.write(path, '{"value": 1}\n')
+        for check in (True, False):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups([*starlark, *data], check=check)
+                self.assertEqual(full, scoped)
+                self.assertEqual(full.commands[0].args[4:], tuple(sorted(starlark)))
+
     def test_github_python_and_scripts_share_one_scoped_tool_invocation(self):
         self.write(".github/scripts/check.py")
         self.write("scripts/new.py")

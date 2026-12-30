@@ -1,0 +1,722 @@
+{
+  "schema": "hepta.hcsn.affine-witness.core-workflow.v1",
+  "context": {
+    "request": {
+      "baseline_program": null,
+      "budget": {
+        "cost_policy": {
+          "id": "a-8de3492621174330b81103cd53a71715",
+          "sha256": "2c43cac5dbe70902bd9162684a67df122569f0aa70b315851f87224e49c6c63e",
+          "uri": "hia://artifacts/a1e8a81e61754474bab91412f0255c7d"
+        },
+        "max_candidates": 2,
+        "max_memory_bytes": "536870912",
+        "max_model_tokens": 100000,
+        "max_native_wall_ms": 60000,
+        "max_total_wall_ms": 900000
+      },
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "compiler_profile": {
+        "id": "hia-compiler-v1",
+        "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+      },
+      "objective": {
+        "id": "a-4e093c1ed8274b518e7330a3d1e26780",
+        "sha256": "6c87074873de013163a1f38711addbc1452b6966e6c7d287e581469026a64b5a",
+        "uri": "hia://artifacts/5e39e547ad884f49822ad3d231ce917c"
+      },
+      "request_key": "bready-witness-1596-context-v1",
+      "target_profile": {
+        "id": "hia-target-v1",
+        "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+      },
+      "workload": {
+        "id": "a-9cbae64608d140a780d1a1cacd9bba42",
+        "sha256": "66a1ec495dd86a71f6e9aaec7b7a9c3d67cf0e94a6a683fd4451095463c25e12",
+        "uri": "hia://artifacts/666bb43b3701498ea7905d89ebeaab4c"
+      }
+    },
+    "report": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "complete": true,
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "request_sha256": "5726318f49bc6263fe3a60c92596a7c88022906968106e120f083c49ea247e4f",
+      "response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-4930b98274fa5ac16f712d2c85d0b74fe80db6533108a4e7698a203ed3abc483",
+        "result": {
+          "compiler_profile": {
+            "id": "hia-compiler-v1",
+            "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+          },
+          "context": {
+            "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+            "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+          },
+          "context_is_execution_authority": false,
+          "manifest": {
+            "id": "a-6966628ad237468f80e6fb92f20ca950",
+            "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35",
+            "uri": "hia://artifacts/9e1e46a2848c4dc38dbca331223c51f9"
+          },
+          "resource_reservation_held": false,
+          "sampled_at": "2026-12-29T22:05:07.569342+00:00",
+          "target_profile": {
+            "id": "hia-target-v1",
+            "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+          }
+        },
+        "status": "completed"
+      },
+      "schema": "hia-agent-worker-report-v1",
+      "tool": "hia_context",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    }
+  },
+  "input_retentions": {
+    "baseline.core.json": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "complete": true,
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "request_sha256": "177a6af24bf449efd933a56419f07495ce9adc9a079203ac08f8b17dd50f7669",
+      "response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-5da0978f19c51d11a727f8f280f077757cfe0515a8ad9c28dabef674f267180f",
+        "result": {
+          "artifact": {
+            "id": "a-7cfe435f37e745878c08b2a84c14c1ac",
+            "sha256": "71b85fe4def88003ae08fa6487b281544a762ae48a73ee3210a84c8a04b05fa5",
+            "uri": "hia://artifacts/366703c6f2184b65a5ce5375ce1213c4"
+          },
+          "byte_length": "2669",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      },
+      "schema": "hia-agent-worker-report-v1",
+      "tool": "hia_artifact",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    },
+    "candidate.core.json": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "complete": true,
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "request_sha256": "807b82e500128009996c38e25685302107b4a18fa1fad3aab5c6204e433bed56",
+      "response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-a8e2e62ab796439c6ae27995793fcbed5a4b483a56fdcefd07d800fd3b3859a1",
+        "result": {
+          "artifact": {
+            "id": "a-902b73ab83b24eeb8bf7cd7827bbc8ac",
+            "sha256": "19e0b020d7137d0887029964b91a38f32f5b7042ef60f2574e2b0c89463e7554",
+            "uri": "hia://artifacts/d8003565ad734a0388b2e50b4d13d113"
+          },
+          "byte_length": "2467",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      },
+      "schema": "hia-agent-worker-report-v1",
+      "tool": "hia_artifact",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    },
+    "hia_workload.json": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "complete": true,
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "request_sha256": "0de4b1891148fd4035d498eaf6a0eab742bdff75c27ba836222f3257b3d825b2",
+      "response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-f1a7d76669f144d10378d86cb768b48af314ac74b64952eb691769f65eebc96f",
+        "result": {
+          "artifact": {
+            "id": "a-9cbae64608d140a780d1a1cacd9bba42",
+            "sha256": "66a1ec495dd86a71f6e9aaec7b7a9c3d67cf0e94a6a683fd4451095463c25e12",
+            "uri": "hia://artifacts/666bb43b3701498ea7905d89ebeaab4c"
+          },
+          "byte_length": "53614",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      },
+      "schema": "hia-agent-worker-report-v1",
+      "tool": "hia_artifact",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    }
+  },
+  "programs": {
+    "baseline": {
+      "import_request": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "change": {
+          "format": "core-json",
+          "kind": "import",
+          "source": {
+            "id": "a-7cfe435f37e745878c08b2a84c14c1ac",
+            "sha256": "71b85fe4def88003ae08fa6487b281544a762ae48a73ee3210a84c8a04b05fa5",
+            "uri": "hia://artifacts/366703c6f2184b65a5ce5375ce1213c4"
+          }
+        },
+        "context": {
+          "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+          "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+        },
+        "request_key": "bready-witness-1596-baseline-import-v1"
+      },
+      "import_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "19eef5fe98dc3a9408bdecc8e091a18dcda45bdc66e17f49f80d7d8fc52b1bfa",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-106b80256a9800caae87585ab7fb38a2cd5173ce901c1f551f90f663a89e97df",
+          "result": {
+            "adopted": false,
+            "base_program": null,
+            "behavior_equivalence_proved": false,
+            "candidate": {
+              "id": "a-3b49c829c5f745a997a83c100f45cf96",
+              "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+              "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+            },
+            "core_admitted": true,
+            "diagnostics": {
+              "id": "a-573787a5227149b187702453738406d4",
+              "sha256": "d737f0deeffdd08445ff0faa59180279a2e2eeb7e29796c3515f805ddb94474d",
+              "uri": "hia://artifacts/4b5dfca9c3c647acb9e339b8817d1420"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_candidate",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "core_verify_request": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "context": {
+          "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+          "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+        },
+        "request_key": "bready-witness-1596-baseline-core-proof-v1",
+        "candidate": {
+          "id": "a-3b49c829c5f745a997a83c100f45cf96",
+          "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+          "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "core_verify_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "4b2f1fb3ca282af59f860e621f98703275f94d55ea7c25c89a5c3032a80064cd",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-1ad5f642b439bd22efcf98a1c8ab06dec253ee8dae5cede777359dc8ee5ca7ed",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-3b49c829c5f745a997a83c100f45cf96",
+              "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+              "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-2e9534dc42224896aa555213425efaa4",
+                  "sha256": "e339f63e1d8942e3c4dbcb4f2675b45d2f36250551b0b0fe1e9dcd826a8946b1",
+                  "uri": "hia://artifacts/e110712c86d44e9d8e5f8987c31d0790"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                  },
+                  "method": "core_admission",
+                  "name": "hepta.hia_program.verify_program",
+                  "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "core_admission",
+                "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                "evidence_artifact": {
+                  "id": "a-1b6a66f7ddb241c0b19122629c2dc2c4",
+                  "sha256": "7160bb3d0d1bfb81c9cd00e621b9e09e1753768391479961089cbda4f345b75d",
+                  "uri": "hia://artifacts/5ba9c2d522f443959e723d73ef4ecf2d"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                },
+                "property": {
+                  "id": "core_admission",
+                  "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": null,
+                  "base_program": null,
+                  "candidate": {
+                    "id": "a-3b49c829c5f745a997a83c100f45cf96",
+                    "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                    "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+                  },
+                  "candidate_core_sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                  "context": {
+                    "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+                    "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                }
+              }
+            ],
+            "subject": {
+              "kind": "core"
+            },
+            "verification_receipt": {
+              "id": "a-ca776080c9c44388b7545c70f422c976",
+              "sha256": "ebbe2a9f7db62d3b03a7848650deeb61ae87e8c9f0b9854bee575f7d93f01f31",
+              "uri": "hia://artifacts/de5e468a83c3416ab7b2e540389846f7"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_verify",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      }
+    },
+    "candidate": {
+      "import_request": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "change": {
+          "format": "core-json",
+          "kind": "import",
+          "source": {
+            "id": "a-902b73ab83b24eeb8bf7cd7827bbc8ac",
+            "sha256": "19e0b020d7137d0887029964b91a38f32f5b7042ef60f2574e2b0c89463e7554",
+            "uri": "hia://artifacts/d8003565ad734a0388b2e50b4d13d113"
+          }
+        },
+        "context": {
+          "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+          "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+        },
+        "request_key": "bready-witness-1596-candidate-import-v1"
+      },
+      "import_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "c17e6d826c5de0c39c7974ef0ae8348466c0bb934bb39de1e669a8505bf961d2",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-c51f825e6b04371182a2b8c11f53700e0d8faab00eedfa29388a463c50255d72",
+          "result": {
+            "adopted": false,
+            "base_program": null,
+            "behavior_equivalence_proved": false,
+            "candidate": {
+              "id": "a-828816a877104b0a92761526cd4ee2dd",
+              "sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+              "uri": "hia://artifacts/0c4be77b8f5c40fbb88874306561c17e"
+            },
+            "core_admitted": true,
+            "diagnostics": {
+              "id": "a-17961e80fead457d825e547f4a28bb3b",
+              "sha256": "8ef8e59a2a2c9f52a023e9b3bf519f519b2a72e7901f7ef17f46b1e7ef6a0001",
+              "uri": "hia://artifacts/83a1204bf63940d393f31e9f59ac7b2e"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_candidate",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "core_verify_request": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "context": {
+          "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+          "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+        },
+        "request_key": "bready-witness-1596-candidate-core-proof-v1",
+        "candidate": {
+          "id": "a-828816a877104b0a92761526cd4ee2dd",
+          "sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+          "uri": "hia://artifacts/0c4be77b8f5c40fbb88874306561c17e"
+        },
+        "base_program": {
+          "id": "a-3b49c829c5f745a997a83c100f45cf96",
+          "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+          "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+        },
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission",
+          "behavior_equivalence"
+        ]
+      },
+      "core_verify_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "b327a202537e2ef7b7aa816d20ff9169cbe2e659a8db6fe53830ab0a48810694",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-6ddce79f67bf85cbd470709ff2674febf36beb907d99d44144d34117332ae2fa",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-828816a877104b0a92761526cd4ee2dd",
+              "sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+              "uri": "hia://artifacts/0c4be77b8f5c40fbb88874306561c17e"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-57982b52f86c4256bb83ae313d5563ac",
+                  "sha256": "48667b6b1ce86e9176b1e6c46632e4bd13430c9d6f94e0b465d848be7c62bcd4",
+                  "uri": "hia://artifacts/2d142278eb9c4d0ab1c479678d87c901"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                  },
+                  "method": "core_admission",
+                  "name": "hepta.hia_program.verify_program",
+                  "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "core_admission",
+                "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                "evidence_artifact": {
+                  "id": "a-5fef412224734a70ac2fa83a1c5f44ad",
+                  "sha256": "a3d64ffbc91f9f4308af826fc1f6cea37df34aab43efa7ced2eabbffc3f64656",
+                  "uri": "hia://artifacts/976106bc94c44e4a8eacce96d451a8ac"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                },
+                "property": {
+                  "id": "core_admission",
+                  "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                  "base_program": {
+                    "id": "a-3b49c829c5f745a997a83c100f45cf96",
+                    "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                    "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+                  },
+                  "candidate": {
+                    "id": "a-828816a877104b0a92761526cd4ee2dd",
+                    "sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+                    "uri": "hia://artifacts/0c4be77b8f5c40fbb88874306561c17e"
+                  },
+                  "candidate_core_sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+                  "context": {
+                    "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+                    "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                }
+              },
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  },
+                  {
+                    "id": "same_core_environment",
+                    "statement": "Both programs use the same declared Core semantics and external-effect/allocation environment; this does not prove a deployed environment implements that model."
+                  },
+                  {
+                    "id": "structural_correspondence",
+                    "statement": "The explicit primitive Core v8/v9 scalar profile requires scalar-only typed functions and CFG values, null returned-loan contracts and only trap effects. It preserves signatures, CFG edges and ordered calls, and checks every body in an acyclic call graph from callees to callers. Returned loans and word memory are outside this proof."
+                  },
+                  {
+                    "id": "identified_smt_solver",
+                    "statement": "When solving is performed, the identified pinned Z3 binding and native library correctly decide the retained bit-vector obligations."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-97ae27321ad242fdb304042862f9c0fe",
+                  "sha256": "5dca22c966bbd33041c4ac70ea437a3a6063bead6b841a3cbe7163e02c39336e",
+                  "uri": "hia://artifacts/ce2455a9e2424efcb89ae49e8b8e7f68"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": "06cd1dcdcafd9f855d966b3cc931ab1e641442372590883a6db4ff3c5408f461",
+                  "installation": {
+                    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                  },
+                  "method": "compositional_scalar_effect",
+                  "name": "hepta.hia_optimization.verify_optimization",
+                  "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": {
+                    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+                    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+                    "name": "Z3",
+                    "version": "4.15.4"
+                  }
+                },
+                "claim": "behavior_equivalence",
+                "domain": "explicit primitive v8/v9; scalar-only functions and CFG; checked/wrapping integer semantics; unchanged acyclic scalar calls",
+                "evidence_artifact": {
+                  "id": "a-7ad265b6a17a44cdb087cfef91080de3",
+                  "sha256": "04d0910c535fb5da7ab6ad659d44d81e28e49f4633c94093117d6c3796486140",
+                  "uri": "hia://artifacts/a726dfa4b3774dd0b8e254266adcf455"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                },
+                "property": {
+                  "id": "behavior_equivalence",
+                  "statement": "Within the qualified structural Core profile, base and candidate preserve scalar values, ordered effects, first traps and modeled resource traces; VM instruction ticks are excluded."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                  "base_program": {
+                    "id": "a-3b49c829c5f745a997a83c100f45cf96",
+                    "sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+                    "uri": "hia://artifacts/9a2d9922877242549d4172257feadc58"
+                  },
+                  "candidate": {
+                    "id": "a-828816a877104b0a92761526cd4ee2dd",
+                    "sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+                    "uri": "hia://artifacts/0c4be77b8f5c40fbb88874306561c17e"
+                  },
+                  "candidate_core_sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+                  "context": {
+                    "id": "ctx-55ac4dd4d61a45dba2afe91f9dde4fe2",
+                    "sha256": "79d71af2d3f10681082c232c21d8d241c2edc58e46a37575c77a9a1df85e4e35"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  },
+                  {
+                    "id": "scalar_cfg_termination",
+                    "statement": "Loop block correspondence and an acyclic call graph do not prove loop termination, VM budget-stop equivalence or native stack/resource bounds."
+                  },
+                  {
+                    "id": "vm_tick_preservation",
+                    "statement": "VM instruction tick counts and native execution costs are not equivalence observables in this structural profile."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                }
+              }
+            ],
+            "subject": {
+              "kind": "core"
+            },
+            "verification_receipt": {
+              "id": "a-c1fa1f10cced4db2a343416f3bc5a28d",
+              "sha256": "470e6ea2bb7c974bcb2d340707ab318099b961aec7d268563bc40a3054544fcd",
+              "uri": "hia://artifacts/c378e5ebf56945cdba7c41facdd174e2"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_verify",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      }
+    }
+  }
+}

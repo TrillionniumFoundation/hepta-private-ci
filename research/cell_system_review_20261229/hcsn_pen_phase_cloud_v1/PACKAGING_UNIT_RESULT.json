@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.rust-private-runner.unit-observation.v1",
+  "scope": "Failure-boundary unit tests using structural ELF fixtures and mocked child processes; no Rust model, public dataset or cloud job execution.",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_run_private.py"
+  ],
+  "exit_code": 0,
+  "tool_chunk_id": "b75b30",
+  "tool_wall_seconds": 1.627165105,
+  "unittest_reported_seconds": 0.048,
+  "tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "source_files": [
+    {
+      "path": "package.py",
+      "bytes": 8046,
+      "sha256": "054eaced806cfdd97ac20bd6926a1a903cf559b8c6ac3c05fb2c567726374f4d"
+    },
+    {
+      "path": "run_private.py",
+      "bytes": 12693,
+      "sha256": "2a2e8fdd4dbc2b7d07c6a2c05346c88fabf41869ae13b4492e7231f522949292"
+    },
+    {
+      "path": "test_run_private.py",
+      "bytes": 6525,
+      "sha256": "578080372da47572d7d9390fdb7b625e675ec60894b9097ee6849a3cfd63792f"
+    }
+  ]
+}

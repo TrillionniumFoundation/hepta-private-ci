@@ -1,0 +1,209 @@
+{
+  "baseline_commit": "42631e502f14914c168ea9a65a7c648100cc93d4",
+  "cases": [
+    {
+      "argv": [
+        "dotslash",
+        "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+        "-version"
+      ],
+      "case": "pinned_buildifier_version",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "buildifier version: 8.5.1-3-g0951e28 \nbuildifier scm revision: 0951e28ad5a191e4d421d3899f3259e3e0f1aa54 \n"
+    },
+    {
+      "case": "original_full_scope_misroutes_retained_json",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD",
+            "research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json",
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "$ dotslash '/tmp/hepta buildifier language dgr650hn/tools/buildifier' -mode=check -lint=off checked/BUILD research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json\nresearch/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json # reformat\ntools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json # reformat\n",
+      "returncode": 4
+    },
+    {
+      "case": "patched_full_scope_preserves_json_and_checks_starlark",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "case": "patched_changed_scope_real_buildifier",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "case": "patched_bad_starlark_layout_still_fails",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "$ dotslash '/tmp/hepta buildifier language dgr650hn/tools/buildifier' -mode=check -lint=off checked/BUILD\nchecked/BUILD # reformat\n",
+      "returncode": 4
+    },
+    {
+      "case": "patched_fix_changes_only_starlark",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=fix",
+            "-lint=off",
+            "checked/BUILD"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "case": "patched_starlark_recheck_passes",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "case": "patched_bad_starlark_syntax_still_fails",
+      "commands": [
+        {
+          "argv": [
+            "dotslash",
+            "/tmp/hepta buildifier language dgr650hn/tools/buildifier",
+            "-mode=check",
+            "-lint=off",
+            "checked/BUILD",
+            "checked/defs.bzl"
+          ],
+          "cwd": "/tmp/hepta buildifier language dgr650hn"
+        }
+      ],
+      "output": "$ dotslash '/tmp/hepta buildifier language dgr650hn/tools/buildifier' -mode=check -lint=off checked/BUILD checked/defs.bzl\nchecked/defs.bzl:3:1: syntax error\nchecked/defs.bzl # reformat\n",
+      "returncode": 1
+    }
+  ],
+  "codespell_or_architecture_pin_changed": false,
+  "frozen_repository_evidence_modified": false,
+  "full_repository_fmt_check_rerun": false,
+  "global_ignore_or_gate_policy_modified": false,
+  "json_after_all_check_and_fix_cases": {
+    "research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json": {
+      "bytes": 3058,
+      "sha256": "91328e859e00e6a4c0001a64a16c7c656d171713ac7e15e16bf0f990a55933d6"
+    },
+    "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json": {
+      "bytes": 300,
+      "sha256": "454cd71fdbca08f121b89989a23ab101830eba0bbbaa8d8188c4ed23dd589086"
+    }
+  },
+  "json_originals": {
+    "research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json": {
+      "bytes": 3058,
+      "sha256": "91328e859e00e6a4c0001a64a16c7c656d171713ac7e15e16bf0f990a55933d6"
+    },
+    "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json": {
+      "bytes": 300,
+      "sha256": "454cd71fdbca08f121b89989a23ab101830eba0bbbaa8d8188c4ed23dd589086"
+    }
+  },
+  "observed_matching_cached_binaries": [
+    {
+      "bytes": 7757842,
+      "path": "/home/qian-qi/.cache/dotslash/38/49595345ba081dc58d065529866038a1e5ed8d/buildifier",
+      "sha256": "887377fc64d23a850f4d18a077b5db05b19913f4b99b270d193f3c7334b5a9a7"
+    }
+  ],
+  "pinned_buildifier": {
+    "digest": "887377fc64d23a850f4d18a077b5db05b19913f4b99b270d193f3c7334b5a9a7",
+    "hash": "sha256",
+    "path": "buildifier",
+    "providers": [
+      {
+        "url": "https://github.com/bazelbuild/buildtools/releases/download/v8.5.1/buildifier-linux-amd64"
+      }
+    ],
+    "size": 7757842
+  },
+  "pinned_buildifier_platform": "linux-x86_64",
+  "real_buildifier": true,
+  "schema": "hepta.format-json-language-routing.actual-validation.v1",
+  "source_manifest": {
+    "base/scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "qualify.py": {
+      "bytes": 9607,
+      "sha256": "1fc794aba9ccb772cc57274c967b9158c452b0e6cf7e3f3b513110d4c98e3544"
+    },
+    "source/scripts/format.py": {
+      "bytes": 18125,
+      "sha256": "5ba8a94bceaa98a9bb3e8f13531583584fb87ecabdea75e133945e34bae6e28a"
+    },
+    "source/scripts/test_hepta_format_scope.py": {
+      "bytes": 26365,
+      "sha256": "d5deacb69d11a9d53526bdfe6641508fba295da64a42a9a623a2edf8054b9b5e"
+    },
+    "source/tools/buildifier": {
+      "bytes": 2172,
+      "sha256": "818bfc01e21fceb0d83ddaf4614531418ea763e25499f7f9fd03c7a853948fe6"
+    }
+  },
+  "status": "passed",
+  "unit_test_count": 34,
+  "unit_test_returncode": 0,
+  "wall_elapsed_ns": 374624873
+}

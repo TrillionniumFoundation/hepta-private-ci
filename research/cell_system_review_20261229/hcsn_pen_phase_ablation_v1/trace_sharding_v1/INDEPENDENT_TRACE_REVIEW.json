@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.pen-trace-sharding-limited-independent-review.v1",
+  "scope": "Read-only review of three current source files; no compilation, test run, scientific execution or full model audit.",
+  "reviewed_files": [
+    {
+      "path": "hcsn_pen_phase_ablation.rs",
+      "bytes": 9215,
+      "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d"
+    },
+    {
+      "path": "hcsn_pen_phase_ablation/trace_parts.rs",
+      "bytes": 4063,
+      "sha256": "5b1dbebe93cc901e877989393935437709cbfe149cc7d57544b2d2ede5be3283"
+    },
+    {
+      "path": "hcsn_pen_phase_ablation/trace_parts_tests.rs",
+      "bytes": 5544,
+      "sha256": "e0b8762de8c50a2a65ff7b9e287839602190c8e2fb8fe24b585a7e9905969d48"
+    }
+  ],
+  "findings": [],
+  "conclusion": "No blocking issue observed in the reviewed sharding, record-completeness, metadata and fail-closed paths.",
+  "checked": [
+    "The caller passes the full observed.trace once per original global row after production-reference parity checking; numerical model and prediction record assembly are outside this change.",
+    "Each raw record is global u32 row index plus exactly 192 entries of seven original f32 little-endian words: 5380 bytes.",
+    "A part has an eight-byte HCPABT01 magic and a little-endian u32 part row count. At 512 rows, exact length is 2754572 bytes, below 4 MiB.",
+    "3498 rows produce six 512-row parts and one 426-row part. No row is split across files and global indices are preserved.",
+    "Expected count is u32-bounded before writing; index/order/shape/overrun validation happens before any I/O or counter increment.",
+    "An I/O failure leaves failed=true. Subsequent write_row and finish reject; an existing part is never overwritten.",
+    "Completed metadata is appended only after flush, sync_all and actual file-length comparison. finish rejects poison, missing rows or an open partial part.",
+    "Zero rows return an empty part list and produce no files. The scoped tests cover 0,1,512,513 and 3498 records, arbitrary f32 bits including special values, invalid shape/order, partial finish and existing-file failure.",
+    "Caller emits its RESULT only after predictions flush/sync and successful trace finish."
+  ],
+  "limitations": [
+    "The reviewer did not run the eight new tests or any old tests.",
+    "Partial named .bin files may remain after I/O failure; there is no claim of atomic part-file publication. Only successful finish supplies a complete part manifest.",
+    "Metadata does not independently establish content SHA256; later artifact collection must bind actual bytes. This review is not a concurrent-host-tampering assessment.",
+    "The raw writer accepts all f32 bit patterns by design. Numerical finiteness and scientific validity remain responsibilities of the actual model and surrounding experiment.",
+    "No validation of all model semantics, UCI label parsing, cloud availability or scientific improvement is implied."
+  ],
+  "source_reference": "/tmp/hepta_rsi_1596/pen_trace_sharding_v1/source/codex-rs/hepta-neuron/examples",
+  "reviewer": "cell_architecture_audit",
+  "review_operation": "Source read only; this JSON is newly created after the local workspace replacement."
+}

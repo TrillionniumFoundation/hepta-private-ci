@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.format-json-language-routing.source-import.v1",
+  "baseline_commit": "42631e502f14914c168ea9a65a7c648100cc93d4",
+  "baseline_repository": "TrillionniumFoundation/hepta-private-ci",
+  "modified_files": [
+    {
+      "path": "scripts/format.py",
+      "mode": "100644",
+      "base_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "base_bytes": 18117
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "mode": "100644",
+      "base_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+      "base_bytes": 24531
+    }
+  ],
+  "retained_inputs": [
+    {
+      "path": "tools/buildifier",
+      "git_blob": "d18dd60ac6b317d06c6ccf850654b2e06e29395d",
+      "bytes": 2172,
+      "sha256": "818bfc01e21fceb0d83ddaf4614531418ea763e25499f7f9fd03c7a853948fe6"
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json",
+      "git_blob": "e45df845b8a78964fdcd7b89cc67d27cd7473074",
+      "bytes": 3058,
+      "sha256": "91328e859e00e6a4c0001a64a16c7c656d171713ac7e15e16bf0f990a55933d6"
+    },
+    {
+      "path": "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+      "git_blob": "da6aa77e1e55bd15c3f109aa98b77ea2ce92160d",
+      "bytes": 300,
+      "sha256": "454cd71fdbca08f121b89989a23ab101830eba0bbbaa8d8188c4ed23dd589086"
+    }
+  ],
+  "retained_inputs_modified": false,
+  "actual_qualification": {
+    "host": "rog",
+    "job_id": "1a2c3e3c15a-49c7-1a99c",
+    "idempotency_key": "hepta-1596-build-format-qualification-01",
+    "script_source": "qualify.py",
+    "exit_code": 0,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "timeout_seconds": 180
+  },
+  "actual_ruff_check": {
+    "host": "rog",
+    "job_id": "1a2c3e3889b-49c7-1a994",
+    "locked_version": "0.15.13",
+    "lock_blob": "6c0c3bd0810badf5f901317b61d642d1dc84e026",
+    "source_retrieved_from_commit": "42631e502f14914c168ea9a65a7c648100cc93d4",
+    "report": "RUFF_RESULT.json"
+  },
+  "setup_note": {
+    "first_ruff_extraction_job": "1a2c3e27f1c-49c7-1a968",
+    "outcome": "failed before any formatter execution because the wheel has no /bin/ruff member",
+    "remedy": "select the sole /ruff member from the same SHA256-verified pinned wheel",
+    "included_log": "RUFF_SETUP_FAILURE.log"
+  },
+  "scope": {
+    "all_and_changed_selection": true,
+    "both_check_and_fix": true,
+    "real_buildifier": true,
+    "full_repository_fmt_check": false,
+    "codespell_changed": false,
+    "architecture_pin_changed": false,
+    "original_evidence_reformatted": false
+  },
+  "independent_review": {
+    "agent": "cell_architecture_audit",
+    "scope": "read-only source and two added test methods; no test or buildifier re-execution",
+    "reviewed_format_sha256": "5ba8a94bceaa98a9bb3e8f13531583584fb87ecabdea75e133945e34bae6e28a",
+    "reviewed_tests_before_one_line_formatting_sha256": "0cd5fa4f282c0854768dca4c9a0a248412ee5b6aa16581aae321284a66785977",
+    "final_tests_sha256": "d5deacb69d11a9d53526bdfe6641508fba295da64a42a9a623a2edf8054b9b5e",
+    "subsequent_change": "one existing tuple-assignment call collapsed to a single 88-character line; no semantics changed",
+    "blocking_issue_identified": false
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema": "hepta.owner-cell.bound-prediction.observations.v1",
+  "base_commit": "db72253410bd6a678259e3ae6725561383e39f15",
+  "source_log": "validation/attempt_02_observations/test.stderr.txt",
+  "source_log_sha256": "cd8d0b521d8109a4917c5a9e3f4b503119350eac1fff3ea77354da2784aa832a",
+  "test_receipt_sha256": "37f780dbac100dac15506298cefaabccbd76aab242c3a0242da4d78a0b2c51d5",
+  "extraction": "JSON payload after HEPTA_BOUND_OBSERVATION prefix on original nextest output lines; no observations synthesized",
+  "event_counts": {
+    "generation_one_prediction": 1,
+    "generation_two_prediction": 9,
+    "pin_substitution_rejected": 9
+  },
+  "observations": [
+    {
+      "event": "generation_one_prediction",
+      "result": {
+        "artifact_digest": "46f65822833a2a57003d153ef6fd68c2c9f2e7d124ae1948fd5ee83f29ca1702",
+        "artifact_id": "native-trained-terminal",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 1,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "6f562d94aa50e8c19fb37eed80a24eead98e623ad8f8d581034634cbfeeefc33",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "case": "artifact_id",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "artifact_id",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "generation",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "generation",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "payload_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "payload_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "artifact_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "artifact_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "objective_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "objective_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "dataset_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "dataset_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "sensor_core_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "sensor_core_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "training_profile_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "training_profile_digest",
+      "rejection": "expected terminal model"
+    },
+    {
+      "case": "source_use_digest",
+      "event": "generation_two_prediction",
+      "result": {
+        "artifact_digest": "aa141f7e3a5a0d8772784b56076547810fe8ad3dc314a25a754373a729ffcdd4",
+        "artifact_id": "native-trained-terminal-next",
+        "dataset_digest": "df8f1492e784bde7629777a884ffb2e3c1d50cad2ea4c813de3896e4c9fedd6c",
+        "generation": 2,
+        "objective_digest": "19d8d7bb92fe924c6c5998ed97cfcc81da27b0c4b558bbf5b908f8627ebc22a2",
+        "payload_digest": "da70fe27c439215b97b986d35479ef46359900db7ebe4a122905da2aaf9b0c5d",
+        "prediction": {
+          "action_id": "read",
+          "artifact_id": "native-trained-terminal-next",
+          "authority_grants_any": false,
+          "cell_evidence_digest": "e8684c445c625f2b8305e93982e6152111d05d7e4d7cf403c2c11bc5fabc0cb2",
+          "learned": true,
+          "sensor_id": "native-qualified-state",
+          "synthetic": true,
+          "value_raw_q32": 4294967296
+        },
+        "sensor_core_digest": "43343263b06f00570bbb60913a9d0a88e8784daf29787f4b7e038d9ff13917dc",
+        "source_use_digest": "367aaf68b3d3302a3ccb7a3b53e0698007620521080ff46f4f864db1f9d9bdbf",
+        "training_profile_digest": "878dfb69ea36cf0831bd20af0ea0a3799358c6498cb3245bd12d1840112e2957"
+      }
+    },
+    {
+      "correct_pin_retry": "model is not resident",
+      "event": "pin_substitution_rejected",
+      "field": "source_use_digest",
+      "rejection": "expected terminal model"
+    }
+  ],
+  "limits": [
+    "Synthetic fixture data with real existing owner, publication and numerical consumer implementations.",
+    "Rejection labels emitted after asserting the actual returned Rust error variants; labels are not verbatim exception serialization.",
+    "Generation 1 and 2 numeric outputs are equal; no performance or learning gain is claimed.",
+    "No HIA/FFI call count is implied by these Rust prediction observations."
+  ]
+}

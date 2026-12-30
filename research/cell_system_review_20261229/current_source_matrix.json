@@ -1,0 +1,1117 @@
+{
+  "schema": "hepta.cell-current-source-audit.v1",
+  "audit_scope": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+    "user_facing_date": "2026-12-29",
+    "timezone": "America/New_York",
+    "auditor_role": "independent_cell_architecture_audit",
+    "whole_repository_line_by_line": false,
+    "description": "固定源码的七族Cell/干细胞/RSI接口和架构审计。目录清单和符号检索用于发现，关键实现按c39固定文件核验。",
+    "index_observation_commit": "d758c00a87f9eb4d03fd85598ac16304bfc0ef53",
+    "new_rust_tests_executed": 0,
+    "new_scientific_experiments_executed": 0,
+    "production_deployment_performed": false,
+    "git_push_performed": false,
+    "historical_evidence_modified": false,
+    "full_tree_symbol_scan_executed": true,
+    "full_tree_scan_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+    "codex_rs_worktree_clean_at_scan": true
+  },
+  "coverage": {
+    "complete_files_retrieved": 37,
+    "whole_file_reviews": 23,
+    "targeted_section_reviews": 14,
+    "files": [
+      {
+        "id": "S01",
+        "path": "AGENTS.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/AGENTS.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "读取适用于本任务的仓库和 Rust/codex-rs 约束；不是源码功能审计。"
+      },
+      {
+        "id": "S02",
+        "path": "docs/readiness/README.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "acf63043248b36ce466fd2beb2b32285fbd6edad",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/docs/readiness/README.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S03",
+        "path": "docs/STATUS.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "85a89d141ea690905a88146c5edefd4a2a1430f1",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/docs/STATUS.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S04",
+        "path": "docs/DEVELOPMENT.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "52697aa3ff59984986b95711d79cc139cc57147f",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/docs/DEVELOPMENT.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "重点核对总体模块、学习层级、快慢环路和演化路线。"
+      },
+      {
+        "id": "S05",
+        "path": "research/cell_system_review_20261229/SEVEN_CELLS.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "d116513ea731a834bfe7a98d1aa82f6c2c6d89d0",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/SEVEN_CELLS.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "核对版本边界、七族矩阵、阶段更新和历史实验限制。"
+      },
+      {
+        "id": "S06",
+        "path": "research/cell_system_review_20261229/typed_integration/CANDIDATE.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "59b3ac38366ec732d0d27748dd9f1c5732a26c03",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/typed_integration/CANDIDATE.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S07",
+        "path": "codex-rs/hepta-types/src/cell_role.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "精读角色枚举、能力/更新模式和角色定义绑定；未逐项重审所有测试。"
+      },
+      {
+        "id": "S08",
+        "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_types.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S09",
+        "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S10",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "f3993aa40954e17bd34159393531b00cbcf274ce",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/lib.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "检查导出、模块挂载及 Cell/HCSN/temporal 相关项。"
+      },
+      {
+        "id": "S11",
+        "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "040d7bed558ec13b65da020080e99a92a11ab79b",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_update.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S12",
+        "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "5d239066eeda1727b42aad6e16896346dd39e1e0",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_kernel.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S13",
+        "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "a82bb75106c6b684bfc8e6d595aa79dbb1097e17",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_mixed.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S14",
+        "path": "research/cell_system_review_20261229/README.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "c734c035eaa6118eefeb2ca425f737dd68133d24",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/README.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "核对阶段结果、云端观察与剩余事项；历史计数不转记本轮。"
+      },
+      {
+        "id": "S15",
+        "path": "research/cell_system_review_20261229/typed_update/VALIDATION.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "203ef1f0512981a3765063880c84f4532f496a72",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/typed_update/VALIDATION.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S16",
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/README.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "9fab44cb7c03d9ebe03028b2cac033133342974b",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/README.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S17",
+        "path": "research/cell_system_review_20261229/INTEGRATION_PATH.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "40ff98399793503a6da33500a969c932ffc212d5",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/INTEGRATION_PATH.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S18",
+        "path": "research/cell_system_review_20261229/BLOCKERS.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "6ecfc02a3eb4ac21312c057f24e3666269731343",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/BLOCKERS.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S19",
+        "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S20",
+        "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "f8ccc8057eb200f8be88d5607e53005ccb2312cd",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S21",
+        "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "21873845af8c7b0223f06f68b0795411507ffdd7",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_journal_history.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S22",
+        "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S23",
+        "path": "codex-rs/hepta-agentd/src/main.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/main.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "检查启动组合、runner 安装与 provider 调用。"
+      },
+      {
+        "id": "S24",
+        "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "精读 owner 输入和 collect_neural_signal 的 Sparse 执行边界。"
+      },
+      {
+        "id": "S25",
+        "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "1bbc54f28975f1939e280148407cb366ef4408ff",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "追踪 ObjectiveStart / RunStart / canonical admission 相关路径。"
+      },
+      {
+        "id": "S26",
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "cf41ee70b14473f8c590e3b593b0021642268709",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "检查真实 train/publish/load/predict API 和 source revalidation 边界。"
+      },
+      {
+        "id": "S27",
+        "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/cell_split_owner.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "检查七步编排、ports、恢复与 effect 接口；未重审所有编码和故障路径。"
+      },
+      {
+        "id": "S28",
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/LATEST_INCREMENT.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "6efcc3c48597787f17828cc0162ca544a23f1ed6",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/LATEST_INCREMENT.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "核对自然视频历史报告的训练、D/V/H 和边界；原始误差矩阵未本轮重算。"
+      },
+      {
+        "id": "S29",
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/ARCHITECTURE_AND_PLAN_ZH.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "2c71188a0e67c822840fb35168f42a62ea63e903",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/ARCHITECTURE_AND_PLAN_ZH.md",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "核对最新架构判断、七族路径与 RSI 判据。"
+      },
+      {
+        "id": "S30",
+        "path": "research/cell_system_review_20261229/continuation_7ecbb/IMPLEMENTATION_AUDIT.md",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "1ea20bfcc55672d8849c3b4b63be24c12b4f7ac6",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/IMPLEMENTATION_AUDIT.md",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个报告的声明、版本及证据范围；历史执行未重跑。"
+      },
+      {
+        "id": "S31",
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S32",
+        "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/memory_model.rs",
+        "full_content_retrieved": true,
+        "review_level": "targeted_sections_review",
+        "review_scope": "检查 artifact/model port、整数读出和置零的 temporal prediction 通道。"
+      },
+      {
+        "id": "S33",
+        "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "591b360f9a251b9a7965cecd6afcc26879241e76",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S34",
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "8d8571b8292cb0b23c66483b6dbdba55e79b53c7",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_population.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S35",
+        "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "3a78be1eec9406d2fb6735a69557fc262c68e5b9",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_split_typed.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S36",
+        "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "37b9c009748f3d0d766120fdf8cbd754dc4acde5",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      },
+      {
+        "id": "S37",
+        "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "git_blob_sha": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c",
+        "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+        "full_content_retrieved": true,
+        "review_level": "whole_file_review",
+        "review_scope": "审读整个文件的实现、边界与错误处理；未执行该文件测试。"
+      }
+    ],
+    "symbol_searches": [
+      "AgentdIntelligenceInvocationProviderV1",
+      "CellUpdatePortV1",
+      "CellSplitExecutionPortsV1",
+      "CellKernelV1"
+    ],
+    "search_limitations": [
+      "初次GitHub搜索只用于发现；随后在固定c39完整codex-rs checkout用rg --hidden --no-ignore复核，检索输出完整保留。",
+      "符号文本检索不是Rust AST/编译证明；不验证仓外实现、运行时安装或另行生成的源码。",
+      "读取完整文件不等于逐行审读；每文件review_level分别标明。"
+    ],
+    "full_tree_symbol_evidence": [
+      {
+        "command": "rg -n --hidden --no-ignore --glob '*.rs' 'AgentdIntelligenceInvocationProviderV1|with_intelligence_invocation_provider' codex-rs",
+        "working_directory": "/tmp/hepta_rsi_1596/repo",
+        "scope": "All .rs files under checked-out codex-rs, including ignored and hidden paths",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "exit_code": 0,
+        "stdout": "codex-rs/hepta-agentd/src/config.rs:97:        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\ncodex-rs/hepta-agentd/src/config.rs:552:    pub fn with_intelligence_invocation_provider(\ncodex-rs/hepta-agentd/src/config.rs:554:        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,\ncodex-rs/hepta-agentd/src/config.rs:567:    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {\ncodex-rs/hepta-agentd/src/intelligence_ingress.rs:128:pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {\ncodex-rs/hepta-agentd/src/lib.rs:215:pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;\ncodex-rs/hepta-agentd/src/state.rs:38:        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\n",
+        "output_truncated": false
+      },
+      {
+        "command": "rg -n --hidden --no-ignore --glob '*.rs' 'CellUpdatePortV1|propose_cell_update' codex-rs",
+        "working_directory": "/tmp/hepta_rsi_1596/repo",
+        "scope": "All .rs files under checked-out codex-rs, including ignored and hidden paths",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "exit_code": 0,
+        "stdout": "codex-rs/hepta-neuron/src/lib.rs:140:pub use cell_update::CellUpdatePortV1;\ncodex-rs/hepta-neuron/src/lib.rs:142:pub use cell_update::propose_cell_update;\ncodex-rs/hepta-neuron/src/cell_tests.rs:444:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_tests.rs:476:    let result = checked(propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_tests.rs:488:        propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_tests.rs:500:        propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_update.rs:63:pub trait CellUpdatePortV1 {\ncodex-rs/hepta-neuron/src/cell_update.rs:70:pub fn propose_cell_update<K: CellKernelV1>(\ncodex-rs/hepta-neuron/src/cell_update.rs:73:    learner: &mut impl CellUpdatePortV1,\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:103:impl CellUpdatePortV1 for RecordingLearner {\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:148:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:217:            propose_cell_update(&spec.definition, owner, &mut learner, &rejected),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:231:        propose_cell_update(&changed_definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:279:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:297:            propose_cell_update(&spec.definition, owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:406:                propose_cell_update(&definition, &owner, &mut learner, &request),\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:477:        propose_cell_update(&table[0].definition, &owner, &mut learner, &crossed),\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:6:use crate::CellUpdatePortV1;\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:8:use crate::propose_cell_update;\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:67:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:156:        checked(propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:245:            propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_parent_fence_process_tests.rs:183:        propose_cell_update(\n",
+        "output_truncated": false
+      },
+      {
+        "command": "rg -n --hidden --no-ignore --glob '*.rs' 'CellSplitExecutionPortsV1|CellSplitExecutionOwnerV1' codex-rs",
+        "working_directory": "/tmp/hepta_rsi_1596/repo",
+        "scope": "All .rs files under checked-out codex-rs, including ignored and hidden paths",
+        "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+        "exit_code": 0,
+        "stdout": "codex-rs/hepta-agentd/src/cell_split_owner.rs:229:pub trait CellSplitExecutionPortsV1 {\ncodex-rs/hepta-agentd/src/cell_split_owner.rs:376:pub struct CellSplitExecutionOwnerV1 {\ncodex-rs/hepta-agentd/src/cell_split_owner.rs:395:impl CellSplitExecutionOwnerV1 {\ncodex-rs/hepta-agentd/src/cell_split_owner.rs:549:    pub fn drive<P: CellSplitExecutionPortsV1>(\ncodex-rs/hepta-agentd/src/cell_split_owner.rs:655:    fn retain_anchor<P: CellSplitExecutionPortsV1>(\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:89:impl CellSplitExecutionPortsV1 for MockOwners {\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:184:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:214:        CellSplitExecutionOwnerV1::recover(reopen(&file), p, latest).expect(\"recover\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:224:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:245:        CellSplitExecutionOwnerV1::recover(reopen(&file), p.clone(), independent_witness)\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:265:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:278:        CellSplitExecutionOwnerV1::recover(reopen(&file), p, anchored),\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:288:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:303:        CellSplitExecutionOwnerV1::recover(reopen(&file), p, initial),\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:312:    let ledger = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:322:        CellSplitExecutionOwnerV1::recover(reopen(&file), p, anchor).expect(\"repair partial tail\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:336:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:366:    let ledger = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:369:        CellSplitExecutionOwnerV1::recover(reopen(&file), p.clone(), anchor),\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:376:        CellSplitExecutionOwnerV1::recover(reopen(&file), other, anchor),\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:379:    assert!(CellSplitExecutionOwnerV1::recover(reopen(&file), p, anchor).is_ok());\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:387:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:403:    let mut recovered = CellSplitExecutionOwnerV1::recover(reopen(&file), p, anchor)\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:417:    let mut ledger = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:468:    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, p.clone())\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:476:    let recovered = CellSplitExecutionOwnerV1::recover(reopen(&file), p, initial)\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:503:    let owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:509:        CellSplitExecutionOwnerV1::recover_from_observer(reopen(&file), p.clone(), &mut missing),\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:518:        CellSplitExecutionOwnerV1::recover_from_observer(\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:531:        CellSplitExecutionOwnerV1::recover_from_observer(reopen(&file), p, &mut acknowledged)\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:541:        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:638:    let mut owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:656:    let mut owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:694:    let mut owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:738:    let owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p.clone()).expect(\"bootstrap\");\ncodex-rs/hepta-agentd/src/cell_split_owner_tests.rs:749:        CellSplitExecutionOwnerV1::recover(reopen(&file), p, anchor),\n",
+        "output_truncated": false
+      }
+    ]
+  },
+  "families": [
+    {
+      "family_code": "PERC",
+      "rust_family": "Perception",
+      "exclusive_roles": [
+        "Representation"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "有界投影、共享 encoder 和角色绑定；研究侧另有自然输入模型。",
+      "remaining": "选定 encoder/profile 接入持久 owner 与普通请求，验证跨任务表征和真实下游收益。",
+      "next_action": "选定 encoder/profile 接入持久 owner 与普通请求，验证跨任务表征和真实下游收益。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "MEM",
+      "rust_family": "Memory",
+      "exclusive_roles": [
+        "MemoryRead"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "Sparse/Temporal 状态、typed history、独立 memory artifact/model adapter。",
+      "remaining": "事实来源/撤回和神经状态协作；真实检索信用、候选采用与旧任务保持。",
+      "next_action": "事实来源/撤回和神经状态协作；真实检索信用、候选采用与旧任务保持。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "PRED",
+      "rust_family": "Prediction",
+      "exclusive_roles": [
+        "Predictor"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "prediction 通道、校准、提交；研究侧已有自然视频训练。",
+      "remaining": "行动条件未来预测、分布变化、校准以及控制收益。",
+      "next_action": "行动条件未来预测、分布变化、校准以及控制收益。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "CTRL",
+      "rust_family": "Control",
+      "exclusive_roles": [
+        "Value",
+        "Decision",
+        "Planner",
+        "Router"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 5,
+      "current": "候选 mask、校准、预算后退和四种角色绑定。",
+      "remaining": "实际 NDU/state/task 材料进入普通决策，专门规划/路由算法和同预算强基线。",
+      "next_action": "实际 NDU/state/task 材料进入普通决策，专门规划/路由算法和同预算强基线。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "VERIFY",
+      "rust_family": "Verification",
+      "exclusive_roles": [
+        "Evaluator"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "role metric/evidence 与已提交决策、current witness 绑定。",
+      "remaining": "独立 outcome 与未来评价、适应性选型统计；指标身份不证明指标真实性。",
+      "next_action": "独立 outcome 与未来评价、适应性选型统计；指标身份不证明指标真实性。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "ACT",
+      "rust_family": "Action",
+      "exclusive_roles": [
+        "ActionProposal"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "advisory proposal、durable admission、commit/replay；宿主已有执行机制。",
+      "remaining": "真实 driver 交接、独立 outcome、取消/重试/丢 ACK/重启的效果恢复。",
+      "next_action": "真实 driver 交接、独立 outcome、取消/重试/丢 ACK/重启的效果恢复。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    },
+    {
+      "family_code": "LEARN",
+      "rust_family": "Learning",
+      "exclusive_roles": [
+        "Plasticity"
+      ],
+      "additional_role": "Communication",
+      "admitted_bindings": 2,
+      "current": "泛型更新提案、参数 mask、下一代 candidate；研究侧存在实际训练和编辑。",
+      "remaining": "生产 learner adapter、数据/参数制品、独立评价、采用/保持与下一普通请求消费。",
+      "next_action": "生产 learner adapter、数据/参数制品、独立评价、采用/保持与下一普通请求消费。",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "七个功能族、11 个 role 和17个允许 family-role 绑定已进入实际运行身份。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S07",
+          "path": "codex-rs/hepta-types/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-types/src/cell_role.rs"
+        }
+      ],
+      "remaining": [
+        "绑定数量不等于专属算法数量、语义能力或部署数量。"
+      ],
+      "next_action": "以固定任务对照评估角色分工，而非新增名称计能力。"
+    },
+    {
+      "id": "C02",
+      "claim": "泛型 Cell 执行与 owner/checkpoint 契约已存在；具体内核为 Sparse、TemporalTrace V1/V2。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S08",
+          "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_types.rs"
+        },
+        {
+          "source_id": "S12",
+          "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "5d239066eeda1727b42aad6e16896346dd39e1e0",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_kernel.rs"
+        },
+        {
+          "source_id": "S13",
+          "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "a82bb75106c6b684bfc8e6d595aa79dbb1097e17",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_mixed.rs"
+        },
+        {
+          "source_id": "S34",
+          "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "8d8571b8292cb0b23c66483b6dbdba55e79b53c7",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_population.rs"
+        }
+      ],
+      "remaining": [
+        "HCSN 研究模型尚不是此 baseline 的 durable CellKernelV1。"
+      ],
+      "next_action": "选定一个明确数值 profile，接完整状态、identity、时钟与 replay。"
+    },
+    {
+      "id": "C03",
+      "claim": "typed historical checkpoint/history 已保留原 checkpoint 类型。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S21",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "21873845af8c7b0223f06f68b0795411507ffdd7",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_journal_history.rs"
+        }
+      ],
+      "remaining": [
+        "历史状态不代表当前训练权限；未在本轮运行恢复测试。"
+      ],
+      "next_action": "让真实 learner 消费被授权历史与固定数据，保留来源边界。"
+    },
+    {
+      "id": "C04",
+      "claim": "propose_cell_update<K> 已泛型化，且在接触 learner 前拒绝 InferenceOnly。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S11",
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "040d7bed558ec13b65da020080e99a92a11ab79b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_update.rs"
+        },
+        {
+          "source_id": "S09",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fd0229f19f01c224867160fd4e90edfcca3c3108",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_role.rs"
+        },
+        {
+          "source_id": "S15",
+          "path": "research/cell_system_review_20261229/typed_update/VALIDATION.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "203ef1f0512981a3765063880c84f4532f496a72",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/typed_update/VALIDATION.md"
+        }
+      ],
+      "remaining": [
+        "返回的候选由外部 learner 提供；此函数本身不训练、不强制中断超时作业、不采用。"
+      ],
+      "next_action": "实现真实 learner adapter 并绑定 actual candidate bytes 与成本。"
+    },
+    {
+      "id": "C05",
+      "claim": "bare TemporalTrace V2 精确 split/genesis 保留完整 Q61 状态，源 codec 检查下一 sequence/clock 可表示性。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S35",
+          "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "3a78be1eec9406d2fb6735a69557fc262c68e5b9",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_split_typed.rs"
+        },
+        {
+          "source_id": "S36",
+          "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "37b9c009748f3d0d766120fdf8cbd754dc4acde5",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/temporal_trace_v2.rs"
+        },
+        {
+          "source_id": "S37",
+          "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs"
+        }
+      ],
+      "remaining": [
+        "role/mixed migration、真实目标 readiness/cutover 和谱系预算未由本项证明。"
+      ],
+      "next_action": "按实际需要的 profile 扩展迁移，保留现有版本的精确状态合同。"
+    },
+    {
+      "id": "C06",
+      "claim": "durable parent fence 保存了391项通过和真实双进程恢复的既有记录。",
+      "status": "historical_execution_report_read",
+      "evidence": [
+        {
+          "source_id": "S16",
+          "path": "research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/README.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "9fab44cb7c03d9ebe03028b2cac033133342974b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/parent_fence_validation/README.md"
+        }
+      ],
+      "remaining": [
+        "本轮未重跑；报告不覆盖 role/mixed migration、生产 route CAS 或外部 exactly-once effects。"
+      ],
+      "next_action": "核对新的被测源码与原记录的适用范围，不把历史次数累加为本轮通过。"
+    },
+    {
+      "id": "C07",
+      "claim": "普通 canonical intelligence 输入仍持有 SparseConfig/SparseTick，collect_neural_signal 直接调用 sparse_tick。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S24",
+          "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_product.rs"
+        },
+        {
+          "source_id": "S23",
+          "path": "codex-rs/hepta-agentd/src/main.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/main.rs"
+        },
+        {
+          "source_id": "S22",
+          "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_ingress.rs"
+        }
+      ],
+      "remaining": [
+        "此入口尚未据所审源码安装七族图、真实 learner 和完整后继采用链。"
+      ],
+      "next_action": "将真实 owner 材料和选定 population 安装到普通宿主组合路径。"
+    },
+    {
+      "id": "C08",
+      "claim": "固定c39完整codex-rs文本检索未发现AgentdIntelligenceInvocationProviderV1具体实现或with_intelligence_invocation_provider调用；CLI只见runner安装。",
+      "status": "source_and_full_codex_rs_text_scan",
+      "evidence": [
+        {
+          "source_id": "S22",
+          "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_ingress.rs"
+        },
+        {
+          "source_id": "S23",
+          "path": "codex-rs/hepta-agentd/src/main.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/main.rs"
+        },
+        {
+          "source_id": "S17",
+          "path": "research/cell_system_review_20261229/INTEGRATION_PATH.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "40ff98399793503a6da33500a969c932ffc212d5",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/INTEGRATION_PATH.md"
+        }
+      ],
+      "remaining": [
+        "尚需真实宿主材料、部署组合与执行验证；文本检索不覆盖仓外或动态生成实现。"
+      ],
+      "next_action": "接入真实objective/source/model/memory/NDU材料，并在普通启动路径安装provider。",
+      "search_evidence_index": 0
+    },
+    {
+      "id": "C09",
+      "claim": "固定c39完整codex-rs文本检索中CellUpdatePortV1只有三处测试impl，propose_cell_update调用也仅见测试。",
+      "status": "source_and_full_codex_rs_text_scan",
+      "evidence": [
+        {
+          "source_id": "S11",
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "040d7bed558ec13b65da020080e99a92a11ab79b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_update.rs"
+        }
+      ],
+      "remaining": [
+        "生产learner、真实参数制品、评价与后继消费尚未由这些接口建立；仓外实现不在检索范围。"
+      ],
+      "next_action": "接真实数据、训练或编辑过程、候选内容、独立评价和下一代消费。",
+      "search_evidence_index": 1
+    },
+    {
+      "id": "C10",
+      "claim": "固定c39完整codex-rs文本检索中CellSplitExecutionPortsV1唯一impl为MockOwners，七步编排本身已存在。",
+      "status": "source_and_full_codex_rs_text_scan",
+      "evidence": [
+        {
+          "source_id": "S27",
+          "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/cell_split_owner.rs"
+        }
+      ],
+      "remaining": [
+        "真实迁移、supervisor和route cutover ports、启动安装及运行验证。"
+      ],
+      "next_action": "把真实migration/shadow/fence/CAS owners接入既有ports并做跨进程故障验证。",
+      "search_evidence_index": 2
+    },
+    {
+      "id": "C11",
+      "claim": "HcsnPenPhaseV1 是实际24-cell八点PenDigits模型，每次predict从零状态开始。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S31",
+          "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs"
+        }
+      ],
+      "remaining": [
+        "它不提供 durable CellKernelV1 的跨请求状态；不据此否定其他研究变体的训练。"
+      ],
+      "next_action": "为选定 HCSN 动力学另行定义持久状态和准确数值 profile。"
+    },
+    {
+      "id": "C12",
+      "claim": "MemoryCellModelPortV1 提供冻结整数模型读出，temporal prediction 明确为零；HeadStatisticsV1 提供精确Gram/RHS。",
+      "status": "source_confirmed",
+      "evidence": [
+        {
+          "source_id": "S32",
+          "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/memory_model.rs"
+        },
+        {
+          "source_id": "S33",
+          "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "591b360f9a251b9a7965cecd6afcc26879241e76",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/head_learning_contract.rs"
+        }
+      ],
+      "remaining": [
+        "memory adapter 不等于完整时序预测器；统计不等于求解、采用或真实任务收益。"
+      ],
+      "next_action": "把实际 memory outcome 与求解/编辑、制品、评价和采用连成具体垂直路径。"
+    },
+    {
+      "id": "C13",
+      "claim": "自然视频V2已有真实训练的历史报告；不能把全仓描述成没有学习。",
+      "status": "historical_report_read_not_recomputed",
+      "evidence": [
+        {
+          "source_id": "S28",
+          "path": "research/cell_system_review_20261229/continuation_7ecbb/LATEST_INCREMENT.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "6efcc3c48597787f17828cc0162ca544a23f1ed6",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/LATEST_INCREMENT.md"
+        }
+      ],
+      "remaining": [
+        "本轮未重跑训练或重算原始误差；报告中MLP误差与更新成本优于HCSN，不能忽略强基线。"
+      ],
+      "next_action": "在固定D/V/H、同完整预算和未来任务上继续检验；接到生产owner前分开计账。"
+    },
+    {
+      "id": "C14",
+      "claim": "旧BLOCKERS/SEVEN_CELLS中部分缺口描述不适用于c39；全局STATUS的L0等为规范基线。",
+      "status": "source_report_consistency_observation",
+      "evidence": [
+        {
+          "source_id": "S18",
+          "path": "research/cell_system_review_20261229/BLOCKERS.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "6ecfc02a3eb4ac21312c057f24e3666269731343",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/BLOCKERS.md"
+        },
+        {
+          "source_id": "S05",
+          "path": "research/cell_system_review_20261229/SEVEN_CELLS.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "d116513ea731a834bfe7a98d1aa82f6c2c6d89d0",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/SEVEN_CELLS.md"
+        },
+        {
+          "source_id": "S03",
+          "path": "docs/STATUS.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "85a89d141ea690905a88146c5edefd4a2a1430f1",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/docs/STATUS.md"
+        },
+        {
+          "source_id": "S11",
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "040d7bed558ec13b65da020080e99a92a11ab79b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_update.rs"
+        },
+        {
+          "source_id": "S35",
+          "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "3a78be1eec9406d2fb6735a69557fc262c68e5b9",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_split_typed.rs"
+        }
+      ],
+      "remaining": [
+        "不改写原始证据的历史含义；当前矩阵也不代表完整仓库认证。"
+      ],
+      "next_action": "用固定当前源码矩阵导航，并保留各历史报告原版本与执行范围。"
+    },
+    {
+      "id": "C15",
+      "claim": "本次证据没有闭合普通七族学习链或一般RSI，也没有证明全面超越现存agent。",
+      "status": "not_established_by_this_audit",
+      "evidence": [
+        {
+          "source_id": "S24",
+          "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-agentd/src/intelligence_product.rs"
+        },
+        {
+          "source_id": "S11",
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "040d7bed558ec13b65da020080e99a92a11ab79b",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/codex-rs/hepta-neuron/src/cell_update.rs"
+        },
+        {
+          "source_id": "S29",
+          "path": "research/cell_system_review_20261229/continuation_7ecbb/ARCHITECTURE_AND_PLAN_ZH.md",
+          "baseline_commit": "c39d5c4022d39977373ea16ccf35cc6c37a7f375",
+          "git_blob_sha": "2c71188a0e67c822840fb35168f42a62ea63e903",
+          "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c39d5c4022d39977373ea16ccf35cc6c37a7f375/research/cell_system_review_20261229/continuation_7ecbb/ARCHITECTURE_AND_PLAN_ZH.md"
+        }
+      ],
+      "remaining": [
+        "真实生产连接、独立未来任务净收益、改进器继承的可识别贡献和完整成本。"
+      ],
+      "next_action": "先闭合一个真实垂直链，再做同父代/同信息/同预算的固定与继承改进器对照。"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "R01",
+      "problem": "选定HCSN profile进入durable typed Cell",
+      "depends_on": [
+        "C02",
+        "C11"
+      ],
+      "exit": "完整状态、参数/时钟/ABI绑定、真实owner/replay及故障路径验证。"
+    },
+    {
+      "id": "R02",
+      "problem": "普通Agentd七族实际组合",
+      "depends_on": [
+        "C07",
+        "C08"
+      ],
+      "exit": "真实owner材料生成调用输入；普通启动安装provider；实际选择传到执行端；独立outcome精确绑定。"
+    },
+    {
+      "id": "R03",
+      "problem": "真实learner、采用与下一请求消费",
+      "depends_on": [
+        "C04",
+        "C09"
+      ],
+      "exit": "实际数据/编辑/训练生成候选；独立评价决定采用或保持；新请求与重启消费正确代际。"
+    },
+    {
+      "id": "R04",
+      "problem": "role/mixed迁移与生产cutover",
+      "depends_on": [
+        "C05",
+        "C06",
+        "C10"
+      ],
+      "exit": "完整状态不失真；目标ready、父冻结、路由CAS与失败恢复由真实owners验证。"
+    },
+    {
+      "id": "R05",
+      "problem": "HIA完整profile资格",
+      "depends_on": [
+        "R01"
+      ],
+      "exit": "精确Core/机器字节/ABI/工作负载及owner消费，遵循实际所需验证profile。"
+    },
+    {
+      "id": "R06",
+      "problem": "任务能力与递归改进器净收益",
+      "depends_on": [
+        "R02",
+        "R03"
+      ],
+      "exit": "同父代、同信息、同完整预算，在独立未来任务上识别继承改进器收益并保持旧任务。"
+    }
+  ],
+  "next_action": {
+    "order": [
+      "已完成固定c39全codex-rs符号检索；据此选择真实生产接线",
+      "选定HCSN持久profile",
+      "真实learner与候选内容",
+      "普通Agentd和独立outcome",
+      "采用/保持与下一请求冷恢复",
+      "按需要扩展迁移/cutover",
+      "HIA精确profile资格",
+      "预注册未来任务与改进器对照"
+    ],
+    "architecture_recommendation": "保留typed owner/journal/witness/admission和既有执行边界，重点重构数值、任务与代际组合层。",
+    "all_blockers_closed": false
+  }
+}

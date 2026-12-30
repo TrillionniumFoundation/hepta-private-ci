@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.owner-cell.identity-validation.v1",
+  "base_commit": "db72253410bd6a678259e3ae6725561383e39f15",
+  "environment": {
+    "host": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "isolated_checkout": "/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs",
+    "target_cache": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target",
+    "production_data_used": false
+  },
+  "runs": [
+    {
+      "kind": "full_crate",
+      "job_id": "1a2c3fa808a-49c7-1ad1b",
+      "receipt": "validation/attempt_01/TEST_RESULT.json",
+      "receipt_sha256": "e8b65f944e9ddbae1dfb689b008981f384f7f1e18f89703d256f4be1c6c304f2",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "passed": 280,
+      "failed": 0,
+      "skipped": 0,
+      "nextest_seconds": 24.221,
+      "total_seconds": 283.37804811999376,
+      "source_zip_sha256": "3ffc6f59132cccbcafc88799c91a8c495556b3cc7150b2e9f054196829f95cb8",
+      "stderr_sha256": "eefee5566f7c35c481d55578038850ac6c0b1eab721d98501bbead97323c10a4"
+    },
+    {
+      "kind": "focused_observation_rerun",
+      "job_id": "1a2c403d18a-49c7-1ae29",
+      "receipt": "validation/attempt_02_observations/TEST_RESULT.json",
+      "receipt_sha256": "37f780dbac100dac15506298cefaabccbd76aab242c3a0242da4d78a0b2c51d5",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(native_bound_prediction_consumes_successor_and_rejects_identity_substitution)",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped_by_explicit_filter": 279,
+      "nextest_seconds": 1.358,
+      "total_seconds": 14.999666500996682,
+      "source_zip_sha256": "dac44a9ca4777422d5da0e9ea27f77b3736bf4a5aafedc3f22472891bf49b93f",
+      "stderr_sha256": "cd8d0b521d8109a4917c5a9e3f4b503119350eac1fff3ea77354da2784aa832a",
+      "distinct_new_test_count": 1
+    }
+  ],
+  "observations": {
+    "file": "BOUND_OBSERVATIONS.json",
+    "sha256": "1e53d4c23f89f70873cc2f259cae8649dcfa57ec8c6a7d1d7a45f11c86b8023b",
+    "record_count": 19,
+    "generation_one_predictions": 1,
+    "generation_two_predictions": 9,
+    "individual_rejections": 9,
+    "fields": [
+      "artifact_id",
+      "generation",
+      "payload_digest",
+      "artifact_digest",
+      "objective_digest",
+      "dataset_digest",
+      "sensor_core_digest",
+      "training_profile_digest",
+      "source_use_digest"
+    ],
+    "both_generations_value_raw_q32": 4294967296,
+    "all_synthetic": true,
+    "all_authority_grants_any": false,
+    "observable_invalidation": "After each asserted expected-terminal-model mismatch, same opaque model handle with correct expected pin returns model is not resident; no physical memory-zeroization claim."
+  },
+  "finishing": {
+    "fix": {
+      "job_id": "1a2c4092bdb-49c7-1ae97",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "changed_any_of_seven_feature_files": false,
+      "unrelated_two_line_compaction_suggestion_restored_to_base_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f"
+    },
+    "fmt": {
+      "job_id": "1a2c40c28eb-49c7-1aeeb",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "diff_check_exit_code": 0,
+      "post_test_changes": "Import/export ordering and whitespace/line wrapping only; two new implementation modules unchanged byte-for-byte.",
+      "post_test_diff_sha256": "e2b576b61569f134bf0afb958c852f5b65eb7178bc4c660c25962cc89de0cebe"
+    },
+    "tests_rerun_after_fix_or_fmt": false,
+    "reason": "Repository AGENTS.md explicitly requires no test reruns after fix/fmt."
+  },
+  "final_source_manifest_sha256": "7936efefa485d06403dab150a101d5866b8014fa43cb9ffa430a6ff45f8da7ea",
+  "patch_sha256": "77bf90ad2b252798a5b3024b3fcf4b87fdf6e9aa6b80c22590bc299dc11223ee",
+  "claims_not_made": [
+    "ordinary seven-family production integration",
+    "production CellUpdatePort implemented",
+    "automatic generation selection or installation",
+    "learning quality improvement",
+    "new effect authority",
+    "all RSI blockers closed"
+  ]
+}

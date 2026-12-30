@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.independent-interval-mathematics-review.v1",
+  "title": "有理区间核与局部RMS数值合同：独立静态复核",
+  "date_label": "2026-12-29",
+  "reviewer": "neuroscience_research",
+  "source_subjects": [
+    {
+      "path": "research/cell_system_review_20261229/numerical_contract_v1/interval_core.py",
+      "bytes": 8746,
+      "sha256": "b391697ececdd7099eaf559b743ff5f64fb93ed402dce2cf553e442fee609147",
+      "git_blob": "6a566f45ea17f9510fde5edee67494aa87c4f17d"
+    },
+    {
+      "path": "research/cell_system_review_20261229/numerical_contract_v1/LOCAL_BOUND_ZH.md",
+      "bytes": 4996,
+      "sha256": "05252077b5ee9f8d66924a0045d34e741ff9a03f5b1ba5f54e7f728e354e2653",
+      "git_blob": "07655cbbd5184d8e712a3fef90b66d9808317af8"
+    }
+  ],
+  "actual_read_scope": "完整区间核及方法稿；建议的domain检查与全端点判据已在最终指定字节中实读确认。",
+  "outcome": "NO_BLOCKING_MATHEMATICAL_DEFECT_FOUND_FOR_STATED_BOUNDED_DOMAIN",
+  "checks": [
+    {
+      "subject": "有方向的网格与四则运算",
+      "result": "lower=floor(v*2^128)/2^128，upper=ceil(v*2^128)/2^128，包含负数时方向仍正确。乘法取四端点；不含零的正或负区间倒数均为[1/hi,1/lo]；跨零平方取下端0。交集只用于已独立证明的范围，空交集会拒绝。"
+    },
+    {
+      "subject": "整数平方根",
+      "result": "k=isqrt(floor(v*2^256))等于floor(sqrt(v)*2^128)。下端k/2^128；恰为平方时上端相等，否则(k+1)/2^128；代码另核对两端平方。norm_lower_points只用于精确点，norm_upper对各坐标绝对上界平方求和，方向正确。"
+    },
+    {
+      "subject": "exp_point的尾项与缩放",
+      "result": "a=|x|/2^k≤1/8，P32=sum_{j=0}^{32}a^j/j!，首个遗漏为a^33/33!；后续项比不超过a/34，所以尾≤(a^33/33!)/(1-a/34)。先包围正exp(a)，负x取正区间倒数，再k次向外平方，分别包围exp(±a*2^k)。无遗漏因子2或阶数偏移。"
+    },
+    {
+      "subject": "区间指数与sigmoid",
+      "result": "指数严格单调，分别取左右端点的外包围是有效区间。sigmoid由1/(1+exp(-x))组合得到；每次exp端点均受[-64,64]域限制，复合表达式中间量超域也必须拒绝，不能只检查原preactivation。"
+    },
+    {
+      "subject": "phi积分余项",
+      "result": "phi(g)=integral_0^1 exp(-tg)dt，循环包含degree0到32，项为(-g)^j/(j+1)!。对a=max|g|≤1，积分Taylor余项≤exp(a)*a^33/34!≤3a^33/34!；e<3可由其正项级数的几何上界得到。区间多项式的每一步已向外，加入双侧余项覆盖零点及跨零区间，未借用host的三次near近似。"
+    },
+    {
+      "subject": "channel分支与理想系数",
+      "result": "hit两分支在零点均为5/8；跨零时对两限制域分别计算再合并。call/put/hit使用理想函数的端点clamp。新增0<dt_min<=dt_max<=1及A/U/W caps检查后，理想unit-square不变性支持对每个仿射系数与[0,1]取交集；这个交集不是对实际float系数的任意修正。"
+    },
+    {
+      "subject": "局部RMS界",
+      "result": "若真实理想输入与实际点xhat距离≤X，整段的范数≥max(0,||xhat||-X)。用实际点范数下界n_low和误差上界X_upper得到m_low≤该段最小范数。eps>0时RMS Jacobian范数≤1/sqrt(m_low^2/d+eps)。代码先取sqrt下包围后倒数上包围，并验证R_upper²*(m_low²/d+eps)>=1，方向正确。"
+    },
+    {
+      "subject": "递推中的局部常数",
+      "result": "R_local只供当前token的L_t与C_t；X必须来自输入投影或上一层的已成立上界。同层的time递推不冻结其它层的系数。使用全序列粗表达时需对L_t/C_t取上界，不可把某一个token的常数复用于所有输入。"
+    },
+    {
+      "subject": "完整理想区间的核对方向",
+      "result": "error_upper对actual与理想区间两个端点的距离取最大，能给整个真误差集合的上界。全文已要求完整包含/全部端点在推导半径内；仅有交集不构成通过。上界过宽需保留未决；只有整个误差区间在允许范围之外才能认定已证违反。"
+    }
+  ],
+  "resolved_review_findings": [
+    "local_rms_upper现已显式拒绝空向量与epsilon<=0；正denominator本身不能替代正epsilon前提。",
+    "ideal_coefficients现已检查duration和channel caps，再调用基于不变域的intersect。",
+    "方法稿现已区分包含、未决和已证违反，不把非空交集或另一float运行之差当真误差。"
+  ],
+  "remaining_integration_obligations": [
+    "云trace schema、实际采集器和最终资格消费者尚未包含在本次审阅中；不得在执行前宣称该批轨迹通过。",
+    "实际binary32/binary64必须按存储位模式或精确等价数值解码。Fraction(原Python float)可精确解释其二进制值；Fraction(近似十进制字符串)不能冒充原位模式。",
+    "权重、配置、常数、初态、Q24整数、全部中间值与实际源/ELF须按最终冻结协议绑定；范围caps不能代替来源身份。",
+    "完整消费者必须保留状态和gate定义域、每次算术域拒绝、全部a/eta量、对应范数、初态误差、完整理想区间及未决计数。",
+    "该有限执行的局部合同不自动提供paired-risk定理所需的未来完整支持delta，也不建立所有未来输入或参数更新后的统一误差界。"
+  ],
+  "execution_scope": {
+    "reviewer_ran_interval_code": false,
+    "reviewer_ran_scientific_experiment": false,
+    "model_forward_calls": 0,
+    "native_calls": 0,
+    "training_steps": 0,
+    "cloud_runs": 0,
+    "source_and_hash_reads": true,
+    "source_or_method_modified_by_reviewer": false,
+    "future_cloud_trace_included": false
+  },
+  "limits": [
+    "这是静态数学及源码审阅，非形式证明器对整个实现的验证。",
+    "有限网格精度可能导致保守区间过宽或非零除数的区间包含零；应拒绝/未决，不能静默取中心值。",
+    "不构成任务质量提升、策略最优、owner采用权或RSI结论。"
+  ]
+}

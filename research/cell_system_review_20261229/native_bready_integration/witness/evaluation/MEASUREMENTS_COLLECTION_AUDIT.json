@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.hia.readonly-artifact-collection-audit.v1",
+  "record_origin": "New collection record; original immutable measurements unchanged.",
+  "artifact": {
+    "id": "a-36735ce1c8464ade8fd90c2a2e7159c5",
+    "sha256": "834bbb525669400a37377df97e8843d6849e87606d24fb88d6e034f220ca5d51",
+    "uri": "hia://artifacts/997bc7f8b2934d57b4a387b1c28de4af"
+  },
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "original_bytes": 1548496,
+  "original_sha256": "834bbb525669400a37377df97e8843d6849e87606d24fb88d6e034f220ca5d51",
+  "prefix": {
+    "bytes": 655360,
+    "sha256": "fb02f7af70da6b5389fed2a8f39520036005d7d09882d7ad362b8b9058f52199",
+    "same_file_version_readback_verified": true
+  },
+  "final_verification": {
+    "host": "local shared workspace Python",
+    "whole_sha_verified": true,
+    "original_prefix_sha_verified": true,
+    "part_concat_byte_equality_verified": true
+  },
+  "part_manifest": "measurements.parts.json",
+  "part_max_bytes": 393216,
+  "tree_files": [
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/evaluation/measurements.json.part000",
+      "mode": "100644",
+      "bytes": 393216,
+      "sha256": "b5aff802cb8d37dba7b792ffb766632236a05bf523de738a5738cd87b0c268ba",
+      "git_blob_sha": "4e82db3abb1e0daa2ccf114e4b79b161b93b7229",
+      "sha": "4e82db3abb1e0daa2ccf114e4b79b161b93b7229"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/evaluation/measurements.json.part001",
+      "mode": "100644",
+      "bytes": 393216,
+      "sha256": "4c2827878042d638cfe97bb71f96e45df302782005abaf58850e420f6d7135a5",
+      "git_blob_sha": "b8eae53ac94cf268ce6a63d2e3727495a6b09b1c",
+      "sha": "b8eae53ac94cf268ce6a63d2e3727495a6b09b1c"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/evaluation/measurements.json.part002",
+      "mode": "100644",
+      "bytes": 393216,
+      "sha256": "f9c55fba22dc5c468e7859a9c84999c9cae1cc3260b265da375170242b59e319",
+      "git_blob_sha": "e8dfe93d813f1cce706310c49a396ac5a2514fe2",
+      "sha": "e8dfe93d813f1cce706310c49a396ac5a2514fe2"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/evaluation/measurements.json.part003",
+      "mode": "100644",
+      "bytes": 368848,
+      "sha256": "8069c493477894c365244056a2ad00933f9853b22e7d983653f73748a2ed9e1f",
+      "git_blob_sha": "4862c1787f6c5af927371684659c50ac1ed51f61",
+      "sha": "4862c1787f6c5af927371684659c50ac1ed51f61"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/evaluation/measurements.parts.json",
+      "mode": "100644",
+      "bytes": 1036,
+      "sha256": "1909c857e2c2da9ab9282b16c86994c9d404553b8205b948042f8d701941e6e1",
+      "git_blob_sha": "853eba2806ec5d091bab0594cc1ef67926a40204",
+      "sha": "853eba2806ec5d091bab0594cc1ef67926a40204"
+    }
+  ],
+  "measurement_summary": {
+    "observations": 384,
+    "metric": "artifact_bytes",
+    "baseline_value": "13728",
+    "candidate_value": "13728",
+    "outcome": "unchanged",
+    "planned_cases": 384,
+    "planned_workload_complete": true,
+    "measurement_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+    "native_correctness_scope": "frozen workload return/trap behavior and all external snapshot bytes; VM first-trap/resource observations recorded separately",
+    "measurement_universal_equivalence_or_native_refinement_proved": false,
+    "by_status": {
+      "baseline_native": {
+        "returned": 256,
+        "trapped": 128
+      },
+      "candidate_native": {
+        "returned": 256,
+        "trapped": 128
+      },
+      "baseline_vm": {
+        "returned": 256,
+        "trapped": 128
+      },
+      "candidate_vm": {
+        "returned": 256,
+        "trapped": 128
+      }
+    }
+  },
+  "limits": [
+    "Finite workload behavior is separate from universal equivalence/native refinement proofs.",
+    "The metric is whole artifact_bytes;13728 versus13728 is unchanged. Machine text size is not substituted.",
+    "Each side has256 returned and128 trapped observations in384 frozen cases; traps are not successful returns.",
+    "Latency includes FFI overhead; snapshot reset/hash lies in subprocess wall cost.",
+    "Large integer inputs remain exact in raw bytes; original JSON was never reserialized for publication.",
+    "Collection/hash/archive work reran no HIA, VM, native program or training."
+  ],
+  "collector_scientific_executions": 0
+}

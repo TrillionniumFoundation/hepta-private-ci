@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.codespell.pinned-action-review.v1",
+  "repository": "codespell-project/actions-codespell",
+  "ref": "8f01853be192eb0f849a5c7d721450e7a467c579",
+  "files": [
+    {
+      "path": "action.yml",
+      "git_sha": "8d6b7b56f488a7fd7746649a2dcd12ab9f5897f8"
+    },
+    {
+      "path": "entrypoint.sh",
+      "git_sha": "10b5a43e59cf8aea45fcc384f3f8b3badb4e447a"
+    },
+    {
+      "path": "Dockerfile",
+      "git_sha": "823a19885b3d6b6af853b481764afa05774e385c"
+    },
+    {
+      "path": "requirements.txt",
+      "git_sha": "291f885df5848d73438d90a035149499e72f3994"
+    }
+  ],
+  "requirements": "codespell[toml]>=2.2.4",
+  "observed_ci_codespell": "2.4.3",
+  "local_full_environment": "ROG Python 3.14.4 / Codespell 2.4.3",
+  "pinned_docker_environment": "Python 3.13 Alpine; Docker action not executed by this audit",
+  "review": [
+    "INPUT_SKIP becomes the CLI --skip argument and replaces the configured skip value rather than merging with it.",
+    "The unchanged action invokes Codespell with --count and returns its result unless INPUT_ONLY_WARN is nonempty; the repository does not set that input.",
+    "The new identity step must succeed before the normal Codespell step can run.",
+    "The same original three exact binary paths and .git remain in the action skip input; all added paths come from successful complete byte verification."
+  ],
+  "limits": [
+    "Pinned action code does not pin the transitive Codespell package version; actual CI version was retained and reproduced.",
+    "Local CLI execution is distinct from a later GitHub Actions run.",
+    "The manifest source and reason fields record a human-reviewed basis; the guard verifies bytes and path grammar, not authenticity or scientific validity."
+  ],
+  "author_context_primary_source": {
+    "url": "https://proceedings.mlr.press/v306/rosseau26a.html",
+    "retrieval_scope": "Primary author metadata only; no full paper copied",
+    "checked_report_contexts": 2
+  },
+  "global_lexical_allowlist_extended": false
+}

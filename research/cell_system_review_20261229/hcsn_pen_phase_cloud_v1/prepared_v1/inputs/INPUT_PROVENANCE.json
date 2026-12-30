@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hcsn-pen-phase.input-provenance.v1",
+  "bundle_visibility": "private_task_bundle",
+  "classification_note": "Authenticated task transport contains project program and model bytes. The UCI data remains public-source data; the transport declaration does not claim that it is private or change its license.",
+  "dataset": {
+    "classification": "public_source",
+    "name": "Pen-Based Recognition of Handwritten Digits",
+    "filename": "pendigits.tes",
+    "bytes": 234366,
+    "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+    "source_url": "https://archive.ics.uci.edu/static/public/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits.zip",
+    "source_page": "https://archive.ics.uci.edu/dataset/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits",
+    "license": "CC BY 4.0",
+    "citation": "Alpaydin, E. and Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits. UCI Machine Learning Repository. DOI: 10.24432/C5MG6K",
+    "license_evidence": {
+      "source_manifest_git_blob": "5df21db23ccd0bd1ebc29b93adf5195d987dfc51",
+      "source_manifest_sha256": "5be5cba573f3a875e574c26ad43cd793e1d67724a80f41fac541d7259c0c7d0c",
+      "official_fetch_job": "1a2c488b2b4-49c7-1bc3a"
+    },
+    "prior_test_exposure": true,
+    "historical_coordinate_packet": {
+      "evidence_git_blob": "a71793f52b30d5d3dbf671d485f6a3e380489b7a",
+      "evidence_sha256": "2d781fc6e82f30cd63d54525a6aa8baf81e1d1fb806092e17dbbf3e240912b2e",
+      "evidence_bytes": 1362,
+      "verification_job_id": "1a2c4a73a88-49c7-1bf15",
+      "packet": {
+        "format": "PEN8RAW1 (8 ASCII bytes) + little-endian u32 row count + row-major 16 coordinate u8 per row",
+        "bytes": 55980,
+        "sha256": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+        "historical_expected_sha256": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+        "matches_historical_digest": true
+      },
+      "scope": "Independent prior data-format check only; no model execution. Packaging does not rerun this conversion."
+    }
+  },
+  "model": {
+    "classification": "existing_project_checkpoint",
+    "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+    "bytes": 10664,
+    "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "git_blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+    "retrained_for_this_package": false
+  },
+  "program": {
+    "classification": "task_built_project_program",
+    "bytes": 1410336,
+    "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f",
+    "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+    "build_receipt_sha256": "ae3a712619a68382c6ca4b52720ef246ca06e77e9bb2187bcd96209c882760c2",
+    "build_job_id": "1a2c4a0503f-49c7-1be5c",
+    "source_git_blobs": [
+      {
+        "path": "hepta-neuron/examples/hcsn_pen_phase_ablation.rs",
+        "git_sha": "5afd6e4907b7e84cec561c3e48faf5cef76c19d2",
+        "sha256": "8fc2b4740c26ec4a2a6628421c581363eca31774845eeb313aea90a12389d54d"
+      },
+      {
+        "path": "hepta-neuron/examples/hcsn_pen_phase_ablation/model.rs",
+        "git_sha": "df47693f97347b2338eb64f2ca19469611357c32",
+        "sha256": "4dbbc78cb7ede174150c14cca838d3647d44dc4173716d63decaf68099d6fcad"
+      },
+      {
+        "path": "hepta-neuron/examples/hcsn_pen_phase_ablation/ablation_tests.rs",
+        "git_sha": "1e7f2f11c2f2663088a336e92ab47d908c6cd036",
+        "sha256": "c60b0cf774f5cf911e15b17d8377fb73abcdb0ced9e6f4aedb7ed34aae16da3a"
+      },
+      {
+        "path": "hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts.rs",
+        "git_sha": "57efa9da6dd2041fac40b615b42d569a576a9045",
+        "sha256": "efe7f18c212d5c62735b5589fffd32cc5708426b55f7ab54c133b4b8fca25edc"
+      },
+      {
+        "path": "hepta-neuron/examples/hcsn_pen_phase_ablation/trace_parts_tests.rs",
+        "git_sha": "1c3268caadf502c067a6cb632cb7aa8f919dee8e",
+        "sha256": "fad2dbfbeb1221fc4d0d5ee0fa4b34d1c15949af3417cd8e61735f09f2af4043"
+      }
+    ],
+    "license_source": "Repository license applies to project source; transitive components retain their own licenses. This manifest does not relicense them."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.hcsn-pen-phase.plan-observation.v1",
+  "original_receipt": {
+    "path": "/var/tmp/hepta-rsi-1596-recovery/rust-cloud-route-1596-v1/PLAN.stdout.json",
+    "bytes": 4176,
+    "sha256": "99fcb4b8146e4d9ab768b926338ffc5392999f2b12430b0d9755289eea3c6dfd"
+  },
+  "ok": true,
+  "state": "PLANNED",
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "request_id": "cell-rsi-pen-phase-ablation-1596-v1",
+  "provider": "colab",
+  "account": "sunfo",
+  "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+  "digest": "6972e7b0d59258ac4dc6adae6f1a1e756412ad5138b38f9d5827dc7bc9ff6c38",
+  "created_at": "2026-12-30T02:05:50.269482+00:00",
+  "updated_at": "2026-12-30T02:05:50.269487+00:00",
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "EXECUTION.json",
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json",
+      "program.stderr.txt",
+      "program.stdout.txt",
+      "results/PREDICTIONS.bin",
+      "results/RESULT.json",
+      "results/TRACES.part000.bin",
+      "results/TRACES.part001.bin",
+      "results/TRACES.part002.bin",
+      "results/TRACES.part003.bin",
+      "results/TRACES.part004.bin",
+      "results/TRACES.part005.bin",
+      "results/TRACES.part006.bin"
+    ],
+    "colab_private_input_protocol": {
+      "archive": {
+        "bytes": 1671435,
+        "sha256": "9c81dab8ccbe9a990949ab8aad65906e46e7bd3c7257c4187682f65421bd7d49"
+      },
+      "process_profile": {
+        "address_space_bytes": 17179869184,
+        "affinity_count": 1,
+        "aggregate_memory_or_CPU_quota_claimed": false,
+        "cgroup_enforced": false,
+        "core_bytes": 0,
+        "cpu_hard_seconds": 560,
+        "cpu_soft_seconds": 550,
+        "file_bytes": 4194304,
+        "name": "private-cpu-process-600-as16g-v1",
+        "nice": 15,
+        "nofile": 64,
+        "scope": "scientific-child-process",
+        "wall_seconds": 600
+      },
+      "protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+      "schema": "hepta-colab-private-inputs-cpu600-v1"
+    },
+    "colab_resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 100663296,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 4194304
+      },
+      "name": "private-ml-cpu600-as16g-art96m-v1",
+      "schema": "hepta-colab-resource-private-v1",
+      "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+    },
+    "colab_resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "private_input_files": [
+      {
+        "bytes": 1410336,
+        "name": "program.bin",
+        "sha256": "1c2a8f4584371e503539d2d6374fdec26af18003c4c753f461b7c347ec8ac66f"
+      },
+      {
+        "bytes": 10664,
+        "name": "model.bin",
+        "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+      },
+      {
+        "bytes": 234366,
+        "name": "pendigits.tes",
+        "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+      },
+      {
+        "bytes": 4242,
+        "name": "INPUT_PROVENANCE.json",
+        "sha256": "52481675d32f91e6a3c171cb175e66ddc9892eefbb41a7a56ebeac393bcf4bad"
+      },
+      {
+        "bytes": 9655,
+        "name": "BUILD_RECEIPT.json",
+        "sha256": "ae3a712619a68382c6ca4b52720ef246ca06e77e9bb2187bcd96209c882760c2"
+      }
+    ],
+    "private_input_manifest_sha256": "05332c25ba442fccd7a23ab28a892af3240b54ec5b818d7b6827586bad3dbba7",
+    "private_input_total_bytes": 1669263,
+    "requested_account": "sunfo",
+    "requested_provider": "colab",
+    "source_sha256": "43b7e0ebaf808ccb0ff7f05f7c7fb475252128bc9942d860d6789279248ef2ea",
+    "timeout": 600
+  },
+  "execution_configuration": {
+    "network": "provider_default",
+    "visibility": "authenticated_account_runtime"
+  },
+  "effects": {},
+  "events": [
+    {
+      "at": "2026-12-30T02:05:50.269491+00:00",
+      "event": "planned"
+    }
+  ],
+  "allocation_or_dispatch_called": false,
+  "scope": "Whitelisted plan fields copied from the original successful CLI response. Runtime endpoints and account-evaluation details are not published. Original complete bytes remain in the task directory.",
+  "not_published_fields": [
+    "evaluation",
+    "receipts",
+    "lease_until",
+    "provision_key",
+    "provider_request_id",
+    "source",
+    "private_input_manifest"
+  ]
+}

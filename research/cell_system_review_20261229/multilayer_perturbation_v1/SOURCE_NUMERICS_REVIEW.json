@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.hcsn.multilayer.source-numerics-review.v1",
+  "reviewer": "hia_rsi_audit",
+  "review_kind": "independent source and numerical-contract review; no modification to the reviewed source or theorem",
+  "reviewed_repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_objects": [
+    {
+      "path": "research/cell_system_review_20261229/multilayer_perturbation_v1/THEOREM_ZH.md",
+      "bytes": 14182,
+      "sha256": "5d0e27b55305bd624eea277a4cc3f8930219c8d5e16f73ee3a3307ddcd57579b",
+      "git_blob_sha": "6898f96400178181df94e1afd700c3e1224e917c",
+      "scope": "complete document"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "git_blob_sha": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "scope": "complete source, including channels, affine_coefficients, scan, normalization, block and linear heads"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob_sha": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "scope": "complete source, including finite positive dt/rms configuration and residual scale"
+    }
+  ],
+  "applicable_repository_instructions": {
+    "path": "AGENTS.md",
+    "git_blob_sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "retrieved_at_ref": "6ba9aa3dfcee4c80dc3419bd50deebd1d9ae9678"
+  },
+  "conclusion": "No blocking error found in the stated conditional inequalities. Two numerical-contract clarifications are recommended before treating the document as an implementation qualification contract.",
+  "checks": [
+    {
+      "topic": "ideal frozen ODE",
+      "status": "consistent",
+      "source": "model.py affine_coefficients",
+      "finding": "The equilibrium contribution in steady cancels the constant part of the ready-to-boundary coupling. The ideal b forcing is (9*call+27*put)/64 plus (3*hit/16)*ready; ready forcing is 1/2 with decay 1/2+hit."
+    },
+    {
+      "topic": "unit-square invariance and state contraction",
+      "status": "consistent_under_explicit_state_domain",
+      "finding": "For channels in [0,1] and both initial states in the unit square, the ideal vector field preserves that square and its infinity logarithmic norm is at most -1/2. This is an internal-state statement for the input-frozen specialization, not contraction of hidden, weights, gradients or the agent."
+    },
+    {
+      "topic": "stable integral and polynomial branch",
+      "status": "consistent_with_a_separate_series_defect",
+      "finding": "The source's slower-decay expression for negative gap is algebraically equivalent to the ideal convolution integral. The cubic near expression is a Taylor approximation even in exact arithmetic. Equations (8) and (9) retain its contribution rather than calling it an exact ODE solve."
+    },
+    {
+      "topic": "input coefficient perturbation",
+      "status": "consistent",
+      "finding": "The channel Lipschitz constants, drive forcing constant 513/512, duration bound and the state/input split in equation (5) account for different inputs at successive layers. The proof does not reuse a single frozen coefficient sequence across the whole network."
+    },
+    {
+      "topic": "Q24 local contract",
+      "status": "consistent_under_integer_admission",
+      "finding": "Independent native quotient verification and the integer row budgets preserve the candidate unit square. Coefficient-evaluation defects are measured against the ideal map at the same actual preactivations, so preactivation error is accounted for separately and the 4/S and 3/S constants do not assume zero float32 coefficient error."
+    },
+    {
+      "topic": "RMS normalization",
+      "status": "consistent",
+      "finding": "The source uses parameter-free RMS normalization. The stated Jacobian gives a global Euclidean Lipschitz bound eps^(-1/2); actual reduction, square, rsqrt and cast errors must be covered by the numerical contracts for the preactivations and gate."
+    },
+    {
+      "topic": "gated residual output",
+      "status": "consistent_under_gate_and_state_domains",
+      "finding": "The source order is normalized drive/time/gate, state flow, sigmoid gate, boundary multiplication, cast, output Linear and residual. The coefficients C, H and w retain the actual gate defect and output arithmetic defect. The small-range bound in (12b) follows from mix coordinates in [-9/4,15/4], without assuming a small gate error."
+    },
+    {
+      "topic": "finite sequence, layers and heads",
+      "status": "consistent_under_finite_contract_inputs",
+      "finding": "The token recursion, layer composition and row-norm head bound are valid conditional bounds. The strict 2e logit margin criterion preserves argmax only when the ideal maximum is unique. Common bias cancellation requires the same stored weights and bias; parameter edits are outside this comparison."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "SRC-NUM-01",
+      "severity": "clarification_of_required_numerical_contract",
+      "location": "THEOREM_ZH.md, near-gap discussion, equations (8)-(9)",
+      "observed_source": "The near predicate is gap.abs()<1e-4 after finite-precision evaluation of hit, lambda, duration and gap.",
+      "issue": "A rational upper enclosure of the stored threshold alone does not certify that the corresponding ideal real gap obeys |gap|<=a. The document already reserves branch and intermediate errors, but this distinction should be explicit where a is selected.",
+      "requested_clarification": "Require a certified enclosure for the ideal real gap on each actual selected near branch, or include the gap/branch discrepancy in eta. Do not infer that enclosure solely from the rounded near predicate."
+    },
+    {
+      "id": "SRC-NUM-02",
+      "severity": "clarification_of_required_numerical_contract",
+      "location": "THEOREM_ZH.md, statement after equation (15) and initialization conditions",
+      "observed_source": "Configuration validates positive finite dt/rms values and configured initial states. External initial_state values are merely moved/cast in flow_from_preact. Torch intermediate operations do not acquire finite-output guarantees merely from finite parameter values.",
+      "issue": "The statement that finite layers/weights and positive eps/dt_min make all bounds finite also needs finite initial errors and finite eta/a contract values. Finiteness or domain validity of actual floating operations is a qualification obligation, not implied by parameter finiteness.",
+      "requested_clarification": "State finite nonnegative numerical-contract inputs and valid initial states explicitly; reject or separately handle nonfinite intermediates and inadmissible checkpoints."
+    }
+  ],
+  "previous_experiment_scope": {
+    "old_colab_or_hia_scientific_experiments_reexecuted": false,
+    "old_weight_checkpoint_reconstructed": false,
+    "old_measurements_modified": false,
+    "old_colab_coefficients_and_downstream_outputs_remain_observed_numerical_evidence": true,
+    "old_run_complete_per_operation_float_enclosures_verified_by_this_review": false,
+    "old_run_directed_matrix_norm_enclosures_verified_by_this_review": false,
+    "new_hia_compiler_or_machine_proof": false,
+    "new_training_or_task_improvement_result": false
+  },
+  "implementation_qualification_requirements": [
+    "Bind the actual stored weight/configuration values and valid checkpoint generation.",
+    "Use directed matrix norm upper bounds rather than unqualified nearest-rounded norm values.",
+    "Provide finite local coefficient, preactivation, gate, residual-output and head arithmetic enclosures.",
+    "Verify integer admission, finite preactivations and the state/gate domain assumptions on the actual execution.",
+    "Treat parallel floating scan or parameter edits as additional numerical contracts when applicable.",
+    "Keep whole-network qualification separate from the existing scalar HIA proof and the old empirical two-layer comparison."
+  ],
+  "files_modified_by_review": [],
+  "native_or_solver_or_torch_or_cloud_executions": 0,
+  "reference_updated": false
+}

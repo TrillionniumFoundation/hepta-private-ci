@@ -1,0 +1,121 @@
+{
+  "completed_real_native_calls_in_parent": 14084,
+  "costs": {
+    "external_model_and_discovery_cost": null,
+    "full_research_cost_complete": false,
+    "observed_children_cpu_seconds": 1.090292,
+    "observed_parent_cpu_ns": 1436290058,
+    "observed_test_wall_ns": 2608745004
+  },
+  "environment": {
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "errors": 0,
+  "failures": 0,
+  "historical_runs_replaced": false,
+  "lifecycle_observed": {
+    "ffi_exception": {
+      "mapping_removed": true,
+      "native_calls": 0,
+      "unload_calls": 1
+    },
+    "inflight_close": {
+      "close_waited_for_call": true,
+      "mapping_removed": true,
+      "native_calls": 1,
+      "unload_calls": 1
+    },
+    "loader_failure": {
+      "native_calls": 0,
+      "snapshot_removed": true,
+      "unload_calls": 0
+    },
+    "normal_close": {
+      "mapping_removed": true,
+      "native_calls": 1,
+      "snapshot_removed": true,
+      "unload_calls": 1
+    },
+    "post_load_failure": {
+      "mapping_removed": true,
+      "native_calls": 0,
+      "snapshot_removed": true,
+      "unload_calls": 1
+    }
+  },
+  "new_hia_proof_execution": false,
+  "numeric_core_or_native_image_changed": false,
+  "original_isolated_abort_cases": 8,
+  "original_numeric_evidence_pins": {
+    "CMOV_REVIEW.json": [
+      26156,
+      "31f80df4c1a533444c7e674fbaea42b691920a86564aad1f14a0a011dbe51b4c"
+    ],
+    "NATIVE_EVIDENCE.json": [
+      36319,
+      "0c7b042bd2c4d17d7144d42522bf175aa307c2c66c86675041d31a70576150c8"
+    ],
+    "build_receipt.json": [
+      9687,
+      "b96f78486a332ec505c7f5d978462ca04bb392f0997252d53b6b7f5b34ae1ed7"
+    ],
+    "canonical.core.json": [
+      6245,
+      "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83"
+    ],
+    "evaluation_receipt.json": [
+      2233,
+      "4feef1ad1dd8154a44ab8b5a616d435ed3c7070b5de2e22a6adadf1a145955af"
+    ],
+    "native.o": [
+      2536,
+      "a39c26e64006ac432e18f3f4277bb21c0aafaeff35b711711cb07be0b9f0fe95"
+    ],
+    "native.so": [
+      13728,
+      "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31"
+    ]
+  },
+  "raw_log_sha256": "effa86f26380cd9e6cffb92c6247c75205cb319f02fec6636d07a41d3b4d1304",
+  "rsi_improvement_established": false,
+  "schema": "hepta.fixed-gain.lifecycle-qualification.v1",
+  "skipped": 0,
+  "source_manifest": {
+    "gain_bounds.py": {
+      "bytes": 7881,
+      "sha256": "8daf68668902208e48ce5d1846c7b25dee0e2817674b1cca8021e0282488e246"
+    },
+    "native_fixed_gain.py": {
+      "bytes": 7011,
+      "sha256": "953bc3e3002cb75b13e132f2851c400a4ef954207d37c4ec74be81f8daa42c2f"
+    },
+    "qualify.py": {
+      "bytes": 4218,
+      "sha256": "c8e8925885c528f50865e5bc99b32fcb51018da01e305183f34c6c2669ab1e96"
+    },
+    "qualify_lifecycle.py": {
+      "bytes": 3871,
+      "sha256": "f358b4a9edc5e64c5b3cc7d9f03d8f7cd51dff6c6d24d5618d3012359201fdfe"
+    },
+    "qualify_native.py": {
+      "bytes": 7451,
+      "sha256": "b34d6e812ad7f0354b6e898d324980a644748c1ac5a22622cc23e82a58f83164"
+    },
+    "test_native_fixed_gain.py": {
+      "bytes": 6481,
+      "sha256": "fb9d316da575c302c84a826f9697208d0d59a5ea2521b718688a9cd0176d29d6"
+    },
+    "test_native_fixed_gain_lifecycle.py": {
+      "bytes": 6753,
+      "sha256": "d2b3d709293d6a452d5666536d346831a84f90567f51aed65fb53552b6ac7bd8"
+    }
+  },
+  "status": "passed",
+  "tests_run": 13
+}

@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.owner-cell.bound-prediction.independent-review.v1",
+  "reviewer": "neuroscience_research",
+  "review_date": "2026-12-29",
+  "record_origin": "New record after initial source review, actual final-byte read, archive/diff inspection and original execution-log consistency checks.",
+  "status": "PASS_SCOPED_READONLY_REVIEW",
+  "base_commit": "db72253410bd6a678259e3ae6725561383e39f15",
+  "scope": {
+    "new_source_files": [
+      "shared_terminal_model_pin.rs",
+      "shared_terminal_pinned_runtime.rs"
+    ],
+    "other_changed_files": [
+      "shared_terminal_cell.rs",
+      "shared_terminal_runtime.rs",
+      "shared_terminal_runtime_protocol.rs",
+      "shared_terminal_runtime_training_tests.rs",
+      "lib.rs"
+    ],
+    "existing_dependencies": [
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+        "commit": "db72253410bd6a678259e3ae6725561383e39f15",
+        "git_blob": "4874812018a376e582a6644accd0a3924ccd7c43",
+        "read_scope": "publication preparation, actual payload/pin loading, current trust/cache prediction and close"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+        "commit": "db72253410bd6a678259e3ae6725561383e39f15",
+        "git_blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+        "read_scope": "complete file, especially owner/slot identity and take_model"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "actual-loaded-identity",
+      "result": "model_pin derives artifact_id, all seven payload pin fields and source_use_digest from the immutable resident candidate. Existing publication/load logic binds the actual file bytes to the candidate encoding, manifest, full TabularPayloadPin, owner storage and current trust. BoundPrediction therefore reports the actual loaded identity rather than merely echoing the caller's expectation."
+    },
+    {
+      "id": "mismatch-before-consumption",
+      "result": "predict_bound_with_ledger_check compares the full pin before delegating numerical consumption. A mismatch closes the existing cache. The runtime removes the actual owner slot before family, pin, current-use and numerical checks; failure/cancellation never returns that slot to the collection. Cloned handles retain no model bytes and cannot revive it."
+    },
+    {
+      "id": "preserved-owner-checks",
+      "result": "The new path delegates to the existing ledger/Replay, native clock, current artifact owner and permission checks, then checks admission before restoring the slot and again before returning the reply. It creates no signer, selection right, publication right or effect authority."
+    },
+    {
+      "id": "two-generation-fixture",
+      "result": "Generation two is actually trained from the same frozen signed fixture records, registered through a second independently computed and signed registry head, reopened from published snapshot/payload files, then consumed. The staged predecessor registry and predecessor artifact identities are used; generation is not relabeled only in the expected pin."
+    },
+    {
+      "id": "nine-substitutions",
+      "result": "Each case first successfully consumes the actual generation-two resident, then changes exactly one of artifact_id, generation, payload_digest, artifact_digest, objective_digest, dataset_digest, sensor_core_digest, training_profile_digest or source_use_digest. The asserted identity error is followed by a correct-pin retry that asserts model is not resident."
+    },
+    {
+      "id": "final-bytes",
+      "result": "Both tested source ZIPs were read. Initial source SHA values exactly match the independently read initial seven files. The six production files are unchanged between full and focused test versions. The sole test change adds observation fields/labels and logging. The independently reconstructed focused-to-final diff exactly matches the retained post_test_format.patch and contains only import ordering and formatting."
+    },
+    {
+      "id": "actual-observations",
+      "result": "The original focused stderr SHA matches its test receipt and BOUND_OBSERVATIONS.json. Independently extracting the 19 prefixed JSON observations produces exactly the retained list: one generation-one prediction, nine generation-two predictions and nine rejections. Labels are emitted after Rust error assertions; they are not verbatim serialized exceptions."
+    }
+  ],
+  "execution_evidence": {
+    "owner": "cell_architecture_audit actual ROG executions; not reviewer reruns",
+    "full_crate": {
+      "receipt": "validation/attempt_01/TEST_RESULT.json",
+      "receipt_sha256": "e8b65f944e9ddbae1dfb689b008981f384f7f1e18f89703d256f4be1c6c304f2",
+      "exit_code": 0,
+      "tests_passed": 280,
+      "tests_skipped": 0,
+      "elapsed_seconds": 283.37804811999376,
+      "nextest_summary_seconds": 24.221
+    },
+    "focused_observation": {
+      "receipt": "validation/attempt_02_observations/TEST_RESULT.json",
+      "receipt_sha256": "37f780dbac100dac15506298cefaabccbd76aab242c3a0242da4d78a0b2c51d5",
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_skipped_by_filter": 279,
+      "elapsed_seconds": 14.999666500996682,
+      "nextest_summary_seconds": 1.358,
+      "observations": 19
+    },
+    "fix_and_fmt": {
+      "receipts": [
+        "validation/fix/RESULT.json",
+        "validation/fmt/RESULT.json"
+      ],
+      "both_exit_zero": true,
+      "final_diff_only_formatting": true,
+      "no_tests_rerun_after_fix_fmt": true,
+      "unrelated_fix_restore": "The retained fmt receipt reports compaction_checkpoint_host.rs restored to exact base; this review directly checks the seven delivered source files."
+    }
+  },
+  "final_consistency": {
+    "source_records": [
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "initial_sha256": "4688187a61301baf82da7b20ffd49217a8b1ce83f87086e5af51564cd83a5915",
+        "focused_sha256": "4688187a61301baf82da7b20ffd49217a8b1ce83f87086e5af51564cd83a5915",
+        "final_sha256": "c55a02f615dc514cc235da1dea57b8f73125ca1e8ea90752848fe87b78748034",
+        "initial_equals_focused": true,
+        "focused_equals_final": false
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "initial_sha256": "1c3096bd5b5d1bd6cadc72b0802ce604fc9e30e5a1bf559cf1cc04da121a8fe3",
+        "focused_sha256": "1c3096bd5b5d1bd6cadc72b0802ce604fc9e30e5a1bf559cf1cc04da121a8fe3",
+        "final_sha256": "59cf25a05ebe827810a6d3b05d2c2d5cc1fb7bf4c640aa78170e224cd8619cbf",
+        "initial_equals_focused": true,
+        "focused_equals_final": false
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+        "initial_sha256": "f2312b93d40dbcc0a0374b3825b55a44f9e5e088111e9637fdc89d690d96598c",
+        "focused_sha256": "f2312b93d40dbcc0a0374b3825b55a44f9e5e088111e9637fdc89d690d96598c",
+        "final_sha256": "5356bfee00e1d1095801f49b0568d6450d1537cd9595065311caadb62aa2fb37",
+        "initial_equals_focused": true,
+        "focused_equals_final": false
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "initial_sha256": "d9610fc16fba81d9886c845273c980aaae6e2cf4a7e0b02b404d13d617fdae33",
+        "focused_sha256": "d9610fc16fba81d9886c845273c980aaae6e2cf4a7e0b02b404d13d617fdae33",
+        "final_sha256": "f4fc8883d3d8a43fb62ece0443fb9535b33d0dd1874698ae74bf5b2aeb6bce62",
+        "initial_equals_focused": true,
+        "focused_equals_final": false
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_model_pin.rs",
+        "initial_sha256": "cce7602f025f289a86a834f402213b85d0ddb60d946982a8005ebec231347cab",
+        "focused_sha256": "cce7602f025f289a86a834f402213b85d0ddb60d946982a8005ebec231347cab",
+        "final_sha256": "cce7602f025f289a86a834f402213b85d0ddb60d946982a8005ebec231347cab",
+        "initial_equals_focused": true,
+        "focused_equals_final": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_pinned_runtime.rs",
+        "initial_sha256": "70acefcbe7cafee9917b51ce068f792e6e0887469022dab29881352cb934de3e",
+        "focused_sha256": "70acefcbe7cafee9917b51ce068f792e6e0887469022dab29881352cb934de3e",
+        "final_sha256": "70acefcbe7cafee9917b51ce068f792e6e0887469022dab29881352cb934de3e",
+        "initial_equals_focused": true,
+        "focused_equals_final": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+        "initial_sha256": "12a2b9c1dad4eb1de9a1eebe42e527dac2ccccefbec1c29136558ca76a15a33d",
+        "focused_sha256": "528328aeaf240f300b835b13145aee92774372475a405df72d7d8241e2bcfa57",
+        "final_sha256": "da51852243f8f134db5f07a4fae84e82be6ec675e083b5b48f56a948534ac5b0",
+        "initial_equals_focused": false,
+        "focused_equals_final": false
+      }
+    ],
+    "post_test_patch_exactly_reconstructed": true,
+    "post_test_patch_sha256": "e2b576b61569f134bf0afb958c852f5b65eb7178bc4c660c25962cc89de0cebe",
+    "raw_observations_exactly_reextracted": 19,
+    "observations_sha256": "1e53d4c23f89f70873cc2f259cae8649dcfa57ec8c6a7d1d7a45f11c86b8023b",
+    "manifest_sha256": "7936efefa485d06403dab150a101d5866b8014fa43cb9ffa430a6ff45f8da7ea",
+    "reviewer_ran_tests": false
+  },
+  "reviewer_actions": {
+    "read_source": true,
+    "read_execution_receipts_and_logs": true,
+    "verified_sha256_git_blobs_and_zip_members": true,
+    "reconstructed_format_diff": true,
+    "reextracted_original_observations": true,
+    "compiled": false,
+    "ran_tests": false,
+    "ran_fix_fmt": false,
+    "ran_HIA_native_training": false
+  },
+  "limits": [
+    "The expected pin remains a caller comparison requirement, not authentication of a selector or authority to adopt a candidate.",
+    "The legacy Predict API remains available; this addition does not automatically migrate every ordinary inference caller to PredictBound.",
+    "The data are synthetic fixture records with real owner/publication/numerical implementations.",
+    "Both generation outputs have value_raw_q32=4294967296, synthetic=true and no granted authority; no numerical learning gain is established.",
+    "This is not CellUpdatePort production wiring, automatic selection, seven-family adoption or RSI.",
+    "The scope is the minimal new seam and its direct dependencies, not a fresh full repository or concurrency proof audit."
+  ],
+  "blocking_findings": []
+}

@@ -1,0 +1,477 @@
+{
+  "schema": "hepta.hia-witness.proof-artifact-import.v1",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "collection_scope": "read and retain exact bytes of two pre-existing native objects and eight unique pre-existing SMT queries; no new proof, solver execution, native execution, evaluation or adoption",
+  "source_proof_bindings": [
+    {
+      "variant": "baseline",
+      "lowering_evidence_git_blob": "78d8816df49ef7ade34cde65592e7afe7352936a",
+      "core_sha256": "ee1442d043b81709f2f48a08ba9ad91ed8206a9e0c9b425e4151beb866c37834",
+      "final_image_sha256": "9988c5535a09aa73810d27ddea223aab8ec116ced19bb79dbc543e3c627f64f2",
+      "object_artifact": {
+        "id": "a-2325720129b84407b55a3be696f606a2",
+        "sha256": "e926a76aa3b86bb80b2ed3ed12911f0c751a111ee9d9f9f2ffc01f36caa80861",
+        "uri": "hia://artifacts/884e19db226643958feb53cb27149b8e"
+      },
+      "queries": [
+        {
+          "name": "00-caller_contract_nonvacuous.smt2",
+          "artifact": {
+            "id": "a-6b12033df83840adb4241379832cb5fc",
+            "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+            "uri": "hia://artifacts/26f846bd2d254a8293a8796c00b825cb"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/00-caller_contract_nonvacuous.smt2"
+        },
+        {
+          "name": "01-machine_memory_access_bounds.smt2",
+          "artifact": {
+            "id": "a-857000c8ee1542c9b004a01ae89ab536",
+            "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+            "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/01-machine_memory_access_bounds.smt2"
+        },
+        {
+          "name": "02-sysv_stack_alignment_and_preservation.smt2",
+          "artifact": {
+            "id": "a-fd4c1300651144e5903a1215f126e15e",
+            "sha256": "ae9e9f2890c1d0413dd8e950ebc2c227b8aa345e7d371c9bf804c2980feb3878",
+            "uri": "hia://artifacts/c0a604fca70740b6a66819e2af2af616"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/02-sysv_stack_alignment_and_preservation.smt2"
+        },
+        {
+          "name": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+          "artifact": {
+            "id": "a-6f8aac8bb77841a7b81eba4e068e6b1f",
+            "sha256": "e284810ccb69ecdaa1da02402d4325046e674b4aebf53162add537c651a68e5f",
+            "uri": "hia://artifacts/c23da931a4f848da8b5b10de348d2e50"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/03-all_inputs_reach_a_terminal_model_outcome.smt2"
+        },
+        {
+          "name": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+          "artifact": {
+            "id": "a-71096585bd184a57a902be8a9d8334aa",
+            "sha256": "dcfdfc200cb77f743749807af4c4bc6d8eaff627581f5c4f57131e108a1fd9c3",
+            "uri": "hia://artifacts/6d28e78c1b764f10b78c49bf299759f5"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/04-core_to_final_image_return_abort_and_caller_bytes.smt2"
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "lowering_evidence_git_blob": "df3306280ad1923132b1da6306080c49e85f0851",
+      "core_sha256": "e4655b11c3ab095c6365e9720ebc6e37b28768944276fcfdfe78820350c1ad29",
+      "final_image_sha256": "13d854ab3a678b81c9aea5ea0a611965c7ada1b1e6a65f1a061648cea879073f",
+      "object_artifact": {
+        "id": "a-7a5f93a33a9743e5b80eb306b9a23d37",
+        "sha256": "89d80436ae9d8481dbc5daa4ca43014ce63748a3916c991a25a8a28a70fb2aba",
+        "uri": "hia://artifacts/c2c2c2dc120e480da6533e2f6ac37094"
+      },
+      "queries": [
+        {
+          "name": "00-caller_contract_nonvacuous.smt2",
+          "artifact": {
+            "id": "a-6b12033df83840adb4241379832cb5fc",
+            "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+            "uri": "hia://artifacts/26f846bd2d254a8293a8796c00b825cb"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/00-caller_contract_nonvacuous.smt2"
+        },
+        {
+          "name": "01-machine_memory_access_bounds.smt2",
+          "artifact": {
+            "id": "a-857000c8ee1542c9b004a01ae89ab536",
+            "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+            "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/01-machine_memory_access_bounds.smt2"
+        },
+        {
+          "name": "02-sysv_stack_alignment_and_preservation.smt2",
+          "artifact": {
+            "id": "a-cb11010115b04aa29c4a0d81649cf451",
+            "sha256": "44ddbfecb55d847a6ea41249a78bd6a4d8002cdad5df15a013a7fa1d0d952883",
+            "uri": "hia://artifacts/356478856de1491e9308b6f7430c1338"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/02-sysv_stack_alignment_and_preservation.smt2"
+        },
+        {
+          "name": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+          "artifact": {
+            "id": "a-074e5852cd5843cfa5c25826eae83c3c",
+            "sha256": "c2e9c7157f33edea4e36f84b7f1cd76f4e4694db70240057a1d9a5766e8e5632",
+            "uri": "hia://artifacts/3cff7395dfef4fdfb4b4ad6f22bbaf15"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/03-all_inputs_reach_a_terminal_model_outcome.smt2"
+        },
+        {
+          "name": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+          "artifact": {
+            "id": "a-1e350aa659a545248562186ec60b2301",
+            "sha256": "65573569e8e7ee621262d6b8af08a128eaa96f970c22d19ec07de95602ea69f5",
+            "uri": "hia://artifacts/114e7f58a75c4b6d805baf6307d8d3b2"
+          },
+          "retained_path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/04-core_to_final_image_return_abort_and_caller_bytes.smt2"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/native_object.o",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e36a00c6ec9642acb9da8dcb154c78861917a01",
+      "bytes": 1496,
+      "sha256": "89d80436ae9d8481dbc5daa4ca43014ce63748a3916c991a25a8a28a70fb2aba",
+      "artifact": {
+        "id": "a-7a5f93a33a9743e5b80eb306b9a23d37",
+        "sha256": "89d80436ae9d8481dbc5daa4ca43014ce63748a3916c991a25a8a28a70fb2aba",
+        "uri": "hia://artifacts/c2c2c2dc120e480da6533e2f6ac37094"
+      },
+      "owners": [
+        "candidate"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/native_object.o",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da2510036d076aaf46e221f2a0e03f34b63b838d",
+      "bytes": 1552,
+      "sha256": "e926a76aa3b86bb80b2ed3ed12911f0c751a111ee9d9f9f2ffc01f36caa80861",
+      "artifact": {
+        "id": "a-2325720129b84407b55a3be696f606a2",
+        "sha256": "e926a76aa3b86bb80b2ed3ed12911f0c751a111ee9d9f9f2ffc01f36caa80861",
+        "uri": "hia://artifacts/884e19db226643958feb53cb27149b8e"
+      },
+      "owners": [
+        "baseline"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/00-caller_contract_nonvacuous.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b27984202c051f131d7e7c6c5daa6cf2482f24b5",
+      "bytes": 237,
+      "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "artifact": {
+        "id": "a-6b12033df83840adb4241379832cb5fc",
+        "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+        "uri": "hia://artifacts/26f846bd2d254a8293a8796c00b825cb"
+      },
+      "owners": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/01-machine_memory_access_bounds.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83e25fb40f03df3a56642c393f1aa71362e0ee39",
+      "bytes": 243,
+      "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "artifact": {
+        "id": "a-857000c8ee1542c9b004a01ae89ab536",
+        "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+        "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+      },
+      "owners": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/02-sysv_stack_alignment_and_preservation.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "280efff1ac34383e3e1aef879f19d3902ce5d4e9",
+      "bytes": 14367,
+      "sha256": "ae9e9f2890c1d0413dd8e950ebc2c227b8aa345e7d371c9bf804c2980feb3878",
+      "artifact": {
+        "id": "a-fd4c1300651144e5903a1215f126e15e",
+        "sha256": "ae9e9f2890c1d0413dd8e950ebc2c227b8aa345e7d371c9bf804c2980feb3878",
+        "uri": "hia://artifacts/c0a604fca70740b6a66819e2af2af616"
+      },
+      "owners": [
+        "baseline"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b926764527776d909aa4384460669425364b71a4",
+      "bytes": 11702,
+      "sha256": "e284810ccb69ecdaa1da02402d4325046e674b4aebf53162add537c651a68e5f",
+      "artifact": {
+        "id": "a-6f8aac8bb77841a7b81eba4e068e6b1f",
+        "sha256": "e284810ccb69ecdaa1da02402d4325046e674b4aebf53162add537c651a68e5f",
+        "uri": "hia://artifacts/c23da931a4f848da8b5b10de348d2e50"
+      },
+      "owners": [
+        "baseline"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccb6db3b90e403e1b54cce0ca658db446a6df525",
+      "bytes": 14993,
+      "sha256": "dcfdfc200cb77f743749807af4c4bc6d8eaff627581f5c4f57131e108a1fd9c3",
+      "artifact": {
+        "id": "a-71096585bd184a57a902be8a9d8334aa",
+        "sha256": "dcfdfc200cb77f743749807af4c4bc6d8eaff627581f5c4f57131e108a1fd9c3",
+        "uri": "hia://artifacts/6d28e78c1b764f10b78c49bf299759f5"
+      },
+      "owners": [
+        "baseline"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/02-sysv_stack_alignment_and_preservation.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcfdcf15758b936170bee5536e48d8c892d1f18c",
+      "bytes": 11217,
+      "sha256": "44ddbfecb55d847a6ea41249a78bd6a4d8002cdad5df15a013a7fa1d0d952883",
+      "artifact": {
+        "id": "a-cb11010115b04aa29c4a0d81649cf451",
+        "sha256": "44ddbfecb55d847a6ea41249a78bd6a4d8002cdad5df15a013a7fa1d0d952883",
+        "uri": "hia://artifacts/356478856de1491e9308b6f7430c1338"
+      },
+      "owners": [
+        "candidate"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee23184ee246917a6001c6c066249f9999a0f89d",
+      "bytes": 8882,
+      "sha256": "c2e9c7157f33edea4e36f84b7f1cd76f4e4694db70240057a1d9a5766e8e5632",
+      "artifact": {
+        "id": "a-074e5852cd5843cfa5c25826eae83c3c",
+        "sha256": "c2e9c7157f33edea4e36f84b7f1cd76f4e4694db70240057a1d9a5766e8e5632",
+        "uri": "hia://artifacts/3cff7395dfef4fdfb4b4ad6f22bbaf15"
+      },
+      "owners": [
+        "candidate"
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "276ba48a70313150fa89778262367d008473c1ef",
+      "bytes": 11419,
+      "sha256": "65573569e8e7ee621262d6b8af08a128eaa96f970c22d19ec07de95602ea69f5",
+      "artifact": {
+        "id": "a-1e350aa659a545248562186ec60b2301",
+        "sha256": "65573569e8e7ee621262d6b8af08a128eaa96f970c22d19ec07de95602ea69f5",
+        "uri": "hia://artifacts/114e7f58a75c4b6d805baf6307d8d3b2"
+      },
+      "owners": [
+        "candidate"
+      ]
+    }
+  ],
+  "collection_process": {
+    "host": "rog",
+    "job_id": "1a2c3e816ae-49c7-1aa4a",
+    "materialization_root": "/var/tmp/hepta-bready-1596-v1/proof-collector",
+    "status": {
+      "at_unix_ms": 1798583097769,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c3e816ae-49c7-1aa4a",
+      "launch_nonce": "87799e0150ca042044fb68f5bd2d9b26",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4609,
+          "stored": 4609
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "all_artifact_sha256_matches": true,
+    "all_created_git_blob_ids_match_locally_computed_ids": true
+  },
+  "read_receipts": [
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/native_object.o",
+      "artifact": {
+        "id": "a-7a5f93a33a9743e5b80eb306b9a23d37",
+        "sha256": "89d80436ae9d8481dbc5daa4ca43014ce63748a3916c991a25a8a28a70fb2aba",
+        "uri": "hia://artifacts/c2c2c2dc120e480da6533e2f6ac37094"
+      },
+      "status": "completed",
+      "request_id": "r-27ea44bb8e44efd8cb444593076589b2f6b453e08ed18856d810ae7df3cd3cf1",
+      "encoding": "base64",
+      "next_cursor": null,
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2c3e75ac8-49c7-1aa2c",
+        "report_artifact": null,
+        "request_sha256": "db4e79c9278ec1651844557f540de64293a78231576ebd58e4987cc14986254b"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/native_object.o",
+      "artifact": {
+        "id": "a-2325720129b84407b55a3be696f606a2",
+        "sha256": "e926a76aa3b86bb80b2ed3ed12911f0c751a111ee9d9f9f2ffc01f36caa80861",
+        "uri": "hia://artifacts/884e19db226643958feb53cb27149b8e"
+      },
+      "status": "completed",
+      "request_id": "r-66fabc5bbaafe7f22f7dc6ca0ad893cf9c509c2c88c7ab1f2c5c35cb6fb46d8e",
+      "encoding": "base64",
+      "next_cursor": null,
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2c3e78186-49c7-1aa35",
+        "report_artifact": null,
+        "request_sha256": "274f62ee77182249d65c31f248150c74a39bc3c8ecbd42e657e993d9008c1655"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/00-caller_contract_nonvacuous.smt2",
+      "artifact": {
+        "id": "a-6b12033df83840adb4241379832cb5fc",
+        "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+        "uri": "hia://artifacts/26f846bd2d254a8293a8796c00b825cb"
+      },
+      "status": "completed",
+      "request_id": "r-03cbefa766212ebea4b1446f9e261bdba2e9be9a04ea5665feb2ac12197d8710",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/shared/01-machine_memory_access_bounds.smt2",
+      "artifact": {
+        "id": "a-857000c8ee1542c9b004a01ae89ab536",
+        "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+        "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+      },
+      "status": "completed",
+      "request_id": "r-dedcf71e002369f62968873d227b33310c16a2fe9fe4a79c4161551928e3eb8e",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/02-sysv_stack_alignment_and_preservation.smt2",
+      "artifact": {
+        "id": "a-fd4c1300651144e5903a1215f126e15e",
+        "sha256": "ae9e9f2890c1d0413dd8e950ebc2c227b8aa345e7d371c9bf804c2980feb3878",
+        "uri": "hia://artifacts/c0a604fca70740b6a66819e2af2af616"
+      },
+      "status": "completed",
+      "request_id": "r-42319af7d9de78a0a25db82807d7395c3a53f7b28c73f8efbae0b746c1f17c2d",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "artifact": {
+        "id": "a-6f8aac8bb77841a7b81eba4e068e6b1f",
+        "sha256": "e284810ccb69ecdaa1da02402d4325046e674b4aebf53162add537c651a68e5f",
+        "uri": "hia://artifacts/c23da931a4f848da8b5b10de348d2e50"
+      },
+      "status": "completed",
+      "request_id": "r-98c2ac80c7cbd51f3b903ed8fdd0484efe567cb616ccc3187da0e8087432ed8a",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/baseline/04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "artifact": {
+        "id": "a-71096585bd184a57a902be8a9d8334aa",
+        "sha256": "dcfdfc200cb77f743749807af4c4bc6d8eaff627581f5c4f57131e108a1fd9c3",
+        "uri": "hia://artifacts/6d28e78c1b764f10b78c49bf299759f5"
+      },
+      "status": "completed",
+      "request_id": "r-834cf037d04e4cfb2cdc3baf7b0a1abe2ccffcadacfe325bf07d824665d61993",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/02-sysv_stack_alignment_and_preservation.smt2",
+      "artifact": {
+        "id": "a-cb11010115b04aa29c4a0d81649cf451",
+        "sha256": "44ddbfecb55d847a6ea41249a78bd6a4d8002cdad5df15a013a7fa1d0d952883",
+        "uri": "hia://artifacts/356478856de1491e9308b6f7430c1338"
+      },
+      "status": "completed",
+      "request_id": "r-b5815d230b394996da03dd220a5a85b51a172299d0e6263fddb902fb0b77ae73",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "artifact": {
+        "id": "a-074e5852cd5843cfa5c25826eae83c3c",
+        "sha256": "c2e9c7157f33edea4e36f84b7f1cd76f4e4694db70240057a1d9a5766e8e5632",
+        "uri": "hia://artifacts/3cff7395dfef4fdfb4b4ad6f22bbaf15"
+      },
+      "status": "completed",
+      "request_id": "r-a73b1769f29836269c388a531d5b266d4ce7a6894338df52be7bcb12b24136f0",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_bready_integration/witness/proof_artifacts/candidate/04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "artifact": {
+        "id": "a-1e350aa659a545248562186ec60b2301",
+        "sha256": "65573569e8e7ee621262d6b8af08a128eaa96f970c22d19ec07de95602ea69f5",
+        "uri": "hia://artifacts/114e7f58a75c4b6d805baf6307d8d3b2"
+      },
+      "status": "completed",
+      "request_id": "r-7f3034383b9de36011ce74b72e1fbdebe0a427d0d2de19d5594198194b169634",
+      "encoding": "utf8",
+      "next_cursor": null,
+      "operation": null
+    }
+  ],
+  "no_native_objects_loaded": true,
+  "no_smt_queries_reexecuted": true,
+  "no_ref_updated": true,
+  "manifest_self_included": false
+}

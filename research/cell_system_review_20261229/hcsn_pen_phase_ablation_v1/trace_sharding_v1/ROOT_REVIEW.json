@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hcsn-pen-trace-sharding.root-publish-review.v1",
+  "reviewer": "root",
+  "source_base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "actual_tests": {
+    "passed": 10,
+    "skipped": 0,
+    "new": 8,
+    "overlap_with_previous": 2,
+    "scope": "example only",
+    "result_sha256": "eb9cf28c2f2b56c79fcb85946aeb7e6a7ca2d3d8870c7047ffbee7660d3c8f23"
+  },
+  "readback": {
+    "delivery_files_verified_by_length_sha256_git_blob": 35,
+    "tested_archive_members_verified": 10,
+    "final_archive_members_verified": 5,
+    "base_zip_three_members_equal_original_final_archive": true,
+    "format_diff_read": "Only layout and trailing commas in new writer and tests.",
+    "fix_source_changes": [],
+    "tests_after_fix_or_format": false
+  },
+  "source_review": "Final main, writer and tests fully read; model and original tests unchanged from original reviewed three-source implementation. Checked sequential row counts, 512-row boundary, exact f32 serialization, invalid row/shape rejection, I/O poisoning, flush/sync/length checks, incomplete-finish rejection and create-new semantics.",
+  "publication_scope": "Whole example source now matches static build input. Its original execution base remains 22e2 plus these files, not an assertion that every later branch change was rebuilt.",
+  "formal_3498_dataset_execution": false,
+  "output_record_bytes": 5380,
+  "maximum_part_bytes": 2754572,
+  "parts": 7,
+  "partial_outputs": "Do not report partial files as a completed scientific run; preserve failures and authenticate collected originals."
+}

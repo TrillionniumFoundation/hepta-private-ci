@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.hcsn.managed-phase.delivery.v2",
+  "date": "2026-12-29",
+  "base_commit": "e3c4edcd8bcb39edb04f08aed55cf15f8685007f",
+  "final_driver_sha256": "f6fe761a17d3a41ad8b13090ee70ff754509768a853c29d68ab6343694b62460",
+  "original_driver_unchanged": true,
+  "original_wrapper_kernel_profile_table_unchanged": true,
+  "final_actual_tests": {
+    "passed": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "returned_native_calls": 4
+  },
+  "final_actual_qualification": {
+    "worker_processes": 16,
+    "returned_native_calls": 384,
+    "managed_calls": 256,
+    "retained_v1_reference_calls": 128,
+    "all_workers_local": true,
+    "all_eight_integer_output_words_equal": true,
+    "new_driver_final_checkpoint_bytes_equal": true
+  },
+  "review_finding": {
+    "description": "Return-invariant failure left initial-v2 session open",
+    "initial_failure_reproduced": true,
+    "corrected_and_regression_passed": true,
+    "independent_read_review_closed": true
+  },
+  "history_preserved": {
+    "initial_driver_and_test_source": true,
+    "initial_9_test_and_384_call_records": true,
+    "actual_injected_return_failure": true,
+    "archived_run_members": 216
+  },
+  "independent_review_reexecution": false,
+  "new_native_proof_or_owner_authority_or_rsi_claim": false,
+  "entries": [
+    {
+      "path": "tools/hcsn/native_stem_20261229/session_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e6d044c14730ea4ca853a389111a543080f8e33",
+      "sha256": "f6fe761a17d3a41ad8b13090ee70ff754509768a853c29d68ab6343694b62460",
+      "bytes": 16712
+    },
+    {
+      "path": "tools/hcsn/native_stem_20261229/qualify_session_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4767319c0c15430b2046fee756926c52bb36afd8",
+      "sha256": "555c122e9083d612702ec2285b4a5acc2a3ed7c2e914354fe0ec0f3717e0a445",
+      "bytes": 12615
+    },
+    {
+      "path": "tools/hcsn/native_stem_20261229/test_session_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68149c45f038a63ce2bd2192057c2281c1753039",
+      "sha256": "5150dfc10419e103d4b6b3c8a1b0e44eb49619f8d0218fbe9b628236ad63fe1c",
+      "bytes": 14197
+    },
+    {
+      "path": "tools/hcsn/native_stem_20261229/README_SESSION_V2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a01fdbcca0681c61870bc5178a5b34562a7fa898",
+      "sha256": "b66003068c08b4e7d332dcf37f3c321c62b7c5e4efb6e066bbacd77551c02b53",
+      "bytes": 6752
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/history/session_v2.initial.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8743f624195c5e4b497b9049fbf2a7dfc286211c",
+      "sha256": "da60953df196bb7f7e1473b85c6aeaf9f8ba204f06ae90d3df61ca647716106c",
+      "bytes": 16708
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/history/test_session_v2.initial.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "610e396420bcf23039a1de3602ac7a942edc18ae",
+      "sha256": "ece40b3d43349a0996a692cca77bea6b0c815f2a83d04d341f96de1c8aa04275",
+      "bytes": 12415
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/ARCHIVE_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41962f93b7368d56615219de7b8d561c65e7f3d0",
+      "sha256": "4a4ccffb21332c6af4c1ad8d4cf0c95e77df16df358a1921816a667a34ce5bf6",
+      "bytes": 42527
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/actual_runs_v1_v2.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c731db15a8480f665331023212b518c8391632",
+      "sha256": "db0d3825f742e1ea831d4ba2b9ba5fd14177d81a973baa6562c73af7e0806e07",
+      "bytes": 135235
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v1/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c759f0e724c66cfc7b7a34bbbd81fc91f3da8260",
+      "sha256": "f7004edf9c7227288fcc6424e9a4355e744b900035b3c0f0c53207e0955bbfcb",
+      "bytes": 1131
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v1/unittest.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "230e890002323121eaadad5088dbb5f47508b4bc",
+      "sha256": "987bd307ff61a598a1ebd9c7cba6383e24a4d1b208f4b82cc0987cc57a89f622",
+      "bytes": 1330
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v2/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e756bb4d3d089c57fd2565b1efa7871343f89d47",
+      "sha256": "254626ae837ccc5cb8b01dfc80afbff2ed9ce89eb2672689bc210007a1649fa4",
+      "bytes": 1232
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_tests_v2/unittest.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fbce3fa9cd3a62c63176fc6e7eaf6acedf40a25",
+      "sha256": "c89b4ed4e110276fca8c7d93f496d3fee8e4378eea4db106ec98ceb42a779bdd",
+      "bytes": 1473
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_migration_run_v1/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b040a1e54ac6cd7b154d10acf2746cd6e00708c8",
+      "sha256": "bf3f142c224fa29939202b85205282a6734e52735a43d25afe356bdcbe46a0de",
+      "bytes": 15776
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/local_migration_run_v2/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e916952cc0b41968d6794706ea6a8c8dc76a1dab",
+      "sha256": "47ec9707e21c251626e1d56338de2fb118f44ade588ad50c6325a1b5741e3a40",
+      "bytes": 15774
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/review_counterexample_v1/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b10b22d7193b9883f8926223aec14b6d6d31e4f",
+      "sha256": "e8c5759f79aa38336d40c3d1fe0c7e79b6def7714b201137dcf898bf0c626a5e",
+      "bytes": 527
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/review_counterexample_v1/unittest.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cb7df47c0649d6ae42d6a9002bb1a97972681ff",
+      "sha256": "37a92a5ce46bfdaa819b8fed7e7694ebedbba1ae632eb6d4c7450a70514cdf72",
+      "bytes": 901
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/INDEPENDENT_REVIEW.json",
+      "sha": "2e2de44343a2a75cc844f6a0ebb46b7bb99c5af3",
+      "sha256": "685e51a3a58c08d559d3a80d1f034c48956aec1ff54f437f7e3842518a7723c3",
+      "bytes": 6863,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_stem_lifecycle_v2/INDEPENDENT_REVIEW_ZH.md",
+      "sha": "4dd92584342842505b374e76177039daaba854f3",
+      "sha256": "025a1b8e6942df0c3e53545af692974fc9f211cd36eb3cc2b8c0c3dbfa04a54a",
+      "bytes": 4005,
+      "mode": "100644",
+      "type": "blob"
+    }
+  ]
+}

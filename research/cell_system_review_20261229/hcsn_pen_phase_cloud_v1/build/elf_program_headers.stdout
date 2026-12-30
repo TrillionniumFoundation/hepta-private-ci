@@ -1,0 +1,44 @@
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x4b280
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040
+                 0x0000000000000268 0x0000000000000268  R      0x8
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x000000000004a280 0x000000000004a280  R      0x1000
+  LOAD           0x000000000004a280 0x000000000004b280 0x000000000004b280
+                 0x0000000000102ce0 0x0000000000102ce0  R E    0x1000
+  LOAD           0x000000000014cf60 0x000000000014ef60 0x000000000014ef60
+                 0x0000000000006fc8 0x00000000000070a0  RW     0x1000
+  LOAD           0x0000000000153f28 0x0000000000156f28 0x0000000000156f28
+                 0x0000000000002354 0x0000000000007c80  RW     0x1000
+  TLS            0x000000000014cf60 0x000000000014ef60 0x000000000014ef60
+                 0x0000000000000058 0x00000000000000a0  R      0x8
+  DYNAMIC        0x00000000001533c8 0x00000000001553c8 0x00000000001553c8
+                 0x0000000000000130 0x0000000000000130  RW     0x8
+  GNU_RELRO      0x000000000014cf60 0x000000000014ef60 0x000000000014ef60
+                 0x0000000000006fc8 0x00000000000070a0  R      0x1
+  GNU_EH_FRAME   0x0000000000035640 0x0000000000035640 0x0000000000035640
+                 0x00000000000039b4 0x00000000000039b4  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x0
+  NOTE           0x00000000000002a8 0x00000000000002a8 0x00000000000002a8
+                 0x0000000000000044 0x0000000000000044  R      0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .note.ABI-tag .note.gnu.build-id .dynsym .gnu.hash .dynstr .rela.dyn .rodata .gcc_except_table rodata.cst32 .eh_frame_hdr .eh_frame 
+   02     .text .init .fini .iplt 
+   03     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   04     .tm_clone_table .data .bss 
+   05     .tdata .tbss 
+   06     .dynamic 
+   07     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+   10     .note.ABI-tag .note.gnu.build-id 

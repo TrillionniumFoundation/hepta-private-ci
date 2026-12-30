@@ -1,0 +1,684 @@
+--- base/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs
+@@ -23,6 +23,9 @@
+ use crate::LearningProposalDispositionV1;
+ use crate::learning_iteration_digest::initial_digest;
+ use crate::learning_iteration_digest::receipt_digest;
++
++#[path = "learning_iteration_no_candidate.rs"]
++mod no_candidate;
+ 
+ const MAX_DATASET_ROWS: u32 = 1_000_000;
+ const MAX_DATASET_BYTES: u64 = 1 << 30;
+@@ -182,10 +185,11 @@
+                 LearningIterationObservationV1::Evaluation {
+                     disposition: LearningEvaluationDispositionV1::NoUpdate,
+                     ..
+-                } | LearningIterationObservationV1::Proposal {
+-                    disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
+-                    ..
+-                }
++                } | LearningIterationObservationV1::RetainedModelEvaluation { .. }
++                    | LearningIterationObservationV1::Proposal {
++                        disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
++                        ..
++                    }
+             )
+         }) {
+             LearningIterationDispositionV1::NoUpdate
+@@ -211,9 +215,10 @@
+             Some(LearningIterationObservationV1::Dataset { .. }) => {
+                 Some(LearningIterationStageV1::Training)
+             }
+-            Some(LearningIterationObservationV1::Training { .. }) => {
+-                Some(LearningIterationStageV1::Evaluation)
+-            }
++            Some(
++                LearningIterationObservationV1::Training { .. }
++                | LearningIterationObservationV1::TrainingRetained { .. },
++            ) => Some(LearningIterationStageV1::Evaluation),
+             Some(LearningIterationObservationV1::Evaluation {
+                 disposition: LearningEvaluationDispositionV1::Qualified,
+                 ..
+@@ -222,6 +227,7 @@
+                 disposition: LearningEvaluationDispositionV1::NoUpdate,
+                 ..
+             })
++            | Some(LearningIterationObservationV1::RetainedModelEvaluation { .. })
+             | Some(LearningIterationObservationV1::Proposal { .. }) => {
+                 Some(LearningIterationStageV1::Selection)
+             }
+@@ -247,6 +253,7 @@
+                     disposition: LearningEvaluationDispositionV1::NoUpdate,
+                     ..
+                 }
++                | LearningIterationObservationV1::RetainedModelEvaluation { .. }
+                 | LearningIterationObservationV1::Proposal {
+                     disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
+                     ..
+@@ -258,6 +265,7 @@
+                 LearningIterationObservationV1::Experience { .. }
+                 | LearningIterationObservationV1::Dataset { .. }
+                 | LearningIterationObservationV1::Training { .. }
++                | LearningIterationObservationV1::TrainingRetained { .. }
+                 | LearningIterationObservationV1::Evaluation {
+                     disposition: LearningEvaluationDispositionV1::Qualified,
+                     ..
+@@ -348,6 +356,10 @@
+             .map(CellCompatibilityBundleV1::digest)
+             .transpose()?;
+         let valid = match observation {
++            LearningIterationObservationV1::TrainingRetained { .. }
++            | LearningIterationObservationV1::RetainedModelEvaluation { .. } => {
++                no_candidate::validate(self, observation)?
++            }
+             LearningIterationObservationV1::Experience {
+                 episode_digest,
+                 completed_task_receipt,
+@@ -483,3 +495,7 @@
+ #[cfg(test)]
+ #[path = "learning_iteration_profile_tests.rs"]
+ mod profile_tests;
++
++#[cfg(test)]
++#[path = "learning_iteration_no_candidate_tests.rs"]
++mod no_candidate_tests;
+--- base/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs
+@@ -91,10 +91,28 @@
+         milliseconds: u64,
+         artifact_bytes: u64,
+     },
++    /// Authenticated trainer outcome with no successor candidate. Counters
++    /// include work and artifacts discarded during the attempt; zero is an
++    /// explicit owner observation, not an inference from retaining the model.
++    /// Independent evaluation must still confirm the retained-model decision.
++    TrainingRetained {
++        retained_bundle: Digest32,
++        dataset: Digest32,
++        update_rule: Digest32,
++        steps: u64,
++        milliseconds: u64,
++        artifact_bytes: u64,
++    },
+     Evaluation {
+         candidate_bundle: Digest32,
+         evaluation_profile: Digest32,
+         disposition: LearningEvaluationDispositionV1,
++    },
++    /// Independent evaluation of a TrainingRetained outcome. It cannot qualify
++    /// a candidate or be substituted for evaluation of a produced candidate.
++    RetainedModelEvaluation {
++        retained_bundle: Digest32,
++        evaluation_profile: Digest32,
+     },
+     /// Only after acknowledgement from the existing anchored proposal owner.
+     Proposal {
+@@ -164,8 +182,12 @@
+         match self {
+             Self::Experience { .. } => LearningIterationStageV1::Experience,
+             Self::Dataset { .. } => LearningIterationStageV1::Dataset,
+-            Self::Training { .. } => LearningIterationStageV1::Training,
+-            Self::Evaluation { .. } => LearningIterationStageV1::Evaluation,
++            Self::Training { .. } | Self::TrainingRetained { .. } => {
++                LearningIterationStageV1::Training
++            }
++            Self::Evaluation { .. } | Self::RetainedModelEvaluation { .. } => {
++                LearningIterationStageV1::Evaluation
++            }
+             Self::Proposal { .. } => LearningIterationStageV1::Proposal,
+             Self::Selection { .. } => LearningIterationStageV1::Selection,
+             Self::NextUse { .. } | Self::RetainedModelNextUse { .. } => {
+--- base/codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs
+@@ -86,6 +86,11 @@
+         &self,
+         observation: &LearningIterationObservationV1,
+     ) -> Result<(), LearningIterationError> {
++        if let LearningIterationObservationV1::TrainingRetained { update_rule, .. } = observation
++            && *update_rule != self.update_rule
++        {
++            return Err(LearningIterationError::UpdateScopeMismatch);
++        }
+         if let LearningIterationObservationV1::Training { candidate, .. } = observation {
+             let mut preserved = candidate.components.clone();
+             // These changed components remain subject to the existing tensor,
+--- base/codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs
+@@ -184,6 +184,31 @@
+             bytes.extend_from_slice(committed_step_receipt.as_array());
+             bytes.extend_from_slice(task_owner_publication.as_array());
+         }
++        LearningIterationObservationV1::TrainingRetained {
++            retained_bundle,
++            dataset,
++            update_rule,
++            steps,
++            milliseconds,
++            artifact_bytes,
++        } => {
++            // Existing tags 0..=7 and their canonical bytes are unchanged.
++            bytes.push(8);
++            bytes.extend_from_slice(retained_bundle.as_array());
++            bytes.extend_from_slice(dataset.as_array());
++            bytes.extend_from_slice(update_rule.as_array());
++            bytes.extend_from_slice(&steps.to_be_bytes());
++            bytes.extend_from_slice(&milliseconds.to_be_bytes());
++            bytes.extend_from_slice(&artifact_bytes.to_be_bytes());
++        }
++        LearningIterationObservationV1::RetainedModelEvaluation {
++            retained_bundle,
++            evaluation_profile,
++        } => {
++            bytes.push(9);
++            bytes.extend_from_slice(retained_bundle.as_array());
++            bytes.extend_from_slice(evaluation_profile.as_array());
++        }
+     }
+     Ok(bytes)
+ }
+--- /dev/null
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate.rs
+@@ -0,0 +1,52 @@
++//! Validate retained-model observations without manufacturing a successor.
++
++use crate::LearningIterationCoordinatorV1;
++use crate::LearningIterationError;
++use crate::LearningIterationObservationV1;
++
++pub(super) fn validate(
++    coordinator: &LearningIterationCoordinatorV1,
++    observation: &LearningIterationObservationV1,
++) -> Result<bool, LearningIterationError> {
++    let snapshot = coordinator.snapshot();
++    let request = &snapshot.request;
++    let selected = request.selected_bundle.digest()?;
++    match observation {
++        LearningIterationObservationV1::TrainingRetained {
++            retained_bundle,
++            dataset,
++            update_rule,
++            steps,
++            milliseconds,
++            artifact_bytes,
++        } => {
++            let source = snapshot.receipts.get(1).map(|receipt| &receipt.observation);
++            Ok(*retained_bundle == selected
++                && !update_rule.is_zero()
++                && matches!(source, Some(LearningIterationObservationV1::Dataset { snapshot_digest, .. }) if dataset == snapshot_digest)
++                && *steps <= request.budget.maximum_training_steps
++                && *milliseconds <= request.budget.maximum_training_milliseconds
++                && *artifact_bytes <= request.budget.maximum_artifact_bytes)
++        }
++        LearningIterationObservationV1::RetainedModelEvaluation {
++            retained_bundle,
++            evaluation_profile,
++        } => {
++            let training = snapshot.receipts.get(2).map(|receipt| &receipt.observation);
++            Ok(*retained_bundle == selected
++                && *evaluation_profile == request.evaluation_profile
++                && coordinator.candidate().is_none()
++                && matches!(training, Some(LearningIterationObservationV1::TrainingRetained { retained_bundle: observed, .. }) if observed == retained_bundle))
++        }
++        LearningIterationObservationV1::Experience { .. }
++        | LearningIterationObservationV1::Dataset { .. }
++        | LearningIterationObservationV1::Training { .. }
++        | LearningIterationObservationV1::Evaluation { .. }
++        | LearningIterationObservationV1::Proposal { .. }
++        | LearningIterationObservationV1::Selection { .. }
++        | LearningIterationObservationV1::NextUse { .. }
++        | LearningIterationObservationV1::RetainedModelNextUse { .. } => {
++            Err(LearningIterationError::WrongStage)
++        }
++    }
++}
+--- /dev/null
++++ final/codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs
+@@ -0,0 +1,447 @@
++//! Synthetic receipt protocol tests, not authenticated owner execution.
++
++use pretty_assertions::assert_eq;
++
++use super::*;
++use crate::LearningUpdateScopeV2;
++use crate::learning_iteration_digest::learning_iteration_receipt_signing_bytes_v1;
++use crate::learning_iteration_test_support::digest;
++use crate::learning_iteration_test_support::id;
++use crate::learning_iteration_test_support::owners;
++use crate::learning_iteration_test_support::receipt;
++use crate::learning_iteration_test_support::request;
++use crate::test_support::FixtureValue;
++
++fn before_training() -> LearningIterationCoordinatorV1 {
++    let mut coordinator =
++        LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
++    for _ in 0..2 {
++        coordinator
++            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
++            .fixture("source stage");
++    }
++    coordinator
++}
++
++fn retained_training(coordinator: &LearningIterationCoordinatorV1) -> LearningIterationReceiptV1 {
++    let mut observed = receipt(coordinator);
++    observed.observation = LearningIterationObservationV1::TrainingRetained {
++        retained_bundle: coordinator
++            .snapshot()
++            .request
++            .selected_bundle
++            .digest()
++            .fixture("selected"),
++        dataset: digest("dataset"),
++        update_rule: digest("rule"),
++        steps: 0,
++        milliseconds: 0,
++        artifact_bytes: 0,
++    };
++    observed
++}
++
++fn retained_evaluation(coordinator: &LearningIterationCoordinatorV1) -> LearningIterationReceiptV1 {
++    let mut observed = receipt(coordinator);
++    observed.observation = LearningIterationObservationV1::RetainedModelEvaluation {
++        retained_bundle: coordinator
++            .snapshot()
++            .request
++            .selected_bundle
++            .digest()
++            .fixture("selected"),
++        evaluation_profile: coordinator.snapshot().request.evaluation_profile,
++    };
++    observed
++}
++
++#[test]
++fn no_candidate_requires_independent_evaluation_selection_and_retained_next_use() {
++    let scope = FrozenLearningScopeV2::freeze(
++        &request(),
++        &owners(),
++        LearningUpdateScopeV2::Cell,
++        digest("rule"),
++    )
++    .fixture("scope");
++    let mut coordinator = before_training()
++        .with_frozen_scope(scope.clone())
++        .fixture("attach scope");
++    let observed = retained_training(&coordinator);
++    coordinator
++        .record(observed.clone(), /*now_unix_seconds*/ 20)
++        .fixture("training retained");
++    let before = coordinator.snapshot().clone();
++    assert_eq!(
++        (
++            coordinator.candidate(),
++            coordinator.next_task_bundle(),
++            coordinator.disposition(),
++            coordinator.next_stage()
++        ),
++        (
++            None,
++            None,
++            LearningIterationDispositionV1::InProgress,
++            Some(LearningIterationStageV1::Evaluation)
++        )
++    );
++    assert_eq!(
++        coordinator.record(observed, /*now_unix_seconds*/ 101),
++        Ok(before.head_digest)
++    );
++    assert_eq!(coordinator.snapshot(), &before);
++    let mut premature = receipt(&coordinator);
++    premature.observation = LearningIterationObservationV1::Selection {
++        candidate_bundle: before.request.selected_bundle.digest().fixture("selected"),
++        selection_digest: digest("selection"),
++    };
++    assert_eq!(
++        coordinator.record(premature, /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::WrongStage)
++    );
++    assert_eq!(coordinator.snapshot(), &before);
++    coordinator
++        .record(
++            retained_evaluation(&coordinator),
++            /*now_unix_seconds*/ 20,
++        )
++        .fixture("independent evaluation");
++    assert_eq!(coordinator.candidate(), None);
++    assert_eq!(
++        coordinator.disposition(),
++        LearningIterationDispositionV1::NoUpdate
++    );
++    assert_eq!(
++        coordinator.next_task_bundle(),
++        Some(&before.request.selected_bundle)
++    );
++    let mut wrong_proposal = receipt(&coordinator);
++    wrong_proposal.observation = LearningIterationObservationV1::Proposal {
++        candidate_bundle: before.request.selected_bundle.digest().fixture("selected"),
++        proposal_id: before.request.operation_id,
++        composition_digest: digest("proposal"),
++        disposition: LearningProposalDispositionV1::UpdateCandidates,
++    };
++    let before_selection = coordinator.snapshot().clone();
++    assert_eq!(
++        coordinator.record(wrong_proposal, /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::WrongStage)
++    );
++    assert_eq!(coordinator.snapshot(), &before_selection);
++    coordinator
++        .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
++        .fixture("independent selection");
++    let observed = receipt(&coordinator);
++    let mut pending_evaluation = before_training();
++    pending_evaluation
++        .record(
++            retained_training(&pending_evaluation),
++            /*now_unix_seconds*/ 20,
++        )
++        .fixture("pending evaluation");
++    let pending_snapshot = pending_evaluation.snapshot().clone();
++    assert_eq!(
++        pending_evaluation.record(observed.clone(), /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::WrongStage)
++    );
++    assert_eq!(pending_evaluation.snapshot(), &pending_snapshot);
++    let mut wrong = observed.clone();
++    let LearningIterationObservationV1::RetainedModelNextUse {
++        retained_bundle,
++        state_partition,
++        checkpoint_digest,
++        selection_digest,
++        committed_step_receipt,
++        task_owner_publication,
++    } = wrong.observation
++    else {
++        panic!("retained fixture")
++    };
++    wrong.observation = LearningIterationObservationV1::NextUse {
++        candidate_bundle: retained_bundle,
++        state_partition,
++        checkpoint_digest,
++        selection_digest,
++        committed_step_receipt,
++        state_cutover_receipt: task_owner_publication,
++    };
++    let before_use = coordinator.snapshot().clone();
++    assert_eq!(
++        coordinator.record(wrong, /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::ContextMismatch)
++    );
++    assert_eq!(coordinator.snapshot(), &before_use);
++    coordinator
++        .record(observed, /*now_unix_seconds*/ 20)
++        .fixture("retained next task");
++    assert_eq!(
++        coordinator.disposition(),
++        LearningIterationDispositionV1::UsedByNextTask
++    );
++    assert_eq!(coordinator.next_stage(), None);
++    let restored = LearningIterationCoordinatorV1::from_snapshot(coordinator.snapshot().clone())
++        .fixture("restore")
++        .with_frozen_scope(scope)
++        .fixture("restored scope");
++    assert_eq!(restored.snapshot(), coordinator.snapshot());
++    assert_eq!(restored.candidate(), None);
++    println!(
++        "HEPTA_NO_CANDIDATE_LIFECYCLE receipts={} candidate_present=false retained_generation={} completed=true synthetic_receipts=true",
++        restored.snapshot().receipts.len(),
++        restored.snapshot().request.selected_bundle.generation.get()
++    );
++}
++
++#[test]
++fn retained_training_preserves_dataset_rule_budget_and_failure_atomicity() {
++    for change in [
++        "bundle",
++        "dataset",
++        "rule",
++        "steps",
++        "milliseconds",
++        "artifact_bytes",
++        "owner",
++        "evidence",
++    ] {
++        let mut coordinator = before_training();
++        let before = coordinator.snapshot().clone();
++        let mut wrong = retained_training(&coordinator);
++        let LearningIterationObservationV1::TrainingRetained {
++            retained_bundle,
++            dataset,
++            update_rule,
++            steps,
++            milliseconds,
++            artifact_bytes,
++        } = &mut wrong.observation
++        else {
++            panic!("training fixture")
++        };
++        let expected = match change {
++            "bundle" => {
++                *retained_bundle = digest("other bundle");
++                LearningIterationError::ContextMismatch
++            }
++            "dataset" => {
++                *dataset = digest("other dataset");
++                LearningIterationError::ContextMismatch
++            }
++            "rule" => {
++                *update_rule = Digest32::ZERO;
++                LearningIterationError::ContextMismatch
++            }
++            "steps" => {
++                *steps = before.request.budget.maximum_training_steps + 1;
++                LearningIterationError::ContextMismatch
++            }
++            "milliseconds" => {
++                *milliseconds = before.request.budget.maximum_training_milliseconds + 1;
++                LearningIterationError::ContextMismatch
++            }
++            "artifact_bytes" => {
++                *artifact_bytes = before.request.budget.maximum_artifact_bytes + 1;
++                LearningIterationError::ContextMismatch
++            }
++            "owner" => {
++                wrong.actor_id = id("other-trainer");
++                LearningIterationError::WrongOwner
++            }
++            "evidence" => {
++                wrong.evidence_digest = Digest32::ZERO;
++                LearningIterationError::EmptyEvidence
++            }
++            _ => panic!("unknown change"),
++        };
++        assert_eq!(
++            coordinator.record(wrong, /*now_unix_seconds*/ 20),
++            Err(expected)
++        );
++        assert_eq!(coordinator.snapshot(), &before);
++    }
++    let mut coordinator = before_training();
++    let mut observed = retained_training(&coordinator);
++    if let LearningIterationObservationV1::TrainingRetained {
++        steps,
++        milliseconds,
++        artifact_bytes,
++        ..
++    } = &mut observed.observation
++    {
++        *steps = coordinator.snapshot().request.budget.maximum_training_steps;
++        *milliseconds = coordinator
++            .snapshot()
++            .request
++            .budget
++            .maximum_training_milliseconds;
++        *artifact_bytes = coordinator.snapshot().request.budget.maximum_artifact_bytes;
++    }
++    coordinator
++        .record(observed.clone(), /*now_unix_seconds*/ 20)
++        .fixture("exact budget");
++    assert_eq!(coordinator.snapshot().receipts.last(), Some(&observed));
++}
++
++#[test]
++fn candidate_and_retained_evaluations_cannot_substitute_for_each_other() {
++    let mut normal = before_training();
++    normal
++        .record(receipt(&normal), /*now_unix_seconds*/ 20)
++        .fixture("candidate training");
++    let before = normal.snapshot().clone();
++    assert_eq!(
++        normal.record(retained_evaluation(&normal), /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::ContextMismatch)
++    );
++    assert_eq!(normal.snapshot(), &before);
++    let mut retained = before_training();
++    retained
++        .record(retained_training(&retained), /*now_unix_seconds*/ 20)
++        .fixture("retained training");
++    let before = retained.snapshot().clone();
++    for disposition in [
++        LearningEvaluationDispositionV1::Qualified,
++        LearningEvaluationDispositionV1::NoUpdate,
++    ] {
++        let mut wrong = receipt(&retained);
++        if let LearningIterationObservationV1::Evaluation {
++            candidate_bundle,
++            disposition: observed,
++            ..
++        } = &mut wrong.observation
++        {
++            *candidate_bundle = before.request.selected_bundle.digest().fixture("selected");
++            *observed = disposition;
++        }
++        assert_eq!(
++            retained.record(wrong, /*now_unix_seconds*/ 20),
++            Err(LearningIterationError::ContextMismatch)
++        );
++        assert_eq!(retained.snapshot(), &before);
++    }
++    for change in ["bundle", "profile", "owner"] {
++        let mut wrong = retained_evaluation(&retained);
++        let LearningIterationObservationV1::RetainedModelEvaluation {
++            retained_bundle,
++            evaluation_profile,
++        } = &mut wrong.observation
++        else {
++            panic!("evaluation fixture")
++        };
++        let expected = match change {
++            "bundle" => {
++                *retained_bundle = digest("other bundle");
++                LearningIterationError::ContextMismatch
++            }
++            "profile" => {
++                *evaluation_profile = digest("other profile");
++                LearningIterationError::ContextMismatch
++            }
++            "owner" => {
++                wrong.actor_id = before.owners.trainer.clone();
++                LearningIterationError::WrongOwner
++            }
++            _ => panic!("unknown change"),
++        };
++        assert_eq!(
++            retained.record(wrong, /*now_unix_seconds*/ 20),
++            Err(expected)
++        );
++        assert_eq!(retained.snapshot(), &before);
++    }
++}
++
++#[test]
++fn frozen_update_rule_is_checked_live_and_after_retained_snapshot_recovery() {
++    let scope = FrozenLearningScopeV2::freeze(
++        &request(),
++        &owners(),
++        LearningUpdateScopeV2::Cell,
++        digest("rule"),
++    )
++    .fixture("scope");
++    let mut scoped = before_training()
++        .with_frozen_scope(scope.clone())
++        .fixture("scope attached");
++    let mut wrong = retained_training(&scoped);
++    if let LearningIterationObservationV1::TrainingRetained { update_rule, .. } =
++        &mut wrong.observation
++    {
++        *update_rule = digest("other rule");
++    }
++    let before = scoped.snapshot().clone();
++    assert_eq!(
++        scoped.record(wrong.clone(), /*now_unix_seconds*/ 20),
++        Err(LearningIterationError::UpdateScopeMismatch)
++    );
++    assert_eq!(scoped.snapshot(), &before);
++    let mut unscoped = before_training();
++    unscoped
++        .record(wrong, /*now_unix_seconds*/ 20)
++        .fixture("unscoped observation");
++    let restored = LearningIterationCoordinatorV1::from_snapshot(unscoped.snapshot().clone())
++        .fixture("unscoped restore");
++    assert!(matches!(
++        restored.with_frozen_scope(scope),
++        Err(LearningIterationError::UpdateScopeMismatch)
++    ));
++}
++
++#[test]
++fn every_retained_training_and_evaluation_field_is_in_the_canonical_payload() {
++    let mut coordinator = before_training();
++    let original = retained_training(&coordinator);
++    let bytes = learning_iteration_receipt_signing_bytes_v1(&original).fixture("payload");
++    for field in 0..6 {
++        let mut changed = original.clone();
++        let LearningIterationObservationV1::TrainingRetained {
++            retained_bundle,
++            dataset,
++            update_rule,
++            steps,
++            milliseconds,
++            artifact_bytes,
++        } = &mut changed.observation
++        else {
++            panic!("training fixture")
++        };
++        match field {
++            0 => *retained_bundle = digest("changed bundle"),
++            1 => *dataset = digest("changed dataset"),
++            2 => *update_rule = digest("changed rule"),
++            3 => *steps += 1,
++            4 => *milliseconds += 1,
++            5 => *artifact_bytes += 1,
++            _ => panic!("unknown field"),
++        }
++        assert_ne!(
++            learning_iteration_receipt_signing_bytes_v1(&changed).fixture("changed payload"),
++            bytes
++        );
++    }
++    coordinator
++        .record(original, /*now_unix_seconds*/ 20)
++        .fixture("training");
++    let evaluation = retained_evaluation(&coordinator);
++    let bytes = learning_iteration_receipt_signing_bytes_v1(&evaluation).fixture("payload");
++    for field in 0..2 {
++        let mut changed = evaluation.clone();
++        let LearningIterationObservationV1::RetainedModelEvaluation {
++            retained_bundle,
++            evaluation_profile,
++        } = &mut changed.observation
++        else {
++            panic!("evaluation fixture")
++        };
++        match field {
++            0 => *retained_bundle = digest("changed bundle"),
++            1 => *evaluation_profile = digest("changed profile"),
++            _ => panic!("unknown field"),
++        }
++        assert_ne!(
++            learning_iteration_receipt_signing_bytes_v1(&changed).fixture("changed payload"),
++            bytes
++        );
++    }
++}

@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.projected-edit.independent-dlclose-review.v1",
+  "date": "2026-12-29",
+  "reviewer": "neuroscience_research",
+  "status": "ORIGINAL_HANDLE_LIFECYCLE_FINDING_CLOSED",
+  "reviewed_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+  "scope": "Read the actual fixed-commit consumer source, lifecycle regression source and retained execution report; verify exact UTF-8 byte identities on ROG and again against the restored local files. This review record is newly created after environment recovery. No native consumer, HIA proof, model or test rerun by this reviewer.",
+  "original_finding": {
+    "source_sha256": "c4c203eb4159e24c88dfeac9911ae218e7227ec987bc61c9f6f2ecdd9f858580",
+    "description": "close discarded Python references and removed the private snapshot without releasing the dlopen handle; normal close and post-load initialization failure could retain the mapping."
+  },
+  "sources": [
+    {
+      "path": "tools/hcsn/native_plasticity_20261229/native_projected_edit.py",
+      "bytes": 11886,
+      "sha256": "0ac9b610c4a6f78af83ca28a71a40ccdeabd141296b8f7c964ea0453389afd0e"
+    },
+    {
+      "path": "tools/hcsn/native_plasticity_20261229/test_native_projected_edit.py",
+      "bytes": 14550,
+      "sha256": "addad880c0301bde3803e8cd8b2345814ed17a0252b3f150d81921754a6a22db"
+    },
+    {
+      "path": "research/cell_system_review_20261229/native_plasticity_integration/consumer_review/CONSUMER_TEST_RESULT.json",
+      "bytes": 5406,
+      "sha256": "49fcf511d9daa0118a641b07e895725408bfd9b9e6fe69f1890ccb44540d8079"
+    }
+  ],
+  "identity_verification": {
+    "host": "rog",
+    "job_id": "1a2c3b8c4d7-49c7-1a3fd",
+    "state": "succeeded",
+    "exit_code": 0,
+    "all_three_expected_sha256_matched": true,
+    "operation": "Decode retrieved source text and compute file identities only",
+    "restored_local_files_matched": true
+  },
+  "checks": [
+    {
+      "id": "handle_retained_immediately",
+      "passed": true,
+      "finding": "The constructor initializes _handle to None and saves the successfully opened CDLL handle before symbol lookup or ABI configuration."
+    },
+    {
+      "id": "closed_under_same_lock",
+      "passed": true,
+      "finding": "close uses the same RLock as project/project_many, closes the public call entry and clears function/library references before unloading."
+    },
+    {
+      "id": "release_once",
+      "passed": true,
+      "finding": "The owned handle is moved into a local variable and the instance field is cleared before _ctypes.dlclose. Repeated close does not unload the same handle twice."
+    },
+    {
+      "id": "cleanup_on_failure",
+      "passed": true,
+      "finding": "Snapshot cleanup is in finally. Constructor symbol/ABI failure, evidence rejection and FFI exceptions route through the same close path."
+    },
+    {
+      "id": "real_unload_regression_source",
+      "passed": true,
+      "finding": "The normal-close regression wraps the real dlclose, checks it was called once across two close calls and checks /proc/self/maps path removal. The post-CDLL symbol-failure regression loads the actual image, injects only symbol failure, then checks one real unload and mapping removal."
+    },
+    {
+      "id": "retained_execution_binding",
+      "passed": true,
+      "finding": "The retained report binds both reviewed source hashes and records both lifecycle regressions with mapping_removal_observed=true. Its execution is attributed to the author, not to this review."
+    },
+    {
+      "id": "authority_unchanged",
+      "passed": true,
+      "finding": "The reviewed change retains exact-int/domain checking, evidence pins, four-u64 ABI and candidate-only behavior. It adds no numeric fallback, live owner change or adoption authority."
+    }
+  ],
+  "retained_author_execution": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "completed_real_native_calls": 652,
+    "normal_close": {
+      "dlclose_calls": 1,
+      "mapping_removal_observed": true
+    },
+    "post_load_symbol_failure": {
+      "dlclose_calls_after_symbol_failure": 1,
+      "mapping_removal_observed": true
+    },
+    "rerun_by_this_reviewer": false
+  },
+  "reviewer_execution_counts": {
+    "native_calls": 0,
+    "hia_verifications": 0,
+    "model_calls": 0,
+    "training_updates": 0,
+    "test_runs": 0,
+    "rog_identity_check_jobs": 1,
+    "restored_local_identity_checks": 1
+  },
+  "remaining_blocking_findings": [],
+  "limitations": [
+    "This closes the specific handle-lifecycle finding in the reviewed Linux consumer. It does not add a production learner/owner adoption path or re-prove the retained numerical kernel."
+  ],
+  "source_modified_by_reviewer": false,
+  "adoption_authority_granted": false,
+  "rsi_completion_claimed": false,
+  "created_after_environment_recovery": true,
+  "review_timeline": [
+    {
+      "stage": 1,
+      "name": "initial_actual_source_review",
+      "source_sha256": "c4c203eb4159e24c88dfeac9911ae218e7227ec987bc61c9f6f2ecdd9f858580",
+      "finding": "Read the initial real source, tests and 11-test report. Verified ten actual pinned evidence files and found the missing dlclose lifecycle path."
+    },
+    {
+      "stage": 2,
+      "name": "offline_message_diff_only",
+      "source_read": false,
+      "expected_final_hashes_verified": false,
+      "finding": "A single final-file read attempt failed with exec-server HTTP 502. The author's message-described fix had no apparent logical blocker, but this was explicitly not claimed as final-file or test verification."
+    },
+    {
+      "stage": 3,
+      "name": "fixed_commit_and_restored_files_review",
+      "commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+      "source_read": true,
+      "expected_final_hashes_verified": true,
+      "finding": "Read the real published final consumer, targeted lifecycle tests and retained 12-test report through GitHub. ROG identity-only computation and restored-local reads both matched all three final hashes. No tests were rerun. The original handle-lifecycle finding is closed in these actual final bytes."
+    }
+  ]
+}

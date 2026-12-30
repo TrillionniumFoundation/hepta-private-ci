@@ -1,0 +1,630 @@
+diff --git a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+index 5a21330ff6..515dfec7c1 100644
+--- a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@ impl AgentdCompactionCheckpointHostV1 {
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@ impl AgentdCompactionCheckpointHostV1 {
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 54e2638463..16053f524f 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -84,6 +84,8 @@ pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
+ pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
+ pub use shared_terminal_cell::SharedTerminalCandidateV1;
+ pub use shared_terminal_cell::SharedTerminalCellError;
++pub use shared_terminal_cell::SharedTerminalBoundPredictionV1;
++pub use shared_terminal_cell::SharedTerminalModelPinV1;
+ pub use shared_terminal_cell::SharedTerminalModelV1;
+ pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
+ pub use shared_terminal_runtime::NativeTerminalAppendIntentV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+index cf41ee70b1..56c0d168e5 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -40,6 +40,10 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
+ 
+ #[path = "shared_terminal_bound_training.rs"]
+ mod bound_training;
++#[path = "shared_terminal_model_pin.rs"]
++mod model_pin;
++pub use model_pin::SharedTerminalBoundPredictionV1;
++pub use model_pin::SharedTerminalModelPinV1;
+ use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
+ use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
+ use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_model_pin.rs b/codex-rs/hepta-agentd/src/shared_terminal_model_pin.rs
+new file mode 100644
+index 0000000000..3c7f351b12
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_model_pin.rs
+@@ -0,0 +1,85 @@
++//! Exact loaded identity for an explicitly bound terminal prediction.
++//!
++//! A pin is a comparison requirement, never selection or publication authority.
++//! The caller must obtain its expected identity through its existing independent
++//! admission path, rather than trusting a pin derived from an untrusted payload.
++
++use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
++use codex_hepta_bellman_operator::TabularPayloadPinV1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::AgentdSharedReplayHostV1;
++use super::PublishedSharedTerminalModelV1;
++use super::SharedTerminalCandidateV1;
++use super::SharedTerminalCellError;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++
++/// Exact immutable training, payload and Replay identities. Equality does not
++/// authenticate a selector or authorize a later effect.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SharedTerminalModelPinV1 {
++    pub artifact_id: StableId,
++    pub payload: TabularPayloadPinV1,
++    pub source_use_digest: Digest32,
++}
++
++/// Read-only result from the actual pinned resident model. The prediction keeps
++/// its original DENY_ALL authority and does not install a new model generation.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SharedTerminalBoundPredictionV1 {
++    pub model: SharedTerminalModelPinV1,
++    pub prediction: TabularOperatorPredictionV1,
++}
++
++impl SharedTerminalCandidateV1 {
++    /// Identity for a separately admitted publication/selection workflow. Merely
++    /// obtaining this value does not make the candidate current or selected.
++    pub fn model_pin(&self) -> SharedTerminalModelPinV1 {
++        let artifact = &self.artifact;
++        SharedTerminalModelPinV1 {
++            artifact_id: artifact.artifact_id.clone(),
++            payload: TabularPayloadPinV1 {
++                payload_digest: self.payload_digest,
++                artifact_digest: artifact.artifact_digest,
++                objective_digest: artifact.objective_digest,
++                dataset_digest: artifact.dataset_digest,
++                sensor_core_digest: artifact.sensor_core_digest,
++                training_profile_digest: artifact.training_profile_digest,
++                generation: artifact.generation,
++            },
++            source_use_digest: self.source_use_digest(),
++        }
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) async fn predict_bound_with_ledger_check<F>(
++        &self,
++        model: &mut PublishedSharedTerminalModelV1,
++        expected: &SharedTerminalModelPinV1,
++        owner: &LearningArtifactOwnerService,
++        sensor: &StableId,
++        action: &StableId,
++        clock: SharedTerminalClockV1,
++        check_ledger: F,
++    ) -> Result<SharedTerminalBoundPredictionV1, SharedTerminalCellError>
++    where
++        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
++    {
++        let actual = model.candidate.model_pin();
++        if actual != *expected {
++            model.loaded.close();
++            return Err(SharedTerminalCellError::Binding("expected terminal model"));
++        }
++        let prediction = self
++            .predict_with_ledger_check(model, owner, sensor, action, clock, check_ledger)
++            .await?;
++        Ok(SharedTerminalBoundPredictionV1 {
++            model: actual,
++            prediction,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_pinned_runtime.rs b/codex-rs/hepta-agentd/src/shared_terminal_pinned_runtime.rs
+new file mode 100644
+index 0000000000..d035ab2ee9
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_pinned_runtime.rs
+@@ -0,0 +1,56 @@
++//! Expected-model consumption through the existing resident owner and gates.
++
++use tokio_util::sync::CancellationToken;
++
++use crate::AgentdState;
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalModelPinV1;
++use crate::SharedTerminalRuntimeErrorV1 as Error;
++use crate::SharedTerminalRuntimeModelV1;
++use crate::SharedTerminalRuntimeReplyV1 as Reply;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++use codex_hepta_types::StableId;
++
++use super::ResidentValue;
++use super::SharedTerminalRuntimeOwnerV1;
++
++impl SharedTerminalRuntimeOwnerV1 {
++    #[allow(clippy::too_many_arguments)]
++    pub(super) async fn predict_bound<F>(
++        &mut self,
++        model: &SharedTerminalRuntimeModelV1,
++        expected: &SharedTerminalModelPinV1,
++        sensor: &StableId,
++        action: &StableId,
++        state: &AgentdState,
++        cancellation: &CancellationToken,
++        check_ledger: F,
++    ) -> Result<Reply, Error>
++    where
++        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
++    {
++        // Removing the actual owner slot precedes identity and current-use
++        // checks. Any failure drops its bytes; cloned handles cannot revive it.
++        let mut resident = self.take_model(model)?;
++        let ResidentValue::Terminal(terminal) = &mut resident.model else {
++            return Err(Error::Binding("model family"));
++        };
++        let prediction = tokio::select! {
++            biased;
++            _ = cancellation.cancelled() => return Err(Error::NotReady),
++            prediction = self.replay.predict_bound_with_ledger_check(
++                terminal,
++                expected,
++                &self.artifacts,
++                sensor,
++                action,
++                SharedTerminalClockV1::NativeMilliseconds,
++                check_ledger,
++            ) => prediction?,
++        };
++        Self::require_admission(state, cancellation)?;
++        self.models.push(resident);
++        Ok(Reply::BoundPrediction(prediction))
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+index 6a265ec089..f95a5be300 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -26,6 +26,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
+ 
+ #[path = "shared_terminal_pen_runtime.rs"]
+ mod pen;
++#[path = "shared_terminal_pinned_runtime.rs"]
++mod pinned;
+ #[path = "shared_terminal_runtime_protocol.rs"]
+ mod protocol;
+ use protocol::Command;
+@@ -204,6 +206,7 @@ impl SharedTerminalRuntimeOwnerV1 {
+                             | SharedTerminalRuntimeReplyV1::Candidate(_)
+                             | SharedTerminalRuntimeReplyV1::Loaded(_)
+                             | SharedTerminalRuntimeReplyV1::Prediction(_)
++                            | SharedTerminalRuntimeReplyV1::BoundPrediction(_)
+                             | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                         };
+                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
+@@ -467,6 +470,11 @@ impl SharedTerminalRuntimeOwnerV1 {
+                 self.models.push(resident);
+                 Reply::Prediction(prediction)
+             }
++            Request::PredictBound { model, expected, sensor, action } => {
++                self.predict_bound(
++                    &model, &expected, &sensor, &action, state, cancellation, check_ledger,
++                ).await?
++            }
+             Request::LoadPenPhase {
+                 manifest,
+                 policy_id,
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+index e0c0e26432..23f8fc4bb6 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -30,6 +30,8 @@ use crate::HcsnPenModelPredictionV1;
+ use crate::PublishedSharedTerminalCandidateV1;
+ use crate::SharedTerminalCandidateV1;
+ use crate::SharedTerminalCellError;
++use crate::SharedTerminalBoundPredictionV1;
++use crate::SharedTerminalModelPinV1;
+ use crate::SignedDecisionReplayBindingV1;
+ 
+ /// Native typed values, not a public wire protocol. Signatures and open files
+@@ -94,6 +96,15 @@ pub enum SharedTerminalRuntimeRequestV1 {
+         sensor: StableId,
+         action: StableId,
+     },
++    /// Require the caller's independently admitted exact model identity before
++    /// current-use checks and prediction. A mismatch destroys this resident slot;
++    /// there is no fallback to another generation or automatic selection.
++    PredictBound {
++        model: SharedTerminalRuntimeModelV1,
++        expected: SharedTerminalModelPinV1,
++        sensor: StableId,
++        action: StableId,
++    },
+     /// An already registered HCSNPD01 model, never a tabular training candidate.
+     LoadPenPhase {
+         manifest: Box<LearningArtifactManifestV2>,
+@@ -117,6 +128,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
+     Publication(Box<PublishedSharedTerminalCandidateV1>),
+     Loaded(SharedTerminalRuntimeModelV1),
+     Prediction(TabularOperatorPredictionV1),
++    BoundPrediction(SharedTerminalBoundPredictionV1),
+     PenPhasePrediction(HcsnPenModelPredictionV1),
+ }
+ 
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+index ccc56d73b7..ceed41e43d 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+@@ -28,6 +28,7 @@ use codex_hepta_memory::SourceDraft;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::FixedQ32;
+ use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use ed25519_dalek::Signer;
+ use ed25519_dalek::SigningKey;
+ 
+@@ -47,8 +48,22 @@ use super::support::decision;
+ use super::support::digest;
+ use super::support::id;
+ 
++enum PredictionCoverage {
++    Legacy,
++    BoundSuccessor,
++}
++
+ #[tokio::test]
+ async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
++    exercise_terminal_runtime(PredictionCoverage::Legacy).await;
++}
++
++#[tokio::test]
++async fn native_bound_prediction_consumes_successor_and_rejects_identity_substitution() {
++    exercise_terminal_runtime(PredictionCoverage::BoundSuccessor).await;
++}
++
++async fn exercise_terminal_runtime(coverage: PredictionCoverage) {
+     let mut fixture = Fixture::new(WitnessMode::Writable).await;
+     fixture.state.mark_app_server_ready().expect("ready");
+     let task = fixture.start();
+@@ -247,16 +262,22 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
+         .handle
+         .call(Request::TrainBound {
+             policy_id: source.policy_id().clone(),
+-            dataset,
+-            profile,
+-            source_bindings: bindings,
++            dataset: dataset.clone(),
++            profile: profile.clone(),
++            source_bindings: bindings.clone(),
+         })
+         .await
+         .expect("native bound training")
+     else {
+         panic!("expected candidate")
+     };
+-    let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
++    let (request, first_registry) = publication_request(
++        &candidate,
++        artifacts::ArtifactRegistry::new(),
++        Generation::new(1).expect("registry generation"),
++        Vec::new(),
++        crate::authbus_ingress::now_ms().expect("clock"),
++    );
+     let Reply::Publication(published) = fixture
+         .handle
+         .call(Request::Publish {
+@@ -314,6 +335,180 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
+         prediction.authority,
+         codex_hepta_types::AuthorityPosture::DENY_ALL
+     );
++
++    if matches!(coverage, PredictionCoverage::BoundSuccessor) {
++        let first_pin = candidate.model_pin();
++        let Reply::BoundPrediction(bound) = fixture
++            .handle
++            .call(Request::PredictBound {
++                model: model.clone(),
++                expected: first_pin.clone(),
++                sensor: id("native-qualified-state"),
++                action: id("read"),
++            })
++            .await
++            .expect("exact generation-one prediction")
++        else {
++            panic!("expected bound prediction")
++        };
++        assert_eq!(
++            bound,
++            crate::SharedTerminalBoundPredictionV1 {
++                model: first_pin.clone(),
++                prediction: prediction.clone(),
++            }
++        );
++
++        println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
++            "event": "generation_one_prediction", "result": bound_record(&bound)
++        }));
++
++        // Refit the same real frozen owner records as generation two. This
++        // exercises version consumption, not a claim of numerical improvement.
++        let mut next_profile = profile;
++        next_profile.artifact_id = id("native-trained-terminal-next");
++        next_profile.generation = Generation::new(2).expect("next generation");
++        let Reply::Candidate(next_candidate) = fixture
++            .handle
++            .call(Request::TrainBound {
++                policy_id: source.policy_id().clone(),
++                dataset,
++                profile: next_profile,
++                source_bindings: bindings,
++            })
++            .await
++            .expect("owner generation-two candidate")
++        else {
++            panic!("expected next candidate")
++        };
++        let expected = next_candidate.model_pin();
++        let (next_request, _) = publication_request(
++            &next_candidate,
++            first_registry,
++            Generation::new(2).expect("next registry generation"),
++            vec![candidate.artifact().artifact_id.clone()],
++            crate::authbus_ingress::now_ms().expect("clock"),
++        );
++        let mut substituted = Vec::new();
++        let mut wrong = expected.clone();
++        wrong.artifact_id = first_pin.artifact_id;
++        substituted.push(("artifact_id", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.generation = Generation::new(1).expect("old generation");
++        substituted.push(("generation", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.payload_digest = digest("wrong-payload");
++        substituted.push(("payload_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.artifact_digest = digest("wrong-artifact");
++        substituted.push(("artifact_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.objective_digest = digest("wrong-objective");
++        substituted.push(("objective_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.dataset_digest = digest("wrong-dataset");
++        substituted.push(("dataset_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.sensor_core_digest = digest("wrong-sensor");
++        substituted.push(("sensor_core_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.payload.training_profile_digest = digest("wrong-profile");
++        substituted.push(("training_profile_digest", wrong));
++        let mut wrong = expected.clone();
++        wrong.source_use_digest = digest("wrong-replay-use");
++        substituted.push(("source_use_digest", wrong));
++
++        for (field, wrong) in substituted {
++            // Reconcile the same actual publication and reopen its original
++            // immutable bytes after the previous rejected slot was destroyed.
++            let Reply::Publication(published) = fixture
++                .handle
++                .call(Request::Publish {
++                    candidate: next_candidate.clone(),
++                    request: Box::new(next_request.clone()),
++                })
++                .await
++                .expect("actual next publication or historical ACK")
++            else {
++                panic!("expected next publication")
++            };
++            let next_snapshot = std::fs::read_dir(root.join("registries"))
++                .expect("registry directory")
++                .map(|entry| entry.expect("entry").path())
++                .find(|path| {
++                    path.file_name().expect("file").to_string_lossy().starts_with(
++                        &format!("{}-", published.receipt().registry_head_digest),
++                    )
++                })
++                .expect("next registry bytes");
++            let next_payload = root.join("payloads").join(format!(
++                "{}-{}.bin",
++                expected.artifact_id, expected.payload.payload_digest
++            ));
++            let Reply::Loaded(next_model) = fixture
++                .handle
++                .call(Request::Load {
++                    publication: published,
++                    snapshot: File::open(next_snapshot).expect("next snapshot"),
++                    payload: File::open(next_payload).expect("next payload"),
++                })
++                .await
++                .expect("actual next model load")
++            else {
++                panic!("expected next loaded model")
++            };
++            let Reply::BoundPrediction(bound) = fixture
++                .handle
++                .call(Request::PredictBound {
++                    model: next_model.clone(),
++                    expected: expected.clone(),
++                    sensor: id("native-qualified-state"),
++                    action: id("read"),
++                })
++                .await
++                .expect("exact generation-two prediction")
++            else {
++                panic!("expected next bound prediction")
++            };
++            assert_eq!(bound.model, expected);
++            let mut expected_prediction = prediction.clone();
++            expected_prediction.artifact_id = expected.artifact_id.clone();
++            assert_eq!(bound.prediction, expected_prediction);
++            println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
++                "event": "generation_two_prediction", "case": field,
++                "result": bound_record(&bound)
++            }));
++            assert!(matches!(
++                fixture
++                    .handle
++                    .call(Request::PredictBound {
++                        model: next_model.clone(),
++                        expected: wrong,
++                        sensor: id("native-qualified-state"),
++                        action: id("read"),
++                    })
++                    .await,
++                Err(Error::Cell(SharedTerminalCellError::Binding("expected terminal model")))
++            ));
++            assert!(matches!(
++                fixture
++                    .handle
++                    .call(Request::PredictBound {
++                        model: next_model,
++                        expected: expected.clone(),
++                        sensor: id("native-qualified-state"),
++                        action: id("read"),
++                    })
++                    .await,
++                Err(Error::Binding("model is not resident"))
++            ));
++            println!("HEPTA_BOUND_OBSERVATION {}", serde_json::json!({
++                "event": "pin_substitution_rejected", "field": field,
++                "rejection": "expected terminal model",
++                "correct_pin_retry": "model is not resident"
++            }));
++        }
++    }
+     let mut other = Fixture::new(WitnessMode::Writable).await;
+     other.state.mark_app_server_ready().expect("other ready");
+     let other_task = other.start();
+@@ -390,12 +585,41 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
+     ));
+ }
+ 
+-// Independent fixture head authority computes the declared genesis projection.
++fn bound_record(bound: &crate::SharedTerminalBoundPredictionV1) -> serde_json::Value {
++    let model = &bound.model;
++    let prediction = &bound.prediction;
++    serde_json::json!({
++        "artifact_id": model.artifact_id.to_string(),
++        "payload_digest": model.payload.payload_digest.to_string(),
++        "artifact_digest": model.payload.artifact_digest.to_string(),
++        "objective_digest": model.payload.objective_digest.to_string(),
++        "dataset_digest": model.payload.dataset_digest.to_string(),
++        "sensor_core_digest": model.payload.sensor_core_digest.to_string(),
++        "training_profile_digest": model.payload.training_profile_digest.to_string(),
++        "generation": model.payload.generation.get(),
++        "source_use_digest": model.source_use_digest.to_string(),
++        "prediction": {
++            "artifact_id": prediction.artifact_id.to_string(),
++            "sensor_id": prediction.sensor_id.to_string(),
++            "action_id": prediction.action_id.to_string(),
++            "value_raw_q32": prediction.value.raw(),
++            "cell_evidence_digest": prediction.cell_evidence_digest.to_string(),
++            "learned": prediction.learned,
++            "synthetic": prediction.synthetic,
++            "authority_grants_any": prediction.authority.grants_any()
++        }
++    })
++}
++
++// Independent fixture head authority computes the declared registry projection.
+ // The real service must verify this request against its own durable registry.
+ fn publication_request(
+     candidate: &SharedTerminalCandidateV1,
++    registry: artifacts::ArtifactRegistry,
++    head_generation: Generation,
++    predecessor_ids: Vec<StableId>,
+     now: u64,
+-) -> artifacts::LearningArtifactPublishRequestV1 {
++) -> (artifacts::LearningArtifactPublishRequestV1, artifacts::ArtifactRegistry) {
+     let artifact = candidate.artifact();
+     let payload = encode_tabular_payload_v1(artifact).expect("payload");
+     let withdrawals =
+@@ -404,7 +628,6 @@ fn publication_request(
+             registry_id: id("native-withdrawals"),
+             scope_id: id("native-scope"),
+         });
+-    let registry = artifacts::ArtifactRegistry::new();
+     let predecessor = registry.snapshot().head_digest;
+     let admission = artifacts::admit_manifest_at_withdrawal_head_v3(
+         &withdrawals,
+@@ -421,8 +644,8 @@ fn publication_request(
+                 artifact.training_profile_digest,
+                 candidate.source_use_digest(),
+             ],
+-            predecessor_ids: Vec::new(),
+-            rollback_predecessor: None,
++            rollback_predecessor: predecessor_ids.first().cloned(),
++            predecessor_ids,
+             bytes_digest: Digest32::of_bytes(&payload),
+             encoded_size_bytes: payload.len() as u64,
+             training_code_digest: digest("native-test-terminal-code"),
+@@ -439,7 +662,7 @@ fn publication_request(
+         now,
+     )
+     .expect("manifest admission");
+-    let operation_id = id("native-publish-terminal");
++    let operation_id = id(&format!("native-publish-terminal:{}", artifact.artifact_id));
+     let preview = artifacts::ArtifactPublicationTransactionV1::begin(
+         operation_id.clone(),
+         admission.clone(),
+@@ -461,7 +684,7 @@ fn publication_request(
+                 artifact_id: value.artifact_id.clone(),
+                 kind: value.kind,
+                 generation: value.generation,
+-                predecessor_id: None,
++                predecessor_id: value.predecessor_ids.first().cloned(),
+                 content_digest: value.bytes_digest,
+                 objective_digest: value.objective_class_digest,
+                 support_digest: admission.validated_manifest.manifest_digest,
+@@ -477,7 +700,7 @@ fn publication_request(
+         binding: digest("native-artifact-binding"),
+         witness: artifacts::RegistryHeadWitnessV1 {
+             registry_id: id("native-artifacts"),
+-            generation: Generation::new(1).expect("generation"),
++            generation: head_generation,
+             head_digest: staged.snapshot().head_digest,
+             predecessor_head_digest: predecessor,
+             authority_epoch: 1,
+@@ -489,12 +712,15 @@ fn publication_request(
+         signature: [0; 64],
+     };
+     head.signature = key.sign(&head.signing_bytes()).to_bytes();
+-    artifacts::LearningArtifactPublishRequestV1 {
+-        operation_id,
+-        admission,
+-        payload,
+-        signed_current_head: head,
+-        expected_registry_predecessor_head: predecessor,
+-        now,
+-    }
++    (
++        artifacts::LearningArtifactPublishRequestV1 {
++            operation_id,
++            admission,
++            payload,
++            signed_current_head: head,
++            expected_registry_predecessor_head: predecessor,
++            now,
++        },
++        staged,
++    )
+ }

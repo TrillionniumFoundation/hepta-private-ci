@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.hcsn.numerical-contract.trace.v1",
+  "execution_status": "not_executed",
+  "trace_filename": "TRACE.json",
+  "tensor_encoding": {
+    "dtype": [
+      "float32",
+      "float64"
+    ],
+    "shape": "integer array; scalar shape=[]; contiguous C order",
+    "raw_little_endian_hex": "two lower-case hex digits per byte; IEEE754 words encoded little endian; authoritative numerical value",
+    "bytes": "exact payload length",
+    "sha256": "SHA256 of decoded raw bytes",
+    "raw_file": "relative .bin path with identical bytes",
+    "python_hex": "present only on scalar binary64 configuration/constants",
+    "finite": "true on all complete records; nonfinite payload is retained before rejection"
+  },
+  "model": {
+    "config": "human readable HCSNConfig; floating values authoritative in config_float64",
+    "config_float64": [
+      "dt_min",
+      "dt_max",
+      "rms_eps",
+      "initial_boundary",
+      "initial_ready",
+      "effective_residual_scale"
+    ],
+    "constants_float64": [
+      "CALL_A",
+      "CALL_U",
+      "CALL_W",
+      "CHANNEL_BIAS",
+      "BOUNDARY_RATE"
+    ],
+    "state_dict": "mapping parameter names to float32 tensor encoding",
+    "model_seed": 2026122901,
+    "input_seed": 2026122902,
+    "source_sha256": {
+      "model_py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "config_py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    "parameter_count": 200
+  },
+  "input": {
+    "path": "input",
+    "dtype": "float32",
+    "shape": [
+      1,
+      8,
+      4
+    ]
+  },
+  "paired_paths": [
+    "reference",
+    "candidate"
+  ],
+  "each_path": {
+    "embedding": "float32 [1,8,4]",
+    "blocks": "two objects {index, cache}",
+    "cache_tensor_keys": [
+      "input",
+      "normalized_input",
+      "drive_pre",
+      "time_pre",
+      "gate_pre",
+      "gate",
+      "mix",
+      "out_linear",
+      "output",
+      "db",
+      "g",
+      "rb",
+      "da",
+      "ra",
+      "dt",
+      "call",
+      "put",
+      "hit",
+      "equilibrium",
+      "b",
+      "ready",
+      "previous_b",
+      "previous_ready",
+      "boundary",
+      "events"
+    ],
+    "cache_tensor_shape": [
+      1,
+      8,
+      4
+    ],
+    "cache_final_state": "two float32 [1,4] tensor records",
+    "hidden": "float32 [1,8,4]",
+    "heads": {
+      "audit_logits": "float32 [1,8,3]",
+      "audit_regression": "float32 [1,8,1]"
+    },
+    "final_state": "two objects {b: float32 [1,4], ready: float32 [1,4]}"
+  },
+  "native": {
+    "scale": 16777216,
+    "initial_states": "two {layer,b:[[4 Q24 integers]],ready:[[4 Q24 integers]]} entries",
+    "transitions": "64 entries {layer,batch,token,channel,coefficients_q24:{db,g,rb,da,ra},previous:{b,ready},next:{b,ready},numerators:{b,ready},call_ids:{b,ready}}",
+    "calls": "128 entries {id,abi_words:[b,ready,db,g,rb,quotient],returned_word,context:{layer,batch,token,channel}}; IDs 0..127 record actual native-call arguments",
+    "elf_sha256": "13d854ab3a678b81c9aea5ea0a611965c7ada1b1e6a65f1a061648cea879073f",
+    "managed_api": "hepta.hcsn.affine-witness.managed-lifetime.v2"
+  },
+  "supporting_files": [
+    "SOURCE_MANIFEST.json",
+    "ENVIRONMENT.json",
+    "torch_build_config.txt",
+    "WEIGHTS.json",
+    "TENSOR_INDEX.json",
+    "NATIVE_CALLS.jsonl",
+    "TRANSITIONS.jsonl",
+    "RESULT.json",
+    "sources/",
+    "tensor_bytes/"
+  ],
+  "incomplete_execution": "A failure may retain only flushed prefixes and ERROR.json; never interpret it as a complete trace.",
+  "scope": {
+    "training": false,
+    "new_hia_proof": false,
+    "production_adoption": false,
+    "old_experiment_identity_reused": false,
+    "full_numerical_contract_certified_by_capture": false
+  },
+  "external_verification": "Consumer requires expected SHA256 of the original collected TRACE.json from OUTPUT_MANIFEST.json; do not infer certification from capture status."
+}

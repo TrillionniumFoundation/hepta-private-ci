@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn-pen-phase.grazing-independent-review.v1",
+  "reviewer": "neuroscience_research",
+  "subject": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_reduction_v1/GRAZING_STABILITY_ZH.md",
+    "bytes": 6697,
+    "sha256": "0a71973cdee2c136472750ecaec4b298ca45742b5c757dc2ec4bed93bc2bc943",
+    "git_blob": "772a0568c8ec60b41014d9b4cfa7c4d159f23549"
+  },
+  "scope": "Full actual text read; independent algebra and rational-inequality review. No numerical experiment or dataset/model execution.",
+  "verdict": "No blocking mathematical defect found within the stated ideal drive-level domain.",
+  "checks": [
+    [
+      "shape derivative",
+      "u=1/[q(1-q)] gives exp(4-u)*u^(3/2)*sqrt(u-4); the only stationary maximum above u=4 is u=3+sqrt(3), inside the inactive-floor region."
+    ],
+    [
+      "slope bound",
+      "20577<20736 proves sqrt(20577)/16<9; sqrt(3)>5/3 and the positive exp(2/3) Taylor lower bound give exp(1-sqrt(3))<9/17. Thus lambda*M<81/85, and integration on the continuous piecewise-smooth pieces proves equation (3)."
+    ],
+    [
+      "legal zero-state paths",
+      "delta<=1/100 gives 199/400<v_i<1/2, and 12/37<1-exp(-2/5)<1/3 gives 597/400<p_i<37/24. First two constant-drive free trajectories are monotone and remain below threshold."
+    ],
+    [
+      "exact hit time",
+      "(d-v_i)/(d-1/2)=exp(tau_i), so the third-step event occurs at the prescribed tau_i. Its post-reset voltage is <153/2000<3/20; five subsequent low-drive steps have no event."
+    ],
+    [
+      "base and input gaps",
+      "Only the first two drive coordinates differ. The second-step z gap is 2*delta*E; six later common steps give 2*exp(-6h)*delta*E. Both equations (6) and (7) are exact."
+    ],
+    [
+      "full phase limits",
+      "The five common low-drive steps contribute exp(-5h)=exp(-1). Both Q values lie strictly between 3/20 and 3/10, with Q_A>Q_B. The floor is inactive and psi increases strictly there."
+    ],
+    [
+      "noncontinuity",
+      "Both legal drive paths approach the same legal D0, but their terminal-output limits differ by positive C while the z gap vanishes. This proves noncontinuity at D0 and rules out the proposed global Lipschitz/uniform-continuity extensions."
+    ],
+    [
+      "scope",
+      "No frozen-embedding reachability, particular readout distinction, observed f32 failure, quality improvement, owner authority or RSI conclusion follows; the source explicitly preserves these limits."
+    ]
+  ],
+  "nonblocking_notation_note": "At the two floor junctions psi' may not exist. Interpret the displayed max as the supremum over differentiable points or one-sided magnitudes. Piecewise integration is already explicit, so this notation does not invalidate either result.",
+  "scientific_execution": false,
+  "formal_proof_assistant": false,
+  "production_mutation": false
+}

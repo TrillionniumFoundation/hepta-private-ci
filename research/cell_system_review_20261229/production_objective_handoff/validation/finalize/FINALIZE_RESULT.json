@@ -1,0 +1,40 @@
+{
+  "cwd": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa/codex-rs",
+  "env_overrides": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target",
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0"
+  },
+  "results": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "elapsed_seconds": 192.72396913800912,
+      "exit_code": 0,
+      "label": "fix",
+      "stderr_sha256": "b73d4cff06dac994c3837e06f274b5cadad69ef51c2c34cbadb25724a173a998",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "elapsed_seconds": 0.3493429240043042,
+      "exit_code": 0,
+      "label": "fmt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+  "tests_rerun_after_fix_or_fmt": false
+}

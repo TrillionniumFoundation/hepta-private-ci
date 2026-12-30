@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.independent-source-and-evidence-review.v1",
+  "title": "单 Cell 不可变参数候选物化：限定独立审阅",
+  "reviewer": "neuroscience_research",
+  "date_label": "2026-12-29",
+  "created_after_final_source_and_actual_receipt_reads": true,
+  "base_commit": "e3a50300889b060d951a11b6919aeb951e90e157",
+  "outcome": "NO_BLOCKING_DEFECT_FOUND_IN_REVIEWED_INCREMENT",
+  "actual_read_scope": [
+    "新增materialize_cell_head_candidate_v1生产函数全文、typed地址和不可变candidate API。",
+    "CellHeadV1 canonical_bytes/encode_head 的完整增量与旧字段序列，以及lib导出增量。",
+    "8个新增候选测试、1个canonical旧格式golden测试、最终19,678字节格式差分全文。",
+    "作者原ROG测试RESULT、stderr、TESTED_SOURCE.zip的5成员；fix/fmt原回执、最终manifest和验证摘要。"
+  ],
+  "source_records": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate.rs",
+      "final_bytes": 7903,
+      "final_sha256": "60a9d1d460cc3430cfedf78f46e3898f8f77a0f09446021b57fa4b862ee8d9ca",
+      "final_git_blob": "3a4ee86d40ba7722c463a5f5ab0ada46292f9139",
+      "tested_bytes_match_receipt": true,
+      "final_identical_to_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "final_bytes": 15295,
+      "final_sha256": "431de01c802f136083f20259d2cdf9581a024ef0632c9f6205a488bdbfeb9319",
+      "final_git_blob": "f752015a796dcf3db3e1edf3de1c89298c86ab7f",
+      "tested_bytes_match_receipt": true,
+      "final_identical_to_tested": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "final_bytes": 14135,
+      "final_sha256": "09e9998443bfec0af1e9cb89234ac6c7f0a8ae499f5cdbfb5c32112b2bc3fe14",
+      "final_git_blob": "9ec0287ebf9474a23b2049ccd171d1692bdde427",
+      "tested_bytes_match_receipt": true,
+      "final_identical_to_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "final_bytes": 12383,
+      "final_sha256": "748382c716f6fccd09d33e4a4b74afa73b21548d028600d11f2eabe23e39a253",
+      "final_git_blob": "4cdaf66c4934cdae98b2d05861565726666f7068",
+      "tested_bytes_match_receipt": true,
+      "final_identical_to_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "final_bytes": 7351,
+      "final_sha256": "f1d98c13c81818359434dbd76aec551fef0228c331e8eaeed6b56814c5879e62",
+      "final_git_blob": "7cf00398bbce9e66b8542cd4a47697edfd132069",
+      "tested_bytes_match_receipt": true,
+      "final_identical_to_tested": true
+    }
+  ],
+  "checks": [
+    {
+      "subject": "父对象与代际",
+      "finding": "仅借用base；expected digest严格相等，candidate generation必须是checked next。局部Vec克隆及新head构造不改base；任一拒绝不发布部分candidate。MAX generation不回绕。"
+    },
+    {
+      "subject": "typed地址与别名",
+      "finding": "Action索引、Value/Uncertainty偏移及feature在索引前检查；私有有效head已有有界shape。全局parameter_id与真实typed address分别去重，不把layer字符串解释成布局，也不允许不同ID编辑同坐标。"
+    },
+    {
+      "subject": "原增量语义与Q24转换",
+      "finding": "lower/upper约束ParameterDeltaV2.delta本身。非零增量、非零evidence、上下界次序和包含关系均检查；raw%256==0是有符号Q32到Q24精确转换条件，负值无舍入。最终参数由i128 checked加法/i64转换及原CellHead范围检查决定，不clamp。"
+    },
+    {
+      "subject": "canonical身份与不可变数值",
+      "finding": "request按typed地址排序，绑定完整base preimage、expected digest、next generation、edit count、地址和delta全部六字段。两类ID带长度，地址带variant和semantic row标签。head保留cell/encoder/shape/threshold，重新绑定generation与参数。旧head preimage的字段、顺序和编码未改。这里只核对功能与格式，不作密码强度结论。"
+    },
+    {
+      "subject": "实际generation集成边界",
+      "finding": "通过的真实回归断言：gen7 base消费旧batch；gen8候选对旧batch返回GenerationMismatch；只有创建对应gen8的SharedEncoderOwner/feature batch后，已有CellHead evaluate才能消费候选。没有绕过原generation/encoder门。"
+    },
+    {
+      "subject": "正常与拒绝覆盖",
+      "finding": "已执行的8个候选测试含所有row/weight/bias坐标、输入排列无关、6字段/地址绑定、身份/代际/容量/重复/坐标/零增量/非精确/范围拒绝及base不变。canonical新增golden测试保持旧preimage长度247与旧摘要。"
+    },
+    {
+      "subject": "采用边界",
+      "finding": "caller-declared映射和非零evidence不授予authority；module明确不验证norm profile、mutation policy、独立评价、预算、选择或adoption。新head descriptive bytes不等于runtime bundle或已准入native artifact。"
+    }
+  ],
+  "author_execution": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-intelligence"
+    ],
+    "host": "rog",
+    "exit_code": 0,
+    "total_tests": 503,
+    "passed": 503,
+    "skipped": 0,
+    "binaries": 11,
+    "total_elapsed_seconds": 39.230144450993976,
+    "test_summary_seconds": 9.313,
+    "new_candidate_tests": 8,
+    "new_canonical_preimage_tests": 1,
+    "result": {
+      "path": "full_tests_v1/RESULT.json",
+      "bytes": 2554,
+      "sha256": "fd57f08b0ec541c255398d8435b701d7c5438b3ad09595a8be9fe72304176aad"
+    },
+    "raw_stderr": {
+      "bytes": 76057,
+      "sha256": "6fc79e59febd9315aea84e24019779ab21651bd7e80f2bc8cabfc29de8b4caa7"
+    },
+    "tested_source_zip": {
+      "bytes": 14337,
+      "sha256": "49a5dc4adf2469af71d684f6c0621db50d76f0a70a0ba9103172eaf4d0d775a6"
+    },
+    "assertion_backed_numeric_observations": {
+      "raw_stdout_empty": true,
+      "not_independent_per_step_trace": true,
+      "synthetic_fixture": true,
+      "action_before_q24": "8388608",
+      "action_after_q24": "10485760",
+      "value_before_q24": "4194304",
+      "value_after_q24": "0",
+      "uncertainty_after_q24": "8388608",
+      "abstain_after": false,
+      "old_generation_batch_rejected": true,
+      "task_quality_improvement_claimed": false
+    }
+  },
+  "finalization": {
+    "fix_exit_code": 0,
+    "fix_source_changes": [],
+    "fmt_exit_code": 0,
+    "changed_after_tests": [
+      "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs"
+    ],
+    "four_of_five_files_including_all_production_match_tested_bytes": true,
+    "post_test_format_patch": {
+      "bytes": 19678,
+      "sha256": "f6ae1a97b699f649b16cbe559053897c3cffa4b14c3fe7bd9a32517aa58cdc56",
+      "reconstructed_exact_from_tested_zip_and_final": true
+    },
+    "test_layout_review": "完整diff包含换行、合法尾逗号、import展开与match赋值arm括号，未见行为修改；没有声称最终格式化字节重新运行了测试。",
+    "auxiliary_strict_token_equality_check": {
+      "passed": false,
+      "reason": "rustfmt合法插入尾逗号/块括号并展开grouped imports，因此严格token全等并非合适格式判据；之后逐项审读完整diff，且精确重建patch。该辅助检查不是Rust测试或产品失败。"
+    },
+    "post_fmt_semantic_test_rerun": false
+  },
+  "limitations": [
+    "本审阅没有编译、测试、执行fix/fmt、训练或HIA；503结果属于作者原执行，已通过原回执/日志/源码身份独立核对。",
+    "测试IdentityEncoder和数值断言属于synthetic fixture，不是生产encoder、任务质量改善或可学习内容闭环。",
+    "没有生产CellUpdatePort、learner、norm/mutation审批、durable model publication/adoption或普通请求自动接线。",
+    "head合法参数不保证任意未来输入都能产生合法输出；现有evaluate范围/uncertainty检查仍需保留。",
+    "不与旧279、280或其它批次相加作为唯一覆盖数；不声称RSI完成。"
+  ],
+  "reviewer_execution": {
+    "source_reads": true,
+    "hash_and_zip_consistency_checks": true,
+    "format_patch_reconstruction": true,
+    "rust_compiles": 0,
+    "rust_tests": 0,
+    "native_calls": 0,
+    "training_steps": 0,
+    "github_ref_mutations": 0
+  }
+}

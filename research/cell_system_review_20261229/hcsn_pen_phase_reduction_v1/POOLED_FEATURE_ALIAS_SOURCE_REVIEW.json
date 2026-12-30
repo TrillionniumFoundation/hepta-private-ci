@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.hcsn-pen-phase.pooled-feature-alias-source-proof-review.v1",
+  "reviewer": "neuroscience_research",
+  "role": "Independent source and algebra review of the parent proposed construction; author of the complete proof. This is not a second independent review of this document.",
+  "status": "construction_verified_under_explicit_ideal_drive_assumptions",
+  "proof": {
+    "path": "research/cell_system_review_20261229/hcsn_pen_phase_reduction_v1/POOLED_FEATURE_ALIAS_ZH.md",
+    "bytes": 11751,
+    "sha256": "b02c66dfcd7bb8ad78410260e9e4b09946d8592fcc6993694828a8f545df53d5",
+    "git_sha": "f40a564f59105461b85ba6c9d40fbfc35d703e43"
+  },
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+    "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/22e2aa9fac5d6c4aa230210d52a49c5645db86cc/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+    "bytes": 7863,
+    "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+    "git_sha": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+    "read_scope": "Full exact original source text re-read from retained GitHub fetch content; local byte copy SHA and Git identity verified. No model execution."
+  },
+  "source_checks": [
+    "Each prediction begins from zero voltage and filtered state.",
+    "free >= 0.5 includes an exact step-end hit; remainder zero stores post-reset voltage zero and adds one filtered event.",
+    "The event logarithm is evaluated only inside that branch; drive exactly 0.5 with subthreshold free output does not enter it.",
+    "The output is filtered + clamped phase + 0.2*shape; in the explicitly proved legal ideal state domain phase equals 2*voltage.",
+    "The source accumulates all eight post-step outputs, divides by eight, and separately stores the final output for the actual mean/last feature layout."
+  ],
+  "proof_checks": [
+    {
+      "item": "rational_constants",
+      "result": "Positive exponential series and a geometric tail prove 4/5<a<5/6, 2/3<a^2<25/37, and 3/2<p<37/24; no numerical exponential evaluation."
+    },
+    {
+      "item": "legal_drives",
+      "result": "For every 0<eta<=1/100, all eight drives lie in [3/20,37/20]. The low-drive endpoint is an abstract legal-box value, not a proved frozen encoder image."
+    },
+    {
+      "item": "threshold_endpoints",
+      "result": "D0 has its sole hit at step 2 end, and Deta at step 3 end. Both logarithmic hit times are exactly log(1/a)=1/5 in the applicable event branch. First-step and second-step non-hit inequalities are proved before assuming those branches."
+    },
+    {
+      "item": "post_event_domain",
+      "result": "Both sole hits have zero residual time. At step 3 both voltages are below 1/10; five following drive=3/20 steps remain below 3/20 and do not hit."
+    },
+    {
+      "item": "pooled_equalities",
+      "result": "The exact z recurrence gives differences +2(1-a)eta, -2(1-a)eta, then six zeros. Both mean(z) and last(z) agree. The independent sum/weighted-sum derivation reproduces zbar=(1/4)sum(d)-a*z8/[8(1-a)] for z0=0."
+    },
+    {
+      "item": "strict_phase_difference",
+      "result": "After the five common low-drive steps qeta=(3/10)(1-a^5), q0=qeta+(1-a)a^5. The rational interval 3/20<qeta<q0<3/10 makes the floor inactive and psi strictly increasing. The positive last-output gap C does not depend on eta."
+    },
+    {
+      "item": "strengthening",
+      "result": "This construction makes both pooled base channels equal, strengthening the earlier last-only counterexample. Each total spike count is one, so adding that count does not remove this alias."
+    },
+    {
+      "item": "continuity_scope",
+      "result": "The input sup distance (1+a)eta tends to zero while the ideal last phase difference remains C>0, proving drive-level discontinuity at D0 only under the specified endpoint convention."
+    }
+  ],
+  "executions": {
+    "numerical_evaluation_programs": 0,
+    "model_runs": 0,
+    "dataset_runs": 0,
+    "training_runs": 0,
+    "cloud_runs": 0,
+    "tests": 0,
+    "metadata_byte_hashing_only": true
+  },
+  "mutations": {
+    "production_source": false,
+    "git_refs": false,
+    "new_proof_and_metadata_only": true
+  },
+  "limitations": [
+    "No frozen embedding/table/gain reachability result, no independent control of 24 real cells, and no real PenDigits example was established.",
+    "No f32 threshold equality, bitwise pooled equality, floating-point stability qualification or deployed arithmetic defect was demonstrated.",
+    "A feature difference does not prove a frozen readout logit difference or an accuracy, generalization, cost or learning benefit.",
+    "This does not modify or pre-execute the separately frozen formal ablation protocol.",
+    "No owner/adoption authority or general RSI conclusion follows."
+  ]
+}
