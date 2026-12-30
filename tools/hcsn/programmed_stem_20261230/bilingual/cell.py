@@ -39,7 +39,9 @@ def without_theta(x):
     # Call the same state transition, omit all theta modes from the projection.
     step=ExactStream()
     trace=np.empty((len(x),406))
-    step._run(np.ascontiguousarray(x,dtype=np.float64),trace.ctypes.data)
+    # Match the native trace capacity. Keep episode state across blocks.
+    for i in range(0,len(x),16):
+        step._run(np.ascontiguousarray(x[i:i+16],dtype=np.float64),trace[i:i+16].ctypes.data)
     b=trace[:,:14].reshape(-1,2,7)
     a=trace[:,14:28].reshape(-1,2,7)
     v=np.stack((4*(b-.375),2*(.75-a)),axis=2)
