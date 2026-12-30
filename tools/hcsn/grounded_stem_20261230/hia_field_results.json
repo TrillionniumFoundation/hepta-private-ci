@@ -1,0 +1,2753 @@
+{
+  "code": {
+    "hia_field.py": "aaa1b00ccfa1b776ada3bac16084b304d2f461b24133fdc718b6a23a1e97d7d6",
+    "hia_field_eval.py": "d54baecffa8a0475d9d96bb45eaca7a5bbc2230f29bc1f594f6abc119289037a"
+  },
+  "core": {
+    "functions": {
+      "batch": {
+        "blocks": 1,
+        "ops": 259,
+        "parameters": 2051,
+        "returns": 16384
+      },
+      "check12": {
+        "blocks": 3,
+        "ops": 5,
+        "parameters": 1,
+        "returns": 1
+      },
+      "check2": {
+        "blocks": 3,
+        "ops": 5,
+        "parameters": 1,
+        "returns": 1
+      },
+      "check65536": {
+        "blocks": 3,
+        "ops": 5,
+        "parameters": 1,
+        "returns": 1
+      },
+      "edit": {
+        "blocks": 1,
+        "ops": 446,
+        "parameters": 82,
+        "returns": 57
+      },
+      "lookup": {
+        "blocks": 1969,
+        "ops": 4005,
+        "parameters": 4,
+        "returns": 60
+      },
+      "reduce": {
+        "blocks": 1,
+        "ops": 911,
+        "parameters": 11,
+        "returns": 64
+      }
+    },
+    "initial_verify_ns": 286752681,
+    "parent": "52d8d0cfa053b42575419d0e56b947003372e91c941a14bd5c0c7b05966a94c0",
+    "sha256": "2996a39861018356c7ed4f50f48823a85411f6babbda161d82add5f8451fd141",
+    "size": 2496068
+  },
+  "device_actions": 0,
+  "groups": {
+    "en": {
+      "events": [
+        2742,
+        4700,
+        2348,
+        1188,
+        429,
+        90,
+        14,
+        1,
+        2
+      ],
+      "n": 11514,
+      "unique": 1147
+    },
+    "es": {
+      "events": [
+        3594,
+        4636,
+        2096,
+        889,
+        219,
+        64,
+        13,
+        2,
+        1
+      ],
+      "n": 11514,
+      "unique": 880
+    },
+    "fr": {
+      "events": [
+        3589,
+        4485,
+        2140,
+        980,
+        256,
+        55,
+        7,
+        2,
+        0
+      ],
+      "n": 11514,
+      "unique": 911
+    },
+    "zh": {
+      "events": [
+        3318,
+        4537,
+        2534,
+        890,
+        194,
+        36,
+        4,
+        1,
+        0
+      ],
+      "n": 11514,
+      "unique": 934
+    }
+  },
+  "inputs": {
+    "en": "9c8b3ce8a96ec3b0d4aee104d8778d9f6bacdbd18f2cea232f6d8333d24401b1",
+    "es": "e8f98e62b3ab88bbf974033647d79a44162bc555c559d0a8a0a201ccba596c0d",
+    "fr": "a0fb21165c712c6ea1522762413bdec41dd6d4bd2d37012277a04344a04d53c1",
+    "zh": "ff3f4ff65f2e7419ec8ee01f9e5e8f50b500fd1fdc4affcb29dc57e04aa7a6bf"
+  },
+  "origin": {
+    "files": {
+      "hia_readout.py": "84b2feeb3888122ef2965bac234741b5ef7b20e2e5235b9a62275e05b295e3cc",
+      "hia_readout_eval.py": "0ee2c1659ed21bb086b827018398b76cfb839162a8ed563b632817ef2605f4d9"
+    },
+    "plan": "882420e1fc62a82c10367d8ac07c7ade86faa0c61fc0a51d61ab375420778f11",
+    "readback": "3d2a73f7319cb8964d0395cdd9781cc083df05173c091b54baf85c0970c54704",
+    "results": "c1b9a612edad5af9267ca15b2732ab8198eb7ba67979fefd7531ce6ba4e4e36d",
+    "vm": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48"
+  },
+  "physical_trunk_rerun": false,
+  "production": false,
+  "replay": {
+    "arms": {
+      "alarm": {
+        "all_outputs": "0560ce543abd3f7744f2dc0eb52a0fe389e9542fe328dd9adec162638e913501",
+        "alpha": [
+          0,
+          0,
+          1
+        ],
+        "effective_rows": 2187,
+        "unchanged_reuse": 43869,
+        "unique_reuse": 1811,
+        "usage": {
+          "calls": 2,
+          "elapsed_ns": 1910649976,
+          "padding": 136,
+          "peak": 302930,
+          "rows": 376,
+          "ticks": 605229
+        }
+      },
+      "calendar": {
+        "all_outputs": "df0e21b574299164296ced898f39c4826c466054f98b0489d36d48b6b7beec36",
+        "alpha": [
+          0,
+          5,
+          0
+        ],
+        "effective_rows": 5294,
+        "unchanged_reuse": 40762,
+        "unique_reuse": 4465,
+        "usage": {
+          "calls": 4,
+          "elapsed_ns": 3832524971,
+          "padding": 195,
+          "peak": 302994,
+          "rows": 829,
+          "ticks": 1210637
+        }
+      },
+      "feedback": {
+        "all_outputs": "ac9036b43dafce42b7589d1a3996c1d216aef2fa1403de15c9c3f39039fbef94",
+        "alpha": [
+          10,
+          11,
+          2
+        ],
+        "effective_rows": 5294,
+        "unchanged_reuse": 40762,
+        "unique_reuse": 4465,
+        "usage": {
+          "calls": 4,
+          "elapsed_ns": 3813726969,
+          "padding": 195,
+          "peak": 302994,
+          "rows": 829,
+          "ticks": 1210637
+        }
+      },
+      "hand": {
+        "all_outputs": "a434ec8e07199c3513a58dda5d5d0370c41e324d03fedaf36b656c04cb97c59b",
+        "alpha": [
+          6,
+          6,
+          6
+        ],
+        "effective_rows": 5294,
+        "unchanged_reuse": 40762,
+        "unique_reuse": 4465,
+        "usage": {
+          "calls": 4,
+          "elapsed_ns": 3827207229,
+          "padding": 195,
+          "peak": 302994,
+          "rows": 829,
+          "ticks": 1210637
+        }
+      },
+      "lists": {
+        "alias": "alarm"
+      },
+      "loose": {
+        "all_outputs": "2c77947cd0e31aff983b7c4a789c2a70056d11ce57d0a275ca9af9bdecb6ba59",
+        "alpha": [
+          4,
+          4,
+          1
+        ],
+        "effective_rows": 1490,
+        "unchanged_reuse": 44566,
+        "unique_reuse": 1291,
+        "usage": {
+          "calls": 1,
+          "elapsed_ns": 963485656,
+          "padding": 57,
+          "peak": 302567,
+          "rows": 199,
+          "ticks": 302567
+        }
+      },
+      "main": {
+        "all_outputs": "a15aabc48e2f702ce0366f8a80ff29489111d25610592c1254d059be3551c90f",
+        "alpha": [
+          4,
+          0,
+          1
+        ],
+        "effective_rows": 46056,
+        "unchanged_reuse": 0,
+        "unique_reuse": 0,
+        "usage": {
+          "calls": 180,
+          "elapsed_ns": 174582852252,
+          "padding": 24,
+          "peak": 302035,
+          "rows": 46056,
+          "ticks": 54344807
+        }
+      },
+      "op0": {
+        "all_outputs": "1a0984a0effacfb64a5a0b414909961aa6bbe449b1356d21e205f5f5b278659c",
+        "alpha": [
+          4,
+          0,
+          0
+        ],
+        "effective_rows": 1617,
+        "unchanged_reuse": 44439,
+        "unique_reuse": 1363,
+        "usage": {
+          "calls": 1,
+          "elapsed_ns": 972252935,
+          "padding": 2,
+          "peak": 302841,
+          "rows": 254,
+          "ticks": 302841
+        }
+      },
+      "op1": {
+        "all_outputs": "cc1e2b4399369c564709d139a2d31ffe6978700132a6a1836fc387a7078b366c",
+        "alpha": [
+          0,
+          0,
+          0
+        ],
+        "effective_rows": 3804,
+        "unchanged_reuse": 42252,
+        "unique_reuse": 3174,
+        "usage": {
+          "calls": 3,
+          "elapsed_ns": 2884236069,
+          "padding": 138,
+          "peak": 302996,
+          "rows": 630,
+          "ticks": 908070
+        }
+      },
+      "op2": {
+        "alias": "alarm"
+      },
+      "parent": {
+        "alias": "op1"
+      },
+      "rotated": {
+        "all_outputs": "6a94a26024ac77c1b25d9dacbd6301ba810ea8b83db3b78881b88a6d21069663",
+        "alpha": [
+          4,
+          2,
+          2
+        ],
+        "effective_rows": 3107,
+        "unchanged_reuse": 42949,
+        "unique_reuse": 2654,
+        "usage": {
+          "calls": 2,
+          "elapsed_ns": 1925174545,
+          "padding": 59,
+          "peak": 302824,
+          "rows": 453,
+          "ticks": 605408
+        }
+      },
+      "step0": {
+        "alias": "op0"
+      },
+      "step1": {
+        "alias": "op0"
+      },
+      "step2": {
+        "alias": "main"
+      },
+      "strong": {
+        "all_outputs": "b902ae77d38de3fd58f4c005b48ee64985a8bbae441b7e093b3da2b2be8ffcbe",
+        "alpha": [
+          12,
+          12,
+          12
+        ],
+        "effective_rows": 5294,
+        "unchanged_reuse": 40762,
+        "unique_reuse": 4465,
+        "usage": {
+          "calls": 4,
+          "elapsed_ns": 3837734023,
+          "padding": 195,
+          "peak": 302994,
+          "rows": 829,
+          "ticks": 1210637
+        }
+      }
+    },
+    "audits": {
+      "alarm": {
+        "joint": 2982,
+        "seal": {
+          "alpha": [
+            0,
+            0,
+            1
+          ],
+          "decisions": "62b6bc0a29b99972e3a8fe35531696d065c3f43faac54b322e542c9aca866d0a",
+          "positions": 2763360,
+          "scores": "8645796444561a8021b5989f9546ce3fca78683a79298e5fc70d8173895a8bc7",
+          "table": "e6e28a075ed0e806b8b55882d1724809a292c791588ac360271ec9eae9d7c7ec"
+        },
+        "tally": {
+          "correct": 21842,
+          "miss": 15604,
+          "wrong": 8610
+        }
+      },
+      "calendar": {
+        "joint": 3034,
+        "seal": {
+          "alpha": [
+            0,
+            5,
+            0
+          ],
+          "decisions": "2df64bbc819b28e33b444e895985d6c87032e9ce4f5f667ec116ab142f55657f",
+          "positions": 2763360,
+          "scores": "29e3a717d87d10755b5d72bd2fc5182f99d6e33d822657b9e680bf35e50055f8",
+          "table": "bd7791ab8c4aeb02ca90b84eedf5f06c0becc2335ba73d58cf6c7586aa06dbdb"
+        },
+        "tally": {
+          "correct": 22123,
+          "miss": 15730,
+          "wrong": 8203
+        }
+      },
+      "feedback": {
+        "joint": 3345,
+        "seal": {
+          "alpha": [
+            10,
+            11,
+            2
+          ],
+          "decisions": "b7bf893a1d089a518dd136589c92698453946d27a9ae734c327a2a73cbeb790c",
+          "positions": 2763360,
+          "scores": "63ebd24afe92e64c95937e7e54d4021e3ffb32c1c53a8cdc8a83ea2534232ec0",
+          "table": "8844e01132841679b1e3ee8ef9e279c1d37a13b456fe8e65e8bd84bcd06ae370"
+        },
+        "tally": {
+          "correct": 23366,
+          "miss": 15474,
+          "wrong": 7216
+        }
+      },
+      "hand": {
+        "joint": 3318,
+        "seal": {
+          "alpha": [
+            6,
+            6,
+            6
+          ],
+          "decisions": "02adeb7026173ac4a62ebbe3c095ff330d7226573fa611deffc6dee0b3031853",
+          "positions": 2763360,
+          "scores": "0abb64c391033c117043e0b96f27c46601191ed5f26feac00f1ade6c31a1074b",
+          "table": "3ca0245211a3e87c00d6e85aed89ede057ad35c538996df341f03d1830aa7b2f"
+        },
+        "tally": {
+          "correct": 23204,
+          "miss": 15413,
+          "wrong": 7439
+        }
+      },
+      "lists": {
+        "joint": 2982,
+        "seal": {
+          "alpha": [
+            0,
+            0,
+            1
+          ],
+          "decisions": "62b6bc0a29b99972e3a8fe35531696d065c3f43faac54b322e542c9aca866d0a",
+          "positions": 2763360,
+          "scores": "8645796444561a8021b5989f9546ce3fca78683a79298e5fc70d8173895a8bc7",
+          "table": "e6e28a075ed0e806b8b55882d1724809a292c791588ac360271ec9eae9d7c7ec"
+        },
+        "tally": {
+          "correct": 21842,
+          "miss": 15604,
+          "wrong": 8610
+        }
+      },
+      "loose": {
+        "joint": 3045,
+        "seal": {
+          "alpha": [
+            4,
+            4,
+            1
+          ],
+          "decisions": "b3437d1396fb8b04e35bb9f097b41e87290fe53c495a44c6226c155080440054",
+          "positions": 2763360,
+          "scores": "488ec05787922b0534cc5d0177cf85e30772d2c921a41d2e7d0e9c35b02da25a",
+          "table": "750ac113c1c307a30db93f481381f5cbbe05eb8d4883ac127a50a2e71f151db1"
+        },
+        "tally": {
+          "correct": 22170,
+          "miss": 16340,
+          "wrong": 7546
+        }
+      },
+      "main": {
+        "joint": 3007,
+        "seal": {
+          "alpha": [
+            4,
+            0,
+            1
+          ],
+          "decisions": "22c8933699f172251e17612f0fc0ece402ccec2177a322a8dab358839832e5dd",
+          "positions": 2763360,
+          "scores": "f724dbbbcae7ab6da7488c1564306223a694fbff2637aa731a1f6a09eae697b2",
+          "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+        },
+        "tally": {
+          "correct": 21992,
+          "miss": 16002,
+          "wrong": 8062
+        }
+      },
+      "op0": {
+        "joint": 3014,
+        "seal": {
+          "alpha": [
+            4,
+            0,
+            0
+          ],
+          "decisions": "607610c387833ffa401b43d55ed93df7fcef63f75175f4b93be9102d2e3fe4bd",
+          "positions": 2763360,
+          "scores": "25d7aceea9c9c21417b98652b1c8c9795f55b0400636bdb917cf5b79e0fce047",
+          "table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141"
+        },
+        "tally": {
+          "correct": 22025,
+          "miss": 15855,
+          "wrong": 8176
+        }
+      },
+      "op1": {
+        "joint": 2989,
+        "seal": {
+          "alpha": [
+            0,
+            0,
+            0
+          ],
+          "decisions": "18bd5b4943d76d966378a36bf08ce0d6d51d27cdbc0df9fb7b9306879fa25d57",
+          "positions": 2763360,
+          "scores": "f7dea1f1859ec74f2a3c99d23f9126eec56e133bf1df0764528557c7769addbe",
+          "table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404"
+        },
+        "tally": {
+          "correct": 21875,
+          "miss": 15457,
+          "wrong": 8724
+        }
+      },
+      "op2": {
+        "joint": 2982,
+        "seal": {
+          "alpha": [
+            0,
+            0,
+            1
+          ],
+          "decisions": "62b6bc0a29b99972e3a8fe35531696d065c3f43faac54b322e542c9aca866d0a",
+          "positions": 2763360,
+          "scores": "8645796444561a8021b5989f9546ce3fca78683a79298e5fc70d8173895a8bc7",
+          "table": "e6e28a075ed0e806b8b55882d1724809a292c791588ac360271ec9eae9d7c7ec"
+        },
+        "tally": {
+          "correct": 21842,
+          "miss": 15604,
+          "wrong": 8610
+        }
+      },
+      "parent": {
+        "joint": 2989,
+        "seal": {
+          "alpha": [
+            0,
+            0,
+            0
+          ],
+          "decisions": "18bd5b4943d76d966378a36bf08ce0d6d51d27cdbc0df9fb7b9306879fa25d57",
+          "positions": 2763360,
+          "scores": "f7dea1f1859ec74f2a3c99d23f9126eec56e133bf1df0764528557c7769addbe",
+          "table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404"
+        },
+        "tally": {
+          "correct": 21875,
+          "miss": 15457,
+          "wrong": 8724
+        }
+      },
+      "rotated": {
+        "joint": 3022,
+        "seal": {
+          "alpha": [
+            4,
+            2,
+            2
+          ],
+          "decisions": "07b5eb57e5b780ce3018f8d40db638fe544c711079b1568aea327b8a7d61bbe3",
+          "positions": 2763360,
+          "scores": "a4ffc5e5cfce8818958930c164a92ff5adc48ce3dacb019b457c30bee2aebc5f",
+          "table": "69f4dce9164ad12de3d207b37086a4486d9eba3932b3f6d6c899bbf42bc7b3b6"
+        },
+        "tally": {
+          "correct": 22074,
+          "miss": 16179,
+          "wrong": 7803
+        }
+      },
+      "step0": {
+        "joint": 3014,
+        "seal": {
+          "alpha": [
+            4,
+            0,
+            0
+          ],
+          "decisions": "607610c387833ffa401b43d55ed93df7fcef63f75175f4b93be9102d2e3fe4bd",
+          "positions": 2763360,
+          "scores": "25d7aceea9c9c21417b98652b1c8c9795f55b0400636bdb917cf5b79e0fce047",
+          "table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141"
+        },
+        "tally": {
+          "correct": 22025,
+          "miss": 15855,
+          "wrong": 8176
+        }
+      },
+      "step1": {
+        "joint": 3014,
+        "seal": {
+          "alpha": [
+            4,
+            0,
+            0
+          ],
+          "decisions": "607610c387833ffa401b43d55ed93df7fcef63f75175f4b93be9102d2e3fe4bd",
+          "positions": 2763360,
+          "scores": "25d7aceea9c9c21417b98652b1c8c9795f55b0400636bdb917cf5b79e0fce047",
+          "table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141"
+        },
+        "tally": {
+          "correct": 22025,
+          "miss": 15855,
+          "wrong": 8176
+        }
+      },
+      "step2": {
+        "joint": 3007,
+        "seal": {
+          "alpha": [
+            4,
+            0,
+            1
+          ],
+          "decisions": "22c8933699f172251e17612f0fc0ece402ccec2177a322a8dab358839832e5dd",
+          "positions": 2763360,
+          "scores": "f724dbbbcae7ab6da7488c1564306223a694fbff2637aa731a1f6a09eae697b2",
+          "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+        },
+        "tally": {
+          "correct": 21992,
+          "miss": 16002,
+          "wrong": 8062
+        }
+      },
+      "strong": {
+        "joint": 3407,
+        "seal": {
+          "alpha": [
+            12,
+            12,
+            12
+          ],
+          "decisions": "535c5d8cac6d94e93fbd26d04462d0783c27ddee833e4e715b17765dee6fb47b",
+          "positions": 2763360,
+          "scores": "68041f4753af5019d8800a06b1aa6419598107db7557ddebc8016d249335d13c",
+          "table": "3298d2a3f85b0d39642319220e01aac376802fc1dad130ecf814e172cdcf2641"
+        },
+        "tally": {
+          "correct": 23575,
+          "miss": 15126,
+          "wrong": 7355
+        }
+      }
+    }
+  },
+  "schema": "hepta.hia.parameter.field.v1",
+  "selectors": [
+    {
+      "count_sha": "c0ab5b955477f162d6acca373582b432b325ae34573ba3d1043f902ff41f4e00",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "alarm",
+      "op": 0,
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 0,
+      "use": 0,
+      "utility": [
+        [
+          -92,
+          -105,
+          -106,
+          -110,
+          -100,
+          -129,
+          -212,
+          -206,
+          -207,
+          -207,
+          -219,
+          -214,
+          -220
+        ],
+        [
+          -66,
+          -78,
+          -84,
+          -82,
+          -54,
+          -84,
+          -156,
+          -150,
+          -165,
+          -171,
+          -195,
+          -195,
+          -195
+        ]
+      ]
+    },
+    {
+      "count_sha": "5cf488c74f9f45599e5833b5889196a8c7153b557f5061b892d54f73b2f06f4d",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "alarm",
+      "op": 1,
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 0,
+      "use": 0,
+      "utility": [
+        [
+          -90,
+          -93,
+          -99,
+          -114,
+          -93,
+          -129,
+          -190,
+          -184,
+          -197,
+          -228,
+          -233,
+          -239,
+          -239
+        ],
+        [
+          6,
+          6,
+          -1,
+          -1,
+          -23,
+          -53,
+          -135,
+          -129,
+          -128,
+          -140,
+          -139,
+          -139,
+          -139
+        ]
+      ]
+    },
+    {
+      "count_sha": "224c2d509628a94ee6350c429d4c87e6b452c55a2ae57d80fcd55c86cf873ac3",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "alarm",
+      "op": 2,
+      "state": [
+        0,
+        0,
+        1
+      ],
+      "steps": 1104,
+      "suggest": 1,
+      "use": 1,
+      "utility": [
+        [
+          62,
+          88,
+          75,
+          75,
+          3,
+          -4,
+          -11,
+          -11,
+          -23,
+          -66,
+          -66,
+          -67,
+          -73
+        ],
+        [
+          52,
+          97,
+          99,
+          100,
+          67,
+          68,
+          64,
+          64,
+          64,
+          39,
+          39,
+          39,
+          33
+        ]
+      ]
+    },
+    {
+      "count_sha": "8231702a6fd8147854db45dc083f2e2c98f4d8b649aa5c9a6170283e2a37efe4",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "calendar",
+      "op": 0,
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 0,
+      "utility": [
+        [
+          -114,
+          -108,
+          -103,
+          -101,
+          -23,
+          -22,
+          -19,
+          -19,
+          -19,
+          -20,
+          -20,
+          -15,
+          -21
+        ],
+        [
+          -61,
+          -61,
+          -56,
+          -54,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "count_sha": "fca670726d39dd96bda6c5f7b07fd5c33a5fcefa8f1cf1be928e543472c6fd25",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "calendar",
+      "op": 1,
+      "state": [
+        0,
+        5,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 5,
+      "use": 5,
+      "utility": [
+        [
+          -30,
+          -6,
+          12,
+          15,
+          27,
+          30,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        [
+          39,
+          39,
+          39,
+          39,
+          55,
+          61,
+          53,
+          53,
+          54,
+          54,
+          54,
+          54,
+          54
+        ]
+      ]
+    },
+    {
+      "count_sha": "99b3938b422beb0580e96186d831ff0d2c7dd0a7a4f4192b2f510fad5407ca6e",
+      "masks": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "calendar",
+      "op": 2,
+      "state": [
+        0,
+        5,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 1,
+      "use": 0,
+      "utility": [
+        [
+          31,
+          44,
+          30,
+          29,
+          19,
+          12,
+          12,
+          12,
+          6,
+          6,
+          6,
+          5,
+          5
+        ],
+        [
+          47,
+          83,
+          72,
+          72,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78
+        ]
+      ]
+    },
+    {
+      "count_sha": "5d63f8b73b51b81a6529ac4b9ae2e652af5d3854dff20c865f0fcc8708102c3f",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "name": "feedback",
+      "op": 0,
+      "state": [
+        10,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 10,
+      "use": 10,
+      "utility": [
+        [
+          -992,
+          -894,
+          -731,
+          -707,
+          -217,
+          -177,
+          -34,
+          5,
+          79,
+          87,
+          88,
+          82,
+          70
+        ],
+        [
+          -640,
+          -615,
+          -535,
+          -539,
+          -170,
+          -162,
+          -70,
+          -34,
+          21,
+          43,
+          47,
+          37,
+          44
+        ]
+      ]
+    },
+    {
+      "count_sha": "95486653c1357dc66250e8b88d48c6552f3b221ad6ff9a0db29bd639a814ab82",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "name": "feedback",
+      "op": 1,
+      "state": [
+        10,
+        11,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 11,
+      "use": 11,
+      "utility": [
+        [
+          -740,
+          -543,
+          -414,
+          -381,
+          22,
+          66,
+          214,
+          207,
+          230,
+          242,
+          246,
+          247,
+          247
+        ],
+        [
+          -487,
+          -351,
+          -296,
+          -274,
+          15,
+          31,
+          147,
+          183,
+          224,
+          229,
+          242,
+          243,
+          243
+        ]
+      ]
+    },
+    {
+      "count_sha": "88011be3b4a5f418108896e8b68ed0b7fbdc5c78d43a406bc71b87d6047c31f0",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "name": "feedback",
+      "op": 2,
+      "state": [
+        10,
+        11,
+        2
+      ],
+      "steps": 1104,
+      "suggest": 2,
+      "use": 2,
+      "utility": [
+        [
+          -389,
+          -265,
+          -207,
+          -210,
+          -332,
+          -329,
+          -261,
+          -261,
+          -269,
+          -352,
+          -352,
+          -354,
+          -378
+        ],
+        [
+          -106,
+          23,
+          48,
+          22,
+          -44,
+          -36,
+          -10,
+          -10,
+          -14,
+          -28,
+          -28,
+          -28,
+          -38
+        ]
+      ]
+    },
+    {
+      "count_sha": "7b7365f796c81b5ce1d672a975a1f2f43b884657f95c83faafecd9490ab8d8ae",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "lists",
+      "op": 0,
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 0,
+      "use": 0,
+      "utility": [
+        [
+          -56,
+          -75,
+          -93,
+          -98,
+          -70,
+          -100,
+          -170,
+          -164,
+          -165,
+          -164,
+          -176,
+          -176,
+          -176
+        ],
+        [
+          -43,
+          -55,
+          -54,
+          -54,
+          -20,
+          -49,
+          -121,
+          -115,
+          -130,
+          -136,
+          -160,
+          -160,
+          -160
+        ]
+      ]
+    },
+    {
+      "count_sha": "e3eea73236f2ce42d8c39f8c6870caaead21242d5228593666676ccabe0ac497",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "lists",
+      "op": 1,
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 0,
+      "use": 0,
+      "utility": [
+        [
+          -72,
+          -99,
+          -87,
+          -105,
+          -114,
+          -147,
+          -206,
+          -200,
+          -213,
+          -244,
+          -249,
+          -255,
+          -255
+        ],
+        [
+          -35,
+          -35,
+          -42,
+          -42,
+          -58,
+          -94,
+          -176,
+          -170,
+          -170,
+          -182,
+          -181,
+          -181,
+          -181
+        ]
+      ]
+    },
+    {
+      "count_sha": "d17ccd13a51584847850ed6ea6458ee0cc28ef8ae53a63855149c923f30712ee",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "lists",
+      "op": 2,
+      "state": [
+        0,
+        0,
+        1
+      ],
+      "steps": 1104,
+      "suggest": 1,
+      "use": 1,
+      "utility": [
+        [
+          1,
+          10,
+          7,
+          6,
+          -81,
+          -93,
+          -100,
+          -100,
+          -106,
+          -149,
+          -149,
+          -149,
+          -155
+        ],
+        [
+          -3,
+          6,
+          7,
+          8,
+          -31,
+          -30,
+          -34,
+          -34,
+          -34,
+          -59,
+          -59,
+          -59,
+          -65
+        ]
+      ]
+    },
+    {
+      "count_sha": "f628c4fe4c95c37d9eb1bbd8ba95d4a84bee4d23b673bf6618d0f18d1d83565d",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "loose",
+      "op": 0,
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 4,
+      "utility": [
+        [
+          -131,
+          -144,
+          -151,
+          -154,
+          -96,
+          -125,
+          -200,
+          -194,
+          -195,
+          -195,
+          -207,
+          -202,
+          -208
+        ],
+        [
+          -85,
+          -97,
+          -97,
+          -95,
+          -32,
+          -61,
+          -133,
+          -127,
+          -142,
+          -148,
+          -172,
+          -172,
+          -172
+        ]
+      ]
+    },
+    {
+      "count_sha": "301ec9c4ec603eec18b6d2c1026dfaa07f86a403b1b31941ac0baf995f5c4a4d",
+      "masks": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "loose",
+      "op": 1,
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 0,
+      "utility": [
+        [
+          -99,
+          -102,
+          -90,
+          -105,
+          -90,
+          -123,
+          -184,
+          -178,
+          -191,
+          -222,
+          -227,
+          -233,
+          -233
+        ],
+        [
+          5,
+          5,
+          -2,
+          -2,
+          -13,
+          -43,
+          -129,
+          -123,
+          -122,
+          -134,
+          -133,
+          -133,
+          -133
+        ]
+      ]
+    },
+    {
+      "count_sha": "dfb3ffdc200e0e8f1bda0816f6aead5b36ad34de0b8b17b6a93a82c1bfc19455",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "loose",
+      "op": 2,
+      "state": [
+        4,
+        0,
+        1
+      ],
+      "steps": 1104,
+      "suggest": 1,
+      "use": 1,
+      "utility": [
+        [
+          44,
+          71,
+          56,
+          55,
+          -29,
+          -42,
+          -49,
+          -49,
+          -61,
+          -104,
+          -104,
+          -105,
+          -111
+        ],
+        [
+          48,
+          93,
+          89,
+          90,
+          57,
+          58,
+          54,
+          54,
+          54,
+          29,
+          29,
+          29,
+          23
+        ]
+      ]
+    },
+    {
+      "count_sha": "f628c4fe4c95c37d9eb1bbd8ba95d4a84bee4d23b673bf6618d0f18d1d83565d",
+      "masks": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "main",
+      "op": 0,
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 4,
+      "utility": [
+        [
+          -131,
+          -144,
+          -151,
+          -154,
+          -96,
+          -125,
+          -200,
+          -194,
+          -195,
+          -195,
+          -207,
+          -202,
+          -208
+        ],
+        [
+          -85,
+          -97,
+          -97,
+          -95,
+          -32,
+          -61,
+          -133,
+          -127,
+          -142,
+          -148,
+          -172,
+          -172,
+          -172
+        ]
+      ]
+    },
+    {
+      "count_sha": "301ec9c4ec603eec18b6d2c1026dfaa07f86a403b1b31941ac0baf995f5c4a4d",
+      "masks": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "main",
+      "op": 1,
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 0,
+      "utility": [
+        [
+          -99,
+          -102,
+          -90,
+          -105,
+          -90,
+          -123,
+          -184,
+          -178,
+          -191,
+          -222,
+          -227,
+          -233,
+          -233
+        ],
+        [
+          5,
+          5,
+          -2,
+          -2,
+          -13,
+          -43,
+          -129,
+          -123,
+          -122,
+          -134,
+          -133,
+          -133,
+          -133
+        ]
+      ]
+    },
+    {
+      "count_sha": "dfb3ffdc200e0e8f1bda0816f6aead5b36ad34de0b8b17b6a93a82c1bfc19455",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "main",
+      "op": 2,
+      "state": [
+        4,
+        0,
+        1
+      ],
+      "steps": 1104,
+      "suggest": 1,
+      "use": 1,
+      "utility": [
+        [
+          44,
+          71,
+          56,
+          55,
+          -29,
+          -42,
+          -49,
+          -49,
+          -61,
+          -104,
+          -104,
+          -105,
+          -111
+        ],
+        [
+          48,
+          93,
+          89,
+          90,
+          57,
+          58,
+          54,
+          54,
+          54,
+          29,
+          29,
+          29,
+          23
+        ]
+      ]
+    },
+    {
+      "count_sha": "b279b5059a142ee885005d0536b01efb536769c6861ab3db9ce2663bf8d3c795",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "rotated",
+      "op": 0,
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 4,
+      "use": 4,
+      "utility": [
+        [
+          -664,
+          -641,
+          -641,
+          -683,
+          -606,
+          -623,
+          -719,
+          -713,
+          -713,
+          -725,
+          -755,
+          -755,
+          -755
+        ],
+        [
+          -788,
+          -770,
+          -734,
+          -752,
+          -596,
+          -625,
+          -770,
+          -746,
+          -753,
+          -765,
+          -801,
+          -807,
+          -807
+        ]
+      ]
+    },
+    {
+      "count_sha": "bb1331d481c591a2156e94c8c4a591094e739b03e06892f453303912ff5b11a9",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "rotated",
+      "op": 1,
+      "state": [
+        4,
+        2,
+        0
+      ],
+      "steps": 1104,
+      "suggest": 2,
+      "use": 2,
+      "utility": [
+        [
+          -649,
+          -583,
+          -555,
+          -633,
+          -574,
+          -606,
+          -684,
+          -690,
+          -696,
+          -696,
+          -720,
+          -726,
+          -726
+        ],
+        [
+          -528,
+          -508,
+          -478,
+          -538,
+          -448,
+          -466,
+          -593,
+          -581,
+          -594,
+          -606,
+          -630,
+          -630,
+          -630
+        ]
+      ]
+    },
+    {
+      "count_sha": "10075973acdbb19e246b9b3e0ae15b27d9d05f59e64cd02aac7ce91ebbe2723f",
+      "masks": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "rotated",
+      "op": 2,
+      "state": [
+        4,
+        2,
+        2
+      ],
+      "steps": 1104,
+      "suggest": 2,
+      "use": 2,
+      "utility": [
+        [
+          -577,
+          -541,
+          -529,
+          -541,
+          -623,
+          -617,
+          -563,
+          -563,
+          -569,
+          -616,
+          -616,
+          -610,
+          -616
+        ],
+        [
+          -542,
+          -481,
+          -491,
+          -497,
+          -593,
+          -593,
+          -581,
+          -581,
+          -587,
+          -593,
+          -593,
+          -593,
+          -605
+        ]
+      ]
+    }
+  ],
+  "transactions": {
+    "initial": {
+      "calls": 4,
+      "elapsed_ns": 4079627447,
+      "padding": 42,
+      "peak": 301865,
+      "rows": 982,
+      "ticks": 1207328
+    },
+    "reset": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404",
+    "reset_cost": {
+      "calls": 4,
+      "elapsed_ns": 4007820339,
+      "padding": 42,
+      "peak": 301865,
+      "rows": 982,
+      "ticks": 1207328
+    },
+    "steps": [
+      {
+        "after": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "after_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "again_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "back_table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404",
+        "before": "24c7b21414558f548208e78c7fad4a722e34849a4dde41f3e8a2c5ad8c34af09",
+        "before_table": "acbac2c75ec33ec7935b45d5cc75f7a85db7cc417ea53e76128404b0c7f65404",
+        "calls": [
+          {
+            "calls": 4,
+            "elapsed_ns": 3989395512,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4035560921,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4059890343,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          }
+        ],
+        "changed": 36,
+        "changed_rows": 12,
+        "counts": "f628c4fe4c95c37d9eb1bbd8ba95d4a84bee4d23b673bf6618d0f18d1d83565d",
+        "decision": {
+          "masks": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "state": [
+            4,
+            0,
+            0
+          ],
+          "steps": 1104,
+          "suggest": 4,
+          "use": 4,
+          "utility": [
+            [
+              -131,
+              -144,
+              -151,
+              -154,
+              -96,
+              -125,
+              -200,
+              -194,
+              -195,
+              -195,
+              -207,
+              -202,
+              -208
+            ],
+            [
+              -85,
+              -97,
+              -97,
+              -95,
+              -32,
+              -61,
+              -133,
+              -127,
+              -142,
+              -148,
+              -172,
+              -172,
+              -172
+            ]
+          ]
+        },
+        "op": 0,
+        "original_physical": "2e933dc94d728bd83eb1b5c2f7a2c137fc2928fb9943c99bed704c2a5f239bcf",
+        "replay": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "state": [
+          4,
+          0,
+          0
+        ],
+        "state_before": [
+          0,
+          0,
+          0
+        ],
+        "undo": "24c7b21414558f548208e78c7fad4a722e34849a4dde41f3e8a2c5ad8c34af09"
+      },
+      {
+        "after": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "after_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "again_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "back_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "before": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "before_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "calls": [
+          {
+            "calls": 4,
+            "elapsed_ns": 3993244718,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4050121233,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4008204113,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          }
+        ],
+        "changed": 0,
+        "changed_rows": 0,
+        "counts": "301ec9c4ec603eec18b6d2c1026dfaa07f86a403b1b31941ac0baf995f5c4a4d",
+        "decision": {
+          "masks": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "state": [
+            4,
+            0,
+            0
+          ],
+          "steps": 1104,
+          "suggest": 4,
+          "use": 0,
+          "utility": [
+            [
+              -99,
+              -102,
+              -90,
+              -105,
+              -90,
+              -123,
+              -184,
+              -178,
+              -191,
+              -222,
+              -227,
+              -233,
+              -233
+            ],
+            [
+              5,
+              5,
+              -2,
+              -2,
+              -13,
+              -43,
+              -129,
+              -123,
+              -122,
+              -134,
+              -133,
+              -133,
+              -133
+            ]
+          ]
+        },
+        "op": 1,
+        "original_physical": "2e933dc94d728bd83eb1b5c2f7a2c137fc2928fb9943c99bed704c2a5f239bcf",
+        "replay": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "state": [
+          4,
+          0,
+          0
+        ],
+        "state_before": [
+          4,
+          0,
+          0
+        ],
+        "undo": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7"
+      },
+      {
+        "after": "e2f559ed7d13265c0cf7de4d62afddefab3a9524fda4b151d42491487ff6a220",
+        "after_table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f",
+        "again_table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f",
+        "back_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "before": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7",
+        "before_table": "49898b9edf8361296cf3e2e5cb79a99192ca8630fff2e00fe5276ed108770141",
+        "calls": [
+          {
+            "calls": 4,
+            "elapsed_ns": 3969898061,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4022239673,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          },
+          {
+            "calls": 4,
+            "elapsed_ns": 4018030077,
+            "padding": 42,
+            "peak": 301865,
+            "rows": 982,
+            "ticks": 1207328
+          }
+        ],
+        "changed": 12,
+        "changed_rows": 12,
+        "counts": "dfb3ffdc200e0e8f1bda0816f6aead5b36ad34de0b8b17b6a93a82c1bfc19455",
+        "decision": {
+          "masks": [
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "state": [
+            4,
+            0,
+            1
+          ],
+          "steps": 1104,
+          "suggest": 1,
+          "use": 1,
+          "utility": [
+            [
+              44,
+              71,
+              56,
+              55,
+              -29,
+              -42,
+              -49,
+              -49,
+              -61,
+              -104,
+              -104,
+              -105,
+              -111
+            ],
+            [
+              48,
+              93,
+              89,
+              90,
+              57,
+              58,
+              54,
+              54,
+              54,
+              29,
+              29,
+              29,
+              23
+            ]
+          ]
+        },
+        "op": 2,
+        "original_physical": "58c4f2ed7ca1aeeb4e8d08edc01888a4bc7e37e09047220e4c0e3738d0d5a338",
+        "replay": "e2f559ed7d13265c0cf7de4d62afddefab3a9524fda4b151d42491487ff6a220",
+        "state": [
+          4,
+          0,
+          1
+        ],
+        "state_before": [
+          4,
+          0,
+          0
+        ],
+        "undo": "5717d0be0445b153a1ec9750be6ff9cedba7969f582ecc7399364780c134c3f7"
+      }
+    ]
+  },
+  "versions": {
+    "alarm": [
+      0,
+      0,
+      1
+    ],
+    "calendar": [
+      0,
+      5,
+      0
+    ],
+    "feedback": [
+      10,
+      11,
+      2
+    ],
+    "hand": [
+      6,
+      6,
+      6
+    ],
+    "lists": [
+      0,
+      0,
+      1
+    ],
+    "loose": [
+      4,
+      4,
+      1
+    ],
+    "main": [
+      4,
+      0,
+      1
+    ],
+    "op0": [
+      4,
+      0,
+      0
+    ],
+    "op1": [
+      0,
+      0,
+      0
+    ],
+    "op2": [
+      0,
+      0,
+      1
+    ],
+    "parent": [
+      0,
+      0,
+      0
+    ],
+    "rotated": [
+      4,
+      2,
+      2
+    ],
+    "step0": [
+      4,
+      0,
+      0
+    ],
+    "step1": [
+      4,
+      0,
+      0
+    ],
+    "step2": [
+      4,
+      0,
+      1
+    ],
+    "strong": [
+      12,
+      12,
+      12
+    ]
+  }
+}
