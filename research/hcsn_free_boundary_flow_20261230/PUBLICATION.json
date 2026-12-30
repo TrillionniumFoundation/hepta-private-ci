@@ -31,7 +31,8 @@
   "cloud_requests": {
     "core": "hcsn-fbd3-flow-20261230-v1",
     "sequence": "hcsn-fbd3-sequence-20261230-v1",
-    "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1"
+    "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1",
+    "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1"
   },
   "main_updates": [
     {
@@ -105,7 +106,8 @@
   "finite_network_contract": {
     "theory_sha256": "1d3028657965eb8e44d036c094d75669808b5fb1dfeabfe9e70a61e7706d5e9d",
     "review_sha256": "9d03bcda92b7a3221a6b85031514e3e61c859cfbadf08b549596a54febd58e55",
-    "actual_closed_loop_parameter_qualification": false
+    "actual_closed_loop_parameter_qualification": true,
+    "qualification_scope": "Only the explicitly declared two-cell, fixed-financial-feature complete memory feedback instance."
   },
   "torch_fixed_flow": {
     "stage": "frozen v1 source retained; import failure followed by one completed numerical qualification with 12 failed checks",
@@ -160,13 +162,75 @@
   },
   "previous_integration_stage": "1723b90f414b6486651db56093838d5229920135",
   "closed_loop_v1": {
-    "stage": "frozen source, protocol and independent theory review published before one numerical qualification",
+    "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
     "source_directory": "tools/hcsn/closed_loop_flow_20261230",
     "protocol_sha256": "f80eb90b8588a99e7f32803054451d6e206c6043672fe0a8d4abd96e6c74e35f",
     "theory_review_sha256": "d0db0b6f0357ec0c9a9049dff926e0f0ca449f970763f8f5fde668f123ba9232",
     "expected_checks": 301,
-    "numerical_runs": 0,
+    "numerical_runs": 1,
     "request_id": "hcsn-fbd3-closed-loop-20261230-v1",
-    "scope": "Two probability cells with complete finite memory feedback, fixed financial features and fixed T/N. No moving-boundary learning, strict floating gradient envelope, training or architecture advantage."
+    "scope": "Two probability cells with complete finite memory feedback, fixed financial features and fixed T/N. No moving-boundary learning, strict floating gradient envelope, training or architecture advantage.",
+    "source_publication_commit": "047602e24023483f6a2598e3e1c3ecb25bfd27b6",
+    "numerical_checks": 301,
+    "numerical_failures": 0,
+    "raw_result_sha256": "378d16110cb2b1c38a5418d74d0729ebaa2125452140f9baf0f3f2b796caf43a",
+    "actual_environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "execution_counts": {
+      "financial_basis_build_calls": 1,
+      "financial_basis_build_completed": 1,
+      "financial_kernel_import_calls": 1,
+      "financial_kernel_import_completed": 1,
+      "financial_FullHX_calls": 1,
+      "financial_FullHX_completed": 1,
+      "financial_equity_calls": 2,
+      "financial_equity_completed": 2,
+      "financial_first_hit_calls": 2,
+      "financial_first_hit_completed": 2,
+      "model_training_calls": 0,
+      "parameter_fitting_calls": 0,
+      "optimizer_updates": 0,
+      "training_sample_reads": 0,
+      "checkpoint_reads": 0,
+      "torch_matrix_exp_calls": 544,
+      "torch_matrix_exp_completed": 544,
+      "autograd_calls": 57,
+      "autograd_completed": 57,
+      "torch_trajectory_calls": 45,
+      "torch_trajectory_completed": 8,
+      "closed_loop_stage_calls": 272,
+      "closed_loop_stage_completed": 272,
+      "direction_metadata_calls": 24,
+      "direction_metadata_completed": 21,
+      "reference_trajectory_calls": 21,
+      "reference_trajectory_completed": 21,
+      "reference_expm_calls": 448,
+      "reference_expm_completed": 448,
+      "reference_Frechet_calls": 448,
+      "reference_Frechet_completed": 448,
+      "flux_audit_calls": 3,
+      "flux_audit_completed": 3,
+      "flux_expm_calls": 64,
+      "flux_expm_completed": 64,
+      "continuous_ODE_rhs_calls": 1581,
+      "continuous_ODE_rhs_completed": 1581,
+      "continuous_ODE_solver_calls": 3,
+      "continuous_ODE_solver_completed": 3
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 5.408742602000075,
+      "cpu_seconds_before_result_write": 3.588534039,
+      "process_peak_RSS_bytes": 297963520,
+      "native_kernels_and_scalar_arithmetic_not_separately_counted": true
+    },
+    "runtime_released": true
   }
 }
