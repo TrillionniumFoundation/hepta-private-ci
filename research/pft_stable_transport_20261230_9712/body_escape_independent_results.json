@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.synthetic_body_escape.v1",
+  "source_sha256": "7c1906c59274aea0407cde0ac81b1791b764e9b5d3fa6d7d788feb0e372d5d5d",
+  "checks_passed": 20,
+  "checks_total": 20,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "baseline_all_targets_wrong",
+      "passed": true
+    },
+    {
+      "name": "head_radius_cannot_even_tie",
+      "passed": true
+    },
+    {
+      "name": "body_minimum_norm_achieved",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "body_tie_all_seven",
+      "passed": true,
+      "error": 6.505213034913027e-19
+    },
+    {
+      "name": "body_strict_all_targets_correct",
+      "passed": true
+    },
+    {
+      "name": "same_cumulative_budget_passes",
+      "passed": true
+    },
+    {
+      "name": "physical_body_rank_is_one",
+      "passed": true
+    },
+    {
+      "name": "physical_body_norm_is_coordinate_norm",
+      "passed": true,
+      "error": 3.469446951953614e-18
+    },
+    {
+      "name": "monotone_region_contains_entire_declared_ball",
+      "passed": true
+    },
+    {
+      "name": "body_dual_minimum_bound",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "body_dual_equality",
+      "passed": true,
+      "error": 1.6653345369377348e-16
+    },
+    {
+      "name": "contrast_is_orthonormal",
+      "passed": true,
+      "error": 1.0327889246201887e-15
+    },
+    {
+      "name": "contrast_removes_group_constants",
+      "passed": true,
+      "error": 4.710277376051325e-16
+    },
+    {
+      "name": "rank_one_family_controls_36_relative_outputs",
+      "passed": true
+    },
+    {
+      "name": "singular_value_lower_bound",
+      "passed": true
+    },
+    {
+      "name": "right_inverse_identity",
+      "passed": true,
+      "error": 9.011080917850896e-16
+    },
+    {
+      "name": "fixed_point_reaches_relative_target",
+      "passed": true,
+      "error": 1.3256560845405266e-18
+    },
+    {
+      "name": "fixed_point_coordinate_ball",
+      "passed": true
+    },
+    {
+      "name": "fixed_point_physical_budget",
+      "passed": true
+    },
+    {
+      "name": "fixed_point_condition_holds",
+      "passed": true
+    }
+  ],
+  "construction": {
+    "groups": 6,
+    "candidates": 7,
+    "width": 768,
+    "epsilon": 0.01,
+    "cumulative_radius": 0.1,
+    "head_minimum_tie_radius": 1.0,
+    "body_minimum_tie_radius": 0.02267786838055363,
+    "body_strict_radius": 0.024945655218609003,
+    "strict_minimum_logit_margin": 0.0004991451240832154,
+    "correct_groups": 6
+  },
+  "local_inverse": {
+    "relative_sigma_min": 0.4931691202945456,
+    "global_jacobian_lipschitz": 5.170882945826411,
+    "relative_target_norm": 0.0029397274092280924,
+    "physical_radius_sufficient": 0.011921782156483512,
+    "physical_norm_actual": 0.00592685161311373,
+    "contraction_factor_upper": 0.125,
+    "fixed_point_iterations": 7,
+    "residual": 1.3256560845405266e-18
+  },
+  "private_inputs_loaded": false,
+  "actual_laya_success_claimed": false,
+  "native_forward_executed": false,
+  "interval_rounding_verified": false
+}
