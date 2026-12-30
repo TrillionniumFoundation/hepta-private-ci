@@ -8,6 +8,8 @@
 
 后续放宽到W1全部768行、任意秩扰动与head联合修改，weighted v2仍在原预算、固定h1/bias/LN/encoder及ACT计费条件下排除31/31，最小间隔/上界比1.863912、最小剩余间隔0.075233。原较松全层v1仅排除14/31的结果完整保留。这个更强的实数模型结论将停止重复同域优化的依据推广到整个两层有效算子外包络。
 
+新增[严格向外区间资格](weighted_full_layer_interval/)进一步用Q149精确输入、Q128整数包围和有理GELU界补足F64舍入依据。唯一实际作业79控制通过，31/31整数余量严格为正；最小下端为25600550950590421311432112904607334450/2^128，约0.07523325755089295。原budget按binary64精确值保留，四个child预算门通过。47616个768项点积和47616个GELU包围耗时8.76347秒，peak107069440 B，0 OOM；没有新增训练、候选或模型模块调用。全部通过只推出该原曝光缓存实数外包络中最多1/32正确，仍不覆盖任意native F32执行、不同因子路径或新encoder表示。
+
 92 个原实验臂与 24 个完整父球补充臂也支持该机制解释：直接解与 normalized SGD 的平方代理结果几乎相同，分类均未改善。原始概率的温度/先验对照比微小权重编辑更能改善 CE/Brier，说明概率锐度和类别分布必须单独检查。当前证据尚未证明实际交易收益或 NDU 改善。
 
 本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
@@ -38,7 +40,9 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 
 现场采样时梯度 worker 为 0，训练/评价守护进程存活，累计完成作业为 114。已有记录显示每个作业从固定 parent 开始并重置优化器，连续继承限于作业内四个 epoch；不能把完成作业计数解释为一条持续累积的训练轨迹。完整现场身份与限制见 [Checkpoint 报告](checkpoint_ablation/CHECKPOINT_REPORT_ZH.md)。
 
-[末次只读观察](final_pocket4_status/)窗口为纽约时间2026-12-29 23:32:10–23:32:16。调度器仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2，报告因可用内存不足8GiB与内存压力处于HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；评价worker为0、promotion为false。当前child完整SHA及manifest均与本轮固定对象相同。两份状态非原子读取，旧NO_FORWARD_TRIAL不是此次新质量拒绝。
+[23:32只读观察](final_pocket4_status/)窗口为纽约时间2026-12-29 23:32:10–23:32:16。调度器仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2，报告因可用内存不足8GiB与内存压力处于HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；评价worker为0、promotion为false。当前child完整SHA及manifest均与本轮固定对象相同。两份状态非原子读取，旧NO_FORWARD_TRIAL不是此次新质量拒绝。
+
+随后[再次只读刷新](pocket4_status_refresh_20261230/)至纽约12月30日00:57:22–01:00:14，训练/评价计数与两件checkpoint身份仍相同。当前collector段233条FAILURE、0条QUOTE，尾部5条均连接失败；readiness报告最新源报价仍为11月3日23:59:12.990、24个输入均不可用。保留两次分页版本冲突，另一个128MiB/30秒标准库进程通过单descriptor取得一致状态；它不是科学实验，也没有请求行情或操作服务。两个不同时间快照保持独立。
 
 历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
 
@@ -53,6 +57,12 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 tokenizer v1 在逐行检查前因依赖间接导入 Torch 而触发审计程序的范围门，原失败源/协议/回执保留。v2 只放行该依赖导入，保持原样本、科学检查、无模型执行及1GiB资源边界，真实完成wall6.41875秒。cgroup峰值恰为1GiB，`memory.events max=1481`、OOM为0；这表明达到硬上限，不能解释成资源充足或可运行完整encoder。
 
 项目研究基线读取自 `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`。此前 [六模块状态](../wsp_continuation_20261226_29b5/SIX_MODULE_STATUS_20261227_ZH.md) 和 [谱系依赖审计](../wsp_continuation_20261226_29b5/laya_lineage_dependency/FINDINGS_ZH.md) 已经指出部分相关边界，本次将其落实到实际候选对照与新准入程序。最新 [HCSN 总报告](../hcsn_rollover_theta_20261229/FINAL_REPORT_ZH.md) 已包含有限非线性 NDU 与实际 affine HCSN 桥，不能再概括为完全没有接通。
+
+### 实际因子的精确放大量
+
+[一次原因子诊断](factor_amplification_diagnostic/README_ZH.md)仅重读固定parent/child两个小adapter及原job/manifest，精确处理4,692个F32标量、7,808个BA输出和13,952次乘法。parent/child W1的κF²=||A||F²||B||F²/||BA||F²分别约1.94929699、1.49807940；两个head与child ACT均精确为1，parent ACT adapter缺失。五组BA均非零，未出现非零因子精确相消为零。rank1比值1是恒等式，不能用来证明native数值安全；此BA也不替代child−parent或RNE有效预算。
+
+唯一pocket4作业durable exit0，wall0.00696秒、peak22,773,760 B/512MiB、0OOM，四个原输入前后SHA不变。base/旧32行/模型/训练/候选/重平衡均0。公开原有理数、冻结源/协议、完整耐久执行投影及根/peer窄审均已封包，私有因子和原生命周期不入Git。
 
 ## 2. 92 臂真实 checkpoint 对照
 
@@ -252,9 +262,13 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 
 条件链组合为Python控制、HIA质量数值核和Rust工件操作，复用已知历史TRAIN输出，新增模型/拟合/行情为0。Rust receipt仍为behavior_evaluated=false、production_eligible=false；没有切换active pointer、注册正式MCP PRICE图评价或取得生产crash recovery资格。它补齐受控历史条件接线，不改变真实模型质量与完整原生WSP边界。
 
+进一步的[正式接入审查](native_price_gate_integration_gap/README_ZH.md)将缺口定位到固定图定义、受控输出来源、HIA正式profile以及新语义journal四处。现有线性前向支持4096维；实际A3的768维合格，但其单输出因子不等于完整PRICE。既有多输出ActionValue已有列argmax，也不能与跨候选行分组混同。只读[新进程恢复合同](fresh_process_recovery_contract_readonly/README_ZH.md)确认原生artifact持久ID的源码路径，同时明确v2 harness没有resume入口、RPC回应与效果鉴定不同、文件fsync不单独建立断电持久性。两份审查未运行新增模型、工件或故障实验。
+
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
-提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) attempt 2 已独立终态success：all-features 3,019 passed/46 skipped、no-default 2,974 passed/34 skipped，两个配置0 failed，30个steps全部success。原1,501,734 B日志、两种feature下29项guard子集、release实际行为门与原失败回执均保留于[本源完整CI证据](github_ci_0d1_attempt2_terminal_public/README_ZH.md)，[根复核](RUNTIME_CI_TERMINAL_ROOT_REVIEW_ZH.md)核对压缩字节及实际汇总。新main的cloud router已并发变化；PR762的合入检查单独跟踪，0d1成功不自动授予合并树。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
+
+已使用profile的[数值能力审查](selected_hia_numeric_profile_readonly/README_ZH.md)确认：实际direct-linux-x86_64 v1没有f32/f64乘加或转换，已执行PRICE组件以整数运算处理FP32位型。固定h3的完整RowLoRA仍须base/A/B/scale/bias及明确的软件IEEE或新浮点后端合同。该只读核对没有新编译或模型执行。另保存[有限双通道零乘积反例的数学设计](rowlora_rank2_zero_product_control/MATHEMATICS_ZH.md)：在中间物化F32的指定路径，实数BA=0仍可能得到非零nested输出。旧rank1舍入例已经说明有效预算不保证native零误差，新例仅隔离不同机制，当前没有运行额外框架控制。
 
 ### 七候选质量的 HIA 分组 argmax 数值核
 
