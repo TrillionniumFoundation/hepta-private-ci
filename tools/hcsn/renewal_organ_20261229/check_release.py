@@ -322,6 +322,44 @@ def check():
                     condition["full"]["complete"] == 72 and not item["rejected"] and
                     item["successes"] == (remaining if k==stress else 576) and
                     item["complete"] == (0 if k==stress else 72), "static load "+k)
+    certified = records["wide_review"]
+    require(all(sha(k)==v for k,v in certified["reviewed"].items()) and
+            certified["script_sha256"] == sha("wide_review.py") and
+            certified["implementation"]["quotient_remainder_rows"] == 1694720 and
+            certified["proof"]["max_error_q24"] == 162546, "wide control certificate")
+    budget = records["results/edit_budget"]
+    require(budget["source"] == sha("edit_budget.py") and
+            budget["ambiguity"]["identical_transcripts"] == 256 and
+            budget["ambiguity"]["empty_gap_words"] == 21474 and not budget["physical_actions"] and
+            all(z["select"]["complete"] == z["append_all"]["complete"] == z["full"]["complete"] == 48
+                and z["select"]["readings"] == 48*(32+int(i))
+                and z["edit_checks"]["restored"] == 192 and
+                z["rotate"]["complete"] == (48 if i in ("0","8") else 0)
+                for i,z in budget["panels"].items()), "selective extension")
+    stable = records["stable_clock"]
+    require(stable["source_patch"] == multi["patch"]["sha256"] and
+            stable["decomposition"]["exact_coefficients"] == 21504 and
+            all(v["split_pure32"]["exact"] == v["reference_hia"]["exact"] == 256
+                for v in stable["evaluations"].values()) and
+            not stable["evaluations"]["4_fresh"]["first_only_perturbation"]["exact"], "clock")
+    pairs = records["pairing_bound"]
+    require(pairs["prior_sha256"] == sha("cross_organ.json") and
+            pairs["recheck_sha256"] == sha("cross_organ_recheck.json") and
+            all(sha(k)==v for k,v in pairs["sources"].items()) and
+            pairs["exhaustive"]["verified_summary_cells"] == 1589 and
+            pairs["active"]["cartesian"]["correct"] == 36 and
+            pairs["review"]["future_replacement_mask_equal"], "pairing")
+    lab = records["results/workbench"]
+    complete = lab["arms"]["hia-direct-native-linux-x86_64"]
+    control = lab["arms"]["misbound"]
+    require(lab["source"] == sha("cell_workbench.py") and
+            lab["pins"]["stable_clock.npz"] == stable["decomposition"]["patch_sha256"] and
+            lab["seal"] == sha("results/workbench_seal.json") and not lab["device_actions"] and
+            complete == lab["arms"]["hia-asm.v1-locked-subset-interpreter"] and
+            complete["both"] == 292 and control["both"] == 56 and
+            not control["second_pair_symbols_changed"] and
+            all(v["passed"] and v["calibration"] == 32+int(k)
+                for k,v in lab["controls"].items()), "offline workbench")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

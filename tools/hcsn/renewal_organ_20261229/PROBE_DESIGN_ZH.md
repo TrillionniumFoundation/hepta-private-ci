@@ -37,7 +37,7 @@
 
 **为什么还有失败**　令 $r=1/7,s=6/7$。真实线性、二次系数分别为 $A=\ell+D$ 和 $B=k+K-D$，读出的割线为 $A+(r+s)B=\ell+k+K$。这个量中 $D$ 精确消去。测到的绝对高度又会受到未知偏置影响。因而不能仅靠两个节点的残差自动发现宽域假设已被破坏。若外部不能给出可信的变化上限，必须增加观测、放弃精度承诺或拒绝动作。
 
-[第二轮代码](wide_probe.py) · [第二轮统计和实际控制行](results/wide_probe.json)
+[第二轮代码](wide_probe.py) · [第二轮统计和实际控制行](results/wide_probe.json) · [独立定点复核](wide_review_ZH.md) · [复核程序](wide_review.py) · [复核证书](wide_review.json) · [第三轮补读下界与局部编辑](EDIT_BUDGET_ZH.md)
 
 ## 重放
 
