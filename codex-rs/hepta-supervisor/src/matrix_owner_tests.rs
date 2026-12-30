@@ -62,6 +62,7 @@ struct Calls {
     healthy: bool,
     exit: Option<ProcessExit>,
     delivered_exit: bool,
+    pending_exit_logs: usize,
 }
 
 struct Process(Arc<Mutex<Calls>>);
@@ -80,8 +81,13 @@ impl ManagedProcess for Process {
             ));
         }
         let state = if let Some(exit) = calls.exit {
-            calls.delivered_exit = true;
-            ProcessState::Exited(exit)
+            if calls.pending_exit_logs != 0 {
+                calls.pending_exit_logs -= 1;
+                ProcessState::ExitedPendingLogs(exit)
+            } else {
+                calls.delivered_exit = true;
+                ProcessState::Exited(exit)
+            }
         } else {
             ProcessState::Running {
                 healthy: calls.healthy,

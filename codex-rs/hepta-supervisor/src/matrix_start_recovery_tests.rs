@@ -225,3 +225,62 @@ fn matrix_deadline_overflow_precedes_spawn_and_exact_adoption() -> Result<()> {
     assert_eq!((calls.kills, calls.polls, calls.drops), (0, 0, 0));
     Ok(())
 }
+
+#[test]
+fn matrix_failed_termination_still_observes_terminal_process() -> Result<()> {
+    let mut fixture = Fixture::new()?;
+    fixture.slot.runtime.as_mut().expect("parent").healthy = false;
+    let exit = ProcessExit { success: false, code: Some(24) };
+    {
+        let mut calls = fixture.calls.lock().expect("calls");
+        calls.kill_failures = 1;
+        calls.exit = Some(exit);
+    }
+    fixture.tick(fixture.now)?;
+    assert!(fixture.slot.matrix.runtime.is_none());
+    assert!(fixture.slot.matrix.observed_exit.is_none());
+    let layout = fixture.registry.layout().agent(&fixture.agent);
+    assert_eq!(read_matrix_lease(layout.matrixd_process_lease())?, None);
+    let calls = fixture.calls.lock().expect("calls");
+    assert_eq!((calls.kills, calls.polls, calls.drops), (1, 1, 1));
+    assert_eq!(
+        fixture.slot.events.items.iter().filter(|event| {
+            matches!(event.kind, SupervisorEventKind::MatrixExited(value) if value == exit)
+        }).count(),
+        1
+    );
+    Ok(())
+}
+
+#[test]
+fn matrix_pending_terminal_logs_prevent_further_signals_after_failed_kill() -> Result<()> {
+    let mut fixture = Fixture::new()?;
+    fixture.slot.runtime.as_mut().expect("parent").healthy = false;
+    let exit = ProcessExit { success: false, code: Some(25) };
+    {
+        let mut calls = fixture.calls.lock().expect("calls");
+        calls.kill_failures = 1;
+        calls.exit = Some(exit);
+        calls.pending_exit_logs = 2;
+    }
+    fixture.tick(fixture.now)?;
+    fixture.assert_owned();
+    assert!(matches!(
+        fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
+        MatrixRuntimePhase::Killing
+    ));
+    fixture.supervisor.kill_matrix_now(&fixture.agent, &mut fixture.slot)?;
+    fixture.tick(fixture.now)?;
+    fixture.assert_owned();
+    {
+        let calls = fixture.calls.lock().expect("calls");
+        assert_eq!((calls.kills, calls.polls, calls.drops), (1, 2, 0));
+    }
+    fixture.tick(fixture.now)?;
+    assert!(fixture.slot.matrix.runtime.is_none());
+    let layout = fixture.registry.layout().agent(&fixture.agent);
+    assert_eq!(read_matrix_lease(layout.matrixd_process_lease())?, None);
+    let calls = fixture.calls.lock().expect("calls");
+    assert_eq!((calls.kills, calls.polls, calls.drops), (1, 3, 1));
+    Ok(())
+}
