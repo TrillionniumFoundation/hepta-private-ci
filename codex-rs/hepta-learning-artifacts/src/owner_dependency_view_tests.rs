@@ -448,3 +448,5 @@ fn owner_v2_later_parent_cannot_retroactively_satisfy_a_committed_ancestry_claim
     ));
 }
 
+#[path = "owner_dependency_state_tests.rs"]
+mod state;
