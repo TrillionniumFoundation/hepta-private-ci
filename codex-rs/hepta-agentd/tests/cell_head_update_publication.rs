@@ -59,7 +59,7 @@ fn concrete_update_payload_publishes_cold_loads_and_obeys_withdrawal() {
         CellUpdateOutcomeV1::Candidate(value) => value,
         CellUpdateOutcomeV1::NoUpdate => panic!("fixture must edit the numerical rows"),
     };
-    let retained = port.retained_candidate(receipt.candidate_artifact_digest).expect("actual payload");
+    let retained = port.retained_candidate(&receipt).expect("actual payload");
     let expected_head = retained.candidate().head().clone();
     let fixture = PublicationFixture::new(id("fixture:producer"));
     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();

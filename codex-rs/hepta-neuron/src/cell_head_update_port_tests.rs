@@ -134,7 +134,7 @@ fn real_ridge_port_retains_exact_payload_and_only_actual_changed_action_rows() {
     let before = fixture.source.clone();
     let mut port = fixture.port();
     let result = receipt(must(port.propose(&fixture.request)));
-    let retained = port.retained_candidate(result.candidate_artifact_digest).expect("retained payload");
+    let retained = port.retained_candidate(&result).expect("retained payload");
     assert_eq!(retained.receipt(), &result);
     assert_eq!(result.changed_parameters, vec![fixture.binding.action_row_parameters[0].clone()]);
     assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
@@ -149,7 +149,62 @@ fn real_ridge_port_retains_exact_payload_and_only_actual_changed_action_rows() {
     assert_eq!(loaded.head().bias_q24(), &[13_421_773, 0, Q / 4, Q / 8]);
     assert_eq!(loaded.head().generation(), fixture.request.candidate_generation);
     assert_eq!(fixture.source, before);
-    assert!(port.retained_candidate(pin("unrelated-payload")).is_none());
+    let mut unrelated = result.clone();
+    unrelated.candidate_artifact_digest = pin("unrelated-payload");
+    assert!(port.retained_candidate(&unrelated).is_none());
+}
+
+#[test]
+fn replaced_request_cannot_retrieve_a_new_candidate_with_the_same_payload() {
+    let fixture = fixture(Q);
+    let mut port = fixture.port();
+    let original = receipt(must(port.propose(&fixture.request)));
+    let previous = port.retained_candidate(&original).expect("original request").clone();
+
+    let mut replacement = fixture.request.clone();
+    replacement.proposal_id = id("fixture:replacement-proposal");
+    replacement.trainable_parameters = fixture.binding.action_row_parameters.clone();
+    replacement.trainable_mask_digest = mask(&replacement.trainable_parameters);
+    let current = receipt(must(port.propose(&replacement)));
+    assert_eq!(current.candidate_artifact_digest, original.candidate_artifact_digest);
+    assert!(port.retained_candidate(&original).is_none());
+    let retained = port.retained_candidate(&current).expect("current request");
+    assert_eq!(retained.request(), &replacement);
+    assert_eq!(retained.receipt(), &current);
+    assert_eq!(retained.payload(), previous.payload());
+    assert_ne!(retained.binding_digest(), previous.binding_digest());
+    assert_eq!(receipt(must(port.propose(&replacement))), current);
+    assert!(port.retained_candidate(&original).is_none());
+    assert_eq!(port.retained_candidate(&current).expect("replayed request").receipt(), &current);
+}
+
+#[test]
+fn retained_candidate_requires_the_entire_receipt_including_reported_costs() {
+    let fixture = fixture(Q);
+    let mut port = fixture.port();
+    let original = receipt(must(port.propose(&fixture.request)));
+    // AuthorityPosture is sealed to DENY_ALL; every other receipt field can be
+    // independently changed by an untrusted consumer and must match exactly.
+    let mutations: [fn(&mut CellUpdateCandidateV1); 11] = [
+        |value| value.proposal_id = id("fixture:other-proposal"),
+        |value| value.base_bundle_digest = pin("fixture:other-bundle"),
+        |value| value.dataset_digest = pin("fixture:other-dataset"),
+        |value| value.credit_profile_digest = pin("fixture:other-credit"),
+        |value| value.trainable_mask_digest = pin("fixture:other-mask"),
+        |value| value.candidate_generation = must(Generation::new(9)),
+        |value| value.candidate_artifact_digest = pin("fixture:other-payload"),
+        |value| value.changed_parameters = vec![id("fixture:other-row")],
+        |value| value.executed_steps += 1,
+        |value| value.elapsed_micros += 1,
+        |value| value.peak_working_bytes += 1,
+    ];
+    for mutate in mutations {
+        let mut changed = original.clone();
+        mutate(&mut changed);
+        assert_ne!(changed, original);
+        assert!(port.retained_candidate(&changed).is_none());
+        assert_eq!(port.retained_candidate(&original).expect("unaltered receipt").receipt(), &original);
+    }
 }
 
 #[test]
@@ -157,7 +212,7 @@ fn request_binding_and_parameter_failures_preserve_the_existing_candidate() {
     let fixture = fixture(Q);
     let mut port = fixture.port();
     let original = receipt(must(port.propose(&fixture.request)));
-    let saved = port.retained_candidate(original.candidate_artifact_digest).cloned();
+    let saved = port.retained_candidate(&original).cloned();
     let mut invalid = Vec::new();
     let mut request = fixture.request.clone();
     request.scope.run_id = id("another-run");
@@ -183,7 +238,7 @@ fn request_binding_and_parameter_failures_preserve_the_existing_candidate() {
     for (request, expected) in invalid {
         assert_eq!(port.propose(&request), Err(expected));
         assert_eq!(port.last_attempt_cost().expect("attempt cost").solver_invocations, 0);
-        assert_eq!(port.retained_candidate(original.candidate_artifact_digest).cloned(), saved);
+        assert_eq!(port.retained_candidate(&original).cloned(), saved);
     }
     let mut forbidden = fixture.request.clone();
     forbidden.proposal_id = id("proposal:forbidden-row");
@@ -191,7 +246,7 @@ fn request_binding_and_parameter_failures_preserve_the_existing_candidate() {
     forbidden.trainable_mask_digest = mask(&forbidden.trainable_parameters);
     assert_eq!(port.propose(&forbidden), Err(CellExecutionError::InvalidInput));
     assert_eq!(port.last_attempt_cost().expect("failed solve accounted").solver_invocations, 1);
-    assert_eq!(port.retained_candidate(original.candidate_artifact_digest).cloned(), saved);
+    assert_eq!(port.retained_candidate(&original).cloned(), saved);
 }
 
 #[test]
@@ -250,7 +305,7 @@ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
     let fixture = fixture(Q);
     let mut original = fixture.port();
     let receipt = receipt(must(original.propose(&fixture.request)));
-    let retained = original.retained_candidate(receipt.candidate_artifact_digest).expect("original payload");
+    let retained = original.retained_candidate(&receipt).expect("original payload");
     let original_binding = retained.binding_digest();
     let original_payload = retained.payload().to_vec();
     for change in [Change::Frontier, Change::Credit, Change::Mapping, Change::Dataset, Change::Mask] {
@@ -285,7 +340,7 @@ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
         ));
         let outcome = must(port.propose(&request));
         let CellUpdateOutcomeV1::Candidate(candidate) = outcome else { panic!("expected candidate"); };
-        let retained = port.retained_candidate(candidate.candidate_artifact_digest).expect("retained payload");
+        let retained = port.retained_candidate(&candidate).expect("retained payload");
         assert_eq!(retained.payload(), original_payload);
         assert_ne!(retained.binding_digest(), original_binding);
     }

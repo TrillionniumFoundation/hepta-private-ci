@@ -163,9 +163,15 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             + 32 * identifiers + 4096
     }
 
-    pub fn retained_candidate(&self, payload_digest: Digest32) -> Option<&PreparedCellHeadUpdateV1> {
+    /// Retrieve only the currently retained proposal matching its complete
+    /// receipt. Distinct requests can produce the same numerical payload, so
+    /// an artifact digest alone cannot identify the admitted request.
+    pub fn retained_candidate(
+        &self,
+        receipt: &CellUpdateCandidateV1,
+    ) -> Option<&PreparedCellHeadUpdateV1> {
         self.prepared.as_ref()
-            .filter(|value| value.receipt.candidate_artifact_digest == payload_digest)
+            .filter(|value| &value.receipt == receipt)
     }
 
     pub fn last_attempt_cost(&self) -> Option<&CellHeadUpdateAttemptCostV1> {
