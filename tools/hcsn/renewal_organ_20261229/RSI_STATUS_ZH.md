@@ -4,7 +4,7 @@
 
 ## 优先核对的新增证据
 
-- **定位与识别。** [Theta 原生听觉](THETA20_ZH.md)给出含实际定点权重的误差界。[笔迹手填对照](HISTORY_PEN_ZH.md)上几何相位融合多对 34 例，但破坏原正确 131 项，关闭反馈多对 3 例。[第二批验证](PEN_HOLD_PLAN_ZH.md)单独登记。
+- **定位与识别。** [Theta 原生听觉](THETA20_ZH.md)给出含实际定点权重的误差界。[笔迹手填对照](HISTORY_PEN_ZH.md)上几何相位融合多对 34 例，但破坏原正确 131 项，关闭反馈多对 3 例。[第二分区](PEN_HOLD_ZH.md)在 7494 条上再现融合增益但损失 257 个原正确。倾斜扩展融合最高 5940。另见[时间窗与按事件撤销](results/filmhistory/FILM_HISTORY_ZH.md)。
 
 - **新架构对照与方法。** [手填 24 路相位](HISTORY_PHASE_BANK_ZH.md)有八步误差界，已完成 [HIA 原生递推](PHASE24_NATIVE_ZH.md)和 3498 条笔迹无标签核对。见[近期编辑论文与可检验假设](EDIT_REVIEW_ZH.md)。
 - **新语音分区。** [384 条盲测](results/filmblind/BLIND384_ZH.md)和[训练内交叉设计](results/filmcross/TRAIN_CROSS_ZH.md)单独登记。主体、路径与最终回答分别验收。
@@ -68,6 +68,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,321 / 44,762 个不同对象已核，余 8,441 个，最新一批见[编辑与保留](HISTORY_PENAUDIT_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，累计有 36,328 / 44,762 个不同对象已核，余 8,434 个，最新两批见[编辑与保留](HISTORY_PENAUDIT_ZH.md)和[反馈对照](HISTORY_FEEDBACK_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 82165fa95b6b703256419d9e8ec070bcde0c8c90，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
