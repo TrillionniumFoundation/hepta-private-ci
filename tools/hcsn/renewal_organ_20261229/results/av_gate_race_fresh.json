@@ -1,0 +1,273 @@
+{
+  "checker_sha256": "1b98491c6df75760eba23445435df45b4f11355fa2875dfa03100a95df2408f8",
+  "checks": [
+    {
+      "attempts": [
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "reserve"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "reserve"
+        },
+        {
+          "accepted": true,
+          "calls": 1,
+          "error": null,
+          "mode": "dispatch"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "dispatch"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "replay"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "InferenceNotAdmitted",
+          "mode": "stop"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        }
+      ],
+      "model_calls": 1,
+      "race": [
+        "dispatch",
+        "dispatch"
+      ],
+      "revision": 1,
+      "sequence": 1,
+      "winner": "dispatch"
+    },
+    {
+      "attempts": [
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "reserve"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "reserve"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "stop"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "stop"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "readonly"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "close"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "close"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "OperationConflict",
+          "mode": "ordinary"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        }
+      ],
+      "model_calls": 0,
+      "race": [
+        "stop",
+        "stop"
+      ],
+      "revision": 1,
+      "sequence": 0,
+      "winner": "stop"
+    },
+    {
+      "attempts": [
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "reserve"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "reserve"
+        },
+        {
+          "accepted": true,
+          "calls": 1,
+          "error": null,
+          "mode": "dispatch"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "stop"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "replay"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "InferenceNotAdmitted",
+          "mode": "stop"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        }
+      ],
+      "model_calls": 1,
+      "race": [
+        "dispatch",
+        "stop"
+      ],
+      "revision": 1,
+      "sequence": 1,
+      "winner": "dispatch"
+    },
+    {
+      "attempts": [
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "reserve"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "reserve"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "stop"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "dispatch"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "readonly"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "close"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "Busy",
+          "mode": "close"
+        },
+        {
+          "accepted": false,
+          "calls": 0,
+          "error": "OperationConflict",
+          "mode": "ordinary"
+        },
+        {
+          "accepted": true,
+          "calls": 0,
+          "error": null,
+          "mode": "status"
+        }
+      ],
+      "model_calls": 0,
+      "race": [
+        "stop",
+        "dispatch"
+      ],
+      "revision": 1,
+      "sequence": 0,
+      "winner": "stop"
+    }
+  ],
+  "double_close": 0,
+  "double_dispatch": 0,
+  "example_sha256": "a09ad212e099c59d5041c26f49032c921536bf84384ffb944cd03c3ba550031b",
+  "processes": 36
+}

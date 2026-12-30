@@ -1,0 +1,1729 @@
+--- /dev/null
++++ b/hepta-neuron/examples/av_gate.rs
+@@ -0,0 +1,564 @@
++//! Real public Cell/trace/owner APIs, local generated observations only.
++//! This example has no account, external dispatch or effect authority.
++#![forbid(unsafe_code)]
++use codex_hepta_infer_core::{
++    NeuronFeatureObservationV1, NeuronFeatureReceiptV1, NeuronFeatureRequestV1,
++    NeuronFeatureTerminalStatusV1, NeuronModelRuntimeTupleV1, build_neuron_feature_receipt_v1,
++};
++use codex_hepta_neuron::*;
++use codex_hepta_types::{AuthorityPosture, Digest32, Generation, StableId};
++use serde::Deserialize;
++use serde_json::{Value, json};
++use std::fs::{File, OpenOptions};
++use std::io::{self, Read};
++use std::time::Instant;
++
++type Def = CellDefinitionV1<TemporalTraceConfigV2>;
++type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
++type Check<T> = Result<T, String>;
++const Q: i64 = 1 << 24;
++const INTERVAL: u64 = 4_000_000;
++const TAU: u64 = 1_500_000;
++const DEADLINE: u64 = 120_000_000;
++const LOG: &str = "av-cell-v1.journal";
++const WIT: &str = "av-cell-v1.witness";
++const NAMES: [&str; 8] = [
++    "play", "pause", "stop", "plus", "minus", "previous", "next", "abstain",
++];
++const CAP: usize = 4096;
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Job {
++    generation: u64,
++    permutation: [usize; 7], // zero-based pitch -> one-based icon
++    events: Vec<Event>,
++}
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Event {
++    id: u64,
++    pitch: u8,
++    #[serde(default)]
++    at_micros: Option<u64>,
++}
++
++fn why(x: impl std::fmt::Debug) -> String {
++    format!("{x:?}")
++}
++fn id(name: &str) -> StableId {
++    StableId::new(name).unwrap_or_else(|_| unreachable!("only bounded local identifiers"))
++}
++fn d(s: &str) -> Digest32 {
++    Digest32::of_bytes(s.as_bytes())
++}
++fn hex(v: Digest32) -> String {
++    v.as_array().iter().map(|b| format!("{b:02x}")).collect()
++}
++fn scope() -> CellScopeV1 {
++    CellScopeV1 {
++        agent_id: id("offline-fixture"),
++        cell_id: id("offline-pitch-cell"),
++        run_id: id("isolated-sequence"),
++        principal_digest: d("synthetic local test scope only; no account or principal capability"),
++    }
++}
++fn gen1() -> Check<Generation> {
++    Generation::new(1).map_err(why)
++}
++fn time(start: Instant) -> u64 {
++    u64::try_from(start.elapsed().as_micros()).unwrap_or(u64::MAX)
++}
++fn base_config(job: &Job) -> Check<(Def, CellHeadV1)> {
++    let mut sorted = job.permutation;
++    sorted.sort_unstable();
++    if sorted != [1, 2, 3, 4, 5, 6, 7] {
++        return Err("not_bijective".into());
++    }
++    let generation = Generation::new(job.generation).map_err(why)?;
++    let cell = scope().cell_id;
++    let enc = d("one pitch byte -> onehot Q24 plus prior 8 Q24 entries; shared slice first 7");
++    // Seven action rows, one value row (sum of the one-hot), zero uncertainty.
++    let mut w = vec![0_i64; 9 * 7];
++    for (pitch, &icon) in job.permutation.iter().enumerate() {
++        w[(icon - 1) * 7 + pitch] = Q;
++        w[7 * 7 + pitch] = Q;
++    }
++    let bias = vec![0; 9];
++    let digest = canonical_cell_head_digest_v1(&cell, generation, enc, 7, 7, &w, &bias, 0);
++    let head =
++        CellHeadV1::new(cell.clone(), generation, enc, digest, 7, 7, w, bias, 0).map_err(why)?;
++    let native = TemporalTraceConfigV2 {
++        model_digest: digest,
++        normalization_digest: d("Q24 integral one-hot, no gain"),
++        generation,
++        width: 8,
++        time_constant_micros: TAU,
++    };
++    let schema = d("TemporalTraceV2 width 8; pitch observation v1");
++    let native_digest = native.digest().map_err(why)?;
++    let model_manifest_digest = Digest32::of_bytes(
++        &[
++            digest.as_array().as_slice(),
++            native_digest.as_array().as_slice(),
++            schema.as_array().as_slice(),
++        ]
++        .concat(),
++    );
++    let runtime = NeuronRuntimeConfigV1 {
++        config_id: id("pitch-q24"),
++        generation,
++        model_id: id("fixed-permutation"),
++        model_manifest_digest,
++        encoder_digest: enc,
++        head_digest: digest,
++        weights_digest: digest,
++        tokenizer_digest: d("one byte symbol 0..6"),
++        preprocessor_digest: enc,
++        quantization_digest: d("Q24; trace Q61"),
++        runtime_digest: Digest32::of_bytes(include_bytes!("av_gate.rs")),
++        device_digest: d(std::env::consts::ARCH),
++        normalization_digest: native.normalization_digest,
++        native_config_digest: native_digest,
++        input_feature_dimension: 15,
++        state_width: 8,
++        modulator_dimension: 1,
++        // Test-only 100% pessimistic bounds, no measured field qualification.
++        calibration: NeuronCalibrationProfileV1 {
++            generation,
++            calibration_artifact_digest: d("fixture only; unknown calibration; cap 1e6"),
++            ood_artifact_digest: d("fixture only; no OOD attestation"),
++            valid_from_sequence: 1,
++            expires_after_sequence: 1024,
++            zero_confidence_error_q24: Q,
++            maximum_in_domain_error_q24: Q,
++            minimum_confidence_ppm: 0,
++            maximum_ood_ppm: 1_000_000,
++            minimum_active_ppm: 0,
++            maximum_active_ppm: 1_000_000,
++            maximum_projection_count: 8,
++            measured_ece_ppm: 1_000_000,
++            maximum_ece_ppm: 1_000_000,
++            measured_false_acceptance_ppm: 1_000_000,
++            maximum_false_acceptance_ppm: 1_000_000,
++        },
++        resource_envelope: NeuronResourceEnvelopeV1 {
++            p95_latency_micros: 500_000,
++            p99_latency_micros: 1_000_000,
++            transient_allocation_bytes: 65536,
++            checkpoint_bytes: 8192,
++            write_amplification_ppm: 4_000_000,
++        },
++    };
++    let candidates = NAMES
++        .iter()
++        .enumerate()
++        .map(|(i, s)| CellCandidateV1 {
++            candidate_id: id(s),
++            activation_index: i,
++            kind: if i == 7 {
++                CellCandidateKindV1::Abstain
++            } else {
++                CellCandidateKindV1::Action
++            },
++        })
++        .collect();
++    let def = CellDefinitionV1 {
++        cell_id: cell,
++        bundle_digest: model_manifest_digest,
++        state_schema_digest: schema,
++        runtime,
++        native,
++        candidates,
++        max_input_bytes: 1,
++        max_queue_age_micros: 60_000_000,
++        max_resident_bytes: 65536,
++    };
++    def.semantic_digest().map_err(why)?;
++    Ok((def, head))
++}
++
++struct Pitch;
++impl CellInputEncoderV1<TemporalTraceConfigV2> for Pitch {
++    fn encode(
++        &self,
++        q: &CellEncodingRequestV1<'_, TemporalTraceConfigV2>,
++    ) -> Result<CellEncodedInputV1, CellExecutionError> {
++        let [k] = q.observation else {
++            return Err(CellExecutionError::InvalidInput);
++        };
++        if *k >= 7 {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        let mut x = vec![0; 7];
++        x[*k as usize] = Q;
++        if let Some(old) = q.checkpoint {
++            x.extend(old.trace_q24());
++        } else {
++            x.resize(15, 0);
++        }
++        Ok(CellEncodedInputV1 {
++            encoder_digest: q.encoder_digest,
++            feature_vector_q24: x,
++            consumed_bytes: 1,
++            truncated_bytes: 0,
++        })
++    }
++}
++struct ReadPitch;
++impl SharedEncoderDriver for ReadPitch {
++    fn encode(
++        &mut self,
++        q: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        let f = &q.input_features_q24;
++        if f.len() != 15
++            || f[..7].iter().filter(|&&x| x == Q).count() != 1
++            || f[..7].iter().any(|&x| x != 0 && x != Q)
++        {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        let x = f[..7].to_vec();
++        Ok(SharedEncoderOutputV1 {
++            request_id: q.request_id.clone(),
++            generation: q.generation,
++            encoder_digest: q.encoder_digest,
++            input_digest: q.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&x),
++            feature_vector_q24: x,
++        })
++    }
++}
++struct Local<'a> {
++    def: &'a Def,
++    head: CellHeadV1,
++    encoder: SharedEncoderOwnerV1<ReadPitch>,
++    calls: u64,
++}
++impl NeuronInferenceControlPort for Local<'_> {
++    fn execute_feature(
++        &mut self,
++        q: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++        let start = Instant::now();
++        let r = &self.def.runtime;
++        if q.expected_output_width != 8
++            || q.model_id != r.model_id
++            || q.generation != r.generation
++            || q.encoder_digest != r.encoder_digest
++            || q.head_digest != self.head.head_digest()
++            || q.weights_digest != r.weights_digest
++            || q.feature_vector_q24.len() != 15
++        {
++            return Err(NeuronModelError::Rejected);
++        }
++        let req = SharedEncoderRequestV1 {
++            request_id: q.request_id.clone(),
++            generation: q.generation,
++            encoder_digest: q.encoder_digest,
++            input_digest: canonical_shared_encoder_input_digest_v1(&q.feature_vector_q24),
++            input_features_q24: q.feature_vector_q24.clone(),
++        };
++        let features = self
++            .encoder
++            .encode_for_cells(&req, std::slice::from_ref(&self.def.cell_id))
++            .map_err(|_| NeuronModelError::Rejected)?;
++        let y = self
++            .head
++            .evaluate(&features)
++            .map_err(|_| NeuronModelError::Rejected)?;
++        if y.abstain || y.uncertainty_q24 != 0 || y.value_q24 != Q {
++            return Err(NeuronModelError::Rejected);
++        }
++        let mut drive = y.action_logits_q24.to_vec();
++        drive.push(0);
++        let previous = q.feature_vector_q24[7..].to_vec();
++        self.calls += 1;
++        // Account for this adapter's numerical buffers, not the process RSS.
++        let transient = (req.input_features_q24.capacity()
++            + drive.capacity()
++            + previous.capacity()
++            + features.feature_vector_q24().len()
++            + y.action_logits_q24.len())
++            * size_of::<i64>();
++        let resident = transient
++            + (self.head.weights_q24().len() + self.head.bias_q24().len()) * size_of::<i64>();
++        build_neuron_feature_receipt_v1(
++            q,
++            NeuronModelRuntimeTupleV1 {
++                model_id: r.model_id.clone(),
++                model_manifest_digest: r.model_manifest_digest,
++                weights_digest: r.weights_digest,
++                tokenizer_digest: r.tokenizer_digest,
++                preprocessor_digest: r.preprocessor_digest,
++                quantization_digest: r.quantization_digest,
++                runtime_digest: r.runtime_digest,
++                device_digest: r.device_digest,
++            },
++            NeuronFeatureObservationV1 {
++                encoder_digest: r.encoder_digest,
++                head_digest: self.head.head_digest(),
++                drive_q24: drive,
++                prediction_q24: previous,
++                queue_age_micros: 0,
++                latency_micros: time(start).max(1),
++                observed_memory_bytes: resident as u64,
++                transient_allocation_bytes: transient as u64,
++                status: NeuronFeatureTerminalStatusV1::Succeeded,
++            },
++        )
++        .map_err(|_| NeuronModelError::Rejected)
++    }
++}
++
++fn isolated_files() -> Check<(File, File)> {
++    let cwd = std::env::current_dir().map_err(why)?;
++    let temp = std::env::temp_dir().canonicalize().map_err(why)?;
++    if cwd == temp || !cwd.starts_with(temp) {
++        return Err("use_private_temp_directory".into());
++    }
++    let mut n = 0;
++    for item in std::fs::read_dir(&cwd).map_err(why)? {
++        let file = item.map_err(why)?;
++        if !(file.file_name() == LOG || file.file_name() == WIT)
++            || !file.file_type().map_err(why)?.is_file()
++        {
++            return Err("expected_empty_directory_or_own_journal_pair".into());
++        }
++        n += 1;
++    }
++    if n == 1 {
++        return Err("incomplete_journal_pair".into());
++    }
++    let open = |name| {
++        OpenOptions::new()
++            .read(true)
++            .write(true)
++            .create_new(n == 0)
++            .truncate(false)
++            .open(name)
++            .map_err(why)
++    };
++    Ok((open(LOG)?, open(WIT)?))
++}
++fn journal(def: &Def) -> Check<Journal> {
++    let (log, wit) = isolated_files()?;
++    let witness = FileAnchorWitnessStore::open(
++        wit,
++        JournalScope {
++            scope_digest: d("isolated-pitch-sequence-journal"),
++            objective_digest: d("offline observation test"),
++        },
++        gen1()?,
++        CAP,
++    )
++    .map_err(why)?;
++    CellOwnerJournalV1::open(
++        log,
++        witness,
++        vec![CellJournalPartitionV1 {
++            scope: scope(),
++            definition: def.clone(),
++            source_frontier: def.bundle_digest,
++            writer_epoch: 1,
++        }],
++        CAP,
++    )
++    .map_err(why)
++}
++fn status(j: &Journal) -> Check<Value> {
++    let state = j.snapshot(&scope()).map_err(why)?;
++    Ok(match state.checkpoint {
++        None => json!({"revision":state.revision,"sequence":0,"checkpoint":null,"trace_q61":[]}),
++        Some(k) => {
++            json!({"revision":state.revision,"sequence":k.sequence(),"at_micros":k.monotonic_micros(),
++            "trace_q61":k.trace_q61().iter().map(|x|x.to_string()).collect::<Vec<_>>(),
++            "trace_q24":k.trace_q24().collect::<Vec<_>>(),"checkpoint":hex(k.digest())})
++        }
++    })
++}
++
++fn do_mode(
++    cmd: &str,
++    j: &mut Journal,
++    def: &Def,
++    port: &mut Local<'_>,
++    q: CellStepInputV1,
++    start: u64,
++) -> Check<Value> {
++    let clock = Instant::now();
++    let now = || start.saturating_add(time(clock));
++    let proof = || {
++        j.no_dispatch_receipt_v1(&q.scope, &q.operation_id)
++            .map_err(why)
++    };
++    match cmd {
++        "status" => {
++            let t = proof()?;
++            Ok(
++                json!({"receipt":t.as_ref().map(|z|hex(z.terminal_digest())),
++                "generation":t.as_ref().map(|z|z.generation()),
++                "held_us":t.as_ref().map(|z|z.held_micros()),
++                "deny_all":t.as_ref().map(|z|z.authority()==AuthorityPosture::DENY_ALL)}),
++            )
++        }
++        "reserve" => {
++            let p = prepare_cell_step(def, j, &Pitch, q, now()).map_err(why)?;
++            j.reserve_cell_v1(p, now()).map_err(why)?;
++            Ok(json!({"reserved":true}))
++        }
++        "stop" => {
++            j.stop_reserved_v1(&q, now()).map_err(why)?;
++            Ok(json!({"stopped":true}))
++        }
++        "close" => {
++            let claim = proof()?.ok_or("missing_witnessed_terminal")?;
++            let closed = j.close_cancelled_v1(&q, &claim).map_err(why)?;
++            Ok(json!({"closed":closed,"receipt":hex(claim.terminal_digest())}))
++        }
++        "dispatch" | "late_after_grant" | "ordinary" | "replay" => {
++            let (r, replay) = if cmd == "replay" {
++                match enter_cell_step(def, j, &Pitch, q, now()).map_err(why)? {
++                    CellStepEntryV1::Replayed(old) => (*old, true),
++                    CellStepEntryV1::Ready(_) => return Err("not committed".into()),
++                }
++            } else {
++                let inf = if cmd == "ordinary" {
++                    let p = prepare_cell_step(def, j, &Pitch, q, now()).map_err(why)?;
++                    infer_cell_with_clock(p, j, port, now).map_err(why)?
++                } else {
++                    let deadline = q.deadline_micros;
++                    let mut n = 0;
++                    j.dispatch_reserved_v1(q, &Pitch, port, || {
++                        n += 1;
++                        if cmd == "late_after_grant" && n > 1 {
++                            deadline
++                        } else {
++                            now()
++                        }
++                    })
++                    .map_err(why)?
++                };
++                let proposal = decide_cell(inf, now()).map_err(why)?;
++                (commit_cell_step(j, proposal, now()).map_err(why)?, false)
++            };
++            if r.authority != AuthorityPosture::DENY_ALL {
++                return Err("effect posture".into());
++            }
++            Ok(
++                json!({"replayed":replay,"candidate":r.selected_candidate.as_str(),
++                "drive":r.representation.drive_q24,"prediction":r.representation.prediction_q24,
++                "before":hex(r.checkpoint_before),"after":hex(r.checkpoint_after),"deny_all":true}),
++            )
++        }
++        _ => Err("unknown command".into()),
++    }
++}
++fn run() -> Check<Value> {
++    let cmd = std::env::args().nth(1).ok_or("mode")?;
++    let tick = std::env::args()
++        .nth(2)
++        .ok_or("clock")?
++        .parse::<u64>()
++        .map_err(why)?;
++    let job: Job = serde_json::from_reader(io::stdin().lock().take(4096)).map_err(why)?;
++    let [event] = job.events.as_slice() else {
++        return Err("single event".into());
++    };
++    if !(1..=1000).contains(&event.id) || event.at_micros.is_some() {
++        return Err("bounded id, default time only".into());
++    }
++    let (def, head) = base_config(&job)?;
++    let at = event.id * INTERVAL;
++    let q = CellStepInputV1 {
++        operation_id: id(&format!("pitch-{}", event.id)),
++        scope: scope(),
++        source_frontier: def.bundle_digest,
++        objective_digest: d("local seven-icon observation"),
++        ndu_snapshot_digest: Digest32::of_bytes(&[event.pitch]),
++        monotonic_micros: at,
++        deadline_micros: at + DEADLINE,
++        observation: vec![event.pitch],
++        candidates: def
++            .candidates
++            .iter()
++            .map(|c| CellCandidateMaskV1 {
++                candidate_id: c.candidate_id.clone(),
++                allowed: true,
++            })
++            .collect(),
++    };
++    if cmd == "readonly" {
++        let cwd = std::env::current_dir().map_err(why)?;
++        let temp = std::env::temp_dir().canonicalize().map_err(why)?;
++        if cwd == temp || !cwd.starts_with(temp) {
++            return Err("use private temporary directory".into());
++        }
++        for name in [LOG, WIT] {
++            if !std::fs::symlink_metadata(name)
++                .map_err(why)?
++                .file_type()
++                .is_file()
++            {
++                return Err("expected own ordinary files".into());
++            }
++        }
++        let witness = FileAnchorWitnessStore::open(
++            File::open(WIT).map_err(why)?,
++            JournalScope {
++                scope_digest: d("isolated-pitch-sequence-journal"),
++                objective_digest: d("offline observation test"),
++            },
++            gen1()?,
++            CAP,
++        )
++        .map_err(why)?;
++        let spec = CellJournalPartitionV1 {
++            scope: scope(),
++            definition: def.clone(),
++            source_frontier: def.bundle_digest,
++            writer_epoch: 1,
++        };
++        let proof = Journal::read_only_no_dispatch_v1(
++            File::open(LOG).map_err(why)?,
++            &witness,
++            &[spec],
++            CAP,
++            &q,
++        )
++        .map_err(why)?;
++        return Ok(
++            json!({"ok":true,"calls":0,"proof":proof.as_ref().map(|p|hex(p.terminal_digest())),
++            "generation":proof.as_ref().map(|p|p.generation()),
++            "deny_all":proof.as_ref().map(|p|p.authority()==AuthorityPosture::DENY_ALL)}),
++        );
++    }
++    let mut j = journal(&def)?;
++    let encoder = SharedEncoderOwnerV1::new(
++        def.runtime.encoder_digest,
++        def.runtime.generation,
++        ReadPitch,
++    )
++    .map_err(why)?;
++    let mut port = Local {
++        def: &def,
++        head,
++        encoder,
++        calls: 0,
++    };
++    let outcome = do_mode(&cmd, &mut j, &def, &mut port, q, tick);
++    let (value, error) = match outcome {
++        Ok(v) => (Some(v), None),
++        Err(e) => (None, Some(e)),
++    };
++    Ok(json!({"ok":error.is_none(),"error":error,"decision":value,
++        "pending":j.pending_inference(&scope()).map_err(why)?.is_some(),
++        "state":status(&j)?,"calls":port.calls}))
++}
++fn main() {
++    let z = run().unwrap_or_else(|e| json!({"ok":false,"error":e}));
++    println!("{z}");
++    if z["ok"] != true {
++        std::process::exit(2)
++    }
++}
+--- /dev/null
++++ b/hepta-neuron/src/cell_gated.rs
+@@ -0,0 +1,446 @@
++//! Opt-in reserve-before-dispatch protocol for the local Cell owner.
++//! Existing untyped admissions cannot be reclassified as undispatched.
++//! The only origin of a no-dispatch proof is a witnessed owner transition.
++//! Neither an arbitrary readback port nor a terminal status bit can mint one.
++use super::*;
++use crate::cell::{CellPreparationModeV1, prepare_from_snapshot};
++use crate::cell_inference::{admission_for_step, feature_request, run_after_admission};
++use crate::cell_journal_codec::{Reader, put_digest, put_u64};
++use crate::{NeuronInferenceControlPort, canonical_cell_step_request_digest_v1};
++use codex_hepta_infer_core::{
++    NeuronFeatureObservationV1, NeuronFeatureTerminalStatusV1, NeuronModelRuntimeTupleV1,
++    build_neuron_feature_receipt_v1, verify_neuron_feature_receipt_v1,
++};
++use codex_hepta_types::AuthorityPosture;
++
++const RESERVE: u8 = 190;
++const DISPATCH: u8 = 191;
++const STOP: u8 = 192;
++const CLOSE: u8 = 193;
++
++pub(super) fn is_gate(frame: &[u8]) -> bool {
++    matches!(frame.first(), Some(&RESERVE | &DISPATCH | &STOP | &CLOSE))
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) enum Gate {
++    Regular,
++    Reserved,
++    Stopped(NoDispatchReceiptV1),
++}
++
++/// Read-only evidence from this owner. No public constructor, deserialization
++/// or external terminal-receipt setter exists. A proof from another owner is
++/// insufficient: the local partition must independently hold the same stop.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct NoDispatchReceiptV1 {
++    operation: StableId,
++    scope: Digest32,
++    definition: Digest32,
++    generation: u64,
++    semantic: Digest32,
++    admission: Digest32,
++    request: Digest32,
++    terminal: Digest32,
++    stopped_at: u64,
++    held_us: u64,
++}
++impl NoDispatchReceiptV1 {
++    pub fn operation_id(&self) -> &StableId {
++        &self.operation
++    }
++    pub fn request_digest(&self) -> Digest32 {
++        self.request
++    }
++    pub fn terminal_digest(&self) -> Digest32 {
++        self.terminal
++    }
++    pub fn generation(&self) -> u64 {
++        self.generation
++    }
++    pub fn held_micros(&self) -> u64 {
++        self.held_us
++    }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++fn bind<K: CellKernelV1>(index: usize, p: &CellInferenceAdmissionV1<K>) -> Digest32 {
++    Digest32::of_bytes(&encode_admission(index, p))
++}
++
++// This is a terminal cancellation by the actual pre-dispatch owner itself.
++// There was no worker allocation, worker wait, numerical latency or output.
++// The elapsed host hold is retained separately. No completed computation or
++// model cost may ever be replaced by this representation.
++fn proof<K: CellKernelV1>(
++    spec: &CellJournalPartitionV1<K>,
++    index: usize,
++    p: &CellInferenceAdmissionV1<K>,
++    now: u64,
++) -> Result<NoDispatchReceiptV1, CellExecutionError> {
++    let held = now
++        .checked_sub(p.admitted_at_micros)
++        .ok_or(CellExecutionError::DeadlineExceeded)?;
++    let r = &spec.definition.runtime;
++    let q = feature_request(&p.model_request);
++    validate_admission_model(&spec.definition, &p.model_request)?;
++    let receipt = build_neuron_feature_receipt_v1(
++        &q,
++        NeuronModelRuntimeTupleV1 {
++            model_id: r.model_id.clone(),
++            model_manifest_digest: r.model_manifest_digest,
++            weights_digest: r.weights_digest,
++            tokenizer_digest: r.tokenizer_digest,
++            preprocessor_digest: r.preprocessor_digest,
++            quantization_digest: r.quantization_digest,
++            runtime_digest: r.runtime_digest,
++            device_digest: r.device_digest,
++        },
++        NeuronFeatureObservationV1 {
++            encoder_digest: r.encoder_digest,
++            head_digest: r.head_digest,
++            drive_q24: Vec::new(),
++            prediction_q24: Vec::new(),
++            observed_memory_bytes: 0,
++            transient_allocation_bytes: 0,
++            queue_age_micros: 0,
++            latency_micros: 0,
++            status: NeuronFeatureTerminalStatusV1::Cancelled,
++        },
++    )
++    .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
++    verify_neuron_feature_receipt_v1(&q, &receipt)
++        .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
++    if receipt.authority != AuthorityPosture::DENY_ALL
++        || receipt.status != NeuronFeatureTerminalStatusV1::Cancelled
++        || p.snapshot.definition_digest != spec.definition.semantic_digest()?
++        || p.snapshot.scope != spec.scope
++        || p.host_queue_age_micros.is_some()
++    {
++        return Err(CellExecutionError::OperationConflict);
++    }
++    Ok(NoDispatchReceiptV1 {
++        operation: p.operation_id.clone(),
++        scope: spec.scope.digest(),
++        definition: p.snapshot.definition_digest,
++        generation: r.generation.get(),
++        semantic: p.semantic_request_digest,
++        admission: bind(index, p),
++        request: receipt.request_digest,
++        terminal: receipt.receipt_digest,
++        stopped_at: now,
++        held_us: held,
++    })
++}
++
++fn phase<K: CellKernelV1>(
++    tag: u8,
++    index: usize,
++    now: u64,
++    spec: &CellJournalPartitionV1<K>,
++    owner: &CellPartitionOwnerV1<K>,
++) -> Result<(Vec<u8>, Gate, bool), CellExecutionError> {
++    owner.require_writable(&spec.scope)?;
++    let p = owner
++        .pending_inference(&spec.scope)?
++        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++    if p.snapshot != owner.snapshot(&spec.scope)?
++        || p.host_queue_age_micros.is_some()
++        || now < p.admitted_at_micros
++    {
++        return Err(CellExecutionError::OperationConflict);
++    }
++    let (current, _) = owner.gate_view(&spec.scope)?;
++    let mut bytes = vec![tag];
++    put_u64(&mut bytes, index as u64);
++    put_u64(&mut bytes, now);
++    put_digest(&mut bytes, bind(index, &p));
++    match (tag, current) {
++        (DISPATCH, Gate::Reserved) => {
++            if now >= p.deadline_micros
++                || now - p.admitted_at_micros > spec.definition.max_queue_age_micros
++            {
++                return Err(CellExecutionError::DeadlineExceeded);
++            }
++            Ok((bytes, Gate::Regular, false))
++        }
++        (STOP, Gate::Reserved) => {
++            let t = proof(spec, index, &p, now)?;
++            put_digest(&mut bytes, t.terminal);
++            Ok((bytes, Gate::Stopped(t), false))
++        }
++        (CLOSE, Gate::Stopped(stored)) => {
++            let t = proof(spec, index, &p, now)?;
++            if &t != stored {
++                return Err(CellExecutionError::OperationConflict);
++            }
++            put_digest(&mut bytes, t.terminal);
++            Ok((bytes, Gate::Regular, true))
++        }
++        _ => Err(CellExecutionError::OperationConflict),
++    }
++}
++
++pub(super) fn replay<K: CellKernelV1>(
++    bytes: &[u8],
++    specs: &[CellJournalPartitionV1<K>],
++    owner: &mut CellPartitionOwnerV1<K>,
++) -> Result<(), CellExecutionError> {
++    let mut reader = Reader(bytes);
++    let tag = reader.byte()?;
++    let index = reader.usize()?;
++    let spec = specs.get(index).ok_or(CellExecutionError::JournalCorrupt)?;
++    if tag == RESERVE {
++        let mut legacy = bytes.to_vec();
++        legacy[0] = 3;
++        apply_record(&legacy, specs, owner)?;
++        let p = owner
++            .pending_inference(&spec.scope)?
++            .ok_or(CellExecutionError::JournalCorrupt)?;
++        if p.host_queue_age_micros.is_some() || encode_admission(index, &p) != legacy {
++            return Err(CellExecutionError::JournalCorrupt);
++        }
++        return owner.apply_gate(&spec.scope, Gate::Reserved, false);
++    }
++    let now = reader.u64()?;
++    let (canonical, next, close) = phase(tag, index, now, spec, owner)?;
++    if canonical != bytes {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    owner.apply_gate(&spec.scope, next, close)
++}
++
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
++    /// Reserve capacity and the original feature request before any backend
++    /// can run. This is not a dispatch permission. Stale preparations fail.
++    pub fn reserve_cell_v1(
++        &mut self,
++        prepared: PreparedCellStepV1<K>,
++        now: u64,
++    ) -> Result<(), CellExecutionError> {
++        self.require_healthy()?;
++        let mut p = admission_for_step(&prepared, now)?;
++        p.host_queue_age_micros = None;
++        let index = self.partition_index(&p.snapshot.scope)?;
++        self.owner.check_admission(&p)?;
++        validate_admission_model(&self.specs[index].definition, &p.model_request)?;
++        let mut payload = encode_admission(index, &p);
++        payload[0] = RESERVE;
++        self.check_reserved_capacity(payload.len(), self.owner.pending_record_reservations() + 3)?;
++        self.persist(payload)?;
++        let scope = p.snapshot.scope.clone();
++        if let Err(e) = self
++            .owner
++            .admit_inference(p)
++            .and_then(|_| self.owner.apply_gate(&scope, Gate::Reserved, false))
++        {
++            self.healthy = false;
++            return Err(e);
++        }
++        Ok(())
++    }
++
++    fn advance_reserved(
++        &mut self,
++        tag: u8,
++        index: usize,
++        now: u64,
++    ) -> Result<(), CellExecutionError> {
++        self.require_healthy()?;
++        let spec = &self.specs[index];
++        let (payload, next, close) = phase(tag, index, now, spec, &self.owner)?;
++        let scope = spec.scope.clone();
++        let used = if tag == STOP { 2 } else { 1 };
++        let left = self
++            .owner
++            .pending_record_reservations()
++            .checked_sub(used)
++            .ok_or(CellExecutionError::CapacityExceeded)?;
++        self.check_reserved_capacity(payload.len(), left)?;
++        self.persist(payload)?;
++        if let Err(e) = self.owner.apply_gate(&scope, next, close) {
++            self.healthy = false;
++            return Err(e);
++        }
++        Ok(())
++    }
++
++    fn reserved_identity(&self, input: &CellStepInputV1) -> Result<usize, CellExecutionError> {
++        self.require_writable(&input.scope)?;
++        let index = self.partition_index(&input.scope)?;
++        let p = self
++            .pending_inference(&input.scope)?
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        if p.operation_id != input.operation_id
++            || p.semantic_request_digest
++                != canonical_cell_step_request_digest_v1(&self.specs[index].definition, input)?
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        Ok(index)
++    }
++
++    /// Persist the one-way dispatch transition before calling the control
++    /// port. Even a crash before the actual callback now holds as ambiguous.
++    pub fn dispatch_reserved_v1(
++        &mut self,
++        input: CellStepInputV1,
++        encoder: &impl CellInputEncoderV1<K>,
++        control: &mut impl NeuronInferenceControlPort,
++        mut clock: impl FnMut() -> u64,
++    ) -> Result<InferredCellStepV1<K>, CellExecutionError> {
++        let index = self.reserved_identity(&input)?;
++        if !matches!(self.owner.gate_view(&input.scope)?.0, Gate::Reserved) {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        let p = self
++            .pending_inference(&input.scope)?
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        let now = clock();
++        let prepared = prepare_from_snapshot(
++            &self.specs[index].definition,
++            p.snapshot.clone(),
++            encoder,
++            input,
++            now,
++            CellPreparationModeV1::Fresh,
++        )?;
++        let mut rebuilt = admission_for_step(&prepared, p.admitted_at_micros)?;
++        rebuilt.host_queue_age_micros = None;
++        if rebuilt != p {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        self.advance_reserved(DISPATCH, index, now)?;
++        run_after_admission(prepared, self, control, clock, p.admitted_at_micros)
++    }
++
++    /// The sole authority for this terminal is the original journal's
++    /// undispatched reservation. It cannot be inferred from a worker error.
++    pub fn stop_reserved_v1(
++        &mut self,
++        input: &CellStepInputV1,
++        now: u64,
++    ) -> Result<(), CellExecutionError> {
++        let index = self.reserved_identity(input)?;
++        if matches!(self.owner.gate_view(&input.scope)?.0, Gate::Stopped(_)) {
++            return Ok(());
++        }
++        self.advance_reserved(STOP, index, now)
++    }
++
++    /// Read-only. No supplied identity, timestamp or output can create a proof.
++    pub fn no_dispatch_receipt_v1(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++    ) -> Result<Option<NoDispatchReceiptV1>, CellExecutionError> {
++        self.require_healthy()?;
++        if self
++            .witness
++            .current()
++            .map_err(|_| CellExecutionError::OwnerUnavailable)?
++            != self.head
++        {
++            return Err(CellExecutionError::CommitUncertain);
++        }
++        let (phase, closed) = self.owner.gate_view(scope)?;
++        if let Gate::Stopped(t) = phase
++            && t.operation_id() == operation
++        {
++            return Ok(Some(t.clone()));
++        }
++        Ok(closed
++            .iter()
++            .find(|t| t.operation_id() == operation)
++            .cloned())
++    }
++
++    /// Compare against the locally witnessed terminal, then atomically retain
++    /// a tombstone and clear only the matching pending operation. Return false
++    /// for an already completed retry. No inference state advances.
++    pub fn close_cancelled_v1(
++        &mut self,
++        input: &CellStepInputV1,
++        claim: &NoDispatchReceiptV1,
++    ) -> Result<bool, CellExecutionError> {
++        self.require_writable(&input.scope)?;
++        let index = self.partition_index(&input.scope)?;
++        let spec = &self.specs[index];
++        let stored = self
++            .no_dispatch_receipt_v1(&input.scope, &input.operation_id)?
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        if &stored != claim
++            || claim.scope != input.scope.digest()
++            || claim.definition != spec.definition.semantic_digest()?
++            || claim.semantic != canonical_cell_step_request_digest_v1(&spec.definition, input)?
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        if self.owner.gate_view(&input.scope)?.1.contains(claim) {
++            return Ok(false);
++        }
++        self.reserved_identity(input)?;
++        self.advance_reserved(CLOSE, index, claim.stopped_at)?;
++        Ok(true)
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_gated_tests.rs"]
++mod tests;
++
++/// Standalone, borrow-only readback for a standard journal (no split genesis).
++/// This path takes a shared lock on a read-only File. It never repairs a
++/// tail, opens a writable owner, or performs a witness compare-and-swap.
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
++    pub fn read_only_no_dispatch_v1(
++        file: File,
++        witness: &W,
++        specs: &[CellJournalPartitionV1<K>],
++        max_records: usize,
++        input: &CellStepInputV1,
++    ) -> Result<Option<NoDispatchReceiptV1>, CellExecutionError> {
++        let scope = &input.scope;
++        let operation = &input.operation_id;
++        check_journal_limits(specs, max_records)?;
++        let header = header(specs)?;
++        let mut file =
++            LockedFile::acquire_shared(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
++        let anchor = witness
++            .current()
++            .map_err(|_| CellExecutionError::OwnerUnavailable)?
++            .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
++        let replay = replay_journal(&mut file, &header, specs, max_records, Some(anchor), None)?;
++        if !replay.complete || replay.head != Some(anchor) {
++            return Err(CellExecutionError::CommitUncertain);
++        }
++        let (phase, retired) = replay.owner.gate_view(scope)?;
++        let observed = match phase {
++            Gate::Stopped(v) if v.operation_id() == operation => Some(v.clone()),
++            _ => retired
++                .iter()
++                .find(|v| v.operation_id() == operation)
++                .cloned(),
++        };
++        if witness
++            .current()
++            .map_err(|_| CellExecutionError::OwnerUnavailable)?
++            != Some(anchor)
++        {
++            return Err(CellExecutionError::CommitUncertain);
++        }
++        if let Some(ref proof) = observed {
++            let definition = &specs
++                .iter()
++                .find(|s| &s.scope == scope)
++                .ok_or(CellExecutionError::ScopeMismatch)?
++                .definition;
++            if proof.semantic != canonical_cell_step_request_digest_v1(definition, input)? {
++                return Err(CellExecutionError::OperationConflict);
++            }
++        }
++        Ok(observed)
++    }
++}
+--- /dev/null
++++ b/hepta-neuron/src/cell_gated_tests.rs
+@@ -0,0 +1,450 @@
++//! Native owner protocol tests. Every witness is an actual isolated local file.
++use crate::cell_test_support::{
++    Encoder, RecordedControl, checked, d, definition, id, input, scope,
++};
++use crate::*;
++use codex_hepta_types::{AuthorityPosture, Generation};
++use std::fs::{File, OpenOptions};
++use std::path::PathBuf;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++static NEXT: AtomicU64 = AtomicU64::new(0);
++
++struct Fault {
++    real: FileAnchorWitnessStore,
++    reject: u64,
++    lost_ack: u64,
++}
++impl AnchorWitnessStore for Fault {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.real.current()
++    }
++    fn compare_and_swap(
++        &mut self,
++        prior: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
++        if self.reject == next.sequence {
++            return Err(WitnessStoreError::Unavailable);
++        }
++        self.real.compare_and_swap(prior, next)?;
++        if self.lost_ack == next.sequence {
++            return Err(WitnessStoreError::Indeterminate);
++        }
++        Ok(())
++    }
++}
++type Log = CellOwnerJournalV1<Fault>;
++struct Home(PathBuf);
++impl Drop for Home {
++    fn drop(&mut self) {
++        let _ = std::fs::remove_dir_all(&self.0);
++    }
++}
++impl Home {
++    fn new() -> Self {
++        let p = std::env::temp_dir().join(format!(
++            "hepta-reserve-test-{}-{}",
++            std::process::id(),
++            NEXT.fetch_add(1, Ordering::Relaxed)
++        ));
++        checked(std::fs::create_dir(&p));
++        Self(p)
++    }
++    fn file(&self, s: &str) -> File {
++        checked(
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create(true)
++                .truncate(false)
++                .open(self.0.join(s)),
++        )
++    }
++    fn contents(&self) -> (Vec<u8>, Vec<u8>) {
++        (
++            checked(std::fs::read(self.0.join("trace"))),
++            checked(std::fs::read(self.0.join("anchor"))),
++        )
++    }
++    fn open(
++        &self,
++        def: &CellDefinitionV1,
++        limit: usize,
++        reject: u64,
++        lost_ack: u64,
++    ) -> Result<Log, CellExecutionError> {
++        let real = checked(FileAnchorWitnessStore::open(
++            self.file("anchor"),
++            JournalScope {
++                scope_digest: d("fixture-gate"),
++                objective_digest: d("fixture-testing"),
++            },
++            checked(Generation::new(1)),
++            128,
++        ));
++        let spec = CellJournalPartitionV1 {
++            scope: scope("run1"),
++            definition: def.clone(),
++            source_frontier: d("frontier"),
++            writer_epoch: 1,
++        };
++        CellOwnerJournalV1::open(
++            self.file("trace"),
++            Fault {
++                real,
++                reject,
++                lost_ack,
++            },
++            vec![spec],
++            limit,
++        )
++    }
++    fn fresh(&self) -> Log {
++        checked(self.open(&definition(), 128, 0, 0))
++    }
++}
++fn req() -> CellStepInputV1 {
++    input("run1")
++}
++fn ready(j: &Log, q: &CellStepInputV1) -> PreparedCellStepV1 {
++    checked(prepare_cell_step(&definition(), j, &Encoder, q.clone(), 11))
++}
++fn reserve(j: &mut Log, q: &CellStepInputV1) {
++    let p = ready(j, q);
++    checked(j.reserve_cell_v1(p, 12));
++}
++fn get(j: &Log, q: &CellStepInputV1) -> Option<NoDispatchReceiptV1> {
++    checked(j.no_dispatch_receipt_v1(&q.scope, &q.operation_id))
++}
++fn proof_from(generation_id: u64) -> NoDispatchReceiptV1 {
++    let mut def = definition();
++    let g = checked(Generation::new(generation_id));
++    def.native.generation = g;
++    def.runtime.generation = g;
++    def.runtime.calibration.generation = g;
++    def.runtime.native_config_digest = checked(def.native.digest());
++    let h = Home::new();
++    let mut j = checked(h.open(&def, 128, 0, 0));
++    let q = req();
++    let p = checked(prepare_cell_step(&def, &j, &Encoder, q.clone(), 11));
++    checked(j.reserve_cell_v1(p, 12));
++    checked(j.stop_reserved_v1(&q, 16));
++    get(&j, &q).unwrap_or_else(|| panic!("missing proof"))
++}
++
++#[test]
++fn gated_abort_is_local_idempotent_and_cannot_reissue() {
++    let h = Home::new();
++    let q = req();
++    let mut j = h.fresh();
++    let stale = ready(&j, &q);
++    reserve(&mut j, &q);
++    drop(j);
++    let mut j = h.fresh();
++    let original = h.contents();
++    assert!(get(&j, &q).is_none());
++    let foreign = proof_from(2);
++    let same_identity = proof_from(1);
++    assert!(j.close_cancelled_v1(&q, &same_identity).is_err());
++    assert!(j.stop_reserved_v1(&q, 11).is_err());
++    let mut altered = q.clone();
++    altered.observation.push(1);
++    assert!(j.stop_reserved_v1(&altered, 16).is_err());
++    let mut ctl = RecordedControl::new();
++    assert!(infer_cell(stale, &mut j, &mut ctl, 13).is_err());
++    assert_eq!(ctl.executions, 0);
++    assert_eq!(original, h.contents());
++    checked(j.stop_reserved_v1(&q, 16));
++    let before = h.contents();
++    let claim = get(&j, &q).unwrap_or_else(|| panic!("terminal missing"));
++    assert_eq!(claim.generation(), 1);
++    assert_eq!(claim.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(claim.held_micros(), 4);
++    assert!(!claim.terminal_digest().is_zero());
++    assert!(j.close_cancelled_v1(&q, &foreign).is_err());
++    assert!(j.close_cancelled_v1(&altered, &claim).is_err());
++    assert!(
++        j.dispatch_reserved_v1(q.clone(), &Encoder, &mut ctl, || 18)
++            .is_err()
++    );
++    assert!(
++        j.record_host_queue_age(&q.scope, &q.operation_id, claim.request_digest(), 4)
++            .is_err()
++    );
++    checked(j.stop_reserved_v1(&q, 19));
++    assert_eq!(h.contents(), before);
++    drop(j);
++    let mut j = h.fresh();
++    assert_eq!(get(&j, &q), Some(claim.clone()));
++    assert!(checked(j.close_cancelled_v1(&q, &claim)));
++    let saved = checked(j.snapshot(&q.scope));
++    assert_eq!(saved.revision, 1);
++    assert!(saved.checkpoint.is_none());
++    drop(j);
++    let mut j = h.fresh();
++    let bytes = h.contents();
++    assert!(!checked(j.close_cancelled_v1(&q, &claim)));
++    assert!(matches!(
++        enter_cell_step(&definition(), &j, &Encoder, q.clone(), 19),
++        Err(CellExecutionError::OperationConflict)
++    ));
++    assert!(j.reconcile(&q.scope, &q.operation_id, d("random")).is_err());
++    assert!(j.pending_inference(&q.scope).is_ok_and(|v| v.is_none()));
++    assert_eq!(h.contents(), bytes);
++    let mut next = q.clone();
++    next.operation_id = id("different");
++    reserve(&mut j, &next);
++    assert!(!checked(j.close_cancelled_v1(&q, &claim)));
++    assert_eq!(
++        checked(j.pending_inference(&q.scope)).map(|a| a.operation_id),
++        Some(next.operation_id.clone())
++    );
++    let inf = checked(j.dispatch_reserved_v1(next.clone(), &Encoder, &mut ctl, || 20));
++    let out = checked(commit_cell_step(&mut j, checked(decide_cell(inf, 21)), 22));
++    assert_eq!(out.authority, AuthorityPosture::DENY_ALL);
++    drop(j);
++    let mut j = h.fresh();
++    let stable = checked(j.snapshot(&q.scope));
++    assert_eq!(stable.revision, 2);
++    let echo = checked(enter_cell_step(&definition(), &j, &Encoder, next, 30));
++    assert!(matches!(echo,CellStepEntryV1::Replayed(v) if *v==out));
++    assert!(!checked(j.close_cancelled_v1(&q, &claim)));
++    assert_eq!(ctl.executions, 1);
++    assert_eq!(checked(j.snapshot(&q.scope)), stable);
++}
++
++#[test]
++fn gated_reservation_cannot_consume_unreserved_space() {
++    let h = Home::new();
++    let q = req();
++    let mut j = checked(h.open(&definition(), 3, 0, 0));
++    let p = ready(&j, &q);
++    let old = h.contents();
++    assert_eq!(
++        j.reserve_cell_v1(p, 12),
++        Err(CellExecutionError::CapacityExceeded)
++    );
++    assert_eq!(h.contents(), old);
++}
++
++#[test]
++fn gated_ambiguous_after_dispatch_never_calls_again() {
++    let h = Home::new();
++    let q = req();
++    let mut j = h.fresh();
++    reserve(&mut j, &q);
++    let mut ctl = RecordedControl::new();
++    let mut calls = 0;
++    let result = j.dispatch_reserved_v1(q.clone(), &Encoder, &mut ctl, || {
++        calls += 1;
++        if calls == 1 { 13 } else { 200 }
++    });
++    assert!(matches!(result, Err(CellExecutionError::DeadlineExceeded)));
++    assert_eq!(ctl.executions, 0);
++    drop(j);
++    let mut j = h.fresh();
++    let bytes = h.contents();
++    assert!(j.stop_reserved_v1(&q, 201).is_err());
++    assert!(
++        j.dispatch_reserved_v1(q.clone(), &Encoder, &mut ctl, || 202)
++            .is_err()
++    );
++    assert!(get(&j, &q).is_none());
++    assert!(checked(j.pending_inference(&q.scope)).is_some());
++    assert_eq!(h.contents(), bytes);
++    assert_eq!(ctl.executions, 0);
++}
++
++#[test]
++fn gated_backend_failure_and_legacy_pending_are_never_proof() {
++    for reserved in [false, true] {
++        let h = Home::new();
++        let q = req();
++        let mut j = h.fresh();
++        let mut ctl = RecordedControl::new();
++        ctl.failure = Some(NeuronModelError::Rejected);
++        let p = ready(&j, &q);
++        let result = if reserved {
++            checked(j.reserve_cell_v1(p, 12));
++            j.dispatch_reserved_v1(q.clone(), &Encoder, &mut ctl, || 13)
++        } else {
++            infer_cell_with_clock(p, &mut j, &mut ctl, || 13)
++        };
++        assert!(matches!(
++            result,
++            Err(CellExecutionError::Backend(NeuronModelError::Rejected))
++        ));
++        drop(j);
++        let mut j = h.fresh();
++        let bytes = h.contents();
++        assert!(j.stop_reserved_v1(&q, 16).is_err());
++        assert!(
++            j.dispatch_reserved_v1(q.clone(), &Encoder, &mut ctl, || 17)
++                .is_err()
++        );
++        assert!(get(&j, &q).is_none());
++        assert_eq!(h.contents(), bytes);
++        assert_eq!(ctl.executions, 1);
++    }
++}
++
++#[test]
++fn gated_unwitnessed_control_suffix_is_not_adopted() {
++    for fail in 1..=3 {
++        let h = Home::new();
++        let q = req();
++        let mut j = checked(h.open(&definition(), 128, fail, 0));
++        let p = ready(&j, &q);
++        let outcome = j
++            .reserve_cell_v1(p, 12)
++            .and_then(|_| j.stop_reserved_v1(&q, 16))
++            .and_then(|_| {
++                let proof = get(&j, &q).unwrap_or_else(|| panic!("proof"));
++                j.close_cancelled_v1(&q, &proof).map(|_| ())
++            });
++        assert_eq!(outcome, Err(CellExecutionError::CommitUncertain));
++        drop(j);
++        let bytes = h.contents();
++        assert!(matches!(
++            h.open(&definition(), 128, 0, 0),
++            Err(CellExecutionError::CommitUncertain)
++        ));
++        assert_eq!(bytes, h.contents());
++    }
++}
++
++#[test]
++fn gated_witness_stored_despite_lost_ack_replays_exactly() {
++    let h = Home::new();
++    let q = req();
++    let mut j = checked(h.open(&definition(), 128, 0, 3));
++    reserve(&mut j, &q);
++    checked(j.stop_reserved_v1(&q, 15));
++    let proof = get(&j, &q).unwrap_or_else(|| panic!("proof"));
++    assert_eq!(
++        j.close_cancelled_v1(&q, &proof),
++        Err(CellExecutionError::CommitUncertain)
++    );
++    drop(j);
++    let mut j = h.fresh();
++    let bytes = h.contents();
++    assert!(!checked(j.close_cancelled_v1(&q, &proof)));
++    assert!(get(&j, &q).is_some());
++    assert_eq!(checked(j.snapshot(&q.scope)).revision, 1);
++    assert_eq!(bytes, h.contents());
++}
++
++#[test]
++fn gated_reset_does_not_forget_a_cancelled_operation() {
++    let h = Home::new();
++    let q = req();
++    let mut j = h.fresh();
++    reserve(&mut j, &q);
++    checked(j.stop_reserved_v1(&q, 15));
++    let proof = get(&j, &q).unwrap_or_else(|| panic!("proof"));
++    assert!(checked(j.close_cancelled_v1(&q, &proof)));
++    checked(j.reset_at_frontier(&q.scope, d("frontier2"), 2));
++    drop(j);
++    let j = h.fresh();
++    let mut other = q.clone();
++    other.source_frontier = d("frontier2");
++    assert!(matches!(
++        prepare_cell_step(&definition(), &j, &Encoder, other, 17),
++        Err(CellExecutionError::OperationConflict)
++    ));
++}
++
++#[test]
++fn gated_read_only_file_rechecks_real_witness_and_never_calls_cas() {
++    use std::cell::Cell;
++    struct Observed {
++        store: FileAnchorWitnessStore,
++        reads: Cell<u32>,
++        unavailable_after: u32,
++    }
++    impl AnchorWitnessStore for Observed {
++        fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++            self.reads.set(self.reads.get() + 1);
++            if self.reads.get() > self.unavailable_after {
++                return Err(WitnessStoreError::Unavailable);
++            }
++            self.store.current()
++        }
++        fn compare_and_swap(
++            &mut self,
++            _: Option<JournalAnchor>,
++            _: JournalAnchor,
++        ) -> Result<(), WitnessStoreError> {
++            panic!("shared readback wrote the witness")
++        }
++    }
++    let h = Home::new();
++    let q = req();
++    let mut j = h.fresh();
++    reserve(&mut j, &q);
++    checked(j.stop_reserved_v1(&q, 16));
++    let expected = get(&j, &q).unwrap_or_else(|| panic!("proof"));
++    drop(j);
++    let bytes = h.contents();
++    let read = |cap: u32, scope: &CellScopeV1, op: &StableId, change: bool| {
++        let w = Observed {
++            store: checked(FileAnchorWitnessStore::open(
++                h.file("anchor"),
++                JournalScope {
++                    scope_digest: d("fixture-gate"),
++                    objective_digest: d("fixture-testing"),
++                },
++                checked(Generation::new(1)),
++                128,
++            )),
++            reads: Cell::new(0),
++            unavailable_after: cap,
++        };
++        let spec = CellJournalPartitionV1 {
++            scope: q.scope.clone(),
++            definition: definition(),
++            source_frontier: d("frontier"),
++            writer_epoch: 1,
++        };
++        let mut source = q.clone();
++        source.scope = scope.clone();
++        source.operation_id = op.clone();
++        if change {
++            source.observation.push(0);
++        }
++        CellOwnerJournalV1::read_only_no_dispatch_v1(
++            checked(File::open(h.0.join("trace"))),
++            &w,
++            &[spec],
++            128,
++            &source,
++        )
++    };
++    assert_eq!(
++        read(1, &q.scope, &q.operation_id, false),
++        Err(CellExecutionError::OwnerUnavailable)
++    );
++    assert_eq!(
++        read(2, &scope("run2"), &q.operation_id, false),
++        Err(CellExecutionError::ScopeMismatch)
++    );
++    assert_eq!(checked(read(2, &q.scope, &id("other"), false)), None);
++    assert_eq!(
++        read(2, &q.scope, &q.operation_id, true),
++        Err(CellExecutionError::OperationConflict)
++    );
++    let proof =
++        checked(read(2, &q.scope, &q.operation_id, false)).unwrap_or_else(|| panic!("shared"));
++    assert_eq!(proof, expected);
++    assert_eq!(bytes, h.contents());
++    let mut j = h.fresh();
++    assert!(checked(j.close_cancelled_v1(&q, &proof)));
++    drop(j);
++    let bytes = h.contents();
++    assert_eq!(
++        checked(read(2, &q.scope, &q.operation_id, false)),
++        Some(proof)
++    );
++    assert_eq!(bytes, h.contents());
++}
+--- a/hepta-neuron/src/cell_inference.rs
++++ b/hepta-neuron/src/cell_inference.rs
+@@ -95,6 +95,25 @@
+     control: &mut impl NeuronInferenceControlPort,
+     mut clock_micros: impl FnMut() -> u64,
+ ) -> Result<InferredCellStepV1<K>, CellExecutionError> {
++    // Validate the request before the admission write, as in the original API.
++    codex_hepta_infer_core::neuron_feature_request_digest_v1(&feature_request(
++        &prepared.model_request,
++    ))
++    .map_err(|_| CellExecutionError::InvalidInput)?;
++    let admitted_at_micros = clock_micros();
++    let mut admission = admission_for_step(&prepared, admitted_at_micros)?;
++    admission.host_queue_age_micros = None;
++    owner.admit_inference(admission)?;
++    run_after_admission(prepared, owner, control, clock_micros, admitted_at_micros)
++}
++
++pub(crate) fn run_after_admission<K: CellKernelV1>(
++    prepared: PreparedCellStepV1<K>,
++    owner: &mut impl CellStateOwnerV1<K>,
++    control: &mut impl NeuronInferenceControlPort,
++    mut clock_micros: impl FnMut() -> u64,
++    admitted_at_micros: u64,
++) -> Result<InferredCellStepV1<K>, CellExecutionError> {
+     let model_request = &prepared.model_request;
+     let request = NeuronFeatureRequestViewV1 {
+         request_id: &model_request.request_id,
+@@ -109,10 +128,6 @@
+     };
+     let request_digest = neuron_feature_request_view_digest_v1(&request)
+         .map_err(|_| CellExecutionError::InvalidInput)?;
+-    let admitted_at_micros = clock_micros();
+-    let mut admission = admission_for_step(&prepared, admitted_at_micros)?;
+-    admission.host_queue_age_micros = None;
+-    owner.admit_inference(admission)?;
+     let dispatch_at_micros = clock_micros();
+     let host_queue_age_micros = dispatch_at_micros
+         .checked_sub(admitted_at_micros)
+--- a/hepta-neuron/src/cell_journal.rs
++++ b/hepta-neuron/src/cell_journal.rs
+@@ -32,6 +32,8 @@
+ 
+ #[path = "cell_journal_export.rs"]
+ mod export;
++#[path = "cell_gated.rs"]
++pub(crate) mod gated;
+ pub use export::CellWitnessedCheckpointV1;
+ #[path = "cell_journal_history.rs"]
+ mod history;
+@@ -377,6 +379,11 @@
+         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
+             return Err(CellExecutionError::JournalCorrupt);
+         }
++        // A complete but unwitnessed control frame may never self-authorize
++        // on recovery. Keep the file unchanged for independent reconciliation.
++        if gated::is_gate(payload) && expected.is_none_or(|a| a.sequence < anchor.sequence) {
++            return Err(CellExecutionError::CommitUncertain);
++        }
+         apply_frame(
+             payload,
+             specs,
+@@ -428,6 +435,10 @@
+             return Err(CellExecutionError::JournalCorrupt);
+         }
+         return owner.install_genesis(&genesis.checkpoints);
++    }
++    if gated::is_gate(payload) {
++        return gated::replay(payload, specs, owner)
++            .map_err(|_| CellExecutionError::JournalCorrupt);
+     }
+     if payload.first() == Some(&fence_codec::TAG) {
+         return fence_codec::apply_record(payload, specs, owner, frame);
+--- a/hepta-neuron/src/cell_owner.rs
++++ b/hepta-neuron/src/cell_owner.rs
+@@ -14,10 +14,13 @@
+ #[path = "cell_owner_fence.rs"]
+ mod fence;
+ 
++use crate::cell_journal::gated::{Gate, NoDispatchReceiptV1};
+ struct Partition<K: CellKernelV1> {
+     snapshot: CellOwnerSnapshotV1<K>,
+     receipts: Vec<CellDecisionReceiptV1>,
+     pending: Option<CellInferenceAdmissionV1<K>>,
++    gate: Gate,
++    stopped: Vec<NoDispatchReceiptV1>,
+     fence: Option<crate::cell_fence::RetainedParentFenceV1>,
+ }
+ 
+@@ -109,6 +112,8 @@
+             },
+             receipts: Vec::new(),
+             pending: None,
++            gate: Gate::Regular,
++            stopped: Vec::new(),
+             fence: None,
+         });
+         Ok(())
+@@ -117,9 +122,69 @@
+     pub(crate) fn pending_record_reservations(&self) -> usize {
+         self.partitions
+             .iter()
+-            .filter_map(|p| p.pending.as_ref())
+-            .map(|pending| 1 + usize::from(pending.host_queue_age_micros.is_none()))
++            .filter_map(|p| p.pending.as_ref().map(|a| (&p.gate, a)))
++            .map(|(gate, pending)| match gate {
++                Gate::Regular => 1 + usize::from(pending.host_queue_age_micros.is_none()),
++                Gate::Reserved => 3,
++                Gate::Stopped(_) => 1,
++            })
+             .sum()
++    }
++
++    pub(crate) fn gate_view(
++        &self,
++        scope: &CellScopeV1,
++    ) -> Result<(&Gate, &[NoDispatchReceiptV1]), CellExecutionError> {
++        let p = self
++            .partitions
++            .iter()
++            .find(|p| &p.snapshot.scope == scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        Ok((&p.gate, &p.stopped))
++    }
++
++    // The only permitted additional state transitions, after witness persistence.
++    pub(crate) fn apply_gate(
++        &mut self,
++        scope: &CellScopeV1,
++        to: Gate,
++        close: bool,
++    ) -> Result<(), CellExecutionError> {
++        self.require_writable(scope)?;
++        let p = self
++            .partitions
++            .iter_mut()
++            .find(|p| &p.snapshot.scope == scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        let a = p
++            .pending
++            .as_ref()
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        if a.snapshot != p.snapshot || a.host_queue_age_micros.is_some() {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        match (&p.gate, &to, close) {
++            (Gate::Regular, Gate::Reserved, false)
++            | (Gate::Reserved, Gate::Regular | Gate::Stopped(_), false) => {}
++            (Gate::Stopped(proof), Gate::Regular, true) => {
++                let next = p
++                    .snapshot
++                    .revision
++                    .checked_add(1)
++                    .ok_or(CellExecutionError::CapacityExceeded)?;
++                if p.receipts.len() + p.stopped.len() >= self.max_receipts_per_partition
++                    || proof.operation_id() != &a.operation_id
++                {
++                    return Err(CellExecutionError::OperationConflict);
++                }
++                p.stopped.push(proof.clone());
++                p.snapshot.revision = next;
++                p.pending = None;
++            }
++            _ => return Err(CellExecutionError::OperationConflict),
++        }
++        p.gate = to;
++        Ok(())
+     }
+ 
+     pub(crate) fn check_host_queue_age(
+@@ -135,6 +200,9 @@
+             .iter()
+             .find(|p| &p.snapshot.scope == scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
++        if !matches!(partition.gate, Gate::Regular) {
++            return Err(CellExecutionError::InferencePending);
++        }
+         let pending = partition
+             .pending
+             .as_ref()
+@@ -162,6 +230,13 @@
+             .iter()
+             .find(|p| p.snapshot.scope == admission.snapshot.scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
++        if partition
++            .stopped
++            .iter()
++            .any(|s| s.operation_id() == &admission.operation_id)
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
+         if let Some(receipt) = partition
+             .receipts
+             .iter()
+@@ -193,7 +268,7 @@
+         {
+             return Err(CellExecutionError::InvalidInput);
+         }
+-        if partition.receipts.len() == self.max_receipts_per_partition
++        if partition.receipts.len() + partition.stopped.len() >= self.max_receipts_per_partition
+             || partition.snapshot.revision == u64::MAX
+         {
+             return Err(CellExecutionError::CapacityExceeded);
+@@ -214,6 +289,9 @@
+             .iter()
+             .find(|p| p.snapshot.scope == proposal.snapshot.scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
++        if !matches!(partition.gate, Gate::Regular) {
++            return Err(CellExecutionError::InferencePending);
++        }
+         if let Some(receipt) = partition
+             .receipts
+             .iter()
+@@ -254,7 +332,7 @@
+         {
+             return Err(CellExecutionError::OperationConflict);
+         }
+-        if partition.receipts.len() == self.max_receipts_per_partition
++        if partition.receipts.len() + partition.stopped.len() >= self.max_receipts_per_partition
+             || partition.snapshot.revision == u64::MAX
+         {
+             return Err(CellExecutionError::CapacityExceeded);
+@@ -371,6 +449,13 @@
+             .iter()
+             .find(|p| &p.snapshot.scope == scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
++        if partition
++            .stopped
++            .iter()
++            .any(|s| s.operation_id() == operation_id)
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
+         match partition
+             .receipts
+             .iter()
+@@ -436,6 +521,13 @@
+             .iter()
+             .find(|p| &p.snapshot.scope == scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
++        if partition
++            .stopped
++            .iter()
++            .any(|s| s.operation_id() == operation_id)
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
+         match partition
+             .receipts
+             .iter()
+--- a/hepta-neuron/src/lib.rs
++++ b/hepta-neuron/src/lib.rs
+@@ -94,6 +94,7 @@
+ pub use cell_journal::CellOwnerJournalV1;
+ pub use cell_journal::CellWitnessedCheckpointV1;
+ pub use cell_journal::CellWitnessedHistoryV1;
++pub use cell_journal::gated::NoDispatchReceiptV1;
+ pub use cell_kernel::CellCheckpointV1;
+ pub use cell_kernel::CellKernelFrontierV1;
+ pub use cell_kernel::CellKernelSignalV1;
