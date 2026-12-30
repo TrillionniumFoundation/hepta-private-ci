@@ -1,0 +1,78 @@
+{
+  "artifact": {
+    "bytes": 1642345,
+    "sha256": "a02bab8d670edcc0a6a8d7818d2876b5a64969eabfb35ad49273a0b3cca4a465"
+  },
+  "kind": "speech",
+  "meter_after": {
+    "block_completed": 1437,
+    "block_entries": 1437,
+    "completed_block_events": 6468,
+    "completed_dense_macs": 44195840,
+    "completed_output_tensor_bytes": 1257472,
+    "decoder_completed": 29,
+    "decoder_entries": 29,
+    "head_completed": 28,
+    "head_entries": 28,
+    "input_projection_completed": 29,
+    "input_projection_entries": 29,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "meter_before": {
+    "block_completed": 1179,
+    "block_entries": 1179,
+    "completed_block_events": 4932,
+    "completed_dense_macs": 31711232,
+    "completed_output_tensor_bytes": 602112,
+    "decoder_completed": 24,
+    "decoder_entries": 24,
+    "head_completed": 27,
+    "head_entries": 27,
+    "input_projection_completed": 28,
+    "input_projection_entries": 28,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "named_storage": {
+    "context_bytes": 1024,
+    "fast_state_bytes": 4096,
+    "these_are_logical_tensor_sizes_not_total_residency": true,
+    "valid_metadata_bytes": 32,
+    "whole_reference_cache_bytes": 262144
+  },
+  "passed": true,
+  "reference_is_separate_charged_path": true,
+  "reset": {
+    "no_reencoding": true,
+    "same_context_object": true,
+    "same_context_value": true,
+    "same_output": true,
+    "same_states": true,
+    "same_valid_metadata": true
+  },
+  "step_vs_whole": {
+    "absolute_tolerance": 2e-12,
+    "decoder": true,
+    "relative_tolerance": 2e-10,
+    "slot1": true,
+    "slotT": true
+  },
+  "terminal_guard": {
+    "exceptions": [
+      {
+        "error": "encoded stream with an unconsumed declared event required",
+        "label": "extra_terminal_advance",
+        "type": "ValueError"
+      },
+      {
+        "error": "poisoned stream cannot retry",
+        "label": "poisoned_decode_retry",
+        "type": "RuntimeError"
+      }
+    ],
+    "learned_meter_unchanged": true,
+    "one_failed_attempt_only": true,
+    "poisoned": true
+  }
+}
