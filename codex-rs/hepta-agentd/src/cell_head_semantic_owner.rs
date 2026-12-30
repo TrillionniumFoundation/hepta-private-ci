@@ -164,6 +164,33 @@ impl LoadedCellHeadSemanticRecordV1 {
         features: &SharedFeatureBatchV1,
         now: u64,
     ) -> Result<CellHeadLearningDeclarationV1, E> {
+        self.with_current_record(artifacts, bundles, head, selection, now,
+            |record| record.declaration_for_features(features))
+    }
+
+    /// Read the actual current contract before making a physical Encoder call.
+    /// This is a semantic declaration, not a driver/backend or learning grant.
+    pub fn current_contract(
+        &mut self,
+        artifacts: &LearningArtifactOwnerService,
+        bundles: &CellParameterBundleOwnerV1,
+        head: &mut LoadedPublishedCellHeadV1,
+        selection: (&ArtifactSelectionVerifierV1, &SignedArtifactSelectionV1),
+        now: u64,
+    ) -> Result<HeadLearningContractV1, E> {
+        self.with_current_record(artifacts, bundles, head, selection, now,
+            |record| Ok(record.contract.clone()))
+    }
+
+    fn with_current_record<T>(
+        &mut self,
+        artifacts: &LearningArtifactOwnerService,
+        bundles: &CellParameterBundleOwnerV1,
+        head: &mut LoadedPublishedCellHeadV1,
+        selection: (&ArtifactSelectionVerifierV1, &SignedArtifactSelectionV1),
+        now: u64,
+        consume: impl FnOnce(&Record) -> Result<T, E>,
+    ) -> Result<T, E> {
         let mut cache = self.cache.take().ok_or(PinnedCandidateLoadError::Unavailable)?;
         if selection.0.trust_digest() != self.selection_trust {
             return Err(E::Binding("selection trust changed; reload required"));
@@ -177,11 +204,11 @@ impl LoadedCellHeadSemanticRecordV1 {
         }
         let record = self.record.refresh(artifacts, bundles, head, now)?;
         record.validate_manifest(current.manifest(), now)?;
-        let declaration = record.declaration_for_features(features)?;
+        let result = consume(&record)?;
         artifacts.revalidate_current_artifact_view_v2(&current, now)?;
         cache.with_current_v2(current, |_| ())?;
         self.cache = Some(cache);
-        Ok(declaration)
+        Ok(result)
     }
 }
 

@@ -87,6 +87,17 @@ pub use turn_replay::NativeReplayTurnV1;
 pub use turn_replay::NativeStoredTurnV1;
 pub use turn_replay::NativeTurnReplayErrorV1;
 
+#[path = "native_cell_observation.rs"]
+mod cell_observation;
+pub use cell_observation::NativeCellEncoderAttemptV1;
+pub use cell_observation::NativeCellObservationErrorV1;
+pub use cell_observation::NativeCellObservationTargetV1;
+pub use cell_observation::NativeCellReplayProfileV1;
+pub use cell_observation::NativeReplayCellObservationV1;
+pub use cell_observation::NativeReplayCellProposalV1;
+pub use cell_observation::native_cell_observation_schema_v1;
+pub use cell_observation::native_cell_request_bytes_profile_v1;
+
 #[path = "native_terminal_learning.rs"]
 mod learning;
 pub use learning::NativeIntelligenceLearningRunV1;

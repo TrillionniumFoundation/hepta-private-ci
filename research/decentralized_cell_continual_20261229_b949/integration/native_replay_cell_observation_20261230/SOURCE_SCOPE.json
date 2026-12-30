@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.native-replay-cell-observation-source-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "feature/native-replay-cell-observation-20261230-b949",
+  "base_commit": "37d9dfa6d032a1a324ead3c2e4ffa88ef61af3b4",
+  "source_commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+  "source_tree": "17c121e2c76c3d0213848c0bd9de9df425e92ff5",
+  "source_file_count": 15,
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_observation_gate.rs",
+      "blob": "512cf02ba85f5bcb88fb79a863b0ef242627908e",
+      "lines": 42,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_observation_host.rs",
+      "blob": "0a70e836b9ec9db493a320379a4e2aaa69662a20",
+      "lines": 303,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_observation_types.rs",
+      "blob": "e7341392ec7aa059c9a5cc70ea5985479890d134",
+      "lines": 90,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_semantic_owner.rs",
+      "blob": "7e57ffcea2e74b380393f212ced44a8355eb6083",
+      "lines": 234,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "blob": "90a23464d2b32e81e6deb8227a5ecb9f1c398d33",
+      "lines": 350,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_replay_cell_head.rs",
+      "blob": "526c0a09009e225061d15e01aec93913b26e3b05",
+      "lines": 205,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_cell_artifact_fixture.rs",
+      "blob": "0540b35e2813a55914eee54b21c1bc5491166880",
+      "lines": 199,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_cell_observation_checks.rs",
+      "blob": "f7cf2415d7bca777e5369385890540c02dd9702a",
+      "lines": 172,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_cell_owner_fixture.rs",
+      "blob": "6f8e4ed8314e52dbb5b1d45ab4d49bd8926f922d",
+      "lines": 113,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_cell_source_window.rs",
+      "blob": "851c1d9007db600015e206eab0f0050df6c288f5",
+      "lines": 107,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blob": "28c4230cb704eb12b1896dc793572d1204d41a49",
+      "lines": 1609,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_proposal.rs",
+      "blob": "58012a378ba6e7185b0f21694ea3ab95835d7bc9",
+      "lines": 106,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation_binding.rs",
+      "blob": "189e3b103ffb84699e3c32d12eb2134c5cbbb457",
+      "lines": 83,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation_error.rs",
+      "blob": "b3ad905e393ed96bcb64b1a559dfe8fb00beeeaf",
+      "lines": 94,
+      "full_remote_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation.rs",
+      "blob": "c94a06f4ca952f42881df8db7192fe185d4c7faf",
+      "lines": 260,
+      "full_remote_readback_equal": true
+    }
+  ],
+  "native_qualification": {
+    "state": "NOT_RUN",
+    "cargo_target": "native_replay_cell_head",
+    "declared_test_function_count": 1,
+    "declared_test_functions": [
+      "actual_native_replay_reaches_current_head_and_writable_cell_update_owner"
+    ],
+    "compiler_result": null,
+    "test_result": null,
+    "fix_result": null,
+    "fmt_result": null,
+    "required_command": "just test -p codex-hepta-agentd --test native_replay_cell_head",
+    "direct_cargo_test_executed": false
+  },
+  "source_stages": [
+    {
+      "commit": "cabd9a231ed29ee4454d2a76625834899091a097",
+      "scope": "original opaque Native request/durable record/actual SharedEncoder/strict trajectory"
+    },
+    {
+      "commit": "911771c0e62e88f01bb43dced4c360482edb7c77",
+      "scope": "real current artifact/bundle/semantic/head and writable Cell owner to original ridge port"
+    },
+    {
+      "commit": "ff2c65293c3625332211be03be1e6f5052617991",
+      "scope": "real Native/Memory/artifact/Cell integration source and separate supports"
+    },
+    {
+      "commit": "e6ed182f099879d86ee5292fb9afa85d73cdb152",
+      "scope": "real-clock source-window gate after actual owner snapshot wait and controlled regression"
+    },
+    {
+      "commit": "d97e7d577d803d2b1d386da422a81cff567c6f53",
+      "scope": "remove unused host import; no behavior change"
+    },
+    {
+      "commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+      "scope": "independent review fix: current() is Option; explicit no-current-bundle errors in production and real-owner fixture"
+    }
+  ],
+  "source_profile": {
+    "name": "complete original TurnStartParams UTF-8 bytes / 256 in raw Q24",
+    "maximum_bytes": 4096,
+    "uses_terminal_label_as_features": false,
+    "truncates_input": false,
+    "is_tokenizer": false
+  },
+  "permissions": {
+    "default_cli_installation": false,
+    "creates_source_grants": false,
+    "selection_authorizes_semantic_truth": false,
+    "source_replay_authorizes_adoption": false,
+    "requires_existing_writable_cell_owner": true,
+    "automatic_publication": false,
+    "automatic_adoption": false,
+    "result_authority": "DENY_ALL"
+  },
+  "accounting": {
+    "encoder_owner_calls": "actual entered owner calls, not provider kernels or billing",
+    "solver_calls": "existing ridge attempt receipt; None if not entered",
+    "dataset_bytes": "exact original persisted Memory content bytes",
+    "durable_exposure_dedup_implemented": false
+  },
+  "dependency_changes": [],
+  "additional_training_submissions": 0,
+  "modifies_original_four_seed_request": false,
+  "touches_frozen_mac_queue": false,
+  "scientific_quality_outcome": null,
+  "limitations": [
+    "No actual pretrained backend/shared-base execution identity is installed or attested by this adapter",
+    "Current single-generation fresh-anchor path; no old-statistics retag or fixed-anchor campaign migration",
+    "Generic Agentd host assumes admitted dataset/source relation; sealed Native adapter establishes the original capture relation",
+    "Actual source/current/Cell readbacks are not one global cross-owner lock",
+    "Independent new-weight qualification, publication, adoption and next FinalUse remain separate",
+    "One in-process exact candidate cache is not distributed durable source-exposure deduplication"
+  ],
+  "static_review_findings": [
+    {
+      "finding": "Two Option/Result type mismatches at current bundle reads",
+      "owner_blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+      "source_fix_commit": "2f8a1736ebfe3b6e5a06443e437024a9c60ceec7",
+      "status": "source_fixed_native_not_run",
+      "owner_api_changed": false
+    }
+  ]
+}
