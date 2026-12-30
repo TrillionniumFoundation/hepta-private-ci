@@ -8,7 +8,7 @@ use codex_hepta_types::StableId;
 
 use crate::SharedFeatureBatchV1;
 
-const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
+pub(crate) const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
 
 /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
 pub const MAX_CELL_HEAD_Q24_V1: i64 = 8 * (1_i64 << 24);

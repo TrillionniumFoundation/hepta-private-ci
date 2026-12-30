@@ -6,7 +6,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
-const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
+pub(crate) const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
 
 pub const MAX_SHARED_ENCODER_CELLS_V1: usize = 4_096;
 pub const MAX_SHARED_ENCODER_FEATURES_V1: usize = 4_096;

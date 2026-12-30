@@ -316,7 +316,11 @@ owner 短审确认已有 LearningArtifactOwnerHost 的 writer fence、不可变 
 
 相同行语义、共同数值 feature 下，两代参数的最大代数 raw 输出差恰为 **B=|Δb|+8Σ|Δw_i|**，由完整盒顶点取到。只有两 head 都全域成功时，它才是实际输出在全盒上的精确最大差。相同 encoder digest 不证明跨代 feature 相同，分别合法的 generation batch 仍不可省略；uncertainty 数值差也不自动保持严格阈值 abstain 或下游 argmax。完整 continuation value 的 δ 还需要目标含义、所有后继支持、共同 feature 或有界 encoder 耦合，以及剩余项差界。[C23]
 
-这里的定理和反例是解析交付，不能登记为 Rust 测试、训练或收益。对应只读分析接口与统计驱动的实际参数编辑继续按独立源码及执行回执推进。
+原定理本身仍是解析交付。随后新增 `analyze_cell_head_pair_v1` 实际读取两份不可变 head，保留双方完整身份，拒绝 cell/encoder/shape 不匹配，允许不同 generation 的数学比较，同时保留原 evaluate 的 batch 代际检查。它返回精确行端点、共同特征参数差界、abstention gap 差界，以及双方分别在整个盒上的数值合法性。原 constructor 和 evaluate 算法未改变。[C25]
+
+新 Rust 阶段在 ROG 实际执行两 crate **517/517、0 skipped**，其中新增 7 项分析测试；9.411 秒测试时间包含在 32.8561 秒外层时间中。测试实际枚举二维的四个顶点并由原 evaluate 取得极值，实际触发 action/value/uncertainty 三类端点越界，保留跨代 batch 拒绝与九个有符号截断用例。原材料化→编码→解码回归还揭示：该候选在保存的输入上返回成功，但其 action 全盒范围为 [−12S,12S]，因此全域标志为 false。该观察没有被删除或当成候选合格。[C25]
+
+独立审阅核对 8 件实际测试源、6 件最终源、原日志和格式差异；主审完整读取新增生产实现、全部新增测试与已有文件的修改，并核对原 blob 后集成。未重复执行格式化后的测试。统计驱动的实际参数编辑继续补上真实截断损失复验；当前这些数值回归不代表任务收益或采用。
 
 ## 8. Framework 应保留什么、改变什么
 
@@ -383,6 +387,8 @@ owner 短审确认已有 LearningArtifactOwnerHost 的 writer fence、不可变 
 [C23] [CellHead 完整整数输入盒上的输出范围与参数差定理](cell_head_uniform_bounds_v1/THEOREM_ZH.md)，SHA-256：719bb2425fe5a1432c305d387d2fc058c5a9e4bf08bcaaa7fc85b50b6272db48；[源码绑定](cell_head_uniform_bounds_v1/SOURCE_BINDING.json)；[主审核对](cell_head_uniform_bounds_v1/INDEPENDENT_ROOT_REVIEW.json)。结论绑定实际 cell_head.rs 与 shared_encoder.rs 的一次向零除法及现行接口数值边界，未把解析结论登记成执行。
 
 [C24] [main 32d2a1fe 的 CPU 失败证据保留增量独审](upstream_run_cpu_review_32d2a1fe/REVIEW_ZH.md)；[三方 tree 与 26 路径核验](upstream_run_cpu_review_32d2a1fe/ROOT_MERGE_CHECK.json)。新 run_cpu.py SHA-256：0432f6a12e070219bf42f56504ed99c9d5855d3d00b93d0212a259ff3c041dae；原 17 故障夹具 RESULT：82da05b5ecb55226377382a9673983251dc3c33f74e6ee9865917e0182323057。原科学入口的命令、预算及 gate 保留；这批异常夹具不等于重跑科学 qualification。
+
+[C25] [全盒数值分析的实际实现与回执](cell_head_numeric_analysis_v1/HEAD_NUMERIC_REVIEW_ZH.md)；[完整交付](cell_head_numeric_analysis_v1/DELIVERY.json)。生产 analysis.rs SHA-256：c796570adedba95a05388ae781dd21190a4a2d687f620f33256a5fb85da8b4fe；实际 RESULT：80cfe0facafce1d6d7fd794bff195a4638ec63c92219cf193b87521bb4aeca50；原 stderr：cd0aa2a1d46ce100ad64ed55d1d8f18395586ef52311aa8a70e4e31ab2866951；限定独审：9dec6ed23a636082f0e403b17cb9cbe13351fa0cac28d54a76a708de6f09cd4e。517 是此版本完整相关 crate 数，不与较早的 510、503 相加。
 
 ### 原始论文
 

@@ -6,6 +6,7 @@ use codex_hepta_neuron::SharedEncoderDriverError;
 use codex_hepta_neuron::SharedEncoderOutputV1;
 use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
+use codex_hepta_neuron::analyze_cell_head_pair_v1;
 use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
 use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_neuron::decode_cell_head_canonical_v1;
@@ -138,6 +139,25 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
         result.head().head_digest(),
     ));
     assert_eq!(&decoded, result.head());
+    let bounds = must(analyze_cell_head_pair_v1(&base, &decoded));
+    assert!(bounds.base_outputs_in_range());
+    assert!(!bounds.candidate_outputs_in_range());
+    let action = bounds.action_rows()[0];
+    assert_eq!(
+        (
+            action.base_min_q24,
+            action.base_max_q24,
+            action.candidate_min_q24,
+            action.candidate_max_q24,
+            action.absolute_difference_bound_q24
+        ),
+        (-8 * Q24, 8 * Q24, -12 * Q24, 12 * Q24, 4 * Q24 as u64)
+    );
+    assert_eq!(
+        bounds.value_row().absolute_difference_bound_q24,
+        (Q24 / 4) as u64
+    );
+    assert_eq!(bounds.uncertainty_row().absolute_difference_bound_q24, 0);
 
     let features = vec![Q24 / 2, Q24 / 4];
     let mut request = SharedEncoderRequestV1 {
@@ -181,6 +201,14 @@ fn exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation() {
     );
     assert_eq!(base, frozen);
     assert_eq!(base.canonical_bytes(), old_bytes);
+    eprintln!(
+        "HEPTA_HEAD_NUMERIC_MATERIALIZER {{\"base_digest\":\"{}\",\"candidate_digest\":\"{}\",\"base_full_domain\":true,\"candidate_full_domain\":false,\"candidate_actual_input_succeeded\":true,\"action_algebraic_min_q24\":{},\"action_algebraic_max_q24\":{},\"action_difference_bound_q24\":{}}}",
+        base.head_digest(),
+        decoded.head_digest(),
+        action.candidate_min_q24,
+        action.candidate_max_q24,
+        action.absolute_difference_bound_q24
+    );
     let encoded_hex: String = encoded.iter().map(|byte| format!("{byte:02x}")).collect();
     eprintln!(
         "HEPTA_HEAD_CODEC_ROUNDTRIP {{\"generation\":{},\"head_digest\":\"{}\",\"bytes_hex\":\"{encoded_hex}\",\"action_logits_q24\":{:?},\"value_q24\":{},\"uncertainty_q24\":{},\"old_batch_rejected\":true}}",

@@ -1,0 +1,817 @@
+diff --git a/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs b/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
+index a7480cfb26e9340183aa3c2601e620bc46af47af..4fada2c14dfb70134631279c37e31e61d69dc49b
+--- a/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
++++ b/codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs
+@@ -6,6 +6,7 @@
+ use codex_hepta_neuron::SharedEncoderOutputV1;
+ use codex_hepta_neuron::SharedEncoderOwnerV1;
+ use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::analyze_cell_head_pair_v1;
+ use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
+ use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
+ use codex_hepta_neuron::decode_cell_head_canonical_v1;
+@@ -138,6 +139,25 @@
+         result.head().head_digest(),
+     ));
+     assert_eq!(&decoded, result.head());
++    let bounds = must(analyze_cell_head_pair_v1(&base, &decoded));
++    assert!(bounds.base_outputs_in_range());
++    assert!(!bounds.candidate_outputs_in_range());
++    let action = bounds.action_rows()[0];
++    assert_eq!(
++        (
++            action.base_min_q24,
++            action.base_max_q24,
++            action.candidate_min_q24,
++            action.candidate_max_q24,
++            action.absolute_difference_bound_q24
++        ),
++        (-8 * Q24, 8 * Q24, -12 * Q24, 12 * Q24, 4 * Q24 as u64)
++    );
++    assert_eq!(
++        bounds.value_row().absolute_difference_bound_q24,
++        (Q24 / 4) as u64
++    );
++    assert_eq!(bounds.uncertainty_row().absolute_difference_bound_q24, 0);
+ 
+     let features = vec![Q24 / 2, Q24 / 4];
+     let mut request = SharedEncoderRequestV1 {
+@@ -181,6 +201,14 @@
+     );
+     assert_eq!(base, frozen);
+     assert_eq!(base.canonical_bytes(), old_bytes);
++    eprintln!(
++        "HEPTA_HEAD_NUMERIC_MATERIALIZER {{\"base_digest\":\"{}\",\"candidate_digest\":\"{}\",\"base_full_domain\":true,\"candidate_full_domain\":false,\"candidate_actual_input_succeeded\":true,\"action_algebraic_min_q24\":{},\"action_algebraic_max_q24\":{},\"action_difference_bound_q24\":{}}}",
++        base.head_digest(),
++        decoded.head_digest(),
++        action.candidate_min_q24,
++        action.candidate_max_q24,
++        action.absolute_difference_bound_q24
++    );
+     let encoded_hex: String = encoded.iter().map(|byte| format!("{byte:02x}")).collect();
+     eprintln!(
+         "HEPTA_HEAD_CODEC_ROUNDTRIP {{\"generation\":{},\"head_digest\":\"{}\",\"bytes_hex\":\"{encoded_hex}\",\"action_logits_q24\":{:?},\"value_q24\":{},\"uncertainty_q24\":{},\"old_batch_rejected\":true}}",
+diff --git a/codex-rs/hepta-neuron/src/cell_head.rs b/codex-rs/hepta-neuron/src/cell_head.rs
+index 4cdaf66c4934cdae98b2d05861565726666f7068..da1df404c04d6967f070272797e180768331fcd8
+--- a/codex-rs/hepta-neuron/src/cell_head.rs
++++ b/codex-rs/hepta-neuron/src/cell_head.rs
+@@ -8,7 +8,7 @@
+ 
+ use crate::SharedFeatureBatchV1;
+ 
+-const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
++pub(crate) const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
+ 
+ /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
+ pub const MAX_CELL_HEAD_Q24_V1: i64 = 8 * (1_i64 << 24);
+diff --git a/codex-rs/hepta-neuron/src/cell_head_analysis.rs b/codex-rs/hepta-neuron/src/cell_head_analysis.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..157f132aef72e4ab21df3700843c8e9fca8f3872
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_analysis.rs
+@@ -0,0 +1,218 @@
++//! Exact row ranges and paired numerical bounds for the existing integer head.
++//!
++//! This is a pure analysis of the syntactically legal feature box, not a claim
++//! that an encoder reaches every point, preserves features across generations,
++//! or that any candidate has publication, adoption or task-quality authority.
++
++use std::error::Error;
++use std::fmt;
++
++use crate::CellHeadV1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::cell_head::CELL_HEAD_Q24_SCALE;
++use crate::shared_encoder::MAX_SHARED_FEATURE_Q24;
++
++/// Bounds on one row's mathematical score, before output-range rejection.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct CellHeadRowBoundsV1 {
++    pub base_min_q24: i64,
++    pub base_max_q24: i64,
++    pub candidate_min_q24: i64,
++    pub candidate_max_q24: i64,
++    /// Exact algebraic maximum over the full feature box for a common vector.
++    /// A bound on successful returned outputs if either head can reject.
++    pub absolute_difference_bound_q24: u64,
++}
++
++/// Immutable analysis retaining both complete, validated head identities.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadPairBoundsV1 {
++    base: CellHeadV1,
++    candidate: CellHeadV1,
++    rows: Vec<CellHeadRowBoundsV1>,
++    base_outputs_in_range: bool,
++    candidate_outputs_in_range: bool,
++    abstention_gap_difference_bound_q24: u64,
++}
++
++impl CellHeadPairBoundsV1 {
++    #[must_use]
++    pub fn base_head(&self) -> &CellHeadV1 {
++        &self.base
++    }
++
++    #[must_use]
++    pub fn candidate_head(&self) -> &CellHeadV1 {
++        &self.candidate
++    }
++
++    #[must_use]
++    pub fn action_rows(&self) -> &[CellHeadRowBoundsV1] {
++        &self.rows[..self.base.action_width()]
++    }
++
++    #[must_use]
++    pub fn value_row(&self) -> CellHeadRowBoundsV1 {
++        self.rows[self.base.action_width()]
++    }
++
++    #[must_use]
++    pub fn uncertainty_row(&self) -> CellHeadRowBoundsV1 {
++        self.rows[self.base.action_width() + 1]
++    }
++
++    /// Exact full-box numerical validity, conditional on a correctly bound
++    /// batch. Includes nonnegative uncertainty, not just absolute score bounds.
++    #[must_use]
++    pub const fn base_outputs_in_range(&self) -> bool {
++        self.base_outputs_in_range
++    }
++
++    #[must_use]
++    pub const fn candidate_outputs_in_range(&self) -> bool {
++        self.candidate_outputs_in_range
++    }
++
++    /// Bounds the change in (uncertainty - threshold), not the abstain bit.
++    /// For integer parent gap g and this bound D, g >= D+1 preserves true,
++    /// and g <= -D preserves false. A zero score bound alone is insufficient.
++    #[must_use]
++    pub const fn abstention_gap_difference_bound_q24(&self) -> u64 {
++        self.abstention_gap_difference_bound_q24
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadAnalysisErrorV1 {
++    CellIdentityMismatch,
++    EncoderBindingMismatch,
++    ShapeMismatch,
++    ArithmeticOverflow,
++}
++
++impl fmt::Display for CellHeadAnalysisErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl Error for CellHeadAnalysisErrorV1 {}
++
++/// Analyze compatible heads on the same integer vector |x_i| <= 8 * 2^24.
++///
++/// Generations may differ: actual evaluation still needs each head's own
++/// correctly bound batch. Equal encoder identity does not establish equal
++/// features across generations. Scores use the existing single final trunc0
++/// division, including bias in the numerator. Extremal scores are attained at
++/// signed box vertices; current bounds keep all intermediate arithmetic in
++/// i128 and the pre-rejection scores in i64.
++///
++/// With S=2^24, each row range is b +/- 8*sum(abs(w)); its paired difference
++/// bound is abs(delta_b) + 8*sum(abs(delta_w)), with no rounding slack, attained
++/// at a signed box vertex for the underlying numerical expressions. The
++/// implementation uses the actual feature cap and scale, with checked wide
++/// arithmetic. Returned score bounds also describe rows whose evaluate call
++/// would reject; they do not invent a successful output for those rows.
++pub fn analyze_cell_head_pair_v1(
++    base: &CellHeadV1,
++    candidate: &CellHeadV1,
++) -> Result<CellHeadPairBoundsV1, CellHeadAnalysisErrorV1> {
++    use CellHeadAnalysisErrorV1 as E;
++    if base.cell_id() != candidate.cell_id() {
++        return Err(E::CellIdentityMismatch);
++    }
++    if base.encoder_digest() != candidate.encoder_digest() {
++        return Err(E::EncoderBindingMismatch);
++    }
++    if base.input_width() != candidate.input_width()
++        || base.action_width() != candidate.action_width()
++    {
++        return Err(E::ShapeMismatch);
++    }
++    let mut rows = Vec::with_capacity(base.action_width() + 2);
++    let mut base_valid = true;
++    let mut candidate_valid = true;
++    for row in 0..base.action_width() + 2 {
++        let start = row * base.input_width();
++        let end = start + base.input_width();
++        let left = &base.weights_q24()[start..end];
++        let right = &candidate.weights_q24()[start..end];
++        let (base_min_q24, base_max_q24) = row_range(left, base.bias_q24()[row])?;
++        let (candidate_min_q24, candidate_max_q24) = row_range(right, candidate.bias_q24()[row])?;
++        let delta_l1 = left.iter().zip(right).try_fold(0_i128, |sum, (a, b)| {
++            sum.checked_add((i128::from(*b) - i128::from(*a)).abs())
++                .ok_or(E::ArithmeticOverflow)
++        })?;
++        let delta_bias =
++            (i128::from(candidate.bias_q24()[row]) - i128::from(base.bias_q24()[row])).abs();
++        let numerator = delta_l1
++            .checked_mul(i128::from(MAX_SHARED_FEATURE_Q24))
++            .and_then(|value| {
++                delta_bias
++                    .checked_mul(CELL_HEAD_Q24_SCALE)
++                    .and_then(|bias| value.checked_add(bias))
++            })
++            .ok_or(E::ArithmeticOverflow)?;
++        // For trunc0, |T(a)-T(b)| <= ceil(|a-b|/S), including opposite signs.
++        let bound = numerator
++            .checked_add(CELL_HEAD_Q24_SCALE - 1)
++            .ok_or(E::ArithmeticOverflow)?
++            / CELL_HEAD_Q24_SCALE;
++        let absolute_difference_bound_q24 =
++            u64::try_from(bound).map_err(|_| E::ArithmeticOverflow)?;
++        let minimum = if row == base.action_width() + 1 {
++            0
++        } else {
++            -MAX_CELL_HEAD_Q24_V1
++        };
++        base_valid &= base_min_q24 >= minimum && base_max_q24 <= MAX_CELL_HEAD_Q24_V1;
++        candidate_valid &=
++            candidate_min_q24 >= minimum && candidate_max_q24 <= MAX_CELL_HEAD_Q24_V1;
++        rows.push(CellHeadRowBoundsV1 {
++            base_min_q24,
++            base_max_q24,
++            candidate_min_q24,
++            candidate_max_q24,
++            absolute_difference_bound_q24,
++        });
++    }
++    let abstention_gap_difference_bound_q24 = rows[base.action_width() + 1]
++        .absolute_difference_bound_q24
++        .checked_add(
++            base.abstain_threshold_q24()
++                .abs_diff(candidate.abstain_threshold_q24()),
++        )
++        .ok_or(E::ArithmeticOverflow)?;
++    Ok(CellHeadPairBoundsV1 {
++        base: base.clone(),
++        candidate: candidate.clone(),
++        rows,
++        base_outputs_in_range: base_valid,
++        candidate_outputs_in_range: candidate_valid,
++        abstention_gap_difference_bound_q24,
++    })
++}
++
++fn row_range(weights: &[i64], bias: i64) -> Result<(i64, i64), CellHeadAnalysisErrorV1> {
++    use CellHeadAnalysisErrorV1 as E;
++    let l1 = weights.iter().try_fold(0_i128, |sum, weight| {
++        sum.checked_add(i128::from(*weight).abs())
++            .ok_or(E::ArithmeticOverflow)
++    })?;
++    let radius = l1
++        .checked_mul(i128::from(MAX_SHARED_FEATURE_Q24))
++        .ok_or(E::ArithmeticOverflow)?;
++    let center = i128::from(bias)
++        .checked_mul(CELL_HEAD_Q24_SCALE)
++        .ok_or(E::ArithmeticOverflow)?;
++    let low = center.checked_sub(radius).ok_or(E::ArithmeticOverflow)? / CELL_HEAD_Q24_SCALE;
++    let high = center.checked_add(radius).ok_or(E::ArithmeticOverflow)? / CELL_HEAD_Q24_SCALE;
++    Ok((
++        i64::try_from(low).map_err(|_| E::ArithmeticOverflow)?,
++        i64::try_from(high).map_err(|_| E::ArithmeticOverflow)?,
++    ))
++}
++
++#[cfg(test)]
++#[path = "cell_head_analysis_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs b/codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f580da351e498fa872890b8052211b9352e82f95
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_analysis_tests.rs
+@@ -0,0 +1,485 @@
++use std::fmt::Debug;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use pretty_assertions::assert_eq;
++
++use super::*;
++use crate::CellHeadError;
++use crate::CellHeadOutputV1;
++use crate::MAX_CELL_HEAD_ACTION_WIDTH_V1;
++use crate::MAX_CELL_HEAD_INPUT_WIDTH_V1;
++use crate::SharedEncoderDriver;
++use crate::SharedEncoderDriverError;
++use crate::SharedEncoderOutputV1;
++use crate::SharedEncoderOwnerV1;
++use crate::SharedEncoderRequestV1;
++use crate::SharedFeatureBatchV1;
++use crate::canonical_cell_head_digest_v1;
++use crate::canonical_shared_encoder_feature_digest_v1;
++use crate::canonical_shared_encoder_input_digest_v1;
++
++const S: i64 = 1 << 24;
++const K: i64 = 8 * S;
++
++fn must<T, E: Debug>(value: Result<T, E>) -> T {
++    value.unwrap_or_else(|error| panic!("fixture failed: {error:?}"))
++}
++
++fn head(
++    generation: u64,
++    width: usize,
++    weights: &[i64],
++    bias: &[i64],
++    threshold: i64,
++) -> CellHeadV1 {
++    let cell = must(StableId::new("cell:analysis"));
++    let generation = must(Generation::new(generation));
++    let encoder = Digest32::of_bytes(b"analysis-test-encoder");
++    let actions = bias.len() - 2;
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, width, actions, weights, bias, threshold,
++    );
++    must(CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        actions,
++        weights.to_vec(),
++        bias.to_vec(),
++        threshold,
++    ))
++}
++
++struct SyntheticIdentityEncoder;
++
++impl SharedEncoderDriver for SyntheticIdentityEncoder {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
++            feature_vector_q24: request.input_features_q24.clone(),
++        })
++    }
++}
++
++fn batch(head: &CellHeadV1, features: &[i64]) -> SharedFeatureBatchV1 {
++    let request = SharedEncoderRequestV1 {
++        request_id: must(StableId::new("execution:analysis")),
++        generation: head.generation(),
++        encoder_digest: head.encoder_digest(),
++        input_digest: canonical_shared_encoder_input_digest_v1(features),
++        input_features_q24: features.to_vec(),
++    };
++    let mut owner = must(SharedEncoderOwnerV1::new(
++        head.encoder_digest(),
++        head.generation(),
++        SyntheticIdentityEncoder,
++    ));
++    must(owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id())))
++}
++
++fn evaluate(head: &CellHeadV1, features: &[i64]) -> Result<CellHeadOutputV1, CellHeadError> {
++    head.evaluate(&batch(head, features))
++}
++
++fn values(output: &CellHeadOutputV1) -> Vec<i64> {
++    output
++        .action_logits_q24
++        .iter()
++        .copied()
++        .chain([output.value_q24, output.uncertainty_q24])
++        .collect()
++}
++
++fn rows(bounds: &CellHeadPairBoundsV1) -> Vec<CellHeadRowBoundsV1> {
++    bounds
++        .action_rows()
++        .iter()
++        .copied()
++        .chain([bounds.value_row(), bounds.uncertainty_row()])
++        .collect()
++}
++
++#[test]
++fn mixed_signed_rows_attain_exact_ranges_and_pair_difference_in_actual_evaluation() {
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 2,
++        &[S / 4, -S / 8, -S / 8, S / 4, S / 8, S / 8, S / 8, 0],
++        &[S / 2, -S / 2, 0, S],
++        S,
++    );
++    let candidate = head(
++        /*generation*/ 8,
++        /*width*/ 2,
++        &[S / 4 + 1, -S / 8, -S / 8, S / 4, S / 8, S / 8, S / 8, 0],
++        &[S / 2 - 3, -S / 2, 1, S],
++        S,
++    );
++    let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++    assert!(bounds.base_outputs_in_range() && bounds.candidate_outputs_in_range());
++    let expected = [
++        (-5 * S / 2, 7 * S / 2, -5 * S / 2 - 11, 7 * S / 2 + 5, 11),
++        (-7 * S / 2, 5 * S / 2, -7 * S / 2, 5 * S / 2, 0),
++        (-2 * S, 2 * S, -2 * S + 1, 2 * S + 1, 1),
++        (0, 2 * S, 0, 2 * S, 0),
++    ];
++    let ranges = rows(&bounds);
++    for (row, (a, b, c, d, e)) in ranges.iter().zip(expected) {
++        assert_eq!(
++            *row,
++            CellHeadRowBoundsV1 {
++                base_min_q24: a,
++                base_max_q24: b,
++                candidate_min_q24: c,
++                candidate_max_q24: d,
++                absolute_difference_bound_q24: e
++            }
++        );
++    }
++    let mut minima = [[i64::MAX; 4]; 2];
++    let mut maxima = [[i64::MIN; 4]; 2];
++    let mut max_difference = [0_u64; 4];
++    for x in [-K, K] {
++        for y in [-K, K] {
++            let output = [
++                values(&must(evaluate(&base, &[x, y]))),
++                values(&must(evaluate(&candidate, &[x, y]))),
++            ];
++            for row in 0..4 {
++                for side in 0..2 {
++                    minima[side][row] = minima[side][row].min(output[side][row]);
++                    maxima[side][row] = maxima[side][row].max(output[side][row]);
++                }
++                max_difference[row] =
++                    max_difference[row].max(output[0][row].abs_diff(output[1][row]));
++            }
++        }
++    }
++    for row in 0..4 {
++        assert_eq!(
++            (
++                minima[0][row],
++                maxima[0][row],
++                minima[1][row],
++                maxima[1][row],
++                max_difference[row]
++            ),
++            (
++                ranges[row].base_min_q24,
++                ranges[row].base_max_q24,
++                ranges[row].candidate_min_q24,
++                ranges[row].candidate_max_q24,
++                ranges[row].absolute_difference_bound_q24
++            )
++        );
++    }
++    println!(
++        "HEPTA_HEAD_NUMERIC_ENDPOINTS {}",
++        serde_json::json!({
++            "base_digest":base.head_digest().to_string(),"candidate_digest":candidate.head_digest().to_string(),
++            "vertices":4,"actual_minima_q24":minima,"actual_maxima_q24":maxima,
++            "actual_max_difference_q24":max_difference,
++        })
++    );
++}
++
++#[test]
++fn zero_numerical_delta_keeps_distinct_generations_and_batch_fences() {
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[1, 0, 0],
++        &[0, 0, 0],
++        /*threshold*/ 0,
++    );
++    let candidate = head(
++        /*generation*/ 8,
++        /*width*/ 1,
++        &[1, 0, 0],
++        &[0, 0, 0],
++        /*threshold*/ 0,
++    );
++    let before = (base.canonical_bytes(), candidate.canonical_bytes());
++    let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++    assert_eq!(
++        (bounds.base_head(), bounds.candidate_head()),
++        (&base, &candidate)
++    );
++    assert!(
++        rows(&bounds)
++            .iter()
++            .all(|row| row.absolute_difference_bound_q24 == 0)
++    );
++    let old_batch = batch(&base, &[K]);
++    assert_eq!(
++        candidate.evaluate(&old_batch),
++        Err(CellHeadError::GenerationMismatch)
++    );
++    let left = must(base.evaluate(&old_batch));
++    let right = must(evaluate(&candidate, &[K]));
++    assert_eq!(values(&left), values(&right));
++    assert_ne!(left.head_digest, right.head_digest);
++    assert_ne!(left.action_digest, right.action_digest);
++    assert_eq!(
++        (base.canonical_bytes(), candidate.canonical_bytes()),
++        before
++    );
++}
++
++#[test]
++fn legal_parameter_edits_can_fail_each_output_role_on_legal_endpoints() {
++    for role in 0..3 {
++        let mut weights = [0; 3];
++        let mut bias = [0; 3];
++        weights[role] = if role == 2 { S / 2 } else { S };
++        if role == 2 {
++            bias[role] = 4 * S;
++        }
++        let base = head(
++            /*generation*/ 7, /*width*/ 1, &weights, &bias, /*threshold*/ 0,
++        );
++        weights[role] += 1;
++        let candidate = head(
++            /*generation*/ 8, /*width*/ 1, &weights, &bias, /*threshold*/ 0,
++        );
++        let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++        assert!(bounds.base_outputs_in_range());
++        assert!(!bounds.candidate_outputs_in_range());
++        assert_eq!(rows(&bounds)[role].absolute_difference_bound_q24, 8);
++        let left = must(evaluate(&base, &[K]));
++        assert_eq!(values(&left)[role], K);
++        assert_eq!(
++            evaluate(&candidate, &[K]),
++            Err(CellHeadError::OutputRangeViolation)
++        );
++        assert_eq!(
++            evaluate(&candidate, &[-K]),
++            Err(CellHeadError::OutputRangeViolation)
++        );
++        assert!(evaluate(&candidate, &[0]).is_ok());
++        println!(
++            "HEPTA_HEAD_NUMERIC_COUNTEREXAMPLE {}",
++            serde_json::json!({
++                "role":role,"parameter_delta_raw_q24":1,"feature_raw_q24":K,
++                "base_endpoint_raw_q24":K,"candidate_mathematical_endpoint_raw_q24":rows(&bounds)[role].candidate_max_q24,
++                "candidate_evaluate":"OutputRangeViolation","difference_bound_raw_q24":8,
++            })
++        );
++    }
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[0, 0, 0],
++        &[0, 0, 0],
++        /*threshold*/ 0,
++    );
++    let negative = head(
++        /*generation*/ 8,
++        /*width*/ 1,
++        &[0, 0, 1],
++        &[0, 0, 0],
++        /*threshold*/ 0,
++    );
++    let bounds = must(analyze_cell_head_pair_v1(&base, &negative));
++    assert_eq!(
++        (
++            bounds.uncertainty_row().candidate_min_q24,
++            bounds.uncertainty_row().candidate_max_q24
++        ),
++        (-8, 8)
++    );
++    assert!(!bounds.candidate_outputs_in_range());
++    assert_eq!(
++        evaluate(&negative, &[-K]),
++        Err(CellHeadError::OutputRangeViolation)
++    );
++}
++
++#[test]
++fn truncation_includes_bias_before_one_final_division_and_handles_both_signs() {
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[1, -1, 0],
++        &[-1, 1, 0],
++        /*threshold*/ 0,
++    );
++    let candidate = head(
++        /*generation*/ 8,
++        /*width*/ 1,
++        &[2, -2, 0],
++        &[-1, 1, 0],
++        /*threshold*/ 0,
++    );
++    let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++    assert_eq!(bounds.action_rows()[0].absolute_difference_bound_q24, 8);
++    let cases = [
++        (-S - 1, -2, -3),
++        (-S, -2, -3),
++        (-S + 1, -1, -2),
++        (-1, -1, -1),
++        (0, -1, -1),
++        (1, 0, 0),
++        (S - 1, 0, 0),
++        (S, 0, 1),
++        (S + 1, 0, 1),
++    ];
++    for (feature, left, right) in cases {
++        assert_eq!(
++            values(&must(evaluate(&base, &[feature]))),
++            vec![left, -left, 0]
++        );
++        assert_eq!(
++            values(&must(evaluate(&candidate, &[feature]))),
++            vec![right, -right, 0]
++        );
++        assert!(left.abs_diff(right) <= bounds.action_rows()[0].absolute_difference_bound_q24);
++    }
++    println!(
++        "HEPTA_HEAD_NUMERIC_TRUNCATION {}",
++        serde_json::json!({"actual_asserted_cases":cases,"single_final_division":true})
++    );
++}
++
++#[test]
++fn cell_encoder_and_shape_mismatches_are_not_coerced() {
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[0, 0, 0],
++        &[0, 0, 0],
++        /*threshold*/ 0,
++    );
++    let other = must(StableId::new("cell:other"));
++    let encoder = Digest32::of_bytes(b"other-encoder");
++    for (cell, encoder, width, actions, error) in [
++        (
++            other,
++            base.encoder_digest(),
++            1,
++            1,
++            CellHeadAnalysisErrorV1::CellIdentityMismatch,
++        ),
++        (
++            base.cell_id().clone(),
++            encoder,
++            1,
++            1,
++            CellHeadAnalysisErrorV1::EncoderBindingMismatch,
++        ),
++        (
++            base.cell_id().clone(),
++            base.encoder_digest(),
++            2,
++            1,
++            CellHeadAnalysisErrorV1::ShapeMismatch,
++        ),
++        (
++            base.cell_id().clone(),
++            base.encoder_digest(),
++            1,
++            2,
++            CellHeadAnalysisErrorV1::ShapeMismatch,
++        ),
++    ] {
++        let weights = vec![0; (actions + 2) * width];
++        let bias = vec![0; actions + 2];
++        let digest = canonical_cell_head_digest_v1(
++            &cell,
++            base.generation(),
++            encoder,
++            width,
++            actions,
++            &weights,
++            &bias,
++            /*abstain_threshold_q24*/ 0,
++        );
++        let changed = must(CellHeadV1::new(
++            cell,
++            base.generation(),
++            encoder,
++            digest,
++            width,
++            actions,
++            weights,
++            bias,
++            /*abstain_threshold_q24*/ 0,
++        ));
++        assert_eq!(analyze_cell_head_pair_v1(&base, &changed), Err(error));
++    }
++}
++
++#[test]
++fn maximum_shape_and_signed_parameters_use_wide_intermediates() {
++    let width = MAX_CELL_HEAD_INPUT_WIDTH_V1;
++    let count = MAX_CELL_HEAD_ACTION_WIDTH_V1 + 2;
++    let base = head(
++        /*generation*/ 7,
++        width,
++        &vec![-K; width * count],
++        &vec![-K; count],
++        /*threshold*/ 0,
++    );
++    let candidate = head(
++        /*generation*/ 8,
++        width,
++        &vec![K; width * count],
++        &vec![K; count],
++        /*threshold*/ 0,
++    );
++    let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++    let radius = K * 8 * width as i64;
++    let expected = CellHeadRowBoundsV1 {
++        base_min_q24: -K - radius,
++        base_max_q24: -K + radius,
++        candidate_min_q24: K - radius,
++        candidate_max_q24: K + radius,
++        absolute_difference_bound_q24: 2 * (K + radius) as u64,
++    };
++    assert_eq!(rows(&bounds), vec![expected; count]);
++    assert!(!bounds.base_outputs_in_range() && !bounds.candidate_outputs_in_range());
++    assert_eq!(
++        evaluate(&candidate, &vec![K; width]),
++        Err(CellHeadError::OutputRangeViolation)
++    );
++}
++
++#[test]
++fn zero_score_difference_does_not_guarantee_the_abstention_bit() {
++    let base = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[0, 0, 0],
++        &[0, 0, 1],
++        /*threshold*/ 1,
++    );
++    let candidate = head(
++        /*generation*/ 7,
++        /*width*/ 1,
++        &[0, 0, 0],
++        &[0, 0, 1],
++        /*threshold*/ 0,
++    );
++    let bounds = must(analyze_cell_head_pair_v1(&base, &candidate));
++    assert!(
++        rows(&bounds)
++            .iter()
++            .all(|row| row.absolute_difference_bound_q24 == 0)
++    );
++    assert_eq!(bounds.abstention_gap_difference_bound_q24(), 1);
++    let left = must(evaluate(&base, &[0]));
++    let right = must(evaluate(&candidate, &[0]));
++    assert_eq!(values(&left), values(&right));
++    assert!(!left.abstain && right.abstain);
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 460151dbc2521105b5242473e028296b9d4b5c02..b604c2ce37a58920c7d7cc322a76c644888a2d5f
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -21,6 +21,7 @@
+ mod cell_evidence;
+ mod cell_fence;
+ mod cell_head;
++mod cell_head_analysis;
+ mod cell_head_codec;
+ mod cell_inference;
+ mod cell_journal;
+@@ -84,6 +85,10 @@
+ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
+ pub use cell_head::MAX_CELL_HEAD_Q24_V1;
+ pub use cell_head::canonical_cell_head_digest_v1;
++pub use cell_head_analysis::CellHeadAnalysisErrorV1;
++pub use cell_head_analysis::CellHeadPairBoundsV1;
++pub use cell_head_analysis::CellHeadRowBoundsV1;
++pub use cell_head_analysis::analyze_cell_head_pair_v1;
+ pub use cell_head_codec::CellHeadDecodeErrorV1;
+ pub use cell_head_codec::decode_cell_head_canonical_v1;
+ pub use cell_inference::CellInferenceReadbackPortV1;
+diff --git a/codex-rs/hepta-neuron/src/shared_encoder.rs b/codex-rs/hepta-neuron/src/shared_encoder.rs
+index de693d7e60bbee25ce132f63c6c93d643e65f5a7..be0b3f9702ae6362df97235196f04edc4ea0bcea
+--- a/codex-rs/hepta-neuron/src/shared_encoder.rs
++++ b/codex-rs/hepta-neuron/src/shared_encoder.rs
+@@ -6,7 +6,7 @@
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
+-const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
++pub(crate) const MAX_SHARED_FEATURE_Q24: i64 = 8 * (1_i64 << 24);
+ 
+ pub const MAX_SHARED_ENCODER_CELLS_V1: usize = 4_096;
+ pub const MAX_SHARED_ENCODER_FEATURES_V1: usize = 4_096;

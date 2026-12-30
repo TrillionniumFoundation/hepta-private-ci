@@ -18,6 +18,7 @@ Cell 架构支持递归改进的条件、干细胞与七个功能族如何划分
 | 指定模型代际消费 | PredictBound 比较实际 resident 的完整 pin；身份不符后旧句柄不能重新使用 | [production_cell_identity](production_cell_identity/)；280/280，另一次同 case 定向观察 |
 | 不可变 head 参数候选 | typed 坐标、精确 Q32→Q24、基摘要/下一代/范围检查，实际 evaluate 消费 | [cell_head_materializer](cell_head_materializer/MATERIALIZER_REVIEW_ZH.md)；两 crate 503/503 |
 | canonical head 解码 | 严格外部摘要与 wire 边界，回到原构造器；解码结果实际 evaluate，旧代 batch 被拒绝 | [cell_head_codec](cell_head_codec/)；修正轮 510/510，207 个结构畸形输入零分配探针 |
+| 两代 head 数值分析 | 保留真实双方身份，返回全盒精确行端点、参数差界与输出范围合取；实际解码候选被分析 | [cell_head_numeric_analysis_v1](cell_head_numeric_analysis_v1/HEAD_NUMERIC_REVIEW_ZH.md)；两 crate 517/517 |
 | 格式识别 | JSON 证据不再送入 Starlark formatter；错误 Starlark 继续失败 | [format_json_evidence_v1](format_json_evidence_v1/README_ZH.md) |
 | Windows checkout | 在 checkout 前启用 Git 长路径，并显式使用 runner.temp 工作目录 | [windows_checkout_longpaths](windows_checkout_longpaths/) |
 
