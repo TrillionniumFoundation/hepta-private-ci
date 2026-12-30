@@ -12,6 +12,15 @@ nonlinear errors. The kernel does not estimate or establish those bounds.
 Its acceptance rule is a strictly positive, finite, conservatively rounded
 lower bound on the expression for the five represented binary64 inputs.
 
+To transfer this result to an actual model step, the supplied `p` must itself
+be a valid lower bound on the intended predicted decrease, and `r` must be a
+valid upper bound on the intended norm (or their approximation errors must
+be charged separately). Rounding only this final expression does not bound
+errors from a preceding BLAS solve or norm computation. The companion
+`bounded_quadratic.assess_step` therefore keeps `assumptions_verified=false`
+and `interval_rounding_verified=false`; its ordinary F64 diagnostics are
+not an end-to-end interval computation.
+
 ## Native implementation
 
 `build_decline.py` composes the pinned HIA R50 software binary64 reference
