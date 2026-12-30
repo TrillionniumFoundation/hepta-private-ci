@@ -1,0 +1,82 @@
+{
+  "scope": "post-hoc, two real recordings and two real images per identity; synthetic linkage",
+  "prior_sha256": "891a4ebbfa6a84b49714b403ce59639dbbc63792d5a69c56079ab4d2ab8ee3db",
+  "runner_sha256": "cf24fc2463d3163e8dca01e6cd598b20bb46c875dd01dc3b84cd11fa61b29c60",
+  "prior_reproduced": true,
+  "physical_devices": 0,
+  "first_and_second_pairs": 600,
+  "stats": {
+    "requested": 61,
+    "confirmed_readbacks": 41,
+    "corruptions_rejected": 82
+  },
+  "scores": {
+    "same_capture": {
+      "matched": 60,
+      "unmatched": 540,
+      "correct_match": 38,
+      "wrong_digit_on_match": 0,
+      "held_on_match": 22,
+      "unmatched_false_proposals": 23,
+      "unmatched_false_rate": 0.04259259259259259,
+      "issued": 61,
+      "correct_share_when_issued": 0.6229508196721312,
+      "balanced_score": 0.7953703703703704
+    },
+    "new_voice": {
+      "matched": 60,
+      "unmatched": 540,
+      "correct_match": 33,
+      "wrong_digit_on_match": 0,
+      "held_on_match": 27,
+      "unmatched_false_proposals": 13,
+      "unmatched_false_rate": 0.024074074074074074,
+      "issued": 46,
+      "correct_share_when_issued": 0.717391304347826,
+      "balanced_score": 0.762962962962963
+    },
+    "new_image": {
+      "matched": 60,
+      "unmatched": 540,
+      "correct_match": 37,
+      "wrong_digit_on_match": 0,
+      "held_on_match": 23,
+      "unmatched_false_proposals": 17,
+      "unmatched_false_rate": 0.03148148148148148,
+      "issued": 54,
+      "correct_share_when_issued": 0.6851851851851852,
+      "balanced_score": 0.7925925925925926
+    },
+    "both_fresh": {
+      "matched": 60,
+      "unmatched": 540,
+      "correct_match": 32,
+      "wrong_digit_on_match": 0,
+      "held_on_match": 28,
+      "unmatched_false_proposals": 9,
+      "unmatched_false_rate": 0.016666666666666666,
+      "issued": 41,
+      "correct_share_when_issued": 0.7804878048780488,
+      "balanced_score": 0.7583333333333333
+    },
+    "misrouted_voice": {
+      "matched": 60,
+      "unmatched": 540,
+      "correct_match": 1,
+      "wrong_digit_on_match": 0,
+      "held_on_match": 59,
+      "unmatched_false_proposals": 0,
+      "unmatched_false_rate": 0.0,
+      "issued": 1,
+      "correct_share_when_issued": 1.0,
+      "balanced_score": 0.5083333333333333
+    }
+  },
+  "result_sha256": {
+    "same_capture": "55cbd092d4cbff05c1c83b9ebad86442b66a9f6a00d44e30025935e4f8e92795",
+    "new_voice": "2c9b5123373b2b19c6432d385af74365b555bca570f4d66fa26f57e07e4e2cd8",
+    "new_image": "f6b59c278edcce9d1a3ecdcbcc0310e52bb32322c7b825f087620c30080961d9",
+    "both_fresh": "621eb27c95c7660ffc4534d1251f79e685e6858e015cae08efe39d4191b08336",
+    "misrouted_voice": "ee4c2cd5a79636cd98e29387c063821bcf486d760ffd88297475753b5a942ef4"
+  }
+}

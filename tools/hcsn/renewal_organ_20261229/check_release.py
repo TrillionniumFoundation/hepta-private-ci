@@ -278,6 +278,32 @@ def check():
             evidence["codec69"]["wrong_symbols"] == 34 and not evidence["codec69"]["labels_changed"]
             and evidence["shuffle"]["correct"] == 209 and evidence["reset"]["correct"] == 341,
             "compacted language")
+    multi = records["multimemory"]
+    require(multi["parent"] == compact["parent"] and
+            multi["six_lane_control"]["exact_terminal_collisions"] == 224 and
+            multi["interventions"]["same_suffix_after_boundary_swap"] == 1024 and
+            all(multi["replay"][n]["fp32_unseen"]["exact"] == correct and
+                multi["replay"][n]["native_unseen"]["exact"] == 256 and
+                multi["replay"][n]["time64_unseen"]["exact"] == 256 for n,correct in
+                (("3",226),("4",212))), "multiple events")
+    cross = records["cross_organ"]
+    more = records["cross_organ_recheck"]
+    require(not cross["physical_devices"] and cross["prespecified_sha256"] == sha("cross_organ_protocol.json")
+            and all(sha(k) == v for k,v in cross["source_sha256"].items())
+            and cross["scores"]["primary"]["correct_match"] == 80 and
+            cross["checks"]["primary_proposals_read_back"] == 123 and
+            cross["checks"]["primary_vs_geometry_changed"] == 0 and
+            more["prior_sha256"] == sha("cross_organ.json") and more["prior_reproduced"] and
+            more["scores"]["both_fresh"]["correct_match"] == 32, "joint proposals")
+    guard = records["action_guard_results"]
+    core = guard["summary"]["selective"]["core"]
+    require(all(sha(k)==v for k,v in guard["guard_and_tests"].items()) and
+            guard["script_sha256"] == sha("action_guard_eval.py") and
+            guard["judge_sha256"] == sha("home_risk.py") and
+            guard["checked"]["n"] == 9960 and not guard["real_authorization"]["approvals"]
+            and core["before"]["wrong"] == 124 and core["screened"]["wrong"] == 1 and
+            core["blocked"]["correct"] == 1709 and core["screened"]["proposed"] == 132 and
+            guard["real_authorization"]["executed_actions"] == 0, "proposal scope")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

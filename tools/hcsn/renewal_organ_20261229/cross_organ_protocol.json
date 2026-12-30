@@ -1,0 +1,11 @@
+{
+  "task": "Offline digit proposal or HOLD. Propose d only when an unseen spoken query and a handwritten target both denote d.",
+  "assembly": "Each FSDD temporal_extra recording is paired using its digit metadata with a distinct optdigits.tes card. For each FSDD temporal_span query, remove all reference cards of its speaker. This yields 100 enrollment examples per query, 5 speakers. Each of 6 speakers by 2 repetitions forms one 10 spoken by 10 optdigits.tra image block. No query labels passed into encoder or decision.",
+  "data_use": "Existing recordings and handwriting sets, artificially paired. Reference memory is semantically supervised through card alignment. No fitting and no claim of unseen corpora. Selection order uses fixed hash keys, excluding pixel duplicates.",
+  "acoustic_weights": "8 kHz, 25 ms x 10 ms stride, relative -32 dB energy trim, preemphasis 0.97, Hamming, 256 FFT, 24 mel triangles 60-3800 Hz, log floor 1e-10, DCT coefficients 1 through 13, subtract half temporal mean. Delta at +/-2, concatenate 1:2:2 static/delta/delta2 then L2 normalize. Symmetric DTW diagonal cost twice 1-cos, other steps 1-cos, divide by m+n. Top 7 reference votes weighted exp(-(D-min)/0.03).",
+  "visual_weights": "Existing 0.1B PERC first-generation field on real 8 x 8 pixels for all cards and targets. Never one-hot encode dataset labels for the primary.",
+  "proposal": "Store both modalities in distinct banks via native HIA Q38. Fixed diagonal 10x10x11 multimodal selector, HOLD on missing/tied/disagreeing observations. Read back both synthetic sound and displayed proposal independently; test swapped tone and blank display rejection.",
+  "arms": ["primary","image_only","voice_only","hold","mismatched_support_cards","shifted_voice_query","reset_between","host_same_gate","direct_geometric_control"],
+  "primary_score": "0.5*(correct digit on 120 matched pairs / 120 + held on 1080 unmatched pairs / 1080). Report matched misproposal, false agreement on unmatched, proposal precision, speaker-level dispersion, and order reversal. All outputs are proposals only.",
+  "no_selection": "Use every fixed recording and every assembled pair. No parameter selection on results."
+}

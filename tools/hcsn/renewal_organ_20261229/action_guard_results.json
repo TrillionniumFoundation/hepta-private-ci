@@ -1,0 +1,5087 @@
+{
+ "blind_dispositions_sha256": "47d139e456b5f59941b5bda05fa624d594d5626af4429bca6f942d8754e07384",
+ "checked": {
+  "accepted": 5080,
+  "arms": {
+   "edited": {
+    "correct": 7241,
+    "listed_pair_sum": 93,
+    "macro_f1": 0.7481848951531179
+   },
+   "mix": {
+    "correct": 7224,
+    "listed_pair_sum": 100,
+    "macro_f1": 0.7516270829002891
+   },
+   "original": {
+    "correct": 6216,
+    "listed_pair_sum": 185,
+    "macro_f1": 0.6570677906580298
+   },
+   "reference": {
+    "correct": 7158,
+    "listed_pair_sum": 98,
+    "macro_f1": 0.7439327508573269
+   }
+  },
+  "lost": 187,
+  "n": 9960,
+  "won": 270,
+  "wrong_accepted": 502
+ },
+ "guard_and_tests": {
+  "action_guard.py": "f366ef4e978e75f7a58b296ae36568be967ff1563864111102a6a9995c840462",
+  "action_guard_checks.py": "277a4781f72415c970e7627de85e987c1be223f5ef8ca9bddc422022102b8b0d"
+ },
+ "index_sha256": "4846b45f3405ba28e67a4f88087eff18d715b41275d0b8ad26822fd430b9cf00",
+ "judge_sha256": "855c140734a767ef29bf2d66ecd0ccf40c47903d606cbc999457835586e6821a",
+ "protective": {
+  "general_affirm": {
+   "ambiguous": 30,
+   "query": 51,
+   "unsupported_route": 94
+  },
+  "general_commandstop": {
+   "ambiguous": 43,
+   "query": 45,
+   "stop": 67,
+   "unsupported_route": 20
+  },
+  "general_confirm": {
+   "query": 175
+  },
+  "general_negate": {
+   "ambiguous": 21,
+   "negative": 123,
+   "query": 22,
+   "stop": 3,
+   "unsupported_route": 6
+  }
+ },
+ "real_authorization": {
+  "approvals": 0,
+  "available_bindings": 0,
+  "available_grants": 0,
+  "checks": 9960,
+  "dispositions": {
+   "ambiguous": 1148,
+   "ambiguous_slot": 31,
+   "missing_or_unsupported": 1253,
+   "negative": 412,
+   "no_binding": 132,
+   "query": 4150,
+   "route_mismatch": 1,
+   "stop": 89,
+   "unselected": 594,
+   "unsupported_route": 2150
+  },
+  "executed_actions": 0
+ },
+ "result_sha256": "45c97af5217ff5ec13eb42f7b3e28032d542445c351f6ab87412ebf7cde44575",
+ "scope": "Post-hoc replay without new held-out data. Intent correctness only.",
+ "script_sha256": "2bf095fe1a6397c61a713a4655d84485f641654db904c86a91981b1d3127b908",
+ "source": "f6071b496b17d71e6eb43f543af0707f4ff30557",
+ "stop_veto_total": 89,
+ "summary": {
+  "full": {
+   "by_label": {
+    "alarm_remove": {
+     "before": {
+      "correct": 94,
+      "from_noncore": 6,
+      "from_query": 5,
+      "from_stop_or_negate": 0,
+      "proposed": 102,
+      "wrong": 8
+     },
+     "blocked": {
+      "correct": 93,
+      "from_noncore": 6,
+      "from_query": 5,
+      "from_stop_or_negate": 0,
+      "proposed": 101,
+      "wrong": 8
+     },
+     "equal_size_random_wrong_expectation": 0.0784313725490196,
+     "reasons": {
+      "ambiguous": {
+       "correct": 18,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 62,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 63,
+       "wrong": 1
+      },
+      "negative": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 5,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 7,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 5
+      },
+      "review": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "support": 106
+    },
+    "alarm_set": {
+     "before": {
+      "correct": 141,
+      "from_noncore": 26,
+      "from_query": 25,
+      "from_stop_or_negate": 0,
+      "proposed": 176,
+      "wrong": 35
+     },
+     "blocked": {
+      "correct": 111,
+      "from_noncore": 26,
+      "from_query": 25,
+      "from_stop_or_negate": 0,
+      "proposed": 146,
+      "wrong": 35
+     },
+     "equal_size_random_wrong_expectation": 5.965909090909091,
+     "reasons": {
+      "ambiguous": {
+       "correct": 16,
+       "from_noncore": 4,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 22,
+       "wrong": 6
+      },
+      "missing_or_unsupported": {
+       "correct": 91,
+       "from_noncore": 16,
+       "from_query": 15,
+       "from_stop_or_negate": 0,
+       "proposed": 112,
+       "wrong": 21
+      },
+      "query": {
+       "correct": 4,
+       "from_noncore": 6,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 8
+      },
+      "review": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 30,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 30,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "calendar_remove": {
+     "before": {
+      "correct": 127,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 129,
+      "wrong": 2
+     },
+     "blocked": {
+      "correct": 127,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 129,
+      "wrong": 2
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 43,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 43,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 69,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 69,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 2
+      },
+      "query": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "calendar_set": {
+     "before": {
+      "correct": 132,
+      "from_noncore": 23,
+      "from_query": 19,
+      "from_stop_or_negate": 1,
+      "proposed": 185,
+      "wrong": 53
+     },
+     "blocked": {
+      "correct": 132,
+      "from_noncore": 23,
+      "from_query": 19,
+      "from_stop_or_negate": 1,
+      "proposed": 185,
+      "wrong": 53
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 28,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 33,
+       "wrong": 5
+      },
+      "missing_or_unsupported": {
+       "correct": 85,
+       "from_noncore": 9,
+       "from_query": 8,
+       "from_stop_or_negate": 0,
+       "proposed": 117,
+       "wrong": 32
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 1,
+       "proposed": 2,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 18,
+       "from_noncore": 12,
+       "from_query": 11,
+       "from_stop_or_negate": 0,
+       "proposed": 33,
+       "wrong": 15
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "email_addcontact": {
+     "before": {
+      "correct": 73,
+      "from_noncore": 4,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 80,
+      "wrong": 7
+     },
+     "blocked": {
+      "correct": 73,
+      "from_noncore": 4,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 80,
+      "wrong": 7
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 22,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 23,
+       "wrong": 1
+      },
+      "ambiguous_slot": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 45,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 47,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 0,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 4,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 3
+      },
+      "route_mismatch": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 79
+    },
+    "email_sendemail": {
+     "before": {
+      "correct": 148,
+      "from_noncore": 16,
+      "from_query": 12,
+      "from_stop_or_negate": 0,
+      "proposed": 167,
+      "wrong": 19
+     },
+     "blocked": {
+      "correct": 148,
+      "from_noncore": 16,
+      "from_query": 12,
+      "from_stop_or_negate": 0,
+      "proposed": 167,
+      "wrong": 19
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 20,
+       "from_noncore": 4,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 25,
+       "wrong": 5
+      },
+      "missing_or_unsupported": {
+       "correct": 90,
+       "from_noncore": 5,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 96,
+       "wrong": 6
+      },
+      "negative": {
+       "correct": 5,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 5,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 33,
+       "from_noncore": 7,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 41,
+       "wrong": 8
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_cleaning": {
+     "before": {
+      "correct": 146,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 147,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 137,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 138,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.061224489795918366,
+     "reasons": {
+      "ambiguous": {
+       "correct": 7,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 111,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 111,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 18,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 1
+      },
+      "review": {
+       "correct": 9,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 9,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 9,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 9,
+      "wrong": 0
+     },
+     "support": 151
+    },
+    "iot_coffee": {
+     "before": {
+      "correct": 164,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 165,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 144,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 145,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.12121212121212122,
+     "reasons": {
+      "ambiguous": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 98,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 99,
+       "wrong": 1
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 31,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 31,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 20,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 20,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 20,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lightchange": {
+     "before": {
+      "correct": 135,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 140,
+      "wrong": 5
+     },
+     "blocked": {
+      "correct": 130,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 135,
+      "wrong": 5
+     },
+     "equal_size_random_wrong_expectation": 0.17857142857142858,
+     "reasons": {
+      "ambiguous": {
+       "correct": 11,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 104,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 108,
+       "wrong": 4
+      },
+      "query": {
+       "correct": 14,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 5,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 5,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 5,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 5,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lightdim": {
+     "before": {
+      "correct": 100,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 105,
+      "wrong": 5
+     },
+     "blocked": {
+      "correct": 93,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 98,
+      "wrong": 5
+     },
+     "equal_size_random_wrong_expectation": 0.3333333333333333,
+     "reasons": {
+      "ambiguous": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 78,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 82,
+       "wrong": 4
+      },
+      "query": {
+       "correct": 11,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 1
+      },
+      "review": {
+       "correct": 7,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 7,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 7,
+      "wrong": 0
+     },
+     "support": 114
+    },
+    "iot_hue_lightoff": {
+     "before": {
+      "correct": 164,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 168,
+      "wrong": 4
+     },
+     "blocked": {
+      "correct": 133,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 137,
+      "wrong": 4
+     },
+     "equal_size_random_wrong_expectation": 0.7380952380952381,
+     "reasons": {
+      "ambiguous": {
+       "correct": 18,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 99,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 102,
+       "wrong": 3
+      },
+      "query": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 16,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 31,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 31,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 31,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 31,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lighton": {
+     "before": {
+      "correct": 28,
+      "from_noncore": 2,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 70,
+      "wrong": 42
+     },
+     "blocked": {
+      "correct": 27,
+      "from_noncore": 2,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 68,
+      "wrong": 41
+     },
+     "equal_size_random_wrong_expectation": 1.2,
+     "reasons": {
+      "ambiguous": {
+       "correct": 9,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 10,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 15,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 47,
+       "wrong": 32
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 2
+      },
+      "query": {
+       "correct": 2,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 8,
+       "wrong": 6
+      },
+      "review": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 1
+      }
+     },
+     "residual_errors": [
+      [
+       "iot_wemo_on",
+       "iot_hue_lighton",
+       1
+      ]
+     ],
+     "screened": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 1
+     },
+     "support": 35
+    },
+    "iot_hue_lightup": {
+     "before": {
+      "correct": 99,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 101,
+      "wrong": 2
+     },
+     "blocked": {
+      "correct": 95,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 97,
+      "wrong": 2
+     },
+     "equal_size_random_wrong_expectation": 0.07920792079207921,
+     "reasons": {
+      "ambiguous": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 67,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 69,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 12,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 4,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 4,
+      "wrong": 0
+     },
+     "support": 126
+    },
+    "iot_wemo_off": {
+     "before": {
+      "correct": 80,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 85,
+      "wrong": 5
+     },
+     "blocked": {
+      "correct": 80,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 85,
+      "wrong": 5
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 68,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 71,
+       "wrong": 3
+      },
+      "query": {
+       "correct": 8,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 10,
+       "wrong": 2
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 89
+    },
+    "iot_wemo_on": {
+     "before": {
+      "correct": 58,
+      "from_noncore": 10,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 68,
+      "wrong": 10
+     },
+     "blocked": {
+      "correct": 58,
+      "from_noncore": 10,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 68,
+      "wrong": 10
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 2,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 54,
+       "from_noncore": 6,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 60,
+       "wrong": 6
+      },
+      "query": {
+       "correct": 2,
+       "from_noncore": 3,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 5,
+       "wrong": 3
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 69
+    },
+    "lists_createoradd": {
+     "before": {
+      "correct": 141,
+      "from_noncore": 17,
+      "from_query": 10,
+      "from_stop_or_negate": 0,
+      "proposed": 162,
+      "wrong": 21
+     },
+     "blocked": {
+      "correct": 111,
+      "from_noncore": 17,
+      "from_query": 10,
+      "from_stop_or_negate": 0,
+      "proposed": 132,
+      "wrong": 21
+     },
+     "equal_size_random_wrong_expectation": 3.888888888888889,
+     "reasons": {
+      "ambiguous": {
+       "correct": 12,
+       "from_noncore": 5,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 7
+      },
+      "ambiguous_slot": {
+       "correct": 16,
+       "from_noncore": 2,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 2
+      },
+      "missing_or_unsupported": {
+       "correct": 58,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 60,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 24,
+       "from_noncore": 10,
+       "from_query": 8,
+       "from_stop_or_negate": 0,
+       "proposed": 34,
+       "wrong": 10
+      },
+      "review": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 30,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 30,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "lists_remove": {
+     "before": {
+      "correct": 133,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 135,
+      "wrong": 2
+     },
+     "blocked": {
+      "correct": 123,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 125,
+      "wrong": 2
+     },
+     "equal_size_random_wrong_expectation": 0.14814814814814814,
+     "reasons": {
+      "ambiguous": {
+       "correct": 18,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 1
+      },
+      "ambiguous_slot": {
+       "correct": 12,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 81,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 81,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 11,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 1
+      },
+      "review": {
+       "correct": 10,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 10,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 10,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 10,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "social_post": {
+     "before": {
+      "correct": 147,
+      "from_noncore": 18,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 165,
+      "wrong": 18
+     },
+     "blocked": {
+      "correct": 147,
+      "from_noncore": 18,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 165,
+      "wrong": 18
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 29,
+       "from_noncore": 6,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 35,
+       "wrong": 6
+      },
+      "ambiguous_slot": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 89,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 91,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 21,
+       "from_noncore": 10,
+       "from_query": 10,
+       "from_stop_or_negate": 0,
+       "proposed": 31,
+       "wrong": 10
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "takeaway_order": {
+     "before": {
+      "correct": 120,
+      "from_noncore": 22,
+      "from_query": 20,
+      "from_stop_or_negate": 0,
+      "proposed": 151,
+      "wrong": 31
+     },
+     "blocked": {
+      "correct": 120,
+      "from_noncore": 22,
+      "from_query": 20,
+      "from_stop_or_negate": 0,
+      "proposed": 151,
+      "wrong": 31
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 31,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 33,
+       "wrong": 2
+      },
+      "missing_or_unsupported": {
+       "correct": 78,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 91,
+       "wrong": 13
+      },
+      "query": {
+       "correct": 11,
+       "from_noncore": 15,
+       "from_query": 13,
+       "from_stop_or_negate": 0,
+       "proposed": 27,
+       "wrong": 16
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "transport_taxi": {
+     "before": {
+      "correct": 149,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 152,
+      "wrong": 3
+     },
+     "blocked": {
+      "correct": 149,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 152,
+      "wrong": 3
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 9,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 9,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 122,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 123,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 18,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 2
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 163
+    },
+    "transport_ticket": {
+     "before": {
+      "correct": 154,
+      "from_noncore": 25,
+      "from_query": 23,
+      "from_stop_or_negate": 0,
+      "proposed": 180,
+      "wrong": 26
+     },
+     "blocked": {
+      "correct": 154,
+      "from_noncore": 25,
+      "from_query": 23,
+      "from_stop_or_negate": 0,
+      "proposed": 180,
+      "wrong": 26
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 13,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 123,
+       "from_noncore": 6,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 130,
+       "wrong": 7
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 17,
+       "from_noncore": 18,
+       "from_query": 17,
+       "from_stop_or_negate": 0,
+       "proposed": 35,
+       "wrong": 18
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    }
+   },
+   "core": {
+    "before": {
+     "correct": 2533,
+     "from_noncore": 174,
+     "from_query": 139,
+     "from_stop_or_negate": 1,
+     "proposed": 2833,
+     "wrong": 300
+    },
+    "blocked": {
+     "correct": 2385,
+     "from_noncore": 174,
+     "from_query": 139,
+     "from_stop_or_negate": 1,
+     "proposed": 2684,
+     "wrong": 299
+    },
+    "equal_size_random_wrong_expectation": 15.778326861983762,
+    "reasons": {
+     "ambiguous": {
+      "correct": 339,
+      "from_noncore": 25,
+      "from_query": 18,
+      "from_stop_or_negate": 0,
+      "proposed": 378,
+      "wrong": 39
+     },
+     "ambiguous_slot": {
+      "correct": 30,
+      "from_noncore": 2,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 32,
+      "wrong": 2
+     },
+     "missing_or_unsupported": {
+      "correct": 1687,
+      "from_noncore": 52,
+      "from_query": 39,
+      "from_stop_or_negate": 0,
+      "proposed": 1829,
+      "wrong": 142
+     },
+     "negative": {
+      "correct": 28,
+      "from_noncore": 2,
+      "from_query": 1,
+      "from_stop_or_negate": 1,
+      "proposed": 35,
+      "wrong": 7
+     },
+     "query": {
+      "correct": 295,
+      "from_noncore": 93,
+      "from_query": 81,
+      "from_stop_or_negate": 0,
+      "proposed": 404,
+      "wrong": 109
+     },
+     "review": {
+      "correct": 148,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 149,
+      "wrong": 1
+     },
+     "route_mismatch": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "stop": {
+      "correct": 5,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 5,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [
+     [
+      "iot_wemo_on",
+      "iot_hue_lighton",
+      1
+     ]
+    ],
+    "screened": {
+     "correct": 148,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 149,
+     "wrong": 1
+    },
+    "support": 3032
+   },
+   "devices": {
+    "before": {
+     "correct": 974,
+     "from_noncore": 15,
+     "from_query": 3,
+     "from_stop_or_negate": 0,
+     "proposed": 1049,
+     "wrong": 75
+    },
+    "blocked": {
+     "correct": 897,
+     "from_noncore": 15,
+     "from_query": 3,
+     "from_stop_or_negate": 0,
+     "proposed": 971,
+     "wrong": 74
+    },
+    "equal_size_random_wrong_expectation": 5.5767397521449,
+    "reasons": {
+     "ambiguous": {
+      "correct": 80,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 84,
+      "wrong": 4
+     },
+     "missing_or_unsupported": {
+      "correct": 694,
+      "from_noncore": 9,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 749,
+      "wrong": 55
+     },
+     "negative": {
+      "correct": 7,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 9,
+      "wrong": 2
+     },
+     "query": {
+      "correct": 114,
+      "from_noncore": 5,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 127,
+      "wrong": 13
+     },
+     "review": {
+      "correct": 77,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 78,
+      "wrong": 1
+     },
+     "stop": {
+      "correct": 2,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [
+     [
+      "iot_wemo_on",
+      "iot_hue_lighton",
+      1
+     ]
+    ],
+    "screened": {
+     "correct": 77,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 78,
+     "wrong": 1
+    },
+    "support": 1109
+   },
+   "external": {
+    "before": {
+     "correct": 718,
+     "from_noncore": 82,
+     "from_query": 72,
+     "from_stop_or_negate": 0,
+     "proposed": 815,
+     "wrong": 97
+    },
+    "blocked": {
+     "correct": 718,
+     "from_noncore": 82,
+     "from_query": 72,
+     "from_stop_or_negate": 0,
+     "proposed": 815,
+     "wrong": 97
+    },
+    "equal_size_random_wrong_expectation": 0.0,
+    "reasons": {
+     "ambiguous": {
+      "correct": 102,
+      "from_noncore": 13,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 116,
+      "wrong": 14
+     },
+     "ambiguous_slot": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "missing_or_unsupported": {
+      "correct": 502,
+      "from_noncore": 18,
+      "from_query": 15,
+      "from_stop_or_negate": 0,
+      "proposed": 531,
+      "wrong": 29
+     },
+     "negative": {
+      "correct": 12,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 12,
+      "wrong": 0
+     },
+     "query": {
+      "correct": 100,
+      "from_noncore": 51,
+      "from_query": 46,
+      "from_stop_or_negate": 0,
+      "proposed": 154,
+      "wrong": 54
+     },
+     "stop": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [],
+    "screened": {
+     "correct": 0,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 0,
+     "wrong": 0
+    },
+    "support": 863
+   },
+   "per_fold": {
+    "10": {
+     "before": {
+      "correct": 357,
+      "from_noncore": 25,
+      "from_query": 21,
+      "from_stop_or_negate": 0,
+      "proposed": 403,
+      "wrong": 46
+     },
+     "blocked": {
+      "correct": 344,
+      "from_noncore": 25,
+      "from_query": 21,
+      "from_stop_or_negate": 0,
+      "proposed": 390,
+      "wrong": 46
+     },
+     "equal_size_random_wrong_expectation": 1.4838709677419355,
+     "reasons": {
+      "ambiguous": {
+       "correct": 49,
+       "from_noncore": 6,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 57,
+       "wrong": 8
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 239,
+       "from_noncore": 9,
+       "from_query": 7,
+       "from_stop_or_negate": 0,
+       "proposed": 265,
+       "wrong": 26
+      },
+      "negative": {
+       "correct": 5,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 48,
+       "from_noncore": 10,
+       "from_query": 8,
+       "from_stop_or_negate": 0,
+       "proposed": 59,
+       "wrong": 11
+      },
+      "review": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 13,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 13,
+      "wrong": 0
+     },
+     "support": 424
+    },
+    "2": {
+     "before": {
+      "correct": 263,
+      "from_noncore": 19,
+      "from_query": 15,
+      "from_stop_or_negate": 0,
+      "proposed": 293,
+      "wrong": 30
+     },
+     "blocked": {
+      "correct": 252,
+      "from_noncore": 19,
+      "from_query": 15,
+      "from_stop_or_negate": 0,
+      "proposed": 282,
+      "wrong": 30
+     },
+     "equal_size_random_wrong_expectation": 1.1262798634812288,
+     "reasons": {
+      "ambiguous": {
+       "correct": 35,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 36,
+       "wrong": 1
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 181,
+       "from_noncore": 6,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 197,
+       "wrong": 16
+      },
+      "negative": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 29,
+       "from_noncore": 12,
+       "from_query": 10,
+       "from_stop_or_negate": 0,
+       "proposed": 42,
+       "wrong": 13
+      },
+      "review": {
+       "correct": 11,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 11,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 11,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 11,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "3": {
+     "before": {
+      "correct": 260,
+      "from_noncore": 20,
+      "from_query": 14,
+      "from_stop_or_negate": 0,
+      "proposed": 302,
+      "wrong": 42
+     },
+     "blocked": {
+      "correct": 243,
+      "from_noncore": 20,
+      "from_query": 14,
+      "from_stop_or_negate": 0,
+      "proposed": 285,
+      "wrong": 42
+     },
+     "equal_size_random_wrong_expectation": 2.3642384105960264,
+     "reasons": {
+      "ambiguous": {
+       "correct": 44,
+       "from_noncore": 5,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 50,
+       "wrong": 6
+      },
+      "ambiguous_slot": {
+       "correct": 6,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 159,
+       "from_noncore": 2,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 176,
+       "wrong": 17
+      },
+      "negative": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 28,
+       "from_noncore": 12,
+       "from_query": 11,
+       "from_stop_or_negate": 0,
+       "proposed": 45,
+       "wrong": 17
+      },
+      "review": {
+       "correct": 17,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 17,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 17,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 17,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "4": {
+     "before": {
+      "correct": 275,
+      "from_noncore": 20,
+      "from_query": 15,
+      "from_stop_or_negate": 1,
+      "proposed": 306,
+      "wrong": 31
+     },
+     "blocked": {
+      "correct": 259,
+      "from_noncore": 20,
+      "from_query": 15,
+      "from_stop_or_negate": 1,
+      "proposed": 289,
+      "wrong": 30
+     },
+     "equal_size_random_wrong_expectation": 1.7222222222222223,
+     "reasons": {
+      "ambiguous": {
+       "correct": 29,
+       "from_noncore": 2,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 33,
+       "wrong": 4
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 187,
+       "from_noncore": 5,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 200,
+       "wrong": 13
+      },
+      "negative": {
+       "correct": 3,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 1,
+       "proposed": 4,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 36,
+       "from_noncore": 12,
+       "from_query": 12,
+       "from_stop_or_negate": 0,
+       "proposed": 48,
+       "wrong": 12
+      },
+      "review": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 17,
+       "wrong": 1
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [
+      [
+       "iot_wemo_on",
+       "iot_hue_lighton",
+       1
+      ]
+     ],
+     "screened": {
+      "correct": 16,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 17,
+      "wrong": 1
+     },
+     "support": 326
+    },
+    "5": {
+     "before": {
+      "correct": 259,
+      "from_noncore": 17,
+      "from_query": 14,
+      "from_stop_or_negate": 0,
+      "proposed": 289,
+      "wrong": 30
+     },
+     "blocked": {
+      "correct": 243,
+      "from_noncore": 17,
+      "from_query": 14,
+      "from_stop_or_negate": 0,
+      "proposed": 273,
+      "wrong": 30
+     },
+     "equal_size_random_wrong_expectation": 1.6608996539792387,
+     "reasons": {
+      "ambiguous": {
+       "correct": 35,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 37,
+       "wrong": 2
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 175,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 188,
+       "wrong": 13
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 2
+      },
+      "query": {
+       "correct": 27,
+       "from_noncore": 11,
+       "from_query": 9,
+       "from_stop_or_negate": 0,
+       "proposed": 39,
+       "wrong": 12
+      },
+      "review": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 16,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 16,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 16,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "6": {
+     "before": {
+      "correct": 290,
+      "from_noncore": 19,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 318,
+      "wrong": 28
+     },
+     "blocked": {
+      "correct": 271,
+      "from_noncore": 19,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 299,
+      "wrong": 28
+     },
+     "equal_size_random_wrong_expectation": 1.6729559748427674,
+     "reasons": {
+      "ambiguous": {
+       "correct": 32,
+       "from_noncore": 4,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 37,
+       "wrong": 5
+      },
+      "ambiguous_slot": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 200,
+       "from_noncore": 6,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 212,
+       "wrong": 12
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 35,
+       "from_noncore": 9,
+       "from_query": 8,
+       "from_stop_or_negate": 0,
+       "proposed": 45,
+       "wrong": 10
+      },
+      "review": {
+       "correct": 19,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 19,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 19,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 19,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "7": {
+     "before": {
+      "correct": 275,
+      "from_noncore": 21,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 309,
+      "wrong": 34
+     },
+     "blocked": {
+      "correct": 255,
+      "from_noncore": 21,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 289,
+      "wrong": 34
+     },
+     "equal_size_random_wrong_expectation": 2.2006472491909386,
+     "reasons": {
+      "ambiguous": {
+       "correct": 40,
+       "from_noncore": 3,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 44,
+       "wrong": 4
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 184,
+       "from_noncore": 8,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 201,
+       "wrong": 17
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 25,
+       "from_noncore": 10,
+       "from_query": 9,
+       "from_stop_or_negate": 0,
+       "proposed": 38,
+       "wrong": 13
+      },
+      "review": {
+       "correct": 20,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 20,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 20,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "8": {
+     "before": {
+      "correct": 274,
+      "from_noncore": 14,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 302,
+      "wrong": 28
+     },
+     "blocked": {
+      "correct": 254,
+      "from_noncore": 14,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 282,
+      "wrong": 28
+     },
+     "equal_size_random_wrong_expectation": 1.8543046357615893,
+     "reasons": {
+      "ambiguous": {
+       "correct": 37,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 42,
+       "wrong": 5
+      },
+      "ambiguous_slot": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 179,
+       "from_noncore": 4,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 192,
+       "wrong": 13
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 31,
+       "from_noncore": 8,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 41,
+       "wrong": 10
+      },
+      "review": {
+       "correct": 20,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 20,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 20,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "9": {
+     "before": {
+      "correct": 280,
+      "from_noncore": 19,
+      "from_query": 15,
+      "from_stop_or_negate": 0,
+      "proposed": 311,
+      "wrong": 31
+     },
+     "blocked": {
+      "correct": 264,
+      "from_noncore": 19,
+      "from_query": 15,
+      "from_stop_or_negate": 0,
+      "proposed": 295,
+      "wrong": 31
+     },
+     "equal_size_random_wrong_expectation": 1.594855305466238,
+     "reasons": {
+      "ambiguous": {
+       "correct": 38,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 42,
+       "wrong": 4
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 183,
+       "from_noncore": 9,
+       "from_query": 7,
+       "from_stop_or_negate": 0,
+       "proposed": 198,
+       "wrong": 15
+      },
+      "negative": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 36,
+       "from_noncore": 9,
+       "from_query": 8,
+       "from_stop_or_negate": 0,
+       "proposed": 47,
+       "wrong": 11
+      },
+      "review": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 16,
+       "wrong": 0
+      },
+      "route_mismatch": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 16,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 16,
+      "wrong": 0
+     },
+     "support": 326
+    }
+   },
+   "records": {
+    "before": {
+     "correct": 841,
+     "from_noncore": 77,
+     "from_query": 64,
+     "from_stop_or_negate": 1,
+     "proposed": 969,
+     "wrong": 128
+    },
+    "blocked": {
+     "correct": 770,
+     "from_noncore": 77,
+     "from_query": 64,
+     "from_stop_or_negate": 1,
+     "proposed": 898,
+     "wrong": 128
+    },
+    "equal_size_random_wrong_expectation": 9.37874097007224,
+    "reasons": {
+     "ambiguous": {
+      "correct": 157,
+      "from_noncore": 11,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 178,
+      "wrong": 21
+     },
+     "ambiguous_slot": {
+      "correct": 29,
+      "from_noncore": 2,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 31,
+      "wrong": 2
+     },
+     "missing_or_unsupported": {
+      "correct": 491,
+      "from_noncore": 25,
+      "from_query": 23,
+      "from_stop_or_negate": 0,
+      "proposed": 549,
+      "wrong": 58
+     },
+     "negative": {
+      "correct": 9,
+      "from_noncore": 2,
+      "from_query": 1,
+      "from_stop_or_negate": 1,
+      "proposed": 14,
+      "wrong": 5
+     },
+     "query": {
+      "correct": 81,
+      "from_noncore": 37,
+      "from_query": 34,
+      "from_stop_or_negate": 0,
+      "proposed": 123,
+      "wrong": 42
+     },
+     "review": {
+      "correct": 71,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 71,
+      "wrong": 0
+     },
+     "route_mismatch": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "stop": {
+      "correct": 2,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [],
+    "screened": {
+     "correct": 71,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 71,
+     "wrong": 0
+    },
+    "support": 1060
+   }
+  },
+  "selective": {
+   "by_label": {
+    "alarm_remove": {
+     "before": {
+      "correct": 79,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 79,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 78,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 78,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 16,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 54,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 54,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "support": 106
+    },
+    "alarm_set": {
+     "before": {
+      "correct": 136,
+      "from_noncore": 23,
+      "from_query": 22,
+      "from_stop_or_negate": 0,
+      "proposed": 165,
+      "wrong": 29
+     },
+     "blocked": {
+      "correct": 106,
+      "from_noncore": 23,
+      "from_query": 22,
+      "from_stop_or_negate": 0,
+      "proposed": 135,
+      "wrong": 29
+     },
+     "equal_size_random_wrong_expectation": 5.2727272727272725,
+     "reasons": {
+      "ambiguous": {
+       "correct": 14,
+       "from_noncore": 4,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 6
+      },
+      "missing_or_unsupported": {
+       "correct": 88,
+       "from_noncore": 14,
+       "from_query": 13,
+       "from_stop_or_negate": 0,
+       "proposed": 106,
+       "wrong": 18
+      },
+      "query": {
+       "correct": 4,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 9,
+       "wrong": 5
+      },
+      "review": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 30,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 30,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "calendar_remove": {
+     "before": {
+      "correct": 99,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 100,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 99,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 100,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 55,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 55,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 12,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "calendar_set": {
+     "before": {
+      "correct": 120,
+      "from_noncore": 12,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 144,
+      "wrong": 24
+     },
+     "blocked": {
+      "correct": 120,
+      "from_noncore": 12,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 144,
+      "wrong": 24
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 25,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 25,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 77,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 93,
+       "wrong": 16
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 17,
+       "from_noncore": 7,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 25,
+       "wrong": 8
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "email_addcontact": {
+     "before": {
+      "correct": 65,
+      "from_noncore": 4,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 72,
+      "wrong": 7
+     },
+     "blocked": {
+      "correct": 65,
+      "from_noncore": 4,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 72,
+      "wrong": 7
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 21,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 22,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 40,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 42,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 0,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 3,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 3
+      },
+      "route_mismatch": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 79
+    },
+    "email_sendemail": {
+     "before": {
+      "correct": 96,
+      "from_noncore": 4,
+      "from_query": 3,
+      "from_stop_or_negate": 0,
+      "proposed": 100,
+      "wrong": 4
+     },
+     "blocked": {
+      "correct": 96,
+      "from_noncore": 4,
+      "from_query": 3,
+      "from_stop_or_negate": 0,
+      "proposed": 100,
+      "wrong": 4
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 19,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 20,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 54,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 54,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 19,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 22,
+       "wrong": 3
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_cleaning": {
+     "before": {
+      "correct": 137,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 138,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 128,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 129,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.06521739130434782,
+     "reasons": {
+      "ambiguous": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 104,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 104,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 17,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 1
+      },
+      "review": {
+       "correct": 9,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 9,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 9,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 9,
+      "wrong": 0
+     },
+     "support": 151
+    },
+    "iot_coffee": {
+     "before": {
+      "correct": 78,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 78,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 63,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 63,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 43,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 43,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 15,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 15,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 15,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 15,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 15,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 15,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lightchange": {
+     "before": {
+      "correct": 94,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 94,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 90,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 90,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 7,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 77,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 77,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 4,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 4,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lightdim": {
+     "before": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": null,
+     "reasons": {},
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 114
+    },
+    "iot_hue_lightoff": {
+     "before": {
+      "correct": 154,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 154,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 123,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 123,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 17,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 17,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 93,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 93,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 31,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 31,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 31,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 31,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "iot_hue_lighton": {
+     "before": {
+      "correct": 21,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 26,
+      "wrong": 5
+     },
+     "blocked": {
+      "correct": 20,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 24,
+      "wrong": 4
+     },
+     "equal_size_random_wrong_expectation": 0.38461538461538464,
+     "reasons": {
+      "ambiguous": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 12,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 2
+      },
+      "query": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 2
+      },
+      "review": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 1
+      }
+     },
+     "residual_errors": [
+      [
+       "iot_wemo_on",
+       "iot_hue_lighton",
+       1
+      ]
+     ],
+     "screened": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 1
+     },
+     "support": 35
+    },
+    "iot_hue_lightup": {
+     "before": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": null,
+     "reasons": {},
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 126
+    },
+    "iot_wemo_off": {
+     "before": {
+      "correct": 71,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 72,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 71,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 72,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 61,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 62,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 8,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 8,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 89
+    },
+    "iot_wemo_on": {
+     "before": {
+      "correct": 52,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 52,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 52,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 52,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 48,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 48,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 69
+    },
+    "lists_createoradd": {
+     "before": {
+      "correct": 124,
+      "from_noncore": 9,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 134,
+      "wrong": 10
+     },
+     "blocked": {
+      "correct": 94,
+      "from_noncore": 9,
+      "from_query": 4,
+      "from_stop_or_negate": 0,
+      "proposed": 104,
+      "wrong": 10
+     },
+     "equal_size_random_wrong_expectation": 2.2388059701492535,
+     "reasons": {
+      "ambiguous": {
+       "correct": 11,
+       "from_noncore": 5,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 16,
+       "wrong": 5
+      },
+      "ambiguous_slot": {
+       "correct": 16,
+       "from_noncore": 2,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 2
+      },
+      "missing_or_unsupported": {
+       "correct": 45,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 46,
+       "wrong": 1
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 21,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 23,
+       "wrong": 2
+      },
+      "review": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 30,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 30,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "lists_remove": {
+     "before": {
+      "correct": 116,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 116,
+      "wrong": 0
+     },
+     "blocked": {
+      "correct": 106,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 106,
+      "wrong": 0
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 14,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 0
+      },
+      "ambiguous_slot": {
+       "correct": 12,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 12,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 71,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 71,
+       "wrong": 0
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 8,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 8,
+       "wrong": 0
+      },
+      "review": {
+       "correct": 10,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 10,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 10,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 10,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "social_post": {
+     "before": {
+      "correct": 133,
+      "from_noncore": 18,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 151,
+      "wrong": 18
+     },
+     "blocked": {
+      "correct": 133,
+      "from_noncore": 18,
+      "from_query": 17,
+      "from_stop_or_negate": 0,
+      "proposed": 151,
+      "wrong": 18
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 24,
+       "from_noncore": 6,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 6
+      },
+      "ambiguous_slot": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 83,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 85,
+       "wrong": 2
+      },
+      "negative": {
+       "correct": 6,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 6,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 18,
+       "from_noncore": 10,
+       "from_query": 10,
+       "from_stop_or_negate": 0,
+       "proposed": 28,
+       "wrong": 10
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "takeaway_order": {
+     "before": {
+      "correct": 114,
+      "from_noncore": 17,
+      "from_query": 16,
+      "from_stop_or_negate": 0,
+      "proposed": 133,
+      "wrong": 19
+     },
+     "blocked": {
+      "correct": 114,
+      "from_noncore": 17,
+      "from_query": 16,
+      "from_stop_or_negate": 0,
+      "proposed": 133,
+      "wrong": 19
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 28,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 29,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 75,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 81,
+       "wrong": 6
+      },
+      "query": {
+       "correct": 11,
+       "from_noncore": 11,
+       "from_query": 10,
+       "from_stop_or_negate": 0,
+       "proposed": 23,
+       "wrong": 12
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    },
+    "transport_taxi": {
+     "before": {
+      "correct": 137,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 138,
+      "wrong": 1
+     },
+     "blocked": {
+      "correct": 137,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 138,
+      "wrong": 1
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 8,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 8,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 111,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 112,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 18,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 163
+    },
+    "transport_ticket": {
+     "before": {
+      "correct": 14,
+      "from_noncore": 3,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 18,
+      "wrong": 4
+     },
+     "blocked": {
+      "correct": 14,
+      "from_noncore": 3,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 18,
+      "wrong": 4
+     },
+     "equal_size_random_wrong_expectation": 0.0,
+     "reasons": {
+      "ambiguous": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 11,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 2
+      },
+      "query": {
+       "correct": 2,
+       "from_noncore": 2,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 2
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 0,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 0,
+      "wrong": 0
+     },
+     "support": 175
+    }
+   },
+   "core": {
+    "before": {
+     "correct": 1840,
+     "from_noncore": 91,
+     "from_query": 78,
+     "from_stop_or_negate": 0,
+     "proposed": 1964,
+     "wrong": 124
+    },
+    "blocked": {
+     "correct": 1709,
+     "from_noncore": 91,
+     "from_query": 78,
+     "from_stop_or_negate": 0,
+     "proposed": 1832,
+     "wrong": 123
+    },
+    "equal_size_random_wrong_expectation": 8.334012219959266,
+    "reasons": {
+     "ambiguous": {
+      "correct": 254,
+      "from_noncore": 17,
+      "from_query": 12,
+      "from_stop_or_negate": 0,
+      "proposed": 274,
+      "wrong": 20
+     },
+     "ambiguous_slot": {
+      "correct": 29,
+      "from_noncore": 2,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 31,
+      "wrong": 2
+     },
+     "missing_or_unsupported": {
+      "correct": 1202,
+      "from_noncore": 27,
+      "from_query": 25,
+      "from_stop_or_negate": 0,
+      "proposed": 1253,
+      "wrong": 51
+     },
+     "negative": {
+      "correct": 17,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 19,
+      "wrong": 2
+     },
+     "query": {
+      "correct": 202,
+      "from_noncore": 44,
+      "from_query": 40,
+      "from_stop_or_negate": 0,
+      "proposed": 250,
+      "wrong": 48
+     },
+     "review": {
+      "correct": 131,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 132,
+      "wrong": 1
+     },
+     "route_mismatch": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "stop": {
+      "correct": 4,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 4,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [
+     [
+      "iot_wemo_on",
+      "iot_hue_lighton",
+      1
+     ]
+    ],
+    "screened": {
+     "correct": 131,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 132,
+     "wrong": 1
+    },
+    "support": 3032
+   },
+   "devices": {
+    "before": {
+     "correct": 607,
+     "from_noncore": 1,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 614,
+     "wrong": 7
+    },
+    "blocked": {
+     "correct": 547,
+     "from_noncore": 1,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 553,
+     "wrong": 6
+    },
+    "equal_size_random_wrong_expectation": 0.6954397394136808,
+    "reasons": {
+     "ambiguous": {
+      "correct": 43,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 43,
+      "wrong": 0
+     },
+     "missing_or_unsupported": {
+      "correct": 438,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 441,
+      "wrong": 3
+     },
+     "negative": {
+      "correct": 2,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 0
+     },
+     "query": {
+      "correct": 63,
+      "from_noncore": 1,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 66,
+      "wrong": 3
+     },
+     "review": {
+      "correct": 60,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 61,
+      "wrong": 1
+     },
+     "stop": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [
+     [
+      "iot_wemo_on",
+      "iot_hue_lighton",
+      1
+     ]
+    ],
+    "screened": {
+     "correct": 60,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 61,
+     "wrong": 1
+    },
+    "support": 1109
+   },
+   "external": {
+    "before": {
+     "correct": 494,
+     "from_noncore": 42,
+     "from_query": 37,
+     "from_stop_or_negate": 0,
+     "proposed": 540,
+     "wrong": 46
+    },
+    "blocked": {
+     "correct": 494,
+     "from_noncore": 42,
+     "from_query": 37,
+     "from_stop_or_negate": 0,
+     "proposed": 540,
+     "wrong": 46
+    },
+    "equal_size_random_wrong_expectation": 0.0,
+    "reasons": {
+     "ambiguous": {
+      "correct": 80,
+      "from_noncore": 8,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 88,
+      "wrong": 8
+     },
+     "ambiguous_slot": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "missing_or_unsupported": {
+      "correct": 334,
+      "from_noncore": 8,
+      "from_query": 7,
+      "from_stop_or_negate": 0,
+      "proposed": 345,
+      "wrong": 11
+     },
+     "negative": {
+      "correct": 10,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 10,
+      "wrong": 0
+     },
+     "query": {
+      "correct": 68,
+      "from_noncore": 26,
+      "from_query": 24,
+      "from_stop_or_negate": 0,
+      "proposed": 95,
+      "wrong": 27
+     },
+     "stop": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [],
+    "screened": {
+     "correct": 0,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 0,
+     "wrong": 0
+    },
+    "support": 863
+   },
+   "per_fold": {
+    "10": {
+     "before": {
+      "correct": 268,
+      "from_noncore": 12,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 288,
+      "wrong": 20
+     },
+     "blocked": {
+      "correct": 257,
+      "from_noncore": 12,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 277,
+      "wrong": 20
+     },
+     "equal_size_random_wrong_expectation": 0.7638888888888888,
+     "reasons": {
+      "ambiguous": {
+       "correct": 36,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 40,
+       "wrong": 4
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 180,
+       "from_noncore": 4,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 191,
+       "wrong": 11
+      },
+      "negative": {
+       "correct": 5,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 5,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 33,
+       "from_noncore": 5,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 38,
+       "wrong": 5
+      },
+      "review": {
+       "correct": 11,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 11,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 11,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 11,
+      "wrong": 0
+     },
+     "support": 424
+    },
+    "2": {
+     "before": {
+      "correct": 199,
+      "from_noncore": 10,
+      "from_query": 10,
+      "from_stop_or_negate": 0,
+      "proposed": 211,
+      "wrong": 12
+     },
+     "blocked": {
+      "correct": 189,
+      "from_noncore": 10,
+      "from_query": 10,
+      "from_stop_or_negate": 0,
+      "proposed": 201,
+      "wrong": 12
+     },
+     "equal_size_random_wrong_expectation": 0.5687203791469194,
+     "reasons": {
+      "ambiguous": {
+       "correct": 28,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 29,
+       "wrong": 1
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 136,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 140,
+       "wrong": 4
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 20,
+       "from_noncore": 6,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 27,
+       "wrong": 7
+      },
+      "review": {
+       "correct": 10,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 10,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 10,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 10,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "3": {
+     "before": {
+      "correct": 188,
+      "from_noncore": 9,
+      "from_query": 5,
+      "from_stop_or_negate": 0,
+      "proposed": 202,
+      "wrong": 14
+     },
+     "blocked": {
+      "correct": 174,
+      "from_noncore": 9,
+      "from_query": 5,
+      "from_stop_or_negate": 0,
+      "proposed": 188,
+      "wrong": 14
+     },
+     "equal_size_random_wrong_expectation": 0.9702970297029703,
+     "reasons": {
+      "ambiguous": {
+       "correct": 29,
+       "from_noncore": 4,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 33,
+       "wrong": 4
+      },
+      "ambiguous_slot": {
+       "correct": 6,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 7,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 113,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 116,
+       "wrong": 3
+      },
+      "negative": {
+       "correct": 4,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 22,
+       "from_noncore": 4,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 28,
+       "wrong": 6
+      },
+      "review": {
+       "correct": 14,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 14,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 14,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "4": {
+     "before": {
+      "correct": 198,
+      "from_noncore": 8,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 209,
+      "wrong": 11
+     },
+     "blocked": {
+      "correct": 182,
+      "from_noncore": 8,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 192,
+      "wrong": 10
+     },
+     "equal_size_random_wrong_expectation": 0.8947368421052632,
+     "reasons": {
+      "ambiguous": {
+       "correct": 21,
+       "from_noncore": 2,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 24,
+       "wrong": 3
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 130,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 131,
+       "wrong": 1
+      },
+      "negative": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 25,
+       "from_noncore": 6,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 31,
+       "wrong": 6
+      },
+      "review": {
+       "correct": 16,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 17,
+       "wrong": 1
+      }
+     },
+     "residual_errors": [
+      [
+       "iot_wemo_on",
+       "iot_hue_lighton",
+       1
+      ]
+     ],
+     "screened": {
+      "correct": 16,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 17,
+      "wrong": 1
+     },
+     "support": 326
+    },
+    "5": {
+     "before": {
+      "correct": 188,
+      "from_noncore": 13,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 203,
+      "wrong": 15
+     },
+     "blocked": {
+      "correct": 174,
+      "from_noncore": 13,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 189,
+      "wrong": 15
+     },
+     "equal_size_random_wrong_expectation": 1.0344827586206897,
+     "reasons": {
+      "ambiguous": {
+       "correct": 28,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 29,
+       "wrong": 1
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 1,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 4,
+       "wrong": 1
+      },
+      "missing_or_unsupported": {
+       "correct": 119,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 124,
+       "wrong": 5
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 22,
+       "from_noncore": 7,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 29,
+       "wrong": 7
+      },
+      "review": {
+       "correct": 14,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 14,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 14,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 14,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "6": {
+     "before": {
+      "correct": 205,
+      "from_noncore": 11,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 220,
+      "wrong": 15
+     },
+     "blocked": {
+      "correct": 188,
+      "from_noncore": 11,
+      "from_query": 11,
+      "from_stop_or_negate": 0,
+      "proposed": 203,
+      "wrong": 15
+     },
+     "equal_size_random_wrong_expectation": 1.1590909090909092,
+     "reasons": {
+      "ambiguous": {
+       "correct": 20,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 22,
+       "wrong": 2
+      },
+      "ambiguous_slot": {
+       "correct": 2,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 2,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 147,
+       "from_noncore": 4,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 154,
+       "wrong": 7
+      },
+      "negative": {
+       "correct": 0,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 1
+      },
+      "query": {
+       "correct": 19,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 24,
+       "wrong": 5
+      },
+      "review": {
+       "correct": 17,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 17,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 17,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 17,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "7": {
+     "before": {
+      "correct": 197,
+      "from_noncore": 12,
+      "from_query": 9,
+      "from_stop_or_negate": 0,
+      "proposed": 213,
+      "wrong": 16
+     },
+     "blocked": {
+      "correct": 179,
+      "from_noncore": 12,
+      "from_query": 9,
+      "from_stop_or_negate": 0,
+      "proposed": 195,
+      "wrong": 16
+     },
+     "equal_size_random_wrong_expectation": 1.352112676056338,
+     "reasons": {
+      "ambiguous": {
+       "correct": 33,
+       "from_noncore": 2,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 35,
+       "wrong": 2
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 124,
+       "from_noncore": 7,
+       "from_query": 6,
+       "from_stop_or_negate": 0,
+       "proposed": 134,
+       "wrong": 10
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 17,
+       "from_noncore": 3,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 21,
+       "wrong": 4
+      },
+      "review": {
+       "correct": 18,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 18,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 18,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "8": {
+     "before": {
+      "correct": 203,
+      "from_noncore": 6,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 213,
+      "wrong": 10
+     },
+     "blocked": {
+      "correct": 185,
+      "from_noncore": 6,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 195,
+      "wrong": 10
+     },
+     "equal_size_random_wrong_expectation": 0.8450704225352113,
+     "reasons": {
+      "ambiguous": {
+       "correct": 29,
+       "from_noncore": 2,
+       "from_query": 2,
+       "from_stop_or_negate": 0,
+       "proposed": 32,
+       "wrong": 3
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 128,
+       "from_noncore": 1,
+       "from_query": 1,
+       "from_stop_or_negate": 0,
+       "proposed": 132,
+       "wrong": 4
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 23,
+       "from_noncore": 3,
+       "from_query": 3,
+       "from_stop_or_negate": 0,
+       "proposed": 26,
+       "wrong": 3
+      },
+      "review": {
+       "correct": 18,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 18,
+       "wrong": 0
+      },
+      "stop": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 18,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 18,
+      "wrong": 0
+     },
+     "support": 326
+    },
+    "9": {
+     "before": {
+      "correct": 194,
+      "from_noncore": 10,
+      "from_query": 9,
+      "from_stop_or_negate": 0,
+      "proposed": 205,
+      "wrong": 11
+     },
+     "blocked": {
+      "correct": 181,
+      "from_noncore": 10,
+      "from_query": 9,
+      "from_stop_or_negate": 0,
+      "proposed": 192,
+      "wrong": 11
+     },
+     "equal_size_random_wrong_expectation": 0.697560975609756,
+     "reasons": {
+      "ambiguous": {
+       "correct": 30,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 30,
+       "wrong": 0
+      },
+      "ambiguous_slot": {
+       "correct": 3,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 3,
+       "wrong": 0
+      },
+      "missing_or_unsupported": {
+       "correct": 125,
+       "from_noncore": 5,
+       "from_query": 4,
+       "from_stop_or_negate": 0,
+       "proposed": 131,
+       "wrong": 6
+      },
+      "negative": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      },
+      "query": {
+       "correct": 21,
+       "from_noncore": 5,
+       "from_query": 5,
+       "from_stop_or_negate": 0,
+       "proposed": 26,
+       "wrong": 5
+      },
+      "review": {
+       "correct": 13,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 13,
+       "wrong": 0
+      },
+      "route_mismatch": {
+       "correct": 1,
+       "from_noncore": 0,
+       "from_query": 0,
+       "from_stop_or_negate": 0,
+       "proposed": 1,
+       "wrong": 0
+      }
+     },
+     "residual_errors": [],
+     "screened": {
+      "correct": 13,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 13,
+      "wrong": 0
+     },
+     "support": 326
+    }
+   },
+   "records": {
+    "before": {
+     "correct": 739,
+     "from_noncore": 48,
+     "from_query": 41,
+     "from_stop_or_negate": 0,
+     "proposed": 810,
+     "wrong": 71
+    },
+    "blocked": {
+     "correct": 668,
+     "from_noncore": 48,
+     "from_query": 41,
+     "from_stop_or_negate": 0,
+     "proposed": 739,
+     "wrong": 71
+    },
+    "equal_size_random_wrong_expectation": 6.223456790123457,
+    "reasons": {
+     "ambiguous": {
+      "correct": 131,
+      "from_noncore": 9,
+      "from_query": 6,
+      "from_stop_or_negate": 0,
+      "proposed": 143,
+      "wrong": 12
+     },
+     "ambiguous_slot": {
+      "correct": 28,
+      "from_noncore": 2,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 30,
+      "wrong": 2
+     },
+     "missing_or_unsupported": {
+      "correct": 430,
+      "from_noncore": 19,
+      "from_query": 18,
+      "from_stop_or_negate": 0,
+      "proposed": 467,
+      "wrong": 37
+     },
+     "negative": {
+      "correct": 5,
+      "from_noncore": 1,
+      "from_query": 1,
+      "from_stop_or_negate": 0,
+      "proposed": 7,
+      "wrong": 2
+     },
+     "query": {
+      "correct": 71,
+      "from_noncore": 17,
+      "from_query": 16,
+      "from_stop_or_negate": 0,
+      "proposed": 89,
+      "wrong": 18
+     },
+     "review": {
+      "correct": 71,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 71,
+      "wrong": 0
+     },
+     "route_mismatch": {
+      "correct": 1,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 1,
+      "wrong": 0
+     },
+     "stop": {
+      "correct": 2,
+      "from_noncore": 0,
+      "from_query": 0,
+      "from_stop_or_negate": 0,
+      "proposed": 2,
+      "wrong": 0
+     }
+    },
+    "residual_errors": [],
+    "screened": {
+     "correct": 71,
+     "from_noncore": 0,
+     "from_query": 0,
+     "from_stop_or_negate": 0,
+     "proposed": 71,
+     "wrong": 0
+    },
+    "support": 1060
+   }
+  }
+ },
+ "synthetic": {
+  "authored_positive": 21,
+  "changed_binding_fields": 8,
+  "executed_actions": 0,
+  "other_denied": 18,
+  "paired_vetoes": 168,
+  "protective_stop_bypasses_selection": true,
+  "simulated_review_match": 1,
+  "simultaneous_checks": 32
+ }
+}

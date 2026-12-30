@@ -28,3 +28,10 @@
 2. [实际 HIA 标量原语](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c472cd4f4808aaeb7957a9be31bee9fc32b2f475/research/hcsn_continuation_20261229_r2/HIA_NATIVE_ZH.md)有 471 个输入两路共 942 次原生执行，仍由宿主完成 151 项整体遍历和最终处理。[固定点余量](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c472cd4f4808aaeb7957a9be31bee9fc32b2f475/research/wsp_checkpoint_bridge_20261229_c072/hcsn_margin_native/QUANTIZATION_BUDGET_ZH.md)要求有利项向下、不利项向上，不能把所有量统一四舍五入后就称为保守证明。当前分支为终态格点用最近舍入并实测，为小步编辑的排除条件另用整数平方严格比较。
 3. [原生缓存路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c472cd4f4808aaeb7957a9be31bee9fc32b2f475/research/wsp_checkpoint_bridge_20261229_c072/native_cached_price/NATIVE_CACHED_PRICE_ZH.md)中四个小幅方案均在预算内，但 32 个旧样本只正确 1 个。[线性容量诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c472cd4f4808aaeb7957a9be31bee9fc32b2f475/research/wsp_checkpoint_bridge_20261229_c072/linear_capacity_diagnostic/LINEAR_CAPACITY_ZH.md)在固定 h3 上可插值全部旧样本，已被预算和稳定性条件拒绝。执行位置、编辑支持、历史数据及位移约束不同。不能将这两个结果直接比较为真实模型的能力跃迁。
 4. [Runtime 工作流](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c472cd4f4808aaeb7957a9be31bee9fc32b2f475/research/wsp_checkpoint_bridge_20261229_c072/runtime_ci/README_ZH.md)的原始完整 job 失败。已执行 3,019 项通过不构成整个流水线成功。上游状态与本分支的 Python 测试和 HIA 重放分开记录。
+
+## 第五次主线回读
+
+[c472cd4 至 14f3088](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/c472cd4f4808aaeb7957a9be31bee9fc32b2f475...14f3088db850d9e957c0adb6a6f9bb6471dfc3f4)增加 5 次提交、34 条变更路径，复核 6 份 WSP 和 3 份 NDU 文稿（含历史版本）。五段主线共 91 次提交。重点有两项。
+
+- [二细胞列判定](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14f3088db850d9e957c0adb6a6f9bb6471dfc3f4/research/wsp_checkpoint_bridge_20261229_c072/hcsn_two_cell_proof/INDEPENDENT_REVIEW_ZH.md)的零对角、同模型同单位和调用者参数完整性均在外部约束中。只有返回值 1 通过。无法由此给允许连续自记忆项的联合 PDMP、434 个末层通道或整个执行程序授予资格。
+- [联合输出分布 V2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14f3088db850d9e957c0adb6a6f9bb6471dfc3f4/research/ndu_portfolio_continuation_20261229/output_portfolio_law_v1/OUTPUT_PORTFOLIO_LAW_THEORY_V2_ZH.md)区分随机抽选单项和同一情景多项组合，修正不等深叶子终止的伴随界。[语音与手写核验](cross_organ_ZH.md)的两套模态人为配对。它能测同一配对规则下的联合决策错误，无法估计真实用户情景中的组合收益和相关性。

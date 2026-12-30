@@ -1,0 +1,233 @@
+{
+  "capacity": {
+    "continuous_diameter_rational_upper": "17439997315501/30229187788800",
+    "with_rounding_upper": "8929284162693137/15477344147865600",
+    "strict_bound": "577/1000",
+    "q24_levels_per_lane": 9680454,
+    "six_lane_cardinality": "822951713069745041936614261698089599288896",
+    "required_three_event_prefixes": "1393796574908163946345982392040522594123776",
+    "uniform_three_event_success_upper": 0.590438897529913,
+    "min_three_event_lanes": 7,
+    "min_four_event_lanes": 9
+  },
+  "parent": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+  "q38_elf": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+  "q38_source": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "identity": {
+    "seed": 941731,
+    "symbols_sha256": "19670bf1d3bacbae2bce801ec839a6aff18eb8b1c5f6b95cfaf1248571fa6eb1",
+    "unique_amplitudes": 544,
+    "phase_rows": 4,
+    "body_event_rows": 2208,
+    "body_tensors": 186,
+    "frozen_output_sha256": "1bb18c617f40240db582d5bb9338e9e27a9cc386e5c1d32f03f97608a8cd5e9a",
+    "prefix_resets": 23
+  },
+  "six_lane_control": {
+    "native_calls": 3072,
+    "unordered_pairs": 496,
+    "exact_terminal_collisions": 224,
+    "different_terminal_words": 272,
+    "max_difference_q24": 1.0,
+    "row_weights_sha256": "7b64fa0d32feb4464e7aa75d137248d572593f73cd87f4a96928f0c9311aa82e",
+    "witness": [
+      [
+        0,
+        1,
+        11
+      ],
+      [
+        1,
+        0,
+        11
+      ]
+    ],
+    "identical_visible_boundary": [
+      5778181,
+      5778181,
+      5778182,
+      5778182,
+      5778621,
+      3991059
+    ],
+    "hidden_carry_identical": false
+  },
+  "interventions": {
+    "cases": 1024,
+    "original_distinct": 1024,
+    "switched_clock_reverses": 1024,
+    "switched_clock_changes": 992,
+    "changed_first_after_boundary_swap": 1024,
+    "same_suffix_after_boundary_swap": 1024,
+    "all_clocks_off_distinct": 1,
+    "native_calls": 39936
+  },
+  "patch": {
+    "sha256": "4081e73787919ed12111f4765924e8f1206fc118016c7517d2e384439eb6ccca",
+    "bytes": 152005,
+    "width": 1024,
+    "rows": 21,
+    "grouping": [
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        9,
+        2,
+        3
+      ],
+      [
+        10,
+        4,
+        5
+      ],
+      [
+        11,
+        6,
+        7
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "output_scale": 1024.0,
+    "phase_gain": 24.0,
+    "active_range": [
+      -1.4494118593004828,
+      1.4607574613301406
+    ],
+    "dormant_range": [
+      -48.011550362090546,
+      -33.32429243441877
+    ],
+    "dormant_coefficient_words": [
+      264760865523,
+      0,
+      1896945266,
+      268091147240,
+      6786759704
+    ]
+  },
+  "replay": {
+    "3": {
+      "fp32_development": {
+        "cases": 256,
+        "exact": 237,
+        "prior_max_bin_error": 0.7303000278116087,
+        "current_max_bin_error": 0.00448706006033639,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "fp32_unseen": {
+        "cases": 256,
+        "exact": 226,
+        "prior_max_bin_error": 1.024045519203355,
+        "current_max_bin_error": 0.004480812291028258,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "time64_development": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.13026580189398373,
+        "current_max_bin_error": 0.004485898206453953,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "time64_unseen": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.1249435034187627,
+        "current_max_bin_error": 0.004481164669378757,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "native_development": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.12051395212620264,
+        "current_max_bin_error": 0.004484283811369449,
+        "native_calls": 2304,
+        "unique_boundary_vectors": 254
+      },
+      "native_unseen": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.10504917740763631,
+        "current_max_bin_error": 0.00448017107393639,
+        "native_calls": 2304,
+        "unique_boundary_vectors": 255
+      },
+      "native_constant_grid": {
+        "cases": 1024,
+        "exact": 1024,
+        "prior_max_bin_error": 0.08162682241891162,
+        "current_max_bin_error": 0.0044497180978613216,
+        "native_calls": 9216,
+        "unique_boundary_vectors": 1024
+      }
+    },
+    "4": {
+      "fp32_development": {
+        "cases": 256,
+        "exact": 217,
+        "prior_max_bin_error": 1.0226518527815642,
+        "current_max_bin_error": 0.0044902095823360355,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "fp32_unseen": {
+        "cases": 256,
+        "exact": 212,
+        "prior_max_bin_error": 0.9403077456245228,
+        "current_max_bin_error": 0.0044798461962543,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "time64_development": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.13890547012124443,
+        "current_max_bin_error": 0.004490580068370775,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "time64_unseen": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.10703022499728831,
+        "current_max_bin_error": 0.004479141069332115,
+        "native_calls": 0,
+        "unique_boundary_vectors": null
+      },
+      "native_development": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.11140303589490941,
+        "current_max_bin_error": 0.004490250815461394,
+        "native_calls": 3072,
+        "unique_boundary_vectors": 256
+      },
+      "native_unseen": {
+        "cases": 256,
+        "exact": 256,
+        "prior_max_bin_error": 0.11323338888541912,
+        "current_max_bin_error": 0.004480171073947048,
+        "native_calls": 3072,
+        "unique_boundary_vectors": 256
+      },
+      "native_constant_grid": {
+        "cases": 32768,
+        "exact": 32768,
+        "prior_max_bin_error": 0.07959339545777766,
+        "current_max_bin_error": 0.004449718097859545,
+        "native_calls": 393216,
+        "unique_boundary_vectors": 32768
+      }
+    }
+  },
+  "total_native_calls": 456192
+}
