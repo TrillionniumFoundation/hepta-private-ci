@@ -605,3 +605,7 @@ fn next_matrix_incarnation(
         plane_epoch,
     ))
 }
+
+#[cfg(test)]
+#[path = "matrix_owner_tests.rs"]
+mod tests;
