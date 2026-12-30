@@ -1,0 +1,75 @@
+{
+  "schema": "pft-fashion-selection-v1",
+  "sealed_at_utc": "2026-12-30T16:04:35.364208+00:00",
+  "source_manifest_sha256": "9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151",
+  "protocol_sha256": "d9820dcb7a3fc6529ed7be9becf4468f494d86683e8faa9262ff2a573adbeddb",
+  "input_manifest_sha256": "c4977df84eebe6a4220655f5a65a36331ecfad58e348e98b9705179ddd047d94",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "blas_threads": 1
+  },
+  "seeds": [
+    {
+      "seed": 8201,
+      "report": "stage1_seed_8201.json",
+      "report_sha256": "261ee167798b5c4649aabaf5bc9c317f56efde91d00295c7de7bebc315eebf60",
+      "checkpoint": "checkpoint_seed_8201.npz",
+      "checkpoint_sha256": "e8d996fa429d9952c780147751cdd3d85f5357ad8e2ffc595bcc76c96a51820f",
+      "selected_ids": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_0.25",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      }
+    },
+    {
+      "seed": 8202,
+      "report": "stage1_seed_8202.json",
+      "report_sha256": "fdd7f760cd6afe95c2a8fd283e768d77f2534f694ee38b2f1f3c141117c09826",
+      "checkpoint": "checkpoint_seed_8202.npz",
+      "checkpoint_sha256": "4746e871cfeb43563c0b82fa92af01b40846b94653d5123e7838de6bd1d3fb2b",
+      "selected_ids": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_1",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      }
+    },
+    {
+      "seed": 8203,
+      "report": "stage1_seed_8203.json",
+      "report_sha256": "42c061fdd5c82ce1ad166fb17fba8d6557ccc7e56b0ee4fd8736f76f65da6428",
+      "checkpoint": "checkpoint_seed_8203.npz",
+      "checkpoint_sha256": "c3724d03854e0f7aff54e022591a0b1cd36a92dff2ce2182390c960c1c12f27d",
+      "selected_ids": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_1",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      }
+    }
+  ],
+  "test_images_or_labels_accessed": false,
+  "frozen_input_sha256": "6a251e71f2e304dff9c21dddd697836f8bc2f66edb169cfba060d28da29bce9e",
+  "fit_labels_sha256": "2f9306fd58dd0e2eaccfe9cd98a07f457f7abe0f4dc7f00c29e4621a624c1b72",
+  "selection_rule": {
+    "calibration_labels_used": 0,
+    "score": "mean forward KL(base || candidate) + 0.25 * mean largest 200 of 1000 calibration KL values",
+    "numeric_kl": "Clip negative floating-point KL to zero before averaging; record minimum unclipped KL as diagnostic.",
+    "tie_break": [
+      "round(score,12)",
+      "round(centered_update_norm,12)",
+      "candidate id lexicographically"
+    ],
+    "families": [
+      "All eligible candidates using 32 anchors plus changed_body_unchanged_head",
+      "All eligible candidates using 400 anchors plus changed_body_unchanged_head",
+      "All eligible changed-body candidates across both anchor counts"
+    ],
+    "excluded": "base violates fixed changed-body constraint; supervised refit has different label access and is a separately reported comparator",
+    "failure_policy": "Record numerical candidate failures without retuning or replacement; failed/nonfinite candidates ineligible. The unchanged-head changed-body candidate remains the finite fallback.",
+    "seal": "Persist all candidates, selected ids, checkpoint sha256 and source/protocol identities before any official test download/read.",
+    "not_authorization": true
+  },
+  "all_candidates_retained": true
+}

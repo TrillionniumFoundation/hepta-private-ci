@@ -1,0 +1,142 @@
+{
+  "schema": "pft-fashion-stage1-colab-v1",
+  "bundle_sha256": "3cf9e099d7224b6c2703a32938f8ee86c595e274408f80560d6665338428a53b",
+  "source_manifest_sha256": "9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "BLAS_threads": 1,
+  "stages": [
+    {
+      "name": "protocol_qualification",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.5860510659999818,
+      "stdout": "{\n  \"preprocessing_analytic_constant_and_zero_inputs\": \"passed\",\n  \"partition_counts\": {\n    \"fit\": 2000,\n    \"protect\": 400,\n    \"calibration\": 1000,\n    \"test\": 10000\n  },\n  \"train_partition_disjointness\": \"passed\",\n  \"synthetic_kl_and_exact_tail_metrics\": \"passed\",\n  \"ineligible_base_and_supervised_comparator_excluded\": \"passed\",\n  \"anchor_family_filtering\": \"passed\",\n  \"test_roles_blocked_before_network\": [\n    \"test_images\",\n    \"test_labels\"\n  ],\n  \"nonfinite_probability_readouts_rejected\": \"passed\",\n  \"qualification\": {\n    \"rk4_max_errors\": {\n      \"hidden\": 2.220446049250313e-16,\n      \"boundary\": 9.992007221626409e-16,\n      \"ready\": 1.1102230246251565e-15\n    },\n    \"native_torch_checked_this_run\": false\n  },\n  \"fashion_mnist_raw_bytes_downloaded_or_parsed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "solver_integration_qualification",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.1072619119999842,
+      "stdout": "{\n  \"input_kind\": \"synthetic uniform arrays and random categorical labels only\",\n  \"synthetic_rng_seed\": 9900261230,\n  \"all_candidate_interfaces_passed\": 21,\n  \"stored_budget_checks_passed\": 12,\n  \"selected_ids_obey_body_and_information_constraints\": true,\n  \"checkpoint_loaded_without_pickle\": true,\n  \"no_network_or_fashion_data_access\": true,\n  \"protocol_sha256\": \"d9820dcb7a3fc6529ed7be9becf4468f494d86683e8faa9262ff2a573adbeddb\",\n  \"stable_solver_sha256\": \"c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd\",\n  \"wall_seconds\": 1.600711682999986,\n  \"scope\": \"Interface/serialization checks only; synthetic candidate quality is not Fashion-MNIST evidence and does not alter the frozen grid.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "frozen_stage1",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.525856129999994,
+      "stdout": "{\"stage\": 1, \"seed\": 8201, \"selected_ids\": {\"anchors_32\": \"anchors_32_joint_ridge_0.01_budget_0.25\", \"anchors_400\": \"anchors_400_joint_ridge_0.0001_budget_1\", \"global\": \"anchors_400_joint_ridge_0.0001_budget_1\"}, \"completed_candidates\": 21}\n{\"stage\": 1, \"seed\": 8202, \"selected_ids\": {\"anchors_32\": \"anchors_32_joint_ridge_0.01_budget_1\", \"anchors_400\": \"anchors_400_joint_ridge_0.0001_budget_1\", \"global\": \"anchors_400_joint_ridge_0.0001_budget_1\"}, \"completed_candidates\": 21}\n{\"stage\": 1, \"seed\": 8203, \"selected_ids\": {\"anchors_32\": \"anchors_32_joint_ridge_0.01_budget_1\", \"anchors_400\": \"anchors_400_joint_ridge_0.0001_budget_1\", \"global\": \"anchors_400_joint_ridge_0.0001_budget_1\"}, \"completed_candidates\": 21}\n{\"stage1_complete\": true, \"selection_manifest_sha256\": \"b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120\", \"cost\": {\"wall_seconds\": 5.029090488999998, \"wall_scope\": \"main-stage body, excluding Python imports\", \"cpu_scope\": \"cumulative child-process CPU, including imports\", \"cpu_user_seconds\": 4.718989, \"cpu_system_seconds\": 0.205835, \"max_rss_native_units\": 209572, \"max_rss_units\": \"KiB on Linux, bytes on macOS\"}}\n",
+      "stderr": ""
+    }
+  ],
+  "started_at_utc": "2026-12-30T16:04:27.233685+00:00",
+  "science_profile_seconds": 600,
+  "internal_deadline_seconds": 560,
+  "selection_manifest_sha256": "b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120",
+  "stage1_receipt": {
+    "stage": 1,
+    "started_at_utc": "2026-12-30T16:04:30.344411+00:00",
+    "events": [
+      {
+        "event": "verified_download",
+        "role": "train_images",
+        "at_utc": "2026-12-30T16:04:31.009960+00:00",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-images-idx3-ubyte.gz",
+        "bytes": 26421880,
+        "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+        "wall_seconds": 0.6352657599999816
+      },
+      {
+        "event": "verified_download",
+        "role": "train_labels",
+        "at_utc": "2026-12-30T16:04:31.123742+00:00",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-labels-idx1-ubyte.gz",
+        "bytes": 29515,
+        "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+        "wall_seconds": 0.11240574600000741
+      },
+      {
+        "event": "training_data_decoded",
+        "at_utc": "2026-12-30T16:04:31.502293+00:00",
+        "image_rows_preprocessed": 3400,
+        "label_file_entries_decoded": 60000,
+        "labels_passed_to_fitting": 2000,
+        "labels_passed_to_protection_or_selection": 0
+      }
+    ],
+    "status": "completed",
+    "qualification": {
+      "rk4_max_errors": {
+        "hidden": 2.220446049250313e-16,
+        "boundary": 9.992007221626409e-16,
+        "ready": 1.1102230246251565e-15
+      },
+      "native_torch_checked_this_run": false
+    },
+    "versions": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "blas_threads": 1
+    },
+    "selection_manifest_sha256": "b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120",
+    "completed_at_utc": "2026-12-30T16:04:35.372957+00:00",
+    "test_data_accessed": false,
+    "cost": {
+      "wall_seconds": 5.029090488999998,
+      "wall_scope": "main-stage body, excluding Python imports",
+      "cpu_scope": "cumulative child-process CPU, including imports",
+      "cpu_user_seconds": 4.718989,
+      "cpu_system_seconds": 0.205835,
+      "max_rss_native_units": 209572,
+      "max_rss_units": "KiB on Linux, bytes on macOS"
+    }
+  },
+  "completed": true,
+  "output_files": {
+    "SELECTION_MANIFEST.json": {
+      "bytes": 3621,
+      "sha256": "b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120"
+    },
+    "stage1_receipt.json": {
+      "bytes": 2197,
+      "sha256": "3973f67d736f0cb837f49cefb1b44c0d95c99ebf0f856766e573ce70be04e208"
+    },
+    "stage1_seed_8201.json": {
+      "bytes": 73008,
+      "sha256": "261ee167798b5c4649aabaf5bc9c317f56efde91d00295c7de7bebc315eebf60"
+    },
+    "stage1_seed_8202.json": {
+      "bytes": 72899,
+      "sha256": "fdd7f760cd6afe95c2a8fd283e768d77f2534f694ee38b2f1f3c141117c09826"
+    },
+    "stage1_seed_8203.json": {
+      "bytes": 73014,
+      "sha256": "42c061fdd5c82ce1ad166fb17fba8d6557ccc7e56b0ee4fd8736f76f65da6428"
+    },
+    "checkpoint_seed_8201.npz": {
+      "bytes": 202931,
+      "sha256": "e8d996fa429d9952c780147751cdd3d85f5357ad8e2ffc595bcc76c96a51820f"
+    },
+    "checkpoint_seed_8202.npz": {
+      "bytes": 202908,
+      "sha256": "4746e871cfeb43563c0b82fa92af01b40846b94653d5123e7838de6bd1d3fb2b"
+    },
+    "checkpoint_seed_8203.npz": {
+      "bytes": 202792,
+      "sha256": "c3724d03854e0f7aff54e022591a0b1cd36a92dff2ce2182390c960c1c12f27d"
+    }
+  },
+  "test_files_present": [],
+  "elapsed_seconds": 8.234742444999995,
+  "finished_at_utc": "2026-12-30T16:04:35.466693+00:00",
+  "controller_and_child_cost": {
+    "user_seconds": 7.161235,
+    "system_seconds": 0.60954,
+    "max_rss_kib": 209572
+  }
+}

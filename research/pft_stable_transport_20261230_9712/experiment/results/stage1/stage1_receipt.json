@@ -1,0 +1,60 @@
+{
+  "stage": 1,
+  "started_at_utc": "2026-12-30T16:04:30.344411+00:00",
+  "events": [
+    {
+      "event": "verified_download",
+      "role": "train_images",
+      "at_utc": "2026-12-30T16:04:31.009960+00:00",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-images-idx3-ubyte.gz",
+      "bytes": 26421880,
+      "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "wall_seconds": 0.6352657599999816
+    },
+    {
+      "event": "verified_download",
+      "role": "train_labels",
+      "at_utc": "2026-12-30T16:04:31.123742+00:00",
+      "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/train-labels-idx1-ubyte.gz",
+      "bytes": 29515,
+      "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "wall_seconds": 0.11240574600000741
+    },
+    {
+      "event": "training_data_decoded",
+      "at_utc": "2026-12-30T16:04:31.502293+00:00",
+      "image_rows_preprocessed": 3400,
+      "label_file_entries_decoded": 60000,
+      "labels_passed_to_fitting": 2000,
+      "labels_passed_to_protection_or_selection": 0
+    }
+  ],
+  "status": "completed",
+  "qualification": {
+    "rk4_max_errors": {
+      "hidden": 2.220446049250313e-16,
+      "boundary": 9.992007221626409e-16,
+      "ready": 1.1102230246251565e-15
+    },
+    "native_torch_checked_this_run": false
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "blas_threads": 1
+  },
+  "selection_manifest_sha256": "b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120",
+  "completed_at_utc": "2026-12-30T16:04:35.372957+00:00",
+  "test_data_accessed": false,
+  "cost": {
+    "wall_seconds": 5.029090488999998,
+    "wall_scope": "main-stage body, excluding Python imports",
+    "cpu_scope": "cumulative child-process CPU, including imports",
+    "cpu_user_seconds": 4.718989,
+    "cpu_system_seconds": 0.205835,
+    "max_rss_native_units": 209572,
+    "max_rss_units": "KiB on Linux, bytes on macOS"
+  }
+}
