@@ -606,6 +606,24 @@ def check():
                 [r["first_retry_status"] for r in a["replays"]]==[1,0] and
                 all(r["committed"]==58 and r["conflicts"]==3 for r in a["replays"])
                 for a in jt["observations"].values()),"reopened retry")
+    record=records["history_records"]
+    require(record["objects_checked"]==3216 and record["bytes"]==64855276 and
+            record["scanner_sha256"]==sha("history_records.py") and
+            record["text_sha256"]==sha("history_text.json"),"machine snapshot")
+    newsource=records["results/dialogue_score"]
+    require(not newsource["gate"]["passed"] and not records["dialogue_recheck"]["joint_gate"] and
+            newsource["pins"]["predictions_sha256"]==sealed["sha256"] and
+            newsource["pins"]["scorer_sha256"]==sha("dialogue_score.py") and
+            newsource["gate"]["seven"]["paired"]["gains"]==212 and
+            newsource["gate"]["sixty_four"]["paired"]["losses"]==23,"new source demotion")
+    field=records["weights/transition64"]
+    require(field["sha256"]==sha256(json.dumps(field["values"],separators=(",",":")).encode()).hexdigest()
+            ==records["results/dialogue_post"]["field"] and field["source"]==sealed["sha256"] and
+            records["results/dialogue_post"]["first_updated"]["gains"]==205 and
+            not records["results/dialogue_post"]["default_promotion"],"local regression")
+    require(records["card_temporal"]["all_exact"] and records["card_temporal"]["orders"]==1024 and
+            records["card_recovery"]["lineage"]["alternative_parent_reason"]=="lineage collision",
+            "draft failure reproducer")
     logged=records["results/card_comparison"]
     require(all(sha(k)==v for k,v in logged["sources"].items()),"draft implementation")
     rt=logged["results"]

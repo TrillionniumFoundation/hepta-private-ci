@@ -1,0 +1,810 @@
+{
+  "commit": "e852981ae34990f4358979625854259302feaa78",
+  "day": {
+    "next week": 30,
+    "this weekend": 29,
+    "today": 26,
+    "tomorrow": 27,
+    "tonight": 28
+  },
+  "dev_objects": [
+    [
+      "dev/dialogues_001.json",
+      "d9c9d93494f7a74ae22692c6819e80f8a5244763",
+      2225937
+    ],
+    [
+      "dev/dialogues_002.json",
+      "fc199abe65125e63864173ef5b89533b048427bb",
+      2507250
+    ],
+    [
+      "dev/dialogues_003.json",
+      "6abbd79ddd2c58c386ca9cfb748bb55a4efd7be5",
+      1965028
+    ],
+    [
+      "dev/dialogues_004.json",
+      "81329efc5ef7169f455cd5f1a3a47d1de6fc419b",
+      2794855
+    ],
+    [
+      "dev/dialogues_005.json",
+      "80ddca2c6ed633e49e2f827c05615e514b62ca17",
+      1512309
+    ],
+    [
+      "dev/dialogues_006.json",
+      "b81539d0ca41f68b076261df0dc5a5ed68961ee3",
+      2680136
+    ],
+    [
+      "dev/dialogues_007.json",
+      "5e6e1bb204621cf530228c8a7bd1537b12fc35b2",
+      1381473
+    ],
+    [
+      "dev/dialogues_008.json",
+      "c80db910d22e1f7db9d576652e9f1e5537a01c58",
+      4040385
+    ],
+    [
+      "dev/dialogues_009.json",
+      "816fd56b102b2e6f0d9c677a3d84fe74e44ec394",
+      3323617
+    ],
+    [
+      "dev/dialogues_010.json",
+      "319387f58d2c4438a5af1dfc6265352b02051357",
+      2485450
+    ],
+    [
+      "dev/dialogues_011.json",
+      "6ed93205c5f9d3f60683db1f3ddeb6dc518b45df",
+      3171402
+    ],
+    [
+      "dev/dialogues_012.json",
+      "9325f175c88070b1f6018326e97df26b9c9f832a",
+      4080667
+    ],
+    [
+      "dev/dialogues_013.json",
+      "0773ab4253c9e131bd5947b61c4cf6fb9a745ecb",
+      3550658
+    ],
+    [
+      "dev/dialogues_014.json",
+      "d284292a55c9c4804906de26716edd08584e4223",
+      3960820
+    ],
+    [
+      "dev/dialogues_015.json",
+      "2c7a76d2f4cc9de4210589fc7cb69590e6062ca4",
+      4295570
+    ],
+    [
+      "dev/dialogues_016.json",
+      "db10171c57e6607c4af9aa9a38288aa76292d01c",
+      3972559
+    ],
+    [
+      "dev/dialogues_017.json",
+      "a311b3b3277f7fd93ac342aa6982892731fdf13f",
+      5023594
+    ],
+    [
+      "dev/dialogues_018.json",
+      "7ec3c54d23b08bd51b91a0dbd83008406f35efa2",
+      4315111
+    ],
+    [
+      "dev/dialogues_019.json",
+      "025f06c4cc014a60387ab7e6d8e2fdbf8d457253",
+      4183695
+    ],
+    [
+      "dev/dialogues_020.json",
+      "14a37211eb58685343960e2252a6cea1002d77e4",
+      3404013
+    ]
+  ],
+  "dev_schema_sha256": "8fee8b1211500a4a1fb071765150e3267d20148bcad72a22c04bb1fdcd649366",
+  "intent_pairs": 30,
+  "license": "CC-BY-SA-4.0",
+  "main64": 11,
+  "main7": 6,
+  "mappings": {
+    "Alarm_1.AddAlarm": {
+      "field": null,
+      "named_in_prior_protocol": true,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "new_alarm_name"
+      ],
+      "primary64": 2,
+      "primary7": null,
+      "required": [
+        "new_alarm_time"
+      ],
+      "transactional": true
+    },
+    "Alarm_1.GetAlarms": {
+      "field": null,
+      "named_in_prior_protocol": true,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": 0,
+      "primary7": null,
+      "required": [],
+      "transactional": false
+    },
+    "Banks_2.CheckBalance": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "account_type"
+      ],
+      "transactional": false
+    },
+    "Banks_2.TransferMoney": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "recipient_account_type"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "account_type",
+        "transfer_amount",
+        "recipient_name"
+      ],
+      "transactional": true
+    },
+    "Buses_1.BuyBusTicket": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": 61,
+      "primary7": null,
+      "required": [
+        "from_location",
+        "to_location",
+        "leaving_date",
+        "leaving_time",
+        "travelers"
+      ],
+      "transactional": true
+    },
+    "Buses_1.FindBus": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "travelers"
+      ],
+      "primary64": 59,
+      "primary7": null,
+      "required": [
+        "from_location",
+        "to_location",
+        "leaving_date"
+      ],
+      "transactional": false
+    },
+    "Events_1.BuyEventTickets": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "event_name",
+        "number_of_seats",
+        "date",
+        "city_of_event"
+      ],
+      "transactional": true
+    },
+    "Events_1.FindEvents": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date",
+        "subcategory"
+      ],
+      "primary64": 52,
+      "primary7": null,
+      "required": [
+        "category",
+        "city_of_event"
+      ],
+      "transactional": false
+    },
+    "Flights_3.SearchOnewayFlight": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [
+        59
+      ],
+      "near7": [],
+      "optional": [
+        "airlines",
+        "flight_class",
+        "number_checked_bags",
+        "passengers"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "origin_city",
+        "destination_city",
+        "departure_date"
+      ],
+      "transactional": false
+    },
+    "Flights_3.SearchRoundtripFlights": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [
+        59
+      ],
+      "near7": [],
+      "optional": [
+        "airlines",
+        "flight_class",
+        "number_checked_bags",
+        "passengers"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "origin_city",
+        "destination_city",
+        "departure_date",
+        "return_date"
+      ],
+      "transactional": false
+    },
+    "Homes_1.FindApartment": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "furnished",
+        "number_of_baths",
+        "pets_allowed"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "area",
+        "number_of_beds"
+      ],
+      "transactional": false
+    },
+    "Homes_1.ScheduleVisit": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "property_name",
+        "visit_date"
+      ],
+      "transactional": true
+    },
+    "Hotels_1.ReserveHotel": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "number_of_rooms"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "hotel_name",
+        "check_in_date",
+        "number_of_days",
+        "destination"
+      ],
+      "transactional": true
+    },
+    "Hotels_1.SearchHotel": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "has_wifi",
+        "number_of_rooms",
+        "star_rating"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "destination"
+      ],
+      "transactional": false
+    },
+    "Hotels_4.ReserveHotel": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "number_of_rooms"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "place_name",
+        "check_in_date",
+        "stay_length",
+        "location"
+      ],
+      "transactional": true
+    },
+    "Hotels_4.SearchHotel": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "number_of_rooms",
+        "smoking_allowed",
+        "star_rating"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "location"
+      ],
+      "transactional": false
+    },
+    "Media_2.FindMovies": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "actors",
+        "director"
+      ],
+      "primary64": 54,
+      "primary7": 5,
+      "required": [
+        "genre"
+      ],
+      "transactional": false
+    },
+    "Media_2.RentMovie": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "subtitle_language"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "movie_name"
+      ],
+      "transactional": true
+    },
+    "Movies_2.FindMovies": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "director",
+        "genre",
+        "starring"
+      ],
+      "primary64": 54,
+      "primary7": 5,
+      "required": [],
+      "transactional": false
+    },
+    "Music_1.LookupSong": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [
+        39
+      ],
+      "near7": [],
+      "optional": [
+        "album",
+        "artist",
+        "genre",
+        "year"
+      ],
+      "primary64": null,
+      "primary7": 5,
+      "required": [],
+      "transactional": false
+    },
+    "Music_1.PlaySong": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "artist",
+        "playback_device"
+      ],
+      "primary64": 44,
+      "primary7": 3,
+      "required": [
+        "song_name"
+      ],
+      "transactional": true
+    },
+    "RentalCars_1.GetCarsAvailable": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "type"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "pickup_city",
+        "pickup_date",
+        "pickup_time",
+        "dropoff_date"
+      ],
+      "transactional": false
+    },
+    "RentalCars_1.ReserveCar": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "pickup_location",
+        "pickup_date",
+        "pickup_time",
+        "dropoff_date",
+        "type"
+      ],
+      "transactional": true
+    },
+    "Restaurants_2.FindRestaurants": {
+      "field": null,
+      "named_in_prior_protocol": true,
+      "near64": [
+        53
+      ],
+      "near7": [],
+      "optional": [
+        "has_seating_outdoors",
+        "has_vegetarian_options",
+        "price_range"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "category",
+        "location"
+      ],
+      "transactional": false
+    },
+    "Restaurants_2.ReserveRestaurant": {
+      "field": "restaurant",
+      "named_in_prior_protocol": true,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date",
+        "number_of_seats"
+      ],
+      "primary64": null,
+      "primary7": 1,
+      "required": [
+        "restaurant_name",
+        "location",
+        "time"
+      ],
+      "transactional": true
+    },
+    "RideSharing_1.GetRide": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": 60,
+      "primary7": null,
+      "required": [
+        "destination",
+        "number_of_riders",
+        "shared_ride"
+      ],
+      "transactional": true
+    },
+    "Services_4.BookAppointment": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "therapist_name",
+        "appointment_time",
+        "appointment_date"
+      ],
+      "transactional": true
+    },
+    "Services_4.FindProvider": {
+      "field": null,
+      "named_in_prior_protocol": false,
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "city",
+        "type"
+      ],
+      "transactional": false
+    },
+    "Travel_1.FindAttractions": {
+      "field": null,
+      "named_in_prior_protocol": true,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "category",
+        "free_entry",
+        "good_for_kids"
+      ],
+      "primary64": 53,
+      "primary7": null,
+      "required": [
+        "location"
+      ],
+      "transactional": false
+    },
+    "Weather_1.GetWeather": {
+      "field": "weather",
+      "named_in_prior_protocol": true,
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date"
+      ],
+      "primary64": 63,
+      "primary7": 2,
+      "required": [
+        "city"
+      ],
+      "transactional": false
+    }
+  },
+  "num_dialogue_files_read": 0,
+  "previous_objects": [
+    [
+      "test/dialogues_001.json",
+      "c5dd2b6494e9a1399e73103b8ebb232aec831d07",
+      2039827
+    ],
+    [
+      "test/dialogues_002.json",
+      "5b1701632cbd64a991d933488a2284d2290858b3",
+      1954151
+    ],
+    [
+      "test/dialogues_003.json",
+      "4642cea9712f9834c5e1375f791baa16a00aa484",
+      1817838
+    ],
+    [
+      "test/dialogues_004.json",
+      "bc085333f1e21372e30d98e271bc26711fcb28bf",
+      2554643
+    ],
+    [
+      "test/dialogues_005.json",
+      "aea90ae354f0e8e5c76a110111ee5e42fcd16676",
+      1908492
+    ],
+    [
+      "test/dialogues_006.json",
+      "c5e40202634b8fd354db4546363cf9e139396ea0",
+      1932663
+    ],
+    [
+      "test/dialogues_007.json",
+      "f6373b173e5b3cac6bc065caabed8cfabe7036bb",
+      2120186
+    ],
+    [
+      "test/dialogues_008.json",
+      "77ab6ca2b3ae1ef1b1bab627327cb48380d1ff0e",
+      2119144
+    ],
+    [
+      "test/dialogues_009.json",
+      "38ae6b31ef511cd176de68fb0e0e6e25eadae822",
+      1945100
+    ],
+    [
+      "test/dialogues_010.json",
+      "708b790c91794943848be76b371f81610411078f",
+      1376297
+    ],
+    [
+      "test/dialogues_011.json",
+      "fe1ccf379c6a63b86038dc786ca0732b6f7a797e",
+      1017746
+    ],
+    [
+      "test/dialogues_012.json",
+      "0edb817c174fb7f704ac5163c91d2134574c8549",
+      4287498
+    ],
+    [
+      "test/dialogues_013.json",
+      "852e4d04e845f87c3526dad99e41b3251960d6ea",
+      2992048
+    ],
+    [
+      "test/dialogues_014.json",
+      "3150287734be234c235bb865af2fa0765aeb85ba",
+      2299187
+    ],
+    [
+      "test/dialogues_015.json",
+      "ea823a8650eda3ce1566704ef2c363d6db36e230",
+      3384304
+    ],
+    [
+      "test/dialogues_016.json",
+      "7a899b135ef4ebefbb4915b3c9942b91286cd49e",
+      4691169
+    ],
+    [
+      "test/dialogues_017.json",
+      "1d3d2384efef1f7b41bef596af8db28740b98235",
+      3155647
+    ],
+    [
+      "test/dialogues_018.json",
+      "df71c71e08ee465bf61af8ca408d2bef0c03f5cc",
+      3685297
+    ],
+    [
+      "test/dialogues_019.json",
+      "07f15da7b77b1eb8b43978f91e5d08769e528b82",
+      4519326
+    ],
+    [
+      "test/dialogues_020.json",
+      "32a7991190aabdcc6732df269f6dc7473aed4fa2",
+      4131834
+    ],
+    [
+      "test/dialogues_021.json",
+      "974bcfbc19118a31a77f8e7639476f64ea0a1967",
+      3637097
+    ],
+    [
+      "test/dialogues_022.json",
+      "575c4cc64eec0541b933cff706fb033512d12955",
+      6287583
+    ],
+    [
+      "test/dialogues_023.json",
+      "1b78cf7a5daccba1da5469fdc4cb4ca534682bce",
+      4858015
+    ],
+    [
+      "test/dialogues_024.json",
+      "141ff031410ffb7f5175920272b6aaa1886ae365",
+      3814170
+    ],
+    [
+      "test/dialogues_025.json",
+      "f6bf4f1d8b16756baa49f6d04985fdc7641a4562",
+      3909834
+    ],
+    [
+      "test/dialogues_026.json",
+      "c255ca7e38f3ddd5d02ff1f793c425612cbabe48",
+      5427415
+    ],
+    [
+      "test/dialogues_027.json",
+      "e61da4ea4008be536515ebd254baab1c7ed27bd9",
+      4349741
+    ],
+    [
+      "test/dialogues_028.json",
+      "c05fe550fad5d97f5c14b2886529a421a7304553",
+      4395570
+    ],
+    [
+      "test/dialogues_029.json",
+      "414dda2b52cd27e9b15ba18d8e7ad8e6c24c1be5",
+      5439064
+    ],
+    [
+      "test/dialogues_030.json",
+      "3a0805961373dbbb9eae92fd4a7dd8ac8e2af4f4",
+      4107674
+    ],
+    [
+      "test/dialogues_031.json",
+      "3c954fcc3b5e5e4a68705cf2d6a64c7e72f34587",
+      4640417
+    ],
+    [
+      "test/dialogues_032.json",
+      "3c3a81e73ab319d893a31a663ae44149980224ba",
+      3672080
+    ],
+    [
+      "test/dialogues_033.json",
+      "ef9ca9fb1922506dba53a7253da7d89c21fcb142",
+      3386860
+    ],
+    [
+      "test/dialogues_034.json",
+      "5d73c7f6c43a05e3f7d64f8294f47b62ed080ed5",
+      1605989
+    ]
+  ],
+  "repo": "google-research-datasets/dstc8-schema-guided-dialogue",
+  "services": 17,
+  "tree": "b0f4f6de5848756fe19a6f1bf04f6ea73a11581d",
+  "tree_sha256": "5b6b9d6b9ae38e169d4199dd5006e1c68e629b0daed6ac2fef67ceb884874391",
+  "variant": "sgd-dev-first-fresh-v1",
+  "veto": [
+    [
+      0,
+      2
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      52,
+      53
+    ]
+  ]
+}
