@@ -1,0 +1,37 @@
+package lab.hepta.stem.fbx8d37;
+
+import java.io.EOFException;
+import java.io.InputStream;
+import java.security.MessageDigest;
+import java.util.Arrays;
+
+/** Populate only with exact source spans from the pinned sibling Java scorer. */
+final class LabDigits {
+    /* LOCKED_READER */
+
+    final int[] predictions = new int[10];
+    final int[] individual = new int[30];
+    final String scoresDigest;
+    final String binding;
+    final String readout;
+
+    LabDigits(InputStream in) throws Exception {
+        byte[] tag = {72,77,68,71,48,48,48,49};
+        require(Arrays.equals(read(in,8),tag));
+        require(le32(read(in,4),0)==KEY_BYTES && le32(read(in,4),0)==TEST_BYTES);
+        require(hex(read(in,32)).equals(KEYS) && hex(read(in,32)).equals(TEST));
+        int[] w = unpack(read(in,KEY_BYTES),KEYS);
+        int[] x = unpack(read(in,TEST_BYTES),TEST);
+        require(in.read()==-1);
+        int[] labels = new int[240];
+        scoresDigest = classify(w,x,labels);
+        System.arraycopy(labels,3*60+30,individual,0,30);
+        for (int i=0; i<10; ++i) {
+            predictions[i]=agree(individual[i],individual[i+10],individual[i+20]);
+        }
+        binding=hash((KEYS+TEST).getBytes("US-ASCII"));
+        readout="\"fixture_binding\":\""+binding+"\",\"scores_sha256\":\""+scoresDigest+
+            "\",\"variant_modal\":"+Arrays.toString(individual)+
+            ",\"predictions\":"+Arrays.toString(predictions);
+    }
+}
