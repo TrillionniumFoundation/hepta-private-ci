@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.hx-feedback-admission.protocol.v1",
+  "baseline_commit": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "kernel_path": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+  "kernel_git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+  "financial_parameters": [0.08, 0.02, 0.23, 0.6, 0.27, 0.01, 1.0, 6.39, 61.68],
+  "coordinate": "x_i=1/200+(199/200)*sigmoid(b_i+sum_j W_ij*y_j)",
+  "memory_readout_domain": [0.0, 1.0],
+  "physical_hazard": "fixed-BASE HX finite-horizon F used as a separately declared rate in neural time",
+  "recovery": "1/2",
+  "real_arithmetic_slope_bound": "11/2",
+  "coordinate_lipschitz_factor": "2189/1600",
+  "base_comparison_margin_target": "1/10",
+  "column_l1_budget": "640/2189",
+  "seed": 291220261,
+  "scalar_grid_count": 161,
+  "density_integral_points": [0.005, 0.025, 0.1, 0.25, 0.5, 1.0],
+  "network_sizes": [2, 3, 7],
+  "network_cases_per_size": 12,
+  "projection_cases_per_size": 25,
+  "mp_dps": 80,
+  "gates": {
+    "scalar_value_abs": 2e-14,
+    "scalar_value_rel": 2e-13,
+    "scalar_derivative_abs": 3e-13,
+    "scalar_derivative_rel": 3e-12,
+    "density_integral_abs": 2e-11,
+    "density_integral_rel": 2e-10,
+    "network_derivative_abs": 5e-12,
+    "network_derivative_rel": 5e-11,
+    "finite_lipschitz_slack": 2e-14
+  },
+  "negative_controls": [
+    "using row sums instead of column sums can admit a matrix the declared gate rejects",
+    "unsafe weights require an explicit change; diagnostics must not silently call them admitted",
+    "nonfinite inputs and memory outside the declared box must be rejected"
+  ],
+  "result_policy": "Create a new RESULTS.local.vN.json with exclusive creation; never replace a prior result or relax these gates after observation.",
+  "scope": "Exact rational sufficient admission and float64 numerical qualifications. Continuous-memory mixing rates need the separate memory feedback gate. No moving free-boundary diffusion, full floating-point proof, semantic preservation, or learning-quality claim."
+}
