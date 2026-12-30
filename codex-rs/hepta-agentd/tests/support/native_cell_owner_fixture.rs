@@ -26,7 +26,7 @@ impl NativeCellState {
         let native = SparseConfig {
             model_digest: head.head_digest(),
             normalization_digest: artifacts.candidate.declaration().contract.normalization_digest,
-            generation: head.generation(), width: 4, top_k: 1,
+            generation: head.generation(), width: 5, top_k: 1,
             temporal_decay_q24: Q / 2, inhibition_gain_q24: Q, inhibition: vec![],
             activity_decay_q24: 0, target_activity_q24: Q / 8, threshold_rate_q24: Q / 8,
             threshold_min_q24: -Q, threshold_max_q24: Q, eligibility_decay_q24: Q / 2,
