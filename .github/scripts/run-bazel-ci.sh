@@ -107,6 +107,12 @@ fi
 print_bazel_test_log_tails() {
   local console_log="$1"
   local testlogs_dir
+  # Optional artifact contains availability metadata only, never paths or log text.
+  local receipt="${BAZEL_FAILED_TEST_STATUS_RECEIPT:-}"
+  if [[ -n "$receipt" ]] && ! { mkdir -p -- "$(dirname -- "$receipt")" && printf 'target\tlog_status\n' > "$receipt"; }; then
+    echo "Could not initialize failed-test status receipt." >&2
+    receipt=""
+  fi
 
   local -a bazel_info_args=(info)
   # The shared Python wrapper resolves authenticated and keyless configs.
@@ -150,6 +156,9 @@ print_bazel_test_log_tails() {
 
   if [[ ${#failed_targets[@]} -eq 0 ]]; then
     echo "No failed Bazel test targets were found in console output."
+    if [[ -n "$receipt" ]]; then
+      printf '%s\t%s\n' '-' 'no_targets_detected' >> "$receipt" || true
+    fi
     return
   fi
 
@@ -182,6 +191,17 @@ print_bazel_test_log_tails() {
       *"/../"* | *"/./"*) ;;
       *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
     esac
+
+    if [[ -n "$receipt" && "$target" =~ ^//[A-Za-z0-9_.+/-]+:[A-Za-z0-9_.+-]+$ ]]; then
+      local log_status=missing
+      if [[ -f "$test_log" ]]; then
+        log_status=unreadable
+        if [[ -r "$test_log" ]]; then
+          log_status=available
+        fi
+      fi
+      printf '%s\t%s\n' "$target" "$log_status" >> "$receipt" || true
+    fi
 
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then

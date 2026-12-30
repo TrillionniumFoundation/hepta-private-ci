@@ -1,0 +1,123 @@
+{
+  "actual_route": "fixed_direct",
+  "analytical_branch_coverage": false,
+  "copy_slot1": {
+    "acknowledged_before_final_export": false,
+    "actual_frame": 3,
+    "actual_tensor_sha256": "2e0252e7d5ea08bdfccff8bc8f1da2c6ea10182413cb9f0ad72705b843559ad8",
+    "copy_neural_calls_observed": 0,
+    "covered": true,
+    "external_delivery_acknowledged": false,
+    "image_physical_by_actual_hooks": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "logical_bytes": 3136,
+    "operation_id": "three.slot.1:image",
+    "owner_and_meter_unchanged": true,
+    "read_twice": true,
+    "serialized_outbox": {
+      "bytes": 3162,
+      "sha256": "662b744941390404d9520d5121f0802880aad8c23c430a0fcb55f9ef05a05efb"
+    }
+  },
+  "model_flags_unchanged": true,
+  "native_branch_coverage": false,
+  "native_invocations_observed": 0,
+  "observer_extra_host_work_measured": true,
+  "passed": true,
+  "result": {
+    "bytes": 940281,
+    "sha256": "75228ecad6380db6f90b1471baf2e5b16e2fd8b9eebaa1226af30343d65fcd82"
+  },
+  "rng_unchanged": true,
+  "source_producers_actual_observed": {
+    "authority": "DENY_ALL",
+    "copy_delegate": {
+      "class": "KnownImageCopyAdapter",
+      "source_sha256": "e2a97a92bfa553173d7d2de96d3139f3160ac0ad484b536b1d302c48eafd60bb"
+    },
+    "image_adapter": {
+      "class": "ImageChoiceAdapter",
+      "source_sha256": "522ed8c495c3b08252f418affce3ed27e4d267761d4dee4846a62ccbfd9f33c9"
+    },
+    "image_model": {
+      "head_shapes": [
+        [
+          0,
+          [
+            64,
+            128
+          ]
+        ],
+        [
+          2,
+          [
+            784,
+            64
+          ]
+        ]
+      ],
+      "input_projection_shape": [
+        32,
+        28
+      ],
+      "model": {
+        "class": "HCSNImage",
+        "source_sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+      },
+      "parameter_shape_sha256": "d815f7730f0718ce4b87a4298326f220f3fb41dc113db9917fe1851536e47ff3",
+      "stem": {
+        "class": "HCSNStem",
+        "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    },
+    "learned_delegate": {
+      "class": "NeuralAdapter",
+      "source_sha256": "1e1bfd763ff259093c9e8bccf50230dfa4c53706335c526059afb7b35fe4000f"
+    },
+    "model_invocations": 0,
+    "schema": "hepta.copy-three-producer-shape-observation.v1",
+    "trust_scope": "frozen loaded modules and immutable original parameters; not an arbitrary-code sandbox",
+    "video_adapter": {
+      "class": "DeferredVideoAdapter",
+      "source_sha256": "d5166a43a0f18553f4156b6e95d825d758f96cadb80b39d6cd96400cedb4d981"
+    },
+    "video_delegate": {
+      "class": "VideoAdapter",
+      "source_sha256": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf"
+    },
+    "video_model": {
+      "head_shapes": [
+        [
+          0,
+          [
+            32,
+            64
+          ]
+        ],
+        [
+          2,
+          [
+            48,
+            32
+          ]
+        ]
+      ],
+      "input_projection_shape": [
+        16,
+        50
+      ],
+      "model": {
+        "class": "HCSNPatches",
+        "source_sha256": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b"
+      },
+      "parameter_shape_sha256": "952d86b08e1d6e3e8671ff62cd182fd2396aebff051160ca7686a1ab2748a4c9",
+      "stem": {
+        "class": "HCSNStem",
+        "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    }
+  }
+}

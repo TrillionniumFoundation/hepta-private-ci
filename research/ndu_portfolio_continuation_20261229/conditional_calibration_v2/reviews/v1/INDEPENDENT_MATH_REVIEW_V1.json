@@ -1,0 +1,263 @@
+{
+  "schema": "hepta.conditional-calibration-independent-math-review.v1",
+  "status": "BLOCKED_V1_POINT_MODEL_SCOPE",
+  "author": "general_ndu_solver",
+  "source_only": true,
+  "independent_of_paper_author": true,
+  "record_timing": "Finalized after the author made V2 available; this record judges immutable V1 and does not relabel V1 as passing.",
+  "paper": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/conditional_calibration_source_v1/CONDITIONAL_CALIBRATION_V1_ZH.md",
+    "bytes": 15748,
+    "sha256": "0ed22f138c4a417c4dfcf0be520c61f2d29c9d7c1825acde14d319935eab0f54"
+  },
+  "freeze": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/conditional_calibration_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 1958,
+    "sha256": "4b47cf25464a1d6a92fc8cd3858fda59de435902772f24a0185002f6cbf9aac1"
+  },
+  "manual_check_count": 26,
+  "checks": [
+    {
+      "id": "M01",
+      "subject": "Fixed operator and clock",
+      "status": "PASS",
+      "verification": "Equation (1) uses the supplied one-step unscaled moment operator, fixed preference and parent fee. It does not reinterpret the existing eight generation slots plus setup or a different small-step risk family."
+    },
+    {
+      "id": "M02",
+      "subject": "Global inverse and contraction",
+      "status": "PASS",
+      "verification": "h'(u)=1+rho+lambda*tanh(u) is at least 1+rho-lambda>1 for every real u. Thus h is onto, strictly increasing, and its inverse is C-Lipschitz. Projection on [-M,0] is increasing and nonexpansive."
+    },
+    {
+      "id": "M03",
+      "subject": "Closed-box coordinate order",
+      "status": "PASS",
+      "verification": "For fixed p, the derivative of Phi with respect to v_j is p_j[1-beta(v_j-mu)/sqrt(1+Var)]. The condition beta*M<=1 and v in [-M,0]^K makes every derivative nonnegative; their sum is one. Convex-segment integration gives the sup-norm Lipschitz constant one."
+    },
+    {
+      "id": "M04",
+      "subject": "Mean and variance TV constants",
+      "status": "PASS",
+      "verification": "For a function with range length A, the expectation difference is at most A*TV, with TV=half L1. Mean uses A=M. Variance is min over c in [-M,0] of E(v-c)^2; comparing at the other mean and reversing the roles gives M^2*TV, without an extra factor two."
+    },
+    {
+      "id": "M05",
+      "subject": "One-step conditional-model error",
+      "status": "PASS",
+      "verification": "The square-root derivative on [0,infinity) is at most 1/2. Add the fixed-value probability error, deterministic fee difference and child-value perturbation, then apply inverse and projection. This gives exactly C*(sup child error+K_M*TV+fee error). Both child arrays and compared leaf estimates must satisfy the same box contract."
+    },
+    {
+      "id": "M06",
+      "subject": "Predictable visits and fixed conditional law",
+      "status": "PASS_WITH_CLARIFICATION_C01",
+      "verification": "The visit identity must be predictable for an analysis filtration containing the past actual outcome variables. Equation (3), not membership in a fitted encoder cell, supplies the homogeneous conditional Bernoulli mean. A controller cannot read missing labels merely because they occur in the analysis filtration."
+    },
+    {
+      "id": "M07",
+      "subject": "Conditional Bernoulli exponential moment",
+      "status": "PASS",
+      "verification": "The centered log moment-generating function has value and derivative zero at zero. Its second derivative is a tilted Bernoulli variance at most 1/4, for either sign of eta. Integrating twice yields eta^2/8; no inter-visit independence is required beyond (3)."
+    },
+    {
+      "id": "M08",
+      "subject": "Selected-visit supermartingale",
+      "status": "PASS",
+      "verification": "At a nonselected step the exponential factor is one; at a selected step the conditional exponential expectation is at most one. Therefore exp(eta*S-eta^2*N/8) is a nonnegative supermartingale for the full analysis history."
+    },
+    {
+      "id": "M09",
+      "subject": "Possibly unattained nth visit",
+      "status": "PASS",
+      "verification": "Stop first at min(tau_n,T). On the event tau_n is finite, the stopped variables eventually equal Z_tau_n. Nonnegativity and Fatou give E[Z_tau_n*1(tau_n<infinity)]<=1. No assumption that every context is visited forever is needed."
+    },
+    {
+      "id": "M10",
+      "subject": "Two tails and exact union allocation",
+      "status": "PASS",
+      "verification": "On S_tau_n/n>x, eta=4*x gives exponent at least 2*n*x^2; eta=-4*x gives the other tail. The resulting 2*exp(-2*n*x^2), multiplied by at most 2^K subsets, is delta/[m*n*(n+1)] at the stated b_i(n). The series over n sums to one and the finite context sum gives delta."
+    },
+    {
+      "id": "M11",
+      "subject": "Radius clipping and zero visits",
+      "status": "PASS_WITH_CLARIFICATION_C02",
+      "verification": "When b>=1, TV<=1 is deterministic, so clipping to one is valid. The uncertainty set at zero visits is the full simplex. The point-center path also needs H_i,0 defined, rather than only U_i,0."
+    },
+    {
+      "id": "M12",
+      "subject": "Arbitrary missingness without denominator deletion",
+      "status": "PASS",
+      "verification": "The true complete empirical histogram belongs to o/n+(r/n)*simplex even if missingness depends on the hidden outcome. Keeping every actually defined visit in n is essential. Unknown occurrence of a trial or undefined physical outcome is outside this result."
+    },
+    {
+      "id": "M13",
+      "subject": "Compact uncertainty set",
+      "status": "PASS",
+      "verification": "H is a nonempty compact convex image of the simplex. U is the projection of the compact convex set of pairs (q,z) with q in simplex, z in H and half-L1 distance at most epsilon. It is nonempty and contains the true p on the common event."
+    },
+    {
+      "id": "M14",
+      "subject": "Data-selected completion center",
+      "status": "PASS",
+      "verification": "Any two completions in H are separated by TV at most r/n. The triangle inequality gives min(1,epsilon+r/n) for every completion center at once, so selecting the center after the data causes no additional event selection."
+    },
+    {
+      "id": "M15",
+      "subject": "Attained robust backups",
+      "status": "PASS_IN_FINITE_NONEMPTY_ACTION_SCOPE",
+      "verification": "Finite nonempty legal action sets and compact U, together with continuity of B in q, give both extrema. These are mathematical exact extrema; the existing P256 point solver does not implement their probability-set optimization."
+    },
+    {
+      "id": "M16",
+      "subject": "One complete feasible lower policy",
+      "status": "PASS",
+      "verification": "Choose at every history a maximizing lower action and continue the same rule at all observable successors. By backward induction, coordinate monotonicity and p in U give V^pi_L>=L. The lower bound is for this one feedback policy, not a combination of policies after observing their values."
+    },
+    {
+      "id": "M17",
+      "subject": "Optimal upper and gap",
+      "status": "PASS",
+      "verification": "The true value of every action is no greater than its upper uncertainty backup. Maximizing over the same legal actions gives V*<=U. All compared values lie in [-M,0], hence regret<=U-L<=M."
+    },
+    {
+      "id": "M18",
+      "subject": "Repeated-context relaxation",
+      "status": "PASS_WITH_SCOPE",
+      "verification": "Allowing distinct extrema at different histories sharing the same real p enlarges the uncertainty choices. Containment remains valid but this recursion is not asserted to solve an exactly coupled robust parameter problem."
+    },
+    {
+      "id": "M19",
+      "subject": "Same-data policy selection",
+      "status": "PASS",
+      "verification": "The event is simultaneous for all fixed contexts and reached counts. Subsequent choices of complete feedback policies, stopping point and completion centers do not require fresh events. Altering the context, outcome alphabet or actual probability law does require a new justification."
+    },
+    {
+      "id": "M20",
+      "subject": "Layerwise point-model error on a general tree",
+      "status": "BLOCKED_R1_IN_V1",
+      "verification": "V1 section 5 admits arbitrary finite-depth trees, then equation (13) discounts a uniform leaf error H times. An early leaf need not pass through those extra inverse layers. The declared equal-horizon basis does not justify silently padding a general tree."
+    },
+    {
+      "id": "M21",
+      "subject": "Two model errors plus a selected-policy gap",
+      "status": "CONDITIONAL_ON_VALID_NODE_ERROR",
+      "verification": "Inserting the estimated optimum and the value of the same estimated selected policy gives two uniform model errors plus its verified solve gap. The algebra is valid, but V1 cannot use its incorrect general-tree E_k to supply those errors."
+    },
+    {
+      "id": "M22",
+      "subject": "Adaptive version freezing",
+      "status": "PASS_WITH_SCOPE",
+      "verification": "Condition on the version-start history, freeze the definitions and use future visits satisfying that version of (3). Applying the theorem conditionally and summing a predetermined summable delta_nu gives simultaneous version coverage; re-labeling or re-binning old records is not this argument."
+    },
+    {
+      "id": "M23",
+      "subject": "Strict-update comparison and full costs",
+      "status": "PASS_WITH_SCOPE",
+      "verification": "L_new-U_old-E_new-E_old>0 compares actual complete policies only when both numerical intervals, errors, target task, information timing and complete fee model align. Paired records are allowed; independence of the two confidence events is not needed. Unknown failed or host costs cannot be replaced by zero."
+    },
+    {
+      "id": "M24",
+      "subject": "Same terminal table, different information time",
+      "status": "PASS",
+      "verification": "If Y is observed before choosing between (0,-1) and (-1,0), the selected payoff is always zero. Without Y, either pure action or an independent mixture has the fair {0,-1} law. Its Phi is strictly negative, and finite identical inverse/projection layers preserve strict separation from zero."
+    },
+    {
+      "id": "M25",
+      "subject": "Actual B07 identification boundary",
+      "status": "PASS_SCOPE_ONLY",
+      "verification": "A fixed 1/30 finite-population weighting does not establish the conditional repeated-visit assumption. Related profile runs and 450 derived plans are not independent capture counts or an identified history/action kernel. Missing state, opportunity counts, fees and version coverage remain unknown."
+    },
+    {
+      "id": "M26",
+      "subject": "Numerical and statistical claims separated",
+      "status": "PASS_SCOPE_ONLY",
+      "verification": "A proof of a confidence event does not itself produce observed counts, outward numerical extrema, an executed policy or a learned critic. The review performs none of those operations; the bibliography is not independently audited here because the proof used is self-contained."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "BLOCKING_FOR_V1_GENERAL_POINT_MODEL_CLAIM",
+      "location": "section 5, V1 lines 155-167, equations (13)-(14)",
+      "issue": "Uniform maximum depth is insufficient for multiplying every terminal error by that many contractions.",
+      "paper_counterexample": {
+        "type": "exact paper counterexample, no numerical execution",
+        "profile": {
+          "M": "1",
+          "rho": "1",
+          "lambda": "0",
+          "beta": "0",
+          "C": "1/2"
+        },
+        "tree": "Root A is a direct terminal; root B goes through one internal deterministic node to a terminal. All fees are zero and all successor alphabets are singletons.",
+        "A_true_terminal": "-1/4",
+        "A_estimated_terminal": "-1/8",
+        "B_both_terminals": "-1",
+        "max_depth": 2,
+        "uniform_terminal_error": "1/8",
+        "A_true_root": "-1/8",
+        "A_estimated_root": "-1/16",
+        "B_both_root": "-1/4",
+        "both_optima_select": "A",
+        "exact_optimal_value_difference": "1/16 = 16/256",
+        "radius_condition": "Use fixed sufficiently large visit counts so the specified radius of every singleton context is at most 1/64; b_i(n) tends to zero, so such finite counts exist. No sample was generated.",
+        "old_layer_bound": [
+          "E_2=1/8",
+          "E_1<=1/2*(1/8+1/64)=9/128",
+          "E_0<=1/2*(9/128+1/64)=11/256"
+        ],
+        "contradiction": "11/256 < 16/256",
+        "minimal_fix": "Use leaf-specific node errors on general trees, or explicitly restrict the layer formula to every leaf at the same depth."
+      },
+      "unaffected": "The arbitrary-tree robust lower/upper proof (11)-(12) does not use the defective layerwise error."
+    },
+    {
+      "id": "C01",
+      "severity": "ASSUMPTION_CLARIFICATION",
+      "location": "V1 line 33, equation (3)",
+      "issue": "Complete empirical missing labels must be adapted for the proof; distinguish the complete analysis filtration from the controller-observed filtration.",
+      "required_scope": "Equation (3) holds conditionally on the full analysis past; the actual policy only sees its observed subfiltration."
+    },
+    {
+      "id": "C02",
+      "severity": "ZERO_VISIT_DEFINITION",
+      "location": "V1 line 99 and point-center interface",
+      "issue": "U_i,0 was defined, while the optional estimator later selects a center from H_i with no H_i,0 definition.",
+      "required_definition": "Set H_i,0=U_i,0=the complete finite simplex, with point radius one."
+    }
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "probability_optimizations": 0,
+    "numerical_roots": 0,
+    "sampling_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "training_updates": 0,
+    "provider_calls": 0
+  },
+  "read_scope": {
+    "full_read": [
+      "V1 main paper 234 lines",
+      "V2 main paper 246 lines",
+      "MODEL_ERROR_AND_SOLVER_V1_ZH.md 88 lines",
+      "V2 exact delta and revision note",
+      "ROOT encoder-control acceptance metadata"
+    ],
+    "targeted_excerpts": [
+      "encoder-control theorem: sufficient state, action feasibility, uniform error and same-table lifting"
+    ],
+    "identity_only_for_this_review": [
+      "encoder-control peer JSON",
+      "B07 transition design basis"
+    ]
+  },
+  "remaining_actual_unknowns": [
+    "real homogeneous conditional kernels",
+    "actual missing-trial counts",
+    "uniform natural encoder error",
+    "complete host/failure price",
+    "numerical probability-set extrema"
+  ]
+}

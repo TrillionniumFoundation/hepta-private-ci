@@ -289,6 +289,7 @@ jobs:
         env:
           BAZEL_TEST_SHARD: ${{ matrix.shard }}
           BAZEL_TEST_SHARD_COUNT: 4
+          BAZEL_FAILED_TEST_STATUS_RECEIPT: ${{ runner.temp }}/bazel-execution-logs/failed-test-log-status.tsv
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
         run: |
