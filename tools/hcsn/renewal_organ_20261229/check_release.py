@@ -586,6 +586,22 @@ def check():
             "f8a4f44cbc0cc8fc9a31b5b05257524367e708fa1f0ffd7e073e8671fd44e739","source closure")
     require(all(sha(k)==v for k,v in records["controlled_regression"]["source_sha256"].items()),
             "offline reader versions")
+    logged=records["results/card_comparison"]
+    require(all(sha(k)==v for k,v in logged["sources"].items()),"draft implementation")
+    rt=logged["results"]
+    require(len(rt)==4 and len({x["trajectory"] for x in rt.values()})==1 and
+            len({x["latent_symbols"] for x in rt.values()})==1 and
+            all(r["edits"]==14 and r["prior_exact"]==28 and r["child_exact"]==r["sql_reopened"]==56
+                and r["conflict_rejected"]==1 and r["restart_bytes"]==163 and r["resumed"]==28 and
+                r["candidate"]==records["weights/card_generations"]["receipt"]["versions"][2] and
+                not r["service_calls"] and not r["production_admission"] for r in rt.values()) and
+            rt["linux_qt"]["qt_reopened"]==56 and rt["linux_with_android_sqlite"]["backend"]=="android",
+            "bilingual exact replay")
+    require(records["sgd_protocol"]["script_sha256"]==sha("sgd_protocol.py") and
+            records["sgd_protocol"]["metadata_sha256"]==sha("sgd_tree.json"),"dialogue protocol")
+    require(records["slot_channel"]["code_sha256"]==sha("slot_channel.py") and
+            records["slot_channel"]["parsed"]["both"]==65 and
+            records["slot_channel"]["parsed"]["total"]==13084,"field collisions")
     probe=records["results/reader_blind"]
     require(probe["cases"]==sha("weights/independent_reader_cases.json") and
             not probe["admit_service"],"case inventory")

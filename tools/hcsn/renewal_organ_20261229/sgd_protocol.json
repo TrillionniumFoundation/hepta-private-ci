@@ -1,0 +1,862 @@
+{
+  "allowed_objects": {
+    "LICENSE.txt": {
+      "git_blob": "e100aff6acc25dad98b144f76c4903419c5e99c1",
+      "sha256": "71a43a169b52bb1b39510b65ec5b43b4bbb59196d449a835fe58b50af6a72742",
+      "size": 20139
+    },
+    "README.md": {
+      "git_blob": "3a2413bbc56c00882d6c03187eb72091d851cd8f",
+      "sha256": "e16545f163578037e6b7315b8da243f9f9871f4f071a812ab86b73702f124168",
+      "size": 16294
+    },
+    "test/schema.json": {
+      "git_blob": "6cb0fc131da22b43bb4672ec89755f19e7d278ff",
+      "sha256": "0b4af32e01695aec4788681fe6b22fb7ee908907269f5ac7167d01f4c4132bcb",
+      "size": 54864
+    },
+    "train/schema.json": {
+      "git_blob": "4d5f81f28d15fbbd3d792dd14afc8e46cefb6e4b",
+      "sha256": "97b6c21673aa7e5c2d1ceef52aa35170c565223cdcbf33bb24c69739bda04a82",
+      "size": 75764
+    }
+  },
+  "archived": true,
+  "commit": "e852981ae34990f4358979625854259302feaa78",
+  "date": "2023-08-07T23:10:44Z",
+  "identical_services": [
+    "Hotels_2",
+    "Movies_1",
+    "RideSharing_2",
+    "Services_1",
+    "Travel_1",
+    "Weather_1"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "main64": 13,
+  "main7": 7,
+  "mappings": {
+    "Alarm_1.AddAlarm": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "new_alarm_name"
+      ],
+      "primary64": 2,
+      "primary7": null,
+      "required": [
+        "new_alarm_time"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Alarm_1.GetAlarms": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": 0,
+      "primary7": null,
+      "required": [],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Buses_3.BuyBusTicket": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "additional_luggage"
+      ],
+      "primary64": 61,
+      "primary7": null,
+      "required": [
+        "from_city",
+        "to_city",
+        "departure_date",
+        "departure_time",
+        "num_passengers"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Buses_3.FindBus": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "category",
+        "num_passengers"
+      ],
+      "primary64": 59,
+      "primary7": null,
+      "required": [
+        "from_city",
+        "to_city",
+        "departure_date"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Events_3.BuyEventTickets": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "event_name",
+        "number_of_tickets",
+        "date",
+        "city"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Events_3.FindEvents": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date"
+      ],
+      "primary64": 52,
+      "primary7": null,
+      "required": [
+        "event_type",
+        "city"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Flights_4.SearchOnewayFlight": {
+      "near64": [
+        59
+      ],
+      "near7": [],
+      "optional": [
+        "airlines",
+        "number_of_tickets",
+        "seating_class"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "origin_airport",
+        "destination_airport",
+        "departure_date"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Flights_4.SearchRoundtripFlights": {
+      "near64": [
+        59
+      ],
+      "near7": [],
+      "optional": [
+        "airlines",
+        "number_of_tickets",
+        "seating_class"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "origin_airport",
+        "destination_airport",
+        "departure_date",
+        "return_date"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Homes_2.FindHomeByArea": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "has_garage",
+        "in_unit_laundry"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "area",
+        "intent",
+        "number_of_beds",
+        "number_of_baths"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Homes_2.ScheduleVisit": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "property_name",
+        "visit_date"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Hotels_2.BookHouse": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "where_to",
+        "number_of_adults",
+        "check_in_date",
+        "check_out_date"
+      ],
+      "seen_service": true,
+      "transactional": true
+    },
+    "Hotels_2.SearchHouse": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "has_laundry_service",
+        "number_of_adults",
+        "rating"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "where_to"
+      ],
+      "seen_service": true,
+      "transactional": false
+    },
+    "Hotels_4.ReserveHotel": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "number_of_rooms"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "place_name",
+        "check_in_date",
+        "stay_length",
+        "location"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Hotels_4.SearchHotel": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "number_of_rooms",
+        "smoking_allowed",
+        "star_rating"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "location"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Media_3.FindMovies": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "starring"
+      ],
+      "primary64": 54,
+      "primary7": 5,
+      "required": [
+        "genre"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Media_3.PlayMovie": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "subtitle_language"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "title"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Messaging_1.ShareLocation": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "location",
+        "contact_name"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Movies_1.BuyMovieTickets": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "movie_name",
+        "number_of_tickets",
+        "show_date",
+        "location",
+        "show_time",
+        "show_type"
+      ],
+      "seen_service": true,
+      "transactional": true
+    },
+    "Movies_1.FindMovies": {
+      "near64": [
+        54
+      ],
+      "near7": [
+        5,
+        6
+      ],
+      "optional": [
+        "genre",
+        "show_type",
+        "theater_name"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "location"
+      ],
+      "seen_service": true,
+      "transactional": false
+    },
+    "Movies_1.GetTimesForMovie": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "show_type",
+        "theater_name"
+      ],
+      "primary64": null,
+      "primary7": 6,
+      "required": [
+        "movie_name",
+        "location",
+        "show_date"
+      ],
+      "seen_service": true,
+      "transactional": false
+    },
+    "Movies_3.FindMovies": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "cast",
+        "directed_by",
+        "genre"
+      ],
+      "primary64": 54,
+      "primary7": 5,
+      "required": [],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Music_3.LookupMusic": {
+      "near64": [
+        39
+      ],
+      "near7": [],
+      "optional": [
+        "album",
+        "artist",
+        "genre",
+        "year"
+      ],
+      "primary64": null,
+      "primary7": 5,
+      "required": [],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Music_3.PlayMedia": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "album",
+        "artist",
+        "device"
+      ],
+      "primary64": 44,
+      "primary7": 3,
+      "required": [
+        "track"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Payment_1.MakePayment": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "private_visibility"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "payment_method",
+        "amount",
+        "receiver"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Payment_1.RequestPayment": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "private_visibility"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "receiver",
+        "amount"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "RentalCars_3.GetCarsAvailable": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "car_type"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "city",
+        "start_date",
+        "pickup_time",
+        "end_date"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "RentalCars_3.ReserveCar": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "pickup_location",
+        "start_date",
+        "pickup_time",
+        "end_date",
+        "car_type",
+        "add_insurance"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Restaurants_2.FindRestaurants": {
+      "near64": [
+        53
+      ],
+      "near7": [],
+      "optional": [
+        "has_seating_outdoors",
+        "has_vegetarian_options",
+        "price_range"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "category",
+        "location"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Restaurants_2.ReserveRestaurant": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date",
+        "number_of_seats"
+      ],
+      "primary64": null,
+      "primary7": 1,
+      "required": [
+        "restaurant_name",
+        "location",
+        "time"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "RideSharing_2.GetRide": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": 60,
+      "primary7": null,
+      "required": [
+        "destination",
+        "number_of_seats",
+        "ride_type"
+      ],
+      "seen_service": true,
+      "transactional": true
+    },
+    "Services_1.BookAppointment": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "stylist_name",
+        "appointment_time",
+        "appointment_date"
+      ],
+      "seen_service": true,
+      "transactional": true
+    },
+    "Services_1.FindProvider": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "is_unisex"
+      ],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "city"
+      ],
+      "seen_service": true,
+      "transactional": false
+    },
+    "Services_4.BookAppointment": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "therapist_name",
+        "appointment_time",
+        "appointment_date"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Services_4.FindProvider": {
+      "near64": [],
+      "near7": [],
+      "optional": [],
+      "primary64": null,
+      "primary7": null,
+      "required": [
+        "city",
+        "type"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Trains_1.FindTrains": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "class",
+        "number_of_adults"
+      ],
+      "primary64": 59,
+      "primary7": null,
+      "required": [
+        "from",
+        "to",
+        "date_of_journey"
+      ],
+      "seen_service": false,
+      "transactional": false
+    },
+    "Trains_1.GetTrainTickets": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "class"
+      ],
+      "primary64": 61,
+      "primary7": null,
+      "required": [
+        "from",
+        "to",
+        "date_of_journey",
+        "journey_start_time",
+        "number_of_adults",
+        "trip_protection"
+      ],
+      "seen_service": false,
+      "transactional": true
+    },
+    "Travel_1.FindAttractions": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "category",
+        "free_entry",
+        "good_for_kids"
+      ],
+      "primary64": 53,
+      "primary7": null,
+      "required": [
+        "location"
+      ],
+      "seen_service": true,
+      "transactional": false
+    },
+    "Weather_1.GetWeather": {
+      "near64": [],
+      "near7": [],
+      "optional": [
+        "date"
+      ],
+      "primary64": 63,
+      "primary7": 2,
+      "required": [
+        "city"
+      ],
+      "seen_service": true,
+      "transactional": false
+    }
+  },
+  "metadata_sha256": "5b6b9d6b9ae38e169d4199dd5006e1c68e629b0daed6ac2fef67ceb884874391",
+  "num_sample_blobs_read": 0,
+  "repo": "google-research-datasets/dstc8-schema-guided-dialogue",
+  "schemas": {
+    "test": {
+      "intent_pairs": 38,
+      "services": 21,
+      "slots": 160
+    },
+    "train": {
+      "intent_pairs": 53,
+      "services": 26,
+      "slots": 215
+    }
+  },
+  "script_sha256": "965c1bd52276f6ae50e06dff08d0b20e00643e862e40afdb91bcc1fefc4f5498",
+  "shared_services": [
+    "Hotels_2",
+    "Movies_1",
+    "RideSharing_2",
+    "Services_1",
+    "Travel_1",
+    "Weather_1"
+  ],
+  "test_bytes": 113463906,
+  "test_objects": [
+    [
+      "test/dialogues_001.json",
+      "c5dd2b6494e9a1399e73103b8ebb232aec831d07",
+      2039827
+    ],
+    [
+      "test/dialogues_002.json",
+      "5b1701632cbd64a991d933488a2284d2290858b3",
+      1954151
+    ],
+    [
+      "test/dialogues_003.json",
+      "4642cea9712f9834c5e1375f791baa16a00aa484",
+      1817838
+    ],
+    [
+      "test/dialogues_004.json",
+      "bc085333f1e21372e30d98e271bc26711fcb28bf",
+      2554643
+    ],
+    [
+      "test/dialogues_005.json",
+      "aea90ae354f0e8e5c76a110111ee5e42fcd16676",
+      1908492
+    ],
+    [
+      "test/dialogues_006.json",
+      "c5e40202634b8fd354db4546363cf9e139396ea0",
+      1932663
+    ],
+    [
+      "test/dialogues_007.json",
+      "f6373b173e5b3cac6bc065caabed8cfabe7036bb",
+      2120186
+    ],
+    [
+      "test/dialogues_008.json",
+      "77ab6ca2b3ae1ef1b1bab627327cb48380d1ff0e",
+      2119144
+    ],
+    [
+      "test/dialogues_009.json",
+      "38ae6b31ef511cd176de68fb0e0e6e25eadae822",
+      1945100
+    ],
+    [
+      "test/dialogues_010.json",
+      "708b790c91794943848be76b371f81610411078f",
+      1376297
+    ],
+    [
+      "test/dialogues_011.json",
+      "fe1ccf379c6a63b86038dc786ca0732b6f7a797e",
+      1017746
+    ],
+    [
+      "test/dialogues_012.json",
+      "0edb817c174fb7f704ac5163c91d2134574c8549",
+      4287498
+    ],
+    [
+      "test/dialogues_013.json",
+      "852e4d04e845f87c3526dad99e41b3251960d6ea",
+      2992048
+    ],
+    [
+      "test/dialogues_014.json",
+      "3150287734be234c235bb865af2fa0765aeb85ba",
+      2299187
+    ],
+    [
+      "test/dialogues_015.json",
+      "ea823a8650eda3ce1566704ef2c363d6db36e230",
+      3384304
+    ],
+    [
+      "test/dialogues_016.json",
+      "7a899b135ef4ebefbb4915b3c9942b91286cd49e",
+      4691169
+    ],
+    [
+      "test/dialogues_017.json",
+      "1d3d2384efef1f7b41bef596af8db28740b98235",
+      3155647
+    ],
+    [
+      "test/dialogues_018.json",
+      "df71c71e08ee465bf61af8ca408d2bef0c03f5cc",
+      3685297
+    ],
+    [
+      "test/dialogues_019.json",
+      "07f15da7b77b1eb8b43978f91e5d08769e528b82",
+      4519326
+    ],
+    [
+      "test/dialogues_020.json",
+      "32a7991190aabdcc6732df269f6dc7473aed4fa2",
+      4131834
+    ],
+    [
+      "test/dialogues_021.json",
+      "974bcfbc19118a31a77f8e7639476f64ea0a1967",
+      3637097
+    ],
+    [
+      "test/dialogues_022.json",
+      "575c4cc64eec0541b933cff706fb033512d12955",
+      6287583
+    ],
+    [
+      "test/dialogues_023.json",
+      "1b78cf7a5daccba1da5469fdc4cb4ca534682bce",
+      4858015
+    ],
+    [
+      "test/dialogues_024.json",
+      "141ff031410ffb7f5175920272b6aaa1886ae365",
+      3814170
+    ],
+    [
+      "test/dialogues_025.json",
+      "f6bf4f1d8b16756baa49f6d04985fdc7641a4562",
+      3909834
+    ],
+    [
+      "test/dialogues_026.json",
+      "c255ca7e38f3ddd5d02ff1f793c425612cbabe48",
+      5427415
+    ],
+    [
+      "test/dialogues_027.json",
+      "e61da4ea4008be536515ebd254baab1c7ed27bd9",
+      4349741
+    ],
+    [
+      "test/dialogues_028.json",
+      "c05fe550fad5d97f5c14b2886529a421a7304553",
+      4395570
+    ],
+    [
+      "test/dialogues_029.json",
+      "414dda2b52cd27e9b15ba18d8e7ad8e6c24c1be5",
+      5439064
+    ],
+    [
+      "test/dialogues_030.json",
+      "3a0805961373dbbb9eae92fd4a7dd8ac8e2af4f4",
+      4107674
+    ],
+    [
+      "test/dialogues_031.json",
+      "3c954fcc3b5e5e4a68705cf2d6a64c7e72f34587",
+      4640417
+    ],
+    [
+      "test/dialogues_032.json",
+      "3c3a81e73ab319d893a31a663ae44149980224ba",
+      3672080
+    ],
+    [
+      "test/dialogues_033.json",
+      "ef9ca9fb1922506dba53a7253da7d89c21fcb142",
+      3386860
+    ],
+    [
+      "test/dialogues_034.json",
+      "5d73c7f6c43a05e3f7d64f8294f47b62ed080ed5",
+      1605989
+    ]
+  ],
+  "test_only_services": [
+    "Alarm_1",
+    "Buses_3",
+    "Events_3",
+    "Flights_4",
+    "Homes_2",
+    "Hotels_4",
+    "Media_3",
+    "Messaging_1",
+    "Movies_3",
+    "Music_3",
+    "Payment_1",
+    "RentalCars_3",
+    "Restaurants_2",
+    "Services_4",
+    "Trains_1"
+  ],
+  "tree": "b0f4f6de5848756fe19a6f1bf04f6ea73a11581d",
+  "tree_entries": 233,
+  "usage": "schema-only review, no dialogue files or turn annotations accessed",
+  "variant": "sgd-offline-first-user-v1"
+}
