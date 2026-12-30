@@ -299,7 +299,11 @@ impl DurableInferenceControl {
                 .parent()
                 .filter(|parent| !parent.as_os_str().is_empty())
                 .unwrap_or_else(|| Path::new("."));
-            File::open(parent)?.sync_all()?;
+            let parent = File::open(parent)?;
+            #[cfg(feature = "hia-native")]
+            codex_utils_hia_native::fd_sync::sync_all(&parent)?;
+            #[cfg(not(feature = "hia-native"))]
+            parent.sync_all()?;
         }
         Ok(Self {
             path,
@@ -551,9 +555,12 @@ impl DurableInferenceControl {
             codex_utils_hia_native::fd_transfer::write_all(&mut self.file, encoded.as_bytes());
         #[cfg(not(feature = "hia-native"))]
         let persisted = self.file.write_all(encoded.as_bytes());
-        let persisted = persisted
-            .and_then(|()| self.file.flush())
-            .and_then(|()| self.file.sync_all());
+        let persisted = persisted.and_then(|()| self.file.flush());
+        #[cfg(feature = "hia-native")]
+        let persisted =
+            persisted.and_then(|()| codex_utils_hia_native::fd_sync::sync_all(&self.file));
+        #[cfg(not(feature = "hia-native"))]
+        let persisted = persisted.and_then(|()| self.file.sync_all());
         if let Err(error) = persisted {
             // A partial write or failed sync has an unknown durable outcome.
             // Keep this owner fenced until explicit inspection and reopen.
