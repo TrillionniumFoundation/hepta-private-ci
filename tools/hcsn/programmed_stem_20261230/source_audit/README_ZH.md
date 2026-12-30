@@ -49,6 +49,14 @@
 
 [该组公开记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8f76f94205906ce70aeb6d8c558cb5b1524d609b/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_three_setup_actual_v1/README_ZH.md)有 25 次神经前向、1,600 个事件和 243 个封存后的参考标量。两次原生尝试中，一次在已计工作后发生持久化失败，另一次失败的总工作未知。普通 one_native 分支未覆盖。该记录支持一个固定窗口的功能判定。不能用未测成本为零的假设推导吞吐优势或净值改善。此处未运行上游程序，也未载入原生私有资产。
 
+## 后续分支复查
+
+2026-12-30 20:09:48 至 20:11:38 UTC 再次逐头读取 265 个含 HCSN 的分支，无缺项。相对 18:50 UTC 的采样，除本研究分支外仅下两项变化。合计 364 个不同目标对象，47 个 Markdown 和 317 个其他文本，两条取数路径的总字节数均为 4,270,362。原始对象的 [扫描记录](MOVES2.json)有 193 个任一主题命中。下列为审阅外部工作的结论，未替代本分支复验。
+
+- 语义基座 bc3e1dfd8 到 e588eeac4，158 个新增、2 个改动。[闹钟服务](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e588eeac47fb557a75d06c545816419341d9cbd7/tools/hcsn/grounded_stem_20261230/ALARM_RESULTS_ZH.md)三语共四块未达到其交付门，同信息的独立规则各块效用更高。[库存任务](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e588eeac47fb557a75d06c545816419341d9cbd7/tools/hcsn/grounded_stem_20261230/mobile_next_quantity_report.md)修复了相对增加和绝对设值的特征混同，回归例从 41 分别变成 45 和 4。已用旧失败样例，因此不计为新独立验证。
+- 时序器官 1602f81f4 到 e374ddf6b，202 个新增、2 个改动。[两列并存](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/PROCESS_FULL_ZH.md)在三档完整模型保留词码和过程门，三档均对 4,096 个有序组合取整正确。0.1B、0.5B、1B 这项 CPU 前向分别为 30.49、128.65、237.57 秒。新增物理坐标不能换算成相同数量的独立知识。输入特征由外层选择。
+- [HIA v9 的双词时序编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/temporal/TEMPORAL_EDIT_ZH.md)直接计算 4,096 个编辑掩码的可行性。保护其他 4,093 个地址时，单头无解，限定代价的双头有三个最优解。[九室访问史](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/room9/ROOM_NATIVE_ZH.md)以编号表达有限访问次序。[设备复演](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e374ddf6bc4c022cd9ee9cd7e706740fbbd6311a/tools/hcsn/renewal_organ_20261229/results/storyapp/STORY_DEVICE_ZH.md)的 Java 重算支持桌面和 Android 测试环境的问答回放、改写与恢复，不是端上完整大张量推理。相关实验未赋予本模型通用端侧操作资格。
+
 ## 核对方式
 
 在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
@@ -71,4 +79,7 @@ cmp "$w/derived/MOVES.json" MOVES.json
 python3 -B packs.py "$w/blob.git" MAIN1932.tsv
 python3 -B scan.py "$w/blob.git" "$w/derived/MAINEXT" MAIN1932.tsv
 cmp "$w/derived/MAINEXT.json" MAINEXT.json
+python3 -B packs.py "$w/blob.git" DELTA2.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MOVES2" DELTA2.tsv
+cmp "$w/derived/MOVES2.json" MOVES2.json
 ~~~
