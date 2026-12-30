@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.column_shift.synthetic_qualification.v2",
+  "tests_run": 17,
+  "passed": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "real_private_input_read": false,
+  "real_candidate_generated": false,
+  "native_model_forward_executed": false,
+  "native_failure_control_uses_tensor_and_forward_stubs": true,
+  "source_files": [
+    {
+      "path": "column_shift_core.py",
+      "bytes": 8328,
+      "sha256": "289f5d21427d9fb7a1001cff4656cb703ccd2b79883afdf8f3cd4f92ad9922ff"
+    },
+    {
+      "path": "reference/one_row_construct.py",
+      "bytes": 23445,
+      "sha256": "1c9861c80eb76ac82144a38615a37e5c30b7891d0d21b04007ecf1b1eaa4de24"
+    },
+    {
+      "path": "run_column_shift.py",
+      "bytes": 18469,
+      "sha256": "1bd256c6483a1e75fa02eccabea9c722b3cb9d0fbc1f73cdcfd0e93a25cb9199"
+    },
+    {
+      "path": "run_column_stage.py",
+      "bytes": 6757,
+      "sha256": "adc7200314fdc52d724ce4d0911bc9141dd90834cde19b0f6f23f26a3aede32c"
+    },
+    {
+      "path": "test_column_shift.py",
+      "bytes": 15679,
+      "sha256": "d3f376e3c44652c41d6abba008d5e6de4499ad9047306f88d1be7f529b9945b1"
+    }
+  ],
+  "cost": {
+    "wall_seconds": 3.6395178879902232,
+    "child_cpu_user_seconds": 3.012357,
+    "child_cpu_system_seconds": 0.566124,
+    "child_peak_rss_kib": 85692
+  },
+  "resource_receipt_sha256": "f394f95f1f786599587c66a70087b510acec26fc90d69a6c1b7e9ccf31882e1d",
+  "operator_receipt_sha256": "c10da7da777d572c1c6d661acc81124798531297f6e2e74f3c502f1e013d4d31",
+  "test_log_sha256": "8556ab318be8ebad468e3f4a4dad49e3b5a75ac5e9475f6e73ec62a861ea7e71",
+  "qualified_scientific_shape": [
+    6,
+    7,
+    768
+  ],
+  "qualified_selected_rows": 764,
+  "per_file_limit_bytes": 4194304,
+  "address_space_limit_bytes": 536870912,
+  "native_supervisor_not_yet_qualified": true,
+  "controls": [
+    "Moore-Penrose minimum norm versus non-minimum right inverse",
+    "all nonzero selected head signs",
+    "full original GELU fixed contribution",
+    "nonzero cross term retained",
+    "two-stage versus joint-optimality negative control",
+    "rank guard without singular truncation",
+    "complete F32 parameter and signed-zero identity",
+    "nonfinite metrics serialize as null",
+    "loaded numerical-core identity gate",
+    "complete scientific shape archive size",
+    "scientific qualified status controls CLI exit0/1",
+    "late native exception cannot retain qualified flag"
+  ]
+}

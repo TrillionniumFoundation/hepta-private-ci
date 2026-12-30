@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.column_shift.phase_operator.v1",
+  "stage": "synthetic",
+  "entry_sha256": "d3f376e3c44652c41d6abba008d5e6de4499ad9047306f88d1be7f529b9945b1",
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "returncode": 0,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "memory_enforcement": "scientific_child_RLIMIT_AS_512MiB",
+  "scientific_retry": false,
+  "cost": {
+    "wall_seconds": 3.6395178879902232,
+    "child_cpu_user_seconds": 3.012357,
+    "child_cpu_system_seconds": 0.566124,
+    "child_peak_rss_kib": 85692
+  },
+  "artifacts": [
+    {
+      "name": "synthetic.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "synthetic.stderr",
+      "bytes": 2212,
+      "sha256": "8556ab318be8ebad468e3f4a4dad49e3b5a75ac5e9475f6e73ec62a861ea7e71"
+    },
+    {
+      "name": "synthetic_CHILD_RESOURCE.json",
+      "bytes": 558,
+      "sha256": "f394f95f1f786599587c66a70087b510acec26fc90d69a6c1b7e9ccf31882e1d"
+    }
+  ]
+}

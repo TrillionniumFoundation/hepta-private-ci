@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.column_shift.root_review.v2",
+  "reviewed_at_utc": "2026-12-30T20:04:27.930829+00:00",
+  "source_manifest_sha256": "baa0fbeed5fd4f1936d24f6661abc5667dd3abe89cf9078aee42b710d526086d",
+  "source_files_verified": 12,
+  "synthetic_passed": 17,
+  "status": "approved_for_one_frozen_construction_and_conditional_native_replay",
+  "review_scope": "Full v1 core/runner/operator review plus complete v2 diff, manifest, qualification and resource receipt readback; no real input was loaded by this review.",
+  "resolved": [
+    "native qualification requires status replayed",
+    "construct and native CLI exit codes follow structural qualification",
+    "late native failure has an explicit stub control",
+    "pre-import child limits are recorded",
+    "native rejects absent external physical-memory/CPU bounds"
+  ],
+  "conditions": [
+    "Use original frozen protocol and exactly this source manifest.",
+    "Only one private Colab construction; no scientific retry after failure.",
+    "Native is conditional on successful construction, original CPU Torch 2.13 graph, observed <=512MiB memory/<=1 CPU external cgroup and six bitwise original baseline forwards.",
+    "No 0.9 attainment, norm advantage, global optimality or unseen quality may be inferred from structural gates."
+  ],
+  "real_input_reads": 0,
+  "real_candidate_generations": 0,
+  "model_forwards": 0
+}
