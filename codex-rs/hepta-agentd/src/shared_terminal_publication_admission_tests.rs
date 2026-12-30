@@ -217,7 +217,8 @@ async fn native_terminal_unrelated_withdrawal_preserves_current_load_and_numeric
 
 #[tokio::test]
 async fn native_terminal_multi_parent_sidecar_is_retained_but_cold_load_is_refused() {
-    let mut fixture = SourceWindowFixture::new().await;
+    let mut fixture =
+        SourceWindowFixture::new_with_source_lifetime(Duration::from_secs(/*secs*/ 3_600)).await;
     let parents = vec![
         id("artifact:declared-parent-a"),
         id("artifact:declared-parent-b"),
