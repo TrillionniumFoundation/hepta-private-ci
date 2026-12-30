@@ -96,8 +96,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         cancellation: &CancellationToken,
         clock: impl FnOnce() -> Result<u64, Error>,
     ) -> Result<AppendReceipt, Error> {
-        self
-            .learning
+        self.learning
             .with_writer(|writer| -> Result<AppendReceipt, Error> {
                 let admission = (|| -> Result<u64, Error> {
                     Self::require_admission(state, cancellation)?;
@@ -261,3 +260,7 @@ fn bind_current_source(
     native_terminal_capture_payload_v1(&binding)?;
     Ok(binding)
 }
+
+#[cfg(test)]
+#[path = "native_terminal_capture_expiry_tests.rs"]
+mod expiry_tests;

@@ -15,7 +15,7 @@ use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 
 #[path = "native_terminal_capture_test_support.rs"]
-mod support;
+pub(crate) mod support;
 use support::Capture;
 
 #[tokio::test]
