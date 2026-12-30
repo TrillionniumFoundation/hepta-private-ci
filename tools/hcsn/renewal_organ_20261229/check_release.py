@@ -504,6 +504,48 @@ def check():
     require(replay == records["results/intent_next"] and
             ceiling["single"]["scores7"]["ceiling"] == 677 and
             ceiling["ordered"]["scores7"]["shared_both"] == 328, "transfer ceiling")
+    inventory=records["history_inventory"]
+    require(inventory["script_sha256"]==sha("history_inventory.py") and
+            inventory["summary"]["objects"]==44762 and
+            inventory["summary"]["non_system_objects"]==44067 and
+            inventory["summary"]["python_queue"]["entries"]==8702,"historical paths")
+    archival=records["results/feedback_cells"]
+    feedback=records["weights/feedback_cells"]
+    require(archival["runner"]==sha("feedback_cells.py") and
+            archival["weights"]==sha("weights/feedback_cells.json") and
+            [len(feedback["fields"][i]) for i in ("7","64")]==[27,412] and
+            archival["history"]["64"]["online"]["net"]==448 and
+            archival["history"]["7"]["online"]["net"]==0 and
+            sum(s["previous_snapshot_on_previous_rows"]["losses"]
+                for s in archival["history"]["64"]["steps"])==128 and
+            not feedback["authority"],"prequential edits")
+    for dataset in ("snips","clinc"):
+        seal=records["results/seal_"+dataset]
+        score=records["results/transfer_"+dataset]
+        require(sha("results/seal_"+dataset+".json")==score["seal"] and
+                seal["rows"]==score["n"] and all(sha(k)==v for k,v in seal["code"].items())
+                and not seal["authority"] and not score["executed"],"transfer predictions")
+    external=records["results/transfer_clinc"]["groups"]
+    require(external["seven_no_archive_overlap"]["v3"]["net"]==-1 and
+            external["home_no_archive_overlap"]["adapted"]["net"]==-2 and
+            records["results/transfer_snips"]["groups"]["seven_no_archive_overlap"]["v3"]["net"]==45,
+            "external failures")
+    resume=records["qt_resume"]
+    queue=records["qt_intent_results"]
+    require(all(sha(k)==v for test in [queue,resume] for k,v in test["source_sha256"].items()) and
+            all(a["pairs"]==a["verified"]==49 and a["negative_events_unchanged"]==11
+                for a in queue["layouts"].values()) and
+            resume["before_commit_single_retry"]==resume["committed_no_replay"]==12 and
+            resume["process_interruptions"]==resume["complete_ordered_histories"]==24 and
+            resume["second_recovery_total_clicks"]==0, "local Qt staging and interruptions")
+    paired=records["results/paired_desktop"]
+    require(paired["seal"]==sha("results/seal_snips.json") and
+            all(sha(k)==v for k,v in paired["source"].items()) and
+            paired["all_correct"]==12569 and paired["n"]==13084 and
+            paired["stem"]["symbols"]==366352 and paired["stem"]["errors"]==0 and
+            all(a["staged"]==a["rechecked"]==128 for a in paired["desk"].values()) and
+            paired["desk_both"]==118 and not paired["physical_device"] and not paired["service_calls"],
+            "paired drafts and semantic losses")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

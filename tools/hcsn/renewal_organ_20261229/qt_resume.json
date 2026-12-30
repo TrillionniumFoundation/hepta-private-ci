@@ -1,0 +1,430 @@
+{
+  "before_commit_single_retry": 12,
+  "cancel_reset_and_resubmit": 24,
+  "cases": [
+    {
+      "action": "SearchScreeningEvent",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 0,
+      "reopened_state": "empty",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 1
+    },
+    {
+      "action": "BookRestaurant",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "Stage",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 3
+    },
+    {
+      "action": "Cancel",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 3,
+      "reopened_state": "staged",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 4
+    },
+    {
+      "action": "Reset",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 4,
+      "reopened_state": "cancelled",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 5
+    },
+    {
+      "action": "RateBook",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "2cb04823bedb56bfcea9c27368c0e699cbb1617acf125a67b3cdf150f552a670",
+      "pair": [
+        4,
+        4
+      ],
+      "point": "before_commit",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "SearchScreeningEvent",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 1
+    },
+    {
+      "action": "BookRestaurant",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "Stage",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 3,
+      "reopened_state": "staged",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 3
+    },
+    {
+      "action": "Cancel",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 4,
+      "reopened_state": "cancelled",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 4
+    },
+    {
+      "action": "Reset",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 5,
+      "reopened_state": "empty",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 5
+    },
+    {
+      "action": "RateBook",
+      "events": 8,
+      "layout": "desktop",
+      "ordered_rows_sha256": "2cb04823bedb56bfcea9c27368c0e699cbb1617acf125a67b3cdf150f552a670",
+      "pair": [
+        4,
+        4
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "SearchScreeningEvent",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 0,
+      "reopened_state": "empty",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 1
+    },
+    {
+      "action": "BookRestaurant",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "Stage",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 3
+    },
+    {
+      "action": "Cancel",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 3,
+      "reopened_state": "staged",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 4
+    },
+    {
+      "action": "Reset",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "before_commit",
+      "reopened_revision": 4,
+      "reopened_state": "cancelled",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 5
+    },
+    {
+      "action": "RateBook",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "2cb04823bedb56bfcea9c27368c0e699cbb1617acf125a67b3cdf150f552a670",
+      "pair": [
+        4,
+        4
+      ],
+      "point": "before_commit",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "retried_once",
+      "retries": 1,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "SearchScreeningEvent",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 1,
+      "reopened_state": "partial",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 1
+    },
+    {
+      "action": "BookRestaurant",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 2
+    },
+    {
+      "action": "Stage",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 3,
+      "reopened_state": "staged",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 3
+    },
+    {
+      "action": "Cancel",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 4,
+      "reopened_state": "cancelled",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 4
+    },
+    {
+      "action": "Reset",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "052fe88a81f04b1cf8da5a9fcfeba3feb08e6802360db2c0ef661515e7f98af9",
+      "pair": [
+        6,
+        1
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 5,
+      "reopened_state": "empty",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 5
+    },
+    {
+      "action": "RateBook",
+      "events": 8,
+      "layout": "narrow",
+      "ordered_rows_sha256": "2cb04823bedb56bfcea9c27368c0e699cbb1617acf125a67b3cdf150f552a670",
+      "pair": [
+        4,
+        4
+      ],
+      "point": "after_commit_before_reply",
+      "reopened_revision": 2,
+      "reopened_state": "ready",
+      "result": "confirmed_without_click",
+      "retries": 0,
+      "second_recovery_clicks": 0,
+      "target": 2
+    }
+  ],
+  "committed_no_replay": 12,
+  "complete_ordered_histories": 24,
+  "conflict_no_click": {
+    "later_cancellation": "token or state conflict",
+    "other_label_same_token": "token or state conflict",
+    "same_label_other_token": "stale or ambiguous",
+    "uncommitted_layout_changed": "binding"
+  },
+  "process_interruptions": 24,
+  "scope": "own offscreen Qt drafts only",
+  "second_recovery_total_clicks": 0,
+  "source_sha256": {
+    "qt_intent.py": "d54011e4c23454a62b94c36728a51a7c85d61ca51bfc001b6f925d8ddb2a3f71",
+    "qt_intent_worker.py": "ada838ec6feb165a905de71ea1f4416553f7e63ab97dca39011ca54ed3178167",
+    "qt_resume.py": "1967493baed52f78edb29781039536d3cc3f5d6961322b91282e1f74eeddf306"
+  }
+}
