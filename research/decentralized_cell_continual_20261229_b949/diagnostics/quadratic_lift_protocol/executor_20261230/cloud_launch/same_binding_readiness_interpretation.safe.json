@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.quadratic-busy-readiness-interpretation.v1",
+  "request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "requested_account_matches_frozen_plan": true,
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "returned_keys": [
+        "account",
+        "authenticated",
+        "blockers",
+        "completed_at",
+        "observed_at",
+        "provider",
+        "ready",
+        "resource"
+      ],
+      "account_matches_requested": true,
+      "identity_digest_present": false,
+      "identity_digest_matches": null,
+      "blockers": [
+        "ACCOUNT_OR_REQUEST_BUSY"
+      ]
+    }
+  ],
+  "interpretation": "The first safe readiness receipt's same_account_identity=false used a missing-field comparison. This is not evidence of account identity change. ACCOUNT_OR_REQUEST_BUSY returned without a fresh remote readiness check; authenticated=false in that short-circuit is not evidence of credential revocation."
+}
