@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.ndu.speech-features-two-stage-execution.v1",
+  "jobs": [
+    {
+      "role": "feature_generation",
+      "host_alias": "ROG",
+      "job_id": "1a2c61e3506-49c7-1f828",
+      "state": "succeeded",
+      "exit_code": 0,
+      "created_unix_ms": 1798620198150,
+      "status_at_unix_ms": 1798620200040,
+      "automatic_retry": false,
+      "cancelled": false,
+      "timed_out": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 12962,
+          "stored": 12962
+        }
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true
+    },
+    {
+      "role": "format_export",
+      "host_alias": "ROG",
+      "job_id": "1a2c620af7d-49c7-1f895",
+      "state": "succeeded",
+      "exit_code": 0,
+      "created_unix_ms": 1798620360573,
+      "status_at_unix_ms": 1798620362122,
+      "automatic_retry": false,
+      "cancelled": false,
+      "timed_out": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1008,
+          "stored": 1008
+        }
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true
+    }
+  ],
+  "scripts": [
+    {
+      "file": "NDU_SPEECH_FEATURE_CACHE.py",
+      "bytes": 15158,
+      "sha256": "bf6304bb823e499459c02d249b332d83b6345e841e77ca308113615ab6242ea3"
+    },
+    {
+      "file": "NDU_SPEECH_FEATURE_EXPORT.py",
+      "bytes": 7013,
+      "sha256": "6ebf04b78379c4aebe84db39c0b4c06a1e583868f7989f670084de9801dab454"
+    }
+  ],
+  "feature_generation": {
+    "forward_attempts": 24,
+    "forward_completed": 24,
+    "examples": 192,
+    "model_batches_per_split": 8,
+    "batch_size": 8,
+    "arm": "original_ndu",
+    "predeclared_heldout_replay_max_abs_tolerance": 1e-12,
+    "actual_validation_max_abs": 0,
+    "actual_test_max_abs": 0,
+    "all_three_split_speech_mse_max_abs_difference": 0,
+    "model_parameters_unchanged": true,
+    "source_checkpoint_not_written": true,
+    "total_cpu_seconds": 0.782593603,
+    "total_wall_seconds": 0.8592042470118031
+  },
+  "format_export": {
+    "new_forward_calls": 0,
+    "numeric_arrays": 26,
+    "allow_pickle_false_roundtrip": true,
+    "total_cpu_seconds": 0.62967083,
+    "total_wall_seconds": 0.7095192230044631
+  },
+  "all_stages": {
+    "backward_calls": 0,
+    "optimization_steps": 0,
+    "parameter_edits": 0,
+    "image_forward_calls": 0,
+    "NDU_solver_calls": 0,
+    "custom_native_HIA_calls": 0,
+    "private_tensors_published": false,
+    "private_absolute_paths_published": false
+  },
+  "boundary": "Feature generation is a separately authorized new forward stage; the two earlier frozen output diagnostics remain zero-forward. No fitting, model-quality benefit claim, or full-budget proof follows from these receipts."
+}
