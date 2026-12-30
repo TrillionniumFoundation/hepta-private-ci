@@ -13,6 +13,7 @@ enum Mode {
     WrongCandidate,
     Delay,
     AdvanceAuthority(PathBuf, Vec<OwnerBindingV1>, Digest32),
+    Announce(Arc<tokio::sync::Notify>),
 }
 
 struct FixtureEvaluationPort {
@@ -48,6 +49,7 @@ impl AgentdSelectedEvaluationPortV1 for FixtureEvaluationPort {
             Mode::AdvanceAuthority(path, owners, frontier) => {
                 write_authority_file(path, owners, *frontier);
             }
+            Mode::Announce(ready) => ready.notify_one(),
             _ => {}
         }
         Ok(signed)
@@ -205,4 +207,61 @@ fn selected_material_source_clamps_callback_to_the_owner_run_deadline() {
             assert!(calls[0] < input.budget_micros);
         }
     }
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn selected_owner_delivery_polled_after_shared_deadline_is_rejected() {
+    let (mut value, trust) = signed::signed_fixture();
+    value.request.budget = CanonicalBudgetV1 {
+        total_micros: 2_000_000,
+        objective_micros: 250_000,
+        utility_micros: 250_000,
+        neural_micros: 250_000,
+        prompt_micros: 250_000,
+        intuition_micros: 250_000,
+        context_micros: 250_000,
+        evaluation_micros: 250_000,
+    };
+    let evaluation_observed = Arc::new(tokio::sync::Notify::new());
+    let (port, calls) = evaluator(&mut value, Mode::Announce(Arc::clone(&evaluation_observed)));
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host trust");
+    let coordinator = product_test_coordinator();
+    let total_budget = Duration::from_micros(value.request.budget.total_micros);
+    let preparation = runner.prepare_with_selected_evaluation(
+        &coordinator,
+        value.request,
+        value.inputs,
+        port,
+    );
+    tokio::pin!(preparation);
+    tokio::select! {
+        biased;
+        () = evaluation_observed.notified() => {}
+        result = &mut preparation => panic!("preparation returned before the evaluator signal: {result:?}"),
+    }
+
+    // The signal proves that the actual selected-evaluation callback ran. It
+    // does not prove that validation/final freshness or the worker has finished.
+    assert_eq!(calls.lock().expect("call log").len(), 1);
+    // Stop polling delivery for one full total budget after that observation.
+    // The original preparation deadline was established before evaluation,
+    // so it has elapsed even if initial scheduling was delayed. Waiting here
+    // is not used as evidence of worker completion.
+    std::thread::sleep(total_budget + Duration::from_millis(/*millis*/ 1));
+    // The independent invocation-budget ready/ready regression observes the
+    // real JoinHandle's AbortHandle::is_finished before its late poll.
+    assert!(matches!(
+        preparation.await,
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
 }

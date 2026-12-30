@@ -26,7 +26,7 @@ Development 无 canonical composition 的旧兼容入口仍保持原语义，但
 
 ## 针对性回归源码已补齐，原生执行待统一队列
 
-新增或从 robust 固定源移植的测试共 21 个函数，仍是**测试源码数量**。没有报告通过数：
+此前 bc2 检查点新增或从 robust 固定源移植的测试共 21 个函数。本后继另外纳入并修正已有 37dcc 的七 owner 迟到交付用例，相对 32c1 共 22 个新增/移植测试函数；这些仍是**测试源码数量**，没有报告通过数：
 
 - 保守时钟转换：暂停夹在两次取样之间、取样期间到期、亚毫秒舍入。
 - 唯一 permit：原起点计入先前耗时；provider/factory/owner 交接不再获取第二槽；请求取消或超时后，真正未结束的 worker 继续占槽；worker 已完成而原 timer 同时就绪时拒绝迟到成功。
@@ -40,3 +40,15 @@ Development 无 canonical composition 的旧兼容入口仍保持原语义，但
 和另一路 `37dcc39` 迟到完成修复的对应关系：最终 snapshot freshness I/O 位于 budget.run 的 work closure 内，紧接着进行 require_live；await_owner_work 在 timeout_at / JoinHandle 已返回后再次比较同一个绝对单调截止。不能因 ready worker 比 ready timer 先被 poll 而接受迟到结果。
 
 边界测试使用合成独立凭据和真实验证/owner/ledger 代码，仅验证权限、时间、所有权和失败语义。它不是新模型质量、训练收益、PoUW 或部署完成的证据。
+
+## 后继兼容修正：完成与交付分开观测
+
+来源固定为 `26e7139ccbdab850bc3d7d53ffeb83ff7a338cdf`（parent `1348b181d54615afa0bd6aba4c30b104e034c953`）的 intelligence_selected_evaluation_tests.rs，blob `d871b7d9cce87602c42c1ec0a25def424e72c26b`。只改最后的原 37dcc 用例；原版本的原生日志身份与结果保持，不归入本后继验证。
+
+新的 budget.run 将唯一 permit 连同结果保留在已完成的 JoinHandle 输出中，直到结果被消费。因此 available_permits 不能用于证明 worker 已经完成。原用例现名为 selected_owner_delivery_polled_after_shared_deadline_is_rejected：保留实际七 owner 与独立 evaluator 路径，确认真实 evaluation callback 被调用后停止 poll，再在原总预算已过后恢复交付，要求 TimedOut。它不声称验证/最终 freshness 或 worker 已完成，也不把等待本身当作完成证据。
+
+独立机制证据继续由 pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready 提供：先实际 poll 至 Pending，等原 timer 到期，释放真实 blocking worker，再明确观测 AbortHandle::is_finished 后重 poll。测试没有放宽成功条件、增加超时宽限或改变原三秒 final admission 预算。
+
+两个 budget 测试访问器迁入 intelligence_invocation_budget_test_support.rs；spawn_owner_work 以及仅供原 fixture 使用的两个 RunStart preparation wrapper 迁入 intelligence_product_runner_test_support.rs。生产文件只保留 cfg(test) 模块注册，不再包含这些 test-only helper 实现。此后继没有修改共用 macOS Fixture/socket 临时目录；其短路径修复仍由独立的 26e7139 提交提供。
+
+本后继仅完成源码、静态检查和固定提交回读；原生执行继续等待 root 的统一固定源与唯一队列。

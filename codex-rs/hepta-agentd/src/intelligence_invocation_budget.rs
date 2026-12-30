@@ -208,15 +208,5 @@ fn wall_clock_micros() -> Result<u64, AgentdIntelligenceProductError> {
 mod tests;
 
 #[cfg(test)]
-impl AgentdIntelligenceProductRunnerV1 {
-    pub(crate) fn available_slots_for_test(&self) -> usize {
-        self.worker_slots.available_permits()
-    }
-}
-
-#[cfg(test)]
-impl AgentdInvocationDeadlineV1 {
-    pub(super) fn monotonic_for_test(&self) -> Instant {
-        self.monotonic
-    }
-}
+#[path = "intelligence_invocation_budget_test_support.rs"]
+mod test_support;
