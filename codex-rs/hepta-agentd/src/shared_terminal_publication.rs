@@ -155,6 +155,7 @@ impl PublishedTerminalArtifactV1 {
         snapshot: File,
         payload: File,
         current: VerifiedCurrentRegistryViewV1,
+        owner: &LearningArtifactOwnerService,
         now: u64,
     ) -> Result<LoadedPublishedTerminalV1, SharedTerminalPublicationErrorV1> {
         if current.receipt().binding != self.storage_binding
@@ -164,9 +165,7 @@ impl PublishedTerminalArtifactV1 {
                 "publication owner",
             ));
         }
-        if validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)? != self.manifest {
-            return Err(SharedTerminalPublicationErrorV1::Binding("manifest digest"));
-        }
+        require_current_manifest(&self.manifest, owner, now)?;
         let value = &self.manifest.manifest;
         let manifest = ArtifactManifest {
             artifact_id: value.artifact_id.clone(),
@@ -236,9 +235,18 @@ impl LoadedPublishedTerminalV1 {
         self.cache = None;
     }
 
+    pub(crate) fn revalidate_manifest(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+    ) -> Result<(), SharedTerminalPublicationErrorV1> {
+        require_current_manifest(&self.manifest, owner, now)
+    }
+
     pub(crate) fn predict(
         &mut self,
         current: VerifiedCurrentRegistryViewV1,
+        owner: &LearningArtifactOwnerService,
         sensor: &StableId,
         action: &StableId,
         now: u64,
@@ -247,9 +255,8 @@ impl LoadedPublishedTerminalV1 {
             .cache
             .take()
             .ok_or(PinnedCandidateLoadError::Unavailable)?;
-        if current.trust_digest() != self.trust_digest
-            || validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)? != self.manifest
-        {
+        self.revalidate_manifest(owner, now)?;
+        if current.trust_digest() != self.trust_digest {
             return Err(SharedTerminalPublicationErrorV1::Binding(
                 "current publication",
             ));
@@ -258,4 +265,28 @@ impl LoadedPublishedTerminalV1 {
         self.cache = Some(cache);
         Ok(prediction?)
     }
+}
+
+/// CURRENT authenticates the compatibility registry, not the current dataset
+/// frontier. Keep the actual owner's V2 admission and dependency graph separate.
+fn require_current_manifest(
+    manifest: &ValidatedArtifactManifestV2,
+    owner: &LearningArtifactOwnerService,
+    now: u64,
+) -> Result<(), SharedTerminalPublicationErrorV1> {
+    if manifest.manifest.predecessor_ids.len() > 1 {
+        return Err(SharedTerminalPublicationErrorV1::Binding(
+            "compatibility predecessor graph",
+        ));
+    }
+    if owner
+        .withdrawal_registry()
+        .admit_manifest(manifest.manifest.clone(), now)?
+        != *manifest
+    {
+        return Err(SharedTerminalPublicationErrorV1::Binding(
+            "current manifest",
+        ));
+    }
+    Ok(())
 }
