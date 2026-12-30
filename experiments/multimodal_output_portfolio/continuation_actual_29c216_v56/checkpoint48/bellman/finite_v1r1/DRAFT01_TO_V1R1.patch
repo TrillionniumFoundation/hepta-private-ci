@@ -1,0 +1,1178 @@
+--- DRAFT01/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -25,7 +25,9 @@
+ | skew_probability | 概率敏感界更紧 |
+ | skew_atom_permutation | 16事件同步置换不变 |
+ 
+-16个完整错误结果分别保留并由正常验证器拒绝，覆盖子值混用、漏动作/事件、错误残差/费用/折扣/概率/根界、请求权重漂移、冲突抹除、并列切换和越界结论。该集合不穷尽所有错误输入。
++18个完整错误结果预注册为未来拒绝检查，覆盖原16项子值混用、漏动作/事件、错误残差/费用/折扣/概率/根界、请求权重漂移、冲突抹除、并列切换和越界结论，并新增 False 冒充 Fraction(0) 方差、True 冒充 Fraction(1) radical 的两项精确类型负控。该集合不穷尽所有错误输入；源码冻结时尚未执行任何正负例。
++
++独立 `saved_registry.py` 固定八图顺序、唯一全集和每图36/36/4/8/8/4/36/36策略，总数168。每份负例的 kind/case/input_file/base_analysis_file 四元标识、完整base和完整mutation均核对；重建函数不调用producer的negative。`verify_control.exact()`递归保持dict/list/tuple/Fraction/bool/int的精确类型，防止0/1值相等掩盖类型变化。所有保存检查结果也作全对象严格类型比较。
+ 
+ ## 执行和保存
+ 
+@@ -33,8 +35,18 @@
+ 
+ producer和fresh saved reader各为work120秒、close最多60秒、absolute180秒；CPU90/120秒、AS256MiB、单CPU、nice≥15、NOFILE64、CORE0。H请求210秒，producer外层512MiB、reader1GiB。单文件4MiB、原件累计32MiB、压缩归档4MiB；读取≤96成员、展开32MiB。create-only写、fsync、全字回读保留完整源、输入、枚举、反例和失败前缀；硬终止与介质错误仍可能阻止完整关闭。
+ 
+-`READ_SAVED.py` 新进程核同一H job的完整normal/start/status/全部日志与receipt/归档，再核全图、168策略和16反例。它不导入producer/fixture；重跑同一个独立算法不称为第三种算法。root另核真实服务回执与全量归档。
++`READ_SAVED.py` 新进程核同一H job的完整normal/start/status/全部日志与receipt/归档，再核全图、168策略和18反例。它不导入producer/fixture；重跑同一个独立算法不称为第三种算法。root另核真实服务回执与全量归档。
++
++H输入保留原服务body的JSON字符串，拒绝重复键和非有限metadata浮点，保留u64整数精度。exit_code、offset、next_offset、size、seen/stored和协议计数必须严格int，EOF必须bool。REQUEST.argv逐字接normal.args[3:]；source/provider/host/no-retry完整相等。producer receipt的archive.bytes与sha256都接完整ZIP，receipt原文与实际stdout分别保留、语义严格相等。所有source ZIP成员（含其MF）完整展开、核CRC/长度/SHA/EOF，并与source-before/after及当前安装文件全文相等。实际耗时float仅留原PROCESS/receipt与普通LIFECYCLE.json；精确数学RESULT只保存LIFECYCLE字节pin。
++
++成功producer预注册58个归档成员：8个控制/来源原件、8×4案例原件、18个完整负例。FILE_INDEX不自哈希，完整ORIGINALS.zip与末RECEIPT在ZIP之外。非成功仍保全实际形成的前缀，不把缺失最终ZIP或关闭失败写成PASS。
++
++完整外部安装器只用标准库解包、校验和AST，不import任何数值模块。它以新任务目录O_EXCL创建全部源，逐件fsync和全字读回，保存完整请求/结果/前缀/receipt。安装work90+close30/absolute120、CPU30/45、AS256MiB；安装H normal150秒/512MiB。既有目录或不同字节均拒绝，不自动清理或重试。该安装预算不改变producer/reader的120+60/180合同。
++
++任务root仍为已明确选择但尚未安装/执行的 `/home/qian-qi/HeptaRuntimeTasks/ndu-bellman-gap-finite-29c21622-v1`；本地源revision为v1r1，新MF为唯一允许来源。沿用从未执行的原task/key不是重跑失败请求。后续若出现实际失败，必须保留原key与前缀，不自动换key。外部delivery提供完整install/run normal、saved normal模板、原文INPUT模板和待审flags；尚未获得的actual字段都是null。
+ 
+ ## 源码冻结时的状态
+ 
+-8个活跃Python文件已写入和静态解析，实际数学执行、完整回收和fresh reader尚未发生。未来actual单独保存。源码检查不计数值PASS；本包不证明真实模型NDU增益、W/encoder/exposure梯度、连续控制全局最优、HIA性能或部署的信息充分性。
++9个活跃Python文件已写入和静态解析，外部installer另列。实际数学执行、完整回收和fresh reader尚未发生。未来actual单独保存。源码检查不计数值PASS；本包不证明真实模型NDU增益、W/encoder/exposure梯度、连续控制全局最优、HIA性能或部署的信息充分性。
++
++旧DRAFT01完整源码ZIP、MF和独立peer HOLD原文均在provenance，未修改旧目录。本次关闭的是该HOLD提出的保存验收来源与精确类型问题；新独立peer/root源审批/实际均仍待完成，不能将本实现自检写成旧版或新版科学PASS。
+--- DRAFT01/READ_SAVED.py
++++ v1r1/READ_SAVED.py
+@@ -1,144 +1,329 @@
+-"""Fresh-process saved verification; imports no producer/fixture/control kernel."""
++"""Fresh saved verification; no producer/fixture/control-kernel import.
++
++H bodies remain complete original JSON strings. Lifecycle floats stay in
++LIFECYCLE.json; the exact mathematical RESULT contains only its byte pin.
++"""
+ import argparse
++import io
++import json
++import math
+ from fractions import Fraction as F
+-import json
+-from pathlib import Path
++from pathlib import Path, PurePosixPath
++import struct
+ import sys
+ import traceback
++import zipfile
+ 
+ PACKAGE=Path(__file__).resolve().parent
+ sys.dont_write_bytecode=True
+ sys.path[:0]=[str(PACKAGE/'source'),str(PACKAGE/'saved')]
+ from finite_runtime import ROOT,Budget,Writer,pin,plain,source_check,archive_read
+-from finite_io import dumps,loads
+-from verify_control import verify
++from finite_io import dumps,loads,pairs
++from verify_control import verify,exact
+ from reference_enumeration import enumerate_all
++import saved_registry as registry
+ 
+ 
+ def need(condition,message):
+-    if not condition:raise ValueError(message)
+-
+-
+-def lifecycle(raw,source_sha,archive_sha):
+-    need(len(raw)<=256<<10,'Finite complete actual lifecycle input')
+-    data=json.loads(raw)
+-    need(set(data)=={'schema','normal','start','status','read_pages'},'Whole lifecycle input')
++    if condition is not True:raise ValueError(message)
++
++
++def metadata(raw):
++    def finite_number(token):
++        value=float(token)
++        if not math.isfinite(value):raise ValueError('Finite metadata float')
++        return value
++    def nonfinite(token):raise ValueError('Nonfinite metadata constant')
++    need(type(raw) in (str,bytes) and len(raw)<=4<<20,'Bounded original JSON text')
++    return json.loads(raw,object_pairs_hook=pairs,parse_float=finite_number,parse_constant=nonfinite)
++
++
++def integer(value,low,high,label):
++    need(type(value) is int and low<=value<=high,label)
++    return value
++
++
++def fields(value,names,label):
++    need(type(value) is dict and set(value)==set(names),label)
++
++
++def sha(value):
++    need(type(value) is str and len(value)==64 and all(c in '0123456789abcdef' for c in value),'Whole SHA-256 literal')
++    return value
++
++
++def resources(value,closing):
++    want={'CPU_limit':[90,120],'AS_limit':256<<20,'FSIZE_limit':4<<20,
++          'NOFILE_limit':64,'CORE_limit':0,'total_write_limit':32<<20,'archive_limit':4<<20,
++          'work_seconds':120,'close_seconds':60,'absolute_seconds':180,'closing':closing,
++          'actual_runtime_host':'rog','cloud_runtime_attestation':None}
++    fields(value,tuple(want)+('wall_seconds','cpu_seconds','affinity','nice'),'Complete resource record')
++    need(exact({k:value[k] for k in want},want),'Exact typed registered resource contract')
++    for key,limit in (('wall_seconds',180),('cpu_seconds',120)):
++        need(type(value[key]) is float and math.isfinite(value[key]) and 0<=value[key]<=limit,
++             'Finite measured elapsed resource '+key)
++    affinity=value['affinity']
++    need(type(affinity) is list and len(affinity)==1,'One actual affinity CPU')
++    integer(affinity[0],0,1<<20,'Strict integer affinity ID')
++    integer(value['nice'],15,19,'Strict actual nice level')
++    return value
++
++
++def source_bundle(raw,before):
++    """Expand the archived source and join every byte to the installed tree."""
++    need(type(raw) is bytes and 22<=len(raw)<=4<<20,'Complete bounded source ZIP')
++    need(raw[-22:-18]==b'PK\x05\x06','Source ZIP ends at its ordinary no-comment EOCD')
++    disk,cd_disk,n_disk,n_all,cd_size,cd_at,comment=struct.unpack('<4H2IH',raw[-18:])
++    need(disk==cd_disk==comment==0 and n_disk==n_all and cd_at+cd_size==len(raw)-22,
++         'Single source ZIP, no trailing archive')
++    stored={}
++    with zipfile.ZipFile(io.BytesIO(raw)) as z:
++        infos=z.infolist();names=[i.filename for i in infos]
++        need(not z.comment and len(infos)==len(set(names))==n_all and 2<=len(infos)<=33,
++             'Complete unique bounded source member set')
++        need(sum(i.file_size for i in infos)<=4<<20,'Source expanded bytes cap')
++        position=0
++        for info in infos:
++            name=info.filename;path=PurePosixPath(name)
++            need(type(name) is str and name==path.as_posix() and not path.is_absolute()
++                 and all(p not in ('','.','..') for p in path.parts) and '\\' not in name
++                 and len(name.encode())<=192 and len(path.parts)<=6 and not info.is_dir()
++                 and (info.external_attr>>16)&0o170000 in (0,0o100000)
++                 and info.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED)
++                 and info.flag_bits&9==0 and not info.extra and not info.comment,
++                 'Canonical regular source member without encrypted/descriptor/extra fields')
++            need(info.header_offset==position and raw[position:position+4]==b'PK\x03\x04',
++                 'Contiguous source local records')
++            n,e=struct.unpack('<HH',raw[position+26:position+30])
++            need(e==0 and raw[position+30:position+30+n]==name.encode(),
++                 'Exact UTF-8 source name, no local extra')
++            position+=30+n+e+info.compress_size
++            integer(info.file_size,0,4<<20,'Bounded source member bytes')
++            body=z.read(info)
++            need(len(body)==info.file_size,'Source complete member EOF and CRC')
++            stored[name]=body
++        need(position==cd_at,'Source central directory follows every complete local member')
++    need(set(stored)==set(before['files'])|{'SOURCE_MANIFEST.json'},'All installed source members, no omissions')
++    manifest_raw=stored['SOURCE_MANIFEST.json'];manifest=metadata(manifest_raw)
++    need(exact(pin(manifest_raw),before['manifest']) and exact(manifest['files'],before['files']),
++         'Archived source manifest and installed before manifest are identical')
++    for name,body in stored.items():
++        need(body==(PACKAGE/name).read_bytes(),'Archived source bytes equal installed file '+name)
++        if name!='SOURCE_MANIFEST.json':
++            need(exact(pin(body),before['files'][name]),'Every archived source payload pin '+name)
++    need(raw==(ROOT/'SOURCE_ORIGINALS.zip').read_bytes(),
++         'The producer saved the exact installed original source ZIP')
++    return {'archive':pin(raw),'manifest':pin(manifest_raw),'members':len(stored),
++            'all_member_bytes_joined_to_installed_sources':True}
++
++
++def lifecycle(raw,before,archive_pin):
++    need(type(raw) is bytes and len(raw)<=256<<10,'Finite complete actual lifecycle input')
++    data=metadata(raw)
++    fields(data,('schema','normal','start','status','read_pages'),'Whole lifecycle input')
+     need(data['schema']=='ndu.finite-bellman.saved-input.v1'
+          and all(type(data[k]) is str for k in ('normal','start','status'))
+          and type(data['read_pages']) is list and 1<=len(data['read_pages'])<=16
+-         and all(type(x) is str for x in data['read_pages']),'Original JSON texts, not lossy projections')
+-    n,s,t=(json.loads(data[k]) for k in ('normal','start','status'))
++         and all(type(x) is str for x in data['read_pages']),'Original H JSON texts, not lossy projections')
++    n,s,t=(metadata(data[k]) for k in ('normal','start','status'))
+     expected={'host':'rog','executable':'/usr/bin/python3',
+-        'args':['-I','-B','-u',str(ROOT/'source_package/RUN_FINITE.py'),'--source-manifest-sha256',source_sha],
++        'args':['-I','-B','-u',str(ROOT/'source_package/RUN_FINITE.py'),'--source-manifest-sha256',before['manifest']['sha256']],
+         'cwd':str(ROOT),'timeout_seconds':210,'memory_max_bytes':536870912,
+         'cpu_quota_percent':100,'nice':15,'idempotency_key':'ndu-bellman-gap-finite-29c21622-v1-run'}
+-    need(n==expected,'Exact reviewed producer normal form')
+-    job=s['job'];need(type(s['reused']) is bool and job['launch_state'] in ('launched','launch_unknown')
+-        and job['host']=='rog' and job['args']==n['args'] and job['cwd']==n['cwd']
+-        and job['executable']==n['executable'] and job['idempotency_key']==n['idempotency_key'],
+-        'One exact H producer identity, including authoritative reconciliation')
+-    need(t['job_id']==job['id'] and t['state']=='succeeded' and t['exit_code']==0
+-        and t['output_complete'] is True and t['output_durable'] is True
+-        and t['timed_out'] is False and t['cancelled'] is False,'Actual durable successful producer termination')
+-    streams={'stdout':bytearray(),'stderr':bytearray()};ends={}
++    need(exact(n,expected),'Exact typed reviewed producer normal form')
++    need(type(s) is dict and type(t) is dict and type(s.get('job')) is dict,'Complete H start/status objects')
++    job=s['job']
++    need(type(s.get('reused')) is bool and s.get('audit_recorded') is True
++         and job.get('launch_state') in ('launched','launch_unknown')
++         and job.get('host')=='rog' and job.get('execution_mode')=='operator'
++         and exact(job.get('env_keys'),[])
++         and all(exact(job.get(k),n[k]) for k in ('args','cwd','executable','idempotency_key')),
++         'One exact operator H identity, including authoritative same-key reconciliation')
++    need(type(job.get('id')) is str and 1<=len(job['id'])<=128,'Actual job ID')
++    integer(job.get('request_fingerprint'),0,(1<<64)-1,'Whole exact u64 request fingerprint')
++    integer(job.get('created_unix_ms'),0,(1<<63)-1,'Strict creation time integer')
++    sha(job.get('request_digest'))
++    integer(t.get('exit_code'),0,0,'Exit code zero is int, never bool')
++    need(t.get('job_id')==job['id'] and t.get('state')=='succeeded'
++         and t.get('output_complete') is True and t.get('output_durable') is True
++         and t.get('timed_out') is False and t.get('cancelled') is False
++         and t.get('automatic_retry') is False and t.get('terminal_publication_confirmed') is True,
++         'Actual durable successful producer termination without automatic retry')
++    integer(t.get('terminal_publication_protocol'),1,1,'Strict publication protocol integer')
++    streams={'stdout':bytearray(),'stderr':bytearray()};ends={};page_pins=[]
+     for original in data['read_pages']:
+-        page=json.loads(original);need(page['job_id']==job['id'],'Every log page has the same job')
++        page=metadata(original);need(type(page) is dict and page.get('job_id')==job['id'],'Every log page has the same job')
++        page_pins.append(pin(original.encode()))
+         for name,whole in streams.items():
+-            p=page[name];chunk=bytes.fromhex(p['bytes_hex'])
+-            need(p['offset']==len(whole) and p['next_offset']==len(whole)+len(chunk)
+-                and p['text']==chunk.decode(),'Lossless actual stream offsets and UTF-8')
+-            whole.extend(chunk);ends[name]=(p['size'],p['eof'])
++            part=page[name]
++            fields(part,('bytes_hex','eof','next_offset','offset','size','text'),'Whole public stream page')
++            for key in ('offset','next_offset','size'):
++                integer(part[key],0,256<<10,'Strict bounded stream integer '+key)
++            need(type(part['eof']) is bool and type(part['text']) is str
++                 and type(part['bytes_hex']) is str and len(part['bytes_hex'])%2==0
++                 and all(c in '0123456789abcdef' for c in part['bytes_hex']),'Exact stream scalar types')
++            chunk=bytes.fromhex(part['bytes_hex'])
++            need(part['offset']==len(whole) and part['next_offset']==len(whole)+len(chunk)
++                 and part['next_offset']<=part['size'] and part['text']==chunk.decode('utf-8')
++                 and (not part['eof'] or part['next_offset']==part['size']),
++                 'Lossless actual stream offsets, EOF and UTF-8')
++            if name in ends and ends[name][1]:
++                need(not chunk and part['size']==ends[name][0] and part['eof'] is True,
++                     'A completed stream cannot resume')
++            whole.extend(chunk);ends[name]=(part['size'],part['eof'])
+     for name,whole in streams.items():
+-        need(ends[name]==(len(whole),True) and t['log_bytes'][name]=={'seen':len(whole),'stored':len(whole)}
+-            and t['log_synced'][name] is True and t['log_truncated'][name] is False
+-            and t['log_errors'][name] is None,'Whole synchronized untruncated actual logs')
++        counts=t['log_bytes'][name]
++        fields(counts,('seen','stored'),'Whole stream byte accounting')
++        for key in counts:integer(counts[key],0,256<<10,'Strict stream byte count')
++        need(exact(ends.get(name),(len(whole),True))
++             and exact(counts,{'seen':len(whole),'stored':len(whole)})
++             and t['log_synced'][name] is True and t['log_truncated'][name] is False
++             and t['log_errors'][name] is None,'Whole synchronized untruncated actual logs')
+     need(not streams['stderr'],'Successful producer has empty stderr')
+-    receipt=json.loads(streams['stdout']);local=json.loads((ROOT/'run_v1/RECEIPT.json').read_bytes())
+-    need(receipt==local and receipt['passed'] is True and receipt['error'] is None
+-        and receipt['preservation_errors']==[] and receipt['archive']['sha256']==archive_sha
+-        and receipt['source_manifest']['sha256']==source_sha and receipt['actual_runtime_host']=='rog'
+-        and receipt['cloud_runtime_attestation'] is None,'Whole local receipt matches actual producer stdout')
+-    return {'job_id':job['id'],'normal':pin(data['normal'].encode()),'receipt':receipt,
+-            'stdout':pin(bytes(streams['stdout'])),'stderr':pin(bytes(streams['stderr']))}
++    receipt=metadata(bytes(streams['stdout']));local_raw=(ROOT/'run_v1/RECEIPT.json').read_bytes()
++    local=metadata(local_raw)
++    fields(receipt,('schema','passed','error','preservation_errors','archive','source_manifest','resources',
++                    'actual_runtime_host','cloud_runtime_attestation'),'Complete producer receipt')
++    need(exact(receipt,local) and receipt['schema']=='ndu.finite-bellman.receipt.v1'
++         and receipt['passed'] is True and receipt['error'] is None
++         and exact(receipt['preservation_errors'],[]) and exact(receipt['archive'],archive_pin)
++         and exact(receipt['source_manifest'],before['manifest']) and receipt['actual_runtime_host']=='rog'
++         and receipt['cloud_runtime_attestation'] is None,'Actual stdout, local receipt and both whole byte pins')
++    resources(receipt['resources'],True)
++    return {'job_id':job['id'],'normal':n,'normal_original':pin(data['normal'].encode()),
++            'start_original':pin(data['start'].encode()),'status_original':pin(data['status'].encode()),
++            'read_pages_original':page_pins,'receipt':receipt,'local_receipt_original':pin(local_raw),
++            'stdout':pin(bytes(streams['stdout'])),'stderr':pin(bytes(streams['stderr'])),
++            'request_fingerprint':job['request_fingerprint'],'reused':s['reused'],
++            'automatic_retry':False,'global_first_run_assertion':None}
+ 
+ 
+ def qualification(graph,a,e):
+     initial=a['initial_gap_interval'];name=graph['case'];flags={}
++    need(type(name) is str and name in registry.CASES,'Only a registered semantic case')
+     if name in ('equal_stops','reset_exact_tie'):
+-        flags['exact_zero_gap']=initial==(F(0),F(0))
+-        flags['ties_keep_original_policy']=a['interval_safe_policy']==graph['policy']
++        flags['exact_zero_gap']=exact(initial,(F(0),F(0)))
++        flags['ties_keep_original_policy']=exact(a['interval_safe_policy'],graph['policy'])
+     if name=='all_action_own_children':
+-        flags['own_and_optimal_child_backups_differ']=a['own']['actions']['r0']['flow:U']!=a['optimal']['actions']['r0']['flow:U']
++        flags['own_and_optimal_child_backups_differ']=not exact(a['own']['actions']['r0']['flow:U'],a['optimal']['actions']['r0']['flow:U'])
+         flags['positive_initial_gap']=initial[0]>0
+     if name=='alias_opposite_reset':
+-        flags['strict_local_alias_conflict']=any(x['nodes']==('r0','r1') and x['eta'][0]>0 for x in a['feature_aliases'])
++        flags['strict_local_alias_conflict']=any(exact(x['nodes'],('r0','r1')) and x['eta'][0]>0 for x in a['feature_aliases'])
+         flags['strict_enumerated_feature_gap']=e['feature_gap'][0]>0
+     if name=='shared_reset':flags['reset_error_coefficient_one']=a['node_error_bounds']['r0']==a['node_error_bounds']['r1']==a['node_error_bounds']['b0']>0
+     if name=='unreachable_local_improvement':
+         flags['strict_local_change']=bool(a['strict_local_changes'])
+-        flags['no_global_change']=a['improved']['initial']['value']==a['own']['initial']['value']
+-        flags['exact_global_optimality']=initial==(F(0),F(0))
++        flags['no_global_change']=exact(a['improved']['initial']['value'],a['own']['initial']['value'])
++        flags['exact_global_optimality']=exact(initial,(F(0),F(0)))
+     if name=='skew_probability':
+         lp=a['continuation_bounds']['r0']['flow:U']['lp'];flags['probability_sensitive_bound_is_tighter']=lp['value']<max(lp['errors'])
+-    need(all(flags.values()),'All declared semantic properties')
++    need(all(v is True for v in flags.values()),'All declared strict-Boolean semantic properties')
+     need(e['optimal_initial'][0]<=a['optimal']['initial']['value'][1]
+-        and a['optimal']['initial']['value'][0]<=e['optimal_initial'][1],'Exhaustive optimum intersects verified enclosure')
+-    for p in e['policies']:
+-        need(all(p['values'][k][0]<=a['optimal']['values'][k][1] for k in graph['nodes']),'All policies below optimum upper bounds')
+-    current=next(p for p in e['policies'] if p['policy']==graph['policy'])
+-    need(current['initial'][0]<=a['own']['initial']['value'][1]
+-        and a['own']['initial']['value'][0]<=current['initial'][1],'Independent current-policy enclosure')
++         and a['optimal']['initial']['value'][0]<=e['optimal_initial'][1],'Exhaustive optimum intersects verified enclosure')
++    for policy in e['policies']:
++        need(all(policy['values'][k][0]<=a['optimal']['values'][k][1] for k in graph['nodes']),
++             'All policies below optimum upper bounds')
++    current=[p for p in e['policies'] if exact(p['policy'],graph['policy'])]
++    need(len(current)==1,'Exactly one enumerated current policy')
++    need(current[0]['initial'][0]<=a['own']['initial']['value'][1]
++         and a['own']['initial']['value'][0]<=current[0]['initial'][1],'Independent current-policy enclosure')
+     return {'case':name,'checks':flags,'policies':e['complete_policy_count'],
+             'all_enumerated_policies_checked':True,'initial_gap_interval':initial,'feature_gap':e['feature_gap']}
+ 
+ 
+ def main():
+-    p=argparse.ArgumentParser();p.add_argument('--source-manifest-sha256',required=True)
+-    p.add_argument('--archive-sha256',required=True);args=p.parse_args()
++    parser=argparse.ArgumentParser();parser.add_argument('--source-manifest-sha256',required=True)
++    parser.add_argument('--archive-sha256',required=True);args=parser.parse_args()
++    sha(args.source_manifest_sha256);sha(args.archive_sha256)
+     budget=Budget();before=source_check(PACKAGE,args.source_manifest_sha256)
+     need(PACKAGE==ROOT/'source_package','Exact installed source package')
+     writer=Writer(ROOT/'saved_v1',budget);error=None;preservation=[];archive=None
+     try:
+         original=sys.stdin.buffer.read((256<<10)+1);writer.raw('INPUT.original.json',original)
+-        actual=lifecycle(original,args.source_manifest_sha256,args.archive_sha256)
++        producer_path=ROOT/'run_v1/ORIGINALS.zip';producer_raw=producer_path.read_bytes()
++        need(len(producer_raw)<=4<<20 and pin(producer_raw)['sha256']==args.archive_sha256,'Whole producer archive bytes')
++        actual=lifecycle(original,before,pin(producer_raw))
+         actual_descriptor=writer.raw('LIFECYCLE.json',plain(actual))
+-        files=archive_read(ROOT/'run_v1/ORIGINALS.zip',args.archive_sha256)
+-        writer.raw('PRODUCER_ORIGINALS.zip',(ROOT/'run_v1/ORIGINALS.zip').read_bytes())
+-        source_before=json.loads(files['SOURCE_BEFORE.json']);source_after=json.loads(files['SOURCE_AFTER.json'])
+-        need(source_before==source_after==before,'Complete matching before/after source set')
+-        process=json.loads(files['PROCESS.json']);result=loads(files['RESULT.json'])
+-        need(process['passed'] is True and process['error'] is None and result['passed'] is True
+-            and result['graphs']==8 and result['enumerated_policies']==168
+-            and result['new_model_or_codec_calls']==0 and result['real_DS_actual_qualified'] is False,
+-            'Complete successful finite scope')
+-        positive=[];semantic=[];analyses={};expected={'REQUEST.json','SOURCE_BEFORE.json','SOURCE_ORIGINALS.zip',
+-            'RESOURCE_BEFORE.json','SOURCE_AFTER.json','RESULT.json','PROCESS.json','FILE_INDEX.json'}
+-        for i in range(8):
++        files=archive_read(producer_path,args.archive_sha256)
++        need(producer_path.read_bytes()==producer_raw,'Producer archive stable during complete read')
++        writer.raw('PRODUCER_ORIGINALS.zip',producer_raw)
++        source_before=metadata(files['SOURCE_BEFORE.json']);source_after=metadata(files['SOURCE_AFTER.json'])
++        need(exact(source_before,before) and exact(source_after,before),'Complete typed matching before/after source set')
++        source_archive=source_bundle(files['SOURCE_ORIGINALS.zip'],before)
++        request=metadata(files['REQUEST.json'])
++        need(exact(request,{'argv':actual['normal']['args'][3:],'source_manifest':before['manifest'],
++                           'provider':'host','host':'rog','cloud_execution_claimed':False,'automatic_retry':False}),
++             'Complete REQUEST joins actual normal argv, source, provider, host and no-retry scope')
++        resource_before=resources(metadata(files['RESOURCE_BEFORE.json']),False)
++        process=metadata(files['PROCESS.json'])
++        fields(process,('passed','error','resources','source_manifest'),'Whole producer PROCESS')
++        need(process['passed'] is True and process['error'] is None
++             and exact(process['source_manifest'],before['manifest']),'Successful source-bound PROCESS')
++        process_resource=resources(process['resources'],True)
++        final_resource=actual['receipt']['resources']
++        for name in ('wall_seconds','cpu_seconds'):
++            need(resource_before[name]<=process_resource[name]<=final_resource[name],'Monotone measured resource '+name)
++        need(exact(resource_before['affinity'],process_resource['affinity'])
++             and exact(process_resource['affinity'],final_resource['affinity'])
++             and resource_before['nice']==process_resource['nice']==final_resource['nice'],
++             'Affinity and nice stable through bounded producer close')
++        result=loads(files['RESULT.json'])
++        positive=[];semantic=[];analyses={};graphs={};total_policies=0
++        expected={'REQUEST.json','SOURCE_BEFORE.json','SOURCE_ORIGINALS.zip','RESOURCE_BEFORE.json',
++                  'SOURCE_AFTER.json','RESULT.json','PROCESS.json','FILE_INDEX.json'}
++        need(exact(registry.COUNTS,(36,36,4,8,8,4,36,36)) and sum(registry.COUNTS)==168,
++             'Independent fixed per-case and total enumeration registry')
++        for i,name in enumerate(registry.CASES):
+             budget.check();stem='CASE%02d'%i
+             for suffix in ('.INPUT.json','.ANALYSIS.json','.CHECKS.json','.ENUMERATION.json'):expected.add(stem+suffix)
+-            g=loads(files[stem+'.INPUT.json']);a=loads(files[stem+'.ANALYSIS.json'])
+-            checked=verify(g,a);need(checked==loads(files[stem+'.CHECKS.json']),'Full saved math verification')
+-            e=enumerate_all(g);need(e==loads(files[stem+'.ENUMERATION.json']),'All independent exhaustive originals')
+-            positive.append(checked);semantic.append(qualification(g,a,e));analyses[g['case']]=a
++            graph=loads(files[stem+'.INPUT.json']);analysis=loads(files[stem+'.ANALYSIS.json'])
++            need(type(graph) is dict and type(graph.get('case')) is str and graph['case']==name
++                 and name not in graphs,'Fixed unique case order and identity')
++            checked=verify(graph,analysis)
++            need(exact(checked,loads(files[stem+'.CHECKS.json'])),'Full typed saved math verification')
++            enumeration=enumerate_all(graph)
++            need(exact(enumeration,loads(files[stem+'.ENUMERATION.json'])),'All independent exhaustive originals')
++            integer(enumeration['complete_policy_count'],registry.COUNTS[i],registry.COUNTS[i],
++                    'Exact registered case policy count')
++            need(type(enumeration['policies']) is list and len(enumeration['policies'])==registry.COUNTS[i]
++                 and enumeration['case']==name,'Complete fixed enumeration rows')
++            total_policies+=enumeration['complete_policy_count']
++            positive.append(checked);semantic.append(qualification(graph,analysis,enumeration))
++            analyses[name]=analysis;graphs[name]=graph
++        need(tuple(graphs)==registry.CASES and len(set(graphs))==8 and total_policies==168,
++             'Exactly all eight registered cases and 168 policies')
+         negatives=[]
+-        for i in range(16):
+-            budget.check();name='NEGATIVE%02d.json'%i;expected.add(name);n=loads(files[name])
+-            g=loads(files[n['input_file']]);reason=None
+-            try:verify(g,n['mutated_analysis'])
++        need(len(registry.NEGATIVES)==18 and len(set(registry.NEGATIVES))==18,'Exactly eighteen registered negatives')
++        for i,(case,kind) in enumerate(registry.NEGATIVES):
++            budget.check();name='NEGATIVE%02d.json'%i;expected.add(name);record=loads(files[name])
++            need(exact(registry.verify_negative_record(i,record,analyses[case]),case),
++                 'Complete four-part negative identity and independently reconstructed mutation')
++            # verify_negative_record independently invokes recreate(base,kind)
++            # and exact() on the whole object; never RUN_FINITE.negative.
++            reason=None
++            try:verify(graphs[case],record['mutated_analysis'])
+             except ValueError as ex:reason=str(ex)
+-            need(reason is not None and n['rejected'] is True and reason==n['reason'],'Full negative original is rejected again')
+-            negatives.append({'kind':n['kind'],'reason':reason})
+-        need(set(files)==expected,'All and only complete declared producer originals')
++            need(type(reason) is str and record['rejected'] is True and exact(reason,record['reason']),
++                 'The complete registered negative is independently rejected with the saved reason')
++            negatives.append({'kind':kind,'reason':reason})
++        need(set(files)==expected and len(files)==58,'All and only complete registered producer originals')
+         a,b=analyses['skew_probability'],analyses['skew_atom_permutation']
+-        permutation=all(a[k]==b[k] for k in ('node_error_bounds','initial_gap_interval')) and all(
+-            a[phase]['values']==b[phase]['values'] for phase in ('own','optimal','improved'))
+-        need(permutation is True and result['positive']==positive and result['semantic']==semantic
+-            and result['negative']==negatives and result['permutation_invariant'] is True,'Whole producer result join')
+-        after=source_check(PACKAGE,args.source_manifest_sha256);need(before==after,'Reader sources unchanged')
++        permutation=all(exact(a[k],b[k]) for k in ('node_error_bounds','initial_gap_interval')) and all(
++            exact(a[phase]['values'],b[phase]['values']) for phase in ('own','optimal','improved'))
++        expected_result={'schema':'ndu.finite-bellman.result.v1','passed':True,'source_manifest':before['manifest'],
++            'positive':positive,'semantic':semantic,'negative':negatives,'permutation_invariant':True,
++            'graphs':8,'enumerated_policies':168,'new_model_or_codec_calls':0,'actual_runtime_host':'rog',
++            'cloud_runtime_attestation':None,'real_DS_actual_qualified':False,'all_originals_retained':True}
++        need(permutation is True and exact(result,expected_result),'Whole strict-typed producer result join')
++        after=source_check(PACKAGE,args.source_manifest_sha256);need(exact(before,after),'Reader sources unchanged')
+         checked={'schema':'ndu.finite-bellman.saved-result.v1','passed':True,'source_manifest':before['manifest'],
+-                 'actual_lifecycle':actual_descriptor,'positive':positive,'semantic':semantic,'negative':negatives,
+-                 'permutation_invariant':True,'archive_members':len(files),'graphs':8,'policies':168,
+-                 'all_originals_read':True,'producer_kernel_imported':False,'real_DS_actual_qualified':False}
++            'actual_lifecycle':actual_descriptor,'source_archive':source_archive,
++            'positive':positive,'semantic':semantic,'negative':negatives,'permutation_invariant':True,
++            'archive_members':len(files),'graphs':8,'policies':168,'registered_negatives':18,
++            'per_case_policies':registry.COUNTS,'all_originals_read':True,
++            'all_source_members_joined':True,'request_and_whole_receipt_pins_joined':True,
++            'typed_negative_reconstruction_complete':True,'producer_kernel_imported':False,
++            'real_DS_actual_qualified':False}
+         writer.raw('RESULT.json',dumps(checked));writer.raw('SOURCE_AFTER.json',plain(after))
+     except BaseException as ex:error={'type':type(ex).__name__,'message':str(ex),'traceback':traceback.format_exc()}
+     finally:
+--- /dev/null
++++ v1r1/RESOURCE_CONTRACT.json
+@@ -0,0 +1,62 @@
++{
++  "actual": null,
++  "finite_scope": {
++    "case_policy_counts": [
++      36,
++      36,
++      4,
++      8,
++      8,
++      4,
++      36,
++      36
++    ],
++    "cases": 8,
++    "negative_controls": 18,
++    "new_model_codec_native_calls": 0,
++    "policies": 168,
++    "producer_success_archive_members": 58
++  },
++  "host": "rog",
++  "install": {
++    "AS_bytes": 268435456,
++    "CPU_seconds": [
++      30,
++      45
++    ],
++    "H_memory_bytes": 536870912,
++    "H_timeout_seconds": 150,
++    "absolute_seconds": 120,
++    "close_seconds": 30,
++    "project_imports": 0,
++    "source_expanded_bytes": 4194304,
++    "source_members": 33,
++    "stdin_bytes": 1048576,
++    "work_seconds": 90
++  },
++  "producer_and_saved": {
++    "AS_bytes": 268435456,
++    "CORE_bytes": 0,
++    "CPU_seconds": [
++      90,
++      120
++    ],
++    "H_producer_memory_bytes": 536870912,
++    "H_saved_memory_bytes": 1073741824,
++    "H_timeout_seconds": 210,
++    "NOFILE": 64,
++    "absolute_seconds": 180,
++    "affinity_cpus": 1,
++    "archive_bytes": 4194304,
++    "archive_expanded_bytes": 33554432,
++    "archive_max_members": 96,
++    "close_seconds": 60,
++    "nice_minimum": 15,
++    "single_file_bytes": 4194304,
++    "total_reserved_write_bytes": 33554432,
++    "work_seconds": 120
++  },
++  "resource_success_guaranteed": false,
++  "runtime_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-bellman-gap-finite-29c21622-v1",
++  "schema": "ndu.finite-bellman.resource-contract.v1r1"
++}
+--- /dev/null
++++ v1r1/REVISION_ZH.md
+@@ -0,0 +1,25 @@
++# DRAFT01 → v1r1 的限定修订
++
++原DRAFT01 MF为 `bc81fddbc4a23262eb0ad5dd306219bd55a5205eef1800d3ab51b55ec5ec6da0`，原HOLD全文保留。本版本未运行任何producer、reader、reference、fixture或测试。
++
++## 原字继承
++
++`source/finite_control.py`、`source/finite_cases.py`、`source/finite_io.py`、`saved/reference_enumeration.py` 全字不变。原有限图、费用、固定μ、128-bit producer根、160-bit枚举根、168策略与全部16原负例均保留。两份理论/真实DS来源原文亦不改。
++
++## 数学保存类型与注册范围
++
++根在本工作副本先加入 `saved/verify_control.py` 的递归exact比较及新增 `saved/saved_registry.py`；RUN_FINITE只增加两个bool/Fraction别名负例，16旧项不删改。本次补全READ_SAVED对八案例固定顺序、各计数和总168的检查，及18项四元标识/base-to-mutation完整类型比较。全部检查结果与RESULT均严格typed，不接受bool充int或普通int充Fraction。
++
++## 完整来源与实际H
++
++READ_SAVED完整展开源ZIP，接MF/全部payload/实际安装全文/source-before/after；REQUEST接精确normal.argv和provider/host/no-retry；实际stdout与磁盘receipt语义精确对应，archive完整bytes+SHA都核。H原文以Python解析，不通过JavaScript Number；退出/流offset/size/count用type is int，EOF与成功状态用严格bool。数学RESULT不嵌metadata浮点，只保存LIFECYCLE的完整pin。
++
++## 仅I/O侧的补充
++
++finite_runtime只补明确记录原close/CORE/总量/ZIP帽、严格源码成员路径和byte-pin类型、全部源树无symlink/special、源MF自身完整核验、非正os.write拒绝、FILE_INDEX严格类型。CPU90/120、AS256MiB、work120/close60/absolute180、单CPU、nice15、4MiB/32MiB/4MiB均未放大。
++
++外部installer是独立metadata工具：源码校验/AST且零import，create-only任务根和文件、完整原字读回，90+30/120自己的有限钟。所有未来normal和INPUT在delivery，原task/root尚未执行而保留；新MF不可与DRAFT01互换。完整文字diff及原字/变更清单在delivery。
++
++## 尚未完成的事实
++
++没有安装、H启动、数值执行或保存reader实际；尚未资格化时间、内存和最终压缩率。资源帽是失败边界，不是成功保证。H入口/源预检/输出目录创建失败可能仅有外H原日志；介质失败或硬关闭也不能保证最终ZIP形成。八合成图不等于真实DS策略训练、真实模型收益或泛化。
+--- DRAFT01/RUN_FINITE.py
++++ v1r1/RUN_FINITE.py
+@@ -45,6 +45,8 @@
+     elif kind=='continuous_optimum_overclaimed':bad['continuous_parameter_optimum_claimed']=True
+     elif kind=='tie_changed_old_action':bad['interval_safe_policy']['r0']='stop'
+     elif kind=='whole_policy_domain_missing':del bad['whole_policy_domain']['values']['l15']
++    elif kind=='bool_variance_alias':bad['own']['actions']['b0']['flow:U']['risk']['low_point']['variance']=False
++    elif kind=='bool_radical_alias':bad['own']['actions']['b0']['flow:U']['risk']['low_point']['radical']=True
+     else:raise ValueError('Unknown predeclared negative')
+     return bad
+ 
+@@ -58,7 +60,8 @@
+  ('all_action_own_children','flow_tariff_moved'),('all_action_own_children','invalid_square_root_lower'),
+  ('all_action_own_children','root_prefix_omitted'),('all_action_own_children','request_weights_changed'),
+  ('alias_opposite_reset','encoder_conflict_erased'),('equal_stops','continuous_optimum_overclaimed'),
+- ('reset_exact_tie','tie_changed_old_action'),('equal_stops','whole_policy_domain_missing'))
++ ('reset_exact_tie','tie_changed_old_action'),('equal_stops','whole_policy_domain_missing'),
++ ('equal_stops','bool_variance_alias'),('equal_stops','bool_radical_alias'))
+ 
+ 
+ def semantic_checks(graph,result,enumerated):
+@@ -143,7 +146,7 @@
+         after=source_check(PACKAGE,args.source_manifest_sha256)
+         if before!=after:raise ValueError('Scientific source changed')
+         writer.raw('SOURCE_AFTER.json',plain(after))
+-        if len(positive)!=8 or len(rejected)!=16 or sum(x['policies'] for x in semantic)!=168:
++        if len(positive)!=8 or len(rejected)!=18 or sum(x['policies'] for x in semantic)!=168:
+             raise ValueError('Complete predeclared finite scope')
+         result={'schema':'ndu.finite-bellman.result.v1','passed':True,'source_manifest':before['manifest'],
+                 'positive':positive,'semantic':semantic,'negative':rejected,'permutation_invariant':permutation,
+--- /dev/null
++++ v1r1/provenance/PARENT_DRAFT01_PEER_HOLD.original.md
+@@ -0,0 +1,186 @@
++# Bellman finite solver DRAFT01：独立源码审阅，暂不准入运行
++
++## 1. 结论与准确边界
++
++**结论：HOLD_SOURCE_PENDING_V1R1。** 已全文静读八个新活跃 Python 文件、README 和源清单，并核完整 DRAFT01 ZIP 原字。核心有限图递推、值盒、q-box 线性优化及168策略纸面计数未发现确定数学反例；但保存验收有三组必须修正的问题：注册案例/负例漏链、精确数值类型别名、归档源码与 REQUEST/lifecycle 来源未全连。root 已确认三组并将在独立 v1r1 修正。该确认不等于本报告已经审过修订。
++
++绑定原版 MF：1,711 B / bc81fddbc4a23262eb0ad5dd306219bd55a5205eef1800d3ab51b55ec5ec6da0。
++
++原 SOURCE_ORIGINALS.draft01.zip：99,242 B / 17f75011022b694ddf499e4d92c3b6c535701b16685dea768e81c20012c4da96；12成员，逐项CRC及与工作区源码的完整字节比较通过。
++
++本报告没有运行 producer、reader、fixture、reference enumeration、测试、求根或任何项目函数；没有 H、云、native 或 Git 操作。所有数学判断都是纸面证明/逐句源码审阅；静态哈希、AST、JSON和ZIP检查不能冒称8图或16负例 actual。
++
++## 2. 全文读集
++
++| 文件 | 字节 | SHA-256 |
++|---|---:|---|
++| source/finite_control.py | 12008 | 40720c3f8b7e28a2e6e117fe951d4615e3c9e7943378210ce43061ba89ec0595 |
++| source/finite_cases.py | 3173 | e1a4fc5021724bf9a202693172130bc95bedd3569f73f0cc5b4edcbb69afa985 |
++| source/finite_io.py | 2305 | f0f82c75dc83eb136701eb09835b5c533496974f5e978c98a85282df83ce5e2a |
++| source/finite_runtime.py | 6285 | f66565f49969b17060a47ef17bf262be7d21557e7a1c57ab0c31d829aac8254e |
++| saved/verify_control.py | 13331 | 1c7da31b13a7b1fadac0a762759ec142a3afba0f6baf4a3072010e5f55215f7c |
++| saved/reference_enumeration.py | 3548 | 7eeaa3213da7d885b79a0ac2aa43b592bdc3f8278acd193a8cae7f0719067678 |
++| RUN_FINITE.py | 11006 | 559d2d072e057447734b9cc4136b9cc8b04e07b21793efec46ee8b9dab7c31c4 |
++| READ_SAVED.py | 10938 | d1138e3a7ff726766a395944eaa82a935d530eae3a11db36d61f82b1ec650a0d |
++
++readset/ 保存上述全文及README、MF、两份原provenance。后两份 provenance 只在本次作完整字节保全，不冒称本轮全文数学复审。另完整读取并保存四份既有 joint-gradient H normal/start/status/log原件，只用于核官方已出现的JSON/流字段形状，不将那次 actual 赋给本次 Bellman。
++
++作者为 root，审阅者为 ndu_theory_resume。root 尚在准备的外部 installer 和 v1r1 不在本次已审范围。
++
++## 3. 必须修正 A：固定注册范围和负控制完整来源
++
++### A1. 八图和168策略只被部分独立检查
++
++READ_SAVED.main 循环读取 CASE00 到 CASE07，但没有核八个 graph.case 的固定顺序、唯一全集和每图策略数。它检查 RESULT.graphs==8、RESULT.enumerated_policies==168，却没有将本次 enumerate_all 的各 complete_policy_count 相加核成168。
++
++qualification 对未知 case 的 flags 可以是空字典，all(flags.values()) 随即为真。analyses[g['case']]=a 也允许重名覆盖。后面的置换门只必需存在 skew_probability 与 skew_atom_permutation，不能替代完整八图注册。
++
++因此现有 reader 能独立验证“收到的这些图各自的数学”，却没有完整证明“恰为所注册八图及168个策略”。纸面反例是重复一个已经合法的 CASE 原件、同步相应 RESULT 列表，并保留两个 skew 图；数学检查可以仍成立，而被替换的表示冲突或局部不全局案例已不再存在。本报告没有构造或执行这类假 actual，也没有假设能够修改已由真实H绑定的归档。
++
++**最小修订方向：** reader 独立固定8项 case顺序及计数36/36/4/8/8/4/36/36；核节点/图的身份、各枚举原件计数及总和168，拒绝缺项、重名、额外和顺序改变。图参数的历史来源仍须由完整producer source、输入原字和真实生命周期绑定，而不是导入producer fixture重新声称独立。
++
++### A2. 十六份“失败”不等于十六种注册反例
++
++READ_SAVED 读取 NEGATIVE00..15 后只把 n.input_file 对应图和任意 n.mutated_analysis 送入 verify，检查产生某个 ValueError，并与 n.reason 相等。它未核注册的 kind/case/input_file/base_analysis_file 四元组；base_analysis_file 实际未用于验证；也未证明 mutated_analysis 是指定完整base的唯一预定修改。
++
++一个已知会拒绝的完整错误对象可以重复16次，或某个注册名对应另一种错误，而 reader 仍只得到“16次拒绝”。这不足以证明逐项覆盖子值混用、reset折扣、费用、概率、并列策略等指定错误。
++
++**最小修订方向：** 独立保留16项注册表；每项连接相应 CASE.INPUT、CASE.ANALYSIS 原字，再由不同代码路径精确重建预定修改，与完整保存 mutated_analysis 作严格类型、全字段比较。随后重跑独立 verify 的拒绝谓词，并核具体拒绝原文。不能调用 RUN_FINITE.negative 或复制一个 passed 标志代替这条关系。
++
++注册表、总策略数及完整base→mutation是验收问题，不是对当前递推公式的反例。
++
++## 4. 必须修正 B：Fraction 与 bool/int 的别名
++
++finite_io.loads 明确允许普通 bool/int，同时用 fraction 标签解码 Fraction。这本身可以服务标志和计数；问题是 verify_control 在不少原件比较上只用Python的值相等，而未保持精确类型。
++
++确定例：在 equal_stops 的 b0 flow 低点，16个leaf值相同，保存variance是 Fraction(0)，radical是 Fraction(1)。若只把variance改成False，point中的 saved['variance']==variance 仍真；radical改True同理。原根端点与其他数值不变，随后动作递推也不引用这两个保存字段重算，所以该类型变更不会被别处补查。
++
++这不是浮点误差，也没有改变数学0/1的值；但它违背“完整精确有理原件”的ABI，且会使反例或类型伪装在声称完整验证时通过。evaluation 等处把保存tuple与重建Fraction tuple直接比较，也有相同的整数别名问题。
++
++**最小修订方向：** 对数学原件作递归精确类型相等，或逐项要求type is Fraction，再比较值；别让bool/int作为有理字段通过。普通计数以及H exit_code等整数必须type is int后比较，布尔标志用is True/False。metadata中的实际耗时float保持在单独LIFECYCLE/PROCESS原件中，不要为了修数学类型而丢掉真实浮点字段。8192位域应覆盖所有声称受此帽保护的数学标量。
++
++本报告把它列为保存类型准入阻断，没有宣称它能把一个错误实数值变成正确值。
++
++## 5. 必须修正 C：完整源码归档、REQUEST和实际receipt
++
++### C1. SOURCE_ORIGINALS.zip 只有库存pin，尚未接回冻结源
++
++RUN_FINITE 从 ROOT/SOURCE_ORIGINALS.zip 读取字节并原样归档；source_check 只核 PACKAGE 文件树，没有核这份外部源码ZIP。READ_SAVED 只将 SOURCE_ORIGINALS.zip 计入expected inventory，没有展开其中MF/成员，也没有把全部内容接到before。
++
++因此即使某次安装误放了另一份源码ZIP，实际运行仍可来自正确PACKAGE、正常完成数学并产生真实完整H receipt；当前 reader 也不会发现被归档的源码原件不是该PACKAGE。错误供件不需要篡改H状态或破解任何hash，现有执行链本来就没有这个对应关系。
++
++**最小修订方向：** 独立展开这份固定source ZIP，限制成员/大小/路径，检查CRC、完整MF原字SHA、全部文件集合及逐成员bytes/SHA，与source_before==source_after==当前冻结source_check结果连接。可用已知wholeZIP pin辅助，但不能用一个任意ZIP的自身CRC替代其源码身份。
++
++### C2. REQUEST和receipt的完整pin
++
++REQUEST.json 虽被保存，却没有由reader核其argv/source_manifest/provider/host/cloud_execution_claimed/automatic_retry与真实normal对应。当前精确normal的脚本argv应为 normal.args[3:]（前3项为-I/-B/-u）；这个对应要在修订改变启动参数时同步明确，不能硬用错误切片。
++
++lifecycle目前只比较receipt.archive.sha256与传入archive_sha256，未核archive.bytes和实际完整文件大小。source_manifest也只比较SHA，完整bytes来自另一条before链但尚未逐项核receipt一致。
++
++**最小修订方向：** REQUEST按固定完整schema与正常启动原文相连；receipt.archive核完整bytes+SHA，receipt.source_manifest核完整pin；保留stdout和文件receipt各自原字，二者可以JSON语义相等，不要求compact和pretty原字相等。
++
++上述三组修订均需另版身份及新normal。原bc81 DRAFT01不能因后继修好而被改写为原版已准入。
++
++## 6. 核心递推的纸面复核
++
++### 6.1 全策略域与同表children
++
++validate要求完整节点、严格正归一law、16个不同atom child、所有child在插入序的后方，因此图有限无环。evaluate从逆序递推，所有动作读取本次values，不读另一份optimal或own表。
++
++whole模式取每个动作区间下端的min和上端的max，归纳覆盖全部表策略；它并不是“最优区间”。所有备选Q和扣prefix后的两root都须完整落在K=[−1/16,1]，否则拒绝。这一强门可以拒绝真实值恰在边界而外向端点略越界的通用输入，但当前固定案例远离该下边界，且程序未声称接受任意预算图。
++
++own模式以给定策略的自己children作所有动作备份。optimal模式对子区间与全部动作取max下端/max上端，是矩形离线有限图的最优值包络。共享child只对应同一节点值；并未给共享神经actor任意拼接性。
++
++费用逐项一致：Stop为hard−emit−decision；reset为child−P−decision，系数1；flow为(4/5)(G−fee)−entry−decision；root prefix只扣一次。fixture中的fee=4P是明示的合成数学费率，不等于真实DS的refine+4P已被实际验证。
++
++### 6.2 根区间与合法域
++
++128-bit根构造先对radicand×2^256的有理数取整数下整，再isqrt。由整数平方单调性，得到不超过正根的Q128格点，必要时加一格，端点平方关系正确。reader不用求根，而以a²≤r≤b²、非负性、格位和宽度核包络。它允许数学有效的非最窄端点，不据此假称精确根。
++
++reader方差用E[x²]−E[x]²；producer用中心平方。两者在完整归一law下相等。128位与独立160位枚举是不同路径；仅“两区间相交”仍不是独立正确性的全部理由，必须同时依靠各自的端点平方/有限递推证明。
++
++在K内，flow
++\[
++q_i=p_i\!\left(1-\frac{(v_i-m)/2}{\sqrt{1+\operatorname{Var}/h}}\right)
++\]
++满足15p_i/32≤q_i≤49p_i/32且和1，故保序和sup非扩张。取一条盒内线段，积分后的导数权重仍在同一q盒内。整个仿射χ²球是否为概率与此无关；本核只使用合法值盒。
++
++### 6.3 q-box LP与全局误差
++
++probability_bound从15p/32出发，将剩余17/32质量按error降序填至min(1,49p/32)。上下容量非空且总上界≥1，故剩余质量可全部分配。任一可改善解都存在error_i>error_j、i仍有上容量、j高于下容量的一对；转移正质量严格增加目标。反之，当不存在这样的成对交换时可用线性目标/容量分解证明最优。saved lp_check确实检查所有16×16交换，不是重复调用排序实现。
++
++own残差
++\[
++r_s=\max_a Q_a(V^\pi)-V_s^\pi
++\]
++非负，因为保留当前策略动作。程序保存其区间，并用上端递推
++\[
++E_s=\overline r_s+\max\{0,E_{R(s)},(4/5)\max_{q\in\mathcal Q_p}q^\top E_{\rm child}\}.
++\]
++此式沿整个图包含所有未选择动作，不仅当前reachable部分。由最优值与own值的逆序归纳、盒内均值定理和q-box上界，可得0≤V^*−V^\pi≤E。
++
++prefix不改变同点两策略差。初始μ固定半半，q权重在[47/128,81/128]且和1，故初始误差至多(81 max E+47 min E)/128。再与直接optimal upper−own lower取min仍是上界；lower=max(0,optimal lower−own upper)。代码检查两边不矛盾，没有把own upper称作optimal upper。
++
++### 6.4 安全策略改进
++
++只在某动作的same-own-child lower严格高于旧own upper时切换；其余保留旧动作，包括并列和重叠。故新动作备份在旧V上不低于旧值。完整K域覆盖新策略，逆序用保序性得到新策略每个节点值不低于旧策略值。局部严格不保证初始严格，可能节点不可达；程序保留这一反例。
++
++reader中 improved.upper≥own.lower 只是区间兼容性检查，不是单独的改进证明；真正依据是完整严格切换规则、同表children和保序归纳。当前代码没有声称已通过初始严格改善门。
++
++### 6.5 特征alias与策略枚举
++
++同一9维features及动作mask的组，计算
++\[
++\eta=\min_a\max_{s\in G}[V_s^*-Q_{s,a}(V^*)].
++\]
++下端>0就排除一个共同最优动作；下端=0不保证共同最优存在。每个Q仍接optimal自己的children，未拿own与optimal混算。该局部条件也不直接等于从给定root分布的部署regret，尤其可能不可达；独立枚举另算全局feature-measurable类。
++
++## 7. 八图和十六反例的静态可达性
++
++八图均由20节点构成：两root、两branch、16leaf。所有leaf只有Stop。注册动作数的纸面乘积为：
++
++| 图 | 完整策略数 |
++|---|---:|
++| equal_stops | 3×3×2×2=36 |
++| all_action_own_children | 36 |
++| alias_opposite_reset | 2×2=4 |
++| shared_reset | 2×2×2=8 |
++| unreachable_local_improvement | 8 |
++| reset_exact_tie | 4 |
++| skew_probability | 36 |
++| skew_atom_permutation | 36 |
++| 合计 | 168 |
++
++reference_enumeration对完整nodes的动作笛卡尔积枚举，保留所有20节点policy/value，而非只存赢家。其每图128策略帽覆盖注册最大36；160-bit根的区间[0,2]覆盖本域radicand≤1+(17/16)²<4。其根构造为有理平方二分，不导入producer或saved verifier。
++
++表示冲突例可手核：offline两root扣prefix后的最佳值为.894与.868，初始G至少.868；同features只能共同Stop或共同Reset，二者均值分别.494与.493，G不大于各自均值。因此该固定例具有严格全局feature gap；它不证明任何真实encoder有此数值。
++
++unreachable例root Stop为.899，扣prefix后两row均.894。b0改flow可从.124到.697，但reset到它仍低于root Stop，故局部改进和初始值完全不变可以同时成立。shared_reset例两root的误差通过同一b0以系数1传递，不应乘4/5。tie例用branch emit/decision为0，使root Stop与reset精确相等，严格切换门应保留旧reset。
++
++按当前fixture与mutation逐句查看，16种预定修改都具有非平凡被修改对象；没有发现“乘0仍为0”导致必然不拒绝的已注册负例。这里仍是纸面检查，不能写为16actual拒绝；A2的完整负例来源门必须补齐。
++
++## 8. 运行与保存边界
++
++两个entry在-I下显式插入自己source/saved路径，故不依赖被-I排除的脚本目录自动导入。metadata/time浮点使用plain JSON；数学finite_io拒绝浮点和非有限常量、保留tuple/插入序并拒绝重复数学JSON key。整数不会经过JavaScript Number，历史H原件中的u64 request_fingerprint原文也完整保留。
++
++Budget实施AS256MiB、CPU90/120、单CPU、nice至少15、FSIZE4MiB、NOFILE64、CORE0；work alarm120秒，close独立最多60且不越start+180，关闭时signal直接os._exit(124)。work中异常转入有限关闭；最后print仍受已armed alarm和外H210秒约束。操作系统阻塞/介质错误下只保证已fsync前缀，不能承诺完整archive必定形成。
++
++Writer为新目录/O_EXCL写入、fsync文件及父目录、全字回读，单文件4MiB/累计32MiB；archive含完整FILE_INDEX，index不自哈希，ORIGINALS与最后receipt在archive之外。成功producer预期归档56成员；这个计数由声明文件集合推得，不是actual观测。source预检或输出目录已存在时可在writer可用前失败，只有外H原日志可保留，不能声称必有内部失败ZIP。
++
++archive_read核wholeSHA、≤96成员、展开≤32MiB、单件≤4MiB、去重及CRC/INDEX全pin。这是有效的保存完整性门，但不替代C1的源码语义身份。
++
++lifecycle的成功/完整/耐久/空stderr、两流连续offset/EOF/wholebyte数、receipt语义比较的方向正确。normal/start/status/read_pages当前接口是精确H body JSON字符串；若交付完整MCP wrapper，必须按正式模板另保全wrapper并提取唯一text原字，不能直接假设顶层有job。历史参考原件只证实body字段确曾出现，不代表本任务已获真实运行权限或资源。
++
++资源帽是上限而非成功时间预测。本报告未实测168枚举的秒数、峰值内存、文件大小或最终压缩率。代码没有为了通过而自动缩图、删负例或延长预算；超帽应失败并保留前缀。
++
++## 9. 后继闭合要求
++
++root计划另建v1r1，旧bc81和本报告均保留。新peer closure至少核：
++
++1. 八case/每图计数/总168及16负例完整注册和独立mutation关系。
++2. 数学原件严格类型与H整数类型，不破坏metadata浮点保全。
++3. sourceZIP逐成员→MF→before/after，REQUEST→normal，receipt完整pin。
++4. 科学有限图、风险参数、费用、168策略、16原负例、独立求根/交换路径原字或准确差分；若新增schema负例，另计其范围而不替换原16。
++5. 新命名空间、MF/完整ZIP、正式normal、failure-prefix与实际状态全部重新绑定，不将v1原件写成修订后已通过。
++
++未写的外installer、本次future actual和root完整审批都不在本报告批准范围。本报告的最终状态保持HOLD，而不是条件PASS后期待实际自行补门。
+Binary addition v1r1/provenance/PARENT_DRAFT01_SOURCE.zip {"bytes": 99242, "sha256": "17f75011022b694ddf499e4d92c3b6c535701b16685dea768e81c20012c4da96"}
+--- /dev/null
++++ v1r1/provenance/PARENT_DRAFT01_SOURCE_MANIFEST.json
+@@ -0,0 +1,51 @@
++{
++  "schema": "ndu.finite-bellman.source-manifest.v1",
++  "status": "DRAFT01_SOURCE_ONLY",
++  "files": {
++    "README_ZH.md": {
++      "bytes": 4086,
++      "sha256": "7c343a9425e8c477bdeea3029d959a1174adf8d626fca2eeb73ae2400d646bec"
++    },
++    "READ_SAVED.py": {
++      "bytes": 10938,
++      "sha256": "d1138e3a7ff726766a395944eaa82a935d530eae3a11db36d61f82b1ec650a0d"
++    },
++    "RUN_FINITE.py": {
++      "bytes": 11006,
++      "sha256": "559d2d072e057447734b9cc4136b9cc8b04e07b21793efec46ee8b9dab7c31c4"
++    },
++    "provenance/BELLMAN_THEORY.original.md": {
++      "bytes": 19014,
++      "sha256": "9457264f86b9aeea7fcdbcc8492e9bb124ac7cf9639a8e961876d334d7fb7742"
++    },
++    "provenance/DS_VALUE.original.py": {
++      "bytes": 10367,
++      "sha256": "1e51392d8a95bfad73ec45dd269792fb8b7e175a1dc47e7d6de589522923f316"
++    },
++    "saved/reference_enumeration.py": {
++      "bytes": 3548,
++      "sha256": "7eeaa3213da7d885b79a0ac2aa43b592bdc3f8278acd193a8cae7f0719067678"
++    },
++    "saved/verify_control.py": {
++      "bytes": 13331,
++      "sha256": "1c7da31b13a7b1fadac0a762759ec142a3afba0f6baf4a3072010e5f55215f7c"
++    },
++    "source/finite_cases.py": {
++      "bytes": 3173,
++      "sha256": "e1a4fc5021724bf9a202693172130bc95bedd3569f73f0cc5b4edcbb69afa985"
++    },
++    "source/finite_control.py": {
++      "bytes": 12008,
++      "sha256": "40720c3f8b7e28a2e6e117fe951d4615e3c9e7943378210ce43061ba89ec0595"
++    },
++    "source/finite_io.py": {
++      "bytes": 2305,
++      "sha256": "f0f82c75dc83eb136701eb09835b5c533496974f5e978c98a85282df83ce5e2a"
++    },
++    "source/finite_runtime.py": {
++      "bytes": 6285,
++      "sha256": "f66565f49969b17060a47ef17bf262be7d21557e7a1c57ab0c31d829aac8254e"
++    }
++  },
++  "actual": null
++}
+--- /dev/null
++++ v1r1/saved/saved_registry.py
+@@ -0,0 +1,67 @@
++"""Independent fixed case/negative registry and complete mutation provenance."""
++from copy import deepcopy
++from fractions import Fraction as F
++from verify_control import exact
++
++CASES=('equal_stops','all_action_own_children','alias_opposite_reset','shared_reset',
++       'unreachable_local_improvement','reset_exact_tie','skew_probability','skew_atom_permutation')
++COUNTS=(36,36,4,8,8,4,36,36)
++NEGATIVES=(('all_action_own_children','optimal_children_substituted'),
++ ('all_action_own_children','unselected_action_omitted'),
++ ('all_action_own_children','residual_forged_zero'),
++ ('all_action_own_children','error_bound_forged_zero'),('shared_reset','reset_discounted'),
++ ('skew_probability','lp_physical_law_substituted'),
++ ('all_action_own_children','sixteenth_atom_omitted'),('shared_reset','reset_charged_entry'),
++ ('all_action_own_children','flow_tariff_moved'),('all_action_own_children','invalid_square_root_lower'),
++ ('all_action_own_children','root_prefix_omitted'),('all_action_own_children','request_weights_changed'),
++ ('alias_opposite_reset','encoder_conflict_erased'),('equal_stops','continuous_optimum_overclaimed'),
++ ('reset_exact_tie','tie_changed_old_action'),('equal_stops','whole_policy_domain_missing'),
++ ('equal_stops','bool_variance_alias'),('equal_stops','bool_radical_alias'))
++
++
++def recreate(base,kind):
++    value=deepcopy(base)
++    actions=value['own']['actions'];r=actions['r0'];continuation=value['continuation_bounds']['r0']
++    if kind=='optimal_children_substituted':r['flow:U']=deepcopy(value['optimal']['actions']['r0']['flow:U'])
++    elif kind=='unselected_action_omitted':r.pop('reset')
++    elif kind=='residual_forged_zero':value['residuals_from_all_own_children'].update(r0=(F(0),F(0)))
++    elif kind=='error_bound_forged_zero':value['node_error_bounds'].update(r0=F(0))
++    elif kind=='reset_discounted':continuation['reset']['value']=F(4,5)*continuation['reset']['value']
++    elif kind=='lp_physical_law_substituted':
++        lp=continuation['flow:U']['lp'];lp.update(weights=lp['p'],value=sum(lp['p'][i]*lp['errors'][i] for i in range(16)))
++    elif kind=='sixteenth_atom_omitted':r['flow:U']['children']=tuple(r['flow:U']['children'][i] for i in range(15))
++    elif kind in ('reset_charged_entry','flow_tariff_moved'):
++        action='reset' if kind=='reset_charged_entry' else 'flow:U'
++        offset=F(-1,2000) if kind=='reset_charged_entry' else F(1,1000)
++        a,b=r[action]['value'];r[action]['value']=(a+offset,b+offset)
++    elif kind=='invalid_square_root_lower':
++        point=r['flow:U']['risk']['low_point'];a,b=point['square_root'];point['square_root']=(a+F(1,64),b)
++    elif kind=='root_prefix_omitted':
++        v=value['own']['values'];value['own']['root_values_after_prefix']=(v['r0'],v['r1'])
++    elif kind=='request_weights_changed':value['own']['initial']['low_point']['p']=(F(3,4),F(1,4))
++    elif kind=='encoder_conflict_erased':
++        groups=[g for g in value['feature_aliases'] if g['nodes']==('r0','r1')]
++        if len(groups)!=1:raise ValueError('Exactly one registered root conflict group')
++        groups[0].update(eta=(F(0),F(0)),strict_no_common_optimal_action=False)
++    elif kind=='continuous_optimum_overclaimed':value['continuous_parameter_optimum_claimed']=True
++    elif kind=='tie_changed_old_action':value['interval_safe_policy'].update(r0='stop')
++    elif kind=='whole_policy_domain_missing':value['whole_policy_domain']['values'].pop('l15')
++    elif kind in ('bool_variance_alias','bool_radical_alias'):
++        point=actions['b0']['flow:U']['risk']['low_point']
++        key='variance' if kind=='bool_variance_alias' else 'radical'
++        point[key]=False if key=='variance' else True
++    else:raise ValueError('Unregistered negative construction')
++    if exact(base,value):raise ValueError('Negative must change an original typed value')
++    return value
++
++
++def verify_negative_record(index,record,base):
++    case,kind=NEGATIVES[index];stem='CASE%02d'%CASES.index(case)
++    if type(record) is not dict or set(record)!={'kind','case','input_file','base_analysis_file','mutated_analysis','rejected','reason'}:
++        raise ValueError('Complete registered negative record')
++    header=(record['kind'],record['case'],record['input_file'],record['base_analysis_file'])
++    if header!=(kind,case,stem+'.INPUT.json',stem+'.ANALYSIS.json') or record['rejected'] is not True or type(record['reason']) is not str:
++        raise ValueError('Exact negative identity, order and source files')
++    if not exact(record['mutated_analysis'],recreate(base,kind)):
++        raise ValueError('Whole specified base-to-mutation relation, without unrelated changes')
++    return case
+--- DRAFT01/saved/verify_control.py
++++ v1r1/saved/verify_control.py
+@@ -5,6 +5,16 @@
+ bounded-simplex maximizer is checked by pairwise exchange optimality.
+ """
+ from fractions import Fraction as F
++
++
++def exact(left, right):
++    if type(left) is not type(right):
++        return False
++    if type(left) is dict:
++        return set(left)==set(right) and all(exact(left[k],right[k]) for k in left)
++    if type(left) in (tuple,list):
++        return len(left)==len(right) and all(exact(a,b) for a,b in zip(left,right))
++    return left==right
+ 
+ 
+ class Checks:
+@@ -48,6 +58,9 @@
+       'Exact outward dyadic root witness, without invoking a root constructor')
+     want = (m-h*beta*(b-1), m-h*beta*(a-1))
+     c(saved['value'] == want, 'Correct reversed endpoints for negative square-root coefficient')
++    c(exact(saved,{'p':ps,'values':xs,'h':h,'beta':beta,'mean':m,'variance':variance,
++                  'radical':r,'square_root':bounds,'value':want}),
++      'Every risk field has its exact type; bool/int are not Fraction aliases')
+     return want
+ 
+ 
+@@ -59,6 +72,8 @@
+     lo = point(c, saved['low_point'], ps, tuple(b[0] for b in boxes), h, beta)[0]
+     hi = point(c, saved['high_point'], ps, tuple(b[1] for b in boxes), h, beta)[1]
+     c(saved['value'] == (lo,hi), 'Monotone outward box endpoints')
++    c(exact(saved['children'],boxes) and exact(saved['monotonicity_domain'],(F(-1,16),F(1))),
++      'Exact types of complete box inputs')
+     return interval(c, saved['value'])
+ 
+ 
+@@ -117,17 +132,17 @@
+                 lo,hi=risk(c,q['risk'],spec['probabilities'],boxes,F(1,4),F(1,2))
+                 want=(F(4,5)*(lo-spec['fee'])-n['entry']-n['decision'],
+                       F(4,5)*(hi-spec['fee'])-n['entry']-n['decision'])
+-            c(q['children']==kids and q['value']==want,'Exact same-table child join and tariffs')
+-            interval(c,want)
++            c(exact(q['children'],kids) and exact(q['value'],want),'Exact typed same-table child join and tariffs')
++            interval(c,q['value'])
+         if mode=='policy':
+             want=qs[policy[key]]['value']
+         else:
+             lows=[x['value'][0] for x in qs.values()];highs=[x['value'][1] for x in qs.values()]
+             want=((min(lows) if mode=='whole' else max(lows)),max(highs))
+-        c(saved['values'][key]==want,'Correct node aggregation')
++        c(exact(saved['values'][key],want),'Correct typed node aggregation')
+         checked[key]=interval(c,want)
+     roots=tuple(tuple(x-fee for x in checked[k]) for k,fee in zip(graph['roots'],graph['prefix_costs']))
+-    c(saved['root_values_after_prefix']==roots,'Same prefix once, after root value')
++    c(exact(saved['root_values_after_prefix'],roots),'Same typed prefix once, after root value')
+     risk(c,saved['initial'],(F(1,2),F(1,2)),roots,F(1,2),F(1,4))
+     return checked
+ 
+@@ -136,14 +151,14 @@
+     fields(c,saved,('p','errors','lower','upper','weights','value'),'Whole bounded-simplex LP')
+     lo=tuple(F(15,32)*p for p in ps);hi=tuple(min(F(1),F(49,32)*p) for p in ps)
+     w=saved['weights']
+-    c(saved['p']==ps and saved['errors']==errors and saved['lower']==lo and saved['upper']==hi,
++    c(exact(saved['p'],ps) and exact(saved['errors'],errors) and exact(saved['lower'],lo) and exact(saved['upper'],hi),
+       'Frozen derivative box, no renormalized edge maxima')
+     c(type(w) is tuple and len(w)==16 and all(type(x) is F for x in w)
+       and all(lo[i]<=w[i]<=hi[i] for i in range(16)) and sum(w)==1,'Feasible full probability weights')
+     c(all(not(errors[i]>errors[j] and w[i]<hi[i] and w[j]>lo[j])
+           for i in range(16) for j in range(16)), 'No improving mass exchange: exact LP optimum')
+     value=sum(w[i]*errors[i] for i in range(16))
+-    c(saved['value']==value and value<=max(errors),'Exact LP objective')
++    c(exact(saved['value'],value) and value<=max(errors),'Exact typed LP objective')
+     return value
+ 
+ 
+@@ -165,7 +180,7 @@
+         qs=result['own']['actions'][key]
+         residual=(max(F(0),max(q['value'][0] for q in qs.values())-own[key][1]),
+                   max(q['value'][1] for q in qs.values())-own[key][0])
+-        c(residual[1]>=0 and result['residuals_from_all_own_children'][key]==residual,
++        c(residual[1]>=0 and exact(result['residuals_from_all_own_children'][key],residual),
+           'Bellman residual exclusively on the same own-policy children')
+         edges=result['continuation_bounds'][key]
+         c(type(edges) is dict and set(edges)==set(nodes[key]['actions']), 'Every unselected action retained')
+@@ -178,16 +193,16 @@
+                 value=errors[spec['child']];c(saved['lp'] is None,'Reset coefficient exactly one')
+             else:
+                 value=F(4,5)*lp_check(c,saved['lp'],spec['probabilities'],tuple(errors[k] for k in spec['children']))
+-            c(saved['value']==value,'Correct continuation coefficient')
++            c(exact(saved['value'],value),'Correct typed continuation coefficient')
+             values.append(value)
+         errors[key]=residual[1]+max(values)
+-        c(result['node_error_bounds'][key]==errors[key] and errors[key]>=0,'Full finite DAG error recursion')
++        c(exact(result['node_error_bounds'][key],errors[key]) and errors[key]>=0,'Full finite DAG error recursion')
+     root_errors=[errors[k] for k in graph['roots']]
+     bound=(81*max(root_errors)+47*min(root_errors))/128
+     uo,up=result['optimal']['initial']['value'],result['own']['initial']['value']
+     direct=max(F(0),uo[1]-up[0]);gap=(max(F(0),uo[0]-up[1]),min(bound,direct))
+-    c(result['propagated_initial_upper']==bound and result['direct_initial_upper']==direct
+-      and result['initial_gap_interval']==gap and gap[0]<=gap[1], 'Complete global initial gap')
++    c(exact(result['propagated_initial_upper'],bound) and exact(result['direct_initial_upper'],direct)
++      and exact(result['initial_gap_interval'],gap) and gap[0]<=gap[1], 'Complete typed global initial gap')
+     policy=dict(graph['policy']);changed=[]
+     for key,node in nodes.items():
+         qs=result['own']['actions'][key]
+@@ -197,7 +212,7 @@
+                 best=action
+         if qs[best]['value'][0]>own[key][1]:
+             policy[key]=best;changed.append(key)
+-    c(result['interval_safe_policy']==policy and result['strict_local_changes']==tuple(changed),
++    c(exact(result['interval_safe_policy'],policy) and exact(result['strict_local_changes'],tuple(changed)),
+       'Only strict same-own-child improvements; old action retained on overlap/ties')
+     improved=evaluation(c,graph,result['improved'],'policy',policy)
+     c(all(improved[k][1]>=own[k][0] for k in nodes), 'Improvement intervals consistent with monotonicity')
+@@ -215,7 +230,7 @@
+             regrets[a]=(lower,upper)
+         eta=(min(v[0] for v in regrets.values()),min(v[1] for v in regrets.values()))
+         aliases.append({'nodes':tuple(keys),'regrets':regrets,'eta':eta,'strict_no_common_optimal_action':eta[0]>0})
+-    c(result['feature_aliases']==tuple(aliases),'Complete feature/mask alias partition and action regrets')
++    c(exact(result['feature_aliases'],tuple(aliases)),'Complete typed feature/mask alias partition and action regrets')
+     c(result['full_graph_optimum_is_offline'] is True
+       and result['continuous_parameter_optimum_claimed'] is False
+       and result['linear_actor_representability_claimed'] is False
+--- DRAFT01/source/finite_runtime.py
++++ v1r1/source/finite_runtime.py
+@@ -9,6 +9,7 @@
+ import signal
+ import time
+ import zipfile
++from finite_io import pairs,reject
+ 
+ ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-bellman-gap-finite-29c21622-v1')
+ MAX_FILE=4<<20
+@@ -53,6 +54,7 @@
+     def record(self):
+         return {'wall_seconds':time.monotonic()-self.start,'cpu_seconds':time.process_time()-self.cpu_start,
+                 'CPU_limit':[90,120],'AS_limit':256<<20,'FSIZE_limit':MAX_FILE,'NOFILE_limit':64,
++                'CORE_limit':0,'total_write_limit':MAX_TOTAL,'archive_limit':MAX_FILE,'close_seconds':60,
+                 'affinity':sorted(os.sched_getaffinity(0)),'nice':os.nice(0),'work_seconds':120,
+                 'absolute_seconds':180,'closing':self.closing,'actual_runtime_host':'rog',
+                 'cloud_runtime_attestation':None}
+@@ -60,17 +62,32 @@
+ 
+ def source_check(package,expected):
+     raw=(package/'SOURCE_MANIFEST.json').read_bytes()
+-    if hashlib.sha256(raw).hexdigest()!=expected:
++    if len(raw)>MAX_FILE or type(expected) is not str or hashlib.sha256(raw).hexdigest()!=expected:
+         raise ValueError('Frozen source manifest identity')
+-    manifest=json.loads(raw);files=manifest['files']
+-    if not isinstance(files,dict) or not 1<=len(files)<=32:
++    manifest=json.loads(raw,object_pairs_hook=pairs,parse_float=reject,parse_constant=reject);files=manifest['files']
++    if type(files) is not dict or not 1<=len(files)<=32:
+         raise ValueError('Finite source payload set')
++    for name,want in files.items():
++        if (type(name) is not str or name.startswith('/') or '\\' in name or
++                any(p in ('','.','..') for p in name.split('/')) or len(name.encode())>192 or
++                len(name.split('/'))>6 or type(want) is not dict or set(want)!={'bytes','sha256'} or
++                type(want['bytes']) is not int or not 0<=want['bytes']<=MAX_FILE or
++                type(want['sha256']) is not str or len(want['sha256'])!=64 or
++                any(c not in '0123456789abcdef' for c in want['sha256'])):
++            raise ValueError('Exact source member name and byte pin')
++    if sum(v['bytes'] for v in files.values())+len(raw)>MAX_FILE:
++        raise ValueError('Complete expanded source cap')
++    for path in package.rglob('*'):
++        if path.is_symlink() or not (path.is_file() or path.is_dir()):
++            raise ValueError('No symbolic or special source tree entries')
+     actual={str(p.relative_to(package)) for p in package.rglob('*') if p.is_file()}
+     if actual!=set(files)|{'SOURCE_MANIFEST.json'}:
+         raise ValueError('Complete source file set')
+-    for name,want in files.items():
++    complete=dict(files);complete['SOURCE_MANIFEST.json']=pin(raw)
++    for name,want in complete.items():
+         path=package/name
+-        if path.is_symlink() or not path.is_file() or path.stat().st_nlink!=1 or pin(path.read_bytes())!=want:
++        st=path.stat()
++        if path.is_symlink() or not path.is_file() or st.st_nlink!=1 or st.st_uid!=os.geteuid() or pin(path.read_bytes())!=want:
+             raise ValueError('Full source pin '+name)
+         if name.endswith('.py'):
+             ast.parse(path.read_bytes(),filename=name)
+@@ -100,7 +117,9 @@
+         try:
+             pending=memoryview(raw)
+             while pending:
+-                count=os.write(fd,pending);pending=pending[count:]
++                count=os.write(fd,pending)
++                if count<=0:raise OSError('Zero-length durable write')
++                pending=pending[count:]
+             os.fsync(fd)
+         finally:os.close(fd)
+         self.sync(self.root)
+@@ -139,9 +158,10 @@
+                 raise ValueError('Flat bounded regular artifact')
+             files[info.filename]=z.read(info)
+         if z.testzip() is not None:raise ValueError('Whole archive CRC')
+-    index=json.loads(files['FILE_INDEX.json'])
+-    if index['schema']!='ndu.finite-bellman.file-index.v1' or set(index['files'])!=set(files)-{'FILE_INDEX.json'}:
++    index=json.loads(files['FILE_INDEX.json'],object_pairs_hook=pairs,parse_float=reject,parse_constant=reject)
++    if type(index) is not dict or set(index)!={'schema','files'} or type(index['files']) is not dict or index['schema']!='ndu.finite-bellman.file-index.v1' or set(index['files'])!=set(files)-{'FILE_INDEX.json'}:
+         raise ValueError('Complete output index')
+-    if any(pin(files[n])!=want for n,want in index['files'].items()):
+-        raise ValueError('Every complete archived original')
++    for name,want in index['files'].items():
++        if type(want) is not dict or set(want)!={'bytes','sha256'} or type(want['bytes']) is not int or type(want['sha256']) is not str or pin(files[name])!=want:
++            raise ValueError('Every complete archived original with strict byte-pin types')
+     return files
+--- DRAFT01/SOURCE_MANIFEST.json
++++ v1r1/SOURCE_MANIFEST.json
+@@ -1,18 +1,25 @@
+ {
+-  "schema": "ndu.finite-bellman.source-manifest.v1",
+-  "status": "DRAFT01_SOURCE_ONLY",
++  "actual": null,
+   "files": {
+     "README_ZH.md": {
+-      "bytes": 4086,
+-      "sha256": "7c343a9425e8c477bdeea3029d959a1174adf8d626fca2eeb73ae2400d646bec"
++      "bytes": 6827,
++      "sha256": "c7bb749bfcd3a8e891a94a4e206321e07349628537d460865e31f0abbb17f804"
+     },
+     "READ_SAVED.py": {
+-      "bytes": 10938,
+-      "sha256": "d1138e3a7ff726766a395944eaa82a935d530eae3a11db36d61f82b1ec650a0d"
++      "bytes": 22940,
++      "sha256": "68174e30440a31620c44443d30c4971e455900f38698808547eec3797f6de536"
++    },
++    "RESOURCE_CONTRACT.json": {
++      "bytes": 1420,
++      "sha256": "6547cd33d9586cbcb4630baa72640daae9bec230031f92a3354539fe093b3ef6"
++    },
++    "REVISION_ZH.md": {
++      "bytes": 2482,
++      "sha256": "df21f85162e065140161fbbec55e7ef1ed749fd74546f250edb273129f8b0ed3"
+     },
+     "RUN_FINITE.py": {
+-      "bytes": 11006,
+-      "sha256": "559d2d072e057447734b9cc4136b9cc8b04e07b21793efec46ee8b9dab7c31c4"
++      "bytes": 11308,
++      "sha256": "b8329facf08815282a46bdc50e5904afb8b1f6a03b7984e32ad8f18bc1e28cda"
+     },
+     "provenance/BELLMAN_THEORY.original.md": {
+       "bytes": 19014,
+@@ -22,13 +29,29 @@
+       "bytes": 10367,
+       "sha256": "1e51392d8a95bfad73ec45dd269792fb8b7e175a1dc47e7d6de589522923f316"
+     },
++    "provenance/PARENT_DRAFT01_PEER_HOLD.original.md": {
++      "bytes": 17746,
++      "sha256": "0ca14c2aaeb9a55d8c7f07697828e44024b35584cb933032ab1ef7896fb202d3"
++    },
++    "provenance/PARENT_DRAFT01_SOURCE.zip": {
++      "bytes": 99242,
++      "sha256": "17f75011022b694ddf499e4d92c3b6c535701b16685dea768e81c20012c4da96"
++    },
++    "provenance/PARENT_DRAFT01_SOURCE_MANIFEST.json": {
++      "bytes": 1711,
++      "sha256": "bc81fddbc4a23262eb0ad5dd306219bd55a5205eef1800d3ab51b55ec5ec6da0"
++    },
+     "saved/reference_enumeration.py": {
+       "bytes": 3548,
+       "sha256": "7eeaa3213da7d885b79a0ac2aa43b592bdc3f8278acd193a8cae7f0719067678"
+     },
++    "saved/saved_registry.py": {
++      "bytes": 4639,
++      "sha256": "410a836dbb1202636238995f83ee061dda656b6efe00e59cc81f276fdf7bfb02"
++    },
+     "saved/verify_control.py": {
+-      "bytes": 13331,
+-      "sha256": "1c7da31b13a7b1fadac0a762759ec142a3afba0f6baf4a3072010e5f55215f7c"
++      "bytes": 14196,
++      "sha256": "728d05992f87fa16b54956417fb01cf25bf0436673bfe575f7aec9a4d1035343"
+     },
+     "source/finite_cases.py": {
+       "bytes": 3173,
+@@ -43,9 +66,10 @@
+       "sha256": "f0f82c75dc83eb136701eb09835b5c533496974f5e978c98a85282df83ce5e2a"
+     },
+     "source/finite_runtime.py": {
+-      "bytes": 6285,
+-      "sha256": "f66565f49969b17060a47ef17bf262be7d21557e7a1c57ab0c31d829aac8254e"
++      "bytes": 7987,
++      "sha256": "e86de03f9731b27f63a6a3fb0cdbad6418d7424aec6fb1abc444089f9f91b7cd"
+     }
+   },
+-  "actual": null
++  "schema": "ndu.finite-bellman.source-manifest.v1",
++  "status": "FROZEN_V1R1_SOURCE_ONLY"
+ }

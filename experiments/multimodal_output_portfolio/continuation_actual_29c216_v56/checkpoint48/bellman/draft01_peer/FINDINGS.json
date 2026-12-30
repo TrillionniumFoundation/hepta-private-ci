@@ -1,0 +1,47 @@
+{
+  "schema": "ndu.bellman-gap-finite-solver.peer-findings.v1",
+  "decision": "HOLD_SOURCE_PENDING_V1R1",
+  "target_manifest": {
+    "bytes": 1711,
+    "sha256": "bc81fddbc4a23262eb0ad5dd306219bd55a5205eef1800d3ab51b55ec5ec6da0"
+  },
+  "must_fix": [
+    {
+      "id": "A",
+      "kind": "registration_and_complete_negative_join",
+      "files": [
+        "READ_SAVED.py"
+      ],
+      "root_acknowledged": true,
+      "v1r1_reviewed": false
+    },
+    {
+      "id": "B",
+      "kind": "exact_numeric_type_alias",
+      "files": [
+        "saved/verify_control.py",
+        "source/finite_io.py",
+        "READ_SAVED.py"
+      ],
+      "root_acknowledged": true,
+      "v1r1_reviewed": false
+    },
+    {
+      "id": "C",
+      "kind": "source_zip_request_receipt_lifecycle_join",
+      "files": [
+        "RUN_FINITE.py",
+        "READ_SAVED.py",
+        "source/finite_runtime.py"
+      ],
+      "root_acknowledged": true,
+      "v1r1_reviewed": false
+    }
+  ],
+  "core_mathematical_blocker_found": false,
+  "mathematical_actual": null,
+  "producer_actual": null,
+  "saved_actual": null,
+  "source_approved_for_execution": false,
+  "unwritten_external_installer_reviewed": false
+}

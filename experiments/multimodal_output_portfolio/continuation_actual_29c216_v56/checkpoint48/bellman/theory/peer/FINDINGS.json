@@ -1,0 +1,29 @@
+{
+  "Git": 0,
+  "H": 0,
+  "actual": null,
+  "implementation_condition": "All-actions backups must use the same own-policy child values; original envelope_Q uses optimal children and cannot be substituted",
+  "initial_theory": {
+    "bytes": 18797,
+    "sha256": "22d17d28bfd80c36af0acd87c337cc3701d8652e8c3820d8547e689ad025be6f"
+  },
+  "must_fix": [
+    {
+      "id": "BELL-B01",
+      "original_error": "flow entry fee incorrectly reused in Stop/reset",
+      "repair": "Stop H-emit-decision; reset child-P-decision; flow unchanged",
+      "scope": "equation (1) Stop/reset tariffs",
+      "source": "ds_value.candidate and dsr_value.verify.candidate",
+      "status": "CLOSED_BY_AUTHOR_EXACT_CORRECTION"
+    }
+  ],
+  "project_function_executions": 0,
+  "remaining_confirmed_must_fix": [],
+  "reviewed_theory": {
+    "bytes": 19014,
+    "sha256": "9457264f86b9aeea7fcdbcc8492e9bb124ac7cf9639a8e961876d334d7fb7742"
+  },
+  "schema": "ndu.bellman-gap.independent-findings.v1",
+  "scientific_executions": 0,
+  "status": "ADMIT_CONDITIONAL_MATH_SOURCE_REVIEW_CORRECTED"
+}
