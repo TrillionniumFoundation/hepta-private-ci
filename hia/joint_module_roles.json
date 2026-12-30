@@ -5477,6 +5477,32 @@
       "source_sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
       "authored_from_revision": "2a2bdb714d2f6b261f022053ebd83367c81f0760",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_arithmetic",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_arithmetic.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::{checked_add,checked_sub,signed_duration_since} -> typed timestamp_arithmetic bridge -> native HIA full arithmetic decision",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-arithmetic"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_arithmetic_abi.py",
+      "abi_contract": "hia/timestamp_arithmetic.buffer_contract.json",
+      "source_revision": "da0ccdfbca47a656d3f2ea186f8fdea580b73185",
+      "source_git_blob": "174bd5461066a44eab17bee92753dd7adcaee23a",
+      "source_sha256": "236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

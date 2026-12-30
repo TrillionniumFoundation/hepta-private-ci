@@ -9,11 +9,19 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8",
-      "current_sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
+      "current_sha256": "bdfcfc618acf732f5a66f58a4e8ec29bd7c308c840acfaa4db8fb2e567d8d657",
       "changes": [
         {
-          "current_start": 16,
-          "current_end": 17,
+          "current_start": 15,
+          "current_end": 16,
+          "current_lines": [
+            "timestamp-arithmetic = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 17,
+          "current_end": 18,
           "current_lines": [
             "timestamp-validation = [\"hia-native\"]\n"
           ],
@@ -23,11 +31,21 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a",
-      "current_sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
+      "current_sha256": "6680843d5807fcb57a4961730f9e490ba54f32d62ae8bc9bb6cc18d3147df485",
       "changes": [
         {
-          "current_start": 8,
-          "current_end": 11,
+          "current_start": 6,
+          "current_end": 9,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_ARITHMETIC\").is_some() {\n",
+            "        link_native(\"timestamp_arithmetic\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 11,
+          "current_end": 14,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
@@ -39,25 +57,31 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3",
-      "current_sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
+      "current_sha256": "84ee251bb6fd0ada00c4eafa4b433baacc8a7be4546ad0c0be7d4314421720cd",
       "changes": [
         {
           "current_start": 155,
-          "current_end": 156,
+          "current_end": 157,
           "current_lines": [
-            "    feature = \"timestamp-validation\",\n"
+            "    feature = \"timestamp-validation\",\n",
+            "    feature = \"timestamp-arithmetic\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 812,
-          "current_end": 817,
+          "current_start": 813,
+          "current_end": 823,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-validation\")]\n",
             "mod timestamp_validation;\n",
             "#[cfg(feature = \"timestamp-validation\")]\n",
-            "pub use timestamp_validation::timestamp_validation;\n"
+            "pub use timestamp_validation::timestamp_validation;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-arithmetic\")]\n",
+            "mod timestamp_arithmetic;\n",
+            "#[cfg(feature = \"timestamp-arithmetic\")]\n",
+            "pub use timestamp_arithmetic::timestamp_arithmetic;\n"
           ],
           "original_lines": []
         }
@@ -65,13 +89,13 @@
     },
     "codex-rs/utils/time/Cargo.toml": {
       "original_sha256": "2d6be33c45117cda058268788d99ffa05b844170402a99dedefed2a2c56c6de0",
-      "current_sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
+      "current_sha256": "2e46ce195dda6364b04d4692218f57a81da409d2ade9ae5480e656a390aa78ad",
       "changes": [
         {
           "current_start": 7,
           "current_end": 8,
           "current_lines": [
-            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\"]\n"
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\", \"codex-utils-hia-native/timestamp-arithmetic\"]\n"
           ],
           "original_lines": [
             "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\"]\n"
@@ -81,20 +105,22 @@
     },
     "codex-rs/utils/time/src/lib.rs": {
       "original_sha256": "796b06186c09ec7f51f15eb3e422ca3a22cac7aaa16121dc5ec3f7f178c8658c",
-      "current_sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
+      "current_sha256": "57bed1274cac29c914bebce7513b1f6fd85bd6b3504922ffa73c1ba634d02fd0",
       "changes": [
         {
           "current_start": 21,
-          "current_end": 23,
+          "current_end": 25,
           "current_lines": [
             "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_validation;\n"
+            "mod hia_native_timestamp_validation;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_arithmetic;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 93,
-          "current_end": 94,
+          "current_start": 95,
+          "current_end": 96,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n"
           ],
@@ -106,8 +132,8 @@
           ]
         },
         {
-          "current_start": 95,
-          "current_end": 96,
+          "current_start": 97,
+          "current_end": 98,
           "current_lines": [
             "            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)\n"
           ],
@@ -116,8 +142,8 @@
           ]
         },
         {
-          "current_start": 97,
-          "current_end": 111,
+          "current_start": 99,
+          "current_end": 113,
           "current_lines": [
             "        #[cfg(not(feature = \"hia-native\"))]\n",
             "        {\n",
@@ -140,19 +166,155 @@
             "            nanoseconds,\n",
             "        })\n"
           ]
+        },
+        {
+          "current_start": 199,
+          "current_end": 202,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::checked_add(self, duration)\n"
+          ],
+          "original_lines": [
+            "        if self.nanoseconds < 1_000_000_000 {\n",
+            "            return Self::from_datetime(self.calendar().checked_add(duration)?);\n"
+          ]
+        },
+        {
+          "current_start": 203,
+          "current_end": 223,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            if self.nanoseconds < 1_000_000_000 {\n",
+            "                return Self::from_datetime(self.calendar().checked_add(duration)?);\n",
+            "            }\n",
+            "            // An explicitly represented leap second remains distinct while a\n",
+            "            // subsecond addition stays inside it. Leaving that boundary resumes\n",
+            "            // ordinary calendar arithmetic, with no implicit leap-second table.\n",
+            "            let seconds = duration.whole_seconds();\n",
+            "            let fraction = duration.subsec_nanoseconds();\n",
+            "            let combined = i64::from(self.nanoseconds) + i64::from(fraction);\n",
+            "            if seconds == 0 && combined < 2_000_000_000 {\n",
+            "                return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);\n",
+            "            }\n",
+            "            let base = if seconds < 0 {\n",
+            "                self.calendar().checked_add(Duration::seconds(1))?\n",
+            "            } else {\n",
+            "                self.calendar()\n",
+            "            };\n",
+            "            Self::from_datetime(base.checked_add(duration)?)\n"
+          ],
+          "original_lines": [
+            "        // An explicitly represented leap second remains distinct while a\n",
+            "        // subsecond addition stays inside it. Leaving that boundary resumes\n",
+            "        // ordinary calendar arithmetic, with no implicit leap-second table.\n",
+            "        let seconds = duration.whole_seconds();\n",
+            "        let fraction = duration.subsec_nanoseconds();\n",
+            "        let combined = i64::from(self.nanoseconds) + i64::from(fraction);\n",
+            "        if seconds == 0 && combined < 2_000_000_000 {\n",
+            "            return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);\n"
+          ]
+        },
+        {
+          "current_start": 224,
+          "current_end": 224,
+          "current_lines": [],
+          "original_lines": [
+            "        let base = if seconds < 0 {\n",
+            "            self.calendar().checked_add(Duration::seconds(1))?\n",
+            "        } else {\n",
+            "            self.calendar()\n",
+            "        };\n",
+            "        Self::from_datetime(base.checked_add(duration)?)\n"
+          ]
+        },
+        {
+          "current_start": 227,
+          "current_end": 235,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::checked_sub(self, duration)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            self.checked_add(duration.checked_neg()?)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        self.checked_add(duration.checked_neg()?)\n"
+          ]
+        },
+        {
+          "current_start": 249,
+          "current_end": 252,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::signed_duration_since(self, earlier)\n"
+          ],
+          "original_lines": [
+            "        let mut seconds = self.seconds - earlier.seconds;\n",
+            "        // Preserve the arithmetic at an explicitly represented leap second,\n",
+            "        // including a timestamp pair on different calendar dates.\n",
+            "        let time_of_day = self.seconds.rem_euclid(86_400);\n",
+            "        let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);\n",
+            "        if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {\n",
+            "            seconds += 1;\n",
+            "        } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {\n",
+            "            seconds -= 1;\n"
+          ]
+        },
+        {
+          "current_start": 253,
+          "current_end": 268,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let mut seconds = self.seconds - earlier.seconds;\n",
+            "            // Preserve the arithmetic at an explicitly represented leap second,\n",
+            "            // including a timestamp pair on different calendar dates.\n",
+            "            let time_of_day = self.seconds.rem_euclid(86_400);\n",
+            "            let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);\n",
+            "            if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {\n",
+            "                seconds += 1;\n",
+            "            } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {\n",
+            "                seconds -= 1;\n",
+            "            }\n",
+            "            Duration::seconds(seconds)\n",
+            "                + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        Duration::seconds(seconds)\n",
+            "            + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))\n"
+          ]
+        },
+        {
+          "current_start": 483,
+          "current_end": 487,
+          "current_lines": [
+            "\n",
+            "#[cfg(test)]\n",
+            "#[path = \"timestamp_arithmetic_tests.rs\"]\n",
+            "mod arithmetic_tests;\n"
+          ],
+          "original_lines": []
         }
       ]
     },
     "hia/toolchain.json": {
       "original_sha256": "44a5ddd1aad278ff39cac1109178b6bbb593b03791759573d0178b89a6d075a4",
-      "current_sha256": "5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a",
+      "current_sha256": "760b72cdfb0525f49e55a444859cd3129c07a00e3af642a7b55a489200c41675",
       "changes": [
         {
           "current_start": 175,
-          "current_end": 177,
+          "current_end": 178,
           "current_lines": [
             "    \"timestamp_deadline\",\n",
-            "    \"timestamp_validation\"\n"
+            "    \"timestamp_validation\",\n",
+            "    \"timestamp_arithmetic\"\n"
           ],
           "original_lines": [
             "    \"timestamp_deadline\"\n"

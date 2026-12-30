@@ -16,6 +16,11 @@ from test_network_host_abi import native_inputs
 
 HERE = Path(__file__).resolve().parent
 EXTRA_SOURCE_PATHS = (
+    "hia/timestamp_arithmetic.hepta",
+    "codex-rs/utils/time/src/hia_native_timestamp_arithmetic.rs",
+    "codex-rs/utils/time/src/hia_native_timestamp_arithmetic_tests.rs",
+    "codex-rs/utils/time/src/timestamp_arithmetic_tests.rs",
+    "codex-rs/utils/hia-native/src/timestamp_arithmetic.rs",
     "hia/timestamp_validation.hepta",
     "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
     "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
