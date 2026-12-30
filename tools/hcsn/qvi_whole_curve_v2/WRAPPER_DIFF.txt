@@ -1,0 +1,71 @@
+--- v1_CPU600
++++ v2_CPU600
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Normal CPU600 run of the fixed intended-real-spec whole-curve menu."""
++"""Normal CPU600 run of the four-arm whole-curve v2 menu."""
+ import hashlib
+ import json
+ import os
+@@ -11,7 +11,7 @@
+ import traceback
+ import zipfile
+ 
+-INPUT_NAME = "whole_curve_intended_r367.private.zip"
++INPUT_NAME = "whole_curve_v2_r369.private.zip"
+ PART, ROW_SLOTS, LOG_SLOTS = 2097152, 7, 2
+ SUMMARY, RECEIPT = "BOUND_SUMMARY.json", "BOUND_RUN_RECEIPT.json"
+ os.umask(0o077)
+@@ -83,15 +83,20 @@
+     summary = json.loads(raw)
+     receipt["original_summary"] = pin(raw)
+     receipt["candidate_summary_status"] = summary["status"]
++    receipt["actual_field_snapshot_used"] = any(
++        item.get("completed_curves", 0) > 0 for arm, item in summary.get("arm_statistics", {}).items()
++        if arm.startswith("frozen_"))
+     expected_rows = [{k: r[k] for k in ("path", "bytes", "sha256")} for r in summary["bound_rows"]["parts"]]
+     actual_rows = [{k: r[k] for k in ("path", "bytes", "sha256")} for r in receipt["rows"]]
+     if expected_rows != actual_rows:
+         raise ValueError("summary/physical row join")
+     return (receipt["candidate_returncode"] == 0
+-            and summary["status"] == "CONDITIONAL_REAL_GRAPH_ENVELOPES_COMPLETE"
+-            and summary["attempted_curves"] == summary["completed_curves"] == 196
+-            and summary["actual_rational_work"].get("tick_iterations_completed") == 15040
+-            and summary["kernel_kind"] == "INTENDED_RATIONAL_NATIVE_REAL_SPEC"
++            and summary["status"] == "CONDITIONAL_FOUR_ARM_ENVELOPES_COMPLETE"
++            and summary["attempted_curves"] == summary["completed_curves"] == 784
++            and all(summary["actual_rational_work"].get(arm, {}).get("tick_iterations_completed") == 15040
++                    for arm in ("intended_round96", "intended_signed96", "frozen_round96", "frozen_signed96"))
++            and summary["precision_bits"] == 96 and summary["max_rational_bits_limit"] == 16384
++            and summary["arithmetic_checks"] is not None and not summary["arithmetic_checks"]["failures"]
+             and not summary["failed"] and all(r["final_newline"] for r in receipt["rows"]))
+ 
+ 
+@@ -104,10 +109,10 @@
+     dump(work / SUMMARY, {"status": "NOT_STARTED", "placeholder": True})
+     stage, result = work / "whole_curve_inputs", work / "whole_curve_actual"
+     receipt = {
+-        "schema": "hepta.qvi.whole-curve.normal-cpu600.v1", "status": "STARTED",
++        "schema": "hepta.qvi.whole-curve-v2.normal-cpu600.v1", "status": "STARTED",
+         "input_pin": INPUT_PIN, "candidate_started": False, "candidate_returncode": None,
+         "candidate_timeout_seconds": 540, "candidate_timed_out": False,
+-        "kernel_kind": "INTENDED_RATIONAL_NATIVE_REAL_SPEC", "source_members_checked": 0,
++        "kernel_kind": "DECLARED_INTENDED_AND_PINNED_FIELD_ARMS", "source_members_checked": 0,
+         "compiled_or_native_calls": 0, "training_steps": 0, "new_labels": 0,
+         "transport_provider_calls": 0, "source_installers": 0, "point_jet_inputs": 0,
+         "actual_field_snapshot_used": False, "floating_accuracy_certified": False,
+@@ -118,11 +123,12 @@
+     try:
+         stage_sources(stage)
+         receipt["source_members_checked"] = len(EXPECTED)
+-        command = [sys.executable, "-E", "-s", "-B", str(stage / "bound/BOUND_FIXED_NATIVE_MENU.py"),
++        command = [sys.executable, "-E", "-s", "-B", str(stage / "bound/QUALIFY_FIXED_MENU_V2.py"),
+                    "--execute-reviewed-bound-menu", "--source-root", str(stage / "native"),
+                    "--source-manifest-bytes", "8642", "--source-manifest-sha256",
+                    "31fbfd0edc0b14462ea7d91a2e46b254ea3b0b1f3b6ed6120d2fe775e0bb31bc",
+-                   "--intended-real-spec", "--output", str(result)]
++                   "--exact-v1-rows", str(stage / "saved/EXACT_V1_ROWS.jsonl"),
++                   "--frozen-fields", str(stage / "saved/NATIVE_FIELDS.json"), "--output", str(result)]
+         receipt["argv"], receipt["candidate_started"] = command, True
+         started = time.monotonic()
+         stdout_path, stderr_path = work / "BOUND_CHILD.stdout", work / "BOUND_CHILD.stderr"
