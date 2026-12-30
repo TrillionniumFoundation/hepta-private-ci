@@ -1,0 +1,131 @@
+{
+  "ballot": {
+    "errors": 0,
+    "float_priority_route_reject": true,
+    "float_priority_sql_accept": true,
+    "pairs": 889,
+    "priority_cycles": 7,
+    "scalar_cases": 1048576,
+    "tie_sets": 127
+  },
+  "calls": {
+    "hia-asm.v1-locked-subset-interpreter": 10760,
+    "hia-direct-native-linux-x86_64": 10760
+  },
+  "capacity": {
+    "a_reduced": 3074457345618280448,
+    "complete_bits": 2605,
+    "reachable_per_scalar": 4611686293296906241,
+    "terminal_bits": 2592,
+    "uncoupled_terminal_bits": 1303
+  },
+  "demo": {
+    "compact_restarts_per_engine": 49,
+    "error": {
+      "delta_a_abs_max": 0.9591885624297838,
+      "delta_b_max": 0.37905466675866994,
+      "delta_b_min": -0.9818115234375,
+      "uncoupled_b_abs_max": 0.9818115234375
+    },
+    "full_restarts_per_engine": 147,
+    "items": 49,
+    "reduced_residue_changes": 168,
+    "scalars": 16464,
+    "sha256": "21effb01f585e75bcd8d6f28d160fb4a045cb88c41209b6741a7804ebf357055",
+    "uncoupled_restarts_per_engine": 49,
+    "zero_coupling": true
+  },
+  "fixture": {
+    "compact_restarts_per_engine": 64,
+    "error": {
+      "delta_a_abs_max": 0.999969482421875,
+      "delta_b_max": 1.999877870090131,
+      "delta_b_min": -1.999969482414599,
+      "uncoupled_b_abs_max": 0.999969482421875
+    },
+    "full_restarts_per_engine": 192,
+    "items": 64,
+    "reduced_residue_changes": 466,
+    "scalars": 21504,
+    "sha256": "a6b0c37048fbe939a1e8da37eaffe1af69ee50fadb393ddd080fe743e2046c70",
+    "uncoupled_restarts_per_engine": 0,
+    "witnesses": {
+      "carry_kept_vs_discarded": [
+        1,
+        0
+      ],
+      "different_prefix": [
+        [
+          0,
+          8388608,
+          8388608,
+          0
+        ],
+        [
+          1,
+          8388608,
+          0,
+          0
+        ]
+      ],
+      "exact": [
+        [
+          16777215,
+          274877906943
+        ],
+        [
+          16777216,
+          274877906943
+        ]
+      ],
+      "identical_next": [
+        0,
+        8388608,
+        8388608,
+        0
+      ],
+      "old_a_vs_new_a": [
+        8388608,
+        16777216
+      ],
+      "via_binary64": [
+        [
+          16777216,
+          0
+        ],
+        [
+          16777217,
+          0
+        ]
+      ]
+    },
+    "zero_coupling": false
+  },
+  "invalid": {
+    "checkpoint_rejected": 3,
+    "hia_rejected_per_engine": 4,
+    "sql_rejected": 2
+  },
+  "manifest": "2181c9a2e59ad51ccc7489591a41829f9abfded948ae62d30d6f6d6e56f9c879",
+  "numpy": "2.3.5",
+  "scalar": {
+    "count": 56595,
+    "max_numerator": 4611686293305294847,
+    "weights": 165
+  },
+  "small": {
+    "classes": 960,
+    "q": 4,
+    "reachable_classes": 936,
+    "reachable_states": 1521,
+    "s": 8,
+    "states": 1600,
+    "tests": 55
+  },
+  "source_equal": {
+    "edge_demo.py": true,
+    "edge_sql.py": true,
+    "hia_q38.hepta": true
+  },
+  "sqlite": "3.55.0"
+}

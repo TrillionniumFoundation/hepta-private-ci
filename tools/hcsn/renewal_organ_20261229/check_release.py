@@ -546,6 +546,56 @@ def check():
             all(a["staged"]==a["rechecked"]==128 for a in paired["desk"].values()) and
             paired["desk_both"]==118 and not paired["physical_device"] and not paired["service_calls"],
             "paired drafts and semantic losses")
+    edge=records["results/edge_compare"]
+    require(all(sha(k)==v for k,v in edge["sources"].items()),"edge implementation")
+    seen=set()
+    for name,n in (("fp32",4),("fixed",1)):
+        runs=edge["releases"][name]["observations"]
+        require(len(runs)==4 and runs["linux_qt"]["confirmed_qt_rows"]==49 and
+                runs["linux_with_android_sqlite"]["backend"]=="android" and
+                runs["darwin"]["runtime_warnings"]==(21 if name=="fp32" else 0),"edge hosts")
+        require(all(len(set(e[key] for e in runs.values()))==n
+                    for key in ("state_sha256","coefficient_sha256")),"edge state")
+        for e in runs.values():
+            require(e["rows"]==e["ordered_correct"]==49 and e["hia_calls"]==784 and
+                    e["intermediate_scalar_comparisons"]==16464 and e["symbols"]==2744 and
+                    e["zero_mismatch"] and e["synthetic_only"] and not e["service_actions"] and
+                    not e["production_admission"],"synthetic edge replay")
+            seen.add((e["symbol_sha256"],e["draft_sha256"]))
+    require(len(seen)==1,"edge readout")
+    index=records["results/stress_index"]
+    scored=records["results/stress_report"]
+    require(scored["index"]==sha("results/stress_index.json") and not scored["primary_accepted"] and
+            not scored["production_admission"] and all(sha(k)==v for k,v in index["pins"].items()) and
+            all(sha("results/"+k)==v for k,v in index.items() if k.endswith(".json")) and
+            scored["total"]["7"]["match"]["vs_base"]["net"]==-5 and
+            scored["total"]["64"]["split"]["vs_base"]["net"]==-20,"stress failure")
+    measures=records["results/edge_replayed"]
+    require(measures["baseline"]==sha("results/seal_snips.json") and measures["rows"]==13084 and
+            measures["symbols"]==366352 and measures["h_calls"]==104672 and
+            measures["symbols_changed"]==measures["labels_changed"]==0 and
+            not measures["authority"] and not measures["training"],"full edge rerun")
+    integer=records["edge_integer"]
+    require(integer["capacity"]["complete_bits"]==2605 and
+            integer["capacity"]["terminal_bits"]==2592 and
+            integer["capacity"]["uncoupled_terminal_bits"]==1303 and
+            integer["scalar"]["count"]==56595,"integer bounds")
+    hist=records["history_merge"]
+    require(hist["script"]==sha("history_merge.py") and not hist["executed_historical_code"] and
+            not hist["connected_to_device"] and sha("history_merge.json")==
+            "f8a4f44cbc0cc8fc9a31b5b05257524367e708fa1f0ffd7e073e8671fd44e739","source closure")
+    require(all(sha(k)==v for k,v in records["controlled_regression"]["source_sha256"].items()),
+            "offline reader versions")
+    probe=records["results/reader_blind"]
+    require(probe["cases"]==sha("weights/independent_reader_cases.json") and
+            not probe["admit_service"],"case inventory")
+    for mod,n,v in (("second_reader",17,3),("controlled_reader",9,0),
+                    ("controlled_slots",15,0),("controlled_checked",15,0)):
+        u=probe[mod]
+        require(u["reader"]==sha(mod+".py") and len(u["correct"])==n and
+                len(u["accepted_veto"])==v and
+                sorted(x for a in u.values() if isinstance(a,list) for x in a)==list(range(1,62)),
+                "reader challenge")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

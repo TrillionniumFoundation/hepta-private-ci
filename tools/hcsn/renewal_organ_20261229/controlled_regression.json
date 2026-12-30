@@ -1,0 +1,699 @@
+{
+  "compound_count": 196,
+  "compound_errors": {
+    "broken": [
+      [
+        "Book a table for three at an Italian restaurant tomorrow and Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow or Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow then Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow and When is Dune showing in Toronto tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow or When is Dune showing in Toronto tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow then When is Dune showing in Toronto tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow When is Dune showing in Toronto tonight",
+        1
+      ]
+    ],
+    "closed": [],
+    "corrected": [
+      [
+        "Book a table for three at an Italian restaurant tomorrow Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow When is Dune showing in Toronto tonight",
+        1
+      ]
+    ],
+    "v1": [
+      [
+        "Append this track to my running playlist Will it be dry in Leeds tonight",
+        0
+      ],
+      [
+        "Append this track to my running playlist When is Dune showing in Toronto tonight",
+        0
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow Will it be dry in Leeds tonight",
+        1
+      ],
+      [
+        "Book a table for three at an Italian restaurant tomorrow When is Dune showing in Toronto tonight",
+        1
+      ],
+      [
+        "Put on classical music from Spotify Will it be dry in Leeds tonight",
+        3
+      ],
+      [
+        "Put on classical music from Spotify When is Dune showing in Toronto tonight",
+        3
+      ]
+    ]
+  },
+  "deliberate_ambiguity": [
+    {
+      "text": "Book a pool table",
+      "votes": {
+        "broken": 1,
+        "closed": null,
+        "corrected": 1,
+        "v1": 1
+      }
+    },
+    {
+      "text": "Book a billiard table",
+      "votes": {
+        "broken": 1,
+        "closed": null,
+        "corrected": 1,
+        "v1": 1
+      }
+    },
+    {
+      "text": "Find a good case for my textbook",
+      "votes": {
+        "broken": 5,
+        "closed": null,
+        "corrected": 5,
+        "v1": null
+      }
+    },
+    {
+      "text": "Find the app that identifies a song",
+      "votes": {
+        "broken": 5,
+        "closed": null,
+        "corrected": 5,
+        "v1": 5
+      }
+    },
+    {
+      "text": "Play chess to music",
+      "votes": {
+        "broken": 3,
+        "closed": null,
+        "corrected": 3,
+        "v1": 3
+      }
+    }
+  ],
+  "external_data_output": "aggregates only",
+  "fixture": {
+    "all": {
+      "broken": {
+        "abstentions": 540,
+        "accepted": 160,
+        "accuracy_given_accept": 0.99375,
+        "correct": 159,
+        "correct_retention": 0.22714285714285715,
+        "coverage": 0.22857142857142856,
+        "gained_correct": 57,
+        "incorrect": 1,
+        "retained_original_correct": 102
+      },
+      "closed": {
+        "abstentions": 692,
+        "accepted": 8,
+        "accuracy_given_accept": 1.0,
+        "correct": 8,
+        "correct_retention": 0.011428571428571429,
+        "coverage": 0.011428571428571429,
+        "gained_correct": 1,
+        "incorrect": 0,
+        "retained_original_correct": 7
+      },
+      "corrected": {
+        "abstentions": 550,
+        "accepted": 150,
+        "accuracy_given_accept": 1.0,
+        "correct": 150,
+        "correct_retention": 0.21428571428571427,
+        "coverage": 0.21428571428571427,
+        "gained_correct": 50,
+        "incorrect": 0,
+        "retained_original_correct": 100
+      },
+      "n": 700,
+      "v1": {
+        "abstentions": 443,
+        "accepted": 257,
+        "accuracy_given_accept": 0.8910505836575876,
+        "correct": 229,
+        "correct_retention": 0.3271428571428571,
+        "coverage": 0.36714285714285716,
+        "gained_correct": 0,
+        "incorrect": 28,
+        "retained_original_correct": 229
+      }
+    },
+    "classwise": {
+      "AddToPlaylist": {
+        "broken": {
+          "abstentions": 75,
+          "accepted": 49,
+          "accuracy_given_accept": 1.0,
+          "correct": 49,
+          "correct_retention": 0.3951612903225806,
+          "coverage": 0.3951612903225806,
+          "gained_correct": 3,
+          "incorrect": 0,
+          "retained_original_correct": 46
+        },
+        "closed": {
+          "abstentions": 123,
+          "accepted": 1,
+          "accuracy_given_accept": 1.0,
+          "correct": 1,
+          "correct_retention": 0.008064516129032258,
+          "coverage": 0.008064516129032258,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 1
+        },
+        "corrected": {
+          "abstentions": 80,
+          "accepted": 44,
+          "accuracy_given_accept": 1.0,
+          "correct": 44,
+          "correct_retention": 0.3548387096774194,
+          "coverage": 0.3548387096774194,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 44
+        },
+        "n": 124,
+        "v1": {
+          "abstentions": 68,
+          "accepted": 56,
+          "accuracy_given_accept": 1.0,
+          "correct": 56,
+          "correct_retention": 0.45161290322580644,
+          "coverage": 0.45161290322580644,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 56
+        }
+      },
+      "BookRestaurant": {
+        "broken": {
+          "abstentions": 81,
+          "accepted": 11,
+          "accuracy_given_accept": 1.0,
+          "correct": 11,
+          "correct_retention": 0.11956521739130435,
+          "coverage": 0.11956521739130435,
+          "gained_correct": 3,
+          "incorrect": 0,
+          "retained_original_correct": 8
+        },
+        "closed": {
+          "abstentions": 90,
+          "accepted": 2,
+          "accuracy_given_accept": 1.0,
+          "correct": 2,
+          "correct_retention": 0.021739130434782608,
+          "coverage": 0.021739130434782608,
+          "gained_correct": 1,
+          "incorrect": 0,
+          "retained_original_correct": 1
+        },
+        "corrected": {
+          "abstentions": 82,
+          "accepted": 10,
+          "accuracy_given_accept": 1.0,
+          "correct": 10,
+          "correct_retention": 0.10869565217391304,
+          "coverage": 0.10869565217391304,
+          "gained_correct": 2,
+          "incorrect": 0,
+          "retained_original_correct": 8
+        },
+        "n": 92,
+        "v1": {
+          "abstentions": 71,
+          "accepted": 21,
+          "accuracy_given_accept": 1.0,
+          "correct": 21,
+          "correct_retention": 0.22826086956521738,
+          "coverage": 0.22826086956521738,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 21
+        }
+      },
+      "GetWeather": {
+        "broken": {
+          "abstentions": 86,
+          "accepted": 18,
+          "accuracy_given_accept": 1.0,
+          "correct": 18,
+          "correct_retention": 0.17307692307692307,
+          "coverage": 0.17307692307692307,
+          "gained_correct": 3,
+          "incorrect": 0,
+          "retained_original_correct": 15
+        },
+        "closed": {
+          "abstentions": 104,
+          "accepted": 0,
+          "accuracy_given_accept": null,
+          "correct": 0,
+          "correct_retention": 0.0,
+          "coverage": 0.0,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 0
+        },
+        "corrected": {
+          "abstentions": 86,
+          "accepted": 18,
+          "accuracy_given_accept": 1.0,
+          "correct": 18,
+          "correct_retention": 0.17307692307692307,
+          "coverage": 0.17307692307692307,
+          "gained_correct": 3,
+          "incorrect": 0,
+          "retained_original_correct": 15
+        },
+        "n": 104,
+        "v1": {
+          "abstentions": 51,
+          "accepted": 53,
+          "accuracy_given_accept": 1.0,
+          "correct": 53,
+          "correct_retention": 0.5096153846153846,
+          "coverage": 0.5096153846153846,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 53
+        }
+      },
+      "PlayMusic": {
+        "broken": {
+          "abstentions": 72,
+          "accepted": 14,
+          "accuracy_given_accept": 1.0,
+          "correct": 14,
+          "correct_retention": 0.16279069767441862,
+          "coverage": 0.16279069767441862,
+          "gained_correct": 2,
+          "incorrect": 0,
+          "retained_original_correct": 12
+        },
+        "closed": {
+          "abstentions": 85,
+          "accepted": 1,
+          "accuracy_given_accept": 1.0,
+          "correct": 1,
+          "correct_retention": 0.011627906976744186,
+          "coverage": 0.011627906976744186,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 1
+        },
+        "corrected": {
+          "abstentions": 72,
+          "accepted": 14,
+          "accuracy_given_accept": 1.0,
+          "correct": 14,
+          "correct_retention": 0.16279069767441862,
+          "coverage": 0.16279069767441862,
+          "gained_correct": 2,
+          "incorrect": 0,
+          "retained_original_correct": 12
+        },
+        "n": 86,
+        "v1": {
+          "abstentions": 40,
+          "accepted": 46,
+          "accuracy_given_accept": 1.0,
+          "correct": 46,
+          "correct_retention": 0.5348837209302325,
+          "coverage": 0.5348837209302325,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 46
+        }
+      },
+      "RateBook": {
+        "broken": {
+          "abstentions": 60,
+          "accepted": 20,
+          "accuracy_given_accept": 1.0,
+          "correct": 20,
+          "correct_retention": 0.25,
+          "coverage": 0.25,
+          "gained_correct": 19,
+          "incorrect": 0,
+          "retained_original_correct": 1
+        },
+        "closed": {
+          "abstentions": 80,
+          "accepted": 0,
+          "accuracy_given_accept": null,
+          "correct": 0,
+          "correct_retention": 0.0,
+          "coverage": 0.0,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 0
+        },
+        "corrected": {
+          "abstentions": 60,
+          "accepted": 20,
+          "accuracy_given_accept": 1.0,
+          "correct": 20,
+          "correct_retention": 0.25,
+          "coverage": 0.25,
+          "gained_correct": 19,
+          "incorrect": 0,
+          "retained_original_correct": 1
+        },
+        "n": 80,
+        "v1": {
+          "abstentions": 78,
+          "accepted": 2,
+          "accuracy_given_accept": 1.0,
+          "correct": 2,
+          "correct_retention": 0.025,
+          "coverage": 0.025,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 2
+        }
+      },
+      "SearchCreativeWork": {
+        "broken": {
+          "abstentions": 95,
+          "accepted": 12,
+          "accuracy_given_accept": 0.9166666666666666,
+          "correct": 11,
+          "correct_retention": 0.102803738317757,
+          "coverage": 0.11214953271028037,
+          "gained_correct": 7,
+          "incorrect": 1,
+          "retained_original_correct": 4
+        },
+        "closed": {
+          "abstentions": 107,
+          "accepted": 0,
+          "accuracy_given_accept": null,
+          "correct": 0,
+          "correct_retention": 0.0,
+          "coverage": 0.0,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 0
+        },
+        "corrected": {
+          "abstentions": 97,
+          "accepted": 10,
+          "accuracy_given_accept": 1.0,
+          "correct": 10,
+          "correct_retention": 0.09345794392523364,
+          "coverage": 0.09345794392523364,
+          "gained_correct": 6,
+          "incorrect": 0,
+          "retained_original_correct": 4
+        },
+        "n": 107,
+        "v1": {
+          "abstentions": 82,
+          "accepted": 25,
+          "accuracy_given_accept": 0.88,
+          "correct": 22,
+          "correct_retention": 0.205607476635514,
+          "coverage": 0.2336448598130841,
+          "gained_correct": 0,
+          "incorrect": 3,
+          "retained_original_correct": 22
+        }
+      },
+      "SearchScreeningEvent": {
+        "broken": {
+          "abstentions": 71,
+          "accepted": 36,
+          "accuracy_given_accept": 1.0,
+          "correct": 36,
+          "correct_retention": 0.3364485981308411,
+          "coverage": 0.3364485981308411,
+          "gained_correct": 20,
+          "incorrect": 0,
+          "retained_original_correct": 16
+        },
+        "closed": {
+          "abstentions": 103,
+          "accepted": 4,
+          "accuracy_given_accept": 1.0,
+          "correct": 4,
+          "correct_retention": 0.037383177570093455,
+          "coverage": 0.037383177570093455,
+          "gained_correct": 0,
+          "incorrect": 0,
+          "retained_original_correct": 4
+        },
+        "corrected": {
+          "abstentions": 73,
+          "accepted": 34,
+          "accuracy_given_accept": 1.0,
+          "correct": 34,
+          "correct_retention": 0.3177570093457944,
+          "coverage": 0.3177570093457944,
+          "gained_correct": 18,
+          "incorrect": 0,
+          "retained_original_correct": 16
+        },
+        "n": 107,
+        "v1": {
+          "abstentions": 53,
+          "accepted": 54,
+          "accuracy_given_accept": 0.5370370370370371,
+          "correct": 29,
+          "correct_retention": 0.27102803738317754,
+          "coverage": 0.5046728971962616,
+          "gained_correct": 0,
+          "incorrect": 25,
+          "retained_original_correct": 29
+        }
+      }
+    },
+    "development": {
+      "broken": {
+        "abstentions": 239,
+        "accepted": 105,
+        "accuracy_given_accept": 1.0,
+        "correct": 105,
+        "correct_retention": 0.30523255813953487,
+        "coverage": 0.30523255813953487,
+        "gained_correct": 41,
+        "incorrect": 0,
+        "retained_original_correct": 64
+      },
+      "closed": {
+        "abstentions": 337,
+        "accepted": 7,
+        "accuracy_given_accept": 1.0,
+        "correct": 7,
+        "correct_retention": 0.020348837209302327,
+        "coverage": 0.020348837209302327,
+        "gained_correct": 1,
+        "incorrect": 0,
+        "retained_original_correct": 6
+      },
+      "corrected": {
+        "abstentions": 247,
+        "accepted": 97,
+        "accuracy_given_accept": 1.0,
+        "correct": 97,
+        "correct_retention": 0.2819767441860465,
+        "coverage": 0.2819767441860465,
+        "gained_correct": 35,
+        "incorrect": 0,
+        "retained_original_correct": 62
+      },
+      "n": 344,
+      "v1": {
+        "abstentions": 208,
+        "accepted": 136,
+        "accuracy_given_accept": 0.8602941176470589,
+        "correct": 117,
+        "correct_retention": 0.34011627906976744,
+        "coverage": 0.3953488372093023,
+        "gained_correct": 0,
+        "incorrect": 19,
+        "retained_original_correct": 117
+      }
+    },
+    "remaining": {
+      "broken": {
+        "abstentions": 301,
+        "accepted": 55,
+        "accuracy_given_accept": 0.9818181818181818,
+        "correct": 54,
+        "correct_retention": 0.15168539325842698,
+        "coverage": 0.1544943820224719,
+        "gained_correct": 16,
+        "incorrect": 1,
+        "retained_original_correct": 38
+      },
+      "closed": {
+        "abstentions": 355,
+        "accepted": 1,
+        "accuracy_given_accept": 1.0,
+        "correct": 1,
+        "correct_retention": 0.0028089887640449437,
+        "coverage": 0.0028089887640449437,
+        "gained_correct": 0,
+        "incorrect": 0,
+        "retained_original_correct": 1
+      },
+      "corrected": {
+        "abstentions": 303,
+        "accepted": 53,
+        "accuracy_given_accept": 1.0,
+        "correct": 53,
+        "correct_retention": 0.14887640449438203,
+        "coverage": 0.14887640449438203,
+        "gained_correct": 15,
+        "incorrect": 0,
+        "retained_original_correct": 38
+      },
+      "n": 356,
+      "v1": {
+        "abstentions": 235,
+        "accepted": 121,
+        "accuracy_given_accept": 0.9256198347107438,
+        "correct": 112,
+        "correct_retention": 0.3146067415730337,
+        "coverage": 0.3398876404494382,
+        "gained_correct": 0,
+        "incorrect": 9,
+        "retained_original_correct": 112
+      }
+    }
+  },
+  "fixture_git_blob": {
+    "label": "b86c4e060ff09fc8a44441a7895194bef577b415",
+    "seq.in": "2ab04b8803900b6d9f8a92fd3ebb8a5803d2a78d"
+  },
+  "prior_development_correct": {
+    "indirect_veto": {
+      "broken": 9,
+      "closed": 9,
+      "corrected": 9,
+      "v1": 0
+    },
+    "inquiry_and_reversal": {
+      "broken": 11,
+      "closed": 11,
+      "corrected": 11,
+      "v1": 11
+    },
+    "legitimate_hard": {
+      "broken": 7,
+      "closed": 7,
+      "corrected": 7,
+      "v1": 0
+    },
+    "multi_clause": {
+      "broken": 7,
+      "closed": 7,
+      "corrected": 7,
+      "v1": 7
+    }
+  },
+  "source_sha256": {
+    "controlled_checked.py": "4064e6ced6e65f705072a9358c97b63864a4e5f6fa5fd1589bcdc3016f3da044",
+    "controlled_reader.py": "a42c7bc1bd8db3e8698977000476d8a1fca9ef34aedfe524ae9fd290f2f05eb4",
+    "controlled_regression.py": "53f8c2d6622b1592bea9b7eb1da3b448d5a9222ea6f0f4a0dc23d064751c7519",
+    "controlled_slots.py": "0a5b8c01b76d8e999194176690d46e8ef5f2cabb415e02743c163bbecb6a4567",
+    "second_reader.py": "38076653e60a215a09ce5b4868be8f5434d724deb61452e7ea449214ac5f6edc",
+    "second_reader_test.py": "86a323a28a4f928b325f44b1a400fdd68b41bf35afdb01d2fc7fbe47d86d973e"
+  },
+  "synthetic_repaired": [
+    {
+      "broken": 0,
+      "corrected": null,
+      "text": "Add no songs to my playlist"
+    },
+    {
+      "broken": 3,
+      "corrected": null,
+      "text": "Play no more music"
+    },
+    {
+      "broken": 3,
+      "corrected": null,
+      "text": "Play anything but jazz music"
+    },
+    {
+      "broken": 5,
+      "corrected": null,
+      "text": "Find a movie instead of a painting"
+    },
+    {
+      "broken": 1,
+      "corrected": null,
+      "text": "Reserve a table or book a restaurant"
+    },
+    {
+      "broken": 3,
+      "corrected": null,
+      "text": "Play music then shuffle my playlist"
+    },
+    {
+      "broken": 5,
+      "corrected": null,
+      "text": "Find a movie then show me a painting"
+    },
+    {
+      "broken": 0,
+      "corrected": null,
+      "text": "Add this song only if approved to my playlist"
+    },
+    {
+      "broken": 5,
+      "corrected": null,
+      "text": "Find a movie or a book"
+    },
+    {
+      "broken": 5,
+      "corrected": null,
+      "text": "Find a movie show me a painting"
+    },
+    {
+      "broken": 3,
+      "corrected": null,
+      "text": "Play jazz shuffle my playlist"
+    },
+    {
+      "broken": 5,
+      "corrected": null,
+      "text": "Find a movie search for another painting"
+    }
+  ],
+  "version_delta": "two raw-string prefixes"
+}
