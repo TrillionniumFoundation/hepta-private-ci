@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.wsp.native-quality-route-readonly.execution-public.v1",
+  "host": "x230",
+  "job_id": "1a2c532c8e7-49c7-1d033",
+  "request_digest": "db9b8894822d676b06eef8d86043418e9d7696926b85139a4f2ea038062a30a3",
+  "idempotency_key": "c072-native-quality-existing-catalog-read-v1",
+  "created_unix_ms": 1798604769511,
+  "launch_state": "launched",
+  "terminal": {
+    "at_unix_ms": 1798604770119,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c532c8e7-49c7-1d033",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 6378,
+        "stored": 6378
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout_file": "retained_catalogue_subset.json",
+  "stdout_bytes": 6378,
+  "stdout_sha256": "4e6be41aa082eef20d9e0acd292b9b56e636446a2504081a32734c01ac2158d9",
+  "raw_receipts_preserved_outside_git": [
+    {
+      "filename": "catalogue_read_launch.json",
+      "bytes": 1276,
+      "sha256": "2eeba98adbe661f6face4dd1ce51263315ed448de5e7d9c1894ca2ddb4e78a48"
+    },
+    {
+      "filename": "catalogue_read.json",
+      "bytes": 21516,
+      "sha256": "167f3fece7faa7ac76a0457830108f9440f06ea661f70eb870378125a02d6691"
+    },
+    {
+      "filename": "catalogue_read_status.json",
+      "bytes": 955,
+      "sha256": "00644d6129a95a847fbc67f96d6ed11b27e91ba9a55e2b993bc926c5925b9210"
+    }
+  ],
+  "omitted_fields": [
+    "remote operator paths",
+    "ssh target",
+    "launch nonce"
+  ],
+  "new_scientific_or_runtime_execution": false
+}
