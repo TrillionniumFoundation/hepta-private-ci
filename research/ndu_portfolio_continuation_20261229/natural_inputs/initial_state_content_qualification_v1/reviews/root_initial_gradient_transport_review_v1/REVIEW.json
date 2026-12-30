@@ -1,0 +1,97 @@
+{
+  "delivery_accounting_followup": {
+    "procedure": "Read-only exact census of every regular file in the artifacts directory including the artifact manifest; accept delivery capacity only if the complete sum is at most 100663296 bytes and every delivered file is at most 4194304 bytes.",
+    "reason": "The transport total_delivery_bytes omits its own artifact manifest.",
+    "required": true,
+    "scientific_retry_authorized": false,
+    "scientific_source_change_required": false
+  },
+  "exact_science_sources_matched": 24,
+  "frozen_autograd_calls": 14,
+  "frozen_model_forwards": 54,
+  "frozen_negative_interfaces": 35,
+  "idempotency_key": "ndu-initial-gradient-actual-rog-ca8ebade3ce1-v1",
+  "input_bytes": 1860190,
+  "input_files": 12,
+  "no_automatic_scientific_retry": true,
+  "packet_sources": 46,
+  "private_tensor_names": 104,
+  "public_result_names": 24,
+  "review_model_calls": 0,
+  "review_scalar_solves": 0,
+  "review_training_updates": 0,
+  "run_and_invocation": [
+    {
+      "bytes": 22794,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_bundle_v1/RUN_FREEZE_V1.json",
+      "sha256": "88a6a975be0696d938ec78f86963f10f3750c3ff86026012501c9b8ee82d63fc"
+    },
+    {
+      "bytes": 19172,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_bundle_v1/SOURCE_FREEZE.json",
+      "sha256": "fe8bc66e0b1895c0267e883e458655cc08d314d54feb55f30138418b9e909de0"
+    },
+    {
+      "bytes": 921,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_bundle_v1/ROG_INVOCATION_CANDIDATE_V1.json",
+      "sha256": "094d8319f15ff62b2fcf9708f88e2a26c566f73872e8f4725108bc5fb2f33bc4"
+    },
+    {
+      "bytes": 1499,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_bundle_v1/BUNDLE_ROUTE_COMPATIBILITY.json",
+      "sha256": "62f56542091c632cfc711034086da42c9cd8273125fc82266b9271691571e3db"
+    }
+  ],
+  "schema": "hepta.root-initial-gradient-transport-review.v1",
+  "scientific_execution_authorized": true,
+  "scientific_freeze_sha256": "aed7c763ffbbbb589bd2f47b21e57e364820daacc30a810ed628b611b2e9dcbb",
+  "source_checks": [
+    "All 24 scientific identities equal the previously reviewed source locations.",
+    "Two relocated dependency manifests retain the six scalar and four completed content evidence file identities.",
+    "Supervisor ECHILD quiescence is required before scientific artifact/log hashing.",
+    "Weak-signal exit 1 retains all fixed cases, available public results, private tensors, stdout and stderr.",
+    "Original ZIPs are retained and any byte parts must reconstruct each original ZIP exactly.",
+    "Only the actual incompatible official Torch observation justifies this ROG fallback.",
+    "Requested H memory and per-process AS limits do not establish an observed aggregate cgroup limit."
+  ],
+  "source_review": [
+    {
+      "bytes": 18310,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/TRANSPORT_DRIVER.py",
+      "sha256": "6f0902ce539d0f34322dfd94b40f7a13c1e479c7777d3d2899fb0b9988e0b24a"
+    },
+    {
+      "bytes": 10904,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/transport_io.py",
+      "sha256": "2bf47dedebd1878c5175ed9f1184728f3dd807d68cc7846b4e72ee5046450602"
+    },
+    {
+      "bytes": 948,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/PUBLIC_ENTRY_TEMPLATE.py",
+      "sha256": "d31629ff730d2dc2a632db34546f4429dfc3e660e09cd396f3fee36661284851"
+    },
+    {
+      "bytes": 15321,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/BUILD_BUNDLE_V1.py",
+      "sha256": "2f501b8405d5c87425a20aa2de07803e217429b65a6c45d15a24e7fcb74a5245"
+    },
+    {
+      "bytes": 4712,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "sha256": "5e8dc780c224f2e4b66faa0f830b34f7b514945f047aab4ab2b2215bcc24e2f2"
+    },
+    {
+      "bytes": 2646,
+      "coverage": "full",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_gradient_transport_source_v1/TRANSPORT_CANDIDATE_V1.json",
+      "sha256": "6a47b9bbcbe3c43ac66c1890180d72a45b1ed5e30d821fa1a15ea44b5f4faedc"
+    }
+  ],
+  "status": "APPROVED_FOR_UNIQUE_FROZEN_INITIAL54_INVOCATION",
+  "unique_invocation_sha256": "094d8319f15ff62b2fcf9708f88e2a26c566f73872e8f4725108bc5fb2f33bc4"
+}
