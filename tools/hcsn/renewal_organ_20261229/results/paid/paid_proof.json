@@ -1,0 +1,308 @@
+{
+ "clocks": {
+  "possible_unselected_restarts": [
+   13,
+   8
+  ],
+  "prior_inverse_costs": [
+   12,
+   7
+  ],
+  "prior_reverse_costs": [
+   27,
+   33
+  ],
+  "same_observed_transfer": 10,
+  "two_flips": {
+   "honest": {
+    "committed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "history": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ]
+   },
+   "two_errors": {
+    "committed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "history": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      6,
+      6,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "domain": {
+  "icons": {
+   "one_less_max": 3855,
+   "one_lie_lower": 17,
+   "ranges": {
+    "00": [
+     9,
+     28
+    ],
+    "01": [
+     8,
+     22
+    ],
+    "10": [
+     10,
+     35
+    ],
+    "11": [
+     7,
+     13
+    ]
+   },
+   "replays": 246341
+  },
+  "level": {
+   "one_less_max": 93,
+   "one_lie_lower": 11,
+   "ranges": {
+    "00": [
+     14,
+     15
+    ],
+    "01": [
+     14,
+     15
+    ],
+    "10": [
+     16,
+     19
+    ],
+    "11": [
+     4,
+     9
+    ]
+   },
+   "replays": 551952
+  }
+ },
+ "fair_bound": {
+  "broken_exogeneity": {
+   "deterministic_actual": -12288,
+   "false_floor": 525405,
+   "gain": -22784,
+   "reserve": 12288
+  },
+  "crossings": 29689726670060077249456236288668030298536309778039980810,
+  "fair_strings": 6277101735386680763835789423207666416102355444464034512896
+ },
+ "intervention": {
+  "calls": 64,
+  "index": 7,
+  "next_prices": [
+   100,
+   260
+  ],
+  "table": [
+   [
+    [
+     1,
+     1411,
+     7
+    ],
+    [
+     0,
+     2896,
+     12
+    ]
+   ],
+   [
+    [
+     1,
+     3651,
+     7
+    ],
+    [
+     0,
+     2896,
+     12
+    ]
+   ]
+  ],
+  "table_columns": [
+   "arm",
+   "total",
+   "queries"
+  ],
+  "trajectory": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     4,
+     1
+    ],
+    [
+     5,
+     5,
+     1
+    ],
+    [
+     6,
+     6,
+     1
+    ]
+   ],
+   1180,
+   1191,
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   1,
+   -11
+  ],
+  "two_coefficients": [
+   [
+    0,
+    0,
+    0,
+    0,
+    107156668416
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    144702898176
+   ]
+  ]
+ },
+ "stopping": {
+  "no_risk": {
+   "cost": 1400,
+   "coverage": [
+    1,
+    1
+   ],
+   "extra": 0
+  },
+  "quote_breach": {
+   "coverage": [
+    0,
+    1
+   ],
+   "deadline": 4000,
+   "paid": 10102,
+   "protected_state_unchanged": true,
+   "reason": "tariff_breach"
+  },
+  "short": {
+   "coverage": [
+    0,
+    1
+   ],
+   "paid": 0,
+   "reason": "baseline_not_guaranteed"
+  }
+ }
+}
