@@ -1,0 +1,69 @@
+{
+ "build": {
+  "compiler": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+  "core": "1a5af5d914ba10eafcc9dfe0e9174520b92c1d2e4bbbec8292d8fdf86626923c",
+  "elf": "ae11037c6074c25690493c2ddcc96dffe1473fb1f617766c6e7ccd1b1882ad7e",
+  "head": "B",
+  "input_bytes": 3880,
+  "linker": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+  "object": "33606cacd411531f082ae04ed7b9b4f3d6558155fcd394fd0f673f0bf49764d7",
+  "output_bytes": 672,
+  "relinked_identically": true,
+  "source": "f6de2650c1841280dcc09427e785b3736d6f05f051db6dd3cb0ab828281166b0"
+ },
+ "check": {
+  "bench_frames": 20000,
+  "every_word": [
+   1024,
+   1024,
+   1024,
+   1024
+  ],
+  "groups": {
+   "alternate": {
+    "differs_from_reset_in_16_samples": 16,
+    "digest": "babd06c7edb14ccf2a167926cd895a7d2e3772a5fa8d9df7400d0abd7207c4bb",
+    "frames": 1024,
+    "host_plus_native_ns": 143338869,
+    "output_differs_input": 0
+   },
+   "boundary": {
+    "differs_from_reset_in_16_samples": 16,
+    "digest": "1b64871a055220749e2f7357d8395b4a2f9a5c49ad6947716c11785270dfe521",
+    "frames": 1024,
+    "host_plus_native_ns": 148443517,
+    "output_differs_input": 1024
+   },
+   "new": {
+    "differs_from_reset_in_16_samples": 16,
+    "digest": "710f09e6e1aadc57c63e63e67add30945294063fd139d8543351004dea6c869c",
+    "frames": 1024,
+    "host_plus_native_ns": 148480376,
+    "output_differs_input": 0
+   },
+   "noisy": {
+    "differs_from_reset_in_16_samples": 16,
+    "digest": "d98e53d730a6acc001edbdd5574c61de28bcf7547544f30a59c5354dd9e7b2f0",
+    "frames": 1024,
+    "host_plus_native_ns": 148682989,
+    "output_differs_input": 0
+   },
+   "old": {
+    "differs_from_reset_in_16_samples": 16,
+    "digest": "59fe6ee74626bffc45c0de915dac99377edb3cc2cf06dcabb956ed48c9729fea",
+    "frames": 1024,
+    "host_plus_native_ns": 145557347,
+    "output_differs_input": 0
+   }
+  },
+  "native_abi_repeated_fixed_state_ns": 276502317,
+  "pairs": {
+   "00": 1501,
+   "01": 1017,
+   "10": 1016,
+   "11": 1581
+  },
+  "python": "3.12.3",
+  "rejections": 4
+ }
+}
