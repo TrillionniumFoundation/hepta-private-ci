@@ -1,0 +1,502 @@
+{
+  "additional_sources": {
+    "check.py": "2c625c8dfef79665799aec31daa387f2185b923df730452a903a9f743d569290",
+    "form.py": "a20cedac6be5325f74e2d5eebf9cc95659ad64c6015eccb950bb3705ec0ea2e2"
+  },
+  "authored": [
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "playlist": "Demo Mix",
+          "title": "Echo 3"
+        },
+        "spans": [
+          {
+            "end": 11,
+            "slot": "title",
+            "start": 5,
+            "value": "Echo 3"
+          },
+          {
+            "end": 27,
+            "slot": "playlist",
+            "start": 19,
+            "value": "Demo Mix"
+          }
+        ],
+        "task": "AddToPlaylist"
+      },
+      "text": "Add \u201cEcho 3\u201d to my Demo Mix playlist."
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "city": "Berlin",
+          "party_size": "twenty-five",
+          "time": "Tuesday at 7 pm"
+        },
+        "spans": [
+          {
+            "end": 23,
+            "slot": "party_size",
+            "start": 12,
+            "value": "twenty-five"
+          },
+          {
+            "end": 33,
+            "slot": "city",
+            "start": 27,
+            "value": "Berlin"
+          },
+          {
+            "end": 52,
+            "slot": "time",
+            "start": 37,
+            "value": "Tuesday at 7 pm"
+          }
+        ],
+        "task": "BookRestaurant"
+      },
+      "text": "A table for twenty-five in Berlin on Tuesday at 7 pm."
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "city": "Boston",
+          "condition": "windy",
+          "time": "8 pm tonight"
+        },
+        "spans": [
+          {
+            "end": 16,
+            "slot": "condition",
+            "start": 11,
+            "value": "windy"
+          },
+          {
+            "end": 26,
+            "slot": "city",
+            "start": 20,
+            "value": "Boston"
+          },
+          {
+            "end": 42,
+            "slot": "time",
+            "start": 30,
+            "value": "8 pm tonight"
+          }
+        ],
+        "task": "GetWeather"
+      },
+      "text": "Will it be windy in Boston at 8 pm tonight?"
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "artist": "Example Band",
+          "service": "Spotify",
+          "title": "Echo 3"
+        },
+        "spans": [
+          {
+            "end": 12,
+            "slot": "title",
+            "start": 6,
+            "value": "Echo 3"
+          },
+          {
+            "end": 29,
+            "slot": "artist",
+            "start": 17,
+            "value": "Example Band"
+          },
+          {
+            "end": 40,
+            "slot": "service",
+            "start": 33,
+            "value": "Spotify"
+          }
+        ],
+        "task": "PlayMusic"
+      },
+      "text": "Play \u201cEcho 3\u201d by Example Band on Spotify"
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "rating": "4",
+          "scale": "5",
+          "title": "Volume 7"
+        },
+        "spans": [
+          {
+            "end": 14,
+            "slot": "title",
+            "start": 6,
+            "value": "Volume 7"
+          },
+          {
+            "end": 17,
+            "slot": "rating",
+            "start": 16,
+            "value": "4"
+          },
+          {
+            "end": 26,
+            "slot": "scale",
+            "start": 25,
+            "value": "5"
+          }
+        ],
+        "task": "RateBook"
+      },
+      "text": "Rate \u201cVolume 7\u201d 4 out of 5 stars."
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "creator": "Example Group",
+          "title": "Day One",
+          "work_type": "painting"
+        },
+        "spans": [
+          {
+            "end": 17,
+            "slot": "work_type",
+            "start": 9,
+            "value": "painting"
+          },
+          {
+            "end": 26,
+            "slot": "title",
+            "start": 19,
+            "value": "Day One"
+          },
+          {
+            "end": 44,
+            "slot": "creator",
+            "start": 31,
+            "value": "Example Group"
+          }
+        ],
+        "task": "SearchCreativeWork"
+      },
+      "text": "Find the painting \"Day One\" by Example Group."
+    },
+    {
+      "response": {
+        "authority": "DENY_ALL",
+        "executed": false,
+        "review": [],
+        "slots": {
+          "cinema": "Demo Cinema",
+          "city": "Boston",
+          "time": "Friday",
+          "title": "Seven"
+        },
+        "spans": [
+          {
+            "end": 20,
+            "slot": "title",
+            "start": 15,
+            "value": "Seven"
+          },
+          {
+            "end": 36,
+            "slot": "cinema",
+            "start": 25,
+            "value": "Demo Cinema"
+          },
+          {
+            "end": 46,
+            "slot": "city",
+            "start": 40,
+            "value": "Boston"
+          },
+          {
+            "end": 56,
+            "slot": "time",
+            "start": 50,
+            "value": "Friday"
+          }
+        ],
+        "task": "SearchScreeningEvent"
+      },
+      "text": "Showtimes for \u201cSeven\u201d at Demo Cinema in Boston on Friday."
+    }
+  ],
+  "authority": "DENY_ALL",
+  "development_only": true,
+  "edit": {
+    "original": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [],
+      "slots": {
+        "artist": "Group X",
+        "service": "Spotify",
+        "title": "Day 3"
+      },
+      "spans": [
+        {
+          "end": 11,
+          "slot": "title",
+          "start": 6,
+          "value": "Day 3"
+        },
+        {
+          "end": 23,
+          "slot": "artist",
+          "start": 16,
+          "value": "Group X"
+        },
+        {
+          "end": 34,
+          "slot": "service",
+          "start": 27,
+          "value": "Spotify"
+        }
+      ],
+      "task": "PlayMusic"
+    },
+    "rejected_edits": 4,
+    "restored_equal": true,
+    "rule": "quoted_title",
+    "text": "Play \u201cDay 3\u201d by Group X on Spotify.",
+    "threshold_crossed": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "review": [
+        "title"
+      ],
+      "slots": {
+        "artist": "Group X",
+        "service": "Spotify"
+      },
+      "spans": [
+        {
+          "end": 23,
+          "slot": "artist",
+          "start": 16,
+          "value": "Group X"
+        },
+        {
+          "end": 34,
+          "slot": "service",
+          "start": 27,
+          "value": "Spotify"
+        }
+      ],
+      "task": "PlayMusic"
+    }
+  },
+  "executed": false,
+  "form": {
+    "expired": {
+      "authority": "DENY_ALL",
+      "executed": false,
+      "rev": 5,
+      "slots": {},
+      "status": "recalled"
+    },
+    "turns": [
+      {
+        "events": [
+          "stored"
+        ],
+        "review": [],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 2,
+          "slots": {
+            "party_size": "four"
+          },
+          "status": "recalled"
+        },
+        "text": "A table for four, please."
+      },
+      {
+        "events": [
+          "stored"
+        ],
+        "review": [],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 3,
+          "slots": {
+            "city": "Lisbon",
+            "party_size": "four"
+          },
+          "status": "recalled"
+        },
+        "text": "In Lisbon."
+      },
+      {
+        "events": [
+          "stored"
+        ],
+        "review": [],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 4,
+          "slots": {
+            "city": "Lisbon",
+            "party_size": "four",
+            "time": "Tomorrow at 6:30 PM"
+          },
+          "status": "recalled"
+        },
+        "text": "Tomorrow at 6:30 PM."
+      },
+      {
+        "events": [
+          "stored"
+        ],
+        "review": [],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 5,
+          "slots": {
+            "city": "Lisbon",
+            "cuisine": "Greek",
+            "party_size": "four",
+            "time": "Tomorrow at 6:30 PM"
+          },
+          "status": "recalled"
+        },
+        "text": "At a Greek restaurant."
+      },
+      {
+        "events": [],
+        "review": [
+          "city"
+        ],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 5,
+          "slots": {
+            "city": "Lisbon",
+            "cuisine": "Greek",
+            "party_size": "four",
+            "time": "Tomorrow at 6:30 PM"
+          },
+          "status": "recalled"
+        },
+        "text": "In London or Paris."
+      },
+      {
+        "events": [
+          "conflict"
+        ],
+        "review": [],
+        "state": {
+          "authority": "DENY_ALL",
+          "executed": false,
+          "rev": 5,
+          "slots": {
+            "city": "Lisbon",
+            "cuisine": "Greek",
+            "party_size": "four",
+            "time": "Tomorrow at 6:30 PM"
+          },
+          "status": "recalled"
+        },
+        "text": "In Rome."
+      }
+    ]
+  },
+  "grid": {
+    "quoted_title_exact": 24,
+    "restaurant": 192,
+    "restaurant_exact": 192,
+    "restaurant_failures": []
+  },
+  "independent_examples": 0,
+  "known_limits": [
+    {
+      "baseline_review": [],
+      "baseline_slots": {
+        "party_size": "4",
+        "time": "the 31st of April"
+      },
+      "events": 0,
+      "guarded_draft_review": [
+        "time"
+      ],
+      "text": "Book a table for 4 on the 31st of April"
+    },
+    {
+      "baseline_review": [],
+      "baseline_slots": {
+        "party_size": "two"
+      },
+      "events": 0,
+      "guarded_draft_review": [
+        "party_size"
+      ],
+      "text": "Book for two adults and three children"
+    },
+    {
+      "baseline_review": [],
+      "baseline_slots": {
+        "party_size": "one"
+      },
+      "events": 0,
+      "guarded_draft_review": [
+        "party_size"
+      ],
+      "text": "Find a table for one hundred people"
+    },
+    {
+      "baseline_review": [],
+      "baseline_slots": {},
+      "events": 0,
+      "guarded_draft_review": [],
+      "text": "Play the album Night Wind"
+    },
+    {
+      "baseline_review": [
+        "city"
+      ],
+      "baseline_slots": {},
+      "events": 0,
+      "guarded_draft_review": [
+        "city"
+      ],
+      "text": "Weather in basseterre"
+    }
+  ],
+  "lock_sha256": "28e2c00ea9ce35035d9c8ea44fa60928f1c6530853dfd5bcd49068d7edb3fcf7",
+  "negative": {
+    "ambiguity_or_invalid_slots": 11,
+    "bad_draft_headers": 4,
+    "invalid_inputs": 6
+  },
+  "weights": {
+    "rule_count": 36,
+    "slot_count": 18
+  }
+}
