@@ -1,0 +1,245 @@
+{
+  "adaptive_parent": {
+    "early_errors": 450,
+    "early_failure_floor_ppm": 999999,
+    "early_writes": 450,
+    "invalid_early_parent_cell": {
+      "m": 450,
+      "n": 299,
+      "upper": 8,
+      "x": 0
+    },
+    "late_writes": 0,
+    "valid_late_parent_cell": {
+      "m": 900,
+      "n": 598,
+      "upper": 504,
+      "x": 299
+    }
+  },
+  "compressed": {
+    "cell": {
+      "m": 900,
+      "n": 597,
+      "upper": 45,
+      "x": 7
+    },
+    "per_test": "1/47840",
+    "receipt": {
+      "bad_exposures": 45,
+      "bad_keys": 45,
+      "exposures": 900,
+      "lower": "1421/2",
+      "ok": true,
+      "writes": 900
+    },
+    "support": 1,
+    "total_wrong": 6,
+    "zero_error_upper": {
+      "0": 8,
+      "1": 20,
+      "2": 31,
+      "4": 51,
+      "8": 85,
+      "16": 142,
+      "32": 231,
+      "64": 363,
+      "128": 538,
+      "256": 733,
+      "598": 900
+    }
+  },
+  "compression_small": {
+    "assignments": 2886,
+    "cases": 150,
+    "max_fraction": "34/35"
+  },
+  "costs": {
+    "error_placements": 86870,
+    "schedules": 4052
+  },
+  "counterexamples": {
+    "adjusted_upper": 13,
+    "calibration": 598,
+    "errors_per_model": 6,
+    "family_failure_floor_ppm": 953208,
+    "models": 64,
+    "pool": 900,
+    "single_odds_two": "51791329587200/291211530152301",
+    "single_uniform": "57802823200/1237268140229",
+    "unadjusted_upper": 5,
+    "zero_error_limits": {
+      "1": {
+        "largest_zero": 7,
+        "unseen900": 8
+      },
+      "2": {
+        "largest_zero": 3,
+        "unseen900": 15
+      },
+      "4": {
+        "largest_zero": 1,
+        "unseen900": 27
+      }
+    }
+  },
+  "first": {
+    "calibration": 598,
+    "cells": [
+      {
+        "actual": 2,
+        "m": 306,
+        "n": 214,
+        "upper": 8,
+        "upper_g2": 14,
+        "x": 0
+      },
+      {
+        "actual": 7,
+        "m": 232,
+        "n": 168,
+        "upper": 24,
+        "upper_g2": 42,
+        "x": 7
+      },
+      {
+        "actual": 23,
+        "m": 197,
+        "n": 103,
+        "upper": 37,
+        "upper_g2": 61,
+        "x": 9
+      },
+      {
+        "actual": 44,
+        "m": 115,
+        "n": 85,
+        "upper": 60,
+        "upper_g2": 79,
+        "x": 30
+      }
+    ],
+    "measured": {
+      "all_agree": {
+        "any_cell_over": 1,
+        "errors": 76,
+        "global_over": 1,
+        "writes": 850
+      },
+      "empirical": {
+        "any_cell_over": 0,
+        "errors": 9,
+        "global_over": 0,
+        "writes": 538
+      },
+      "multiply_views": {
+        "any_cell_over": 1,
+        "errors": 32,
+        "global_over": 0,
+        "writes": 735
+      },
+      "odds_two": {
+        "any_cell_over": 0,
+        "errors": 2,
+        "global_over": 0,
+        "writes": 306
+      },
+      "uniform": {
+        "any_cell_over": 0,
+        "errors": 2,
+        "global_over": 0,
+        "writes": 306
+      }
+    },
+    "odds_two": {
+      "bad_exposures": 14,
+      "bad_keys": 14,
+      "exposures": 306,
+      "lower": "12257/50",
+      "ok": true,
+      "writes": 306
+    },
+    "per_test": "1/80",
+    "pool": 900,
+    "seed": 71000,
+    "uniform": {
+      "bad_exposures": 8,
+      "bad_keys": 8,
+      "exposures": 306,
+      "lower": "13157/50",
+      "ok": true,
+      "writes": 306
+    }
+  },
+  "more_splits": {
+    "any_uniform_count_bound_failure": 6,
+    "first_seed": 71001,
+    "fixed_population": true,
+    "last_seed": 71128,
+    "splits": 128,
+    "total_target_exposures": 115200,
+    "totals": {
+      "all_agree": {
+        "any_cell_over": 128,
+        "errors": 9412,
+        "global_over": 128,
+        "writes": 109217
+      },
+      "empirical": {
+        "any_cell_over": 3,
+        "errors": 1225,
+        "global_over": 2,
+        "writes": 68590
+      },
+      "multiply_views": {
+        "any_cell_over": 128,
+        "errors": 3695,
+        "global_over": 3,
+        "writes": 93841
+      },
+      "odds_two": {
+        "any_cell_over": 0,
+        "errors": 78,
+        "global_over": 0,
+        "writes": 12243
+      },
+      "uniform": {
+        "any_cell_over": 1,
+        "errors": 168,
+        "global_over": 0,
+        "writes": 40304
+      }
+    }
+  },
+  "retention": {
+    "concentrated": {
+      "bad_exposures": 1007,
+      "bad_keys": 8,
+      "exposures": 1305,
+      "lower": "-34897/20",
+      "ok": false,
+      "writes": 306
+    },
+    "fail_closed": 10,
+    "no_design_writes": 0,
+    "old_action_drift": 0,
+    "replay_drift": 0,
+    "rollback_exact": true,
+    "second_total": {
+      "bad_exposures": 16,
+      "bad_keys": 8,
+      "exposures": 612,
+      "lower": "13552/25",
+      "ok": true,
+      "writes": 306
+    }
+  },
+  "small": {
+    "calibration_subsets": 12288,
+    "cases": 852,
+    "design_level_pairs": 5112,
+    "greatest_failure_to_budget": "1",
+    "tail_checks": 3462
+  },
+  "synthetic_only": true
+}
