@@ -1,0 +1,16 @@
+--- a/STOP_ANCHORED_BELLMAN.zh.md
++++ b/STOP_ANCHORED_BELLMAN.zh.md
+@@ -28,5 +28,5 @@
+ 有限状态 $s$ 含当前真正可交付且满足硬约束的输出、内容状态、预算、时间及条件转移所需信息。外生固定评价 $g(s)\in[-B,0]$ 是立即 STOP 质量。未满足必需输出的状态不能免费 STOP；定理适用于已有可行 incumbent 的状态空间，生成前段需另行保证可行停止边界。
+ 
+-行动有限，持续时间 $\delta(s,a)\ge\delta_{\min}>0$，全部成本 $c(s,a)\ge0$。质量单位、价格和评价标尺不能由被评价策略改动。设
++风险参数固定 $\beta\ge0$。行动有限，持续时间 $\delta(s,a)\ge\delta_{\min}>0$，全部成本 $c(s,a)\ge0$。质量单位、价格和评价标尺不能由被评价策略改动。设
+ \[
+ R_{\delta,P}(X)=\mathbb E_PX-\delta\beta\{\sqrt{1+\operatorname{Var}_P(X)/\delta}-1\}.
+@@ -55,5 +55,5 @@
+ ## 4. 单调性与严格收缩
+ 
+-假设 $\beta B\le1$。对固定 $p_i$ 和 $x_i\in[-B,0]$，记 $\mu=\sum_i p_ix_i$，$r=\sqrt{1+\operatorname{Var}(x)/\delta}$：
++假设 $0\le\beta B\le1$。对固定 $p_i$ 和 $x_i\in[-B,0]$，记 $\mu=\sum_i p_ix_i$，$r=\sqrt{1+\operatorname{Var}(x)/\delta}$：
+ \[
+ \frac{\partial R}{\partial x_i}=p_i[1-\beta(x_i-\mu)/r]\ge0,\qquad
