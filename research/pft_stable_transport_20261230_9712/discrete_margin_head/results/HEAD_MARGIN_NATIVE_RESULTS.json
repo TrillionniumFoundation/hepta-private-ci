@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.head_margin.native.v1",
+  "complete": true,
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "protocol_sha256": "6c10c21910373baa3f83136584d5a4b8db38c34f6cd7581871e9dbb2572dc1d4",
+  "source_manifest_sha256": "6d0e129784636d080391dfecda1166ad54f5f66af78d9350d7f925389cd7d055",
+  "construction_seal_sha256": "b7a3c866fe576bc295476d1a653bd862ea831b0588689b6c9343c43522c5449a",
+  "baseline": {
+    "h1": {
+      "bitwise_equal": true,
+      "finite": true,
+      "actual_sha256": "762e3873c1ecb2572a4193ac58b9e511f4964184c5abe8938a7294fbf7c10ed3",
+      "target_sha256": "762e3873c1ecb2572a4193ac58b9e511f4964184c5abe8938a7294fbf7c10ed3"
+    },
+    "z": {
+      "bitwise_equal": true,
+      "finite": true,
+      "actual_sha256": "11c5a7e03600c36965cafb9a42dc156fb3a134699b404bca8c312ddbf538e58f",
+      "target_sha256": "11c5a7e03600c36965cafb9a42dc156fb3a134699b404bca8c312ddbf538e58f"
+    },
+    "h3": {
+      "bitwise_equal": true,
+      "finite": true,
+      "actual_sha256": "ed0a82b8a0710e4ae5a2bc2b68b6dc80e07fdc36682259ee11b2c3f945af33dc",
+      "target_sha256": "ed0a82b8a0710e4ae5a2bc2b68b6dc80e07fdc36682259ee11b2c3f945af33dc"
+    },
+    "logits": {
+      "bitwise_equal": true,
+      "finite": true,
+      "actual_sha256": "26cebb057557fed8ad2735c7fddcca5df405a5f65cf5a4289cd0e93dfb8415de",
+      "target_sha256": "26cebb057557fed8ad2735c7fddcca5df405a5f65cf5a4289cd0e93dfb8415de"
+    }
+  },
+  "baseline_all_bitwise_equal": true,
+  "baseline_metrics": {
+    "argmax_slots": [
+      0,
+      1,
+      5,
+      1,
+      0,
+      6
+    ],
+    "correct_groups": 0,
+    "group_count": 6,
+    "target_probabilities": [
+      0.05233975722766284,
+      0.06058004835792003,
+      0.13617215490737636,
+      0.1059579180970267,
+      0.020525805746779226,
+      0.008480235162595256
+    ],
+    "mean_target_nll": 3.1080711287855483
+  },
+  "record": {
+    "candidate_id": "shared_head_margin_f32",
+    "status": "replayed",
+    "native_finite": true,
+    "candidate_a3_sha256": "b8577e5a87dc46041cbbd6e3ba3f90226f5e43febcb6c059265a7dc29ff06ba6",
+    "candidate_equals_sealed_a3": true,
+    "body_h1_z_h3_bitwise_unchanged": true,
+    "native_logits_sha256": "bade7b59ff23f95a390489f0197f8a111a4c589da13a541d600375e9c2df417b",
+    "metrics": {
+      "argmax_slots": [
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "correct_groups": 6,
+      "group_count": 6,
+      "target_probabilities": [
+        0.14323217060905627,
+        0.14322897752686584,
+        0.1432328283498137,
+        0.14325400101459412,
+        0.14321748989118235,
+        0.14334371999312134
+      ],
+      "mean_target_nll": 1.9431532784621293
+    },
+    "native_minimum_margin_float": 0.0019519925117492676,
+    "native_margin_count": 36,
+    "all_exact_native_margins_ge_accept": true,
+    "all_native_targets_unique_argmax": true
+  },
+  "all_other_fields_unchanged": true,
+  "all_declared_acceptance_gates_passed": true,
+  "optimality_proved": false,
+  "native_arrays_sha256": "1de992257c7d4642b1fe872be1b95ec01f7808e9be9a8d77e2766e3c57f88a99",
+  "native_exact_witness_sha256": "2f53eec63242f9e821948900bbd189a802cfd7e4a43842278ccdd18fd57776bf",
+  "per_group_shape": [
+    1,
+    7,
+    768
+  ],
+  "groups_concatenated": false,
+  "torch": "2.13.0+cpu",
+  "dtype": "torch.float32",
+  "encoder_forwards": 0,
+  "production_writes": 0,
+  "winner_selected": false,
+  "native_baseline_replays": 1,
+  "native_candidate_replays": 1,
+  "input_and_sources_unchanged": true,
+  "cost_includes_lazy_torch_import": true,
+  "cost": {
+    "wall_seconds_after_import": 1.2230065140174702,
+    "cpu_user_seconds": 0.5839529999999999,
+    "cpu_system_seconds": 0.11957999999999999,
+    "peak_rss_kib": 284916
+  }
+}

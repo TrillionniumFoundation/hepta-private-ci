@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.head_margin.execution_projection.v1",
+  "source_zip_sha256": "ccddc4a088b2de229422d264b8a6d3dfc58f500aad10fdbd5ccb1a53250b5f12",
+  "source_manifest_sha256": "6d0e129784636d080391dfecda1166ad54f5f66af78d9350d7f925389cd7d055",
+  "initial_construct_rpc_failure": "MCP request timed out; no task identity returned",
+  "reconciliation": "Exact same request and stable idempotency key; one observed logical construct job",
+  "observed_scientific_construct_calls": 1,
+  "observed_native_replay_calls": 1,
+  "numerical_retries": 0,
+  "source_v1_executed": false,
+  "source_v2_synthetic_passed": 12,
+  "source_v2_synthetic_skipped": 0,
+  "production_writes": 0,
+  "encoder_forwards": 0,
+  "stages": {
+    "construct": {
+      "at_unix_ms": 1798656629452,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 597,
+          "stored": 597
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true
+    },
+    "native": {
+      "at_unix_ms": 1798656717486,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 663,
+          "stored": 663
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true
+    }
+  }
+}
