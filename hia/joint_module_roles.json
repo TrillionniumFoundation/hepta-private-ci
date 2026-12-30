@@ -5477,6 +5477,32 @@
       "source_sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
       "authored_from_revision": "2a2bdb714d2f6b261f022053ebd83367c81f0760",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_epoch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_epoch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::{Timestamp::from_timestamp_millis,Timestamp::timestamp_millis,Timestamp::timestamp_nanos_opt,duration_from_std,Timestamp::from_system_time,Timestamp::to_system_time} -> typed timestamp_epoch bridge -> native HIA full numeric decision; platform SystemTime operations remain Rust",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-epoch"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_epoch_abi.py",
+      "abi_contract": "hia/timestamp_epoch.buffer_contract.json",
+      "source_revision": "39dba8d57fb8542937b69a3b136f0e9a0110ca49",
+      "source_git_blob": "79c958fecdaf669fa00d5b2ef9c1509c64c9d605",
+      "source_sha256": "b98a8151f12a70c4a52b1c6e67c3a0f75fbbe3dee2317bf4bf05e1a63fea1e0e",
+      "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

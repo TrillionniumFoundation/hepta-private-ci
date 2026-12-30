@@ -16,6 +16,9 @@ PROFILES = {
 }
 PACKAGE_PREFIX = "codex-rs/utils/time/"
 NEW_PACKAGE_FILES = {
+    PACKAGE_PREFIX + "src/hia_native_timestamp_epoch.rs",
+    PACKAGE_PREFIX + "src/hia_native_timestamp_epoch_tests.rs",
+    PACKAGE_PREFIX + "src/timestamp_epoch_tests.rs",
     PACKAGE_PREFIX + "src/hia_native_timestamp_validation.rs",
     PACKAGE_PREFIX + "src/hia_native_timestamp_validation_tests.rs",
 }
