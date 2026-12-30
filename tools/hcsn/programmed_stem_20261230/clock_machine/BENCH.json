@@ -1,0 +1,416 @@
+{
+ "actual_3": {
+  "columns": 912,
+  "inputs_sha256": "7bb96020f7cdaac00adeac4a1a871c2f497f458d6a2846eb59e665b9ca2fc203",
+  "native": {
+   "per_column_generation": {
+    "algebra27": {
+     "cpu_ns": {
+      "max": 321.196,
+      "median": 100.679,
+      "min": 54.287
+     },
+     "wall_ns": {
+      "max": 321.045,
+      "median": 100.619,
+      "min": 54.203
+     }
+    },
+    "direct": {
+     "cpu_ns": {
+      "max": 3.389,
+      "median": 2.86,
+      "min": 1.718
+     },
+     "wall_ns": {
+      "max": 3.366,
+      "median": 2.834,
+      "min": 1.703
+     }
+    },
+    "hia27": {
+     "cpu_ns": {
+      "max": 849.127,
+      "median": 307.676,
+      "min": 274.73
+     },
+     "wall_ns": {
+      "max": 849.273,
+      "median": 307.509,
+      "min": 274.544
+     }
+    },
+    "minimal": {
+     "cpu_ns": {
+      "max": 8.73,
+      "median": 2.264,
+      "min": 1.291
+     },
+     "wall_ns": {
+      "max": 2.853,
+      "median": 2.168,
+      "min": 1.28
+     }
+    },
+    "split": {
+     "cpu_ns": {
+      "max": 6.796,
+      "median": 4.007,
+      "min": 2.686
+     },
+     "wall_ns": {
+      "max": 6.773,
+      "median": 3.99,
+      "min": 2.673
+     }
+    }
+   },
+   "repeats_per_round": 14,
+   "rounds": 10
+  },
+  "out_verified": 2736,
+  "output_sha256": "5ada27da0f594e809001f7b5353e660e9dfd80937d11800645e4e0944b26b5ed",
+  "python": {
+   "per_column_generation": {
+    "dense_track": {
+     "cpu_ns": {
+      "max": 46.908,
+      "median": 38.991,
+      "min": 37.896
+     },
+     "wall_ns": {
+      "max": 46.591,
+      "median": 38.637,
+      "min": 37.707
+     }
+    },
+    "split_track": {
+     "cpu_ns": {
+      "max": 122.224,
+      "median": 56.26,
+      "min": 53.259
+     },
+     "wall_ns": {
+      "max": 121.316,
+      "median": 56.013,
+      "min": 53.048
+     }
+    },
+    "theta_hia": {
+     "cpu_ns": {
+      "max": 44781.94,
+      "median": 37089.499,
+      "min": 34057.314
+     },
+     "wall_ns": {
+      "max": 44787.32,
+      "median": 37092.64,
+      "min": 34054.867
+     }
+    },
+    "theta_q24": {
+     "cpu_ns": {
+      "max": 1750.585,
+      "median": 193.024,
+      "min": 179.29
+     },
+     "wall_ns": {
+      "max": 1749.19,
+      "median": 192.6,
+      "min": 178.976
+     }
+    }
+   },
+   "repeats_per_round": 1,
+   "rounds": 5
+  },
+  "steps": 3
+ },
+ "all_histories_not_timed": {
+  "columns": 59049,
+  "inputs_sha256": "280e81ec6c979ae60a7bbf31cd56fa9b9c9289e335af3f9c3c5f287892e4236b",
+  "out_verified": 590490,
+  "output_sha256": "303985aaf8ef99e8ab97656eb5748f097e96ff827ed6200b5c41378c4ceff79c",
+  "steps": 10
+ },
+ "environment": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "architecture": "x86_64",
+  "numpy": "2.3.5",
+  "python": "3.12.16"
+ },
+ "observed_plus_synthetic_10": {
+  "columns": 912,
+  "inputs_sha256": "274c8a68f1b3fdfb632f86627c769a0c319288d58ed2d83465762538081cd8c2",
+  "native": {
+   "per_column_generation": {
+    "algebra27": {
+     "cpu_ns": {
+      "max": 67.951,
+      "median": 56.1,
+      "min": 49.861
+     },
+     "wall_ns": {
+      "max": 67.837,
+      "median": 56.052,
+      "min": 49.8
+     }
+    },
+    "direct": {
+     "cpu_ns": {
+      "max": 4.29,
+      "median": 3.338,
+      "min": 2.053
+     },
+     "wall_ns": {
+      "max": 4.258,
+      "median": 3.308,
+      "min": 2.04
+     }
+    },
+    "hia27": {
+     "cpu_ns": {
+      "max": 529.598,
+      "median": 288.768,
+      "min": 215.36
+     },
+     "wall_ns": {
+      "max": 529.657,
+      "median": 288.607,
+      "min": 215.275
+     }
+    },
+    "minimal": {
+     "cpu_ns": {
+      "max": 9.787,
+      "median": 3.797,
+      "min": 2.34
+     },
+     "wall_ns": {
+      "max": 9.744,
+      "median": 3.772,
+      "min": 2.323
+     }
+    },
+    "split": {
+     "cpu_ns": {
+      "max": 4.078,
+      "median": 3.875,
+      "min": 2.969
+     },
+     "wall_ns": {
+      "max": 4.055,
+      "median": 3.845,
+      "min": 2.949
+     }
+    }
+   },
+   "repeats_per_round": 4,
+   "rounds": 10
+  },
+  "out_verified": 9120,
+  "output_sha256": "d816b032a5b690b554643fe44d8c1bb550e4767563b4ede5571602d5fb13590a",
+  "python": {
+   "per_column_generation": {
+    "dense_track": {
+     "cpu_ns": {
+      "max": 39.294,
+      "median": 27.703,
+      "min": 25.166
+     },
+     "wall_ns": {
+      "max": 39.13,
+      "median": 27.592,
+      "min": 25.115
+     }
+    },
+    "split_track": {
+     "cpu_ns": {
+      "max": 66.779,
+      "median": 47.832,
+      "min": 41.11
+     },
+     "wall_ns": {
+      "max": 66.52,
+      "median": 47.638,
+      "min": 40.998
+     }
+    },
+    "theta_hia": {
+     "cpu_ns": {
+      "max": 58654.545,
+      "median": 38194.218,
+      "min": 27719.706
+     },
+     "wall_ns": {
+      "max": 58779.647,
+      "median": 38196.411,
+      "min": 27738.279
+     }
+    },
+    "theta_q24": {
+     "cpu_ns": {
+      "max": 207.867,
+      "median": 171.516,
+      "min": 149.376
+     },
+     "wall_ns": {
+      "max": 207.569,
+      "median": 171.054,
+      "min": 149.094
+     }
+    }
+   },
+   "repeats_per_round": 1,
+   "rounds": 5
+  },
+  "steps": 10
+ },
+ "synthetic_single_10": {
+  "columns": 1,
+  "inputs_sha256": "7cb2b8ec642d54c269e8c4860d0454b9581edcf778f99dd7614e5635bd77b139",
+  "native": {
+   "per_column_generation": {
+    "algebra27": {
+     "cpu_ns": {
+      "max": 970.559,
+      "median": 195.159,
+      "min": 158.715
+     },
+     "wall_ns": {
+      "max": 983.934,
+      "median": 194.986,
+      "min": 158.576
+     }
+    },
+    "direct": {
+     "cpu_ns": {
+      "max": 641.561,
+      "median": 123.697,
+      "min": 98.265
+     },
+     "wall_ns": {
+      "max": 638.116,
+      "median": 123.739,
+      "min": 98.211
+     }
+    },
+    "hia27": {
+     "cpu_ns": {
+      "max": 1077.972,
+      "median": 513.358,
+      "min": 411.958
+     },
+     "wall_ns": {
+      "max": 1075.625,
+      "median": 513.213,
+      "min": 411.769
+     }
+    },
+    "minimal": {
+     "cpu_ns": {
+      "max": 626.723,
+      "median": 155.729,
+      "min": 105.434
+     },
+     "wall_ns": {
+      "max": 626.605,
+      "median": 155.562,
+      "min": 105.276
+     }
+    },
+    "split": {
+     "cpu_ns": {
+      "max": 526.753,
+      "median": 135.404,
+      "min": 105.54
+     },
+     "wall_ns": {
+      "max": 526.911,
+      "median": 135.26,
+      "min": 105.448
+     }
+    }
+   },
+   "repeats_per_round": 4000,
+   "rounds": 10
+  },
+  "out_verified": 10,
+  "output_sha256": "783cccdb3366d6b7a8ca6c8e25254da8840ea9143d199d061bba2c7d0888bf27",
+  "steps": 10
+ },
+ "synthetic_wide_10": {
+  "columns": 8192,
+  "inputs_sha256": "8e6de6ea7b3a8c8a4b6ee89b29c0daef6d0a6011bf396ef46f0794f7acd49d0a",
+  "native": {
+   "per_column_generation": {
+    "algebra27": {
+     "cpu_ns": {
+      "max": 91.962,
+      "median": 71.797,
+      "min": 53.011
+     },
+     "wall_ns": {
+      "max": 91.91,
+      "median": 71.757,
+      "min": 52.978
+     }
+    },
+    "direct": {
+     "cpu_ns": {
+      "max": 5.19,
+      "median": 2.404,
+      "min": 1.911
+     },
+     "wall_ns": {
+      "max": 5.163,
+      "median": 2.396,
+      "min": 1.907
+     }
+    },
+    "hia27": {
+     "cpu_ns": {
+      "max": 476.344,
+      "median": 278.921,
+      "min": 241.962
+     },
+     "wall_ns": {
+      "max": 476.315,
+      "median": 278.881,
+      "min": 241.923
+     }
+    },
+    "minimal": {
+     "cpu_ns": {
+      "max": 4.376,
+      "median": 1.852,
+      "min": 1.647
+     },
+     "wall_ns": {
+      "max": 4.364,
+      "median": 1.846,
+      "min": 1.643
+     }
+    },
+    "split": {
+     "cpu_ns": {
+      "max": 11.045,
+      "median": 2.857,
+      "min": 2.493
+     },
+     "wall_ns": {
+      "max": 11.022,
+      "median": 2.851,
+      "min": 2.487
+     }
+    }
+   },
+   "repeats_per_round": 2,
+   "rounds": 10
+  },
+  "out_verified": 81920,
+  "output_sha256": "6e981b418b1aa1d851cb87f4fd36711aa70b2d94f6e03531997223f2f1815835",
+  "steps": 10
+ }
+}
