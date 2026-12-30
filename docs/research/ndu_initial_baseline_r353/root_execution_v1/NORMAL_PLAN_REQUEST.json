@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--request-id",
+    "ndu-initial-baseline-r353-282018-v1",
+    "--source",
+    "/home/qian-qi/ndu-initial-baseline-r353-282018-v1/LAUNCH.py",
+    "--provider",
+    "colab",
+    "--account",
+    "tomas",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--private-input-manifest",
+    "/home/qian-qi/ndu-initial-baseline-r353-282018-v1/private-input-manifest.json",
+    "--colab-resource-profile",
+    "private-ml-cpu600-as16g-art96m-v1",
+    "--colab-private-inputs-cpu600-v1",
+    "--artifact",
+    "R353_EVIDENCE.tar.gz",
+    "--json"
+  ],
+  "cwd": "/home/qian-qi/ndu-initial-baseline-r353-282018-v1",
+  "idempotency_key": "ndu-282018-r353-normal-plan-v1",
+  "timeout_seconds": 120,
+  "memory_max_bytes": 1073741824
+}
