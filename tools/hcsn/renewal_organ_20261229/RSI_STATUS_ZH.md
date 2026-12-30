@@ -4,6 +4,10 @@
 
 ## 优先核对的新增证据
 
+- **公开自然语言留出失败。** [42 臂完全锁定](PROCESS_TEST_PLAN_ZH.md)后在 [ProPara 50 段](results/propara/PROPARA_TEST_SCORE_ZH.md) 上评测，live 与短版都对 786/1483，改对 47、改坏 47，整段 0/50。[逐格候选复核](results/propara/PROPARA_TEST_COVERAGE_ZH.md) 表明即使事后逐格择优，仍错 370 个。新增 [OpenPI 协议](results/openpi/OPENPI_PROTOCOL_ZH.md) 将从原句找实体和给定实体后的状态准确率分开。
+- **完整 HCSN 实验。** [六个物理读出](PROCESS_SIX_ZH.md)之后，[第 42 个时序单元](PROCESS_SPAN_ZH.md) 用受门控的参考通道消除了三档各 9,600 个旧图像和声音分数的变化。保留[连续读取的 11 拍反例](results/span/SPAN_REPEAT_ZH.md)。[受控 Android 与桌面](results/processhost/PROCESS_HOST_ZH.md) 的收据仅支持专用环境。
+- **仓库复核。** [新增 780 路径](MAIN_DELTA_780_ZH.md)有 708 个不同对象。三次成功路径不能代表整笔费用。[旧模型量化余数](results/carry/HISTORY_CARRY_ZH.md)与[折叠后 HIA 审查](results/carry/HISTORY_FOLDED_ZH.md)保留了相反反馈引起退化的反例。另有[振荡器](results/oscillator/HISTORY_OSCILLATOR_ZH.md)、[保留性](results/retention/HISTORY_RETENTION_ZH.md)、[联合编辑](results/pairwrite/HISTORY_PAIRWRITE_ZH.md)、[多组对照](results/panels/HISTORY_PANELS_ZH.md)的原始核算。
+
 - **独立自然语言开发集。** [17 臂协议](PROCESS_PLAN_ZH.md)和[双评分](results/propara/PROPARA_DEV_ZH.md)保留 32 段、857 个句后状态。主版由 395 到 443，改对 66、改坏 18，完整实体轨迹只有 4/128，全段完整正确 0/32。主净增门通过，逐格保持、单纯自编辑、在线严格增益和联合准入均未通过。[离散编辑分析](results/processcube/PROCESS_CUBE_ZH.md)给出自检全过仍损害训练侧的反例。测试另行预提交。
 - **三档写入与应用复核。** [两个物理读出](PROCESS_FULL_ZH.md)同时激活，重放 120 对原图像和语音，三档各 960 个决定与 9600 个分数不变。原读出对新列的权重为零。[桌面和模拟器](results/storyapp/STORY_DEVICE_ZH.md)从英文重选先后和次序门，端侧分别重算 120000 个答案。桌面 Calc 重开后逐格相同，Android 私有 SQLite 回滚后按重开参数重放 20000 次通过。设备测试为 Droidloom x86-64，未证明实体 ARM 或第三方宿主普适使用。
 - **连续记忆边界。** [九室 HIA](results/room9/ROOM_NATIVE_ZH.md)覆盖冻结 28 位、可更新 31 位和含未知标志 32 位。[后置查询](results/scenestream/SCENE_STREAM_ZH.md)在 3874500 个主体和目标组合上无差异，多目标可复用。实际单问比旧地址版用时多约 18%。[参数场重放](HISTORY_STREAMFORMS_ZH.md)中同一增量重复三次令全部 48 批损失上升，限制步长后原单次写入 48 批均不退化，尚未获得留出保证。
@@ -95,7 +99,7 @@
 
 ## 审计覆盖与复算
 
-固定历史对象清单已核 **40,429 / 44,762**，尚余 **4,333**。核验范围和原始对象缺口见[大批次](HISTORY_OUTERBULK_ZH.md)、[策略向量](HISTORY_PORTABLE_ZH.md)和[设备定点判定](HISTORY_BOXCERT_ZH.md)。另有[24 个训练快照](HISTORY_COLDCHECK_ZH.md)、[存储块去重](HISTORY_STORAGEPANEL_ZH.md)、[仅靠汇总不能识别的损失](HISTORY_LOGITBOUNDS_ZH.md)。逐个核实身份与独立复验科学结论分开计数。主仓另核对至 [db55ef2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/db55ef2e792dd03a86b890ce6ad3e177fbaa083f)，不把新变动计入固定历史分母。
+固定历史对象清单已核 **41,053 / 44,762**，尚余 **3,709**。核验范围和原始对象缺口见[大批次](HISTORY_OUTERBULK_ZH.md)、[策略向量](HISTORY_PORTABLE_ZH.md)和[设备定点判定](HISTORY_BOXCERT_ZH.md)。另有[24 个训练快照](HISTORY_COLDCHECK_ZH.md)、[存储块去重](HISTORY_STORAGEPANEL_ZH.md)、[仅靠汇总不能识别的损失](HISTORY_LOGITBOUNDS_ZH.md)。逐个核实身份与独立复验科学结论分开计数。主仓另核对至 [9665106](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9665106b544c28e3c32345b34993aaf3250e19b0)，不把新变动计入固定历史分母。
 
 [258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，加上 [field](HISTORY_FIELDCOST_ZH.md)、[补充实物](HISTORY_SUPPLEMENT_ZH.md)与[并行对照](HISTORY_PARALLEL_ZH.md)，再纳入[移动边界排序与相位对照](HISTORY_FLUX_ZH.md)，截至此前的阶段性盘点，累计核对 36,695 / 44,762 个不同对象，新核对的批次见[编辑与保留](HISTORY_PENAUDIT_ZH.md)、[反馈对照](HISTORY_FEEDBACK_ZH.md)、[累计编辑的记忆代价](HISTORY_EDIT_MEMORY_ZH.md)、[原生声音](HISTORY_VOICE_ZH.md)、[价格场档案](HISTORY_FIELD_TICKS_ZH.md)、[合成教师](HISTORY_TEACHER_ZH.md)、[信息价格](HISTORY_PRICING_ZH.md)、[历史动作](HISTORY_BITROLE_ZH.md)、[跨机策略](HISTORY_COSTPOL_ZH.md)、[分数残差](HISTORY_SCALARGEOM_ZH.md)、[最小位宽](HISTORY_RIDGEGRID_ZH.md)和[谱编辑](HISTORY_SPECTRALPARTS_ZH.md)。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，较早阶段已读至 6b1c5f943748344b708a6752b5294dde3cdde307，见[41 个 B07 获取对象的独立复核](B07_RELEASE_ZH.md)、[随后 69 个提交](MAIN_PREFIX_69_ZH.md)和[连续控制 6 个提交](JUMPEDIT_ZH.md)。没有所有 GitHub 分支的逐文件语义审计声明。
 
