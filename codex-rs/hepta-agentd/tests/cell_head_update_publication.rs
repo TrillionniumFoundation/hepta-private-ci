@@ -14,7 +14,6 @@ use codex_hepta_neuron::CellUpdatePortV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
-use pretty_assertions::assert_eq;
 
 #[allow(dead_code, reason = "shared publication fixture")]
 #[path = "support/cell_head_publication_fixture.rs"]
@@ -64,13 +63,18 @@ fn concrete_update_payload_publishes_cold_loads_and_obeys_withdrawal() {
     let expected_head = retained.candidate().head().clone();
     let fixture = PublicationFixture::new(id("fixture:producer"));
     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
-    let publish = request(&fixture, &owner, retained.candidate(), &[]);
+    let missing_binding = request(&fixture, &owner, retained.candidate(), &[]);
+    assert!(PreparedCellHeadPublicationV1::prepare_update(retained, &source(), missing_binding).is_err());
+    let publish = request(&fixture, &owner, retained.candidate(), &[retained.binding_digest()]);
+    let mut wrong_source = source();
+    wrong_source.dataset_digest = digest("fixture:unrelated-dataset");
+    assert!(PreparedCellHeadPublicationV1::prepare_update(retained, &wrong_source, publish.clone()).is_err());
     assert_eq!(publish.payload.as_slice(), retained.payload());
     assert_eq!(publish.admission.validated_manifest.manifest.bytes_digest, receipt.candidate_artifact_digest);
     let manifest = publish.admission.validated_manifest.clone();
     let mut restart = fixture.config.clone();
     restart.required_current_head = Some(publish.signed_current_head.clone());
-    let prepared = PreparedCellHeadPublicationV1::prepare(retained.candidate(), &source(), publish).fixture();
+    let prepared = PreparedCellHeadPublicationV1::prepare_update(retained, &source(), publish).fixture();
     let ack = prepared.publish(&mut owner, 50).fixture();
     drop(port);
     drop(owner);

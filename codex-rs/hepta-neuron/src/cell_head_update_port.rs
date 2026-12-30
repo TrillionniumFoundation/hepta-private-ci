@@ -68,6 +68,7 @@ pub struct PreparedCellHeadUpdateV1 {
     receipt: CellUpdateCandidateV1,
     candidate: CellHeadRidgeCandidateV1,
     payload: Vec<u8>,
+    binding_digest: Digest32,
 }
 
 impl PreparedCellHeadUpdateV1 {
@@ -79,6 +80,11 @@ impl PreparedCellHeadUpdateV1 {
     }
     pub fn payload(&self) -> &[u8] {
         &self.payload
+    }
+    /// Pins the admitted request, numerical candidate and complete row mapping.
+    /// Publication includes this identity in lineage; it is not a capability.
+    pub fn binding_digest(&self) -> Digest32 {
+        self.binding_digest
     }
 }
 
@@ -238,6 +244,25 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         }
         let payload = encode_cell_head_ridge_payload_v1(&candidate)
             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+        let mut identity = b"hepta.cell-head.update-binding.v1\0".to_vec();
+        for value in [&request.proposal_id, &request.scope.agent_id, &request.scope.cell_id,
+            &request.scope.run_id].into_iter().chain(&self.binding.action_row_parameters)
+        {
+            identity.extend_from_slice(&(value.as_str().len() as u64).to_be_bytes());
+            identity.extend_from_slice(value.as_str().as_bytes());
+        }
+        for pin in [request.scope.principal_digest, request.base_bundle_digest,
+            request.source_frontier, request.dataset_digest, request.credit_profile_digest,
+            request.trainable_mask_digest, candidate.candidate_digest(), Digest32::of_bytes(&payload)]
+        {
+            identity.extend_from_slice(pin.as_array());
+        }
+        for value in [request.dataset_bytes, request.from_generation.get(), request.candidate_generation.get(),
+            request.budget.maximum_dataset_bytes, request.budget.maximum_steps,
+            request.budget.maximum_elapsed_micros, request.budget.maximum_working_bytes]
+        {
+            identity.extend_from_slice(&value.to_be_bytes());
+        }
         Ok(Some(PreparedCellHeadUpdateV1 {
             request: request.clone(),
             receipt: CellUpdateCandidateV1 {
@@ -255,6 +280,7 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
                 authority: AuthorityPosture::DENY_ALL,
             },
             candidate, payload,
+            binding_digest: Digest32::of_bytes(&identity),
         }))
     }
 }
