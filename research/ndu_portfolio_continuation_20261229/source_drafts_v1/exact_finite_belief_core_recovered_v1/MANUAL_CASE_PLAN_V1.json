@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.exact-finite-belief.manual-case-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EVALUATED",
+  "cases": 28,
+  "future_update_calls": 28,
+  "actual_update_calls": 0,
+  "source_origins": "Future qualification binds real frozen case-input bytes; no placeholder digest authenticates a source.",
+  "notation": "K[a][x][next_x][joint_y]; all listed rationals are exact Fraction arguments for a future separately gated fixture.",
+  "positive_or_contract_result_cases": [
+    {"id":"P01","name":"single_state","N":1,"A":1,"Y":1,"prior":["1/1"],"K":"the single coefficient1/1","observed":"sole outcome","expected_q":["1/1"],"expected_posterior":["1/1"],"expected_status":"UPDATED"},
+    {"id":"P02","name":"hidden_transition_flip","N":2,"A":1,"Y":1,"prior":["1/3","2/3"],"K":"x0 goes next_x1; x1 goes next_x0; sole y; all other coefficients zero","expected_q":["1/1"],"expected_posterior":["2/3","1/3"],"observed":"sole outcome","expected_status":"UPDATED"},
+    {"id":"P03","name":"four_copies_one_joint_observation","N":2,"A":1,"Y":2,"prior":["1/2","1/2"],"outcomes":[["s1","joint0000"],["s1","joint1111"]],"K":"hidden unchanged; x0: y0=3/4,y1=1/4; x1: y0=1/4,y1=3/4; other next_x coefficients zero","observed":["s1","joint1111"],"expected_q":["1/2","1/2"],"expected_posterior":["1/4","3/4"],"forbidden_independent_product_posterior":"81/82 for hidden1","expected_status":"UPDATED"},
+    {"id":"P04","name":"unreachable_predicted_branch","N":1,"A":1,"Y":2,"prior":["1/1"],"K":"sole x,next_x has y0=1,y1=0","observed":null,"expected_q":["1/1","0/1"],"expected_branch_posteriors":[["1/1"],null],"expected_status":"PREDICTED_ONLY"},
+    {"id":"P05","name":"observed_model_zero","base":"P04","observed":"declared y1","expected_status":"SUPPORT_MISMATCH","expected_observed_q":"0/1","expected_posterior":null,"expected_next_visible_state":null,"expected_next_step":null,"counts_as_natural_model_success":false},
+    {"id":"P06","name":"rare_support_without_epsilon","N":2,"A":1,"Y":2,"prior":["1/9223372036854775808","9223372036854775807/9223372036854775808"],"K":"hidden unchanged and y=x deterministically","observed":"y0","expected_observed_q":"1/9223372036854775808","expected_posterior":["1/1","0/1"],"expected_status":"UPDATED"},
+    {"id":"P07","name":"detached_input_containers","base":"P03","post_call_action":"Replace caller prior/kernel fields and mutate context/origins dicts; do not call update again","expected":"returned canonical bytes, bindings, q/posterior and work still describe original request","expected_status":"UPDATED"},
+    {"id":"P08","name":"maximum_dimensions","N":8,"A":8,"Y":16,"prior":"each1/8","K":"every coefficient for every action/from/next/outcome is1/128","selected_action":"last declared action","observed":"last declared joint outcome","expected_q":"each1/16","expected_posterior":"each1/8","expected_status":"UPDATED","expected_additions":9496,"expected_multiplications":1024,"expected_divisions":128,"expected_normalization_checks":82,"expected_zero_constructions":226}
+  ],
+  "rejections": [
+    {"id":"R01","base":"P03","mutation":"unknown top-level field","code":"UNKNOWN_OR_MISSING_FIELDS","before_fraction_arithmetic":true},
+    {"id":"R02","base":"P03","mutation":"selected_action not in actions","code":"UNKNOWN_ACTION","before_fraction_arithmetic":true},
+    {"id":"R03","base":"P03","mutation":"observed pair absent from outcomes","code":"UNKNOWN_OBSERVABLE_OUTCOME","before_fraction_arithmetic":true},
+    {"id":"R04","base":"P03","mutation":"prior[0] is Python float0.5","code":"EXACT_FRACTION_REQUIRED"},
+    {"id":"R05","base":"P03","mutation":"first kernel coefficient is bool True","code":"EXACT_FRACTION_REQUIRED"},
+    {"id":"R06","base":"P03","mutation":"prior[0]=Fraction(-1,2)","code":"PROBABILITY_RANGE"},
+    {"id":"R07","base":"P03","mutation":"prior=(1/4,1/2)","code":"NOT_EXACTLY_NORMALIZED","prediction_not_entered":true},
+    {"id":"R08","base":"P03","mutation":"x0 row y0=3/4 becomes1/2; y1 stays1/4","code":"NOT_EXACTLY_NORMALIZED","prediction_not_entered":true},
+    {"id":"R09","base":"P03","mutation":"wrong outcome-column length","code":"IMMUTABLE_EXACT_DIMENSION_REQUIRED","before_fraction_arithmetic":true},
+    {"id":"R10","base":"P03","mutation":"nine hidden labels","code":"CATALOG_DIMENSION","before_fraction_arithmetic":true},
+    {"id":"R11","base":"P03","mutation":"seventeen joint outcomes","code":"OUTCOME_DIMENSION","before_fraction_arithmetic":true},
+    {"id":"R12","base":"P03","mutation":"nine action labels","code":"CATALOG_DIMENSION","before_fraction_arithmetic":true},
+    {"id":"R13","base":"P03","mutation":"duplicate joint outcome pair","code":"DUPLICATE_OUTCOME","before_fraction_arithmetic":true},
+    {"id":"R14","base":"P03","mutation":"prior[0]=Fraction(1,18446744073709551616)","code":"INPUT_BITS"},
+    {"id":"R15","base":"P03","mutation":"kernel origin SHA is None","code":"EXACT_SOURCE_SHA_REQUIRED","before_fraction_arithmetic":true},
+    {"id":"R16","base":"P04","mutation":"unobserved mode with non-null observation origin","code":"UNOBSERVED_SOURCE_MUST_BE_NONE","before_fraction_arithmetic":true},
+    {"id":"R17","base":"P03","mutation":"context.step is bool True","code":"STEP","before_fraction_arithmetic":true},
+    {"id":"R18","base":"P03","mutation":"prior is list instead of tuple","code":"IMMUTABLE_EXACT_DIMENSION_REQUIRED","before_fraction_arithmetic":true},
+    {"id":"R19","base":"P03","mutation":"origin SHA contains uppercase A","code":"EXACT_SOURCE_SHA_REQUIRED","before_fraction_arithmetic":true},
+    {"id":"R20","base":"P03","mutation":"observed outcome with observation origin None","code":"EXACT_SOURCE_SHA_REQUIRED","before_fraction_arithmetic":true}
+  ],
+  "failure_preservation": "Future executor seals bounded inputs before calls, keeps result/error/work and negatives, stops on unexpected exception/deadline; no rewritten inputs or success-seeking retry.",
+  "not_claimed": ["actual qualification","natural posterior calibration","cross-modal independence","NDU critic or optimal policy","owner authorization","actual physical cost"]
+}
