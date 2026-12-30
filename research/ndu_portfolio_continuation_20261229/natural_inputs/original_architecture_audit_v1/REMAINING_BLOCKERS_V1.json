@@ -1,0 +1,104 @@
+{
+  "all_research_claims_keep_their_original_scope": true,
+  "blockers": [
+    {
+      "closure_evidence": "独立兼容版本；旧 manifest 仍可核验；同版本加载→state/参数映射→导出资格",
+      "existing_basis": "旧 program 与新 3e9 上游",
+      "gap": "direct-stem 版本组合矛盾",
+      "id": "B01",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "明确主干的事件、初态、参数域和读出；其余用有界 adapter，不按同名替换",
+      "existing_basis": "renewal、CTMC、inverse clock、解析场",
+      "gap": "多种 HCSN 动态和 state 不统一",
+      "id": "B02",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "各 family 真实任务输入输出和训练支持，跨 family 状态与费用一致性",
+      "existing_basis": "role/kernel/metric 接口",
+      "gap": "七 family 尚非七项共同训练能力",
+      "id": "B03",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "可复现的真实配对来源、时间和标签，不拼造同 context",
+      "existing_basis": "同 capture image/video、独立 text/speech",
+      "gap": "四模态共同语义来源不足",
+      "id": "B04",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "固定干预、局部与终端梯度分开，独立任务效用；弱零信号保留",
+      "existing_basis": "state/initial_state、真实 decoder",
+      "gap": "初态接口不等于有效条件记忆",
+      "id": "B05",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "合法 action/terminal/输出 ack 的版本化映射，不虚构 refine",
+      "existing_basis": "实际 forward adapters、MP1 types",
+      "gap": "one-shot/AR/video 与 MP1 不等价",
+      "id": "B06",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "固定评分/费用/分区下的独立校准，保留联合风险",
+      "existing_basis": "paired law、moment/covariance、误差理论",
+      "gap": "经验粗 law 不等于真实完整条件律",
+      "id": "B07",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "catalog/状态充分性/近似误差/拒绝边界；扩域另冻，不抬旧门",
+      "existing_basis": "WorkControl、有限图、区间",
+      "gap": "有限 solver 最优性不等于全网最优",
+      "id": "B08",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "新 generation 的数据/目标/价格/模型链和旧请求 drain/restore",
+      "existing_basis": "shared-terminal、artifact owner、WSP",
+      "gap": "研究更新尚未进入原工件生命周期",
+      "id": "B09",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "encoder/controller/失败/初始化/head 额外成本均计，硬预算与效用价格分开",
+      "existing_basis": "budget owner、native work、pricing",
+      "gap": "局部 MAC 不等于完整净效用",
+      "id": "B10",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "真实依赖输入、支持操作组合、全图数值和实际成本证据",
+      "existing_basis": "affine/lerp/phase/mac32/word patch",
+      "gap": "HIA 局部原语未覆盖全计算图",
+      "id": "B11",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    },
+    {
+      "closure_evidence": "显式 opt-in host、objective/artifact 权限绑定、正常/拒绝/恢复执行证据",
+      "existing_basis": "产品 context-NDU、可选 learning owner",
+      "gap": "默认入口未安装研究生成控制链",
+      "id": "B12",
+      "no_new_science": true,
+      "status": "OPEN_IN_THIS_ARCHITECTURE_AUDIT"
+    }
+  ],
+  "commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "not_a_security_vulnerability_audit": true,
+  "status": "SOURCE_ONLY"
+}
