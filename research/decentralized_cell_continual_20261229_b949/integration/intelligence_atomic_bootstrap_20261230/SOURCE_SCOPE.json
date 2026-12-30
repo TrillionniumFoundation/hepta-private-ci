@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.agentd.atomic-intelligence-bootstrap.scope.v1",
+  "date": "2026-12-30",
+  "timezone": "America/New_York",
+  "base_commit": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+  "base_tree": "07a27b662c6b43e68dc807b2ea6dc5eeb610bada",
+  "branch": "feature/intelligence-atomic-bootstrap-20261230-b949",
+  "audit_commit": "c4407d44c0e257379455fcd596bf2492b854bd7f",
+  "upstream_rsi_commit": "4c70ce172c273b4acd582653c9253a76ae28609f",
+  "production_commit": "9fe327c7d443a0d49475f18d70866d6e91b4047d",
+  "test_source_commit": "d2b217f5595ed0df1d099459260a245768808063",
+  "production_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_bootstrap.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec89a7c8427fd1301dbf0c6ec5fafea82d26d97"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a11bd07a0348b34f1b1742d4aac67dd5505bc3f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52190ad9c086673ca546ed989a1cec5eb51406c1"
+    }
+  ],
+  "test_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_bootstrap_test_support.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8561baa78bf605af67637bee9cbf4bae2b19bf6e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43573985b4a2fb5fb7048d0c57437091c6be34b0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d867effe21bb4c418224129462aba4f6b813f98"
+    }
+  ],
+  "static_review": {
+    "base": "b05b25b1fd5481637bcc5d2122c0f88c82228bd7",
+    "rsi_bootstrap_exact_match": true,
+    "production_module_lines": 109,
+    "dependencies_changed": false,
+    "cli_changed": false,
+    "run_start_budget_changed": false,
+    "checks": [
+      "all config fields written only after every fallible validation",
+      "terminal requires exact Arc learning owner",
+      "final trust/distribution check and slot installation share writer lock",
+      "no provider invocation or actor startup",
+      "no signing or authority minting"
+    ],
+    "native_test_status": "NOT_RUN",
+    "format_status": "NOT_RUN"
+  },
+  "regression_static_review": {
+    "original_rsi_eight_bodies_preserved": true,
+    "test_functions": 9,
+    "real_configuration_owners": [
+      "Fleet writer lock",
+      "Memory CognitiveStore",
+      "durable LedgerWriter",
+      "independent LedgerWitnessStore",
+      "LearningArtifactOwnerService",
+      "existing signed seven-owner runner fixture"
+    ],
+    "probe": "test-only always-rejecting provider; expected invocation count zero",
+    "production_changes_to_enable_tests": false,
+    "new_dependencies": false,
+    "socket_binds": false,
+    "native_test_status": "NOT_RUN",
+    "format_status": "NOT_RUN"
+  },
+  "test_function_names": [
+    "bootstrap_installs_existing_signed_runner_and_same_ledger_owner",
+    "bootstrap_rejects_equal_trust_but_distinct_ledger_owner",
+    "bootstrap_rejects_terminal_agent_and_generation_mismatches",
+    "bootstrap_rejects_policy_and_activated_evaluation_trust_mismatch",
+    "bootstrap_late_failure_preserves_config_and_drops_rejected_owners",
+    "bootstrap_duplicate_install_preserves_existing_owners_and_rejects_new_ones",
+    "bootstrap_cancelled_waiter_and_config_drop_release_owned_resources",
+    "bootstrap_rejects_same_verifier_under_a_different_activated_distribution",
+    "bootstrap_rejects_partial_installation_without_replacing_existing_owner"
+  ],
+  "native_execution": {
+    "status": "NOT_RUN",
+    "source_sha": null,
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "logs": null
+  },
+  "format_execution": {
+    "status": "NOT_RUN"
+  },
+  "deployment": {
+    "production_provider_installed": false,
+    "cli_default_activation_changed": false,
+    "training_or_useful_work_gain_claimed": false
+  },
+  "remaining": [
+    "concrete ordinary production invocation provider",
+    "action-head source and semantic resolver",
+    "independent evaluation session and deployment",
+    "active-head adoption owner",
+    "physical execution and independent outcome handoff"
+  ]
+}
