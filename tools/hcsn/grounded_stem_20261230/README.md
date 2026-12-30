@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [fc44989](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fc44989916a2832869db235845924ad403825b2d)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [f1ed9b4](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f1ed9b4708b50828590ca4a82996b8d679c01470)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第八小时核验](CHECKPOINT_08H_ZH.md)汇总了[六槽事件对照](typed_clock.md)、[实体光学权重](RECEIPT_PHYSICAL_ZH.md)、[人声留出](human_digit_hold_zh.md)、[训练与测试的决策边界](BOOKING_FRONTIER_ZH.md)和[跨步概率误差界](BELIEF_RATIO_ZH.md)。
 
 [七小时记录与不晋级决定](CHECKPOINT_07H_ZH.md)、[六小时进度与未决项](CHECKPOINT_06H_ZH.md)和[首四小时记录](CHECKPOINT_04H_ZH.md)保留迭代次序、计算范围和硬件切换。代码与失败证据均在本独立分支。完整数组按构造器与 SHA-256 重建。实验用的原始数据、设备文件和多 GB 权重未纳入版本库。
 
