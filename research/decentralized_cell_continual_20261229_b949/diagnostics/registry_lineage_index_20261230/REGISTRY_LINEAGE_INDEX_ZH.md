@@ -42,6 +42,9 @@ Candidate 状态”。新的私有 `lineage_eligible` 字段满足
 随原记录重建。索引不序列化，不接受调用者给定的资格位，不缓存文件或 CURRENT，
 也不新增选择、发布、奖励或权限 API。事件编码、记录、摘要与存储格式都不变。
 
+该索引只实现原 V1 单父祖先资格，完整 V2 多父 DAG 校验和 target dataset
+withdrawal 仍由原 owner 分别执行，不能用这个资格位替代。
+
 ## 资源边界
 
 每个节点有至多一个父节点，children 索引总边数不超过节点数。一个节点只会从
@@ -49,6 +52,10 @@ true 变成 false 一次，其子边也只会被失效传播访问一次。对�
 合法事件流，新增索引的空间为 O(V+E)，注册与单次资格查询为 O(log V)，
 所有失效传播合计为 O((V+E) log V)。完整 replay 的资格检查部分由最坏
 O(R² log R) 降到 O(R log R)。这些是该内存状态机的算法界。
+
+这里的 Register 界指新事件的资格检查及索引工作；既有相同 event identity
+重放仍通过 `records.iter().find` 找回原 receipt，最坏为 O(R)。事件编码、
+摘要生成和候选枚举也保留各自原成本，没有宣称所有 append 都为 O(log V)。
 
 以下开销仍在：snapshot 字节读取及解析、事件摘要、历史 CURRENT 记录验证、
 原 checkpoint 读取、目标完整 V2 body 与父关系核对。跨调用重新读取文件的义务
