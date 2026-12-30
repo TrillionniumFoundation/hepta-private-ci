@@ -65,6 +65,10 @@ mod manifest_codec;
 #[path = "owner_manifest_record.rs"]
 mod manifest_record;
 
+#[path = "owner_signature_memo.rs"]
+mod signature_memo;
+use signature_memo::SignatureVerificationMemo;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
@@ -208,6 +212,7 @@ pub struct ArtifactOwnerVerifierV1 {
     trust_digest: Digest32,
     writer_signers: BTreeMap<StableId, TrustedArtifactSignerV1>,
     head_signers: BTreeMap<StableId, TrustedArtifactSignerV1>,
+    signature_memo: SignatureVerificationMemo,
 }
 
 impl ArtifactOwnerVerifierV1 {
@@ -243,6 +248,7 @@ impl ArtifactOwnerVerifierV1 {
             trust_digest: Digest32::of_bytes(&bytes),
             writer_signers,
             head_signers,
+            signature_memo: SignatureVerificationMemo::default(),
         })
     }
 
@@ -312,9 +318,9 @@ impl ArtifactOwnerVerifierV1 {
             now,
             /*require_current*/ true,
         )?;
-        verify_signature(
+        self.signature_memo.verify(
             &signer.verifying_key,
-            &lease.signing_bytes(),
+            lease.signing_bytes(),
             &lease.signature,
         )?;
         let mut digest_bytes = lease.signing_bytes();
@@ -348,9 +354,9 @@ impl ArtifactOwnerVerifierV1 {
             requirement.now,
             require_current_signer,
         )?;
-        verify_signature(
+        self.signature_memo.verify(
             &signer.verifying_key,
-            &signed.signing_bytes(),
+            signed.signing_bytes(),
             &signed.signature,
         )?;
         let receipt = validate_registry_head_witness(&signed.witness, requirement)

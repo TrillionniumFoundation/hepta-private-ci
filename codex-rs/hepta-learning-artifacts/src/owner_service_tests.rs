@@ -724,3 +724,6 @@ mod manifest_record;
 
 #[path = "owner_dependency_view_tests.rs"]
 mod dependency_view;
+
+#[path = "owner_signature_memo_owner_tests.rs"]
+mod signature_memo;
