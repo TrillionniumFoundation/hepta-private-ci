@@ -1,0 +1,325 @@
+{
+  "schema": "hepta.activation_domain_transport.synthetic.v1",
+  "source_sha256": "aa6ad9ca1dd89d1bbaaf2995d55066739e34134f24e532b74007618eb890dd90",
+  "interval_helper_sha256": "68b6d5e3aabb6a446dfbd5adad132055331586df2c176f4e53cde4563f6a7dd6",
+  "scope": "Known full-row-rank synthetic H, fixed selected rows/head, positive GELU branch and fixed floor. No real model inputs or candidates.",
+  "fixed_constants": {
+    "N": 4,
+    "d": 4,
+    "groups": [
+      2,
+      2
+    ],
+    "e": "1/1024",
+    "floor": 6,
+    "mixed_head": [
+      1,
+      -1
+    ],
+    "inverse_operator_norm": 512
+  },
+  "checks": {
+    "exact_right_and_left_inverse": true,
+    "orthogonal_columns": true,
+    "rigorous_global_gelu_slope_below_1_13": true,
+    "moderate_probabilities_active_set_1": true,
+    "moderate_probabilities_active_set_2": true,
+    "moderate_old_fixed_gauge_strictly_above_222": true,
+    "moderate_new_two_row_strictly_below_9": true,
+    "negative_control_single_gauge_beats_two_rows_here": true,
+    "rational_contrasts_active_set_1": true,
+    "rational_contrasts_active_set_2": true,
+    "large_contrast_multirow_beats_optimized_single": true,
+    "rational_kkt_group_target_equalities": true,
+    "rational_kkt_activation_floor": true,
+    "rational_kkt_group_zero_equality_multipliers": true,
+    "rational_kkt_nonnegative_inequality_multipliers": true,
+    "rational_kkt_stationarity": true,
+    "rational_kkt_complementarity": true,
+    "rational_kkt_zero_exact_primal_dual_gap": true,
+    "rational_kkt_matches_reduced_closed_form": true,
+    "negative_dual_multiplier_invalid_lower_bound": true,
+    "rank_deficient_right_inverse_fails": true,
+    "activation_is_not_preactivation": true,
+    "zero_selected_head_cannot_change_group_contrast": true,
+    "zero_activation_inverse_boundary": true,
+    "negative_activation_rejected_by_positive_branch": true
+  },
+  "checks_passed": 25,
+  "checks_total": 25,
+  "rigorous_slope_upper": {
+    "lower_decimal": "1.128904145185154786",
+    "upper_decimal": "1.128904145185154787",
+    "lower_binary64": 1.1289041451851547,
+    "upper_binary64": 1.128904145185155,
+    "outward_verified": true
+  },
+  "density_at_floor_interval": {
+    "lower_decimal": "0.000000006075882849",
+    "upper_decimal": "0.000000006075882850",
+    "lower_binary64": 6.075882849823285e-09,
+    "upper_binary64": 6.075882849823286e-09,
+    "outward_verified": true
+  },
+  "two_row_uniform_inverse_error_upper": {
+    "lower_decimal": "0.000008798818231920",
+    "upper_decimal": "0.000008798818231921",
+    "lower_binary64": 8.798818231920825e-06,
+    "upper_binary64": 8.798818231920827e-06,
+    "outward_verified": true
+  },
+  "single_row_uniform_inverse_error_upper": {
+    "lower_decimal": "0.000006221704038219",
+    "upper_decimal": "0.000006221704038220",
+    "lower_binary64": 6.221704038219044e-06,
+    "upper_binary64": 6.221704038219045e-06,
+    "outward_verified": true
+  },
+  "two_epsilon_additive_scope": "Same selected rows, same floor, same fixed head/H/Z0/c, same group targets, free gauges. Not across row-count domains.",
+  "cases": {
+    "moderate_probabilities": {
+      "logit_contrast_intervals": [
+        {
+          "lower_decimal": "1.386294361119890618",
+          "upper_decimal": "1.386294361119890619",
+          "lower_binary64": 1.3862943611198906,
+          "upper_binary64": 1.3862943611198908,
+          "outward_verified": true
+        },
+        {
+          "lower_decimal": "0.405465108108164381",
+          "upper_decimal": "0.405465108108164382",
+          "lower_binary64": 0.40546510810816433,
+          "upper_binary64": 0.4054651081081644,
+          "outward_verified": true
+        }
+      ],
+      "single_surrogate_optimum_norm": {
+        "lower_decimal": "6.731993015456769494",
+        "upper_decimal": "6.731993015456769495",
+        "lower_binary64": 6.731993015456769,
+        "upper_binary64": 6.73199301545677,
+        "outward_verified": true
+      },
+      "two_row_surrogate_optimum_norm": {
+        "lower_decimal": "8.989921723733686864",
+        "upper_decimal": "8.989921723733686865",
+        "lower_binary64": 8.989921723733685,
+        "upper_binary64": 8.989921723733687,
+        "outward_verified": true
+      },
+      "single_true_constructed_norm_enclosure": {
+        "lower_decimal": "6.731986793752731275",
+        "upper_decimal": "6.731999237160807714",
+        "lower_binary64": 6.731986793752731,
+        "upper_binary64": 6.731999237160808,
+        "outward_verified": true
+      },
+      "two_row_true_constructed_norm_enclosure": {
+        "lower_decimal": "8.989912924915454943",
+        "upper_decimal": "8.989930522551918785",
+        "lower_binary64": 8.989912924915455,
+        "upper_binary64": 8.98993052255192,
+        "outward_verified": true
+      },
+      "single_domain_true_infimum_lower": {
+        "lower_decimal": "6.731986793752731275",
+        "upper_decimal": "6.731986793752731276",
+        "lower_binary64": 6.731986793752731,
+        "upper_binary64": 6.731986793752732,
+        "outward_verified": true
+      },
+      "two_row_domain_true_infimum_lower": {
+        "lower_decimal": "8.989912924915454943",
+        "upper_decimal": "8.989912924915454944",
+        "lower_binary64": 8.989912924915455,
+        "upper_binary64": 8.989912924915457,
+        "outward_verified": true
+      },
+      "legacy_fixed_gauge_norm_lower": {
+        "lower_decimal": "222.205565284072492597",
+        "upper_decimal": "222.205565284072492598",
+        "lower_binary64": 222.2055652840725,
+        "upper_binary64": 222.20556528407252,
+        "outward_verified": true
+      },
+      "single_true_upper_below_two_true_lower": true,
+      "two_true_upper_below_single_true_lower": false,
+      "numeric_diagnostics": {
+        "two_row_gauge_optimized": {
+          "physical_norm_diagnostic": 8.989921727728232,
+          "max_contrast_residual_diagnostic": 2.4424906541753444e-15,
+          "max_target_probability_residual_diagnostic": 6.661338147750939e-16,
+          "max_inverse_residual_diagnostic": 8.881784197001252e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "positive_single_gauge_optimized": {
+          "physical_norm_diagnostic": 6.731993018091258,
+          "max_contrast_residual_diagnostic": 1.1102230246251565e-15,
+          "max_target_probability_residual_diagnostic": 2.220446049250313e-16,
+          "max_inverse_residual_diagnostic": 8.881784197001252e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "positive_single_fixed_max_gauge": {
+          "physical_norm_diagnostic": 230.57898496050382,
+          "max_contrast_residual_diagnostic": 2.220446049250313e-16,
+          "max_target_probability_residual_diagnostic": 2.220446049250313e-16,
+          "max_inverse_residual_diagnostic": 2.220446049250313e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "negative_single_fixed_min_gauge": {
+          "physical_norm_diagnostic": 230.57898496050382,
+          "max_contrast_residual_diagnostic": 2.220446049250313e-16,
+          "max_target_probability_residual_diagnostic": 2.220446049250313e-16,
+          "max_inverse_residual_diagnostic": 2.220446049250313e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        }
+      },
+      "legacy_over_new_norm_ratio_lower": {
+        "lower_decimal": "24.717161576127098217",
+        "upper_decimal": "24.717161576127098218",
+        "lower_binary64": 24.717161576127097,
+        "upper_binary64": 24.7171615761271,
+        "outward_verified": true
+      }
+    },
+    "rational_contrasts": {
+      "logit_contrast_intervals": [
+        {
+          "lower_decimal": "32.000000000000000000",
+          "upper_decimal": "32.000000000000000000",
+          "lower_binary64": 32.0,
+          "upper_binary64": 32.0,
+          "outward_verified": true
+        },
+        {
+          "lower_decimal": "8.000000000000000000",
+          "upper_decimal": "8.000000000000000000",
+          "lower_binary64": 8.0,
+          "upper_binary64": 8.0,
+          "outward_verified": true
+        }
+      ],
+      "single_surrogate_optimum_norm": {
+        "lower_decimal": "27.495445776020272670",
+        "upper_decimal": "27.495445776020272671",
+        "lower_binary64": 27.495445776020272,
+        "upper_binary64": 27.495445776020276,
+        "outward_verified": true
+      },
+      "two_row_surrogate_optimum_norm": {
+        "lower_decimal": "22.978242451502344837",
+        "upper_decimal": "22.978242451502344838",
+        "lower_binary64": 22.978242451502343,
+        "upper_binary64": 22.978242451502346,
+        "outward_verified": true
+      },
+      "single_true_constructed_norm_enclosure": {
+        "lower_decimal": "27.495439554316234451",
+        "upper_decimal": "27.495451997724310890",
+        "lower_binary64": 27.49543955431623,
+        "upper_binary64": 27.495451997724313,
+        "outward_verified": true
+      },
+      "two_row_true_constructed_norm_enclosure": {
+        "lower_decimal": "22.978233652684112916",
+        "upper_decimal": "22.978251250320576759",
+        "lower_binary64": 22.97823365268411,
+        "upper_binary64": 22.97825125032058,
+        "outward_verified": true
+      },
+      "single_domain_true_infimum_lower": {
+        "lower_decimal": "27.495439554316234451",
+        "upper_decimal": "27.495439554316234452",
+        "lower_binary64": 27.49543955431623,
+        "upper_binary64": 27.495439554316235,
+        "outward_verified": true
+      },
+      "two_row_domain_true_infimum_lower": {
+        "lower_decimal": "22.978233652684112916",
+        "upper_decimal": "22.978233652684112917",
+        "lower_binary64": 22.97823365268411,
+        "upper_binary64": 22.978233652684114,
+        "outward_verified": true
+      },
+      "legacy_fixed_gauge_norm_lower": {
+        "lower_decimal": "5437.168141592920353982",
+        "upper_decimal": "5437.168141592920353983",
+        "lower_binary64": 5437.16814159292,
+        "upper_binary64": 5437.168141592921,
+        "outward_verified": true
+      },
+      "single_true_upper_below_two_true_lower": false,
+      "two_true_upper_below_single_true_lower": true,
+      "numeric_diagnostics": {
+        "two_row_gauge_optimized": {
+          "physical_norm_diagnostic": 22.978242453048125,
+          "max_contrast_residual_diagnostic": 0.0,
+          "max_target_probability_residual_diagnostic": 0.0,
+          "max_inverse_residual_diagnostic": 8.881784197001252e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "positive_single_gauge_optimized": {
+          "physical_norm_diagnostic": 27.495445776666187,
+          "max_contrast_residual_diagnostic": 0.0,
+          "max_target_probability_residual_diagnostic": 0.0,
+          "max_inverse_residual_diagnostic": 8.881784197001252e-16,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "positive_single_fixed_max_gauge": {
+          "physical_norm_diagnostic": 6144.031877813871,
+          "max_contrast_residual_diagnostic": 0.0,
+          "max_target_probability_residual_diagnostic": 0.0,
+          "max_inverse_residual_diagnostic": 0.0,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        },
+        "negative_single_fixed_min_gauge": {
+          "physical_norm_diagnostic": 6144.031877813871,
+          "max_contrast_residual_diagnostic": 0.0,
+          "max_target_probability_residual_diagnostic": 0.0,
+          "max_inverse_residual_diagnostic": 0.0,
+          "real_graph_exactness_proved_by_this_float_replay": false,
+          "native_storage_qualified": false
+        }
+      }
+    }
+  },
+  "exact_rational_kkt": {
+    "checks": {
+      "group_target_equalities": true,
+      "activation_floor": true,
+      "group_zero_equality_multipliers": true,
+      "nonnegative_inequality_multipliers": true,
+      "stationarity": true,
+      "complementarity": true,
+      "zero_exact_primal_dual_gap": true,
+      "matches_reduced_closed_form": true
+    },
+    "primal": {
+      "numerator": "276824132",
+      "denominator": "1048577"
+    },
+    "dual": {
+      "numerator": "276824132",
+      "denominator": "1048577"
+    },
+    "ordinary_optimizer_used": false
+  },
+  "numerical_optimizer_invocations": 0,
+  "real_model_files_read": 0,
+  "real_model_or_native_forwards": 0,
+  "real_candidates_created": 0,
+  "synthetic_graph_replays": 8,
+  "matrix_size_of_largest_dense_operator": [
+    4,
+    4
+  ],
+  "wall_seconds": 0.02818609500536695
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.activation_column_shift.protocol.v1",
+  "frozen_at_utc": "2026-12-30T19:17:15Z",
+  "study": "One deterministic full selected-row positive-GELU construction on already exposed captured Laya features",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "theory_sha256": {
+    "activation_domain": "f618f235865ba7a0e188be70f12c89d6e13563fb793ee67f4fadd584558d3fe6",
+    "common_column_shift": "1eff324041a30f4ca7da1e8648babb8d9e56f4e6557cf21aaebcfa5450047a6b"
+  },
+  "groups": 6,
+  "candidates_per_group": 7,
+  "feature_dimension": 768,
+  "selected_rows": "All j >= 4 with nonzero original bound physical head coefficient, in ascending j order; no learned selection",
+  "fixed_fields": "Entire encoder and captured H1; all biases; all LoRA factors; whole head; base body rows 0..3 and any unselected rows",
+  "target": {
+    "target_slot_probability": "901/1000",
+    "each_other_slot_probability": "99/6000",
+    "native_acceptance_target_probability": "9/10",
+    "rationale": "One prespecified numerical guard for a >= 0.9 native confidence requirement; this is a new target, not a relabeling of the earlier exact-0.9 study.",
+    "logits": "Natural logarithms of the stated probabilities at the original bound target slots"
+  },
+  "activation_floor": 6,
+  "construction": {
+    "linear_algebra": "Thin binary64 SVD of H using every singular direction. Reject rank guard <= eps*max(shape)*sigma_max; no truncation, ridge or retry.",
+    "known_fixed_contribution": "Compute selected original preactivations from full original graph. c is the actual GELU contribution of unselected rows plus head bias; never subtract Z0*w as though Z0 were an activation.",
+    "gauge": "Let K=H^dagger, r=t-c-Z0*w; solve full-column-rank least squares (K*S) gamma= -K*r by thin SVD with every direction.",
+    "activation": "Y0=Z0+(r+S*gamma)*w^T/||w||^2; kappa_j=max(0,6-min_i Y0_ij); Y=Y0+1*kappa^T; final gamma=gamma+(w^T*kappa)*1.",
+    "inverse": "Same frozen positive exact-GELU inverse bracket [y,2y], 64 binary64 bisection iterations, retain all floating residuals.",
+    "weights": "DeltaW_selected=[K*(psi(Y)-Z0)]^T; replace selected absolute base rows with float32(original+DeltaW). No clipping or post-fit correction.",
+    "norms": "Recompute physical change from saved/reloaded float32 rows. Report unconstrained and shift terms, actual cross term, direct surrogate norm, true pre-storage norm and stored norm, full-body normalization.",
+    "optimality": "Feasible analytic construction only; no global-QP optimality claim. Fixed-Y0 shift optimality and no-floor lower bound apply under exact mathematical assumptions."
+  },
+  "candidates": 1,
+  "storage_profiles": [
+    "float32"
+  ],
+  "validation": {
+    "before_fit": "Freeze source manifest, synthetic positive/negative controls and independent source review before reading the private input in this new runner.",
+    "before_native": "Seal all candidate bytes and construction outputs before one native candidate forward.",
+    "native": "Original CPU Torch 2.13.0+cpu graph with one thread; baseline captured H1, preactivation, H3 and logits must match bitwise. Candidate changes only selected base rows. Save complete final parameter-buffer identities and logits.",
+    "independent": "Verify identities, storage, exact physical norms and exact-real softmax of returned float32 logit bit patterns using independent interval arithmetic. Report all residuals/failures, not just accepted groups."
+  },
+  "resources": {
+    "preferred": "Existing permitted HeptaRuntime Colab profile if it admits private data; otherwise already authorized private ai395 CPU fallback. Kaggle unavailable unless normal credentials recover.",
+    "construction_timeout_seconds": 120,
+    "native_timeout_seconds": 120,
+    "threads": 1,
+    "memory_max_bytes": 536870912
+  },
+  "prohibited_adaptations": [
+    "No candidate reranking or target/floor changes after fit",
+    "No production checkpoint writes",
+    "No new training samples or labels",
+    "No hyperparameter sweep",
+    "No model retry after a scientific failure"
+  ],
+  "scope": "Six already exposed groups from three historical training rows. Not a held-out generalization test, a global unknown-weight recovery claim, a full-model optimum, or a BP efficiency comparison."
+}
