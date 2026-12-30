@@ -12,6 +12,17 @@ import subprocess
 import sys
 
 LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
+ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
+ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
+FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
+FROZEN_PREFIX = (
+    "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2"
+)
+FROZEN_NAMES = {
+    "CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+    "source_history/v1/CONDITIONAL_NDU_OPERATOR_V1_ZH.md",
+    "independent_review/INDEPENDENT_REVIEW_V1.json",
+}
 SCANNER_VERSION = "2.4.3"
 CONFIG_BLOB = "a5ead6554ef995d6561ec33f8c064f4473b72462"
 IGNORE_BLOB = "0da447f000de188776a33e770c2d2d77b37f97ee"
@@ -138,6 +149,110 @@ def actual_blob(root, path):
     return worktree
 
 
+def load_frozen_addendum(data, expected_digest):
+    """Keep later frozen evidence separate from the original 220 findings."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("frozen evidence addendum changed")
+    addendum = json.loads(data)
+    if (
+        addendum.get("schema") != 1
+        or addendum.get("review_state") != "task-authorized-frozen-evidence-review"
+        or addendum.get("source_commit") != FROZEN_COMMIT
+    ):
+        raise ValueError("unreviewed frozen evidence addendum")
+    binding_names = {
+        "source_freeze": "SOURCE_FREEZE_V2.json",
+        "publication_manifest": "PUBLICATION_MANIFEST_V2.json",
+    }
+    if set(addendum["bindings"]) != set(binding_names):
+        raise ValueError("both frozen source and publication bindings are required")
+    files = {}
+    for key, name in binding_names.items():
+        row = addendum["bindings"][key]
+        if row["path"] != FROZEN_PREFIX + "/" + name or not HEX40.fullmatch(
+            row["blob"]
+        ):
+            raise ValueError("invalid frozen publication binding")
+        files[row["path"]] = row["blob"]
+    paths = set()
+    expected = Counter()
+    for entry in addendum["entries"]:
+        path = canonical_path(entry["path"])
+        if (
+            path in paths
+            or path not in {FROZEN_PREFIX + "/" + name for name in FROZEN_NAMES}
+            or not HEX40.fullmatch(entry["blob"])
+            or not HEX64.fullmatch(entry["sha256"])
+            or type(entry["bytes"]) is not int
+            or not 0 < entry["bytes"] <= 65536
+        ):
+            raise ValueError("invalid frozen evidence file")
+        paths.add(path)
+        files[path] = entry["blob"]
+        if not entry["diagnostics"]:
+            raise ValueError("empty frozen diagnostic entry")
+        for item in entry["diagnostics"]:
+            line, digest, count = item["line"], item["diagnostic_sha256"], item["count"]
+            key = (path, line, digest)
+            if (
+                type(line) is not int
+                or line < 1
+                or not HEX64.fullmatch(digest)
+                or type(count) is not int
+                or count != 1
+                or key in expected
+            ):
+                raise ValueError("invalid or duplicate frozen diagnostic")
+            expected[key] = count
+    if len(paths) != 3 or len(expected) != 4:
+        raise ValueError("frozen addendum scope must remain 3 files and 4 findings")
+    return addendum, files, expected
+
+
+def verify_frozen_bindings(root, addendum):
+    """Check source bytes against both retained original provenance records."""
+    bindings = addendum["bindings"]
+    freeze_raw = (root / bindings["source_freeze"]["path"]).read_bytes()
+    freeze = json.loads(freeze_raw)
+    manifest = json.loads(
+        (root / bindings["publication_manifest"]["path"]).read_bytes()
+    )
+    if (
+        freeze.get("schema") != "hepta.continuous-ndu-portfolio-reviewed-freeze.v2"
+        or manifest.get("schema") != "hepta.publication-manifest.v1"
+        or manifest.get("canonical_prefix") != FROZEN_PREFIX
+    ):
+        raise ValueError("frozen provenance schema or prefix changed")
+    pin = manifest["frozen_source"]
+    if (
+        pin.get("bytes") != len(freeze_raw)
+        or pin.get("sha256") != hashlib.sha256(freeze_raw).hexdigest()
+        or pin.get("git_blob_sha1") != bindings["source_freeze"]["blob"]
+    ):
+        raise ValueError("publication does not bind the exact source freeze")
+    source_rows = {row["path"]: row for row in freeze["files"]}
+    publication_rows = {row["relative_path"]: row for row in manifest["files"]}
+    if len(source_rows) != len(freeze["files"]) or len(publication_rows) != len(
+        manifest["files"]
+    ):
+        raise ValueError("duplicate frozen provenance entry")
+    for entry in addendum["entries"]:
+        path = entry["path"]
+        source = source_rows.get(path.removeprefix(FROZEN_PREFIX + "/"), {})
+        published = publication_rows.get(path, {})
+        data = (root / path).read_bytes()
+        identity = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        if (
+            any(
+                row.get(key) != value
+                for row in (entry, source, published)
+                for key, value in identity.items()
+            )
+            or published.get("git_blob_sha1") != entry["blob"]
+        ):
+            raise ValueError("frozen source or publication identity mismatch: " + path)
+
+
 def verify_files(root, files):
     for path, expected in files.items():
         if actual_blob(root, path) != expected:
@@ -192,6 +307,14 @@ def verify_findings(findings, expected):
         )
 
 
+def verify_reviewed_findings(findings, expected, frozen_expected):
+    frozen_paths = {path for path, _, _ in frozen_expected}
+    verify_findings([row for row in findings if row[0] not in frozen_paths], expected)
+    verify_findings(
+        [row for row in findings if row[0] in frozen_paths], frozen_expected
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -200,11 +323,20 @@ def main():
         ledger_path = root / "scripts/codespell_evidence_ledger.json"
         files, expected, warnings = load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         ledger_blob = actual_blob(root, "scripts/codespell_evidence_ledger.json")
+        addendum_path = root / ADDENDUM_PATH
+        addendum, frozen_files, frozen_expected = load_frozen_addendum(
+            addendum_path.read_bytes(), ADDENDUM_DIGEST
+        )
+        addendum_blob = actual_blob(root, ADDENDUM_PATH)
+        if files.keys() & frozen_files.keys():
+            raise ValueError("frozen addendum overlaps the original reviewed ledger")
+        files.update(frozen_files)
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
         files.update({".codespellrc": CONFIG_BLOB, ".codespellignore": IGNORE_BLOB})
         verify_files(root, files)
+        verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
             raise ValueError("scanner version changed")
@@ -230,12 +362,18 @@ def main():
         findings = parse_output(run.stdout, run.stderr, run.returncode, warnings)
         if actual_blob(root, "scripts/codespell_evidence_ledger.json") != ledger_blob:
             raise ValueError("reviewed ledger changed during scan")
+        if actual_blob(root, ADDENDUM_PATH) != addendum_blob:
+            raise ValueError("frozen evidence addendum changed during scan")
         verify_files(root, files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
-        verify_findings(findings, expected)
+        load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
+        verify_frozen_bindings(root, addendum)
+        verify_reviewed_findings(findings, expected, frozen_expected)
         print(
             "All 220 reviewed diagnostics match the exact "
             "path, bytes, line, token, suggestion and count ledger. "
+            "The separate 4 frozen publication diagnostics also match their "
+            "exact source, freeze and manifest bindings. "
             "No additional spelling diagnostic was accepted."
         )
         return 0

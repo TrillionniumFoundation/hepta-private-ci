@@ -91,6 +91,13 @@ pub struct ActionValueV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct OwnerMenuEntryV1 {
+    pub action: ActionV1,
+    pub cost_macs: u64,
+    pub eligible: bool,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PortfolioError {
     InvalidConfiguration,
     InvalidProfile,
@@ -243,6 +250,26 @@ impl SessionV1 {
         .collect())
     }
 
+    /// Complete read-only menu using the same public cost and eligibility APIs as choose.
+    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
+        let eligible = self.eligible_actions()?;
+        Ok([
+            ActionV1::Emit,
+            ActionV1::Refine(ModalityV1::Text),
+            ActionV1::Refine(ModalityV1::Audio),
+            ActionV1::Refine(ModalityV1::Image),
+            ActionV1::Refine(ModalityV1::Video),
+        ]
+        .map(|action| {
+            let cost_macs = self.action_cost(action);
+            OwnerMenuEntryV1 {
+                action,
+                cost_macs,
+                eligible: eligible.contains(&(action, cost_macs)),
+            }
+        }))
+    }
+
     fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
         if self.state.phase == PhaseV1::Sealed {
             return Err(PortfolioError::Sealed);
@@ -310,6 +337,34 @@ impl SessionV1 {
         Ok(selected)
     }
 
+    /// Build a complete value table before the original owner commits one choice.
+    ///
+    /// The evaluator must not dispatch external work or manufacture confirmation.
+    /// This method returns the original owner's pending snapshot after selection.
+    pub(crate) fn choose_joint_v1<F, E>(
+        &mut self,
+        expected: SnapshotV1,
+        evaluate: F,
+    ) -> Result<(ActionValueV1, SnapshotV1), E>
+    where
+        F: FnOnce(&ConfigV1, SnapshotV1, &[OwnerMenuEntryV1; 5]) -> Result<[ActionValueV1; 5], E>,
+        E: From<PortfolioError>,
+    {
+        self.check_version(expected.session_id, expected.version)?;
+        if self.snapshot() != expected {
+            return Err(PortfolioError::SnapshotMismatch.into());
+        }
+        let menu = self.ready_menu_v1()?;
+        let actions = evaluate(&self.config, expected, &menu)?;
+        let selected = self.choose(
+            expected.session_id,
+            expected.version,
+            expected.joint_digest(),
+            &actions,
+        )?;
+        Ok((selected, self.snapshot()))
+    }
+
     pub fn confirm_refinement(
         &mut self,
         session_id: u64,
@@ -366,3 +421,7 @@ impl SessionV1 {
 #[cfg(test)]
 #[path = "modality_portfolio_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "modality_portfolio_joint_adapter_tests.rs"]
+mod joint_adapter_tests;

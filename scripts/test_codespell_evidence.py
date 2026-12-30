@@ -210,5 +210,195 @@ class EvidenceCheckTests(unittest.TestCase):
                 gate.verify_files(root, {"sample.txt": expected})
 
 
+class FrozenAddendumTests(unittest.TestCase):
+    def data(self):
+        return Path(__file__).with_name(Path(gate.ADDENDUM_PATH).name).read_bytes()
+
+    def load(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_frozen_addendum(data, hashlib.sha256(data).hexdigest())
+
+    def fixture(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        value = json.loads(self.data())
+
+        def write(path, data):
+            target = root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            return gate.actual_blob(root, path)
+
+        for i, entry in enumerate(value["entries"]):
+            data = f"ordinary fixture {i}\n".encode()
+            entry.update(
+                blob=write(entry["path"], data),
+                bytes=len(data),
+                sha256=hashlib.sha256(data).hexdigest(),
+            )
+        freeze = {
+            "schema": "hepta.continuous-ndu-portfolio-reviewed-freeze.v2",
+            "files": [
+                {
+                    "path": row["path"].removeprefix(gate.FROZEN_PREFIX + "/"),
+                    "bytes": row["bytes"],
+                    "sha256": row["sha256"],
+                }
+                for row in value["entries"]
+            ],
+        }
+        raw = json.dumps(freeze).encode()
+        binding = value["bindings"]["source_freeze"]
+        binding["blob"] = write(binding["path"], raw)
+        manifest = {
+            "schema": "hepta.publication-manifest.v1",
+            "canonical_prefix": gate.FROZEN_PREFIX,
+            "frozen_source": {
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "git_blob_sha1": binding["blob"],
+            },
+            "files": [
+                {
+                    "relative_path": row["path"],
+                    "bytes": row["bytes"],
+                    "sha256": row["sha256"],
+                    "git_blob_sha1": row["blob"],
+                }
+                for row in value["entries"]
+            ],
+        }
+        binding = value["bindings"]["publication_manifest"]
+        binding["blob"] = write(binding["path"], json.dumps(manifest).encode())
+        return root, value, write
+
+    def test_addendum_keeps_original_ledger_separate(self):
+        value, files, expected = gate.load_frozen_addendum(
+            self.data(), gate.ADDENDUM_DIGEST
+        )
+        self.assertEqual(len(files), 5)
+        self.assertEqual(sum(expected.values()), 4)
+        self.assertEqual(len(value["entries"]), 3)
+        old = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
+        original_files, original_expected, _ = gate.load_ledger(old, gate.LEDGER_DIGEST)
+        self.assertEqual(sum(original_expected.values()), 220)
+        self.assertFalse(files.keys() & original_files.keys())
+
+    def test_entry_and_binding_edits_fail_the_sealed_digest(self):
+        for field in ("blob", "bytes", "sha256", "diagnostics"):
+            value = json.loads(self.data())
+            value["entries"][0][field] = None
+            with (
+                self.subTest(field=field),
+                self.assertRaisesRegex(ValueError, "addendum changed"),
+            ):
+                gate.load_frozen_addendum(
+                    json.dumps(value).encode(), gate.ADDENDUM_DIGEST
+                )
+        value = json.loads(self.data())
+        value["bindings"]["source_freeze"]["blob"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "addendum changed"):
+            gate.load_frozen_addendum(json.dumps(value).encode(), gate.ADDENDUM_DIGEST)
+
+    def test_scope_count_source_pin_and_missing_binding_are_rejected(self):
+        for change in (
+            "missing file",
+            "additional file",
+            "count",
+            "missing diagnostic",
+            "source",
+            "binding",
+        ):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "additional file":
+                value["entries"].append(dict(value["entries"][0], path="other.txt"))
+            elif change == "count":
+                value["entries"][0]["diagnostics"][0]["count"] = 2
+            elif change == "missing diagnostic":
+                next(row for row in value["entries"] if len(row["diagnostics"]) == 2)[
+                    "diagnostics"
+                ].pop()
+            elif change == "source":
+                value["source_commit"] = "0" * 40
+            else:
+                value["bindings"].pop("source_freeze")
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_all_five_real_git_files_are_bound_to_index_and_working_bytes(self):
+        root, value, write = self.fixture()
+        _, files, _ = self.load(value)
+        gate.verify_files(root, files)
+        gate.verify_frozen_bindings(root, value)
+        for path in files:
+            target = root / path
+            original = target.read_bytes()
+            target.write_bytes(original + b" ")
+            with self.subTest(path=path, staged=False), self.assertRaises(ValueError):
+                gate.verify_files(root, files)
+            write(path, original + b" ")
+            with self.subTest(path=path, staged=True), self.assertRaises(ValueError):
+                gate.verify_files(root, files)
+            write(path, original)
+        gate.verify_files(root, files)
+        gate.verify_frozen_bindings(root, value)
+
+    def test_mismatched_provenance_is_rejected_even_with_updated_git_pins(self):
+        for change in ("source row", "publication row", "freeze link"):
+            root, value, write = self.fixture()
+            binding = value["bindings"]["publication_manifest"]
+            manifest = json.loads((root / binding["path"]).read_bytes())
+            if change == "source row":
+                freeze_binding = value["bindings"]["source_freeze"]
+                freeze = json.loads((root / freeze_binding["path"]).read_bytes())
+                freeze["files"][0]["sha256"] = "0" * 64
+                raw = json.dumps(freeze).encode()
+                freeze_binding["blob"] = write(freeze_binding["path"], raw)
+                manifest["frozen_source"].update(
+                    bytes=len(raw),
+                    sha256=hashlib.sha256(raw).hexdigest(),
+                    git_blob_sha1=freeze_binding["blob"],
+                )
+            elif change == "publication row":
+                manifest["files"][0]["git_blob_sha1"] = "0" * 40
+            else:
+                manifest["frozen_source"]["bytes"] += 1
+            binding["blob"] = write(binding["path"], json.dumps(manifest).encode())
+            _, files, _ = self.load(value)
+            gate.verify_files(root, files)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.verify_frozen_bindings(root, value)
+
+    def test_each_partition_rejects_new_missing_changed_and_duplicate_diagnostics(self):
+        word, suggestion = "t" + "eh", "the"
+        original = ("original.txt", 1, word, suggestion)
+        findings = [original]
+        value = json.loads(self.data())
+        for entry in value["entries"]:
+            for item in entry["diagnostics"]:
+                item["diagnostic_sha256"] = gate.diagnostic_digest(word, suggestion)
+                findings.append((entry["path"], item["line"], word, suggestion))
+        _, _, frozen_expected = self.load(value)
+        expected = Counter(
+            {("original.txt", 1, gate.diagnostic_digest(word, suggestion)): 1}
+        )
+        gate.verify_reviewed_findings(findings, expected, frozen_expected)
+        for rows in (
+            findings[1:],
+            findings[:-1],
+            findings + [findings[0]],
+            findings + [findings[-1]],
+            findings + [("new.txt", 1, word, suggestion)],
+            findings[:-1] + [(*findings[-1][:2], "wrong", "correct")],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                gate.verify_reviewed_findings(rows, expected, frozen_expected)
+
+
 if __name__ == "__main__":
     unittest.main()

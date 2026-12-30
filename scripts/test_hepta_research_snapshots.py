@@ -70,6 +70,27 @@ class SnapshotTests(unittest.TestCase):
             ["git", "-C", str(self.root), *args], text=True, stderr=subprocess.PIPE
         ).strip()
 
+    def commit_snapshot_path(self, name, prefix):
+        """Commit a real indexed path without materializing a long checkout."""
+        row = {**self.snapshot["files"][0], "path": name}
+        self.git(
+            "update-index",
+            "--add",
+            "--cacheinfo",
+            f"100644,{row['blob']},{prefix}/{name}",
+        )
+        self.git("commit", "-qm", "frozen Unicode path")
+        snapshot = {
+            "id": "unicode",
+            "source_commit": self.git("rev-parse", "HEAD"),
+            "source_prefix": prefix,
+            "source_tree": self.git("rev-parse", f"HEAD:{prefix}"),
+            "file_count": 1,
+            "total_bytes": row["bytes"],
+            "files": [row],
+        }
+        return {"schema": snapshots.SCHEMA_V2, "snapshots": [snapshot]}, snapshot
+
     def test_retired_sources_roundtrip_without_touching_checkout(self):
         before = self.git("status", "--porcelain")
         index = snapshots.load_index(self.root)
@@ -163,6 +184,69 @@ class SnapshotTests(unittest.TestCase):
         self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
         with self.assertRaisesRegex(ValueError, "checkout budget"):
             snapshots.check_paths(self.root)
+
+    def test_indexed_non_bmp_paths_use_windows_utf16_budget(self):
+        for prefix, suffix, units in (("u", 16, 180), ("v", 17, 181)):
+            with self.subTest(units=units):
+                name = "/".join(("\U0001f680" * 40, "\U0001f9ea" * 40, "x" * suffix))
+                for component in name.split("/"):
+                    self.assertLessEqual(len(component.encode("utf-8")), 255)
+                self.commit_snapshot_path(name, prefix)
+                indexed = f"{prefix}/{name}"
+                self.assertIn(indexed, self.git("ls-files", "-z").split("\0"))
+                self.assertLess(len(indexed), 180)
+                if units == 180:
+                    self.assertEqual(snapshots.check_paths(self.root), 180)
+                else:
+                    with self.assertRaisesRegex(ValueError, "checkout budget"):
+                        snapshots.check_paths(self.root)
+
+    def test_non_bmp_snapshot_paths_preserve_the_utf16_boundary(self):
+        for prefix, suffix, units in (("u", 18, 180), ("v", 19, 181)):
+            with self.subTest(units=units):
+                name = "/".join(("\U0001f680" * 40, "\U0001f9ea" * 40, "x" * suffix))
+                for component in name.split("/"):
+                    self.assertLessEqual(len(component.encode("utf-8")), 255)
+                index, snapshot = self.commit_snapshot_path(name, prefix)
+                self.assertLess(len(name), 180)
+                if units == 180:
+                    self.assertEqual(
+                        snapshots.source_payloads(self.root, index, snapshot),
+                        [(name, "100644", self.original["code/main.py"])],
+                    )
+                else:
+                    with self.assertRaisesRegex(
+                        ValueError, "path or mode is not portable"
+                    ):
+                        snapshots.source_payloads(self.root, index, snapshot)
+
+    def test_export_budget_includes_non_bmp_destination_components(self):
+        name = "/".join(("\U0001f680" * 10, "\U0001f9ea" * 10, "source.py"))
+        index, snapshot = self.commit_snapshot_path(name, "u")
+        payloads = snapshots.source_payloads(self.root, index, snapshot)
+        parent = self.directory / "\U0001f680" / "\U0001f9ea"
+        parent.mkdir(parents=True)
+        longest = max((name for name, _, _ in payloads), key=len)
+        initial_units = len(str(parent / "x" / longest).encode("utf-16-le")) // 2
+        padding = 240 - initial_units
+        self.assertGreater(padding, 0)
+        destination = parent / ("x" * (padding + 1))
+        self.assertLessEqual(len(destination.name.encode("utf-8")), 255)
+        snapshots.export(self.root, destination, payloads)
+        self.assertEqual(
+            {
+                path.relative_to(destination).as_posix(): path.read_bytes()
+                for path in destination.rglob("*")
+                if path.is_file()
+            },
+            {name: self.original["code/main.py"]},
+        )
+        overflow = parent / (destination.name + "x")
+        self.assertEqual(len(str(overflow / longest).encode("utf-16-le")) // 2, 241)
+        self.assertLessEqual(len(str(overflow / longest)), 240)
+        with self.assertRaisesRegex(ValueError, "destination is too long"):
+            snapshots.export(self.root, overflow, payloads)
+        self.assertFalse(overflow.exists())
 
     def test_new_snapshot_after_retirement_restores_both_exact_commits(self):
         source = self.root / "later/code"

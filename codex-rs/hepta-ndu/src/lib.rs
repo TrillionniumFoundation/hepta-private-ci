@@ -24,6 +24,7 @@ mod group;
 mod hardening;
 mod information_action;
 mod modality_portfolio;
+mod modality_portfolio_f32;
 mod modality_portfolio_protocol;
 mod model;
 mod owner;
@@ -37,6 +38,25 @@ mod shadow_system2;
 mod sngr_affine_shadow;
 mod sngr_graph_shadow;
 mod z_conversion;
+
+#[cfg(test)]
+#[path = "modality_portfolio_api_compat_tests.rs"]
+mod modality_portfolio_api_compat_tests;
+
+pub use modality_portfolio::ModalityV1 as ModalityPortfolioModalityV1;
+pub use modality_portfolio::PhaseV1 as ModalityPortfolioPhaseV1;
+pub use modality_portfolio::PolicyV1 as ModalityPortfolioPolicyV1;
+pub use modality_portfolio::PortfolioError as ModalityPortfolioError;
+pub use modality_portfolio::SnapshotV1 as ModalityPortfolioSnapshotV1;
+pub use modality_portfolio_f32::F32PortfolioCostAdmissionV1;
+pub use modality_portfolio_f32::F32PortfolioError;
+pub use modality_portfolio_f32::F32PortfolioInputV1;
+pub use modality_portfolio_f32::F32PortfolioLatentV1;
+pub use modality_portfolio_f32::F32PortfolioLayoutV1;
+pub use modality_portfolio_f32::F32PortfolioParametersV1;
+pub use modality_portfolio_f32::F32PortfolioSessionV1;
+pub use modality_portfolio_f32::PORTFOLIO_F32_MODALITIES_V1;
+pub use modality_portfolio_protocol::run as run_modality_portfolio_protocol;
 
 pub use coefficient_profile::AdmittedNduCoefficientProfileV1;
 pub use coefficient_profile::NduCoefficientProfileError;

@@ -28,6 +28,11 @@ SCHEMA_V1 = "hepta.research-source-snapshots.v1"
 SCHEMA_V2 = "hepta.research-source-snapshots.v2"
 
 
+def windows_path_units(value):
+    """Count the UTF-16 code units used by Windows filesystem paths."""
+    return len(value.encode("utf-16-le")) // 2
+
+
 def source_commit(index, snapshot):
     """Bind each frozen tree without rebinding previously retired sources."""
     if index.get("schema") == SCHEMA_V1:
@@ -116,7 +121,10 @@ def source_payloads(root, index, snapshot):
             total = 0
             for row in rows:
                 name = row["path"]
-                if len(name) > MAX_PATH or row["mode"] not in {"100644", "100755"}:
+                if windows_path_units(name) > MAX_PATH or row["mode"] not in {
+                    "100644",
+                    "100755",
+                }:
                     raise ValueError("snapshot export path or mode is not portable")
                 if (
                     tree.entries[name] != ("blob", row["blob"])
@@ -152,7 +160,9 @@ def export(root, destination, payloads):
         raise ValueError("snapshot export destination must not exist")
     if not destination.parent.is_dir():
         raise ValueError("snapshot export parent directory must already exist")
-    if any(len(str(destination / name)) > 240 for name, _, _ in payloads):
+    if any(
+        windows_path_units(str(destination / name)) > 240 for name, _, _ in payloads
+    ):
         raise ValueError("snapshot destination is too long; select a shorter directory")
     destination.mkdir(mode=0o700)
     try:
@@ -169,13 +179,13 @@ def export(root, destination, payloads):
 
 def check_paths(root):
     names = git(root, "ls-files", "-z").decode().split("\0")[:-1]
-    failures = [name for name in names if len(name) > MAX_PATH]
+    failures = [name for name in names if windows_path_units(name) > MAX_PATH]
     if failures:
         raise ValueError(
-            "tracked paths exceed the 180-character checkout budget: "
+            "tracked paths exceed the 180 UTF-16 code unit checkout budget: "
             + repr(failures[:10])
         )
-    return max(map(len, names), default=0)
+    return max(map(windows_path_units, names), default=0)
 
 
 def main():

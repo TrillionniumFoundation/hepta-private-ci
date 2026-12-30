@@ -85,7 +85,7 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.testlogs = self.root / "testlogs"
         target_log = self.testlogs / "fake" / "target" / "test.log"
         target_log.parent.mkdir(parents=True)
-        target_log.write_text("actual failing test diagnostic\n", encoding="utf-8")
+        target_log.write_bytes(b"actual failing test diagnostic\n")
         probe = self.root / "probe.py"
         probe.write_text(PROBE, encoding="utf-8")
         if os.name == "nt":
