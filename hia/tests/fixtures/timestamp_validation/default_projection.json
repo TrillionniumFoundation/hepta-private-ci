@@ -1,0 +1,164 @@
+{
+  "schema": "codex.hia.timestamp-validation-default-projection.v1",
+  "reference_manifest_sha256": "ae7fe3a5551421a24c3da36ae5a7949a8a6ca2138a2ad408c9fa0130d5e07ab7",
+  "files": {
+    "codex-rs/Cargo.lock": {
+      "original_sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "current_sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "changes": []
+    },
+    "codex-rs/utils/hia-native/Cargo.toml": {
+      "original_sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8",
+      "current_sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
+      "changes": [
+        {
+          "current_start": 16,
+          "current_end": 17,
+          "current_lines": [
+            "timestamp-validation = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/build.rs": {
+      "original_sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a",
+      "current_sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
+      "changes": [
+        {
+          "current_start": 8,
+          "current_end": 11,
+          "current_lines": [
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
+            "        link_native(\"timestamp_validation\");\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/src/lib.rs": {
+      "original_sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3",
+      "current_sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
+      "changes": [
+        {
+          "current_start": 155,
+          "current_end": 156,
+          "current_lines": [
+            "    feature = \"timestamp-validation\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 812,
+          "current_end": 817,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "mod timestamp_validation;\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "pub use timestamp_validation::timestamp_validation;\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/Cargo.toml": {
+      "original_sha256": "2d6be33c45117cda058268788d99ffa05b844170402a99dedefed2a2c56c6de0",
+      "current_sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
+      "changes": [
+        {
+          "current_start": 7,
+          "current_end": 8,
+          "current_lines": [
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\"]\n"
+          ],
+          "original_lines": [
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\"]\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/utils/time/src/lib.rs": {
+      "original_sha256": "796b06186c09ec7f51f15eb3e422ca3a22cac7aaa16121dc5ec3f7f178c8658c",
+      "current_sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
+      "changes": [
+        {
+          "current_start": 21,
+          "current_end": 23,
+          "current_lines": [
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_validation;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 93,
+          "current_end": 94,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n"
+          ],
+          "original_lines": [
+            "        let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "        if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "            || nanoseconds >= 2_000_000_000\n",
+            "            || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n"
+          ]
+        },
+        {
+          "current_start": 95,
+          "current_end": 96,
+          "current_lines": [
+            "            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)\n"
+          ],
+          "original_lines": [
+            "            return None;\n"
+          ]
+        },
+        {
+          "current_start": 97,
+          "current_end": 111,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "            if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "                || nanoseconds >= 2_000_000_000\n",
+            "                || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n",
+            "            {\n",
+            "                return None;\n",
+            "            }\n",
+            "            Some(Self {\n",
+            "                seconds,\n",
+            "                nanoseconds,\n",
+            "            })\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        Some(Self {\n",
+            "            seconds,\n",
+            "            nanoseconds,\n",
+            "        })\n"
+          ]
+        }
+      ]
+    },
+    "hia/toolchain.json": {
+      "original_sha256": "44a5ddd1aad278ff39cac1109178b6bbb593b03791759573d0178b89a6d075a4",
+      "current_sha256": "5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a",
+      "changes": [
+        {
+          "current_start": 175,
+          "current_end": 177,
+          "current_lines": [
+            "    \"timestamp_deadline\",\n",
+            "    \"timestamp_validation\"\n"
+          ],
+          "original_lines": [
+            "    \"timestamp_deadline\"\n"
+          ]
+        }
+      ]
+    }
+  }
+}

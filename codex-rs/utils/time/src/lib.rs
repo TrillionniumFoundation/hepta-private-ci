@@ -19,6 +19,8 @@ use time::OffsetDateTime;
 
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_validation;
 
 mod local;
 mod parse;
@@ -89,17 +91,24 @@ impl Timestamp {
     }
 
     pub fn from_timestamp(seconds: i64, nanoseconds: u32) -> Option<Self> {
-        let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;
-        if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())
-            || nanoseconds >= 2_000_000_000
-            || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)
+        #[cfg(feature = "hia-native")]
         {
-            return None;
+            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)
         }
-        Some(Self {
-            seconds,
-            nanoseconds,
-        })
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;
+            if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())
+                || nanoseconds >= 2_000_000_000
+                || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)
+            {
+                return None;
+            }
+            Some(Self {
+                seconds,
+                nanoseconds,
+            })
+        }
     }
 
     pub fn from_timestamp_millis(milliseconds: i64) -> Option<Self> {
