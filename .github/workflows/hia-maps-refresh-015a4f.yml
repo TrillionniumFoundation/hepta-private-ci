@@ -1,0 +1,613 @@
+name: HIA source-map refresh 015a4f
+on:
+  push:
+    branches: ["work/hia-maps-runner-015a4f"]
+    paths: [".github/workflows/hia-maps-refresh-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-maps-refresh-015a4f
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-maps-runner-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      SOURCE_SHA: "72bb62b74e564cc4a55202ecc236b0f8c983267b"
+      SOURCE_TREE: "204f083a94e10562d6042cf1658caec66bfe7c32"
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      CARGO_TERM_COLOR: never
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+    steps:
+      - name: Preserve exact driver and source request
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hia-maps-refresh-015a4f"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          names = ("GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_RUN_ID",
+                   "GITHUB_RUN_ATTEMPT", "SOURCE_SHA", "SOURCE_TREE")
+          Path(os.environ["RUNNER_TEMP"], "hia-maps-refresh-015a4f", "request.json").write_text(
+              json.dumps({key: os.environ[key] for key in names}, indent=2) + "\n")
+          PY
+      - name: Check out only the exact product source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: 72bb62b74e564cc4a55202ecc236b0f8c983267b
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Fetch complete real ancestry of only the fixed source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_ASKPASS="$RUNNER_TEMP/hia-maps-fetch-askpass-015a4f"
+          cat > "$GIT_ASKPASS" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          SH
+          chmod 700 "$GIT_ASKPASS"
+          trap 'rm -f "$GIT_ASKPASS"' EXIT
+          git -C source -c credential.helper= fetch --no-tags --unshallow origin "$SOURCE_SHA" \
+            2>&1 | tee "$RUNNER_TEMP/hia-maps-refresh-015a4f/exact-source-history.log"
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test "$(git -C source rev-parse --is-shallow-repository)" = false
+      - name: Install Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Install the source-pinned Rust formatter and Cargo
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt
+      - name: Install DotSlash
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Install the repository-pinned just
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
+        with:
+          tool: just@1.51.0
+      - name: Install the repository-pinned uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+        with:
+          version: "0.11.3"
+      - name: Materialize the driver outside product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" <<'PY'
+          """Run original gates and official map generators for one exact product source."""
+          import ast
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import signal
+          import subprocess
+          import sys
+          import time
+          import traceback
+          
+          SOURCE = "72bb62b74e564cc4a55202ecc236b0f8c983267b"
+          TREE = "204f083a94e10562d6042cf1658caec66bfe7c32"
+          REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+          DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
+          RESULT_REF = "refs/heads/work/hia-maps-result-015a4f"
+          ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
+          REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
+          RECEIPT = REPORTS / "receipt.json"
+          ALLOW = {
+              "codex-rs/utils/hia-native/src/lib.rs",
+              "scripts/check_codespell_evidence.py",
+              "scripts/test_codespell_evidence.py",
+              "scripts/format.py",
+              "scripts/tests/test_hepta_ci_candidate.py",
+              "hia/tests/test_consumer_manifest_routes.py",
+              "hia/core_test_support.py",
+              "hia/app_server_test_support.py",
+              "hia/supervisor_test_support.py",
+          }
+          RUFF = [
+              "hia/tests/test_consumer_manifest_routes.py",
+              "hia/core_test_support.py",
+              "hia/app_server_test_support.py",
+              "hia/supervisor_test_support.py",
+          ]
+          STABLE = (
+              "module", "laneId", "owner", "deputy", "sourceRootPresent",
+              "productionImplementation", "productCallerState", "productionWriterState",
+              "claimBoundary", "completion", "repositoryControlledGaps",
+              "externalEvidenceGates", "productCallers", "productCallerBindings",
+              "productionWriterBindings", "ownedProtocols",
+          )
+          REPORTS.mkdir(parents=True, exist_ok=True)
+          receipt = json.loads(RECEIPT.read_text()) if RECEIPT.exists() else {
+              "schema": "hepta.hia.source-map-refresh.v1",
+              "source": SOURCE, "source_tree": TREE,
+              "driver_commit": os.environ["GITHUB_SHA"],
+              "driver_ref": DRIVER_REF, "result_ref": RESULT_REF,
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "commands": [],
+              "native_execution_qualified": False,
+              "whole_native_delivery_qualified": False,
+          }
+          
+          
+          def save():
+              RECEIPT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+              rows = {}
+              for path in sorted(REPORTS.rglob("*")):
+                  if path.is_file() and path.name != "manifest.json":
+                      raw = path.read_bytes()
+                      rows[str(path.relative_to(REPORTS))] = {
+                          "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()
+                      }
+              (REPORTS / "manifest.json").write_text(json.dumps(rows, indent=2) + "\n")
+          
+          
+          def git(*args):
+              return subprocess.check_output(
+                  ["git", *args], cwd=ROOT, stderr=subprocess.PIPE, timeout=120
+              ).decode("utf-8").strip()
+          
+          
+          def clean():
+              status = git("status", "--porcelain=v1", "--untracked-files=all")
+              if status:
+                  raise RuntimeError("dirty source:\n" + status)
+          
+          
+          def identity():
+              return {"commit": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}")}
+          
+          
+          def run(label, argv, *, timeout=600, env=None, required=True):
+              path = REPORTS / (label + ".log")
+              started = time.monotonic()
+              timed_out = False
+              with path.open("wb") as output:
+                  with subprocess.Popen(
+                      argv, cwd=ROOT, env=env, stdout=output, stderr=subprocess.STDOUT,
+                      start_new_session=True,
+                  ) as process:
+                      try:
+                          code = process.wait(timeout=timeout)
+                      except subprocess.TimeoutExpired:
+                          timed_out = True
+                          os.killpg(process.pid, signal.SIGKILL)
+                          code = process.wait()
+              row = {
+                  "label": label, "argv": argv, "cwd": str(ROOT), "exit_code": code,
+                  "elapsed_seconds": time.monotonic() - started,
+                  "timeout_seconds": timeout, "timed_out": timed_out, "log": path.name,
+              }
+              receipt["commands"].append(row)
+              save()
+              text = path.read_text(errors="replace")
+              print("::group::" + label, flush=True)
+              print(text, end="" if text.endswith("\n") else "\n", flush=True)
+              print("::endgroup::", flush=True)
+              if required and (code != 0 or timed_out):
+                  raise RuntimeError("command failed: " + label)
+              return row, text
+          
+          
+          def write_patch(name):
+              raw = subprocess.check_output(
+                  ["git", "diff", "--binary", "--no-ext-diff", "--no-renames", "HEAD", "--"],
+                  cwd=ROOT, timeout=120,
+              )
+              (REPORTS / name).write_bytes(raw)
+          
+          
+          def changed(allowed):
+              unknown = git("ls-files", "--others", "--exclude-standard", "-z")
+              if unknown:
+                  raise RuntimeError("untracked source files: " + repr(unknown))
+              paths = set(filter(None, git("diff", "--name-only", "-z", "HEAD", "--").split("\0")))
+              if paths - allowed:
+                  raise RuntimeError("out-of-allowlist changes: " + repr(sorted(paths - allowed)))
+              if git("diff", "--no-renames", "--summary", "HEAD", "--"):
+                  raise RuntimeError("creation, deletion, rename or mode changes are forbidden")
+              if git("diff", "--cached", "--name-only", "HEAD", "--"):
+                  raise RuntimeError("unexpected staged changes")
+              return sorted(paths)
+          
+          
+          def commit_paths(paths, message):
+              if paths:
+                  subprocess.run(["git", "add", "--", *paths], cwd=ROOT, check=True, timeout=120)
+                  subprocess.run(["git", "commit", "-m", message], cwd=ROOT, check=True, timeout=120)
+              clean()
+              return identity()
+          
+          
+          def tests(label, interpreter, start, pattern, expected, *, isolated=False):
+              argv = [interpreter, "-B"]
+              if isolated:
+                  argv.append("-I")
+              argv += ["-m", "unittest", "discover", "-s", start, "-p", pattern, "-v"]
+              row, text = run(label, argv, timeout=300, required=False)
+              counts = re.findall(r"^Ran ([0-9]+) tests? in ", text, re.MULTILINE)
+              row["expected_test_count"] = expected
+              row["observed_test_count"] = int(counts[-1]) if counts else None
+              save()
+              return row["exit_code"] == 0 and not row["timed_out"] and row["observed_test_count"] == expected
+          
+          
+          def claims(row):
+              value = {key: [key in row, row.get(key)] for key in STABLE}
+              value["operations"] = [
+                  {key: item for key, item in operation.items() if key != "sourceBlob"}
+                  for operation in row["operations"]
+              ]
+              return value
+          
+          
+          def context():
+              if os.environ["GITHUB_REPOSITORY"] != REPOSITORY:
+                  raise RuntimeError("wrong repository")
+              if os.environ["GITHUB_EVENT_NAME"] != "push" or os.environ["GITHUB_REF"] != DRIVER_REF:
+                  raise RuntimeError("wrong driver event or branch")
+              if os.environ["SOURCE_SHA"] != SOURCE or os.environ["SOURCE_TREE"] != TREE:
+                  raise RuntimeError("workflow and driver source identity mismatch")
+              if git("rev-parse", "--is-shallow-repository") != "false":
+                  raise RuntimeError("complete source ancestry is required")
+              if git("remote", "get-url", "origin") not in {
+                  "https://github.com/" + REPOSITORY, "https://github.com/" + REPOSITORY + ".git"
+              }:
+                  raise RuntimeError("unexpected origin")
+              if (ROOT / ".github/workflows/hia-maps-refresh-015a4f.yml").exists():
+                  raise RuntimeError("driver workflow entered product source")
+          
+          
+          def inventory(label):
+              files = list(filter(None, git("ls-files", "-z").split("\0")))
+              lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
+              registry = json.loads((ROOT / "docs/modules/MODULES.json").read_bytes())
+              modules = lock["modules"]
+              if lock["schema"] != "codex.hia.toolchain.v1" or not isinstance(modules, list):
+                  raise RuntimeError("unexpected HIA registry schema")
+              maps = [
+                  json.loads((ROOT / ("docs/modules/" + row["id"] + "/IMPLEMENTATION_MAP.json")).read_bytes())
+                  for row in registry["modules"]
+              ]
+              flags = [row.get("productionImplementation") for row in maps]
+              value = {
+                  "identity": identity(), "tracked_files": len(files),
+                  "extensions": {suffix: sum(Path(path).suffix == suffix for path in files)
+                                 for suffix in (".rs", ".hia", ".hepta", ".py")},
+                  "hia_module_schema": lock["schema"], "hia_modules": len(modules),
+                  "hia_unique_modules": len(set(modules)), "maps": len(maps),
+                  "productionImplementation": {
+                      "true": sum(value is True for value in flags),
+                      "false": sum(value is False for value in flags),
+                      "other_or_missing": sum(type(value) is not bool for value in flags),
+                  },
+                  "counts_are_not_rewrite_coverage_or_execution_qualification": True,
+              }
+              (REPORTS / (label + ".json")).write_text(json.dumps(value, indent=2) + "\n")
+              print(json.dumps(value, sort_keys=True), flush=True)
+              if len(modules) != 177 or len(set(modules)) != 177 or len(maps) != 40:
+                  raise RuntimeError("reviewed module/map inventory changed")
+              return value
+          
+          
+          def owner_inventory():
+              sys.path.insert(0, str(ROOT / "hia"))
+              import validate
+              import validation_matrix
+              actual = validate.manifest(ROOT)
+              plan = validation_matrix.plan(
+                  actual, "native", compiler_prepared=True, native_archive=True,
+                  native_elf_naming=True, native_source_preparation=True, native_elf_shared=True,
+                  complete_consumers=True, native_source_layout=True,
+              )
+              roles = json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())
+              lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
+              rows = roles["modules"]
+              if roles["schema"] != "codex.hia.joint-module-roles.v1":
+                  raise RuntimeError("unexpected role inventory schema")
+              if set(row["module"] for row in rows) != set(lock["modules"]):
+                  raise RuntimeError("role and toolchain module inventories differ")
+              owners = [row["package"] for row in actual["owners"]]
+              link_owners = [row["package"] for row in actual["link_owners"]]
+              explicit = {consumer["package"] for row in rows if row["production_link_sites"]
+                          for consumer in row.get("consumer_packages", [])}
+              link_sites = {site for row in rows for site in row["production_link_sites"]}
+              native_junit = {row["package"] for row in plan["junit"].values() if row["mode"] == "native"}
+              if owners != plan["owner_packages"] or len(owners) != len(set(owners)) or len(owners) != 52:
+                  raise RuntimeError("official complete native owner plan differs")
+              if len(link_owners) != len(set(link_owners)) or len(link_owners) != 11:
+                  raise RuntimeError("official link owner inventory differs")
+              if len(explicit) != 45 or len(link_sites) != 11 or not set(owners) <= native_junit:
+                  raise RuntimeError("explicit/link/native JUnit inventories differ")
+              value = {
+                  "identity": identity(), "runtime_executed": False,
+                  "complete_owner_count": len(owners), "explicit_consumer_package_count": len(explicit),
+                  "link_owner_count": len(link_owners),
+                  "distinct_production_link_site_count": len(link_sites),
+                  "native_junit_stage_count": sum(row["mode"] == "native" for row in plan["junit"].values()),
+                  "native_junit_package_count": len(native_junit),
+                  "role_counts": {role: sum(row["role"] == role for row in rows)
+                                  for role in sorted({row["role"] for row in rows})},
+                  "platform_component_count": len(lock["platform_components"]),
+                  "plan_options_are_requested_coverage_not_completed_preparation": True,
+              }
+              (REPORTS / "official-owner-manifest.json").write_text(json.dumps(actual, indent=2) + "\n")
+              (REPORTS / "complete-native-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+              (REPORTS / "owner-inventory.json").write_text(json.dumps(value, indent=2) + "\n")
+              print(json.dumps(value, sort_keys=True), flush=True)
+              return value
+          
+          
+          def prepare():
+              context()
+              if identity() != {"commit": SOURCE, "tree": TREE}:
+                  raise RuntimeError("checkout differs from exact source SHA or tree")
+              clean()
+              git("config", "user.name", "github-actions[bot]")
+              git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+              receipt["status"] = "running"
+              receipt["format_allowlist"] = sorted(ALLOW)
+              receipt["source_inventory"] = inventory("source-inventory")
+              receipt["owner_inventory"] = owner_inventory()
+              save()
+              for label, argv in [
+                  ("python-version", [sys.executable, "--version"]),
+                  ("git-version", ["git", "--version"]),
+                  ("cargo-version", ["cargo", "+1.96.0", "--version"]),
+                  ("rustc-version", ["rustc", "+1.96.0", "--version"]),
+                  ("rustfmt-version", ["rustfmt", "+1.96.0", "--version"]),
+                  ("uv-version", ["uv", "--version"]),
+                  ("just-version", ["just", "--version"]),
+                  ("ruff-version", ["uv", "run", "--frozen", "--project", "scripts", "ruff", "--version"]),
+              ]:
+                  run(label, argv, timeout=300)
+              before = {path: (ROOT / path).read_bytes() for path in ALLOW}
+              results = []
+              for label, argv in [
+                  ("hia-ruff-format", ["uv", "run", "--frozen", "--project", "scripts", "ruff", "format", *RUFF]),
+                  ("original-just-fmt-all", ["just", "fmt", "--all"]),
+              ]:
+                  row, _ = run(label, argv, timeout=900, required=False)
+                  results.append(row)
+              write_patch("formatting.patch")
+              format_paths = changed(ALLOW)
+              for path in format_paths:
+                  if path.endswith(".py"):
+                      original = ast.dump(ast.parse(before[path]), include_attributes=False)
+                      formatted = ast.dump(ast.parse((ROOT / path).read_bytes()), include_attributes=False)
+                      if original != formatted:
+                          raise RuntimeError("formatter changed Python AST: " + path)
+              if any(row["exit_code"] or row["timed_out"] for row in results):
+                  raise RuntimeError("an original formatter failed")
+              run("hia-ruff-check", ["uv", "run", "--frozen", "--project", "scripts", "ruff", "format", "--check", *RUFF])
+              run("original-just-fmt-check", ["just", "fmt-check"], timeout=900)
+              if changed(ALLOW) != format_paths:
+                  raise RuntimeError("formatter check changed files")
+              receipt["format_changed_paths"] = format_paths
+              receipt["format_source"] = commit_paths(
+                  format_paths, "style: apply pinned formatters to HIA closure source"
+              )
+              save()
+              codespell_dir = Path(os.environ["RUNNER_TEMP"]) / "hia-codespell-015a4f"
+              requirements = REPORTS / "codespell-requirements.txt"
+              requirements.write_text(
+                  "codespell==2.4.3 --hash=sha256:af2505b335e8573dbd2d384d1c4ef498f4006f4ba2d6fceca01e55b91f52628a\n"
+              )
+              run("codespell-venv", [sys.executable, "-m", "venv", str(codespell_dir)])
+              codespell_python = str(codespell_dir / "bin/python")
+              run("codespell-install", [
+                  codespell_python, "-I", "-m", "pip", "--isolated", "install",
+                  "--disable-pip-version-check", "--only-binary=:all:", "--require-hashes",
+                  "-r", str(requirements),
+              ])
+              passed = []
+              for spec in [
+                  ("consumer-routes", sys.executable, "hia/tests", "test_consumer_manifest_routes.py", 35, True),
+                  ("core-support", sys.executable, "hia/tests", "test_core_test_support.py", 14, False),
+                  ("app-support", sys.executable, "hia/tests", "test_app_server_test_support.py", 13, False),
+                  ("supervisor-support", sys.executable, "hia/tests", "test_supervisor_test_support.py", 9, False),
+                  ("codespell-tests", codespell_python, "scripts", "test_codespell_evidence.py", 29, True),
+              ]:
+                  passed.append(tests(*spec[:5], isolated=spec[5]))
+              scan, _ = run(
+                  "codespell-original-scan",
+                  [codespell_python, "-I", "-B", "scripts/check_codespell_evidence.py"],
+                  required=False,
+              )
+              passed.append(scan["exit_code"] == 0 and not scan["timed_out"])
+              if not all(passed):
+                  raise RuntimeError("one or more original source regressions failed")
+          
+              workflow = (ROOT / ".github/workflows/hia-ndu-bridge.yml").read_text()
+              start = "      - name: Verify the actual native dependency feature closure\n        run: |\n"
+              end = "      - name: Run real Rust protocol tests through just\n"
+              if workflow.count(start) != 1 or workflow.count(end) != 1:
+                  raise RuntimeError("original native metadata gate boundary changed")
+              lines = workflow.split(start, 1)[1].split(end, 1)[0].splitlines()
+              if any(line and not line.startswith("          ") for line in lines):
+                  raise RuntimeError("native metadata gate indentation changed")
+              gate = "\n".join(line[10:] if line else "" for line in lines) + "\n"
+              if not gate.startswith(
+                  "cargo metadata --manifest-path tools/hia-ndu-bridge/Cargo.toml --locked \\\n"
+              ):
+                  raise RuntimeError("original locked metadata command changed")
+              gate_path = REPORTS / "original-ndu-feature-gate.sh"
+              gate_path.write_text(gate)
+              receipt["native_metadata_gate_sha256"] = hashlib.sha256(gate.encode()).hexdigest()
+              run("original-ndu-locked-feature-gate", ["bash", "-euo", "pipefail", str(gate_path)],
+                  env=dict(os.environ, RUNNER_TEMP=str(REPORTS)))
+              clean()
+              registry = json.loads((ROOT / "docs/modules/MODULES.json").read_bytes())
+              modules = [row["id"] for row in registry["modules"]]
+              if len(modules) != 40 or len(set(modules)) != 40:
+                  raise RuntimeError("expected the reviewed 40-module registry")
+              if any(not re.fullmatch(r"[a-z0-9_.-]+", mid) for mid in modules):
+                  raise RuntimeError("invalid module path")
+              map_paths = {"docs/modules/" + mid + "/IMPLEMENTATION_MAP.json" for mid in modules}
+              old_maps = {path: json.loads((ROOT / path).read_bytes()) for path in sorted(map_paths)}
+              old_claims = {path: claims(row) for path, row in old_maps.items()}
+              (REPORTS / "claims-before.json").write_text(json.dumps(old_claims, indent=2, sort_keys=True) + "\n")
+              receipt["operation_count_before"] = sum(len(row["operations"]) for row in old_maps.values())
+              clean()
+              run("maps-migrate", [sys.executable, "-B", "scripts/hepta-implementation-maps.py", "migrate"])
+              run("maps-sync-plasticity", [
+                  sys.executable, "-B", "scripts/hepta-implementation-maps.py", "sync-plasticity-status"
+              ])
+              write_patch("derived-maps.patch")
+              derived_allow = map_paths | {
+                  "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+                  "docs/modules/learning.plasticity/CURRENT_STATE.json",
+              }
+              derived_paths = changed(derived_allow)
+              new_maps = {path: json.loads((ROOT / path).read_bytes()) for path in sorted(map_paths)}
+              new_claims = {path: claims(row) for path, row in new_maps.items()}
+              (REPORTS / "claims-after.json").write_text(json.dumps(new_claims, indent=2, sort_keys=True) + "\n")
+              if old_claims != new_claims:
+                  raise RuntimeError("navigation migration changed operations or claim boundaries")
+              receipt["operation_count_after"] = sum(len(row["operations"]) for row in new_maps.values())
+              receipt["derived_changed_paths"] = derived_paths
+              receipt["result"] = commit_paths(
+                  derived_paths, "docs: rebind implementation maps to tested HIA closure source"
+              )
+              result = receipt["result"]
+              _, text = run("maps-qualification", [
+                  sys.executable, "-B", "scripts/hepta-implementation-maps.py", "verify",
+                  "--expected-sha", result["commit"], "--expected-tree", result["tree"],
+                  "--profile", "qualification",
+              ])
+              qualification = json.loads(text)
+              if (
+                  qualification.get("status") != "PASS_HEPTA_IMPLEMENTATION_MAPS"
+                  or qualification.get("modules") != 40 or qualification.get("maps") != 40
+                  or qualification.get("candidateSource") != result
+                  or qualification.get("verificationProfile") != "qualification"
+                  or qualification.get("productionImplementationProved") is not False
+                  or qualification.get("validationScope")
+                  != "source_navigation_and_declared_evidence_not_build_or_execution"
+              ):
+                  raise RuntimeError("qualification identity or scope mismatch")
+              clean()
+              git("merge-base", "--is-ancestor", SOURCE, result["commit"])
+              paths = set(filter(None, git("diff", "--name-only", "-z", SOURCE, result["commit"], "--").split("\0")))
+              if paths - (ALLOW | derived_allow):
+                  raise RuntimeError("final diff escaped approved paths")
+              commits = git("rev-list", "--parents", SOURCE + ".." + result["commit"]).splitlines()
+              if len(commits) > 2 or any(len(row.split()) != 2 for row in commits):
+                  raise RuntimeError("unexpected generated commit ancestry")
+              receipt["generated_commits"] = commits
+              receipt["qualification"] = qualification
+              receipt["result_inventory"] = inventory("result-inventory")
+              receipt["status"] = "qualified_pending_publication"
+              save()
+          
+          
+          def publish():
+              context()
+              if receipt.get("status") != "qualified_pending_publication":
+                  raise RuntimeError("result is not qualified for publication")
+              if identity() != receipt["result"]:
+                  raise RuntimeError("qualified checkout changed")
+              clean()
+              git("merge-base", "--is-ancestor", SOURCE, receipt["result"]["commit"])
+              if not os.environ.get("GH_TOKEN"):
+                  raise RuntimeError("publication token is unavailable")
+              askpass = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-askpass-015a4f"
+              askpass.write_text(
+                  '#!/bin/sh\ncase "$1" in\n'
+                  '  *Username*) printf "%s\\n" "x-access-token" ;;\n'
+                  '  *Password*) printf "%s\\n" "$GH_TOKEN" ;;\n'
+                  '  *) exit 1 ;;\nesac\n'
+              )
+              askpass.chmod(0o700)
+              env = dict(os.environ, GIT_ASKPASS=str(askpass), GIT_TERMINAL_PROMPT="0")
+              prefix = ["git", "-c", "credential.helper="]
+              try:
+                  _, before = run(
+                      "result-remote-before",
+                      [*prefix, "ls-remote", "--heads", "origin", RESULT_REF], env=env,
+                  )
+                  rows = [line.split() for line in before.splitlines() if line.strip()]
+                  if len(rows) > 1 or (rows and rows[0] != [SOURCE, RESULT_REF]):
+                      raise RuntimeError("result branch is neither absent nor the exact source")
+                  receipt["remote_before"] = rows[0][0] if rows else None
+                  run(
+                      "result-push-nonforce",
+                      [*prefix, "push", "--porcelain", "origin", receipt["result"]["commit"] + ":" + RESULT_REF],
+                      env=env,
+                  )
+                  _, after = run(
+                      "result-remote-after",
+                      [*prefix, "ls-remote", "--heads", "origin", RESULT_REF], env=env,
+                  )
+                  if after.split() != [receipt["result"]["commit"], RESULT_REF]:
+                      raise RuntimeError("independent remote readback differs")
+                  receipt["remote_after"] = receipt["result"]["commit"]
+                  receipt["status"] = "published"
+                  save()
+              finally:
+                  askpass.unlink(missing_ok=True)
+          
+          
+          try:
+              if sys.argv[1:] == ["prepare"]:
+                  prepare()
+              elif sys.argv[1:] == ["publish"]:
+                  publish()
+              else:
+                  raise RuntimeError("expected prepare or publish")
+          except BaseException as exc:
+              receipt["status"] = "failed"
+              receipt["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+              (REPORTS / "failure-traceback.log").write_text(traceback.format_exc())
+              if ROOT.exists():
+                  try:
+                      write_patch("failure-working-tree.patch")
+                  except BaseException:
+                      pass
+              save()
+              raise
+          
+          PY
+          cp "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" "$RUNNER_TEMP/hia-maps-refresh-015a4f/driver.py"
+          python3 -B -m py_compile "$RUNNER_TEMP/hia-maps-refresh-015a4f.py"
+      - name: Run source gates, commit allowed formatting, and qualify generated maps
+        shell: bash
+        run: python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" prepare
+      - name: Publish only the exact temporary result branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" publish
+      - name: Preserve complete original logs, diffs, receipts, and identities
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-maps-refresh-015a4f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-maps-refresh-015a4f
+          if-no-files-found: error
+          retention-days: 14
