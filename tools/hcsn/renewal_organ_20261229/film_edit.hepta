@@ -1,0 +1,61 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_unanimity_49
+fn edit49(events:readbuf,weights:readbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(events:readbuf,weights:readbuf,state:mutbuf)
+  z:usize = const() {"value":0}
+  ew:usize = buffer.len(weights)
+  expect:usize = const() {"value":78400}
+  exact:bool = compare.eq(ew,expect)
+  branch exact loop(events,weights,state,z) bad()
+block loop(es:readbuf,ws:readbuf,ss:mutbuf,i:usize)
+  n:usize = buffer.len(es)
+  more:bool = compare.lt(i,n)
+  branch more checksize(es,ws,ss,i,n) done()
+block checksize(e:readbuf,w:readbuf,s:mutbuf,at:usize,last:usize)
+  one:usize = const() {"value":16}
+  after:usize = int.add.checked(at,one)
+  incomplete:bool = compare.gt(after,last)
+  branch incomplete bad() load(e,w,s,at,after)
+block load(ev:readbuf,wt:readbuf,st:mutbuf,pos:usize,next:usize)
+  word:usize = const() {"value":8}
+  second:usize = int.add.checked(pos,word)
+  a0:u64 = buffer.load.u64.le(ev,pos)
+  a1:u64 = buffer.load.u64.le(ev,second)
+  index:usize = int.cast(a0) {"mode":"wrap"}
+  action:usize = int.cast(a1) {"mode":"wrap"}
+  span:usize = buffer.len(st)
+  stride:usize = const() {"value":16}
+  rows:usize = int.div.checked(span,stride)
+  alphabet:usize = const() {"value":49}
+  have:bool = compare.lt(index,rows)
+  code:bool = compare.lt(action,alphabet)
+  good:bool = bool.and(have,code)
+  branch good inspect(ev,wt,st,next,index,action) bad()
+block inspect(x:readbuf,y:readbuf,q:mutbuf,inc:usize,idx:usize,symbol:usize)
+  size:usize = const() {"value":16}
+  start_at:usize = int.mul.checked(idx,size)
+  old_raw:u64 = buffer.load.u64.le(q,start_at)
+  old:usize = int.cast(old_raw) {"mode":"wrap"}
+  max_states:usize = const() {"value":100}
+  valid:bool = compare.lt(old,max_states)
+  branch valid put(x,y,q,inc,start_at,symbol,old) bad()
+block put(f:readbuf,g:readbuf,h:mutbuf,p:usize,base:usize,op:usize,prior:usize)
+  width:usize = const() {"value":49}
+  words:usize = const() {"value":16}
+  half:usize = const() {"value":8}
+  row:usize = int.mul.checked(prior,width)
+  column:usize = int.add.checked(row,op)
+  low:usize = int.mul.checked(column,words)
+  high:usize = int.add.checked(low,half)
+  visible:usize = int.add.checked(base,half)
+  target:u64 = buffer.load.u64.le(g,low)
+  output:u64 = buffer.load.u64.le(g,high)
+  _ = buffer.store.u64.le(h,base,target)
+  _ = buffer.store.u64.le(h,visible,output)
+  jump loop(f,g,h,p)
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
