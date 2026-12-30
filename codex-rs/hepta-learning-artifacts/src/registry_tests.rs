@@ -193,3 +193,6 @@ fn event_identity_reuse_with_drift_fails() {
         ArtifactRegistryError::IdentityConflict("event-a".to_owned())
     );
 }
+
+#[path = "registry_eligibility_index_tests.rs"]
+mod eligibility_index;
