@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.exact_head.operator_controls.v1",
+  "operator_sha256": "4cbd79d9ed43f5cad2d2dd2419d727a86763cb587b86780774b8bb42b68942db",
+  "test_sha256": "dbe37b401ce646a26dc59867a5d5aaa48d624e39c445f3a718334fb40fb2898e",
+  "cases": [
+    {
+      "case": "success",
+      "operator_exit": 0,
+      "resource_limits_passed": true,
+      "receipt_sha256": "0300c8fc586d951108b3c495e7a2e947d553561db06c3fbdb72fc8a5bdd54270",
+      "passed": true
+    },
+    {
+      "case": "deleted_entry",
+      "operator_exit": 1,
+      "resource_limits_passed": true,
+      "receipt_sha256": "01a740e375faca2954b9fd36431132222772ffdb126933253558ca786cfe0ac3",
+      "passed": true
+    },
+    {
+      "case": "wrong_output",
+      "operator_exit": 1,
+      "rejected_before_execution": true,
+      "passed": true
+    },
+    {
+      "case": "equals_output",
+      "operator_exit": 1,
+      "rejected_before_execution": true,
+      "passed": true
+    },
+    {
+      "case": "abbreviated_output",
+      "operator_exit": 1,
+      "rejected_before_execution": true,
+      "passed": true
+    },
+    {
+      "case": "relative_output",
+      "operator_exit": 1,
+      "rejected_before_execution": true,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "wall_seconds": 0.6866718770033913,
+  "raw_control_directory": "/tmp/exact-head-operator-controls-1ks2mkl8",
+  "dummy_entry_only": true,
+  "real_inputs_read": 0,
+  "solver_runs": 0,
+  "model_forwards": 0,
+  "timeout_behavior": "240-second setting source-reviewed; no deliberate long wait performed."
+}
