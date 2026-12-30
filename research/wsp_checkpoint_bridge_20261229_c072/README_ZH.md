@@ -16,6 +16,12 @@
 
 同时核对新增[条件NDU与critic定义域推导](NDU_CONDITIONAL_CONTROL_INCREMENT_REVIEW_ZH.md)及[共同捕获恢复证据](ndu_portfolio_shared_capture_audit/)。前者给出明确条件下的单调、收缩、模型误差与策略损失界；后者实际30次图像/视频模型前向和一次提交后fresh恢复，不含NDU标量求根、native调用或Laya权重质量门。原有有限工程恢复进展已纳入，完整原生NDU、可信模型评价和生产WSP恢复仍分别保留未闭合状态。
 
+补充的[旧ACT研究审查](PRIOR_ACT_GEOMETRY_REVIEW_ZH.md)确认，同child的72行旧缓存包含40个已曝光ACT标签，旧full256研究已经排除原0.005预算内的指定分类目标。其校准温度与阈值还使40行全部进入ESCALATE_RESEARCH_ONLY；raw argmax为ACT并不等于实际交易许可。本轮六状态统计盒扩展与旧72行标签问题各自保持身份，未为重复证明已排除的预算再运行QP或训练。
+
+[最新四臂全局NDU训练审查](ndu_global_training_audit/README_ZH.md)绑定主分支82655405及原始结果：四臂共24次真实更新、384次backward、72次回溯试探，未被重新运行。NDU臂在验证/测试的共同NDU值略低于同架构均值臂；原架构语音测试误差较初值恶化，所有末态语音误差仍高于静音/训练均值基线。训练目标改善和模型质量限制同时保留。
+
+新的[固定表示NDU凸编辑推导](NDU_CONVEX_WEIGHT_EDITOR_DERIVATION_ZH.md)给出仿射继续值的精确SOCP形式，以及合法值域内仿射读出/二次误差分支的精确提升；同时推导有效权重域上的KKT充分条件与可核验差距界。它经过[独立数学审查](ndu_convex_math_review/INDEPENDENT_MATH_REVIEW_ZH.md)，但新solver、模型、候选执行均为0。参数相关Belief/Reset、一般非线性decoder、双LoRA因素与离散策略联合优化没有因此变成凸问题。
+
 ## 1. 实际驻留模型与研究模型
 
 读取实际 pocket4 后，需要区分三个对象：
