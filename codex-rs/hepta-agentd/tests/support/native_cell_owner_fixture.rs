@@ -22,7 +22,7 @@ pub struct NativeCellState {
 impl NativeCellState {
     pub fn new(artifacts: &NativeCellArtifacts, consumer: &FederationConsumerAccess) -> TestResult<Self> {
         let head = artifacts.candidate.head();
-        let bundle = artifacts.bundles.current()?;
+        let bundle = artifacts.bundles.current().ok_or("missing current parameter bundle")?;
         let native = SparseConfig {
             model_digest: head.head_digest(),
             normalization_digest: artifacts.candidate.declaration().contract.normalization_digest,

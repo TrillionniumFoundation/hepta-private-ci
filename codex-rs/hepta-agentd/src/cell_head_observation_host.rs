@@ -263,7 +263,7 @@ impl<'a> CellHeadObservationHostV1<'a> {
     ) -> Result<(), E> {
         let request = input.request;
         let current_bundle = self.bundles.current()
-            .map_err(crate::CellHeadSemanticErrorV1::from)?;
+            .ok_or(E::Binding("no current parameter bundle"))?;
         if request.scope != self.config.scope
             || request.scope.cell_id != current_bundle.identity.cell_id
             || request.base_bundle_digest != current_bundle.bundle_digest
