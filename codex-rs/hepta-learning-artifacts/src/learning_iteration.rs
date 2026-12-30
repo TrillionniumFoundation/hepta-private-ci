@@ -24,6 +24,9 @@ use crate::LearningProposalDispositionV1;
 use crate::learning_iteration_digest::initial_digest;
 use crate::learning_iteration_digest::receipt_digest;
 
+#[path = "learning_iteration_no_candidate.rs"]
+mod no_candidate;
+
 const MAX_DATASET_ROWS: u32 = 1_000_000;
 const MAX_DATASET_BYTES: u64 = 1 << 30;
 const MAX_TRAINING_STEPS: u64 = 1_000_000;
@@ -182,10 +185,11 @@ impl LearningIterationCoordinatorV1 {
                 LearningIterationObservationV1::Evaluation {
                     disposition: LearningEvaluationDispositionV1::NoUpdate,
                     ..
-                } | LearningIterationObservationV1::Proposal {
-                    disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
-                    ..
-                }
+                } | LearningIterationObservationV1::RetainedModelEvaluation { .. }
+                    | LearningIterationObservationV1::Proposal {
+                        disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
+                        ..
+                    }
             )
         }) {
             LearningIterationDispositionV1::NoUpdate
@@ -211,9 +215,10 @@ impl LearningIterationCoordinatorV1 {
             Some(LearningIterationObservationV1::Dataset { .. }) => {
                 Some(LearningIterationStageV1::Training)
             }
-            Some(LearningIterationObservationV1::Training { .. }) => {
-                Some(LearningIterationStageV1::Evaluation)
-            }
+            Some(
+                LearningIterationObservationV1::Training { .. }
+                | LearningIterationObservationV1::TrainingRetained { .. },
+            ) => Some(LearningIterationStageV1::Evaluation),
             Some(LearningIterationObservationV1::Evaluation {
                 disposition: LearningEvaluationDispositionV1::Qualified,
                 ..
@@ -222,6 +227,7 @@ impl LearningIterationCoordinatorV1 {
                 disposition: LearningEvaluationDispositionV1::NoUpdate,
                 ..
             })
+            | Some(LearningIterationObservationV1::RetainedModelEvaluation { .. })
             | Some(LearningIterationObservationV1::Proposal { .. }) => {
                 Some(LearningIterationStageV1::Selection)
             }
@@ -247,6 +253,7 @@ impl LearningIterationCoordinatorV1 {
                     disposition: LearningEvaluationDispositionV1::NoUpdate,
                     ..
                 }
+                | LearningIterationObservationV1::RetainedModelEvaluation { .. }
                 | LearningIterationObservationV1::Proposal {
                     disposition: LearningProposalDispositionV1::NoAdmissibleUpdate,
                     ..
@@ -258,6 +265,7 @@ impl LearningIterationCoordinatorV1 {
                 LearningIterationObservationV1::Experience { .. }
                 | LearningIterationObservationV1::Dataset { .. }
                 | LearningIterationObservationV1::Training { .. }
+                | LearningIterationObservationV1::TrainingRetained { .. }
                 | LearningIterationObservationV1::Evaluation {
                     disposition: LearningEvaluationDispositionV1::Qualified,
                     ..
@@ -348,6 +356,10 @@ impl LearningIterationCoordinatorV1 {
             .map(CellCompatibilityBundleV1::digest)
             .transpose()?;
         let valid = match observation {
+            LearningIterationObservationV1::TrainingRetained { .. }
+            | LearningIterationObservationV1::RetainedModelEvaluation { .. } => {
+                no_candidate::validate(self, observation)?
+            }
             LearningIterationObservationV1::Experience {
                 episode_digest,
                 completed_task_receipt,
@@ -483,3 +495,7 @@ mod retained_tests;
 #[cfg(test)]
 #[path = "learning_iteration_profile_tests.rs"]
 mod profile_tests;
+
+#[cfg(test)]
+#[path = "learning_iteration_no_candidate_tests.rs"]
+mod no_candidate_tests;

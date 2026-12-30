@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.learning-retained.finish.v1",
+  "base_commit": "22e2aa9fac5d6c4aa230210d52a49c5645db86cc",
+  "tested_result_sha256": "70a7bafddf5a4734a2cc9f6dbb0aaf8ed81d00bde9383c2933a338f871bd45ad",
+  "started_at_utc": "2026-12-30T00:54:12.914770+00:00",
+  "commands": [
+    {
+      "label": "fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-artifacts"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 6.109943571005715,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1244,
+        "sha256": "9a3ad6deae5c9cc5e77200fbbfd0fd58fb7d85997de7fe6f36e89112204323c9"
+      },
+      "changed_from_previous": [
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs"
+      ]
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.3861864729988156,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed_from_previous": [
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs"
+      ]
+    },
+    {
+      "label": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.00736305900500156,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed_from_previous": []
+    }
+  ],
+  "test_rerun_after_fix_or_format": false,
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "bytes": 20384,
+      "sha256": "848093c1f17d45dcbeb246ef25f9acb2f7d96e2800f200a600b9bcded8792ed9",
+      "git_blob": "9dc7c3cca6701390e9b7fed15d53d253bcf3792f"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "bytes": 7365,
+      "sha256": "a54fadf9682a4e07870a0e57fc2eac9d7f9c746544c42c96376f04dee9a768b0",
+      "git_blob": "702d905dfdc4be3762da8c3c44338bc350405cc1"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+      "bytes": 5178,
+      "sha256": "184bb4ee8830d3e72694463cf2c7a8b83de047ed292440aae5b9f9ca0649d3db",
+      "git_blob": "613894b554436ca2396740fe4ad2a11a35b06ea1"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs",
+      "bytes": 8434,
+      "sha256": "d5b8045ca7c64b3e5d8bf0ee507255e6c1932717ba846f3619105780061c2d66",
+      "git_blob": "26ee5fba42860cabbf76793828f24a3686af3339"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate.rs",
+      "bytes": 2411,
+      "sha256": "52a0bc7756842f38a51466b3990fc56770a891b38b660b3971f690711bcb54a8",
+      "git_blob": "a95fc09a215942ddcc6155fec87282cf1d9dcbeb"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs",
+      "bytes": 15846,
+      "sha256": "0eaf8e1c8219b754dc44e1e74b1cf36765e8b076150b96de01d774593c75afb3",
+      "git_blob": "d90c0d8a7e7164655e76195cad885143fe483008"
+    }
+  ],
+  "git_status": " M codex-rs/hepta-learning-artifacts/src/learning_iteration.rs\n M codex-rs/hepta-learning-artifacts/src/learning_iteration_digest.rs\n M codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs\n M codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs\n?? codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate.rs\n?? codex-rs/hepta-learning-artifacts/src/learning_iteration_no_candidate_tests.rs\n",
+  "files": [
+    {
+      "path": "FINAL_SOURCE.zip",
+      "bytes": 13408,
+      "sha256": "a4c6ec99b293314aaf71c8a68ecdfb53ca98da3969b82eed84e215e2d2f3e798"
+    },
+    {
+      "path": "FORMAT.patch",
+      "bytes": 26098,
+      "sha256": "a53ea7ec97450974f7a9996ba35c4397fb2fbfb6f3a7830566fe90a74d555ca6"
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 27120,
+      "sha256": "98444bcfb6644ff52cd8afb67f86acc086839f5b3ad873a6348f1fcf6310a404"
+    }
+  ],
+  "finished_at_utc": "2026-12-30T00:54:19.472496+00:00"
+}

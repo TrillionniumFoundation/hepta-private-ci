@@ -91,10 +91,28 @@ pub enum LearningIterationObservationV1 {
         milliseconds: u64,
         artifact_bytes: u64,
     },
+    /// Authenticated trainer outcome with no successor candidate. Counters
+    /// include work and artifacts discarded during the attempt; zero is an
+    /// explicit owner observation, not an inference from retaining the model.
+    /// Independent evaluation must still confirm the retained-model decision.
+    TrainingRetained {
+        retained_bundle: Digest32,
+        dataset: Digest32,
+        update_rule: Digest32,
+        steps: u64,
+        milliseconds: u64,
+        artifact_bytes: u64,
+    },
     Evaluation {
         candidate_bundle: Digest32,
         evaluation_profile: Digest32,
         disposition: LearningEvaluationDispositionV1,
+    },
+    /// Independent evaluation of a TrainingRetained outcome. It cannot qualify
+    /// a candidate or be substituted for evaluation of a produced candidate.
+    RetainedModelEvaluation {
+        retained_bundle: Digest32,
+        evaluation_profile: Digest32,
     },
     /// Only after acknowledgement from the existing anchored proposal owner.
     Proposal {
@@ -164,8 +182,12 @@ impl LearningIterationObservationV1 {
         match self {
             Self::Experience { .. } => LearningIterationStageV1::Experience,
             Self::Dataset { .. } => LearningIterationStageV1::Dataset,
-            Self::Training { .. } => LearningIterationStageV1::Training,
-            Self::Evaluation { .. } => LearningIterationStageV1::Evaluation,
+            Self::Training { .. } | Self::TrainingRetained { .. } => {
+                LearningIterationStageV1::Training
+            }
+            Self::Evaluation { .. } | Self::RetainedModelEvaluation { .. } => {
+                LearningIterationStageV1::Evaluation
+            }
             Self::Proposal { .. } => LearningIterationStageV1::Proposal,
             Self::Selection { .. } => LearningIterationStageV1::Selection,
             Self::NextUse { .. } | Self::RetainedModelNextUse { .. } => {

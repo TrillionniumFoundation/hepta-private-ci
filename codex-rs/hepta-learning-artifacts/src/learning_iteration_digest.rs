@@ -184,6 +184,31 @@ pub fn learning_iteration_receipt_signing_bytes_v1(
             bytes.extend_from_slice(committed_step_receipt.as_array());
             bytes.extend_from_slice(task_owner_publication.as_array());
         }
+        LearningIterationObservationV1::TrainingRetained {
+            retained_bundle,
+            dataset,
+            update_rule,
+            steps,
+            milliseconds,
+            artifact_bytes,
+        } => {
+            // Existing tags 0..=7 and their canonical bytes are unchanged.
+            bytes.push(8);
+            bytes.extend_from_slice(retained_bundle.as_array());
+            bytes.extend_from_slice(dataset.as_array());
+            bytes.extend_from_slice(update_rule.as_array());
+            bytes.extend_from_slice(&steps.to_be_bytes());
+            bytes.extend_from_slice(&milliseconds.to_be_bytes());
+            bytes.extend_from_slice(&artifact_bytes.to_be_bytes());
+        }
+        LearningIterationObservationV1::RetainedModelEvaluation {
+            retained_bundle,
+            evaluation_profile,
+        } => {
+            bytes.push(9);
+            bytes.extend_from_slice(retained_bundle.as_array());
+            bytes.extend_from_slice(evaluation_profile.as_array());
+        }
     }
     Ok(bytes)
 }
