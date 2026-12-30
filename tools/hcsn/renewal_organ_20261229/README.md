@@ -10,6 +10,8 @@
 
 **下一分区**　[服务映射和分组规则](dialogue_dev_ZH.md)和[多轮对照](DIALOGUE_MEMORY_PROTOCOL_ZH.md)固定后再读对话，单列首轮识别和聊天状态切换。
 
+**任务信息和记忆**　[完整参数的承载上界](dialogue_fields_ZH.md)表明只写类别无法复原服务请求。[弱信号的最短区分路径](dialogue_memory_bound_ZH.md)另给出耦合和去耦合的可检验差异。[离线读出原型](ROLE_STREAM_ZH.md)恢复两个决策头需要的数值。
+
 **历史验证范围**　[4,167 份历史文档及辅助源码](history_text_ZH.md)逐项核验，其中 4,056 份为 Markdown。历史源码与本组共 13,564 个不同对象。另有机器记录、张量、归档等需要核查。[队列重建器](history_evidence.py)按固定索引重建顺序。
 
 **多条路径的回滚**　[权重与版本节点分离](CARD_LINEAGE_ZH.md)修正同一张量来自不同父本时无法入库的问题。原库保留作反例。[修订后的结果](results/card_paths.json)包括六个节点、四份数值表。

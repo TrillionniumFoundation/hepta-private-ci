@@ -1,0 +1,256 @@
+{
+  "arms": [
+    "current",
+    "previous",
+    "initial",
+    "strong_latch",
+    "request_latch",
+    "uncoupled",
+    "coupled"
+  ],
+  "backend": "hia-direct-native-linux-x86_64",
+  "calls": 13568,
+  "collision_onset": {
+    "excess": 32,
+    "weak": 19,
+    "words": 524288
+  },
+  "collisions": [
+    {
+      "prefixes": [
+        "ABBBABABAABBABBBBAAB",
+        "ABBBAABBBABBBAABBABA"
+      ],
+      "states": [
+        [
+          [
+            8804199,
+            7278223,
+            25,
+            20
+          ],
+          [
+            7973016,
+            9498993,
+            21,
+            4
+          ]
+        ],
+        [
+          [
+            8804199,
+            8204718,
+            25,
+            20
+          ],
+          [
+            7973016,
+            8572498,
+            21,
+            4
+          ]
+        ]
+      ],
+      "suffix": "B",
+      "winners": [
+        2,
+        0
+      ]
+    },
+    {
+      "prefixes": [
+        "ABAAABBAABBABABBBBAB",
+        "AAABABABAABBBBAABBBB"
+      ],
+      "states": [
+        [
+          [
+            9120932,
+            6476190,
+            30,
+            8
+          ],
+          [
+            7656283,
+            10301026,
+            16,
+            16
+          ]
+        ],
+        [
+          [
+            9120932,
+            5725226,
+            30,
+            24
+          ],
+          [
+            7656283,
+            11051989,
+            16,
+            16
+          ]
+        ]
+      ],
+      "suffix": "AABB",
+      "winners": [
+        0,
+        2
+      ]
+    }
+  ],
+  "dialogue_files_read": 0,
+  "examples": {
+    "binary": {
+      "terminal": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "word": "ABBBBBBBBBBBAA"
+    },
+    "pulse": {
+      "b_by_class": [
+        [
+          8413569,
+          8363646
+        ],
+        [
+          8248220,
+          8528995
+        ],
+        [
+          8254890,
+          8522325
+        ],
+        [
+          8393159,
+          8384056
+        ]
+      ],
+      "coupled": [
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    "requests_binary": {
+      "terminal": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "word": "ABABBBBBBBBAA"
+    },
+    "requests_three": {
+      "terminal": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "word": "ACBCCCCCCCAA"
+    },
+    "three_classes": {
+      "terminal": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "word": "ABBBBBBBBBBCC"
+    }
+  },
+  "fixed_point_exact_worst": {
+    "coupled": 150,
+    "ready": 130,
+    "uncoupled": 543
+  },
+  "packed_bits_per_class": 59,
+  "source_sha256": "091013b47e1df476cac086af9b72a0000fe8f02ed344ff89313617fa62667464",
+  "synthetic_users": 848,
+  "thresholds": {
+    "request": {
+      "coupled": {
+        "margins_q24": [
+          231468.0,
+          -924013.25
+        ],
+        "weak": 7
+      },
+      "peak_errors": [
+        0.81591796875,
+        0.9518938064575195,
+        0.6875
+      ],
+      "uncoupled": {
+        "margins_q24": [
+          16227.182089945301,
+          -508567.9173503655
+        ],
+        "weak": 11
+      }
+    },
+    "signal": {
+      "coupled": {
+        "margins_q24": [
+          517187.0,
+          -718127.5
+        ],
+        "weak": 8
+      },
+      "peak_errors": [
+        0.7959423065185547,
+        0.8704330426659226,
+        0.75
+      ],
+      "uncoupled": {
+        "margins_q24": [
+          415787.08734563645,
+          -121494.25913391467
+        ],
+        "weak": 13
+      }
+    },
+    "start": {
+      "coupled": {
+        "margins_q24": [
+          49922.8564453125,
+          -1329350.8203125
+        ],
+        "weak": 12
+      },
+      "integer_plateau_steps": [
+        150,
+        543
+      ],
+      "peak_errors": [
+        0.9387435913085938,
+        0.7766618579626083,
+        0.875
+      ],
+      "uncoupled": {
+        "margins_q24": [
+          449239.13521261705,
+          -89087.5877627772
+        ],
+        "weak": 22
+      }
+    }
+  }
+}

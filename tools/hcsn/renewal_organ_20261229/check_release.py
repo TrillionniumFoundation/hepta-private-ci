@@ -624,6 +624,14 @@ def check():
     require(records["card_temporal"]["all_exact"] and records["card_temporal"]["orders"]==1024 and
             records["card_recovery"]["lineage"]["alternative_parent_reason"]=="lineage collision",
             "draft failure reproducer")
+    import dialogue_dev_release
+    lex=dialogue_dev_release.recover(HERE/"results/dev_lex")
+    memory=dialogue_dev_release.recover(HERE/"results/dev_memory")
+    require(lex["rows"]==memory["rows"]==24363 and memory["calls"]==389808 and
+            lex["calls"]==154997 and memory["base"]==lex["sha256"] and
+            memory["source"]==sha("dialogue_memory.py") and
+            all(sha(k)==v for k,v in lex["pins"].items()) and not memory["service_execution"],
+            "dev sealed replay")
     logged=records["results/card_comparison"]
     require(all(sha(k)==v for k,v in logged["sources"].items()),"draft implementation")
     rt=logged["results"]
