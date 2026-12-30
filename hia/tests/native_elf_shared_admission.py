@@ -88,7 +88,7 @@ def admit(directory, build, source_root=HIA):
     backend = decode(bind(parent / "backend.json", build["native_elf_shared_receipt_sha256"]))
     expected = {
         "schema": "codex.hia.native-elf-shared-backend.v1", "status": "built", "backend": MODE,
-        "source_repository": "hepta-private-ci", "source_origin_commit": "0509ea45e8a1f13edf43ec715aa3d671ddea5204",
+        "source_repository": "hepta-private-ci", "source_origin_commit": "0856c86d470a65c2d9fbff7b8f2900f0fd134978",
         "revision": lock["revision"], "compiler_sha256": build["compiler_sha256"],
         "module_count": len(names), "recipe_count": 2 * len(names), "modules": names,
         "inputs_unchanged": True, "runtime_python": True, "runtime_ld": False,

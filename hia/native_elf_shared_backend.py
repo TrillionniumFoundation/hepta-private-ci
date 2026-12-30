@@ -88,7 +88,7 @@ class NativeElfShared:
                 or self.config["schema"] != "codex.hia.native-elf-shared-selection.v1"
                 or self.config["backend"] != MODE
                 or self.config["source_repository"] != "hepta-private-ci"
-                or self.config["source_origin_commit"] != "0509ea45e8a1f13edf43ec715aa3d671ddea5204"
+                or self.config["source_origin_commit"] != "0856c86d470a65c2d9fbff7b8f2900f0fd134978"
                 or self.config["revision"] != lock["revision"]
                 or self.config["compiler_sha256"] != lock["bootstrap_sha256"]
                 or lock["target"] != "x86_64-unknown-linux-gnu"

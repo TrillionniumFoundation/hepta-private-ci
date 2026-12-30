@@ -1,7 +1,7 @@
 // Admission of repository-owned HIA shared output and its whole-operation custody.
 // This binds actual captured bytes, not authenticity against an owner of all inputs.
 const HIA_SHARED_MODE: &str = "native-hia-elf-shared-stream-v1";
-const HIA_SHARED_ORIGIN: &str = "0509ea45e8a1f13edf43ec715aa3d671ddea5204";
+const HIA_SHARED_ORIGIN: &str = "0856c86d470a65c2d9fbff7b8f2900f0fd134978";
 
 struct HiaSharedContext {
     directory: std::path::PathBuf,
