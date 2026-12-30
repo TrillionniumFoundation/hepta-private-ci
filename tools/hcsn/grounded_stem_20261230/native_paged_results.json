@@ -1,0 +1,188 @@
+{
+  "build_inputs_sha256": {
+    "Cargo.lock": "085f7fca571845a78f616fee8abcdcfdad14fb232c99b15dcfd02dabe349045a",
+    "Cargo.toml": "91377ce76fc220f6b673abb84a00e4ef0089d61de9d4c891ac8cde2c9405faa2",
+    "src/bounded.rs": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+    "src/digest.rs": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+    "src/identity.rs": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+    "src/main.rs": "2bb45fa4978bb5be76dd35075dab24888a869c6387bc7222e9eb8a7f1a90b54a",
+    "src/pft_parameter_shards.rs": "ab774d7c70f001839949c1548cfe0d243c039adf49f84a3f496ee2dc5c797d8c"
+  },
+  "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "device_actions": 0,
+  "full_workspace_build": false,
+  "independent_encoder_match": true,
+  "production_cas": false,
+  "publication": false,
+  "rejected_per_stream": [
+    "V1 monolith",
+    "wrong pin",
+    "generation",
+    "previous root",
+    "range",
+    "oversize",
+    "V1 magic",
+    "wrong shard digest",
+    "trailing data",
+    "truncation",
+    "swapped pages",
+    "physical byte"
+  ],
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "scale_replay_sha256": "8c424bc54ae377ebf4172a567e136999f18300837d1568d3d890dcbcd53f156f",
+  "scales": {
+    "0.5B": {
+      "changed_shards": [
+        30
+      ],
+      "child": {
+        "directory_bytes": 3605,
+        "directory_sha256": "c711a8c6b8e3338368a0f1bd0bcf078dd6fecb5032b5e657b9e8327ea5886d6f",
+        "generation": 2,
+        "paged_root": "96f354df5aecf635a5bdcbdcf073a45c4789b3ac862c2ffbdefcfef8f28d12ad",
+        "pages": [
+          {
+            "end": 1006632960,
+            "owners": 15,
+            "start": 0,
+            "v1_sha256": "6dc781aa75b9ae8ea75172e4863e61c32804c54b1e3f0f644f5956d2d234bda3"
+          },
+          {
+            "end": 2014748784,
+            "owners": 16,
+            "start": 1006632960,
+            "v1_sha256": "d6aae576b548ce0bdd56cc7c6907020440642a105761843923365f6986edcbb6"
+          }
+        ],
+        "patch": "6ac844003006f0955d66cae8df5069fa2850cd7ced857928327ff337372e69c9",
+        "previous": "9c398633ec51f79dd2cfe184dc51f53fa1dab62c457f377b2676656db7e23f4d",
+        "stream": "7fa72621e774c40e1312d6e9e5c4698e4786043b2fe27db329e29c94e642612d"
+      },
+      "graph": "a4a112be5a3c5496099afd4530c30112bf85d506c010ffb996a015f07746dbc0",
+      "layout": "f506c5d04a18ac1cdd730d905ded2fab8d19ef8a2b180eed3abd0ce18dbd75a5",
+      "overlay_bytes": 8196,
+      "parameters": 503687196,
+      "parent": {
+        "directory_bytes": 3605,
+        "directory_sha256": "9c398633ec51f79dd2cfe184dc51f53fa1dab62c457f377b2676656db7e23f4d",
+        "generation": 1,
+        "paged_root": "2b32b54ef6d36ec9d9e0efa58170051b2260b3062d76d6eb6605bd98e4d19e7c",
+        "pages": [
+          {
+            "end": 1006632960,
+            "owners": 15,
+            "start": 0,
+            "v1_sha256": "6b1e28804f5cfbbcad040f515ed3f42257ff77a80a3a96a4f85bfbe317c1accf"
+          },
+          {
+            "end": 2014748784,
+            "owners": 16,
+            "start": 1006632960,
+            "v1_sha256": "0a65085c1a5cfa1c3d7202b13f3bc8b2bf3a2420a27ba853d1d873b022682098"
+          }
+        ],
+        "patch": "0000000000000000000000000000000000000000000000000000000000000000",
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "stream": "4f3671138cebce4b1afbd80435ccc4378cb0f3f1f30cdb67ae6023f3776a5794"
+      },
+      "physical_bytes": 2014748784,
+      "shards": 31,
+      "tensors": 256
+    },
+    "1B": {
+      "changed_shards": [
+        59
+      ],
+      "child": {
+        "directory_bytes": 6737,
+        "directory_sha256": "b77a9d8efd925644c472fbacab5fc2ec459fc4304aa4c3a8ea5019bd3597f741",
+        "generation": 2,
+        "paged_root": "3f1a74354fefef8556468186995a932b47846b33532a5c12ba234f9cb43bc84a",
+        "pages": [
+          {
+            "end": 1006632960,
+            "owners": 15,
+            "start": 0,
+            "v1_sha256": "1b4dd8def76048c9dc9dde94edc2f7997a60e3f64c11679123c3b47c7bca2b25"
+          },
+          {
+            "end": 2013265920,
+            "owners": 15,
+            "start": 1006632960,
+            "v1_sha256": "b5c761f30df207777087e9200645457889757c0aa1692cea151086667223dcf2"
+          },
+          {
+            "end": 3019898880,
+            "owners": 15,
+            "start": 2013265920,
+            "v1_sha256": "69bf49db395c5e7dc0df517706633bd2aab7842992647e8f0c148e1ca8bbc8ca"
+          },
+          {
+            "end": 3986770032,
+            "owners": 15,
+            "start": 3019898880,
+            "v1_sha256": "cc2c0626a7a8a2e14c2bb3b22bf66777048c45261d7bf144ede03551ee754991"
+          }
+        ],
+        "patch": "5f90019de2736a3f951aaf2479740a46d7b398a9dd5fc8758f9c48607ca66556",
+        "previous": "443e5c85dc5b918595777a12e22bbab2504d062a4b101086074bfed435e5e606",
+        "stream": "b8f69b94d328eb6af8d313272b032f3bdd916a792dff276864ad4c2ba35d22cf"
+      },
+      "graph": "6110ee7bcaa0a403a055f88a56d4d3bf37beda95aefc72ebda93df9d1a37d065",
+      "layout": "878c5d46be8705352c35b572e542ad2501ea23eb5b3a9f3fa6b1622f5cb1034a",
+      "overlay_bytes": 10244,
+      "parameters": 996692508,
+      "parent": {
+        "directory_bytes": 6737,
+        "directory_sha256": "443e5c85dc5b918595777a12e22bbab2504d062a4b101086074bfed435e5e606",
+        "generation": 1,
+        "paged_root": "3f297af3816a2cc9bd3e5f1dcab25e0cb71a5c95917e5de36de5f6179f7df296",
+        "pages": [
+          {
+            "end": 1006632960,
+            "owners": 15,
+            "start": 0,
+            "v1_sha256": "d480b424aae698033b829b325f78ccb015b26c8484f87b5b5db2bf0385c58b5f"
+          },
+          {
+            "end": 2013265920,
+            "owners": 15,
+            "start": 1006632960,
+            "v1_sha256": "22fafd21d70a73760b54152158652b1f6b7e837af0c5c17358fe771b68066d8d"
+          },
+          {
+            "end": 3019898880,
+            "owners": 15,
+            "start": 2013265920,
+            "v1_sha256": "5e7bf642e68dfad8b68874cdd82a27360b20ae3bccb702d6cad9477056925d7c"
+          },
+          {
+            "end": 3986770032,
+            "owners": 15,
+            "start": 3019898880,
+            "v1_sha256": "e18ccb5727a5bd62990cd378c9b33b2b4ed31c80457d9de253bca2bbb1c13d92"
+          }
+        ],
+        "patch": "0000000000000000000000000000000000000000000000000000000000000000",
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "stream": "2bc5b313456d5a4c2ef1780c4787af29b990de62872e248dd5a1755a797edcce"
+      },
+      "physical_bytes": 3986770032,
+      "shards": 60,
+      "tensors": 320
+    }
+  },
+  "schema": "research.hcsn.native-v1-pages.1",
+  "separate_reader_process": true,
+  "solver_evidence": false,
+  "upstream": "cd79f5edd17f6e50c24c00702c6d1b12644d28ad",
+  "upstream_directory_support": false,
+  "upstream_page_verifier": true,
+  "upstream_sha256": {
+    "hepta-learning-artifacts/src/pft_boundary_candidate.rs": "fe4fc56c8ae49c030440fe2cd36b42ac1eda1bda9bedb1eb8e1d52bdf1530945",
+    "hepta-learning-artifacts/src/pft_parameter_shards.rs": "49f0d5cf9919d5830a18774f840697eb1399f7200d4b655663f3fa9bd9ecf2d0",
+    "hepta-types/src/bounded.rs": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+    "hepta-types/src/digest.rs": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+    "hepta-types/src/identity.rs": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d"
+  }
+}
