@@ -1,4 +1,4 @@
-# 多模态NDU输出组合：当前闭合账 R362
+# 多模态NDU输出组合：当前闭合账 R365
 
 本账替代较早CURRENT_STATUS的执行状态；历史原件、失败和负结果保留。客户端日期为2026-12-22 America/New_York，运行器原时间戳按原字保存。条件证明、固定实验、源码修复分别记账，不合并成全仓或所有blocker已完成。
 
@@ -15,6 +15,8 @@ Z0可含可变长编码context、neuron state、有效索引和时钟游标，�
 |R359|M/C、全局参数导数/伴随、初始分布Dq项、分开误差与有限步长改进界|真实模型、切换边界、参数非凸性|
 |R360|连续路径+离散score的omega/A公式、完整初态链式法则、路径credit、条件二阶矩和近似误差|空间critic、真实概率分支、采样矩和完整encoder项|
 |R362|冻结下层critic的实际训练；value/spatial/parameter残差非循环递推；经验到总体backup统计桥接；完整初态梯度误差|真实物理参数更新的整段条件与多模态目标接合|
+|R363/S23|完整更新线段的有限C2界、实际位移和critic误差改进式；源码与独立保存核验器已推|唯一正常云请求仍allocation未确认，0科学执行证据|
+|一般neural S23/QVI|完整路径/参数/输入/law score的二阶合同、真实QVI primitive推导、beta非负补充已推|全域常数、真实encoder二阶量、原生二阶候选的实际资格|
 
 R360已采纳独立同行的定义补充：近似参数credit须按Chat+Qhat·Ghat_next反向递推。任意critic AD不自动满足该方程；backward residual另计几何误差和。空间传播含DzF，完整encoder项也需独立L2界。原稿、补丁、同行报告及反例已提交。
 
@@ -41,7 +43,7 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 
 ## 生产修复
 
-下列PR最近读取均open、非draft、未merge。测试属于固定候选，不代表当前main全量CI。Rust保持TEST→FIX→FMT，最终源码完整保存并核语义。
+以下为已推送修复及其固定候选实际测试；早期PR的合并状态不从旧读取外推。测试不代表当前main全量CI。Rust保持TEST→FIX→FMT，最终源码完整保存并核语义，FIX/FMT后未再跑测试。
 
 |PR|修复|实际验证|
 |---|---|---|
@@ -54,30 +56,35 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 |8882|qualification角色所有权|142通过1跳过，3文件212行；已推送全文读回|
 |8885|AuthBus owner顺序、checkpoint发布错误和重放屏障|69通过0跳过，3binaries；三提交399/114/308行；远端tree与验证后本地tree相同|
 |8886|active-pointer观测失败时保留恢复候选和两种错误|308通过8跳过，两新回归通过；正常FIX/FMT；2文件124行|
+|8887|learning-ledger的selected/delivered index前置cap|145通过1原有跳过，四新回归；正常FIX/FMT、最终17固定输入核同|
+|8888|dispatch主错误与cleanup错误同时保留|195通过1原有跳过，16binaries；正常FIX/FMT、5文件209行|
+|8889|完整payload历史的有界keyset与同一SQL快照|75通过2原有跳过，三新回归；正常FIX/FMT、2文件234行|
+|8890|child stdout协议读取在newline/EOF前有界|42通过1原有跳过，四新回归；正常FIX/FMT、2文件190行|
+|8891|可见receipt重放前恢复文件及父目录同步屏障|48通过0跳过，四新回归；正常FIX/FMT、5文件384行|
 
-合并、部署和下一请求消费仍分别待做。8885/8886已推送并全文读回。最近相关源码main读取为cbb73c85bbee1fc699976cb714ede78dcd5d0a9b，不把固定候选测试写成该main全量CI。AuthBus两次普通Git失败原件保留；最终经已恢复的原GitHub connector发布，身份和保护不变，无force。
+合并、部署和下一请求消费仍分别待核。8887–8891均已推送、完整源码/commit/tree/ref读回；当前main新鲜读取为d055b89b582a6d303f315ab3dfe557a8c530f313。Compact/Shadow受影响before源与该main逐字相同；Operator以该main为实际测试基点。AuthBus两次普通Git失败原件、Compact首次SQLx编译失败及Shadow首次/tmp编译配额错误均保留。没有依赖升级或force push。
 
 ## 正在闭合的blocker
 
-1. **原14F私有路线。** 原任务在第七件输入PUT超时，其后FileNotFound覆盖原错；阶段原件未进入科学wrapper。第七PUT副作用与远端停止仍待原正常owner调和；RECONCILIATION_REQUIRED不能改写为释放成功。版本化维护新模块、阶段解码器及测试源码已审阅；隔离41项控制/IO测试与7项bootstrap测试实际全通过。原安装版本的标准离线suite、实际版本化入口与正常资源关闭仍待完成；旧profile、身份、授权门和原科学不重派。
-2. **完整typed Z0。** kernel、driver、owner与有界private路线已完成源码审阅。37部署件逐字落盘；实际metadata preparer核16原件和R355归档119成员，绑定23纯数据成员。公开入口110649B，private容器2024616B，正常23产物在既有CPU600/96MiB profile内。固定10F/8B/0训练菜单已经走唯一一次正常execute；allocation结果未确认，runtime提交1、kernel提交0，无已绑定endpoint或科学执行证据。三次正常inspect后仍RECONCILIATION_REQUIRED。内部journal指出ALLOCATION_ABSENCE_INVENTORY_CONFLICT；原日志未保存冲突的两原值，不能猜测占用者。继续正常证据调和，不重放原execute。
+1. **原14F私有路线与版本升级。** 原第七PUT超时和被覆盖主错均保留，原阶段未进入科学wrapper；partial upload与remote停止仍须正常owner收口。已修复首错保留和严格inventory诊断，当前冻结契约真实Router63/63、Colab93/93通过，0skip；测试后65源码/测试逐件核同。原124与中间156失败完整保留。新的adapter必须配新的独立base/control和runner，不能重新绑定旧key。v24的134成员版本包与224方法菜单已成SOURCE_ONLY；后续对抗审阅发现旧只读ABI尚缺新adapter的准确配对，正在修正。尚未安装，也未把父156/旧48资格扩张给新版本。正常新门通过后才进入原14F既有plan-close流程。
+2. **完整typed Z0。** 原37件与输入23纯数据成员绑定已完成；原10F/8B/0训练菜单只执行了一次正常execute。第七次正常inspect仍RECONCILIATION_REQUIRED/ALLOCATION_NOT_CONFIRMED：runtime提交1、kernel0、owned=false、无绑定endpoint。新鲜原inventory观察为assignments=[]而active assignments_count=1，单独空列表不能满足严格absence。两接口非原子观察，且与R363分配窗口重叠，不能推定占用者。原请求不重放，不另造成功或释放记录。
 3. **R361有限改进界与预约收口。** 科学、Root保存审核与独立同行67,191项核验均通过；后续正常inspect按原endpoint/account、输出完整性和时间门取得缺席证据并收口预约。历史release未知保持原样，原请求不能重放。
 4. **旧R353 recenter。** RECONCILIATION_REQUIRED/IntegrityError、cloud_execution_stopped=false；原cancel和后inspect保留，科学未知。无重派或强行释放。
 5. **共同多模态目标。** 联合条件law、质量量纲、完整费用、deadline、STOP和预算须同controller实测。四历史输入不构成共同语义world或新holdout。已有共享capture选择器仍须完整读回其真实结果，不能把经验联合law等同生成优势。
-6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。下一步接上覆盖整个物理更新线段的分支和二阶界、实际参数更新，再接真实多模态目标。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
+6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第二次inspect仍kernel0。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet参考源码及固定196曲线菜单已封存，未编译/未科学执行；其forward同义对象为实际native Model，不替未审Python入口作保证。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
 7. **全仓与实时main。** 未读源码、实际owner、当前main适用性、合并与平台资格继续审计。R359独立保存审核2029项已经闭合；前三阶段原START缺失仍按原件保留。
 
 ## 源码覆盖与更正
 
-固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。普通发布至059：477新全文+385逐路径/blob精确独占继承=862；hepta/src917候选中614已读303尚未计入该发布账。全树28808为该canonical覆盖账的补集，另列的支持性全文未计入增量，不能把整个补集均称未读。目录/hash清单不计语义阅读。
+固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。hepta/src917全部完成，732新全文+185精确继承。checkpoint159累计支持账780新全文+385独占继承=1165，112→159的136新增及原112全部记录已独立接合并发布。
 
-Root已接合059→112原累计台账：旧477项逐字段不变，新167项全部从原303未读集合按path/blob/bytes精确加入，余136项精确保持；112计644新全文＋385独占继承=1,029，hepta/src781/917。普通覆盖明细发布仍停059，后续delta待单独发布，不能把接合状态当已发布完整台账。
+原始canonical分类分母3898必须另算：159累计1165中，域内957、域外208，原canonical剩2941；160–163新增18后，域内975、剩2923，总支持账1183。**不能写1165/3898或剩2733。** 后续代理阅读继续推进，未作完整Root接合的批次不增加本账分子。
 
-代理另已推进至124：677新全文＋385独占继承=1,062，hepta/src814/917、余103；113–124后续完整台账Root接合仍待做。073–096与browserdrop共25原包已真实Git封存及全文读回；环境恢复导致/tmp丢失、workspace容量不足的原错误保留，压缩原档已持久保存。预计blob从不计作真实发布。
+Root已完整读取并核验原24,062,191B分类表，逐字段核同3898及其中201原semantic_status；与29670路径身份表接合，原159的1165全文记录逐字保持，四个新增原包所有成员pin和18完整语义行核同。更正详见research/ndu_portfolio_continuation_20261229/repository_audit/canonical_membership_correction_v1/；完整映射和补集在所指immutable包。集合检查不增加语义阅读信用，59条旧SHA256缺失保持null。
 
-001–040原包不改，错位checkpointNNN_additional字段废止，累计数不变；935保存集合检查及Root127前缀/分类/增量检查已提交。041起明确checkpoint与reading_batch。实际主机时钟、外部frontier、authority/final-use/memory owner及qualification边界分别审阅，不能由trait推断全仓无实现，也不能把资格receipt当生产授权。
+Browser Drop修复的TEST12实际被取消（不是timeout）；TEST13为正常构建timeout、0实际测试。两次完整日志保留，11固定输入再次核同；TEST14使用原正常命令、私有TMPDIR与四核构建继续。没有把正常编译中的警告当成测试结果。
 
-当前main的Browser Drop死锁仍适用，已准备两文件修复及真实子进程回归；正常测试已从缺失索引推进到锁定依赖下载，尚无测试通过结果。learning-ledger的normalize_event三类index cap已确认在当前main检查偏晚，两源最小修复及四回归已封存，尚未运行验证。两项不计为已修复部署。
+001–040原包不改，错位checkpointNNN_additional字段废止。原八分片存在，whole重建计算身份不冒充已创建Git blob。目录/hash列表、trait、资格receipt、仅构造函数阅读均不冒称完整实现或生产授权。
 
 ## 保存和执行
 
