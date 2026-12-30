@@ -62,6 +62,7 @@ mod task_head_native;
 mod temporal_trace;
 mod temporal_trace_v2;
 mod trajectory_head;
+mod trajectory_head_campaign;
 mod trajectory_head_mcp;
 mod weight_edit;
 mod witness;
@@ -76,6 +77,7 @@ pub use trajectory_head::TrajectoryHeadSampleV1;
 pub use trajectory_head::TrajectoryProjectionV1;
 pub use trajectory_head::TrajectorySourceV1;
 pub use trajectory_head::trajectory_head_target_units_v1;
+pub use trajectory_head_campaign::TrajectoryCampaignObservationV1;
 pub use trajectory_head_mcp::trajectory_mcp_exchange_digest_v1;
 
 pub use anchored_head_campaign::AnchoredCellHeadCampaignV1;

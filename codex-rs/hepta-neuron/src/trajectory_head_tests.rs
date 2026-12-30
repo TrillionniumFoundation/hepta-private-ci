@@ -28,7 +28,7 @@ pub(crate) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-struct Echo;
+pub(crate) struct Echo;
 impl SharedEncoderDriver for Echo {
     fn encode(
         &mut self,

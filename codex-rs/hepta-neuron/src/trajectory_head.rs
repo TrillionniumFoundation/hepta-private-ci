@@ -21,6 +21,7 @@ use crate::HeadLearningErrorV1;
 use crate::HeadStatisticsV1;
 use crate::HeadTrainingRowV1;
 use crate::SharedFeatureBatchV1;
+use crate::TrajectoryCampaignObservationV1;
 use crate::anchored_head_ridge_objective_v1;
 
 pub const MAX_TRAJECTORY_HEAD_SAMPLES_V1: usize = 4_096;
@@ -66,6 +67,12 @@ pub struct TrajectoryHeadObservationV1<'a> {
     pub contract: &'a HeadLearningContractV1,
     pub features: &'a SharedFeatureBatchV1,
     pub cell_id: &'a StableId,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) enum TrajectoryHeadBindingV1<'a, 'b> {
+    FixedContract(&'a TrajectoryHeadObservationV1<'b>),
+    Campaign(&'a TrajectoryCampaignObservationV1<'b>),
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -153,6 +160,22 @@ impl TrajectoryHeadSampleV1 {
         record_digest: Digest32,
         label: &str,
     ) -> Result<Self, TrajectoryHeadErrorV1> {
+        Self::from_bound_label(
+            TrajectoryHeadBindingV1::FixedContract(observed),
+            record_digest,
+            label,
+        )
+    }
+
+    pub(crate) fn from_bound_label(
+        binding: TrajectoryHeadBindingV1<'_, '_>,
+        record_digest: Digest32,
+        label: &str,
+    ) -> Result<Self, TrajectoryHeadErrorV1> {
+        let observed = match binding {
+            TrajectoryHeadBindingV1::FixedContract(observed) => observed,
+            TrajectoryHeadBindingV1::Campaign(bound) => &bound.observation,
+        };
         use TrajectoryHeadErrorV1 as E;
         let source = observed.source;
         if [
@@ -191,7 +214,8 @@ impl TrajectoryHeadSampleV1 {
             || projection.input_digest != feature.input_digest()
             || projection.feature_digest != feature.feature_digest()
             || feature.encoder_digest() != contract.encoder_digest
-            || feature.generation() != contract.generation
+            || (matches!(binding, TrajectoryHeadBindingV1::FixedContract(_))
+                && feature.generation() != contract.generation)
         {
             return Err(E::ProjectionMismatch);
         }
@@ -231,6 +255,12 @@ impl TrajectoryHeadSampleV1 {
         ] {
             projected.update(pin.as_array());
         }
+        let projection_digest = match binding {
+            TrajectoryHeadBindingV1::FixedContract(_) => projected.finish(),
+            TrajectoryHeadBindingV1::Campaign(bound) => {
+                bound.projection_digest(projected.finish(), contract_digest)?
+            }
+        };
         Ok(Self {
             contract_digest,
             features_q24: values.to_vec(),
@@ -241,7 +271,7 @@ impl TrajectoryHeadSampleV1 {
                 action_id: action.clone(),
                 source_record_digest: record_digest,
                 action_map_digest: map.finish(),
-                projection_digest: projected.finish(),
+                projection_digest,
                 encoder_request_id: feature.request_id().clone(),
             },
         })

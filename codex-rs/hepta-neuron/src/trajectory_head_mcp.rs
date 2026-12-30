@@ -184,4 +184,4 @@ struct RpcError {
 
 #[cfg(test)]
 #[path = "trajectory_head_mcp_tests.rs"]
-mod tests;
+pub(crate) mod tests;
