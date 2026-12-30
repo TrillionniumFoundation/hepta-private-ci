@@ -1,0 +1,1142 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling proc-macro2 v1.0.106
+   Compiling shlex v1.3.0
+   Compiling quote v1.0.45
+   Compiling generic-array v0.14.7
+   Compiling hybrid-array v0.4.15
+   Compiling cc v1.2.55
+   Compiling zeroize v1.9.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling der v0.8.2
+   Compiling syn v3.0.3
+   Compiling digest v0.10.7
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.2
+   Compiling sha2-asm v0.6.4
+   Compiling spki v0.8.1
+   Compiling digest v0.11.3
+   Compiling syn v2.0.117
+   Compiling pkcs8 v0.11.0
+   Compiling signature v3.0.0
+   Compiling sha2 v0.10.9
+   Compiling subtle v2.6.1
+   Compiling ed25519 v3.0.0
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-types)
+   Compiling sha2 v0.11.0
+   Compiling serde_derive v1.0.229
+   Compiling rustix v1.1.6
+   Compiling linux-raw-sys v0.12.1
+   Compiling codex-hepta-intuition v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intuition)
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling serde v1.0.229
+   Compiling curve25519-dalek v5.1.0
+   Compiling libc v0.2.186
+   Compiling getrandom v0.4.3
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-core)
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-cognitive-types)
+   Compiling codex-hepta-wire v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-wire)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-contracts)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-neuron)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-cognitive-read)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-learning-ledger)
+   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-objective)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-prompt-registry)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-ndu)
+   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-context-compiler)
+   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-kg)
+   Compiling codex-hepta-plasticity v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-plasticity)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-prompt-optimizer)
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling tempfile v3.27.0
+   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intelligence)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.47s
+────────────
+ Nextest run ID 106c0f70-fe17-45ee-92d5-ff41a9dea2ad with nextest profile: local
+    Starting 118 tests across 4 binaries
+        PASS [   0.002s] (  1/118) codex-hepta-intelligence canonical::tests::abstention_stops_before_context_and_evaluation
+  stdout ───
+
+    running 1 test
+    test canonical::tests::abstention_stops_before_context_and_evaluation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (  2/118) codex-hepta-intelligence canonical::tests::canonical_selected_path_has_first_class_ndu_and_all_seven_owners
+  stdout ───
+
+    running 1 test
+    test canonical::tests::canonical_selected_path_has_first_class_ndu_and_all_seven_owners ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  3/118) codex-hepta-intelligence canonical::tests::continuation_tests::neural_abstention_remains_a_failure_at_the_same_boundary
+  stdout ───
+
+    running 1 test
+    test canonical::tests::continuation_tests::neural_abstention_remains_a_failure_at_the_same_boundary ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  4/118) codex-hepta-intelligence canonical::tests::continuation_tests::resume_preserves_seven_outputs_and_never_repeats_the_prefix
+  stdout ───
+
+    running 1 test
+    test canonical::tests::continuation_tests::resume_preserves_seven_outputs_and_never_repeats_the_prefix ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  5/118) codex-hepta-intelligence canonical::tests::key_rotation_and_wrong_owner_receipt_fail_closed
+  stdout ───
+
+    running 1 test
+    test canonical::tests::key_rotation_and_wrong_owner_receipt_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  6/118) codex-hepta-intelligence canonical::tests::legal_candidate_set_rejects_replay_identity_with_duplicate_semantics
+  stdout ───
+
+    running 1 test
+    test canonical::tests::legal_candidate_set_rejects_replay_identity_with_duplicate_semantics ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  7/118) codex-hepta-intelligence canonical::tests::owner_generation_change_between_call_and_publication_fails_closed
+  stdout ───
+
+    running 1 test
+    test canonical::tests::owner_generation_change_between_call_and_publication_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  8/118) codex-hepta-intelligence canonical::tests::selected_action_must_be_legal_and_have_nonzero_propensity
+  stdout ───
+
+    running 1 test
+    test canonical::tests::selected_action_must_be_legal_and_have_nonzero_propensity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (  9/118) codex-hepta-intelligence capability_snapshot::tests::absent_optional_capability_composes_without_neural_or_model_artifact
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::absent_optional_capability_composes_without_neural_or_model_artifact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 10/118) codex-hepta-intelligence capability_snapshot::tests::declaration_reordering_is_stable_but_replacement_changes_actual_plan
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::declaration_reordering_is_stable_but_replacement_changes_actual_plan ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 11/118) codex-hepta-intelligence capability_snapshot::tests::duplicate_unknown_and_wrong_owner_are_not_admitted
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::duplicate_unknown_and_wrong_owner_are_not_admitted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 12/118) codex-hepta-intelligence capability_snapshot::tests::optional_absence_keeps_existing_selection_and_hard_veto_semantics
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::optional_absence_keeps_existing_selection_and_hard_veto_semantics ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.025s] ( 13/118) codex-hepta-intelligence canonical::tests::continuation_tests::pause_expires_original_neural_window_before_neural_contact
+  stdout ───
+
+    running 1 test
+    test canonical::tests::continuation_tests::pause_expires_original_neural_window_before_neural_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.002s] ( 14/118) codex-hepta-intelligence capability_snapshot::tests::optional_add_remove_is_explicit_and_does_not_weaken_requirements
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::optional_add_remove_is_explicit_and_does_not_weaken_requirements ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 15/118) codex-hepta-intelligence capability_snapshot::tests::required_missing_and_fabricated_zero_artifact_reject
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::required_missing_and_fabricated_zero_artifact_reject ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 16/118) codex-hepta-intelligence capability_snapshot::tests::snapshot_binds_core_freshness_and_bounded_unique_requirements
+  stdout ───
+
+    running 1 test
+    test capability_snapshot::tests::snapshot_binds_core_freshness_and_bounded_unique_requirements ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 17/118) codex-hepta-intelligence cell_head_candidate::tests::count_and_typed_coordinates_are_bounded_before_indexing
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::count_and_typed_coordinates_are_bounded_before_indexing ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 18/118) codex-hepta-intelligence cell_head_candidate::tests::delta_bounds_do_not_clamp_the_parameter_and_head_range_still_applies
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::delta_bounds_do_not_clamp_the_parameter_and_head_range_still_applies ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 19/118) codex-hepta-intelligence cell_head_candidate::tests::delta_constraints_and_exact_conversion_are_required
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::delta_constraints_and_exact_conversion_are_required ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 20/118) codex-hepta-intelligence cell_head_candidate::tests::duplicate_global_id_and_duplicate_address_are_independently_rejected
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::duplicate_global_id_and_duplicate_address_are_independently_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 21/118) codex-hepta-intelligence cell_head_candidate::tests::each_original_delta_field_and_typed_address_changes_the_request_digest
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::each_original_delta_field_and_typed_address_changes_the_request_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 22/118) codex-hepta-intelligence cell_head_candidate::tests::every_semantic_row_and_parameter_kind_uses_its_declared_coordinate
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::every_semantic_row_and_parameter_kind_uses_its_declared_coordinate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 23/118) codex-hepta-intelligence cell_head_candidate::tests::exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+  stderr ───
+    HEPTA_HEAD_NUMERIC_MATERIALIZER {"base_digest":"043a15485fca1aad6ec50a50ead705d16e1e1c89ef2a4aa84adabc04137653fa","candidate_digest":"9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe","base_full_domain":true,"candidate_full_domain":false,"candidate_actual_input_succeeded":true,"action_algebraic_min_q24":-201326592,"action_algebraic_max_q24":201326592,"action_difference_bound_q24":67108864}
+    HEPTA_HEAD_CODEC_ROUNDTRIP {"generation":8,"head_digest":"9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe","bytes_hex":"68657074612e6e6575726f6e2e63656c6c2d686561642e7631000000000000001163656c6c3a6d6174657269616c697a657200000000000000087b686ec9787b9f5fe6a34149d6f457b1793761c6ac871a431a12feb61a2d8f63000000000000000200000000000000010000000001000000000000000000000600000000010000000000000000800000000000000000000000000000010000000000000000000000000000000000000000000000000000030000000000000000ffffffffffc000000000000000800000","action_logits_q24":[10485760],"value_q24":0,"uncertainty_q24":8388608,"old_batch_rejected":true}
+
+        PASS [   0.002s] ( 24/118) codex-hepta-intelligence cell_head_candidate::tests::wrong_base_wrong_generation_and_exhausted_generation_fail_closed
+  stdout ───
+
+    running 1 test
+    test cell_head_candidate::tests::wrong_base_wrong_generation_and_exhausted_generation_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 25/118) codex-hepta-intelligence cell_head_coordinate::tests::action_identity_selects_the_correct_rhs_and_keeps_other_rows_unchanged
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::action_identity_selects_the_correct_rhs_and_keeps_other_rows_unchanged ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 26/118) codex-hepta-intelligence cell_head_coordinate::tests::bias_and_weight_proposals_use_actual_single_truncation_and_full_box_limits
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::bias_and_weight_proposals_use_actual_single_truncation_and_full_box_limits ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+  stderr ───
+    HEPTA_COORDINATE_TRUNCATION {"bias_step":1,"actual_losses":[1,1],"weight_step":1,"weight_budget":8,"candidate_endpoints":[-134217728,134217728]}
+
+        PASS [   0.003s] ( 27/118) codex-hepta-intelligence cell_head_coordinate::tests::binding_rejects_substitution_and_never_relabels_old_batches
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::binding_rejects_substitution_and_never_relabels_old_batches ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 28/118) codex-hepta-intelligence cell_head_coordinate::tests::identical_moments_cannot_replace_original_rows_or_actual_integer_losses
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::identical_moments_cannot_replace_original_rows_or_actual_integer_losses ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+  stderr ───
+    HEPTA_COORDINATE_MOMENTS {"synthetic":true,"step":1,"surrogate_change":-351843720888320,"a_losses":[2,0],"b_losses":[22,24],"a_rows":"7f922dd08065ed35f01450bdf01e3cf243ccef872774739c6ba2f258d0ae19ef","b_rows":"a019036f388f2637c82fcc239135a8dc81dde7b114323ec90d4973a975921bbf","candidate":"edededc68d988b66cb32ce7510b025c813f10996fd95b38cd19fff7494d60aaa"}
+
+        PASS [   0.026s] ( 29/118) codex-hepta-intelligence cell_head_coordinate::tests::exact_optimizer_matches_direct_numerator_enumeration_with_signed_bounds
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::exact_optimizer_matches_direct_numerator_enumeration_with_signed_bounds ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+  stderr ───
+    HEPTA_COORDINATE_ENUMERATION {"cases":245,"steps_per_case":5,"direct_squared_numerator_oracle":true}
+
+        PASS [   0.003s] ( 30/118) codex-hepta-intelligence cell_head_coordinate::tests::zero_signal_zero_step_forced_worsening_and_empty_intersection_are_distinct
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::zero_signal_zero_step_forced_worsening_and_empty_intersection_are_distinct ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.201s] ( 31/118) codex-hepta-intelligence evaluated_shadow::tests::abstention_and_slow_path_are_real_decisions_without_dispatch_or_outcome
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::abstention_and_slow_path_are_real_decisions_without_dispatch_or_outcome ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.20s
+
+
+        PASS [   0.142s] ( 32/118) codex-hepta-intelligence evaluated_shadow::tests::durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.14s
+
+
+        PASS [   0.190s] ( 33/118) codex-hepta-intelligence evaluated_shadow::tests::host_failure_or_substituted_intuition_never_reaches_the_durable_stage
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::host_failure_or_substituted_intuition_never_reaches_the_durable_stage ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.19s
+
+
+        PASS [   0.595s] ( 34/118) codex-hepta-intelligence cell_head_coordinate::tests::maximum_row_count_and_both_coordinate_kinds_fit_checked_i128
+  stdout ───
+
+    running 1 test
+    test cell_head_coordinate::tests::maximum_row_count_and_both_coordinate_kinds_fit_checked_i128 ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.59s
+
+  stderr ───
+    HEPTA_COORDINATE_I128 {"bias":false,"rows":65536,"a":1180591620717411303424,"b":39614081257132168796771975168,"step":33554432,"surrogate_change":-1329227995784915872903807060280344576}
+    HEPTA_COORDINATE_I128 {"bias":true,"rows":65536,"a":18446744073709551616,"b":4951760157141521099596496896,"step":268435456,"surrogate_change":-1329227995784915872903807060280344576}
+
+        PASS [   0.159s] ( 35/118) codex-hepta-intelligence evaluated_shadow::tests::ledger_conflict_capacity_and_io_uncertainty_cannot_report_learning_recorded
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::ledger_conflict_capacity_and_io_uncertainty_cannot_report_learning_recorded ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.16s
+
+
+        PASS [   0.089s] ( 36/118) codex-hepta-intelligence evaluated_shadow::tests::old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.08s
+
+
+        PASS [   0.089s] ( 37/118) codex-hepta-intelligence evaluated_shadow::tests::segmented::bad_evaluator_signature_does_not_enter_ports_or_modify_a_segmented_journal
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::segmented::bad_evaluator_signature_does_not_enter_ports_or_modify_a_segmented_journal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.09s
+
+
+        PASS [   0.213s] ( 38/118) codex-hepta-intelligence evaluated_shadow::tests::segmented::existing_consumer_continues_after_rotation_and_replays_old_run_after_recovery
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::segmented::existing_consumer_continues_after_rotation_and_replays_old_run_after_recovery ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.21s
+
+
+        PASS [   0.805s] ( 39/118) codex-hepta-intelligence evaluated_shadow::tests::invalid_authentication_artifact_or_dataset_never_calls_any_port
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::invalid_authentication_artifact_or_dataset_never_calls_any_port ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.80s
+
+
+        PASS [   0.005s] ( 40/118) codex-hepta-intelligence ndu_snapshot::tests::binds_all_lane_fields_and_owner_digests
+  stdout ───
+
+    running 1 test
+    test ndu_snapshot::tests::binds_all_lane_fields_and_owner_digests ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 41/118) codex-hepta-intelligence ndu_snapshot::tests::expiry_and_digest_mutation_fail_closed
+  stdout ───
+
+    running 1 test
+    test ndu_snapshot::tests::expiry_and_digest_mutation_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 42/118) codex-hepta-intelligence ndu_snapshot::tests::lane_drift_is_rejected
+  stdout ───
+
+    running 1 test
+    test ndu_snapshot::tests::lane_drift_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.240s] ( 43/118) codex-hepta-intelligence evaluated_shadow::tests::tampered_product_receipt_or_expired_candidate_evidence_refuses_all_ports
+  stdout ───
+
+    running 1 test
+    test evaluated_shadow::tests::tampered_product_receipt_or_expired_candidate_evidence_refuses_all_ports ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.24s
+
+
+        PASS [   0.034s] ( 44/118) codex-hepta-intelligence ndu_stochastic_admission::tests::current_artifact_and_independent_evidence_compose_to_deny_all_admission
+  stdout ───
+
+    running 1 test
+    test ndu_stochastic_admission::tests::current_artifact_and_independent_evidence_compose_to_deny_all_admission ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.03s
+
+
+        PASS [   0.003s] ( 45/118) codex-hepta-intelligence neuron_observation::tests::converts_q24_evidence_and_resource_cost_to_group_observation
+  stdout ───
+
+    running 1 test
+    test neuron_observation::tests::converts_q24_evidence_and_resource_cost_to_group_observation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 46/118) codex-hepta-intelligence neuron_observation::tests::rejects_invalid_evidence_before_group_use
+  stdout ───
+
+    running 1 test
+    test neuron_observation::tests::rejects_invalid_evidence_before_group_use ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 47/118) codex-hepta-intelligence neuron_runtime::tests::named_product_caller_runs_through_runtime_without_extra_authority
+  stdout ───
+
+    running 1 test
+    test neuron_runtime::tests::named_product_caller_runs_through_runtime_without_extra_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 48/118) codex-hepta-intelligence objective_run::tests::authenticated_objective_is_durable_before_product_receipt_returns
+  stdout ───
+
+    running 1 test
+    test objective_run::tests::authenticated_objective_is_durable_before_product_receipt_returns ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.033s] ( 49/118) codex-hepta-intelligence ndu_stochastic_admission::tests::withdrawal_frontier_change_invalidates_previously_admitted_artifact
+  stdout ───
+
+    running 1 test
+    test ndu_stochastic_admission::tests::withdrawal_frontier_change_invalidates_previously_admitted_artifact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.03s
+
+
+        PASS [   0.003s] ( 50/118) codex-hepta-intelligence objective_run::tests::compiler_conflict_is_durably_published_without_runtime_snapshot
+  stdout ───
+
+    running 1 test
+    test objective_run::tests::compiler_conflict_is_durably_published_without_runtime_snapshot ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 51/118) codex-hepta-intelligence objective_run::tests::multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen
+  stdout ───
+
+    running 1 test
+    test objective_run::tests::multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 52/118) codex-hepta-intelligence objective_run::tests::exact_product_retry_is_idempotent_and_semantic_drift_conflicts
+  stdout ───
+
+    running 1 test
+    test objective_run::tests::exact_product_retry_is_idempotent_and_semantic_drift_conflicts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.038s] ( 53/118) codex-hepta-intelligence outcome_credit_v2::tests::credit_failure_preserves_outcome_for_exact_reconciliation
+  stdout ───
+
+    running 1 test
+    test outcome_credit_v2::tests::credit_failure_preserves_outcome_for_exact_reconciliation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.04s
+
+
+        PASS [   0.045s] ( 54/118) codex-hepta-intelligence outcome_credit_v2::tests::product_path_records_outcome_correction_then_conserved_credit
+  stdout ───
+
+    running 1 test
+    test outcome_credit_v2::tests::product_path_records_outcome_correction_then_conserved_credit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.04s
+
+
+        PASS [   0.002s] ( 55/118) codex-hepta-intelligence pipeline::tests::full_shadow_path_is_ordered_and_authority_free
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::full_shadow_path_is_ordered_and_authority_free ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 56/118) codex-hepta-intelligence pipeline::tests::invalid_budget_fails_before_any_port_call
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::invalid_budget_fails_before_any_port_call ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 57/118) codex-hepta-intelligence pipeline::tests::ledger_failure_overrides_advisory_decision
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::ledger_failure_overrides_advisory_decision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] ( 58/118) codex-hepta-intelligence outcome_credit_v2::tests::run_episode_mismatch_rejects_before_any_outcome_append
+  stdout ───
+
+    running 1 test
+    test outcome_credit_v2::tests::run_episode_mismatch_rejects_before_any_outcome_append ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.003s] ( 59/118) codex-hepta-intelligence pipeline::tests::mixed_snapshot_rejects_before_next_stage
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::mixed_snapshot_rejects_before_next_stage ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 60/118) codex-hepta-intelligence pipeline::tests::non_intuition_stage_cannot_report_an_advisory_decision
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::non_intuition_stage_cannot_report_an_advisory_decision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 61/118) codex-hepta-intelligence pipeline::tests::optional_neuron_outage_uses_bounded_fallback
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::optional_neuron_outage_uses_bounded_fallback ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 62/118) codex-hepta-intelligence pipeline::tests::persisted_receipt_rejects_dispatch_without_required_stages
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::persisted_receipt_rejects_dispatch_without_required_stages ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 63/118) codex-hepta-intelligence pipeline::tests::persisted_receipt_rejects_trace_mutation
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::persisted_receipt_rejects_trace_mutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 64/118) codex-hepta-intelligence pipeline::tests::raw_port_authority_widening_rejects_before_trusted_receipt
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::raw_port_authority_widening_rejects_before_trusted_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 65/118) codex-hepta-intelligence pipeline::tests::recomputed_digest_cannot_hide_a_missing_required_stage
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::recomputed_digest_cannot_hide_a_missing_required_stage ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 66/118) codex-hepta-intelligence pipeline::tests::required_objective_failure_is_terminal_and_receipted
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::required_objective_failure_is_terminal_and_receipted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 67/118) codex-hepta-intelligence pipeline::tests::slow_path_skips_context_and_dispatch_but_records_decision
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::slow_path_skips_context_and_dispatch_but_records_decision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 68/118) codex-hepta-intelligence pipeline::tests::trace_digest_is_deterministic_for_equal_port_receipts
+  stdout ───
+
+    running 1 test
+    test pipeline::tests::trace_digest_is_deterministic_for_equal_port_receipts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 69/118) codex-hepta-intelligence pipeline_v2::tests::abstention_does_not_dispatch_but_preserves_learning_stage
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::abstention_does_not_dispatch_but_preserves_learning_stage ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 70/118) codex-hepta-intelligence pipeline_v2::tests::absent_core_is_rejected_even_when_manifest_omits_its_requirement
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::absent_core_is_rejected_even_when_manifest_omits_its_requirement ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 71/118) codex-hepta-intelligence pipeline_v2::tests::mixed_snapshot_receipt_still_fails_existing_engine_validation
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::mixed_snapshot_receipt_still_fails_existing_engine_validation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 72/118) codex-hepta-intelligence pipeline_v2::tests::existing_stage_engine_runs_without_neural_or_model_artifacts
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::existing_stage_engine_runs_without_neural_or_model_artifacts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 73/118) codex-hepta-intelligence pipeline_v2::tests::self_consistent_wrong_owner_is_rejected_before_any_stage_call
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::self_consistent_wrong_owner_is_rejected_before_any_stage_call ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 74/118) codex-hepta-intelligence pipeline_v2::tests::optional_add_remove_changes_routing_and_versioned_receipt
+  stdout ───
+
+    running 1 test
+    test pipeline_v2::tests::optional_add_remove_changes_routing_and_versioned_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 75/118) codex-hepta-intelligence plasticity_product::tests::admission_payload_binds_current_frontiers_and_generator
+  stdout ───
+
+    running 1 test
+    test plasticity_product::tests::admission_payload_binds_current_frontiers_and_generator ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] ( 76/118) codex-hepta-intelligence plasticity_product::tests::product_writer_refuses_unanchored_nonempty_bootstrap
+  stdout ───
+
+    running 1 test
+    test plasticity_product::tests::product_writer_refuses_unanchored_nonempty_bootstrap ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.038s] ( 77/118) codex-hepta-intelligence plasticity_product_tests::anchor_commit_failure_poison_writer_after_durable_append
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::anchor_commit_failure_poison_writer_after_durable_append ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.04s
+
+
+        PASS [   0.040s] ( 78/118) codex-hepta-intelligence plasticity_product_tests::authenticated_product_path_generates_evaluates_appends_and_commits_anchor
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::authenticated_product_path_generates_evaluates_appends_and_commits_anchor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.04s
+
+
+        PASS [   0.026s] ( 79/118) codex-hepta-intelligence plasticity_product_tests::no_admissible_update_is_independently_attested_and_durably_recorded
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::no_admissible_update_is_independently_attested_and_durably_recorded ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.040s] ( 80/118) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_generator_evaluator_controller_collision
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::product_path_rejects_generator_evaluator_controller_collision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.04s
+
+
+        PASS [   0.074s] ( 81/118) codex-hepta-intelligence plasticity_product_tests::durable_v2_evaluation_digest_binds_governed_admission_context
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::durable_v2_evaluation_digest_binds_governed_admission_context ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.07s
+
+
+        PASS [   0.010s] ( 82/118) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_tampered_frontier_witness
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::product_path_rejects_tampered_frontier_witness ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.028s] ( 83/118) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_observer_evaluator_controller_collision
+  stdout ───
+
+    running 1 test
+    test plasticity_product_tests::product_path_rejects_observer_evaluator_controller_collision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.03s
+
+
+        PASS [   0.016s] ( 84/118) codex-hepta-intelligence prompt_delivery::tests::compiler_rejects_registry_and_context_model_drift
+  stdout ───
+
+    running 1 test
+    test prompt_delivery::tests::compiler_rejects_registry_and_context_model_drift ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.003s] ( 85/118) codex-hepta-intelligence prompt_delivery::tests::prompt_compilation_diagnostics_use_stable_categories
+  stdout ───
+
+    running 1 test
+    test prompt_delivery::tests::prompt_compilation_diagnostics_use_stable_categories ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.018s] ( 86/118) codex-hepta-intelligence prompt_delivery::tests::exercised_registry_payload_is_the_exact_context_attachment_input
+  stdout ───
+
+    running 1 test
+    test prompt_delivery::tests::exercised_registry_payload_is_the_exact_context_attachment_input ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.022s] ( 87/118) codex-hepta-intelligence prompt_delivery::tests::revocation_after_exercise_prevents_delivery_of_the_selected_realization
+  stdout ───
+
+    running 1 test
+    test prompt_delivery::tests::revocation_after_exercise_prevents_delivery_of_the_selected_realization ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.016s] ( 88/118) codex-hepta-intelligence prompt_pipeline::tests::attachment_refresh_rejects_time_rollback_after_compilation
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::attachment_refresh_rejects_time_rollback_after_compilation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.016s] ( 89/118) codex-hepta-intelligence prompt_pipeline::tests::exercised_portfolio_counts_final_bytes_and_requires_provider_evidence
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::exercised_portfolio_counts_final_bytes_and_requires_provider_evidence ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.017s] ( 90/118) codex-hepta-intelligence prompt_pipeline::tests::final_payload_framing_counts_against_the_real_budget
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::final_payload_framing_counts_against_the_real_budget ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.002s] ( 91/118) codex-hepta-intelligence prompt_pipeline::tests::prompt_pipeline_diagnostics_do_not_render_opaque_source_details
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::prompt_pipeline_diagnostics_do_not_render_opaque_source_details ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.017s] ( 92/118) codex-hepta-intelligence prompt_pipeline::tests::materialization_drift_after_compilation_blocks_attachment_preparation
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::materialization_drift_after_compilation_blocks_attachment_preparation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.023s] ( 93/118) codex-hepta-intelligence prompt_pipeline::tests::revocation_after_compilation_blocks_attachment_preparation
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::revocation_after_compilation_blocks_attachment_preparation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.017s] ( 94/118) codex-hepta-intelligence prompt_pipeline::tests::serialization_without_selected_prompt_bytes_fails_closed
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::serialization_without_selected_prompt_bytes_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.004s] ( 95/118) codex-hepta-intelligence tests::canonical_candidate_limit_is_enforced
+  stdout ───
+
+    running 1 test
+    test tests::canonical_candidate_limit_is_enforced ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 96/118) codex-hepta-intelligence tests::duplicate_candidate_is_rejected
+  stdout ───
+
+    running 1 test
+    test tests::duplicate_candidate_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 97/118) codex-hepta-intelligence tests::hard_veto_is_never_overridden
+  stdout ───
+
+    running 1 test
+    test tests::hard_veto_is_never_overridden ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] ( 98/118) codex-hepta-intelligence tests::highest_eligible_candidate_is_selected_without_effect_authority
+  stdout ───
+
+    running 1 test
+    test tests::highest_eligible_candidate_is_selected_without_effect_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 99/118) codex-hepta-intelligence tests::maximum_candidate_receipt_is_canonical_and_digest_complete
+  stdout ───
+
+    running 1 test
+    test tests::maximum_candidate_receipt_is_canonical_and_digest_complete ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] (100/118) codex-hepta-intelligence prompt_pipeline::tests::tokenizer_identity_and_registry_cost_drift_fail_closed
+  stdout ───
+
+    running 1 test
+    test prompt_pipeline::tests::tokenizer_identity_and_registry_cost_drift_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.01s
+
+
+        PASS [   0.002s] (101/118) codex-hepta-intelligence tests::no_eligible_candidate_abstains
+  stdout ───
+
+    running 1 test
+    test tests::no_eligible_candidate_abstains ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (102/118) codex-hepta-intelligence topology_canary_product::tests::payload_binds_every_caller_asserted_canary_fact
+  stdout ───
+
+    running 1 test
+    test topology_canary_product::tests::payload_binds_every_caller_asserted_canary_fact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (103/118) codex-hepta-intelligence vertical_tests::candidate_outside_compiled_legal_actions_fails_closed
+  stdout ───
+
+    running 1 test
+    test vertical_tests::candidate_outside_compiled_legal_actions_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (104/118) codex-hepta-intelligence vertical_tests::objective_soft_dimensions_must_bind_the_ndu_profile
+  stdout ───
+
+    running 1 test
+    test vertical_tests::objective_soft_dimensions_must_bind_the_ndu_profile ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (105/118) codex-hepta-intelligence vertical_tests::omitted_cognitive_read_evidence_fails_closed
+  stdout ───
+
+    running 1 test
+    test vertical_tests::omitted_cognitive_read_evidence_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (106/118) codex-hepta-intelligence vertical_tests::selected_objective_profile_digest_cannot_be_replaced
+  stdout ───
+
+    running 1 test
+    test vertical_tests::selected_objective_profile_digest_cannot_be_replaced ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (107/118) codex-hepta-intelligence vertical_tests::tampered_read_evidence_binding_fails_before_context_compilation
+  stdout ───
+
+    running 1 test
+    test vertical_tests::tampered_read_evidence_binding_fails_before_context_compilation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (108/118) codex-hepta-intelligence vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority
+  stdout ───
+
+    running 1 test
+    test vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.021s] (109/118) codex-hepta-intelligence topology_product::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record
+  stdout ───
+
+    running 1 test
+    test topology_product::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.02s
+
+
+        PASS [   0.002s] (110/118) codex-hepta-intelligence::cell_circuit_route a_tie_or_uncertainty_selects_the_abstention_edge_without_a_child_call
+  stdout ───
+
+    running 1 test
+    test a_tie_or_uncertainty_selects_the_abstention_edge_without_a_child_call ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (111/118) codex-hepta-intelligence vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering
+  stdout ───
+
+    running 1 test
+    test vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (112/118) codex-hepta-intelligence::cell_circuit_route equal_features_do_not_rebind_a_decision_to_a_different_cell_roster
+  stdout ───
+
+    running 1 test
+    test equal_features_do_not_rebind_a_decision_to_a_different_cell_roster ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (113/118) codex-hepta-intelligence::cell_circuit_route greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_uncertainty
+  stdout ───
+
+    running 1 test
+    test greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_uncertainty ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (114/118) codex-hepta-intelligence::cell_circuit_route native_logits_select_distinct_children_and_preserve_the_input_binding
+  stdout ───
+
+    running 1 test
+    test native_logits_select_distinct_children_and_preserve_the_input_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (115/118) codex-hepta-intelligence::cell_circuit_route route_definition_rejects_duplicate_ids_and_incompatible_children
+  stdout ───
+
+    running 1 test
+    test route_definition_rejects_duplicate_ids_and_incompatible_children ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (116/118) codex-hepta-intelligence::cell_circuit_route unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved
+  stdout ───
+
+    running 1 test
+    test unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (117/118) codex-hepta-intelligence::lane_f_shadow_vertical lane_f_native_shadow_vertical_closes_without_effect_authority
+  stdout ───
+
+    running 1 test
+    test lane_f_native_shadow_vertical_closes_without_effect_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+        PASS [   0.060s] (118/118) codex-hepta-intelligence::intuition_frozen_qualification frozen_model_and_data_produce_signed_current_generation_policy_decision
+  stdout ───
+
+    running 1 test
+    test frozen_model_and_data_produce_signed_current_generation_policy_decision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+────────────
+     Summary [   1.872s] 118 tests run: 118 passed, 0 skipped

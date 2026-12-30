@@ -11,6 +11,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+pub(crate) const CELL_COMPATIBILITY_BUNDLE_DOMAIN_V1: &[u8] =
+    b"hepta.cell.compatibility-bundle.v1\0";
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellBundleComponentsV1 {
     pub base: Digest32,
@@ -69,6 +72,11 @@ impl Error for CellBundleError {}
 
 impl CellCompatibilityBundleV1 {
     pub fn digest(&self) -> Result<Digest32, CellBundleError> {
+        Ok(Digest32::of_bytes(&self.canonical_bytes()?))
+    }
+
+    /// Exact preimage of the original V1 digest; no authority is conferred.
+    pub fn canonical_bytes(&self) -> Result<Vec<u8>, CellBundleError> {
         let c = &self.components;
         let required = [
             c.base,
@@ -94,7 +102,7 @@ impl CellCompatibilityBundleV1 {
         if self.training_lineage.is_some() != self.rollback_predecessor.is_some() {
             return Err(CellBundleError::MissingLineage);
         }
-        let mut bytes = b"hepta.cell.compatibility-bundle.v1\0".to_vec();
+        let mut bytes = CELL_COMPATIBILITY_BUNDLE_DOMAIN_V1.to_vec();
         append_id(&mut bytes, &self.artifact_id);
         bytes.extend_from_slice(&self.generation.get().to_be_bytes());
         for digest in required {
@@ -122,7 +130,7 @@ impl CellCompatibilityBundleV1 {
                 return Err(CellBundleError::WrongPredecessor);
             }
         }
-        Ok(Digest32::of_bytes(&bytes))
+        Ok(bytes)
     }
 }
 

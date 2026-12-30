@@ -1,0 +1,30 @@
+{
+  "fix": {
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron",
+      "--locked",
+      "--offline",
+      "--allow-no-vcs"
+    ],
+    "exit_code": 0,
+    "source_changes": [],
+    "warning_free": false,
+    "note": "Existing warnings in integration/unit tests are retained; no claim of a clean lint baseline."
+  },
+  "format": {
+    "command": [
+      "just",
+      "fmt"
+    ],
+    "working_directory": "/workspace/scratch/0a2cda146d50/hepta-private-ci/codex-rs",
+    "exit_code": 0,
+    "log": "fmt.log",
+    "stdout_stderr_empty": true
+  },
+  "changed_since_test": [],
+  "tests_rerun_after_fix_or_fmt": false,
+  "final_file_count": 254
+}

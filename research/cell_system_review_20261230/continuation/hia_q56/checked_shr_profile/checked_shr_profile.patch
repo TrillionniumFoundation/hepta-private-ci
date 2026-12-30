@@ -1,0 +1,158 @@
+--- a/hepta/hia_safe_core.py
++++ b/hepta/hia_safe_core.py
+@@ -42,6 +42,8 @@
+ ARTIFACT_PROFILE_V2 = "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v2"
+ PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.x86_64.v3"
+ ARTIFACT_PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.supplied-elf.x86_64.v3"
++PROFILE_U64_SHR = "hia.safe-core.unsigned-acyclic-u64-shr.x86_64.research-v1"
++ARTIFACT_PROFILE_U64_SHR = "hia.safe-core.unsigned-acyclic-u64-shr.supplied-elf.x86_64.research-v1"
+ LEAF_ARTIFACT_PROFILE = "hia.safe-core.pure-u8-scalar-leaf.supplied-elf.x86_64.v1"
+ LEAF_IMMEDIATE_POLICY = "hia.safe-core.pure-u8-scalar-leaf.immediate-alu.v1"
+ LEAF_IMMEDIATE_ARTIFACT_PROFILE = "hia.safe-core.pure-u8-scalar-leaf.immediate-alu.supplied-elf.x86_64.v1"
+@@ -72,6 +74,8 @@
+ WORD_MEMORY = {"buffer.load.u64.le": (False, "little"), "buffer.load.u64.be": (False, "big"),
+                "buffer.store.u64.le": (True, "little"), "buffer.store.u64.be": (True, "big")}
+ OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
++# Research profile 4 is opt-in; old profile inventories stay unchanged.
++OPERATIONS_U64_SHR = OPERATIONS | {"int.shr.checked"}
+ SCALAR_CALL_OPERATIONS = OPERATIONS - {"buffer.len", "buffer.load", "buffer.store"}
+ LIMITS = {
+     "functions": 1, "blocks": 16, "operations": 64, "abi_argument_words": 6,
+@@ -172,11 +176,12 @@
+ 
+ 
+ def _profile_configuration(profile_version):
+-    require(type(profile_version) is int and profile_version in (1, 2, 3),
+-            "Safe Core profile_version must be exactly 1, 2 or 3")
++    require(type(profile_version) is int and profile_version in (1, 2, 3, 4),
++            "Safe Core profile_version must be exactly 1, 2, 3 or research 4")
+     return {1: (PROFILE, ARTIFACT_PROFILE, WIDTHS),
+             2: (PROFILE_V2, ARTIFACT_PROFILE_V2, WIDTHS_V2),
+-            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2)}[profile_version]
++            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2),
++            4: (PROFILE_U64_SHR, ARTIFACT_PROFILE_U64_SHR, WIDTHS)}[profile_version]
+ 
+ 
+ def _profile(checked, image=None, *, foreign_buffer_exports=(), profile_version=1):
+@@ -213,10 +218,14 @@
+     for block in blocks.values():
+         types.extend(p["type"] for p in block["params"])
+         for op in block["ops"]:
+-            require(op["op"] in (OPERATIONS_V3 if profile_version == 3 else OPERATIONS),
++            require(op["op"] in (OPERATIONS_U64_SHR if profile_version == 4 else
++                                 OPERATIONS_V3 if profile_version == 3 else OPERATIONS),
+                     "operation lies outside Safe Core: " + op["op"])
+             require(op["op"] != "int.cast" or op["attrs"]["mode"] == "wrap" or profile_version in (2, 3),
+                     "checked casts are outside Safe Core v1")
++            if op["op"] == "int.shr.checked":
++                require(op["out"][0]["type"] == "u64",
++                        "research checked SHR requires exact u64 operands")
+             types.extend(p["type"] for p in op["out"])
+     require(all(t in widths or t in LOANS for t in types), "type lies outside Safe Core")
+     visiting, done = set(), set()
+@@ -448,7 +457,9 @@
+ 
+ 
+ class _Theory:
+-    def __init__(self, z, timeout_ms, *, widths=WIDTHS):
++    def __init__(self, z, timeout_ms, *, widths=WIDTHS, u64_checked_shr=False):
++        require(type(u64_checked_shr) is bool, "explicit checked SHR model required")
++        self.u64_checked_shr = u64_checked_shr
+         self.z, self.ctx = z, z.Context()
+         self.widths = dict(widths)
+         self.started = time.monotonic()
+@@ -515,6 +526,12 @@
+                     value = self.normalized(a + b if name.startswith("int.add.") else a - b, typ)
+                     if name.endswith("checked"):
+                         trap = z.ULT(value, a) if name.startswith("int.add.") else z.ULT(a, b)
++                elif name == "int.shr.checked":
++                    require(self.u64_checked_shr and typ == "u64",
++                            "checked SHR requires the explicit u64 research model")
++                    # Core checks the original count before any CPU masking.
++                    trap = z.UGE(args[1], self.bv(64))
++                    value = z.LShR(args[0], args[1])
+                 elif name == "int.mul.wrap":
+                     value = self.normalized(args[0] * args[1], typ)
+                 elif name in ("bit.and", "bool.and", "bit.or", "bool.or", "bit.xor"):
+@@ -710,14 +727,15 @@
+     if query_directory is not None:
+         retained = Path(query_directory).absolute()
+         retained.mkdir(parents=False, exist_ok=False)
+-    t = _Theory(z, timeout_ms, widths=widths)
++    t = _Theory(z, timeout_ms, widths=widths, u64_checked_shr=profile_version == 4)
+     t.arguments(fn)
+     extent = None if not foreign_buffer_exports else foreign_buffer_exports[0][1]
+     reference = t.reference(fn, blocks, extent)
+     machine = Executor(t, binding, t.words, t.loan, selfhost_scalar_forms=selfhost_scalar or hia_source_calls,
+                        word_memory_forms=profile_version == 3, acyclic_scalar_calls=scalar_calls,
+                        selfhost_u32_forms=hia_source_u32_calls,
+-                       selfhost_u32_arithmetic_forms=hia_source_u32_calls)
++                       selfhost_u32_arithmetic_forms=hia_source_u32_calls,
++                       u64_checked_shr_forms=profile_version == 4)
+     if leaf:
+         _leaf_machine_profile(machine, binding, scalar_instruction_profile=scalar_instruction_profile)
+     observed = machine.run()
+--- a/hepta/hia_safe_core_x64.py
++++ b/hepta/hia_safe_core_x64.py
+@@ -28,7 +28,7 @@
+ 
+ 
+ def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
+-           selfhost_u32_arithmetic_forms=False):
++           selfhost_u32_arithmetic_forms=False, u64_checked_shr_forms=False):
+     """Decode complete bytes, including unreachable code, with exact boundaries."""
+     require(type(data) is bytes and 0 < len(data) <= 65536, "machine text budget exceeded")
+     require(type(selfhost_scalar_forms) is bool, "explicit instruction profile required")
+@@ -38,6 +38,7 @@
+     require(type(selfhost_u32_arithmetic_forms) is bool and
+             (not selfhost_u32_arithmetic_forms or selfhost_u32_forms),
+             "u32 arithmetic requires its separate explicit normalization and arithmetic profiles")
++    require(type(u64_checked_shr_forms) is bool, "explicit u64 SHR instruction profile required")
+     result, pc = {}, 0
+     while pc < len(data):
+         begin, rex = pc, None
+@@ -177,6 +178,11 @@
+                     "unreviewed immediate ALU instruction")
+             immediate = int.from_bytes(take(4 if opcode == 0x81 else 1), "little", signed=True)
+             op, args = "immediate_alu", ({0: "add", 1: "or", 4: "and", 5: "sub", 6: "xor", 7: "cmp"}[group], rm, immediate)
++        elif u64_checked_shr_forms and opcode == 0xd3:
++            mode, reg, rm, disp, group = modrm()
++            require(wide and mode == 3 and high_r == 0 and group == 5,
++                    "only 64-bit register logical SHR by CL is admitted")
++            op, args = "shr_cl", (rm,)
+         elif opcode == 0xc1:
+             mode, reg, rm, disp, group = modrm()
+             count = take(1)[0]
+@@ -223,11 +229,12 @@
+ 
+     def __init__(self, theory, binding, words, loan, *, selfhost_scalar_forms=False,
+                  word_memory_forms=False, acyclic_scalar_calls=False, selfhost_u32_forms=False,
+-                 selfhost_u32_arithmetic_forms=False):
++                 selfhost_u32_arithmetic_forms=False, u64_checked_shr_forms=False):
+         self.t, self.z, self.ctx = theory, theory.z, theory.ctx
+         self.code = decode(binding["text"], selfhost_scalar_forms=selfhost_scalar_forms,
+                            word_memory_forms=word_memory_forms, selfhost_u32_forms=selfhost_u32_forms,
+-                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms)
++                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms,
++                           u64_checked_shr_forms=u64_checked_shr_forms)
+         self.word_memory_forms = word_memory_forms
+         require(type(acyclic_scalar_calls) is bool, "explicit scalar-call instruction profile required")
+         self.acyclic_scalar_calls = acyclic_scalar_calls
+@@ -418,6 +425,17 @@
+                     self.alu(state, args[0], args[1], self.value(args[2]))
+                 elif op == "not":
+                     regs[args[0]] = ~regs[args[0]]
++                elif op == "shr_cl":
++                    register = args[0]
++                    # Read both old operands before writing, including RCX.
++                    old, count = regs[register], regs[1] & self.value(63)
++                    result = z.LShR(old, count)
++                    zero = count == 0
++                    state.flags = {
++                        "zf": z.If(zero, state.flags["zf"], result == 0),
++                        "cf": z.If(zero, state.flags["cf"],
++                                   (z.LShR(old, count - self.value(1)) & self.value(1)) != 0)}
++                    regs[register] = z.simplify(result)
+                 elif op in ("shl", "shr"):
+                     register, count = args
+                     if count:

@@ -16,6 +16,9 @@ use codex_hepta_types::AuthorityPosture;
 use pretty_assertions::assert_eq;
 use std::cell::Cell;
 
+#[path = "cell_hcsn_journal_tests.rs"]
+mod hcsn;
+
 const Q: i64 = 1 << 24;
 type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, TemporalTraceConfigV1>;
 

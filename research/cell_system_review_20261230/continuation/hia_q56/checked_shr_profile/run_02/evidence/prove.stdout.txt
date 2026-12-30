@@ -1,0 +1,18 @@
+{"name": "dynamic_shr", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "legacy_v1_rejects_shr", "status": "unsupported", "expected": "unsupported", "matches_expected": true, "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.shr.checked"}
+{"name": "legacy_v2_rejects_shr", "status": "unsupported", "expected": "unsupported", "matches_expected": true, "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.shr.checked"}
+{"name": "research_rejects_u32_shr", "status": "unsupported", "expected": "unsupported", "matches_expected": true, "reason": "E_HIA_SAFE_CORE: research checked SHR requires exact u64 operands"}
+{"name": "research_rejects_div", "status": "unsupported", "expected": "unsupported", "matches_expected": true, "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.div.checked"}
+{"name": "deleted_count_guard", "status": "refuted", "expected": "refuted", "matches_expected": true, "counterexample": {"abi_words": [18446742974197923584, 72], "initial_rsp": 9223372036854775816, "obligation": "core_to_final_image_return_abort_and_caller_bytes"}, "reason": "E_HIA_SAFE_CORE: core_to_final_image_return_abort_and_caller_bytes: sat"}
+{"name": "arithmetic_shift_opcode", "status": "unsupported", "expected": "unsupported", "matches_expected": true, "reason": "E_HIA_SAFE_CORE_MACHINE: only 64-bit register logical SHR by CL is admitted"}
+{"name": "zero_count_zf_preserved", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "zero_count_zf_clobbered", "status": "refuted", "expected": "refuted", "matches_expected": true, "counterexample": {"abi_words": [18446744073709551615], "initial_rsp": 9223372036854775816, "obligation": "core_to_final_image_return_abort_and_caller_bytes"}, "reason": "E_HIA_SAFE_CORE: core_to_final_image_return_abort_and_caller_bytes: sat"}
+{"name": "zero_count_cf_preserved", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "zero_count_cf_clobbered", "status": "refuted", "expected": "refuted", "matches_expected": true, "counterexample": {"abi_words": [0], "initial_rsp": 9223372036854775816, "obligation": "core_to_final_image_return_abort_and_caller_bytes"}, "reason": "E_HIA_SAFE_CORE: core_to_final_image_return_abort_and_caller_bytes: sat"}
+{"name": "carry_count_1", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "carry_count_63", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "carry_wrong_last_bit", "status": "refuted", "expected": "refuted", "matches_expected": true, "counterexample": {"abi_words": [1], "initial_rsp": 9223372036854775816, "obligation": "core_to_final_image_return_abort_and_caller_bytes"}, "reason": "E_HIA_SAFE_CORE: core_to_final_image_return_abort_and_caller_bytes: sat"}
+{"name": "rcx_alias_old_count", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "rcx_alias_late_count", "status": "refuted", "expected": "refuted", "matches_expected": true, "counterexample": {"abi_words": [18014398264668855328], "initial_rsp": 9223372036854775816, "obligation": "core_to_final_image_return_abort_and_caller_bytes"}, "reason": "E_HIA_SAFE_CORE: core_to_final_image_return_abort_and_caller_bytes: sat"}
+{"name": "frozen_mul", "status": "proved", "expected": "proved", "matches_expected": true}
+{"name": "frozen_boundary", "status": "proved", "expected": "proved", "matches_expected": true}

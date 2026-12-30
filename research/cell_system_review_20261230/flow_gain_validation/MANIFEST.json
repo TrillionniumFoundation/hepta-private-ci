@@ -1,0 +1,100 @@
+{
+  "failed_attempt": "flow_gain_validation/run_01/FAILURE.json",
+  "files": [
+    {
+      "bytes": 12895,
+      "path": "HCSN_CASCADE_REVIEW.md",
+      "sha256": "eb3b9032b45168f85e84a48209ef91a543bb7e906f56bd6df21aed08fc664636"
+    },
+    {
+      "bytes": 35982,
+      "path": "HCSN_FLOW_GAIN_DERIVATION.md",
+      "sha256": "dbddb38dded8c03596cea0f9cb5278a443e1061a7d28a14a9308174bfd433200"
+    },
+    {
+      "path": "flow_gain_validation/DISPLAY_CORRECTION.json",
+      "bytes": 625,
+      "sha256": "591eaa8392b6ba3df46ddd12c3dc5bbda5e5f29876462ce6a62fa140720ea875"
+    },
+    {
+      "path": "flow_gain_validation/DISPLAY_CORRECTION.patch",
+      "bytes": 2143,
+      "sha256": "1c51e7a6c59596827ae0f14122c1999546da92344ee5a1f06265b3bd3d0a4b6b"
+    },
+    {
+      "bytes": 2615,
+      "path": "flow_gain_validation/README.md",
+      "sha256": "79a1fae0664f8185768e8102f85325f25cdcb873f5b65c961565c66fb972e454"
+    },
+    {
+      "bytes": 33150,
+      "path": "flow_gain_validation/cascade_fraction/EXACT_CASES.jsonl.gz",
+      "sha256": "42edac18f180bbbd932706c2a342c7778a04b2550814c8804726186f18d3d551"
+    },
+    {
+      "bytes": 7227,
+      "path": "flow_gain_validation/cascade_fraction/RESULT.json",
+      "sha256": "893eea4deff56d0ad6dd16e68e0551151c696e2b0fd8d2653426fedcd620bf56"
+    },
+    {
+      "bytes": 8082,
+      "path": "flow_gain_validation/check_cascade_fraction.py",
+      "sha256": "d9769c8acb4355427ee832a947794f215ba73a2cbbd0949a44d7286a410c5d75"
+    },
+    {
+      "bytes": 701,
+      "path": "flow_gain_validation/run_01/FAILURE.json",
+      "sha256": "5b31f1df722b3caa195da3dc5fcde295555a6b2654df3c6b8a172ef270a4574d"
+    },
+    {
+      "bytes": 667,
+      "path": "flow_gain_validation/run_01/STDERR.log",
+      "sha256": "1106a035204eda640a67ccd55c881e277dd02f795fadf956134e91f8334f31a8"
+    },
+    {
+      "bytes": 26492,
+      "path": "flow_gain_validation/run_02/CASES.jsonl.gz",
+      "sha256": "c1bae9e5ad300ebb799616182879dc7f2bc284b662e8ea8b638c605ee3aad4b8"
+    },
+    {
+      "bytes": 5760,
+      "path": "flow_gain_validation/run_02/RESULT.json",
+      "sha256": "4826a3f1e2310e6d875830a27ee30ba6482b39763f9ea9d6d98b49d84b268d24"
+    },
+    {
+      "bytes": 4854,
+      "path": "flow_gain_validation/source_reference/config.py.txt",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "bytes": 13012,
+      "path": "flow_gain_validation/source_reference/model.py.txt",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "bytes": 20159,
+      "path": "flow_gain_validation/validate_flow_gain.py",
+      "sha256": "8bf26e8c879baf609961d588ae985e0114822e8dc7c3da9103ec4d777264afff"
+    }
+  ],
+  "original_run_02_unchanged": true,
+  "passed_runs": [
+    "flow_gain_validation/run_02/RESULT.json",
+    "flow_gain_validation/cascade_fraction/RESULT.json"
+  ],
+  "revision": 4,
+  "schema": "hepta.hcsn.flow-gain-delivery.v1",
+  "scope": "public mathematical derivation plus independent scalar and exact cascade-comparison validation; no production changes",
+  "source_commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+  "tests_repeated_during_delivery_check": false,
+  "total_bytes": 174364,
+  "display_qualification": {
+    "schema": "hepta.flow-gain.display-qualification.v1",
+    "previous_report_sha256": "56bdc682f52cb90ff42e967d2c086c4fdb5d68b5a2609cc5be397e9705e6b489",
+    "current_report_sha256": "dbddb38dded8c03596cea0f9cb5278a443e1061a7d28a14a9308174bfd433200",
+    "previous_manifest_sha256": "295a312291aa350ed0bd899483d5cbbab8cba6ed306422c62ef0085fd1616e72",
+    "change": "Two numerical display sentences now explicitly approximate; exact formulas, source and all run artifacts unchanged",
+    "reason": "Independent final scientific review: nearest display decimal is not automatically an upward admissible bound",
+    "tests_repeated": 0
+  }
+}

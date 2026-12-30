@@ -12,10 +12,12 @@ use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::CellDecisionReceiptV1;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellInferenceReadbackPortV1;
+use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellPreparedDispatchV1;
 use codex_hepta_neuron::CellStepInputV1;
 use codex_hepta_neuron::NeuronModelError;
+use codex_hepta_neuron::SparseConfig;
 
 use super::SequenceReaderHostErrorV2;
 use super::SequenceReaderHostOutcomeV2;
@@ -32,13 +34,13 @@ use crate::neuron_microbatch::recover_neuron_feature_v2;
 /// Already selected source/profile, ordinary Assigned owner and opaque Cell
 /// preparation. The attempt file follows E's independent-open/stable-path
 /// contract; resources retain their supplied sample semantics across the await.
-pub struct CellSequenceDispatchV1<'a, 'source> {
+pub struct CellSequenceDispatchV1<'a, 'source, K: CellKernelV1 = SparseConfig> {
     pub reader: &'a CellSequenceReaderV1<'source>,
     pub context: &'a SequenceReaderPlanContextV1,
     pub control: &'a mut DurableInferenceControl,
     pub attempt_file: File,
     pub resources: NeuronHostResourceSampleV1,
-    pub prepared: CellPreparedDispatchV1,
+    pub prepared: CellPreparedDispatchV1<K>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -58,15 +60,27 @@ impl fmt::Display for CellSequenceBridgeErrorV1 {
 impl std::error::Error for CellSequenceBridgeErrorV1 {}
 
 impl SequenceReaderHostV2 {
+    /// Dispatch the original Sparse population, including explicit `<W>` calls.
+    /// Other checkpoint types use `dispatch_prepared_cell_with_kernel`.
+    pub async fn dispatch_prepared_cell<W: AnchorWitnessStore>(
+        &mut self,
+        run: &mut CellPopulationRunV1<W>,
+        dispatch: CellSequenceDispatchV1<'_, '_>,
+        clock_micros: impl FnMut() -> u64,
+    ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
+        self.dispatch_prepared_cell_with_kernel(run, dispatch, clock_micros)
+            .await
+    }
+
     /// Dispatch only a fresh opaque preparation. The host supplies the SAME
     /// original Cell clock epoch after reopening. Cancellation during issuer
     /// await retains witnessed Cell pending(queue=None) and E's durable fence.
     /// A lost queue sample is never synthesized on recovery. No await occurs
     /// between the actual backend boundary and recording its original sample.
-    pub async fn dispatch_prepared_cell<W: AnchorWitnessStore>(
+    pub async fn dispatch_prepared_cell_with_kernel<W: AnchorWitnessStore, K: CellKernelV1>(
         &mut self,
-        run: &mut CellPopulationRunV1<W>,
-        dispatch: CellSequenceDispatchV1<'_, '_>,
+        run: &mut CellPopulationRunV1<W, K>,
+        dispatch: CellSequenceDispatchV1<'_, '_, K>,
         mut clock_micros: impl FnMut() -> u64,
     ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
         let CellSequenceDispatchV1 {
@@ -141,9 +155,14 @@ impl SequenceReaderHostV2 {
             return Err(CellSequenceBridgeErrorV1::Cell(error));
         }
         match outcome.map_err(CellSequenceBridgeErrorV1::Host)? {
-            SequenceReaderHostOutcomeV2::Executed(_) => {
-                self.recover_cell_step(run, reader, context, control, input, clock_micros)
-            }
+            SequenceReaderHostOutcomeV2::Executed(_) => self.recover_cell_step_with_kernel(
+                run,
+                reader,
+                context,
+                control,
+                input,
+                clock_micros,
+            ),
             SequenceReaderHostOutcomeV2::Recovered(_)
             | SequenceReaderHostOutcomeV2::ReconcileOnly => {
                 Err(CellSequenceBridgeErrorV1::ReconcileOnly)
@@ -151,13 +170,27 @@ impl SequenceReaderHostV2 {
         }
     }
 
+    /// Recover the original Sparse population, including explicit `<W>` calls.
+    /// Other checkpoint types use `recover_cell_step_with_kernel`.
+    pub fn recover_cell_step<W: AnchorWitnessStore>(
+        &self,
+        run: &mut CellPopulationRunV1<W>,
+        reader: &CellSequenceReaderV1<'_>,
+        context: &SequenceReaderPlanContextV1,
+        control: &DurableInferenceControl,
+        input: CellStepInputV1,
+        clock_micros: impl FnMut() -> u64,
+    ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
+        self.recover_cell_step_with_kernel(run, reader, context, control, input, clock_micros)
+    }
+
     /// Read ONLY original control+worker facts, then use the unmodified Cell
     /// recover/decide/commit. Exact completed Cell retries return their receipt
     /// without touching source, issuer, worker or clock. None/unknown remains
     /// pending; this function cannot acquire, execute, reset or change cohorts.
-    pub fn recover_cell_step<W: AnchorWitnessStore>(
+    pub fn recover_cell_step_with_kernel<W: AnchorWitnessStore, K: CellKernelV1>(
         &self,
-        run: &mut CellPopulationRunV1<W>,
+        run: &mut CellPopulationRunV1<W, K>,
         reader: &CellSequenceReaderV1<'_>,
         context: &SequenceReaderPlanContextV1,
         control: &DurableInferenceControl,

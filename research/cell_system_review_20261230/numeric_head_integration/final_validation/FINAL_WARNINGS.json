@@ -1,0 +1,1018 @@
+{
+  "raw_log": "final-scoped-fix.log",
+  "raw_log_sha256": "418b9be1bf0290ef86f170982ea2120a637091191b8587017a3bfa4f46dcea62",
+  "scope": "Observed emitted warning headers, possibly repeated across targets; not a count of distinct defects",
+  "diagnostic_header_count": 106,
+  "unique_messages": {
+    "patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph": 1,
+    "unexpected `cfg` condition value: `bench`": 1,
+    "hiding a lifetime that's elided elsewhere is confusing": 12,
+    "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended": 23,
+    "use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead": 1,
+    "use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead": 1,
+    "use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component": 1,
+    "use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead": 1,
+    "use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead": 1,
+    "use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component": 1,
+    "use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead": 1,
+    "use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead": 1,
+    "use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead": 1,
+    "use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead": 1,
+    "use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead": 1,
+    "use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead": 1,
+    "use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead": 1,
+    "use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead": 1,
+    "use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead": 1,
+    "use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead": 1,
+    "use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead": 1,
+    "unexpected `cfg` condition name: `fuzzing`": 1,
+    "constant `JSON_RPC_BODY_PREVIEW_LEN` is never used": 1,
+    "function `json_rpc_body_preview` is never used": 1,
+    "function `json_rpc_parse_error_message` is never used": 1,
+    "function `legacy_discover_response` is never used": 1,
+    "function `validate_custom_header` is never used": 1,
+    "function `extract_scope_from_header` is never used": 1,
+    "associated function `new` is never used": 2,
+    "function `bounded_sse_stream` is never used": 1,
+    "function `read_restart_journal` is never used": 1,
+    "function `restore_window` is never used": 1,
+    "methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used": 1,
+    "function `reset_slot_restart_budget` is never used": 1,
+    "fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read": 1,
+    "very complex type used. Consider factoring parts into `type` definitions": 1,
+    "this call to `clone` can be replaced with `std::slice::from_ref`": 1,
+    "field `handle` is never read": 1,
+    "methods `submit_parameter` and `submit_topology` are never used": 1,
+    "methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used": 1,
+    "this function has too many arguments (9/7)": 3,
+    "this function has too many arguments (10/7)": 1,
+    "large size difference between variants": 3,
+    "the `Err`-variant returned from this function is very large": 2,
+    "used `expect()` on a `Result` value": 7,
+    "this function has too many arguments (8/7)": 3,
+    "method `learning` is never used": 1,
+    "variant `NeverReturns` is never constructed": 1,
+    "variant `ReadOnly` is never constructed": 2,
+    "used `expect()` on an `Option` value": 2,
+    "fields `identity` and `registry` are never read": 1,
+    "methods `admit_next` and `learning` are never used": 1,
+    "type `intuition_policy::shared_terminal_runtime_tests::support::Signing` is more private than the item `intuition_policy::shared_terminal_runtime_tests::support::Fixture::signing`": 1,
+    "function `revalidate` is never used": 1,
+    "function `read_with_retrieval_context` is never used": 1,
+    "function `now_ms` is never used": 1,
+    "avoid using `collect()` when not needed": 1
+  },
+  "warnings": [
+    {
+      "log_line": 2,
+      "message": "patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph",
+      "source_location": null
+    },
+    {
+      "log_line": 603,
+      "message": "unexpected `cfg` condition value: `bench`",
+      "source_location": {
+        "path": "third_party/x25519-dalek-2.0.1-curve5/src/lib.rs",
+        "line": 18,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 645,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/i18n-config-0.4.8/src/lib.rs",
+        "line": 144,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 663,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/i18n-config-0.4.8/src/lib.rs",
+        "line": 155,
+        "column": 26
+      }
+    },
+    {
+      "log_line": 749,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 204,
+        "column": 55
+      }
+    },
+    {
+      "log_line": 757,
+      "message": "use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 208,
+        "column": 52
+      }
+    },
+    {
+      "log_line": 763,
+      "message": "use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 209,
+        "column": 35
+      }
+    },
+    {
+      "log_line": 769,
+      "message": "use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 211,
+        "column": 42
+      }
+    },
+    {
+      "log_line": 775,
+      "message": "use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 217,
+        "column": 53
+      }
+    },
+    {
+      "log_line": 781,
+      "message": "use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 218,
+        "column": 35
+      }
+    },
+    {
+      "log_line": 787,
+      "message": "use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 220,
+        "column": 43
+      }
+    },
+    {
+      "log_line": 793,
+      "message": "use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 231,
+        "column": 52
+      }
+    },
+    {
+      "log_line": 799,
+      "message": "use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 232,
+        "column": 35
+      }
+    },
+    {
+      "log_line": 805,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 272,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 811,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 274,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 817,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 276,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 823,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 277,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 829,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 279,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 835,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 281,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 841,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 283,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 847,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 286,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 853,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 294,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 859,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 296,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 865,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 298,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 871,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 300,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 877,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 302,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 883,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 304,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 889,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 306,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 895,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 313,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 901,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 315,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 907,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 317,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 913,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 319,
+        "column": 13
+      }
+    },
+    {
+      "log_line": 919,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 321,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 925,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 323,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 931,
+      "message": "use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 325,
+        "column": 23
+      }
+    },
+    {
+      "log_line": 940,
+      "message": "use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 210,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 946,
+      "message": "use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 211,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 952,
+      "message": "use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 212,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 958,
+      "message": "use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 213,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 964,
+      "message": "use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 219,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 970,
+      "message": "use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 220,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 976,
+      "message": "use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 221,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 982,
+      "message": "use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 233,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 988,
+      "message": "use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead",
+      "source_location": {
+        "path": "third_party/sqlx-sqlite-0.9.0/src/types/time.rs",
+        "line": 234,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 996,
+      "message": "unexpected `cfg` condition name: `fuzzing`",
+      "source_location": {
+        "path": "third_party/age-0.11.5-i18n/src/lib.rs",
+        "line": 452,
+        "column": 7
+      }
+    },
+    {
+      "log_line": 1105,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 708,
+        "column": 29
+      }
+    },
+    {
+      "log_line": 1120,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 775,
+        "column": 29
+      }
+    },
+    {
+      "log_line": 1134,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 817,
+        "column": 40
+      }
+    },
+    {
+      "log_line": 1148,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 830,
+        "column": 26
+      }
+    },
+    {
+      "log_line": 1160,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 916,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1174,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 935,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1189,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 1045,
+        "column": 33
+      }
+    },
+    {
+      "log_line": 1203,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 1094,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1217,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 1234,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1232,
+      "message": "hiding a lifetime that's elided elsewhere is confusing",
+      "source_location": {
+        "path": "third_party/oauth2-5.0.0-time/src/client.rs",
+        "line": 1282,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1317,
+      "message": "constant `JSON_RPC_BODY_PREVIEW_LEN` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs",
+        "line": 280,
+        "column": 18
+      }
+    },
+    {
+      "log_line": 1325,
+      "message": "function `json_rpc_body_preview` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs",
+        "line": 283,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1331,
+      "message": "function `json_rpc_parse_error_message` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs",
+        "line": 300,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1337,
+      "message": "function `legacy_discover_response` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs",
+        "line": 431,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1343,
+      "message": "function `validate_custom_header` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs",
+        "line": 31,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1349,
+      "message": "function `extract_scope_from_header` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs",
+        "line": 50,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1355,
+      "message": "associated function `new` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs",
+        "line": 41,
+        "column": 8
+      }
+    },
+    {
+      "log_line": 1363,
+      "message": "function `bounded_sse_stream` is never used",
+      "source_location": {
+        "path": "third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs",
+        "line": 147,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1451,
+      "message": "associated function `new` is never used",
+      "source_location": {
+        "path": "ext/hepta-memory/src/cognitive/mod.rs",
+        "line": 274,
+        "column": 19
+      }
+    },
+    {
+      "log_line": 1475,
+      "message": "function `read_restart_journal` is never used",
+      "source_location": {
+        "path": "hepta-supervisor/src/restart_journal.rs",
+        "line": 395,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1483,
+      "message": "function `restore_window` is never used",
+      "source_location": {
+        "path": "hepta-supervisor/src/restart_journal.rs",
+        "line": 438,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1489,
+      "message": "methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used",
+      "source_location": {
+        "path": "hepta-supervisor/src/restart_state.rs",
+        "line": 37,
+        "column": 19
+      }
+    },
+    {
+      "log_line": 1504,
+      "message": "function `reset_slot_restart_budget` is never used",
+      "source_location": {
+        "path": "hepta-supervisor/src/restart_state.rs",
+        "line": 147,
+        "column": 4
+      }
+    },
+    {
+      "log_line": 1510,
+      "message": "fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read",
+      "source_location": {
+        "path": "hepta-supervisor/src/runtime.rs",
+        "line": 160,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1529,
+      "message": "very complex type used. Consider factoring parts into `type` definitions",
+      "source_location": {
+        "path": "hepta-neuron/src/cell_temporal_split_fault_tests.rs",
+        "line": 47,
+        "column": 18
+      }
+    },
+    {
+      "log_line": 1538,
+      "message": "this call to `clone` can be replaced with `std::slice::from_ref`",
+      "source_location": {
+        "path": "hepta-neuron/src/cell_temporal_split_fault_tests.rs",
+        "line": 435,
+        "column": 51
+      }
+    },
+    {
+      "log_line": 1570,
+      "message": "field `handle` is never read",
+      "source_location": {
+        "path": "hepta-agentd/src/plasticity_learning_producer.rs",
+        "line": 24,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1581,
+      "message": "methods `submit_parameter` and `submit_topology` are never used",
+      "source_location": {
+        "path": "hepta-agentd/src/plasticity_learning_producer.rs",
+        "line": 32,
+        "column": 25
+      }
+    },
+    {
+      "log_line": 1593,
+      "message": "methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used",
+      "source_location": {
+        "path": "hepta-agentd/src/state.rs",
+        "line": 245,
+        "column": 25
+      }
+    },
+    {
+      "log_line": 1605,
+      "message": "this function has too many arguments (9/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context_core.rs",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1620,
+      "message": "this function has too many arguments (10/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context_core.rs",
+        "line": 506,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1634,
+      "message": "this function has too many arguments (9/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/cross_owner_terminal_validation.rs",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1648,
+      "message": "large size difference between variants",
+      "source_location": {
+        "path": "hepta-agentd/src/intelligence_product.rs",
+        "line": 584,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1668,
+      "message": "large size difference between variants",
+      "source_location": {
+        "path": "hepta-agentd/src/intelligence_product.rs",
+        "line": 593,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1690,
+      "message": "large size difference between variants",
+      "source_location": {
+        "path": "hepta-agentd/src/intelligence_product.rs",
+        "line": 722,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1711,
+      "message": "the `Err`-variant returned from this function is very large",
+      "source_location": {
+        "path": "hepta-agentd/src/intuition_policy_service.rs",
+        "line": 129,
+        "column": 10
+      }
+    },
+    {
+      "log_line": 1732,
+      "message": "the `Err`-variant returned from this function is very large",
+      "source_location": {
+        "path": "hepta-agentd/src/intuition_policy_service.rs",
+        "line": 158,
+        "column": 10
+      }
+    },
+    {
+      "log_line": 1752,
+      "message": "this function has too many arguments (9/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/plasticity_host.rs",
+        "line": 725,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 1768,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 12,
+        "column": 18
+      }
+    },
+    {
+      "log_line": 1778,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 14,
+        "column": 22
+      }
+    },
+    {
+      "log_line": 1787,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 15,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1799,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 20,
+        "column": 20
+      }
+    },
+    {
+      "log_line": 1814,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 35,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1828,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+        "line": 38,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1837,
+      "message": "this function has too many arguments (8/7)",
+      "source_location": {
+        "path": "hepta-infer-worker-host/src/native_app_server.rs",
+        "line": 485,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1854,
+      "message": "method `learning` is never used",
+      "source_location": {
+        "path": "hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "line": 298,
+        "column": 12
+      }
+    },
+    {
+      "log_line": 1865,
+      "message": "variant `NeverReturns` is never constructed",
+      "source_location": {
+        "path": "hepta-agentd/tests/support/native_capture_observer.rs",
+        "line": 24,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1874,
+      "message": "variant `ReadOnly` is never constructed",
+      "source_location": {
+        "path": "hepta-agentd/tests/../src/native_terminal_owners_test_support.rs",
+        "line": 36,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1884,
+      "message": "variant `ReadOnly` is never constructed",
+      "source_location": {
+        "path": "hepta-agentd/tests/../src/native_terminal_owners_test_support.rs",
+        "line": 36,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1895,
+      "message": "used `expect()` on an `Option` value",
+      "source_location": {
+        "path": "hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "line": 157,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1907,
+      "message": "used `expect()` on a `Result` value",
+      "source_location": {
+        "path": "hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "line": 278,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1916,
+      "message": "used `expect()` on an `Option` value",
+      "source_location": {
+        "path": "hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "line": 299,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1928,
+      "message": "fields `identity` and `registry` are never read",
+      "source_location": {
+        "path": "hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "line": 35,
+        "column": 9
+      }
+    },
+    {
+      "log_line": 1942,
+      "message": "methods `admit_next` and `learning` are never used",
+      "source_location": {
+        "path": "hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "line": 272,
+        "column": 18
+      }
+    },
+    {
+      "log_line": 1955,
+      "message": "type `intuition_policy::shared_terminal_runtime_tests::support::Signing` is more private than the item `intuition_policy::shared_terminal_runtime_tests::support::Fixture::signing`",
+      "source_location": {
+        "path": "hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+        "line": 99,
+        "column": 5
+      }
+    },
+    {
+      "log_line": 1968,
+      "message": "function `revalidate` is never used",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context.rs",
+        "line": 232,
+        "column": 21
+      }
+    },
+    {
+      "log_line": 1976,
+      "message": "function `read_with_retrieval_context` is never used",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context_core.rs",
+        "line": 83,
+        "column": 21
+      }
+    },
+    {
+      "log_line": 1982,
+      "message": "function `now_ms` is never used",
+      "source_location": {
+        "path": "hepta-agentd/src/native_terminal_owners_test_support.rs",
+        "line": 18,
+        "column": 15
+      }
+    },
+    {
+      "log_line": 1988,
+      "message": "this function has too many arguments (8/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context_core.rs",
+        "line": 481,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 2002,
+      "message": "this function has too many arguments (8/7)",
+      "source_location": {
+        "path": "hepta-agentd/src/cognitive_context.rs",
+        "line": 232,
+        "column": 1
+      }
+    },
+    {
+      "log_line": 2017,
+      "message": "avoid using `collect()` when not needed",
+      "source_location": {
+        "path": "hepta-agentd/tests/terminal_cell_owner.rs",
+        "line": 328,
+        "column": 17
+      }
+    }
+  ],
+  "scope_restoration": "Two automatic redundant-closure changes in unrelated baseline compaction_checkpoint_host.rs were archived and restored; no lint suppression or manifest change."
+}

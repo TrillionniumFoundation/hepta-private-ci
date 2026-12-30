@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.hcsn-renewal.source-observation.v1",
+  "rust_execution_pending": false,
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_renewal_math.rs",
+      "bytes": 3517,
+      "sha256": "171347c04bf5f66552fad78733cb18a7f766913f742f060bdf981b55608061fc"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_renewal.rs",
+      "bytes": 9884,
+      "sha256": "d6b315e913f3d2d7bd2cb38184bb008414381bd289b7b8653197b647ae6f57b8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_renewal_tests.rs",
+      "bytes": 12363,
+      "sha256": "41d0cc381e266dd49ace678581da56e3ab06c92996aa7c5f3f944664ab535e34"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_hcsn_journal_tests.rs",
+      "bytes": 8775,
+      "sha256": "89ae347fb1249ac6e8271c372e1b2d22ef3ed0518008ce890267a1a86d62656b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_hcsn_process_tests.rs",
+      "bytes": 4982,
+      "sha256": "b58492e8794b7e63c5f0711a99a17b44ebc5fa14847b2d96d502fab00d6a02c8"
+    },
+    {
+      "path": "research/cell_system_review_20261230/continuation/persistent_hcsn/NUMERICS.md",
+      "bytes": 10921,
+      "sha256": "74d7cb1f1007beeb4d62ba32b5dc94acb0aae1548296d8a43c27d52bb7d209e3"
+    },
+    {
+      "path": "research/cell_system_review_20261230/continuation/persistent_hcsn/check_numeric.py",
+      "bytes": 6307,
+      "sha256": "380cefe99be5eff692fa123bc12138cfce0668b5296483b3d268fe84bfc169d9"
+    },
+    {
+      "path": "research/cell_system_review_20261230/continuation/persistent_hcsn/ERROR_BOUND_CHECK.json",
+      "bytes": 1556,
+      "sha256": "6711223360056a07e8474521ff035bf4291932b8d2c15511c9673b3d6c171954"
+    }
+  ],
+  "rust_compile_attempt": {
+    "status": "failed",
+    "exit_code": 101,
+    "issue": "E0659 ambiguous assert_eq macro from super glob imports; explicit imports added in both HCSN journal test modules",
+    "retest_pending": false
+  },
+  "rust_validation_reported_by_root": {
+    "host": "ROG",
+    "job_id": "1a2c790cc43-49c7-2411c",
+    "exit_code": 0,
+    "passed": 422,
+    "skipped": 1,
+    "new_normal_tests_passed": 12,
+    "command": "just test -p codex-hepta-neuron --locked --offline --retries 0 --test-threads 2 --success-output immediate",
+    "log_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/continuation-rust/neuron-full-v2.log",
+    "parent_pid": 1260365,
+    "seed_pid": 1260367,
+    "resume_pid": 1260369,
+    "replay_model_readbacks": 0,
+    "ignored_child_executed_by_parent": true,
+    "root_owns_final_fix_fmt": true
+  }
+}

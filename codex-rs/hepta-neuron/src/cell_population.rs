@@ -223,6 +223,18 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
             .reset_at_frontier(scope, source_frontier, writer_epoch)
     }
 
+    /// Propose a bounded update against this run's original definition and owner.
+    /// The shared update contract checks the live frontier, role update mode and
+    /// parent fence. A returned candidate never changes this run's version table.
+    pub fn propose_update(
+        &self,
+        learner: &mut impl crate::CellUpdatePortV1,
+        request: &crate::CellUpdateRequestV1,
+    ) -> Result<crate::CellUpdateOutcomeV1, CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&request.scope)?].definition;
+        crate::propose_cell_update(definition, &self.journal, learner, request)
+    }
+
     fn partition_index(&self, scope: &CellScopeV1) -> Result<usize, CellExecutionError> {
         self.specs
             .iter()

@@ -379,6 +379,16 @@ fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
 
+/// Input shapes only; no prepared or admitted product run is returned.
+pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let fixture = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    }
+}
+
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();

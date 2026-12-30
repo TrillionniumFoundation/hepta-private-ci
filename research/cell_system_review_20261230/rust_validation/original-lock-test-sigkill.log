@@ -1,0 +1,42 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+ Downloading crates ...
+  Downloaded itoa v1.0.17
+  Downloaded zmij v1.0.19
+  Downloaded proc-macro2 v1.0.106
+  Downloaded cfg-if v1.0.4
+  Downloaded unicode-ident v1.0.22
+  Downloaded serde_derive v1.0.229
+  Downloaded typenum v1.20.0
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.1
+  Downloaded serde_core v1.0.229
+  Downloaded quote v1.0.45
+  Downloaded syn v3.0.3
+   Compiling typenum v1.20.0
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling syn v3.0.3
+   Compiling digest v0.10.7
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling serde_json v1.0.157
+   Compiling codex-hepta-types v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-neuron)
+error: could not compile `codex-hepta-neuron` (lib test)
+
+Caused by:
+  process didn't exit successfully: `rustc --crate-name codex_hepta_neuron --edition=2024 hepta-neuron/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=1 '--deny=clippy::correctness' '--deny=clippy::unwrap_used' '--warn=clippy::unnecessary_to_owned' '--warn=clippy::unnecessary_sort_by' '--warn=clippy::unnecessary_lazy_evaluations' '--warn=clippy::unnecessary_filter_map' '--warn=clippy::uninlined_format_args' '--warn=clippy::trivially_copy_pass_by_ref' '--warn=clippy::redundant_static_lifetimes' '--warn=clippy::redundant_closure_for_method_calls' '--warn=clippy::redundant_closure' '--warn=clippy::redundant_clone' '--warn=clippy::needless_update' '--warn=clippy::needless_question_mark' '--warn=clippy::needless_option_as_deref' '--warn=clippy::needless_late_init' '--warn=clippy::needless_collect' '--warn=clippy::needless_borrowed_reference' '--warn=clippy::needless_borrow' '--warn=clippy::manual_unwrap_or' '--warn=clippy::manual_try_fold' '--warn=clippy::manual_strip' '--warn=clippy::manual_retain' '--warn=clippy::manual_range_contains' '--warn=clippy::manual_ok_or' '--warn=clippy::manual_non_exhaustive' '--warn=clippy::manual_memcpy' '--warn=clippy::manual_map' '--warn=clippy::manual_flatten' '--warn=clippy::manual_find' '--warn=clippy::manual_filter' '--warn=clippy::manual_clamp' '--warn=clippy::identity_op' '--deny=clippy::expect_used' '--deny=clippy::disallowed_methods' '--deny=clippy::await_holding_lock' '--deny=clippy::await_holding_invalid_type' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=dc73b728b4482152 -C extra-filename=-93d5fabc0a01458b --out-dir /tmp/hepta-cell-0a2c-qualification/target/debug/deps -C incremental=/tmp/hepta-cell-0a2c-qualification/target/debug/incremental -L dependency=/tmp/hepta-cell-0a2c-qualification/target/debug/deps --extern codex_hepta_infer_core=/tmp/hepta-cell-0a2c-qualification/target/debug/deps/libcodex_hepta_infer_core-bb618fd6e5669432.rlib --extern codex_hepta_types=/tmp/hepta-cell-0a2c-qualification/target/debug/deps/libcodex_hepta_types-be1410a33ffe8a9d.rlib --extern pretty_assertions=/tmp/hepta-cell-0a2c-qualification/target/debug/deps/libpretty_assertions-e542e7727995c9b6.rlib --extern serde=/tmp/hepta-cell-0a2c-qualification/target/debug/deps/libserde-5ce73c4bb93b0485.rlib --extern serde_json=/tmp/hepta-cell-0a2c-qualification/target/debug/deps/libserde_json-1328aafe8761a5d2.rlib` (signal: 9, SIGKILL: kill)
+warning: build failed, waiting for other jobs to finish...
+error: command `/tmp/hepta-toolchain-cache-49ff01/rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test '--manifest-path=/tmp/hepta-cell-0a2c-qualification/source/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-neuron' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

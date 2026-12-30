@@ -1,0 +1,2616 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling smallvec v1.15.1
+   Compiling serde_json v1.0.157
+   Compiling rustix v1.1.6
+warning: unexpected `cfg` condition value: `bench`
+  --> third_party/x25519-dalek-2.0.1-curve5/src/lib.rs:18:13
+   |
+18 | #![cfg_attr(feature = "bench", feature(test))]
+   |             ^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `alloc`, `default`, `getrandom`, `precomputed-tables`, `reusable_secrets`, `serde`, `static_secrets`, and `zeroize`
+   = help: consider adding `bench` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `x25519-dalek` (lib) generated 1 warning
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+   Compiling fixedbitset v0.5.7
+   Compiling parking_lot_core v0.9.12
+   Compiling icu_normalizer v2.2.0
+   Compiling parking_lot v0.12.5
+   Compiling tokio v1.53.3
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling tracing-subscriber v0.3.23
+   Compiling nibble_vec v0.1.0
+   Compiling radix_trie v0.3.0
+   Compiling publicsuffix v2.3.0
+   Compiling schemars v0.8.22
+   Compiling tracing-appender v0.2.4
+   Compiling cookie_store v0.22.1
+   Compiling tempfile v3.27.0
+   Compiling ts-rs v11.1.0
+   Compiling tokio-util v0.7.20
+   Compiling tokio-rustls v0.26.4
+   Compiling rama-utils v0.3.0
+   Compiling tokio-graceful v0.2.2
+   Compiling h2 v0.4.16
+   Compiling tokio-stream v0.1.19
+   Compiling tower v0.5.3
+   Compiling rama-core v0.3.0
+   Compiling tokio-native-tls v0.3.1
+   Compiling codex-utils-absolute-path v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/absolute-path)
+   Compiling rama-json v0.3.0
+   Compiling tower-http v0.6.8
+   Compiling lock_free_hashtable v0.1.4
+   Compiling static_interner v0.1.2
+   Compiling terminal_size v0.4.3
+   Compiling dashmap v6.2.1
+   Compiling clap_builder v4.5.58
+   Compiling pagable v0.4.2 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/pagable-0.4.2-postcard-std)
+   Compiling hyper v1.11.1
+   Compiling tracing-opentelemetry v0.33.0
+   Compiling rama-net v0.3.0
+   Compiling hickory-proto v0.26.3
+   Compiling clap v4.5.58
+   Compiling starlark_map v0.14.2
+   Compiling hyper-util v0.1.20
+   Compiling tokio-test v0.4.5
+   Compiling fd-lock v4.0.4
+   Compiling radix_trie v0.2.1
+   Compiling lsp-types v0.97.0
+   Compiling hyper-rustls v0.27.7
+   Compiling hyper-tls v0.6.0
+   Compiling reqwest v0.12.28
+   Compiling hickory-net v0.26.3
+   Compiling rama-crypto v0.3.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+   Compiling rama-tls v0.3.0
+   Compiling rama-tcp v0.3.0
+   Compiling codex-http-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/http-client)
+   Compiling moka v0.12.13
+   Compiling rama-http-types v0.3.0
+   Compiling starlark_syntax v0.14.2
+   Compiling rama-unix v0.3.0
+   Compiling hickory-resolver v0.26.3
+   Compiling rama-udp v0.3.0
+   Compiling rustyline v14.0.0
+   Compiling codex-utils-home-dir v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/home-dir)
+   Compiling debugserver-types v0.5.0
+   Compiling rama-dns v0.3.0
+   Compiling rama-http-headers v0.3.0
+   Compiling rama-socks5 v0.3.0
+   Compiling rama-http v0.3.0
+   Compiling rama-tls-rustls v0.3.0
+   Compiling starlark v0.14.2 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+   Compiling codex-utils-cache v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/cache)
+   Compiling fixed_decimal v0.7.2
+   Compiling icu_decimal v2.2.0
+   Compiling codex-utils-image v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/image)
+   Compiling codex-extension-items v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/items)
+   Compiling codex-utils-path-uri v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/path-uri)
+   Compiling codex-async-utils v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/async-utils)
+   Compiling codex-utils-redacted-string v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/redacted-string)
+   Compiling codex-utils-string v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/string)
+   Compiling prodash v31.0.0
+   Compiling codex-utils-pty v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/pty)
+   Compiling gix-features v0.48.1
+   Compiling gix-hash v0.25.1
+   Compiling gix-hashtable v0.15.2
+   Compiling gix-object v0.60.0
+   Compiling gix-fs v0.21.2
+   Compiling gix-commitgraph v0.37.1
+   Compiling gix-tempfile v23.0.2
+   Compiling gix-revwalk v0.31.0
+   Compiling gix-lock v23.0.1
+   Compiling gix-glob v0.26.1
+   Compiling gix-ref v0.63.0
+   Compiling gix-shallow v0.12.1
+   Compiling gix-revision v0.45.0
+   Compiling gix-pack v0.70.0
+   Compiling gix-transport v0.57.2
+   Compiling gix-protocol v0.61.0
+   Compiling gix-odb v0.80.0
+   Compiling gix-config v0.56.0
+   Compiling rama-http-core v0.3.0
+   Compiling gix-discover v0.51.0
+   Compiling gix-refspec v0.41.0
+   Compiling gix-traverse v0.57.0
+   Compiling gix-diff v0.63.0
+   Compiling gix v0.83.0
+   Compiling hyper-timeout v0.5.2
+   Compiling tonic v0.14.6
+   Compiling tokio-tungstenite v0.28.0 (https://github.com/openai-oss-forks/tokio-tungstenite?rev=0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186#0e5b2d73)
+   Compiling codex-websocket-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/websocket-client)
+   Compiling tonic-prost v0.14.3
+   Compiling rama-http-backend v0.3.0
+   Compiling codex-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/codex-client)
+   Compiling reqwest v0.13.5
+   Compiling opentelemetry_sdk v0.32.1
+   Compiling codex-network-proxy v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/network-proxy)
+   Compiling codex-execpolicy v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/execpolicy)
+   Compiling opentelemetry-proto v0.32.0
+   Compiling opentelemetry-http v0.32.0
+   Compiling tonic-types v0.14.6
+   Compiling opentelemetry-otlp v0.32.0
+   Compiling gethostname v1.1.0
+   Compiling opentelemetry-appender-tracing v0.32.0
+   Compiling aws-smithy-async v1.3.1
+   Compiling aws-smithy-runtime-api v1.19.1
+   Compiling codex-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/protocol)
+   Compiling codex-utils-path v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/path-utils)
+   Compiling which v8.0.0
+   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-contracts)
+   Compiling zruntime v0.2.0
+   Compiling fluent-bundle v0.16.0
+   Compiling aws-smithy-schema v0.2.1
+   Compiling zbus v6.0.0
+   Compiling fluent v0.17.0
+   Compiling aws-smithy-http v0.64.2
+   Compiling i18n-embed v0.16.0
+   Compiling aws-credential-types v1.3.0
+   Compiling age v0.11.5 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/age-0.11.5-i18n)
+   Compiling futures-intrusive v0.5.0
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+   Compiling sqlx-core v0.9.0
+warning: `age` (lib) generated 1 warning
+   Compiling aws-smithy-schema v1.0.0
+   Compiling aws-smithy-http-client v1.5.1
+   Compiling aws-smithy-observability v0.3.0
+   Compiling axum v0.8.8
+   Compiling aws-smithy-runtime v1.16.1
+   Compiling codex-file-system v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/file-system)
+   Compiling codex-api v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/codex-api)
+   Compiling codex-shell-command v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/shell-command)
+   Compiling codex-git-utils v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/git-utils)
+   Compiling secret-service v6.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/secret-service-6.0.0)
+   Compiling zbus-secret-service-keyring-store v1.0.1 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1)
+   Compiling codex-otel v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/otel)
+   Compiling codex-model-provider-info v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/model-provider-info)
+   Compiling keyring v4.2.0
+   Compiling codex-keyring-store v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/keyring-store)
+   Compiling codex-exec-server-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/exec-server-protocol)
+   Compiling codex-secrets v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/secrets)
+   Compiling sqlx-sqlite v0.9.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/sqlx-sqlite-0.9.0)
+   Compiling aws-types v1.6.0
+   Compiling codex-features v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/features)
+   Compiling codex-windows-sandbox v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/windows-sandbox-rs)
+   Compiling codex-sandboxing v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/sandboxing)
+   Compiling codex-config v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/config)
+   Compiling aws-sigv4 v1.6.0
+   Compiling sentry-types v0.46.1
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+   Compiling aws-runtime v1.10.0
+   Compiling sqlx v0.9.0
+   Compiling codex-history v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/history)
+   Compiling aws-smithy-json v0.63.1
+   Compiling sentry-core v0.46.1
+   Compiling webbrowser v1.2.4
+   Compiling jsonwebtoken v10.3.0
+   Compiling codex-state v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/state)
+   Compiling codex-workload-identity v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/workload-identity)
+   Compiling codex-agent-identity v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/agent-identity)
+   Compiling aws-smithy-xml v0.62.1
+   Compiling petgraph v0.8.3
+   Compiling schemars v1.2.1
+   Compiling prost-build v0.14.3
+   Compiling process-wrap v10.0.1
+   Compiling sentry-backtrace v0.46.1
+   Compiling aws-smithy-query v0.62.1
+   Compiling codex-utils-output-truncation v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/output-truncation)
+   Compiling oauth2 v5.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/oauth2-5.0.0-time)
+   Compiling sentry-contexts v0.46.1
+   Compiling codex-install-context v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/install-context)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+   Compiling tonic-prost-build v0.14.3
+warning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)
+   Compiling rmcp v3.9.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/rmcp-3.9.0-time)
+   Compiling sentry-panic v0.46.1
+   Compiling aws-sdk-sts v1.119.0
+   Compiling sentry-debug-images v0.46.1
+   Compiling aws-sdk-sso v1.114.0
+   Compiling codex-exec-server v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/exec-server)
+   Compiling codex-login v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/login)
+   Compiling aws-sdk-ssooidc v1.116.0
+   Compiling aws-sdk-signin v1.27.0
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+   Compiling codex-utils-plugins v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/plugins)
+   Compiling codex-plugin v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/plugin)
+   Compiling aws-config v1.12.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/aws-config-1.12.0)
+   Compiling sentry v0.46.1
+   Compiling codex-code-mode-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/code-mode-protocol)
+   Compiling codex-models-manager v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/models-manager)
+warning: `rmcp` (lib) generated 8 warnings
+   Compiling codex-feedback v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/feedback)
+   Compiling codex-aws-auth v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/aws-auth)
+   Compiling codex-response-debug-context v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/response-debug-context)
+   Compiling codex-connectors v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/connectors)
+   Compiling codex-model-provider v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/model-provider)
+   Compiling codex-code-mode v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/code-mode)
+   Compiling codex-rmcp-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/rmcp-client)
+   Compiling codex-exec-server-test-support v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/exec-server/tests/support)
+   Compiling symphonia-core v0.6.0
+   Compiling nucleo v0.5.0 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)
+   Compiling codex-context-fragments v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/context-fragments)
+   Compiling codex-file-search v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/file-search)
+   Compiling symphonia-metadata v0.6.0
+   Compiling granit-parser v2.2.0
+   Compiling codex-tools v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/tools)
+   Compiling codex-rollout v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/rollout)
+   Compiling codex-mcp v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/codex-mcp)
+   Compiling serde-saphyr v2.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/third_party/serde-saphyr-2.0.0)
+   Compiling codex-app-server-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/app-server-protocol)
+   Compiling symphonia-common v0.6.0
+   Compiling codex-utils-yaml v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/yaml)
+   Compiling codex-skills v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/skills)
+   Compiling codex-extension-api v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/extension-api)
+   Compiling symphonia-format-riff v0.6.0
+   Compiling symphonia-format-ogg v0.6.0
+   Compiling symphonia-format-isomp4 v0.6.0
+   Compiling symphonia-format-mkv v0.6.0
+   Compiling symphonia-bundle-mp3 v0.6.0
+   Compiling codex-hooks v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hooks)
+   Compiling symphonia v0.6.0
+   Compiling codex-apply-patch v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/apply-patch)
+   Compiling codex-shell-escalation v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/shell-escalation)
+   Compiling codex-utils-audio v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/audio)
+   Compiling codex-rollout-trace v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/rollout-trace)
+   Compiling codex-prompts v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/prompts)
+   Compiling codex-agent-graph-store v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/agent-graph-store)
+   Compiling codex-memories-read v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/memories/read)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-cognitive-types)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-prompt-registry)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-paths v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-paths)
+   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-kg)
+   Compiling codex-hepta-operations v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-operations)
+   Compiling codex-backend-openapi-models v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/codex-backend-openapi-models)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-cognitive-read)
+   Compiling codex-backend-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/backend-client)
+   Compiling codex-linux-sandbox v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/linux-sandbox)
+   Compiling codex-hepta-memory v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-memory)
+   Compiling codex-hepta-authbus v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-authbus)
+   Compiling codex-hepta-intuition v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intuition)
+   Compiling codex-hepta-evidence v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-evidence)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-learning-ledger)
+   Compiling codex-arg0 v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/arg0)
+   Compiling codex-home v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/codex-home)
+   Compiling codex-analytics v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/analytics)
+   Compiling codex-thread-store v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/thread-store)
+   Compiling codex-core-plugins v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/core-plugins)
+   Compiling codex-skills-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/skills)
+   Compiling codex-utils-cli v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/cli)
+   Compiling codex-uds v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/uds)
+   Compiling codex-hepta-memory-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/hepta-memory)
+   Compiling codex-hepta-governance v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/hepta-governance)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling codex-git-attribution v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/git-attribution)
+   Compiling codex-file-watcher v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/file-watcher)
+   Compiling codex-core v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/core)
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+   Compiling codex-connectors-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/connectors)
+   Compiling codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/hepta-prompt)
+   Compiling codex-utils-json-to-toml v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/utils/json-to-toml)
+   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-ndu)
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-neuron)
+   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-context-compiler)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-prompt-optimizer)
+   Compiling codex-hepta-automation v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-automation)
+   Compiling codex-hepta-fleet v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-fleet)
+   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-objective)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-intelligence)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agent-protocol)
+   Compiling codex-hepta-control-plane v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-control-plane)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-cognitive-store)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-bellman-operator)
+   Compiling codex-hepta-compact-engine v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-compact-engine)
+   Compiling predicates-core v1.0.9
+   Compiling termtree v0.5.1
+   Compiling difflib v0.4.0
+   Compiling assert_cmd v2.1.2
+   Compiling predicates-tree v1.0.12
+   Compiling predicates v3.1.3
+   Compiling deadpool v0.12.3
+   Compiling assert-json-diff v2.0.2
+   Compiling wait-timeout v0.2.1
+   Compiling wiremock v0.6.5
+   Compiling codex-memories-write v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/memories/write)
+   Compiling codex-mcp-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/mcp)
+   Compiling codex-memories-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/memories)
+   Compiling codex-cloud-config v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/cloud-config)
+   Compiling codex-image-generation-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/image-generation)
+   Compiling codex-external-agent-migration v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/external-agent-migration)
+   Compiling codex-agent-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/agent)
+   Compiling codex-history-notes-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/history-notes)
+   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/web-search)
+   Compiling codex-guardian-v2 v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/guardian-v2)
+   Compiling codex-chatgpt v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/chatgpt)
+   Compiling codex-queue-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/queue)
+   Compiling codex-app-server-transport v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/app-server-transport)
+   Compiling codex-goal-extension v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/ext/goal)
+   Compiling core_test_support v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/core/tests/common)
+   Compiling codex-app-server v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/app-server)
+   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/app-server-client)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-codex-adapter)
+   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd)
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host)
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 44s
+────────────
+ Nextest run ID 3dc2b62f-fdf8-4786-8c92-0d1cb9d3ef85 with nextest profile: local
+    Starting 191 tests across 6 binaries
+        PASS [   0.012s] (  1/191) codex-hepta-infer-worker-host composition::tests::capacity_is_fail_closed
+  stdout ───
+
+    running 1 test
+    test composition::tests::capacity_is_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (  2/191) codex-hepta-infer-worker-host composition::tests::attachment_rejects_memory_overflow_without_mutation
+  stdout ───
+
+    running 1 test
+    test composition::tests::attachment_rejects_memory_overflow_without_mutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] (  3/191) codex-hepta-infer-worker-host composition::tests::encoder_identity_includes_runtime_and_device
+  stdout ───
+
+    running 1 test
+    test composition::tests::encoder_identity_includes_runtime_and_device ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (  4/191) codex-hepta-infer-worker-host composition::tests::detached_last_cell_releases_encoder
+  stdout ───
+
+    running 1 test
+    test composition::tests::detached_last_cell_releases_encoder ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (  5/191) codex-hepta-infer-worker-host composition::tests::fanout_rejects_cross_device_cell
+  stdout ───
+
+    running 1 test
+    test composition::tests::fanout_rejects_cross_device_cell ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (  6/191) codex-hepta-infer-worker-host composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity
+  stdout ───
+
+    running 1 test
+    test composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (  7/191) codex-hepta-infer-worker-host composition::tests::manifest_bridge_binds_base_weights_and_private_head
+  stdout ───
+
+    running 1 test
+    test composition::tests::manifest_bridge_binds_base_weights_and_private_head ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] (  8/191) codex-hepta-infer-worker-host composition::tests::mismatched_shared_bytes_are_rejected
+  stdout ───
+
+    running 1 test
+    test composition::tests::mismatched_shared_bytes_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.029s] (  9/191) codex-hepta-infer-worker-host composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head
+  stdout ───
+
+    running 1 test
+    test composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.02s
+
+
+        PASS [   0.011s] ( 10/191) codex-hepta-infer-worker-host composition::tests::shared_encoder_loads_once_and_heads_fan_out
+  stdout ───
+
+    running 1 test
+    test composition::tests::shared_encoder_loads_once_and_heads_fan_out ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] ( 11/191) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::complete_proposal_roundtrips_and_every_field_is_bound
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::feature_grant_v2::tests::complete_proposal_roundtrips_and_every_field_is_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.017s] ( 12/191) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::mismatched_grant_or_response_is_rejected_before_claim
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::feature_grant_v2::tests::mismatched_grant_or_response_is_rejected_before_claim ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.013s] ( 13/191) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unix_acquisition_leaves_nonce_unclaimed_and_preserves_exact_binding
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::feature_grant_v2::tests::unix_acquisition_leaves_nonce_unclaimed_and_preserves_exact_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 14/191) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unsupported_denied_and_old_schema_never_fallback_or_claim
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::feature_grant_v2::tests::unsupported_denied_and_old_schema_never_fallback_or_claim ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 15/191) codex-hepta-infer-worker-host final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 16/191) codex-hepta-infer-worker-host final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] ( 17/191) codex-hepta-infer-worker-host final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.018s] ( 18/191) codex-hepta-infer-worker-host final_use_authorizer::tests::forged_grant_never_reaches_effect_entry
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::forged_grant_never_reaches_effect_entry ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.011s] ( 19/191) codex-hepta-infer-worker-host final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 20/191) codex-hepta-infer-worker-host final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin
+  stdout ───
+
+    running 1 test
+    test final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 21/191) codex-hepta-infer-worker-host model_worker::batch::tests::batch_observations_keep_the_loaded_model_residency
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::batch_observations_keep_the_loaded_model_residency ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 22/191) codex-hepta-infer-worker-host model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 23/191) codex-hepta-infer-worker-host model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 24/191) codex-hepta-infer-worker-host model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 25/191) codex-hepta-infer-worker-host model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 26/191) codex-hepta-infer-worker-host model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 27/191) codex-hepta-infer-worker-host model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 28/191) codex-hepta-infer-worker-host model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 29/191) codex-hepta-infer-worker-host model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 30/191) codex-hepta-infer-worker-host model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 31/191) codex-hepta-infer-worker-host model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 32/191) codex-hepta-infer-worker-host model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.015s] ( 33/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::actual_single_projection_forward_feeds_two_independently_weighted_cells
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::actual_single_projection_forward_feeds_two_independently_weighted_cells ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 34/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 35/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::expired_and_overbudget_inputs_cannot_run_the_encoder
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::expired_and_overbudget_inputs_cannot_run_the_encoder ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 36/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::frozen_projection_weights_digest_binds_every_numeric_coefficient
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::frozen_projection_weights_digest_binds_every_numeric_coefficient ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 37/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 38/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::new_preprocessor_or_model_parameters_are_not_interchangeable
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::new_preprocessor_or_model_parameters_are_not_interchangeable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 39/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::masked_source_and_invalid_time_order_fail_before_first_forward
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::masked_source_and_invalid_time_order_fail_before_first_forward ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 40/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::reversed_source_changes_full_digest_and_causal_reader_prediction
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::reversed_source_changes_full_digest_and_causal_reader_prediction ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 41/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 42/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 43/191) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::temporal_coordinates_are_used_by_reader_and_bound_to_original_source
+  stdout ───
+
+    running 1 test
+    test model_worker::frozen_stem_v4::tests::temporal_coordinates_are_used_by_reader_and_bound_to_original_source ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 44/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 45/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 46/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 47/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 48/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 49/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 50/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 51/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 52/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 53/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 54/191) codex-hepta-infer-worker-host model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads
+  stdout ───
+
+    running 1 test
+    test model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 55/191) codex-hepta-infer-worker-host model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24
+  stdout ───
+
+    running 1 test
+    test model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24 ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 56/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::extreme_q24_inputs_saturate_and_receipt_remains_deterministic
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::extreme_q24_inputs_saturate_and_receipt_remains_deterministic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 57/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 58/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::masked_padding_never_adds_context_or_changes_the_numeric_readout
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::masked_padding_never_adds_context_or_changes_the_numeric_readout ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 59/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 60/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::patch_and_time_coordinates_change_relational_scores
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::patch_and_time_coordinates_change_relational_scores ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 61/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::reversing_two_facts_changes_a_causal_readout_not_just_its_digest
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::reversing_two_facts_changes_a_causal_readout_not_just_its_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 62/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 63/191) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::stale_source_cross_principal_and_changed_full_input_are_rejected
+  stdout ───
+
+    running 1 test
+    test model_worker::sequence_cpu_v3::tests::stale_source_cross_principal_and_changed_full_input_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 64/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 65/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 66/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 67/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 68/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] ( 69/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 70/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 71/191) codex-hepta-infer-worker-host model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest
+  stdout ───
+
+    running 1 test
+    test model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 72/191) codex-hepta-infer-worker-host model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 73/191) codex-hepta-infer-worker-host model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 74/191) codex-hepta-infer-worker-host model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 75/191) codex-hepta-infer-worker-host model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 76/191) codex-hepta-infer-worker-host model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 77/191) codex-hepta-infer-worker-host model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 78/191) codex-hepta-infer-worker-host model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 79/191) codex-hepta-infer-worker-host model_worker::tests::loads_runs_and_unloads_exact_model_tuple
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::loads_runs_and_unloads_exact_model_tuple ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 80/191) codex-hepta-infer-worker-host model_worker::tests::lost_driver_terminality_is_indeterminate
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::lost_driver_terminality_is_indeterminate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.015s] ( 81/191) codex-hepta-infer-worker-host model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 82/191) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_never_exposes_failed_driver_logits
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::neuron_feature_never_exposes_failed_driver_logits ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 83/191) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 84/191) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 85/191) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 86/191) codex-hepta-infer-worker-host model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 87/191) codex-hepta-infer-worker-host model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 88/191) codex-hepta-infer-worker-host model_worker::tests::single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 89/191) codex-hepta-infer-worker-host model_worker::tests::single_observations_keep_the_loaded_model_residency
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::single_observations_keep_the_loaded_model_residency ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 90/191) codex-hepta-infer-worker-host model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 91/191) codex-hepta-infer-worker-host model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 92/191) codex-hepta-infer-worker-host model_worker::tests::unknown_single_request_fences_later_physical_calls
+  stdout ───
+
+    running 1 test
+    test model_worker::tests::unknown_single_request_fences_later_physical_calls ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 93/191) codex-hepta-infer-worker-host native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity
+  stdout ───
+
+    running 1 test
+    test native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 94/191) codex-hepta-infer-worker-host native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims
+  stdout ───
+
+    running 1 test
+    test native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 95/191) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider
+  stdout ───
+
+    running 1 test
+    test native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.552s] ( 96/191) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation
+  stdout ───
+
+    running 1 test
+    test model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.54s
+
+  stderr ───
+    reference CPU cells=64 registration_us=663 p50_us=1770 p95_us=1933 p99_us=1933 linux_rss_kib=Some(66008)
+    reference CPU cells=256 registration_us=2289 p50_us=1771 p95_us=2216 p99_us=2216 linux_rss_kib=Some(67416)
+    reference CPU cells=1024 registration_us=9138 p50_us=1776 p95_us=1840 p99_us=1879 linux_rss_kib=Some(68356)
+    reference CPU cells=4096 registration_us=38959 p50_us=1799 p95_us=1898 p99_us=2045 linux_rss_kib=Some(71764)
+
+        PASS [   0.014s] ( 97/191) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown
+  stdout ───
+
+    running 1 test
+    test native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 98/191) codex-hepta-infer-worker-host native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 99/191) codex-hepta-infer-worker-host native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] (100/191) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (101/191) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (102/191) codex-hepta-infer-worker-host native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (103/191) codex-hepta-infer-worker-host native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (104/191) codex-hepta-infer-worker-host native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (105/191) codex-hepta-infer-worker-host native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] (106/191) codex-hepta-infer-worker-host native_app_server::tests::in_progress_is_not_a_terminal_observation
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::in_progress_is_not_a_terminal_observation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (107/191) codex-hepta-infer-worker-host native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (108/191) codex-hepta-infer-worker-host native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (109/191) codex-hepta-infer-worker-host native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (110/191) codex-hepta-infer-worker-host native_app_server::tests::only_the_bound_turn_can_complete_the_native_request
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::only_the_bound_turn_can_complete_the_native_request ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (111/191) codex-hepta-infer-worker-host native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (112/191) codex-hepta-infer-worker-host native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.015s] (113/191) codex-hepta-infer-worker-host native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (114/191) codex-hepta-infer-worker-host native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.029s] (115/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.02s
+
+
+        PASS [   0.014s] (116/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.021s] (117/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.021s] (118/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::late_result_journal_failure_leaves_reconcile_only_without_repeating_completed_physical_work
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::late_result_journal_failure_leaves_reconcile_only_without_repeating_completed_physical_work ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.019s] (119/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.021s] (120/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.027s] (121/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.02s
+
+
+        PASS [   0.021s] (122/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::acquired_grant_runs_reader_once_and_cold_recovery_never_reacquires
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::acquired_grant_runs_reader_once_and_cold_recovery_never_reacquires ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.019s] (123/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::preexisting_worker_sees_acquired_revocation_and_never_enters_backend
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::preexisting_worker_sees_acquired_revocation_and_never_enters_backend ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.027s] (124/191) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.012s] (125/191) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (126/191) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (127/191) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (128/191) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (129/191) codex-hepta-infer-worker-host neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (130/191) codex-hepta-infer-worker-host neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.644s] (131/191) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+  stdout ───
+
+    running 1 test
+    test native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.62s
+
+
+        PASS [   0.027s] (132/191) codex-hepta-infer-worker-host neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.015s] (133/191) codex-hepta-infer-worker-host neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] (134/191) codex-hepta-infer-worker-host neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.020s] (135/191) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.013s] (136/191) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (137/191) codex-hepta-infer-worker-host neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (138/191) codex-hepta-infer-worker-host runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity
+  stdout ───
+
+    running 1 test
+    test runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.014s] (139/191) codex-hepta-infer-worker-host runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry
+  stdout ───
+
+    running 1 test
+    test runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.015s] (140/191) codex-hepta-infer-worker-host runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent
+  stdout ───
+
+    running 1 test
+    test runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] (141/191) codex-hepta-infer-worker-host runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted
+  stdout ───
+
+    running 1 test
+    test runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.024s] (142/191) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed
+  stdout ───
+
+    running 1 test
+    test runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.014s] (143/191) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot
+  stdout ───
+
+    running 1 test
+    test runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.018s] (144/191) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence
+  stdout ───
+
+    running 1 test
+    test runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.021s] (145/191) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use
+  stdout ───
+
+    running 1 test
+    test runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.01s
+
+
+        PASS [   0.016s] (146/191) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected
+  stdout ───
+
+    running 1 test
+    test runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (147/191) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback
+  stdout ───
+
+    running 1 test
+    test runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (148/191) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase
+  stdout ───
+
+    running 1 test
+    test runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (149/191) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan
+  stdout ───
+
+    running 1 test
+    test runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (150/191) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact
+  stdout ───
+
+    running 1 test
+    test runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (151/191) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::artifact_bytes_and_semantic_parameters_have_distinct_stable_identities
+  stdout ───
+
+    running 1 test
+    test sequence_reader_artifact_v1::tests::artifact_bytes_and_semantic_parameters_have_distinct_stable_identities ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.018s] (152/191) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected
+  stdout ───
+
+    running 1 test
+    test sequence_reader_artifact_v1::tests::exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (153/191) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::selected_bytes_are_verified_and_loaded_parameters_do_not_reread_the_file
+  stdout ───
+
+    running 1 test
+    test sequence_reader_artifact_v1::tests::selected_bytes_are_verified_and_loaded_parameters_do_not_reread_the_file ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] (154/191) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::strict_document_and_existing_numerical_head_validation_reject_invalid_artifacts
+  stdout ───
+
+    running 1 test
+    test sequence_reader_artifact_v1::tests::strict_document_and_existing_numerical_head_validation_reject_invalid_artifacts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [  11.175s] (155/191) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+  stdout ───
+
+    running 1 test
+    test neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 11.16s
+
+
+        PASS [  23.822s] (156/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 23.81s
+
+
+        PASS [  19.782s] (157/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::complete_wire_limit_and_actual_attention_budget_are_checked_without_truncation
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::complete_wire_limit_and_actual_attention_budget_are_checked_without_truncation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.77s
+
+
+        PASS [  19.582s] (158/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::expiry_is_rechecked_before_arithmetic_and_host_plan_cannot_extend_it
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::expiry_is_rechecked_before_arithmetic_and_host_plan_cannot_extend_it ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.57s
+
+
+        PASS [  18.821s] (159/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals
+  stdout ───
+
+    running 1 test
+    HEPTA_SEQUENCE_PROVIDER_EVIDENCE {"artifact_sha256":"964754623229d58fbf421c18c2d6bfeab0477478d2703ae5734131c936a064fd","drive_q24":[10485760],"executable_sha256":"3c9d751ccff42f978125a917c1e08585d9bf29ffeb7e7755c41d13df660f3be4","head_digest":"a78f79b6e7a4bf5f265ef59e698d3db868009f1fdb61c6103f0475060e9c9417","runtime_digest":"68032a6d0624679f870290141e1f5a2dc921d6c25f728baa248ad583fa7e8687","sampled_process_rss_bytes":71213056,"scratch_logical_bytes":64,"source_binding":"82477993380ff9a49e71211b2fe75a4ac25344eba2adf65a54247ae57ae37328","source_fingerprint":"10339625c8a4b51dd14555dae64edd880d1c5096fab6dd3b698576a76e0d6fdd"}
+    HEPTA_SEQUENCE_PROVIDER_EVIDENCE {"artifact_sha256":"964754623229d58fbf421c18c2d6bfeab0477478d2703ae5734131c936a064fd","drive_q24":[5592405],"executable_sha256":"3c9d751ccff42f978125a917c1e08585d9bf29ffeb7e7755c41d13df660f3be4","head_digest":"a78f79b6e7a4bf5f265ef59e698d3db868009f1fdb61c6103f0475060e9c9417","runtime_digest":"68032a6d0624679f870290141e1f5a2dc921d6c25f728baa248ad583fa7e8687","sampled_process_rss_bytes":72585216,"scratch_logical_bytes":64,"source_binding":"b6cf4bd2ab5b7018a4019c834d7cf6befb52b1d859c4501e7fc1caa9a3f3714c","source_fingerprint":"10339625c8a4b51dd14555dae64edd880d1c5096fab6dd3b698576a76e0d6fdd"}
+    test sequence_reader_provider_v1::tests::host_tests::integration::actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.81s
+
+
+        PASS [  19.365s] (160/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write
+  stdout ───
+
+    running 1 test
+    HEPTA_ASYNC_HOST_EVIDENCE acquired=1 executed=1 recovered=1 cold_socket_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.35s
+
+
+        PASS [  18.822s] (161/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::busy_corrupt_wrong_plan_and_wrong_owner_are_rejected_before_acquisition
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::busy_corrupt_wrong_plan_and_wrong_owner_are_rejected_before_acquisition ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.81s
+
+
+        PASS [  19.360s] (162/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cancellation_after_actual_request_is_durably_fenced_before_either_execution_wal
+  stdout ───
+
+    running 1 test
+    HEPTA_ASYNC_HOST_CANCEL request_observed=1 execution_wal_writes=0 cold_socket_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cancellation_after_actual_request_is_durably_fenced_before_either_execution_wal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.35s
+
+
+        PASS [  19.724s] (163/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_CANCEL observed_issuer_request=1 numerical_facts=0 queue=None status=UnmeasuredQueueCost
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.71s
+
+
+        PASS [  19.865s] (164/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.85s
+
+
+        PASS [  19.855s] (165/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_RECOVER original_queue_us=20 numerical_executions=1 committed_ticks=1 new_socket_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.84s
+
+
+        PASS [  19.068s] (166/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.05s
+
+
+        PASS [  19.164s] (167/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts
+  stdout ───
+
+    running 1 test
+    HEPTA_CELL_ASYNC_INPUT outputs_q24=[10485760, 5592405] completed_replay_no_dispatch=true
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 19.15s
+
+
+        PASS [  18.594s] (168/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.58s
+
+
+        SLOW [> 30.000s] (───────) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::role_bound_mixed_v2_pending_result_recovers_after_sigkill
+        PASS [  36.470s] (169/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::role_bound_mixed_v2_pending_result_recovers_after_sigkill
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_PROCESS_RECOVERY={"completed_executions":2,"control_bytes_unchanged":true,"metrics_bytes_unchanged":true,"new_issuer_contacts":0,"pid":545649,"producer_pid":545032,"q61":"1441151880680718721","q61_low_bits":"137361113473","sequence":2,"sibling_unchanged":true}
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::role_bound_mixed_v2_pending_result_recovers_after_sigkill ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 36.46s
+
+
+        SLOW [> 30.000s] (───────) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::temporal_v2_pending_result_recovers_after_sigkill
+        PASS [  37.322s] (170/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::temporal_v2_pending_result_recovers_after_sigkill
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_PROCESS_RECOVERY={"completed_executions":2,"control_bytes_unchanged":true,"metrics_bytes_unchanged":true,"new_issuer_contacts":0,"pid":546184,"producer_pid":545363,"q61":"1441151880680718721","q61_low_bits":"137361113473","sequence":2,"sibling_unchanged":true}
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::process::temporal_v2_pending_result_recovers_after_sigkill ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 37.31s
+
+
+        PASS [  18.569s] (171/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::role_bound_mixed_worker_recovery_preserves_exact_state
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_CELL_RECOVERY numerical_executions=3 sequence=2 q61_low_bits_preserved=true new_issuer_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::role_bound_mixed_worker_recovery_preserves_exact_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.56s
+
+
+        PASS [  18.407s] (172/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::temporal_v2_worker_recovery_preserves_exact_state
+  stdout ───
+
+    running 1 test
+    HEPTA_TYPED_CELL_RECOVERY numerical_executions=3 sequence=2 q61_low_bits_preserved=true new_issuer_contacts=0
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::typed::temporal_v2_worker_recovery_preserves_exact_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.39s
+
+
+        PASS [  18.091s] (173/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.08s
+
+
+        PASS [  18.076s] (174/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.06s
+
+
+        PASS [  18.219s] (175/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 18.21s
+
+
+        PASS [   0.010s] (176/191) codex-hepta-infer-worker-host tests::payload_drift_is_rejected
+  stdout ───
+
+    running 1 test
+    test tests::payload_drift_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] (177/191) codex-hepta-infer-worker-host tests::revoked_lease_is_rejected
+  stdout ───
+
+    running 1 test
+    test tests::revoked_lease_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (178/191) codex-hepta-infer-worker-host tests::terminal_success_requires_exact_authority_binding
+  stdout ───
+
+    running 1 test
+    test tests::terminal_success_requires_exact_authority_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (179/191) codex-hepta-infer-worker-host tests::timeout_never_becomes_success
+  stdout ───
+
+    running 1 test
+    test tests::timeout_never_becomes_success ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (180/191) codex-hepta-infer-worker-host tests::token_limit_is_enforced
+  stdout ───
+
+    running 1 test
+    test tests::token_limit_is_enforced ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (181/191) codex-hepta-infer-worker-host tests::unobserved_terminal_state_is_indeterminate
+  stdout ───
+
+    running 1 test
+    test tests::unobserved_terminal_state_is_indeterminate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+
+        PASS [   0.237s] (182/191) codex-hepta-infer-worker-host::final_use_process linux_connected_peer_is_bound_before_and_after_grant_exchange
+  stdout ───
+
+    running 1 test
+    test linux_connected_peer_is_bound_before_and_after_grant_exchange ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+        PASS [   0.004s] (183/191) codex-hepta-infer-worker-host::runtime_codex_crash_matrix all_twenty_two_crash_windows_preserve_global_invariants
+  stdout ───
+
+    running 1 test
+    test all_twenty_two_crash_windows_preserve_global_invariants ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (184/191) codex-hepta-infer-worker-host::runtime_codex_crash_matrix duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state
+  stdout ───
+
+    running 1 test
+    test duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (185/191) codex-hepta-infer-worker-host::runtime_codex_crash_matrix effect_entry_destroys_abort_authority_and_allows_one_send_only
+  stdout ───
+
+    running 1 test
+    test effect_entry_destroys_abort_authority_and_allows_one_send_only ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.002s] (186/191) codex-hepta-infer-worker-host::runtime_codex_crash_matrix exact_cross_owner_abort_is_atomic_and_digest_bound
+  stdout ───
+
+    running 1 test
+    test exact_cross_owner_abort_is_atomic_and_digest_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] (187/191) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::complete_invocation_is_parsed_before_external_io
+  stdout ───
+
+    running 1 test
+    test cli::tests::complete_invocation_is_parsed_before_external_io ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (188/191) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::every_partial_intelligence_group_is_rejected_before_external_io
+  stdout ───
+
+    running 1 test
+    test cli::tests::every_partial_intelligence_group_is_rejected_before_external_io ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (189/191) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::independent_context_and_intelligence_cannot_be_combined
+  stdout ───
+
+    running 1 test
+    test cli::tests::independent_context_and_intelligence_cannot_be_combined ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] (190/191) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing
+  stdout ───
+
+    running 1 test
+    test cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [  17.905s] (191/191) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans
+  stdout ───
+
+    running 1 test
+    test sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 17.89s
+
+
+────────────
+     Summary [ 233.333s] 191 tests run: 191 passed (2 slow), 0 skipped

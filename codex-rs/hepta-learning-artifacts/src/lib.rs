@@ -8,6 +8,7 @@
 mod admin;
 mod admission_v3;
 mod cell_bundle;
+mod cell_bundle_codec;
 mod cell_parameter_bundle;
 mod cell_parameter_bundle_owner;
 mod closure_v2;
@@ -61,6 +62,8 @@ pub use cell_bundle::CellStateTransitionV1;
 pub use cell_bundle::CellTrainingLineageV1;
 pub use cell_bundle::prepare_cell_bundle_cutover_v1;
 pub use cell_bundle::validate_cell_bundle_readback_v1;
+pub use cell_bundle_codec::CellBundleDecodeErrorV1;
+pub use cell_bundle_codec::decode_cell_compatibility_bundle_canonical_v1;
 pub use cell_parameter_bundle::CELL_PARAMETER_BUNDLE_OWNER_V1;
 pub use cell_parameter_bundle::CELL_PARAMETER_BUNDLE_SCHEMA_V1;
 pub use cell_parameter_bundle::CasArtifactRefV1;

@@ -21,8 +21,22 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::fs::OpenOptions;
 
+enum HostRoot {
+    Temporary(tempfile::TempDir),
+    Retained(std::path::PathBuf),
+}
+
+impl HostRoot {
+    fn path(&self) -> &std::path::Path {
+        match self {
+            Self::Temporary(root) => root.path(),
+            Self::Retained(root) => root,
+        }
+    }
+}
+
 struct Host {
-    root: tempfile::TempDir,
+    root: HostRoot,
     key: SigningKey,
     now: u64,
     context: SequenceReaderPlanContextV1,
@@ -31,7 +45,7 @@ struct Host {
 impl Host {
     fn new(expiry: u64) -> Self {
         Self {
-            root: tempfile::tempdir().expect("host files"),
+            root: HostRoot::Temporary(tempfile::tempdir().expect("host files")),
             key: SigningKey::from_bytes(&[37; 32]),
             now: unix_ms().expect("clock"),
             context: context(expiry),

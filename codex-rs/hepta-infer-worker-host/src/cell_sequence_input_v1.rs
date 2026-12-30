@@ -9,6 +9,7 @@ use codex_hepta_neuron::CellEncodedInputV1;
 use codex_hepta_neuron::CellEncodingRequestV1;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellInputEncoderV1;
+use codex_hepta_neuron::CellKernelV1;
 
 use super::CellSequenceReaderV1;
 
@@ -16,6 +17,15 @@ const TAG: &[u8; 8] = b"HCSQ0001";
 const MAX_BYTES: usize = 8 + 32 + 8 + 4 + 512 * 8 + 256 * 13;
 
 impl CellSequenceReaderV1<'_> {
+    /// Preserve the original Sparse call with an untyped `checkpoint: None`.
+    /// Typed population owners dispatch through `CellInputEncoderV1<K>`.
+    pub fn encode(
+        &self,
+        request: &CellEncodingRequestV1<'_>,
+    ) -> Result<CellEncodedInputV1, CellExecutionError> {
+        <Self as CellInputEncoderV1>::encode(self, request)
+    }
+
     /// Canonical values/mask/coordinates input for this selected immutable
     /// sequence. Its origin and source frontier still require host admission.
     pub fn observation_bytes(&self) -> Vec<u8> {
@@ -40,10 +50,10 @@ impl CellSequenceReaderV1<'_> {
     }
 }
 
-impl CellInputEncoderV1 for CellSequenceReaderV1<'_> {
+impl<K: CellKernelV1> CellInputEncoderV1<K> for CellSequenceReaderV1<'_> {
     fn encode(
         &self,
-        request: &CellEncodingRequestV1<'_>,
+        request: &CellEncodingRequestV1<'_, K>,
     ) -> Result<CellEncodedInputV1, CellExecutionError> {
         let expected = &self.provider.sequence;
         if request.source_frontier != self.source_frontier

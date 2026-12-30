@@ -1,0 +1,53 @@
+{
+  "base": "adb081b28a1daa46552f022510e37db7a520270b",
+  "classifier_modified": false,
+  "checks": [
+    {
+      "name": "classification_tests",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_hepta_legacy_documents.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.4312823509972077,
+      "stdout_log": "classification_tests.stdout.log",
+      "stderr_log": "classification_tests.stderr.log"
+    },
+    {
+      "name": "legacy_inventory",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/hepta-docs.py",
+        "inventory-legacy"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.7930654749980022,
+      "stdout_log": "legacy_inventory.stdout.log",
+      "stderr_log": "legacy_inventory.stderr.log"
+    },
+    {
+      "name": "development_docs",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/hepta-docs.py",
+        "verify",
+        "--profile",
+        "development"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 23.007240237999213,
+      "stdout_log": "development_docs.stdout.log",
+      "stderr_log": "development_docs.stderr.log"
+    }
+  ]
+}

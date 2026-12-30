@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.hcsn-renewal.hia-q56-decoder-boundary.v1",
+  "decoder_sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9",
+  "probe_sha256": "1745de593afa43f8bdab85af4932ceb6a2b3b5f8acd0197e7bda194c7c83d0c6",
+  "checks": [
+    {
+      "name": "existing_immediate_shr_rax_28",
+      "status": "accepted",
+      "instructions": {
+        "0": {
+          "op": "shr",
+          "args": [
+            0,
+            28
+          ],
+          "size": 4
+        }
+      },
+      "expected_status": "accepted",
+      "bytes_sha256": "731ad931c3f0ec098223d815143d69a16c884c2fe287b3da09b568dfb4a114b3"
+    },
+    {
+      "name": "immediate_count_64_outside_current_profile",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed shift instruction",
+      "expected_status": "rejected",
+      "bytes_sha256": "ef80aa1bbfea3d7e07cfb821b27109b3c7a4b420a3ddd6e7ed11299e79660457"
+    },
+    {
+      "name": "mul_complete_text",
+      "status": "rejected",
+      "reason": "unsupported machine opcode at byte 291",
+      "expected_status": "rejected",
+      "bytes_sha256": "62bc9855111141a52184d3be39e534796c3fda28c10d9a1372a5b63828e6206f"
+    },
+    {
+      "name": "ready_complete_text",
+      "status": "rejected",
+      "reason": "unsupported machine opcode at byte 315",
+      "expected_status": "rejected",
+      "bytes_sha256": "a84735244176b2b08461ce78ee1f110b84640b983e00bb235ee702e5e54d6a82"
+    },
+    {
+      "name": "boundary_complete_text",
+      "status": "rejected",
+      "reason": "unsupported machine opcode at byte 519",
+      "expected_status": "rejected",
+      "bytes_sha256": "6c55cfb6343d9964449af677ea1657489d3774cf66ecd68e30c44fb214f85daa"
+    },
+    {
+      "name": "actual_instruction_48d3e8",
+      "status": "rejected",
+      "reason": "unsupported machine opcode at byte 0",
+      "expected_status": "rejected",
+      "bytes_sha256": "9e861eaa86f7fc0c5c1d1acc9cd3b235b800549617773b1bc6cd0170533a94a3"
+    },
+    {
+      "name": "actual_instruction_48f7f1",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction",
+      "expected_status": "rejected",
+      "bytes_sha256": "727edb5dc71e37ba3f0478e50734be900f1542b69b8b1c46021d6d158f3d1cf6"
+    }
+  ],
+  "images": {
+    "mul": {
+      "elf_sha256": "26af682c2eb48bf77f183dece26dc5e5e2408ba244ae55d0077cae443d4c2dbd",
+      "text_sha256": "62bc9855111141a52184d3be39e534796c3fda28c10d9a1372a5b63828e6206f",
+      "text_virtual_address": 4128,
+      "first_rejected_offset": 291,
+      "actual_instructions": [
+        {
+          "virtual_address": 4419,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4462,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4604,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4720,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4787,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        }
+      ],
+      "objdump_sha256": "7afc7516665e72905eb612881026969e1b7791b794577c187bd5c0a944ba21c0"
+    },
+    "ready": {
+      "elf_sha256": "30191cb35f0fcfb24d32abdbf9f1a1eb2df21a0ac37752c7f7b7782cc057867f",
+      "text_sha256": "a84735244176b2b08461ce78ee1f110b84640b983e00bb235ee702e5e54d6a82",
+      "text_virtual_address": 4128,
+      "first_rejected_offset": 315,
+      "actual_instructions": [
+        {
+          "virtual_address": 4443,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4486,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4628,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4744,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4811,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 5076,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 5177,
+          "bytes": "48f7f1",
+          "disassembly": "div    rcx"
+        }
+      ],
+      "objdump_sha256": "3316e21fa2146b6f016c8434f52d74d039e63c3c051a14733367a2a0da86b1cd"
+    },
+    "boundary": {
+      "elf_sha256": "1ba7f7cfbd791112104fdb32dba8741fe328ef97cd111eb30d8afade2e6e78ea",
+      "text_sha256": "6c55cfb6343d9964449af677ea1657489d3774cf66ecd68e30c44fb214f85daa",
+      "text_virtual_address": 4128,
+      "first_rejected_offset": 519,
+      "actual_instructions": [
+        {
+          "virtual_address": 4647,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4690,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4832,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 4948,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 5015,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 5406,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        },
+        {
+          "virtual_address": 5562,
+          "bytes": "48d3e8",
+          "disassembly": "shr    rax,cl"
+        }
+      ],
+      "objdump_sha256": "e477c6072087dbe3bf352f56a8b75ab505eec0d71a918f7ea0b02af76d8ceceb"
+    }
+  },
+  "all_expected": true,
+  "native_candidate_calls": 0,
+  "changed_installed_source": false,
+  "changed_validator_gates": false,
+  "native_refinement_qualified": false
+}

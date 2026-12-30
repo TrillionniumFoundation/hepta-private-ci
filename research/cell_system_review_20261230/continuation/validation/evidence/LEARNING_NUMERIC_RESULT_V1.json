@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.cell.learning-numeric-validation.v1",
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-intelligence",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--locked",
+    "--offline",
+    "--retries",
+    "0",
+    "--test-threads",
+    "2",
+    "--success-output",
+    "immediate"
+  ],
+  "started_unix": 1798644698.3503726,
+  "source_files": {
+    "codex-rs/hepta-intelligence/src/lib.rs": {
+      "before_sha256": "7dd8d4ff37b95a76b44def6b6d086d0c5138735a2ea3aef8382007c3a422a070",
+      "sha256": "b4a03a2cdac77a427983c6a6da02ce6688b92589fc9df8e88e1e2ecbb7e098d2",
+      "bytes": 14961
+    },
+    "codex-rs/hepta-intelligence/src/observed_action_bias.rs": {
+      "before_sha256": null,
+      "sha256": "69719619e256c940f61baa4274074c6694c4ce5fc9e3567ff42e03360bd6a98b",
+      "bytes": 9070
+    },
+    "codex-rs/hepta-intelligence/src/observed_action_bias_tests.rs": {
+      "before_sha256": null,
+      "sha256": "53793da46e98a270c469873bd2fa1c800d05e6e526f953aebc99a82b1575cffa",
+      "bytes": 7669
+    },
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": {
+      "before_sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000",
+      "sha256": "b6f5def0a541c2fa0b67d1262d89dd465e399e20832b4b6763bd4acdab991025",
+      "bytes": 9380
+    }
+  },
+  "exit_code": 100,
+  "completed_unix": 1798644720.6023712,
+  "elapsed_seconds": 22.251999616622925,
+  "log_sha256": "2575b7a66070050320c334daa09a895261badbcc817703f73c394df40fab9ed9",
+  "log_bytes": 105830,
+  "source_unchanged": true
+}

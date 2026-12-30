@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.cell.validated-source-commits.v1",
+  "base": "4c77ede5f70bc23f1ac4ccc052e1a6bff88fc6c0",
+  "validation_result_sha256": "0be58c09a73161bf33ddfaecebdf187f76cea842bab36110f4ce21b9a4234cda",
+  "commits": [
+    {
+      "sha": "8f6f4fdc8b722343000ac510cf8d0ac9d4d66a39",
+      "message": "Add bounded Q56 renewal dynamics to the typed Cell kernel",
+      "paths": [
+        "codex-rs/hepta-neuron/src/hcsn_renewal.rs",
+        "codex-rs/hepta-neuron/src/hcsn_renewal_math.rs",
+        "codex-rs/hepta-neuron/src/hcsn_renewal_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ]
+    },
+    {
+      "sha": "178ceeede175356387c906a04fffa09d62d308b4",
+      "message": "Verify renewal checkpoints across independent process recovery",
+      "paths": [
+        "codex-rs/hepta-neuron/src/cell_hcsn_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_hcsn_process_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+      ]
+    },
+    {
+      "sha": "849a94be8027a4b34b2fc04afdededc19e8c3b45",
+      "message": "Fit terminal bias updates only to observed action outcomes",
+      "paths": [
+        "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+        "codex-rs/hepta-intelligence/src/lib.rs",
+        "codex-rs/hepta-intelligence/src/observed_action_bias.rs",
+        "codex-rs/hepta-intelligence/src/observed_action_bias_tests.rs"
+      ]
+    },
+    {
+      "sha": "c5dcd573086d6f7bc941042f08ccf52b0ef3c1d4",
+      "message": "Decode canonical Cell compatibility bundles with bounded strict parsing",
+      "paths": [
+        "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+        "codex-rs/hepta-learning-artifacts/src/cell_bundle_codec.rs",
+        "codex-rs/hepta-learning-artifacts/src/cell_bundle_codec_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/lib.rs"
+      ]
+    },
+    {
+      "sha": "83d7ef6d44f7bccd2bb05300b4ddd47ecc5f0583",
+      "message": "Connect metered terminal-head proposals to original Cell fences",
+      "paths": [
+        "codex-rs/hepta-agentd/BUILD.bazel",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_binding.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_meter.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_meter_tests.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_update.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_update_test_support.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_update_tests.rs"
+      ]
+    },
+    {
+      "sha": "c8d46e6f887c8b856bffbdfc6b9a1c2306bff61e",
+      "message": "Publish and revalidate learned heads through the existing artifact owner",
+      "paths": [
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_publication.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_publication_test_support.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_publication_tests.rs"
+      ]
+    },
+    {
+      "sha": "ff7caa180c87f60081aec9aae00f532b810e1946",
+      "message": "Compose single-head successors from one exact artifact cohort",
+      "paths": [
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_source_profiles.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_successor.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_successor_publication_tests.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_successor_test_support.rs",
+        "codex-rs/hepta-agentd/src/terminal_head_successor_tests.rs"
+      ]
+    }
+  ],
+  "head": "ff7caa180c87f60081aec9aae00f532b810e1946",
+  "tree": "b7ca1f5fd3300d86b62926a7ca80e81dda96d08f",
+  "interruption": {
+    "after_commit_count": 6,
+    "failed_command_exit": 128,
+    "reason": "git index.lock write failed: Out of diskspace",
+    "resumed_from_exact_head": "c8d46e6f887c8b856bffbdfc6b9a1c2306bff61e",
+    "orphan_pack_copy_sha256": "958a3eec36e53fbf88b348b39aa164c2c7c886e491eff62712e9307ee132931f"
+  }
+}

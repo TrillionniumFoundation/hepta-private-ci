@@ -125,10 +125,14 @@ impl AgentdIntelligenceInvocationV1 {
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// The borrowed objective material comes from authenticated durable publication.
+/// Implementations must preserve its envelope, profile and context exactly;
+/// other owner inputs still require their own authoritative host sources.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
+        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 }

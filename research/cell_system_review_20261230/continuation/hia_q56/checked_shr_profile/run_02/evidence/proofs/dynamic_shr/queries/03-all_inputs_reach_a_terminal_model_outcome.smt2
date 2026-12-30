@@ -1,0 +1,11 @@
+(declare-fun initial_rsp () (_ BitVec 64))
+(declare-fun abi_word_1 () (_ BitVec 64))
+(assert (bvuge initial_rsp #x0000000000004000))
+(assert (bvule initial_rsp #xfffffffffffffff0))
+(assert (= (bvand initial_rsp #x000000000000000f) #x0000000000000008))
+(assert (let ((a!1 (or (not (= ((_ extract 63 7) abi_word_1)
+                       #b000000000000000000000000000000000000000000000000000000000))
+               (bvule #b1000000 ((_ extract 6 0) abi_word_1)))))
+  (or (not (or a!1 (not a!1) false)) (not (or (not a!1) a!1 false)))))
+
+(check-sat)
