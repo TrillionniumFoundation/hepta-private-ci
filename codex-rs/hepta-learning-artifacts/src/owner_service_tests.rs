@@ -704,3 +704,167 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+// Proposed bounded filesystem regressions; SOURCE_ONLY until independently run.
+fn dual_failure_checkpoint_fixture(
+    service: &LearningArtifactOwnerService,
+    directory: &TempDir,
+    request: &LearningArtifactPublishRequestV1,
+) -> (std::path::PathBuf, Vec<u8>, String) {
+    service
+        .host
+        .begin_publication(
+            request.operation_id.clone(),
+            request.admission.clone(),
+            service.withdrawal_registry(),
+            service.registry(),
+            request.expected_registry_predecessor_head,
+            request.now,
+        )
+        .fixture("create one real prepared checkpoint");
+    let entries = fs::read_dir(directory.path().join("transactions"))
+        .fixture("read prepared checkpoint directory")
+        .collect::<Result<Vec<_>, _>>()
+        .fixture("read each prepared entry");
+    assert_eq!(entries.len(), 1);
+    let path = entries[0].path();
+    let original = fs::read(&path).fixture("retain exact original checkpoint");
+    fs::write(&path, b"invalid checkpoint\n").fixture("inject bounded checkpoint fault");
+    let recovery = service
+        .host
+        .recover_publication(&request.operation_id)
+        .expect_err("the independent recovery probe must fail");
+    (path, original, format!("{recovery:?}"))
+}
+
+fn dual_failure_original_files(
+    directory: &TempDir,
+) -> std::collections::BTreeMap<std::path::PathBuf, Vec<u8>> {
+    let mut files = std::collections::BTreeMap::new();
+    for category in [
+        "transactions",
+        "payloads",
+        "registries",
+        "witnesses",
+        "heads",
+    ] {
+        for entry in fs::read_dir(directory.path().join(category)).fixture("read original category")
+        {
+            let path = entry.fixture("read original file entry").path();
+            files.insert(
+                path.clone(),
+                fs::read(path).fixture("retain original bytes"),
+            );
+        }
+    }
+    files
+}
+
+#[test]
+fn owner_service_dual_failure_preserves_distinct_primary_and_recovery() {
+    let directory = artifact_test_dir();
+    let mut service =
+        LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
+    let valid = publish_request(&service);
+    let (path, original, expected_recovery) =
+        dual_failure_checkpoint_fixture(&service, &directory, &valid);
+    let before = dual_failure_original_files(&directory);
+    let mut invalid = valid.clone();
+    invalid.payload[0] ^= 1;
+    let error = service
+        .publish(invalid)
+        .expect_err("both failures return failure");
+    match &error {
+        LearningArtifactOwnerServiceError::RecoveryProbeFailed { primary, recovery } => {
+            assert!(matches!(
+                primary.as_ref(),
+                LearningArtifactOwnerServiceError::RequestMismatch
+            ));
+            assert_eq!(format!("{recovery:?}"), expected_recovery);
+        }
+        other => panic!("lost one of the two distinct failures: {other:?}"),
+    }
+    assert!(matches!(
+        std::error::Error::source(&error)
+            .and_then(|source| source.downcast_ref::<LearningArtifactOwnerServiceError>()),
+        Some(LearningArtifactOwnerServiceError::RequestMismatch)
+    ));
+    assert_eq!(service.recovery_required(), Some(&valid.operation_id));
+    assert!(!service.status(valid.now).ready);
+    assert_eq!(service.status(valid.now).rejected_requests, 1);
+    assert_eq!(service.status(valid.now).successful_requests, 0);
+    assert_eq!(dual_failure_original_files(&directory), before);
+    assert!(matches!(
+        service.current_registry_view(valid.now),
+        Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
+            if operation == valid.operation_id
+    ));
+    let mut other = valid.clone();
+    other.operation_id = id("different-after-dual-failure");
+    assert!(matches!(
+        service.publish(other),
+        Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
+            if operation == valid.operation_id
+    ));
+    assert_eq!(service.status(valid.now).rejected_requests, 1);
+    assert_eq!(dual_failure_original_files(&directory), before);
+
+    fs::write(path, original).fixture("restore the exact prepared checkpoint");
+    let receipt = service
+        .publish(valid.clone())
+        .fixture("reconcile the same operation");
+    assert_eq!(service.recovery_required(), None);
+    assert_eq!(
+        service.publish(valid).fixture("exact terminal retry"),
+        receipt
+    );
+}
+
+#[test]
+fn owner_service_dual_recovery_read_failures_keep_the_first_host_error() {
+    let directory = artifact_test_dir();
+    let mut service =
+        LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
+    let request = publish_request(&service);
+    let (_, _, expected_recovery) = dual_failure_checkpoint_fixture(&service, &directory, &request);
+    let before = dual_failure_original_files(&directory);
+    let error = service
+        .publish(request.clone())
+        .expect_err("initial and follow-up recovery reads fail");
+    match &error {
+        LearningArtifactOwnerServiceError::RecoveryProbeFailed { primary, recovery } => {
+            let LearningArtifactOwnerServiceError::Host(first) = primary.as_ref() else {
+                panic!("wrong primary error: {primary:?}");
+            };
+            assert_eq!(format!("{first:?}"), expected_recovery);
+            assert_eq!(format!("{recovery:?}"), expected_recovery);
+        }
+        other => panic!("missing primary host failure: {other:?}"),
+    }
+    assert_eq!(service.recovery_required(), Some(&request.operation_id));
+    assert_eq!(dual_failure_original_files(&directory), before);
+}
+
+#[test]
+fn owner_service_primary_only_rejection_keeps_its_original_shape() {
+    let directory = artifact_test_dir();
+    let mut service =
+        LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
+    let valid = publish_request(&service);
+    let mut invalid = valid.clone();
+    invalid.payload[0] ^= 1;
+    let error = service
+        .publish(invalid)
+        .expect_err("one validation failure");
+    assert!(matches!(
+        error,
+        LearningArtifactOwnerServiceError::RequestMismatch
+    ));
+    assert!(std::error::Error::source(&error).is_none());
+    assert_eq!(service.recovery_required(), None);
+    assert!(service.status(valid.now).ready);
+    assert_no_publication_files(&directory);
+    service
+        .publish(valid)
+        .fixture("healthy publication remains available");
+}

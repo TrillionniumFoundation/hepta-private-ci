@@ -1,8 +1,10 @@
 //! Strict admission wrapper for the simplest-sufficient tabular operator.
 //!
 //! The original V1 functions remain available. This additive surface rejects
-//! duplicate underlying evidence even when callers relabel samples, and uses
-//! the artifact's canonical cell ordering for binary lookup after bounded
+//! duplicate underlying evidence even when callers relabel samples. Fitting uses
+//! the original learner's admission and cancellation checks before sample work.
+//! Prediction uses the artifact's canonical cell ordering for binary lookup after
+//! bounded
 //! structural validation on every call. Use LoadedTabularOperatorV1 for once-validated
 //! persisted candidates and O(log n) repeated lookups.
 
@@ -23,7 +25,6 @@ use crate::learned::validate_tabular_artifact;
 pub fn fit_tabular_operator_strict_v2(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
     Ok(fit_tabular_operator(plan)?)
 }
 
@@ -31,26 +32,7 @@ pub fn fit_tabular_operator_strict_controlled_v3(
     plan: TabularOperatorPlanV1,
     control: &WorkControlV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
     Ok(fit_tabular_operator_controlled_v3(plan, control)?)
-}
-
-fn reject_duplicate_evidence(
-    plan: &TabularOperatorPlanV1,
-) -> Result<(), StrictLearnedOperatorError> {
-    let mut evidence = plan
-        .samples
-        .iter()
-        .map(|sample| sample.evidence_digest)
-        .collect::<Vec<_>>();
-    evidence.sort_unstable();
-    if evidence
-        .windows(2)
-        .any(|adjacent| adjacent[0] == adjacent[1])
-    {
-        return Err(StrictLearnedOperatorError::DuplicateEvidence);
-    }
-    Ok(())
 }
 
 pub fn predict_tabular_operator_indexed_v2(
@@ -102,7 +84,10 @@ impl StdError for StrictLearnedOperatorError {
 
 impl From<LearnedOperatorError> for StrictLearnedOperatorError {
     fn from(value: LearnedOperatorError) -> Self {
-        Self::Learned(value)
+        match value {
+            LearnedOperatorError::DuplicateEvidence => Self::DuplicateEvidence,
+            other => Self::Learned(other),
+        }
     }
 }
 
@@ -180,6 +165,58 @@ mod tests {
                 LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
             ))
         ));
+    }
+
+    #[test]
+    fn op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary() {
+        let mut duplicate = plan();
+        duplicate.samples[1].evidence_digest = duplicate.samples[0].evidence_digest;
+        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        cancellation.cancel();
+        assert_eq!(
+            fit_tabular_operator_strict_controlled_v3(duplicate, &control),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
+            ))
+        );
+    }
+
+    #[test]
+    fn op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit() {
+        let mut oversized = plan();
+        oversized.samples =
+            vec![oversized.samples[0].clone(); crate::learned::MAX_COMPATIBILITY_SAMPLES + 1];
+        assert_eq!(
+            fit_tabular_operator_strict_v2(oversized),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::SampleLimit
+            ))
+        );
+    }
+
+    #[test]
+    fn op_05_strict_wrappers_preserve_full_artifact_for_reordered_valid_inputs() {
+        let original = plan();
+        let expected = fit_tabular_operator(original.clone()).expect("original learner accepts");
+        let mut reordered = original.clone();
+        reordered.sensor_ids.reverse();
+        reordered.action_ids.reverse();
+        reordered.samples.rotate_left(1);
+
+        for input in [original, reordered] {
+            assert_eq!(
+                fit_tabular_operator_strict_v2(input.clone()),
+                Ok(expected.clone())
+            );
+            let (control, _cancellation) = WorkControlV1::new(
+                /*max_duration_millis*/ 10_000, /*max_operations*/ 100,
+            )
+            .expect("valid live control");
+            assert_eq!(
+                fit_tabular_operator_strict_controlled_v3(input, &control),
+                Ok(expected.clone())
+            );
+        }
     }
 
     #[test]
