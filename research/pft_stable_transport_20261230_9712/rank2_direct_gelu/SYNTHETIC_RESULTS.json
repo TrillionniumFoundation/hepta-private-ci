@@ -1,0 +1,76 @@
+{
+  "source_sha256_before": "51272aa0f609da65a8baba61aae6e1f128228d5a2322a1f39576736732fc5785",
+  "source_sha256_after": "51272aa0f609da65a8baba61aae6e1f128228d5a2322a1f39576736732fc5785",
+  "sources_unchanged": true,
+  "schema": "pft_rank_two_direct_gelu_exact_synthetic_v1",
+  "execution": "Cloud V8 JavaScript; exact BigInt rational arithmetic",
+  "checks": [
+    {
+      "name": "known_wide_operator_exact_right_inverse",
+      "passed": true
+    },
+    {
+      "name": "physical_rank_two_field_and_exact_preactivation",
+      "passed": true
+    },
+    {
+      "name": "linear_target_logits_equal_modulo_group_gauge",
+      "passed": true
+    },
+    {
+      "name": "orthogonal_body_energy_and_factor_gram_identity",
+      "passed": true
+    },
+    {
+      "name": "omitting_positive_column_shift_fails_floor",
+      "passed": true
+    },
+    {
+      "name": "full_column_rank_without_exhaustive_groups_fails_orthogonality",
+      "passed": true
+    },
+    {
+      "name": "mixed_positive_negative_head_error_box_width_is_E",
+      "passed": true
+    },
+    {
+      "name": "tau_5_5_density_upper_bound_integer_chain",
+      "passed": true
+    },
+    {
+      "name": "probability_ratio_and_rational_log_threshold",
+      "passed": true
+    },
+    {
+      "name": "rounding_can_raise_even_rank_one_to_rank_three",
+      "passed": true
+    },
+    {
+      "name": "physical_energy_uses_actual_fields_not_factor_gauge",
+      "passed": true
+    },
+    {
+      "name": "head_scaling_breaks_body_only_protection",
+      "passed": true
+    },
+    {
+      "name": "probability_gate_can_force_left_boundary",
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "example": {
+    "body_norm_squared": "405433/5184",
+    "head_l1": "4",
+    "floor": "11/2",
+    "scale": "2"
+  },
+  "wall_ms": 1,
+  "actual_model_input_reads": 0,
+  "model_forwards": 0,
+  "private_witness_reads": 0,
+  "gelu_numeric_evaluations": 0,
+  "real_candidate_optimizations": 0,
+  "scope": "Finite rational algebra and negative controls only; transcendental inequalities use the accompanying analytic proof."
+}

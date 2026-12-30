@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.rank2.conditional_exact_bounds.v1",
+  "checks": [
+    {
+      "id": "l1_l2_dimension_bound",
+      "passed": true
+    },
+    {
+      "id": "exact_coarse_error_numerator",
+      "passed": true
+    },
+    {
+      "id": "density_bound_integer_step",
+      "passed": true
+    },
+    {
+      "id": "positive_geometric_domains",
+      "passed": true
+    },
+    {
+      "id": "shared_error_width_probability_above_point9",
+      "passed": true
+    },
+    {
+      "id": "conservative_double_error_above_point9",
+      "passed": true
+    },
+    {
+      "id": "error_below_log_lower_bound",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "all_passed": true,
+  "assumptions": {
+    "scale_at_most": "66",
+    "selected_width_at_most": "768",
+    "head_l2_at_most": "417/1000",
+    "positive_preactivation_floor": "11/2",
+    "ideal_target_probability": "901/1000"
+  },
+  "error_upper": {
+    "numerator": "770616",
+    "denominator": "2097152000"
+  },
+  "shared_interval_probability_lower": {
+    "numerator": "1888839626984",
+    "denominator": "2096457674984"
+  },
+  "conservative_probability_lower": {
+    "numerator": "1888145301968",
+    "denominator": "2095763349968"
+  },
+  "decimal_displays_not_outward_rounded": {
+    "error": 0.00036745834350585937,
+    "shared_probability": 0.900967212227843,
+    "conservative_probability": 0.9009344027305516
+  },
+  "raw_array_payload_example": {
+    "body_dense_f32_bytes": 2347008,
+    "body_factors_f64_bytes": 24512,
+    "selected_rows_i64_bytes": 6112,
+    "full_head_f32_bytes": 3072,
+    "metadata_base_snapshot_transport_verification_costs_included": false
+  },
+  "actual_candidate_constructed": false,
+  "native_model_forwards": 0,
+  "distributed_runs": 0,
+  "scope": "Conditional ideal-real rank-two theorem arithmetic; no stored or native candidate qualification",
+  "source_git_blob_sha": "e23e0ceae7c2b57429f1af0a7252d89354a5bbdb"
+}

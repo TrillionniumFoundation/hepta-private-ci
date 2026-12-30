@@ -1,0 +1,45 @@
+{
+  "schema": "pft_greedy_execution_wiring_public_projection_v2",
+  "original_byte_recovery": false,
+  "basis": "Safe field projection from previously constructed local request/plan and retained task history. Original request file cannot be reread while executor is offline.",
+  "original_request_sha256": "b47bb0181e4ba2ae6dd36eb5aca9228e5b94c4cb8ccf20240ad23733f3694d56",
+  "original_plan_sha256": "9a3186aefc70321e973b7186a6a110a8159f62277034cd4d2eee4de269024abc",
+  "launcher_sha256": "c6ca6f085067515a481244e6c2d5977b63313346af0daa13ad94767d1d4a4d63",
+  "execution_contract": {
+    "cwd": "frozen source directory on the authorized executor",
+    "python": "frozen qualified interpreter; private path retained separately",
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TOKENIZERS_PARALLELISM": "false",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "timeout_seconds": 600,
+    "same_pid_execv": true
+  },
+  "scientific_submission_status": "not_submitted",
+  "model_fetch_status": "unknown",
+  "original_fetch_identity_retained_privately": true,
+  "no_new_model_fetch_request": true,
+  "metadata_preparation": {
+    "status": "passed",
+    "weight_reads": 0,
+    "model_forwards": 0,
+    "actual_prefix_count": 12,
+    "edited_token_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "future_forward_limit": 112,
+    "future_token_position_limit": 900
+  },
+  "launch_precondition": "Read the original model fetch receipt after the tunnel recovers; verify exact model bytes/SHA and all frozen bindings before any scientific launch. Unknown fetch status is not success.",
+  "scope": "Public wiring projection only. It does not independently reverify the original request bytes or claim remote environment variables were applied by an executed scientific process.",
+  "privacy": "Host labels, account paths, raw argument paths and request keys omitted."
+}
