@@ -1,0 +1,175 @@
+{
+  "schema": "hepta-hia-q38-hybrid-forward-test.v1",
+  "scope": "all layers and recurrent coordinates, CPU dense transforms and coefficient functions",
+  "samples": 1,
+  "dataset": "sklearn.datasets.load_digits, prefix in supplied order",
+  "images_sha256_u8": "9bc74a9fdeea9a14cfca731bfe65cb93d1749efb8b892acd2f3bd43bf9443ffa",
+  "forward_sha256": "39f638586950dc5fb4749a005845b473361c7b0e642d3c1010ae96b8045911b8",
+  "runner_sha256": "bc6c884def3536b727ed72ac498f32f7cbc81c54d5fcf43aec172afe56a3c6b4",
+  "elf_sha256": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+  "assembly_sha256": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "results": [
+    {
+      "preset": "0.1B",
+      "width": 1024,
+      "layers": 24,
+      "tensors_read": 195,
+      "stored_scalars": 101311488,
+      "manifest_sha256": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 4944,
+      "channel_pair_updates": 49152,
+      "verified_active_integer_state_and_carry_words": 196608,
+      "padded_pairs": 288,
+      "max_state_abs_error_across_layers": 6.016506831629798e-08,
+      "max_hidden_abs_error_across_layers": 3.4904924853251806e-09,
+      "max_score_abs_error": 7.054024031560857e-12,
+      "min_float_top_two_margin": 0.20698330900582007,
+      "margin_implies_same_top1": 1,
+      "different_top1": 0,
+      "hybrid_top1": [
+        0
+      ],
+      "fp64_top1": [
+        0
+      ],
+      "hybrid_scores": [
+        [
+          0.857706659210999,
+          0.37401413342151,
+          0.4500391164630859,
+          0.5430206676339477,
+          0.4420434240872262,
+          0.5677411896549321,
+          0.6507233502054341,
+          0.3403583490835499,
+          0.6181643322359984,
+          0.628560089127938
+        ]
+      ],
+      "fp64_scores": [
+        [
+          0.857706659212047,
+          0.37401413342620105,
+          0.4500391164662969,
+          0.54302066763574,
+          0.44204342409198194,
+          0.5677411896557094,
+          0.650723350206227,
+          0.3403583490900812,
+          0.6181643322387005,
+          0.6285600891349921
+        ]
+      ],
+      "q38_rows_q24_states_and_carries_sha256": "5b71f2dda8fdb73d21e299c53e9bce1c8e49bfa74e094fc64e6bcf253c64ba1a"
+    },
+    {
+      "preset": "0.5B",
+      "width": 2048,
+      "layers": 30,
+      "tensors_read": 243,
+      "stored_scalars": 504662016,
+      "manifest_sha256": "3d4de4c5a28d194e71e953ef3cf0ed7ad3a96af146123124dc06711c496c3de5",
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 12300,
+      "channel_pair_updates": 122880,
+      "verified_active_integer_state_and_carry_words": 491520,
+      "padded_pairs": 120,
+      "max_state_abs_error_across_layers": 5.966584487593352e-08,
+      "max_hidden_abs_error_across_layers": 5.54798068597151e-09,
+      "max_score_abs_error": 1.1857181902996672e-11,
+      "min_float_top_two_margin": 0.20697862576689652,
+      "margin_implies_same_top1": 1,
+      "different_top1": 0,
+      "hybrid_top1": [
+        0
+      ],
+      "fp64_top1": [
+        0
+      ],
+      "hybrid_scores": [
+        [
+          0.857702070004865,
+          0.37401417390459735,
+          0.4500354400933639,
+          0.5430157092364005,
+          0.4420382748536777,
+          0.5677374210246957,
+          0.6507234442440504,
+          0.34034485573971834,
+          0.618159783420312,
+          0.6285496950859859
+        ]
+      ],
+      "fp64_scores": [
+        [
+          0.8577020700121065,
+          0.37401417390689706,
+          0.45003544010386876,
+          0.5430157092428942,
+          0.4420382748629412,
+          0.5677374210285926,
+          0.65072344424521,
+          0.34034485575028034,
+          0.6181597834236278,
+          0.6285496950978431
+        ]
+      ],
+      "q38_rows_q24_states_and_carries_sha256": "e77d37cd8056bc1623827b24b76e59d397c00afbf1efd0b08213f282b476e683"
+    },
+    {
+      "preset": "1B",
+      "width": 2560,
+      "layers": 38,
+      "tensors_read": 307,
+      "stored_scalars": 997911040,
+      "manifest_sha256": "efe6f582ca5a69d5d6c269dc6f025c10cb84c8f85700dcbfbac1281c1c97a404",
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 19456,
+      "channel_pair_updates": 194560,
+      "verified_active_integer_state_and_carry_words": 778240,
+      "padded_pairs": 0,
+      "max_state_abs_error_across_layers": 5.992668661303213e-08,
+      "max_hidden_abs_error_across_layers": 6.969670646173043e-09,
+      "max_score_abs_error": 8.182399202638635e-12,
+      "min_float_top_two_margin": 0.20697772520038937,
+      "margin_implies_same_top1": 1,
+      "different_top1": 0,
+      "hybrid_top1": [
+        0
+      ],
+      "fp64_top1": [
+        0
+      ],
+      "hybrid_scores": [
+        [
+          0.8577007694519805,
+          0.3740140692426428,
+          0.45003435942621584,
+          0.5430150512090843,
+          0.4420365914199929,
+          0.56773597040298,
+          0.6507230442541906,
+          0.3403438982170651,
+          0.6181588210650975,
+          0.6285476266624335
+        ]
+      ],
+      "fp64_scores": [
+        [
+          0.8577007694558683,
+          0.37401406924482844,
+          0.4500343594318371,
+          0.5430150512149557,
+          0.44203659142311846,
+          0.5677359704045974,
+          0.6507230442554789,
+          0.3403438982252475,
+          0.6181588210685744,
+          0.6285476266700678
+        ]
+      ],
+      "q38_rows_q24_states_and_carries_sha256": "ff6e1afad38246b1e146caffb1ef7fd9d2cc449a797463480e2df6bf01dcddbd"
+    }
+  ]
+}
