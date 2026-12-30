@@ -1,0 +1,2535 @@
+
+===== COLAB_ENTRY.py {"bytes": 23811, "sha256": "330c1a1432a612f2dbc567e772af79c47efb46954c25f88c61d53308c7ec15a5"} =====
+"""One new eight-case finite policy-verification task under the registered owned CPU600 carrier."""
+import time
+STARTED = time.monotonic()
+import os
+import signal
+signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+signal.setitimer(signal.ITIMER_REAL, max(.001, STARTED + 300 - time.monotonic()))
+import hashlib
+import json
+from pathlib import Path
+import resource
+import stat
+import sys
+import traceback
+
+PROFILE = 'ndu.finite-state-policy-verification.private-colab.v1'
+TASK = 'ndu-finite-state-policy-verification-colab-29c21622-v1'
+PRIVATE_INPUTS = {'pv_budget.py': {'bytes': 2959, 'sha256': 'd27c5fa1ce4894f29b5d4f31138192ee8bd0617d3d5befd3700ba1fbd56c5e3f'}, 'pv_io.py': {'bytes': 5487, 'sha256': 'adc13bad19700f7d2859cb1afd2d4c4b2bb1d9ee028a573aea6c362cda832754'}, 'pv_model.py': {'bytes': 2979, 'sha256': '503f9d4856712313969f4c9e9337ca477ba6384e313e42468fa652becedd74aa'}, 'pv_interval.py': {'bytes': 3844, 'sha256': 'fb3bde8a63758609e4410dc60cf1e4992b9aac417966e26f7b31b030cdcdc697'}, 'pv_producer.py': {'bytes': 14828, 'sha256': '21210eaa8e87c26ec17651c1e0f6810881ced91f7f262c4b7725d7dd74de6ad2'}, 'CASE_SPEC.json': {'bytes': 7588, 'sha256': 'f3ac57dd531ad599af07161304d71f0ea37ed412f2eff0600d6b4c24417525a6'}, 'THEORY.original.md': {'bytes': 24374, 'sha256': '41d1410a4681f84767c5cb15ec1e3de7a78d9f3d682ab9ec3ba0c7822c68a98a'}, 'CONTRACT.original.json': {'bytes': 2458, 'sha256': '092a49a0752c7832ebd71e6d3a58ed66a962e199b699801dc7ed5448f6be73ee'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 1570, 'sha256': '7b56217e77220d7d10997d298c2af69e27bc5612c59774e811f94cba010c0a86'}}
+PARENT_ORIGINALS = {'THEORY.original.md': {'bytes': 24374, 'sha256': '41d1410a4681f84767c5cb15ec1e3de7a78d9f3d682ab9ec3ba0c7822c68a98a'}, 'CONTRACT.original.json': {'bytes': 2458, 'sha256': '092a49a0752c7832ebd71e6d3a58ed66a962e199b699801dc7ed5448f6be73ee'}, 'THEORY_SOURCE_MANIFEST.original.json': {'bytes': 1570, 'sha256': '7b56217e77220d7d10997d298c2af69e27bc5612c59774e811f94cba010c0a86'}}
+PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30,
+    'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,
+    'scope': 'scientific-child-process', 'cgroup_enforced': False,
+    'aggregate_memory_or_CPU_quota_claimed': False}
+FLAGS = ('all_eight_full_grid_models_reviewed', 'negative_controls_and_own_tables_reviewed', 'independent_saved_squares_and_remainders_reviewed', 'registered_owned_profile_reviewed')
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':'),
+                       ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(rows):
+        out = {}
+        for key, value in rows:
+            need(key not in out, 'Unique complete JSON key'); out[key] = value
+        return out
+    def fail(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=fail)
+
+
+def early_check():
+    if time.monotonic() >= STARTED + 240:
+        raise TimeoutError('Original work budget includes bootstrap')
+
+
+def boot_read(path, cap, expected=None):
+    early_check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real source parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded original file')
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    tok = lambda s: tuple(getattr(s, k) for k in fields)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as f:
+        need(tok(before) == tok(os.fstat(f.fileno())), 'Opened exact source')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             tok(before) == tok(os.fstat(f.fileno())) == tok(os.lstat(path)), 'Full source EOF/stability')
+    if expected is not None:
+        need(pin(raw) == expected, 'Exact original source bytes')
+    early_check(); return raw
+
+
+def bootstrap(locations):
+    need(sys.version_info >= (3, 10), 'Original Python integer/Fraction interface')
+    private = Path(os.environ['HEPTA_PRIVATE_INPUT_ROOT'])
+    att_path = Path(os.environ['HEPTA_PRIVATE_INPUT_ATTESTATION'])
+    out = att_path.parent
+    need(att_path.name == 'hepta-input-attestation.json' and private.is_absolute()
+         and out.is_absolute() and stat.S_ISDIR(os.lstat(private).st_mode)
+         and stat.S_ISDIR(os.lstat(out).st_mode), 'Actual private carrier paths')
+    locations['out'] = out
+    att_raw = boot_read(att_path, 128 << 10)
+    resource_raw = boot_read(out / 'hepta-process-resources.json', 128 << 10)
+    att, resources = parse(att_raw), parse(resource_raw)
+    code = pin(boot_read(Path(__file__).absolute(), 128 << 10))
+    identity = {k: att[k] for k in ('job_id', 'payload_sha256', 'endpoint', 'kernel_id', 'session_id')}
+    need(att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+         and att['all_file_bytes_verified_before_child'] is True
+         and att['all_file_bytes_unchanged_after_child'] is None and att['input_root'] == str(private),
+         'Real before-child private attestation')
+    need(att['router_binding']['task_id'] == TASK and set(att['router_binding']) ==
+         {'task_id', 'intent_sha256', 'account_identity_sha256'}, 'This exact owned router request')
+    need(resources['schema'] == 'hepta-colab-private-process-resource-cpu600-v1'
+         and resources['profile'] == PROCESS_PROFILE and resources['identity'] == identity
+         and resources['code_sha256'] == code['sha256'] and resources['cgroup_enforced'] is False
+         and resources['source_imports_before_limits'] is False, 'Real process/code/private identity')
+    expected_limits = {'CPU': [550, 560], 'AS': [16 << 30, 16 << 30], 'FSIZE': [4 << 20, 4 << 20],
+                       'NOFILE': [64, 64], 'CORE': [0, 0]}
+    actual_limits = {k: list(resource.getrlimit(getattr(resource, 'RLIMIT_' + k))) for k in expected_limits}
+    need(actual_limits == expected_limits == resources['actual_rlimits'] and
+         len(os.sched_getaffinity(0)) == 1 and sorted(os.sched_getaffinity(0)) == resources['affinity']
+         and os.nice(0) == resources['nice'] >= 15, 'Exact inherited CPU600 before lowering')
+    rows = {}
+    for row in att['files']:
+        need(type(row) is dict and set(row) == {'name', 'bytes', 'sha256'} and row['name'] not in rows,
+             'Unique private descriptor')
+        rows[row['name']] = {k: row[k] for k in ('bytes', 'sha256')}
+    need(1 <= len(rows) <= 16 and
+         set(rows) == set(PRIVATE_INPUTS) | {'ROOT_REVIEW.json'} == {p.name for p in private.iterdir()}
+         and {n: rows[n] for n in PRIVATE_INPUTS} == PRIVATE_INPUTS
+         and att['total_bytes'] == sum(x['bytes'] for x in rows.values()) <= 8 << 20,
+         'Complete frozen private inputs plus exact separately reviewed root file')
+    bodies = {n: boot_read(private / n, 128 << 10, p) for n, p in rows.items()}
+    review = parse(bodies['ROOT_REVIEW.json'])
+    need(set(review) == {'schema', 'passed', 'flags', 'carrier_entry', 'private_sources',
+         'parent_originals', 'carrier_source_manifest', 'actual_execution'}, 'Exact root review schema')
+    need(review['schema'] == PROFILE + '.root-review' and review['passed'] is True and
+         review['flags'] == {k: True for k in FLAGS} and review['carrier_entry'] == code and
+         review['private_sources'] == PRIVATE_INPUTS and review['parent_originals'] == PARENT_ORIGINALS
+         and review['actual_execution'] is None, 'Root review is source/protocol admission only')
+    need(type(review['carrier_source_manifest']) is dict and
+         set(review['carrier_source_manifest']) == {'bytes', 'sha256'} and
+         type(review['carrier_source_manifest']['bytes']) is int and review['carrier_source_manifest']['bytes'] > 0
+         and type(review['carrier_source_manifest']['sha256']) is str
+         and len(review['carrier_source_manifest']['sha256']) == 64
+         and all(c in '0123456789abcdef' for c in review['carrier_source_manifest']['sha256']),
+         'Explicit whole carrier manifest identity, independently joined by root')
+    return private, out, identity, code, bodies, att_raw, resource_raw
+
+
+def main():
+    import contextlib
+    import io
+    import zipfile
+    os.umask(0o077); sys.dont_write_bytecode = True
+    locations = {}; budget = writer = None; out = None; code = identity = None
+    names = {'pv_budget', 'pv_io', 'pv_model', 'pv_interval', 'pv_producer'}
+    bodies = {}; evidence = {}; streams = {}; errors = []; primary = None
+    attempted = returned = False; cell_count = algebra_count = 0; exp_saved = False
+    result = before = None
+    math_caps = {'case%02d.jsonl' % i: 496 * 4096 for i in range(8)}
+    math_caps.update({'ALGEBRA.jsonl': 256 << 10, 'EXP_CERTIFICATES.json': 128 << 10,
+                      'RESULT.json': 128 << 10})
+    try:
+        private, out, identity, code, bodies, att_raw, resources_raw = bootstrap(locations)
+        need(not names.intersection(sys.modules), 'Fresh new task-private mathematical and transport modules')
+        sys.path.insert(0, str(private))
+        from pv_budget import Budget, lower_limits
+        budget = Budget(STARTED); lowered = lower_limits()
+        import pv_io as I
+        I.mkdir(out / 'functional_work_v1', budget.check)
+        writer = I.Store(out / 'functional_work_v1', budget.check)
+        evidence = {'platform/INPUT_BEFORE.original.json': att_raw,
+                    'platform/PROCESS_BEFORE.original.json': resources_raw,
+                    'LOWERED_RESOURCE.json': encoded(lowered),
+                    'source/COLAB_ENTRY.py': I.read(Path(__file__).absolute(), 128 << 10, budget.check, code)}
+        evidence.update({'private/' + n: raw for n, raw in bodies.items()})
+        need(sum(map(len, evidence.values())) <= 1 << 20, 'Complete pinned source and private evidence cap')
+        before = {'schema': PROFILE + '.source-before', 'identity': identity, 'entry': code,
+                  'private_inputs': {n: pin(b) for n, b in sorted(bodies.items())},
+                  'lowered_resources': lowered, 'producer_imported': False}
+        writer.keep('SOURCE_BEFORE.json', encoded(before), 128 << 10)
+        writer.keep('CONTRACT.original.json', bodies['CONTRACT.original.json'], 128 << 10)
+        for name in sorted(math_caps):
+            if name.endswith('.jsonl'):
+                streams[name] = writer.stream(name, math_caps[name])
+        streams['stdout.original'] = writer.stream('stdout.original', 64 << 10)
+        streams['stderr.original'] = writer.stream('stderr.original', 64 << 10)
+        def emit(name, value):
+            nonlocal cell_count, algebra_count, exp_saved
+            budget.check(); need(name in math_caps and name != 'RESULT.json', 'Only declared complete mathematical output roles')
+            raw = encoded(value)
+            if name == 'EXP_CERTIFICATES.json':
+                need(not exp_saved and cell_count == algebra_count == 0, 'One complete exp transcript before grids')
+                writer.keep(name, raw, math_caps[name]); exp_saved = True
+            else:
+                need(len(raw) <= 4096, 'Untruncated bounded original relation line')
+                if name == 'ALGEBRA.jsonl':
+                    need(value['index'] == algebra_count and algebra_count < 64, 'Original additional-inequality sequence')
+                else:
+                    need(value['index'] == cell_count and value['case'] == int(name[4:6])
+                         and cell_count < 3968, 'Every complete grid cell in its fixed case stream')
+                streams[name].bytes(raw); streams[name].flush()
+                if name == 'ALGEBRA.jsonl': algebra_count += 1
+                else: cell_count += 1
+        import pv_producer
+        need(Path(pv_producer.__file__).absolute() == private / 'pv_producer.py', 'Exact pinned new producer origin')
+        with contextlib.redirect_stdout(streams['stdout.original']), contextlib.redirect_stderr(streams['stderr.original']):
+            budget.begin_function(); attempted = True
+            result = pv_producer.run(emit, budget.check, parse(bodies['CASE_SPEC.json']))
+            returned = True; budget.end_function()
+        need(result['passed'] is True and cell_count == result['grid_cells'] == 3968
+             and algebra_count == result['extra_inequalities'] == 58 and exp_saved,
+             'One completed eight-case experiment, all genuine negative controls retained')
+    except BaseException as exc:
+        primary = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+        if 'stderr.original' in streams:
+            try:
+                streams['stderr.original'].write(primary['traceback']); streams['stderr.original'].flush()
+            except BaseException as close_exc:
+                errors.append({'phase': 'error-stream', 'type': type(close_exc).__name__, 'message': str(close_exc)})
+    finally:
+        out = out or locations.get('out')
+        if budget is None or writer is None:
+            failure = {'schema': PROFILE + '.receipt', 'passed': False, 'functional_attempts': int(attempted),
+                       'returned': returned, 'primary_error': primary, 'preservation_errors': errors,
+                       'archive': None, 'artifact_index': None, 'actual_identity': identity,
+                       'complete_artifact_set': False}
+            if out is not None:
+                try:
+                    end = min(STARTED + 300, time.monotonic() + 60)
+                    signal.setitimer(signal.ITIMER_REAL, max(.001, end - time.monotonic()))
+                    raw = encoded(failure); fd = os.open(out / 'RECEIPT.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                    try:
+                        view = memoryview(raw)
+                        while view:
+                            count = os.write(fd, view); need(count > 0, 'Failure receipt write'); view = view[count:]
+                        os.fsync(fd)
+                    finally: os.close(fd)
+                    fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                    try: os.fsync(fd)
+                    finally: os.close(fd)
+                except BaseException as exc:
+                    failure['preservation_errors'].append({'phase': 'bootstrap-receipt', 'type': type(exc).__name__, 'message': str(exc)})
+            print(encoded(failure).decode('ascii'), end='', flush=True); os._exit(1)
+        budget.close()
+        for name, stream in sorted(streams.items()):
+            try: stream.finish()
+            except BaseException as exc:
+                errors.append({'phase': 'stream-close/' + name, 'type': type(exc).__name__, 'message': str(exc)})
+        for phase in ('result', 'source-after', 'process', 'state'):
+            try:
+                budget.check()
+                if phase == 'result':
+                    if returned:
+                        need(sum(len(I.read(writer.root / n, cap, budget.check))
+                                 for n, cap in math_caps.items() if n != 'RESULT.json') <= (16 << 20) - (128 << 10),
+                             'Complete mathematical byte budget before result publication')
+                        for n in ('case%02d.jsonl' % i for i in range(8)):
+                            raw = I.read(writer.root / n, math_caps[n], budget.check)
+                            need(len(raw.splitlines()) == 496 and raw.endswith(b'\n'), 'Whole case stream and EOF')
+                        raw = I.read(writer.root / 'ALGEBRA.jsonl', math_caps['ALGEBRA.jsonl'], budget.check)
+                        need(len(raw.splitlines()) == 58 and raw.endswith(b'\n'), 'Whole additional-inequality stream and EOF')
+                        writer.keep('RESULT.json', encoded(result), math_caps['RESULT.json'])
+                elif phase == 'source-after':
+                    need({p.name for p in private.iterdir()} == set(bodies), 'Whole private namespace unchanged')
+                    current = {n: pin(I.read(private / n, 128 << 10, budget.check, pin(b))) for n, b in sorted(bodies.items())}
+                    entry = pin(I.read(Path(__file__).absolute(), 128 << 10, budget.check, code))
+                    loaded = {}
+                    for name in names.intersection(sys.modules):
+                        need(Path(sys.modules[name].__file__).absolute() == private / (name + '.py'), 'Exact private import origin')
+                        loaded[name] = PRIVATE_INPUTS[name + '.py']
+                    need(current == before['private_inputs'] and entry == before['entry'], 'Whole source bytes unchanged')
+                    writer.keep('SOURCE_AFTER.json', encoded({'schema': PROFILE + '.source-after', 'identity': identity,
+                        'entry': entry, 'private_inputs': current, 'loaded_private_modules': loaded, 'same_as_before': True}), 128 << 10)
+                elif phase == 'process':
+                    use = resource.getrusage(resource.RUSAGE_SELF)
+                    process = {'schema': PROFILE + '.process', 'pid': os.getpid(), 'ppid': os.getppid(),
+                        'wall_seconds_hex': (time.monotonic() - STARTED).hex(),
+                        'user_seconds_hex': float(use.ru_utime).hex(), 'system_seconds_hex': float(use.ru_stime).hex(),
+                        'maxrss_kib': use.ru_maxrss, 'affinity': sorted(os.sched_getaffinity(0)), 'nice': os.nice(0),
+                        'work_close_absolute': [240, 60, 300], 'functional_attempts': int(attempted), 'returned': returned,
+                        'durable_grid_cells': cell_count, 'durable_extra_inequalities': algebra_count,
+                        'root_calls': None if result is None else result['sqrt_enclosures'],
+                        'RNG_model_native_HIA_project_calls': 0, 'automatic_retry': False,
+                        'timing_scope': 'whole new child through source close; archive/receipt measured separately'}
+                    writer.keep('PROCESS.json', encoded(process), 128 << 10)
+                else:
+                    state = {'schema': PROFILE + '.state', 'inner_completed': returned and primary is None and not errors,
+                        'actual_identity': identity, 'functional_attempts': int(attempted), 'returned': returned,
+                        'durable_grid_cells': cell_count, 'durable_extra_inequalities': algebra_count, 'exp_saved': exp_saved,
+                        'primary_error': primary, 'preservation_errors_before_archive': list(errors),
+                        'files_before_state': dict(writer.files), 'only_already_durable_prefix_at_hard_deadline': True,
+                        'all_negative_controls_retained': True, 'world_model_or_encoder_claimed': False}
+                    writer.keep('STATE.json', encoded(state), 128 << 10)
+            except BaseException as exc:
+                errors.append({'phase': phase, 'type': type(exc).__name__, 'message': str(exc)})
+        archive_pin = index_pin = None; part_rows = {}; all_pins = {}
+        try:
+            budget.check()
+            for path in sorted(writer.root.iterdir()):
+                need(path.name in writer.names and path.is_file(), 'Only exact original work namespace')
+                cap = math_caps.get(path.name, 128 << 10)
+                evidence['run/' + path.name] = I.read(path, cap, budget.check)
+            all_pins = {n: pin(b) for n, b in sorted(evidence.items())}
+            evidence['FILE_INDEX.json'] = encoded({'schema': PROFILE + '.full-original-index', 'files': all_pins})
+            need(len(evidence) <= 64 and sum(map(len, evidence.values())) <= 20 << 20,
+                 'Complete finite original archive, including every observed failed prefix')
+            memory = io.BytesIO()
+            with zipfile.ZipFile(memory, 'w', compression=zipfile.ZIP_STORED) as archive:
+                for name, raw in sorted(evidence.items()):
+                    budget.check(); zi = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    zi.create_system = 3; zi.external_attr = 0o100600 << 16; archive.writestr(zi, raw)
+            packed = memory.getvalue(); need(len(packed) < 24 << 20, 'Full logical ZIP fits eight bounded physical slots')
+            with zipfile.ZipFile(io.BytesIO(packed)) as z:
+                need(z.namelist() == sorted(evidence), 'Complete exact logical archive namespace')
+                for name in z.namelist():
+                    budget.check(); need(z.read(name) == evidence[name], 'Every complete member CRC/EOF')
+            archive_pin = pin(packed); offset = 0
+            for i in range(8):
+                name = 'ORIGINALS.part%02d' % i
+                raw = packed[offset:offset + (3 << 20)]
+                writer.reserve(name, len(raw)); descriptor = I.put(out / name, raw, budget.check, 3 << 20)
+                part_rows[name] = {'offset': offset, **descriptor, 'archive_eof': offset + len(raw) == len(packed)}
+                offset += len(raw)
+            need(offset == len(packed), 'Contiguous eight-slot whole archive coverage; unused tail slots are empty')
+            index = {'schema': PROFILE + '.artifact-index', 'archive': archive_pin, 'parts': part_rows,
+                'part_slot_count': 8, 'part_bytes_cap': 3 << 20, 'members': all_pins,
+                'file_index': pin(evidence['FILE_INDEX.json']), 'archive_members': len(evidence),
+                'complete_records': cell_count == 3968 and algebra_count == 58 and returned,
+                'partial_is_not_full_qualification': not (cell_count == 3968 and algebra_count == 58 and returned),
+                'full_observed_prefix_retained': True, 'whole_zip_crc_eof_checked': True}
+            raw = encoded(index); writer.reserve('ARTIFACT_INDEX.json', len(raw))
+            index_pin = I.put(out / 'ARTIFACT_INDEX.json', raw, budget.check, 128 << 10)
+        except BaseException as exc:
+            errors.append({'phase': 'whole-prefix-archive', 'type': type(exc).__name__, 'message': str(exc)})
+        passed = returned and primary is None and not errors and archive_pin is not None and index_pin is not None
+        receipt = {'schema': PROFILE + '.receipt', 'passed': passed, 'functional_attempts': int(attempted),
+            'returned': returned, 'primary_error': primary, 'preservation_errors': errors,
+            'archive': archive_pin, 'artifact_index': index_pin, 'actual_identity': identity,
+            'durable_grid_cells': cell_count, 'durable_extra_inequalities': algebra_count,
+            'total_wall_seconds_hex': (time.monotonic() - STARTED).hex(),
+            'RNG_model_native_HIA_project_calls': 0, 'world_model_or_encoder_claimed': False,
+            'owned_release_claimed_here': False, 'root_actual_admission': None,
+            'reserved_output_bytes_before_receipt': writer.reserved}
+        try:
+            raw = encoded(receipt); writer.reserve('RECEIPT.json', len(raw))
+            I.put(out / 'RECEIPT.json', raw, budget.check, 128 << 10)
+        except BaseException as exc:
+            passed = False; receipt['passed'] = False
+            receipt['preservation_errors'].append({'phase': 'receipt', 'type': type(exc).__name__, 'message': str(exc)})
+        budget.check(); print(encoded(receipt).decode('ascii'), end='', flush=True)
+        budget.check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+
+
+===== controls/MAKE_PRIVATE.py {"bytes": 6614, "sha256": "d86b14ca02104de1de58270ae066dfe90e2d4ac37d9951f57937c17134caa23a"} =====
+"""Metadata-only: preserve root-reviewed bytes and prepare the exact private manifest."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import time
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-finite-state-policy-verification-colab-29c21622-v1')
+TASK = 'ndu-finite-state-policy-verification-colab-29c21622-v1'
+PROFILE = 'ndu.finite-state-policy-verification.private-colab.v1'
+START = time.monotonic()
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check():
+    if time.monotonic() >= START + 60:
+        raise TimeoutError('Finite metadata work')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            need(k not in out, 'Unique metadata field'); out[k] = v
+        return out
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Finite JSON')))
+
+
+def read(path, cap):
+    check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real metadata parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded complete regular metadata')
+    tok = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as f:
+        need(tok(before) == tok(os.fstat(f.fileno())), 'Exact metadata fd')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             tok(before) == tok(os.fstat(f.fileno())) == tok(os.lstat(path)), 'Whole stable metadata EOF')
+    return raw
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, raw):
+    check(); need(len(raw) <= 128 << 10, 'Small complete metadata result')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as f:
+        f.write(raw); f.flush(); os.fsync(f.fileno())
+    sync(path.parent); need(read(path, 128 << 10) == raw, 'Durable metadata full readback')
+    return pin(raw)
+
+
+def inventory(source, expected_sha):
+    raw = read(source / 'SOURCE_MANIFEST.json', 128 << 10)
+    need(pin(raw)['sha256'] == expected_sha, 'Exact complete installed source manifest')
+    value = parse(raw)
+    paths = list(source.rglob('*'))
+    need(len(paths) <= 256 and all(stat.S_ISREG(os.lstat(p).st_mode) or
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in paths), 'Finite real installed tree')
+    need(set(str(p.relative_to(source)) for p in paths if p.is_file()) ==
+         set(value['files']) | {'SOURCE_MANIFEST.json'}, 'Complete installed namespace')
+    for name, expected in sorted(value['files'].items()):
+        relative = Path(name)
+        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == name,
+             'Safe complete source name')
+        need(pin(read(source / name, 4 << 20)) == expected, 'All source bytes before metadata')
+    return value, pin(raw)
+
+
+def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('--source-manifest-sha256', required=True)
+    args = parser.parse_args(); os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 75)); resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20)); resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+    signal.setitimer(signal.ITIMER_REAL, max(.001, START + 75 - time.monotonic()))
+    source = ROOT / 'source_package'
+    manifest, mf_pin = inventory(source, args.source_manifest_sha256)
+    raw_review = sys.stdin.buffer.read((128 << 10) + 1)
+    need(len(raw_review) <= 128 << 10 and sys.stdin.buffer.read(1) == b'', 'Full exact root review stdin and EOF, no truncation')
+    review = parse(raw_review)
+    template = parse(read(source / 'templates/ROOT_REVIEW.template.json', 128 << 10))
+    expected = dict(template)
+    expected['passed'] = True; expected['flags'] = {k: True for k in template['flags']}
+    expected['carrier_source_manifest'] = mf_pin
+    need(review == expected, 'Only root flags and this exact manifest may fill the template')
+    mapping = parse(read(source / 'data/PRIVATE_SOURCE_MAPPING.json', 128 << 10))
+    for name, relative in mapping.items():
+        need(pin(read(source / relative, 128 << 10)) == review['private_sources'][name],
+             'Each source mapping complete before any input publication')
+    output = ROOT / 'metadata_v1'
+    need(not output.exists() and not output.is_symlink(), 'New create-only metadata namespace')
+    output.mkdir(mode=0o700); sync(ROOT)
+    review_pin = put(output / 'ROOT_REVIEW.json', raw_review)
+    rows = [{'name': n, 'path': str(source / p), **review['private_sources'][n]}
+            for n, p in sorted(mapping.items())]
+    rows.append({'name': 'ROOT_REVIEW.json', 'path': str(output / 'ROOT_REVIEW.json'), **review_pin})
+    private = {'schema': 'hepta-private-input-manifest-v1', 'is_private': True,
+               'license_name': 'Task-Owned-Private', 'owning_task': TASK,
+               'total_bytes': sum(r['bytes'] for r in rows), 'files': rows}
+    need(len(rows) <= 16 and private['total_bytes'] <= 8 << 20, 'Original private CPU600 input cap')
+    private_pin = put(output / 'PRIVATE_MANIFEST.json', encoded(private))
+    _, after = inventory(source, args.source_manifest_sha256)
+    need(after == mf_pin, 'Whole installed source remains unchanged')
+    result = {'schema': PROFILE + '.private-input-metadata', 'passed': True,
+              'source_manifest': mf_pin, 'root_review': review_pin, 'private_manifest': private_pin,
+              'private_files': rows, 'private_bytes': sum(r['bytes'] for r in rows),
+              'new_sampler_checker_model_or_cloud_calls': 0, 'actual_execution': None}
+    result_pin = put(output / 'RESULT.json', encoded(result))
+    check(); print(json.dumps({'passed': True, 'result': result_pin, 'private_manifest': private_pin}), flush=True)
+    check(); os._exit(0)
+
+
+if __name__ == '__main__':
+    main()
+
+
+===== controls/MAKE_SAVED_INPUT.py {"bytes": 7157, "sha256": "3adc522ab0442dd572228d422dd457780d208e25cf86a8d05a262ad42d8e58cc"} =====
+"""Metadata-only: preserve root actual INPUT and verify all complete descriptors."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import time
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-finite-state-policy-verification-colab-29c21622-v1')
+TASK = 'ndu-finite-state-policy-verification-colab-29c21622-v1'
+PROFILE = 'ndu.finite-state-policy-verification.private-colab.v1'
+START = time.monotonic()
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check():
+    if time.monotonic() >= START + 60:
+        raise TimeoutError('Finite metadata work')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            need(k not in out, 'Unique metadata field'); out[k] = v
+        return out
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Finite JSON')))
+
+
+def read(path, cap):
+    check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real metadata parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded complete regular metadata')
+    tok = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as f:
+        need(tok(before) == tok(os.fstat(f.fileno())), 'Exact metadata fd')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             tok(before) == tok(os.fstat(f.fileno())) == tok(os.lstat(path)), 'Whole stable metadata EOF')
+    return raw
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, raw):
+    check(); need(len(raw) <= 128 << 10, 'Small complete metadata result')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as f:
+        f.write(raw); f.flush(); os.fsync(f.fileno())
+    sync(path.parent); need(read(path, 128 << 10) == raw, 'Durable metadata full readback')
+    return pin(raw)
+
+
+def inventory(source, expected_sha):
+    raw = read(source / 'SOURCE_MANIFEST.json', 128 << 10)
+    need(pin(raw)['sha256'] == expected_sha, 'Exact complete installed source manifest')
+    value = parse(raw)
+    paths = list(source.rglob('*'))
+    need(len(paths) <= 256 and all(stat.S_ISREG(os.lstat(p).st_mode) or
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in paths), 'Finite real installed tree')
+    need(set(str(p.relative_to(source)) for p in paths if p.is_file()) ==
+         set(value['files']) | {'SOURCE_MANIFEST.json'}, 'Complete installed namespace')
+    for name, expected in sorted(value['files'].items()):
+        relative = Path(name)
+        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == name,
+             'Safe complete source name')
+        need(pin(read(source / name, 4 << 20)) == expected, 'All source bytes before metadata')
+    return value, pin(raw)
+
+
+
+def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('--source-manifest-sha256', required=True)
+    args = parser.parse_args(); os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 75)); resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20)); resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+    signal.setitimer(signal.ITIMER_REAL, max(.001, START + 75 - time.monotonic()))
+    source = ROOT / 'source_package'; _, source_pin = inventory(source, args.source_manifest_sha256)
+    original = sys.stdin.buffer.read((128 << 10) + 1)
+    need(len(original) <= 128 << 10 and sys.stdin.buffer.read(1) == b'', 'Complete original INPUT stdin')
+    value = parse(original)
+    need(set(value) == {'schema', 'source_manifest', 'root_review', 'artifacts', 'lifecycle'}
+         and value['schema'] == PROFILE + '.saved-input' and value['source_manifest'] == source_pin,
+         'Explicit actual source/binding')
+    template = parse(read(source / 'templates/INPUT.template.json', 128 << 10))
+    expected_review = {'passed': True, 'flags': {k: True for k in template['root_review']['flags']}}
+    need(value['root_review'] == expected_review and set(value['artifacts']) == set(template['artifacts'])
+         and set(value['lifecycle']) == {'plan', 'execute', 'collect'}, 'Only actual complete root-admitted inputs')
+    rows = []; total = 0
+    def descriptor(role, item, cap):
+        nonlocal total
+        need(type(item) is dict and set(item) == {'path', 'bytes', 'sha256'}
+             and type(item['bytes']) is int and 0 <= item['bytes'] <= cap, 'Bounded complete actual descriptor')
+        raw = read(item['path'], cap); need(pin(raw) == {k: item[k] for k in ('bytes', 'sha256')}, 'Whole original saved-input pin')
+        total += len(raw); need(total <= 40 << 20 and len(rows) < 96, 'Finite original metadata preparation cap')
+        rows.append({'role': role, **item})
+    for name, item in sorted(value['artifacts'].items()):
+        descriptor('artifact/' + name, item, 3 << 20 if name.startswith('ORIGINALS.part') else 128 << 10)
+    for stage, data in value['lifecycle'].items():
+        need(set(data) == {'normal', 'start', 'status', 'read_pages'} and type(data['read_pages']) is list
+             and 1 <= len(data['read_pages']) <= 16, 'All original lifecycle pages')
+        for name in ('normal', 'start', 'status'): descriptor(stage + '/' + name, data[name], 128 << 10)
+        for i, item in enumerate(data['read_pages']): descriptor(stage + '/logs/' + str(i), item, 512 << 10)
+    output = ROOT / 'metadata_saved_v1'; need(not os.path.lexists(output), 'New create-only saved-input metadata')
+    output.mkdir(mode=0o700); sync(ROOT)
+    input_pin = put(output / 'INPUT.json', original)
+    index_pin = put(output / 'ORIGINAL_DESCRIPTOR_INDEX.json', encoded({'files': rows, 'bytes_read': total}))
+    _, after = inventory(source, args.source_manifest_sha256); need(after == source_pin, 'All source bytes unchanged')
+    result = {'schema': PROFILE + '.saved-input-metadata', 'passed': True, 'input': input_pin,
+              'original_descriptor_index': index_pin, 'source_manifest': source_pin, 'originals': len(rows),
+              'bytes_read': total, 'independent_saved_execution': None, 'new_mathematical_or_cloud_calls': 0}
+    result_pin = put(output / 'RESULT.json', encoded(result))
+    check(); print(json.dumps({'passed': True, 'result': result_pin, 'input': input_pin}), flush=True)
+    check(); os._exit(0)
+
+
+if __name__ == '__main__':
+    main()
+
+
+===== saved/READ_COLLECTED.py {"bytes": 24383, "sha256": "8751637dd11a5bee31952c628830a13434fabbd838e82f0d092232b779bc40ce"} =====
+"""Saved bytes only; no producer/reference-solver/cloud/native/model/RNG calls.
+
+All public original lifecycle pages and owned release are mandatory saved inputs.
+"""
+import time
+STARTED = time.monotonic()
+import os
+import signal
+signal.signal(signal.SIGALRM, lambda *_: os._exit(124))
+signal.setitimer(signal.ITIMER_REAL, max(.001, STARTED + 300 - time.monotonic()))
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import resource
+import stat
+import sys
+import struct
+import traceback
+import zipfile
+
+DEADLINE = STARTED + 240
+CLOSING = False
+PROFILE = 'ndu.finite-state-policy-verification.private-colab.v1'
+CASE_CAP = 496 * 4096
+READ_ORIGINALS = {}
+CAPTURE_ACTIVE = True
+PROCESS_PROFILE = {'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,
+    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30,
+    'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,
+    'scope': 'scientific-child-process', 'cgroup_enforced': False,
+    'aggregate_memory_or_CPU_quota_claimed': False}
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check():
+    if time.monotonic() >= DEADLINE:
+        raise TimeoutError('Fixed saved-read work/closing deadline')
+
+
+def begin_close():
+    global CLOSING, DEADLINE
+    if not CLOSING:
+        CLOSING = True
+        DEADLINE = min(STARTED + 300, time.monotonic() + 60)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+
+
+def expire(*_):
+    if CLOSING:
+        os._exit(124)
+    begin_close()
+    raise TimeoutError('Single saved-work deadline; close cannot extend absolute wall')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            need(key not in result, 'Unique saved JSON keys'); result[key] = value
+        return result
+    def bad(_):
+        raise ValueError('Finite JSON metadata')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+
+def read(path, cap):
+    check(); path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real input parents')
+    before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap,
+         'Bounded complete saved regular file')
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    token = lambda s: tuple(getattr(s, k) for k in fields)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as f:
+        need(token(os.fstat(f.fileno())) == token(before), 'Opened exact saved descriptor')
+        raw = f.read(cap + 1)
+        need(len(raw) == before.st_size and f.read(1) == b'' and
+             token(os.fstat(f.fileno())) == token(before) == token(os.lstat(path)), 'Whole saved EOF/stability')
+    check()
+    if CAPTURE_ACTIVE:
+        old = READ_ORIGINALS.get(str(path))
+        need(old is None or old == raw, 'Every reread original unchanged')
+        READ_ORIGINALS[str(path)] = raw
+        need(len(READ_ORIGINALS) <= 384 and sum(len(x) for x in READ_ORIGINALS.values()) <= 64 << 20,
+             'Full saved source and artifact byte cap')
+    return raw
+
+
+def original_sources(root, expected_sha):
+    raw = read(root / 'SOURCE_MANIFEST.json', 128 << 10)
+    need(pin(raw)['sha256'] == expected_sha, 'Root-pinned full reader/carrier source identity')
+    manifest = parse(raw); wanted = manifest['files']; paths = list(root.rglob('*'))
+    need(len(paths) <= 256 and all(stat.S_ISREG(os.lstat(p).st_mode) or
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in paths), 'Only bounded real source tree')
+    need(set(str(p.relative_to(root)) for p in paths if p.is_file()) ==
+         set(wanted) | {'SOURCE_MANIFEST.json'}, 'All source members, no hidden helper')
+    for name, expected in sorted(wanted.items()):
+        path = Path(name)
+        need(not path.is_absolute() and '..' not in path.parts and str(path) == name,
+             'Safe source member name')
+        need(pin(read(root / name, 4 << 20)) == expected, 'Every source complete original byte')
+    return manifest, pin(raw)
+
+
+def saved_zip(raw, max_members, max_total, member_cap):
+    need(len(raw) >= 22, 'Whole ZIP end record')
+    end = struct.unpack('<4s4H2LH', raw[-22:])
+    need(end[0] == b'PK\x05\x06' and end[1:3] == (0, 0) and end[3] == end[4]
+         and end[7] == 0 and end[5] + end[6] == len(raw) - 22,
+         'Single disk complete ZIP, no comment or trailing bytes')
+    found, cursor = {}, 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        rows = z.infolist()
+        need(len(rows) == end[4] <= max_members and sum(r.file_size for r in rows) <= max_total,
+             'Finite complete ZIP member inventory')
+        for row in rows:
+            check(); p = Path(row.filename)
+            need(not p.is_absolute() and '..' not in p.parts and str(p) == row.filename
+                 and row.filename not in found and not row.is_dir()
+                 and stat.S_ISREG(row.external_attr >> 16)
+                 and row.compress_type == zipfile.ZIP_STORED and row.flag_bits == 0
+                 and row.extra == row.comment == b'' and row.header_offset == cursor
+                 and row.file_size == row.compress_size <= member_cap,
+                 'Exact regular ZIP_STORED original, no gap or hidden entry')
+            local = struct.unpack('<4s5H3L2H', raw[cursor:cursor + 30])
+            need(local[0] == b'PK\x03\x04' and local[2] == local[3] == 0
+                 and local[6] == row.CRC and local[7] == local[8] == row.file_size
+                 and local[10] == 0, 'Local header matches complete central original')
+            start = cursor + 30 + local[9]
+            need(raw[cursor + 30:start] == row.filename.encode('ascii'), 'Exact local ZIP name')
+            value = z.read(row)
+            need(len(value) == row.file_size and raw[start:start + row.file_size] == value,
+                 'Every member full CRC/EOF and physical original bytes')
+            found[row.filename] = value; cursor = start + row.file_size
+    need(cursor == end[6], 'All local bytes reach the exact central-directory boundary')
+    return found
+
+
+def inspect(source, source_sha, input_path, input_sha, progress):
+    manifest, mf_pin = original_sources(source, source_sha)
+    raw_input = read(input_path, 128 << 10)
+    need(pin(raw_input)['sha256'] == input_sha, 'Exact root-pinned complete actual input')
+    binding = parse(raw_input)
+    need(set(binding) == {'schema', 'source_manifest', 'root_review', 'artifacts', 'lifecycle'}
+         and binding['schema'] == PROFILE + '.saved-input' and binding['source_manifest'] == mf_pin,
+         'This new producer/reader source and actual binding')
+    need(binding['root_review'] == {'passed': True, 'flags': {
+         'whole_source_reviewed': True, 'actual_normal_lifecycle_originals_reviewed': True,
+         'whole_collection_originals_reviewed': True, 'owned_release_original_reviewed': True}},
+         'Actual whole-source/lifecycle/collection/release root admission is mandatory')
+    part_names = ['ORIGINALS.part%02d' % i for i in range(8)]
+    names = set(part_names) | {'ARTIFACT_INDEX.json', 'RECEIPT.json', 'hepta-input-attestation.json',
+                              'hepta-process-resources.json', 'stdout.log', 'stderr.log'}
+    need(type(binding['artifacts']) is dict and set(binding['artifacts']) == names,
+         'Every physical slot, both automatic platform originals, and full logs')
+    originals = {}; progress['artifact_pins'] = {}
+    for name, desc in sorted(binding['artifacts'].items()):
+        need(type(desc) is dict and set(desc) == {'path', 'bytes', 'sha256'}, 'Whole collected-artifact descriptor')
+        cap = 3 << 20 if name in part_names else 128 << 10
+        need(type(desc['bytes']) is int and 0 <= desc['bytes'] <= cap, 'Registered per-file artifact bound')
+        raw = read(desc['path'], cap)
+        need(pin(raw) == {k: desc[k] for k in ('bytes', 'sha256')}, 'Whole actual original bytes and EOF')
+        originals[name] = raw; progress['artifact_pins'][name] = pin(raw)
+    receipt, index, att, platform = [parse(originals[n]) for n in
+        ('RECEIPT.json', 'ARTIFACT_INDEX.json', 'hepta-input-attestation.json', 'hepta-process-resources.json')]
+    need(receipt['schema'] == PROFILE + '.receipt' and receipt['passed'] is True
+         and type(receipt['functional_attempts']) is int and receipt['functional_attempts'] == 1
+         and receipt['returned'] is True and receipt['primary_error'] is None and receipt['preservation_errors'] == []
+         and receipt['artifact_index'] == pin(originals['ARTIFACT_INDEX.json'])
+         and receipt['durable_grid_cells'] == 3968 and receipt['durable_extra_inequalities'] == 58,
+         'Whole successful new functional process; failed prefixes cannot be admitted')
+    need(index['schema'] == PROFILE + '.artifact-index' and index['part_slot_count'] == 8
+         and index['part_bytes_cap'] == 3 << 20 and type(index['parts']) is dict
+         and set(index['parts']) == set(part_names) and index['complete_records'] is True
+         and index['partial_is_not_full_qualification'] is False and index['full_observed_prefix_retained'] is True
+         and index['whole_zip_crc_eof_checked'] is True, 'Complete fixed-slot original archive index')
+    need(type(index['archive']) is dict and set(index['archive']) == {'bytes', 'sha256'}
+         and type(index['archive']['bytes']) is int and 22 <= index['archive']['bytes'] < 24 << 20,
+         'Finite full logical ZIP, independently bound to all physical slots')
+    offset = 0
+    for name in part_names:
+        size = min(3 << 20, index['archive']['bytes'] - offset)
+        need(len(originals[name]) == size and index['parts'][name] == {
+            'offset': offset, **pin(originals[name]), 'archive_eof': offset + size == index['archive']['bytes']},
+            'Exact contiguous slot offsets, empty tail slots, and terminal EOF')
+        offset += size
+    packed = b''.join(originals[name] for name in part_names)
+    need(offset == len(packed) and pin(packed) == index['archive'] == receipt['archive'],
+         'Full original ZIP reassembly, no missing or duplicated bytes')
+    identity = {k: att[k] for k in ('job_id', 'payload_sha256', 'endpoint', 'kernel_id', 'session_id')}
+    need(receipt['actual_identity'] == identity == platform['identity']
+         and att['schema'] == 'hepta-colab-private-input-attestation-cpu600-v1'
+         and att['all_file_bytes_verified_before_child'] is True and att['all_file_bytes_unchanged_after_child'] is True
+         and att['router_binding']['task_id'] == 'ndu-finite-state-policy-verification-colab-29c21622-v1',
+         'One exact fresh task/runtime/code/private identity')
+    need(platform['schema'] == 'hepta-colab-private-process-resource-cpu600-v1'
+         and platform['profile'] == PROCESS_PROFILE and platform['source_imports_before_limits'] is False
+         and platform['cgroup_enforced'] is False and platform['actual_rlimits'] == {
+             'CPU': [550,560], 'AS': [16 << 30,16 << 30], 'FSIZE': [4 << 20,4 << 20],
+             'NOFILE': [64,64], 'CORE': [0,0]} and len(platform['affinity']) == 1 and platform['nice'] >= 15,
+         'Actual registered inherited CPU600 process limits')
+    members = saved_zip(packed, 64, 20 << 20, 4 << 20)
+    pins = {n: pin(raw) for n, raw in members.items() if n != 'FILE_INDEX.json'}
+    need(index['archive_members'] == len(members) and index['members'] == pins
+         and index['file_index'] == pin(members['FILE_INDEX.json'])
+         and parse(members['FILE_INDEX.json']) == {'schema': PROFILE + '.full-original-index', 'files': pins},
+         'Every member, CRC/EOF and both full original manifests')
+    math_names = {'case%02d.jsonl' % i for i in range(8)} | {'ALGEBRA.jsonl', 'EXP_CERTIFICATES.json', 'RESULT.json'}
+    required = math_names | {'CONTRACT.original.json', 'SOURCE_BEFORE.json', 'SOURCE_AFTER.json',
+                             'PROCESS.json', 'STATE.json', 'stdout.original', 'stderr.original'}
+    need({n[4:] for n in members if n.startswith('run/')} == required,
+         'All whole mathematical, control, and failure-prefix roles')
+    before, after, state, process = [parse(members['run/' + n]) for n in
+                                    ('SOURCE_BEFORE.json', 'SOURCE_AFTER.json', 'STATE.json', 'PROCESS.json')]
+    need(before['schema'] == PROFILE + '.source-before' and after['schema'] == PROFILE + '.source-after'
+         and before['identity'] == after['identity'] == state['actual_identity'] == identity
+         and before['producer_imported'] is False and after['same_as_before'] is True
+         and before['entry'] == after['entry'] == manifest['files']['COLAB_ENTRY.py']
+         and platform['code_sha256'] == before['entry']['sha256'], 'Source-before/after/actual-code identity')
+    private = {n[8:]: raw for n, raw in members.items() if n.startswith('private/')}
+    mapping = parse(read(source / 'data/PRIVATE_SOURCE_MAPPING.json', 128 << 10))
+    expected_private = parse(read(source / 'data/PRIVATE_SOURCE_PINS.json', 128 << 10))
+    need(set(private) == set(mapping) | {'ROOT_REVIEW.json'} and len(private) == 10
+         and before['private_inputs'] == after['private_inputs'] == {n: pin(b) for n, b in private.items()}
+         == {r['name']: {k: r[k] for k in ('bytes', 'sha256')} for r in att['files']}
+         and len(att['files']) == 10 and att['total_bytes'] == sum(map(len, private.values())),
+         'All and only frozen private originals, root review separate')
+    for name, relative in mapping.items():
+        need(private[name] == read(source / relative, 128 << 10) and pin(private[name]) == expected_private[name],
+             'Complete private source body to exact installed source')
+    complete = {'FILE_INDEX.json', 'LOWERED_RESOURCE.json', 'platform/INPUT_BEFORE.original.json',
+                'platform/PROCESS_BEFORE.original.json', 'source/COLAB_ENTRY.py'}
+    complete |= {'private/' + n for n in private} | {'run/' + n for n in required}
+    need(set(members) == complete and members['source/COLAB_ENTRY.py'] == read(source / 'COLAB_ENTRY.py', 128 << 10),
+         'Exact whole original archive role set')
+    review = parse(private['ROOT_REVIEW.json'])
+    expected_review = parse(read(source / 'templates/ROOT_REVIEW.template.json', 128 << 10))
+    expected_review['passed'] = True; expected_review['flags'] = {k: True for k in expected_review['flags']}
+    expected_review['carrier_source_manifest'] = mf_pin
+    need(review == expected_review and members['run/CONTRACT.original.json'] == private['CONTRACT.original.json'],
+         'Actual root source approval binds the unchanged 41d proposed contract')
+    need(after['loaded_private_modules'] == {n: expected_private[n + '.py'] for n in
+         ('pv_budget', 'pv_io', 'pv_model', 'pv_interval', 'pv_producer')}, 'Every actual imported task-private module')
+    lowered = parse(members['LOWERED_RESOURCE.json'])
+    need(lowered == before['lowered_resources'] and lowered['schema'] == 'ndu.finite-state-policy-verification.lowered-process.v1'
+         and lowered['actual_rlimits'] == {'CPU': [210,240], 'AS': [512 << 20,512 << 20],
+             'FSIZE': [4 << 20,4 << 20], 'NOFILE': [64,64], 'CORE': [0,0]}
+         and lowered['work_close_absolute'] == [240,60,300] and lowered['functional_work_wall'] == 240
+         and lowered['affinity'] == platform['affinity'] and lowered['nice'] == platform['nice'],
+         'New child fits the original 240 CPU/300 wall/512 MiB proposal within the official outer profile')
+    old_att = parse(members['platform/INPUT_BEFORE.original.json'])
+    need(old_att['all_file_bytes_unchanged_after_child'] is None, 'Original before-child attestation')
+    old_att['all_file_bytes_unchanged_after_child'] = True
+    need(old_att == att and parse(members['platform/PROCESS_BEFORE.original.json']) == platform,
+         'Parent private attestation before/after and actual resource identity')
+    need(state['schema'] == PROFILE + '.state' and state['inner_completed'] is True and state['returned'] is True
+         and state['primary_error'] is None and state['preservation_errors_before_archive'] == []
+         and type(state['functional_attempts']) is int and state['functional_attempts'] == 1
+         and state['durable_grid_cells'] == 3968 and state['durable_extra_inequalities'] == 58 and state['exp_saved'] is True
+         and state['files_before_state'] == {n: pin(members['run/' + n]) for n in required - {'STATE.json'}},
+         'Every original work file and exact completed pre-archive state')
+    need(process['schema'] == PROFILE + '.process' and process['work_close_absolute'] == [240,60,300]
+         and process['functional_attempts'] == 1 and process['returned'] is True
+         and process['durable_grid_cells'] == 3968 and process['durable_extra_inequalities'] == 58
+         and process['root_calls'] == 12962 and all(type(process[k]) is int for k in
+             ('functional_attempts','durable_grid_cells','durable_extra_inequalities','root_calls'))
+         and process['affinity'] == lowered['affinity'] and process['nice'] == lowered['nice']
+         and members['run/stdout.original'] == members['run/stderr.original'] == b'',
+         'Single real producer return, exact finite counts, and complete empty inner logs')
+    forbidden = {'pv_producer','pv_interval','pv_model','COLAB_ENTRY'}
+    need(not forbidden.intersection(sys.modules), 'No mathematical producer import in independent saved consumer')
+    sys.path[:0] = [str(source / 'saved')]
+    import pvr_main
+    import pvr_lifecycle
+    modules = ('pvr_atoms','pvr_grid','pvr_algebra','pvr_main','pvr_lifecycle')
+    for name in modules:
+        module = sys.modules[name]; path = source / 'saved' / (name + '.py')
+        need(Path(module.__file__).absolute() == path and pin(read(path, 128 << 10)) == manifest['files']['saved/' + name + '.py'],
+             'Exact independently authored saved arithmetic source origin')
+    detail = pvr_main.inspect({n: members['run/' + n] for n in math_names}, parse(private['CASE_SPEC.json']), check)
+    templates = {s: parse(read(source / 'templates' / ('NORMAL_' + s.upper() + '_REQUEST.json'), 128 << 10))
+                 for s in ('plan','execute','collect')}
+    lifecycle = pvr_lifecycle.verify(binding['lifecycle'], originals, identity, before['entry'], before['private_inputs'],
+                                    parse, read, pin, need, templates)
+    progress['finite_relations'] = detail; progress['actual_lifecycle'] = lifecycle
+    _, after_pin = original_sources(source, source_sha)
+    need(after_pin == mf_pin and not forbidden.intersection(sys.modules), 'Complete reader source-after, no hidden producer replay')
+    return {'schema': PROFILE + '.saved-result', 'passed': True, 'source_manifest': mf_pin,
+            'whole_producer_archive': pin(packed), 'finite_relations': detail, 'actual_lifecycle': lifecycle,
+            'producer_imports': 0, 'sqrt_or_isqrt_calls': 0, 'new_model_native_HIA_calls': 0,
+            'actual_continuous_world_model_or_encoder': False, 'root_actual_admission': None}
+
+def main():
+    global DEADLINE, CAPTURE_ACTIVE
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--input', required=True); parser.add_argument('--source', required=True)
+    parser.add_argument('--source-manifest-sha256', required=True); parser.add_argument('--input-sha256', required=True)
+    parser.add_argument('--output', required=True); args = parser.parse_args()
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CPU, (210, 240))
+    resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (80 << 20, 80 << 20))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, expire); signal.signal(signal.SIGXCPU, expire)
+    signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+    allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Saved-reader allowed CPU')
+    os.sched_setaffinity(0, {allowed[0]})
+    if os.nice(0) < 15: os.nice(15 - os.nice(0))
+    root = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-finite-state-policy-verification-colab-29c21622-v1')
+    need(Path(args.source).absolute() == root / 'source_package' and Path(args.input).absolute() == root / 'metadata_saved_v1/INPUT.json', 'Exact new task source and actual-input namespace')
+    out = Path(args.output).absolute()
+    need(out == root / 'first_saved_v1', 'Exact new independent saved-output namespace')
+    need(not out.exists() and out.parent.resolve(strict=True) == out.parent, 'New saved-only output')
+    out.mkdir(mode=0o700)
+    fd = os.open(out.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    progress = {}; result = None; error = None; preservation_errors = []; archive_pin = None
+    try:
+        result = inspect(Path(args.source).absolute(), args.source_manifest_sha256,
+                         Path(args.input).absolute(), args.input_sha256, progress)
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+    finally:
+        begin_close()
+        CAPTURE_ACTIVE = False
+        try:
+            check(); members = {}; index = {}
+            for i, (path, raw) in enumerate(sorted(READ_ORIGINALS.items())):
+                check(); name = 'originals/' + format(i, '04d') + '.bin'
+                members[name] = raw; index[name] = {'path': path, **pin(raw)}
+            members['INDEX.json'] = (json.dumps({'schema': PROFILE + '.read-input-index', 'files': index},
+                                      sort_keys=True, indent=2) + '\n').encode()
+            memory = io.BytesIO()
+            with zipfile.ZipFile(memory, 'w', compression=zipfile.ZIP_STORED) as z:
+                for name, raw in members.items():
+                    check(); zi = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    zi.create_system = 3; zi.external_attr = 0o100600 << 16; z.writestr(zi, raw)
+            raw = memory.getvalue(); need(len(raw) <= 68 << 20, 'Complete saved input-prefix archive cap')
+            need(saved_zip(raw, 385, 65 << 20, 4 << 20) == members, 'Every saved input/archive member CRC/EOF')
+            with (out / 'READ_ORIGINALS.zip').open('xb') as f:
+                f.write(raw); f.flush(); os.fsync(f.fileno())
+            fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try: os.fsync(fd)
+            finally: os.close(fd)
+            need(read(out / 'READ_ORIGINALS.zip', 68 << 20) == raw, 'Whole input archive durable readback')
+            archive_pin = pin(raw)
+        except BaseException as exc:
+            preservation_errors.append({'phase': 'read-originals', 'type': type(exc).__name__, 'message': str(exc)})
+        passed = error is None and result is not None and result['passed'] and not preservation_errors
+        body = (json.dumps({'passed': passed, 'error': error, 'result': result,
+                'complete_read_prefix': progress, 'read_originals': archive_pin,
+                'preservation_errors': preservation_errors, 'wall_seconds': time.monotonic() - STARTED,
+                'no_new_reference_checker_or_science_calls': True,
+                'actual_normal_collection_owned_release_verified': passed}, sort_keys=True, indent=2) + '\n').encode()
+        check(); need(len(body) <= 4 << 20, 'Complete bounded saved report')
+        path = out / 'RESULT.json'
+        with path.open('xb') as f:
+            f.write(body); f.flush(); os.fsync(f.fileno())
+        fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+        need(read(path, 4 << 20) == body, 'Saved report full durable readback')
+        check(); print(json.dumps({'passed': passed, 'result': pin(body), 'read_originals': archive_pin},
+                                  sort_keys=True), flush=True)
+        check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+
+===== saved/pvr_algebra.py {"bytes": 10717, "sha256": "a7f46cca053850d7602bbdc92c7e0e8522e2052dcaca4ab535379d68123a40ff"} =====
+"""Independent exact finite witnesses and proved ODE-error constants; no ODE solver."""
+from fractions import Fraction as F
+from pvr_atoms import (SCALE, integer, rational, frac_wire, frac_interval,
+                       root_endpoint_words, exact_same)
+
+
+def exp_certificate(value, expected_x, c):
+    c.require(type(value) is dict and set(value) == {'x', 'degree', 'terms', 'sum', 'next_term',
+              'tail_ratio', 'tail_upper', 'bounds'} and type(value['degree']) is int and value['degree'] == 96,
+              'Complete finite positive-exponential certificate')
+    x = rational(value['x'], c)
+    c.require(x == expected_x and type(value['terms']) is list and len(value['terms']) == 97,
+              'All 97 Taylor terms, no opaque numeric exponential')
+    terms = [rational(t, c) for t in value['terms']]
+    c.require(terms[0] == 1 and all(t > 0 for t in terms), 'Positive series starts at one')
+    for k in range(1, 97):
+        c.require(k * terms[k] == x * terms[k - 1], 'Independent exact Taylor recurrence')
+    total = sum(terms, F(0)); following = rational(value['next_term'], c)
+    ratio, tail = rational(value['tail_ratio'], c), rational(value['tail_upper'], c)
+    c.require(rational(value['sum'], c) == total and 97 * following == x * terms[-1]
+              and ratio == x / 98 and 0 < ratio < 1 and tail * (1 - ratio) == following,
+              'Remaining positive terms bounded by an explicit geometric series')
+    enclosed = frac_interval(value['bounds'], c)
+    c.require(enclosed == (total, total + tail), 'Exact finite exp enclosure, not rounded high-precision output')
+    return enclosed
+
+
+def verify(records, exp_original, tables, summaries, c):
+    c.require(type(exp_original) is dict and set(exp_original) == {'schema', 'certificates'}
+              and exp_original['schema'] == 'ndu.finite-policy.exp-certificates.v1'
+              and set(exp_original['certificates']) == {'exp1', 'exp3over2'}, 'Both complete exponential originals')
+    eb = {'exp1': exp_certificate(exp_original['certificates']['exp1'], F(1), c),
+          'exp3over2': exp_certificate(exp_original['certificates']['exp3over2'], F(3, 2), c)}
+    c.require(len(records) == 58, 'All and only 58 additional named proof obligations')
+    cursor = 0
+    def require_record(kind, values):
+        nonlocal cursor
+        exact_same(records[cursor], {'index': cursor, 'kind': kind, **values}, c,
+                   'Complete exact independently derived algebra record ' + str(cursor))
+        cursor += 1
+    for name in ('exp1', 'exp3over2'):
+        require_record('positive_exp_enclosure', {'certificate': name})
+    for summary in summaries:
+        require_record('complete_stack_own_loss', {'case': summary['case'], 'N': summary['N'],
+                       'uniform_choice_residuals': summary['uniform_choice_residuals'],
+                       'global_Lh': summary['global_Lh'], 'loss_bound': summary['loss_bound'],
+                       'checked_cells': 4 * (summary['N'] + 1), 'history_class': 'fixed Markov grid policy on all cells',
+                       'outward_width_added_only_to_saved_upper_check': True})
+    for case, deficit in ((3, F(1)), (4, F(1, 2))):
+        for N in (8, 16, 32, 64):
+            optimal, own, cells = tables[case, N]
+            exact = 1 - deficit * F(N - 1, N) ** N
+            v = optimal[N, 1, 0]
+            c.require(F(v[0], SCALE) <= exact <= F(v[1], SCALE), 'Saved grid interval includes exact affine recurrence solution')
+            lo, hi = 1 - deficit / eb['exp1'][0], 1 - deficit / eb['exp1'][1]
+            error = (max(F(0), F(v[0], SCALE) - hi), F(v[1], SCALE) - lo)
+            require_record('analytic_beta_zero_endpoint', {'case': case, 'N': N, 'fuel': 1,
+                           'initial_deficit': frac_wire(deficit), 'exact_grid': frac_wire(exact),
+                           'continuous': [frac_wire(lo), frac_wire(hi)],
+                           'one_sided_grid_error': [frac_wire(x) for x in error],
+                           'status': 'EPSILON_CERTIFIED' if error[1] <= F(1, 1000) else 'BUDGET_HOLD'})
+            # All-time table identity, not an assertion from four endpoints.
+            for n in range(N + 1):
+                for state in range(2):
+                    c.require(tables[3, N][0][n, 0, state] == tables[3, N][0][n, 1, state]
+                              == tables[4, N][0][n, 0, state], 'All-time analytic no-fuel table identity')
+    for N in (8, 16, 32, 64):
+        for fuel in range(2):
+            box = tables[5, N][0][N, fuel, 0]
+            error = F(3, 4 * N)
+            lo, hi = max(F(0), F(box[0], SCALE) - error), min(F(1), F(box[1], SCALE) + error)
+            c.require(lo <= hi, 'Continuous ODE enclosure cannot silently accept an empty K intersection')
+            # Uniform proof constants: 0<=d<=1; 0<=f<=1; |f'|<=1;
+            # |sqrt(1+d^2)-sqrt(1+(1-h)d^2)| <= h*d^2/2.
+            c.require(F(1, 2) * F(1, 2) + F(1, 2) == F(3, 4)
+                      and N * F(3, 4 * N * N) == error, 'Explicit generator plus Taylor local error and nonexpansive sum')
+            require_record('nonzero_beta_ode_endpoint', {'case': 5, 'N': N, 'fuel': fuel,
+                           'generator_difference_coefficient': ['1', '4'],
+                           'ODE_time_second_derivative_bound': ['1', '1'],
+                           'local_error_coefficient': ['3', '4'], 'global_error': frac_wire(error),
+                           'continuous': [frac_wire(lo), frac_wire(hi)],
+                           'status': 'EPSILON_CERTIFIED' if 2 * error + F(box[1] - box[0], SCALE) <= F(1, 1000)
+                           else 'BUDGET_HOLD', 'continuous_closed_form_claimed': False})
+    item = records[cursor]; tiny = F(1, 1048576)
+    a, b = root_endpoint_words(item['S_words'], 1 + tiny, 1 + tiny, c)
+    interval = (1 - F(SCALE, a), 1 - F(SCALE, b))
+    c.require(interval[0] > 0 and interval[1] < 1,
+              'Active intensity tilt is strictly positive even at beta*D=1')
+    require_record('active_tilt_and_concavity_remainder', {'lambda': frac_wire(tiny), 'beta': ['1', '1'],
+                   'candidate_increment': ['1', '1'], 'policy_increment': ['0', '1'],
+                   'S_words': [str(a), str(b)], 'one_plus_eta': [frac_wire(x) for x in interval],
+                   'tilted_rate': [frac_wire(tiny * x) for x in interval],
+                   'concavity_remainder': [frac_wire(x) for x in interval], 'predictable_state_fuel': [0, 0]})
+    require_record('zero_rate_channel', {'lambda': ['0', '1'], 'formal_eta': ['-1', '1'],
+                   'tilted_rate': ['0', '1'], 'strict_active_tilt_required': False,
+                   'natural_raw_destination': 1, 'no_positive_probability_jump_claimed': True})
+    p = F(1, 800); centered = 2 * (1 - p); rad = 1 + F(1, 25) * (1 - p)
+    c.require(centered > 0 and centered ** 2 - rad > 0, 'Strict endpoint-square counterexample to global monotonicity')
+    require_record('off_box_negative_derivative', {'h': ['1', '8'], 'lambda': ['1', '100'], 'beta': ['1', '1'],
+                   'values': [['-3', '2'], ['1', '2']], 'p_high': frac_wire(p), 'high_centered': frac_wire(centered),
+                   'S_squared': frac_wire(rad), 'centered_squared_minus_S_squared': frac_wire(centered ** 2 - rad),
+                   'q_high_negative': True, 'whole_domain_monotonicity_claimed': False})
+    reset_rows = [[N, [str(x) for x in tables[4, N][1][0, 1, 0]]] for N in (8, 16, 32, 64)]
+    c.require(all(r[1] == [str(SCALE // 2), str(SCALE // 2)] for r in reset_rows),
+              'Own terminal reset is one fee, followed by the correct final Stop')
+    require_record('single_reset_fee', {'actual_terminal_own_rows': reset_rows, 'one_fee_value': ['1', '2'],
+                   'wrong_double_fee_value': ['0', '1'], 'final_Stop_child': [0, 0, 1]})
+    negative = [[N, [str(x) for x in tables[0, N][1][N, 1, 0]]] for N in (8, 16, 32, 64)]
+    c.require(all(r[1] == [str(-SCALE), str(-SCALE)] for r in negative), 'No clipping of genuine negative own-policy values')
+    require_record('negative_policy_outside_candidate_box', {'rows': negative, 'candidate_value': ['0', '1'],
+                   'actual_own_value': ['-1', '1'], 'candidate_box': [['0', '1'], ['1', '1']], 'clamped': False})
+    cell = tables[6, 8][2][2, 0, 0]; selected = next(r for r in cell['options'] if r[0] == 'F1')
+    strict = F(int(selected[1]) - int(cell['own_option'][2]), SCALE)
+    c.require(strict > 0, 'Wrong optimal-child substitution is strictly detected in saved originals')
+    require_record('wrong_optimal_child_negative_control', {'case': 6, 'N': 8, 'node': [2, 0, 0],
+                   'wrong_value_from_optimal_children': selected[1:3], 'true_own_value': cell['own_option'][1:3],
+                   'strict_gap_lower': frac_wire(strict), 'score_bonus_for_F1': ['1', '64'],
+                   'true_F0_minus_F1': ['1', '128']})
+    item = records[cursor]; root = integer(item['root_upper_word'], c)
+    exp_upper = eb['exp3over2'][1]
+    c.require(0 < root <= 32 * SCALE and (root - 1) ** 2 * exp_upper.denominator
+              < exp_upper.numerator * SCALE * SCALE <= root ** 2 * exp_upper.denominator,
+              'Energy bound uses an independently checked upper endpoint square')
+    require_record('continuous_epsilon_energy_bound', {'case': 6, 'epsilon': ['1', '16'], 'C_E': ['3', '2'],
+                   'T': ['1', '1'], 'exp_certificate': 'exp3over2', 'root_upper_word': str(root),
+                   'policy_loss_upper': frac_wire(F(root, 16 * SCALE)),
+                   'scope': 'proved continuous epsilon-flow policy with exact candidate contact; not a numerical ODE solution'})
+    observed = [[N, tables[7, N][2][N, 0, 0]['own_option'][0],
+                 [str(x) for x in tables[7, N][1][N, 0, 0]]] for N in (8, 16, 32, 64)]
+    c.require([r[1] for r in observed] == ['F0','F1','F0','F1'] and all(r[2] == ['0','0'] for r in observed),
+              'The declared alternating infinite rule has four intact finite witnesses')
+    require_record('policy_not_implied_to_converge', {'observed': observed,
+                   'extension_rule': 'N_j=8*2^j; state0 chooses F_(j mod 2)',
+                   'all_values_identically_zero': True, 'policy_convergence_claimed': False})
+    c.require(cursor == 58, 'All additional obligations consumed exactly once')
+    return {'additional_inequalities': cursor, 'new_exp_evaluations': 0, 'new_sqrt_evaluations': 0,
+            'new_ODE_or_policy_solutions': 0,
+            'continuous_statuses': [{'kind': r['kind'], 'case': r['case'], 'N': r['N'],
+                                    'fuel': r['fuel'], 'status': r['status']}
+                                   for r in records if 'status' in r]}
+
+
+===== saved/pvr_atoms.py {"bytes": 4032, "sha256": "5c1cecb8c8470e502a07a8d5a8f891135f87866e057673b88d42072335bbd844"} =====
+"""Independent saved inequalities. No producer import, isqrt, exp, ODE, or grid solve."""
+from fractions import Fraction
+import json
+
+SCALE = 79228162514264337593543950336
+
+
+class Check:
+    def __init__(self, deadline):
+        self.deadline = deadline
+        self.count = 0
+        self.options = 0
+        self.root_endpoint_pairs = 0
+
+    def require(self, condition, message):
+        self.deadline(); self.count += 1
+        if self.count > 4000000 or not condition:
+            raise ValueError(message if self.count <= 4000000 else 'Finite independent relation cap')
+
+
+def integer(value, c, bits=112):
+    c.require(type(value) is str and 1 <= len(value) <= 1300, 'Saved integer lexical type/size')
+    c.require(value == '0' or (value[0] != '-' and value[0] != '0' and value.isascii() and value.isdecimal())
+              or (value[0] == '-' and len(value) > 1 and value[1] != '0' and value[1:].isascii()
+                  and value[1:].isdecimal()), 'Canonical ASCII integer, no negative zero')
+    result = int(value)
+    c.require(abs(result).bit_length() <= bits, 'Saved exact integer bit bound')
+    return result
+
+
+def rational(value, c):
+    c.require(type(value) is list and len(value) == 2, 'Saved rational pair')
+    n, d = integer(value[0], c, 4096), integer(value[1], c, 4096)
+    c.require(d > 0, 'Positive rational denominator')
+    x = Fraction(n, d)
+    c.require(x.numerator == n and x.denominator == d, 'Reduced complete saved fraction')
+    return x
+
+
+def pair(value, c):
+    c.require(type(value) is list and len(value) == 2, 'Saved word interval')
+    a, b = integer(value[0], c), integer(value[1], c)
+    c.require(-8 * SCALE <= a <= b <= 8 * SCALE, 'Ordered, untruncated word enclosure')
+    return a, b
+
+
+def frac_wire(x):
+    return [str(x.numerator), str(x.denominator)]
+
+
+def frac_interval(value, c):
+    c.require(type(value) is list and len(value) == 2, 'Saved rational enclosure')
+    a, b = (rational(x, c) for x in value)
+    c.require(a <= b, 'Ordered saved rational enclosure')
+    return a, b
+
+
+def root_endpoint_words(words, lower_radicand, upper_radicand, c):
+    c.require(type(words) is list and len(words) == 2, 'Two directed square-root endpoint words')
+    a, b = integer(words[0], c), integer(words[1], c)
+    c.require(0 <= a <= b <= 32 * SCALE and 0 <= lower_radicand <= upper_radicand,
+              'Nonnegative radicands and bounded endpoints')
+    ln, ld = lower_radicand.numerator * SCALE * SCALE, lower_radicand.denominator
+    un, ud = upper_radicand.numerator * SCALE * SCALE, upper_radicand.denominator
+    c.require(a * a * ld <= ln < (a + 1) * (a + 1) * ld,
+              'Independent lower endpoint square and successor-square enclosure')
+    c.require(b * b * ud >= un and ((b == 0 and un == 0) or (b - 1) * (b - 1) * ud < un),
+              'Independent upper endpoint and predecessor-square enclosure')
+    c.root_endpoint_pairs += 1
+    return a, b
+
+
+def outward_words(words, real_lower, real_upper, c):
+    a, b = words
+    left, right = real_lower * SCALE, real_upper * SCALE
+    c.require(a <= left < a + 1 and b - 1 < right <= b,
+              'Saved rounded words are exactly directed floor/ceiling, checked without rounding solver')
+
+
+def parse(raw, c):
+    c.require(type(raw) is bytes, 'Whole saved mathematical original bytes')
+    def unique(items):
+        result = {}
+        for key, value in items:
+            c.require(key not in result, 'No duplicate saved mathematical JSON key'); result[key] = value
+        return result
+    def reject(_):
+        raise ValueError('No floating or nonfinite mathematical JSON values')
+    return json.loads(raw, object_pairs_hook=unique, parse_float=reject, parse_constant=reject)
+
+
+def exact_same(actual, expected, c, label):
+    # Round-trip JSON equality also distinguishes bool from int without float conversion.
+    c.require(json.dumps(actual, sort_keys=True, separators=(',', ':'), allow_nan=False)
+              == json.dumps(expected, sort_keys=True, separators=(',', ':'), allow_nan=False), label)
+
+
+===== saved/pvr_grid.py {"bytes": 10358, "sha256": "553de226cfa44b3a47d206af7b5d5f256527588d6b913c97fc604f616d9fff5b"} =====
+"""Verify complete stored Bellman/own-policy relations in original order; never solve them."""
+from fractions import Fraction as R
+from pvr_atoms import SCALE, integer, rational, pair, root_endpoint_words, outward_words, frac_wire, exact_same
+
+GRIDS = (8, 16, 32, 64)
+
+
+def decode_models(spec, c):
+    c.require(type(spec) is dict and spec['schema'] == 'ndu.finite-state-policy-verification.fixed-models.v1'
+              and spec['grids'] == list(GRIDS) and spec['external_task_mu'] == [['1', '2'], ['1', '2']]
+              and spec['states'] == 2 and spec['fuel_max'] == 1 and spec['word_bits'] == 96
+              and spec['total_grid_options'] == 12628 and spec['additional_inequality_count'] == 58,
+              'Exact fixed finite experiment inputs')
+    models = []
+    for index, row in enumerate(spec['cases']):
+        c.require(type(row) is dict and row['index'] == index and type(row['index']) is int,
+                  'Case identity/order is exact, not a floating label')
+        m = {'index': index, 'id': row['id'], 'beta': rational(row['beta'], c),
+             'g': [rational(x, c) for x in row['terminal']],
+             'actions': [[(rational(x['rate'], c), rational(x['running'], c)) for x in a]
+                         for a in row['actions']],
+             'fee': None if row['reset_fee'] is None else rational(row['reset_fee'], c)}
+        c.require(0 <= m['beta'] <= 1 and len(m['g']) == 2 and all(0 <= v <= 1 for v in m['g'])
+                  and len(m['actions']) == 2 and all(len(a) in (1, 2) for a in m['actions'])
+                  and all(0 <= rate <= 1 and -2 <= ell <= 0 for a in m['actions'] for rate, ell in a)
+                  and all(rate == 0 for rate, _ in m['actions'][1]), 'All original invariance/absorbing assumptions')
+        models.append(m)
+    c.require(len(models) == 8, 'All eight original cases, no removed negative control')
+    return models
+
+
+def action_set(m, n, k, i):
+    labels = ['S']
+    if n > 0:
+        labels.extend('F%d' % a for a in range(len(m['actions'][i])))
+    if k == 1 and i == 0 and m['fee'] is not None:
+        labels.append('R')
+    return labels
+
+
+def own_action(case, grid_index, n, k, i, has_reset):
+    if n == 0:
+        return 'R' if k == 1 and i == 0 and has_reset else 'S'
+    if case == 0:
+        return 'F0'
+    if i == 1:
+        return 'S'
+    if case == 6:
+        return 'F1'
+    if case == 7:
+        return 'F%d' % (grid_index % 2)
+    return 'F0'
+
+
+def verify_option(record, label, m, N, n, k, i, parents, c):
+    c.require(type(record) is list and len(record) == 4 and record[0] == label,
+              'Exact option tag and four-field ABI')
+    c.options += 1
+    c.require(c.options <= 15872, 'Original total option allowance')
+    result = pair(record[1:3], c)
+    if label == 'S':
+        c.require(record[3] is None, 'Stop has no fabricated root witness')
+        outward_words(result, m['g'][i], m['g'][i], c)
+    elif label == 'R':
+        c.require(record[3] is None and k == 1 and i == 0 and m['fee'] is not None,
+                  'Only declared fuel-decreasing reset with one fee')
+        child = parents[n, 0, 1]
+        outward_words(result, R(child[0], SCALE) - m['fee'], R(child[1], SCALE) - m['fee'], c)
+    else:
+        c.require(n > 0, 'No terminal flow call')
+        rate, ell = m['actions'][i][int(label[1:])]
+        p, h = rate / N, R(1, N)
+        left, right = parents[n - 1, k, i], parents[n - 1, k, 1]
+        x = [R(z, SCALE) for z in left]; y = [R(z, SCALE) for z in right]
+        # An independent rectangle-corner/interval-intersection construction.
+        corner_squares = [(b - a) ** 2 for a in x for b in y]
+        overlap = max(x[0], y[0]) <= min(x[1], y[1])
+        minimum = R(0) if overlap else min(corner_squares)
+        maximum = max(corner_squares)
+        weight = N * p * (1 - p)
+        a, b = root_endpoint_words(record[3], 1 + weight * minimum, 1 + weight * maximum, c)
+        lower = (1 - p) * x[0] + p * y[0] + h * ell - h * m['beta'] * (R(b, SCALE) - 1)
+        upper = (1 - p) * x[1] + p * y[1] + h * ell - h * m['beta'] * (R(a, SCALE) - 1)
+        outward_words(result, lower, upper, c)
+    return result
+
+
+def verify_case(case, records, c, initial_index):
+    c.require(len(records) == 496, 'Every time/state/fuel cell for all four meshes')
+    cursor = 0; tables = {}; summaries = []
+    options_start = c.options
+    for grid_index, N in enumerate(GRIDS):
+        optimal, own, cells = {}, {}, {}
+        maxima = {'S': 0, 'F': 0, 'R': 0}; before_options = c.options
+        for n in range(N + 1):
+            for k in range(2):
+                for i in range(2):
+                    item = records[cursor]
+                    c.require(type(item) is dict and set(item) == {'kind', 'index', 'case', 'N', 'n', 'fuel', 'state',
+                              'options', 'optimal', 'own_option', 'choice_gap', 'own_loss', 'own_trace'},
+                              'Exact whole cell schema')
+                    exact_same({name: item[name] for name in ('kind', 'index', 'case', 'N', 'n', 'fuel', 'state')},
+                               {'kind': 'cell', 'index': initial_index + cursor, 'case': case['index'], 'N': N,
+                                'n': n, 'fuel': k, 'state': i}, c, 'Canonical complete graph index')
+                    labels = action_set(case, n, k, i)
+                    c.require(type(item['options']) is list and len(item['options']) == len(labels), 'Every legal option retained')
+                    alternatives = {name: verify_option(row, name, case, N, n, k, i, optimal, c)
+                                    for name, row in zip(labels, item['options'])}
+                    ov = pair(item['optimal'], c)
+                    expected = (max(0, max(z[0] for z in alternatives.values())),
+                                min(SCALE, max(z[1] for z in alternatives.values())))
+                    c.require(expected[0] <= expected[1] and ov == expected,
+                              'Stop/max output, not every individual option, in the candidate box')
+                    optimal[n, k, i] = ov
+                    chosen = own_action(case['index'], grid_index, n, k, i, case['fee'] is not None)
+                    c.require(chosen in labels, 'Declared actual policy is legal on every cell')
+                    own_v = verify_option(item['own_option'], chosen, case, N, n, k, i, own, c)
+                    own[n, k, i] = own_v
+                    q = alternatives[chosen]
+                    gap = (max(0, ov[0] - q[1]), ov[1] - q[0])
+                    loss = (max(0, ov[0] - own_v[1]), ov[1] - own_v[0])
+                    c.require(pair(item['choice_gap'], c) == gap and pair(item['own_loss'], c) == loss,
+                              'Local selection residual and true own-continuation gap are different quantities')
+                    maxima[chosen[0]] = max(maxima[chosen[0]], gap[1])
+                    if chosen == 'S':
+                        trace = {'segment_end': 'final_Stop', 'final_Stop': True, 'natural_pre_jump': None,
+                                 'raw_destinations': [], 'reset_child': None}
+                    elif chosen == 'R':
+                        trace = {'segment_end': 'reset', 'final_Stop': False, 'natural_pre_jump': None,
+                                 'raw_destinations': [], 'reset_child': [n, 0, 1]}
+                    else:
+                        trace = {'segment_end': 'next_grid_decision', 'final_Stop': False,
+                                 'natural_pre_jump': [i, k], 'raw_destinations': [[i, k], [1, k]], 'reset_child': None}
+                    exact_same(item['own_trace'], trace, c, 'Jump-before-reset and segment-end versus final-Stop ABI')
+                    if case['index'] == 6 and n > 0 and i == 0:
+                        c.require(R(alternatives['F1'][0], SCALE) + R(1, 8 * N)
+                                  > max(R(v[1], SCALE) for name, v in alternatives.items() if name != 'F1'),
+                                  'Biased greedy policy really selects the worse action using the declared score bonus')
+                    if case['index'] in (3, 4, 5) and n > 0 and i == 0:
+                        c.require(alternatives['F0'][0] >= max(v[1] for name, v in alternatives.items() if name != 'F0'),
+                                  'Analytic/ODE reference is truly the all-option active flow at every saved node')
+                    cells[n, k, i] = item; cursor += 1
+        residues = {a: R(v, SCALE) for a, v in maxima.items()}
+        L = R(N + 4, N)
+        for (n, k, i), item in cells.items():
+            value, policy_value = optimal[n, k, i], own[n, k, i]
+            theorem_bound = L ** n * (residues['S'] + n * residues['F'] + k * residues['R'])
+            width = R(value[1] - value[0] + policy_value[1] - policy_value[0], SCALE)
+            c.require(R(value[1] - policy_value[0], SCALE) <= theorem_bound + width,
+                      'All cells, not just reachable/selected cells, satisfy complete-stack own-policy inequality')
+        vmean = (R(optimal[N, 1, 0][0] + optimal[N, 1, 1][0], 2 * SCALE),
+                 R(optimal[N, 1, 0][1] + optimal[N, 1, 1][1], 2 * SCALE))
+        jmean = (R(own[N, 1, 0][0] + own[N, 1, 1][0], 2 * SCALE),
+                 R(own[N, 1, 0][1] + own[N, 1, 1][1], 2 * SCALE))
+        error = (max(R(0), vmean[0] - jmean[1]), vmean[1] - jmean[0])
+        summary = {'case': case['index'], 'N': N, 'nodes': 4 * (N + 1), 'grid_options': c.options - before_options,
+                   'uniform_choice_residuals': {a: frac_wire(v) for a, v in residues.items()},
+                   'global_Lh': frac_wire(L), 'loss_bound': frac_wire(L ** N * (residues['S'] + N * residues['F'] + residues['R'])),
+                   'optimal_external_mean': [frac_wire(v) for v in vmean], 'own_external_mean': [frac_wire(v) for v in jmean],
+                   'own_loss': [frac_wire(v) for v in error],
+                   'grid_policy_status': 'EPSILON_CERTIFIED' if error[1] <= R(1, 1000) else 'BUDGET_HOLD',
+                   'continuous_deployment_inferred_from_grid': False}
+        summaries.append(summary); tables[N] = (optimal, own, cells)
+    c.require(cursor == 496 and c.options - options_start == [1472,1472,1472,1472,1596,1596,1836,1712][case['index']],
+              'Exact full per-case work count, including own options')
+    return summaries, tables
+
+
+===== saved/pvr_lifecycle.py {"bytes": 13782, "sha256": "1eaaee85d17f6cb5d40313f00daa7b0d20841a844f23aa2a5037e761b0828ae1"} =====
+"""Saved public lifecycle only. No router import, allocation, release or H call."""
+TASK = 'ndu-finite-state-policy-verification-colab-29c21622-v1'
+PROFILE = 'ndu.finite-state-policy-verification.private-colab.v1'
+PLATFORM_ARTIFACTS = tuple('ORIGINALS.part%02d' % i for i in range(8)) + ('ARTIFACT_INDEX.json', 'RECEIPT.json',
+                      'hepta-input-attestation.json', 'hepta-process-resources.json')
+
+
+def verify(spec, artifacts, identity, entry, private_pins, parse, read_original, pin, need, templates):
+    def unwrap(raw):
+        x = parse(raw)
+        if type(x) is dict and 'content' in x:
+            need(x.get('isError', False) is False and type(x['content']) is list, 'Complete successful MCP envelope')
+            text = [r['text'] for r in x['content'] if r.get('type') == 'text']
+            need(len(text) == 1 and type(text[0]) is str, 'One original JSON content text; no JS reserialization')
+            x = parse(text[0].encode('utf-8'))
+        need(type(x) is dict, 'Original structured public result')
+        return x
+
+    def body(descriptor, cap):
+        need(type(descriptor) is dict and set(descriptor) == {'path', 'bytes', 'sha256'}, 'Full original descriptor')
+        need(type(descriptor['bytes']) is int and 0 <= descriptor['bytes'] <= cap and
+             type(descriptor['sha256']) is str and len(descriptor['sha256']) == 64 and
+             all(c in '0123456789abcdef' for c in descriptor['sha256']), 'Exact original bounded pin')
+        raw = read_original(descriptor['path'], cap)
+        need(pin(raw) == {k: descriptor[k] for k in ('bytes', 'sha256')}, 'Whole actual original bytes/SHA')
+        return raw
+
+    need(set(spec) == {'plan', 'execute', 'collect'}, 'All three original router lifecycle stages')
+    stages = {}; jobs = {}; actual_normals = {}; actual_pages = {}
+    for stage in ('plan', 'execute', 'collect'):
+        s = spec[stage]
+        need(type(s) is dict and set(s) == {'normal', 'start', 'status', 'read_pages'}, 'Complete stage provenance')
+        normal = parse(body(s['normal'], 128 << 10))
+        expected = dict(templates[stage])
+        if stage == 'plan':
+            args = list(expected['args']); pos = args.index('--account') + 1
+            need(type(normal.get('args')) is list and len(normal['args']) == len(args), 'Exact plan argument shape')
+            account = normal['args'][pos]
+            need(type(account) is str and 0 < len(account) <= 64, 'Root-selected account before first task plan')
+            args[pos] = account; expected['args'] = args
+        need(normal == expected, 'Exact frozen normal; only account can be root-selected before plan')
+        start, status = unwrap(body(s['start'], 128 << 10)), unwrap(body(s['status'], 128 << 10))
+        need(start.get('reused') is False and start.get('local_record_pending') is False and
+             start.get('launch', {}).get('ok') is True and type(start.get('job')) is dict, 'One new real launch')
+        job = start['job']; job_id = job['id']
+        need(job['args'] == normal['args'] and job['cwd'] == normal['cwd'] and job['executable'] == normal['executable']
+             and job['host'] == normal['host'] and job['idempotency_key'] == normal['idempotency_key']
+             and job['env_keys'] == sorted(normal.get('env', {})) and job['launch_state'] == 'launched'
+             and job['launch_error'] is None, 'Actual launch equals complete reviewed normal')
+        need(status['job_id'] == job_id and status['state'] == 'succeeded' and type(status['exit_code']) is int
+             and status['exit_code'] == 0 and status['output_complete'] is True and status['output_durable'] is True
+             and status['timed_out'] is False and status['cancelled'] is False
+             and status['terminal_publication_confirmed'] is True, 'Real successful complete/durable stage status')
+        need(type(s['read_pages']) is list and 1 <= len(s['read_pages']) <= 16, 'Finite complete original log pages')
+        chunks = {'stdout': bytearray(), 'stderr': bytearray()}; final = {}; sizes = {}
+        for desc in s['read_pages']:
+            page = unwrap(body(desc, 512 << 10))
+            need(page['job_id'] == job_id and page['audit_recorded'] is True, 'Every original log page belongs to this job')
+            for name in chunks:
+                row = page[name]
+                need(type(row) is dict and set(row) == {'bytes_hex', 'eof', 'next_offset', 'offset', 'size', 'text'}
+                     and all(type(row[k]) is int for k in ('offset', 'next_offset', 'size'))
+                     and type(row['eof']) is bool and type(row['bytes_hex']) is str, 'Exact saved public log page')
+                need(len(row['bytes_hex']) <= 131072 and len(row['bytes_hex']) % 2 == 0, 'Original 64KiB page cap')
+                piece = bytes.fromhex(row['bytes_hex'])
+                need(piece.hex() == row['bytes_hex'] and piece.decode('utf-8') == row['text']
+                     and row['offset'] == len(chunks[name]) and row['next_offset'] == row['offset'] + len(piece),
+                     'Consecutive complete log bytes and exact content text')
+                if name in sizes: need(row['size'] == sizes[name], 'Log total unchanged between pages')
+                sizes[name] = row['size']; chunks[name].extend(piece); final[name] = row['eof']
+                need(len(chunks[name]) <= 256 << 10 and (not row['eof'] or row['next_offset'] == row['size']),
+                     'Bounded complete stage log stream')
+        for name, raw in chunks.items():
+            need(final[name] is True and len(raw) == sizes[name] == status['log_bytes'][name]['seen'] ==
+                 status['log_bytes'][name]['stored'] and status['log_errors'][name] is None
+                 and status['log_truncated'][name] is False and status['log_synced'][name] is True,
+                 'Every log byte to EOF and no dropped output')
+        need(bytes(chunks['stderr']) == b'', 'No router stderr hidden by status')
+        envelope = parse(bytes(chunks['stdout']))
+        need(envelope.get('ok') is True and type(envelope.get('result')) is dict, 'Whole router result from original stdout')
+        value = envelope['result']; need(value['schema'] == 'hepta-compute-job-v1' and value['provider'] == 'colab'
+            and value['request_id'] == TASK and value['state'] == {'plan': 'PLANNED', 'execute': 'REMOTE_TERMINAL', 'collect': 'COLLECTED'}[stage], 'This exact new router stage')
+        stages[stage] = value; jobs[stage] = job_id; actual_normals[stage] = normal
+        actual_pages[stage] = len(s['read_pages'])
+    plan, execute, collected = (stages[s] for s in ('plan', 'execute', 'collect'))
+    for field in ('digest', 'request_id', 'provider_request_id', 'provision_key', 'account', 'account_identity_sha256', 'intent'):
+        need(plan[field] == execute[field] == collected[field], 'One unchanged task/intent/account across all stages')
+    need(collected['account'] == account and collected['provider_request_id'] == collected['provision_key'], 'Exact new provisioning identity')
+    intent = collected['intent']
+    need(intent['source_sha256'] == entry['sha256'] and intent['timeout'] == 600 and intent['accelerator'] == 'cpu'
+         and intent['colab_resource_profile'] == 'private-ml-cpu600-as16g-art96m-v1'
+         and intent['requested_provider'] == 'colab' and intent['requested_account'] == account
+         and set(intent['artifacts']) == set(PLATFORM_ARTIFACTS) and len(intent['artifacts']) == 12,
+         'Exact source/profile/artifact intent, no borrowed experiment')
+    rows = intent['private_input_files']
+    need(type(rows) is list and len(rows) == len(private_pins) and
+         {r['name']: {k: r[k] for k in ('bytes', 'sha256')} for r in rows} == private_pins
+         and intent['private_input_total_bytes'] == sum(v['bytes'] for v in private_pins.values()),
+         'Actual full private-input intent to every retained source')
+    attestation = parse(artifacts['hepta-input-attestation.json'])
+    platform = parse(artifacts['hepta-process-resources.json'])
+    router_binding = {'task_id': TASK, 'intent_sha256': collected['digest'],
+                      'account_identity_sha256': collected['account_identity_sha256']}
+    need(attestation['router_binding'] == router_binding and attestation['manifest_sha256'] ==
+         intent['private_input_manifest_sha256'], 'Attestation joins the one actual plan digest, account and private manifest')
+    private_execution = collected['private_input_execution']
+    need(private_execution == execute['private_input_execution'] and private_execution['code_sha256'] == entry['sha256']
+         and all(private_execution[k] == value for k, value in identity.items()), 'Original private execution across execute and collect')
+    private = private_execution['private_inputs']
+    need(private['schema'] == 'hepta-colab-private-inputs-cpu600-v1' and private['files'] == rows
+         and private['total_bytes'] == intent['private_input_total_bytes'] == attestation['total_bytes']
+         and private['manifest_sha256'] == intent['private_input_manifest_sha256']
+         and private['router_binding'] == router_binding and private['process_profile'] == platform['profile']
+         and private['protocol_sha256'] == '1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9',
+         'Actual private protocol, all files, process profile and same router binding')
+    need(intent['colab_private_input_protocol'] == {k: private[k] for k in
+         ('schema', 'protocol_sha256', 'process_profile', 'archive')}, 'Same complete declared private transport protocol')
+    receipts = collected['receipts']; owned = receipts['allocate']; bound = receipts['bind']; release = receipts['release']
+    for value in (owned, bound, release):
+        need(value['key'] == collected['provision_key'] and value['owned_runtime'] is True
+             and type(value['runtime_submit_attempts']) is int and value['runtime_submit_attempts'] == 1
+             and value['endpoint'] == identity['endpoint'], 'One confirmed task-owned runtime, exact original allocation')
+    need(owned['phase'] in ('runtime_ready', 'kernel_ready', 'bound') and bound['phase'] == 'bound'
+         and release['phase'] == 'released' and bound['owned_kernel'] is release['owned_kernel'] is True
+         and type(bound['kernel_submit_attempts']) is int and bound['kernel_submit_attempts'] == 1
+         and type(release['release_submit_attempts']) is int and release['release_submit_attempts'] == 1
+         and bound['kernel_id'] == release['kernel_id'] == identity['kernel_id'], 'Real bound kernel and owned release')
+    contract = intent['colab_resource_contract']
+    need(set(contract) == {'schema', 'name', 'limits', 'sha256'}
+         and contract['sha256'] == '5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625'
+         and contract['name'] == 'private-ml-cpu600-as16g-art96m-v1' and contract['schema'] == 'hepta-colab-resource-private-v1'
+         and contract['limits'] == {'max_artifact_bytes': 96 << 20, 'max_output_bytes': 8 << 20,
+             'max_wall_seconds': 600, 'max_work_file_bytes': 4 << 20}
+         and all(v['resource_contract'] == contract for v in (owned, bound, release)), 'Complete immutable public resource contract')
+    need(bound['bound_resource_contract_sha256'] == release['bound_resource_contract_sha256'] == contract['sha256'],
+         'Actual bound kernel and release use the exact resource contract')
+    for stage in ('run', 'observation'):
+        result = receipts[stage]
+        need(result['state'] == 'succeeded' and result['cloud_execution_stopped'] is True and result['error_code'] is None
+             and result['local_only_cancel'] is False and type(result['submit_attempts']) is int and result['submit_attempts'] == 1
+             and result['code_sha256'] == entry['sha256'] and all(result[k] == x for k, x in identity.items())
+             and result['private_inputs'] == private and result['resource_contract'] == contract,
+             'Exactly one stopped successful scientific child bound to actual source/private identity')
+    need(collected['effects']['release']['status'] == 'confirmed' and collected['outcome']['compute_succeeded'] is True
+         and collected['outcome']['provider_terminal_state'] == 'succeeded'
+         and collected['outputs']['missing_expected_artifacts'] == [], 'Complete collection before owned release')
+    outputs = collected['outputs']['files']
+    need(len(outputs) == 12 and {r['name'] for r in outputs} == set(PLATFORM_ARTIFACTS), 'All and only requested artifacts collected')
+    need(set(collected['artifact_manifest']) == set(PLATFORM_ARTIFACTS) | {'stdout', 'stderr'}, 'Complete collected artifact/log namespace')
+    for row in outputs:
+        name = row['name']; need(pin(artifacts[name]) == {k: row[k] for k in ('bytes', 'sha256')}
+            and collected['artifact_manifest'][name] == {'size': len(artifacts[name]), 'sha256': pin(artifacts[name])['sha256']}, 'Complete actual output manifest joins')
+    for name in ('stdout', 'stderr'):
+        raw = artifacts[name + '.log']; row = collected['outputs']['logs'][name]
+        need(row['complete'] is True and pin(raw) == {k: row[k] for k in ('bytes', 'sha256')}
+             and collected['artifact_manifest'][name] == {'size': len(raw), 'sha256': pin(raw)['sha256']}, 'Actual child full logs')
+    need(artifacts['stdout.log'] == artifacts['RECEIPT.json'] and artifacts['stderr.log'] == b'', 'Child terminal stdout is exact saved receipt')
+    return {'passed': True, 'request_id': TASK, 'jobs': jobs, 'read_pages': actual_pages,
+            'task_owned_runtime': True, 'owned_release': True, 'functional_child_submissions': 1,
+            'actual_identity': identity, 'new_H_or_runtime_actions': 0}
+
+
+===== saved/pvr_main.py {"bytes": 3822, "sha256": "4ca826c03ad5f570c90f0cdd8f3cce3e136afa5b92d7bd6a3a7430c57d6555c6"} =====
+"""Full mathematical saved-reader entry; only this path consumes finite originals."""
+from pvr_atoms import Check, parse, exact_same
+from pvr_grid import decode_models, verify_case
+from pvr_algebra import verify
+
+
+def inspect(members, spec, deadline):
+    c = Check(deadline)
+    names = {'case%02d.jsonl' % i for i in range(8)} | {'ALGEBRA.jsonl', 'EXP_CERTIFICATES.json', 'RESULT.json'}
+    c.require(type(members) is dict and set(members) == names and sum(map(len, members.values())) <= 16 << 20,
+              'Complete bounded mathematical output set, no truncated or extra stream')
+    models = decode_models(spec, c)
+    summaries, tables, total_cells = [], {}, 0
+    for model in models:
+        raw = members['case%02d.jsonl' % model['index']]
+        lines = raw.splitlines(keepends=True)
+        c.require(len(raw) <= 496 * 4096 and len(lines) == 496
+                  and all(line.endswith(b'\n') and len(line) <= 4096 for line in lines),
+                  'Whole complete 496-line case with each original line bounded')
+        rows = [parse(line, c) for line in lines]
+        result, case_tables = verify_case(model, rows, c, total_cells)
+        summaries.extend(result)
+        tables.update({(model['index'], N): tab for N, tab in case_tables.items()})
+        total_cells += len(rows)
+    raw = members['ALGEBRA.jsonl']; lines = raw.splitlines(keepends=True)
+    c.require(len(raw) <= 256 << 10 and len(lines) == 58
+              and all(line.endswith(b'\n') and len(line) <= 4096 for line in lines), 'All bounded additional inequality records')
+    algebra = [parse(line, c) for line in lines]
+    c.require(len(members['EXP_CERTIFICATES.json']) <= 128 << 10 and len(members['RESULT.json']) <= 128 << 10,
+              'Complete exp transcript and result size bounds')
+    extra = verify(algebra, parse(members['EXP_CERTIFICATES.json'], c), tables, summaries, c)
+    result = parse(members['RESULT.json'], c)
+    c.require(type(result['max_rational_bits']) is int and 1 <= result['max_rational_bits'] <= 4096,
+              'Producer intermediate bit metric is bounded, not reused as independent numerical evidence')
+    expected = {'schema': 'ndu.finite-state-policy-verification.result.v1', 'passed': True,
+                'cases': 8, 'grid_cells': 3968, 'grid_options': 12628, 'extra_inequalities': 58,
+                'sqrt_enclosures': 12962, 'max_rational_bits': result['max_rational_bits'],
+                'grids': [8,16,32,64], 'external_task_mu': [['1','2'],['1','2']], 'grid_summaries': summaries,
+                'all_8_cases_and_negative_controls_retained': True, 'all_time_state_fuel_own_policy_records': True,
+                'RNG_model_native_HIA_project_calls': 0, 'actual_continuous_world_model_or_encoder': False,
+                'scientific_retry': False, 'root_admission': None, 'independent_saved_reader_actual': None}
+    exact_same(result, expected, c, 'Whole actual producer result joined to independent saved numerical relations')
+    c.require(c.options == 12628 and total_cells == 3968 and c.root_endpoint_pairs == 6481,
+              'Independent complete grid and root-witness inventories')
+    return {'schema': 'ndu.finite-state-policy-verification.independent-saved-math.v1', 'passed': True,
+            'relations': c.count, 'full_grid_cells': total_cells, 'grid_options': c.options,
+            'square_endpoint_pairs': c.root_endpoint_pairs, 'additional_upper_square': 1,
+            'producer_function_imports': 0, 'new_solver_or_candidate_calls': 0,
+            'new_sqrt_or_exp_calls': 0, 'all_actual_own_policy_tables_verified': True,
+            'conditional_continuous_bounds_only': True, 'root_actual_admission': None,
+            'grid_statuses': [{'case': s['case'], 'N': s['N'], 'status': s['grid_policy_status']} for s in summaries],
+            **extra}
+
+
+===== source/pv_budget.py {"bytes": 2959, "sha256": "d27c5fa1ce4894f29b5d4f31138192ee8bd0617d3d5befd3700ba1fbd56c5e3f"} =====
+"""One 240-second work epoch, at most 60 seconds of close, absolute 300."""
+import os
+import resource
+import signal
+import time
+
+
+class WorkExpired(BaseException):
+    pass
+
+
+class Budget:
+    def __init__(self, started):
+        self.started = started
+        self.closing = False
+        self.close_end = None
+        self.function_end = None
+        self.function_started = False
+        self.absolute = started + 300.0
+        signal.signal(signal.SIGALRM, self._signal)
+        signal.signal(signal.SIGXCPU, self._signal)
+        self._arm(started + 240.0)
+
+    def _arm(self, deadline):
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
+
+    def _signal(self, *_):
+        if self.closing:
+            os._exit(124)
+        self.close()
+        raise WorkExpired('Fixed outer work/CPU deadline; closing cannot extend absolute wall')
+
+    def close(self):
+        if not self.closing:
+            self.closing = True
+            self.close_end = min(self.absolute, time.monotonic() + 60.0)
+            self._arm(self.close_end)
+
+    def check(self):
+        now = time.monotonic()
+        if self.closing:
+            if now >= self.close_end:
+                os._exit(124)
+        elif now >= min(self.started + 240.0, self.function_end or self.absolute):
+            self._signal()
+
+    def begin_function(self):
+        self.check()
+        if self.closing or self.function_started:
+            raise ValueError('Exactly one bounded original functional call')
+        self.function_started = True
+        self.function_end = min(self.started + 240.0, time.monotonic() + 240.0)
+        self._arm(self.function_end)
+
+    def end_function(self):
+        self.check()
+        self.function_end = None
+        self._arm(self.started + 240.0)
+
+    def absolute_check(self):
+        if time.monotonic() >= self.absolute:
+            os._exit(124)
+
+
+def lower_limits():
+    wanted = {'CPU': (210, 240), 'AS': (512 << 20, 512 << 20),
+              'FSIZE': (4 << 20, 4 << 20), 'NOFILE': (64, 64), 'CORE': (0, 0)}
+    actual = {}
+    for name, limits in wanted.items():
+        kind = getattr(resource, 'RLIMIT_' + name)
+        old = resource.getrlimit(kind)
+        if any(v != resource.RLIM_INFINITY and v < n for v, n in zip(old, limits)):
+            raise ValueError('Inherited resource below the explicit new profile: ' + name)
+        resource.setrlimit(kind, limits)
+        actual[name] = list(resource.getrlimit(kind))
+    if len(os.sched_getaffinity(0)) != 1 or os.nice(0) < 15:
+        raise ValueError('Actual one CPU and nice15 inherited from private CPU600')
+    return {'schema': 'ndu.finite-state-policy-verification.lowered-process.v1', 'actual_rlimits': actual,
+            'affinity': sorted(os.sched_getaffinity(0)), 'nice': os.nice(0),
+            'work_close_absolute': [240, 60, 300], 'functional_work_wall': 240,
+            'cgroup_enforced': False, 'aggregate_memory_or_CPU_quota_claimed': False}
+
+
+===== source/pv_interval.py {"bytes": 3844, "sha256": "fb3bde8a63758609e4410dc60cf1e4992b9aac417966e26f7b31b030cdcdc697"} =====
+"""Producer-only Q96 interval constructor; saved reader uses endpoint inequalities."""
+from fractions import Fraction
+from math import isqrt
+
+Q = 1 << 96
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def wire(x):
+    return [str(x.numerator), str(x.denominator)]
+
+
+def floor(x):
+    return x.numerator // x.denominator
+
+
+def ceil(x):
+    return -((-x.numerator) // x.denominator)
+
+
+def word_box(low, high):
+    lo, hi = floor(low * Q), ceil(high * Q)
+    need(-8 * Q <= lo <= hi <= 8 * Q, 'Finite untruncated value word box')
+    return (lo, hi)
+
+
+def pack(box):
+    return [str(box[0]), str(box[1])]
+
+
+class Arithmetic:
+    def __init__(self, check):
+        self.check = check
+        self.sqrt_calls = 0
+        self.options = 0
+        self.inequalities = 0
+        self.max_rational_bits = 0
+
+    def bounded(self, x):
+        self.check()
+        bits = max(abs(x.numerator).bit_length(), x.denominator.bit_length())
+        need(bits <= 4096, 'Exact rational bit bound')
+        self.max_rational_bits = max(bits, self.max_rational_bits)
+        return x
+
+    def root(self, x):
+        self.bounded(x)
+        need(x >= 0 and self.sqrt_calls < 26000, 'Nonnegative finite root work')
+        self.sqrt_calls += 1
+        scaled = x.numerator * Q * Q
+        lo = isqrt(scaled // x.denominator)
+        hi = lo + int(lo * lo * x.denominator < scaled)
+        need(0 <= lo <= hi <= 32 * Q and hi - lo <= 1, 'Directed Q96 root words')
+        return lo, hi
+
+    def option(self):
+        self.check(); self.options += 1
+        need(self.options <= 15872, 'Original whole-grid option cap, including own-policy options')
+
+    def algebra(self):
+        self.check(); self.inequalities += 1
+        need(self.inequalities <= 64, 'Original additional named algebraic-inequality cap')
+
+    def flow(self, left, right, h, rate, running, beta):
+        self.option()
+        p = h * rate
+        need(0 <= p <= Fraction(1, 8), 'Natural pre-jump rate and one-jump grid law')
+        x0, x1, y0, y1 = (Fraction(z, Q) for z in (*left, *right))
+        dlo, dhi = y0 - x1, y1 - x0
+        square_low = Fraction(0) if dlo <= 0 <= dhi else min(dlo * dlo, dhi * dhi)
+        square_high = max(dlo * dlo, dhi * dhi)
+        weight = p * (1 - p) / h
+        rad_low = self.bounded(1 + weight * square_low)
+        rad_high = self.bounded(1 + weight * square_high)
+        root_low = self.root(rad_low)[0]
+        root_high = self.root(rad_high)[1]
+        mu_low = (1 - p) * x0 + p * y0
+        mu_high = (1 - p) * x1 + p * y1
+        lower = self.bounded(mu_low + h * running - h * beta * (Fraction(root_high, Q) - 1))
+        upper = self.bounded(mu_high + h * running - h * beta * (Fraction(root_low, Q) - 1))
+        return word_box(lower, upper), [str(root_low), str(root_high)]
+
+    def stop(self, value):
+        self.option()
+        return word_box(value, value), None
+
+    def reset(self, child, fee):
+        self.option()
+        return word_box(Fraction(child[0], Q) - fee, Fraction(child[1], Q) - fee), None
+
+    def exp_positive(self, x):
+        """Finite Taylor sum plus a positive geometric tail, never a float exp."""
+        need(x in (Fraction(1), Fraction(3, 2)), 'Only the two declared exponential constants')
+        term = total = Fraction(1)
+        terms = [wire(term)]
+        for k in range(1, 97):
+            self.check(); term = self.bounded(term * x / k)
+            total = self.bounded(total + term); terms.append(wire(term))
+        following = self.bounded(term * x / 97)
+        ratio = x / 98
+        tail = self.bounded(following / (1 - ratio))
+        return {'x': wire(x), 'degree': 96, 'terms': terms,
+                'sum': wire(total), 'next_term': wire(following), 'tail_ratio': wire(ratio),
+                'tail_upper': wire(tail), 'bounds': [wire(total), wire(total + tail)]}
+
+
+===== source/pv_io.py {"bytes": 5487, "sha256": "adc13bad19700f7d2859cb1afd2d4c4b2bb1d9ee028a573aea6c362cda832754"} =====
+"""Bounded original byte I/O, only standard library; no project imports."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':'),
+                       ensure_ascii=True, allow_nan=False) + '\n').encode('ascii')
+
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for name, value in items:
+            need(name not in result, 'Unique JSON keys'); result[name] = value
+        return result
+    def fail(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=fail)
+
+
+def token(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def real(path):
+    path = Path(path)
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real absolute parent directories')
+    return path
+
+
+def read(path, cap, check, expected=None):
+    check(); path = real(path); before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+         0 <= before.st_size <= cap, 'Bounded regular original, no link')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        need(token(os.fstat(fd)) == token(before), 'Exact opened original')
+        pieces, total = [], 0
+        while True:
+            check(); part = os.read(fd, min(65536, cap - total + 1))
+            if not part:
+                break
+            total += len(part); need(total <= cap, 'Whole original cap'); pieces.append(part)
+        need(total == before.st_size and token(os.fstat(fd)) == token(before) ==
+             token(os.lstat(path)), 'Whole EOF and stable path/fd')
+    finally:
+        os.close(fd)
+    raw = b''.join(pieces)
+    if expected is not None:
+        need(pin(raw) == expected, 'Exact complete original bytes/SHA')
+    check(); return raw
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def mkdir(path, check):
+    check(); path = real(path); path.mkdir(mode=0o700); sync(path.parent); check()
+
+
+def put(path, raw, check, cap=4 << 20):
+    check(); path = real(path)
+    need(type(raw) is bytes and len(raw) <= cap, 'Finite complete artifact')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        os.fchmod(fd, 0o600); view = memoryview(raw)
+        while view:
+            check(); count = os.write(fd, view); need(count > 0, 'Write progress'); view = view[count:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(path.parent); need(read(path, cap, check) == raw, 'Full durable artifact readback')
+    return pin(raw)
+
+
+class Store:
+    """At most 64 MiB nonrefundable output reservations, including failed writes."""
+    def __init__(self, root, check):
+        self.root, self.check = Path(root), check
+        self.reserved, self.names, self.files = 0, set(), {}
+
+    def reserve(self, name, amount):
+        self.check(); p = Path(name)
+        need(not p.is_absolute() and '..' not in p.parts and str(p) == name and len(p.parts) == 1
+             and len(name.encode('ascii')) <= 96 and name not in self.names,
+             'Unique complete simple artifact name')
+        need(type(amount) is int and 0 <= amount <= 4 << 20 and self.reserved + amount <= 64 << 20
+             and len(self.names) < 64, 'Finite pre-write total output reservation')
+        self.names.add(name); self.reserved += amount
+        return self.root / name
+
+    def keep(self, name, raw, cap=4 << 20):
+        need(type(raw) is bytes and len(raw) <= cap, 'Whole original at declared cap')
+        path = self.reserve(name, len(raw)); descriptor = put(path, raw, self.check, cap)
+        self.files[name] = descriptor; return descriptor
+
+    def stream(self, name, cap):
+        return Stream(self, name, cap)
+
+
+class Stream:
+    def __init__(self, store, name, cap):
+        self.store, self.name, self.cap, self.used = store, name, cap, 0
+        self.path = store.reserve(name, cap)
+        self.fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        os.fchmod(self.fd, 0o600); self.closed = False
+
+    def bytes(self, raw):
+        self.store.check(); need(not self.closed and type(raw) is bytes and self.used + len(raw) <= self.cap,
+                                 'Complete bounded stream append')
+        self.used += len(raw)
+        view = memoryview(raw)
+        while view:
+            self.store.check(); count = os.write(self.fd, view); need(count > 0, 'Stream write progress'); view = view[count:]
+
+    def write(self, text):
+        need(type(text) is str, 'Text stdout/stderr only')
+        self.bytes(text.encode('utf-8')); return len(text)
+
+    def flush(self):
+        if not self.closed:
+            self.store.check(); os.fsync(self.fd)
+
+    def finish(self):
+        if self.closed: return
+        try:
+            self.flush()
+        finally:
+            os.close(self.fd); self.closed = True
+        sync(self.path.parent)
+        raw = read(self.path, self.cap, self.store.check)
+        self.store.files[self.name] = pin(raw)
+
+
+===== source/pv_model.py {"bytes": 2979, "sha256": "503f9d4856712313969f4c9e9337ca477ba6384e313e42468fa652becedd74aa"} =====
+"""Fixed synthetic inputs and deterministic policies, not a learned world model."""
+from fractions import Fraction
+
+Q = 1 << 96
+GRIDS = (8, 16, 32, 64)
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def rat(x):
+    need(type(x) is list and len(x) == 2 and all(type(z) is str for z in x), 'Rational pair')
+    n, d = int(x[0]), int(x[1])
+    need(str(n) == x[0] and str(d) == x[1] and d > 0 and max(abs(n).bit_length(), d.bit_length()) <= 256,
+         'Canonical bounded rational integers')
+    y = Fraction(n, d)
+    need(y.numerator == n and y.denominator == d, 'Reduced input coefficient')
+    return y
+
+
+def prepare(spec):
+    need(spec['schema'] == 'ndu.finite-state-policy-verification.fixed-models.v1'
+         and spec['grids'] == list(GRIDS) and spec['states'] == 2 and spec['fuel_max'] == 1
+         and spec['horizon'] == ['1', '1'] and spec['rho'] == ['0', '1']
+         and spec['external_task_mu'] == [['1', '2'], ['1', '2']]
+         and len(spec['cases']) == 8, 'One frozen finite model collection')
+    cases = []
+    for index, raw in enumerate(spec['cases']):
+        need(raw['index'] == index and raw['reset_fee'] in (None, ['1', '2']), 'Fixed case order/reset')
+        case = dict(raw)
+        case['beta'] = rat(raw['beta'])
+        case['terminal'] = tuple(rat(v) for v in raw['terminal'])
+        case['actions'] = tuple(tuple((rat(a['rate']), rat(a['running'])) for a in row)
+                                for row in raw['actions'])
+        case['reset_fee'] = None if raw['reset_fee'] is None else rat(raw['reset_fee'])
+        need(0 <= case['beta'] <= 1 and len(case['terminal']) == 2
+             and all(0 <= x <= 1 for x in case['terminal'])
+             and all(len(row) in (1, 2) for row in case['actions'])
+             and len(case['actions']) == 2
+             and all(0 <= rate <= 1 and -2 <= ell <= 0 for row in case['actions'] for rate, ell in row)
+             and all(rate == 0 for rate, _ in case['actions'][1]), 'Candidate box and absorbing state')
+        cases.append(case)
+    return cases
+
+
+def actions(case, n, fuel, state):
+    result = ['S']
+    if n:
+        result += ['F' + str(j) for j in range(len(case['actions'][state]))]
+    if fuel and state == 0 and case['reset_fee'] is not None:
+        result += ['R']
+    return result
+
+
+def policy(case, grid_index, n, fuel, state):
+    if n == 0:
+        return 'R' if fuel and state == 0 and case['reset_fee'] is not None else 'S'
+    name = case['own_policy']
+    if name == 'flow_both_states':
+        return 'F0'
+    if state == 1:
+        return 'S'
+    if name == 'biased_flow':
+        return 'F1'
+    if name == 'alternating_identical_flow':
+        return 'F' + str(grid_index % 2)
+    need(name == 'flow_then_terminal_reset_if_available', 'Fixed declared policy family')
+    return 'F0'
+
+
+def terminal_kind(case, fuel, state):
+    return 'reset_then_final_Stop' if fuel and state == 0 and case['reset_fee'] is not None else 'final_Stop'
+
+
+===== source/pv_producer.py {"bytes": 14828, "sha256": "21210eaa8e87c26ec17651c1e0f6810881ced91f7f262c4b7725d7dd74de6ad2"} =====
+"""Exactly eight full finite grid experiments; no simulation or world-model calls."""
+from fractions import Fraction as F
+import pv_model as M
+import pv_interval as A
+
+
+def bounds(x):
+    return [A.wire(x[0]), A.wire(x[1])]
+
+
+def row_box(row):
+    return tuple(int(x) for x in row[1:3])
+
+
+def option(case, n, k, i, label, table, h, arithmetic):
+    if label == 'S':
+        value, root = arithmetic.stop(case['terminal'][i])
+    elif label == 'R':
+        value, root = arithmetic.reset(table[n, 0, 1], case['reset_fee'])
+    else:
+        rate, ell = case['actions'][i][int(label[1:])]
+        value, root = arithmetic.flow(table[n - 1, k, i], table[n - 1, k, 1],
+                                      h, rate, ell, case['beta'])
+    return [label, str(value[0]), str(value[1]), root]
+
+
+def terminal_trace(case, n, k, i, label):
+    if label == 'S':
+        return {'segment_end': 'final_Stop', 'final_Stop': True, 'natural_pre_jump': None,
+                'raw_destinations': [], 'reset_child': None}
+    if label == 'R':
+        return {'segment_end': 'reset', 'final_Stop': False, 'natural_pre_jump': None,
+                'raw_destinations': [], 'reset_child': [n, 0, 1]}
+    return {'segment_end': 'next_grid_decision', 'final_Stop': False,
+            'natural_pre_jump': [i, k], 'raw_destinations': [[i, k], [1, k]],
+            'reset_child': None}
+
+
+def grid(case, grid_index, N, arithmetic, emit, global_index):
+    h = F(1, N); optimal, own, cells = {}, {}, {}
+    option_before = arithmetic.options
+    maxima = {'S': 0, 'F': 0, 'R': 0}
+    for n in range(N + 1):
+        for k in range(2):
+            for i in range(2):
+                arithmetic.check()
+                labels = M.actions(case, n, k, i)
+                alternatives = [option(case, n, k, i, a, optimal, h, arithmetic) for a in labels]
+                values = [row_box(a) for a in alternatives]
+                opt = (max(0, max(x[0] for x in values)), min(M.Q, max(x[1] for x in values)))
+                M.need(opt[0] <= opt[1], 'Candidate Stop/max invariant-box intersection is nonempty')
+                optimal[n, k, i] = opt
+                chosen = M.policy(case, grid_index, n, k, i)
+                M.need(chosen in labels, 'Actual own policy chooses one legal option')
+                own_option = option(case, n, k, i, chosen, own, h, arithmetic)
+                own_value = row_box(own_option); own[n, k, i] = own_value
+                chosen_opt = row_box(alternatives[labels.index(chosen)])
+                local = (max(0, opt[0] - chosen_opt[1]), opt[1] - chosen_opt[0])
+                M.need(local[1] >= local[0], 'Full optimal-continuation choice-gap enclosure')
+                maxima[chosen[0]] = max(maxima[chosen[0]], local[1])
+                loss = (max(0, opt[0] - own_value[1]), opt[1] - own_value[0])
+                M.need(loss[1] >= loss[0], 'One-sided candidate upper bound for the own policy')
+                record = {'kind': 'cell', 'index': global_index, 'case': case['index'], 'N': N,
+                          'n': n, 'fuel': k, 'state': i, 'options': alternatives,
+                          'optimal': A.pack(opt), 'own_option': own_option,
+                          'choice_gap': A.pack(local), 'own_loss': A.pack(loss),
+                          'own_trace': terminal_trace(case, n, k, i, chosen)}
+                emit('case%02d.jsonl' % case['index'], record)
+                cells[n, k, i] = record; global_index += 1
+    uniform = {a: F(x, M.Q) for a, x in maxima.items()}
+    # The larger rational 4 bounds the proved C_G=2 sqrt(2) beta sqrt(Lambda).
+    L = 1 + 4 * h
+    for (n, k, i), cell in cells.items():
+        arithmetic.check()
+        cap = arithmetic.bounded(L ** n * (uniform['S'] + n * uniform['F'] + k * uniform['R']))
+        # Outward input intervals may give a positive width when the true error is zero.
+        # This is the exact saved inequality admitted; failure is not silently rounded away.
+        observed_upper = F(int(cell['own_loss'][1]), M.Q)
+        width = F((int(cell['optimal'][1]) - int(cell['optimal'][0])) +
+                  (int(cell['own_option'][2]) - int(cell['own_option'][1])), M.Q)
+        M.need(observed_upper <= cap + width, 'Every state/time/fuel own-policy loss uses its own children')
+    roots = {k: {'optimal': optimal[N, k, 0], 'own': own[N, k, 0]} for k in range(2)}
+    mixed = lambda table: (F(table[N, 1, 0][0] + table[N, 1, 1][0], 2 * M.Q),
+                           F(table[N, 1, 0][1] + table[N, 1, 1][1], 2 * M.Q))
+    optimal_mean, own_mean = mixed(optimal), mixed(own)
+    loss_mean = (max(F(0), optimal_mean[0] - own_mean[1]), optimal_mean[1] - own_mean[0])
+    loss_bound = arithmetic.bounded(L ** N * (uniform['S'] + N * uniform['F'] + uniform['R']))
+    summary = {'case': case['index'], 'N': N, 'nodes': 4 * (N + 1),
+               'grid_options': arithmetic.options - option_before,
+               'uniform_choice_residuals': {a: A.wire(v) for a, v in uniform.items()},
+               'global_Lh': A.wire(L), 'loss_bound': A.wire(loss_bound),
+               'optimal_external_mean': bounds(optimal_mean), 'own_external_mean': bounds(own_mean),
+               'own_loss': bounds(loss_mean),
+               'grid_policy_status': 'EPSILON_CERTIFIED' if loss_mean[1] <= F(1, 1000) else 'BUDGET_HOLD',
+               'continuous_deployment_inferred_from_grid': False}
+    return summary, optimal, own, cells, roots, global_index
+
+
+def run(emit, check, spec):
+    """Only entry invoked once by the bounded carrier; emits all complete originals."""
+    arithmetic = A.Arithmetic(check); cases = M.prepare(spec)
+    algebra_index = 0
+    def obligation(kind, payload):
+        nonlocal algebra_index
+        arithmetic.algebra()
+        record = {'index': algebra_index, 'kind': kind, **payload}
+        emit('ALGEBRA.jsonl', record); algebra_index += 1
+    certificates = {'exp1': arithmetic.exp_positive(F(1)), 'exp3over2': arithmetic.exp_positive(F(3, 2))}
+    emit('EXP_CERTIFICATES.json', {'schema': 'ndu.finite-policy.exp-certificates.v1', 'certificates': certificates})
+    for name in ('exp1', 'exp3over2'):
+        obligation('positive_exp_enclosure', {'certificate': name})
+    exp1 = [F(int(x[0]), int(x[1])) for x in certificates['exp1']['bounds']]
+    exp15 = [F(int(x[0]), int(x[1])) for x in certificates['exp3over2']['bounds']]
+    summaries, tables, root_values, grid_index_global = [], {}, {}, 0
+    expected_options = [1472, 1472, 1472, 1472, 1596, 1596, 1836, 1712]
+    for case in cases:
+        first_count = arithmetic.options
+        for j, N in enumerate(M.GRIDS):
+            summary, opt, own, cells, roots, grid_index_global = grid(case, j, N, arithmetic, emit, grid_index_global)
+            summaries.append(summary); tables[case['index'], N] = (opt, own, cells)
+            root_values[case['index'], N] = roots
+            obligation('complete_stack_own_loss', {'case': case['index'], 'N': N,
+                         'uniform_choice_residuals': summary['uniform_choice_residuals'],
+                         'global_Lh': summary['global_Lh'], 'loss_bound': summary['loss_bound'],
+                         'checked_cells': 4 * (N + 1), 'history_class': 'fixed Markov grid policy on all cells',
+                         'outward_width_added_only_to_saved_upper_check': True})
+        M.need(arithmetic.options - first_count == expected_options[case['index']] <= 1984,
+               'Complete per-case option allowance, including independent own evaluation')
+    # Two genuinely analytic beta-zero cases. Fuel0 of case5 is tied to the whole case4 table below.
+    for case_index, d0 in ((3, F(1)), (4, F(1, 2))):
+        for N in M.GRIDS:
+            opt, own, _ = tables[case_index, N]
+            exact_grid = 1 - d0 * F(N - 1, N) ** N
+            gbox = opt[N, 1, 0]
+            M.need(F(gbox[0], M.Q) <= exact_grid <= F(gbox[1], M.Q), 'Exact binomial grid value inside all-option interval')
+            continuous = (1 - d0 / exp1[0], 1 - d0 / exp1[1])
+            error = (max(F(0), F(gbox[0], M.Q) - continuous[1]), F(gbox[1], M.Q) - continuous[0])
+            obligation('analytic_beta_zero_endpoint', {'case': case_index, 'N': N, 'fuel': 1,
+                         'initial_deficit': A.wire(d0), 'exact_grid': A.wire(exact_grid),
+                         'continuous': bounds(continuous), 'one_sided_grid_error': bounds(error),
+                         'status': 'EPSILON_CERTIFIED' if error[1] <= F(1, 1000) else 'BUDGET_HOLD'})
+    # No new ODE solve: a proved uniform local bound plus saved exact grid intervals.
+    for N in M.GRIDS:
+        opt, _, _ = tables[5, N]
+        for k in range(2):
+            box = opt[N, k, 0]; err = F(3, 4 * N)
+            continuous = (max(F(0), F(box[0], M.Q) - err), min(F(1), F(box[1], M.Q) + err))
+            M.need(continuous[0] <= continuous[1], 'Nonzero-beta continuous enclosure has a nonempty K intersection')
+            obligation('nonzero_beta_ode_endpoint', {'case': 5, 'N': N, 'fuel': k,
+                         'generator_difference_coefficient': ['1', '4'],
+                         'ODE_time_second_derivative_bound': ['1', '1'],
+                         'local_error_coefficient': ['3', '4'], 'global_error': A.wire(err),
+                         'continuous': bounds(continuous),
+                         'status': 'EPSILON_CERTIFIED' if 2 * err + F(box[1] - box[0], M.Q) <= F(1, 1000)
+                         else 'BUDGET_HOLD', 'continuous_closed_form_claimed': False})
+    tiny = F(1, 1 << 20); sb = arithmetic.root(1 + tiny)
+    factor = (1 - F(M.Q, sb[0]), 1 - F(M.Q, sb[1]))
+    M.need(factor[0] > 0, 'Strict active tilt at beta*D=1, not a presumed uniform ellipticity bound')
+    obligation('active_tilt_and_concavity_remainder', {'lambda': A.wire(tiny), 'beta': ['1', '1'],
+                 'candidate_increment': ['1', '1'], 'policy_increment': ['0', '1'],
+                 'S_words': [str(x) for x in sb], 'one_plus_eta': bounds(factor),
+                 'tilted_rate': bounds((tiny * factor[0], tiny * factor[1])),
+                 'concavity_remainder': bounds(factor), 'predictable_state_fuel': [0, 0]})
+    obligation('zero_rate_channel', {'lambda': ['0', '1'], 'formal_eta': ['-1', '1'],
+                 'tilted_rate': ['0', '1'], 'strict_active_tilt_required': False,
+                 'natural_raw_destination': 1, 'no_positive_probability_jump_claimed': True})
+    p = F(1, 800); centered = 2 * (1 - p); rad = 1 + F(4, 100) * (1 - p)
+    M.need(centered > 0 and centered * centered > rad, 'Off-box positive-coordinate derivative is negative')
+    obligation('off_box_negative_derivative', {'h': ['1', '8'], 'lambda': ['1', '100'], 'beta': ['1', '1'],
+                 'values': [['-3', '2'], ['1', '2']], 'p_high': A.wire(p),
+                 'high_centered': A.wire(centered), 'S_squared': A.wire(rad),
+                 'centered_squared_minus_S_squared': A.wire(centered * centered - rad),
+                 'q_high_negative': True, 'whole_domain_monotonicity_claimed': False})
+    fee_rows = [[N, A.pack(tables[4, N][1][0, 1, 0])] for N in M.GRIDS]
+    M.need(all(row[1] == [str(M.Q // 2), str(M.Q // 2)] for row in fee_rows), 'Terminal reset fee paid exactly once')
+    obligation('single_reset_fee', {'actual_terminal_own_rows': fee_rows, 'one_fee_value': ['1', '2'],
+                 'wrong_double_fee_value': ['0', '1'], 'final_Stop_child': [0, 0, 1]})
+    negative_rows = [[N, A.pack(tables[0, N][1][N, 1, 0])] for N in M.GRIDS]
+    M.need(all(row[1] == [str(-M.Q), str(-M.Q)] for row in negative_rows), 'All-grid negative policy retained')
+    obligation('negative_policy_outside_candidate_box', {'rows': negative_rows,
+                 'candidate_value': ['0', '1'], 'actual_own_value': ['-1', '1'],
+                 'candidate_box': [['0', '1'], ['1', '1']], 'clamped': False})
+    example = tables[6, 8][2][2, 0, 0]
+    selected = next(x for x in example['options'] if x[0] == 'F1')
+    wrong_gap = F(int(selected[1]) - int(example['own_option'][2]), M.Q)
+    M.need(wrong_gap > 0, 'Using optimal children would strictly overstate this own-policy value')
+    obligation('wrong_optimal_child_negative_control', {'case': 6, 'N': 8, 'node': [2, 0, 0],
+                 'wrong_value_from_optimal_children': selected[1:3],
+                 'true_own_value': example['own_option'][1:3], 'strict_gap_lower': A.wire(wrong_gap),
+                 'score_bonus_for_F1': ['1', '64'], 'true_F0_minus_F1': ['1', '128']})
+    energy_root = arithmetic.root(exp15[1])[1]
+    epsilon_bound = F(energy_root, 16 * M.Q)
+    obligation('continuous_epsilon_energy_bound', {'case': 6, 'epsilon': ['1', '16'], 'C_E': ['3', '2'],
+                 'T': ['1', '1'], 'exp_certificate': 'exp3over2', 'root_upper_word': str(energy_root),
+                 'policy_loss_upper': A.wire(epsilon_bound),
+                 'scope': 'proved continuous epsilon-flow policy with exact candidate contact; not a numerical ODE solution'})
+    alternating = [[N, tables[7, N][2][N, 0, 0]['own_option'][0], A.pack(tables[7, N][1][N, 0, 0])]
+                   for N in M.GRIDS]
+    M.need([x[1] for x in alternating] == ['F0', 'F1', 'F0', 'F1']
+           and all(x[2] == ['0', '0'] for x in alternating), 'Identical values and alternating chosen policies')
+    obligation('policy_not_implied_to_converge', {'observed': alternating,
+                 'extension_rule': 'N_j=8*2^j; state0 chooses F_(j mod 2)',
+                 'all_values_identically_zero': True, 'policy_convergence_claimed': False})
+    M.need(grid_index_global == 3968 and arithmetic.options == 12628 and algebra_index == 58
+           and arithmetic.sqrt_calls == 12962, 'Exact complete original work counts, no removed negative control')
+    # These are relation checks on already produced tables, not additional grid-option evaluations.
+    for N in M.GRIDS:
+        for n in range(N + 1):
+            for i in range(2):
+                check()
+                M.need(tables[3, N][0][n, 0, i] == tables[3, N][0][n, 1, i]
+                       == tables[4, N][0][n, 0, i], 'Full analytic fuel0/isomorphic-table join')
+    return {'schema': 'ndu.finite-state-policy-verification.result.v1', 'passed': True,
+            'cases': 8, 'grid_cells': 3968, 'grid_options': arithmetic.options,
+            'extra_inequalities': algebra_index, 'sqrt_enclosures': arithmetic.sqrt_calls,
+            'max_rational_bits': arithmetic.max_rational_bits, 'grids': list(M.GRIDS),
+            'external_task_mu': [['1', '2'], ['1', '2']], 'grid_summaries': summaries,
+            'all_8_cases_and_negative_controls_retained': True,
+            'all_time_state_fuel_own_policy_records': True, 'RNG_model_native_HIA_project_calls': 0,
+            'actual_continuous_world_model_or_encoder': False, 'scientific_retry': False,
+            'root_admission': None, 'independent_saved_reader_actual': None}
+
+
+===== EXTERNAL INSTALL_SOURCE.py =====
+"""Create-only bounded source/AST installation. Never import a candidate."""
+import time
+STARTED = time.monotonic()
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import traceback
+import zipfile
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-finite-state-policy-verification-colab-29c21622-v1')
+ZIP_PIN = {'bytes': 521237, 'sha256': '541a40816117a149ba990ed5a712a79960dd411ba0d49e791154df672e97e757'}
+MANIFEST_PIN = {'bytes': 12977, 'sha256': '7bdc52bc007118f79d38555af80ac7a0b29df27077f011db22672ed250a6f19d'}
+MEMBER_COUNT = 80
+DEADLINE = STARTED + 90
+CLOSING = False
+WRITTEN = []
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def close():
+    global CLOSING, DEADLINE
+    if not CLOSING:
+        CLOSING = True
+        DEADLINE = min(STARTED + 120, time.monotonic() + 30)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+
+
+def alarm(*_):
+    if CLOSING:
+        os._exit(124)
+    close()
+    raise TimeoutError('Fixed source-install work deadline')
+
+
+def check():
+    if time.monotonic() >= DEADLINE:
+        alarm()
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for name, value in items:
+            need(name not in out, 'Unique complete JSON fields'); out[name] = value
+        return out
+    def bad(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+
+def token(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def parents(path):
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real absolute parents')
+
+
+def read(path, cap):
+    check(); parents(path); before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+         before.st_uid == os.geteuid() and 0 <= before.st_size <= cap, 'Owned complete bounded original')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        need(token(before) == token(os.fstat(fd)), 'Exact opened descriptor')
+        pieces, count = [], 0
+        while True:
+            check(); body = os.read(fd, min(65536, cap - count + 1))
+            if not body:
+                break
+            count += len(body); need(count <= cap, 'Whole original byte cap'); pieces.append(body)
+        need(count == before.st_size and token(before) == token(os.fstat(fd)) == token(os.lstat(path)),
+             'Whole original EOF and stable fd/path')
+    finally:
+        os.close(fd)
+    return b''.join(pieces)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, body, mode, record=True):
+    check(); parents(path); need(len(body) <= 4 << 20, 'Whole finite installation file')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        os.fchmod(fd, mode); view = memoryview(body)
+        while view:
+            check(); count = os.write(fd, view); need(count > 0, 'Full original write'); view = view[count:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(path.parent)
+    need(read(path, 4 << 20) == body and stat.S_IMODE(os.lstat(path).st_mode) == mode,
+         'Complete installed exact bytes and explicit final mode')
+    result = {'path': str(path.relative_to(ROOT)), **pin(body), 'mode': oct(mode)}
+    if record:
+        WRITTEN.append(result)
+    return result
+
+
+def main():
+    os.umask(0o077); sys.dont_write_bytecode = True
+    resource.setrlimit(resource.RLIMIT_CPU, (90, 120))
+    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, alarm); signal.signal(signal.SIGXCPU, alarm)
+    signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+    created = False; error = None; closing_errors = []; final = None
+    try:
+        allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Actual CPU available')
+        os.sched_setaffinity(0, {allowed[0]})
+        if os.nice(0) < 15:
+            os.nice(15 - os.nice(0))
+        raw = sys.stdin.buffer.read((1 << 20) + 1)
+        need(len(raw) <= 1 << 20 and sys.stdin.buffer.read(1) == b'', 'Complete <=1MiB original stdin')
+        packet = parse(raw)
+        need(set(packet) == {'schema', 'source_zip', 'source_manifest', 'archive_base64'} and
+             packet['schema'] == 'ndu.finite-state-policy-verification.colab.source-install-packet.v1' and
+             packet['source_zip'] == ZIP_PIN and packet['source_manifest'] == MANIFEST_PIN,
+             'Exact frozen original source transport')
+        archive = base64.b64decode(packet['archive_base64'], validate=True)
+        need(pin(archive) == ZIP_PIN, 'Complete source ZIP original SHA/length')
+        files = {}
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            rows = z.infolist()
+            need(len(rows) == MEMBER_COUNT and not z.comment and len({r.filename for r in rows}) == len(rows)
+                 and sum(r.file_size for r in rows) <= 16 << 20, 'Finite full source ZIP')
+            for row in rows:
+                check(); path = Path(row.filename)
+                need(not path.is_absolute() and '..' not in path.parts and str(path) == row.filename
+                     and not row.is_dir() and stat.S_ISREG(row.external_attr >> 16)
+                     and not row.flag_bits & 1 and row.compress_type == zipfile.ZIP_DEFLATED
+                     and row.file_size <= 4 << 20, 'Exact safe original source member')
+                body = z.read(row); need(len(body) == row.file_size, 'Whole source member CRC/EOF')
+                files[row.filename] = body
+        mf = files['SOURCE_MANIFEST.json']; need(pin(mf) == MANIFEST_PIN, 'Whole frozen manifest')
+        expected = parse(mf)['files']
+        need(set(files) == set(expected) | {'SOURCE_MANIFEST.json'}, 'All and only frozen source members')
+        ast_count = 0
+        for name, body in sorted(files.items()):
+            check()
+            if name != 'SOURCE_MANIFEST.json':
+                need(pin(body) == expected[name], 'Every complete original source pin')
+            if name.endswith('.py'):
+                ast.parse(body, filename=name); ast_count += 1
+        parents(ROOT)
+        need(not os.path.lexists(ROOT), 'New create-only namespace; never resume a failed install in place')
+        ROOT.mkdir(mode=0o700); created = True; sync(ROOT.parent)
+        source = ROOT / 'source_package'; source.mkdir(mode=0o700); sync(ROOT)
+        directories = {ROOT, source}
+        for name, body in sorted(files.items()):
+            destination = source / name; chain = []
+            for directory in destination.parents:
+                if directory == source:
+                    break
+                chain.append(directory)
+            for directory in reversed(chain):
+                if directory not in directories:
+                    check(); directory.mkdir(mode=0o700); directories.add(directory)
+            put(destination, body, 0o400)
+        for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
+            check(); sync(directory)
+        sync(ROOT.parent)
+        put(ROOT / 'SOURCE_ORIGINALS.zip', archive, 0o400)
+        put(ROOT / 'INSTALL_PACKET.original.json', raw, 0o400)
+        need({str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()} == set(files),
+             'Complete installed namespace')
+        for name, body in sorted(files.items()):
+            need(read(source / name, 4 << 20) == body and stat.S_IMODE(os.lstat(source / name).st_mode) == 0o400,
+                 'Final whole installed original bytes/mode')
+        final = {'source_files': len(files), 'python_AST_files': ast_count,
+                 'source_zip': ZIP_PIN, 'source_manifest': MANIFEST_PIN,
+                 'source_root': str(source), 'candidate_imports_or_functions': 0,
+                 'cloud_calls': 0, 'HIA_calls': 0, 'scientific_actual': None}
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc)[:4096],
+                 'traceback': traceback.format_exc()[-16384:]}
+    finally:
+        close()
+        result = {'schema': 'ndu.finite-state-policy-verification.colab.source-install-result.v1',
+                  'passed': error is None and final is not None, 'error': error,
+                  'closing_errors': closing_errors, 'result': final,
+                  'durable_written': WRITTEN.copy(), 'work_close_absolute': [90, 30, 120],
+                  'wall_seconds': time.monotonic() - STARTED, 'automatic_retry': False}
+        result_pin = None
+        if created:
+            try:
+                data = encoded(result); need(len(data) <= 128 << 10, 'Complete finite install prefix')
+                info = put(ROOT / 'INSTALL_RESULT.json', data, 0o400, record=False)
+                result_pin = {k: info[k] for k in ('bytes', 'sha256')}
+                sync(ROOT); sync(ROOT.parent)
+            except BaseException as exc:
+                closing_errors.append({'type': type(exc).__name__, 'message': str(exc)[:4096]})
+        passed = result['passed'] and not closing_errors and result_pin is not None
+        check(); print(json.dumps({'passed': passed, 'result': result_pin, 'error': error,
+                     'closing_errors': closing_errors, 'source': final},
+                     sort_keys=True, separators=(',', ':')), flush=True)
+        check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()
