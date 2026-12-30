@@ -1,0 +1,184 @@
+{
+  "checks": {
+    "edited": "45f74ce6c4b41ec5f91d837b9a53b8f63d9f80cefbd70bb62acf90356e76eea7",
+    "empty": 42,
+    "host_rejections": 3,
+    "mutation_changed_program_and_output": true,
+    "one": "fb440e3304d57823b78a7542af670f515441f859ab1827113a3c16f5f1fa37fb",
+    "readback": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f",
+    "trapped": [
+      -1,
+      983
+    ],
+    "verified_weights": 58920
+  },
+  "code": {
+    "hia_readout_ids.py": "3f09c7c7a7b01f33fa171fe745f199b3fc10acec8afb186be31fa33b50eca238",
+    "hia_readout_ids_eval.py": "8ee6e18a2dd1285f690d4943ea7e75d81a21da045d8dc017f1e6b6fc5344a7eb",
+    "hia_readout_results.json": "02b9778c5e4edce01f9b12285794643e22e663b8ff9094aa6f2b16f3a410e609"
+  },
+  "device_actions": 0,
+  "groups": {
+    "en": {
+      "events": [
+        2742,
+        4700,
+        2348,
+        1188,
+        429,
+        90,
+        14,
+        1,
+        2
+      ],
+      "n": 11514,
+      "unique": 1147
+    },
+    "es": {
+      "events": [
+        3594,
+        4636,
+        2096,
+        889,
+        219,
+        64,
+        13,
+        2,
+        1
+      ],
+      "n": 11514,
+      "unique": 880
+    },
+    "fr": {
+      "events": [
+        3589,
+        4485,
+        2140,
+        980,
+        256,
+        55,
+        7,
+        2,
+        0
+      ],
+      "n": 11514,
+      "unique": 911
+    },
+    "zh": {
+      "events": [
+        3318,
+        4537,
+        2534,
+        890,
+        194,
+        36,
+        4,
+        1,
+        0
+      ],
+      "n": 11514,
+      "unique": 934
+    }
+  },
+  "main": {
+    "all_outputs": "a15aabc48e2f702ce0366f8a80ff29489111d25610592c1254d059be3551c90f",
+    "input_scalars": 368448,
+    "observations": "73321b0145468214aa18622c984b76088b9cec8866efd7c56a55354817fce4fc",
+    "programs": [
+      {
+        "batch": 256,
+        "calls": 179,
+        "digest": "74e471ef6cec6a64b448efe3cef10024579850698106a395b5c3852441f1ad7e",
+        "peak_ticks": 301932,
+        "size": 2208320,
+        "ticks": 54028271,
+        "vm_ns": 169397469234
+      },
+      {
+        "batch": 232,
+        "calls": 1,
+        "digest": "7597e1c5c3e08ea09f789304cd6109a54ebbc782b8158bb871900e2a31804b21",
+        "peak_ticks": 273513,
+        "size": 2119976,
+        "ticks": 273513,
+        "vm_ns": 919876177
+      }
+    ],
+    "real_events": 54346,
+    "rows": 46056,
+    "wall_ns": 170973498209
+  },
+  "negative": 24,
+  "nonzero": 994,
+  "pins": {
+    "files": {
+      "hia_readout.py": "84b2feeb3888122ef2965bac234741b5ef7b20e2e5235b9a62275e05b295e3cc",
+      "hia_readout_eval.py": "0ee2c1659ed21bb086b827018398b76cfb839162a8ed563b632817ef2605f4d9"
+    },
+    "plan": "882420e1fc62a82c10367d8ac07c7ade86faa0c61fc0a51d61ab375420778f11",
+    "readback": "3d2a73f7319cb8964d0395cdd9781cc083df05173c091b54baf85c0970c54704",
+    "results": "c1b9a612edad5af9267ca15b2732ab8198eb7ba67979fefd7531ce6ba4e4e36d",
+    "vm": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48"
+  },
+  "production": false,
+  "schema": "hepta.local.hia.addresses.v1",
+  "seal": {
+    "alpha": [
+      4,
+      0,
+      1
+    ],
+    "decisions": "22c8933699f172251e17612f0fc0ece402ccec2177a322a8dab358839832e5dd",
+    "positions": 2763360,
+    "scores": "f724dbbbcae7ab6da7488c1564306223a694fbff2637aa731a1f6a09eae697b2",
+    "table": "3dffe7220f7ef1459620ba4e6cfbca61e113a6211ecd1711e340eee8a4b3c38f"
+  },
+  "source": {
+    "en": "9c8b3ce8a96ec3b0d4aee104d8778d9f6bacdbd18f2cea232f6d8333d24401b1",
+    "es": "e8f98e62b3ab88bbf974033647d79a44162bc555c559d0a8a0a201ccba596c0d",
+    "fr": "a0fb21165c712c6ea1522762413bdec41dd6d4bd2d37012277a04344a04d53c1",
+    "zh": "ff3f4ff65f2e7419ec8ee01f9e5e8f50b500fd1fdc4affcb29dc57e04aa7a6bf"
+  },
+  "summary": {
+    "below": 13793,
+    "counts": {
+      "joint": 3007,
+      "per": {
+        "en": {
+          "correct": 5722,
+          "miss": 3795,
+          "wrong": 1997
+        },
+        "es": {
+          "correct": 5218,
+          "miss": 4267,
+          "wrong": 2029
+        },
+        "fr": {
+          "correct": 5419,
+          "miss": 3971,
+          "wrong": 2124
+        },
+        "zh": {
+          "correct": 5633,
+          "miss": 3969,
+          "wrong": 1912
+        }
+      },
+      "total": {
+        "correct": 21992,
+        "miss": 16002,
+        "wrong": 8062
+      }
+    },
+    "low_gap_over_min": 2209,
+    "stable_argmax": "e0b7bc16416b5d1aa8cf8d4f0a3ac62e123f4afb7dfa7e6df1c3e507470b0086",
+    "ties": 14268,
+    "two_values": "7515f4f7d89a11b693ba6db30ec5d648dc83dc6a1c7774abebc583f22f103b3a"
+  },
+  "table_extent": [
+    982,
+    60
+  ],
+  "unique_rows": 119
+}
