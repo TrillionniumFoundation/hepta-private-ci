@@ -33,8 +33,6 @@ jobs:
       # files which did not happen to receive a new Clippy edit.
       HEPTA_FORMAT_BASE: a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b
       BASE_SHA: a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b
-      QUALIFICATION_OUT: ${{ runner.temp }}/hepta-cell-qualification-${{ github.run_id }}-${{ github.run_attempt }}
-      CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-cell-target
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
@@ -63,6 +61,13 @@ jobs:
             tools
             bazel
             third_party
+
+      - name: Bind paths on the assigned hosted runner
+        id: paths
+        run: |
+          printf '%s\n' \
+            "QUALIFICATION_OUT=$RUNNER_TEMP/hepta-cell-qualification-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            "CARGO_TARGET_DIR=$RUNNER_TEMP/hepta-cell-target" >> "$GITHUB_ENV"
 
       - name: Retain exact source, locks and one shared time budget
         id: initialize
@@ -148,7 +153,7 @@ jobs:
         if: always()
         env:
           HEPTA_QUALIFICATION_SETUP_OUTCOMES: >-
-            {"initialize":"${{ steps.initialize.outcome }}","capacity":"${{ steps.capacity.outcome }}","prerequisites":"${{ steps.prerequisites.outcome }}","rust":"${{ steps.rust.outcome }}","test_tools":"${{ steps.test_tools.outcome }}","uv":"${{ steps.uv.outcome }}","v8":"${{ steps.v8.outcome }}","history":"${{ steps.history.outcome }}","controls":"${{ steps.controls.outcome }}","native":"${{ steps.native.outcome }}"}
+            {"paths":"${{ steps.paths.outcome }}","initialize":"${{ steps.initialize.outcome }}","capacity":"${{ steps.capacity.outcome }}","prerequisites":"${{ steps.prerequisites.outcome }}","rust":"${{ steps.rust.outcome }}","test_tools":"${{ steps.test_tools.outcome }}","uv":"${{ steps.uv.outcome }}","v8":"${{ steps.v8.outcome }}","history":"${{ steps.history.outcome }}","controls":"${{ steps.controls.outcome }}","native":"${{ steps.native.outcome }}"}
         run: >-
           python3 scripts/hepta_cell_ubuntu_qualification.py collect
           --output-dir "$QUALIFICATION_OUT"
