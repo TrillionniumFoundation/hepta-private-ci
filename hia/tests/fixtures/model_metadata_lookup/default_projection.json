@@ -87,19 +87,20 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "9a97dda35cee9985f70381e6348cf43de70fa36f142bac476d292dcd04908683",
+      "current_sha256": "c4edd235784db4b02180297615fad9d11d31e294ad9de82d7d15945ea86be3c2",
       "changes": [
         {
           "current_start": 15,
-          "current_end": 16,
+          "current_end": 17,
           "current_lines": [
-            "timestamp-deadline = [\"hia-native\"]\n"
+            "timestamp-deadline = [\"hia-native\"]\n",
+            "timestamp-validation = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 17,
-          "current_end": 18,
+          "current_start": 18,
+          "current_end": 19,
           "current_lines": [
             "model-metadata-lookup = [\"hia-native\"]\n"
           ],
@@ -109,17 +110,20 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "541b8a60823448799f611810c631dd53a28ca2ae0654320636a2ee598cef026e",
+      "current_sha256": "2883da746b41e691479d7e8b29b0b855e6c7e7109ef53c1329a02f2dab58a12f",
       "changes": [
         {
           "current_start": 6,
-          "current_end": 12,
+          "current_end": 15,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_MODEL_METADATA_LOOKUP\").is_some() {\n",
             "        link_native(\"model_metadata_lookup\");\n",
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_DEADLINE\").is_some() {\n",
             "        link_native(\"timestamp_deadline\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
+            "        link_native(\"timestamp_validation\");\n",
             "    }\n"
           ],
           "original_lines": []
@@ -128,7 +132,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "fbe95fcf6aa3a48fe78c5d36a067e2236d018a15c8e25c2a1c0115d0cd45c539",
+      "current_sha256": "ca8e12433ba7fa995fc8a998b1e130f25b8a9537e03117524503090cb6098f4c",
       "changes": [
         {
           "current_start": 154,
@@ -140,7 +144,7 @@
         },
         {
           "current_start": 806,
-          "current_end": 818,
+          "current_end": 823,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -153,7 +157,12 @@
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
             "pub use model_metadata_lookup::ModelMetadataLookupAbiError;\n",
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
-            "pub use model_metadata_lookup::model_metadata_lookup;\n"
+            "pub use model_metadata_lookup::model_metadata_lookup;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "mod timestamp_validation;\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "pub use timestamp_validation::timestamp_validation;\n"
           ],
           "original_lines": []
         }
@@ -161,14 +170,14 @@
     },
     "codex-rs/utils/time/Cargo.toml": {
       "original_sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
-      "current_sha256": "2d6be33c45117cda058268788d99ffa05b844170402a99dedefed2a2c56c6de0",
+      "current_sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
       "changes": [
         {
           "current_start": 6,
           "current_end": 9,
           "current_lines": [
             "[features]\n",
-            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\"]\n",
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\"]\n",
             "\n"
           ],
           "original_lines": []
@@ -185,21 +194,72 @@
     },
     "codex-rs/utils/time/src/lib.rs": {
       "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
-      "current_sha256": "796b06186c09ec7f51f15eb3e422ca3a22cac7aaa16121dc5ec3f7f178c8658c",
+      "current_sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
       "changes": [
         {
           "current_start": 18,
-          "current_end": 21,
+          "current_end": 23,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"hia-native\")]\n",
-            "mod hia_native_timestamp_deadline;\n"
+            "mod hia_native_timestamp_deadline;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_validation;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 213,
-          "current_end": 221,
+          "current_start": 93,
+          "current_end": 94,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n"
+          ],
+          "original_lines": [
+            "        let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "        if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "            || nanoseconds >= 2_000_000_000\n",
+            "            || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n"
+          ]
+        },
+        {
+          "current_start": 95,
+          "current_end": 96,
+          "current_lines": [
+            "            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)\n"
+          ],
+          "original_lines": [
+            "            return None;\n"
+          ]
+        },
+        {
+          "current_start": 97,
+          "current_end": 111,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "            if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "                || nanoseconds >= 2_000_000_000\n",
+            "                || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n",
+            "            {\n",
+            "                return None;\n",
+            "            }\n",
+            "            Some(Self {\n",
+            "                seconds,\n",
+            "                nanoseconds,\n",
+            "            })\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        Some(Self {\n",
+            "            seconds,\n",
+            "            nanoseconds,\n",
+            "        })\n"
+          ]
+        },
+        {
+          "current_start": 222,
+          "current_end": 230,
           "current_lines": [
             "        #[cfg(feature = \"hia-native\")]\n",
             "        {\n",
@@ -343,24 +403,25 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "ec2a54e7362426fb61ab9f797dfcbb4b4bb02cea8385e1676d4476d7f757a7a8",
+      "current_sha256": "e86dc872f61dc557080ceb3a27cfd82c61de4da6d5461aa69b7fcafd8132217b",
       "changes": [
         {
           "current_start": 174,
-          "current_end": 178,
+          "current_end": 179,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
             "    \"timestamp_deadline\",\n",
-            "    \"model_metadata_lookup\"\n"
+            "    \"model_metadata_lookup\",\n",
+            "    \"timestamp_validation\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 191,
-          "current_end": 193,
+          "current_start": 192,
+          "current_end": 194,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"

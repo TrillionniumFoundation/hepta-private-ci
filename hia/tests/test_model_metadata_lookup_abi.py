@@ -19,6 +19,10 @@ from native_producer_admission import native_mode
 HERE = Path(__file__).resolve().parent
 PROFILE = "model-metadata-owned-slice-extents-v1"
 EXTRA_SOURCE_PATHS = (
+    "hia/timestamp_validation.hepta",
+    "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
+    "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
+    "codex-rs/utils/hia-native/src/timestamp_validation.rs",
     "codex-rs/app-server/Cargo.toml",
     "codex-rs/cli/Cargo.toml",
     "codex-rs/core/Cargo.toml",

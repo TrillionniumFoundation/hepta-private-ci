@@ -566,6 +566,25 @@ nextest configuration; their original child deadlines and product latency checks
 remain in force. Both modes run serially with retries disabled and retain their
 actual JUnit cases, compiled selection, and bootstrap crash evidence.
 
+## Timestamp construction
+
+The `timestamp_validation` module owns the range and leap-second decision used
+by `Timestamp::from_timestamp` when the `hia-native` feature is enabled. It
+accepts a 32-byte request and produces a 48-byte reply, including an exact echo
+of the requested seconds and nanoseconds. Malformed requests, invalid workspace
+extents and short output buffers leave the output unchanged. The Rust boundary
+admits the result before constructing the existing Timestamp type.
+
+The constructor gate compares 8,112 inputs against the complete unchanged Time
+crate retained from its original revision. It runs original, current default
+and current native sources in checked and optimized configurations, compares
+complete result frames and textual Timestamp observations, and exercises both
+native exports with malformed, guarded, short-buffer and concurrent calls.
+The constructor, deadline, cache and metadata-lookup source projections compose
+without replacing or editing their frozen original files. Calendar formatting,
+parsing, local-zone handling and the surrounding Time owner remain separately
+tracked migration work.
+
 ## Operations claim decisions
 
 The `operations_claim_transition` module owns five pure decisions used by the

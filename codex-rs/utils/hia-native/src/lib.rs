@@ -816,3 +816,8 @@ mod model_metadata_lookup;
 pub use model_metadata_lookup::ModelMetadataLookupAbiError;
 #[cfg(feature = "model-metadata-lookup")]
 pub use model_metadata_lookup::model_metadata_lookup;
+
+#[cfg(feature = "timestamp-validation")]
+mod timestamp_validation;
+#[cfg(feature = "timestamp-validation")]
+pub use timestamp_validation::timestamp_validation;
