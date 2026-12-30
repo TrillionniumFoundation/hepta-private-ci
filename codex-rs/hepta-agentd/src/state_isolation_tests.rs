@@ -682,3 +682,9 @@ fn private_owner_trust_refuses_unsupported_platform_ownership() {
         "AuthBus text: private owner configuration currently requires Unix ownership checks"
     );
 }
+
+#[path = "state_intelligence_admission_tests.rs"]
+mod intelligence_admission_tests;
+
+#[path = "state_policy_budget_tests.rs"]
+mod policy_budget_tests;

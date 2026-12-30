@@ -631,7 +631,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_invocation_budget.rs"]
 mod invocation_budget;
-use invocation_budget::AgentdInvocationBudgetV1;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
 #[path = "intelligence_deadline.rs"]
 mod deadline;
 

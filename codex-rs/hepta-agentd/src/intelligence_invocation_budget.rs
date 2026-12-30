@@ -130,6 +130,16 @@ impl AgentdInvocationBudgetV1 {
         Ok(())
     }
 
+    /// Sample actual admission time under the same permit and original cutoff.
+    /// A caller must invoke this after acquiring its owner lock, before mutation.
+    pub(crate) fn admission_clock_ms(&self) -> Result<u64, crate::AgentdError> {
+        self.require_live().map_err(invocation_error)?;
+        let now = super::wall_clock_ms().map_err(invocation_error)?;
+        self.require_live().map_err(invocation_error)?;
+        Ok(now)
+    }
+
+    #[cfg(test)]
     pub(super) fn deadline(&self) -> Instant {
         self.deadline
     }

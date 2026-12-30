@@ -81,6 +81,7 @@ pub(crate) fn authenticate_canonical_intuition(
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
     now: u64,
+    budget: &crate::intelligence_product::AgentdInvocationBudgetV1,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
@@ -92,6 +93,7 @@ pub(crate) fn authenticate_canonical_intuition(
     let _entered = span.enter();
 
     let result: Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> = (|| {
+        let now = now.max(budget.admission_clock_ms()?);
         let host = state.intuition_policy.get();
         state.require_intuition_host_configuration()?;
         let product = match (host.is_some(), product) {
@@ -146,9 +148,15 @@ pub(crate) fn authenticate_canonical_intuition(
 
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
+            .commit_intuition_policy_v3(
+                policy_prepared,
+                expected_ledger_head,
+                decision_evidence,
+                budget,
+            )
             .map_err(AgentdError::from)?;
         let final_check = (|| {
+            budget.admission_clock_ms()?;
             require_outcome_parity(
                 canonical,
                 &committed.decision.decision.disposition,

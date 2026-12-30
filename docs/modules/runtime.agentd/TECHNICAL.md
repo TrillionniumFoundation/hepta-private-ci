@@ -404,8 +404,22 @@ rejected. The Prompt snapshot is read through the existing Agentd-owned registry
 with the current generation/scope binding, instead of constructing another owner.
 The bounded blocking invocation holds its original permit until the provider
 actually returns; a deadline or cancellation response does not imply that a
-blocking worker has stopped. Deadline propagation after Ready through all
-policy/admit/context/cleanup stages remains a separate limitation.
+blocking worker has stopped. The same non-clone budget now remains owned through
+Ready, authenticated policy preparation/commit and final Run/Context admission.
+The existing sole Policy writer samples the guarded real clock after acquiring
+its lock; the existing Run owner does the same before start and context attachment.
+A failure after a witnessed Policy commit retains the complete acknowledged
+receipt as recovery evidence, without treating it as dispatch authority.
+
+The implementation is in `src/state_intelligence_admission.rs`,
+`src/intelligence_invocation_budget.rs` and the existing Policy serving/service
+modules. `src/state_intelligence_admission_tests.rs` and
+`src/state_policy_budget_tests.rs` exercise real signed preparation, contended
+owner locks, live commits and receipt retention. These are source references,
+not exact-candidate pass receipts. Synchronous owner locks use cooperative checks
+after lock acquisition; a deadline does not preempt the blocked thread. Cross-owner
+freshness atomicity, cleanup after later lifecycle stages and daemon cold recovery
+remain separate boundaries.
 
 `codex-hepta-infer-worker-host::AgentdSequenceReadoutProviderV1` is an explicit
 upper-host composition for one signed body and an already selected Q24 source.

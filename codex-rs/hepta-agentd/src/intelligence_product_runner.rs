@@ -78,6 +78,20 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_for_composition_with_budget(composition, request, inputs)
+            .await
+            .map(|(outcome, _budget)| outcome)
+    }
+
+    async fn prepare_for_composition_with_budget(
+        &self,
+        composition: &crate::RuntimeComposition,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+    ) -> Result<
+        (AgentdIntelligenceProductOutcomeV1, AgentdInvocationBudgetV1),
+        AgentdIntelligenceProductError,
+    > {
         let generation = composition.agentd_generation;
         let mut fence_bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
         fence_bytes.extend_from_slice(composition.agent_id.as_bytes());
@@ -102,6 +116,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         let budget = AgentdInvocationBudgetV1::reserve_published(self, record)?;
         self.prepare_published_for_run_start(record, request, inputs, budget)
             .await
+            .map(|(outcome, _budget)| outcome)
     }
 
     pub(crate) async fn prepare_published_for_run_start(
@@ -110,7 +125,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
         budget: AgentdInvocationBudgetV1,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+    ) -> Result<
+        (AgentdIntelligenceProductOutcomeV1, AgentdInvocationBudgetV1),
+        AgentdIntelligenceProductError,
+    > {
         self.prepare_with_run_fence(
             request,
             inputs,
@@ -128,7 +146,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         generation: u64,
         fence_digest: String,
         mut budget: AgentdInvocationBudgetV1,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+    ) -> Result<
+        (AgentdIntelligenceProductOutcomeV1, AgentdInvocationBudgetV1),
+        AgentdIntelligenceProductError,
+    > {
         budget.cap_total(request.budget.total_micros)?;
         let candidate_ids = request
             .legal_candidates
@@ -232,21 +253,24 @@ impl AgentdIntelligenceProductRunnerV1 {
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
                 budget.require_live()?;
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(
-                    PreparedAgentdIntelligenceRunV1 {
+                Ok((
+                    AgentdIntelligenceProductOutcomeV1::Ready(PreparedAgentdIntelligenceRunV1 {
                         envelope,
                         dispatch_proposal_digest,
                         snapshot,
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
-                    },
+                    }),
+                    budget,
                 ))
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
-                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
+                Ok((AgentdIntelligenceProductOutcomeV1::Abstained, budget))
             }
-            CanonicalRunOutcomeV1::SlowPath(_) => Ok(AgentdIntelligenceProductOutcomeV1::SlowPath),
+            CanonicalRunOutcomeV1::SlowPath(_) => {
+                Ok((AgentdIntelligenceProductOutcomeV1::SlowPath, budget))
+            }
         }
     }
 
@@ -260,9 +284,15 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceAdmittedOutcomeV1, AgentdIntelligenceProductError> {
-        match self.prepare(coordinator, request, inputs).await? {
+        let composition = coordinator.composition().clone();
+        let (outcome, budget) = self
+            .prepare_for_composition_with_budget(&composition, request, inputs)
+            .await?;
+        budget.require_live()?;
+        match outcome {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let snapshot = prepared.run_snapshot();
+                budget.require_live()?;
                 let admitted = coordinator
                     .start_run(
                         wall_clock_ms()?,
@@ -280,6 +310,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
                 let attachment = prepared.context_attachment();
+                budget.require_live()?;
                 let run_receipt = coordinator
                     .attach_context(
                         wall_clock_ms()?,
