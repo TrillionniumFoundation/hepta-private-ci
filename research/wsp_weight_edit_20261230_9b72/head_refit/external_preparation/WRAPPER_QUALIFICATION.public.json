@@ -1,0 +1,75 @@
+{
+  "CPU_seconds": 0.013946016999999977,
+  "candidate_audio_decodes": 0,
+  "children_CPU_seconds": 0.5282,
+  "exit_code": 0,
+  "model_calls": 0,
+  "schema": "hepta.speech-stage-e.wrapper-qualification.v1",
+  "source_downloads": 0,
+  "sources": [
+    {
+      "bytes": 8616,
+      "file": "SCIENTIFIC_PLAN.declared.public.json",
+      "sha256": "9cfdee93ddadc2f3e6f7b01887baa0dbfd73e1e7fff9e69bc0f27ed33749faa5"
+    },
+    {
+      "bytes": 3241,
+      "file": "EXPOSURE_AUDIT.public.json",
+      "sha256": "a6e15ef66bd0077862bf8465da53673f29c97f7a6c4e205aa398794dd49e26f2"
+    },
+    {
+      "bytes": 8517,
+      "file": "PREPROCESS_QUALIFICATION.public.json",
+      "sha256": "dbf20eae99235936e39ff59f6f6ea12ba08e728638d82c0a547421acf6416564"
+    },
+    {
+      "bytes": 328,
+      "file": "RESAMPLE_COEFFICIENTS.f64le",
+      "sha256": "4d6012f8e24c4c5442ad6624ed5d0f2931bd1a893aabb6e4e4919bd7d3284ae5"
+    },
+    {
+      "bytes": 4511,
+      "file": "preprocess_math.py",
+      "sha256": "3fa8a2903399d6d9982e501641c93ec75f0b59f5c30777187e598e8690787a79"
+    },
+    {
+      "bytes": 3978,
+      "file": "preparation_io.py",
+      "sha256": "ca5d8cfb4a28aaf619db07c2be9884d3830597df10f798104aa98d46eaf2ca99"
+    },
+    {
+      "bytes": 2827,
+      "file": "selection.py",
+      "sha256": "80a9845a79c3d2ab545cdbbad85de8900f0dbe85adf8163cf3ef5d445f0cee11"
+    },
+    {
+      "bytes": 3271,
+      "file": "exposure_match.py",
+      "sha256": "3b5ee3fae042f6179f4d714f43cfe0a2aa5ecfbbebe880e73df8d89d8eefce79"
+    },
+    {
+      "bytes": 4233,
+      "file": "acquire_source.py",
+      "sha256": "a74b0af301d968af4427d06821540506fc51ffe8de910147381083eeb944c453"
+    },
+    {
+      "bytes": 8941,
+      "file": "prepare_external.py",
+      "sha256": "93032844237817d5a804ade09468c33173c85af504e429f5c7e946af301fc13d"
+    },
+    {
+      "bytes": 3011,
+      "file": "test_preparation.py",
+      "sha256": "7a3120981b4d9ea86381960af63aa3b2405398f41d343c5bf716369ab0771fdf"
+    },
+    {
+      "bytes": 3549,
+      "file": "freeze_preparation.py",
+      "sha256": "bedee97d21747d6b44f10e1ffa1ea2c4ae94fd8bde1728f81445ec28a61c082c"
+    }
+  ],
+  "status": "PASS_FIVE_SYNTHETIC_CONTROLS",
+  "stderr": "test_create_only_and_full_hash (test_preparation.PreparationTests.test_create_only_and_full_hash) ... ok\ntest_insufficient_pool_and_duplicate_id_fail (test_preparation.PreparationTests.test_insufficient_pool_and_duplicate_id_fail) ... ok\ntest_redirect_scope (test_preparation.PreparationTests.test_redirect_scope) ... ok\ntest_stable_order_and_known_id_exclusion (test_preparation.PreparationTests.test_stable_order_and_known_id_exclusion) ... ok\ntest_transitive_component_and_exposure (test_preparation.PreparationTests.test_transitive_component_and_exposure) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nOK\n",
+  "stdout": "",
+  "wall_seconds": 0.5474179029988591
+}

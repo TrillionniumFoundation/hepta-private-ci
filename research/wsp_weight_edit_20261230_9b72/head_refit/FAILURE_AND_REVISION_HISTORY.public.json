@@ -1,0 +1,81 @@
+{
+  "all_frozen_sources_protocols_and_raw_results_preserved": true,
+  "issues": [
+    {
+      "finding": "V1 truncated lengths for groups but retained input dtype for masks; fractional lengths could silently mismatch the objective.",
+      "fix": "V2 requires detached CPU int64 lengths and adds fractional/float/int32/zero/out-of-range rejection tests.",
+      "id": "math_v1_length_boundary",
+      "phase": "independent review before any real solve",
+      "v1_originals_retained": true,
+      "v1_real_scientific_runs": 0,
+      "v1_tests_passed": 8,
+      "v2_tests_passed": 9
+    },
+    {
+      "finding": "Old output_coordinates counted valid scored elements, not all tanh elements.",
+      "fix": "V2 separately records scored coordinates, executed tanh elements and surrogate objective forwards.",
+      "id": "LOO_count_semantics",
+      "phase": "before freeze"
+    },
+    {
+      "all_24_byte_SHA_pass": true,
+      "finding": "Four of 24 parallel file_info observations errored or were rejected; same-path sequential reads reconciled all four.",
+      "id": "candidate_readback_transport",
+      "phase": "after successful solve",
+      "retained_private_receipt": {
+        "bytes": 4224,
+        "file": "CANDIDATE_FILEINFO_RECONCILIATION.private.json",
+        "sha256": "948ed0339c747579aa1f73b926233d7b21b11b2f7908a7bc3eee6d364a96de1d"
+      },
+      "science_reruns": 0
+    },
+    {
+      "complete_interruption_count_not_recorded": true,
+      "finding": "Some local/read-only tool calls aborted before dispatch on incoming messages; missing preparation/documentation resumed.",
+      "id": "non_dispatch_tool_interruptions",
+      "science_reruns": 0
+    },
+    {
+      "candidate_adopted": false,
+      "finding": "Direct wins against original in20/20 but loses to zero and constant in18/20 including all16 non-TRAIN groups. All results retained; no parameter reselection.",
+      "id": "negative_quality"
+    }
+  ],
+  "prior_D_transport_unknown_history": "Separate prior D history remains retained; G completion does not resolve earlier unknown management outcomes.",
+  "production_eligible": false,
+  "quality_based_reselection": false,
+  "schema": "hepta.head-refit.history.public.v1",
+  "science_reruns": 0,
+  "scientific_attempts": [
+    {
+      "attempt": "TRAIN_solve_once",
+      "automatic_retry": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "request_digest": "dd0d4a0f733401c173cb17e1d9d8c07e884c8899532a09e315b240663eb433c8",
+      "retained_private_receipt": {
+        "bytes": 30912,
+        "file": "SOLVE_EXECUTION_RECEIPTS.private.json",
+        "sha256": "97d0ad3ac663b561c3c2eb441ee3a01305dd1a99af1b506c9aaf61c1a865d980"
+      },
+      "state": "succeeded",
+      "terminal_publication_confirmed": true
+    },
+    {
+      "attempt": "five_split_replay_once",
+      "automatic_retry": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "request_digest": "a454fb6d66883d93d646eccae988a9213fba30a0e84cc5489c7630255f33d327",
+      "retained_private_receipt": {
+        "bytes": 12784,
+        "file": "EXECUTION_RECEIPTS.private.json",
+        "sha256": "15c0a96f2c81ac7edaec504cfc1f1a0ce676a44c7b8c57ca82b4ca4b04117aec"
+      },
+      "state": "succeeded",
+      "terminal_publication_confirmed": true
+    }
+  ]
+}

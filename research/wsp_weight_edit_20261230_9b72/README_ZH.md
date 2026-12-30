@@ -41,3 +41,34 @@ Stage B 是此前已完成的实验。原结果解压为 2,027,556 字节，SHA2
 原生运行时新增[任意有限FP64稀疏替换及60-call实际批量桥](https://github.com/TrillionniumFoundation/hepta-runtime/tree/e071576b70eac253bacc2b8c4d283436280de12e/research/wsp_hia_f64_scale_20261230_9b72)。本研究路径不修改生产CURRENT。下一种masked ridge候选须另冻结完整求解/梯度/回放协议，未执行结果不计入上述完成项。
 
 [公开范围与CI状态](PUBLICATION_SCOPE.v4_ZH.md)保留数据暴露、历史失败和未闭合管理状态。
+
+
+## 完整输出头编辑与五组实际回放
+
+[G完整结果](head_refit/G_RESULTS_ZH.md)保留4臂×5组×7方法全部140组。
+direct在20/20组合好于unchanged，但18/20组合差于zero及constant，其中16/16非TRAIN组合全部失败。
+external四臂共256条配对均差于zero和constant。没有据此调参、扩训练或修改门槛。
+
+解析masked ridge与GD512平均MSE的最大差为1.734723475976807e-18。
+18/20组的全部64个Y逐字相同，合计1277/1280个Y相同；中间MSE字并非全部相同。
+两者基本解决了同一固定头部子问题，但没有修复可泛化内容。
+
+实际2080个Predictor batch含960个恢复验证，24次候选编辑和完整恢复全部完成。
+四臂六γ搜索与准备CPU合计0.869046061秒，GD额外9.972700513秒；后者共享选定γ，不能称等总预算完整BP比较。
+实际原件、冻结资格/规则、失败历史、费用和独审范围由包内清单绑定。
+
+[新图](figures/Hepta_WSP_Head_Refit_20261230_9b72.png)展示全部20组合与CPU成本。
+[数学界](head_refit/SURROGATE_TO_TERMINAL_BOUND_ZH.md)明确精确损失、浮点聚合和终值舍入误差，
+TRAIN/置换设计的界不得跨对象套用。
+
+[Pocket4 13:04纽约时间复查](checkpoint_refresh/README_ZH.md)仍是114完成/2失败/0运行、未有forward试验。
+它实际重读候选manifest与少量状态；未再读基座/adapter/OMS。
+[main增量核对](literature/LATEST_SOURCE_DELTA_ZH.md)固定到db55ef2e，重点四源码未变。
+
+真实Y向量与原始执行凭据保留在用户授权的私有证据中。公开结果明确命名为投影，保留全组指标、
+逐样本MSE、比较、身份和原件摘要；公共投影不能自行复算隐藏Y上的F。
+独立审计确实是在完整原件上执行，不能把投影SHA写成原件SHA。
+
+HIA最新实际终值桥在hepta-runtime PR #763：120次完整矩阵只读调用，0新模型调用、0采用。
+相对原模型NDU提高不等于超过zero/constant或已修复端到端收益。
+本次范围见[第五次发布说明](PUBLICATION_SCOPE.v5_ZH.md)。

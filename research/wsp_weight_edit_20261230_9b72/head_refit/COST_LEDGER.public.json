@@ -1,0 +1,152 @@
+{
+  "GPU_allocated_for_G": false,
+  "actual_math_counts": {
+    "Cholesky_factorizations": 1260,
+    "Gram_formations": 360,
+    "constant_atanh_elements": 16384,
+    "exact_trace_row_square_terms": 33280,
+    "full_batch_autograd_steps": 2048,
+    "hat_LOO_scored_coordinates": 5273352,
+    "hat_LOO_tanh_elements": 6291456,
+    "linear_solve_calls": 2340,
+    "surrogate_objective_forward_calls": 2092,
+    "target_atanh_elements": 2097152
+  },
+  "additional_GD_2048_steps_CPU_seconds": 9.972700513,
+  "additional_GD_2048_steps_wall_seconds": 9.989756433991715,
+  "billing_amount": null,
+  "candidate_manifest_bytes": 27021,
+  "candidate_payload_bytes_private": 51118080,
+  "checkpoint_payload_PCM_bytes_published_to_git": 0,
+  "cost_allocation": {
+    "GD_shared_hyperparameter_cost": "GD consumes gamma from the same complete direct grid; its conditional 512-step cost and the full shared selection cost are both reported",
+    "conditional_selected_direct_solve_time_separately_measured": false,
+    "direct_selection_cost": "All six gamma solves and conditional head-LOO evaluations are charged to direct selection, including the retained selected solution",
+    "equal_total_budget_or_full_backbone_BP_comparison_claimed": false,
+    "permuted_extra_cost": "New mask-weighted Gram/factorizations at selected gamma, no reselection"
+  },
+  "diagnostic_bytes": 1735987,
+  "direct_six_gamma_and_preparation_CPU_seconds": 0.8690460610000015,
+  "direct_six_gamma_and_preparation_wall_seconds": 0.8733347950037569,
+  "external_data_preparation": {
+    "ACQUISITION_RESULT": {
+      "CPU_seconds": 0.483901568,
+      "bytes_received": 9192059,
+      "download_attempts": 1,
+      "model_calls": 0,
+      "peak_rss_bytes": 50216960,
+      "wall_seconds": 11.7436871089958
+    },
+    "POSTCHECK": {
+      "model_calls": 0,
+      "source_rows": 73,
+      "wall_seconds": 0.44662764899840113
+    },
+    "PREPARATION_RESULT": {
+      "CPU_seconds": 7.704743367000001,
+      "candidate_audio_decodes": 73,
+      "children_CPU_seconds": 271.46470200000005,
+      "model_calls": 0,
+      "peak_rss_bytes": 244813824,
+      "resampled_rows": 73,
+      "scientific_quality_evaluations": 0,
+      "selected_rows": 64,
+      "source_rows": 73,
+      "wall_seconds": 177.17065925699717
+    },
+    "PREPROCESS_QUALIFICATION": {
+      "CPU_seconds": 0.2820267940000001,
+      "candidate_audio_decodes": 0,
+      "children_CPU_seconds": 1.068468,
+      "model_calls": 0,
+      "peak_rss_bytes": 113057792,
+      "synthetic_FLAC_decode_invocations": 2,
+      "synthetic_FLAC_encodes": 1,
+      "wall_seconds": 1.7790427450017887
+    },
+    "WRAPPER_QUALIFICATION": {
+      "CPU_seconds": 0.013946016999999977,
+      "candidate_audio_decodes": 0,
+      "children_CPU_seconds": 0.5282,
+      "model_calls": 0,
+      "wall_seconds": 0.5474179029988591
+    },
+    "original_scalar_E_224_batch_plan_executed": false,
+    "textual_exposure_scan_wall_seconds": [
+      112.10026844700042,
+      154.8192252259978
+    ]
+  },
+  "independent_review": {
+    "additional_checkpoint_loads": 0,
+    "additional_gradient_calls": 0,
+    "additional_model_forward_calls": 0,
+    "review_CPU_seconds": 3.1798744,
+    "review_wall_seconds": 4.035906434000935
+  },
+  "not_measured_as_complete_totals": [
+    "MCP/SSH transport and staging wall/CPU",
+    "all custody hashing/documentation wall/CPU",
+    "agent reasoning tokens/financial charges",
+    "previous A/B/C/D/representation or separate native shadow costs"
+  ],
+  "qualification_plus_science_recorded_CPU_seconds": 187.572870438,
+  "qualification_plus_science_recorded_wall_seconds": 188.83977059202152,
+  "recorded_phases": [
+    {
+      "CPU_seconds": 0.11042761599999995,
+      "additional_synthetic_autograd_calls": 1,
+      "peak_memory_bytes": 234160128,
+      "phase": "math_v1",
+      "synthetic_GD_steps": 1024,
+      "tests": 8,
+      "wall_seconds": 0.1202091219893191
+    },
+    {
+      "CPU_seconds": 0.1496437020000001,
+      "additional_synthetic_autograd_calls": 1,
+      "peak_memory_bytes": 234479616,
+      "phase": "math_v2",
+      "synthetic_GD_steps": 1024,
+      "tests": 9,
+      "wall_seconds": 0.15321049399790354
+    },
+    {
+      "CPU_seconds": 0.19286858299999987,
+      "peak_memory_bytes": 263647232,
+      "phase": "replay_qualification",
+      "synthetic_Predictor_calls": 40,
+      "tests": 5,
+      "wall_seconds": 0.19769970601191744
+    },
+    {
+      "CPU_seconds": 13.750982603,
+      "peak_memory_bytes": 335618048,
+      "phase": "TRAIN_solve_once",
+      "real_Predictor_calls": 0,
+      "real_checkpoint_loads": 4,
+      "real_head_GD_steps": 2048,
+      "wall_seconds": 14.066706079000141
+    },
+    {
+      "CPU_seconds": 173.368947934,
+      "edits": 24,
+      "peak_memory_bytes": 346742784,
+      "phase": "five_split_replay_once",
+      "real_Predictor_calls": 2080,
+      "real_checkpoint_loads": 4,
+      "real_head_GD_steps": 0,
+      "restore_batches": 960,
+      "restores": 24,
+      "wall_seconds": 174.30194519102224
+    }
+  ],
+  "replay_result_bytes": 1074787,
+  "resource_scope": "Original authorized ROG CPU lineage; one core, 2 GiB cap, nice 15. No new G GPU reservation.",
+  "schema": "hepta.head-refit.cost-ledger.public.v1",
+  "science_CPU_seconds": 187.11993053700002,
+  "science_wall_seconds": 188.36865127002238,
+  "scope": "Process-stage timings only; not complete end-to-end wall or equal-budget full-backbone BP comparison.",
+  "solve_private_output_bytes": 52854067,
+  "solve_result_bytes": 111592
+}

@@ -1,0 +1,540 @@
+{
+  "schema": "hepta.wsp.ci-other-failures.readonly.v1",
+  "date": "2026-12-30",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 8892,
+  "head_sha": "0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48",
+  "observed_pr_base_sha": "82165fa95b6b703256419d9e8ec070bcde0c8c90",
+  "observed_merge_commit_sha": "c885cdbdff3f22c8d0cc74d05ba25b45aaf83167",
+  "merge_base_from_build_log": "4a7ab4e339eb57cb34ab05e382aa68b0bb58290f",
+  "run_id": 52793099075,
+  "changed_files_count": 76,
+  "changed_files_all_under": "research/wsp_weight_edit_20261230_9b72/",
+  "changed_files_prefix_assertion": true,
+  "changed_files": [
+    "research/wsp_weight_edit_20261230_9b72/MANIFEST.v1.json",
+    "research/wsp_weight_edit_20261230_9b72/MANIFEST.v2.json",
+    "research/wsp_weight_edit_20261230_9b72/MANIFEST.v3.json",
+    "research/wsp_weight_edit_20261230_9b72/README_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/checkpoint/LIVE_STATUS.public.json",
+    "research/wsp_weight_edit_20261230_9b72/checkpoint/README_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/DERIVATION_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/INDEPENDENT_REVIEW.json",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/INDEPENDENT_REVIEW_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/RESULT.reference.json",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/audit_reference.py",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/editor.py",
+    "research/wsp_weight_edit_20261230_9b72/event_kernel_editor/verify_reference.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/INDEPENDENT_MATHEMATICAL_REVIEW_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/INDEPENDENT_RESULT_REVIEW_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/RESULT.original.json.gz",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/SOLVER_THEOREMS_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/SUMMARY.public.json",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_arithmetic.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_bounds.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_controls.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_input.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_io.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_moments.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_objective.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/scalar_search.py",
+    "research/wsp_weight_edit_20261230_9b72/prior_stage_b/solve_train.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/IMPLEMENTATION_REVIEW_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/PROTOCOL.public_projection.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/README_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/RESULT.original.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/RESULT_REVIEW.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/UNIT_EXECUTION.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/audit_result.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/capture_io.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/capture_models.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/capture_sources.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/edit_model.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/edit_scalar_math.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/freeze.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/run_stage_c.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/scalar_arithmetic.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/scalar_input.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/scalar_io.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_c/test_stage_c.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/D_QUALITY_12_ROWS.csv",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/D_RESULTS_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/FROZEN_INPUT_STATE_BOUND_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/FSDD_POOL_EXPOSURE_AUDIT.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/HOLDOUT_RULE.declared.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/IMPLEMENTATION_REVIEW_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/INDEPENDENT_REVIEW.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/MODULE_MAP_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/ORIGINAL_UNIT_READONLY_OBSERVATION.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/PROTOCOL.public_projection.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/README_ZH.md",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/REMOTE_RECOVERY_RESOLUTION.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/RESULT.original.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/RESULT_TRANSFER.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/ROOT_REVIEW.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/SOURCE_PLAN.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/TEST_HISTORY.public.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/capture_io.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/capture_models.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/capture_sources.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/d_data.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/d_model.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/edit_scalar_math.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/freeze_d.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/module_evidence/IDENTITIES.json",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/prepare_lineage_subset.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/review_stage_d.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/run_stage_d.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/scalar_arithmetic.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/stage_create_only.py",
+    "research/wsp_weight_edit_20261230_9b72/speech_stage_d/test_stage_d.py"
+  ],
+  "check_runs": [
+    {
+      "id": 163418851091,
+      "name": "Native Windows scope-lane WAL / windows-crash-tail",
+      "head_sha": "0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52793099075/job/163418851091",
+      "started_at": "2026-12-30T17:02:27Z",
+      "completed_at": "2026-12-30T17:02:58Z",
+      "annotations_count": 7,
+      "summary": null,
+      "text": null
+    },
+    {
+      "id": 163418850873,
+      "name": "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc",
+      "head_sha": "0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52793099075/job/163418850873",
+      "started_at": "2026-12-30T17:12:11Z",
+      "completed_at": "2026-12-30T17:12:42Z",
+      "annotations_count": 13,
+      "summary": null,
+      "text": null
+    },
+    {
+      "id": 163418849615,
+      "name": "cargo-deny / cargo-deny",
+      "head_sha": "0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52793099075/job/163418849615",
+      "started_at": "2026-12-30T17:02:16Z",
+      "completed_at": "2026-12-30T17:04:03Z",
+      "annotations_count": 0,
+      "summary": null,
+      "text": null
+    },
+    {
+      "id": 163418849600,
+      "name": "repo-checks / build-test",
+      "head_sha": "0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52793099075/job/163418849600",
+      "started_at": "2026-12-30T17:02:20Z",
+      "completed_at": "2026-12-30T17:05:15Z",
+      "annotations_count": 1,
+      "summary": null,
+      "text": null
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job_id": 163418851091,
+      "tool": "github_fetch_workflow_job_logs",
+      "decoded_characters": 21860,
+      "decoded_lines": 220,
+      "excerpts": [
+        {
+          "line": 34,
+          "text": "2026-12-30T17:02:29.5034158Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/hepta-windows-scope-lane-wal.yml@refs/pull/8892/merge (c885cdbdff3f22c8d0cc74d05ba25b45aaf83167)"
+        },
+        {
+          "line": 35,
+          "text": "2026-12-30T17:02:29.5038439Z Complete job name: Native Windows scope-lane WAL / windows-crash-tail"
+        },
+        {
+          "line": 36,
+          "text": "2026-12-30T17:02:29.6753770Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+        },
+        {
+          "line": 37,
+          "text": "2026-12-30T17:02:29.6755274Z with:"
+        },
+        {
+          "line": 38,
+          "text": "2026-12-30T17:02:29.6755797Z   ref: 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-30T17:02:33.0391542Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48"
+        },
+        {
+          "line": 94,
+          "text": "2026-12-30T17:02:47.8506691Z From https://github.com/TrillionniumFoundation/hepta-private-ci"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-30T17:02:47.8507443Z  * branch              0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48 -> FETCH_HEAD"
+        },
+        {
+          "line": 96,
+          "text": "2026-12-30T17:02:47.8554498Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" rev-parse --verify --quiet 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48^{object}"
+        },
+        {
+          "line": 97,
+          "text": "2026-12-30T17:02:47.8883470Z 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48"
+        },
+        {
+          "line": 98,
+          "text": "2026-12-30T17:02:47.8920786Z ##[endgroup]"
+        },
+        {
+          "line": 99,
+          "text": "2026-12-30T17:02:47.8921256Z ##[group]Determining the checkout info"
+        },
+        {
+          "line": 100,
+          "text": "2026-12-30T17:02:47.8921788Z ##[endgroup]"
+        },
+        {
+          "line": 101,
+          "text": "2026-12-30T17:02:47.8931241Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" sparse-checkout disable"
+        },
+        {
+          "line": 102,
+          "text": "2026-12-30T17:02:47.9358686Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" config --local --unset-all extensions.worktreeConfig"
+        },
+        {
+          "line": 103,
+          "text": "2026-12-30T17:02:47.9652855Z ##[group]Checking out the ref"
+        },
+        {
+          "line": 104,
+          "text": "2026-12-30T17:02:47.9660878Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" checkout --progress --force 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48"
+        },
+        {
+          "line": 147,
+          "text": "2026-12-30T17:02:53.4756824Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_FINAL_GATE_RECEIPT.json: Filename too long"
+        },
+        {
+          "line": 148,
+          "text": "2026-12-30T17:02:53.4764429Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_QUALIFICATION.json: Filename too long"
+        },
+        {
+          "line": 149,
+          "text": "2026-12-30T17:02:53.4767412Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_SOURCE_FREEZE_V1.json: Filename too long"
+        },
+        {
+          "line": 150,
+          "text": "2026-12-30T17:02:53.4769879Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/transport/completion_control_supervisor_v1.py: Filename too long"
+        },
+        {
+          "line": 151,
+          "text": "2026-12-30T17:02:53.5978186Z Updating files:  50% (16592/33183)"
+        },
+        {
+          "line": 152,
+          "text": "2026-12-30T17:02:53.5980968Z ##[error]fatal: cannot create directory at 'research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/actual_rog_v1/source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1': Filename too long"
+        },
+        {
+          "line": 181,
+          "text": "2026-12-30T17:02:55.3351257Z ##[error]The process 'C:\\Program Files\\Git\\bin\\git.exe' failed with exit code 128"
+        },
+        {
+          "line": 193,
+          "text": "2026-12-30T17:02:55.5463058Z fatal: bad revision 'HEAD'"
+        },
+        {
+          "line": 194,
+          "text": "2026-12-30T17:02:55.5517162Z ##[error]Process completed with exit code 128."
+        }
+      ]
+    },
+    {
+      "job_id": 163418850873,
+      "tool": "github_fetch_workflow_job_logs",
+      "decoded_characters": 28843,
+      "decoded_lines": 310,
+      "excerpts": [
+        {
+          "line": 34,
+          "text": "2026-12-30T17:12:12.4698885Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/bazel.yml@refs/pull/8892/merge (c885cdbdff3f22c8d0cc74d05ba25b45aaf83167)"
+        },
+        {
+          "line": 35,
+          "text": "2026-12-30T17:12:12.4703349Z Complete job name: Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc"
+        },
+        {
+          "line": 87,
+          "text": "2026-12-30T17:12:15.9778834Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c885cdbdff3f22c8d0cc74d05ba25b45aaf83167:refs/remotes/pull/8892/merge"
+        },
+        {
+          "line": 88,
+          "text": "2026-12-30T17:12:29.9173839Z From https://github.com/TrillionniumFoundation/hepta-private-ci"
+        },
+        {
+          "line": 89,
+          "text": "2026-12-30T17:12:29.9175279Z  * [new ref]           c885cdbdff3f22c8d0cc74d05ba25b45aaf83167 -> pull/8892/merge"
+        },
+        {
+          "line": 90,
+          "text": "2026-12-30T17:12:29.9215708Z ##[endgroup]"
+        },
+        {
+          "line": 91,
+          "text": "2026-12-30T17:12:29.9217968Z ##[group]Determining the checkout info"
+        },
+        {
+          "line": 92,
+          "text": "2026-12-30T17:12:29.9218476Z ##[endgroup]"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-30T17:12:29.9226499Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" sparse-checkout disable"
+        },
+        {
+          "line": 94,
+          "text": "2026-12-30T17:12:29.9690978Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" config --local --unset-all extensions.worktreeConfig"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-30T17:12:30.0011154Z ##[group]Checking out the ref"
+        },
+        {
+          "line": 96,
+          "text": "2026-12-30T17:12:30.0022155Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" checkout --progress --force refs/remotes/pull/8892/merge"
+        },
+        {
+          "line": 138,
+          "text": "2026-12-30T17:12:35.3968655Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_FINAL_GATE_RECEIPT.json: Filename too long"
+        },
+        {
+          "line": 139,
+          "text": "2026-12-30T17:12:35.3980024Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_QUALIFICATION.json: Filename too long"
+        },
+        {
+          "line": 140,
+          "text": "2026-12-30T17:12:35.3984370Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_SOURCE_FREEZE_V1.json: Filename too long"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-30T17:12:35.3989015Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/transport/completion_control_supervisor_v1.py: Filename too long"
+        },
+        {
+          "line": 142,
+          "text": "2026-12-30T17:12:35.4489111Z warning: unable to access 'research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/.gitattributes': Filename too long"
+        },
+        {
+          "line": 143,
+          "text": "2026-12-30T17:12:35.4492982Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/model_store.py: Filename too long"
+        },
+        {
+          "line": 144,
+          "text": "2026-12-30T17:12:35.4497658Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/owner_bridge.py: Filename too long"
+        },
+        {
+          "line": 145,
+          "text": "2026-12-30T17:12:35.4502332Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/qualification_helpers.py: Filename too long"
+        },
+        {
+          "line": 146,
+          "text": "2026-12-30T17:12:35.4506623Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/real_adapters.py: Filename too long"
+        },
+        {
+          "line": 147,
+          "text": "2026-12-30T17:12:35.4510684Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/state_codec.py: Filename too long"
+        },
+        {
+          "line": 148,
+          "text": "2026-12-30T17:12:35.4513621Z ##[error]fatal: cannot create directory at 'research/ndu_portfolio_continuation_20261229/natural_inputs/compute_choice_prefix_fraction_v1/public_actual/basis_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_data_v1': Filename too long"
+        },
+        {
+          "line": 177,
+          "text": "2026-12-30T17:12:37.2778113Z ##[error]The process 'C:\\Program Files\\Git\\bin\\git.exe' failed with exit code 128"
+        },
+        {
+          "line": 183,
+          "text": "2026-12-30T17:12:37.3115040Z \u001b[36;1m\"${python_bin}\" .github/scripts/capture_module_lock_evidence.py \\\u001b[0m"
+        },
+        {
+          "line": 184,
+          "text": "2026-12-30T17:12:37.3115350Z \u001b[36;1m  --build-outcome 'skipped' \\\u001b[0m"
+        },
+        {
+          "line": 185,
+          "text": "2026-12-30T17:12:37.3115562Z \u001b[36;1m  --prior-status 'failure'\u001b[0m"
+        },
+        {
+          "line": 186,
+          "text": "2026-12-30T17:12:37.3133987Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line": 187,
+          "text": "2026-12-30T17:12:37.3134317Z ##[endgroup]"
+        },
+        {
+          "line": 188,
+          "text": "2026-12-30T17:12:38.7972339Z Module lock evidence capture failed: git_read_failed."
+        },
+        {
+          "line": 189,
+          "text": "2026-12-30T17:12:38.8173218Z ##[error]Process completed with exit code 1."
+        }
+      ]
+    },
+    {
+      "job_id": 163418849600,
+      "tool": "github_fetch_workflow_job_logs",
+      "decoded_characters": 144737,
+      "decoded_lines": 1723,
+      "excerpts": [
+        {
+          "line": 35,
+          "text": "2026-12-30T17:02:22.9132026Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@refs/pull/8892/merge (c885cdbdff3f22c8d0cc74d05ba25b45aaf83167)"
+        },
+        {
+          "line": 36,
+          "text": "2026-12-30T17:02:22.9135848Z Complete job name: repo-checks / build-test"
+        },
+        {
+          "line": 185,
+          "text": "2026-12-30T17:02:39.9504729Z HEAD is now at c885cdbd Merge 0b83b0fecd4ae4ccbb74af26e4e17f374f82fc48 into 4a7ab4e339eb57cb34ab05e382aa68b0bb58290f"
+        },
+        {
+          "line": 186,
+          "text": "2026-12-30T17:02:39.9631937Z ##[endgroup]"
+        },
+        {
+          "line": 187,
+          "text": "2026-12-30T17:02:39.9676299Z [command]/usr/bin/git log -1 --format=%H"
+        },
+        {
+          "line": 188,
+          "text": "2026-12-30T17:02:39.9696518Z c885cdbdff3f22c8d0cc74d05ba25b45aaf83167"
+        },
+        {
+          "line": 1647,
+          "text": "2026-12-30T17:05:00.6393111Z ==> Bazel/Starlark formatter failed"
+        },
+        {
+          "line": 1649,
+          "text": "2026-12-30T17:05:00.6469156Z research/hcsn_continuation_20261228/editing/native_bridge/build_1/BUILD.json # reformat"
+        },
+        {
+          "line": 1650,
+          "text": "2026-12-30T17:05:00.6469786Z research/hcsn_continuation_20261228/editing/native_bridge/build_2/BUILD.json # reformat"
+        },
+        {
+          "line": 1651,
+          "text": "2026-12-30T17:05:00.6470758Z research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v1/BUILD.stdout.log # reformat"
+        },
+        {
+          "line": 1652,
+          "text": "2026-12-30T17:05:00.6471979Z research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v2/BUILD.stdout.log # reformat"
+        },
+        {
+          "line": 1653,
+          "text": "2026-12-30T17:05:00.6472835Z tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json # reformat"
+        },
+        {
+          "line": 1654,
+          "text": "2026-12-30T17:05:11.4933983Z Formatting failed: Bazel/Starlark"
+        },
+        {
+          "line": 1655,
+          "text": "2026-12-30T17:05:11.5016283Z error: recipe `fmt-check` failed on line 55 with exit code 1"
+        },
+        {
+          "line": 1656,
+          "text": "2026-12-30T17:05:11.5031531Z ##[error]Process completed with exit code 1."
+        }
+      ]
+    }
+  ],
+  "cargo_deny": {
+    "job_id": 163418849615,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Build EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run ./.github/actions/setup-ci-build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install Rust toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Check tracked RustSec advisory policy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run cargo-deny",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7
+      },
+      {
+        "name": "Check for a clean worktree",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ],
+    "logs_retrieval": {
+      "purpose_tool_attempts": 3,
+      "purpose_tool_error": "Transport closed",
+      "generic_get_attempts": 1,
+      "generic_get_error": {
+        "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "actual_failure_reason_known": false
+    }
+  },
+  "ci_reruns": 0,
+  "repository_mutations": 0,
+  "scientific_dispatches": 0,
+  "gate_changes": 0,
+  "base_control_ci_executed": false
+}

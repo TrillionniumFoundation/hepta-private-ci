@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.head-refit.publication-history.v1",
+  "first_attempt": {
+    "target": "public_release",
+    "status": "stopped_before_manifest",
+    "error": "secret-pattern self-match on publication-builder source, not a discovered credential",
+    "source_bytes": 9585,
+    "source_sha256": "c5f603a29c63e9049f27c35da9b557278e32799ae54d945308a97e4047936974",
+    "files_already_copied": 27,
+    "partial_directory_preserved": true,
+    "science_calls": 0
+  },
+  "correction": "Use an exact JSON-key nonce pattern assembled without self-matching; create new public_release_v2 without altering old partial artifacts or frozen science."
+}

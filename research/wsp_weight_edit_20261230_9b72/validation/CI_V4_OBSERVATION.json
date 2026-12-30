@@ -1,0 +1,396 @@
+{
+  "schema": "hepta.wsp.ci-observation.v1",
+  "observed_at": "2026-12-30 17:39:44 UTC",
+  "meaning": "Read-only status at fixed v4 heads; no reruns, no merge and no all-pass claim",
+  "repositories": [
+    {
+      "repo": "TrillionniumFoundation/hepta-runtime",
+      "head_sha": "e071576b70eac253bacc2b8c4d283436280de12e",
+      "total_count": 13,
+      "counts": {
+        "success": 9,
+        "in_progress": 3,
+        "skipped": 1
+      },
+      "checks": [
+        {
+          "id": 163439676551,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/runs/163439676551"
+        },
+        {
+          "id": 163432727784,
+          "name": "Rust exact-head validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799352146/job/163432727784"
+        },
+        {
+          "id": 163432727240,
+          "name": "Rust prospective-merge validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799352146/job/163432727240"
+        },
+        {
+          "id": 163432665522,
+          "name": "Rust prospective-merge validation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799339186/job/163432665522"
+        },
+        {
+          "id": 163432662567,
+          "name": "Rust exact-head validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799339186/job/163432662567"
+        },
+        {
+          "id": 163432530503,
+          "name": "documentary-provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799352117/job/163432530503"
+        },
+        {
+          "id": 163432503740,
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503740"
+        },
+        {
+          "id": 163432503734,
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503734"
+        },
+        {
+          "id": 163432503682,
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503682"
+        },
+        {
+          "id": 163432503469,
+          "name": "Analyze (java-kotlin)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503469"
+        },
+        {
+          "id": 163432503455,
+          "name": "Analyze (rust)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503455"
+        },
+        {
+          "id": 163432503152,
+          "name": "Analyze (c-cpp)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799340306/job/163432503152"
+        },
+        {
+          "id": 163432489860,
+          "name": "documentary-provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52799339138/job/163432489860"
+        }
+      ]
+    },
+    {
+      "repo": "TrillionniumFoundation/hepta-private-ci",
+      "head_sha": "a352550ed19495ed0e0e65d93411012671f61005",
+      "total_count": 39,
+      "counts": {
+        "skipped": 2,
+        "queued": 33,
+        "in_progress": 3,
+        "success": 1
+      },
+      "checks": [
+        {
+          "id": 163450243385,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc (native main)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450243385"
+        },
+        {
+          "id": 163450242346,
+          "name": "Lightweight prose and derived checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450242346"
+        },
+        {
+          "id": 163450240109,
+          "name": "Native Windows scope-lane WAL / windows-crash-tail",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450240109"
+        },
+        {
+          "id": 163450239658,
+          "name": "Bazel / Bazel test on macos-15-intel for x86_64-apple-darwin",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239658"
+        },
+        {
+          "id": 163450239630,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 1/4",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239630"
+        },
+        {
+          "id": 163450239627,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 4/4",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239627"
+        },
+        {
+          "id": 163450239581,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 2/4",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239581"
+        },
+        {
+          "id": 163450239580,
+          "name": "Bazel / Bazel clippy on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239580"
+        },
+        {
+          "id": 163450239551,
+          "name": "Bazel / Verify release build on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239551"
+        },
+        {
+          "id": 163450239542,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239542"
+        },
+        {
+          "id": 163450239538,
+          "name": "Bazel / Bazel test on xcode-27 for aarch64-apple-darwin",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239538"
+        },
+        {
+          "id": 163450239537,
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239537"
+        },
+        {
+          "id": 163450239493,
+          "name": "Bazel / Verify release build on windows-latest for x86_64-pc-windows-msvc",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239493"
+        },
+        {
+          "id": 163450239483,
+          "name": "Bazel / Bazel clippy on xcode-27 for aarch64-apple-darwin",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239483"
+        },
+        {
+          "id": 163450239451,
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-musl",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239451"
+        },
+        {
+          "id": 163450239443,
+          "name": "Bazel / Verify release build on xcode-27 for aarch64-apple-darwin",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239443"
+        },
+        {
+          "id": 163450239405,
+          "name": "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450239405"
+        },
+        {
+          "id": 163450238943,
+          "name": "sdk / python-sdk",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238943"
+        },
+        {
+          "id": 163450238937,
+          "name": "repo-checks / Native Hepta paths on windows-latest",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238937"
+        },
+        {
+          "id": 163450238933,
+          "name": "repo-checks / build-test",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238933"
+        },
+        {
+          "id": 163450238872,
+          "name": "repo-checks / Native Hepta paths on xcode-27",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238872"
+        },
+        {
+          "id": 163450238855,
+          "name": "repo-checks / Native Hepta paths on ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238855"
+        },
+        {
+          "id": 163450238822,
+          "name": "sdk / sdks",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238822"
+        },
+        {
+          "id": 163450238715,
+          "name": "rust-ci / Detect changed areas",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238715"
+        },
+        {
+          "id": 163450238675,
+          "name": "Hepta contract gate / Validate canonical branch and contract metadata",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238675"
+        },
+        {
+          "id": 163450238653,
+          "name": "cargo-deny / cargo-deny",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238653"
+        },
+        {
+          "id": 163450238620,
+          "name": "Hepta scoped native checks / shard 1",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238620"
+        },
+        {
+          "id": 163450238607,
+          "name": "Hepta scoped native checks / shard 3",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238607"
+        },
+        {
+          "id": 163450238559,
+          "name": "Hepta scoped native checks / shard 0",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238559"
+        },
+        {
+          "id": 163450238551,
+          "name": "Hepta scoped native checks / shard 2",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163450238551"
+        },
+        {
+          "id": 163442107750,
+          "name": "Codespell / Check for spelling errors",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163442107750"
+        },
+        {
+          "id": 163442107428,
+          "name": "Blob size policy / Blob size policy",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163442107428"
+        },
+        {
+          "id": 163442107229,
+          "name": "Select blocking CI scope",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105335/job/163442107229"
+        },
+        {
+          "id": 163441920312,
+          "name": "metadata",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802105408/job/163441920312"
+        },
+        {
+          "id": 163441897455,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802096396/job/163441897455"
+        },
+        {
+          "id": 163441897388,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802096396/job/163441897388"
+        },
+        {
+          "id": 163441897384,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802096396/job/163441897384"
+        },
+        {
+          "id": 163441897345,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802096396/job/163441897345"
+        },
+        {
+          "id": 163441896948,
+          "name": "Analyze (python)",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52802096396/job/163441896948"
+        }
+      ]
+    }
+  ]
+}
