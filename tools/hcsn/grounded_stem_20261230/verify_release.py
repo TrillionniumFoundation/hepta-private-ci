@@ -7,15 +7,16 @@ import re
 import sys
 
 if __package__:
-    from . import VERIFY_TREES, verify_live, check_results, verify_refresh, verify_alias, verify_panels, verify_sparse, desktop_verify
+    from . import VERIFY_TREES, verify_live, check_results, verify_refresh, verify_alias, verify_panels, verify_sparse, desktop_verify, verify_order, verify_related, verify_plastic, verify_ndu, verify_intent, verify_role_intent, plastic_fast_verify, organ_out_verify, organ_loop_verify, intent_ndu
 else:
-    import VERIFY_TREES, verify_live, check_results, verify_refresh, verify_alias, verify_panels, verify_sparse, desktop_verify
+    import VERIFY_TREES, verify_live, check_results, verify_refresh, verify_alias, verify_panels, verify_sparse, desktop_verify, verify_order, verify_related, verify_plastic, verify_ndu, verify_intent, verify_role_intent, plastic_fast_verify, organ_out_verify, organ_loop_verify, intent_ndu
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
     "ALIAS_FROZEN.sha256": "3e7a7bff36c4225c07562c680756991623fdcdfe8249654d06ec88abb37ccf19",
     "ALIAS_TRANSFER_FROZEN.sha256": "4d5cb7e58b52039af34ffe3c623b8438f0929f5213ed3a26158285d51c590dd8",
     "ANDROID_FROZEN.sha256": "0cca1bede86adea8b49c32a0c977ea2c018ef62a34bd82740e431904e5afbc85",
+    "AUDIT_NDU.sha256": "9aa8905bc5cf955c8c8390f41ef9fbf858a65edaacff20ec27c464e75577bd33",
     "BILINGUAL_HOLDOUT.sha256": "e6861dcb50591cbd7d4ab6d09c905821ad78776c9b991a8b2ba2ecac96a4c467",
     "BOUND_ACTION_FROZEN.sha256": "c42a58f56ea113c8b9ba782ce27fa74db66d31bdd4ac0bca4450d05b5da4b5fb",
     "BOUND_EVAL_FROZEN.sha256": "0a0ac264421c7f92c493f4c4469dd3f9cea4ad9fbdb64a6f4e41370c867ee4f5",
@@ -27,33 +28,53 @@ PINNED = {
     "DESKTOP_EXPAND_RESULTS.sha256": "5cad6e04e0dce4fe27e2b02291f2aab67ad3633db32e0ed42d1da9e394fb346d",
     "EDIT_FROZEN.sha256": "b4b42e86668172775072153ce32461c5de17c6c4f8309fc7b323dc231d8e2748",
     "FROZEN.sha256": "46aa8b1111c1c36ccb614dd93d73e8c94f79ab8ae39b28e1af6a85e22fdbd364",
+    "G4_RISK_FROZEN.sha256": "e9146ae5b07c1e0aed2245813496cacf2223ac4ba5f2d9b5a7173f79caaa6ee4",
+    "INTENT_FROZEN.sha256": "dbe89b98779d5c91fe1e9e4fdb550463cb7248090bd31381e145e77c0a5f6d95",
+    "INTENT_NDU.sha256": "ce5c226e409a8a0ce47c27f6dfcb216b44631fd6d135a922e16bffd7696e009a",
+    "INTENT_RESULTS.sha256": "2725c0f8785e8e83a6ac998b9b89a3c8ff9bf9b59b65f10253ff82bb688bb926",
     "INTERRUPT_FROZEN.sha256": "2aedd0fa8aa7e61e83bc5716c4a6cd5a29643366c54aad0bbb5fe0a12c708195",
     "JOINT_FROZEN.sha256": "9d7955d876c978908f15266c84b33db998aa43097a1e8271a3c0a97542af2f11",
     "LANGUAGE_FROZEN.sha256": "c534423cb7942bd5ff79a29e2da0c4441c9b051b7c349d55ffcd877e3ee4a233",
     "LANGUAGE_HOLDOUT.sha256": "3b1f94a39b032b045d7016b1eba7c88240bf3b2ee7181559fff7d978516e1a96",
     "LIVE_FROZEN.sha256": "a238309bfe6fdb23500755950538f09b5384fd278b878b3534b01039445b66a7",
+    "ORDER_FROZEN.sha256": "ce200ed9cf43783a761c2a9f21c36c35537434df61947e1940570841b5d7538c",
     "ORGAN_FROZEN.sha256": "ba20260c2ec7a09f9dc749f8997faa345d6251a671b041cfe403679f355c01a1",
     "PEN_MATH_FROZEN.sha256": "d6117349793de919a42bc45d05c8b3d1370c18aaa536c8328f6037160a968d47",
     "PEN_MOTION_FROZEN.sha256": "67a18593e470372b4d9dccb6c5075785b8c536a8fa1577cad406bf1fba2e228e",
     "PEN_MOTION_V2_FROZEN.sha256": "29a10f300bc4f2b6ee14a9e7f4718f4b4e244d58a27bbfddaec95c718d345773",
     "PEN_REPAIR_FROZEN.sha256": "7f2fbe7b8f34020219438d47c98571c57e253d0a95512c624ced6eddb3ad2734",
     "PIXEL_FROZEN.sha256": "8c07f6359faa05b27e6781ed25259e5a9d3fb8541bb4c30ac79ddf356f75a2e1",
+    "PLASTIC_RESULTS.sha256": "b83f86d20031b143e916106364eb7241396ad926557aa748dc906d14f8c97512",
     "PRACTICE_FROZEN.sha256": "9e286425a9c973f8d631d7882a536f3e0e1dbd5a30a4a24f8fcfd0efa0722cad",
+    "REFUSAL_FROZEN.sha256": "7327effbb357053a987a04f7fb1d4e916fc2e7ad0865f1cd2b2d0f2bdec9b5f5",
+    "REFUSAL_RESULTS.sha256": "e43f1d38a6939a4bca14ddc4f6d758bd0842febfe9ad0bd9f4a722e7dc0260a2",
     "REPAIR_FROZEN.sha256": "f05aa4389b0085a4ee1c059424f50048292222ddc2272e474a6130462bdc7b84",
+    "ROLE_INTENT_FROZEN.sha256": "8422a86b31ee7f074b44120ba5ac7714456bf04d7f14575476b3be297d8d09cc",
+    "ROLE_INTENT_RESULTS.sha256": "4a58812e814aa239fb8036ebb661b65c0e6fdbb063b06361ae83a4670cb04e4a",
+    "SEMANTIC_FROZEN.sha256": "df4ebaf7fab9d5c7727a9d37a546d44a234707539873d63dccb09c4c34797c6b",
+    "SEMANTIC_RESULTS.sha256": "382926acc2c89e5261b4c93160aa74457fc6dc51cc1f1340e921d1b6cbf0cd0c",
     "SPARSE_FROZEN.sha256": "22d5c66e37737e589599c28e7d7ab461ea87317f766fa346402dde4292207c5c",
     "SPATIAL_FROZEN.sha256": "1ef35df3b7b84acabb1eb121516df0f650953aec723934b06cddbcafceedd664",
     "SPATIAL_HOLDOUT.sha256": "5520bf7c02e4f91aa2577b23738d47338c2f067e878852c8d0afb9c45fbf4e19",
     "action_fields.sha256": "28f87d888cd8569ea0285a1d990033c2145081ec809e425ada67f246d9bb969a",
     "decision_port_sources.sha256": "5a00ed6b9449f39512883b6e31ce4c373e8f569322cc52d357b3f014e769bfed",
     "duet_frozen.sha256": "5490a87b8e4a402b027281e8942abbc0769e92bbb96e958375d123c921277d82",
+    "group_risk_gsc_frozen.sha256": "2092604900ce1c6211f508ff658e010b50ccc95c26943bec2f8a538b5e16f0bd",
     "hia-vm-sources.sha256": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48",
     "hia_v11_sources.sha256": "110f993f33aafa85cc1108ee44204253820cf668ed65288ff9e7857d5607054f",
+    "margin_frozen.sha256": "76e32aee628719cf8e11acf36c59d5733d29f47c86fdf5ac6eb2b3717df4a1fb",
     "morph_frozen.sha256": "f71ecbfe87f2ffa2b115f30870ae2a6ca8b28f5304160afe93b22f9d92bd5236",
     "mw.sha256": "ade06daacc853438fe310a4bf7a8fa5d113ffc7e57405908fd2579be2b310077",
     "nine_frozen.sha256": "838ca1ac2e791b94c78ee620df869f18213f679a2f5f0d28655a053a8a8f249c",
     "optical_frozen.sha256": "dcc14b2cf43561b77ed2bf57e3b8dbb8aebeba55cff4d78f40c42ead93119e4c",
+    "organ_loop_frozen.sha256": "eef4846477a9b704f315e9ad983e7d9e3e9f636fde56a825b659d2c64e322795",
+    "organ_loop_results.sha256": "c37d80de9fa7daa2e6c43b0113bb4a86db31eb79db7310a286a31567cd1042a1",
+    "organ_out_frozen.sha256": "8f1b9cb341b880e119086ec0faf4bb800f8f0f13e11bc7722ca3ff9653883077",
+    "organ_out_results.sha256": "764f325d08923e5ff6092cad21cb7e67405688d256141fc7b155af3b9a73349d",
     "pen_frozen.sha256": "3e4024d7eab3c6e6ae79c7f5860686276f85c5ca9d6e4f524add204cbf3df97b",
+    "plastic_fast.sha256": "c82a46a277583c7a11b0387c004c8be5065588aa3c592eb544fc40bf8994b6ec",
     "role_audit_sources.sha256": "d38b2b98a3a138254df77d6894f9596c13f66989d1a9762c79a7ca044cb0bfb8",
+    "speech_gate_frozen.sha256": "049f513b15a0f0269539cff8103c27b1abbb1b30c960338e88e1ce8ec93d91d0",
     "utter_frozen.sha256": "daf047f130829e837a0009bdc979649ceb773c6b17b2e862b69d3c60060752ed",
     "voice_frozen.sha256": "5c917c5badd61f4b659af8a7431c9c6c3b8bced6e4b48f467c280b76603decc9",
     "vowel_frozen.sha256": "c34e7b7007cf026af0423878cf62496aeb2635b33c2e121b5b6041ff6db772dc"
@@ -137,6 +158,39 @@ def verify(roots):
             continue
         counts[path.name] = verify_manifest(path, roots[source] if source else HERE)
     VERIFY_TREES.verify()
+    require(verify_related.verify()==16438,"related coverage")
+    verify_order.verify()
+    verify_plastic.verify()
+    require(verify_ndu.verify()==16483, "new main delta")
+    verify_intent.verify()
+    verify_role_intent.verify()
+    require(intent_ndu.run()==load("intent_ndu_results.json"),"NDU intervals")
+    require(verify_intent.negative_controls()==verify_role_intent.negative()==6,"language controls")
+    require(plastic_fast_verify.verify()["checked"]==32 and len(plastic_fast_verify.verify_untraced())==2,
+            "immutable snapshots")
+    organ_out_verify.sources()
+    organ_loop_verify.lock()
+    out,loop=load("organ_out_results.json"),load("organ_loop_results.json")
+    organ_out_verify.check(out)
+    organ_loop_verify.verify(loop)
+    require(organ_out_verify.negative(out)==organ_loop_verify.controls(loop)==6,"organ controls")
+    # The published desktop adapters use sibling imports.
+    sys.path.insert(0,str(HERE))
+    try:
+        import semantic_verify as sem, refusal_verify as veto
+        sem.sources()
+        old, new = load("semantic_seen.json"),load("semantic_fresh.json")
+        sem.verify(old,[sem.OLD,sem.NEW])
+        sem.verify(new,[sem.FINAL])
+        require(old["physical"]==new["physical"] and old["relations_digest"]==new["relations_digest"],"semantic change")
+        require(sem.negative_checks(new)==5,"semantic controls")
+        veto.check_source()
+        old,new = load("refusal_seen.json"), load("refusal_fresh.json")
+        veto.verify(old,veto.FINAL)
+        veto.verify(new,veto.NEW)
+        require(old["physical"]==new["physical"] and veto.tests(new)==4,"veto checks")
+    finally:
+        sys.path.pop(0)
     verify_refresh.verify()
     require(verify_alias.verify()["words"] == 142, "incorrect lexical archive")
     verify_panels.verify()

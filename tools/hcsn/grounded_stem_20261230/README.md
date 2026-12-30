@@ -8,7 +8,7 @@
 
 | 想判断的问题 | 证据与结论 |
 |---|---|
-| 选取了哪些已有架构 | [范围与缺口](AUDIT_ZH.md)核对 41 个可见仓库、264 个具名分支。[增量复核](AUDIT_REFRESH_ZH.md)后主线和具名 HCSN 分支累计 12,134 个不同代码或 Markdown 对象。[架构比较](architecture.md)区分 QVI、相位、移动边界、renewal、显式地址和各角色读出 |
+| 选取了哪些已有架构 | [范围与缺口](AUDIT_ZH.md)核对 41 个可见仓库、264 个具名分支。[增量复核](AUDIT_REFRESH_ZH.md)后主线和具名 HCSN 分支累计 12,134 个不同代码或 Markdown 对象。[140 个相邻分支](AUDIT_RELATED_ZH.md)和[后续 29 个主线提交](AUDIT_NDU_ZH.md)扩展至 16,483 个。[架构比较](architecture.md)区分 QVI、相位、移动边界、renewal、显式地址和各角色读出 |
 | 怎么填权重 | [研究依据](literature.md)和[三档构造器](scale_replay.py)。DCT 投影、置换、时钟、角色探针、成对驱动与读出全部由明确系数生成。CPU 执行，无 GPU 训练、反向传播或预训练教师写入。使用历史训练权重作对照时另列 |
 | Hepta 要求什么 | [接口审查](interfaces.md)列出 7 个族、11 个角色、56 项指标及权重和生命周期约束。[原生资格复核](role_audit.md)中有三个候选统计，完整绑定为 0/56。[四域 Rust 复核](native_q24.md)覆盖 528 个摘要和 53 份 Cell 输出。网页的六种动作头是行动角色内部的细分，不能替代全部角色 |
 | 大模型有没有真正运行 | 三档原始 F32 参数均已逐张量构造、落盘及重读。见[构造与失败](architecture.md)、[动作前向](physical_ui_zh.md)、[层间刷新](physical_refresh.md)、[完整数组摘要](scale_results.json)和[实际更新行](physical_rows.json) |
@@ -17,6 +17,18 @@
 | 与 Transformer 比有什么优势 | [匹配的因果对照](causal_transformer.md)、[带误差界的刷新](refresh.md)、[流式时间与持久状态](streaming_cost.md)、[标量优化](streaming_scalar.md)。HCSN 可保留定长状态和局部读出，原始模型在长时任务上先输给注意力。显式三值状态机也能解决该任务 |
 | 真实操作效果如何 | [0.1B 每步浏览器控制](LIVE_RESULTS_ZH.md)、[提取版](COMPACT_ZH.md)、[真人示范](human_controls.md)、[Android 记录](PIXEL_RESULTS_ZH.md)。没有访问真实用户账户或手机。浏览器结果只限离线任务，Android 回放有人工轨迹和指令 |
 | 能否自行持续进化 | [编辑器跨代实验](transfer_zh.md)、[写字与识别的自编辑](PRACTICE_RESULTS_ZH.md)均显示收益有条件，尚未超过所有静态对照。正式发布必须与实验评估分开 |
+
+## 最近可复核的结论
+
+| 要验证的能力 | 实验和边界 |
+|---|---|
+| 凭手写知识理解多领域请求 | [CLINC150](INTENT_RESULTS_ZH.md) 在 0.1B 中实写 1,018 个非零关联，域内正确 2,696/4,500，域外误放 199/1,000。HCSN、[同知识因果 Transformer](intent_attention.md)和整数参考的 825,000 项分数完全一致。[阈值上界](INTENT_CEILING_ZH.md)证明固定打分下，若只许 50 次域外误放，全局双阈值至多答对 1,783 条 |
+| 关系改写能否跨来源改进 | [495 个系数的修订](ROLE_INTENT_RESULTS_ZH.md)在 BANKING77 四服务下从 126/160 到 128/160，越界误放从 182/2,920 降到 109/2,920。CLINC 另一分区从 1,842/3,000 降到 1,719/3,000。拒绝默认升级。[条件 NDU](INTENT_NDU_ZH.md)给出新旧版本随拒答代价反转的区间证明 |
+| 自改策略是否有用 | [查询顺序编辑](ORDER_RESULTS_ZH.md)完成 47 次实体写入，末 32 题仍比最佳固定策略多 11 次查询。[原生 Plasticity](PLASTIC_RESULTS_ZH.md)重开日志并复算五项指标，32 次撤销和重放成功，但相对即时父版本下一题净增 5 次查询。[分块快照](plastic_fast.md)保留有追踪和无追踪的时延结果 |
+| 图音共同决定输出 | [两路一致的上限](duet_zh.md)、[分差门控](margin_zh.md)、[按人分组](group_risk_zh.md)。[新语音来源](group_risk_gsc_zh.md)的主档仍误放，最严档零误放的全部交付仅依靠一段录音 |
+| 能否真实编辑并验证撤销 | [三语四路回执](organ_out_report.md)覆盖有限的文字、PNG、三帧 APNG 和语音。[原生 Calc](organ_loop_report.md)用新建私有表格，6 次正常编辑均命中，6 次错行均被发现，另 12 次停手。12 次撤销内容重开均恢复，原生成功标志却全部为假，见[回调分析](organ_loop_callback.md) |
+| 动作错误能否减少 | [功能语义](semantic_report.md)和[禁用候选拒绝](refusal_report.md)在不同的公开桌面分片上检验。最后一片 328 个问题，保留 188 个正命中，错点从 5 变为 4，漏点从 68 变为 69。均为离线提案 |
+| θ 和联合风险 | [多通道推导](multi_coupling.md)及[三路、四路 G4 实验](G4_RISK_RESULTS_ZH.md)的联合风险比最佳固定方案低 3.85% 和 9.15%，但仍输给即时贪心。外部随机过程的效果不能归于原主干或单独归于 θ |
 
 ## 目前最能区分能力的试验
 
