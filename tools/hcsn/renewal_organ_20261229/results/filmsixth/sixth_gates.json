@@ -1,0 +1,301 @@
+{
+ "all_steps": false,
+ "diagnosis": {
+  "1-hop": {
+   "exact": 217,
+   "exact_without_joint": 0,
+   "joint_graph_disagreement": 12,
+   "n": 256,
+   "topic_in_top10_lost": 10,
+   "topic_missing_top10": 17,
+   "triple": 217,
+   "wrong_both": 8,
+   "wrong_route_only": 0,
+   "wrong_subject_only": 19
+  },
+  "2-hop": {
+   "exact": 240,
+   "exact_without_joint": 2,
+   "joint_graph_disagreement": 0,
+   "n": 256,
+   "topic_in_top10_lost": 2,
+   "topic_missing_top10": 13,
+   "triple": 238,
+   "wrong_both": 6,
+   "wrong_route_only": 3,
+   "wrong_subject_only": 9
+  },
+  "3-hop": {
+   "exact": 225,
+   "exact_without_joint": 0,
+   "joint_graph_disagreement": 0,
+   "n": 256,
+   "topic_in_top10_lost": 7,
+   "topic_missing_top10": 20,
+   "triple": 225,
+   "wrong_both": 3,
+   "wrong_route_only": 4,
+   "wrong_subject_only": 24
+  },
+  "additional": {
+   "exact": 369,
+   "exact_without_joint": 1,
+   "joint_graph_disagreement": 5,
+   "n": 417,
+   "topic_in_top10_lost": 12,
+   "topic_missing_top10": 28,
+   "triple": 368,
+   "wrong_both": 11,
+   "wrong_route_only": 4,
+   "wrong_subject_only": 29
+  },
+  "all": {
+   "exact": 682,
+   "exact_without_joint": 2,
+   "joint_graph_disagreement": 12,
+   "n": 768,
+   "topic_in_top10_lost": 19,
+   "topic_missing_top10": 50,
+   "triple": 680,
+   "wrong_both": 17,
+   "wrong_route_only": 7,
+   "wrong_subject_only": 52
+  },
+  "old": {
+   "exact": 313,
+   "exact_without_joint": 1,
+   "joint_graph_disagreement": 7,
+   "n": 351,
+   "topic_in_top10_lost": 7,
+   "topic_missing_top10": 22,
+   "triple": 312,
+   "wrong_both": 6,
+   "wrong_route_only": 3,
+   "wrong_subject_only": 23
+  }
+ },
+ "gates": {
+  "parent": {
+   "exact_delta": [
+    0,
+    0,
+    1
+   ],
+   "passed": true,
+   "strict": [
+    true,
+    true,
+    true
+   ]
+  },
+  "raw": {
+   "exact_delta": [
+    0,
+    0,
+    0
+   ],
+   "passed": false,
+   "strict": [
+    true,
+    false,
+    true
+   ]
+  }
+ },
+ "old_steps": false,
+ "retention": {
+  "all": {
+   "exact": [
+    681,
+    682,
+    2,
+    1
+   ],
+   "joint": [
+    690,
+    692,
+    4,
+    2
+   ]
+  },
+  "old": {
+   "exact": [
+    314,
+    313,
+    0,
+    1
+   ],
+   "joint": [
+    320,
+    319,
+    1,
+    2
+   ]
+  },
+  "old_kept": false,
+  "strict_no_loss": false
+ },
+ "score": "5dcab5cb7a8a19833199c09a3e70115bd6232c1c8bede64d5f7b6a43667bee99",
+ "steps": [
+  {
+   "all": {
+    "exact": [
+     681,
+     682,
+     1,
+     0
+    ],
+    "joint": [
+     690,
+     690,
+     1,
+     1
+    ]
+   },
+   "old": {
+    "exact": [
+     314,
+     314,
+     0,
+     0
+    ],
+    "joint": [
+     320,
+     319,
+     0,
+     1
+    ]
+   },
+   "old_kept": false,
+   "strict_no_loss": false
+  },
+  {
+   "all": {
+    "exact": [
+     682,
+     682,
+     0,
+     0
+    ],
+    "joint": [
+     690,
+     692,
+     2,
+     0
+    ]
+   },
+   "old": {
+    "exact": [
+     314,
+     314,
+     0,
+     0
+    ],
+    "joint": [
+     319,
+     320,
+     1,
+     0
+    ]
+   },
+   "old_kept": true,
+   "strict_no_loss": false
+  },
+  {
+   "all": {
+    "exact": [
+     682,
+     683,
+     1,
+     0
+    ],
+    "joint": [
+     692,
+     693,
+     1,
+     0
+    ]
+   },
+   "old": {
+    "exact": [
+     314,
+     314,
+     0,
+     0
+    ],
+    "joint": [
+     320,
+     320,
+     0,
+     0
+    ]
+   },
+   "old_kept": true,
+   "strict_no_loss": true
+  },
+  {
+   "all": {
+    "exact": [
+     683,
+     683,
+     0,
+     0
+    ],
+    "joint": [
+     693,
+     693,
+     0,
+     0
+    ]
+   },
+   "old": {
+    "exact": [
+     314,
+     314,
+     0,
+     0
+    ],
+    "joint": [
+     320,
+     320,
+     0,
+     0
+    ]
+   },
+   "old_kept": true,
+   "strict_no_loss": false
+  },
+  {
+   "all": {
+    "exact": [
+     683,
+     682,
+     0,
+     1
+    ],
+    "joint": [
+     693,
+     692,
+     0,
+     1
+    ]
+   },
+   "old": {
+    "exact": [
+     314,
+     313,
+     0,
+     1
+    ],
+    "joint": [
+     320,
+     319,
+     0,
+     1
+    ]
+   },
+   "old_kept": false,
+   "strict_no_loss": false
+  }
+ ]
+}
