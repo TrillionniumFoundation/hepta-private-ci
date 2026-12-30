@@ -1,0 +1,49 @@
+{
+ "files": {
+  "hia_q38.hepta": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "hia_q38.py": "98a10bf13cff9c49918965a8fe41e3d10557f90dbf9053738b896b282af32268",
+  "track.py": "13781354be3bf791be114fcecd52f5511663af803cdd383b98209fc7ca6c96d8",
+  "track_cases.py": "5e29b0fc40da6453abdd70bb49beca92b0ceecb7db828c7042aafadf92bcaed0",
+  "track_proof.py": "24fdf2c1b2120b7d74e65002a53f8a2fccb04d628adb916ba0b29508ea3bcbf3"
+ },
+ "priority": "integer one-hot exactness, cumulative queries, differential row writes, errors and refusals",
+ "protocols": [
+  "causal two-pass global certificate",
+  "reliable parent screening and remaining rows",
+  "fresh reliable row scan",
+  "separate third edge confirmation",
+  "held-out composition"
+ ],
+ "suites": {
+  "episodes_per_noise": 2048,
+  "noise_per_10000": [
+   100,
+   300,
+   600,
+   1200
+  ],
+  "seed": 6277373,
+  "tasks": {
+   "double": {
+    "digest": "c42c571f0a38cbebedc0a8555ca0ec7090886220023367f81d0259c13c715fb7",
+    "n": 64,
+    "seed": 779291
+   },
+   "mixed": {
+    "digest": "ed14a782c05348f90dc56535a405a6a55fd347aa247b95844d4be91210a5b5f0",
+    "n": 96,
+    "seed": 801121
+   },
+   "single": {
+    "digest": "2e19c4cea089d25d896866d6b25958079cd78c55bbd9d8f82c59089f790fcea6",
+    "n": 64,
+    "seed": 611359
+   },
+   "worst": {
+    "digest": "877b1e0371710565eaca49ffb1b8d51f5ca7acfa5bfe84567b9ab36f62a06974",
+    "n": 32,
+    "seed": 905011
+   }
+  }
+ }
+}
