@@ -1,0 +1,431 @@
+{
+  "authority": "DENY_ALL",
+  "challenge_events": 48,
+  "challenges": {
+    "blank_icon": {
+      "decode_face": 48
+    },
+    "clean": {
+      "ok": 48
+    },
+    "duplicate": {
+      "shape": 288
+    },
+    "empty": {
+      "decode_en": 48,
+      "decode_face": 48,
+      "decode_ink": 48,
+      "decode_tone": 48,
+      "decode_touch": 48,
+      "decode_zh": 48
+    },
+    "entirely_different_time": {
+      "wrong_time": 48
+    },
+    "foreign_handle": {
+      "binding": 288
+    },
+    "foreign_payload": {
+      "disagree": 288
+    },
+    "ink_jitter_3": {
+      "disagree": 10,
+      "ok": 38
+    },
+    "missing": {
+      "shape": 288
+    },
+    "negate_text": {
+      "decode_zh": 48
+    },
+    "reverse_stroke_order_within_each_digit": {
+      "disagree": 47,
+      "ok": 1
+    },
+    "same_request_twice": {
+      "replay": 48
+    },
+    "same_time_reassociated": {
+      "ok": 48
+    },
+    "same_time_wrong_handle": {
+      "binding": 48
+    },
+    "tone_noise_sd_250": {
+      "ok": 48
+    },
+    "tone_noise_sd_4000": {
+      "decode_tone": 48
+    },
+    "tone_plus_16_ms": {
+      "skew": 48
+    },
+    "tone_plus_4_ms": {
+      "ok": 48
+    },
+    "touch_parity": {
+      "decode_touch": 48
+    }
+  },
+  "composition": {
+    "bytes_per_channel": {
+      "en": [
+        29,
+        29
+      ],
+      "face": [
+        431,
+        492
+      ],
+      "ink": [
+        160,
+        160
+      ],
+      "speech": [
+        21696,
+        30144
+      ],
+      "tone": [
+        46124,
+        46124
+      ],
+      "touch": [
+        2880,
+        2880
+      ],
+      "zh": [
+        29,
+        29
+      ]
+    },
+    "example": {
+      "readbacks": {
+        "en": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "face": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "ink": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            120,
+            760,
+            1600,
+            2240
+          ]
+        ],
+        "speech": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            120,
+            760,
+            1600,
+            2240
+          ]
+        ],
+        "tone": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            120,
+            760,
+            1600,
+            2240
+          ]
+        ],
+        "touch": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            120,
+            760,
+            1600,
+            2240
+          ]
+        ],
+        "zh": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ]
+      },
+      "sha256": {
+        "en": "ba00baaf4c651cdfcf5fc4380cdc2e79475e1fde19f7d36337f54b450f42221d",
+        "face": "c3c8c31f76c7d132dcf10fe432d9e884d6c033772107aa802049af06570892e9",
+        "ink": "ec86e0ebb456c39858c4de4f4ca30f096e74cf11e957ff9f57f290cbc1737520",
+        "speech": "6727938d35fc486da7c6f56cfc55441d65a3dade1387f29f1f71551a892fb2bb",
+        "tone": "b8aafdebaa0d0d9140105e8d80cd04eaa633bdcdde5448d044b1d6f8ab46a050",
+        "touch": "4244ef4820b781cfd73fc707ea33dcabcc9beb7f0b84480a06d39546e2bbf81b",
+        "zh": "af7ed571b082a33c502c4a22f1454ce1b3d0a6ba0186fe519d5f7f1a35ab1c9b"
+      },
+      "time": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "max_tone_start_error_ms": 1,
+    "measurements": {
+      "encoder_calls": 31104,
+      "min_ink_gap_q48": 50064414505444,
+      "unique_ink": 9,
+      "unique_spoken": 9
+    },
+    "ordered_payload_sha256": "e5dcee41e039b6bd87dbe8cd7f6ff7483e1efee7dd52d461bce74cc251533f5e",
+    "ordered_with_replacement": 6561,
+    "plus_speech": {
+      "disagree": 828,
+      "ok": 360
+    },
+    "primary": {
+      "ok": 1188
+    },
+    "range_refusals": 5373,
+    "simulated_times": 1188,
+    "total_output_bytes": 90195782,
+    "unreachable_times": 252
+  },
+  "device_runs": 0,
+  "external_actions": 0,
+  "human_ratings": 0,
+  "invalid_input_rejections": 6,
+  "media_files": 0,
+  "numpy": "1.26.4",
+  "pillow": "10.2.0",
+  "schema": "hepta.cue_organ.offline.v1",
+  "source": {
+    "bytes": 276560,
+    "frame_sha256": "211e62b9ce5d0d6f7fd492beacbc854d40bcd523fcc0cdc50f50670da781bbfb",
+    "independent_requests": 10,
+    "java_scores_sha256": "952b450c3f9e669bc19a1bf722afdf3c89e31c785038289bb0eb86a2d00b37cd",
+    "java_source_results": [
+      {
+        "output": 1,
+        "status": "ok",
+        "votes": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "output": 6,
+        "status": "ok",
+        "votes": [
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "output": 4,
+        "status": "ok",
+        "votes": [
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "output": 3,
+        "status": "ok",
+        "votes": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "output": null,
+        "status": "conflict",
+        "votes": [
+          5,
+          8,
+          8
+        ]
+      },
+      {
+        "output": 5,
+        "status": "ok",
+        "votes": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "output": 2,
+        "status": "ok",
+        "votes": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "output": 9,
+        "status": "ok",
+        "votes": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "output": 7,
+        "status": "ok",
+        "votes": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "output": 0,
+        "status": "ok",
+        "votes": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "java_stdout_sha256": "948390fe27c2ae235e3c423e20fcfc8cc519e54859ed90c5e0d72834241979a8",
+    "reading_count": 30,
+    "template_count_per_digit": 4
+  },
+  "source_sha256": {
+    "PINS.json": "a01668d8a86d599d4beecb9c6204ce2e05183c9c33a7c9d2026dfe42e58842be",
+    "check.py": "8f049762469fbb3f03b341a1bd0a905ff4763f1cd47812faf58d8021a473196c",
+    "emit.py": "de27b7427565baf18e6d49f03b1114fe58233fe6bd5f3dd76c911bfaad8ca1fb",
+    "read.py": "fdd9deeede0f6de1a2ac844ee85ecc2e918ba7c2774d4bc65192799ba28a7d18"
+  },
+  "synthetic_symbol_controls": [
+    {
+      "face": 0,
+      "ink": 0,
+      "reverse_ink": 0,
+      "speech": 0,
+      "symbol": 0,
+      "tone": 0,
+      "touch": 0
+    },
+    {
+      "face": 1,
+      "ink": 1,
+      "reverse_ink": 1,
+      "speech": 1,
+      "symbol": 1,
+      "tone": 1,
+      "touch": 1
+    },
+    {
+      "face": 2,
+      "ink": 2,
+      "reverse_ink": 8,
+      "speech": 0,
+      "symbol": 2,
+      "tone": 2,
+      "touch": 2
+    },
+    {
+      "face": 3,
+      "ink": 3,
+      "reverse_ink": 8,
+      "speech": 3,
+      "symbol": 3,
+      "tone": 3,
+      "touch": 3
+    },
+    {
+      "face": 4,
+      "ink": 4,
+      "reverse_ink": 8,
+      "speech": 4,
+      "symbol": 4,
+      "tone": 4,
+      "touch": 4
+    },
+    {
+      "face": 5,
+      "ink": 5,
+      "reverse_ink": 1,
+      "speech": 5,
+      "symbol": 5,
+      "tone": 5,
+      "touch": 5
+    },
+    {
+      "face": 6,
+      "ink": 6,
+      "reverse_ink": 5,
+      "speech": 6,
+      "symbol": 6,
+      "tone": 6,
+      "touch": 6
+    },
+    {
+      "face": 7,
+      "ink": 7,
+      "reverse_ink": 0,
+      "speech": 0,
+      "symbol": 7,
+      "tone": 7,
+      "touch": 7
+    },
+    {
+      "face": 8,
+      "ink": 8,
+      "reverse_ink": 8,
+      "speech": 8,
+      "symbol": 8,
+      "tone": 8,
+      "touch": 8
+    },
+    {
+      "face": 9,
+      "ink": 9,
+      "reverse_ink": 5,
+      "speech": 5,
+      "symbol": 9,
+      "tone": 9,
+      "touch": 9
+    }
+  ]
+}
