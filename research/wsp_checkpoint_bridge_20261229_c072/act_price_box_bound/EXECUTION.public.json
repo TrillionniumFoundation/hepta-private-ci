@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.act-price-box.execution.public.v1",
+  "protocol_sha256": "be5206d85f1d08e946b48d6186b4f0ffe709c4c6236f221f58a39353735bc219",
+  "sources": {
+    "act_box_common.py": "70154e86fdb28b6ab6fa3f33c529ae51e5ebe5c2a43dd0383912725531c20e3d",
+    "export_act_box_packet.py": "889ff1fec6cbf39b29d132c4e60b8c88c8f742e154d8ae1deff138244e63048d",
+    "prove_act_price_box.py": "1bf04f4af8b4cc1eb214fa5921dc3af2f6f543d931fc672289a486e9387945fa"
+  },
+  "scientific_family_changes_after_result": 0,
+  "runtime_contract": {
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "cpu_affinity_count": 1,
+    "nice": 15,
+    "timeout_seconds_per_stage": 180,
+    "export_attempts": 1,
+    "analytic_attempts": 1,
+    "ML_module_forwards": 0,
+    "training_steps": 0,
+    "whole_base_downloads": 0
+  },
+  "export": {
+    "launch": {
+      "host": "pocket4",
+      "job_id": "1a2c55f3187-49c7-1d679",
+      "idempotency_key": "c072-act-price-box-export-20261229-v1-be5206d8",
+      "created_unix_ms": 1798607679879,
+      "request_digest": "730eeb070e0d519b5a3bd587f09dfab301b74ea3bba78a1c85dc7cf778d45540",
+      "launch_state": "launched",
+      "reused": false,
+      "local_record_pending": false,
+      "backend": "systemd",
+      "launch_ok": true
+    },
+    "terminal": {
+      "job_id": "1a2c55f3187-49c7-1d679",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2375,
+          "stored": 2375
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "at_unix_ms": 1798607682378
+    },
+    "result_sha256": "0619860e3409bf37acf9c5c32ae094601808ec12996efe6df8fbc3ec8d9bdd58",
+    "result_bytes": 2257,
+    "wall_seconds": 1.8564825170324184,
+    "cgroup": {
+      "cpu.max": "100000 100000",
+      "cpu_affinity_count": 1,
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "536870912",
+      "memory.peak": "337461248"
+    },
+    "whole_base_copied": false,
+    "original_base_streamed_for_digest_bytes": 643835514,
+    "selected_tensor_bytes": 397068
+  },
+  "private_transfer": {
+    "configured_host_aliases": [
+      "pocket4",
+      "ai395"
+    ],
+    "packet_bytes": 500717,
+    "packet_sha256": "c48f938a806489314e221c9164a165a6412603d981ea22c288ba317a7e4cbb48",
+    "chunk_read_count": 8,
+    "read_version": "66306:64248436:500717:1798607682362892096:1798607682362892096",
+    "destination_sha256": "c48f938a806489314e221c9164a165a6412603d981ea22c288ba317a7e4cbb48",
+    "destination_mode": 384,
+    "create_only": true,
+    "public_URL_used": false,
+    "raw_tensors_published": false
+  },
+  "analysis": {
+    "launch": {
+      "host": "ai395",
+      "job_id": "1a2c5625284-49c7-1d6f8",
+      "idempotency_key": "c072-act-price-box-exact-20261229-v1-be5206d8",
+      "created_unix_ms": 1798607884932,
+      "request_digest": "7dfaa0974966618c37dacd398c4dec10a896b5378a2e06cec069731dd850796a",
+      "launch_state": "launched",
+      "reused": false,
+      "local_record_pending": false,
+      "backend": "systemd",
+      "launch_ok": true
+    },
+    "terminal": {
+      "job_id": "1a2c5625284-49c7-1d6f8",
+      "state": "succeeded",
+      "exit_code": 0,
+      "cancelled": false,
+      "timed_out": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 199,
+          "stored": 199
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "at_unix_ms": 1798607885638
+    },
+    "result_sha256": "b162653925a98c0391194b511eadd6cda8974abc63ef6afb3117d57228020d23",
+    "result_bytes": 30109,
+    "progress_sha256": "82f5b3714118948097e14a8f13d92c50bd3067b86b7ab15dfbb8b10a8b9e5d7f",
+    "private_integer_witness": {
+      "bytes": 491778,
+      "sha256": "d227147002d4a261f06cefc454cd345785df7679866149a74e1752400b15c4c6",
+      "mode": 384,
+      "published": false
+    }
+  },
+  "private_lifecycle_receipt": {
+    "bytes": 24837,
+    "sha256": "214a3b48c9b3726d0ca626adbe34d35eedd342017057ab608a50413453a23886",
+    "published": false
+  },
+  "sanitation": "Original lifecycle receipts are stored outside Git in a mode0700 directory/mode0600 file. This public projection omits SSH destinations, launch nonce and account-private job paths. Job identities, request digests and durable terminal states are retained."
+}
