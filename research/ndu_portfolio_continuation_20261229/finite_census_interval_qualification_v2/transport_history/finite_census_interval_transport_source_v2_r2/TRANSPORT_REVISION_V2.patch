@@ -1,0 +1,99 @@
+--- transport_v1/BUILD_BUNDLE.py
++++ transport_v2/BUILD_BUNDLE.py
+@@ -97,7 +97,8 @@
+         originals.append({k:item[k] for k in ("path","bytes","sha256")})
+     for name in ("BUILD_BUNDLE.py","PUBLIC_ENTRY_TEMPLATE.py","BUILD_CONFIG_V1.json",
+                  "TRANSPORT_PROTOCOL_V1_ZH.md","PROFILE_COMPATIBILITY_V1.json",
+-                 "CAPACITY_PROOF_V1.json","SOURCE_BASIS_V1.json","TRANSPORT_DERIVATION_V1.patch"):
++                 "CAPACITY_PROOF_V1.json","SOURCE_BASIS_V1.json","TRANSPORT_DERIVATION_V1.patch",
++                 "TRANSPORT_REVISION_V2.patch","TRANSPORT_REVISION_V2.json"):
+         item=identity(transport/name)
+         entries.append(("metadata/transport/"+name,exact(item),item))
+     entries.append(("metadata/transport/TRANSPORT_SOURCE_FREEZE_V1.json",freeze_raw,
+@@ -157,9 +158,9 @@
+     ast.parse(source)
+     if len(source)>262144:raise ValueError("inclusive-retention uploaded source reserve")
+     raw_base=sum(q["bytes"] for q in rows)+len(run_raw)+len(packet_raw)+sum(q["bytes"] for q in executed)
+-    observation_allowance=10*65536
++    observation_allowance=2*8192+32768+7*65536
+     if raw_base+observation_allowance>1572864:
+-        raise ValueError("static raw transport capacity with ten bounded observations")
++        raise ValueError("static raw transport capacity with name-specific bounded observations")
+     archive_overhead_bound=256*(76+2*512)+22
+     if 1572864+archive_overhead_bound>2097152:
+         raise ValueError("stored ZIP overhead proof")
+@@ -176,7 +177,7 @@
+         "originals_before":originals,"originals_after":after,"files":pins,
+         "rendered_entry_matches_template":True,
+         "static_raw_transport_base_bytes":raw_base,
+-        "ten_bounded_observations_allowance_bytes":observation_allowance,
++        "bounded_observations_including_archive_failure_allowance_bytes":observation_allowance,
+         "static_raw_transport_bound_bytes":raw_base+observation_allowance,
+         "transport_raw_limit_bytes":1572864,"zip_overhead_bound_bytes":archive_overhead_bound,
+         "retained_algebra_bytes":4194304+1572864+2097152+131072+262144+131072,
+--- transport_v1/BUILD_CONFIG_V1.json
++++ transport_v2/BUILD_CONFIG_V1.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.finite-census-interval-public-build-config.v1",
+-  "bundle_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_bundle_v2",
++  "bundle_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_bundle_v2_r2",
+   "science_freeze": {
+     "bytes": 5421,
+     "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_source_v2/SOURCE_FREEZE_V2.json",
+--- transport_v1/CAPACITY_PROOF_V1.json
++++ transport_v2/CAPACITY_PROOF_V1.json
+@@ -11,7 +11,13 @@
+     "max_bytes": 1572864,
+     "includes": "all unpacked current/history sources, metadata, control payload, packet, RUN, source identities, child/supervision/driver receipts and two science streams",
+     "static_builder_checks_base_plus_observations": true,
+-    "observations_reserved_bytes": 655360
++    "observations_reserved_bytes": 507904,
++    "observation_components": {
++      "ENVIRONMENT": 8192,
++      "SUPERVISION_COMMAND": 8192,
++      "CHILD_RECEIPT": 32768,
++      "other_four_normal_JSON_two_streams_and_archive_failure": 458752
++    }
+   },
+   "archive": {
+     "format": "ZIP_STORED",
+--- transport_v1/SCIENCE_CHILD.py
++++ transport_v2/SCIENCE_CHILD.py
+@@ -58,7 +58,7 @@
+             if name.startswith("finite_census_interval_v2")]
+         try:
+             data = (json.dumps(record, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+-            if len(data) > 65536:
++            if len(data) > 32768:
+                 raise ValueError("bounded child receipt")
+             with (work / "CHILD_RECEIPT.json").open("xb") as stream:
+                 stream.write(data)
+--- transport_v1/TRANSPORT_PROTOCOL_V1_ZH.md
++++ transport_v2/TRANSPORT_PROTOCOL_V1_ZH.md
+@@ -18,8 +18,10 @@
+ 
+ QUALIFICATION.json与PARTIAL.json原文件直接作为两个artifact返回，不复制、不重打包。第三件 interval_transport.zip只装全部运输原件（含当次与V1历史源），第四件delivery_manifest.json逐项绑定来源、字节、SHA、ZIP成员与自身字节。所有ZIP_STORED成员逐字CRC/SHA复核，原文件前后不变。
+ 
+-固定最坏量为：科学原件4MiB＋运输原件1.5MiB＋运输ZIP2MiB＋manifest128KiB＋上传source预留256KiB＋provider stdout/stderr合计预留128KiB＝8MiB。Builder实际量测静态原件，并为10份64KiB运输观察/日志预留655360B；所有raw transport不得超过1.5MiB。ZIP最多256成员、ASCII名字≤512字节，header上界281622B；1.5MiB原件加header小于2MiB。实际manifest计自身；driver核完整worker树，collect后另核平台两件与上传source实际字节。超限保留原件并标失败，不裁剪证据。
++固定最坏量为：科学原件4MiB＋运输原件1.5MiB＋运输ZIP2MiB＋manifest128KiB＋上传source预留256KiB＋provider stdout/stderr合计预留128KiB＝8MiB。Builder实际量测静态原件，并为10份运输观察/日志按文件名预留507904B：ENVIRONMENT及SUPERVISION_COMMAND各8KiB、CHILD_RECEIPT32KiB、其余四正常JSON/两日志/一个失败记录各64KiB；所有raw transport不得超过1.5MiB。ZIP最多256成员、ASCII名字≤512字节，header上界281622B；1.5MiB原件加header小于2MiB。实际manifest计自身；driver核完整worker树，collect后另核平台两件与上传source实际字节。超限保留原件并标失败，不裁剪证据。
+ 
+ 普通公开Colab合同实际为 source≤262144B（base的2MiB通用门不是Colab充分条件），每artifact32MiB、平台每stream8MiB、profile最大600s、work-file1GiB。使用原profile，不修改这些cap；本任务更小的保留额度单独验收。两science日志各64KiB，外层平台输出的128KiB是合计接受门，不伪称provider硬门。AS只逐进程，不声称聚合内存cap。
+ 
+ 如果失败早于原结果创建，保留已有日志与完整原件，不制造空结果。正式collector可据缺失artifact报告失败；不能为满足收取而重新跑科学。无外部输入，全部材料公共；正式资源/session原件另私有保存，公开只用安全生命周期投影。
++
++首次源码组包因十份统一64KiB观察预留而超过1.5MiB原件帽，在启动科学前停止；原失败保留。V2仅收紧实际短记录的独立上限并保留10份总数，原8MiB总门与科学13源不变。
+--- transport_v1/transport_io.py
++++ transport_v2/transport_io.py
+@@ -36,8 +36,9 @@
+ def write_json(path, obj):
+     raw = (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2,
+                       allow_nan=False) + "\n").encode()
+-    if len(raw) > 65536:
+-        raise ValueError("bounded 64KiB transport JSON")
++    limit = 8192 if Path(path).name in {"ENVIRONMENT.json", "SUPERVISION_COMMAND.json"} else 65536
++    if len(raw) > limit:
++        raise ValueError("bounded per-name transport JSON")
+     with Path(path).open("xb") as stream:
+         stream.write(raw)
+         stream.flush()

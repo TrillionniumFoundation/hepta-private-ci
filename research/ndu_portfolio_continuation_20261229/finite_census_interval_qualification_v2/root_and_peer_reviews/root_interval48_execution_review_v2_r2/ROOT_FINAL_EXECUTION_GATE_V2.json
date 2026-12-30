@@ -1,0 +1,75 @@
+{
+  "aggregate_memory_claim": false,
+  "authorizes": "Normal Colab/qiqian plan, one first unique execute if ready, original 8MiB collect and own-resource release only.",
+  "candidate_imports": 0,
+  "historical_metric_unknown_untouched": true,
+  "numeric_evaluations": 0,
+  "packet": {
+    "bytes": 536853,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_bundle_v2_r2/PACKET.json",
+    "sha256": "6e9aa57ab81d0b7a761fcf4f03cf24e3c7cff000d2d3251a4fdd3348ce61041a"
+  },
+  "phase_invocations": [
+    {
+      "bytes": 2856,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_colab_v2/PLAN_INVOCATION_V1.json",
+      "sha256": "9a6c03bd4fee6d9bad78b2138240344aced0382935e2addcb8a9bf707e08d687"
+    },
+    {
+      "bytes": 1449,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_colab_v2/EXECUTE_INVOCATION_V1.json",
+      "sha256": "3c18533c2f25d4014fc9ba840f111bb77d2cd84345fb8b4e8f757fbf2d041910"
+    },
+    {
+      "bytes": 1521,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_colab_v2/COLLECT_INVOCATION_V1.json",
+      "sha256": "982761221a92854737056accbe8a0daf339494f295daf280f242df45de5ce3b7"
+    }
+  ],
+  "post_collect_requirements": [
+    "all four user artifacts plus two platform streams measured",
+    "actual source and platform stream bytes plus complete worker retained bytes <= 8MiB",
+    "all 48 records and work gates",
+    "original numeric/source bytes and CRC exact",
+    "terminal exit0 and complete ECHILD cleanup",
+    "normal own-resource release confirmed"
+  ],
+  "readback": {
+    "bytes": 414449,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/root_interval48_execution_review_v2_r2/ROOT_SOURCE_AND_BINDING_READBACK_V2.json",
+    "sha256": "a73fed96bb6d8ebdb6a91b59c5ed99272b7bbc277cf4f5a589496dfae9468593"
+  },
+  "readiness_established_by_this_review": false,
+  "request_id": "ndu-finite-census-interval48-ca8ebade3ce1-v2",
+  "review": "Full new driver, IO, child, entry, builder, protocol/capacity/config/revision/installed excerpts read; inherited supervisor byte-exact to previously full-read version; scientific V2 source peer reviewed.",
+  "route": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_colab_v2/ROUTE_BINDING_V1.json",
+  "run": {
+    "bytes": 31972,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_bundle_v2_r2/RUN_FREEZE_V1.json",
+    "sha256": "bd85b56b51c729629467ccfb8aa65bde32d97fbdcf694d4e227d442fd387f141"
+  },
+  "schema": "hepta.root-interval48-final-gate.v2",
+  "scientific_execution_done_by_this_review": false,
+  "scientific_retries_authorized": false,
+  "scientific_scope": {
+    "Decimal110_references": 7,
+    "candidate_dataset_reads": 0,
+    "candidate_model_calls": 0,
+    "candidate_native_calls": 0,
+    "cases": 48,
+    "positive": 38,
+    "rejections": 10
+  },
+  "source": {
+    "bytes": 246538,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/finite_census_interval_public_bundle_v2_r2/source.py",
+    "sha256": "ced6e66ef740b2d6b8927914346df6b048991cc54ec454e739503dc5c0ab6bfd"
+  },
+  "status": "PASS_FOR_FIRST_UNIQUE_FORMAL_RUN",
+  "transport_freeze": {
+    "bytes": 2676,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_census_interval_transport_source_v2_r2/TRANSPORT_SOURCE_FREEZE_V2.json",
+    "sha256": "a425a7546552949ae97b36ca1e677436e4bb65b4faf9f1f1b79f8739d8770f80"
+  },
+  "unknown_same_request": true
+}
