@@ -1,0 +1,501 @@
+{
+  "cloud_lifecycle": {
+    "corrected_qualification_succeeded": true,
+    "hcsn_parity_succeeded": true,
+    "initial_wrapper_failed": true,
+    "owned_cpu_runtime_allocated": true,
+    "resources_for_other_tasks_untouched": true,
+    "runtime_release_confirmed": true
+  },
+  "colab_cpu": {
+    "accepted": 1826,
+    "case_sha256": "cbd6c8fc54c1451479e1a2ed74f06da2a30de1e39a566556952a1c8de2bff294",
+    "conservative_denials": 2,
+    "cross_profile_bit_mismatches": 0,
+    "elapsed_seconds": 0.361868938999919,
+    "exact_rational_bound_violations": 0,
+    "false_acceptances": 0,
+    "invalid_cases": 25,
+    "libraries": {
+      "binary64_scalar.so": "ecc17a5a278ea7808fa752102b541143c9163a59000276646e2adb786761a282",
+      "decline_bound.so": "fee3ba8cd9c5ed2406b0f09cb22bd306fa4c95eae1984760c91d27cea4b9eb6e"
+    },
+    "machine": "x86_64",
+    "numpy_smoke": {
+      "coefficient_norm": 1.9175442551599446,
+      "ridge_residual_max_abs": 6.217248937900877e-15,
+      "version": "2.4.6"
+    },
+    "observed_at_utc": "2026-12-30T01:54:14.536749+00:00",
+    "ok": true,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "positive_exact": 1828,
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "sample_cases": [
+      {
+        "bound_u64": "3fe6666666666663",
+        "case": 0,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3fb999999999999a",
+          "3fc999999999999a",
+          "3ff0000000000000",
+          "3fb999999999999a"
+        ]
+      },
+      {
+        "bound_u64": "bcc2000000000002",
+        "case": 1,
+        "exact_sign": 0,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "bcb8000000000002",
+        "case": 2,
+        "exact_sign": 1,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000001",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "bcc6000000000002",
+        "case": 3,
+        "exact_sign": -1,
+        "gate": 0,
+        "inputs_u64": [
+          "3fefffffffffffff",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "8000000000000003",
+        "case": 4,
+        "exact_sign": 0,
+        "gate": 0,
+        "inputs_u64": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 5,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "fff0000000000000",
+        "case": 6,
+        "exact_sign": -1,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "7fe1ccf385ebc8a0",
+          "7fe1ccf385ebc8a0",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 7,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "8000000000000002",
+        "case": 8,
+        "exact_sign": 1,
+        "gate": 0,
+        "inputs_u64": [
+          "0000000000000001",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "01a56e1fc2f8f356",
+        "case": 9,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "01a56e1fc2f8f359",
+          "0000000000000001",
+          "0000000000000001",
+          "0000000000000001",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "7fe1ccf385ebc89d",
+        "case": 10,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "7fe1ccf385ebc8a0",
+          "0000000000000001",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000001"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 11,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      }
+    ],
+    "schema": "pft-outward-descent-gate-qualification-v1",
+    "scope": {
+      "caller_error_bounds_proved_here": false,
+      "full_bound_native_hia": true,
+      "production_activated": false,
+      "represented_inputs_only": true,
+      "sse2_orchestration_hosted": true,
+      "universal_software_f64_refinement_proved": false
+    },
+    "timings": {
+      "hia_complete_bound_ns_per_call": [
+        2494.780000006358,
+        2478.5745000031056,
+        2444.265000008272,
+        2683.4450000023935,
+        2468.1694999912906
+      ],
+      "hosted_sse2_chain_ns_per_call": [
+        6742.22500003907,
+        6728.873999975349,
+        6766.704499966636,
+        6704.144500019993,
+        6669.149499998639
+      ]
+    },
+    "valid_cases": 4108
+  },
+  "failure_history": [
+    {
+      "result": "digest precondition failed before source upload or provider allocation; corrected to the actual source digest",
+      "stage": "controller_transfer_preflight"
+    },
+    {
+      "result": "adapter appended the script pathname to argv; argparse rejected it before qualification; separate corrected task used a bounded subprocess with explicit arguments",
+      "stage": "first_cloud_qualification"
+    }
+  ],
+  "hcsn_same_parameter_parity": {
+    "cases": 8,
+    "checks_passed": 56,
+    "device": "cpu",
+    "elapsed_seconds": 6.207653727999968,
+    "full_result_sha256": "03c670d2acd8d731c818166f8f49bed936f4ffa528f80be5b9c64ea051f93493",
+    "input_seed": 8102,
+    "input_shape": [
+      4,
+      8,
+      8
+    ],
+    "layers": 2,
+    "max_abs_by_dtype": {
+      "torch.float32": 8.376988134273233e-07,
+      "torch.float64": 1.3322676295501878e-15
+    },
+    "numpy_version": "2.4.6",
+    "ok": true,
+    "parameter_seed": 8101,
+    "scope": "Same represented inputs and weights; finite CPU parity with declared tolerance. NumPy port is F64-oriented and its F32-input states may widen. No training or quality improvement claim.",
+    "source_digests": {
+      "hcsn_numpy.py": "5262041194035112be1c1f500e90bbff65d8e928479c873034289b79de32bc9b",
+      "hcsn_parity.py": "ec1d3737b4c180832e7ef895a19cad3d871f8157b01c5b1ad91bdd93080a1690",
+      "hcsn_upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "hcsn_upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    "torch_version": "2.14.1+cpu",
+    "width": 32
+  },
+  "hepta_commit": "632c7a928a762b2de842fed56f4d658ad07ff675",
+  "independent_theory_controls": {
+    "passed": 36,
+    "total": 36
+  },
+  "local": {
+    "accepted": 1826,
+    "case_sha256": "cbd6c8fc54c1451479e1a2ed74f06da2a30de1e39a566556952a1c8de2bff294",
+    "conservative_denials": 2,
+    "cross_profile_bit_mismatches": 0,
+    "elapsed_seconds": 0.7028483340000093,
+    "exact_rational_bound_violations": 0,
+    "false_acceptances": 0,
+    "invalid_cases": 25,
+    "libraries": {
+      "binary64_scalar.so": "ecc17a5a278ea7808fa752102b541143c9163a59000276646e2adb786761a282",
+      "decline_bound.so": "fee3ba8cd9c5ed2406b0f09cb22bd306fa4c95eae1984760c91d27cea4b9eb6e"
+    },
+    "machine": "x86_64",
+    "numpy_smoke": {
+      "coefficient_norm": 1.917544255159945,
+      "ridge_residual_max_abs": 3.552713678800501e-15,
+      "version": "2.3.5"
+    },
+    "observed_at_utc": "2026-12-30T01:48:35.454397+00:00",
+    "ok": true,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "positive_exact": 1828,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "sample_cases": [
+      {
+        "bound_u64": "3fe6666666666663",
+        "case": 0,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3fb999999999999a",
+          "3fc999999999999a",
+          "3ff0000000000000",
+          "3fb999999999999a"
+        ]
+      },
+      {
+        "bound_u64": "bcc2000000000002",
+        "case": 1,
+        "exact_sign": 0,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "bcb8000000000002",
+        "case": 2,
+        "exact_sign": 1,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000001",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "bcc6000000000002",
+        "case": 3,
+        "exact_sign": -1,
+        "gate": 0,
+        "inputs_u64": [
+          "3fefffffffffffff",
+          "3fe0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "8000000000000003",
+        "case": 4,
+        "exact_sign": 0,
+        "gate": 0,
+        "inputs_u64": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 5,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "fff0000000000000",
+        "case": 6,
+        "exact_sign": -1,
+        "gate": 0,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "7fe1ccf385ebc8a0",
+          "7fe1ccf385ebc8a0",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 7,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "8000000000000002",
+        "case": 8,
+        "exact_sign": 1,
+        "gate": 0,
+        "inputs_u64": [
+          "0000000000000001",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "01a56e1fc2f8f356",
+        "case": 9,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "01a56e1fc2f8f359",
+          "0000000000000001",
+          "0000000000000001",
+          "0000000000000001",
+          "0000000000000000"
+        ]
+      },
+      {
+        "bound_u64": "7fe1ccf385ebc89d",
+        "case": 10,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "7fe1ccf385ebc8a0",
+          "0000000000000001",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000001"
+        ]
+      },
+      {
+        "bound_u64": "3feffffffffffffd",
+        "case": 11,
+        "exact_sign": 1,
+        "gate": 1,
+        "inputs_u64": [
+          "3ff0000000000000",
+          "0000000000000000",
+          "7fe1ccf385ebc8a0",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      }
+    ],
+    "schema": "pft-outward-descent-gate-qualification-v1",
+    "scope": {
+      "caller_error_bounds_proved_here": false,
+      "full_bound_native_hia": true,
+      "production_activated": false,
+      "represented_inputs_only": true,
+      "sse2_orchestration_hosted": true,
+      "universal_software_f64_refinement_proved": false
+    },
+    "timings": {
+      "hia_complete_bound_ns_per_call": [
+        2616.2479999811694,
+        2662.260999954924,
+        2474.334499993347,
+        2587.701000038578,
+        2511.0179999501265
+      ],
+      "hosted_sse2_chain_ns_per_call": [
+        8550.29150000064,
+        13952.538000012282,
+        10231.524499999978,
+        11966.771500055984,
+        11150.01999994547
+      ]
+    },
+    "valid_cases": 4108
+  },
+  "module_unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "successful": true,
+    "tests_run": 15
+  },
+  "performance_interpretation": "Complete native HIA expression and hosted SSE2 chain have different FFI crossing counts. Timings are local observations, not a software-versus-hardware arithmetic speedup claim.",
+  "profiles": {
+    "complete_gate": "hepta.hia.program.direct-linux-x86_64.v1",
+    "scalar_comparison": "hepta.hia.program.direct-linux-x86_64-binary64-sse2-r50.v1",
+    "scalar_selection": "r50-scalar-rne-canonical-v1"
+  },
+  "same_full_input_output_case_bytes": true,
+  "schema": "pft-hia-cloud-public-results-v1",
+  "source_digests": {
+    "binary64_scalar.so": "ecc17a5a278ea7808fa752102b541143c9163a59000276646e2adb786761a282",
+    "decline_bound.hepta": "f58cc4ca362214e5caf81e245daa7dbb1d07268c707f1790ffcfa274937a3836",
+    "decline_bound.so": "fee3ba8cd9c5ed2406b0f09cb22bd306fa4c95eae1984760c91d27cea4b9eb6e",
+    "qualify_decline.py": "6ca0d0a9f0e847e45c3d56309aa3c3c18cf1d7846cfe50f8b47c08d0492b3a50",
+    "theory_checks.py": "e1568ef713dfce5d2f2072f74a9d4da1d7a43aca41e2bc33de7cb01f5c678ed3",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/parameter_field/__init__.py": "17de8c2754cf73d1e980bbdd83742bda33da8b807e84e02f274a69c9053cb152",
+    "tools/parameter_field/bounded_quadratic.py": "4025ba5dafc94436b83683d1a4533a3774a84405898bc8dde4cf7a39f0eaa881",
+    "tools/parameter_field/observable_readout.py": "9781cfd4c316bdbbf7148be2c65e3351c85c43008bcc58fe9f053ae7c2f18487",
+    "tools/parameter_field/test_bounded_quadratic.py": "d13f3427a0a459390e7791dd93a5d42186b43a4647adff08164aa210740b136f",
+    "tools/parameter_field/test_transported_readout.py": "711005f39c386021dd374fdc78a3c9809675d97a9c2e14326f589e4421dc73f0",
+    "tools/parameter_field/transported_readout.py": "17c332623a9617e5562f605f9ebe1fc2b03ff1620a88e5f85ec54815d16db5a6"
+  }
+}

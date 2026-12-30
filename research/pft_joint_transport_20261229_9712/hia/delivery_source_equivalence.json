@@ -1,0 +1,64 @@
+{
+  "scope": "Cloud results retain original exact source hashes. Delivered differences are documentation and removal of unused future annotations, as required by repository instructions. This comparison is not a new cloud execution.",
+  "normalization": "remove standalone docstrings and __future__ imports; retain all other AST nodes",
+  "records": [
+    {
+      "path": "tools/parameter_field/transported_readout.py",
+      "cloud_sha256": "17c332623a9617e5562f605f9ebe1fc2b03ff1620a88e5f85ec54815d16db5a6",
+      "delivered_sha256": "dcb086dd1cf2cfcfa89839932f0ebe5c0923974ccdbb6434435844236dcdb04b",
+      "executable_ast_equal_after_documentation_and_future_import_removal": true,
+      "text_diff": [
+        "--- cloud_input",
+        "+++ delivered",
+        "@@ -52,8 +52,9 @@",
+        " to P in Frobenius norm on the retained singular subspace. C centers vocabulary",
+        " rows. This differs from retaining H0 delta.T = 0 after the backbone has changed.",
+        " ",
+        "-The output is rounded to the requested float32/float64 storage before checking",
+        "-the actual centered-score residual. Exact means within the declared numerical",
+        "+The output is rounded to the requested float32/float64 storage, lifted to float64,",
+        "+then checked for centered-score residual. This is not native float32 GEMM replay.",
+        "+Exact means within the declared numerical",
+        " tolerance. No tied embedding update, hidden-state migration, raw-input binding,",
+        " unobserved-task retention or deployment authorization is inferred here.",
+        " \"\"\""
+      ]
+    },
+    {
+      "path": "tools/parameter_field/bounded_quadratic.py",
+      "cloud_sha256": "4025ba5dafc94436b83683d1a4533a3774a84405898bc8dde4cf7a39f0eaa881",
+      "delivered_sha256": "d490ab71ea11b46e3537c15d64acc41f218be91948abf5bea46262a8e25502ac",
+      "executable_ast_equal_after_documentation_and_future_import_removal": true,
+      "text_diff": [
+        "--- cloud_input",
+        "+++ delivered",
+        "@@ -87,6 +87,8 @@",
+        " jacobian is DF(source) in the shared edit coordinates. lipschitz bounds the",
+        " operator-norm Jacobian variation of this entire residual block. mass is its",
+        " predeclared positive objective weight, not an inferred sample-count weight.",
+        "+The Lipschitz region must cover source-to-current and current-to-candidate",
+        "+segments; checking only the former cannot support the true-loss decrease bound.",
+        " contract identifies the current point, basis, observations and objective.",
+        " \"\"\"",
+        "     j = _real(jacobian, 2, \"jacobian\")"
+      ]
+    },
+    {
+      "path": "research/pft_joint_transport_20261229_9712/theory_checks.py",
+      "cloud_sha256": "e1568ef713dfce5d2f2072f74a9d4da1d7a43aca41e2bc33de7cb01f5c678ed3",
+      "delivered_sha256": "59914a04689558eefc30ba90989bf4637bdca4698f7ada5833a72ff1e8a7fb2c",
+      "executable_ast_equal_after_documentation_and_future_import_removal": true,
+      "text_diff": [
+        "--- cloud_input",
+        "+++ delivered",
+        "@@ -1,5 +1,4 @@",
+        "-\"\"\"Independent small numerical controls for theory_notes.md; no model data.\"\"\"",
+        "-from __future__ import annotations",
+        "+\"\"\"Independent small numerical controls for THEORY_ZH.md; no model data.\"\"\"",
+        " import json",
+        " import math",
+        " import platform"
+      ]
+    }
+  ]
+}
