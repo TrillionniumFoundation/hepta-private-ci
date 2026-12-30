@@ -722,11 +722,20 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
         for package in selected["packages"]:
             packages.extend(["-p", package])
     if action == "test":
+        features = []
+        if selected["full_workspace"] and {
+            "codex-code-mode-runtime", "codex-v8-poc"
+        }.issubset(selected["packages"]):
+            # The unified runtime already enables V8 sandbox. Forward the
+            # same feature to the PoC's assertion, without changing its
+            # independent release-compat or sandbox test commands.
+            features = ["--features", "codex-v8-poc/sandbox"]
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
