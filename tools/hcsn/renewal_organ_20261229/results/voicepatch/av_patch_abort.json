@@ -1,0 +1,9 @@
+{
+  "where": "after synthetic decoding, before score export",
+  "lock": "a61981987a8bfdf92c7d7cfef73a1ecaf6baac6a138b5f2c10bb206d68f956c3",
+  "screened_results": false,
+  "completed_score": false,
+  "first_seed_saved": false,
+  "trace": "1 Traceback (most recent call last):\n  File \"./av_patch_blind.py\", line 154, in <module>\n    print(json.dumps(run(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],sys.argv[4]),indent=2,sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"./av_patch_blind.py\", line 130, in run\n    frozen=observers(g,lib,root,[row[:10]for row in bank]))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"./av_patch_common.py\", line 34, in observers\n    ref.compare(out,model,lib,path,[digits])\n  File \"./av_voice_evaluate.py\", line 53, in compare\n    data=g.ev.features([down(x)for row in files for x in row[:10]])\n                        ^^^^^^^\n  File \"./av_voice_evaluate.py\", line 31, in down\n    return np.convolve(x.astype(float)/32768.,fir,mode='same')[::2]\n                       ^^^^^^^^\nAttributeError: 'list' object has no attribute 'astype'\n\n",
+  "recovery": "Invoke av_patch_resume.py. Correct only extra list wrapping in frozen observer and use immutable precommitted lock SHA-256 as the deterministic fixture seed."
+}
