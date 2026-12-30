@@ -61,6 +61,9 @@ mod current_reader;
 #[path = "owner_drain_control.rs"]
 mod drain_control;
 
+#[path = "owner_manifest_codec.rs"]
+mod manifest_codec;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
@@ -1586,6 +1589,8 @@ pub enum ArtifactOwnerHostError {
     CheckpointMissing,
     CheckpointGap,
     CheckpointMismatch,
+    ManifestRecordMissing,
+    ManifestRecordMismatch,
     IdentityConflict,
     PathBoundary,
     Capacity,
