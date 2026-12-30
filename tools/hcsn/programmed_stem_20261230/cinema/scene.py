@@ -52,13 +52,17 @@ class Graph:
         self.weights=frozenset(weights)
         self.edge=defaultdict(set)
         self.movies=set(); self.people=set()
-        self.ref=defaultdict(list)
+        self.tags=set()
         for a,r,b in sorted(self.weights):
             self.edge[a,r].add(b)
             self.movies.add(a)
             if r<=3:
                 self.people.add(b)
                 self.edge[b,r+10].add(a)
+            if r==7:
+                self.tags.add(b)
+                self.edge[b,17].add(a)
+        self.edge={k:frozenset(v) for k,v in self.edge.items()}
         self.pos=self.movies|self.people
         self.blob=b''.join(struct.pack('<IBI',*t) for t in sorted(self.weights))
         self.id=h(self.blob)
@@ -88,18 +92,35 @@ class Graph:
             segment=marked(q)
             if segment is None:return None
             text,before,after=segment
-            ids=[a for a in self.v.exact.get(text.casefold(),()) if a in self.pos]
+            ids=[a for a in self.v.exact.get(text.casefold(),()) if a in self.pos or a in self.tags]
             if not ids:return None
             if len(ids)>1:
                 ids=[a for a in ids if self.v.labels[a]==text]
             return (ids[0],tok(before),tok(after)) if len(ids)==1 else None
-        words=tok(plain(q))
+        s=plain(q)
+        matches=list(WORD.finditer(s))
+        words=tuple(m[0].casefold() for m in matches)
+        # Treat case and punctuation as evidence. For example a title ending in
+        # a question mark cannot consume an unpunctuated interrogative word.
+        possible_tag=bool({'about','described'} & set(words)) and bool({'movies','films'} & set(words))
+        backup=None
         for n in range(min(self.v.width,len(words)),0,-1):
-            options=[(a,i) for i in range(len(words)-n+1) for a in self.v.by.get(words[i:i+n],()) if a in self.pos]
+            options=[(a,i) for i in range(len(words)-n+1) for a in self.v.by.get(words[i:i+n],())
+                     if a in self.pos or (possible_tag and a in self.tags)]
             if options:
-                if len(options)!=1:return None
-                a,j=options[0]
-                return a,words[:j],words[j+n:]
+                exact=[]
+                for a,j in options:
+                    name=self.v.labels[a]
+                    start=matches[j].start()-WORD.search(name).start()
+                    if start>=0 and s.startswith(name,start):
+                        exact.append((a,j))
+                if len(exact)==1:
+                    a,j=exact[0]
+                    return a,words[:j],words[j+n:]
+                if backup is None:backup=options,n
+        if backup and len(backup[0])==1:
+            (a,j),=backup[0]
+            return a,words[:j],words[j+backup[1]:]
         return None
     def observe(self,q,annotate):
         anchor=self.locate(q,annotate)
@@ -112,7 +133,8 @@ class Graph:
                 if p.fullmatch(t):
                     if i not in signals:signals.append(i)
                     break
-        if 9 in signals and 8 in signals:signals.remove(8)
+        if 'opinion' in words:signals=[8]
+        elif 9 in signals and 8 in signals:signals.remove(8)
         shared=bool(set(words)&{'together','also','same','co','share','shared','shares'})
         if not signals or len(signals)>2:return a,None
         if len(signals)==1:
@@ -127,6 +149,8 @@ class Graph:
         person=a in self.people and a not in self.movies
         if a in self.people and a in self.movies:
             person=not shared and (other!=0 or bool(set(words)&{'did','does','films','movies'}))
+        if i==7 and not other:
+            person=a in self.tags and bool({'movies','films'} & set(words))
         # For two different cues, sharing is implied by the start type and requires no additional marker.
         j=other+16*person+32*(shared and not other)
         return a,(i,j)

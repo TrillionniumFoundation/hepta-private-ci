@@ -15,6 +15,7 @@ def code(i,j):
     bridge=j&32
     if j&64 or not 1<=i<=9 or other>9 or other==i:return ()
     if person:
+        if i==7 and not other and not bridge:return (17,)
         if i>3 or (bridge and other):return ()
         return (10+i,i) if bridge else (10+i,other) if other else (10+i,)
     if bridge or other:
@@ -68,7 +69,7 @@ class Head:
         n=sum(int(x>0)<<k for k,x in enumerate(v))
         seq=[n>>(i*5)&31 for i in range(3)]
         while seq and not seq[-1]:seq.pop()
-        return tuple(seq) if all(x in (1,2,3,4,5,6,7,8,9,11,12,13) for x in seq) else ()
+        return tuple(seq) if all(x in (1,2,3,4,5,6,7,8,9,11,12,13,17) for x in seq) else ()
     def predict(self,event):
         if event is None:return (),()
         i,j=event
@@ -82,7 +83,7 @@ if __name__=='__main__':
     if not __debug__:raise RuntimeError('assertions required')
     x=compile_model(Path(sys.argv[1]))
     b=(json.dumps(x,sort_keys=True,indent=1)+'\n').encode()
-    p=D/'PLANES.json'
+    p=Path(sys.argv[2]) if len(sys.argv)>2 else D/'PLANES.json'
     if p.exists():assert p.read_bytes()==b
     else:
         with p.open('xb') as f:f.write(b)
