@@ -471,6 +471,33 @@ fn hia_shared_context(
         vec!["fd_transfer".to_owned(), "fd_sync".to_owned()],
         "shared closed FD inventory"
     );
+    let platforms = hia_shared_nested(report, "platform_components", "{", "}");
+    for module in &platform_components {
+        let row = hia_shared_nested(&platforms, module, "{", "}");
+        let abi = hia_shared_nested(&row, "fd_link_abi", "{", "}");
+        let adapter_name = format!("{module}.adapter.o");
+        hia_archive_expect(&abi, "adapter_object", &format!("\"{adapter_name}\""));
+        let adapter_digest = hia_json_hash(&abi, "adapter_object_sha256");
+        let adapter = hia_checked(&dir.join(&adapter_name), &adapter_digest);
+        let recipe_digest = hia_json_hash(&backend, &format!("recipe_{module}_namespaced_sha256"));
+        assert_eq!(
+            hia_json_hash(&row, "shared_named_recipe_sha256"),
+            recipe_digest
+        );
+        assert_eq!(hia_json_hash(&abi, "shared_recipe_sha256"), recipe_digest);
+        let recipe = hia_archive_json(
+            &directory.join(format!("{module}-namespaced.json")),
+            &recipe_digest,
+        );
+        hia_archive_expect(&recipe, "module", &format!("\"{module}\""));
+        hia_archive_expect(&recipe, "kind", "\"namespaced\"");
+        hia_archive_expect(&recipe, "adapter_object", &format!("\"{adapter_name}\""));
+        assert_eq!(
+            hia_json_hash(&recipe, "adapter_object_sha256"),
+            adapter_digest
+        );
+        hia_archive_expect(&recipe, "adapter_object_bytes", &adapter.len().to_string());
+    }
     modules.extend(platform_components);
     assert_eq!(
         hia_naming_names(&backend, "modules"),
