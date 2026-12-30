@@ -1,0 +1,262 @@
+--- 7876/RESOURCE_PROOF_ZH.md
++++ resources_v1/RESOURCE_PROOF_ZH.md
+@@ -49,3 +49,9 @@
+ 完整source为ZIP_STORED；外层用有界gzip运输，展开全部member按同一MF核字节。固定四片每片raw≤512KiB、每normal/stdin≤1MiB；四stage全部到齐才创建源码。安装只metadata/AST，不import候选。
+ 
+ 完整58b6另以create-only控制拷入本任务私有目录：505件、所有目录/前后token/完整MF逐字核对。B binding原logical legacy_root只为历史来源；执行用明确physical mapping。科学入口与reader均查私有源before/after。不能只复制MF/部分Python或使用symlink。复制/来源失败在科学前拒绝。
++
++## 5. 资源声明后继：只修保存输入模板
++
++本后继保持原7876所有active预算与验证函数；原SAVED_INPUT模板的AS/archive/captures/member_count/normal_memory五值残留父配置，现逐项对齐原jwr_contract.resources()：8GiB/52GiB/262144/900256/10GiB。producer与reader分别仍work14400+close1800、absolute16200、normal16500；CPU15300/16200。此修复不增加任何实际运行资源，也不代表旧模板路径曾通过。
++
++部署使用新的source manifest、root及所有派生key；数学PROFILE/schema不变。原7876完整档和差分在交付provenance中，原包和原peer不改写。若根选择外部显式修正旧draft，须重新形成完整review identity；不得静默复用旧review。所有新actual为空、审批flags为false。
+--- 7876/ROOT_SEQUENCE_ZH.md
++++ resources_v1/ROOT_SEQUENCE_ZH.md
+@@ -4,7 +4,7 @@
+ 
+ 读取新MF、全部活跃diff/新增核、THEORY与有限图/资源证明；四个父manifest逐件不变。完整安装normal按固定stage分片，每片raw≤512KiB、整个stdin≤1MiB；所有片到齐后只创建新source_package。安装只hash/CRC/namespace/AST，无候选函数。不得复用旧f4 operation key或失败输出目录。
+ 
+-新根：/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1。
++新根：/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1。
+ 
+ ## 2. 先形成私有完整58b6 source
+ 
+--- 7876/controls/CONTRACT.json
++++ resources_v1/controls/CONTRACT.json
+@@ -23,7 +23,7 @@
+       180,
+       210
+     ],
+-    "destination": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/legacy58_source",
++    "destination": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source",
+     "donor_root": null,
+     "files": 505,
+     "manifest_sha256": "58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353",
+@@ -179,8 +179,8 @@
+     "new_saved_key_reconciled_without_scientific_retry",
+     "all_sixteen_atoms_four_kernel_columns_and_sparse_actions_reviewed"
+   ],
+-  "root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1",
++  "root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1",
+   "schema": "ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1.control-contract",
+   "science_dispatch_by_root_only": true,
+-  "source_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package"
++  "source_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package"
+ }
+--- 7876/controls/INSTALL_SOURCE.py
++++ resources_v1/controls/INSTALL_SOURCE.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path, PurePosixPath
+ import ast,base64,gzip,hashlib,io,json,os,resource,signal,stat,sys,time,traceback,zipfile
+ 
+-ROOT=Path('/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1')
++ROOT=Path('/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1')
+ SOURCE=ROOT/'source_package'
+ START=time.monotonic();END=None;WRITTEN=[]
+ def need(ok,msg):
+--- 7876/controls/meta_io.py
++++ resources_v1/controls/meta_io.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path, PurePosixPath
+ import ast, hashlib, json, os, resource, signal, stat, time, traceback, zipfile
+ 
+-ROOT=Path('/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1')
++ROOT=Path('/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1')
+ SOURCE=ROOT/'source_package'
+ 
+ def need(ok,message):
+--- 7876/saved/jwr_contract.py
++++ resources_v1/saved/jwr_contract.py
+@@ -4,7 +4,7 @@
+     READBACK_RETENTION_SCHEMA)
+ PROFILE='ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1'
+ ORDINARY_PROFILE='ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1'
+-KEY='ndu-four-modal-joint-forward-29c21622-v1'
++KEY='ndu-four-modal-joint-forward-resources-29c21622-v1'
+ ROOT='/data/HeptaRuntimeTasks/'+KEY
+ SOURCE_ROOT=ROOT+'/source_package'
+ OUTPUT_ROOT=ROOT+'/first_four_modal_joint_v1'
+--- 7876/source/jw_resources.py
++++ resources_v1/source/jw_resources.py
+@@ -1,5 +1,5 @@
+ """New finite combined profile limits; never inherited runtime sufficiency."""
+-KEY='ndu-four-modal-joint-forward-29c21622-v1'
++KEY='ndu-four-modal-joint-forward-resources-29c21622-v1'
+ ROOT='/data/HeptaRuntimeTasks/'+KEY
+ SOURCE_ROOT=ROOT+'/source_package'
+ LEGACY_RUNTIME_ROOT=ROOT+'/legacy58_source'
+--- 7876/templates/BINDING.template.json
++++ resources_v1/templates/BINDING.template.json
+@@ -11,12 +11,12 @@
+   },
+   "B_binding": {
+     "bytes": 8981,
+-    "path": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package/dependencies/W/provenance/B_after/B_BINDING.original.json",
++    "path": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package/dependencies/W/provenance/B_after/B_BINDING.original.json",
+     "sha256": "2f860329dd84c0aef359098696c97363ff12f3c272e80c50677963604dcc1eae"
+   },
+   "current_environment": {
+     "bytes": null,
+-    "path": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/current_observer_v1/CURRENT_ENVIRONMENT.json",
++    "path": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/current_observer_v1/CURRENT_ENVIRONMENT.json",
+     "sha256": null
+   },
+   "model_contract": {
+@@ -241,7 +241,7 @@
+   },
+   "normal_contract": {
+     "cpu_quota_percent": 100,
+-    "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1",
++    "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1",
+     "env": {
+       "BLIS_NUM_THREADS": "1",
+       "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -257,12 +257,12 @@
+     },
+     "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+     "host": "desktop",
+-    "idempotency_key": "ndu-four-modal-joint-forward-29c21622-v1",
++    "idempotency_key": "ndu-four-modal-joint-forward-resources-29c21622-v1",
+     "memory_max_bytes": 10737418240,
+     "nice": 15,
+     "timeout_seconds": 16500
+   },
+-  "output_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/first_four_modal_joint_v1",
++  "output_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/first_four_modal_joint_v1",
+   "parent_sources": {
+     "W": "b40d5d93e3138d610e4d5f268eb343ee888605ef69b2f309a8c79d22059eaf0e",
+     "derivation": "7eb2ebd5e700d79544b39249e19d170d921811d381c9ada889ec9e55eafeb7e0",
+@@ -398,7 +398,7 @@
+     "path": null,
+     "sha256": null
+   },
+-  "runtime_legacy_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/legacy58_source",
++  "runtime_legacy_root": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/legacy58_source",
+   "schema": "ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1.binding",
+   "source_manifest_sha256": null
+ }
+--- 7876/templates/COPY_LEGACY_NORMAL.template.json
++++ resources_v1/templates/COPY_LEGACY_NORMAL.template.json
+@@ -3,18 +3,18 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package/controls/COPY_LEGACY.py",
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package/controls/COPY_LEGACY.py",
+     "--source-sha",
+     null,
+     "--donor",
+     null
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1",
+   "env": {},
+   "executable": "/usr/bin/python3",
+   "host": "desktop",
+-  "idempotency_key": "ndu-four-modal-joint-forward-29c21622-v1-copy-legacy58",
++  "idempotency_key": "ndu-four-modal-joint-forward-resources-29c21622-v1-copy-legacy58",
+   "memory_max_bytes": 1073741824,
+   "nice": 15,
+   "timeout_seconds": 270
+--- 7876/templates/PRODUCER_NORMAL.template.json
++++ resources_v1/templates/PRODUCER_NORMAL.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package/source/run_once.py",
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package/source/run_once.py",
+     "--root",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package",
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+@@ -13,10 +13,10 @@
+     "--binding-sha",
+     null,
+     "--output",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/first_four_modal_joint_v1"
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/first_four_modal_joint_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1",
+   "env": {
+     "BLIS_NUM_THREADS": "1",
+     "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -32,7 +32,7 @@
+   },
+   "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-four-modal-joint-forward-29c21622-v1",
++  "idempotency_key": "ndu-four-modal-joint-forward-resources-29c21622-v1",
+   "memory_max_bytes": 10737418240,
+   "nice": 15,
+   "timeout_seconds": 16500
+--- 7876/templates/SAVED_INPUT.template.json
++++ resources_v1/templates/SAVED_INPUT.template.json
+@@ -45,8 +45,8 @@
+   "resources": {
+     "absolute_total_wall": 16200,
+     "actual_usage": null,
+-    "address_space": 6442450944,
+-    "archive_cap": 37580963840,
++    "address_space": 8589934592,
++    "archive_cap": 55834574848,
+     "automatic_retry": false,
+     "closing_wall": 1800,
+     "cpu_soft_hard": [
+@@ -54,12 +54,12 @@
+       16200
+     ],
+     "free_disk": 7516192768,
+-    "max_captures": 98304,
++    "max_captures": 262144,
+     "member_cap": 268435456,
+-    "member_count_cap": 600256,
++    "member_count_cap": 900256,
+     "new_scientific_calls": 0,
+     "nice": 15,
+-    "normal_memory": 8589934592,
++    "normal_memory": 10737418240,
+     "normal_wall": 16500,
+     "one_cpu_affinity": true,
+     "output_cap": 3221225472,
+--- 7876/templates/SAVED_NORMAL.template.json
++++ resources_v1/templates/SAVED_NORMAL.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package/saved/run_saved.py",
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package/saved/run_saved.py",
+     "--root",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/source_package",
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/source_package",
+     "--source-sha",
+     null,
+     "--input",
+@@ -13,10 +13,10 @@
+     "--input-sha",
+     null,
+     "--output",
+-    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1/first_saved_v1"
++    "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1/first_saved_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-29c21622-v1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-four-modal-joint-forward-resources-29c21622-v1",
+   "env": {
+     "BLIS_NUM_THREADS": "1",
+     "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -32,7 +32,7 @@
+   },
+   "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-four-modal-joint-forward-29c21622-v1-saved",
++  "idempotency_key": "ndu-four-modal-joint-forward-resources-29c21622-v1-saved",
+   "memory_max_bytes": 10737418240,
+   "nice": 15,
+   "timeout_seconds": 16500

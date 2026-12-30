@@ -1,0 +1,96 @@
+{
+  "H_calls": 0,
+  "explicit_external_input_correction_allowed": true,
+  "external_correction_requirements": [
+    "Root supplies an explicit corrected draft with all active resource literals",
+    "Root computes and reviews the new complete draft identity excluding root_review",
+    "Old review identity cannot be reused; final input and request are new original records",
+    "Frozen source/template are not edited and all authority flags remain root-owned"
+  ],
+  "historical_peer": {
+    "report": {
+      "bytes": 19746,
+      "sha256": "22f8038c6153f22a02b43290fd08542460ada59df86a3d23f43999915fb9a88b"
+    },
+    "source_admission_exception": "Original no-must-fix conclusion did not close this five-field default-template join; treat it as an explicit exception. Mathematical/source-core conclusions are unchanged."
+  },
+  "must_fix_for_default_template_path": true,
+  "new_formal_successor_requested": true,
+  "project_function_calls": 0,
+  "propagation": [
+    "MAKE_METADATA.reader_draft reads SAVED_INPUT.template.json and only updates origin descriptors; resources stays unchanged",
+    "MAKE_METADATA.finalize reads supplied draft, checks separately root-authored review identity and leaves resources unchanged",
+    "run_saved.main requires data.resources == R.resources before any original archive consumption"
+  ],
+  "reader_actual": null,
+  "ref_updates": 0,
+  "resource_differences": {
+    "address_space": {
+      "active_required": 8589934592,
+      "template": 6442450944
+    },
+    "archive_cap": {
+      "active_required": 55834574848,
+      "template": 37580963840
+    },
+    "max_captures": {
+      "active_required": 262144,
+      "template": 98304
+    },
+    "member_count_cap": {
+      "active_required": 900256,
+      "template": 600256
+    },
+    "normal_memory": {
+      "active_required": 10737418240,
+      "template": 8589934592
+    }
+  },
+  "root_approval": null,
+  "schema": "repo-audit.four-modal-joint-forward.template-resource-finding.v1",
+  "scientific_actual": null,
+  "source_manifest_sha256": "78761df08d2668f37f2f179990d93bfb8caa6df5b41f755a0c17840827c680fb",
+  "source_readset": {
+    "controls/CONTRACT.json": {
+      "bytes": 5744,
+      "sha256": "a312cd9c7a0ff421683e6976a17ebc463eec6763d980013fe3e347b8a5f3fb92"
+    },
+    "controls/MAKE_METADATA.py": {
+      "bytes": 8216,
+      "sha256": "d23b9f9720d589d672269792f82450860513d09620ca3ffacd4b5f5561214641"
+    },
+    "saved/jwr_contract.py": {
+      "bytes": 2870,
+      "sha256": "9901bfa9aae9276fef3758b9169760faf6f91c06363c1af91922d005c6a7cf8f"
+    },
+    "saved/reader_io.py": {
+      "bytes": 12638,
+      "sha256": "dff6e7d01e968c2ef75f0ebc22d6264724d38ab981b984023e9a5e479404e14d"
+    },
+    "saved/run_saved.py": {
+      "bytes": 11545,
+      "sha256": "255bf09b1240d053429976af9d6290abfb1b9279b91f4f1fc0bd626561b53b8b"
+    },
+    "source/jw_resources.py": {
+      "bytes": 4767,
+      "sha256": "ba275dd54d68cc0f298bd75cdbadda4d4381962e989efbc5c3e70b7d94b768dd"
+    },
+    "templates/BINDING.template.json": {
+      "bytes": 10822,
+      "sha256": "c1757d190af91278b0e0ab5eb3b70f0e8f41b8d8e1a3736d32721a74c31329e4"
+    },
+    "templates/PRODUCER_NORMAL.template.json": {
+      "bytes": 1216,
+      "sha256": "285e27b8d1e38dca92549bd3fe6d0121d890e76e88a44800411a962210c89c5f"
+    },
+    "templates/SAVED_INPUT.template.json": {
+      "bytes": 1487,
+      "sha256": "26586cad130c793cd5e4c37bc5d3a7728ea9b90e32816d20bbf91d50ac1f941d"
+    },
+    "templates/SAVED_NORMAL.template.json": {
+      "bytes": 1207,
+      "sha256": "2c14a3fb93ac46dc62bf6561704ca3fcb36c1c7db84f8622bcd1b14444786a71"
+    }
+  },
+  "status": "CONFIRMED_STATIC_DEFAULT_METADATA_BLOCKER"
+}
