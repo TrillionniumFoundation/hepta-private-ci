@@ -1,0 +1,177 @@
+name: HIA corrected source preflight
+
+on:
+  pull_request:
+    branches: ["qualification/hia-173-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-corrected-source-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      HIA_DERIVED_M: "64fcde61f97fecbbb8c41d7c529df08f08fde262"
+      HIA_DERIVED_TREE: "67c9b40d3d9987562772fdefe82ab665977f2b44"
+      EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Reproduce original metadata and verify exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import datetime
+          import importlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          import traceback
+
+          if sys.flags.optimize:
+              raise RuntimeError("qualification requires Python assertions")
+          root = Path.cwd()
+          evidence = Path(os.environ["RUNNER_TEMP"]) / "hia-corrected-source-preflight"
+          evidence.mkdir(mode=0o700)
+          receipt = {
+              "schema": "hepta.hia-corrected-source-preflight.v1",
+              "status": "running",
+              "original_native_qualification": "separate hia-native workflow",
+              "commands": [],
+          }
+
+          def save():
+              (evidence / "receipt.json").write_text(
+                  json.dumps(receipt, indent=2, ensure_ascii=False) + "\n",
+                  encoding="utf-8",
+              )
+
+          def run(name, argv, cwd=root):
+              started = time.monotonic()
+              stdout_path = evidence / (name + ".stdout")
+              stderr_path = evidence / (name + ".stderr")
+              with stdout_path.open("wb") as stdout, stderr_path.open("wb") as stderr:
+                  result = subprocess.run(argv, cwd=cwd, stdout=stdout, stderr=stderr)
+              receipt["commands"].append({
+                  "name": name,
+                  "argv": [str(value) for value in argv],
+                  "cwd": str(cwd),
+                  "returncode": result.returncode,
+                  "elapsed_seconds": time.monotonic() - started,
+                  "stdout": stdout_path.name,
+                  "stderr": stderr_path.name,
+              })
+              save()
+              if result.returncode:
+                  raise subprocess.CalledProcessError(result.returncode, argv)
+              return stdout_path.read_bytes()
+
+          save()
+          try:
+              expected_sha = os.environ["EXPECTED_SHA"]
+              actual_sha = run("candidate-sha", ["git", "rev-parse", "HEAD"]).decode().strip()
+              actual_tree = run("candidate-tree", ["git", "rev-parse", "HEAD^{tree}"]).decode().strip()
+              assert actual_sha == expected_sha
+              receipt["candidate"] = {"commit": actual_sha, "tree": actual_tree}
+              run("derived-ancestor", ["git", "merge-base", "--is-ancestor",
+                                      os.environ["HIA_DERIVED_M"], actual_sha])
+              delta = run("candidate-delta", ["git", "diff", "--name-only", "-z",
+                                             os.environ["HIA_DERIVED_M"], actual_sha])
+              paths = [value.decode() for value in delta.split(b"\0") if value]
+              assert paths in ([], [".github/workflows/hia-corrected-source-preflight.yml"])
+              receipt["candidate_delta_from_derived_M"] = paths
+              assert not run("candidate-clean-before",
+                             ["git", "status", "--porcelain", "--untracked-files=no"])
+
+              derived_tree = run("derived-M-tree",
+                                 ["git", "rev-parse", os.environ["HIA_DERIVED_M"] + "^{tree}"]).decode().strip()
+              assert derived_tree == os.environ["HIA_DERIVED_TREE"]
+              run("original-migrate",
+                  [sys.executable, "-B", "scripts/hepta-implementation-maps.py", "migrate"])
+              run("original-sync",
+                  [sys.executable, "-B", "scripts/hepta-implementation-maps.py",
+                   "sync-plasticity-status"])
+              run("original-generated-no-diff", ["git", "diff", "--exit-code", "--"])
+
+              run("original-refresh-check",
+                  [sys.executable, "-B", "hia/tests/refresh_qualification_contracts.py", "--check"])
+              run("original-strict-maps",
+                  [sys.executable, "-B", "scripts/hepta-implementation-maps.py",
+                   "verify", "--profile", "qualification",
+                   "--expected-sha", actual_sha, "--expected-tree", actual_tree])
+
+              sys.path.insert(0, str(root / "hia" / "tests"))
+              projections = {}
+              for module_name in ("timestamp_validation", "timestamp_deadline",
+                                  "model_metadata_lookup", "timestamp_arithmetic",
+                                  "timestamp_epoch", "timestamp_format",
+                                  "timestamp_calendar"):
+                  report = {}
+                  projections[module_name] = report
+                  try:
+                      projection = importlib.import_module(module_name + "_sources")
+                      common = importlib.import_module(module_name + "_common")
+                      originals = projection.originals(report)
+                      projection.default_projection(report, originals)
+                      assert common.recheck(report)
+                  finally:
+                      (evidence / (module_name + "-original-projection.json")).write_text(
+                          json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+                          encoding="utf-8",
+                      )
+              receipt["projection_original_file_counts"] = {
+                  name: record["original_reference"]["complete_files"]
+                  for name, record in projections.items()
+              }
+              assert receipt["projection_original_file_counts"] == {
+                  "timestamp_validation": 31,
+                  "timestamp_deadline": 28,
+                  "model_metadata_lookup": 122,
+                  "timestamp_arithmetic": 35,
+                  "timestamp_epoch": 35,
+                  "timestamp_format": 35,
+                  "timestamp_calendar": 35,
+              }
+              assert not run("candidate-clean-after",
+                             ["git", "status", "--porcelain", "--untracked-files=no"])
+              assert run("candidate-sha-after",
+                         ["git", "rev-parse", "HEAD"]).decode().strip() == actual_sha
+              assert run("candidate-tree-after",
+                         ["git", "rev-parse", "HEAD^{tree}"]).decode().strip() == actual_tree
+              receipt["status"] = "passed"
+          except BaseException as error:
+              receipt["status"] = "failed"
+              receipt["error"] = type(error).__name__ + ": " + str(error)
+              (evidence / "failure.traceback.txt").write_text(traceback.format_exc(), encoding="utf-8")
+              raise
+          finally:
+              receipt["finished_at_utc"] = datetime.datetime.now(
+                  datetime.timezone.utc).isoformat()
+              save()
+          PY
+
+      - name: Retain original preflight results
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-corrected-source-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-corrected-source-preflight
+          if-no-files-found: error
+          retention-days: 14
