@@ -235,6 +235,11 @@ impl AgentdIntelligenceProductRunnerV1 {
             })?
             .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
             .map_err(AgentdIntelligenceProductError::Canonical)?;
+        // A ready worker may be polled after the timeout elapsed. Tokio polls
+        // the inner future first, so the shared deadline remains authoritative.
+        if Instant::now() >= execution_deadline {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
@@ -276,6 +281,11 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
+                // Final freshness I/O and envelope construction share the
+                // original deadline; neither may renew the preparation budget.
+                if Instant::now() >= execution_deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
                 Ok(AgentdIntelligenceProductOutcomeV1::Ready(
                     PreparedAgentdIntelligenceRunV1 {
                         envelope,
