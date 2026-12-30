@@ -2,9 +2,9 @@
 
 ## 本轮结果与状态
 
-基底为 `e468c34cfab97c3649c9cfb0082ae7f02823c311`；实现源固定在 `54ba49b057ddc54904b9f5f453ecb7b88889959b`，分支 `feature/cell-head-semantic-resolver-20261230-b949`。本轮新增一个有界、独立版本的语义记录和解析入口，接入现有真实 artifact writer、签名 CURRENT、独立 selection、bundle CAS、已发布 head 及 SharedEncoder 批次。没有安装 CLI provider，没有生成生产授权，也没有修改 Cargo、Cargo.lock 或 Bazel 元数据。
+基底为 `e468c34cfab97c3649c9cfb0082ae7f02823c311`；实现源固定在 `4047df0d4fcc2d60bd3b5c9a129f30d8c60952fe`，分支 `feature/cell-head-semantic-resolver-20261230-b949`。本轮新增一个有界、独立版本的语义记录和解析入口，接入现有真实 artifact writer、签名 CURRENT、独立 selection、bundle CAS、已发布 head 及 SharedEncoder 批次。没有安装 CLI provider，没有生成生产授权，也没有修改 Cargo、Cargo.lock 或 Bazel 元数据。
 
-**13 个必要回归已经写入，尚未运行 Rust。** 当前云执行器没有 cargo、rustc、rustfmt 或 just；原生验证继续由既有唯一 Mac 队列安排。这里的源提交、全文读回和静态检查不计为训练、实验成功或 native 测试通过。数字 head、Echo encoder、组件小载荷和签名密钥都是明确的测试夹具，不代表用户数据、生产模型或新的权威证据。
+**19 个必要回归已经写入，尚未运行 Rust。** 当前云执行器没有 cargo、rustc、rustfmt 或 just；原生验证继续由既有唯一 Mac 队列安排。这里的源提交、全文读回和静态检查不计为训练、实验成功或 native 测试通过。数字 head、Echo encoder、组件小载荷和签名密钥都是明确的测试夹具，不代表用户数据、生产模型或新的权威证据。
 
 ## 原缺口与最小接通
 
@@ -60,7 +60,7 @@ selection verifier 同样由可信宿主提供当前配置。它不是在线配�
 
 ## 必要回归源码
 
-测试入口为 `codex-rs/hepta-agentd/tests/cell_head_semantics.rs`；独立的 permission/binding 测试和四个复用/新增 support 模块均位于 tests 下，生产模块中没有 test-only helper。共 13 个 `#[test]`：
+测试入口为 `codex-rs/hepta-agentd/tests/cell_head_semantics.rs`；独立的 permission/binding 测试和四个复用/新增 support 模块均位于 tests 下，生产模块中没有 test-only helper。共 19 个 `#[test]`：
 
 | 范围 | 实际控制 |
 |---|---|
@@ -77,12 +77,18 @@ selection verifier 同样由可信宿主提供当前配置。它不是在线配�
 | scope | 另一合法 bundle scope 不能满足原记录 |
 | 内容边界 | 真正发布并选择的错误 generation、未知字段、重复字段、非 canonical 内容、超界载荷不能取得语义 capability |
 | 正确签名但错误含义 | 经真实签名的新 manifest 不能改变 record normalization |
+| 原 owner generation | 旧 owner 的新代请求在 driver 前拒绝；新 owner 真实调用 driver 后才生成匹配 batch |
+| lambda pin | 越界 lambda、与当前 prior 不一致的 solver lambda、替换 wire lambda 拒绝；合法新声明另有新 pin |
+| selector 轮换 | 新 trust 需要重新签名冷载，不继承旧 resolver |
+| CURRENT 变更 | registry 实际 append 后，旧 selection 拒绝，新的当前选择才能重新加载 |
+| 完整 manifest 失效 | 载入后 base/adapter/head/semantic 四个 manifest body 分别缺失，均关闭使用 |
+| 磁盘 payload 替换 | 冷载失败；原 immutable cache 不能换入新含义，其他 current/permission 检查不省略 |
 
-这些控制未运行，不能从测试源码数量推断通过率。没有调用新四 seed 拟合；原未知云 request 没有重投。
+这些控制未运行，不能从测试源码数量推断通过率。生产 batch/adoption、selector 轮换及 immutable-cache 的精确边界见同目录 `GENERATION_AND_CACHE_AUDIT_ZH.md`。没有调用新四 seed 拟合；原未知云 request 没有重投。
 
 ## 源核对和后续验证
 
-实现提交的 10 个源文件已完成 10/10 全文远端读回和 10/10 本地 Git blob 一致性核对。静态 `git diff --no-index --check base work` 没有 whitespace 诊断；exit 1 是有差异的 no-index diff，不写成 native test success。每个阶段保持独立小提交。
+实现提交的 11 个源文件已完成 11/11 全文远端读回和 11/11 本地 Git blob 一致性核对。静态 `git diff --no-index --check base work` 没有 whitespace 诊断；exit 1 是有差异的 no-index diff，不写成 native test success。每个阶段保持独立小提交。
 
 待既有 Mac 队列对统一源执行：
 

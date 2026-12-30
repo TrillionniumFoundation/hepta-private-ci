@@ -2,8 +2,8 @@
   "schema": "hepta.research.cell-head-semantic-resolver.source-scope.v1",
   "repository": "TrillionniumFoundation/hepta-private-ci",
   "base_commit": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
-  "implementation_commit": "54ba49b057ddc54904b9f5f453ecb7b88889959b",
-  "implementation_tree": "e1c8bf938b9322d67da9b2ed8933df3125566f8f",
+  "implementation_commit": "4047df0d4fcc2d60bd3b5c9a129f30d8c60952fe",
+  "implementation_tree": "f04f5c3deaed2c4e4d146fbd9b021e330dff92be",
   "branch": "feature/cell-head-semantic-resolver-20261230-b949",
   "stages": [
     {
@@ -21,6 +21,10 @@
     {
       "commit": "54ba49b057ddc54904b9f5f453ecb7b88889959b",
       "scope": "selection, expiry, withdrawal, bundle and malformed-content controls"
+    },
+    {
+      "commit": "4047df0d4fcc2d60bd3b5c9a129f30d8c60952fe",
+      "scope": "actual old/new SharedEncoder calls, selector rotation/current binding, all-component manifest loss, immutable cache replacement boundary and lambda pins"
     }
   ],
   "source_files": [
@@ -61,15 +65,29 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/binding_tests.rs",
-      "git_blob_sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
-      "bytes": 7653,
-      "lines": 142,
+      "git_blob_sha": "4035452d449b67016dc05e2cd1386d8ff8a3e05a",
+      "bytes": 7769,
+      "lines": 143,
       "test_functions": [
         "genuine_wrong_generation_encoder_cell_or_width_batches_are_rejected",
         "a_legal_bundle_cas_advance_invalidates_the_old_record_and_false_component_pins_fail",
         "a_different_valid_bundle_scope_does_not_satisfy_the_selected_record",
         "arbitrary_published_bytes_do_not_gain_a_semantic_capability_on_decode",
         "a_correctly_signed_manifest_cannot_change_the_record_normalization"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/lifecycle_tests.rs",
+      "git_blob_sha": "ee02bb4a39bcec7b001cd3cfc51359795ae26033",
+      "bytes": 9731,
+      "lines": 168,
+      "test_functions": [
+        "an_old_encoder_owner_cannot_retag_outputs_and_a_new_owner_really_calls_its_driver",
+        "lambda_bounds_and_a_solver_lambda_different_from_the_actual_pinned_prior_are_rejected",
+        "selector_rotation_requires_a_new_cold_load_under_the_actual_new_trust",
+        "an_old_current_selection_is_not_reused_after_an_actual_registry_append",
+        "loss_of_any_component_or_semantic_full_manifest_is_detected_after_loading",
+        "replaced_payload_bytes_never_replace_the_loaded_meaning_and_cold_load_fails"
       ]
     },
     {
@@ -86,9 +104,9 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/cell_head_semantics.rs",
-      "git_blob_sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
-      "bytes": 6645,
-      "lines": 123,
+      "git_blob_sha": "838a35c025ec4a45a64966fe325f828c89ce5c11",
+      "bytes": 6718,
+      "lines": 126,
       "test_functions": [
         "selected_actual_head_reanchors_current_generation_without_retagging_statistics",
         "existing_rows_and_units_cannot_be_relabelled_by_a_new_record",
@@ -105,9 +123,9 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_selection.rs",
-      "git_blob_sha": "f40455d16a04db631638de2131821d76dc70a031",
-      "bytes": 3105,
-      "lines": 75,
+      "git_blob_sha": "623318c12497d7d7e9e4547da554baa8f89a2270",
+      "bytes": 3408,
+      "lines": 83,
       "test_functions": []
     }
   ],
@@ -153,7 +171,7 @@
         "status": "fulfilled",
         "error": false,
         "match": true,
-        "sha": "f40455d16a04db631638de2131821d76dc70a031"
+        "sha": "623318c12497d7d7e9e4547da554baa8f89a2270"
       },
       {
         "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_fixture.rs",
@@ -167,7 +185,7 @@
         "status": "fulfilled",
         "error": false,
         "match": true,
-        "sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4"
+        "sha": "838a35c025ec4a45a64966fe325f828c89ce5c11"
       },
       {
         "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/permission_tests.rs",
@@ -181,7 +199,14 @@
         "status": "fulfilled",
         "error": false,
         "match": true,
-        "sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7"
+        "sha": "4035452d449b67016dc05e2cd1386d8ff8a3e05a"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/lifecycle_tests.rs",
+        "status": "fulfilled",
+        "error": false,
+        "match": true,
+        "sha": "ee02bb4a39bcec7b001cd3cfc51359795ae26033"
       }
     ],
     "local_git_blob_matches": [
@@ -217,8 +242,14 @@
       },
       {
         "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/binding_tests.rs",
-        "local_sha": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
-        "remote_blob": "4fd6983c1a00f30799c50b11d4b774c07a492df7",
+        "local_sha": "4035452d449b67016dc05e2cd1386d8ff8a3e05a",
+        "remote_blob": "4035452d449b67016dc05e2cd1386d8ff8a3e05a",
+        "match": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cell_head_semantics/lifecycle_tests.rs",
+        "local_sha": "ee02bb4a39bcec7b001cd3cfc51359795ae26033",
+        "remote_blob": "ee02bb4a39bcec7b001cd3cfc51359795ae26033",
         "match": true
       },
       {
@@ -229,8 +260,8 @@
       },
       {
         "path": "codex-rs/hepta-agentd/tests/cell_head_semantics.rs",
-        "local_sha": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
-        "remote_blob": "71022004e5f2a05148ae7323ed3602ae1a2977e4",
+        "local_sha": "838a35c025ec4a45a64966fe325f828c89ce5c11",
+        "remote_blob": "838a35c025ec4a45a64966fe325f828c89ce5c11",
         "match": true
       },
       {
@@ -241,8 +272,8 @@
       },
       {
         "path": "codex-rs/hepta-agentd/tests/support/cell_head_semantic_selection.rs",
-        "local_sha": "f40455d16a04db631638de2131821d76dc70a031",
-        "remote_blob": "f40455d16a04db631638de2131821d76dc70a031",
+        "local_sha": "623318c12497d7d7e9e4547da554baa8f89a2270",
+        "remote_blob": "623318c12497d7d7e9e4547da554baa8f89a2270",
         "match": true
       }
     ],
@@ -256,7 +287,7 @@
       "status": "NOT_RUN",
       "reason": "cloud executor has no cargo/rustc/rustfmt/just; single authorized Mac queue is managed by provider_integration"
     },
-    "test_functions_declared": 13,
+    "test_functions_declared": 19,
     "passed_tests": null,
     "pending_commands": [
       "just fix -p codex-hepta-agentd",
@@ -268,7 +299,14 @@
     "no_new_dependencies": true,
     "changed_cargo_or_bazel_metadata": false,
     "model_quality_experiment": false,
-    "original_four_seed_request_resubmitted": false
+    "original_four_seed_request_resubmitted": false,
+    "bazel_source_discovery": {
+      "agentd_build_blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+      "defs_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "integration_roots": "tests/*.rs",
+      "compile_data": "tests/**",
+      "metadata_change_required": false
+    }
   },
   "semantic_profile": {
     "feature_projection": "complete unchanged SharedEncoder output in original coordinate order",
@@ -284,6 +322,8 @@
     "bundle_scope": "host-supplied live in-process CellParameterBundleOwnerV1 CAS; no durable recovery or activation claim",
     "manifest_kind": "Parameters",
     "version_predecessors": [],
-    "fresh_anchoring_only": "contract generation and prior derive from actual current head; no mutation/re-tagging of retained campaign contract or old statistics"
+    "fresh_anchoring_only": "contract generation and prior derive from actual current head; no mutation/re-tagging of retained campaign contract or old statistics",
+    "loaded_cache": "retains original verified immutable bytes; disk replacement fails a new cold load and cannot inject new semantics, while owner/manifest/selection invalidation closes use",
+    "production_generation_adoption": "not installed or authorized by this resolver; old owner is immutable and cannot emit a retagged generation"
   }
 }
