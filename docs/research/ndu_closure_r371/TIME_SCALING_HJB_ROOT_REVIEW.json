@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.r371.time-scaling.root-review.v1",
+  "adopted_document": {
+    "bytes": 12521,
+    "sha256": "d0695363fc7357e9162c45ec7d2877deb4b320bcff007436c08d99726083f1f2"
+  },
+  "initial_reviewed_document": {
+    "blob": "13d46e874b60e7319b262849b52cc6f35913a376",
+    "bytes": 10517,
+    "sha256": "36b64b3a2cda40393a76cebc7e7f6408c59e4490dd928e62a136d5e2479f60f6",
+    "lines": 197
+  },
+  "peer": {
+    "blob": "cfc073a3525a59a19eb3910995e51ec4516a94bd",
+    "bytes": 10198,
+    "sha256": "ccc197b92dbcbe4197f4f1ca09a96f5e85ea8f754f71f7bf8c6cf65a7c314365"
+  },
+  "final_changes_after_peer": [
+    "explicit quadratic-BSDE L2 counterexample from peer",
+    "sufficient o(dt) numerical-error contract",
+    "fixed setup/reset costs stay separate",
+    "actual 36-case arithmetic link and scope",
+    "fixed finite initial value in counterexample"
+  ],
+  "root_review": "Complete original/final text and complete peer review; P-P/B-S primary statements checked; no full neural diffusion or viscosity convergence claimed.",
+  "actual": {
+    "blob": "674d09888ce7eea0e96ce4ee2ebac86c1fdf34bd",
+    "bytes": 54517,
+    "sha256": "1d0188e3ea780d95a01b42be021d87d996e51df448f90f268d5a99886c2fa104",
+    "lines": 267,
+    "cases": 36,
+    "checks": 230,
+    "failed_checks": 0,
+    "source_frozen_and_read_before": true,
+    "result_fully_read_back": true,
+    "root_executions": 1,
+    "peer_executions": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "new_numeric_root_calls": 0,
+    "new_training_updates": 0
+  },
+  "remaining": [
+    "full admissible test-function convergence proof",
+    "physical state/budget/required-output boundaries",
+    "reset/jump/impulse contracts",
+    "same semantic conditional joint law",
+    "uniform machine/transition/interpolation errors",
+    "end-to-end natural-input training and constrained inference"
+  ]
+}
