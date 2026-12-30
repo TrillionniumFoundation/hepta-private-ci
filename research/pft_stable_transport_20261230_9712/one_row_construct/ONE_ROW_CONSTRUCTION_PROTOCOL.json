@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.laya_single_body_row.protocol.v1",
+  "frozen_at_utc": "2026-12-30T17:44:44.339760+00:00",
+  "study": "Known-model finite hidden-state interpolation by one base scorer row",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "scope": {
+    "groups": 6,
+    "candidates_per_group": 7,
+    "historical_train_examples": 3,
+    "independent_holdout": false,
+    "model": "original 768-wide scorer graph with exact GELU and stored LoRA factors",
+    "parameter_scope": "one original base_w1 row j >= 4; all other base fields and all LoRA factors retained"
+  },
+  "row_choices": [
+    {
+      "name": "largest_positive_head",
+      "selection": "argmax physical merged head[j] over j >= 4 with head[j] > 0; smallest row index on exact ties"
+    },
+    {
+      "name": "most_negative_head",
+      "selection": "argmin physical merged head[j] over j >= 4 with head[j] < 0; smallest row index on exact ties"
+    }
+  ],
+  "missing_sign": "report unavailable; no replacement candidate",
+  "targets": "frozen input targets log probabilities in original captured group/candidate order",
+  "construction": {
+    "baseline": "F64 full original scorer on captured H1, with exact GELU formula evaluated in F64",
+    "other_contribution": "c_i = f0_i - w_j * GELU(z0_ij)",
+    "positive_gauge": "g_group = max_i(c_i - target_i) + abs(w_j)",
+    "negative_gauge": "g_group = min_i(c_i - target_i) - abs(w_j)",
+    "activation_target": "y_i = (target_i + g_group - c_i) / w_j; require y_i >= 1 apart from explicitly reported floating-point checks",
+    "inverse": "64 F64 bisection iterations for positive-branch GELU, initial bracket [y_i, 2*y_i]",
+    "solve": "one thin SVD of H1 flattened as 42 by 768; delta_row = V @ diag(1/sigma) @ U.T @ (zstar - z0row)",
+    "rank_guard": "all 42 singular values strictly above eps_float64 * max(H1.shape) * sigma_max; otherwise structured failure, no truncation or ridge",
+    "row_bias": "unchanged",
+    "radius_constraint": null,
+    "minimum_norm_scope": "selected gauge and selected positive GELU branch preactivation targets only"
+  },
+  "storage_profiles": [
+    "float32 absolute new row",
+    "float16 absolute new row, reloaded as float32 for native graph"
+  ],
+  "native": "original per-group LayerNorm -> full base Linear plus original LoRA -> GELU -> scalar base head plus original LoRA; baseline plus every available row/profile",
+  "report": [
+    "all row/profile results, no winner selection",
+    "all source/input/candidate identities and finite checks",
+    "F64 construction residual, relative centered-logit and probability residual",
+    "native logits, target probability, NLL, historical argmax",
+    "full row update Frobenius norm, relative to original row/body and previous edited block scale",
+    "stored bytes and row/LoRA preservation checks",
+    "construction and replay wall/CPU/RSS, failures/timeouts"
+  ],
+  "execution": {
+    "cpu_threads": 1,
+    "construction_timeout_seconds": 120,
+    "native_timeout_seconds": 120,
+    "real_fit_after_protocol_and_source_seal": true,
+    "no_optimization_retry": true
+  },
+  "interpretation": "Finite known-hidden-state construction with enlarged edit support. It neither changes previous 12 results/radius exclusions nor establishes unseen-input retention, recovery of unknown weights, decentralized efficiency, or foundation-model training."
+}

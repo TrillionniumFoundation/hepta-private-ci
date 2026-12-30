@@ -1,0 +1,421 @@
+{
+  "schema": "hepta.one_row.construction.v1",
+  "complete": true,
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "protocol_sha256": "d472c8f58b6c91f835e0e50a51767d09e6cbd3c26a1abb97e9280d128dd7a1f6",
+  "source_manifest_sha256": "08cb570c16dd693065cf92163625884a3581d599ba6f0bec0f6280048d13a828",
+  "constructions": [
+    {
+      "choice": "largest_positive_head",
+      "row_index": 454,
+      "status": "constructed",
+      "minimum_computed_y": 0.9999999999999991,
+      "computed_y_ge_one": false,
+      "positive_computed_y": true,
+      "bisection_iterations": 64,
+      "floating_bracket_checks_passed": true,
+      "interval_bound": false,
+      "inverse_max_abs_residual": 1.4210854715202004e-14,
+      "preactivation_max_abs_residual": 4.405364961712621e-12,
+      "minimum_norm_scope": "selected gauge and selected positive branch preactivation targets",
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 4.978240042419202e-13,
+        "centered_logit_relative_residual": 1.273529770072602e-13,
+        "probability_max_abs_residual": 5.218048215738236e-14,
+        "probability_relative_residual": 2.9402379922150233e-14,
+        "target_probabilities": [
+          0.9000000000000021,
+          0.9000000000000047,
+          0.899999999999983,
+          0.8999999999999971,
+          0.8999999999999478,
+          0.8999999999999818
+        ],
+        "mean_target_nll": 0.10536051565784177,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "row_update_frobenius_norm": 4023.3084306032756,
+      "relative_to_original_row": 2718.117066001569,
+      "relative_to_original_full_physical_body": 205.49583345117517,
+      "relative_to_previous_four_row_scale": 2819.0137155085545,
+      "reference_norms": [
+        1.4801821749795647,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    },
+    {
+      "choice": "most_negative_head",
+      "row_index": 420,
+      "status": "constructed",
+      "minimum_computed_y": 0.9999999999999929,
+      "computed_y_ge_one": false,
+      "positive_computed_y": true,
+      "bisection_iterations": 64,
+      "floating_bracket_checks_passed": true,
+      "interval_bound": false,
+      "inverse_max_abs_residual": 1.4210854715202004e-14,
+      "preactivation_max_abs_residual": 9.890754881780595e-12,
+      "minimum_norm_scope": "selected gauge and selected positive branch preactivation targets",
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 2.97983859809392e-13,
+        "centered_logit_relative_residual": 1.0084807864292624e-13,
+        "probability_max_abs_residual": 2.5757174171303632e-14,
+        "probability_relative_residual": 2.1301430555511655e-14,
+        "target_probabilities": [
+          0.9000000000000155,
+          0.9000000000000109,
+          0.8999999999999743,
+          0.9000000000000216,
+          0.9000000000000102,
+          0.8999999999999877
+        ],
+        "mean_target_nll": 0.10536051565782256,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "row_update_frobenius_norm": 6383.482444234531,
+      "relative_to_original_row": 6435.525602892769,
+      "relative_to_original_full_physical_body": 326.0448627852836,
+      "relative_to_previous_four_row_scale": 4472.718130711875,
+      "reference_norms": [
+        0.9919131455813267,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    }
+  ],
+  "records": [
+    {
+      "choice": "largest_positive_head",
+      "row_index": 454,
+      "id": "largest_positive_head_float32",
+      "profile": "float32",
+      "status": "stored",
+      "stored_row_npz_key": "largest_positive_head_float32__stored_row",
+      "reloaded_f32_npz_key": "largest_positive_head_float32__reloaded_f32",
+      "original_f32_npz_key": "largest_positive_head__original_row_f32",
+      "original_f32_sha256": "7da4627ab29ebdfb706d4edf14f848d03a280791dc9a021603a5b786dc79677c",
+      "storage_dtype": "float32",
+      "row_shape": [
+        768
+      ],
+      "stored_row_bytes": 3072,
+      "stored_row_sha256": "621e3313bd4a6cc133cb70878706518d0a174d79a305b27955632aac4c3c1c4b",
+      "reloaded_f32_sha256": "621e3313bd4a6cc133cb70878706518d0a174d79a305b27955632aac4c3c1c4b",
+      "stored_finite": true,
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 7.00201376346854e-06,
+        "centered_logit_relative_residual": 1.4885882580797342e-06,
+        "probability_max_abs_residual": 4.879789933243117e-07,
+        "probability_relative_residual": 3.3009968773532725e-07,
+        "target_probabilities": [
+          0.8999997849338753,
+          0.8999998333767297,
+          0.9000000074763057,
+          0.8999999702922834,
+          0.8999996694834469,
+          0.8999995120210067
+        ],
+        "mean_target_nll": 0.10536074203126831,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "stored_preactivation_max_abs_residual": 7.516948372909837e-05,
+      "other_base_rows_unchanged": true,
+      "biases_and_lora_unchanged": true,
+      "row_update_frobenius_norm": 4023.3084281242764,
+      "relative_to_original_row": 2718.1170643267756,
+      "relative_to_original_full_physical_body": 205.49583332455697,
+      "relative_to_previous_four_row_scale": 2819.013713771593,
+      "reference_norms": [
+        1.4801821749795647,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    },
+    {
+      "choice": "largest_positive_head",
+      "row_index": 454,
+      "id": "largest_positive_head_float16",
+      "profile": "float16",
+      "status": "stored",
+      "stored_row_npz_key": "largest_positive_head_float16__stored_row",
+      "reloaded_f32_npz_key": "largest_positive_head_float16__reloaded_f32",
+      "original_f32_npz_key": "largest_positive_head__original_row_f32",
+      "original_f32_sha256": "7da4627ab29ebdfb706d4edf14f848d03a280791dc9a021603a5b786dc79677c",
+      "storage_dtype": "float16",
+      "row_shape": [
+        768
+      ],
+      "stored_row_bytes": 1536,
+      "stored_row_sha256": "f6866c21af28126872b6a904429ed7f22d745707a939e6f063993a80890d0b8e",
+      "reloaded_f32_sha256": "1d6253cc5b3b2328f766ee750bb1cc23877de524cd574a17b7242096cf6fdcf3",
+      "stored_finite": true,
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 0.013024985109055809,
+        "centered_logit_relative_residual": 0.003465462860449282,
+        "probability_max_abs_residual": 0.0013582947030549297,
+        "probability_relative_residual": 0.0008862977138023642,
+        "target_probabilities": [
+          0.9005348584844759,
+          0.900440931648079,
+          0.8999124942296514,
+          0.9000747090341107,
+          0.9008873071778138,
+          0.901358294703055
+        ],
+        "mean_target_nll": 0.10476665269123554,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "stored_preactivation_max_abs_residual": 0.702737180336257,
+      "other_base_rows_unchanged": true,
+      "biases_and_lora_unchanged": true,
+      "row_update_frobenius_norm": 4023.278121707152,
+      "relative_to_original_row": 2718.096589538174,
+      "relative_to_original_full_physical_body": 205.494285383962,
+      "relative_to_previous_four_row_scale": 2818.9924789577535,
+      "reference_norms": [
+        1.4801821749795647,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    },
+    {
+      "choice": "most_negative_head",
+      "row_index": 420,
+      "id": "most_negative_head_float32",
+      "profile": "float32",
+      "status": "stored",
+      "stored_row_npz_key": "most_negative_head_float32__stored_row",
+      "reloaded_f32_npz_key": "most_negative_head_float32__reloaded_f32",
+      "original_f32_npz_key": "most_negative_head__original_row_f32",
+      "original_f32_sha256": "ae53d5392217459f07be56f545090cbc4c30ec826e05b4d8643ee596cc8fbbf5",
+      "storage_dtype": "float32",
+      "row_shape": [
+        768
+      ],
+      "stored_row_bytes": 3072,
+      "stored_row_sha256": "5814518e0d803becf3ff9314ca282586b5d95639526b837f3dea50dc3db695bc",
+      "reloaded_f32_sha256": "5814518e0d803becf3ff9314ca282586b5d95639526b837f3dea50dc3db695bc",
+      "stored_finite": true,
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 2.83226213593224e-07,
+        "centered_logit_relative_residual": 7.123954549499221e-08,
+        "probability_max_abs_residual": 2.7603847874146936e-08,
+        "probability_relative_residual": 2.4873877209569033e-08,
+        "target_probabilities": [
+          0.8999999852256947,
+          0.8999999723961521,
+          0.8999999780305887,
+          0.8999999765475749,
+          0.8999999768695629,
+          0.9000000002108629
+        ],
+        "mean_target_nll": 0.10536053616144948,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "stored_preactivation_max_abs_residual": 4.393040654804281e-05,
+      "other_base_rows_unchanged": true,
+      "biases_and_lora_unchanged": true,
+      "row_update_frobenius_norm": 6383.482463846914,
+      "relative_to_original_row": 6435.525622665047,
+      "relative_to_original_full_physical_body": 326.04486378701216,
+      "relative_to_previous_four_row_scale": 4472.718144453695,
+      "reference_norms": [
+        0.9919131455813267,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    },
+    {
+      "choice": "most_negative_head",
+      "row_index": 420,
+      "id": "most_negative_head_float16",
+      "profile": "float16",
+      "status": "stored",
+      "stored_row_npz_key": "most_negative_head_float16__stored_row",
+      "reloaded_f32_npz_key": "most_negative_head_float16__reloaded_f32",
+      "original_f32_npz_key": "most_negative_head__original_row_f32",
+      "original_f32_sha256": "ae53d5392217459f07be56f545090cbc4c30ec826e05b4d8643ee596cc8fbbf5",
+      "storage_dtype": "float16",
+      "row_shape": [
+        768
+      ],
+      "stored_row_bytes": 1536,
+      "stored_row_sha256": "2d90db3470b8c2decf748383934fab30f49016783dd1e4f82bcb547eaca07dcf",
+      "reloaded_f32_sha256": "2a8fd84dac539562accdd112f7d49fb8028626da52dc7081a5008c438b613cdb",
+      "stored_finite": true,
+      "f64_metrics": {
+        "centered_logit_max_abs_residual": 0.01829537545526394,
+        "centered_logit_relative_residual": 0.00404746198292142,
+        "probability_max_abs_residual": 0.0008296593955198217,
+        "probability_relative_residual": 0.0005765401542156125,
+        "target_probabilities": [
+          0.9001477617131326,
+          0.9001167141744845,
+          0.8997430509035066,
+          0.8998685992878183,
+          0.9005409489366671,
+          0.9008296593955198
+        ],
+        "mean_target_nll": 0.10512975199896696,
+        "argmax_slots": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        "correct_groups": 6,
+        "group_count": 6
+      },
+      "stored_preactivation_max_abs_residual": 1.0917949824375492,
+      "other_base_rows_unchanged": true,
+      "biases_and_lora_unchanged": true,
+      "row_update_frobenius_norm": 6383.5374102681635,
+      "relative_to_original_row": 6435.581017052646,
+      "relative_to_original_full_physical_body": 326.04767024861576,
+      "relative_to_previous_four_row_scale": 4472.756643792683,
+      "reference_norms": [
+        0.9919131455813267,
+        19.578540172977252,
+        1.4272042766125614
+      ],
+      "radius_constraint": null
+    }
+  ],
+  "rank_guard_passed": true,
+  "rank_error": null,
+  "singular_values": [
+    169.61242161502926,
+    20.872023132747334,
+    2.390527104904283,
+    0.8654042409123948,
+    0.46826124023821913,
+    0.2762215490151439,
+    0.21157097218968213,
+    0.2028290301849729,
+    0.15136063202250122,
+    0.12873239525716637,
+    0.10313879605720691,
+    0.10029915583085873,
+    0.08640839792784787,
+    0.06961857639557682,
+    0.06603488182258149,
+    0.05756584001178537,
+    0.051385983649633586,
+    0.049051128218450826,
+    0.041545685724738775,
+    0.039814536005769605,
+    0.037145964825791904,
+    0.03586921764359968,
+    0.03220642407522634,
+    0.031528769174035555,
+    0.02976864971218543,
+    0.027689311590618847,
+    0.024677475285825694,
+    0.024130015773538262,
+    0.02329155989329212,
+    0.02126731501332813,
+    0.019751360830021943,
+    0.018884168752000302,
+    0.01760855223945978,
+    0.017529688390238496,
+    0.017356341658368347,
+    0.015325217482437656,
+    0.013889783025572448,
+    0.013112943647876357,
+    0.01252752612139102,
+    0.011704887919858319,
+    0.009604127194701814,
+    0.0075132524949840735
+  ],
+  "baseline_f64_metrics": {
+    "centered_logit_max_abs_residual": 5.197201180529874,
+    "centered_logit_relative_residual": 1.343656446025214,
+    "probability_max_abs_residual": 0.8915197591945568,
+    "probability_relative_residual": 1.0834260743655664,
+    "target_probabilities": [
+      0.05233982310753167,
+      0.06058002344232403,
+      0.13617211037676155,
+      0.10595800214132065,
+      0.020525813671075314,
+      0.008480240805443141
+    ],
+    "mean_target_nll": 3.108070734609479,
+    "argmax_slots": [
+      0,
+      1,
+      5,
+      1,
+      0,
+      6
+    ],
+    "correct_groups": 0,
+    "group_count": 6
+  },
+  "input_and_sources_unchanged": true,
+  "winner_selected": false,
+  "production_writes": 0,
+  "rounded_reference_is_not_exact_real_graph_bound": true,
+  "numpy": "2.4.1",
+  "scipy": "1.17.0",
+  "python": "3.14.4",
+  "cost": {
+    "wall_seconds_after_import": 0.0436269780038856,
+    "cpu_user_seconds": 0.12133999999999999,
+    "cpu_system_seconds": 0.022149,
+    "peak_rss_kib": 66056
+  }
+}
