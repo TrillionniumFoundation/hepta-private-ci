@@ -1,0 +1,108 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_ink_readout_v1
+fn path_peak_q24(in_x:readbuf,in_w:readbuf,in_y:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(in_x:readbuf,in_w:readbuf,in_y:mutbuf)
+  xl:usize = buffer.len(in_x)
+  wl:usize = buffer.len(in_w)
+  yl:usize = buffer.len(in_y)
+  sx:usize = const() {"value":2560}
+  sw:usize = const() {"value":276480}
+  sy:usize = const() {"value":8}
+  bx:bool = compare.eq(xl,sx)
+  bw:bool = compare.eq(wl,sw)
+  by:bool = compare.eq(yl,sy)
+  b1:bool = bool.and(bx,bw)
+  b2:bool = bool.and(b1,by)
+  neg:i64 = const() {"value":-1152921504606846976}
+  init_zero:usize = const() {"value":0}
+  branch b2 row(in_x,in_w,in_y,init_zero,neg) reject()
+block row(rx:readbuf,rw:readbuf,ry:mutbuf,base:usize,peak:i64)
+  limit:usize = const() {"value":276480}
+  more:bool = compare.lt(base,limit)
+  initial:usize = const() {"value":0}
+  sum0:i64 = const() {"value":0}
+  branch more product(rx,rw,ry,base,peak,initial,sum0) emit(ry,peak)
+block product(px:readbuf,pw:readbuf,py:mutbuf,pbase:usize,pp:i64,offset:usize,acc:i64)
+  at:usize = int.add.checked(pbase,offset)
+  xu:u64 = buffer.load.u64.le(px,offset)
+  wu:u64 = buffer.load.u64.le(pw,at)
+  xi:i64 = int.cast(xu) {"mode":"wrap"}
+  wi:i64 = int.cast(wu) {"mode":"wrap"}
+  term:i64 = int.mul.checked(xi,wi)
+  dot:i64 = int.add.checked(acc,term)
+  stride:usize = const() {"value":8}
+  next:usize = int.add.checked(offset,stride)
+  width:usize = const() {"value":2560}
+  inner:bool = compare.lt(next,width)
+  branch inner product(px,pw,py,pbase,pp,next,dot) complete(px,pw,py,pbase,pp,dot)
+block complete(cx:readbuf,cw:readbuf,cy:mutbuf,cb:usize,cp:i64,score:i64)
+  larger:bool = compare.gt(score,cp)
+  best:i64 = select(larger,score,cp)
+  step:usize = const() {"value":2560}
+  nextbase:usize = int.add.checked(cb,step)
+  jump row(cx,cw,cy,nextbase,best)
+block emit(ey:mutbuf,ep:i64)
+  outword:u64 = int.cast(ep) {"mode":"wrap"}
+  zero:usize = const() {"value":0}
+  _ = buffer.store.u64.le(ey,zero,outword)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
+fn digit_q48(v:readbuf,y:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(v:readbuf,y:mutbuf)
+  vl:usize = buffer.len(v)
+  yl:usize = buffer.len(y)
+  sv:usize = const() {"value":640}
+  sy:usize = const() {"value":88}
+  bv:bool = compare.eq(vl,sv)
+  by:bool = compare.eq(yl,sy)
+  both:bool = bool.and(bv,by)
+  init_neg:i64 = const() {"value":-1152921504606846976}
+  init_zero:usize = const() {"value":0}
+  branch both row(v,y,init_zero,init_zero,init_neg) reject()
+block row(rv:readbuf,ry:mutbuf,cls:usize,index:usize,top:i64)
+  limit:usize = const() {"value":10}
+  more:bool = compare.lt(cls,limit)
+  stride:usize = const() {"value":64}
+  base:usize = int.mul.checked(cls,stride)
+  endpos:usize = int.add.checked(base,stride)
+  neg:i64 = const() {"value":-1152921504606846976}
+  branch more path(rv,ry,cls,index,top,base,endpos,neg,neg) emit(ry,index)
+block path(pv:readbuf,py:mutbuf,pc:usize,pi:usize,pt:i64,off:usize,stop:usize,best:i64,second:i64)
+  word:u64 = buffer.load.u64.le(pv,off)
+  z:i64 = int.cast(word) {"mode":"wrap"}
+  replace:bool = compare.gt(z,best)
+  first:i64 = select(replace,z,best)
+  smaller:i64 = select(replace,best,z)
+  runner:bool = compare.gt(smaller,second)
+  nextsecond:i64 = select(runner,smaller,second)
+  eight:usize = const() {"value":8}
+  next:usize = int.add.checked(off,eight)
+  inner:bool = compare.lt(next,stop)
+  branch inner path(pv,py,pc,pi,pt,next,stop,first,nextsecond) score(pv,py,pc,pi,pt,first,nextsecond)
+block score(svbuf:readbuf,sybuf:mutbuf,sc:usize,si:usize,st:i64,a:i64,b:i64)
+  four:i64 = const() {"value":4}
+  weighted:i64 = int.mul.checked(a,four)
+  total:i64 = int.add.checked(weighted,b)
+  raw:u64 = int.cast(total) {"mode":"wrap"}
+  step:usize = const() {"value":8}
+  loc:usize = int.mul.checked(sc,step)
+  _ = buffer.store.u64.le(sybuf,loc,raw)
+  better:bool = compare.gt(total,st)
+  win:usize = select(better,sc,si)
+  updated:i64 = select(better,total,st)
+  one:usize = const() {"value":1}
+  later:usize = int.add.checked(sc,one)
+  jump row(svbuf,sybuf,later,win,updated)
+block emit(out:mutbuf,winner:usize)
+  offset:usize = const() {"value":80}
+  result:u64 = int.cast(winner) {"mode":"wrap"}
+  _ = buffer.store.u64.le(out,offset,result)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end

@@ -1,0 +1,108 @@
+{
+  "task": "PERC child head only, sklearn digits in original order",
+  "source": "TrillionniumFoundation/Hepta@632c7a928a762b2de842fed56f4d658ad07ff675",
+  "runtime": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "runner_sha256": "5d5236c4af77a694b73f02d9ab3eb896f8f9dac84afbc09c9c4752a7046d9c76"
+  },
+  "builds": {
+    "q24": {
+      "source_sha256": "719e413f5dbba5290ad4083946250c1eadab9c1bc6f2e4ba478fe74f366b3f07",
+      "core_sha256": "fb5056d4ab6bd5bf2c26f97999671f87550d399be133604b22a258035c06173f",
+      "object_sha256": "32cb4a828084dc2850de0952625da5a371d2326d6be2e09de0e323fcb2024072",
+      "compiler_sha256": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+      "shared_sha256": "6f019f943b1b1ef064cbc9475ba38d786786699d6ec7b38fca0a518f2d63cecc",
+      "elf_rebuild_equal": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+    },
+    "r50": {
+      "source_sha256": "71f82df339460e081d661d4cd6486bff3de66fce1c528f45adc3e54b3fb164e6",
+      "core_sha256": "3f07dbc2dc8092ba9b9f01c341ac0470d34106eea92029c4c25a2e3b93fbf975",
+      "object_sha256": "efc8fad1d4792d192be03ac95748c7f41da1a83e8eddc37b6139b9f5ab118cc4",
+      "compiler_sha256": "786dfaca2ead77b51873879d355ce8d1527f367cd1c362b1e13a24b9a066ef82",
+      "shared_sha256": "fb9a4d7078c8d34c856ebc77698e45b1e7009bdd62221ce80b66697cc7c1599e",
+      "elf_rebuild_equal": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "hepta.hia.program.direct-linux-x86_64-f32lifted-gemm2x128-sse2.v1"
+    }
+  },
+  "controls": {
+    "boundary_and_tie_cases": 5,
+    "rejected_without_write": 7
+  },
+  "identity": {
+    "preset": "0.1B",
+    "layers": 24,
+    "tensors_read": 194,
+    "skipped": [
+      "ink.weight"
+    ],
+    "parent_sha256": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+    "field_sha256": "e8f415c9fe5c5ad8dbbbdca45458267fbdf5c2a5cba630a694d2b804c79fa3f3",
+    "decoder_sha256": "0c46f72c9f7cb0b7e7754a5ef5fc19ea3de849b7a30b35d191486cfbdc24425d",
+    "inputs_sha256": "7fc00057e749a5ae66e1ac3d6d5f6b669abc89c70b950952a9714636146fc5e1",
+    "negative_inputs": 70986,
+    "negative_weights": 307601
+  },
+  "q24_native": {
+    "images": 1797,
+    "useful_signed_macs": 4968345600,
+    "path_calls": 143760,
+    "decision_calls": 1797,
+    "exact_path_peaks": 143760,
+    "exact_weighted_scores": 17970,
+    "exact_decisions": 1797,
+    "q24_bank_sha256": "937dd64eea3ea1ef8307334043565e361c3680ef7cf580f207a764746504067f",
+    "q48_output_sha256": "93a1144125dc61c84ebc855cfae899550ebd3e4833422644c0de4db7c3df920d",
+    "certified_vs_real_input_field": 1797,
+    "bound_max": 6.951528721543809e-07,
+    "gap_min": 5.167074723857468e-05,
+    "max_abs_vs_f32": 5.397888287461683e-07,
+    "changed_vs_f32": 0,
+    "max_abs_vs_f64": 1.3788888719723502e-07,
+    "changed_vs_f64": 0,
+    "correct": 1569,
+    "first_ten": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "r50_host_pool": {
+    "images": 10,
+    "calls": 255,
+    "exact_binary64_partials": 259200,
+    "useful_signed_macs": 27648000,
+    "padded_macs": 33177600,
+    "pooled_sha256": "eed5903d4275e168932a16af669e65469dbc6c53acbf1b64c097c4b736fd56ea",
+    "max_abs_vs_f32": 2.8693674525293034e-07,
+    "changed_vs_f32": 0,
+    "max_abs_vs_f64": 7.771561172376096e-16,
+    "changed_vs_f64": 0,
+    "correct": 9,
+    "first_ten": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "host_f32_correct": 1569,
+  "reference_label_sha256": "a3c91c262eddcf7ba8f0e37507c30284493c9b20412ffe4af30d536401f7ba21"
+}
