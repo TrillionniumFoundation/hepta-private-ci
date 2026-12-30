@@ -1,0 +1,568 @@
+{
+  "programs": {
+    "01": {
+      "source": "c06bb2a013f7c29b2b11bfb91a864af3ee38d82654daeb8faf9b9b81a9e1ff05",
+      "core": "836be804a041de3139c38da68e7f55a2f50fa7502df92b7b90657286a15161d2",
+      "elf": "c1126f3fcf4dd1ae80c2ee4b758d71df664ad80db0b97de83b05504ccebff42c",
+      "build": "bd20d6d0233550309d9602e84136fcf1da75db9dbb98c1264104c6307baef553",
+      "receipt": "70cde832802334e6d6ef7a0ae181ae5eea5d1aa7f4fef5d0d59176d5e4cd7485",
+      "checks": [
+        {
+          "kind": "core_admission",
+          "status": "proved",
+          "method": "core_admission",
+          "evidence": "7b47e2b220c8147e61b87bd9993efad79e4ad55e2ba9bc1ee77284a3488008b7"
+        },
+        {
+          "kind": "lowering_refinement",
+          "status": "unsupported",
+          "method": "canonical_lowering_unsupported",
+          "evidence": "8ae13597c2805c78c20b8194c9d27a746adb45d8f4291ffe91eef68a38f9dfb1"
+        },
+        {
+          "kind": "encoding_check",
+          "status": "proved",
+          "method": "complete_native_rederivation",
+          "evidence": "a946665cb3417d5c3c4f29fdc7e487a38cfc2945b6fa6fce36be5c4a1cd6609d"
+        },
+        {
+          "kind": "lowering_refinement",
+          "status": "unsupported",
+          "method": "independent_safe_core_machine_validation",
+          "evidence": "f8866d4f8a0aec42fe6da79824d007f4e36d77888a6f9ded2dce939e1af5e5c0"
+        }
+      ],
+      "adopted": false,
+      "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.mul.checked"
+    },
+    "02": {
+      "source": "41b36fd1f0a95ad6c6736265f519cc9c5cf45e11aeb9cde9c3ac608a14dcef14",
+      "core": "3fab9bfea8509c348239921eb8c4e035c0d1b57e28e4846ee399e5a91697cdc4",
+      "elf": "d95e32773f24776e57e619497fcf4c37a70d84d2bcb695a02694caeba31a36b9",
+      "build": "1b96bc34f0a9fd224e3d037f5caee2665d7e7e14478eb3f1b8d6439b70cf5f88",
+      "receipt": "16d18912cf9196aeceadbc8a472cbecd85d78591b0c7124ef9425799481808e0",
+      "checks": [
+        {
+          "kind": "core_admission",
+          "status": "proved",
+          "method": "core_admission",
+          "evidence": "78568ee9b47c03f6fdf2e767eea131c3175f5ea6ae3ad7cac3552e3ebeb0779b"
+        },
+        {
+          "kind": "encoding_check",
+          "status": "proved",
+          "method": "complete_native_rederivation",
+          "evidence": "7836b8252fbf0f94e9d26efb1607440fb702486443a9a376ce6a0ca16f7f1b18"
+        },
+        {
+          "kind": "lowering_refinement",
+          "status": "proved",
+          "method": "independent_safe_core_machine_validation",
+          "evidence": "407bc3b1f1e7a88074f6cb976eb4088a18c0e03154840776cb734b5d7f8bcb1c"
+        }
+      ],
+      "adopted": false,
+      "validation": {
+        "checker": "bb1c19e4c4f71555b2902d06c39bc0994142f9149bfc8675cc3dd13152f49160",
+        "method": "independent_safe_core_machine_validation",
+        "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+        "status": "proved",
+        "assumptions": [
+          "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+          "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+          "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+          "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+          "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+          "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+        ],
+        "unproved": [
+          {
+            "property": "complete_x86_hardware_refinement",
+            "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+            "status": "unproved"
+          },
+          {
+            "property": "whole_HIA_language_refinement",
+            "reason": "Only the declared finite Safe Core profile is admitted.",
+            "status": "unproved"
+          },
+          {
+            "property": "foreign_pointer_provenance_and_liveness",
+            "reason": "The synchronous caller supplies the live private allocation and stack.",
+            "status": "assumed"
+          },
+          {
+            "property": "concurrency_signals_faults_and_side_channels",
+            "reason": "These observations lie outside the sequential return/abort/byte model.",
+            "status": "unproved"
+          },
+          {
+            "property": "execution_authorization",
+            "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+            "status": "not_granted"
+          }
+        ],
+        "counts": {
+          "core_terminal_paths": 1,
+          "decoded_instructions": 53,
+          "machine_terminal_paths": 1,
+          "maximum_observed_stack_bytes": 200,
+          "symbolic_machine_steps": 51
+        },
+        "solver": {
+          "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+          "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+          "name": "Z3",
+          "version": "4.15.4"
+        },
+        "queries": 5
+      }
+    },
+    "03": {
+      "source": "22f2a24b5ff171c8c04d2fdacaabb400e5ce1f6e22e920db356d70061de1a244",
+      "core": "77c64ed3a9d169404f504804b1a852b34f1049a36942e7120d145c89191b21be",
+      "elf": "f2f498278667b36603a4892e2b412b96cf721f3e47b40afe227be2c186e9be79",
+      "build": "0f00fb76e4fa0466f18f47d98890376d969a1b49e62bbe4b686cbaceb05437ac",
+      "receipt": "a386df20f9c7477d61b50112adde42577de79f3868c2196acf54b90565bc5692",
+      "checks": [
+        {
+          "kind": "core_admission",
+          "status": "proved",
+          "method": "core_admission",
+          "evidence": "c7c9d95aa695f8ac2c12b1d220b20473e046e966389232055e936d317d6e7413"
+        },
+        {
+          "kind": "encoding_check",
+          "status": "proved",
+          "method": "complete_native_rederivation",
+          "evidence": "b4ce1d17ad1c6b5625b51ae2372ffab011c577ff22cbd87b1018ca05987a9d6e"
+        },
+        {
+          "kind": "lowering_refinement",
+          "status": "proved",
+          "method": "independent_safe_core_machine_validation",
+          "evidence": "a2988012a6104f8965ee46e96e3039814caa91380f2da457fbf397faa37b651c"
+        }
+      ],
+      "adopted": false,
+      "validation": {
+        "checker": "bb1c19e4c4f71555b2902d06c39bc0994142f9149bfc8675cc3dd13152f49160",
+        "method": "independent_safe_core_machine_validation",
+        "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+        "status": "proved",
+        "assumptions": [
+          "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+          "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+          "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+          "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+          "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+          "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+        ],
+        "unproved": [
+          {
+            "property": "complete_x86_hardware_refinement",
+            "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+            "status": "unproved"
+          },
+          {
+            "property": "whole_HIA_language_refinement",
+            "reason": "Only the declared finite Safe Core profile is admitted.",
+            "status": "unproved"
+          },
+          {
+            "property": "foreign_pointer_provenance_and_liveness",
+            "reason": "The synchronous caller supplies the live private allocation and stack.",
+            "status": "assumed"
+          },
+          {
+            "property": "concurrency_signals_faults_and_side_channels",
+            "reason": "These observations lie outside the sequential return/abort/byte model.",
+            "status": "unproved"
+          },
+          {
+            "property": "execution_authorization",
+            "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+            "status": "not_granted"
+          }
+        ],
+        "counts": {
+          "core_terminal_paths": 1,
+          "decoded_instructions": 51,
+          "machine_terminal_paths": 1,
+          "maximum_observed_stack_bytes": 200,
+          "symbolic_machine_steps": 49
+        },
+        "solver": {
+          "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+          "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+          "name": "Z3",
+          "version": "4.15.4"
+        },
+        "queries": 5
+      }
+    }
+  },
+  "core_equivalence": [
+    {
+      "claim": "core_admission",
+      "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+      "method": "core_admission",
+      "status": "proved"
+    },
+    {
+      "claim": "behavior_equivalence",
+      "domain": "explicit primitive v8/v9; scalar-only functions and CFG; checked/wrapping integer semantics; unchanged acyclic scalar calls",
+      "method": "compositional_scalar_effect",
+      "status": "proved"
+    }
+  ],
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "baseline": "02",
+  "candidate": "03",
+  "workload": "22c319cbda70ca925844fbd16e59efd2910d8d2315ab111f0ea713f28839230a",
+  "outcome": "unchanged",
+  "completed": true,
+  "measurements": "f532a21b928d21a8c84dc2656da1049b732a9d4d236d676ab637c6c5cdbeacb5",
+  "evaluation": "d259274144f8bfb65b36db73731c19d72c57589a02f506c1cfa3bd6fbddbd678",
+  "proof": "7647e69d96106db9002aab6f7147f895a7aa83f00680e03cd637c32ab55b1471",
+  "metric": "artifact_bytes",
+  "values": [
+    "13720",
+    "13720"
+  ],
+  "cases": [
+    {
+      "inputs": [
+        0,
+        0
+      ],
+      "base_native": [
+        25165824000000
+      ],
+      "base_vm": [
+        25165824000000
+      ],
+      "optimized_native": [
+        25165824000000
+      ],
+      "optimized_vm": [
+        25165824000000
+      ],
+      "base_ns": "8706",
+      "optimized_ns": "9183"
+    },
+    {
+      "inputs": [
+        0,
+        11
+      ],
+      "base_native": [
+        25165840500011
+      ],
+      "base_vm": [
+        25165840500011
+      ],
+      "optimized_native": [
+        25165840500011
+      ],
+      "optimized_vm": [
+        25165840500011
+      ],
+      "base_ns": "2203",
+      "optimized_ns": "2327"
+    },
+    {
+      "inputs": [
+        0,
+        12
+      ],
+      "base_native": [
+        25165842000012
+      ],
+      "base_vm": [
+        25165842000012
+      ],
+      "optimized_native": [
+        25165842000012
+      ],
+      "optimized_vm": [
+        25165842000012
+      ],
+      "base_ns": "1721",
+      "optimized_ns": "1789"
+    },
+    {
+      "inputs": [
+        2,
+        9
+      ],
+      "base_native": [
+        25165834500009
+      ],
+      "base_vm": [
+        25165834500009
+      ],
+      "optimized_native": [
+        25165834500009
+      ],
+      "optimized_vm": [
+        25165834500009
+      ],
+      "base_ns": "1631",
+      "optimized_ns": "1609"
+    },
+    {
+      "inputs": [
+        0,
+        16777216
+      ],
+      "base_native": [
+        50331664777216
+      ],
+      "base_vm": [
+        50331664777216
+      ],
+      "optimized_native": [
+        50331664777216
+      ],
+      "optimized_vm": [
+        50331664777216
+      ],
+      "base_ns": "1684",
+      "optimized_ns": "1824"
+    },
+    {
+      "inputs": [
+        16777216,
+        0
+      ],
+      "base_native": [
+        0
+      ],
+      "base_vm": [
+        0
+      ],
+      "optimized_native": [
+        0
+      ],
+      "optimized_vm": [
+        0
+      ],
+      "base_ns": "1697",
+      "optimized_ns": "1672"
+    },
+    {
+      "inputs": [
+        16777216,
+        16777204
+      ],
+      "base_native": [
+        25165822777204
+      ],
+      "base_vm": [
+        25165822777204
+      ],
+      "optimized_native": [
+        25165822777204
+      ],
+      "optimized_vm": [
+        25165822777204
+      ],
+      "base_ns": "1631",
+      "optimized_ns": "1663"
+    },
+    {
+      "inputs": [
+        16777216,
+        16777216
+      ],
+      "base_native": [
+        25165840777216
+      ],
+      "base_vm": [
+        25165840777216
+      ],
+      "optimized_native": [
+        25165840777216
+      ],
+      "optimized_vm": [
+        25165840777216
+      ],
+      "base_ns": "1585",
+      "optimized_ns": "1603"
+    },
+    {
+      "inputs": [
+        8388608,
+        8388608
+      ],
+      "base_native": [
+        25165832388608
+      ],
+      "base_vm": [
+        25165832388608
+      ],
+      "optimized_native": [
+        25165832388608
+      ],
+      "optimized_vm": [
+        25165832388608
+      ],
+      "base_ns": "3478",
+      "optimized_ns": "1634"
+    },
+    {
+      "inputs": [
+        8388610,
+        8388605
+      ],
+      "base_native": [
+        25165824888605
+      ],
+      "base_vm": [
+        25165824888605
+      ],
+      "optimized_native": [
+        25165824888605
+      ],
+      "optimized_vm": [
+        25165824888605
+      ],
+      "base_ns": "2889",
+      "optimized_ns": "1595"
+    },
+    {
+      "inputs": [
+        8388605,
+        8388610
+      ],
+      "base_native": [
+        25165839888610
+      ],
+      "base_vm": [
+        25165839888610
+      ],
+      "optimized_native": [
+        25165839888610
+      ],
+      "optimized_vm": [
+        25165839888610
+      ],
+      "base_ns": "1888",
+      "optimized_ns": "1585"
+    },
+    {
+      "inputs": [
+        1024,
+        1024
+      ],
+      "base_native": [
+        25165824001024
+      ],
+      "base_vm": [
+        25165824001024
+      ],
+      "optimized_native": [
+        25165824001024
+      ],
+      "optimized_vm": [
+        25165824001024
+      ],
+      "base_ns": "1633",
+      "optimized_ns": "1594"
+    },
+    {
+      "inputs": [
+        1,
+        1
+      ],
+      "base_native": [
+        25165824000001
+      ],
+      "base_vm": [
+        25165824000001
+      ],
+      "optimized_native": [
+        25165824000001
+      ],
+      "optimized_vm": [
+        25165824000001
+      ],
+      "base_ns": "1601",
+      "optimized_ns": "1580"
+    },
+    {
+      "inputs": [
+        32,
+        28
+      ],
+      "base_native": [
+        25165818000028
+      ],
+      "base_vm": [
+        25165818000028
+      ],
+      "optimized_native": [
+        25165818000028
+      ],
+      "optimized_vm": [
+        25165818000028
+      ],
+      "base_ns": "1584",
+      "optimized_ns": "1570"
+    },
+    {
+      "inputs": [
+        4816280,
+        4816289
+      ],
+      "base_native": [
+        25165842316289
+      ],
+      "base_vm": [
+        25165842316289
+      ],
+      "optimized_native": [
+        25165842316289
+      ],
+      "optimized_vm": [
+        25165842316289
+      ],
+      "base_ns": "1606",
+      "optimized_ns": "1589"
+    }
+  ]
+}

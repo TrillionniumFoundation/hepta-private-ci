@@ -1,0 +1,11 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_temporal
+fn temporal_lane(previous:u64,current:u64) -> (u64) effects() entry(entry)
+block entry(previous:u64,current:u64)
+  one:u64 = const() {"value":16777216}
+  old_weight:u64 = const() {"value":1500000}
+  complement:u64 = int.sub.wrap(one,previous)
+  together:u64 = int.add.wrap(complement,current)
+  shift:u64 = int.mul.wrap(together,old_weight)
+  numerator:u64 = int.add.wrap(shift,current)
+  ret(numerator)
+end

@@ -1,0 +1,254 @@
+{
+ "backend": "hia-asm.v1-locked-subset-interpreter",
+ "boundaries": [
+  {
+   "constant_fragmented_also": true,
+   "eps": 0,
+   "first_negative_scaled_slack": -166146674502722239739520,
+   "first_uncovered": 1572,
+   "last": 1571,
+   "minimum_scaled_slack": 189094719587003424666990,
+   "verified_times": 1571
+  },
+  {
+   "constant_fragmented_also": true,
+   "eps": 1,
+   "first_negative_scaled_slack": -50609083233649135758162,
+   "first_uncovered": 1181,
+   "last": 1180,
+   "minimum_scaled_slack": 216276398267256876158880,
+   "verified_times": 1180
+  },
+  {
+   "constant_fragmented_also": true,
+   "eps": 2,
+   "first_negative_scaled_slack": -18790354459785229662270,
+   "first_uncovered": 565,
+   "last": 564,
+   "minimum_scaled_slack": 108778239003352149264960,
+   "verified_times": 564
+  }
+ ],
+ "challenge_hia_calls": 6400,
+ "program": "c68340f29a3d3fd48420b652bb6e7d0f6f8c0442683351b30eb1388ac6118322",
+ "protocol": "f0ab2427c5fb3a832a03c2b611a77f92054b27486ae84043a1c25e773b99506f",
+ "service_actions": 0,
+ "suites": {
+  "clock": {
+   "arms": {
+    "candidate_correct_by_assumption": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified": {
+     "abstain": 478,
+     "correct": 290,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified_and_raw": {
+     "abstain": 694,
+     "correct": 74,
+     "total": 768,
+     "wrong": 0
+    },
+    "instant": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "raw": {
+     "abstain": 2,
+     "correct": 109,
+     "total": 768,
+     "wrong": 657
+    },
+    "raw_risk_controlled": {
+     "abstain": 10,
+     "correct": 109,
+     "total": 768,
+     "wrong": 649
+    }
+   },
+   "exact_time_single_within_guarantee": 125,
+   "minimum_hia_gap": 3,
+   "minimum_signed_gap": 10777212
+  },
+  "hidden": {
+   "arms": {
+    "candidate_correct_by_assumption": {
+     "abstain": 0,
+     "correct": 0,
+     "total": 0,
+     "wrong": 0
+    },
+    "certified": {
+     "abstain": 757,
+     "correct": 11,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified_and_raw": {
+     "abstain": 766,
+     "correct": 2,
+     "total": 768,
+     "wrong": 0
+    },
+    "instant": {
+     "abstain": 655,
+     "correct": 61,
+     "total": 768,
+     "wrong": 52
+    },
+    "raw": {
+     "abstain": 1,
+     "correct": 178,
+     "total": 768,
+     "wrong": 589
+    },
+    "raw_risk_controlled": {
+     "abstain": 1,
+     "correct": 178,
+     "total": 768,
+     "wrong": 589
+    }
+   },
+   "exact_time_single_within_guarantee": 0,
+   "minimum_hia_gap": null,
+   "minimum_signed_gap": null
+  },
+  "pairs": {
+   "arms": {
+    "candidate_correct_by_assumption": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified": {
+     "abstain": 224,
+     "correct": 544,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified_and_raw": {
+     "abstain": 672,
+     "correct": 96,
+     "total": 768,
+     "wrong": 0
+    },
+    "instant": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "raw": {
+     "abstain": 56,
+     "correct": 208,
+     "total": 768,
+     "wrong": 504
+    },
+    "raw_risk_controlled": {
+     "abstain": 56,
+     "correct": 208,
+     "total": 768,
+     "wrong": 504
+    }
+   },
+   "exact_time_single_within_guarantee": 448,
+   "minimum_hia_gap": 3,
+   "minimum_signed_gap": 16500011
+  },
+  "shocks": {
+   "arms": {
+    "candidate_correct_by_assumption": {
+     "abstain": 0,
+     "correct": 512,
+     "total": 512,
+     "wrong": 0
+    },
+    "certified": {
+     "abstain": 0,
+     "correct": 512,
+     "total": 512,
+     "wrong": 0
+    },
+    "certified_and_raw": {
+     "abstain": 440,
+     "correct": 72,
+     "total": 512,
+     "wrong": 0
+    },
+    "instant": {
+     "abstain": 0,
+     "correct": 512,
+     "total": 512,
+     "wrong": 0
+    },
+    "raw": {
+     "abstain": 29,
+     "correct": 73,
+     "total": 512,
+     "wrong": 410
+    },
+    "raw_risk_controlled": {
+     "abstain": 30,
+     "correct": 72,
+     "total": 512,
+     "wrong": 410
+    }
+   },
+   "exact_time_single_within_guarantee": 512,
+   "minimum_hia_gap": 1,
+   "minimum_signed_gap": 2820631
+  },
+  "uniform": {
+   "arms": {
+    "candidate_correct_by_assumption": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified": {
+     "abstain": 707,
+     "correct": 61,
+     "total": 768,
+     "wrong": 0
+    },
+    "certified_and_raw": {
+     "abstain": 742,
+     "correct": 26,
+     "total": 768,
+     "wrong": 0
+    },
+    "instant": {
+     "abstain": 0,
+     "correct": 768,
+     "total": 768,
+     "wrong": 0
+    },
+    "raw": {
+     "abstain": 0,
+     "correct": 661,
+     "total": 768,
+     "wrong": 107
+    },
+    "raw_risk_controlled": {
+     "abstain": 0,
+     "correct": 661,
+     "total": 768,
+     "wrong": 107
+    }
+   },
+   "exact_time_single_within_guarantee": 0,
+   "minimum_hia_gap": 3,
+   "minimum_signed_gap": 13777212
+  }
+ },
+ "total_hia_calls": 9715
+}

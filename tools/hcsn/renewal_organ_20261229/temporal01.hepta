@@ -1,0 +1,14 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_temporal
+fn temporal_lane(previous:u64,current:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,current:u64)
+  one:u64 = const() {"value":16777216}
+  old_weight:u64 = const() {"value":1500000}
+  new_weight:u64 = const() {"value":1500001}
+  divisor:u64 = const() {"value":4194304}
+  complement:u64 = int.sub.checked(one,previous)
+  old_term:u64 = int.mul.checked(complement,old_weight)
+  new_term:u64 = int.mul.checked(current,new_weight)
+  numerator:u64 = int.add.checked(old_term,new_term)
+  score:u64 = int.div.checked(numerator,divisor)
+  ret(score)
+end
