@@ -111,7 +111,7 @@ def main():
         if name in {"hx_renewal", "hx_opposed", "analytic_target", "renewal_risk", "positive_weight_q48"}:
             passed = passed and payload.get("all_checks_passed") is True
         if name == "theta_memory":
-            passed = passed and payload.get("checked") == payload.get("passed") == 42
+            passed = passed and payload.get("checked") == payload.get("passed") == 45
         if name == "analytic_target":
             passed = passed and payload.get("checked") == payload.get("passed") == 41
         if name == "renewal_risk":
