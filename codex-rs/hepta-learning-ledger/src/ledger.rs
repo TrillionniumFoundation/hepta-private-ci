@@ -1161,7 +1161,11 @@ fn require_digest(digest: Digest32, label: &'static str) -> Result<(), LedgerErr
 fn normalize_event(event: &mut LedgerEvent) -> Result<(), LedgerError> {
     match event {
         LedgerEvent::RetrievalAssignment(assignment) => {
-            if assignment.enumerated_candidate_digests.len() > MAX_RETRIEVAL_CANDIDATES {
+            if assignment.enumerated_candidate_digests.len() > MAX_RETRIEVAL_CANDIDATES
+                || assignment.legal_candidate_indices.len() > MAX_RETRIEVAL_CANDIDATES
+                || assignment.selected_candidate_indices.len() > MAX_RETRIEVAL_SELECTED
+                || assignment.delivered_candidate_indices.len() > MAX_RETRIEVAL_SELECTED
+            {
                 return Err(LedgerError::RetrievalCandidateLimitExceeded);
             }
             // Every index refers to an identity, not its pre-normalization slot.

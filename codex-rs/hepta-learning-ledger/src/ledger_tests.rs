@@ -773,3 +773,138 @@ fn indexed_active_reads_match_scan_after_growth_revocation_and_replay() {
     must(legacy.append(LedgerEvent::Decision(decision())));
     assert!(must(legacy.active_authenticated_decision(&id("episode-1"))).is_none());
 }
+
+fn retrieval_assignment_for_normalization(count: usize) -> crate::RetrievalAssignmentFact {
+    let mut enumerated_candidate_digests = (0..count)
+        .map(|index| Digest32::of_bytes(&must(u32::try_from(index)).to_be_bytes()))
+        .collect::<Vec<_>>();
+    enumerated_candidate_digests.sort_unstable();
+    let legal_candidate_indices = (0..must(u32::try_from(count))).collect::<Vec<_>>();
+    let selected_candidate_indices = legal_candidate_indices
+        .iter()
+        .take(super::MAX_RETRIEVAL_SELECTED)
+        .copied()
+        .collect::<Vec<_>>();
+    crate::RetrievalAssignmentFact {
+        record_id: id("record-retrieval-normalization"),
+        episode_id: id("episode-retrieval-normalization"),
+        cue_digest: Digest32::of_bytes(b"cue"),
+        policy_digest: Digest32::of_bytes(b"retrieval-policy"),
+        source_completeness_digest: Digest32::of_bytes(b"source-completeness"),
+        candidate_union_digest: Digest32::of_bytes(b"candidate-union"),
+        recall_packet_digest: Digest32::of_bytes(b"recall-packet"),
+        enumerated_candidate_digests,
+        legal_candidate_indices,
+        delivered_candidate_indices: selected_candidate_indices.clone(),
+        selected_candidate_indices,
+        context_exposed: true,
+        published_context_digest: Some(Digest32::of_bytes(b"published-context")),
+        omitted_by_policy_limits: 0,
+        assignment_propensity: ProbabilityQ32::ONE,
+        downstream_policy_digest: Some(Digest32::of_bytes(b"downstream-policy")),
+        delivery_propensity: ProbabilityQ32::ONE,
+        completeness: CandidateSetCompleteness::Complete,
+        support_digest: Digest32::of_bytes(b"retrieval-support"),
+    }
+}
+
+fn assert_retrieval_index_cap_precedes_normalization(
+    select_indices: fn(&mut crate::RetrievalAssignmentFact) -> &mut Vec<u32>,
+    cap: usize,
+) {
+    // Both an otherwise in-range repeated index and an invalid first index
+    // must hit the count gate before remapping, sorting or duplicate checks.
+    for first_index in [0, u32::MAX] {
+        let mut fact = retrieval_assignment_for_normalization(/*count*/ 3);
+        fact.enumerated_candidate_digests.reverse();
+        *select_indices(&mut fact) = vec![first_index; cap + 1];
+        let mut event = LedgerEvent::RetrievalAssignment(fact);
+        let original = event.clone();
+
+        assert_eq!(
+            super::normalize_event(&mut event),
+            Err(LedgerError::RetrievalCandidateLimitExceeded)
+        );
+        assert_eq!(event, original);
+
+        let mut ledger = LearningLedger::new();
+        let before = ledger.snapshot();
+        assert_eq!(
+            ledger.append(event),
+            Err(LedgerError::RetrievalCandidateLimitExceeded)
+        );
+        assert_eq!(ledger.snapshot(), before);
+    }
+}
+
+#[test]
+fn retrieval_legal_index_cap_precedes_normalization() {
+    assert_retrieval_index_cap_precedes_normalization(
+        |fact| &mut fact.legal_candidate_indices,
+        super::MAX_RETRIEVAL_CANDIDATES,
+    );
+}
+
+#[test]
+fn retrieval_selected_index_cap_precedes_normalization() {
+    assert_retrieval_index_cap_precedes_normalization(
+        |fact| &mut fact.selected_candidate_indices,
+        super::MAX_RETRIEVAL_SELECTED,
+    );
+}
+
+#[test]
+fn retrieval_delivered_index_cap_precedes_normalization() {
+    assert_retrieval_index_cap_precedes_normalization(
+        |fact| &mut fact.delivered_candidate_indices,
+        super::MAX_RETRIEVAL_SELECTED,
+    );
+}
+
+#[test]
+fn retrieval_limit_boundary_preserves_canonical_bytes_digest_and_replay() {
+    let canonical = LedgerEvent::RetrievalAssignment(retrieval_assignment_for_normalization(
+        super::MAX_RETRIEVAL_CANDIDATES,
+    ));
+    let expected_bytes = super::encode_event(&canonical);
+    let expected_digest = super::digest_event(&canonical);
+    let mut permuted = canonical.clone();
+    let LedgerEvent::RetrievalAssignment(fact) = &mut permuted else {
+        panic!("retrieval assignment");
+    };
+    let last = must(u32::try_from(fact.enumerated_candidate_digests.len() - 1));
+    fact.enumerated_candidate_digests.reverse();
+    for indices in [
+        &mut fact.legal_candidate_indices,
+        &mut fact.selected_candidate_indices,
+        &mut fact.delivered_candidate_indices,
+    ] {
+        for index in indices.iter_mut() {
+            *index = last - *index;
+        }
+        indices.reverse();
+    }
+    let mut normalized = permuted.clone();
+    must(super::normalize_event(&mut normalized));
+    assert_eq!(normalized, canonical);
+
+    let mut canonical_ledger = LearningLedger::new();
+    let expected_receipt = must(canonical_ledger.append(canonical.clone()));
+    let mut permuted_ledger = LearningLedger::new();
+    let actual_receipt = must(permuted_ledger.append(permuted));
+    assert_eq!(actual_receipt, expected_receipt);
+    assert_eq!(actual_receipt.event_digest, expected_digest);
+    assert_eq!(
+        super::encode_event(&permuted_ledger.records()[0].event),
+        expected_bytes
+    );
+    assert_eq!(permuted_ledger.snapshot(), canonical_ledger.snapshot());
+
+    let before_replay = permuted_ledger.snapshot();
+    let mut expected_replay = actual_receipt;
+    expected_replay.disposition = AppendDisposition::IdempotentReplay;
+    assert_eq!(must(permuted_ledger.append(canonical)), expected_replay);
+    assert_eq!(permuted_ledger.snapshot(), before_replay);
+    let reopened = must(LearningLedger::from_snapshot(before_replay.clone()));
+    assert_eq!(reopened.snapshot(), before_replay);
+}
