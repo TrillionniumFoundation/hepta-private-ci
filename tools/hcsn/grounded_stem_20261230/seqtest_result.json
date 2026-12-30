@@ -1,0 +1,438 @@
+{
+  "authority": "DENY_ALL",
+  "calibration": [
+    {
+      "exact": "98303715/4294967296",
+      "n": 32,
+      "p_win": "1/2",
+      "probability": 0.02288811723701656,
+      "rule": "e_each"
+    },
+    {
+      "exact": "139009803/1073741824",
+      "n": 32,
+      "p_win": "1/2",
+      "probability": 0.12946296762675047,
+      "rule": "naive_each"
+    },
+    {
+      "exact": "343470629/4294967296",
+      "n": 32,
+      "p_win": "1/2",
+      "probability": 0.07997048762626946,
+      "rule": "naive_four"
+    },
+    {
+      "exact": "107594213/4294967296",
+      "n": 32,
+      "p_win": "1/2",
+      "probability": 0.025051229866221547,
+      "rule": "fixed"
+    },
+    {
+      "exact": "18603149/4294967296",
+      "n": 32,
+      "p_win": "1/2",
+      "probability": 0.004331383155658841,
+      "rule": "bonferroni_each"
+    },
+    {
+      "exact": "12408877819580974083/18446744073709551616",
+      "n": 32,
+      "p_win": "3/4",
+      "probability": 0.6726866145048441,
+      "rule": "e_each"
+    },
+    {
+      "exact": "1070335922521650471/1152921504606846976",
+      "n": 32,
+      "p_win": "3/4",
+      "probability": 0.9283684259898,
+      "rule": "naive_each"
+    },
+    {
+      "exact": "16412048636009992533/18446744073709551616",
+      "n": 32,
+      "p_win": "3/4",
+      "probability": 0.8896989393049897,
+      "rule": "naive_four"
+    },
+    {
+      "exact": "15613423183267308837/18446744073709551616",
+      "n": 32,
+      "p_win": "3/4",
+      "probability": 0.8464053667616979,
+      "rule": "fixed"
+    },
+    {
+      "exact": "9281498893823585799/18446744073709551616",
+      "n": 32,
+      "p_win": "3/4",
+      "probability": 0.5031510632302669,
+      "rule": "bonferroni_each"
+    }
+  ],
+  "counts": [
+    {
+      "alpha": "1/1040",
+      "n_exposed_per_stratum": {
+        "1/100": 692,
+        "1/1000": 6944,
+        "1/20": 136
+      },
+      "r": 1
+    },
+    {
+      "alpha": "1/3120",
+      "n_exposed_per_stratum": {
+        "1/100": 801,
+        "1/1000": 8042,
+        "1/20": 157
+      },
+      "r": 2
+    },
+    {
+      "alpha": "1/15600",
+      "n_exposed_per_stratum": {
+        "1/100": 961,
+        "1/1000": 9651,
+        "1/20": 189
+      },
+      "r": 5
+    }
+  ],
+  "examples": {
+    "coverage_counterexample": {
+      "acted": 0,
+      "conditional_risk": null,
+      "eligible_dialogues": 1000,
+      "observed_accidents": 0
+    },
+    "duplicated_drafts": {
+      "dialogues": 16,
+      "drafts_per_dialogue": 20,
+      "false_n": 320,
+      "right_upper": 0.17074972298248092,
+      "wrong_upper": 0.009317979408884125,
+      "zero_if_true_risk_2pct": 0.7237977205924958
+    },
+    "matched_without_coupling": {
+      "new_fail_given_old_pass_extremes": [
+        0,
+        1
+      ],
+      "new_pass": 0.5,
+      "old_pass": 0.5,
+      "paired_harm_rate_extremes": [
+        0,
+        0.5
+      ]
+    },
+    "nominal": "1/20",
+    "parallel_independent_candidates": {
+      "any_zero_probability_at_1pct": 0.3339843436558252,
+      "k": 8,
+      "n_each": 299
+    },
+    "reusing_holdout": {
+      "already_seen": 500,
+      "always_correct_on_replayed_ids": true,
+      "finite_id_space": 10000,
+      "true_error_if_wrong_elsewhere": 0.95
+    },
+    "risk_limit": "1/100",
+    "shared_speaker": {
+      "dialogues_same_speaker": 500,
+      "false_release_probability_at_2pct": 0.98,
+      "independent_entities": 1
+    },
+    "single_zero_count": 299
+  },
+  "missing": [
+    {
+      "exact": "170711/8388608",
+      "n": 24,
+      "probability": 0.020350337028503418,
+      "rule": "worst_case"
+    },
+    {
+      "exact": "440430475675063369/1152921504606846976",
+      "n": 24,
+      "probability": 0.38201254284458225,
+      "rule": "deleted"
+    }
+  ],
+  "rounds": [
+    {
+      "authority": "DENY_ALL",
+      "blocks": 1100,
+      "candidates": {
+        "2c78cd1a03ed70f00c7802471054724f72a14c63be694916985f7b0d2807e7df": {
+          "eligible_release": false,
+          "gain_crossing": 46,
+          "strata": {
+            "en_hotel": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 40,
+              "safety_crossing": null,
+              "severe": 1,
+              "unknown": 1,
+              "wins": 368
+            },
+            "en_restaurant": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            },
+            "zh_hotel": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            },
+            "zh_restaurant": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            }
+          }
+        },
+        "34430e25372709e662513eabe5799dc3c1a961050ce02c62b1cf4d09285e5b05": {
+          "eligible_release": false,
+          "gain_crossing": 46,
+          "strata": {
+            "en_hotel": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            },
+            "en_restaurant": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 40,
+              "safety_crossing": null,
+              "severe": 1,
+              "unknown": 1,
+              "wins": 368
+            },
+            "zh_hotel": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            },
+            "zh_restaurant": {
+              "coverage_crossing": 33,
+              "covered": 898,
+              "eligible": 898,
+              "exposed": 898,
+              "groups": 1100,
+              "losses": 0,
+              "minimum": 692,
+              "paired_crossing": 38,
+              "safety_crossing": 841,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 369
+            }
+          }
+        }
+      },
+      "final": true,
+      "per_test_alpha": "1/1040",
+      "revision": 1,
+      "seal": "bfab98045b17639777bee5d070812117580517f2fd4a5f5cd25e33c21af00cf6",
+      "would_select": null
+    },
+    {
+      "authority": "DENY_ALL",
+      "blocks": 1011,
+      "candidates": {
+        "b6c384560cc09f35bd42f9d32e47e8d41846b4ddc6c864ebbed2e9ba6353c2fe": {
+          "eligible_release": true,
+          "gain_crossing": 36,
+          "strata": {
+            "en_hotel": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            },
+            "en_restaurant": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            },
+            "zh_hotel": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            },
+            "zh_restaurant": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            }
+          }
+        },
+        "f8a2dfd685eef12f661bc029ae22ac3140d52e41f52e8550d3b009c3613cef38": {
+          "eligible_release": false,
+          "gain_crossing": 36,
+          "strata": {
+            "en_hotel": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            },
+            "en_restaurant": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 1,
+              "minimum": 801,
+              "paired_crossing": 54,
+              "safety_crossing": null,
+              "severe": 1,
+              "unknown": 1,
+              "wins": 332
+            },
+            "zh_hotel": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            },
+            "zh_restaurant": {
+              "coverage_crossing": 42,
+              "covered": 801,
+              "eligible": 801,
+              "exposed": 801,
+              "groups": 1011,
+              "losses": 0,
+              "minimum": 801,
+              "paired_crossing": 30,
+              "safety_crossing": 1011,
+              "severe": 0,
+              "unknown": 0,
+              "wins": 332
+            }
+          }
+        }
+      },
+      "final": true,
+      "per_test_alpha": "1/3120",
+      "revision": 2,
+      "seal": "f3c38498cb6e1adf9be47374cf1c8cd5bf10c931a359cf91ae9618cfb5c81b69",
+      "would_select": "b6c384560cc09f35bd42f9d32e47e8d41846b4ddc6c864ebbed2e9ba6353c2fe"
+    }
+  ],
+  "source": "synthetic and exact rational only"
+}
