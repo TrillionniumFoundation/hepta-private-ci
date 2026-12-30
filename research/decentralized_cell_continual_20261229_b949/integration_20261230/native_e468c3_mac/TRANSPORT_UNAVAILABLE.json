@@ -1,0 +1,35 @@
+{
+  "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "observed_tool": "host_health",
+  "host": "mac",
+  "native_queue_idempotency_key": "b949-round6-e468-native-six-stage-queue-20261230",
+  "native_job_identity": null,
+  "raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry."
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "type": "http_error",
+        "code": 404,
+        "message": "Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+        "payload": {
+          "error": {
+            "message": "Tunnel-client did not poll after this request was enqueued. Ensure tunnel-client is running and connected, then retry.",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": "tunnel_client_not_connected"
+          }
+        },
+        "url": "https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6b166b7780ac819184255aac0bf47d5c"
+      }
+    },
+    "isError": true
+  },
+  "interpretation": "Configured tool tunnel is unavailable; this proves neither that the earlier native request ran nor that it failed. Keep the same identity for recovery."
+}
