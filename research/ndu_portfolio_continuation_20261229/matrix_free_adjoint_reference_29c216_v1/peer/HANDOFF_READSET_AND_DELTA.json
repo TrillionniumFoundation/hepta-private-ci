@@ -1,0 +1,316 @@
+{
+  "schema": "ndu.matrix-free-reference.independent-source-readset.v1",
+  "source_only": true,
+  "actual": null,
+  "implementation": {
+    "required_import_filename": "matrix_free_adjoint.py",
+    "git_blob_sha": "7efd3b17d60aa1a4d2ea1374c9028442e48703a9",
+    "bytes": 11316,
+    "lines": 314,
+    "full_semantic_read": true,
+    "functions": [
+      {
+        "line": 16,
+        "text": "def integer(value, name, low=0, high=MAX_COUNT):"
+      },
+      {
+        "line": 22,
+        "text": "def exact(value, name):"
+      },
+      {
+        "line": 28,
+        "text": "def vector(values, size, name):"
+      },
+      {
+        "line": 35,
+        "text": "class Row:"
+      },
+      {
+        "line": 42,
+        "text": "class Layer:"
+      },
+      {
+        "line": 51,
+        "text": "class Graph:"
+      },
+      {
+        "line": 60,
+        "text": "    def __init__(self, rows, kappa):"
+      },
+      {
+        "line": 131,
+        "text": "def prepare(rows, kappa):"
+      },
+      {
+        "line": 141,
+        "text": "def require_graph(graph):"
+      },
+      {
+        "line": 146,
+        "text": "def probability_seed(graph, nu):"
+      },
+      {
+        "line": 154,
+        "text": "def propagation_constant(graph):"
+      },
+      {
+        "line": 159,
+        "text": "def _action(graph, values):"
+      },
+      {
+        "line": 168,
+        "text": "def transpose_action(graph, values):"
+      },
+      {
+        "line": 173,
+        "text": "def _residual(graph, seed, candidate):"
+      },
+      {
+        "line": 178,
+        "text": "def true_residual(graph, nu, candidate):"
+      },
+      {
+        "line": 184,
+        "text": "class LayerTrace:"
+      },
+      {
+        "line": 194,
+        "text": "class Steps:"
+      },
+      {
+        "line": 209,
+        "text": "class Result:"
+      },
+      {
+        "line": 223,
+        "text": "def solve(graph, nu, n):"
+      },
+      {
+        "line": 283,
+        "text": "def arbitrary_candidate_error_bound(graph, nu, candidate):"
+      },
+      {
+        "line": 290,
+        "text": "def gradient_error_bounds(result, B_b):"
+      },
+      {
+        "line": 301,
+        "text": "def contract_vjp(result, callback: Callable, parameter_count):"
+      }
+    ]
+  },
+  "self_check": {
+    "filename": "self_check.py",
+    "git_blob_sha": "4a34c446d78951cde9de87378ecde1c7eef44d34",
+    "bytes": 18485,
+    "lines": 383,
+    "full_semantic_read": true,
+    "functions": [
+      {
+        "line": 18,
+        "text": "def ensure(condition, label):"
+      },
+      {
+        "line": 25,
+        "text": "def wire(value):"
+      },
+      {
+        "line": 41,
+        "text": "def dense_from_raw(rows):"
+      },
+      {
+        "line": 50,
+        "text": "def transpose(matrix):"
+      },
+      {
+        "line": 54,
+        "text": "def identity_minus(matrix):"
+      },
+      {
+        "line": 59,
+        "text": "def dense_solve(matrix, rhs):"
+      },
+      {
+        "line": 80,
+        "text": "def dense_action(matrix, values):"
+      },
+      {
+        "line": 84,
+        "text": "def dense_layer_iteration(matrix, rows, nu, n):"
+      },
+      {
+        "line": 108,
+        "text": "def examples():"
+      },
+      {
+        "line": 142,
+        "text": "def check_example(name, rows, kappa, nu, counts):"
+      },
+      {
+        "line": 246,
+        "text": "def invalid_cases():"
+      },
+      {
+        "line": 249,
+        "text": "    def graph_case(name, rows, kappa, message):"
+      },
+      {
+        "line": 325,
+        "text": "def mutation_and_callback_checks():"
+      },
+      {
+        "line": 340,
+        "text": "    def failing_callback(weights):"
+      },
+      {
+        "line": 357,
+        "text": "def main():"
+      }
+    ]
+  },
+  "previous_self_check": {
+    "git_blob_sha": "8b3904859bf3ef1b339ff0ab83a080f2074e6c09",
+    "bytes": 18320,
+    "lines": 381,
+    "exact_delta_verified": true,
+    "insertions": [
+      "    ensure(dense_action(transpose(system), adjoint) == tuple(nu), \"dense adjoint equation\")\n",
+      "    ensure(dense_action(system, primal) == rhs, \"dense primal equation\")\n"
+    ],
+    "all_other_characters_identical": true
+  },
+  "read_originals": {
+    "blob": "4ef3dc3085dac4a15a7ecc02c74efd0860e37ad6",
+    "filename": "SOURCE_GIT_ORIGINALS.json",
+    "bytes": 104211,
+    "label_correction": "First retrieval record used descriptive label matrix_free.py. The actual required module filename is matrix_free_adjoint.py, as fixed by self_check import. No code bytes changed."
+  },
+  "execution": {
+    "imports": 0,
+    "functions": 0,
+    "tests": 0,
+    "AST_execution": 0,
+    "H": 0,
+    "local": 0,
+    "Git_refs": 0
+  },
+  "source_manifest": {
+    "git_blob_sha": "08c5c2ececa617d980d177f8db72e3b83dac104d",
+    "bytes": 2781,
+    "declared_sha256": "24ae3436dc71fc183a40fd0d7224ddb27094bccfc8f025bf2d8d8676dca9a262",
+    "verification": "complete immutable Git body + UTF8 length, all 9 descriptors linked; SHA256 recorded from author manifest, not separately computed here"
+  },
+  "frozen_handoff": {
+    "git_blob_sha": "5bc7cb8249918c622685a95ac97d384e16b6c485",
+    "bytes": 4666
+  },
+  "all_payloads": [
+    {
+      "path": "IMPLEMENTATION_CONTRACT.json",
+      "bytes": 2819,
+      "sha256": "f1eeb6b9193acd2e8049246fbfaf6148809da5a5c4fd15b02ee1d3e086792236",
+      "git_blob_sha1": "2e1d68dc01a88e9b4c1cd629a00fa0ca1aeb9188"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 7386,
+      "sha256": "8af42adf8fbe76891e9d2a62ba0027bddf074645af425fb7e79f9b8a733f7f19",
+      "git_blob_sha1": "0f1687166c25c8a9221db9968ff05be37c965c30"
+    },
+    {
+      "path": "SELF_CHECK_CONTRACT.json",
+      "bytes": 2315,
+      "sha256": "56e08c154c50ef04904aaa11e6f363fb8a604446bdec76d76a0e0a3049d362f4",
+      "git_blob_sha1": "fa097b1ab71afdf06f92c14a5734d60dd3cf2c46"
+    },
+    {
+      "path": "matrix_free_adjoint.py",
+      "bytes": 11316,
+      "sha256": "ea474fdec46118d2707ec75ceb9e796885121344b94eaf24126054ea101875cb",
+      "git_blob_sha1": "7efd3b17d60aa1a4d2ea1374c9028442e48703a9"
+    },
+    {
+      "path": "originals/GIT_MAIN_FETCH.original.json",
+      "bytes": 8630,
+      "sha256": "cebb9a59c6dfb9ce11bbbdeb6de43b26ac2a88ee7dc3adfff69edd224703d26b",
+      "git_blob_sha1": "becfdb93392fda93cc720e00dfb591ba68f3e5b4"
+    },
+    {
+      "path": "originals/GIT_STRONG_TAIL_FETCH.original.json",
+      "bytes": 3533,
+      "sha256": "e49eab0b75981138e036ce789787ca166c7d6758d282f27ed2ac5602dbc16d59",
+      "git_blob_sha1": "027e247bf443e9c7f18629c4788d867adc07f1ce"
+    },
+    {
+      "path": "parents/MAIN_THEORY.original.md",
+      "bytes": 7864,
+      "sha256": "13113dd0064d8ce172eaca7d4cc0604336ab877bc4206894b03007cf0e9b2aa6",
+      "git_blob_sha1": "aa7acb2f35a74c48f6967e1b75e46d6db494c536"
+    },
+    {
+      "path": "parents/STRONG_TAIL.original.md",
+      "bytes": 3093,
+      "sha256": "4f50221526a2e383f35f813bc6029f740abef8062180c14714288179d3b65ae1",
+      "git_blob_sha1": "e39043a7981694961564a912f4cae6a0b47bc97e"
+    },
+    {
+      "path": "self_check.py",
+      "bytes": 18485,
+      "sha256": "a2c89b3dfdba25b071112687c4f4ec3a7c13ea6031c8e392d5f4f8532149ea82",
+      "git_blob_sha1": "4a34c446d78951cde9de87378ecde1c7eef44d34"
+    }
+  ],
+  "all_payloads_complete_GET_and_length": true,
+  "parent_original_envelope_bodies_equal_parent_theories": true,
+  "complete_originals": {
+    "filename": "ALL_SOURCE_AND_CI_GIT_ORIGINALS.json",
+    "bytes": 257033,
+    "sha": "791b21a59e08a1489e3f0e3648b529cdd0e1d129",
+    "records": 14,
+    "full_get_equal": true
+  },
+  "ci_exact_delta": {
+    "before_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+    "after_blob": "5b15d8960c758e374776931fccee2db825a68a10",
+    "inserted_lines": 30,
+    "inserted_bytes": 1857,
+    "inserted_exact_text": "      - name: Verify exact sparse NDU adjoint reference\n        if: ${{ hashFiles('research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/self_check.py') != '' }}\n        timeout-minutes: 2\n        env:\n          NDU_REFERENCE_DIR: research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1\n          NDU_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = \"$NDU_SOURCE_SHA\"\n          test \"$(git hash-object \"$NDU_REFERENCE_DIR/matrix_free_adjoint.py\")\" = 7efd3b17d60aa1a4d2ea1374c9028442e48703a9\n          test \"$(git hash-object \"$NDU_REFERENCE_DIR/self_check.py\")\" = 4a34c446d78951cde9de87378ecde1c7eef44d34\n          git rev-parse HEAD HEAD^{tree}\n          python3 --version\n          sha256sum \"$NDU_REFERENCE_DIR/matrix_free_adjoint.py\" \"$NDU_REFERENCE_DIR/self_check.py\" | tee \"$RUNNER_TEMP/ndu-matrix-free-source.sha256\"\n          timeout --signal=TERM --kill-after=5s 60s python3 -B \"$NDU_REFERENCE_DIR/self_check.py\" > \"$RUNNER_TEMP/ndu-matrix-free-self-check.json\"\n          sha256sum --check \"$RUNNER_TEMP/ndu-matrix-free-source.sha256\"\n          cat \"$RUNNER_TEMP/ndu-matrix-free-self-check.json\"\n\n      - name: Retain sparse NDU reference check\n        if: always() && hashFiles('research/ndu_portfolio_continuation_20261229/matrix_free_adjoint_reference_29c216_v1/self_check.py') != ''\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: ndu-matrix-free-${{ github.run_id }}-${{ github.run_attempt }}\n          path: |\n            ${{ runner.temp }}/ndu-matrix-free-source.sha256\n            ${{ runner.temp }}/ndu-matrix-free-self-check.json\n          if-no-files-found: warn\n          retention-days: 14\n\n",
+    "other_characters_identical": true
+  },
+  "prospective_counts": {
+    "actual": false,
+    "positive_graphs": 8,
+    "recorded_positive_solve": 21,
+    "additional_successful_setup_solves": 2,
+    "successful_solve_total": 23,
+    "negative_solve_calls": 10,
+    "all_ref_solve_calls": 33,
+    "negative_requests": 44,
+    "negative_groups": {
+      "prepare": 23,
+      "solve": 10,
+      "contract_vjp": 7,
+      "gradient_error_bounds": 2,
+      "arbitrary_candidate_error_bound": 2
+    },
+    "contract_vjp_calls": 29,
+    "callback_invocations": 25,
+    "dense_Gauss_Jordan_solves": 16
+  },
+  "verdict": "ADMIT_CONDITIONAL_SOURCE_ONLY",
+  "must_fix": [],
+  "qualifications": [
+    "Fixed exact prepared graph; true derivative identity A=D_VT remains external.",
+    "Fixed same V/theta and complete b, B_b, parameterized nu and forward error remain external.",
+    "No bit-complexity/hardware/native/float/model quality/throughput claim.",
+    "CI source-after check occurs on success; on timeout/error, always upload preserves available prehash/stdout but no independent posthash/stderr artifact."
+  ],
+  "review": {
+    "filename": "REVIEW_ZH.md",
+    "bytes": 11845,
+    "sha": "cb5299b992a4af48b66190d8a6b1d05359b86c7b",
+    "full_get_equal": true
+  },
+  "local_directory_created": false,
+  "Git_tree_commit_ref_PR_writes": false
+}
