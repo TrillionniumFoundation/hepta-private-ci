@@ -1,0 +1,29 @@
+{
+  "conditional_scope": "three saved value/reachability relationship modules only; full provenance/physical/codec graph required independently",
+  "findings": [
+    {
+      "actual_producer_label": "ds.complete_current_physics",
+      "actual_regression": null,
+      "check_ack_weakened": false,
+      "exact_correction_verified": true,
+      "id": "DS_ACK_PHYSICS_LABEL",
+      "locations": 2,
+      "original": {
+        "bytes": 11138,
+        "sha256": "85a98e35c8f9dca9f0a9afa61081abccdfe3879ba1e991ec89c48410a568e536"
+      },
+      "original_label": "jw.complete_current_physics",
+      "producer": "source/ds_mix.py:physics -> G.keep; source/ds_transition.py imports physics directly",
+      "root_corrected": {
+        "bytes": 11138,
+        "sha256": "3960e273021869b77976e3e1ca53d0569ed548ec5bf3f5ab9070fa829f6d3808"
+      },
+      "severity": "must_fix_when_eligible_flow_witness_exists",
+      "status": "CLOSED_SOURCE_ONLY_ROOT_TWO_LITERAL_FIX"
+    }
+  ],
+  "full_root_package_admitted": false,
+  "other_definite_must_fix_found": false,
+  "schema": "ndu.dynamic-share.saved-value-peer.findings.v1",
+  "scientific_or_saved_actual": null
+}
