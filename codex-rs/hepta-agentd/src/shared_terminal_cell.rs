@@ -114,6 +114,14 @@ impl SharedTerminalCandidateV1 {
             .revalidate(&self.source, ledger, &self.dataset, now)
     }
 
+    pub(crate) fn revalidate_source_time_window(
+        &self,
+        clock: SharedTerminalClockV1,
+        now: u64,
+    ) -> Result<(), SharedTerminalCellError> {
+        clock.revalidate_source_time_window(&self.source, now)
+    }
+
     /// Exact Replay policy revision and source support required in the durable
     /// publication lineage, including any separately signed Decision relation.
     /// This hash contains no shared Memory content.
@@ -411,21 +419,27 @@ impl AgentdSharedReplayHostV1 {
             model.loaded.close();
             return Err(error);
         }
-        let now = match clock.now() {
-            Ok(now) => now,
-            Err(error) => {
-                model.loaded.close();
-                return Err(error);
-            }
-        };
-        let current = match owner.current_registry_view(now) {
-            Ok(current) => current,
-            Err(error) => {
-                model.loaded.close();
-                return Err(SharedTerminalPublicationErrorV1::from(error).into());
-            }
-        };
-        Ok(model.loaded.predict(current, sensor, action, now)?)
+        let result = (|| -> Result<_, SharedTerminalCellError> {
+            let current = owner
+                .current_registry_view(clock.now()?)
+                .map_err(SharedTerminalPublicationErrorV1::from)?;
+            // CURRENT may perform synchronous I/O. Check the opaque source and
+            // current owner again using the fresh native time before bounded use.
+            let now = clock.now()?;
+            model.candidate.revalidate_source_time_window(clock, now)?;
+            owner
+                .revalidate_current_registry_view(&current, now)
+                .map_err(SharedTerminalPublicationErrorV1::from)?;
+            let prediction = model.loaded.predict(current, sensor, action, now)?;
+            model
+                .candidate
+                .revalidate_source_time_window(clock, clock.now()?)?;
+            Ok(prediction)
+        })();
+        if result.is_err() {
+            model.loaded.close();
+        }
+        result
     }
 
     /// Load bytes supplied by the existing artifact resolver. Exact expected bytes,
@@ -536,6 +550,9 @@ impl AgentdSharedReplayHostV1 {
         if current != candidate.source {
             return Err(SharedTerminalCellError::Binding("source use changed"));
         }
-        check_ledger(candidate, clock.now()?)
+        check_ledger(candidate, clock.now()?)?;
+        // The synchronous owner callback can wait for the real writer. Neither
+        // that wait nor its readback extends an already observed Replay lease.
+        candidate.revalidate_source_time_window(clock, clock.now()?)
     }
 }

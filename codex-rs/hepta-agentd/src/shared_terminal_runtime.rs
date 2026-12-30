@@ -236,6 +236,24 @@ impl SharedTerminalRuntimeOwnerV1 {
         }
     }
 
+    pub(crate) fn revalidate_candidate(
+        learning: &IntuitionPolicyLearningSink,
+        candidate: &SharedTerminalCandidateV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<(), SharedTerminalCellError> {
+        learning
+            .with_writer(|writer| {
+                Self::require_admission(state, cancellation)
+                    .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                let clock = SharedTerminalClockV1::NativeMilliseconds;
+                let now = clock.now()?;
+                candidate.revalidate_source_time_window(clock, now)?;
+                candidate.revalidate_ledger(writer, now)
+            })
+            .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+    }
+
     async fn execute(
         &mut self,
         request: SharedTerminalRuntimeRequestV1,
@@ -247,14 +265,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
-            learning
-                .with_writer(|writer| {
-                    Self::require_admission(state, cancellation)
-                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
-                    // Waiting for the shared synchronous owner cannot extend a lease.
-                    candidate.revalidate_ledger(writer, clock.now()?)
-                })
-                .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+            Self::revalidate_candidate(&learning, candidate, state, cancellation)
         };
         Ok(match request {
             Request::PrepareNativeTerminal {
@@ -370,12 +381,10 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let candidate = learning.with_writer(|writer| {
                     Self::require_admission(state, cancellation)
                         .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    let now = clock.now()?;
+                    clock.revalidate_source_time_window(&source, now)?;
                     AgentdSharedReplayHostV1::fit_from_source(
-                        source,
-                        writer,
-                        &dataset,
-                        profile,
-                        clock.now()?,
+                        source, writer, &dataset, profile, now,
                     )
                 })??;
                 self.replay
@@ -393,13 +402,15 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let candidate = learning.with_writer(|writer| {
                     Self::require_admission(state, cancellation)
                         .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    let now = clock.now()?;
+                    clock.revalidate_source_time_window(&source, now)?;
                     AgentdSharedReplayHostV1::fit_bound_from_source(
                         source,
                         writer,
                         &dataset,
                         profile,
                         source_bindings,
-                        clock.now()?,
+                        now,
                     )
                 })??;
                 self.replay
@@ -490,3 +501,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "shared_terminal_source_expiry_tests.rs"]
+mod source_expiry_tests;
