@@ -48,7 +48,7 @@ class EvidenceTests(unittest.TestCase):
     def test_missing_duplicate_changed_and_escaping_members_are_rejected(self):
         evidence.freeze(self.work, self.archive, self.manifest, custody.identity)
         rows = json.loads(self.manifest.read_bytes())
-        for mutation in ("missing", "duplicate", "changed", "escape"):
+        for mutation in ("missing", "duplicate", "changed", "escape", "link_payload", "directory_payload"):
             with self.subTest(mutation=mutation), tarfile.open(self.archive) as original:
                 members = original.getmembers()
                 if mutation == "missing":
@@ -64,6 +64,8 @@ class EvidenceTests(unittest.TestCase):
                             raw = b"X" * len(raw)
                         if mutation == "escape":
                             info.name = "../escape"
+                        if (mutation == "link_payload" and info.issym()) or (mutation == "directory_payload" and info.isdir()):
+                            info.size, raw = 1, b"X"
                         bundle.addfile(info, None if raw is None else io.BytesIO(raw))
                 with self.assertRaises(ValueError):
                     evidence.verify(changed, rows)
@@ -83,6 +85,25 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(swapped)
         self.assertFalse(self.archive.exists())
         self.assertFalse(self.manifest.exists())
+
+    def test_output_parent_swap_never_writes_through_the_replacement_link(self):
+        destination = self.root / "output"
+        destination.mkdir()
+        archive, manifest = destination / "work.tar.gz", destination / "inventory.json"
+        original = os.open
+        swapped = False
+        def swap(path, flags, *args, **kwargs):
+            nonlocal swapped
+            if path == archive.name and flags & os.O_CREAT and not swapped:
+                swapped = True
+                destination.rename(self.root / "original-output")
+                destination.symlink_to(self.outside, target_is_directory=True)
+            return original(path, flags, *args, **kwargs)
+        with patch.object(os, "open", swap), self.assertRaises(OSError):
+            evidence.freeze(self.work, archive, manifest, custody.identity)
+        self.assertTrue(swapped)
+        self.assertEqual(sorted(path.name for path in self.outside.iterdir()), ["marker"])
+        self.assertTrue((self.root / "original-output/work.tar.gz").is_file())
 
 
 if __name__ == "__main__":
