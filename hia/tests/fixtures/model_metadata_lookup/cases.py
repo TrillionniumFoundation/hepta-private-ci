@@ -62,6 +62,11 @@ def cases(catalog):
         cfg = config(serial) if options is None else copy.deepcopy(options)
         if serial % 13 == 0:
             cfg["model_catalog"] = {"models": copy.deepcopy(candidates[:2])}
+            # Preserve candidate ModelInfo objects; catalog wire data needs an instruction source.
+            for entry in cfg["model_catalog"]["models"]:
+                messages = entry["model_messages"]
+                if messages is None or messages.get("instructions_template") is None:
+                    entry["base_instructions"] = ""
         return dict(id=f"{serial:05d}-{label}", query=query, candidates=candidates, config=cfg)
 
     fixed = [
@@ -165,6 +170,12 @@ def write(path, catalog_path):
             for candidate in row["candidates"]:
                 assert set(candidate) == set(MODEL_FIELDS)
                 frame_bytes += 8 + len(candidate["slug"].encode("utf-8"))
+            case_catalog = row["config"]["model_catalog"]
+            if case_catalog is not None:
+                for entry in case_catalog["models"]:
+                    messages = entry["model_messages"]
+                    assert isinstance(entry.get("base_instructions"), str) or (
+                        isinstance(messages, dict) and isinstance(messages.get("instructions_template"), str))
             data = (json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
             output.write(data)
             digest.update(data)
