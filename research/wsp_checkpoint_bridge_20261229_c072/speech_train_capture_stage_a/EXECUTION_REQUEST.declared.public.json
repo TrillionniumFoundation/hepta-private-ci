@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.ndu.speech-stage-a-proposed-H-dispatch.v1",
+  "state": "PREPARED_NOT_DISPATCHED_AWAIT_ROOT_APPROVAL",
+  "protocol_sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+  "tool": "h_process_start",
+  "planned_single_request": {
+    "host": "rog",
+    "executable": "/usr/bin/taskset",
+    "args": [
+      "-c",
+      "0",
+      "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "-I",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py",
+      "--protocol",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/PROTOCOL.declared.public.json",
+      "--protocol-sha256",
+      "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/output"
+    ],
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "c072-speech-stage-a-train-capture-20261230-v1",
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "staging_files": [
+    {
+      "file": "capture_train.py",
+      "bytes": 15083,
+      "sha256": "b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py"
+    },
+    {
+      "file": "capture_io.py",
+      "bytes": 6766,
+      "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_io.py"
+    },
+    {
+      "file": "capture_math.py",
+      "bytes": 2510,
+      "sha256": "93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_math.py"
+    },
+    {
+      "file": "capture_sources.py",
+      "bytes": 2278,
+      "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_sources.py"
+    },
+    {
+      "file": "capture_models.py",
+      "bytes": 13469,
+      "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_models.py"
+    },
+    {
+      "file": "INPUTS.declared.json",
+      "bytes": 66380,
+      "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/INPUTS.declared.json"
+    },
+    {
+      "file": "METHOD_AND_SCOPE_ZH.md",
+      "bytes": 6966,
+      "sha256": "30930083340e88ba9612bf33ecda06b84397a29dcac890e85d0d454fa07f1afa",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/METHOD_AND_SCOPE_ZH.md"
+    },
+    {
+      "file": "PROTOCOL.declared.public.json",
+      "bytes": 6629,
+      "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+      "remote_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/PROTOCOL.declared.public.json"
+    }
+  ],
+  "staging_create_only": true,
+  "original_sources_and_CHECKPOINTs_not_copied_or_modified": true,
+  "actual_remote_dispatches": 0,
+  "actual_model_calls": 0,
+  "unknown_effect_policy": "Inspect the original ID/key; no alternate key or automatic scientific retry."
+}

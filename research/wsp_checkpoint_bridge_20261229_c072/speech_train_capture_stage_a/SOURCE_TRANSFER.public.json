@@ -1,0 +1,459 @@
+{
+  "schema": "hepta.ndu.speech-stage-a-source-transfer.v1",
+  "protocol_sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+  "request_sha256": "466af8c10eb6cffa07feafe8bb739901de3d4d4fba1a04d90ca2d875283ec95c",
+  "source_files": 8,
+  "total_bytes": 120081,
+  "create_only": true,
+  "initial_transport_failure_retained": "STAGING_FAILURE.public.json",
+  "transport_correction": "File-text transport uses observed rog-ts SSH mapping; process uses original configured host rog.",
+  "original_protocol_and_inputs_unchanged": true,
+  "observations": [
+    {
+      "phase": "create",
+      "file": "capture_train.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.text_editor`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "phase": "readonly_reconcile_first_create",
+      "file": "capture_train.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'c072-speech-train-capture-stage-a-20261230-v1'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "capture_train.py",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 15083 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "file_info_after_create",
+      "file": "capture_train.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py\",\"sha256\":\"b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996\",\"size\":15083,\"version\":\"66306:51067047:15083:1798622888085166801:1798622888085166801\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "capture_io.py",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 6766 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "capture_math.py",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 2510 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "capture_sources.py",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 2278 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "capture_models.py",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 13469 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "INPUTS.declared.json",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 66380 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "METHOD_AND_SCOPE_ZH.md",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 6966 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "create_corrected_transport",
+      "file": "PROTOCOL.declared.public.json",
+      "transport": "ssh://rog-ts",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "File created successfully with 6629 bytes"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "capture_train.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py\",\"sha256\":\"b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996\",\"size\":15083,\"version\":\"66306:51067047:15083:1798622888085166801:1798622888085166801\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "capture_io.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_io.py\",\"sha256\":\"2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e\",\"size\":6766,\"version\":\"66306:51067048:6766:1798622899657809756:1798622899657809756\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "capture_math.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_math.py\",\"sha256\":\"93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609\",\"size\":2510,\"version\":\"66306:51067049:2510:1798622903279323766:1798622903280323759\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "capture_sources.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_sources.py\",\"sha256\":\"7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9\",\"size\":2278,\"version\":\"66306:51067050:2278:1798622904916942618:1798622904918312841\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "capture_models.py",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_models.py\",\"sha256\":\"eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5\",\"size\":13469,\"version\":\"66306:51067051:13469:1798622906553233999:1798622906555301945\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "INPUTS.declared.json",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/INPUTS.declared.json\",\"sha256\":\"cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60\",\"size\":66380,\"version\":\"66306:51067052:66380:1798622909765979801:1798622909807280347\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "METHOD_AND_SCOPE_ZH.md",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/METHOD_AND_SCOPE_ZH.md\",\"sha256\":\"30930083340e88ba9612bf33ecda06b84397a29dcac890e85d0d454fa07f1afa\",\"size\":6966,\"version\":\"66306:51067053:6966:1798622914529622881:1798622914531249083\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "final_staging_file_info",
+      "file": "PROTOCOL.declared.public.json",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/PROTOCOL.declared.public.json\",\"sha256\":\"c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e\",\"size\":6629,\"version\":\"66306:51067054:6629:1798622918070607911:1798622918071225739\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "file": "capture_train.py",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_train.py",
+        "sha256": "b3efa9468e58100a24b46fd599576a1f21a1ee80270500591c1ea54db3520996",
+        "size": 15083,
+        "version": "66306:51067047:15083:1798622888085166801:1798622888085166801"
+      }
+    },
+    {
+      "file": "capture_io.py",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_io.py",
+        "sha256": "2988956384ade9ab15f6712fa928c385625dbe0cec040693b790be6c4167d66e",
+        "size": 6766,
+        "version": "66306:51067048:6766:1798622899657809756:1798622899657809756"
+      }
+    },
+    {
+      "file": "capture_math.py",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_math.py",
+        "sha256": "93683a57bc368eb189272a68cb2c46c5b42fdaeefdb0b3011f9c83e76fd3f609",
+        "size": 2510,
+        "version": "66306:51067049:2510:1798622903279323766:1798622903280323759"
+      }
+    },
+    {
+      "file": "capture_sources.py",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_sources.py",
+        "sha256": "7d39fff457fbac8d231b2f6d50b740fa9fc3a2e1c4cc25c7e8c7b6043e37c1b9",
+        "size": 2278,
+        "version": "66306:51067050:2278:1798622904916942618:1798622904918312841"
+      }
+    },
+    {
+      "file": "capture_models.py",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/capture_models.py",
+        "sha256": "eb7da0cf9ed887927d9f54740b6517c676c2bbb3093146de93462d1a373941c5",
+        "size": 13469,
+        "version": "66306:51067051:13469:1798622906553233999:1798622906555301945"
+      }
+    },
+    {
+      "file": "INPUTS.declared.json",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/INPUTS.declared.json",
+        "sha256": "cc359f17811a38507982ac0855e28ac50414eae3479035c84e84ce5fc35d2d60",
+        "size": 66380,
+        "version": "66306:51067052:66380:1798622909765979801:1798622909807280347"
+      }
+    },
+    {
+      "file": "METHOD_AND_SCOPE_ZH.md",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/METHOD_AND_SCOPE_ZH.md",
+        "sha256": "30930083340e88ba9612bf33ecda06b84397a29dcac890e85d0d454fa07f1afa",
+        "size": 6966,
+        "version": "66306:51067053:6966:1798622914529622881:1798622914531249083"
+      }
+    },
+    {
+      "file": "PROTOCOL.declared.public.json",
+      "passed": true,
+      "metadata": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 432,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 432,
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-train-capture-stage-a-20261230-v1/PROTOCOL.declared.public.json",
+        "sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+        "size": 6629,
+        "version": "66306:51067054:6629:1798622918070607911:1798622918071225739"
+      }
+    }
+  ],
+  "actual_scientific_dispatches_at_transfer_completion": 0
+}
