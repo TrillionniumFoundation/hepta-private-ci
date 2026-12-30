@@ -46,8 +46,7 @@ block capacity(c_source:readbuf,c_output:mutbuf,c_operation:u64,c_a:u64,c_b:u64,
   c_sufficient:bool = compare.ge(c_available,c_required)
   branch c_sufficient evaluate(c_source,c_output,c_operation,c_a,c_b,c_c) short()
 block evaluate(e_source:readbuf,e_output:mutbuf,e_operation:u64,e_a:u64,e_b:u64,e_c:u64)
-  e_present:bool,e_result_a:u64,e_result_b:u64,e_result_c:u64 = call(e_operation,e_a,e_b,e_c) {"function":"calculate"}
-  e_written:u32 = call(e_source,e_output,e_present,e_result_a,e_result_b,e_result_c) {"function":"reply"}
+  e_written:u32 = call(e_source,e_output,e_operation,e_a,e_b,e_c) {"function":"calculate"}
   ret(e_written)
 block invalid()
   invalid_code:u32 = const() {"value":4294967295}
@@ -105,47 +104,59 @@ block clock_kind(k_operation:u64,k_negative:u64,k_nanos:u64)
   k_valid:bool = bool.and(k_is_clock,k_parts_valid)
   ret(k_valid)
 end
-fn calculate(operation:u64,a:u64,b:u64,c:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
-block entry(operation:u64,a:u64,b:u64,c:u64)
+fn calculate(source:readbuf,output:mutbuf,operation:u64,a:u64,b:u64,c:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,operation:u64,a:u64,b:u64,c:u64)
   q0_tag:u64 = const() {"value":1}
   q0_matches:bool = compare.eq(operation,q0_tag)
-  branch q0_matches op1(a,b,c) choose1(operation,a,b,c)
-block choose1(q1_operation:u64,q1_a:u64,q1_b:u64,q1_c:u64)
+  branch q0_matches op1(source,output,a,b,c) choose1(source,output,operation,a,b,c)
+block choose1(choose1_source:readbuf,choose1_output:mutbuf,q1_operation:u64,q1_a:u64,q1_b:u64,q1_c:u64)
   q1_tag:u64 = const() {"value":2}
   q1_matches:bool = compare.eq(q1_operation,q1_tag)
-  branch q1_matches op2(q1_a,q1_b,q1_c) choose2(q1_operation,q1_a,q1_b,q1_c)
-block choose2(q2_operation:u64,q2_a:u64,q2_b:u64,q2_c:u64)
+  branch q1_matches op2(choose1_source,choose1_output,q1_a,q1_b,q1_c) choose2(choose1_source,choose1_output,q1_operation,q1_a,q1_b,q1_c)
+block choose2(choose2_source:readbuf,choose2_output:mutbuf,q2_operation:u64,q2_a:u64,q2_b:u64,q2_c:u64)
   q2_tag:u64 = const() {"value":3}
   q2_matches:bool = compare.eq(q2_operation,q2_tag)
-  branch q2_matches op3(q2_a,q2_b,q2_c) choose3(q2_operation,q2_a,q2_b,q2_c)
-block choose3(q3_operation:u64,q3_a:u64,q3_b:u64,q3_c:u64)
+  branch q2_matches op3(choose2_source,choose2_output,q2_a,q2_b,q2_c) choose3(choose2_source,choose2_output,q2_operation,q2_a,q2_b,q2_c)
+block choose3(choose3_source:readbuf,choose3_output:mutbuf,q3_operation:u64,q3_a:u64,q3_b:u64,q3_c:u64)
   q3_tag:u64 = const() {"value":4}
   q3_matches:bool = compare.eq(q3_operation,q3_tag)
-  branch q3_matches op4(q3_a,q3_b,q3_c) choose4(q3_operation,q3_a,q3_b,q3_c)
-block choose4(q4_operation:u64,q4_a:u64,q4_b:u64,q4_c:u64)
+  branch q3_matches op4(choose3_source,choose3_output,q3_a,q3_b,q3_c) choose4(choose3_source,choose3_output,q3_operation,q3_a,q3_b,q3_c)
+block choose4(choose4_source:readbuf,choose4_output:mutbuf,q4_operation:u64,q4_a:u64,q4_b:u64,q4_c:u64)
   q4_tag:u64 = const() {"value":5}
   q4_matches:bool = compare.eq(q4_operation,q4_tag)
-  branch q4_matches op5(q4_a,q4_b,q4_c) op6(q4_a,q4_b,q4_c)
-block op1(op1_a:u64,op1_b:u64,op1_c:u64)
-  op1_present:bool,op1_result_a:u64,op1_result_b:u64,op1_result_c:u64 = call(op1_a) {"function":"from_millis"}
-  ret(op1_present,op1_result_a,op1_result_b,op1_result_c)
-block op2(op2_a:u64,op2_b:u64,op2_c:u64)
-  op2_present:bool,op2_result_a:u64,op2_result_b:u64,op2_result_c:u64 = call(op2_a,op2_b) {"function":"to_millis"}
-  ret(op2_present,op2_result_a,op2_result_b,op2_result_c)
-block op3(op3_a:u64,op3_b:u64,op3_c:u64)
-  op3_present:bool,op3_result_a:u64,op3_result_b:u64,op3_result_c:u64 = call(op3_a,op3_b) {"function":"to_nanos"}
-  ret(op3_present,op3_result_a,op3_result_b,op3_result_c)
-block op4(op4_a:u64,op4_b:u64,op4_c:u64)
-  op4_present:bool,op4_result_a:u64,op4_result_b:u64,op4_result_c:u64 = call(op4_a,op4_b) {"function":"from_duration"}
-  ret(op4_present,op4_result_a,op4_result_b,op4_result_c)
-block op5(op5_a:u64,op5_b:u64,op5_c:u64)
-  op5_present:bool,op5_result_a:u64,op5_result_b:u64,op5_result_c:u64 = call(op5_a,op5_b,op5_c) {"function":"from_clock"}
-  ret(op5_present,op5_result_a,op5_result_b,op5_result_c)
-block op6(op6_a:u64,op6_b:u64,op6_c:u64)
-  op6_present:bool,op6_result_a:u64,op6_result_b:u64,op6_result_c:u64 = call(op6_a,op6_b) {"function":"to_clock"}
-  ret(op6_present,op6_result_a,op6_result_b,op6_result_c)
+  branch q4_matches op5(choose4_source,choose4_output,q4_a,q4_b,q4_c) op6(choose4_source,choose4_output,q4_a,q4_b,q4_c)
+block op1(op1_source:readbuf,op1_output:mutbuf,op1_a:u64,op1_b:u64,op1_c:u64)
+  op1_present:bool,op1_result_a:u64,op1_result_b:u64 = call(op1_a) {"function":"from_millis"}
+  op1_result_c:u64 = const() {"value":0}
+  op1_written:u32 = call(op1_source,op1_output,op1_present,op1_result_a,op1_result_b,op1_result_c) {"function":"reply"}
+  ret(op1_written)
+block op2(op2_source:readbuf,op2_output:mutbuf,op2_a:u64,op2_b:u64,op2_c:u64)
+  op2_present:bool,op2_result_a:u64,op2_result_b:u64 = call(op2_a,op2_b) {"function":"to_millis"}
+  op2_result_c:u64 = const() {"value":0}
+  op2_written:u32 = call(op2_source,op2_output,op2_present,op2_result_a,op2_result_b,op2_result_c) {"function":"reply"}
+  ret(op2_written)
+block op3(op3_source:readbuf,op3_output:mutbuf,op3_a:u64,op3_b:u64,op3_c:u64)
+  op3_present:bool,op3_result_a:u64,op3_result_b:u64 = call(op3_a,op3_b) {"function":"to_nanos"}
+  op3_result_c:u64 = const() {"value":0}
+  op3_written:u32 = call(op3_source,op3_output,op3_present,op3_result_a,op3_result_b,op3_result_c) {"function":"reply"}
+  ret(op3_written)
+block op4(op4_source:readbuf,op4_output:mutbuf,op4_a:u64,op4_b:u64,op4_c:u64)
+  op4_present:bool,op4_result_a:u64,op4_result_b:u64 = call(op4_a,op4_b) {"function":"from_duration"}
+  op4_result_c:u64 = const() {"value":0}
+  op4_written:u32 = call(op4_source,op4_output,op4_present,op4_result_a,op4_result_b,op4_result_c) {"function":"reply"}
+  ret(op4_written)
+block op5(op5_source:readbuf,op5_output:mutbuf,op5_a:u64,op5_b:u64,op5_c:u64)
+  op5_present:bool,op5_result_a:u64,op5_result_b:u64 = call(op5_a,op5_b,op5_c) {"function":"from_clock"}
+  op5_result_c:u64 = const() {"value":0}
+  op5_written:u32 = call(op5_source,op5_output,op5_present,op5_result_a,op5_result_b,op5_result_c) {"function":"reply"}
+  ret(op5_written)
+block op6(op6_source:readbuf,op6_output:mutbuf,op6_a:u64,op6_b:u64,op6_c:u64)
+  op6_result_a:u64,op6_result_b:u64,op6_result_c:u64 = call(op6_a,op6_b) {"function":"to_clock"}
+  op6_present:bool = const() {"value":true}
+  op6_written:u32 = call(op6_source,op6_output,op6_present,op6_result_a,op6_result_b,op6_result_c) {"function":"reply"}
+  ret(op6_written)
 end
-fn from_millis(value:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn from_millis(value:u64) -> (bool,u64,u64) effects(trap) entry(entry)
 block entry(value:u64)
   signed_value:i64 = int.cast(value) {"mode":"wrap"}
   thousand:i64 = const() {"value":1000}
@@ -164,13 +175,13 @@ block present(p_seconds:i64,p_nanos:u64)
   p_yes:bool = const() {"value":true}
   p_bits:u64 = int.cast(p_seconds) {"mode":"wrap"}
   p_zero:u64 = const() {"value":0}
-  ret(p_yes,p_bits,p_nanos,p_zero)
+  ret(p_yes,p_bits,p_nanos)
 block absent()
   a_no:bool = const() {"value":false}
   a_zero:u64 = const() {"value":0}
-  ret(a_no,a_zero,a_zero,a_zero)
+  ret(a_no,a_zero,a_zero)
 end
-fn to_millis(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn to_millis(seconds_bits:u64,nanos:u64) -> (bool,u64,u64) effects(trap) entry(entry)
 block entry(seconds_bits:u64,nanos:u64)
   seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
   thousand:i64 = const() {"value":1000}
@@ -182,9 +193,9 @@ block entry(seconds_bits:u64,nanos:u64)
   bits:u64 = int.cast(value) {"mode":"wrap"}
   yes:bool = const() {"value":true}
   zero:u64 = const() {"value":0}
-  ret(yes,bits,zero,zero)
+  ret(yes,bits,zero)
 end
-fn to_nanos(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn to_nanos(seconds_bits:u64,nanos:u64) -> (bool,u64,u64) effects(trap) entry(entry)
 block entry(seconds_bits:u64,nanos:u64)
   seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
   billion:u64 = const() {"value":1000000000}
@@ -227,13 +238,13 @@ block present(p_value:i64)
   p_yes:bool = const() {"value":true}
   p_bits:u64 = int.cast(p_value) {"mode":"wrap"}
   p_zero:u64 = const() {"value":0}
-  ret(p_yes,p_bits,p_zero,p_zero)
+  ret(p_yes,p_bits,p_zero)
 block absent()
   x_no:bool = const() {"value":false}
   x_zero:u64 = const() {"value":0}
-  ret(x_no,x_zero,x_zero,x_zero)
+  ret(x_no,x_zero,x_zero)
 end
-fn from_duration(seconds:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn from_duration(seconds:u64,nanos:u64) -> (bool,u64,u64) effects(trap) entry(entry)
 block entry(seconds:u64,nanos:u64)
   maximum_seconds:u64 = const() {"value":9223372036854775}
   maximum_fraction:u64 = const() {"value":807000000}
@@ -246,13 +257,13 @@ block entry(seconds:u64,nanos:u64)
 block present(p_seconds:u64,p_nanos:u64)
   p_yes:bool = const() {"value":true}
   p_zero:u64 = const() {"value":0}
-  ret(p_yes,p_seconds,p_nanos,p_zero)
+  ret(p_yes,p_seconds,p_nanos)
 block absent()
   a_no:bool = const() {"value":false}
   a_zero:u64 = const() {"value":0}
-  ret(a_no,a_zero,a_zero,a_zero)
+  ret(a_no,a_zero,a_zero)
 end
-fn from_clock(negative:u64,seconds:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn from_clock(negative:u64,seconds:u64,nanos:u64) -> (bool,u64,u64) effects(trap) entry(entry)
 block entry(negative:u64,seconds:u64,nanos:u64)
   zero:u64 = const() {"value":0}
   before_epoch:bool = compare.gt(negative,zero)
@@ -264,7 +275,7 @@ block positive_bound(p_seconds:u64,p_nanos:u64)
 block positive(y_seconds:u64,y_nanos:u64)
   y_yes:bool = const() {"value":true}
   y_zero:u64 = const() {"value":0}
-  ret(y_yes,y_seconds,y_nanos,y_zero)
+  ret(y_yes,y_seconds,y_nanos)
 block negative_bound(n_seconds:u64,n_nanos:u64)
   n_maximum:u64 = const() {"value":8334601228800}
   n_valid:bool = compare.le(n_seconds,n_maximum)
@@ -287,13 +298,13 @@ block present(r_seconds:i64,r_nanos:u64)
   r_yes:bool = const() {"value":true}
   r_bits:u64 = int.cast(r_seconds) {"mode":"wrap"}
   r_zero:u64 = const() {"value":0}
-  ret(r_yes,r_bits,r_nanos,r_zero)
+  ret(r_yes,r_bits,r_nanos)
 block absent()
   x_no:bool = const() {"value":false}
   x_zero:u64 = const() {"value":0}
-  ret(x_no,x_zero,x_zero,x_zero)
+  ret(x_no,x_zero,x_zero)
 end
-fn to_clock(seconds_bits:u64,nanos:u64) -> (bool,u64,u64,u64) effects(trap) entry(entry)
+fn to_clock(seconds_bits:u64,nanos:u64) -> (u64,u64,u64) effects(trap) entry(entry)
 block entry(seconds_bits:u64,nanos:u64)
   seconds:i64 = int.cast(seconds_bits) {"mode":"wrap"}
   billion:u64 = const() {"value":1000000000}
@@ -308,7 +319,7 @@ block positive(p_seconds:i64,p_nanos:u64)
   p_seconds_unsigned:u64 = int.cast(p_seconds) {"mode":"checked"}
   p_yes:bool = const() {"value":true}
   p_zero:u64 = const() {"value":0}
-  ret(p_yes,p_zero,p_seconds_unsigned,p_nanos)
+  ret(p_zero,p_seconds_unsigned,p_nanos)
 block negative(n_seconds:i64,n_nanos:u64)
   n_zero:i64 = const() {"value":0}
   n_unsigned_zero:u64 = const() {"value":0}
@@ -322,7 +333,7 @@ block negative(n_seconds:i64,n_nanos:u64)
   n_complement:u64 = int.sub.checked(n_billion,n_nanos)
   n_result_nanos:u64 = select(n_has_fraction,n_complement,n_unsigned_zero)
   n_yes:bool = const() {"value":true}
-  ret(n_yes,n_one,n_result_seconds,n_result_nanos)
+  ret(n_one,n_result_seconds,n_result_nanos)
 end
 fn reply(source:readbuf,output:mutbuf,present:bool,a:u64,b:u64,c:u64) -> (u32) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,present:bool,a:u64,b:u64,c:u64)
