@@ -54,3 +54,9 @@ PYTHONPATH="$HEPTA_SRC:$ROOT" python terminal_precision.py
 | [1B](results/terminal-1B.json) | 4,447,676 | 4,409,168 | 358,400 | 0.00010248 | 639 |
 
 每档 19,600 个离散数值全部还原，3,038,000 个高低驱动系数没有一项偏离对应饱和值。0.1B 的补丁与初版二进制完全一致。此处的 HIA 覆盖为末层的全部递推和整数归并，其余包括旧层的计算由宿主完成。各档没有获得额外的词义或任务知识，增加宽度也未获得任务分数上的优势。
+
+## 独立读取器与更小的候选
+
+[便携读取器](terminal_cpu.py)从无损归档重建基矩阵，用 NumPy 独立执行末层整数商和余数运算，不要求本机可运行原生 HIA。以三个父代压缩文件、相应的 memory.npz 和规模 json、compact.json 与 intent.npz 为同目录输入。以 `python terminal_cpu.py --size 0.1B "play jazz"` 进行单次测试。默认不发出任何动作。用[独立验证器](terminal_check.py)复读全部 700 条输入而不接触标签，三档共 58,800 个值完全恢复，逐句预测与冻结的原生路径一致。[复核结果](results/terminal_cpu.json)只证明已测符号与标签相同，不声称两种浮点实现的每个中间位相同。
+
+另一条[六通道构造](compact_memory_ZH.md)改变了输入布局和早期层的状态传递，不能和上表中 434 对阈值的成本直接互换。它在[同批转写文本](COMPACT_LANGUAGE_ZH.md)上也保持 639 条正确。其 69 位消融损坏 34 条消息，却不改变任何标签。

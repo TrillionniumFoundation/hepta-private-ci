@@ -252,6 +252,32 @@ def check():
                 fleet["metrics"]["rows_correct"] == 700 and fleet["correct"] == 639 and
                 fleet["terminal_calls"] == 1400*((width+9)//10) and
                 fleet["last_integer_words"] == 8*700*width and not fleet["active"], "scale "+size)
+    cpu = records["results/terminal_cpu"]
+    require(cpu["cpu_reader"] == sha("terminal_cpu.py") and set(cpu["results"]) == set(SIZES), "CPU")
+    for scale, row in cpu["results"].items():
+        orig = records["results/terminal-"+scale]
+        require(row["utterances"] == 700 and row["symbols"] == 19600 and
+                row["prediction_sha256"] == orig["prediction_sha256"] and
+                row["patch_sha256"] == orig["patch_sha256"], scale+" CPU")
+    compact = records["compact_memory"]
+    replay6 = compact["replay"]
+    require(compact["parent"] == sha("weights/0.1B.json") and
+            compact["amplitude_stress"]["min_gap_q24"] == 13 and
+            replay6["active_boundary_count"] == 6 and
+            all(replay6["results"][key]["both_exact"] == 3072
+                for key in ["dense_fp32","full_q38","exact","codec70"]) and
+            replay6["results"]["codec69"]["both_exact"] == 1540, "compact terminal")
+    text6 = records["results/compact_language"]
+    evidence = text6["results"]
+    require(text6["script"] == sha("compact_language.py") and
+            text6["patch"] == replay6["patch_sha256"] and not text6["authorized"] and
+            text6["predictions"] == sha("results/compact_predictions.json") and
+            evidence["exact"]["prediction_sha256"] == cpu["results"]["0.1B"]["prediction_sha256"] and
+            evidence["codec70"]["changed_terminal_words"] == 4200 and
+            evidence["codec70"]["both_exact"] == 700 and
+            evidence["codec69"]["wrong_symbols"] == 34 and not evidence["codec69"]["labels_changed"]
+            and evidence["shuffle"]["correct"] == 209 and evidence["reset"]["correct"] == 341,
+            "compacted language")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and
