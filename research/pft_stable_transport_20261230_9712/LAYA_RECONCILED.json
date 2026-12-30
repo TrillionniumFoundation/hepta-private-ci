@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.laya-qualification-reconciliation.v1",
+  "qualification_sha256": "ccbc200ede24b56f3ba54e592c848b753ab03b7725dc8562ea371cac26660f76",
+  "native_shadow_sha256": "6d8320ea46059be9f52517f3a9369b9cde6371dbbd80183d284cacfcc01d6773",
+  "source_versions_unchanged": true,
+  "baseline_native_bitwise_equal_all_six_groups": true,
+  "configurations": 16,
+  "computed": 14,
+  "all_declared_gates_passed": 12,
+  "rows": [
+    {
+      "id": "retain_parent__unchanged",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__undamped",
+      "computed": false,
+      "all_declared_gates_passed": false,
+      "error_type": "IllConditionedReadoutError",
+      "error": "undamped inverse is unresolved; supply positive ridge or a radius"
+    },
+    {
+      "id": "retain_parent__ridge_1e-4",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__ridge_1e-2",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__radius_1pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__radius_10pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__hybrid_1pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "retain_parent__hybrid_10pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__unchanged",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__undamped",
+      "computed": false,
+      "all_declared_gates_passed": false,
+      "error_type": "IllConditionedReadoutError",
+      "error": "undamped inverse is unresolved; supply positive ridge or a radius"
+    },
+    {
+      "id": "historical_target__ridge_1e-4",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 0.000278472900390625,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__ridge_1e-2",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.1444091796875e-05,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__radius_1pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__radius_10pct",
+      "computed": true,
+      "all_declared_gates_passed": false,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.6689300537109375e-06,
+      "direct_budget_passed": false,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__hybrid_1pct",
+      "computed": true,
+      "all_declared_gates_passed": true,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.430511474609375e-06,
+      "direct_budget_passed": true,
+      "lora_budget_passed": true
+    },
+    {
+      "id": "historical_target__hybrid_10pct",
+      "computed": true,
+      "all_declared_gates_passed": false,
+      "torch_finite": true,
+      "torch_numpy_argmax_match": true,
+      "torch_numpy_max_abs": 1.6689300537109375e-06,
+      "direct_budget_passed": false,
+      "lora_budget_passed": true
+    }
+  ],
+  "scope": "Storage-radius and finite captured-feature execution gates only; no production activation or independent quality acceptance",
+  "prototype_gate_is_not_runtime_native_quality_gate": true
+}
