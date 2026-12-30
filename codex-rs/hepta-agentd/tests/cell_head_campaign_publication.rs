@@ -12,7 +12,6 @@ use codex_hepta_learning_artifacts::*;
 use codex_hepta_neuron::*;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
-use pretty_assertions::assert_eq;
 
 #[allow(dead_code, reason = "shared original ridge fixture")]
 #[path = "support/cell_head_publication_fixture.rs"]

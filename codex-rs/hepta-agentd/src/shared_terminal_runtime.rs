@@ -505,3 +505,7 @@ impl SharedTerminalRuntimeOwnerV1 {
 #[cfg(test)]
 #[path = "shared_terminal_source_expiry_tests.rs"]
 mod source_expiry_tests;
+
+#[cfg(test)]
+#[path = "shared_terminal_publication_admission_tests.rs"]
+mod publication_admission_tests;

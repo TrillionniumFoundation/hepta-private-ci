@@ -28,6 +28,7 @@ use codex_hepta_memory::SourceDraft;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
@@ -396,6 +397,14 @@ pub(crate) fn publication_request(
     candidate: &SharedTerminalCandidateV1,
     now: u64,
 ) -> artifacts::LearningArtifactPublishRequestV1 {
+    publication_request_with_predecessors(candidate, now, Vec::new())
+}
+
+pub(crate) fn publication_request_with_predecessors(
+    candidate: &SharedTerminalCandidateV1,
+    now: u64,
+    predecessor_ids: Vec<StableId>,
+) -> artifacts::LearningArtifactPublishRequestV1 {
     let artifact = candidate.artifact();
     let payload = encode_tabular_payload_v1(artifact).expect("payload");
     let withdrawals =
@@ -421,7 +430,7 @@ pub(crate) fn publication_request(
                 artifact.training_profile_digest,
                 candidate.source_use_digest(),
             ],
-            predecessor_ids: Vec::new(),
+            predecessor_ids,
             rollback_predecessor: None,
             bytes_digest: Digest32::of_bytes(&payload),
             encoded_size_bytes: payload.len() as u64,
@@ -461,7 +470,11 @@ pub(crate) fn publication_request(
                 artifact_id: value.artifact_id.clone(),
                 kind: value.kind,
                 generation: value.generation,
-                predecessor_id: None,
+                predecessor_id: if value.predecessor_ids.len() == 1 {
+                    value.predecessor_ids.first().cloned()
+                } else {
+                    None
+                },
                 content_digest: value.bytes_digest,
                 objective_digest: value.objective_class_digest,
                 support_digest: admission.validated_manifest.manifest_digest,

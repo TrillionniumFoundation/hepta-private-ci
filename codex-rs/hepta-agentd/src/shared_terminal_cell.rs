@@ -371,9 +371,12 @@ impl AgentdSharedReplayHostV1 {
             .map_err(SharedTerminalPublicationErrorV1::from)?;
         let loaded = publication
             .published
-            .load(snapshot, payload, current, now)?;
+            .load(snapshot, payload, current, owner, now)?;
         self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
             .await?;
+        // The pinned file reads and final source/ledger checks do not extend the
+        // V2 manifest window or bypass this owner's current dataset frontier.
+        loaded.revalidate_manifest(owner, clock.now()?)?;
         Ok(PublishedSharedTerminalModelV1 {
             candidate: publication.candidate,
             loaded,
@@ -430,7 +433,7 @@ impl AgentdSharedReplayHostV1 {
             owner
                 .revalidate_current_registry_view(&current, now)
                 .map_err(SharedTerminalPublicationErrorV1::from)?;
-            let prediction = model.loaded.predict(current, sensor, action, now)?;
+            let prediction = model.loaded.predict(current, owner, sensor, action, now)?;
             model
                 .candidate
                 .revalidate_source_time_window(clock, clock.now()?)?;

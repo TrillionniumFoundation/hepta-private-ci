@@ -12,7 +12,6 @@ use std::time::Duration;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::LedgerRecord;
 use codex_hepta_memory::CognitiveStoreError;
-use pretty_assertions::assert_eq;
 
 use crate::SharedTerminalCellError;
 use crate::SharedTerminalRuntimeErrorV1 as Error;

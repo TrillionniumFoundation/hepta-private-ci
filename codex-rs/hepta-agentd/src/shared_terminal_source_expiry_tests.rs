@@ -13,7 +13,6 @@ use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_memory::CognitiveStoreError;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::FixedQ32;
-use pretty_assertions::assert_eq;
 
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::PublishedSharedTerminalModelV1;

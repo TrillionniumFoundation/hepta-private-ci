@@ -7,7 +7,6 @@ use codex_hepta_agentd::LoadedPublishedCellHeadV1;
 use codex_hepta_agentd::PreparedCellHeadPublicationV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
-use pretty_assertions::assert_eq;
 
 #[allow(
     dead_code,

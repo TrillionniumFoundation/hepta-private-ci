@@ -6,7 +6,6 @@ use std::time::Duration;
 
 use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
 use codex_hepta_memory::CognitiveStoreError;
-use pretty_assertions::assert_eq;
 
 use crate::HcsnPenModelErrorV1;
 use crate::SharedTerminalCellError;
