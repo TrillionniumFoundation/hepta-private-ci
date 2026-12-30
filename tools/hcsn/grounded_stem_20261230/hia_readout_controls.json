@@ -1,0 +1,103 @@
+{
+  "code": "02f66cd86f1f35f9cb6e25c8b8f37f71e108e47916604b56faad182cc425f7dc",
+  "core": {
+    "files": {
+      "hia_readout.py": "84b2feeb3888122ef2965bac234741b5ef7b20e2e5235b9a62275e05b295e3cc",
+      "hia_readout_eval.py": "0ee2c1659ed21bb086b827018398b76cfb839162a8ed563b632817ef2605f4d9"
+    },
+    "plan": "882420e1fc62a82c10367d8ac07c7ade86faa0c61fc0a51d61ab375420778f11",
+    "readback": "3d2a73f7319cb8964d0395cdd9781cc083df05173c091b54baf85c0970c54704",
+    "results": "c1b9a612edad5af9267ca15b2732ab8198eb7ba67979fefd7531ce6ba4e4e36d",
+    "vm": "36bd0fbede185258591a3f4e38038729dd88c084b7f0074f9b0cdfcba8a7ba48"
+  },
+  "device_actions": 0,
+  "extra_cases": 24,
+  "negative_controls": [
+    {
+      "error": "ValueError",
+      "name": "duplicate"
+    },
+    {
+      "error": "ValueError",
+      "name": "boolean"
+    },
+    {
+      "error": "ValueError",
+      "name": "negative"
+    },
+    {
+      "error": "ValueError",
+      "name": "past_end"
+    },
+    {
+      "error": "ValueError",
+      "name": "nine_events"
+    },
+    {
+      "error": "ValueError",
+      "name": "empty_packet"
+    },
+    {
+      "error": "ValueError",
+      "name": "oversize_packet"
+    },
+    {
+      "error": "ValueError",
+      "name": "ragged"
+    },
+    {
+      "error": "ValueError",
+      "name": "wrong_width"
+    },
+    {
+      "error": "ValueError",
+      "name": "wrong_type"
+    },
+    {
+      "error": "ValueError",
+      "name": "bad_weight"
+    },
+    {
+      "error": "HIAProgramBudgetExceeded",
+      "name": "step_budget"
+    },
+    {
+      "error": "HIAProgramBudgetExceeded",
+      "name": "call_depth"
+    },
+    {
+      "error": "HIAProgramRejected",
+      "name": "argument_count"
+    },
+    {
+      "error": "HIAProgramRejected",
+      "name": "noninteger"
+    }
+  ],
+  "one": {
+    "b": 1,
+    "canonical_bytes": 55582,
+    "k": 1,
+    "scalar_inputs": 60,
+    "scalar_outputs": 64,
+    "sha256": "66b26855bde70500baeb84d99664ff150ece7a8bb16551cecd9442f553c6a763"
+  },
+  "program": {
+    "b": 16,
+    "canonical_bytes": 731440,
+    "k": 8,
+    "scalar_inputs": 7680,
+    "scalar_outputs": 1024,
+    "sha256": "72efdeb21012561abc8eae8cfaf637a3450969938c08c6e0f64ab8c45004ee88"
+  },
+  "static_limits": {
+    "MAX_BLOCKS": 4096,
+    "MAX_BYTES": 8388608,
+    "MAX_DEPTH": 64,
+    "MAX_FUNCTIONS": 1024,
+    "MAX_NODES": 262144
+  },
+  "successful_calls": 24,
+  "successful_ticks": 136032,
+  "threshold_cases": 240
+}
