@@ -1,0 +1,170 @@
+{
+  "authority": "DENY_ALL",
+  "executed": false,
+  "requests": [
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "set",
+        "date": "2027-02-01",
+        "object": "alarm",
+        "start_utc": "2027-01-31T23:00:00Z",
+        "time": "07:00",
+        "timezone": "UTC+08:00",
+        "title": "叫醒测试"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "alarm_set"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "set",
+        "date": "2027-02-01",
+        "duration_minutes": 60,
+        "end_time": "10:00",
+        "end_utc": "2027-02-01T10:00:00Z",
+        "object": "calendar",
+        "start_utc": "2027-02-01T09:00:00Z",
+        "time": "09:00",
+        "timezone": "UTC",
+        "title": "Fixture"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_set"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "set",
+        "date": "2027-02-01",
+        "duration_minutes": 60,
+        "end_time": "10:30",
+        "end_utc": "2027-02-01T10:30:00Z",
+        "object": "calendar",
+        "start_utc": "2027-02-01T09:30:00Z",
+        "time": "09:30",
+        "timezone": "UTC",
+        "title": "Fixture"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_set"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "set",
+        "date": "2027-02-01",
+        "duration_minutes": 60,
+        "end_time": "11:00",
+        "end_utc": "2027-02-01T11:00:00Z",
+        "object": "calendar",
+        "start_utc": "2027-02-01T10:00:00Z",
+        "time": "10:00",
+        "timezone": "UTC",
+        "title": "Fixture"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_set"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "query",
+        "date": "2027-02-01",
+        "object": "calendar",
+        "timezone": "UTC",
+        "title": "Fixture"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_query"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "query",
+        "date": "2027-01-31",
+        "object": "alarm",
+        "start_utc": "2027-01-31T23:00:00Z",
+        "time": "23:00",
+        "timezone": "UTC"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "alarm_query"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "remove",
+        "object": "calendar",
+        "title": "Fixture"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "remove",
+        "id": "C2",
+        "object": "calendar"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "remove",
+        "id": "A1",
+        "object": "alarm"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "alarm_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "query",
+        "id": "C2",
+        "object": "calendar"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_query"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "remove",
+        "id": "A1",
+        "object": "alarm"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "alarm_remove"
+    },
+    {
+      "authority": "DENY_ALL",
+      "draft": {
+        "action": "query",
+        "object": "calendar",
+        "time": "18:00",
+        "timezone": "UTC+08:00"
+      },
+      "executed": false,
+      "status": "draft",
+      "task": "calendar_query"
+    }
+  ],
+  "schema": "hepta.calendar.form.v1"
+}

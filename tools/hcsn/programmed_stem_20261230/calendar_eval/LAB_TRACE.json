@@ -1,0 +1,132 @@
+{
+ "authority": "DENY_ALL",
+ "calls": 40824,
+ "context": {
+  "now": "2027-04-14T18:20:00+08:00",
+  "timezone": "Asia/Shanghai"
+ },
+ "executed": false,
+ "sha256": "7379766427b8be8db60a5049a41cd528636854eebbe475ffdefc9e183474bde7",
+ "trace": [
+  {
+   "calls": 4158,
+   "review": [],
+   "row": 0,
+   "status": "draft",
+   "task": "alarm_set",
+   "veto": []
+  },
+  {
+   "calls": 2646,
+   "review": [],
+   "row": 1,
+   "status": "draft",
+   "task": "alarm_set",
+   "veto": []
+  },
+  {
+   "calls": 4158,
+   "review": [],
+   "row": 2,
+   "status": "draft",
+   "task": "calendar_set",
+   "veto": []
+  },
+  {
+   "calls": 7182,
+   "review": [],
+   "row": 3,
+   "status": "draft",
+   "task": "calendar_set",
+   "veto": []
+  },
+  {
+   "calls": 1512,
+   "review": [],
+   "row": 4,
+   "status": "draft",
+   "task": "calendar_query",
+   "veto": []
+  },
+  {
+   "calls": 2646,
+   "review": [],
+   "row": 5,
+   "status": "draft",
+   "task": "alarm_query",
+   "veto": []
+  },
+  {
+   "calls": 1512,
+   "review": [],
+   "row": 6,
+   "status": "draft",
+   "task": "calendar_remove",
+   "veto": []
+  },
+  {
+   "calls": 4158,
+   "review": [],
+   "row": 7,
+   "status": "draft",
+   "task": "alarm_remove",
+   "veto": []
+  },
+  {
+   "calls": 1134,
+   "review": [],
+   "row": 8,
+   "status": "draft",
+   "task": "alarm_query",
+   "veto": []
+  },
+  {
+   "calls": 2268,
+   "review": [],
+   "row": 9,
+   "status": "draft",
+   "task": "calendar_remove",
+   "veto": []
+  },
+  {
+   "calls": 1512,
+   "review": [],
+   "row": 10,
+   "status": "draft",
+   "task": "calendar_query",
+   "veto": []
+  },
+  {
+   "calls": 1890,
+   "review": [
+    "time_required"
+   ],
+   "row": 11,
+   "status": "review",
+   "task": "alarm_set",
+   "veto": []
+  },
+  {
+   "calls": 2268,
+   "review": [
+    "precise_target_required"
+   ],
+   "row": 12,
+   "status": "veto",
+   "task": "alarm_remove",
+   "veto": [
+    "negation"
+   ]
+  },
+  {
+   "calls": 3780,
+   "review": [],
+   "row": 13,
+   "status": "veto",
+   "task": null,
+   "veto": [
+    "unsupported_task"
+   ]
+  }
+ ]
+}

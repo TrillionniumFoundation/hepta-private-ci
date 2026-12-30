@@ -1,0 +1,337 @@
+{
+  "authority": "DENY_ALL",
+  "backend": "local SQL and protocol only",
+  "desktop_measured": false,
+  "executed": false,
+  "external_actions": 0,
+  "failure_checks": {
+    "no_file_creation": true,
+    "spent_frame_rejected": true,
+    "stale_checks": 2,
+    "unrelated_change_preserved": true,
+    "wrong_frame_rejected": true
+  },
+  "fixture": {
+    "acknowledgments_withheld": 1,
+    "authority": "DENY_ALL",
+    "empty_at_end": true,
+    "executed": false,
+    "external_actions": 0,
+    "malformed_rejected": 1,
+    "observations": [
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1"
+          ],
+          "calendar": []
+        },
+        "index": 1,
+        "outcome": "added",
+        "request_digest": "62198a23c8ada0a3489810f884efaf8508d89317428615450db882b6dd8e40b9",
+        "revision": 3,
+        "state_digest": "55e179205063bfb977f4713d704702aac21170031e9ac82ae3bbaa1188ff2cd2",
+        "task": "alarm_set",
+        "visible_ids": [
+          "A1"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2"
+          ],
+          "calendar": [
+            "C2"
+          ]
+        },
+        "index": 2,
+        "outcome": "added",
+        "request_digest": "947396a56bf1dcd6d54be5a13896b4ea776199cd99f17d9df7f9c9b368e14e44",
+        "revision": 4,
+        "state_digest": "93f905d396f7d8cd1050d6978d78dcbb57be3bc75b5515cec17bf6040bbbe949",
+        "task": "calendar_set",
+        "visible_ids": [
+          "A1",
+          "C2"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2"
+          ],
+          "calendar": [
+            "C2"
+          ]
+        },
+        "index": 3,
+        "outcome": "conflict",
+        "request_digest": "d9a6f666a8932926fbc4eece2438751ff30357a7af5586c8157e60d11e4bdab9",
+        "revision": 4,
+        "state_digest": "93f905d396f7d8cd1050d6978d78dcbb57be3bc75b5515cec17bf6040bbbe949",
+        "task": "calendar_set",
+        "visible_ids": [
+          "A1",
+          "C2"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2",
+            "C3"
+          ],
+          "calendar": [
+            "C2",
+            "C3"
+          ]
+        },
+        "index": 4,
+        "outcome": "added",
+        "request_digest": "7886aa067915a0a17d052a4085fd768c5a9acad0430e4472652502fa68a78dcb",
+        "revision": 5,
+        "state_digest": "f0ab67f7265e9176b4e7ec7098b480df60d955e392ee44455ef4c15c01dbcc72",
+        "task": "calendar_set",
+        "visible_ids": [
+          "A1",
+          "C2",
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2",
+            "C3"
+          ],
+          "calendar": [
+            "C2",
+            "C3"
+          ]
+        },
+        "index": 5,
+        "outcome": "listed",
+        "request_digest": "395f0e2ca9a484962fb6800d92f7c9ea780e0af6dc858a19eb5b1ae825dc330d",
+        "revision": 5,
+        "state_digest": "f0ab67f7265e9176b4e7ec7098b480df60d955e392ee44455ef4c15c01dbcc72",
+        "task": "calendar_query",
+        "visible_ids": [
+          "C2",
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2",
+            "C3"
+          ],
+          "calendar": [
+            "C2",
+            "C3"
+          ]
+        },
+        "index": 6,
+        "outcome": "listed",
+        "request_digest": "d09078fc5192453f59d8cc4a1c786d5cfa12dd5fd51f28bfc333a9060b84618d",
+        "revision": 5,
+        "state_digest": "f0ab67f7265e9176b4e7ec7098b480df60d955e392ee44455ef4c15c01dbcc72",
+        "task": "alarm_query",
+        "visible_ids": [
+          "A1"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C2",
+            "C3"
+          ],
+          "calendar": [
+            "C2",
+            "C3"
+          ]
+        },
+        "index": 7,
+        "outcome": "ambiguous",
+        "request_digest": "ec9cce3edac3ea6ed2dc3be60891129b9f4c249c1877f018b69f072244bbb15a",
+        "revision": 5,
+        "state_digest": "f0ab67f7265e9176b4e7ec7098b480df60d955e392ee44455ef4c15c01dbcc72",
+        "task": "calendar_remove",
+        "visible_ids": [
+          "A1",
+          "C2",
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [
+            "A1"
+          ],
+          "all": [
+            "A1",
+            "C3"
+          ],
+          "calendar": [
+            "C3"
+          ]
+        },
+        "index": 8,
+        "outcome": "removed",
+        "request_digest": "7eaa90e9f6534ed63cdebf926ce14a0236c5abb201242fe461f80604e3142805",
+        "revision": 6,
+        "state_digest": "770624cd7eb3f0157b2971b37dcdaa7dd8c07a63d4c0825f388c6841c89c4480",
+        "task": "calendar_remove",
+        "visible_ids": [
+          "A1",
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [],
+          "all": [
+            "C3"
+          ],
+          "calendar": [
+            "C3"
+          ]
+        },
+        "index": 9,
+        "outcome": "removed",
+        "request_digest": "74647849f103976642b9abdd34ae4e544ee05ad0215897e88e991ac028f94c0f",
+        "revision": 7,
+        "state_digest": "8a9b3abd7325c3e90fab8381e9dd34c8c57bbebb313de283623d3c6e32101248",
+        "task": "alarm_remove",
+        "visible_ids": [
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [],
+          "all": [
+            "C3"
+          ],
+          "calendar": [
+            "C3"
+          ]
+        },
+        "index": 10,
+        "outcome": "listed",
+        "request_digest": "a951345ad6873650238c217abfa9f547979b12ee101face1d5907f4595e3913f",
+        "revision": 7,
+        "state_digest": "8a9b3abd7325c3e90fab8381e9dd34c8c57bbebb313de283623d3c6e32101248",
+        "task": "calendar_query",
+        "visible_ids": []
+      },
+      {
+        "filters": {
+          "alarm": [],
+          "all": [
+            "C3"
+          ],
+          "calendar": [
+            "C3"
+          ]
+        },
+        "index": 11,
+        "outcome": "not_found",
+        "request_digest": "74647849f103976642b9abdd34ae4e544ee05ad0215897e88e991ac028f94c0f",
+        "revision": 7,
+        "state_digest": "8a9b3abd7325c3e90fab8381e9dd34c8c57bbebb313de283623d3c6e32101248",
+        "task": "alarm_remove",
+        "visible_ids": [
+          "C3"
+        ]
+      },
+      {
+        "filters": {
+          "alarm": [],
+          "all": [
+            "C3"
+          ],
+          "calendar": [
+            "C3"
+          ]
+        },
+        "index": 12,
+        "outcome": "listed",
+        "request_digest": "e2d7bdf30c9a79c9b57532c7ec4008ca439bc6f104dc1c9ff3cdab5fbed5ce86",
+        "revision": 7,
+        "state_digest": "8a9b3abd7325c3e90fab8381e9dd34c8c57bbebb313de283623d3c6e32101248",
+        "task": "calendar_query",
+        "visible_ids": [
+          "C3"
+        ]
+      }
+    ],
+    "pre_undo_rows": [
+      {
+        "end_utc": "2027-02-01T11:00:00Z",
+        "id": "C3",
+        "object": "calendar",
+        "start_utc": "2027-02-01T10:00:00Z",
+        "timezone": "UTC",
+        "title": "Fixture"
+      }
+    ],
+    "requests": 12,
+    "restored_digests": [
+      "770624cd7eb3f0157b2971b37dcdaa7dd8c07a63d4c0825f388c6841c89c4480",
+      "f0ab67f7265e9176b4e7ec7098b480df60d955e392ee44455ef4c15c01dbcc72",
+      "93f905d396f7d8cd1050d6978d78dcbb57be3bc75b5515cec17bf6040bbbe949",
+      "55e179205063bfb977f4713d704702aac21170031e9ac82ae3bbaa1188ff2cd2",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    "retries_after_compensation": 1,
+    "revision": 12,
+    "sandbox": true,
+    "schema": "hepta.calendar.form.receipt.v1",
+    "sql_read_only_checks": 40,
+    "stale_rejected": 1,
+    "undo_count": 5,
+    "verified_compensations": 1
+  },
+  "invalid_manifests": 38,
+  "short_sequences": 125,
+  "source_sha256": {
+    "FIXTURE.json": "7853e610166165c005a0367365739e0271cd7fe7fec28f43f66d440d151659fb",
+    "__init__.py": "879c6a973396a193d4488d56dbc271a2605492155a36ec29012850a3c0659ae8",
+    "check.py": "67e8be8b7b8745c5f8e7a375b89c7862dbda711017f9359dd470b0eb6b2a3898",
+    "contract.py": "47b8f6e6c365ea671be9d7eb56a8a062706f308f064b5dc1255299cc13921d0c",
+    "desktop.py": "898ef5f9415978e6b7539eb8f0e6671c1f39f674a62a7f9a400338ac8fddb940",
+    "run.py": "020af212e73f0444fc6cdf7b0f19f224a8c3ce5117a304c48f39f79a0c8c415b",
+    "store.py": "7100b97e29a9ba1e496d69dca42a63fc16de1d66bf3b6c135f66fb835bf58617",
+    "verify.py": "b880189b59beb4e3359db7f517c0f6397bece295aa9ff5ebe974de88e5ed435c"
+  }
+}
