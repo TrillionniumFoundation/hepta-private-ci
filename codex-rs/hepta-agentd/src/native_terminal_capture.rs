@@ -74,14 +74,12 @@ impl SharedTerminalRuntimeOwnerV1 {
             .read_source(&prepared.policy_id)
             .await
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?;
-        let append = self.append_native_terminal(
-            &source,
-            &prepared,
-            signed,
-            state,
-            cancellation,
-            || SharedTerminalClockV1::NativeMilliseconds.now().map_err(Error::from),
-        )?;
+        let append =
+            self.append_native_terminal(&source, &prepared, signed, state, cancellation, || {
+                SharedTerminalClockV1::NativeMilliseconds
+                    .now()
+                    .map_err(Error::from)
+            })?;
         self.revalidate_native_capture_ack(&prepared, append).await
     }
 

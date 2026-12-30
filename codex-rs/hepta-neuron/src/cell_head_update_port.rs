@@ -119,8 +119,11 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             .require_head(source)
             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
         let prior = AnchoredHeadPriorV1::from_cell_head(
-            source, contract.action_ids.clone(), solver.lambda_q24,
-        ).map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+            source,
+            contract.action_ids.clone(),
+            solver.lambda_q24,
+        )
+        .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
         if declaration.source_head_digest != source.head_digest()
             || declaration.semantic_owner_record_digest.is_zero()
             || statistics.contract() != contract
@@ -129,18 +132,32 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             || binding.scope.cell_id != *source.cell_id()
             || binding.dataset_bytes == 0
             || [
-                binding.scope.principal_digest, binding.base_bundle_digest,
-                binding.source_frontier, binding.dataset_digest, binding.credit_profile_digest,
-            ].iter().any(|pin| pin.is_zero())
+                binding.scope.principal_digest,
+                binding.base_bundle_digest,
+                binding.source_frontier,
+                binding.dataset_digest,
+                binding.credit_profile_digest,
+            ]
+            .iter()
+            .any(|pin| pin.is_zero())
             || binding.action_row_parameters.len() != source.action_width()
-            || binding.action_row_parameters.iter().collect::<BTreeSet<_>>().len()
+            || binding
+                .action_row_parameters
+                .iter()
+                .collect::<BTreeSet<_>>()
+                .len()
                 != source.action_width()
         {
             return Err(CellExecutionError::ModelBindingMismatch);
         }
         Ok(Self {
-            source, declaration, statistics, binding, solver,
-            prepared: None, last_attempt: None,
+            source,
+            declaration,
+            statistics,
+            binding,
+            solver,
+            prepared: None,
+            last_attempt: None,
         })
     }
 
@@ -152,15 +169,22 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
     pub fn working_bytes_upper_bound(&self, request: &CellUpdateRequestV1) -> u64 {
         let width = (self.source.input_width() + 1) as u64;
         let actions = self.source.action_width() as u64;
-        let identifiers = self.declaration.contract.action_ids.iter()
+        let identifiers = self
+            .declaration
+            .contract
+            .action_ids
+            .iter()
             .chain(&self.binding.action_row_parameters)
             .chain([
-                self.source.cell_id(), &request.proposal_id,
-                &self.binding.scope.agent_id, &self.binding.scope.cell_id, &self.binding.scope.run_id,
+                self.source.cell_id(),
+                &request.proposal_id,
+                &self.binding.scope.agent_id,
+                &self.binding.scope.cell_id,
+                &self.binding.scope.run_id,
             ])
-            .map(|id| id.as_str().len() as u64).sum::<u64>();
-        8 * 64 * 1024 + 128 * width * width + 128 * width * actions
-            + 32 * identifiers + 4096
+            .map(|id| id.as_str().len() as u64)
+            .sum::<u64>();
+        8 * 64 * 1024 + 128 * width * width + 128 * width * actions + 32 * identifiers + 4096
     }
 
     /// Retrieve only the currently retained proposal matching its complete
@@ -170,7 +194,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         &self,
         receipt: &CellUpdateCandidateV1,
     ) -> Option<&PreparedCellHeadUpdateV1> {
-        self.prepared.as_ref()
+        self.prepared
+            .as_ref()
             .filter(|value| &value.receipt == receipt)
     }
 
@@ -191,7 +216,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         }
         if request.base_bundle_digest != self.binding.base_bundle_digest
             || request.from_generation != self.source.generation()
-            || request.from_generation.get().checked_add(1) != Some(request.candidate_generation.get())
+            || request.from_generation.get().checked_add(1)
+                != Some(request.candidate_generation.get())
         {
             return Err(CellExecutionError::IncompatibleBundle);
         }
@@ -206,7 +232,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         let mut allowed = BTreeSet::new();
         let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
         for parameter in &request.trainable_parameters {
-            if !self.binding.action_row_parameters.contains(parameter) || !allowed.insert(parameter) {
+            if !self.binding.action_row_parameters.contains(parameter) || !allowed.insert(parameter)
+            {
                 return Err(CellExecutionError::InvalidInput);
             }
             mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
@@ -235,18 +262,30 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         }
         cost.solver_invocations = 1;
         let candidate = propose_cell_head_ridge_v1(
-            self.source, self.declaration, self.statistics,
-            self.solver.lambda_q24, self.solver.maximum_delta_l2_q24,
-        ).map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+            self.source,
+            self.declaration,
+            self.statistics,
+            self.solver.lambda_q24,
+            self.solver.maximum_delta_l2_q24,
+        )
+        .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
         let width = self.source.input_width();
-        let changed_parameters: Vec<_> = self.binding.action_row_parameters.iter().enumerate()
+        let changed_parameters: Vec<_> = self
+            .binding
+            .action_row_parameters
+            .iter()
+            .enumerate()
             .filter(|(row, _)| {
                 let range = row * width..(row + 1) * width;
                 self.source.weights_q24()[range.clone()] != candidate.head().weights_q24()[range]
                     || self.source.bias_q24()[*row] != candidate.head().bias_q24()[*row]
             })
-            .map(|(_, parameter)| parameter.clone()).collect();
-        if changed_parameters.iter().any(|parameter| !allowed.contains(parameter)) {
+            .map(|(_, parameter)| parameter.clone())
+            .collect();
+        if changed_parameters
+            .iter()
+            .any(|parameter| !allowed.contains(parameter))
+        {
             return Err(CellExecutionError::InvalidInput);
         }
         if changed_parameters.is_empty() {
@@ -255,22 +294,39 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         let payload = encode_cell_head_ridge_payload_v1(&candidate)
             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
         let mut identity = b"hepta.cell-head.update-binding.v1\0".to_vec();
-        for value in [&request.proposal_id, &request.scope.agent_id, &request.scope.cell_id,
-            &request.scope.run_id].into_iter().chain(&self.binding.action_row_parameters)
+        for value in [
+            &request.proposal_id,
+            &request.scope.agent_id,
+            &request.scope.cell_id,
+            &request.scope.run_id,
+        ]
+        .into_iter()
+        .chain(&self.binding.action_row_parameters)
         {
             identity.extend_from_slice(&(value.as_str().len() as u64).to_be_bytes());
             identity.extend_from_slice(value.as_str().as_bytes());
         }
-        for pin in [request.scope.principal_digest, request.base_bundle_digest,
-            request.source_frontier, request.dataset_digest, request.credit_profile_digest,
-            request.trainable_mask_digest, candidate.candidate_digest(), Digest32::of_bytes(&payload)]
-        {
+        for pin in [
+            request.scope.principal_digest,
+            request.base_bundle_digest,
+            request.source_frontier,
+            request.dataset_digest,
+            request.credit_profile_digest,
+            request.trainable_mask_digest,
+            candidate.candidate_digest(),
+            Digest32::of_bytes(&payload),
+        ] {
             identity.extend_from_slice(pin.as_array());
         }
-        for value in [request.dataset_bytes, request.from_generation.get(), request.candidate_generation.get(),
-            request.budget.maximum_dataset_bytes, request.budget.maximum_steps,
-            request.budget.maximum_elapsed_micros, request.budget.maximum_working_bytes]
-        {
+        for value in [
+            request.dataset_bytes,
+            request.from_generation.get(),
+            request.candidate_generation.get(),
+            request.budget.maximum_dataset_bytes,
+            request.budget.maximum_steps,
+            request.budget.maximum_elapsed_micros,
+            request.budget.maximum_working_bytes,
+        ] {
             identity.extend_from_slice(&value.to_be_bytes());
         }
         Ok(Some(PreparedCellHeadUpdateV1 {
@@ -289,7 +345,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
                 peak_working_bytes: cost.working_bytes_upper_bound,
                 authority: AuthorityPosture::DENY_ALL,
             },
-            candidate, payload,
+            candidate,
+            payload,
             binding_digest: Digest32::of_bytes(&identity),
         }))
     }
@@ -297,7 +354,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
 
 impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
     fn propose(
-        &mut self, request: &CellUpdateRequestV1,
+        &mut self,
+        request: &CellUpdateRequestV1,
     ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
         let started = Instant::now();
         let mut cost = CellHeadUpdateAttemptCostV1 {
@@ -308,8 +366,8 @@ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
             replayed_receipt: false,
         };
         let prepared = self.prepare(request, &mut cost);
-        cost.elapsed_micros = u64::try_from(started.elapsed().as_nanos().div_ceil(1000))
-            .unwrap_or(u64::MAX);
+        cost.elapsed_micros =
+            u64::try_from(started.elapsed().as_nanos().div_ceil(1000)).unwrap_or(u64::MAX);
         self.last_attempt = Some(cost.clone());
         let prepared = prepared?;
         if cost.elapsed_micros > request.budget.maximum_elapsed_micros {

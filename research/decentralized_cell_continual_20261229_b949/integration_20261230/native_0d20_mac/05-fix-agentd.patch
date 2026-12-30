@@ -1,0 +1,50 @@
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
+index 09b495d..03b98b5 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
+@@ -175,7 +175,7 @@ pub fn encode_cell_head_campaign_payload_v1(
+             revision: window.revision(),
+             parent_digest: window.parent_digest().into_array(),
+             partitions,
+-            statistics_digest: window.statistics().map(|s| s.digest().map(|d| d.into_array()))
++            statistics_digest: window.statistics().map(|s| s.digest().map(codex_hepta_types::Digest32::into_array))
+                 .transpose().map_err(|_| Error::Contract)?,
+         },
+         anchor: campaign.anchor_head().into(),
+@@ -219,8 +219,8 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         let solver = wire.solver_digest.map(Digest32::from_array);
+         if wire.schema != SCHEMA || wire.authority != "DENY_ALL"
+             || [owner, source, parent, window_digest].iter().any(|x| x.is_zero())
+-            || statistics_digest.is_some_and(|x| x.is_zero())
+-            || solver.is_some_and(|x| x.is_zero())
++            || statistics_digest.is_some_and(codex_hepta_types::Digest32::is_zero)
++            || solver.is_some_and(codex_hepta_types::Digest32::is_zero)
+             || solver.is_some() != statistics_digest.is_some()
+             || wire.contract.generation.checked_add(wire.window.revision) != Some(wire.head.generation)
+         {
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
+index d965318..7f84d2f 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
+@@ -76,7 +76,7 @@ fn repeated_union_keeps_original_prior_across_successor_generations() {
+     let a = part(&empty, "a", /*sample*/ 1, Q);
+     let mut current = must(empty.revise(empty.digest(), &[], std::slice::from_ref(&a)));
+     let original_parameters = (current.head().weights_q24().to_vec(), current.head().bias_q24().to_vec());
+-    assert_eq!(original_parameters.clone(), (vec![Q / 2, Q / 8, -Q / 4], vec![Q / 2, Q / 4, Q / 2]));
++    assert_eq!(original_parameters, (vec![Q / 2, Q / 8, -Q / 4], vec![Q / 2, Q / 4, Q / 2]));
+     for generation in 9..=16 {
+         let next = must(current.revise(current.digest(), &[removal(&a)], std::slice::from_ref(&a)));
+         assert_eq!((next.head().weights_q24().to_vec(), next.head().bias_q24().to_vec()), original_parameters);
+diff --git a/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs b/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
+index 1fb98ab..2cf57a0 100644
+--- a/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
++++ b/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
+@@ -166,7 +166,7 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
+         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
+         Err(TrajectoryHeadErrorV1::ContractMismatch)
+     );
+-    value.contract = first.contract.clone();
++    value.contract = first.contract;
+     value.projection.feature_digest = digest("stale-features");
+     assert_eq!(
+         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),

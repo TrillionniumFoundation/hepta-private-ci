@@ -1,0 +1,1856 @@
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_capture.rs b/codex-rs/hepta-agentd/src/native_terminal_capture.rs
+index c49b386..9f0f214 100644
+--- a/codex-rs/hepta-agentd/src/native_terminal_capture.rs
++++ b/codex-rs/hepta-agentd/src/native_terminal_capture.rs
+@@ -74,14 +74,12 @@ impl SharedTerminalRuntimeOwnerV1 {
+             .read_source(&prepared.policy_id)
+             .await
+             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))?;
+-        let append = self.append_native_terminal(
+-            &source,
+-            &prepared,
+-            signed,
+-            state,
+-            cancellation,
+-            || SharedTerminalClockV1::NativeMilliseconds.now().map_err(Error::from),
+-        )?;
++        let append =
++            self.append_native_terminal(&source, &prepared, signed, state, cancellation, || {
++                SharedTerminalClockV1::NativeMilliseconds
++                    .now()
++                    .map_err(Error::from)
++            })?;
+         self.revalidate_native_capture_ack(&prepared, append).await
+     }
+ 
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_capture_expiry_tests.rs b/codex-rs/hepta-agentd/src/native_terminal_capture_expiry_tests.rs
+index c438e5c..941f66d 100644
+--- a/codex-rs/hepta-agentd/src/native_terminal_capture_expiry_tests.rs
++++ b/codex-rs/hepta-agentd/src/native_terminal_capture_expiry_tests.rs
+@@ -62,11 +62,14 @@ async fn append_after_controlled_writer_wait(advance: ClockAdvance) -> LockedApp
+         .read_source(capture.source.policy_id())
+         .await
+         .expect("live Replay source");
+-    let signed = capture.signed(prepared.binding(), /*censored*/ false, actual_now + 30_000);
++    let signed = capture.signed(
++        prepared.binding(),
++        /*censored*/ false,
++        actual_now + 30_000,
++    );
+     let before = capture.records();
+-    let expiry_ms = u64::try_from(source.expires_at_unix_seconds())
+-        .expect("positive expiry")
+-        * 1_000;
++    let expiry_ms =
++        u64::try_from(source.expires_at_unix_seconds()).expect("positive expiry") * 1_000;
+     let resumed_now = match advance {
+         ClockAdvance::BeforeExpiry => expiry_ms - 1,
+         ClockAdvance::AtExpiry => expiry_ms,
+@@ -103,23 +106,16 @@ async fn append_after_controlled_writer_wait(advance: ClockAdvance) -> LockedApp
+     let operation_sampled = Arc::clone(&sampled);
+     let operation = std::thread::spawn(move || {
+         started_tx.send(()).expect("commit starts behind writer");
+-        owner.append_native_terminal(
+-            &source,
+-            &prepared,
+-            signed,
+-            &state,
+-            &cancellation,
+-            || {
+-                assert!(
+-                    !blocker_owns_writer.load(Ordering::SeqCst),
+-                    "clock must be sampled after writer acquisition"
+-                );
+-                operation_reads.fetch_add(/*val*/ 1, Ordering::SeqCst);
+-                let now = operation_clock.load(Ordering::SeqCst);
+-                operation_sampled.store(now, Ordering::SeqCst);
+-                Ok(now)
+-            },
+-        )
++        owner.append_native_terminal(&source, &prepared, signed, &state, &cancellation, || {
++            assert!(
++                !blocker_owns_writer.load(Ordering::SeqCst),
++                "clock must be sampled after writer acquisition"
++            );
++            operation_reads.fetch_add(/*val*/ 1, Ordering::SeqCst);
++            let now = operation_clock.load(Ordering::SeqCst);
++            operation_sampled.store(now, Ordering::SeqCst);
++            Ok(now)
++        })
+     });
+     started_rx
+         .recv_timeout(Duration::from_secs(/*secs*/ 5))
+@@ -147,7 +143,9 @@ async fn native_capture_source_expiry_during_writer_wait_refuses_before_append()
+     };
+     assert!(matches!(
+         *reason,
+-        Error::Cell(SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_)))
++        Error::Cell(SharedTerminalCellError::Source(
++            CognitiveStoreError::AccessDenied(_)
++        ))
+     ));
+     assert_eq!(value.after, value.before);
+ }
+@@ -159,7 +157,11 @@ async fn native_capture_still_valid_after_writer_wait_appends_once() {
+     assert_eq!(value.after.len(), value.before.len() + 1);
+     assert_eq!(&value.after[..value.before.len()], value.before.as_slice());
+     assert_eq!(
+-        value.after.last().expect("actual appended record").event_digest,
++        value
++            .after
++            .last()
++            .expect("actual appended record")
++            .event_digest,
+         receipt.event_digest
+     );
+ }
+@@ -192,7 +194,11 @@ async fn native_capture_post_append_revocation_preserves_exact_acknowledgement()
+             signed,
+             &capture.fixture.state,
+             &capture.fixture.cancellation,
+-            || SharedTerminalClockV1::NativeMilliseconds.now().map_err(Error::from),
++            || {
++                SharedTerminalClockV1::NativeMilliseconds
++                    .now()
++                    .map_err(Error::from)
++            },
+         )
+         .expect("actual durable append before revocation");
+     let committed = capture.records();
+diff --git a/codex-rs/hepta-agentd/tests/cell_head_update_publication.rs b/codex-rs/hepta-agentd/tests/cell_head_update_publication.rs
+index 430e289..70344f2 100644
+--- a/codex-rs/hepta-agentd/tests/cell_head_update_publication.rs
++++ b/codex-rs/hepta-agentd/tests/cell_head_update_publication.rs
+@@ -28,33 +28,59 @@ use support::PublicationFixture;
+ #[test]
+ fn concrete_update_payload_publishes_cold_loads_and_obeys_withdrawal() {
+     let (source_head, declaration, statistics) = learning_inputs();
+-    let parameters = vec![id("fixture:left-row-with-bias"), id("fixture:right-row-with-bias")];
++    let parameters = vec![
++        id("fixture:left-row-with-bias"),
++        id("fixture:right-row-with-bias"),
++    ];
+     let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
+     for parameter in &parameters {
+         mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
+         mask.extend_from_slice(parameter.as_str().as_bytes());
+     }
+     let scope = CellScopeV1 {
+-        agent_id: id("fixture:agent"), cell_id: source_head.cell_id().clone(),
+-        run_id: id("fixture:run"), principal_digest: digest("fixture:principal"),
++        agent_id: id("fixture:agent"),
++        cell_id: source_head.cell_id().clone(),
++        run_id: id("fixture:run"),
++        principal_digest: digest("fixture:principal"),
+     };
+     let request_update = CellUpdateRequestV1 {
+-        proposal_id: id("fixture:update"), scope: scope.clone(),
+-        base_bundle_digest: digest("fixture:bundle"), source_frontier: digest("fixture:frontier"),
+-        dataset_digest: source().dataset_digest, dataset_bytes: 96,
+-        credit_profile_digest: digest("fixture:credit"), trainable_mask_digest: Digest32::of_bytes(&mask),
+-        trainable_parameters: parameters.clone(), from_generation: source_head.generation(),
++        proposal_id: id("fixture:update"),
++        scope: scope.clone(),
++        base_bundle_digest: digest("fixture:bundle"),
++        source_frontier: digest("fixture:frontier"),
++        dataset_digest: source().dataset_digest,
++        dataset_bytes: 96,
++        credit_profile_digest: digest("fixture:credit"),
++        trainable_mask_digest: Digest32::of_bytes(&mask),
++        trainable_parameters: parameters.clone(),
++        from_generation: source_head.generation(),
+         candidate_generation: Generation::new(8).fixture(),
+-        budget: CellUpdateBudgetV1 { maximum_dataset_bytes: 96, maximum_steps: 1,
+-            maximum_elapsed_micros: 10_000_000, maximum_working_bytes: 2 * 1024 * 1024 },
++        budget: CellUpdateBudgetV1 {
++            maximum_dataset_bytes: 96,
++            maximum_steps: 1,
++            maximum_elapsed_micros: 10_000_000,
++            maximum_working_bytes: 2 * 1024 * 1024,
++        },
+     };
+-    let mut port = CellHeadRidgeUpdatePortV1::new(&source_head, &declaration, &statistics,
++    let mut port = CellHeadRidgeUpdatePortV1::new(
++        &source_head,
++        &declaration,
++        &statistics,
+         CellHeadUpdateBindingV1 {
+-            scope, base_bundle_digest: request_update.base_bundle_digest,
+-            source_frontier: request_update.source_frontier, dataset_digest: request_update.dataset_digest,
+-            dataset_bytes: request_update.dataset_bytes, credit_profile_digest: request_update.credit_profile_digest,
++            scope,
++            base_bundle_digest: request_update.base_bundle_digest,
++            source_frontier: request_update.source_frontier,
++            dataset_digest: request_update.dataset_digest,
++            dataset_bytes: request_update.dataset_bytes,
++            credit_profile_digest: request_update.credit_profile_digest,
+             action_row_parameters: parameters,
+-        }, CellHeadUpdateSolverV1 { lambda_q24: 1 << 24, maximum_delta_l2_q24: 8 * (1 << 24) }).fixture();
++        },
++        CellHeadUpdateSolverV1 {
++            lambda_q24: 1 << 24,
++            maximum_delta_l2_q24: 8 * (1 << 24),
++        },
++    )
++    .fixture();
+     let receipt = match port.propose(&request_update).fixture() {
+         CellUpdateOutcomeV1::Candidate(value) => value,
+         CellUpdateOutcomeV1::NoUpdate => panic!("fixture must edit the numerical rows"),
+@@ -64,26 +90,53 @@ fn concrete_update_payload_publishes_cold_loads_and_obeys_withdrawal() {
+     let fixture = PublicationFixture::new(id("fixture:producer"));
+     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
+     let missing_binding = request(&fixture, &owner, retained.candidate(), &[]);
+-    assert!(PreparedCellHeadPublicationV1::prepare_update(retained, &source(), missing_binding).is_err());
+-    let publish = request(&fixture, &owner, retained.candidate(), &[retained.binding_digest()]);
++    assert!(
++        PreparedCellHeadPublicationV1::prepare_update(retained, &source(), missing_binding)
++            .is_err()
++    );
++    let publish = request(
++        &fixture,
++        &owner,
++        retained.candidate(),
++        &[retained.binding_digest()],
++    );
+     let mut wrong_source = source();
+     wrong_source.dataset_digest = digest("fixture:unrelated-dataset");
+-    assert!(PreparedCellHeadPublicationV1::prepare_update(retained, &wrong_source, publish.clone()).is_err());
++    assert!(
++        PreparedCellHeadPublicationV1::prepare_update(retained, &wrong_source, publish.clone())
++            .is_err()
++    );
+     assert_eq!(publish.payload.as_slice(), retained.payload());
+-    assert_eq!(publish.admission.validated_manifest.manifest.bytes_digest, receipt.candidate_artifact_digest);
++    assert_eq!(
++        publish.admission.validated_manifest.manifest.bytes_digest,
++        receipt.candidate_artifact_digest
++    );
+     let manifest = publish.admission.validated_manifest.clone();
+     let mut restart = fixture.config.clone();
+     restart.required_current_head = Some(publish.signed_current_head.clone());
+-    let prepared = PreparedCellHeadPublicationV1::prepare_update(retained, &source(), publish).fixture();
++    let prepared =
++        PreparedCellHeadPublicationV1::prepare_update(retained, &source(), publish).fixture();
+     let ack = prepared.publish(&mut owner, 50).fixture();
+     drop(port);
+     drop(owner);
+     let mut owner = LearningArtifactOwnerService::open(restart).fixture();
+-    assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack.clone()));
+-    let (snapshot, payload) = fixture.files_for_payload(&owner, &manifest.manifest.artifact_id, manifest.manifest.bytes_digest);
+-    let mut loaded = LoadedPublishedCellHeadV1::load(&owner, snapshot, payload, manifest, &source(), 50).fixture();
++    assert_eq!(
++        prepared.acknowledged_receipt(&owner).fixture(),
++        Some(ack.clone())
++    );
++    let (snapshot, payload) = fixture.files_for_payload(
++        &owner,
++        &manifest.manifest.artifact_id,
++        manifest.manifest.bytes_digest,
++    );
++    let mut loaded =
++        LoadedPublishedCellHeadV1::load(&owner, snapshot, payload, manifest, &source(), 50)
++            .fixture();
+     let features = batch(&expected_head);
+-    assert_eq!(loaded.predict(&owner, &features, 50).fixture(), expected_head.evaluate(&features).fixture());
++    assert_eq!(
++        loaded.predict(&owner, &features, 50).fixture(),
++        expected_head.evaluate(&features).fixture()
++    );
+     withdraw(&mut owner);
+     assert!(loaded.predict(&owner, &features, 51).is_err());
+     assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack));
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign.rs
+index 372d78d..4ede8f4 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign.rs
+@@ -176,8 +176,7 @@ impl AnchoredCellHeadCampaignV1 {
+                 .chunks_exact(width + 1)
+                 .enumerate()
+             {
+-                weights[action * width..(action + 1) * width]
+-                    .copy_from_slice(&parameters[..width]);
++                weights[action * width..(action + 1) * width].copy_from_slice(&parameters[..width]);
+                 bias[action] = parameters[width];
+             }
+         }
+@@ -189,8 +188,7 @@ impl AnchoredCellHeadCampaignV1 {
+             .zip(self.head.weights_q24().iter().chain(self.head.bias_q24()))
+             .map(|(new, old)| (i128::from(*new) - i128::from(*old)).unsigned_abs().pow(2))
+             .sum::<u128>();
+-        if step_squared_l2_q48 > u128::from(self.limits.maximum_step_delta_l2_q24).pow(2)
+-        {
++        if step_squared_l2_q48 > u128::from(self.limits.maximum_step_delta_l2_q24).pow(2) {
+             return Err(E::StepBudget);
+         }
+         let head_digest = canonical_cell_head_digest_v1(
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
+index 09b495d..be5f8b7 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload.rs
+@@ -136,15 +136,21 @@ pub fn encode_cell_head_campaign_payload_v1(
+     let contract = &declaration.contract;
+     let window = campaign.window();
+     let limits = campaign.limits();
+-    let partitions = window.partitions().map(|partition| {
+-        Ok(Partition {
+-            partition_id: partition.partition_id().as_str().to_owned(),
+-            source_binding_digest: partition.source_binding_digest().into_array(),
+-            statistics_digest: partition.statistics().digest()
+-                .map_err(|_| Error::Contract)?.into_array(),
+-            digest: partition.digest().into_array(),
++    let partitions = window
++        .partitions()
++        .map(|partition| {
++            Ok(Partition {
++                partition_id: partition.partition_id().as_str().to_owned(),
++                source_binding_digest: partition.source_binding_digest().into_array(),
++                statistics_digest: partition
++                    .statistics()
++                    .digest()
++                    .map_err(|_| Error::Contract)?
++                    .into_array(),
++                digest: partition.digest().into_array(),
++            })
+         })
+-    }).collect::<Result<Vec<_>, Error>>()?;
++        .collect::<Result<Vec<_>, Error>>()?;
+     let wire = Payload {
+         schema: SCHEMA.to_owned(),
+         authority: "DENY_ALL".to_owned(),
+@@ -167,7 +173,11 @@ pub fn encode_cell_head_campaign_payload_v1(
+             prior_digest: contract.prior_digest.into_array(),
+             generation: contract.generation.get(),
+             feature_width: contract.feature_width,
+-            action_ids: contract.action_ids.iter().map(|id| id.as_str().to_owned()).collect(),
++            action_ids: contract
++                .action_ids
++                .iter()
++                .map(|id| id.as_str().to_owned())
++                .collect(),
+         },
+         window: Window {
+             window_id: window.window_id().as_str().to_owned(),
+@@ -175,8 +185,11 @@ pub fn encode_cell_head_campaign_payload_v1(
+             revision: window.revision(),
+             parent_digest: window.parent_digest().into_array(),
+             partitions,
+-            statistics_digest: window.statistics().map(|s| s.digest().map(|d| d.into_array()))
+-                .transpose().map_err(|_| Error::Contract)?,
++            statistics_digest: window
++                .statistics()
++                .map(|s| s.digest().map(codex_hepta_types::Digest32::into_array))
++                .transpose()
++                .map_err(|_| Error::Contract)?,
+         },
+         anchor: campaign.anchor_head().into(),
+         head: campaign.head().into(),
+@@ -204,7 +217,8 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         if bytes.is_empty() || bytes.len() > MAX_PAYLOAD_BYTES {
+             return Err(Error::Bounds);
+         }
+-        if expected_payload_digest.is_zero() || Digest32::of_bytes(bytes) != expected_payload_digest {
++        if expected_payload_digest.is_zero() || Digest32::of_bytes(bytes) != expected_payload_digest
++        {
+             return Err(Error::PayloadDigest);
+         }
+         let wire: Payload = serde_json::from_slice(bytes).map_err(|_| Error::Encoding)?;
+@@ -217,12 +231,16 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         let window_digest = Digest32::from_array(wire.window_digest);
+         let statistics_digest = wire.window.statistics_digest.map(Digest32::from_array);
+         let solver = wire.solver_digest.map(Digest32::from_array);
+-        if wire.schema != SCHEMA || wire.authority != "DENY_ALL"
+-            || [owner, source, parent, window_digest].iter().any(|x| x.is_zero())
+-            || statistics_digest.is_some_and(|x| x.is_zero())
+-            || solver.is_some_and(|x| x.is_zero())
++        if wire.schema != SCHEMA
++            || wire.authority != "DENY_ALL"
++            || [owner, source, parent, window_digest]
++                .iter()
++                .any(|x| x.is_zero())
++            || statistics_digest.is_some_and(codex_hepta_types::Digest32::is_zero)
++            || solver.is_some_and(codex_hepta_types::Digest32::is_zero)
+             || solver.is_some() != statistics_digest.is_some()
+-            || wire.contract.generation.checked_add(wire.window.revision) != Some(wire.head.generation)
++            || wire.contract.generation.checked_add(wire.window.revision)
++                != Some(wire.head.generation)
+         {
+             return Err(Error::Contract);
+         }
+@@ -235,7 +253,10 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+             prior_digest: Digest32::from_array(wire.contract.prior_digest),
+             generation: Generation::new(wire.contract.generation).map_err(|_| Error::Contract)?,
+             feature_width: wire.contract.feature_width,
+-            action_ids: wire.contract.action_ids.into_iter()
++            action_ids: wire
++                .contract
++                .action_ids
++                .into_iter()
+                 .map(|id| StableId::new(id).map_err(|_| Error::Contract))
+                 .collect::<Result<_, _>>()?,
+         };
+@@ -245,17 +266,28 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         {
+             return Err(Error::Contract);
+         }
+-        let partition_source_bindings = wire.window.partitions.into_iter()
++        let partition_source_bindings = wire
++            .window
++            .partitions
++            .into_iter()
+             .map(|partition| {
+-                Ok((StableId::new(partition.partition_id).map_err(|_| Error::Contract)?,
+-                    Digest32::from_array(partition.source_binding_digest)))
+-            }).collect::<Result<Vec<_>, Error>>()?;
++                Ok((
++                    StableId::new(partition.partition_id).map_err(|_| Error::Contract)?,
++                    Digest32::from_array(partition.source_binding_digest),
++                ))
++            })
++            .collect::<Result<Vec<_>, Error>>()?;
+         let anchor = wire.anchor.decode(&contract)?;
+         let head = wire.head.decode(&contract)?;
+-        contract.require_head(&anchor).map_err(|_| Error::Contract)?;
++        contract
++            .require_head(&anchor)
++            .map_err(|_| Error::Contract)?;
+         let prior = AnchoredHeadPriorV1::from_cell_head(
+-            &anchor, contract.action_ids.clone(), wire.lambda_q24,
+-        ).map_err(|_| Error::Contract)?;
++            &anchor,
++            contract.action_ids.clone(),
++            wire.lambda_q24,
++        )
++        .map_err(|_| Error::Contract)?;
+         let action_words = head.input_width() * head.action_width();
+         if source != anchor.head_digest()
+             || prior.digest() != contract.prior_digest
+@@ -266,7 +298,10 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         {
+             return Err(Error::Contract);
+         }
+-        let anchor_squared = head.weights_q24().iter().chain(head.bias_q24())
++        let anchor_squared = head
++            .weights_q24()
++            .iter()
++            .chain(head.bias_q24())
+             .zip(anchor.weights_q24().iter().chain(anchor.bias_q24()))
+             .map(|(new, old)| (i128::from(*new) - i128::from(*old)).unsigned_abs().pow(2))
+             .sum::<u128>();
+@@ -281,8 +316,11 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+             identity.extend_from_slice(contract_digest.as_array());
+             identity.extend_from_slice(statistics.as_array());
+             identity.extend_from_slice(&wire.maximum_anchor_delta_l2_q24.to_be_bytes());
+-            for (weights, bias) in head.weights_q24().chunks_exact(head.input_width())
+-                .zip(head.bias_q24()).take(head.action_width())
++            for (weights, bias) in head
++                .weights_q24()
++                .chunks_exact(head.input_width())
++                .zip(head.bias_q24())
++                .take(head.action_width())
+             {
+                 for word in weights.iter().chain(std::iter::once(bias)) {
+                     identity.extend_from_slice(&word.to_be_bytes());
+@@ -294,14 +332,23 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         }
+         let mut identity = Digest32Builder::default();
+         identity.update(b"hepta.cell-head.fixed-anchor-campaign.v1\0");
+-        for pin in [anchor.head_digest(), owner, window_digest, head.head_digest(), parent] {
++        for pin in [
++            anchor.head_digest(),
++            owner,
++            window_digest,
++            head.head_digest(),
++            parent,
++        ] {
+             identity.update(pin.as_array());
+         }
+         identity.update(&wire.maximum_anchor_delta_l2_q24.to_be_bytes());
+         identity.update(&wire.maximum_step_delta_l2_q24.to_be_bytes());
+         identity.update(&wire.step_squared_l2_q48.to_be_bytes());
+         match solver {
+-            Some(pin) => { identity.update(&[1]); identity.update(pin.as_array()); }
++            Some(pin) => {
++                identity.update(&[1]);
++                identity.update(pin.as_array());
++            }
+             None => identity.update(&[0]),
+         }
+         let campaign_digest = Digest32::from_array(wire.campaign_digest);
+@@ -310,25 +357,55 @@ impl LoadedAnchoredCellHeadPayloadV1 {
+         }
+         Ok(Self {
+             declaration: CellHeadLearningDeclarationV1 {
+-                semantic_owner_record_digest: owner, source_head_digest: source, contract,
++                semantic_owner_record_digest: owner,
++                source_head_digest: source,
++                contract,
+             },
+-            anchor, head, campaign_digest, parent_campaign_digest: parent, window_digest,
+-            statistics_digest, partition_source_bindings, payload_digest: expected_payload_digest,
++            anchor,
++            head,
++            campaign_digest,
++            parent_campaign_digest: parent,
++            window_digest,
++            statistics_digest,
++            partition_source_bindings,
++            payload_digest: expected_payload_digest,
+         })
+     }
+ 
+-    pub fn head(&self) -> &CellHeadV1 { &self.head }
+-    pub fn anchor_head(&self) -> &CellHeadV1 { &self.anchor }
+-    pub fn declaration(&self) -> &CellHeadLearningDeclarationV1 { &self.declaration }
+-    pub fn campaign_digest(&self) -> Digest32 { self.campaign_digest }
+-    pub fn parent_campaign_digest(&self) -> Digest32 { self.parent_campaign_digest }
+-    pub fn window_digest(&self) -> Digest32 { self.window_digest }
+-    pub fn statistics_digest(&self) -> Option<Digest32> { self.statistics_digest }
+-    pub fn partition_source_bindings(&self) -> impl ExactSizeIterator<Item = (&StableId, Digest32)> {
+-        self.partition_source_bindings.iter().map(|(id, pin)| (id, *pin))
++    pub fn head(&self) -> &CellHeadV1 {
++        &self.head
++    }
++    pub fn anchor_head(&self) -> &CellHeadV1 {
++        &self.anchor
++    }
++    pub fn declaration(&self) -> &CellHeadLearningDeclarationV1 {
++        &self.declaration
++    }
++    pub fn campaign_digest(&self) -> Digest32 {
++        self.campaign_digest
++    }
++    pub fn parent_campaign_digest(&self) -> Digest32 {
++        self.parent_campaign_digest
++    }
++    pub fn window_digest(&self) -> Digest32 {
++        self.window_digest
++    }
++    pub fn statistics_digest(&self) -> Option<Digest32> {
++        self.statistics_digest
++    }
++    pub fn partition_source_bindings(
++        &self,
++    ) -> impl ExactSizeIterator<Item = (&StableId, Digest32)> {
++        self.partition_source_bindings
++            .iter()
++            .map(|(id, pin)| (id, *pin))
++    }
++    pub fn payload_digest(&self) -> Digest32 {
++        self.payload_digest
++    }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
+     }
+-    pub fn payload_digest(&self) -> Digest32 { self.payload_digest }
+-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+ }
+ 
+ impl Window {
+@@ -373,7 +450,10 @@ impl Window {
+             digest.update(pin.as_array());
+         }
+         match self.statistics_digest {
+-            Some(pin) => { digest.update(&[1]); digest.update(&pin); }
++            Some(pin) => {
++                digest.update(&[1]);
++                digest.update(&pin);
++            }
+             None => digest.update(&[0]),
+         }
+         Ok(digest.finish())
+@@ -388,4 +468,3 @@ fn framed(digest: &mut Digest32Builder, bytes: &[u8]) {
+ #[cfg(test)]
+ #[path = "anchored_head_campaign_payload_tests.rs"]
+ mod tests;
+-
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload_tests.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload_tests.rs
+index b2d740d..6f14660 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign_payload_tests.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign_payload_tests.rs
+@@ -10,9 +10,14 @@ use pretty_assertions::assert_eq;
+ const Q: i64 = 1 << 24;
+ 
+ fn must<T, E: fmt::Debug>(value: Result<T, E>) -> T {
+-    match value { Ok(value) => value, Err(error) => panic!("payload fixture: {error:?}") }
++    match value {
++        Ok(value) => value,
++        Err(error) => panic!("payload fixture: {error:?}"),
++    }
++}
++fn pin(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
+ }
+-fn pin(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
+ fn campaign() -> AnchoredCellHeadCampaignV1 {
+     let empty = fixture(Q / 4, 7);
+     let a = part(&empty, "a", 1, Q);
+@@ -31,11 +36,16 @@ fn changed(mutator: impl FnOnce(&mut Payload)) -> Vec<u8> {
+ }
+ fn rehash(wire: &mut Payload) {
+     wire.head.head_digest = canonical_cell_head_digest_v1(
+-        &must(StableId::new(&wire.head.cell_id)), must(Generation::new(wire.head.generation)),
+-        Digest32::from_array(wire.contract.encoder_digest), wire.contract.feature_width,
+-        wire.contract.action_ids.len(), &wire.head.weights_q24, &wire.head.bias_q24,
++        &must(StableId::new(&wire.head.cell_id)),
++        must(Generation::new(wire.head.generation)),
++        Digest32::from_array(wire.contract.encoder_digest),
++        wire.contract.feature_width,
++        wire.contract.action_ids.len(),
++        &wire.head.weights_q24,
++        &wire.head.bias_q24,
+         wire.head.abstain_threshold_q24,
+-    ).into_array();
++    )
++    .into_array();
+ }
+ 
+ #[test]
+@@ -49,8 +59,14 @@ fn cold_payload_keeps_fixed_contract_and_actual_second_successor() {
+     assert_eq!(loaded.window_digest(), current.window().digest());
+     let statistics = must(current.window().statistics().ok_or("expected statistics"));
+     assert_eq!(loaded.statistics_digest(), Some(must(statistics.digest())));
+-    assert_eq!(loaded.partition_source_bindings().collect::<Vec<_>>(),
+-        current.window().partitions().map(|part| (part.partition_id(), part.source_binding_digest())).collect::<Vec<_>>());
++    assert_eq!(
++        loaded.partition_source_bindings().collect::<Vec<_>>(),
++        current
++            .window()
++            .partitions()
++            .map(|part| (part.partition_id(), part.source_binding_digest()))
++            .collect::<Vec<_>>()
++    );
+     assert_eq!(loaded.declaration(), current.anchor_declaration());
+     assert_eq!(loaded.declaration().contract.generation.get(), 7);
+     assert_eq!(loaded.head().generation().get(), 9);
+@@ -63,7 +79,11 @@ fn cold_payload_keeps_fixed_contract_and_actual_second_successor() {
+ #[test]
+ fn full_withdrawal_serializes_anchor_without_statistics_or_solver() {
+     let current = campaign();
+-    let removals = current.window().partitions().map(removal).collect::<Vec<_>>();
++    let removals = current
++        .window()
++        .partitions()
++        .map(removal)
++        .collect::<Vec<_>>();
+     let cleared = must(current.revise(current.digest(), &removals, &[]));
+     let bytes = must(encode_cell_head_campaign_payload_v1(&cleared));
+     let loaded = must(decode(&bytes));
+@@ -71,20 +91,32 @@ fn full_withdrawal_serializes_anchor_without_statistics_or_solver() {
+     assert_eq!(loaded.partition_source_bindings().len(), 0);
+     assert_eq!(loaded.head().generation().get(), 10);
+     assert_eq!(loaded.declaration().contract.generation.get(), 7);
+-    assert_eq!(loaded.head().weights_q24(), loaded.anchor_head().weights_q24());
++    assert_eq!(
++        loaded.head().weights_q24(),
++        loaded.anchor_head().weights_q24()
++    );
+     assert_eq!(loaded.head().bias_q24(), loaded.anchor_head().bias_q24());
+     let mut wire: Payload = must(serde_json::from_slice(&bytes));
+     wire.head.bias_q24[0] += 1;
+     rehash(&mut wire);
+-    assert_eq!(decode(&must(serde_json::to_vec(&wire))), Err(Error::Contract));
+-    assert_eq!(encode_cell_head_campaign_payload_v1(&fixture(0, 7)), Err(Error::Contract));
++    assert_eq!(
++        decode(&must(serde_json::to_vec(&wire))),
++        Err(Error::Contract)
++    );
++    assert_eq!(
++        encode_cell_head_campaign_payload_v1(&fixture(0, 7)),
++        Err(Error::Contract)
++    );
+ }
+ 
+ #[test]
+ fn exact_pin_canonical_encoding_and_size_bound_are_required() {
+     let bytes = must(encode_cell_head_campaign_payload_v1(&campaign()));
+     for expected in [Digest32::ZERO, pin("wrong")] {
+-        assert_eq!(LoadedAnchoredCellHeadPayloadV1::from_payload(&bytes, expected), Err(Error::PayloadDigest));
++        assert_eq!(
++            LoadedAnchoredCellHeadPayloadV1::from_payload(&bytes, expected),
++            Err(Error::PayloadDigest)
++        );
+     }
+     let mut padded = b" ".to_vec();
+     padded.extend_from_slice(&bytes);
+@@ -94,18 +126,23 @@ fn exact_pin_canonical_encoding_and_size_bound_are_required() {
+     unknown.extend_from_slice(br#","unknown":true}"#);
+     assert_eq!(decode(&unknown), Err(Error::Encoding));
+     assert_eq!(decode(&[]), Err(Error::Bounds));
+-    assert_eq!(decode(&vec![b' '; MAX_PAYLOAD_BYTES + 1]), Err(Error::Bounds));
++    assert_eq!(
++        decode(&vec![b' '; MAX_PAYLOAD_BYTES + 1]),
++        Err(Error::Bounds)
++    );
+ }
+ 
+ #[test]
+ fn identity_and_generation_reject_independent_field_changes() {
+     let cases: &[fn(&mut Payload)] = &[
+-        |w| w.schema.push('x'), |w| w.authority = "ALLOW".into(),
++        |w| w.schema.push('x'),
++        |w| w.authority = "ALLOW".into(),
+         |w| w.semantic_owner_record_digest = [0; 32],
+         |w| w.source_head_digest = pin("other-anchor").into_array(),
+         |w| w.parent_campaign_digest = pin("other-parent").into_array(),
+         |w| w.lambda_q24 = 2 * Q,
+-        |w| w.contract.generation += 1, |w| w.head.generation += 1,
++        |w| w.contract.generation += 1,
++        |w| w.head.generation += 1,
+         |w| w.window.revision = u64::MAX,
+         |w| w.window.window_id.push('x'),
+         |w| w.window.maximum_partitions -= 1,
+@@ -127,15 +164,27 @@ fn identity_and_generation_reject_independent_field_changes() {
+ 
+ #[test]
+ fn canonical_head_cannot_change_non_action_rows_or_threshold() {
+-    assert_eq!(decode(&changed(|wire| {
+-        wire.head.bias_q24[1] += 1; rehash(wire);
+-    })), Err(Error::Contract));
+-    assert_eq!(decode(&changed(|wire| {
+-        wire.head.weights_q24[1] += 1; rehash(wire);
+-    })), Err(Error::Contract));
+-    assert_eq!(decode(&changed(|wire| {
+-        wire.head.abstain_threshold_q24 += 1; rehash(wire);
+-    })), Err(Error::Contract));
++    assert_eq!(
++        decode(&changed(|wire| {
++            wire.head.bias_q24[1] += 1;
++            rehash(wire);
++        })),
++        Err(Error::Contract)
++    );
++    assert_eq!(
++        decode(&changed(|wire| {
++            wire.head.weights_q24[1] += 1;
++            rehash(wire);
++        })),
++        Err(Error::Contract)
++    );
++    assert_eq!(
++        decode(&changed(|wire| {
++            wire.head.abstain_threshold_q24 += 1;
++            rehash(wire);
++        })),
++        Err(Error::Contract)
++    );
+ }
+ 
+ #[test]
+@@ -153,36 +202,62 @@ fn maximum_native_shape_roundtrips_real_step_norm_larger_than_u64() {
+         &cell, generation, encoder, width, actions, &weights, &bias, 0,
+     );
+     let anchor = must(CellHeadV1::new(
+-        cell, generation, encoder, head_digest, width, actions, weights, bias, 0,
++        cell,
++        generation,
++        encoder,
++        head_digest,
++        width,
++        actions,
++        weights,
++        bias,
++        0,
++    ));
++    let action_ids = (0..actions)
++        .map(|n| must(StableId::new(format!("action:{n}"))))
++        .collect::<Vec<_>>();
++    let prior = must(AnchoredHeadPriorV1::from_cell_head(
++        &anchor,
++        action_ids.clone(),
++        Q,
+     ));
+-    let action_ids = (0..actions).map(|n| must(StableId::new(format!("action:{n}")))).collect::<Vec<_>>();
+-    let prior = must(AnchoredHeadPriorV1::from_cell_head(&anchor, action_ids.clone(), Q));
+     let declaration = CellHeadLearningDeclarationV1 {
+         semantic_owner_record_digest: pin("fixture:maximum-owner"),
+         source_head_digest: head_digest,
+         contract: HeadLearningContractV1 {
+-            encoder_digest: encoder, feature_schema_digest: pin("fixture:64-features"),
+-            normalization_digest: pin("fixture:identity"), target_units_digest: pin("fixture:targets"),
+-            objective_digest: anchored_head_ridge_objective_v1(), prior_digest: prior.digest(),
+-            generation, feature_width: width, action_ids,
++            encoder_digest: encoder,
++            feature_schema_digest: pin("fixture:64-features"),
++            normalization_digest: pin("fixture:identity"),
++            target_units_digest: pin("fixture:targets"),
++            objective_digest: anchored_head_ridge_objective_v1(),
++            prior_digest: prior.digest(),
++            generation,
++            feature_width: width,
++            action_ids,
+         },
+     };
+     let initial = must(AnchoredCellHeadCampaignV1::new(
+-        must(StableId::new("campaign:maximum-payload")), anchor, declaration, Q,
++        must(StableId::new("campaign:maximum-payload")),
++        anchor,
++        declaration,
++        Q,
+         crate::AnchoredHeadCampaignLimitsV1 {
+-            maximum_partitions: 1, maximum_anchor_delta_l2_q24: 1024 * Q as u64,
++            maximum_partitions: 1,
++            maximum_anchor_delta_l2_q24: 1024 * Q as u64,
+             maximum_step_delta_l2_q24: 1024 * Q as u64,
+         },
+     ));
+     let statistics = must(crate::HeadStatisticsV1::from_rows(
+         initial.window().contract().clone(),
+         &[crate::HeadTrainingRowV1 {
+-            sample_id: pin("maximum-shape"), features_q24: vec![Q; width],
++            sample_id: pin("maximum-shape"),
++            features_q24: vec![Q; width],
+             targets_q24: vec![8 * Q; actions],
+         }],
+     ));
+     let partition = must(crate::HeadStatisticsPartitionV1::new(
+-        must(StableId::new("maximum-shape")), pin("maximum-source"), statistics,
++        must(StableId::new("maximum-shape")),
++        pin("maximum-source"),
++        statistics,
+     ));
+     let next = must(initial.revise(initial.digest(), &[], &[partition]));
+     // A=I+11^T and C=8*1-8*1=0, so every action coefficient is exactly zero.
+@@ -194,4 +269,3 @@ fn maximum_native_shape_roundtrips_real_step_norm_larger_than_u64() {
+     assert_eq!(loaded.head(), next.head());
+     assert!(bytes.len() < MAX_PAYLOAD_BYTES);
+ }
+-
+diff --git a/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs b/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
+index d965318..2becc93 100644
+--- a/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
++++ b/codex-rs/hepta-neuron/src/anchored_head_campaign_tests.rs
+@@ -21,15 +21,32 @@ pub(crate) fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCamp
+     let weights = vec![Q / 2, Q / 8, -Q / 4];
+     let bias = vec![anchor_bias, Q / 4, Q / 2];
+     let digest = canonical_cell_head_digest_v1(
+-        &cell, generation, encoder, /*input_width*/ 1, /*action_width*/ 1,
+-        &weights, &bias, Q / 3,
++        &cell,
++        generation,
++        encoder,
++        /*input_width*/ 1,
++        /*action_width*/ 1,
++        &weights,
++        &bias,
++        Q / 3,
+     );
+     let anchor = must(CellHeadV1::new(
+-        cell, generation, encoder, digest, /*input_width*/ 1, /*action_width*/ 1,
+-        weights, bias, Q / 3,
++        cell,
++        generation,
++        encoder,
++        digest,
++        /*input_width*/ 1,
++        /*action_width*/ 1,
++        weights,
++        bias,
++        Q / 3,
+     ));
+     let actions = vec![must(StableId::new("action:one"))];
+-    let prior = must(AnchoredHeadPriorV1::from_cell_head(&anchor, actions.clone(), Q));
++    let prior = must(AnchoredHeadPriorV1::from_cell_head(
++        &anchor,
++        actions.clone(),
++        Q,
++    ));
+     let declaration = CellHeadLearningDeclarationV1 {
+         semantic_owner_record_digest: Digest32::of_bytes(b"fixture:semantic-owner"),
+         source_head_digest: digest,
+@@ -39,11 +56,17 @@ pub(crate) fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCamp
+             normalization_digest: Digest32::of_bytes(b"identity"),
+             target_units_digest: Digest32::of_bytes(b"action:q24"),
+             objective_digest: anchored_head_ridge_objective_v1(),
+-            prior_digest: prior.digest(), generation, feature_width: 1, action_ids: actions,
++            prior_digest: prior.digest(),
++            generation,
++            feature_width: 1,
++            action_ids: actions,
+         },
+     };
+     must(AnchoredCellHeadCampaignV1::new(
+-        must(StableId::new("campaign:one")), anchor, declaration, Q,
++        must(StableId::new("campaign:one")),
++        anchor,
++        declaration,
++        Q,
+         AnchoredHeadCampaignLimitsV1 {
+             maximum_partitions: 2,
+             maximum_anchor_delta_l2_q24: 4 * Q as u64,
+@@ -52,14 +75,24 @@ pub(crate) fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCamp
+     ))
+ }
+ 
+-pub(crate) fn part(campaign: &AnchoredCellHeadCampaignV1, id: &str, sample: u64, target: i64) -> HeadStatisticsPartitionV1 {
++pub(crate) fn part(
++    campaign: &AnchoredCellHeadCampaignV1,
++    id: &str,
++    sample: u64,
++    target: i64,
++) -> HeadStatisticsPartitionV1 {
+     let row = HeadTrainingRowV1 {
+         sample_id: Digest32::of_bytes(&sample.to_be_bytes()),
+-        features_q24: vec![0], targets_q24: vec![target],
++        features_q24: vec![0],
++        targets_q24: vec![target],
+     };
+     must(HeadStatisticsPartitionV1::new(
+-        must(StableId::new(id)), Digest32::of_bytes(id.as_bytes()),
+-        must(HeadStatisticsV1::from_rows(campaign.window().contract().clone(), &[row])),
++        must(StableId::new(id)),
++        Digest32::of_bytes(id.as_bytes()),
++        must(HeadStatisticsV1::from_rows(
++            campaign.window().contract().clone(),
++            &[row],
++        )),
+     ))
+ }
+ 
+@@ -75,11 +108,23 @@ fn repeated_union_keeps_original_prior_across_successor_generations() {
+     let empty = fixture(/*anchor_bias*/ 0, /*generation*/ 7);
+     let a = part(&empty, "a", /*sample*/ 1, Q);
+     let mut current = must(empty.revise(empty.digest(), &[], std::slice::from_ref(&a)));
+-    let original_parameters = (current.head().weights_q24().to_vec(), current.head().bias_q24().to_vec());
+-    assert_eq!(original_parameters.clone(), (vec![Q / 2, Q / 8, -Q / 4], vec![Q / 2, Q / 4, Q / 2]));
++    let original_parameters = (
++        current.head().weights_q24().to_vec(),
++        current.head().bias_q24().to_vec(),
++    );
++    assert_eq!(
++        original_parameters,
++        (vec![Q / 2, Q / 8, -Q / 4], vec![Q / 2, Q / 4, Q / 2])
++    );
+     for generation in 9..=16 {
+         let next = must(current.revise(current.digest(), &[removal(&a)], std::slice::from_ref(&a)));
+-        assert_eq!((next.head().weights_q24().to_vec(), next.head().bias_q24().to_vec()), original_parameters);
++        assert_eq!(
++            (
++                next.head().weights_q24().to_vec(),
++                next.head().bias_q24().to_vec()
++            ),
++            original_parameters
++        );
+         assert_eq!(next.head().generation().get(), generation);
+         assert_eq!(next.anchor_declaration(), empty.anchor_declaration());
+         assert_eq!(next.window().contract().generation.get(), 7);
+@@ -101,16 +146,28 @@ fn retention_matches_pooled_fit_and_total_withdrawal_restores_anchor() {
+     let pooled = must(empty.revise(empty.digest(), &[], &[b.clone(), a.clone()]));
+     assert_eq!(both.solution(), pooled.solution());
+     // Independent scalar equations: b_A=(1+1/4)/2, b_AB=(1-1+1/4)/3.
+-    assert_eq!((first.head().bias_q24()[0], both.head().bias_q24()[0]), (5 * Q / 8, 1_398_101));
++    assert_eq!(
++        (first.head().bias_q24()[0], both.head().bias_q24()[0]),
++        (5 * Q / 8, 1_398_101)
++    );
+     let retained = must(both.revise(both.digest(), &[removal(&a)], &[]));
+     let only_b = must(empty.revise(empty.digest(), &[], std::slice::from_ref(&b)));
+     assert_eq!(retained.solution(), only_b.solution());
+     assert_eq!(retained.head().bias_q24()[0], -3 * Q / 8);
+     let cleared = must(retained.revise(retained.digest(), &[removal(&b)], &[]));
+-    assert_eq!((cleared.head().weights_q24(), cleared.head().bias_q24()), (empty.head().weights_q24(), empty.head().bias_q24()));
++    assert_eq!(
++        (cleared.head().weights_q24(), cleared.head().bias_q24()),
++        (empty.head().weights_q24(), empty.head().bias_q24())
++    );
+     assert_eq!(cleared.head().generation().get(), 11);
+-    assert_eq!((cleared.solution(), cleared.window().statistics()), (None, None));
+-    assert_eq!(cleared.head().abstain_threshold_q24(), empty.head().abstain_threshold_q24());
++    assert_eq!(
++        (cleared.solution(), cleared.window().statistics()),
++        (None, None)
++    );
++    assert_eq!(
++        cleared.head().abstain_threshold_q24(),
++        empty.head().abstain_threshold_q24()
++    );
+     assert_eq!(cleared.authority(), AuthorityPosture::DENY_ALL);
+ }
+ 
+@@ -120,30 +177,58 @@ fn stale_and_overlapping_changes_leave_exact_parent_unchanged() {
+     let a = part(&empty, "a", /*sample*/ 1, Q);
+     let full = must(empty.revise(empty.digest(), &[], std::slice::from_ref(&a)));
+     let before = full.clone();
+-    assert_eq!(full.revise(empty.digest(), &[removal(&a)], &[]), Err(AnchoredHeadCampaignErrorV1::StaleCampaign));
++    assert_eq!(
++        full.revise(empty.digest(), &[removal(&a)], &[]),
++        Err(AnchoredHeadCampaignErrorV1::StaleCampaign)
++    );
+     let duplicate = part(&empty, "renamed", /*sample*/ 1, -Q);
+-    assert_eq!(full.revise(full.digest(), &[], &[duplicate]), Err(AnchoredHeadCampaignErrorV1::Window(HeadStatisticsWindowErrorV1::Statistics(HeadLearningErrorV1::DuplicateSample))));
++    assert_eq!(
++        full.revise(full.digest(), &[], &[duplicate]),
++        Err(AnchoredHeadCampaignErrorV1::Window(
++            HeadStatisticsWindowErrorV1::Statistics(HeadLearningErrorV1::DuplicateSample)
++        ))
++    );
+     assert_eq!(full, before);
+ }
+ 
+ #[test]
+ fn anchor_and_step_budgets_are_distinct_and_apply_to_withdrawal() {
+     let template = fixture(/*anchor_bias*/ 0, /*generation*/ 7);
+-    let construct = |anchor_limit, step_limit| must(AnchoredCellHeadCampaignV1::new(
+-        must(StableId::new("campaign:bounded")), template.head().clone(), template.anchor_declaration().clone(), Q,
+-        AnchoredHeadCampaignLimitsV1 { maximum_partitions: 2, maximum_anchor_delta_l2_q24: anchor_limit, maximum_step_delta_l2_q24: step_limit },
+-    ));
++    let construct = |anchor_limit, step_limit| {
++        must(AnchoredCellHeadCampaignV1::new(
++            must(StableId::new("campaign:bounded")),
++            template.head().clone(),
++            template.anchor_declaration().clone(),
++            Q,
++            AnchoredHeadCampaignLimitsV1 {
++                maximum_partitions: 2,
++                maximum_anchor_delta_l2_q24: anchor_limit,
++                maximum_step_delta_l2_q24: step_limit,
++            },
++        ))
++    };
+     let a = part(&template, "a", /*sample*/ 1, Q);
+     let b = part(&template, "b", /*sample*/ 2, Q);
+     let narrow_anchor = construct(Q as u64 / 4, Q as u64);
+-    assert_eq!(narrow_anchor.revise(narrow_anchor.digest(), &[], std::slice::from_ref(&a)), Err(AnchoredHeadCampaignErrorV1::Ridge(AnchoredHeadRidgeErrorV1::TrustRegion)));
++    assert_eq!(
++        narrow_anchor.revise(narrow_anchor.digest(), &[], std::slice::from_ref(&a)),
++        Err(AnchoredHeadCampaignErrorV1::Ridge(
++            AnchoredHeadRidgeErrorV1::TrustRegion
++        ))
++    );
+     let narrow_step = construct(Q as u64, Q as u64 / 4);
+-    assert_eq!(narrow_step.revise(narrow_step.digest(), &[], std::slice::from_ref(&a)), Err(AnchoredHeadCampaignErrorV1::StepBudget));
++    assert_eq!(
++        narrow_step.revise(narrow_step.digest(), &[], std::slice::from_ref(&a)),
++        Err(AnchoredHeadCampaignErrorV1::StepBudget)
++    );
+     let gradual = construct(Q as u64, Q as u64 / 2);
+     let first = must(gradual.revise(gradual.digest(), &[], std::slice::from_ref(&a)));
+     let second = must(first.revise(first.digest(), &[], std::slice::from_ref(&b)));
+     let before = second.clone();
+-    assert_eq!(second.revise(second.digest(), &[removal(&a), removal(&b)], &[]), Err(AnchoredHeadCampaignErrorV1::StepBudget));
++    assert_eq!(
++        second.revise(second.digest(), &[removal(&a), removal(&b)], &[]),
++        Err(AnchoredHeadCampaignErrorV1::StepBudget)
++    );
+     assert_eq!(second, before);
+ }
+ 
+@@ -152,12 +237,33 @@ fn anchor_identity_objective_and_generation_are_checked_before_progress() {
+     let template = fixture(/*anchor_bias*/ 0, /*generation*/ 7);
+     let mut changed = template.anchor_declaration().clone();
+     changed.contract.prior_digest = Digest32::of_bytes(b"other-prior");
+-    assert_eq!(AnchoredCellHeadCampaignV1::new(must(StableId::new("bad:prior")), template.head().clone(), changed, Q, template.limits), Err(AnchoredHeadCampaignErrorV1::ContractMismatch));
++    assert_eq!(
++        AnchoredCellHeadCampaignV1::new(
++            must(StableId::new("bad:prior")),
++            template.head().clone(),
++            changed,
++            Q,
++            template.limits
++        ),
++        Err(AnchoredHeadCampaignErrorV1::ContractMismatch)
++    );
+     let mut changed = template.anchor_declaration().clone();
+     changed.semantic_owner_record_digest = Digest32::ZERO;
+-    assert_eq!(AnchoredCellHeadCampaignV1::new(must(StableId::new("bad:owner")), template.head().clone(), changed, Q, template.limits), Err(AnchoredHeadCampaignErrorV1::InvalidDeclaration));
++    assert_eq!(
++        AnchoredCellHeadCampaignV1::new(
++            must(StableId::new("bad:owner")),
++            template.head().clone(),
++            changed,
++            Q,
++            template.limits
++        ),
++        Err(AnchoredHeadCampaignErrorV1::InvalidDeclaration)
++    );
+     let terminal = fixture(/*anchor_bias*/ 0, u64::MAX);
+     let a = part(&terminal, "a", /*sample*/ 1, Q);
+-    assert_eq!(terminal.revise(terminal.digest(), &[], &[a]), Err(AnchoredHeadCampaignErrorV1::GenerationOverflow));
++    assert_eq!(
++        terminal.revise(terminal.digest(), &[], &[a]),
++        Err(AnchoredHeadCampaignErrorV1::GenerationOverflow)
++    );
+     assert_eq!(terminal.window().revision(), 0);
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_port.rs b/codex-rs/hepta-neuron/src/cell_head_update_port.rs
+index 47a0c01..84122e8 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_update_port.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_port.rs
+@@ -119,8 +119,11 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+             .require_head(source)
+             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+         let prior = AnchoredHeadPriorV1::from_cell_head(
+-            source, contract.action_ids.clone(), solver.lambda_q24,
+-        ).map_err(|_| CellExecutionError::ModelBindingMismatch)?;
++            source,
++            contract.action_ids.clone(),
++            solver.lambda_q24,
++        )
++        .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+         if declaration.source_head_digest != source.head_digest()
+             || declaration.semantic_owner_record_digest.is_zero()
+             || statistics.contract() != contract
+@@ -129,18 +132,32 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+             || binding.scope.cell_id != *source.cell_id()
+             || binding.dataset_bytes == 0
+             || [
+-                binding.scope.principal_digest, binding.base_bundle_digest,
+-                binding.source_frontier, binding.dataset_digest, binding.credit_profile_digest,
+-            ].iter().any(|pin| pin.is_zero())
++                binding.scope.principal_digest,
++                binding.base_bundle_digest,
++                binding.source_frontier,
++                binding.dataset_digest,
++                binding.credit_profile_digest,
++            ]
++            .iter()
++            .any(|pin| pin.is_zero())
+             || binding.action_row_parameters.len() != source.action_width()
+-            || binding.action_row_parameters.iter().collect::<BTreeSet<_>>().len()
++            || binding
++                .action_row_parameters
++                .iter()
++                .collect::<BTreeSet<_>>()
++                .len()
+                 != source.action_width()
+         {
+             return Err(CellExecutionError::ModelBindingMismatch);
+         }
+         Ok(Self {
+-            source, declaration, statistics, binding, solver,
+-            prepared: None, last_attempt: None,
++            source,
++            declaration,
++            statistics,
++            binding,
++            solver,
++            prepared: None,
++            last_attempt: None,
+         })
+     }
+ 
+@@ -152,15 +169,22 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+     pub fn working_bytes_upper_bound(&self, request: &CellUpdateRequestV1) -> u64 {
+         let width = (self.source.input_width() + 1) as u64;
+         let actions = self.source.action_width() as u64;
+-        let identifiers = self.declaration.contract.action_ids.iter()
++        let identifiers = self
++            .declaration
++            .contract
++            .action_ids
++            .iter()
+             .chain(&self.binding.action_row_parameters)
+             .chain([
+-                self.source.cell_id(), &request.proposal_id,
+-                &self.binding.scope.agent_id, &self.binding.scope.cell_id, &self.binding.scope.run_id,
++                self.source.cell_id(),
++                &request.proposal_id,
++                &self.binding.scope.agent_id,
++                &self.binding.scope.cell_id,
++                &self.binding.scope.run_id,
+             ])
+-            .map(|id| id.as_str().len() as u64).sum::<u64>();
+-        8 * 64 * 1024 + 128 * width * width + 128 * width * actions
+-            + 32 * identifiers + 4096
++            .map(|id| id.as_str().len() as u64)
++            .sum::<u64>();
++        8 * 64 * 1024 + 128 * width * width + 128 * width * actions + 32 * identifiers + 4096
+     }
+ 
+     /// Retrieve only the currently retained proposal matching its complete
+@@ -170,7 +194,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+         &self,
+         receipt: &CellUpdateCandidateV1,
+     ) -> Option<&PreparedCellHeadUpdateV1> {
+-        self.prepared.as_ref()
++        self.prepared
++            .as_ref()
+             .filter(|value| &value.receipt == receipt)
+     }
+ 
+@@ -191,7 +216,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+         }
+         if request.base_bundle_digest != self.binding.base_bundle_digest
+             || request.from_generation != self.source.generation()
+-            || request.from_generation.get().checked_add(1) != Some(request.candidate_generation.get())
++            || request.from_generation.get().checked_add(1)
++                != Some(request.candidate_generation.get())
+         {
+             return Err(CellExecutionError::IncompatibleBundle);
+         }
+@@ -206,7 +232,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+         let mut allowed = BTreeSet::new();
+         let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
+         for parameter in &request.trainable_parameters {
+-            if !self.binding.action_row_parameters.contains(parameter) || !allowed.insert(parameter) {
++            if !self.binding.action_row_parameters.contains(parameter) || !allowed.insert(parameter)
++            {
+                 return Err(CellExecutionError::InvalidInput);
+             }
+             mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
+@@ -235,18 +262,30 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+         }
+         cost.solver_invocations = 1;
+         let candidate = propose_cell_head_ridge_v1(
+-            self.source, self.declaration, self.statistics,
+-            self.solver.lambda_q24, self.solver.maximum_delta_l2_q24,
+-        ).map_err(|_| CellExecutionError::ModelBindingMismatch)?;
++            self.source,
++            self.declaration,
++            self.statistics,
++            self.solver.lambda_q24,
++            self.solver.maximum_delta_l2_q24,
++        )
++        .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+         let width = self.source.input_width();
+-        let changed_parameters: Vec<_> = self.binding.action_row_parameters.iter().enumerate()
++        let changed_parameters: Vec<_> = self
++            .binding
++            .action_row_parameters
++            .iter()
++            .enumerate()
+             .filter(|(row, _)| {
+                 let range = row * width..(row + 1) * width;
+                 self.source.weights_q24()[range.clone()] != candidate.head().weights_q24()[range]
+                     || self.source.bias_q24()[*row] != candidate.head().bias_q24()[*row]
+             })
+-            .map(|(_, parameter)| parameter.clone()).collect();
+-        if changed_parameters.iter().any(|parameter| !allowed.contains(parameter)) {
++            .map(|(_, parameter)| parameter.clone())
++            .collect();
++        if changed_parameters
++            .iter()
++            .any(|parameter| !allowed.contains(parameter))
++        {
+             return Err(CellExecutionError::InvalidInput);
+         }
+         if changed_parameters.is_empty() {
+@@ -255,22 +294,39 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+         let payload = encode_cell_head_ridge_payload_v1(&candidate)
+             .map_err(|_| CellExecutionError::ModelBindingMismatch)?;
+         let mut identity = b"hepta.cell-head.update-binding.v1\0".to_vec();
+-        for value in [&request.proposal_id, &request.scope.agent_id, &request.scope.cell_id,
+-            &request.scope.run_id].into_iter().chain(&self.binding.action_row_parameters)
++        for value in [
++            &request.proposal_id,
++            &request.scope.agent_id,
++            &request.scope.cell_id,
++            &request.scope.run_id,
++        ]
++        .into_iter()
++        .chain(&self.binding.action_row_parameters)
+         {
+             identity.extend_from_slice(&(value.as_str().len() as u64).to_be_bytes());
+             identity.extend_from_slice(value.as_str().as_bytes());
+         }
+-        for pin in [request.scope.principal_digest, request.base_bundle_digest,
+-            request.source_frontier, request.dataset_digest, request.credit_profile_digest,
+-            request.trainable_mask_digest, candidate.candidate_digest(), Digest32::of_bytes(&payload)]
+-        {
++        for pin in [
++            request.scope.principal_digest,
++            request.base_bundle_digest,
++            request.source_frontier,
++            request.dataset_digest,
++            request.credit_profile_digest,
++            request.trainable_mask_digest,
++            candidate.candidate_digest(),
++            Digest32::of_bytes(&payload),
++        ] {
+             identity.extend_from_slice(pin.as_array());
+         }
+-        for value in [request.dataset_bytes, request.from_generation.get(), request.candidate_generation.get(),
+-            request.budget.maximum_dataset_bytes, request.budget.maximum_steps,
+-            request.budget.maximum_elapsed_micros, request.budget.maximum_working_bytes]
+-        {
++        for value in [
++            request.dataset_bytes,
++            request.from_generation.get(),
++            request.candidate_generation.get(),
++            request.budget.maximum_dataset_bytes,
++            request.budget.maximum_steps,
++            request.budget.maximum_elapsed_micros,
++            request.budget.maximum_working_bytes,
++        ] {
+             identity.extend_from_slice(&value.to_be_bytes());
+         }
+         Ok(Some(PreparedCellHeadUpdateV1 {
+@@ -289,7 +345,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+                 peak_working_bytes: cost.working_bytes_upper_bound,
+                 authority: AuthorityPosture::DENY_ALL,
+             },
+-            candidate, payload,
++            candidate,
++            payload,
+             binding_digest: Digest32::of_bytes(&identity),
+         }))
+     }
+@@ -297,7 +354,8 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
+ 
+ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
+     fn propose(
+-        &mut self, request: &CellUpdateRequestV1,
++        &mut self,
++        request: &CellUpdateRequestV1,
+     ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
+         let started = Instant::now();
+         let mut cost = CellHeadUpdateAttemptCostV1 {
+@@ -308,8 +366,8 @@ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
+             replayed_receipt: false,
+         };
+         let prepared = self.prepare(request, &mut cost);
+-        cost.elapsed_micros = u64::try_from(started.elapsed().as_nanos().div_ceil(1000))
+-            .unwrap_or(u64::MAX);
++        cost.elapsed_micros =
++            u64::try_from(started.elapsed().as_nanos().div_ceil(1000)).unwrap_or(u64::MAX);
+         self.last_attempt = Some(cost.clone());
+         let prepared = prepared?;
+         if cost.elapsed_micros > request.budget.maximum_elapsed_micros {
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs b/codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs
+index 23c0ad7..62209de 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs
+@@ -18,8 +18,12 @@ fn must<T, E: Debug>(value: Result<T, E>) -> T {
+         Err(error) => panic!("{error:?}"),
+     }
+ }
+-fn id(value: &str) -> StableId { must(StableId::new(value)) }
+-fn pin(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
++fn id(value: &str) -> StableId {
++    must(StableId::new(value))
++}
++fn pin(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
+ 
+ struct Fixture {
+     source: CellHeadV1,
+@@ -45,14 +49,32 @@ fn fixture(target_scale: i64) -> Fixture {
+     let weights = vec![0; 4];
+     let bias = vec![0, 0, Q / 4, Q / 8];
+     let digest = canonical_cell_head_digest_v1(
+-        &cell, generation, encoder, /*input_width*/ 1, /*action_width*/ 2, &weights, &bias, Q / 2,
++        &cell,
++        generation,
++        encoder,
++        /*input_width*/ 1,
++        /*action_width*/ 2,
++        &weights,
++        &bias,
++        Q / 2,
+     );
+     let source = must(CellHeadV1::new(
+-        cell.clone(), generation, encoder, digest, /*input_width*/ 1,
+-        /*action_width*/ 2, weights, bias, Q / 2,
++        cell.clone(),
++        generation,
++        encoder,
++        digest,
++        /*input_width*/ 1,
++        /*action_width*/ 2,
++        weights,
++        bias,
++        Q / 2,
+     ));
+     let actions = vec![id("fixture:action-a"), id("fixture:action-b")];
+-    let prior = must(AnchoredHeadPriorV1::from_cell_head(&source, actions.clone(), Q));
++    let prior = must(AnchoredHeadPriorV1::from_cell_head(
++        &source,
++        actions.clone(),
++        Q,
++    ));
+     let contract = HeadLearningContractV1 {
+         encoder_digest: encoder,
+         feature_schema_digest: pin("fixture:features"),
+@@ -69,20 +91,27 @@ fn fixture(target_scale: i64) -> Fixture {
+         source_head_digest: digest,
+         contract: contract.clone(),
+     };
+-    let statistics = must(HeadStatisticsV1::from_rows(contract, &[
+-        HeadTrainingRowV1 {
+-            sample_id: pin("fixture:sample-0"), features_q24: vec![0],
+-            targets_q24: vec![target_scale, 0],
+-        },
+-        HeadTrainingRowV1 {
+-            sample_id: pin("fixture:sample-1"), features_q24: vec![Q],
+-            targets_q24: vec![2 * target_scale, 0],
+-        },
+-    ]));
++    let statistics = must(HeadStatisticsV1::from_rows(
++        contract,
++        &[
++            HeadTrainingRowV1 {
++                sample_id: pin("fixture:sample-0"),
++                features_q24: vec![0],
++                targets_q24: vec![target_scale, 0],
++            },
++            HeadTrainingRowV1 {
++                sample_id: pin("fixture:sample-1"),
++                features_q24: vec![Q],
++                targets_q24: vec![2 * target_scale, 0],
++            },
++        ],
++    ));
+     let binding = CellHeadUpdateBindingV1 {
+         scope: CellScopeV1 {
+-            agent_id: id("fixture:agent"), cell_id: cell,
+-            run_id: id("fixture:run"), principal_digest: pin("fixture:principal"),
++            agent_id: id("fixture:agent"),
++            cell_id: cell,
++            run_id: id("fixture:run"),
++            principal_digest: pin("fixture:principal"),
+         },
+         base_bundle_digest: pin("fixture:bundle"),
+         source_frontier: pin("fixture:frontier"),
+@@ -105,18 +134,32 @@ fn fixture(target_scale: i64) -> Fixture {
+         from_generation: generation,
+         candidate_generation: must(Generation::new(8)),
+         budget: CellUpdateBudgetV1 {
+-            maximum_dataset_bytes: 96, maximum_steps: 1,
+-            maximum_elapsed_micros: 10_000_000, maximum_working_bytes: 2 * 1024 * 1024,
++            maximum_dataset_bytes: 96,
++            maximum_steps: 1,
++            maximum_elapsed_micros: 10_000_000,
++            maximum_working_bytes: 2 * 1024 * 1024,
+         },
+     };
+-    Fixture { source, declaration, statistics, binding, request }
++    Fixture {
++        source,
++        declaration,
++        statistics,
++        binding,
++        request,
++    }
+ }
+ 
+ impl Fixture {
+     fn port(&self) -> CellHeadRidgeUpdatePortV1<'_> {
+         must(CellHeadRidgeUpdatePortV1::new(
+-            &self.source, &self.declaration, &self.statistics, self.binding.clone(),
+-            CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
++            &self.source,
++            &self.declaration,
++            &self.statistics,
++            self.binding.clone(),
++            CellHeadUpdateSolverV1 {
++                lambda_q24: Q,
++                maximum_delta_l2_q24: 8 * Q as u64,
++            },
+         ))
+     }
+ }
+@@ -136,18 +179,28 @@ fn real_ridge_port_retains_exact_payload_and_only_actual_changed_action_rows() {
+     let result = receipt(must(port.propose(&fixture.request)));
+     let retained = port.retained_candidate(&result).expect("retained payload");
+     assert_eq!(retained.receipt(), &result);
+-    assert_eq!(result.changed_parameters, vec![fixture.binding.action_row_parameters[0].clone()]);
++    assert_eq!(
++        result.changed_parameters,
++        vec![fixture.binding.action_row_parameters[0].clone()]
++    );
+     assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
+     assert_eq!(result.executed_steps, 1);
+     assert!(result.elapsed_micros > 0);
+-    assert_eq!(result.peak_working_bytes, port.working_bytes_upper_bound(&fixture.request));
++    assert_eq!(
++        result.peak_working_bytes,
++        port.working_bytes_upper_bound(&fixture.request)
++    );
+     let loaded = must(LoadedCellHeadPayloadV1::from_payload(
+-        retained.payload(), result.candidate_artifact_digest,
++        retained.payload(),
++        result.candidate_artifact_digest,
+     ));
+     assert_eq!(loaded.head(), retained.candidate().head());
+     assert_eq!(loaded.head().weights_q24(), &[10_066_330, 0, 0, 0]);
+     assert_eq!(loaded.head().bias_q24(), &[13_421_773, 0, Q / 4, Q / 8]);
+-    assert_eq!(loaded.head().generation(), fixture.request.candidate_generation);
++    assert_eq!(
++        loaded.head().generation(),
++        fixture.request.candidate_generation
++    );
+     assert_eq!(fixture.source, before);
+     let mut unrelated = result.clone();
+     unrelated.candidate_artifact_digest = pin("unrelated-payload");
+@@ -159,14 +212,20 @@ fn replaced_request_cannot_retrieve_a_new_candidate_with_the_same_payload() {
+     let fixture = fixture(Q);
+     let mut port = fixture.port();
+     let original = receipt(must(port.propose(&fixture.request)));
+-    let previous = port.retained_candidate(&original).expect("original request").clone();
++    let previous = port
++        .retained_candidate(&original)
++        .expect("original request")
++        .clone();
+ 
+     let mut replacement = fixture.request.clone();
+     replacement.proposal_id = id("fixture:replacement-proposal");
+     replacement.trainable_parameters = fixture.binding.action_row_parameters.clone();
+     replacement.trainable_mask_digest = mask(&replacement.trainable_parameters);
+     let current = receipt(must(port.propose(&replacement)));
+-    assert_eq!(current.candidate_artifact_digest, original.candidate_artifact_digest);
++    assert_eq!(
++        current.candidate_artifact_digest,
++        original.candidate_artifact_digest
++    );
+     assert!(port.retained_candidate(&original).is_none());
+     let retained = port.retained_candidate(&current).expect("current request");
+     assert_eq!(retained.request(), &replacement);
+@@ -175,7 +234,12 @@ fn replaced_request_cannot_retrieve_a_new_candidate_with_the_same_payload() {
+     assert_ne!(retained.binding_digest(), previous.binding_digest());
+     assert_eq!(receipt(must(port.propose(&replacement))), current);
+     assert!(port.retained_candidate(&original).is_none());
+-    assert_eq!(port.retained_candidate(&current).expect("replayed request").receipt(), &current);
++    assert_eq!(
++        port.retained_candidate(&current)
++            .expect("replayed request")
++            .receipt(),
++        &current
++    );
+ }
+ 
+ #[test]
+@@ -203,7 +267,12 @@ fn retained_candidate_requires_the_entire_receipt_including_reported_costs() {
+         mutate(&mut changed);
+         assert_ne!(changed, original);
+         assert!(port.retained_candidate(&changed).is_none());
+-        assert_eq!(port.retained_candidate(&original).expect("unaltered receipt").receipt(), &original);
++        assert_eq!(
++            port.retained_candidate(&original)
++                .expect("unaltered receipt")
++                .receipt(),
++            &original
++        );
+     }
+ }
+ 
+@@ -237,15 +306,28 @@ fn request_binding_and_parameter_failures_preserve_the_existing_candidate() {
+     invalid.push((request, CellExecutionError::InvalidInput));
+     for (request, expected) in invalid {
+         assert_eq!(port.propose(&request), Err(expected));
+-        assert_eq!(port.last_attempt_cost().expect("attempt cost").solver_invocations, 0);
++        assert_eq!(
++            port.last_attempt_cost()
++                .expect("attempt cost")
++                .solver_invocations,
++            0
++        );
+         assert_eq!(port.retained_candidate(&original).cloned(), saved);
+     }
+     let mut forbidden = fixture.request.clone();
+     forbidden.proposal_id = id("proposal:forbidden-row");
+     forbidden.trainable_parameters = vec![fixture.binding.action_row_parameters[1].clone()];
+     forbidden.trainable_mask_digest = mask(&forbidden.trainable_parameters);
+-    assert_eq!(port.propose(&forbidden), Err(CellExecutionError::InvalidInput));
+-    assert_eq!(port.last_attempt_cost().expect("failed solve accounted").solver_invocations, 1);
++    assert_eq!(
++        port.propose(&forbidden),
++        Err(CellExecutionError::InvalidInput)
++    );
++    assert_eq!(
++        port.last_attempt_cost()
++            .expect("failed solve accounted")
++            .solver_invocations,
++        1
++    );
+     assert_eq!(port.retained_candidate(&original).cloned(), saved);
+ }
+ 
+@@ -260,26 +342,51 @@ fn exact_retry_replays_original_receipt_and_reports_no_new_solve() {
+     assert_eq!(replay.solver_invocations, 0);
+     let mut conflict = fixture.request.clone();
+     conflict.budget.maximum_steps += 1;
+-    assert_eq!(port.propose(&conflict), Err(CellExecutionError::OperationConflict));
+-    assert_eq!(port.last_attempt_cost().expect("conflict cost").solver_invocations, 0);
++    assert_eq!(
++        port.propose(&conflict),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        port.last_attempt_cost()
++            .expect("conflict cost")
++            .solver_invocations,
++        0
++    );
+ }
+ 
+ #[test]
+ fn no_update_and_preflight_rejections_keep_costs_without_fabricating_candidates() {
+     let fixture = fixture(/*target_scale*/ 0);
+     let mut port = fixture.port();
+-    assert_eq!(must(port.propose(&fixture.request)), CellUpdateOutcomeV1::NoUpdate);
+-    assert_eq!(port.last_attempt_cost().expect("no-update cost").solver_invocations, 1);
++    assert_eq!(
++        must(port.propose(&fixture.request)),
++        CellUpdateOutcomeV1::NoUpdate
++    );
++    assert_eq!(
++        port.last_attempt_cost()
++            .expect("no-update cost")
++            .solver_invocations,
++        1
++    );
+     assert!(port.prepared.is_none());
+     let mut zero_steps = fixture.request.clone();
+     zero_steps.budget.maximum_steps = 0;
+     let mut short_dataset = fixture.request.clone();
+     short_dataset.budget.maximum_dataset_bytes = 95;
+     let mut short_workspace = fixture.request.clone();
+-    short_workspace.budget.maximum_working_bytes = port.working_bytes_upper_bound(&short_workspace) - 1;
++    short_workspace.budget.maximum_working_bytes =
++        port.working_bytes_upper_bound(&short_workspace) - 1;
+     for request in [zero_steps, short_dataset, short_workspace] {
+-        assert_eq!(port.propose(&request), Err(CellExecutionError::CapacityExceeded));
+-        assert_eq!(port.last_attempt_cost().expect("preflight cost").solver_invocations, 0);
++        assert_eq!(
++            port.propose(&request),
++            Err(CellExecutionError::CapacityExceeded)
++        );
++        assert_eq!(
++            port.last_attempt_cost()
++                .expect("preflight cost")
++                .solver_invocations,
++            0
++        );
+     }
+ }
+ 
+@@ -287,28 +394,60 @@ fn no_update_and_preflight_rejections_keep_costs_without_fabricating_candidates(
+ fn mismatched_prior_and_duplicate_parameter_map_are_rejected() {
+     let mut fixture = fixture(Q);
+     fixture.binding.action_row_parameters[1] = fixture.binding.action_row_parameters[0].clone();
+-    assert!(CellHeadRidgeUpdatePortV1::new(
+-        &fixture.source, &fixture.declaration, &fixture.statistics, fixture.binding.clone(),
+-        CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
+-    ).is_err());
++    assert!(
++        CellHeadRidgeUpdatePortV1::new(
++            &fixture.source,
++            &fixture.declaration,
++            &fixture.statistics,
++            fixture.binding.clone(),
++            CellHeadUpdateSolverV1 {
++                lambda_q24: Q,
++                maximum_delta_l2_q24: 8 * Q as u64
++            },
++        )
++        .is_err()
++    );
+     fixture.binding.action_row_parameters[1] = id("fixture:restored-row-b");
+     fixture.declaration.contract.prior_digest = pin("wrong-prior");
+-    assert!(CellHeadRidgeUpdatePortV1::new(
+-        &fixture.source, &fixture.declaration, &fixture.statistics, fixture.binding.clone(),
+-        CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
+-    ).is_err());
++    assert!(
++        CellHeadRidgeUpdatePortV1::new(
++            &fixture.source,
++            &fixture.declaration,
++            &fixture.statistics,
++            fixture.binding.clone(),
++            CellHeadUpdateSolverV1 {
++                lambda_q24: Q,
++                maximum_delta_l2_q24: 8 * Q as u64
++            },
++        )
++        .is_err()
++    );
+ }
+ 
+ #[test]
+ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
+-    enum Change { Frontier, Credit, Mapping, Dataset, Mask }
++    enum Change {
++        Frontier,
++        Credit,
++        Mapping,
++        Dataset,
++        Mask,
++    }
+     let fixture = fixture(Q);
+     let mut original = fixture.port();
+     let receipt = receipt(must(original.propose(&fixture.request)));
+-    let retained = original.retained_candidate(&receipt).expect("original payload");
++    let retained = original
++        .retained_candidate(&receipt)
++        .expect("original payload");
+     let original_binding = retained.binding_digest();
+     let original_payload = retained.payload().to_vec();
+-    for change in [Change::Frontier, Change::Credit, Change::Mapping, Change::Dataset, Change::Mask] {
++    for change in [
++        Change::Frontier,
++        Change::Credit,
++        Change::Mapping,
++        Change::Dataset,
++        Change::Mask,
++    ] {
+         let mut binding = fixture.binding.clone();
+         let mut request = fixture.request.clone();
+         match change {
+@@ -335,12 +474,22 @@ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
+             }
+         }
+         let mut port = must(CellHeadRidgeUpdatePortV1::new(
+-            &fixture.source, &fixture.declaration, &fixture.statistics, binding,
+-            CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
++            &fixture.source,
++            &fixture.declaration,
++            &fixture.statistics,
++            binding,
++            CellHeadUpdateSolverV1 {
++                lambda_q24: Q,
++                maximum_delta_l2_q24: 8 * Q as u64,
++            },
+         ));
+         let outcome = must(port.propose(&request));
+-        let CellUpdateOutcomeV1::Candidate(candidate) = outcome else { panic!("expected candidate"); };
+-        let retained = port.retained_candidate(&candidate).expect("retained payload");
++        let CellUpdateOutcomeV1::Candidate(candidate) = outcome else {
++            panic!("expected candidate");
++        };
++        let retained = port
++            .retained_candidate(&candidate)
++            .expect("retained payload");
+         assert_eq!(retained.payload(), original_payload);
+         assert_ne!(retained.binding_digest(), original_binding);
+     }
+diff --git a/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs b/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
+index 1fb98ab..aea8560 100644
+--- a/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
++++ b/codex-rs/hepta-neuron/src/trajectory_head_campaign_tests.rs
+@@ -131,7 +131,10 @@ fn campaign_trajectory_real_encoder_advances_while_observation_contract_stays_fi
+ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
+     let first = fixture("campaign-bindings-first", Q, "left");
+     let initial = campaign(&first, "campaign:bindings");
+-    let batch = must(TrajectoryHeadBatchV1::from_samples(&first.contract, &[first.sample()]));
++    let batch = must(TrajectoryHeadBatchV1::from_samples(
++        &first.contract,
++        &[first.sample()],
++    ));
+     let current = add(&initial, &batch, "partition:first");
+     let (mut value, request, response) = mcp_fixture("campaign-bindings-next", Q);
+     assert_eq!(
+@@ -152,7 +155,10 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
+         Err(TrajectoryHeadErrorV1::ContractMismatch)
+     );
+     let other = fixture("campaign-other-head", Q, "right");
+-    let other_batch = must(TrajectoryHeadBatchV1::from_samples(&other.contract, &[other.sample()]));
++    let other_batch = must(TrajectoryHeadBatchV1::from_samples(
++        &other.contract,
++        &[other.sample()],
++    ));
+     let other_head = add(&initial, &other_batch, "partition:other");
+     assert_eq!(other_head.head().generation(), current.head().generation());
+     let mut wrong_parameters = observed(&value, &current);
+@@ -166,7 +172,7 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
+         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
+         Err(TrajectoryHeadErrorV1::ContractMismatch)
+     );
+-    value.contract = first.contract.clone();
++    value.contract = first.contract;
+     value.projection.feature_digest = digest("stale-features");
+     assert_eq!(
+         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
+@@ -198,18 +204,36 @@ fn campaign_trajectory_provenance_binds_context_without_recounting_occurrences()
+     ));
+     assert_eq!(legacy.provenance().sample_id, from_a.provenance().sample_id);
+     assert_eq!(from_a.provenance().sample_id, from_b.provenance().sample_id);
+-    assert_ne!(legacy.provenance().projection_digest, from_a.provenance().projection_digest);
+-    assert_ne!(from_a.provenance().projection_digest, from_b.provenance().projection_digest);
+-    let first = must(TrajectoryHeadBatchV1::from_samples(&value.contract, &[from_a.clone()]));
++    assert_ne!(
++        legacy.provenance().projection_digest,
++        from_a.provenance().projection_digest
++    );
++    assert_ne!(
++        from_a.provenance().projection_digest,
++        from_b.provenance().projection_digest
++    );
++    let first = must(TrajectoryHeadBatchV1::from_samples(
++        &value.contract,
++        &[from_a.clone()],
++    ));
+     let current = add(&a, &first, "partition:first");
+     reencode(&mut value, current.head());
+     let advanced = must(TrajectoryHeadSampleV1::from_campaign_native(
+         &observed(&value, &current),
+         &value.record,
+     ));
+-    assert_eq!(from_a.provenance().sample_id, advanced.provenance().sample_id);
+-    assert_ne!(from_a.provenance().projection_digest, advanced.provenance().projection_digest);
+-    let repeated = must(TrajectoryHeadBatchV1::from_samples(&value.contract, &[advanced]));
++    assert_eq!(
++        from_a.provenance().sample_id,
++        advanced.provenance().sample_id
++    );
++    assert_ne!(
++        from_a.provenance().projection_digest,
++        advanced.provenance().projection_digest
++    );
++    let repeated = must(TrajectoryHeadBatchV1::from_samples(
++        &value.contract,
++        &[advanced],
++    ));
+     assert_eq!(first.statistics(), repeated.statistics());
+     let partition = must(HeadStatisticsPartitionV1::new(
+         id("partition:repeated"),
+@@ -229,19 +253,39 @@ fn campaign_trajectory_uses_the_same_mcp_wire_failures_as_the_fixed_entry() {
+     let (mut value, request, _) = mcp_fixture("campaign-wire", Q);
+     let current = campaign(&value, "campaign:wire");
+     for (response, expected) in [
+-        (r#"{"jsonrpc":"2.0","id":7,"error":{"code":-32602,"message":"bad"}}"#, TrajectoryHeadErrorV1::RpcError),
+-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":true}}"#, TrajectoryHeadErrorV1::ToolError),
+-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"input_required","content":[]}}"#, TrajectoryHeadErrorV1::IncompleteResult),
+-        (r#"{"jsonrpc":"2.0","id":"7","result":{"resultType":"complete","content":[]}}"#, TrajectoryHeadErrorV1::InvalidWire),
+-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":false,"isError":true}}"#, TrajectoryHeadErrorV1::InvalidWire),
++        (
++            r#"{"jsonrpc":"2.0","id":7,"error":{"code":-32602,"message":"bad"}}"#,
++            TrajectoryHeadErrorV1::RpcError,
++        ),
++        (
++            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":true}}"#,
++            TrajectoryHeadErrorV1::ToolError,
++        ),
++        (
++            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"input_required","content":[]}}"#,
++            TrajectoryHeadErrorV1::IncompleteResult,
++        ),
++        (
++            r#"{"jsonrpc":"2.0","id":"7","result":{"resultType":"complete","content":[]}}"#,
++            TrajectoryHeadErrorV1::InvalidWire,
++        ),
++        (
++            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":false,"isError":true}}"#,
++            TrajectoryHeadErrorV1::InvalidWire,
++        ),
+     ] {
+-        value.projection.source_record_digest = must(trajectory_mcp_exchange_digest_v1(&request, response));
++        value.projection.source_record_digest =
++            must(trajectory_mcp_exchange_digest_v1(&request, response));
+         assert_eq!(
+             TrajectoryHeadSampleV1::from_mcp(&value.observed(), &request, response),
+             Err(expected)
+         );
+         assert_eq!(
+-            TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, response),
++            TrajectoryHeadSampleV1::from_campaign_mcp(
++                &observed(&value, &current),
++                &request,
++                response
++            ),
+             Err(expected)
+         );
+     }
+diff --git a/codex-rs/hepta-neuron/src/trajectory_head_mcp.rs b/codex-rs/hepta-neuron/src/trajectory_head_mcp.rs
+index 617d4b8..cbc8de3 100644
+--- a/codex-rs/hepta-neuron/src/trajectory_head_mcp.rs
++++ b/codex-rs/hepta-neuron/src/trajectory_head_mcp.rs
+@@ -59,8 +59,7 @@ pub(crate) fn validated_mcp_label_v1(
+         || meta.protocol_version != "2026-07-28"
+         || meta.client_info.name.is_empty()
+         || meta.client_info.version.is_empty()
+-        || Digest32::of_bytes(meta.client_info.version.as_bytes())
+-            != source.host_version_digest
++        || Digest32::of_bytes(meta.client_info.version.as_bytes()) != source.host_version_digest
+     {
+         return Err(E::SourceBindingMismatch);
+     }

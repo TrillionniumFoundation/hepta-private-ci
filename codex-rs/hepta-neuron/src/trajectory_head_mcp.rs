@@ -59,8 +59,7 @@ pub(crate) fn validated_mcp_label_v1(
         || meta.protocol_version != "2026-07-28"
         || meta.client_info.name.is_empty()
         || meta.client_info.version.is_empty()
-        || Digest32::of_bytes(meta.client_info.version.as_bytes())
-            != source.host_version_digest
+        || Digest32::of_bytes(meta.client_info.version.as_bytes()) != source.host_version_digest
     {
         return Err(E::SourceBindingMismatch);
     }

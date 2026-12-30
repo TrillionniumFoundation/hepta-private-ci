@@ -18,8 +18,12 @@ fn must<T, E: Debug>(value: Result<T, E>) -> T {
         Err(error) => panic!("{error:?}"),
     }
 }
-fn id(value: &str) -> StableId { must(StableId::new(value)) }
-fn pin(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
+fn id(value: &str) -> StableId {
+    must(StableId::new(value))
+}
+fn pin(value: &str) -> Digest32 {
+    Digest32::of_bytes(value.as_bytes())
+}
 
 struct Fixture {
     source: CellHeadV1,
@@ -45,14 +49,32 @@ fn fixture(target_scale: i64) -> Fixture {
     let weights = vec![0; 4];
     let bias = vec![0, 0, Q / 4, Q / 8];
     let digest = canonical_cell_head_digest_v1(
-        &cell, generation, encoder, /*input_width*/ 1, /*action_width*/ 2, &weights, &bias, Q / 2,
+        &cell,
+        generation,
+        encoder,
+        /*input_width*/ 1,
+        /*action_width*/ 2,
+        &weights,
+        &bias,
+        Q / 2,
     );
     let source = must(CellHeadV1::new(
-        cell.clone(), generation, encoder, digest, /*input_width*/ 1,
-        /*action_width*/ 2, weights, bias, Q / 2,
+        cell.clone(),
+        generation,
+        encoder,
+        digest,
+        /*input_width*/ 1,
+        /*action_width*/ 2,
+        weights,
+        bias,
+        Q / 2,
     ));
     let actions = vec![id("fixture:action-a"), id("fixture:action-b")];
-    let prior = must(AnchoredHeadPriorV1::from_cell_head(&source, actions.clone(), Q));
+    let prior = must(AnchoredHeadPriorV1::from_cell_head(
+        &source,
+        actions.clone(),
+        Q,
+    ));
     let contract = HeadLearningContractV1 {
         encoder_digest: encoder,
         feature_schema_digest: pin("fixture:features"),
@@ -69,20 +91,27 @@ fn fixture(target_scale: i64) -> Fixture {
         source_head_digest: digest,
         contract: contract.clone(),
     };
-    let statistics = must(HeadStatisticsV1::from_rows(contract, &[
-        HeadTrainingRowV1 {
-            sample_id: pin("fixture:sample-0"), features_q24: vec![0],
-            targets_q24: vec![target_scale, 0],
-        },
-        HeadTrainingRowV1 {
-            sample_id: pin("fixture:sample-1"), features_q24: vec![Q],
-            targets_q24: vec![2 * target_scale, 0],
-        },
-    ]));
+    let statistics = must(HeadStatisticsV1::from_rows(
+        contract,
+        &[
+            HeadTrainingRowV1 {
+                sample_id: pin("fixture:sample-0"),
+                features_q24: vec![0],
+                targets_q24: vec![target_scale, 0],
+            },
+            HeadTrainingRowV1 {
+                sample_id: pin("fixture:sample-1"),
+                features_q24: vec![Q],
+                targets_q24: vec![2 * target_scale, 0],
+            },
+        ],
+    ));
     let binding = CellHeadUpdateBindingV1 {
         scope: CellScopeV1 {
-            agent_id: id("fixture:agent"), cell_id: cell,
-            run_id: id("fixture:run"), principal_digest: pin("fixture:principal"),
+            agent_id: id("fixture:agent"),
+            cell_id: cell,
+            run_id: id("fixture:run"),
+            principal_digest: pin("fixture:principal"),
         },
         base_bundle_digest: pin("fixture:bundle"),
         source_frontier: pin("fixture:frontier"),
@@ -105,18 +134,32 @@ fn fixture(target_scale: i64) -> Fixture {
         from_generation: generation,
         candidate_generation: must(Generation::new(8)),
         budget: CellUpdateBudgetV1 {
-            maximum_dataset_bytes: 96, maximum_steps: 1,
-            maximum_elapsed_micros: 10_000_000, maximum_working_bytes: 2 * 1024 * 1024,
+            maximum_dataset_bytes: 96,
+            maximum_steps: 1,
+            maximum_elapsed_micros: 10_000_000,
+            maximum_working_bytes: 2 * 1024 * 1024,
         },
     };
-    Fixture { source, declaration, statistics, binding, request }
+    Fixture {
+        source,
+        declaration,
+        statistics,
+        binding,
+        request,
+    }
 }
 
 impl Fixture {
     fn port(&self) -> CellHeadRidgeUpdatePortV1<'_> {
         must(CellHeadRidgeUpdatePortV1::new(
-            &self.source, &self.declaration, &self.statistics, self.binding.clone(),
-            CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
+            &self.source,
+            &self.declaration,
+            &self.statistics,
+            self.binding.clone(),
+            CellHeadUpdateSolverV1 {
+                lambda_q24: Q,
+                maximum_delta_l2_q24: 8 * Q as u64,
+            },
         ))
     }
 }
@@ -136,18 +179,28 @@ fn real_ridge_port_retains_exact_payload_and_only_actual_changed_action_rows() {
     let result = receipt(must(port.propose(&fixture.request)));
     let retained = port.retained_candidate(&result).expect("retained payload");
     assert_eq!(retained.receipt(), &result);
-    assert_eq!(result.changed_parameters, vec![fixture.binding.action_row_parameters[0].clone()]);
+    assert_eq!(
+        result.changed_parameters,
+        vec![fixture.binding.action_row_parameters[0].clone()]
+    );
     assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(result.executed_steps, 1);
     assert!(result.elapsed_micros > 0);
-    assert_eq!(result.peak_working_bytes, port.working_bytes_upper_bound(&fixture.request));
+    assert_eq!(
+        result.peak_working_bytes,
+        port.working_bytes_upper_bound(&fixture.request)
+    );
     let loaded = must(LoadedCellHeadPayloadV1::from_payload(
-        retained.payload(), result.candidate_artifact_digest,
+        retained.payload(),
+        result.candidate_artifact_digest,
     ));
     assert_eq!(loaded.head(), retained.candidate().head());
     assert_eq!(loaded.head().weights_q24(), &[10_066_330, 0, 0, 0]);
     assert_eq!(loaded.head().bias_q24(), &[13_421_773, 0, Q / 4, Q / 8]);
-    assert_eq!(loaded.head().generation(), fixture.request.candidate_generation);
+    assert_eq!(
+        loaded.head().generation(),
+        fixture.request.candidate_generation
+    );
     assert_eq!(fixture.source, before);
     let mut unrelated = result.clone();
     unrelated.candidate_artifact_digest = pin("unrelated-payload");
@@ -159,14 +212,20 @@ fn replaced_request_cannot_retrieve_a_new_candidate_with_the_same_payload() {
     let fixture = fixture(Q);
     let mut port = fixture.port();
     let original = receipt(must(port.propose(&fixture.request)));
-    let previous = port.retained_candidate(&original).expect("original request").clone();
+    let previous = port
+        .retained_candidate(&original)
+        .expect("original request")
+        .clone();
 
     let mut replacement = fixture.request.clone();
     replacement.proposal_id = id("fixture:replacement-proposal");
     replacement.trainable_parameters = fixture.binding.action_row_parameters.clone();
     replacement.trainable_mask_digest = mask(&replacement.trainable_parameters);
     let current = receipt(must(port.propose(&replacement)));
-    assert_eq!(current.candidate_artifact_digest, original.candidate_artifact_digest);
+    assert_eq!(
+        current.candidate_artifact_digest,
+        original.candidate_artifact_digest
+    );
     assert!(port.retained_candidate(&original).is_none());
     let retained = port.retained_candidate(&current).expect("current request");
     assert_eq!(retained.request(), &replacement);
@@ -175,7 +234,12 @@ fn replaced_request_cannot_retrieve_a_new_candidate_with_the_same_payload() {
     assert_ne!(retained.binding_digest(), previous.binding_digest());
     assert_eq!(receipt(must(port.propose(&replacement))), current);
     assert!(port.retained_candidate(&original).is_none());
-    assert_eq!(port.retained_candidate(&current).expect("replayed request").receipt(), &current);
+    assert_eq!(
+        port.retained_candidate(&current)
+            .expect("replayed request")
+            .receipt(),
+        &current
+    );
 }
 
 #[test]
@@ -203,7 +267,12 @@ fn retained_candidate_requires_the_entire_receipt_including_reported_costs() {
         mutate(&mut changed);
         assert_ne!(changed, original);
         assert!(port.retained_candidate(&changed).is_none());
-        assert_eq!(port.retained_candidate(&original).expect("unaltered receipt").receipt(), &original);
+        assert_eq!(
+            port.retained_candidate(&original)
+                .expect("unaltered receipt")
+                .receipt(),
+            &original
+        );
     }
 }
 
@@ -237,15 +306,28 @@ fn request_binding_and_parameter_failures_preserve_the_existing_candidate() {
     invalid.push((request, CellExecutionError::InvalidInput));
     for (request, expected) in invalid {
         assert_eq!(port.propose(&request), Err(expected));
-        assert_eq!(port.last_attempt_cost().expect("attempt cost").solver_invocations, 0);
+        assert_eq!(
+            port.last_attempt_cost()
+                .expect("attempt cost")
+                .solver_invocations,
+            0
+        );
         assert_eq!(port.retained_candidate(&original).cloned(), saved);
     }
     let mut forbidden = fixture.request.clone();
     forbidden.proposal_id = id("proposal:forbidden-row");
     forbidden.trainable_parameters = vec![fixture.binding.action_row_parameters[1].clone()];
     forbidden.trainable_mask_digest = mask(&forbidden.trainable_parameters);
-    assert_eq!(port.propose(&forbidden), Err(CellExecutionError::InvalidInput));
-    assert_eq!(port.last_attempt_cost().expect("failed solve accounted").solver_invocations, 1);
+    assert_eq!(
+        port.propose(&forbidden),
+        Err(CellExecutionError::InvalidInput)
+    );
+    assert_eq!(
+        port.last_attempt_cost()
+            .expect("failed solve accounted")
+            .solver_invocations,
+        1
+    );
     assert_eq!(port.retained_candidate(&original).cloned(), saved);
 }
 
@@ -260,26 +342,51 @@ fn exact_retry_replays_original_receipt_and_reports_no_new_solve() {
     assert_eq!(replay.solver_invocations, 0);
     let mut conflict = fixture.request.clone();
     conflict.budget.maximum_steps += 1;
-    assert_eq!(port.propose(&conflict), Err(CellExecutionError::OperationConflict));
-    assert_eq!(port.last_attempt_cost().expect("conflict cost").solver_invocations, 0);
+    assert_eq!(
+        port.propose(&conflict),
+        Err(CellExecutionError::OperationConflict)
+    );
+    assert_eq!(
+        port.last_attempt_cost()
+            .expect("conflict cost")
+            .solver_invocations,
+        0
+    );
 }
 
 #[test]
 fn no_update_and_preflight_rejections_keep_costs_without_fabricating_candidates() {
     let fixture = fixture(/*target_scale*/ 0);
     let mut port = fixture.port();
-    assert_eq!(must(port.propose(&fixture.request)), CellUpdateOutcomeV1::NoUpdate);
-    assert_eq!(port.last_attempt_cost().expect("no-update cost").solver_invocations, 1);
+    assert_eq!(
+        must(port.propose(&fixture.request)),
+        CellUpdateOutcomeV1::NoUpdate
+    );
+    assert_eq!(
+        port.last_attempt_cost()
+            .expect("no-update cost")
+            .solver_invocations,
+        1
+    );
     assert!(port.prepared.is_none());
     let mut zero_steps = fixture.request.clone();
     zero_steps.budget.maximum_steps = 0;
     let mut short_dataset = fixture.request.clone();
     short_dataset.budget.maximum_dataset_bytes = 95;
     let mut short_workspace = fixture.request.clone();
-    short_workspace.budget.maximum_working_bytes = port.working_bytes_upper_bound(&short_workspace) - 1;
+    short_workspace.budget.maximum_working_bytes =
+        port.working_bytes_upper_bound(&short_workspace) - 1;
     for request in [zero_steps, short_dataset, short_workspace] {
-        assert_eq!(port.propose(&request), Err(CellExecutionError::CapacityExceeded));
-        assert_eq!(port.last_attempt_cost().expect("preflight cost").solver_invocations, 0);
+        assert_eq!(
+            port.propose(&request),
+            Err(CellExecutionError::CapacityExceeded)
+        );
+        assert_eq!(
+            port.last_attempt_cost()
+                .expect("preflight cost")
+                .solver_invocations,
+            0
+        );
     }
 }
 
@@ -287,28 +394,60 @@ fn no_update_and_preflight_rejections_keep_costs_without_fabricating_candidates(
 fn mismatched_prior_and_duplicate_parameter_map_are_rejected() {
     let mut fixture = fixture(Q);
     fixture.binding.action_row_parameters[1] = fixture.binding.action_row_parameters[0].clone();
-    assert!(CellHeadRidgeUpdatePortV1::new(
-        &fixture.source, &fixture.declaration, &fixture.statistics, fixture.binding.clone(),
-        CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
-    ).is_err());
+    assert!(
+        CellHeadRidgeUpdatePortV1::new(
+            &fixture.source,
+            &fixture.declaration,
+            &fixture.statistics,
+            fixture.binding.clone(),
+            CellHeadUpdateSolverV1 {
+                lambda_q24: Q,
+                maximum_delta_l2_q24: 8 * Q as u64
+            },
+        )
+        .is_err()
+    );
     fixture.binding.action_row_parameters[1] = id("fixture:restored-row-b");
     fixture.declaration.contract.prior_digest = pin("wrong-prior");
-    assert!(CellHeadRidgeUpdatePortV1::new(
-        &fixture.source, &fixture.declaration, &fixture.statistics, fixture.binding.clone(),
-        CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
-    ).is_err());
+    assert!(
+        CellHeadRidgeUpdatePortV1::new(
+            &fixture.source,
+            &fixture.declaration,
+            &fixture.statistics,
+            fixture.binding.clone(),
+            CellHeadUpdateSolverV1 {
+                lambda_q24: Q,
+                maximum_delta_l2_q24: 8 * Q as u64
+            },
+        )
+        .is_err()
+    );
 }
 
 #[test]
 fn different_admitted_requests_cannot_reuse_one_publication_binding() {
-    enum Change { Frontier, Credit, Mapping, Dataset, Mask }
+    enum Change {
+        Frontier,
+        Credit,
+        Mapping,
+        Dataset,
+        Mask,
+    }
     let fixture = fixture(Q);
     let mut original = fixture.port();
     let receipt = receipt(must(original.propose(&fixture.request)));
-    let retained = original.retained_candidate(&receipt).expect("original payload");
+    let retained = original
+        .retained_candidate(&receipt)
+        .expect("original payload");
     let original_binding = retained.binding_digest();
     let original_payload = retained.payload().to_vec();
-    for change in [Change::Frontier, Change::Credit, Change::Mapping, Change::Dataset, Change::Mask] {
+    for change in [
+        Change::Frontier,
+        Change::Credit,
+        Change::Mapping,
+        Change::Dataset,
+        Change::Mask,
+    ] {
         let mut binding = fixture.binding.clone();
         let mut request = fixture.request.clone();
         match change {
@@ -335,12 +474,22 @@ fn different_admitted_requests_cannot_reuse_one_publication_binding() {
             }
         }
         let mut port = must(CellHeadRidgeUpdatePortV1::new(
-            &fixture.source, &fixture.declaration, &fixture.statistics, binding,
-            CellHeadUpdateSolverV1 { lambda_q24: Q, maximum_delta_l2_q24: 8 * Q as u64 },
+            &fixture.source,
+            &fixture.declaration,
+            &fixture.statistics,
+            binding,
+            CellHeadUpdateSolverV1 {
+                lambda_q24: Q,
+                maximum_delta_l2_q24: 8 * Q as u64,
+            },
         ));
         let outcome = must(port.propose(&request));
-        let CellUpdateOutcomeV1::Candidate(candidate) = outcome else { panic!("expected candidate"); };
-        let retained = port.retained_candidate(&candidate).expect("retained payload");
+        let CellUpdateOutcomeV1::Candidate(candidate) = outcome else {
+            panic!("expected candidate");
+        };
+        let retained = port
+            .retained_candidate(&candidate)
+            .expect("retained payload");
         assert_eq!(retained.payload(), original_payload);
         assert_ne!(retained.binding_digest(), original_binding);
     }

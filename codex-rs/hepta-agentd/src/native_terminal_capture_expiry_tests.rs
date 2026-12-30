@@ -62,11 +62,14 @@ async fn append_after_controlled_writer_wait(advance: ClockAdvance) -> LockedApp
         .read_source(capture.source.policy_id())
         .await
         .expect("live Replay source");
-    let signed = capture.signed(prepared.binding(), /*censored*/ false, actual_now + 30_000);
+    let signed = capture.signed(
+        prepared.binding(),
+        /*censored*/ false,
+        actual_now + 30_000,
+    );
     let before = capture.records();
-    let expiry_ms = u64::try_from(source.expires_at_unix_seconds())
-        .expect("positive expiry")
-        * 1_000;
+    let expiry_ms =
+        u64::try_from(source.expires_at_unix_seconds()).expect("positive expiry") * 1_000;
     let resumed_now = match advance {
         ClockAdvance::BeforeExpiry => expiry_ms - 1,
         ClockAdvance::AtExpiry => expiry_ms,
@@ -103,23 +106,16 @@ async fn append_after_controlled_writer_wait(advance: ClockAdvance) -> LockedApp
     let operation_sampled = Arc::clone(&sampled);
     let operation = std::thread::spawn(move || {
         started_tx.send(()).expect("commit starts behind writer");
-        owner.append_native_terminal(
-            &source,
-            &prepared,
-            signed,
-            &state,
-            &cancellation,
-            || {
-                assert!(
-                    !blocker_owns_writer.load(Ordering::SeqCst),
-                    "clock must be sampled after writer acquisition"
-                );
-                operation_reads.fetch_add(/*val*/ 1, Ordering::SeqCst);
-                let now = operation_clock.load(Ordering::SeqCst);
-                operation_sampled.store(now, Ordering::SeqCst);
-                Ok(now)
-            },
-        )
+        owner.append_native_terminal(&source, &prepared, signed, &state, &cancellation, || {
+            assert!(
+                !blocker_owns_writer.load(Ordering::SeqCst),
+                "clock must be sampled after writer acquisition"
+            );
+            operation_reads.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            let now = operation_clock.load(Ordering::SeqCst);
+            operation_sampled.store(now, Ordering::SeqCst);
+            Ok(now)
+        })
     });
     started_rx
         .recv_timeout(Duration::from_secs(/*secs*/ 5))
@@ -147,7 +143,9 @@ async fn native_capture_source_expiry_during_writer_wait_refuses_before_append()
     };
     assert!(matches!(
         *reason,
-        Error::Cell(SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_)))
+        Error::Cell(SharedTerminalCellError::Source(
+            CognitiveStoreError::AccessDenied(_)
+        ))
     ));
     assert_eq!(value.after, value.before);
 }
@@ -159,7 +157,11 @@ async fn native_capture_still_valid_after_writer_wait_appends_once() {
     assert_eq!(value.after.len(), value.before.len() + 1);
     assert_eq!(&value.after[..value.before.len()], value.before.as_slice());
     assert_eq!(
-        value.after.last().expect("actual appended record").event_digest,
+        value
+            .after
+            .last()
+            .expect("actual appended record")
+            .event_digest,
         receipt.event_digest
     );
 }
@@ -192,7 +194,11 @@ async fn native_capture_post_append_revocation_preserves_exact_acknowledgement()
             signed,
             &capture.fixture.state,
             &capture.fixture.cancellation,
-            || SharedTerminalClockV1::NativeMilliseconds.now().map_err(Error::from),
+            || {
+                SharedTerminalClockV1::NativeMilliseconds
+                    .now()
+                    .map_err(Error::from)
+            },
         )
         .expect("actual durable append before revocation");
     let committed = capture.records();

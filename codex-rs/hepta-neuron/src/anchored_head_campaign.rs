@@ -176,8 +176,7 @@ impl AnchoredCellHeadCampaignV1 {
                 .chunks_exact(width + 1)
                 .enumerate()
             {
-                weights[action * width..(action + 1) * width]
-                    .copy_from_slice(&parameters[..width]);
+                weights[action * width..(action + 1) * width].copy_from_slice(&parameters[..width]);
                 bias[action] = parameters[width];
             }
         }
@@ -189,8 +188,7 @@ impl AnchoredCellHeadCampaignV1 {
             .zip(self.head.weights_q24().iter().chain(self.head.bias_q24()))
             .map(|(new, old)| (i128::from(*new) - i128::from(*old)).unsigned_abs().pow(2))
             .sum::<u128>();
-        if step_squared_l2_q48 > u128::from(self.limits.maximum_step_delta_l2_q24).pow(2)
-        {
+        if step_squared_l2_q48 > u128::from(self.limits.maximum_step_delta_l2_q24).pow(2) {
             return Err(E::StepBudget);
         }
         let head_digest = canonical_cell_head_digest_v1(

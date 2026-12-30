@@ -131,7 +131,10 @@ fn campaign_trajectory_real_encoder_advances_while_observation_contract_stays_fi
 fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
     let first = fixture("campaign-bindings-first", Q, "left");
     let initial = campaign(&first, "campaign:bindings");
-    let batch = must(TrajectoryHeadBatchV1::from_samples(&first.contract, &[first.sample()]));
+    let batch = must(TrajectoryHeadBatchV1::from_samples(
+        &first.contract,
+        &[first.sample()],
+    ));
     let current = add(&initial, &batch, "partition:first");
     let (mut value, request, response) = mcp_fixture("campaign-bindings-next", Q);
     assert_eq!(
@@ -152,7 +155,10 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
         Err(TrajectoryHeadErrorV1::ContractMismatch)
     );
     let other = fixture("campaign-other-head", Q, "right");
-    let other_batch = must(TrajectoryHeadBatchV1::from_samples(&other.contract, &[other.sample()]));
+    let other_batch = must(TrajectoryHeadBatchV1::from_samples(
+        &other.contract,
+        &[other.sample()],
+    ));
     let other_head = add(&initial, &other_batch, "partition:other");
     assert_eq!(other_head.head().generation(), current.head().generation());
     let mut wrong_parameters = observed(&value, &current);
@@ -166,7 +172,7 @@ fn campaign_trajectory_rejects_stale_campaign_head_contract_and_projection() {
         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
         Err(TrajectoryHeadErrorV1::ContractMismatch)
     );
-    value.contract = first.contract.clone();
+    value.contract = first.contract;
     value.projection.feature_digest = digest("stale-features");
     assert_eq!(
         TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, &response),
@@ -198,18 +204,36 @@ fn campaign_trajectory_provenance_binds_context_without_recounting_occurrences()
     ));
     assert_eq!(legacy.provenance().sample_id, from_a.provenance().sample_id);
     assert_eq!(from_a.provenance().sample_id, from_b.provenance().sample_id);
-    assert_ne!(legacy.provenance().projection_digest, from_a.provenance().projection_digest);
-    assert_ne!(from_a.provenance().projection_digest, from_b.provenance().projection_digest);
-    let first = must(TrajectoryHeadBatchV1::from_samples(&value.contract, &[from_a.clone()]));
+    assert_ne!(
+        legacy.provenance().projection_digest,
+        from_a.provenance().projection_digest
+    );
+    assert_ne!(
+        from_a.provenance().projection_digest,
+        from_b.provenance().projection_digest
+    );
+    let first = must(TrajectoryHeadBatchV1::from_samples(
+        &value.contract,
+        &[from_a.clone()],
+    ));
     let current = add(&a, &first, "partition:first");
     reencode(&mut value, current.head());
     let advanced = must(TrajectoryHeadSampleV1::from_campaign_native(
         &observed(&value, &current),
         &value.record,
     ));
-    assert_eq!(from_a.provenance().sample_id, advanced.provenance().sample_id);
-    assert_ne!(from_a.provenance().projection_digest, advanced.provenance().projection_digest);
-    let repeated = must(TrajectoryHeadBatchV1::from_samples(&value.contract, &[advanced]));
+    assert_eq!(
+        from_a.provenance().sample_id,
+        advanced.provenance().sample_id
+    );
+    assert_ne!(
+        from_a.provenance().projection_digest,
+        advanced.provenance().projection_digest
+    );
+    let repeated = must(TrajectoryHeadBatchV1::from_samples(
+        &value.contract,
+        &[advanced],
+    ));
     assert_eq!(first.statistics(), repeated.statistics());
     let partition = must(HeadStatisticsPartitionV1::new(
         id("partition:repeated"),
@@ -229,19 +253,39 @@ fn campaign_trajectory_uses_the_same_mcp_wire_failures_as_the_fixed_entry() {
     let (mut value, request, _) = mcp_fixture("campaign-wire", Q);
     let current = campaign(&value, "campaign:wire");
     for (response, expected) in [
-        (r#"{"jsonrpc":"2.0","id":7,"error":{"code":-32602,"message":"bad"}}"#, TrajectoryHeadErrorV1::RpcError),
-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":true}}"#, TrajectoryHeadErrorV1::ToolError),
-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"input_required","content":[]}}"#, TrajectoryHeadErrorV1::IncompleteResult),
-        (r#"{"jsonrpc":"2.0","id":"7","result":{"resultType":"complete","content":[]}}"#, TrajectoryHeadErrorV1::InvalidWire),
-        (r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":false,"isError":true}}"#, TrajectoryHeadErrorV1::InvalidWire),
+        (
+            r#"{"jsonrpc":"2.0","id":7,"error":{"code":-32602,"message":"bad"}}"#,
+            TrajectoryHeadErrorV1::RpcError,
+        ),
+        (
+            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":true}}"#,
+            TrajectoryHeadErrorV1::ToolError,
+        ),
+        (
+            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"input_required","content":[]}}"#,
+            TrajectoryHeadErrorV1::IncompleteResult,
+        ),
+        (
+            r#"{"jsonrpc":"2.0","id":"7","result":{"resultType":"complete","content":[]}}"#,
+            TrajectoryHeadErrorV1::InvalidWire,
+        ),
+        (
+            r#"{"jsonrpc":"2.0","id":7,"result":{"resultType":"complete","content":[],"isError":false,"isError":true}}"#,
+            TrajectoryHeadErrorV1::InvalidWire,
+        ),
     ] {
-        value.projection.source_record_digest = must(trajectory_mcp_exchange_digest_v1(&request, response));
+        value.projection.source_record_digest =
+            must(trajectory_mcp_exchange_digest_v1(&request, response));
         assert_eq!(
             TrajectoryHeadSampleV1::from_mcp(&value.observed(), &request, response),
             Err(expected)
         );
         assert_eq!(
-            TrajectoryHeadSampleV1::from_campaign_mcp(&observed(&value, &current), &request, response),
+            TrajectoryHeadSampleV1::from_campaign_mcp(
+                &observed(&value, &current),
+                &request,
+                response
+            ),
             Err(expected)
         );
     }

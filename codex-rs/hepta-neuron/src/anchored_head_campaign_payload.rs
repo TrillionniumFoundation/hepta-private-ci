@@ -136,15 +136,21 @@ pub fn encode_cell_head_campaign_payload_v1(
     let contract = &declaration.contract;
     let window = campaign.window();
     let limits = campaign.limits();
-    let partitions = window.partitions().map(|partition| {
-        Ok(Partition {
-            partition_id: partition.partition_id().as_str().to_owned(),
-            source_binding_digest: partition.source_binding_digest().into_array(),
-            statistics_digest: partition.statistics().digest()
-                .map_err(|_| Error::Contract)?.into_array(),
-            digest: partition.digest().into_array(),
+    let partitions = window
+        .partitions()
+        .map(|partition| {
+            Ok(Partition {
+                partition_id: partition.partition_id().as_str().to_owned(),
+                source_binding_digest: partition.source_binding_digest().into_array(),
+                statistics_digest: partition
+                    .statistics()
+                    .digest()
+                    .map_err(|_| Error::Contract)?
+                    .into_array(),
+                digest: partition.digest().into_array(),
+            })
         })
-    }).collect::<Result<Vec<_>, Error>>()?;
+        .collect::<Result<Vec<_>, Error>>()?;
     let wire = Payload {
         schema: SCHEMA.to_owned(),
         authority: "DENY_ALL".to_owned(),
@@ -167,7 +173,11 @@ pub fn encode_cell_head_campaign_payload_v1(
             prior_digest: contract.prior_digest.into_array(),
             generation: contract.generation.get(),
             feature_width: contract.feature_width,
-            action_ids: contract.action_ids.iter().map(|id| id.as_str().to_owned()).collect(),
+            action_ids: contract
+                .action_ids
+                .iter()
+                .map(|id| id.as_str().to_owned())
+                .collect(),
         },
         window: Window {
             window_id: window.window_id().as_str().to_owned(),
@@ -175,8 +185,11 @@ pub fn encode_cell_head_campaign_payload_v1(
             revision: window.revision(),
             parent_digest: window.parent_digest().into_array(),
             partitions,
-            statistics_digest: window.statistics().map(|s| s.digest().map(|d| d.into_array()))
-                .transpose().map_err(|_| Error::Contract)?,
+            statistics_digest: window
+                .statistics()
+                .map(|s| s.digest().map(codex_hepta_types::Digest32::into_array))
+                .transpose()
+                .map_err(|_| Error::Contract)?,
         },
         anchor: campaign.anchor_head().into(),
         head: campaign.head().into(),
@@ -204,7 +217,8 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         if bytes.is_empty() || bytes.len() > MAX_PAYLOAD_BYTES {
             return Err(Error::Bounds);
         }
-        if expected_payload_digest.is_zero() || Digest32::of_bytes(bytes) != expected_payload_digest {
+        if expected_payload_digest.is_zero() || Digest32::of_bytes(bytes) != expected_payload_digest
+        {
             return Err(Error::PayloadDigest);
         }
         let wire: Payload = serde_json::from_slice(bytes).map_err(|_| Error::Encoding)?;
@@ -217,12 +231,16 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         let window_digest = Digest32::from_array(wire.window_digest);
         let statistics_digest = wire.window.statistics_digest.map(Digest32::from_array);
         let solver = wire.solver_digest.map(Digest32::from_array);
-        if wire.schema != SCHEMA || wire.authority != "DENY_ALL"
-            || [owner, source, parent, window_digest].iter().any(|x| x.is_zero())
-            || statistics_digest.is_some_and(|x| x.is_zero())
-            || solver.is_some_and(|x| x.is_zero())
+        if wire.schema != SCHEMA
+            || wire.authority != "DENY_ALL"
+            || [owner, source, parent, window_digest]
+                .iter()
+                .any(|x| x.is_zero())
+            || statistics_digest.is_some_and(codex_hepta_types::Digest32::is_zero)
+            || solver.is_some_and(codex_hepta_types::Digest32::is_zero)
             || solver.is_some() != statistics_digest.is_some()
-            || wire.contract.generation.checked_add(wire.window.revision) != Some(wire.head.generation)
+            || wire.contract.generation.checked_add(wire.window.revision)
+                != Some(wire.head.generation)
         {
             return Err(Error::Contract);
         }
@@ -235,7 +253,10 @@ impl LoadedAnchoredCellHeadPayloadV1 {
             prior_digest: Digest32::from_array(wire.contract.prior_digest),
             generation: Generation::new(wire.contract.generation).map_err(|_| Error::Contract)?,
             feature_width: wire.contract.feature_width,
-            action_ids: wire.contract.action_ids.into_iter()
+            action_ids: wire
+                .contract
+                .action_ids
+                .into_iter()
                 .map(|id| StableId::new(id).map_err(|_| Error::Contract))
                 .collect::<Result<_, _>>()?,
         };
@@ -245,17 +266,28 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         {
             return Err(Error::Contract);
         }
-        let partition_source_bindings = wire.window.partitions.into_iter()
+        let partition_source_bindings = wire
+            .window
+            .partitions
+            .into_iter()
             .map(|partition| {
-                Ok((StableId::new(partition.partition_id).map_err(|_| Error::Contract)?,
-                    Digest32::from_array(partition.source_binding_digest)))
-            }).collect::<Result<Vec<_>, Error>>()?;
+                Ok((
+                    StableId::new(partition.partition_id).map_err(|_| Error::Contract)?,
+                    Digest32::from_array(partition.source_binding_digest),
+                ))
+            })
+            .collect::<Result<Vec<_>, Error>>()?;
         let anchor = wire.anchor.decode(&contract)?;
         let head = wire.head.decode(&contract)?;
-        contract.require_head(&anchor).map_err(|_| Error::Contract)?;
+        contract
+            .require_head(&anchor)
+            .map_err(|_| Error::Contract)?;
         let prior = AnchoredHeadPriorV1::from_cell_head(
-            &anchor, contract.action_ids.clone(), wire.lambda_q24,
-        ).map_err(|_| Error::Contract)?;
+            &anchor,
+            contract.action_ids.clone(),
+            wire.lambda_q24,
+        )
+        .map_err(|_| Error::Contract)?;
         let action_words = head.input_width() * head.action_width();
         if source != anchor.head_digest()
             || prior.digest() != contract.prior_digest
@@ -266,7 +298,10 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         {
             return Err(Error::Contract);
         }
-        let anchor_squared = head.weights_q24().iter().chain(head.bias_q24())
+        let anchor_squared = head
+            .weights_q24()
+            .iter()
+            .chain(head.bias_q24())
             .zip(anchor.weights_q24().iter().chain(anchor.bias_q24()))
             .map(|(new, old)| (i128::from(*new) - i128::from(*old)).unsigned_abs().pow(2))
             .sum::<u128>();
@@ -281,8 +316,11 @@ impl LoadedAnchoredCellHeadPayloadV1 {
             identity.extend_from_slice(contract_digest.as_array());
             identity.extend_from_slice(statistics.as_array());
             identity.extend_from_slice(&wire.maximum_anchor_delta_l2_q24.to_be_bytes());
-            for (weights, bias) in head.weights_q24().chunks_exact(head.input_width())
-                .zip(head.bias_q24()).take(head.action_width())
+            for (weights, bias) in head
+                .weights_q24()
+                .chunks_exact(head.input_width())
+                .zip(head.bias_q24())
+                .take(head.action_width())
             {
                 for word in weights.iter().chain(std::iter::once(bias)) {
                     identity.extend_from_slice(&word.to_be_bytes());
@@ -294,14 +332,23 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         }
         let mut identity = Digest32Builder::default();
         identity.update(b"hepta.cell-head.fixed-anchor-campaign.v1\0");
-        for pin in [anchor.head_digest(), owner, window_digest, head.head_digest(), parent] {
+        for pin in [
+            anchor.head_digest(),
+            owner,
+            window_digest,
+            head.head_digest(),
+            parent,
+        ] {
             identity.update(pin.as_array());
         }
         identity.update(&wire.maximum_anchor_delta_l2_q24.to_be_bytes());
         identity.update(&wire.maximum_step_delta_l2_q24.to_be_bytes());
         identity.update(&wire.step_squared_l2_q48.to_be_bytes());
         match solver {
-            Some(pin) => { identity.update(&[1]); identity.update(pin.as_array()); }
+            Some(pin) => {
+                identity.update(&[1]);
+                identity.update(pin.as_array());
+            }
             None => identity.update(&[0]),
         }
         let campaign_digest = Digest32::from_array(wire.campaign_digest);
@@ -310,25 +357,55 @@ impl LoadedAnchoredCellHeadPayloadV1 {
         }
         Ok(Self {
             declaration: CellHeadLearningDeclarationV1 {
-                semantic_owner_record_digest: owner, source_head_digest: source, contract,
+                semantic_owner_record_digest: owner,
+                source_head_digest: source,
+                contract,
             },
-            anchor, head, campaign_digest, parent_campaign_digest: parent, window_digest,
-            statistics_digest, partition_source_bindings, payload_digest: expected_payload_digest,
+            anchor,
+            head,
+            campaign_digest,
+            parent_campaign_digest: parent,
+            window_digest,
+            statistics_digest,
+            partition_source_bindings,
+            payload_digest: expected_payload_digest,
         })
     }
 
-    pub fn head(&self) -> &CellHeadV1 { &self.head }
-    pub fn anchor_head(&self) -> &CellHeadV1 { &self.anchor }
-    pub fn declaration(&self) -> &CellHeadLearningDeclarationV1 { &self.declaration }
-    pub fn campaign_digest(&self) -> Digest32 { self.campaign_digest }
-    pub fn parent_campaign_digest(&self) -> Digest32 { self.parent_campaign_digest }
-    pub fn window_digest(&self) -> Digest32 { self.window_digest }
-    pub fn statistics_digest(&self) -> Option<Digest32> { self.statistics_digest }
-    pub fn partition_source_bindings(&self) -> impl ExactSizeIterator<Item = (&StableId, Digest32)> {
-        self.partition_source_bindings.iter().map(|(id, pin)| (id, *pin))
+    pub fn head(&self) -> &CellHeadV1 {
+        &self.head
     }
-    pub fn payload_digest(&self) -> Digest32 { self.payload_digest }
-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+    pub fn anchor_head(&self) -> &CellHeadV1 {
+        &self.anchor
+    }
+    pub fn declaration(&self) -> &CellHeadLearningDeclarationV1 {
+        &self.declaration
+    }
+    pub fn campaign_digest(&self) -> Digest32 {
+        self.campaign_digest
+    }
+    pub fn parent_campaign_digest(&self) -> Digest32 {
+        self.parent_campaign_digest
+    }
+    pub fn window_digest(&self) -> Digest32 {
+        self.window_digest
+    }
+    pub fn statistics_digest(&self) -> Option<Digest32> {
+        self.statistics_digest
+    }
+    pub fn partition_source_bindings(
+        &self,
+    ) -> impl ExactSizeIterator<Item = (&StableId, Digest32)> {
+        self.partition_source_bindings
+            .iter()
+            .map(|(id, pin)| (id, *pin))
+    }
+    pub fn payload_digest(&self) -> Digest32 {
+        self.payload_digest
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
 }
 
 impl Window {
@@ -373,7 +450,10 @@ impl Window {
             digest.update(pin.as_array());
         }
         match self.statistics_digest {
-            Some(pin) => { digest.update(&[1]); digest.update(&pin); }
+            Some(pin) => {
+                digest.update(&[1]);
+                digest.update(&pin);
+            }
             None => digest.update(&[0]),
         }
         Ok(digest.finish())
@@ -388,4 +468,3 @@ fn framed(digest: &mut Digest32Builder, bytes: &[u8]) {
 #[cfg(test)]
 #[path = "anchored_head_campaign_payload_tests.rs"]
 mod tests;
-
