@@ -1,0 +1,1590 @@
+
+===== source/RUN_FRONTIER.py {"bytes": 8498, "sha256": "739bfac9153cb24e0f6f78631acd63dc4d4524cb8a776886e4f9172dc5010f8f"} =====
+"""Root-dispatched saved-only consumer, one bounded process and no subprocess."""
+from pathlib import Path
+import argparse
+import os
+import resource
+import sys
+import time
+import traceback
+sys.dont_write_bytecode=True
+_ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(_ROOT/'source'),str(_ROOT/'inert')]
+import frontier_contract as C
+from frontier_io import Deadline,Writer,read_file,require,pin,json_bytes,directory,sync_dir,seal_output
+from inert_json import parse_json
+from frontier_origin import tree,admit
+
+def terminal(path,raw,check,cap):
+    check();require(type(raw) is bytes and len(raw)<=cap,'Bounded complete terminal artifact')
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        at=0
+        while at<len(raw):
+            check();n=os.write(fd,raw[at:at+(1<<20)]);require(n>0,'Progressing terminal write');at+=n
+        os.fsync(fd)
+    finally:os.close(fd)
+    sync_dir(path.parent)
+    require(read_file(path,cap,check)==raw,'Terminal full EOF readback after directory fsync')
+
+def module_paths(root):
+    out={}
+    for name,module in tuple(sys.modules.items()):
+        file=getattr(module,'__file__',None)
+        if file is None:continue
+        p=Path(file).resolve()
+        try:r=p.relative_to(root)
+        except ValueError:continue
+        require(r.parts[0] in ('source','inert'),'No provenance/project/model source imported')
+        out[name]=r.as_posix()
+    require(not any(n.split('.')[0] in ('numpy','torch','qvi_batch','gc_forward','jw_generate',
+        'jw_transition','jw_law_risk','jw_four_law','natural400_media') for n in sys.modules),
+        'Forbidden scientific/project modules are absent')
+    return out
+
+def main():
+    clock=Deadline();limits=C.resources()
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    resource.setrlimit(resource.RLIMIT_AS,(limits['address_space_bytes'],)*2)
+    resource.setrlimit(resource.RLIMIT_CPU,tuple(limits['cpu_soft_hard_seconds']))
+    resource.setrlimit(resource.RLIMIT_FSIZE,((1<<30)+(16<<20),)*2)
+    resource.setrlimit(resource.RLIMIT_NOFILE,(256,256))
+    affinity=os.sched_getaffinity(0);require(affinity,'One available CPU')
+    os.sched_setaffinity(0,{min(affinity)})
+    current_nice=os.getpriority(os.PRIO_PROCESS,0)
+    if current_nice<15:os.nice(15-current_nice)
+    parser=argparse.ArgumentParser()
+    for k in ('root','source-sha','input','input-sha','output'):parser.add_argument('--'+k,required=True)
+    args=parser.parse_args();writer=before=result=report=output=None
+    loaded=[];archives=[];error=None;errors=[]
+    try:
+        root=Path(args.root)
+        require(str(root)==C.SOURCE and root.resolve(strict=True)==root
+            and root/'source/RUN_FRONTIER.py'==Path(__file__).resolve()
+            and args.output==C.OUTPUT,'New independent fixed source and create-only output namespace')
+        before=tree(root,args.source_sha,clock.check);module_paths(root)
+        output=Path(args.output);directory(output,exclusive=True);writer=Writer(output/'run',clock.check)
+        writer.json('REQUEST.json',vars(args));writer.json('SOURCE_BEFORE.json',before)
+        fs=os.statvfs(output);free=fs.f_bavail*fs.f_frsize
+        writer.json('RESOURCE_BEFORE.json',{'resources':limits,'free_bytes':free,
+            'initial_CPU_affinity':sorted(affinity),'actual_CPU_affinity':sorted(os.sched_getaffinity(0)),
+            'actual_nice':os.getpriority(os.PRIO_PROCESS,0),'not_an_exclusive_CPU_claim':True})
+        require(free>=limits['free_disk_bytes'],'Complete new bounded output/archive disk reserve')
+        input_raw=read_file(Path(args.input),16<<20,clock.check)
+        require(pin(input_raw)['sha256']==args.input_sha,'Full original input SHA')
+        writer.write('INPUT.original.json',input_raw);data=parse_json(input_raw)
+        loaded.append((dict(path=args.input,**pin(input_raw)),16<<20))
+        pa,pv,rv,identity,origin=admit(data,args.source_sha,root,writer,clock.check,loaded,archives)
+        from frontier_retained import Selected
+        from frontier_extract import run as extract
+        from frontier_bound import compute
+        selected=Selected(pa,identity,clock.check,writer)
+        normalized=extract(selected,rv,pv,writer,clock.check)
+        writer.json('SELECTED_ORIGINALS.json',selected.report())
+        result=compute(normalized,writer,clock.check)
+        result.update(source_manifest_sha256=args.source_sha,input_identity=origin['input_identity'],
+            original_producer_result=pa.hashes['RESULT.json'],
+            original_saved_reader_result=origin['saved_reader']['result'],
+            originals_admission=writer.files['ORIGINALS_ADMISSION.json'],
+            source_own_U_is_not_optimal_U=True,
+            only_selected_typed_metadata_revalidated_here=True,
+            mandatory_complete_parent_saved_consumer_actual=True,
+            original_paid_J_and_dual_gate_retained_without_new_acceptance=True)
+        writer.json('RESULT.json',result)
+    except BaseException as exc:
+        error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+    finally:
+        work_end=time.monotonic();clock.close()
+        if writer is not None and error is not None:
+            try:writer.json('FAILED_PREFIX.json',error)
+            except BaseException as exc:errors.append({'phase':'failure_prefix','error':repr(exc)})
+        for a in reversed(archives):
+            try:a.close()
+            except BaseException as exc:errors.append({'phase':'original_archive_close','error':repr(exc)})
+        if writer is not None:
+            try:
+                after=tree(Path(args.root),args.source_sha,clock.check)
+                require(before==after,'Every own source byte and namespace token unchanged')
+                writer.json('SOURCE_AFTER.json',after);writer.json('LOADED_MODULE_PATHS.json',module_paths(Path(args.root)))
+                for d,cap in loaded:read_file(Path(d['path']),cap,clock.check,d)
+            except BaseException as exc:errors.append({'phase':'source_and_input_after','error':repr(exc)})
+            try:
+                usage=resource.getrusage(resource.RUSAGE_SELF)
+                passed=error is None and not errors and result is not None and result.get('passed') is True
+                writer.json('PROCESS.json',{'schema':C.PROFILE+'.process','passed_before_archive':passed,
+                    'error':error,'preservation_errors':list(errors),'resources':limits,
+                    'work_wall_seconds':work_end-clock.start,'closing_deadline_offset':clock.end-clock.start,
+                    'user_cpu_seconds':usage.ru_utime,'system_cpu_seconds':usage.ru_stime,'max_rss_kib':usage.ru_maxrss,
+                    'new_scientific_calls':0,'actual_runtime_host':'desktop','cloud_attestation':None,
+                    'consumer_does_not_import_or_execute_parent_producer_or_reader':True,
+                    'own_policy_bound_does_not_qualify_a_shared_actor':True})
+                report=seal_output(writer,output/'ORIGINALS.zip',clock.check)
+                terminal(output/'ARCHIVE_REPORT.json',json_bytes(report),clock.check,128<<20)
+            except BaseException as exc:errors.append({'phase':'process_or_archive_close','error':repr(exc)})
+        receipt={'schema':C.PROFILE+'.receipt','passed':bool(error is None and not errors and result and report),
+            'error':error,'preservation_errors':list(errors),'source_manifest_sha256':args.source_sha,
+            'input_sha256':args.input_sha,'archive':None if report is None else
+                {k:report[k] for k in ('path','bytes','sha256','member_count','passed')},
+            'elapsed_seconds':time.monotonic()-clock.start,'new_scientific_calls':0,
+            'actual_runtime_host':'desktop','cloud_attestation':None,'external_adoption':False,
+            'automatic_retry':False,'hard_close_only_guarantees_already_fsynced_prefix':True,
+            'root_actual_admission':None,'independent_new_result_verifier_actual':None}
+        if output is not None and writer is not None:
+            try:terminal(output/'RECEIPT.json',json_bytes(receipt),clock.check,2<<20)
+            except BaseException as exc:
+                receipt['passed']=False
+                receipt['preservation_errors'].append({'phase':'terminal_receipt','error':repr(exc)})
+        clock.check();print(__import__('json').dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
+        clock.check();os._exit(0 if receipt['passed'] else 1)
+
+if __name__=='__main__':main()
+
+===== source/frontier_bound.py {"bytes": 14560, "sha256": "ec7240c51ad82c30e99aef308d65c135b7d0a8bc41574cb1caee57e3b8ebef93"} =====
+"""Finite full-action rectangular enclosure from actual saved sparse rows.
+
+Unknown nodes contain geometry and universal hard-value bounds only. No state,
+kernel, probability polynomial, codec, target, or candidate is evaluated here.
+"""
+from fractions import Fraction as F
+from functools import cmp_to_key
+from frontier_io import require
+import frontier_contract as C
+import frontier_geometry as G
+from frontier_words import pair,rational,ends,interval,intersect,plain,RiskBounds,dot,bounded
+
+def row_enclosure(item, endpoint, risk, check):
+    f=G.fee_words(item['fees']);tree=G.tree(f,False)
+    observed={x['summary']['key']:x for x in item['nodes']}
+    require(set(observed)<=set(tree),'Observed sparse histories are included in full legal graph')
+    full={};count_flows=count_resets=0
+    for key in reversed(tuple(tree)):
+        check();n=tree[key];old=observed.get(key);legal=n['legal'];children=n['children']
+        d=C.P if n['remaining_flows'] else F(0)
+        e=F(0) if n['entry_paid'] else C.P
+        quality=(F(0),F(1)) if old is None else (rational(old['hard_joint']),)*2
+        qs={'stop':interval(quality[0]-f['emit'],quality[1]-f['emit'])}
+        propagation={'stop':pair(quality[1]-quality[0])};records={}
+        p=None if old is None or old['known_flow_p'] is None else tuple(rational(a) for a in old['known_flow_p'])
+        if legal['flow']:
+            count_flows+=1;cb=[ends(full[k]['full_rectangular_value_interval']) for k in children['flow']]
+            widths=[hi-lo for lo,hi in cb]
+            if p is not None:
+                a=risk.at(p,[x[0] for x in cb],F(1,4),F(1,2),[endpoint,item['row'],key,'full-lower'])
+                b=risk.at(p,[x[1] for x in cb],F(1,4),F(1,2),[endpoint,item['row'],key,'full-upper'])
+                gl,gh=ends(a['value'])[0],ends(b['value'])[1]
+                require(gl<=gh,'Ordered directed full-risk interval')
+                num=sum((ends(r['raw_value'])[1]-ends(r['raw_value'])[0] for r in (a,b)),F(0))
+                analytic=min(max(widths),bounded(F(49,32)*dot(p,widths)))
+                prop=C.GAMMA*(analytic+num)
+                records['flow']={'law_kind':'same_actual_saved_conditional_16_atom_law',
+                    'p':[pair(x) for x in p],'risk_point_ids':[a['id'],b['id']],
+                    'child_widths':[pair(x) for x in widths],
+                    'flow_q_ratio_upper':pair(F(49,32)),'analytic_risk_width':pair(analytic),
+                    'separate_outward_risk_width':pair(num)}
+            else:
+                # Missing law is an additional uncertainty, not zero child-width error.
+                gl,gh=min(x[0] for x in cb),max(x[1] for x in cb)
+                prop=C.GAMMA*(gh-gl)
+                records['flow']={'law_kind':'unobserved_conditional_law_only_normalization_assumed',
+                    'p':None,'risk_point_ids':[],
+                    'min_child_lower':pair(gl),'max_child_upper':pair(gh),
+                    'unknown_law_and_child_width':pair(gh-gl),
+                    'weighted_49_over32_claimed_without_actual_p':False}
+            qs['flow']=interval((gl-f['flow'])/C.ALPHA-e,(gh-f['flow'])/C.ALPHA-e)
+            propagation['flow']=pair(prop)
+            require(ends(qs['flow'])[1]-ends(qs['flow'])[0]<=prop,'Full flow width including law/numerical uncertainty')
+        else:require(p is None,'No saved flow law assigned to an unavailable action')
+        if legal['reset']:
+            count_resets+=1;rl,rh=ends(full[children['reset']]['full_rectangular_value_interval'])
+            qs['reset']=interval(rl-C.P,rh-C.P);propagation['reset']=pair(rh-rl)
+        require(set(qs)=={a for a in C.ACTIONS if legal[a]},'All full legal actions, including root reset')
+        raw=interval(max(ends(qs[a])[0] for a in qs)-d,max(ends(qs[a])[1] for a in qs)-d)
+        value=intersect(raw,-n['cash'],F(1));vl,vh=ends(value)
+        require(vh-vl<=max(rational(v) for v in propagation.values()),
+            'Max-action width bound, reset undiscounted')
+        if old is not None:
+            ownlo,_=ends(old['cash_own_value'])
+            require(ownlo<=vh,'Actual own-policy lower is below full-action rectangular upper')
+        full[key]={'geometry':plain(G.descriptor(n)),'observed_actual':old is not None,
+            'actual_node_identity':None if old is None else old['summary']['identity'],
+            'actual_state_or_law_for_unknown_nodes':None,
+            'hard_interval':interval(*quality),'all_full_legal_Q':qs,'risk_and_width_records':records,
+            'controller_fee':pair(d),'unclipped_full_rectangular_interval':raw,
+            'cash_box':[pair(-n['cash']),pair(F(1))],'full_rectangular_value_interval':value,
+            'option_width_bounds':propagation,'max_option_width_bound':pair(max(rational(v) for v in propagation.values())),
+            'source_own_policy_value':None if old is None else old['source_own_value'],
+            'source_own_policy_action':None if old is None else old['action'],
+            'source_own_upper_is_not_restricted_or_full_optimal_upper':True}
+    require(len(tree)<=818 and count_flows<=50 and count_resets<=17,'Exact full geometry work cap')
+    require(tree['root']['legal']['reset']==('reset' in full['root']['all_full_legal_Q']),
+        'Root reset retained whenever cash/fuel legal; no unsupported dominance shortcut')
+    fl,fh=ends(full['root']['full_rectangular_value_interval'])
+    V=intersect(interval(fl-f['root'],fh-f['root']),*C.K)
+    # The cut contains exactly the first unknown node on each omitted subtree.
+    frontier=[k for k,n in tree.items() if k not in observed and n['parent_key'] in observed]
+    coverage={};groups=[]
+    for parent,n in tree.items():
+        if parent not in observed:continue
+        actual_children=observed[parent]['children']
+        for action in ('flow','reset'):
+            if not n['legal'][action]:continue
+            actual=(bool(actual_children['flow']) if action=='flow' else actual_children['reset'] is not None)
+            if actual:continue
+            roots=list(n['children']['flow']) if action=='flow' else [n['children']['reset']]
+            require(all(k in frontier for k in roots),'Omitted action has full first-unknown child set')
+            members=[];todo=list(roots)
+            while todo:
+                k=todo.pop();require(k not in observed and k not in coverage,'Disjoint complete unknown subtrees')
+                coverage[k]=[parent,action];members.append(k);ch=tree[k]['children']
+                todo.extend(ch['flow'])
+                if ch['reset'] is not None:todo.append(ch['reset'])
+            nf=sum(tree[k]['legal']['flow'] for k in members);nr=sum(tree[k]['legal']['reset'] for k in members)
+            # Include the omitted action's immediate generation; descendants' actions are counted above.
+            flow_events=nf+(1 if action=='flow' else 0)
+            reset_events=nr+(1 if action=='reset' else 0)
+            q_steps=256*flow_events;active=64*flow_events;kernel=4*flow_events
+            proxy=1+q_steps+active+kernel+reset_events
+            groups.append({'parent_key':parent,'action':action,'frontier_roots':roots,
+                'all_unknown_descendants':sorted(members),
+                'full_omitted_action_interval':full[parent]['all_full_legal_Q'][action],
+                'hypothetical_new_nodes':len(members),'hypothetical_flow_decisions':flow_events,
+                'hypothetical_reset_events':reset_events,'hypothetical_q_steps':q_steps,
+                'hypothetical_active_candidates':active,'hypothetical_kernel_calls':kernel,
+                'positive_ranking_work_proxy':proxy,'new_generation_authorized':False})
+    require(set(coverage)==set(tree)-set(observed),'All unknown nodes covered once, no missing root-reset subtree')
+    weights={'root':F(1)}
+    for key,n in tree.items():
+        if key not in observed:continue
+        w=weights[key];old=observed[key]
+        p=None if old['known_flow_p'] is None else tuple(rational(x) for x in old['known_flow_p'])
+        for a,ck in enumerate(n['children']['flow']):
+            weights[ck]=w*C.GAMMA*(F(1) if p is None else min(F(1),F(49,32)*p[a]))
+        if n['children']['reset'] is not None:weights[n['children']['reset']]=w
+    for group in groups:
+        qlo,qhi=ends(group['full_omitted_action_interval'])
+        group['row_action_sensitivity_weight']=pair(weights[group['parent_key']])
+        group['row_uncertainty_priority_numerator']=pair(weights[group['parent_key']]*(qhi-qlo))
+        group['priority_uses_unknown_hard_values']=False
+        group['strict_gap_reduction_guaranteed']=False
+    return {'row':item['row'],'W_sha256':item['W_sha256'],'packet_identity':item['packet_identity'],
+        'fees':item['fees'],'registered_sparse_max':83,'actual_observed_nodes':len(observed),
+        'full_cash_legal_nodes':len(tree),'full_structural_max':818,
+        'symbolic_only_unknown_nodes':len(tree)-len(observed),'full_flow_decisions':count_flows,
+        'full_reset_decisions':count_resets,'full_node_records':[full[k] for k in tree],
+        'frontier_antichain':frontier,'frontier_groups':groups,
+        'full_rectangular_row_value_interval':V,'source_own_row_value':item['row_value']['value'],
+        'common_root_fee':pair(f['root']),'full_unknown_numeric_success_admitted':False,
+        'shared_actor_mask_realizability_admitted':False}
+
+def compute(extracted,writer,check):
+    risk=RiskBounds(check);endpoints={};total_nodes=0
+    for endpoint,data in extracted.items():
+        rows=[row_enclosure(item,endpoint,risk,check) for item in data['rows']]
+        total_nodes+=sum(r['full_cash_legal_nodes'] for r in rows)
+        require(total_nodes<=C.MAX_SYMBOLIC_NODES,'At most three fixed-W endpoints times two818 rows')
+        nu=tuple(rational(x) for x in data['nu'])
+        b=[ends(r['full_rectangular_row_value_interval']) for r in rows]
+        lo=risk.at(nu,[x[0] for x in b],F(1,2),F(1,4),[endpoint,'initial-full-lower'])
+        hi=risk.at(nu,[x[1] for x in b],F(1,2),F(1,4),[endpoint,'initial-full-upper'])
+        U=intersect(interval(ends(lo['value'])[0],ends(hi['value'])[1]),*C.K)
+        ul,uh=ends(U);ownlo,ownhi=ends(data['source_own_U'])
+        require(ownlo<=uh,'Feasible original offline-table lower below full rectangular upper')
+        gap=interval(max(F(0),ul-ownhi),uh-ownlo)
+        widths=[x[1]-x[0] for x in b]
+        analytic=min(max(widths),bounded(F(81,64)*dot(nu,widths)))
+        rounding=sum((ends(x['raw_value'])[1]-ends(x['raw_value'])[0] for x in (lo,hi)),F(0))
+        require(uh-ul<=analytic+rounding,'Initial81/64 plus separate outward error')
+        priorities=[]
+        for row,r in enumerate(rows):
+            iw=min(F(1),F(81,64)*nu[row])
+            for group in r['frontier_groups']:
+                score=iw*rational(group['row_uncertainty_priority_numerator'])
+                priorities.append({'row':row,'parent_key':group['parent_key'],'action':group['action'],
+                    'numerator':pair(score),'positive_work_proxy':group['positive_ranking_work_proxy'],
+                    'ratio':pair(score/group['positive_ranking_work_proxy']),
+                    'tie_key':[row,group['parent_key'],group['action']],
+                    'uses_only_saved_pre_target_law_nu_fees_geometry_and_universal_unknown_quality':True,
+                    'not_authorization_to_generate_after_target_release':True})
+        def order(a,b):
+            left=rational(a['numerator'])*b['positive_work_proxy']
+            right=rational(b['numerator'])*a['positive_work_proxy']
+            if left!=right:return -1 if left>right else 1
+            aa,bb=tuple(a['tie_key']),tuple(b['tie_key']);return (aa>bb)-(aa<bb)
+        priorities.sort(key=cmp_to_key(order))
+        status='EPSILON_CONDITIONAL_RECTANGULAR_BOUND' if uh-ownlo<=C.EPSILON else 'BUDGET_HOLD'
+        result={'endpoint':endpoint,'W_sha256':data['W_sha256'],'same_initial_nu':data['nu'],
+            'own_policy_class':'same actual9e731129 offline hard-oracle table, extended by Stop off its reachable mask',
+            'own_policy_interval':data['source_own_U'],'own_policy_lower':pair(ownlo),
+            'restricted83_rectangular_optimal_upper':None,
+            'full_rectangular_optimal_interval':U,'full_rectangular_optimal_upper':pair(uh),
+            'full_optimal_minus_actual_own_policy_interval':gap,
+            'full_optimal_minus_restricted83_optimal_interval':interval(F(0),uh-ownlo),
+            'conditional_gap_upper':pair(uh-ownlo),'epsilon':pair(C.EPSILON),'decision':status,
+            'initial_point_ids':[lo['id'],hi['id']],
+            'initial_q_ratio_upper':pair(F(81,64)),'initial_analytic_width_bound':pair(analytic),
+            'initial_separate_outward_width':pair(rounding),
+            'shared_actor_feasible_lower':None,'shared_actor_regret_bound':None,
+            'shared_actor_mask_realizability_admitted':False,
+            'rectangular_upper_also_bounds_any_contained_actor_class':True,
+            'full_unobserved_physical_success_claimed':False,
+            'root_reset_dominance_claimed':False,'full_tree_evaluated':False,
+            'all_W_global_optimum_claimed':False,'world_encoder_sufficiency_claimed':False,
+            'new_physical_expansion_budget':0,'hard_or_quality_update_gate_changed':False,
+            'future_pre_target_expansion_ranking':priorities,'rows':rows}
+        writer.json('endpoints/'+endpoint+'.json',result);endpoints[endpoint]=result
+    writer.json('RISK_CERTIFICATES.json',{'schema':C.PROFILE+'.square-witnesses',
+        'points':risk.rows,'actual_saved_arithmetic_calls':len(risk.rows),'new_scientific_calls':0})
+    return {'schema':C.PROFILE+'.result','passed':True,'parent_source_manifest_sha256':C.PARENT_SHA,
+        'theorem_source_manifest_sha256':C.THEOREM_SHA,'endpoints':{k:{n:v[n] for n in (
+            'W_sha256','decision','own_policy_interval','own_policy_lower','full_rectangular_optimal_interval',
+            'full_rectangular_optimal_upper','conditional_gap_upper','epsilon',
+            'full_optimal_minus_restricted83_optimal_interval','shared_actor_feasible_lower',
+            'shared_actor_regret_bound')} for k,v in endpoints.items()},
+        'symbolic_nodes':total_nodes,'directed_square_roots':len(risk.rows),
+        'new_physical_nodes':0,'new_original_law_or_model_calls':0,'new_target_reads':0,
+        'source_only_default_does_not_mean_actual_qualification':True,
+        'process_success_distinct_from_epsilon_and_paid_J_improvement':True,
+        'global_W_optimality':False,'shared_actor_implementation_qualified':False}
+
+===== source/frontier_contract.py {"bytes": 3081, "sha256": "00350b1c4c825f88336077ca266ac01ae628a3364e06bf85cb9502607444fbf4"} =====
+"""One new saved-only namespace; no future actual is pre-authorized."""
+from fractions import Fraction as F
+
+PROFILE = 'ndu.four-modal.saved-frontier-enclosure.v1'
+KEY = 'ndu-four-modal-saved-frontier-29c21622-v1'
+ROOT = '/data/HeptaRuntimeTasks/' + KEY
+SOURCE = ROOT + '/source_package'
+OUTPUT = ROOT + '/first_saved_frontier_v1'
+PARENT_PROFILE = 'ndu.encoder-shared-W.joint-TIAV.sparse-max2.initial-Gplus.v1'
+PARENT_KEY = 'ndu-four-modal-joint-forward-resources-29c21622-v1'
+PARENT_ROOT = '/data/HeptaRuntimeTasks/' + PARENT_KEY
+PARENT_SOURCE = PARENT_ROOT + '/source_package'
+PARENT_OUTPUT = PARENT_ROOT + '/first_four_modal_joint_v1'
+PARENT_READER_OUTPUT = PARENT_ROOT + '/first_saved_v1'
+PARENT_SHA = '9e731129c35b742e47ba71fda401d5ec81ca6f5f69192d2525d32bf5d42a806b'
+PARENT_ZIP = {'bytes': 5813738, 'sha256': '3c6f02e4c1e5f9affb6c55e5cc722fbedefa604b86e5151c04788c3e75a2c492'}
+ORIGINAL_7876 = '78761df08d2668f37f2f179990d93bfb8caa6df5b41f755a0c17840827c680fb'
+THEOREM_SHA = '93b459d4c978f0b4881c16ed6819d6417c7b8bb3393cd48fdc6cfc8fade77dc6'
+ACTION_RESTRICTION = 'root-flow; second-flow-or-reset-only-after-first-atom-0-or-15; no-root-reset'
+REP = 'ndu.active-mask.lossless-stencil-and-dense-tuple.v1'
+ENDPOINTS = ('current', 'trial0', 'trial1')
+ACTIONS = ('stop', 'flow', 'reset')
+ATOMS = tuple(tuple(2*((a >> (3-j)) & 1)-1 for j in range(4)) for a in range(16))
+P, B, ALPHA, GAMMA = F(1, 2000), F(1, 16), F(5, 4), F(4, 5)
+K = (F(-1, 16), F(1))
+EPSILON = F(1, 1000)
+BITS, INTEGER_BITS = 96, 16384
+MAX_SELECTED_GRAPHS, MAX_SYMBOLIC_NODES, MAX_SQRT = 1040, 4908, 256
+REVIEW_FLAGS = (
+    'whole_new_consumer_source_and_frozen_theorem_reviewed',
+    'actual_pinned_parent_producer_complete_normal_archive_and_success_admitted',
+    'actual_pinned_parent_independent_saved_reader_complete_normal_archive_and_success_admitted',
+    'same_W_rows_head_inputs_original_fees_and_initial_nu_reviewed',
+    'complete_task_private_505_legacy_sources_and_original_B_gates_admitted',
+    'all_legal_full_actions_including_root_reset_and_cash_box_reviewed',
+    'offline_rectangular_table_lower_not_shared_actor_realizability_reviewed',
+    'unknown_subtrees_are_conditional_model_bounds_not_actual_execution_reviewed',
+    'saved_only_scope_and_new_bounded_namespace_reviewed',
+)
+
+def resources():
+    return {'work_wall_seconds': 3600, 'close_wall_seconds': 300,
+        'absolute_wall_seconds': 3900, 'normal_wall_seconds': 4200,
+        'cpu_soft_hard_seconds': [3600, 3900], 'one_cpu_affinity': True,
+        'nice': 15, 'address_space_bytes': 4 << 30, 'normal_memory_bytes': 5 << 30,
+        'producer_archive_cap': 52 << 30, 'parent_reader_archive_cap': 3 << 30,
+        'archive_member_cap': 256 << 20, 'archive_member_count_cap': 900256,
+        'output_cap': 1 << 30, 'free_disk_bytes': 3 << 30,
+        'selected_graph_cap': MAX_SELECTED_GRAPHS, 'symbolic_node_cap': MAX_SYMBOLIC_NODES,
+        'new_directed_sqrt_cap': MAX_SQRT, 'rational_bits': INTEGER_BITS,
+        'new_model_codec_law_native_target_or_scientific_calls': 0,
+        'automatic_retry': False, 'actual': None}
+
+===== source/frontier_extract.py {"bytes": 14468, "sha256": "bc74a3551346994bb276fd3545757f9d223ab3456f9a294e5226f9a9b6c12078"} =====
+"""Exact selected-source joins after actual whole producer/reader admission."""
+from fractions import Fraction as F
+from frontier_io import require,same,pin
+import frontier_contract as C
+import frontier_geometry as G
+from frontier_words import bounded,pair,rational,ends,interval,intersect,plain,check_parent_enclosure
+
+def grid(lo,hi):
+    scale=1<<72
+    return interval(F((lo.numerator*scale)//lo.denominator,scale),
+        F(-((-hi.numerator*scale)//hi.denominator),scale))
+
+def run(ret,reader_result,producer_result,writer,check):
+    names=[x for x in C.ENDPOINTS if x in reader_result['joint_endpoints']]
+    require(names and names[0]=='current' and set(names)==set(reader_result['joint_endpoints'])
+        and len(names)==1+producer_result['evaluated_candidates'], 'Exact evaluated endpoint set, no synthesized trial')
+    all_rows={};out={};owner=None;packet_ids=None;row_fees={}
+    for endpoint in names:
+        check();indices=ret.series('jw.complete_generation_row_index',endpoint)
+        require(len(indices)==2,'Two complete saved row generation indices')
+        byrow={}
+        for seq in indices:
+            v=ret.get(seq)
+            require(v['schema']=='ndu.joint.complete-target-free-row.v1'
+                and v['endpoint']==endpoint and type(v['row']) is int and v['row'] in (0,1)
+                and v['row'] not in byrow and v['targets_used'] is False and v['sampling_calls']==0
+                and v['fixed_portfolio']==(F(1,4),)*4 and v['continuous_portfolio_optimum'] is False
+                and v['action_restriction']==C.ACTION_RESTRICTION
+                and tuple(v['second_layer_atoms'])==(0,15)
+                and v['full_unrestricted_2flow_1reset_claim'] is False,
+                'Frozen sparse graph identity and no generated full-tree claim')
+            byrow[v['row']]=(seq,v)
+            if owner is None:owner=v['owner_identity']
+            require(v['owner_identity']==owner,'Same fixed generation head owner across all rows/W points')
+        ids=tuple(byrow[r][1]['packet_identity'] for r in (0,1))
+        if packet_ids is None:packet_ids=ids
+        require(ids==packet_ids,'Same two original reference inputs across candidate endpoints')
+        sU,U=ret.one('jw.complete_initial_value',endpoint)
+        sN,N=ret.one('jw.actual_initial_law',endpoint)
+        require(U['schema']=='ndu.joint.initial-U.endpoint.v1' and U['endpoint']==endpoint
+            and tuple(U['packet_identities'])==ids and same(U['initial_law'],N)
+            and ret.ack(U['initial_law_receipt'],'jw.actual_initial_law',sU)==sN
+            and U['ordinary_paid_J_is_a_separate_gate'] is True
+            and U['two_reference_weights_are_not_a_population_distribution'] is True
+            and N['schema']=='ndu.joint-initial.reference-law.v1'
+            and N['population_or_semantic_anchor_claim'] is False,
+            'Actual same-W initial law, no task-distribution substitution')
+        nu=tuple(rational(x) for x in N['nu'])
+        require(len(nu)==2 and sum(nu,F(0))==1 and all(F(3,8)<=x<=F(5,8) for x in nu),
+            'Original initial support and exact normalization')
+        expected=reader_result['joint_endpoints'][endpoint]
+        require(same(expected['U'],U['U']) and same(expected['rows'],U['row_values'])
+            and same(expected['initial_law'],N), 'Full successful independent reader binds every original initial/row value')
+        hardseq=ret.series('jw.bound_hard_return',endpoint);valueseq=ret.series('jw.complete_node_value',endpoint)
+        rowseq=ret.series('jw.complete_row_value',endpoint)
+        n=sum(len(byrow[r][1]['nodes']) for r in (0,1))
+        require(len(hardseq)==len(valueseq)==n and len(rowseq)==2, 'Every observed node has one hard and own-value record')
+        hard={};values={};rowvalue={}
+        for seq in hardseq:
+            v=ret.get(seq);identity=v['node_identity']
+            require(identity not in hard and v['endpoint']==endpoint and v['row'] in (0,1),
+                'Unique same-endpoint actual hard return')
+            h=v['hard'];qs=h['per_modality']
+            require(type(qs) is tuple and len(qs)==4 and all(type(x) is F and 0<=x<=1 for x in qs)
+                and type(h['joint']) is F and h['joint']==(sum(qs,F(0))/4+min(qs))/2
+                and h['quality_is_exact_rational'] is True and h['soft_gradient_claimed'] is False,
+                'Original four hard columns and exact paid-quality aggregation')
+            hard[identity]=(seq,v)
+        for seq in valueseq:
+            v=ret.get(seq);identity=v['node_identity']
+            require(identity not in values,'Unique original node own-policy value')
+            values[identity]=(seq,v)
+        for seq in rowseq:
+            v=ret.get(seq);r=v['row']
+            require(r in (0,1) and r not in rowvalue,'Two unique actual own-policy row values')
+            rowvalue[r]=(seq,v)
+        selected=[];all_identities=set()
+        for row in (0,1):
+            check();index_seq,index=byrow[row]
+            fee_seq=[s for s in ret.series('jw.original_and_new_fee_contract',endpoint)
+                if ret.entries[s]['phase']=='jw_%s_r%d_generate'%(endpoint,row)]
+            require(len(fee_seq)==1,'One exact original fee capture before this row generation')
+            original_fee=ret.get(fee_seq[0])
+            require(original_fee['selected_policy_tariff_not_total_offline_execution_cost'] is True,
+                'Selected-path fees are not the offline enumeration work cost')
+            fees=G.fee_words(original_fee['new'])
+            if row not in row_fees:row_fees[row]=fees
+            require(fees==row_fees[row],'No candidate-dependent tariff change')
+            sparse=G.tree(fees,True)
+            observed={x['summary']['key']:x for x in index['nodes']}
+            require(len(observed)==len(index['nodes']) and list(observed)==list(sparse),
+                'Exactly the generated cash-legal83 graph in original order')
+            counts=index['counts'];flows=sum(n['legal']['flow'] for n in sparse.values())
+            resets=sum(n['legal']['reset'] for n in sparse.values());branches=16*flows
+            require(counts=={'nodes':len(sparse),'flow_decisions':flows,'physical_branches':branches,
+                'q_steps':16*branches,'active_candidates':4*branches,'resets':resets,'roots':1,'common_actuators':4},
+                'Exact saved83 counts; no818 execution attribution')
+            own={};normalized=[]
+            for key in reversed(tuple(sparse)):
+                check();geom=sparse[key];item=observed[key];summary=item['summary'];identity=summary['identity']
+                require(identity not in all_identities and identity in hard and identity in values,
+                    'Unique observed full-history identity with both original returns')
+                all_identities.add(identity)
+                require(summary['endpoint']==endpoint and summary['row']==row
+                    and summary['W_sha256']==index['W_sha256']==U['W_sha256']
+                    and summary['origin_root_identity']==index['root_identity']
+                    and summary['origin_parent_identity']==index['origin_parent_identity']
+                    and all(same(summary[k],geom[k]) for k in ('key','history','remaining_flows','remaining_resets',
+                        'cash','entry_paid','physical_ticks')) and same(item['children'],geom['children']),
+                    'Same W/row, exact complete history, fees, successors and physical clock')
+                if key=='root':require(summary['predecessor'] is None,'Actual root has no predecessor')
+                else:require(summary['predecessor']==observed[geom['parent_key']]['summary']['identity'],
+                    'Observed predecessor full identity')
+                ret.ack(item['receipt'],'jw.current_node',index_seq)
+                hseq,h=hard[identity];vseq,v=values[identity]
+                require(h['key']==v['key']==key and h['row']==row
+                    and ret.ack(v['hard_receipt'],'jw.bound_hard_return',vseq)==hseq
+                    and v['schema']=='ndu.joint.finite-own-policy.value.v1'
+                    and v['legal']==geom['legal'] and tuple(v['tie_order'])==C.ACTIONS
+                    and v['action_restriction']==C.ACTION_RESTRICTION
+                    and v['optimizes_continuous_portfolio'] is False
+                    and v['true_argmax_from_overlapping_intervals'] is False
+                    and tuple(rational(x) for x in v['portfolio'])==(F(1,4),)*4,
+                    'Original own-policy ABI; never interpreted as83-optimal upper')
+                children=item['children'];keys=list(children['flow'])+([] if children['reset'] is None else [children['reset']])
+                require(set(v['child_value_receipts'])==set(keys),'Every original own-policy child ACK')
+                for ck in keys:require(ret.ack(v['child_value_receipts'][ck],'jw.complete_node_value',vseq)==own[ck]['sequence'],
+                    'Same actual own-policy continuation, not per-action optimal/other-owner values')
+                qs={'stop':grid(h['hard']['joint']-fees['emit'],h['hard']['joint']-fees['emit'])};p=None
+                require(set(v['risk'])==({'flow'} if geom['legal']['flow'] else set()),'Exact original risk record scope')
+                if geom['legal']['flow']:
+                    rec=v['risk']['flow'];p=tuple(rational(x) for x in rec['lower_evaluation']['p'])
+                    require(len(p)==16 and min(p)>0 and sum(p,F(0))==1,
+                        'Original normalized sixteen weights, no re-created law')
+                    cl=[own[ck]['record']['value'] for ck in children['flow']]
+                    lo,hi=check_parent_enclosure(rec,p,cl,F(1,4),F(1,2))
+                    e=F(0) if geom['entry_paid'] else C.P
+                    qs['flow']=grid((lo-fees['flow'])/C.ALPHA-e,(hi-fees['flow'])/C.ALPHA-e)
+                    ret.ack(v['joint_law_receipt'],'jw.complete_current_signals',vseq)
+                else:require(v['joint_law_receipt'] is None,'No original law is inferred at omitted flow')
+                if geom['legal']['reset']:
+                    lo,hi=ends(own[children['reset']]['record']['value']);qs['reset']=grid(lo-C.P,hi-C.P)
+                require(same(v['Q'],qs),'Complete original paid Q intervals from own continuation')
+                action=max((a for a in C.ACTIONS if geom['legal'][a]),key=lambda a:ends(qs[a])[0])
+                d=C.P if geom['remaining_flows'] else F(0);lo,hi=ends(qs[action])
+                require(v['action']==action and rational(v['decision'])==d
+                    and v['unclipped']==grid(lo-d,hi-d)
+                    and [rational(x) for x in v['proved_box']]==list(C.K)
+                    and v['value']==intersect(v['unclipped'],*C.K),
+                    'Lower-greedy tie order, complete controller fee, outward intersection')
+                cash_value=intersect(v['value'],-geom['cash'],F(1))
+                own[key]={'sequence':vseq,'record':v}
+                normalized.append({'summary':plain(summary),'children':plain(children),
+                    'generation_node_ack':item['receipt'],'hard_sequence':hseq,'value_sequence':vseq,
+                    'hard_joint':pair(h['hard']['joint']),'hard_modalities':[pair(x) for x in h['hard']['per_modality']],
+                    'target_value_digest':h['target_value_digest'],'target_law_identity':h['target_law_identity'],
+                    'source_own_value':v['value'],'cash_own_value':cash_value,'action':action,
+                    'source_Q':v['Q'],'known_flow_p':None if p is None else [pair(x) for x in p],
+                    'known_flow_law_ack':v['joint_law_receipt']})
+            normalized.reverse();rseq,rv=rowvalue[row]
+            require(rv['schema']=='ndu.joint.row-value.v1' and rv['endpoint']==endpoint
+                and rv['W_sha256']==U['W_sha256'] and rv['root_identity']==index['root_identity']
+                and rv['root_node_identity']==observed['root']['summary']['identity']
+                and ret.ack(rv['root_value_receipt'],'jw.complete_node_value',rseq)==own['root']['sequence']
+                and rv['all_nodes']==len(sparse) and rational(rv['common_prefix_cost'])==fees['root']
+                and rv['conditional_policy']=={k:own[k]['record']['action'] for k in sparse}
+                and rv['hard_table_frozen_for_reverse'] is True
+                and rv['max_lower_policy_not_certified_true_argmax'] is True,
+                'Complete actual finite table owner and root fee')
+            lo,hi=ends(own['root']['record']['value'])
+            require(rv['unclipped']==grid(lo-fees['root'],hi-fees['root'])
+                and rv['value']==intersect(rv['unclipped'],*C.K)
+                and same(U['row_values'][row],rv)
+                and ret.ack(U['row_value_receipts'][row],'jw.complete_row_value',sU)==rseq,
+                'Same root/row interval and initial-layer ACK')
+            selected.append({'row':row,'W_sha256':U['W_sha256'],'packet_identity':ids[row],
+                'head_owner_identity':owner,'generation_index_sequence':index_seq,'fee_sequence':fee_seq[0],
+                'fees':{k:pair(v) for k,v in fees.items()},'nodes':normalized,'row_value':plain(rv),
+                'original_generation_counts':counts})
+        require(all_identities==set(hard)==set(values),'All selected original nodes consumed without cross-row mixing')
+        check_parent_enclosure(U['risk'],nu,[v['value'] for v in U['row_values']],F(1,2),F(1,4))
+        require(U['U']==U['risk']['value'],'Original initial U exact enclosure')
+        out[endpoint]={'endpoint':endpoint,'W_sha256':U['W_sha256'],'rows':selected,
+            'initial_law_sequence':sN,'initial_value_sequence':sU,'initial_law':plain(N),
+            'nu':[pair(x) for x in nu],'source_own_U':U['U'],
+            'source_initial_risk':plain(U['risk']),'actual_selected_policy':'offline_hard_oracle_finite_table',
+            'shared_actor_realizer_actual':None,'shared_actor_feasible_lower':None}
+    require(sum(len(e['rows'][r]['nodes']) for e in out.values() for r in (0,1))<=498,
+        'All at most six actual sparse rows, no new full-tree observations')
+    writer.json('EXTRACTED.json',{'schema':C.PROFILE+'.extracted','endpoints':out,
+        'parent_source_manifest_sha256':C.PARENT_SHA,'full_saved_reader_actual_bound':True,
+        'fixed_head_sha256':producer_result['fixed_selected_head_sha256'],
+        'all_arrays_or_source_dynamics_recomputed':False})
+    return out
+
+===== source/frontier_geometry.py {"bytes": 3799, "sha256": "86c652f743766e7ff50a744eab4ec8714aabed5ccd103821686467c62657384e"} =====
+"""Finite cash/time/history geometry only. No physical transition is evaluated."""
+from fractions import Fraction as F
+from frontier_io import require
+import frontier_contract as C
+from frontier_words import rational,pair
+
+def fee_words(value):
+    require(type(value) is dict and set(value)=={'emit','refine','root','flow','entry','reset','decision'},
+        'Complete original normative tariff')
+    f={k:(v if type(v) is F else rational(v)) for k,v in value.items()}
+    require(f['emit']>0 and f['refine']>0 and f['root']>=10*C.P
+        and f['flow']==f['refine']+4*C.P
+        and f['entry']==f['reset']==f['decision']==C.P
+        and C.B-f['root']>=C.P+f['emit'], 'Original fee order and initial Stop reserve')
+    return f
+
+def actions(n,f,sparse=False):
+    b,t,k=n['cash'],n['remaining_flows'],n['remaining_resets']
+    require(type(b) is F and 0<=b<=C.B and type(t) is int and t in (0,1,2)
+        and type(k) is int and k in (0,1) and type(n['entry_paid']) is bool,
+        'Actual finite cash/fuel/entry geometry')
+    d=C.P if t else F(0);entry=F(0) if n['entry_paid'] else C.P
+    out={'stop':b-d>=f['emit'],
+        'flow':bool(t and b-d-f['flow']-entry>=(C.P if t-1 else F(0))+f['emit']),
+        'reset':bool(t and k and b-d-C.P>=C.P+f['emit'])}
+    if sparse:
+        h=n['history'];first=tuple(('flow',a,C.ATOMS[a]) for a in (0,15))
+        root=(n['key']=='root' and h==() and t==2 and k==1)
+        one=(t==1 and k==1 and len(h)==1 and h[0] in first)
+        reset=(t==1 and k==0 and len(h)==2 and h[0] in first and h[1]==('reset',))
+        out['flow']=out['flow'] and bool(root or one or reset)
+        out['reset']=out['reset'] and bool(one)
+    require(out['stop'], 'Every declared successor retains affordable Stop')
+    return out
+
+def child(n,action,f,atom=None):
+    require(actions(n,f)[action] and action in ('flow','reset'), 'Full legal action only')
+    d=C.P if n['remaining_flows'] else F(0)
+    if action=='flow':
+        require(type(atom) is int and 0<=atom<16,'All sixteen atoms, no event pruning')
+        key=n['key']+'/f'+str(atom);event=('flow',atom,C.ATOMS[atom])
+        t=n['remaining_flows']-1;k=n['remaining_resets'];entry=True
+        b=n['cash']-d-f['flow']-(F(0) if n['entry_paid'] else C.P)
+    else:
+        require(atom is None,'Reset is not an event atom')
+        key=n['key']+'/r';event=('reset',);t=n['remaining_flows'];k=n['remaining_resets']-1
+        entry=n['entry_paid'];b=n['cash']-d-C.P
+    return {'key':key,'history':n['history']+(event,),'remaining_flows':t,
+        'remaining_resets':k,'cash':b,'entry_paid':entry,'physical_ticks':16*(2-t),
+        'parent_key':n['key'],'parent_action':action,'parent_atom':atom}
+
+def tree(f,sparse=False):
+    out={}
+    root={'key':'root','history':(),'remaining_flows':2,'remaining_resets':1,
+        'cash':C.B-f['root'],'entry_paid':False,'physical_ticks':0,
+        'parent_key':None,'parent_action':None,'parent_atom':None}
+    def visit(n):
+        require(n['key'] not in out and len(out)<(83 if sparse else 818), 'Finite unique history tree')
+        n=dict(n);out[n['key']]=n;legal=actions(n,f,sparse);n['legal']=legal
+        flow=[];reset=None
+        if legal['flow']:
+            for a in range(16):
+                c=child(n,'flow',f,a);flow.append(c['key']);visit(c)
+        if legal['reset']:
+            c=child(n,'reset',f);reset=c['key'];visit(c)
+        n['children']={'flow':tuple(flow),'reset':reset}
+    visit(root)
+    require(sum(len(n['children']['flow']) for n in out.values())<= (80 if sparse else 800)
+        and sum(n['children']['reset'] is not None for n in out.values())<=(2 if sparse else 17),
+        'Registered83 versus complete818 geometry caps')
+    return out
+
+def descriptor(n):
+    return {k:(pair(v) if type(v) is F else v) for k,v in n.items()}
+
+===== source/frontier_io.py {"bytes": 12638, "sha256": "34c1184d20bec52193f831774f9714607735da65799f761b09dc045dac0d74ab"} =====
+"""Byte I/O inherited from7876; only output/work/close bounds changed. No science."""
+from pathlib import Path, PurePosixPath
+import hashlib
+import json
+import os
+import signal
+import stat
+import struct
+import time
+import zipfile
+from inert_json import parse_json
+
+MiB = 1 << 20
+ARCHIVE_CAP, MEMBER_CAP, OUTPUT_CAP = 52 * (1 << 30), 256 * MiB, 1 * (1 << 30)
+MEMBER_COUNT_CAP, WORK_SECONDS, CLOSE_SECONDS = 900256, 3600, 300
+
+
+def require(condition, message):
+    if not condition: raise ValueError(message)
+
+
+def pin(raw): return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False,
+                      ensure_ascii=True).encode('ascii')
+def json_bytes(value):
+    return json.dumps(value, sort_keys=True, indent=2, allow_nan=False,
+                      ensure_ascii=True).encode('ascii') + b'\n'
+def same(a, b):
+    """Exact saved words; only JSON list/tuple projection is identified.
+
+    Cross-capture aliases are not claimed. Each individual graph is separately
+    validated with its original references and array/byte node identities.
+    """
+    from saved_words import WordArray, WordScalar
+    if type(a) in (list, tuple) and type(b) in (list, tuple):
+        return len(a) == len(b) and all(same(x,y) for x,y in zip(a,b))
+    if type(a) is not type(b): return False
+    if type(a) is dict: return set(a) == set(b) and all(same(a[k],b[k]) for k in a)
+    if type(a) is float: return struct.pack('<d',a) == struct.pack('<d',b)
+    if type(a) is WordArray:
+        return (a.dtype,a.shape,a.order,a.raw) == (b.dtype,b.shape,b.order,b.raw)
+    if type(a) is WordScalar: return a.dtype == b.dtype and a.raw == b.raw
+    return a == b
+def token(s): return (s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_nlink,
+                       s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+
+def safe_name(name):
+    require(type(name) is str and len(name) <= 512 and '\\' not in name
+            and '\x00' not in name, 'Bounded portable member name')
+    p = PurePosixPath(name)
+    require(not p.is_absolute() and name == p.as_posix()
+            and all(x not in ('', '.', '..') for x in p.parts), 'Canonical relative member')
+    return name
+
+
+class Deadline:
+    def __init__(self):
+        self.start = time.monotonic(); self.end = None
+        signal.signal(signal.SIGALRM, self.alarm)
+        signal.signal(signal.SIGXCPU, self.alarm)
+        signal.setitimer(signal.ITIMER_REAL, WORK_SECONDS)
+    def alarm(self, signum, frame):
+        if self.end is not None: os._exit(124)
+        self.close(); raise TimeoutError('Saved-reader work deadline; closing armed first')
+    def close(self):
+        if self.end is None:
+            self.end = min(self.start + WORK_SECONDS + CLOSE_SECONDS,
+                           time.monotonic() + CLOSE_SECONDS)
+        signal.signal(signal.SIGALRM, lambda a, b: os._exit(124))
+        signal.signal(signal.SIGXCPU, lambda a, b: os._exit(124))
+        self.check(); signal.setitimer(signal.ITIMER_REAL, max(.001, self.end-time.monotonic()))
+    def check(self):
+        if self.end is not None:
+            if time.monotonic() >= self.end: os._exit(124)
+        elif time.monotonic() >= self.start + WORK_SECONDS:
+            self.close(); raise TimeoutError('Saved-reader work deadline')
+
+
+def directory(path, exclusive=False):
+    p = Path(path)
+    if exclusive: p.mkdir(mode=0o700, parents=False, exist_ok=False)
+    else: p.mkdir(mode=0o700, parents=False, exist_ok=True)
+    s = p.lstat()
+    require(stat.S_ISDIR(s.st_mode) and not p.is_symlink() and s.st_uid == os.getuid(),
+            'Owned nonsymlink output directory')
+    sync_dir(p); sync_dir(p.parent)
+    return p
+
+
+def sync_dir(p):
+    fd = os.open(str(p), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def open_regular(path, cap):
+    p = Path(path)
+    require(p.is_absolute(), 'Absolute original path')
+    for parent in (p.parent, *p.parents):
+        require(not parent.is_symlink(), 'No symlink in original path')
+    fd = os.open(str(p), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        s = os.fstat(fd)
+        require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and s.st_uid == os.getuid()
+                and 0 <= s.st_size <= cap, 'Owned single-link regular bounded original')
+        return os.fdopen(fd, 'rb'), token(s)
+    except BaseException: os.close(fd); raise
+
+
+def read_file(path, cap, check, expected=None):
+    f, before = open_regular(path, cap)
+    with f:
+        out = bytearray()
+        while True:
+            check(); b = f.read(min(1 << 20, cap + 1 - len(out)))
+            if not b: break
+            out.extend(b); require(len(out) <= cap, 'Complete file cap')
+        require(token(os.fstat(f.fileno())) == before and len(out) == before[5], 'Stable complete original EOF')
+    raw = bytes(out)
+    require(token(Path(path).stat()) == before, 'Original pathname still names the fully read descriptor')
+    if expected is not None:
+        require(pin(raw) == {k: expected[k] for k in ('bytes', 'sha256')}, 'Expected original full pin')
+    return raw
+
+
+class Writer:
+    def __init__(self, root, check):
+        self.root = directory(root, exclusive=True); self.check = check; self.total = 0; self.files = {}
+    def write(self, name, raw):
+        self.check(); safe_name(name)
+        require(type(raw) is bytes and len(raw) <= MEMBER_CAP and self.total + len(raw) <= OUTPUT_CAP
+                and name not in self.files and len(self.files) < 8192, 'Bounded create-only output')
+        p = self.root / name
+        current = self.root
+        for part in PurePosixPath(name).parts[:-1]:
+            child = current / part
+            if not child.exists(): directory(child, exclusive=True)
+            else:
+                st = child.lstat()
+                require(stat.S_ISDIR(st.st_mode) and not child.is_symlink() and st.st_uid == os.getuid(), 'Owned existing output parent')
+            current = child
+        fd = os.open(str(p), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            at = 0
+            while at < len(raw):
+                self.check(); n = os.write(fd, raw[at:at+(1 << 20)])
+                require(n > 0, 'Progressing durable write'); at += n
+            os.fsync(fd)
+        finally: os.close(fd)
+        sync_dir(p.parent)
+        actual = read_file(p, MEMBER_CAP, self.check, pin(raw))
+        require(actual == raw, 'Full output readback before ACK')
+        self.total += len(raw); self.files[name] = pin(raw)
+        return self.files[name]
+    def json(self, name, value): return self.write(name, json_bytes(value))
+
+
+class Archive:
+    def __init__(self, path, expected, report, check):
+        self.path, self.check = Path(path), check
+        self.f, self.before = open_regular(path, ARCHIVE_CAP)
+        self.used = set(); self.hashes = {}; self.closed = False
+        try:
+            h = hashlib.sha256(); size = 0
+            while True:
+                check(); b = self.f.read(1 << 20)
+                if not b: break
+                h.update(b); size += len(b)
+            require({'bytes': size, 'sha256': h.hexdigest()} == expected, 'Whole stable archive SHA/size')
+            self.f.seek(-22, os.SEEK_END); eocd = self.f.read(22)
+            require(eocd[:4] == b'PK\x05\x06' and eocd[-2:] == b'\0\0', 'Exact EOCD; no tail/comment')
+            self.f.seek(0); self.z = zipfile.ZipFile(self.f)
+            infos = self.z.infolist()
+            require(0 < len(infos) <= MEMBER_COUNT_CAP and not self.z.comment, 'Bounded complete ZIP namespace')
+            self.infos = {}
+            for info in infos:
+                check(); name = safe_name(info.filename)
+                require(name not in self.infos and not info.is_dir() and not info.flag_bits & 1
+                        and info.compress_type == zipfile.ZIP_STORED
+                        and info.file_size == info.compress_size and info.file_size <= MEMBER_CAP
+                        and stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG), 'Original regular ZIP_STORED member')
+                self.infos[name] = info
+            require(infos[0].header_offset == 0, 'No prepended archive')
+            require(set(report['members']) == set(self.infos) and report['member_count'] == len(infos)
+                    and report['passed'] is True and report['full_member_sha_and_eof_crc_checked'] is True
+                    and report['compression'] == 'ZIP_STORED'
+                    and {k: report[k] for k in ('bytes', 'sha256')} == expected
+                    and report['path'] == str(path), 'Exact producer archive report')
+            total = 0
+            for name in self.infos:
+                check(); value = self._stream_pin(name); total += value['bytes']
+                require(value == report['members'][name], 'Every original member SHA/CRC/EOF')
+                self.hashes[name] = value
+            require(total <= ARCHIVE_CAP, 'Bounded full expanded archive')
+            self.expanded_bytes = total; self.stable()
+        except BaseException:
+            self.f.close(); raise
+    def _stream_pin(self, name):
+        h = hashlib.sha256(); size = 0
+        with self.z.open(name) as f:
+            while True:
+                self.check(); b = f.read(1 << 20)
+                if not b: break
+                h.update(b); size += len(b)
+                require(size <= self.infos[name].file_size, 'ZIP member exact upper size')
+        require(size == self.infos[name].file_size, 'Complete ZIP member EOF/CRC')
+        return {'bytes': size, 'sha256': h.hexdigest()}
+    def raw(self, name):
+        self.check(); require(name in self.infos, 'Declared original member')
+        with self.z.open(name) as f: raw = f.read(MEMBER_CAP + 1)
+        require(pin(raw) == self.hashes[name], 'Stable member bytes')
+        self.used.add(name); return raw
+    def json(self, name): return parse_json(self.raw(name))
+    def stable(self):
+        require(token(os.fstat(self.f.fileno())) == self.before == token(self.path.stat()), 'Original archive descriptor and path unchanged')
+    def close(self):
+        if not self.closed:
+            self.stable(); self.z.close(); self.f.close(); self.closed = True
+
+
+def seal_output(writer, path, check):
+    require(not Path(path).exists(), 'New reader archive only')
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            with zipfile.ZipFile(f, 'w', compression=zipfile.ZIP_STORED) as z:
+                for name in sorted(writer.files):
+                    check(); raw = read_file(writer.root/name, MEMBER_CAP, check, writer.files[name])
+                    info = zipfile.ZipInfo(name, (2026, 12, 25, 0, 0, 0)); info.external_attr = 0o100600 << 16
+                    z.writestr(info, raw)
+            f.flush(); os.fsync(f.fileno())
+        sync_dir(Path(path).parent)
+        f, before = open_regular(path, OUTPUT_CAP + 16*MiB)
+        with f:
+            digest = hashlib.sha256(); size = 0
+            while True:
+                check(); block = f.read(MiB)
+                if not block: break
+                digest.update(block); size += len(block)
+            require(token(os.fstat(f.fileno())) == before and size == before[5], 'Stable full reader archive EOF')
+        report = {'path': str(path), 'bytes': size, 'sha256': digest.hexdigest(), 'members': writer.files, 'member_count': len(writer.files),
+                  'passed': True, 'full_member_sha_and_eof_crc_checked': True, 'compression': 'ZIP_STORED'}
+        with zipfile.ZipFile(path) as z:
+            require(set(z.namelist()) == set(writer.files), 'Reader archive full namespace')
+            for name in writer.files:
+                check(); require(pin(z.read(name)) == writer.files[name], 'Reader archive member CRC/SHA/EOF')
+        return report
+    except BaseException: raise
+
+
+class ScopeArchive:
+    """Read-only namespace view; never rewrites any archived source or graph."""
+    def __init__(self, archive, prefix):
+        safe_name(prefix); self.parent, self.prefix = archive, prefix.rstrip('/')+'/'
+        self.infos = {n[len(self.prefix):]:v for n,v in archive.infos.items() if n.startswith(self.prefix)}
+        self.hashes = {n[len(self.prefix):]:v for n,v in archive.hashes.items() if n.startswith(self.prefix)}
+        require(self.infos, 'Existing actual retention namespace')
+    def raw(self, name): return self.parent.raw(self.prefix+safe_name(name))
+    def json(self, name): return parse_json(self.raw(name))
+
+===== source/frontier_origin.py {"bytes": 19932, "sha256": "af3a90cee9233df1e6bea086c4f33a653dadb0c2f8e44ee9ed1983e74f342016"} =====
+"""Mandatory future actual producer + full independent-reader + root gates.
+
+No historical failed f4 prefix, success flag without originals, or source-only
+approval is accepted. Raw JSON integer words remain Python integers throughout.
+"""
+from pathlib import Path
+import hashlib
+import io
+import os
+import stat
+import zipfile
+from inert_json import parse_json
+from frontier_io import require,same,pin,canonical,read_file,safe_name,token,Archive
+import frontier_contract as C
+
+def tree(root,expected,check):
+    root=Path(root);require(root.is_absolute() and root.resolve(strict=True)==root,'Canonical consumer source root')
+    raw=read_file(root/'SOURCE_MANIFEST.json',2<<20,check)
+    require(pin(raw)['sha256']==expected,'Exact consumer source MF')
+    mf=parse_json(raw);files=mf['files'];require(type(files) is dict and 1<=len(files)<=128,'Bounded source inventory')
+    actual={};dirs={};todo=[root]
+    while todo:
+        parent=todo.pop();s=parent.lstat()
+        require(stat.S_ISDIR(s.st_mode) and not parent.is_symlink() and s.st_uid==os.getuid(),'Owned source directory')
+        dirs[parent.relative_to(root).as_posix()]=token(s)
+        with os.scandir(parent) as it:
+            for e in it:
+                check();p=Path(e.path)
+                require(not e.is_symlink(),'No source symlink')
+                if e.is_dir(follow_symlinks=False):todo.append(p)
+                else:
+                    name=p.relative_to(root).as_posix();safe_name(name)
+                    body=read_file(p,4<<20,check);actual[name]=pin(body)
+    require(set(actual)==set(files)|{'SOURCE_MANIFEST.json'}
+        and all(actual[n]==d for n,d in files.items()),'All source files, no unmanifested files')
+    return {'manifest':pin(raw),'files':actual,'directories':dirs,'bytes':sum(x['bytes'] for x in actual.values())}
+
+def source_zip(raw,expected,check):
+    require(pin(raw)==C.PARENT_ZIP and raw[-22:-18]==b'PK\x05\x06' and raw[-2:]==b'\0\0',
+        'Exact complete frozen parent source ZIP, no compatible-profile substitution')
+    files={};total=0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos=z.infolist();require(1<=len(infos)<=1024 and not z.comment,'All original source members')
+        for info in infos:
+            check();name=safe_name(info.filename)
+            require(name not in files and not info.is_dir() and not info.flag_bits&1
+                and info.compress_type==zipfile.ZIP_STORED and info.file_size<=16<<20,
+                'Unique original complete source member')
+            body=z.read(info);total+=len(body);require(total<=32<<20,'Bounded complete source bytes')
+            files[name]=body
+    m=files['SOURCE_MANIFEST.json'];mf=parse_json(m)
+    require(pin(m)['sha256']==expected and set(files)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+        and all(pin(files[n])==p for n,p in mf['files'].items()),
+        'Complete uniquely pinned source namespace, SHA/CRC/EOF')
+    return files,{'manifest':pin(m),'members':len(mf['files']),'bytes':total}
+
+def unwrap(raw):
+    v=parse_json(raw)
+    if type(v) is dict and set(v)=={'request','response'}:v=v['response']
+    if type(v) is dict and 'content' in v:
+        require(v.get('isError') is not True,'Successful complete original MCP wrapper')
+        texts=[c['text'] for c in v['content'] if c.get('type')=='text']
+        require(len(texts)==1,'One full original normal reply');v=parse_json(texts[0])
+    elif type(v) is dict and type(v.get('structuredContent')) is dict:v=v['structuredContent']
+    require(type(v) is dict,'Complete original normal object');return v
+
+def normal(raws,expected,receipt,save):
+    require(set(raws)=={'request','start','status','logs'},'Four complete actual normal originals')
+    data={k:unwrap(v) for k,v in raws.items()};q,s,t,l=(data[k] for k in ('request','start','status','logs'))
+    require(same(q,expected),'Exact actual full request, including original u64/resource words')
+    outer=parse_json(raws['start'])
+    if set(outer)=={'request','response'}:require(same(outer['request'],q),'START wrapper exact original request')
+    job=s['job'];jid=job['id']
+    require(type(jid) is str and jid and jid==t['job_id']==l['job_id'],'One actual launched job across originals')
+    for k in ('host','cwd','executable','args','idempotency_key'):
+        require(same(job[k],q[k]),'Actual launched '+k)
+    require(set(job['env_keys'])==set(q['env']) and len(job['env_keys'])==len(q['env'])
+        and job['launch_state']=='launched' and job['launch_error'] is None
+        and s['launch']['ok'] is True and s['audit_recorded'] is True,
+        'Successful actual launch; no guessed runtime identity')
+    require(t['state']=='succeeded' and type(t['exit_code']) is int and t['exit_code']==0
+        and all(t[k] is True for k in ('output_complete','output_durable','terminal_publication_confirmed','audit_recorded'))
+        and all(t[k] is False for k in ('automatic_retry','timed_out','cancelled'))
+        and l['audit_recorded'] is True,'Actual complete durable successful terminal, not a future PASS flag')
+    streams={}
+    for k in ('stdout','stderr'):
+        v=l[k];b=bytes.fromhex(v['bytes_hex'])
+        require(type(v['size']) is int and v['offset']==0 and v['eof'] is True
+            and len(b)==v['size']==v['next_offset']
+            and t['log_bytes'][k]=={'seen':len(b),'stored':len(b)}
+            and t['log_errors'][k] is None and t['log_synced'][k] is True and t['log_truncated'][k] is False,
+            'Whole '+k+' bytes, not a truncated tail')
+        if 'text' in v:require(v['text']==b.decode('utf8'),'Original text/hex agree')
+        save(k+'.original.bin',b);streams[k]=b
+    require(same(parse_json(streams['stdout']),receipt),
+        'Compact stdout receipt equals pretty file receipt semantically; both raw forms retained')
+    return {'job_id':jid,'request_pin':pin(raws['request']),'stdout':pin(streams['stdout']),
+        'stderr':pin(streams['stderr']),'terminal_complete_durable':True,'stderr_preserved':True,
+        'actual_runtime_host':q['host'],'cloud_attestation':None,'new_dispatches':0}
+
+def parent_reader_resources():
+    # Fixed active reader ABI. The original7876 SAVED_INPUT template contained stale limits.
+    return {'work_wall':14400,'closing_wall':1800,'absolute_total_wall':16200,'normal_wall':16500,
+        'cpu_soft_hard':[15300,16200],'address_space':8589934592,'normal_memory':10737418240,
+        'one_cpu_affinity':True,'nice':15,'free_disk':7516192768,'archive_cap':55834574848,
+        'member_cap':268435456,'member_count_cap':900256,'output_cap':3221225472,
+        'max_captures':262144,'new_scientific_calls':0,'automatic_retry':False,'actual_usage':None}
+
+def admit(data,own_sha,root,writer,check,loaded,archives):
+    require(set(data)=={'schema','producer','saved_reader','producer_source_archive','root_admission','epsilon','resources'}
+        and data['schema']==C.PROFILE+'.input' and data['resources']==C.resources()
+        and data['epsilon']=={'n':'1','d':'1000'}, 'Frozen saved-only input and bound tolerance')
+    def load(desc,name,cap):
+        require(type(desc) is dict and set(desc)=={'path','bytes','sha256'} and type(desc['bytes']) is int,
+            'Complete original descriptor '+name)
+        body=read_file(Path(desc['path']),cap,check,desc)
+        writer.write(name,body);loaded.append((desc,cap));return body
+    review=parse_json(load(data['root_admission'],'ROOT_ADMISSION.original.json',4<<20))
+    identity=hashlib.sha256(canonical({k:v for k,v in data.items() if k!='root_admission'})+b'\n').hexdigest()
+    require(set(review)=={'schema','passed','source_manifest_sha256','input_identity','parent_source_manifest_sha256',
+        'theorem_source_manifest_sha256','flags','producer_job_id','saved_reader_job_id','actual_origin_records',
+        'shared_actor_implementation_admitted','full_unobserved_numeric_execution_admitted',
+        'new_scientific_execution_authorized','new_frontier_consumer_actual'}
+        and review['schema']==C.PROFILE+'.root-admission' and review['passed'] is True
+        and review['source_manifest_sha256']==own_sha and review['input_identity']==identity
+        and review['parent_source_manifest_sha256']==C.PARENT_SHA and review['theorem_source_manifest_sha256']==C.THEOREM_SHA
+        and set(review['flags'])==set(C.REVIEW_FLAGS) and all(review['flags'][k] is True for k in C.REVIEW_FLAGS)
+        and review['new_scientific_execution_authorized'] is False
+        and review['shared_actor_implementation_admitted'] is False
+        and review['full_unobserved_numeric_execution_admitted'] is False
+        and review['new_frontier_consumer_actual'] is None,
+        'Actual parent gates and explicit conditional-only future bounds; defaults are false')
+    require(type(review['actual_origin_records']) is list and 1<=len(review['actual_origin_records'])<=16,
+        'Root admits actual provenance, not an author source-only note')
+    for i,d in enumerate(review['actual_origin_records']):load(d,'root_origins/%02d.original.json'%i,4<<20)
+    src=load(data['producer_source_archive'],'parent_source/SOURCE_ORIGINALS.original.zip',16<<20)
+    files,source=source_zip(src,C.PARENT_SHA,check)
+    groups={}
+    for role,path,cap in (('producer',C.PARENT_OUTPUT,52<<30),('saved_reader',C.PARENT_READER_OUTPUT,3<<30)):
+        item=data[role]
+        require(set(item)=={'archive','archive_report','receipt','normal_originals'}
+            and set(item['normal_originals'])=={'request','start','status','logs'},'Complete parent group '+role)
+        for k,filename in (('archive','ORIGINALS.zip'),('archive_report','ARCHIVE_REPORT.json'),('receipt','RECEIPT.json')):
+            d=item[k];require(type(d) is dict and set(d)=={'path','bytes','sha256'}
+                and d['path']==path+'/'+filename,'Exact original namespace '+role+'/'+k)
+        require(0<item['archive']['bytes']<=cap,'Finite whole parent archive cap')
+        report=parse_json(load(item['archive_report'],role+'/ARCHIVE_REPORT.original.json',256<<20))
+        receipt=parse_json(load(item['receipt'],role+'/RECEIPT.original.json',2<<20))
+        require(receipt['schema']==C.PARENT_PROFILE+('.receipt' if role=='producer' else '.saved-reader.receipt')
+            and receipt['passed'] is True and receipt['error'] is None and receipt['preservation_errors']==[]
+            and receipt['automatic_retry'] is False and receipt['external_adoption'] is False
+            and receipt['actual_runtime_host']=='desktop' and receipt['cloud_runtime_attestation'] is None,
+            'Actual successful original receipt; failed f4 and all failure prefixes are rejected')
+        a=Archive(item['archive']['path'],{k:item['archive'][k] for k in ('bytes','sha256')},report,check)
+        archives.append(a)
+        require(receipt['archive']=={k:report[k] for k in ('path','bytes','sha256','member_count','passed')},
+            'Receipt binds exact whole archive/report inventory')
+        normalraw={n:load(d,role+'/normal/'+n+'.original.json',16<<20) for n,d in item['normal_originals'].items()}
+        result=a.json('RESULT.json');process=a.json('PROCESS.json');request=a.json('REQUEST.json')
+        for name in ('RESULT.json','PROCESS.json','REQUEST.json','SOURCE_BEFORE.json','SOURCE_AFTER.json'):
+            writer.write(role+'/archive_small/'+name,a.raw(name))
+        require(process['passed_before_archive'] is True and process['error'] is None and process['preservation_errors']==[],
+            'Parent process success with zero preservation failures')
+        groups[role]={'archive':a,'receipt':receipt,'result':result,'process':process,'request':request,
+            'raw_normals':normalraw}
+    p,r=groups['producer'],groups['saved_reader'];pa,ra=p['archive'],r['archive']
+    binding=pa.json('BINDING.original.json');pr=p['request'];rr=r['request'];bpin=pa.hashes['BINDING.original.json']
+    require(set(pr)=={'root','source_sha','binding','binding_sha','output'} and pr['root']==C.PARENT_SOURCE
+        and pr['source_sha']==C.PARENT_SHA and pr['binding_sha']==bpin['sha256'] and pr['output']==C.PARENT_OUTPUT
+        and binding['source_manifest_sha256']==C.PARENT_SHA,'Exact original scientific entry binding')
+    pq=parse_json(files['templates/PRODUCER_NORMAL.template.json'])
+    pq['args']=['-I','-B','-u',C.PARENT_SOURCE+'/source/run_once.py','--root',pr['root'],
+        '--source-sha',pr['source_sha'],'--binding',pr['binding'],'--binding-sha',pr['binding_sha'],'--output',pr['output']]
+    require(same(pq,dict(binding['normal_contract'],args=pq['args'])),'Frozen producer normal contract')
+    pn=normal(p['raw_normals'],pq,p['receipt'],lambda n,b:writer.write('producer/normal_bytes/'+n,b))
+    rinraw=ra.raw('INPUT.original.json');rin=parse_json(rinraw)
+    writer.write('saved_reader/archive_small/INPUT.original.json',rinraw)
+    require(set(rr)=={'root','source_sha','input','input_sha','output'} and rr['root']==C.PARENT_SOURCE
+        and rr['source_sha']==C.PARENT_SHA and rr['output']==C.PARENT_READER_OUTPUT
+        and rr['input_sha']==pin(rinraw)['sha256']
+        and rin['schema']==C.PARENT_PROFILE+'.saved-reader.input'
+        and rin['producer_source_manifest_sha256']==C.PARENT_SHA and rin['resources']==parent_reader_resources(),
+        'Actual independent reader input uses the frozen active resource ABI')
+    require(rin['producer_archive']==data['producer']['archive']
+        and rin['archive_report']==data['producer']['archive_report'] and rin['receipt']==data['producer']['receipt'],
+        'Independent reader consumed exactly this producer/archive/receipt')
+    require({k:rin['producer_source_archive'][k] for k in ('bytes','sha256')}==C.PARENT_ZIP,
+        'Full reader used exactly the pinned source bytes')
+    original_reader_review=ra.json('ROOT_REVIEW.original.json')
+    original_reader_identity=hashlib.sha256(canonical({k:v for k,v in rin.items() if k!='root_review'})+b'\n').hexdigest()
+    original_reader_flags=('whole_reader_source_and_all_dependencies_reviewed',
+        'complete_actual_producer_normal_status_logs_and_artifacts_admitted',
+        'original_B_F_checkpoint_target_fee_native_and_environment_sources_admitted',
+        'new_joint_graph_mixed_seed_double_gate_and_attribution_scope_reviewed',
+        'new_saved_key_reconciled_without_scientific_retry',
+        'all_sixteen_atoms_four_kernel_columns_and_sparse_actions_reviewed')
+    require({k:rin['root_review'][k] for k in ('bytes','sha256')}==ra.hashes['ROOT_REVIEW.original.json']
+        and original_reader_review['schema']==C.PARENT_PROFILE+'.saved-reader.root-review'
+        and original_reader_review['passed'] is True
+        and original_reader_review['source_manifest_sha256']==C.PARENT_SHA
+        and original_reader_review['input_identity']==original_reader_identity
+        and all(original_reader_review[k] is True for k in original_reader_flags)
+        and original_reader_review['actual_new_reader_execution'] is None
+        and original_reader_review['new_scientific_execution_authorized'] is False,
+        'Complete original reader root review remains its own historical pre-execution record')
+    for name in ('request','start','status','logs'):
+        require({k:rin['normal_originals'][name][k] for k in ('bytes','sha256')}==pin(p['raw_normals'][name]),
+            'Independent reader admitted these complete scientific normals')
+    rq=parse_json(files['templates/SAVED_NORMAL.template.json'])
+    rq['args']=['-I','-B','-u',C.PARENT_SOURCE+'/saved/run_saved.py','--root',rr['root'],'--source-sha',rr['source_sha'],
+        '--input',rr['input'],'--input-sha',rr['input_sha'],'--output',rr['output']]
+    rn=normal(r['raw_normals'],rq,r['receipt'],lambda n,b:writer.write('saved_reader/normal_bytes/'+n,b))
+    require(review['producer_job_id']==pn['job_id'] and review['saved_reader_job_id']==rn['job_id']
+        and pn['job_id']!=rn['job_id'],'Root actual job identities match both complete normal histories')
+    pv,rv=p['result'],r['result']
+    require(pv['schema']==C.PARENT_PROFILE+'.result' and pv['completed'] is True
+        and pv['source_manifest_sha256']==C.PARENT_SHA
+        and pv['fixed_portfolio']==[{'n':'1','d':'4'}]*4
+        and pv['physical_horizon']==2 and pv['reset_limit']==1
+        and pv['action_restriction']==C.ACTION_RESTRICTION
+        and pv['full_unrestricted_two_flow_graph_claimed'] is False
+        and pv['full_independent_saved_reader_actual'] is None
+        and pv['final_external_adoption'] is False and pv['new_foundation_calls']==0,
+        'Actual sparse result remains separate from the new full bound')
+    require(p['process']['schema']==C.PARENT_PROFILE+'.process'
+        and p['process']['source_manifest_sha256']==C.PARENT_SHA
+        and p['process']['binding_sha256']==bpin['sha256'] and p['process']['work_expired'] is False
+        and p['process']['native_complete'] is True and p['receipt']['source_manifest_sha256']==C.PARENT_SHA
+        and p['receipt']['binding_sha256']==bpin['sha256'],'Original successful scientific/source terminal')
+    require(rv['schema']==C.PARENT_PROFILE+'.saved-reader' and rv['passed'] is True
+        and rv['reader_source_manifest_sha256']==C.PARENT_SHA
+        and rv['input_identity']==original_reader_identity
+        and rv['producer_result']==pa.hashes['RESULT.json'] and rv['producer_binding']==bpin
+        and rv['original_archive']=={k:data['producer']['archive'][k] for k in ('bytes','sha256')}
+        and rv['actual_normal']==pn
+        and all(rv[k] is True for k in ('every_original_member_SHA_CRC_EOF_checked','producer_success_required',
+            'no_reexecution_of_exp_log_cubic_codec_native_model_or_targets'))
+        and rv['new_scientific_calls']==0 and rv['all_archive_members']==len(pa.infos)
+        and rv['all_expanded_bytes']==pa.expanded_bytes and r['receipt']['new_scientific_calls']==0
+        and r['process']['new_scientific_calls']==0 and r['process']['whole_hard_or_gradient_recomputation'] is False,
+        'Full independent original consumer success, not merely selected-value consistency')
+    require(rv['source']['own']==source and rv['source']['all_source_bytes_read'] is True
+        and rv['source']['complete_joint_source_separate_from_parent'] is True
+        and pa.json('SOURCE_BEFORE.json')['own']==source and pa.json('SOURCE_AFTER.json')['own']==source
+        and ra.json('SOURCE_BEFORE.json')==source and ra.json('SOURCE_AFTER.json')==source,
+        'All full original source before/after and actual independent source identities')
+    require(pv['true_hard_codec_derivative_claimed'] is False
+        and pv['hard_terminal_boundary_derivatives_are_zero'] is True
+        and pv['fixed_head_parameter_updates']==0 and pv['new_foundation_calls']==0
+        and rv['primitive_VJP_error_or_hard_codec_derivative_qualified'] is False,
+        'Parent gradient remains hard/policy-held conditional shared-projection-W scope, not all-foundation gradient')
+    require(r['process']['resources']==parent_reader_resources(),'Actual reader resource contract')
+    for name in ('BINDING.original.json','ROOT_REVIEW.original.json','RETENTION_CLOSE.json'):
+        writer.write('producer/archive_small/'+name,pa.raw(name))
+    writer.write('saved_reader/archive_small/ROOT_REVIEW.original.json',ra.raw('ROOT_REVIEW.original.json'))
+    admission={'schema':C.PROFILE+'.originals-admission','passed':True,'input_identity':identity,
+        'producer':{'actual_normal':pn,'result':pa.hashes['RESULT.json'],'archive':data['producer']['archive']},
+        'saved_reader':{'actual_normal':rn,'result':ra.hashes['RESULT.json'],'archive':data['saved_reader']['archive']},
+        'source':source,'parent_source_manifest_sha256':C.PARENT_SHA,
+        'new_scientific_calls':0,'full_unobserved_numeric_execution_admitted':False,
+        'shared_actor_implementation_admitted':False}
+    writer.json('ORIGINALS_ADMISSION.json',admission)
+    return pa,pv,rv,bpin['sha256'],admission
+
+===== source/frontier_retained.py {"bytes": 7759, "sha256": "6ebfe269306c1d60b0d8257a41bf114d91379338408c51ee7e0c41076a5f1f71"} =====
+"""Only whitelist metadata graphs, decoded inertly from the original complete archive.
+
+The original complete saved consumer remains a mandatory independent gate.
+This reader does not replace its physical/native/codec/target validations.
+"""
+from collections import OrderedDict
+import zlib
+from inert_json import parse_json
+from saved_graph import GraphView
+from saved_words import WordArray
+import gain_dense
+from frontier_io import require,pin
+import frontier_contract as C
+
+LABELS = ('jw.complete_generation_row_index','jw.original_and_new_fee_contract',
+    'jw.bound_hard_return','jw.complete_node_value','jw.complete_row_value',
+    'jw.actual_initial_law','jw.complete_initial_value')
+ACK_FIELDS = {'durable','sequence','sha256','run_identity','representation','phase_id'}
+
+class Selected:
+    def __init__(self, archive, identity, check, writer):
+        self.archive,self.identity,self.check,self.writer=archive,identity,check,writer
+        raw=archive.raw('evidence/INDEX.json'); self.index=parse_json(raw)
+        writer.write('parent_selected/INDEX.original.json',raw)
+        x=self.index
+        require(x['schema']==C.REP and x['run_identity']==identity and x['failed'] is False
+            and type(x['entries']) is list and 1<=len(x['entries'])<=262144
+            and type(x['blobs']) is dict and len(x['blobs'])<=900256,
+            'Original complete successful typed index, not a failed prefix')
+        self.entries={e['sequence']:e for e in x['entries']}
+        require(list(self.entries)==list(range(1,len(x['entries'])+1)), 'Complete contiguous original index')
+        for seq,e in self.entries.items():
+            require(type(seq) is int and set(e)=={'name','sequence','label','phase','bytes','sha256'}
+                and e['name']=='%06d.json'%seq and type(e['label']) is str and type(e['phase']) is str,
+                'Exact indexed entry ABI')
+        self.cache=OrderedDict(); self.cache_bytes=0
+        self.values=OrderedDict(); self.copied=set(); self.selected={}; self.ack_count=0
+
+    def raw(self, desc):
+        self.check(); sha=desc['sha256']
+        require(self.index['blobs'].get(sha)==desc and type(desc['bytes']) is int
+            and 0<=desc['bytes']<=16<<20, 'Exact bounded original CAS descriptor')
+        if sha in self.cache:
+            self.cache.move_to_end(sha); return self.cache[sha]
+        name='evidence/blobs/'+sha+'.zlib'; body=self.archive.raw(name)
+        require(pin(body)==desc['compressed'], 'Original compressed CAS words')
+        d=zlib.decompressobj(); raw=d.decompress(body,desc['bytes']+1)
+        require(d.eof and not d.unused_data and not d.unconsumed_tail
+            and pin(raw)=={'bytes':desc['bytes'],'sha256':sha}, 'Complete raw CAS SHA/EOF')
+        if name not in self.copied:
+            self.writer.write('parent_selected/'+name,body); self.copied.add(name)
+        self.cache[sha]=raw;self.cache_bytes+=len(raw)
+        while self.cache_bytes>64<<20:
+            _,old=self.cache.popitem(last=False);self.cache_bytes-=len(old)
+        return raw
+
+    def part(self, desc):
+        v=parse_json(self.raw(desc))
+        require(set(v)=={'schema','logical_id','part','nodes_jsonl','arrays','byte_values'},
+            'Complete original graph part')
+        arrays=[]
+        for a in v['arrays']:
+            require(set(a)=={'dtype','shape','raw'}, 'Exact retained word-array descriptor')
+            arrays.append(WordArray(a['dtype'],a['shape'],self.raw(a['raw'])))
+        return dict(v,nodes_jsonl=self.raw(v['nodes_jsonl']),arrays=tuple(arrays),
+            byte_values=tuple(self.raw(d) for d in v['byte_values']))
+
+    def ack(self, ack, label=None, before=None):
+        require(type(ack) is dict and set(ack)==ACK_FIELDS and ack['durable'] is True
+            and ack['run_identity']==self.identity and ack['representation']==C.REP
+            and type(ack['sequence']) is int and ack['sequence'] in self.entries,
+            'Exact original retained ACK owner')
+        e=self.entries[ack['sequence']]
+        require(ack['sha256']==e['sha256'] and ack['phase_id']==e['phase']
+            and (label is None or label==e['label']) and (before is None or ack['sequence']<before),
+            'Original ACK full pin, phase, label and ordering')
+        self.ack_count+=1;return ack['sequence']
+
+    def get(self, seq):
+        self.check()
+        if seq in self.values:
+            self.values.move_to_end(seq);return self.values[seq]
+        e=self.entries[seq]
+        require(e['label'] in LABELS and (seq in self.selected or len(self.selected)<C.MAX_SELECTED_GRAPHS),
+            'Only bounded selected saved-value metadata; no model graph replay')
+        name='evidence/entries/'+e['name'];raw=self.archive.raw(name);r=parse_json(raw)
+        require(pin(raw)=={k:e[k] for k in ('bytes','sha256')}
+            and set(r)=={'schema','sequence','phase','label','run_identity','graph','stencil_instances',
+                'dense_instances','cross_boundary_aliases_rejected','reused_candidate_entry'}
+            and all(r[k]==e[k] for k in ('sequence','phase','label'))
+            and r['schema']==C.REP and r['run_identity']==self.identity
+            and r['cross_boundary_aliases_rejected'] is True
+            and r['reused_candidate_entry'] is None and r['stencil_instances']==[],
+            'Unreused scalar/index/fee/quality graph, no external live-state stencil')
+        g=dict(r['graph']);g['parts']=tuple(g['parts'])
+        require(len(g['parts'])<=8 and sum(p['node_bytes'] for p in g['parts'])<=2<<20
+            and g['stats']['independent_array_word_bytes']+g['stats']['independent_immutable_byte_bytes']<=32<<20
+            and len(r['dense_instances'])<=128
+            and sum(self.index['dense_tuples'][x['key']]['count'] for x in r['dense_instances'])<=1<<20,
+            'Original selected graph resource envelope')
+        view=GraphView(g,self.part)
+        try:
+            validated=view.validate();value=view.materialize()
+            value,dense=gain_dense.expand_inert(value,self.index['dense_tuples'],self.raw,r['dense_instances'])
+        finally:view.close()
+        stack=[value];seen=set()
+        while stack:
+            x=stack.pop()
+            if type(x) not in (dict,list,tuple) or id(x) in seen:continue
+            seen.add(id(x))
+            if type(x) is dict:
+                if set(x)==ACK_FIELDS and x['run_identity']==self.identity:self.ack(x,before=seq)
+                else:stack.extend(x.values())
+            else:stack.extend(x)
+        if seq not in self.selected:
+            self.writer.write('parent_selected/'+name,raw)
+            self.selected[seq]={'entry':e,'typed_validation':validated,'dense_expansion':dense}
+        self.values[seq]=value
+        while len(self.values)>12:self.values.popitem(last=False)
+        return value
+
+    def series(self,label,endpoint=None):
+        require(label in LABELS,'Declared metadata label')
+        return [s for s,e in self.entries.items() if e['label']==label
+            and (endpoint is None or e['phase'].startswith('jw_'+endpoint+'_'))]
+
+    def one(self,label,endpoint):
+        seq=self.series(label,endpoint);require(len(seq)==1,'Exactly one '+label+' for '+endpoint)
+        return seq[0],self.get(seq[0])
+
+    def report(self):
+        return {'schema':C.PROFILE+'.selected-originals','original_index':self.archive.hashes['evidence/INDEX.json'],
+            'selected_records':[self.selected[s] for s in sorted(self.selected)],
+            'copied_CAS_members':{n:self.archive.hashes[n] for n in sorted(self.copied)},
+            'embedded_original_ACKs_checked':self.ack_count,'all_other_typed_graphs_revalidated_here':False,
+            'complete_parent_reader_actual_is_mandatory':True,'live_constructors':0,'new_scientific_calls':0}
+
+===== source/frontier_words.py {"bytes": 6775, "sha256": "b611e77d5336396ed86e947349fdbb524fc3c98832f8451aa5a6cf0f5833ad19"} =====
+"""Exact saved rational words and future outward square-root certificates."""
+from fractions import Fraction as F
+import math
+import struct
+import frontier_contract as C
+from frontier_io import require
+
+def bounded(x):
+    require(type(x) is F and abs(x.numerator).bit_length() <= C.INTEGER_BITS
+        and x.denominator.bit_length() <= C.INTEGER_BITS, 'Bounded exact Fraction')
+    return x
+
+def dot(p,v):
+    require(len(p)==len(v) and len(p)<=16,'Finite exact weighted sum')
+    total=F(0)
+    for a,b in zip(p,v):total=bounded(total+bounded(a*b))
+    return total
+
+def moments(p,v):
+    mu=dot(p,v);var=F(0)
+    for a,b in zip(p,v):
+        d=bounded(b-mu);sq=bounded(d*d)
+        var=bounded(var+bounded(a*sq))
+    return mu,var
+
+def integer(text):
+    require(type(text) is str and 1 <= len(text) <= 5000, 'Bounded decimal word')
+    neg = text.startswith('-'); digits = text[1:] if neg else text
+    require(digits and digits.isascii() and digits.isdigit()
+        and (digits == '0' or digits[0] != '0') and not (neg and digits == '0'),
+        'Canonical signed decimal')
+    n = 0
+    for at in range(0, len(digits), 9):
+        s = digits[at:at+9]; n = n * (10**len(s)) + int(s)
+        require(n.bit_length() <= C.INTEGER_BITS, 'Integer work envelope')
+    return -n if neg else n
+
+def text(n):
+    require(type(n) is int and abs(n).bit_length() <= C.INTEGER_BITS, 'Integer output bound')
+    if n == 0: return '0'
+    out = []; a = abs(n)
+    while a:
+        a, r = divmod(a, 1000000000); out.append(r)
+    return ('-' if n < 0 else '') + str(out[-1]) + ''.join('%09d' % x for x in reversed(out[:-1]))
+
+def pair(x):
+    x = bounded(x)
+    return {'n': text(x.numerator), 'd': text(x.denominator)}
+
+def rational(x):
+    require(type(x) is dict and set(x) == {'n', 'd'}, 'Exact n/d fields')
+    n, d = integer(x['n']), integer(x['d'])
+    require(d > 0 and math.gcd(n, d) == 1, 'Positive reduced denominator')
+    return bounded(F(n, d))
+
+def interval(lo, hi):
+    lo, hi = bounded(lo), bounded(hi)
+    require(lo <= hi, 'Ordered exact interval')
+    return {'lo': pair(lo), 'hi': pair(hi)}
+
+def ends(x):
+    require(type(x) is dict and set(x) == {'lo', 'hi'}, 'Exact interval fields')
+    lo, hi = rational(x['lo']), rational(x['hi'])
+    require(lo <= hi, 'Ordered original interval')
+    return lo, hi
+
+def intersect(x, lo, hi):
+    a, b = ends(x)
+    require(lo <= hi and max(a, lo) <= min(b, hi), 'Nonempty intersection with independently proved cash/K box')
+    return interval(max(a, lo), min(b, hi))
+
+def plain(x, depth=0):
+    """Explicit JSON projection of already saved metadata; floats retain raw words."""
+    require(depth <= 128, 'Metadata projection depth')
+    if type(x) is F: return pair(x)
+    if x is None or type(x) in (str, int, bool): return x
+    if type(x) is float:
+        require(math.isfinite(x), 'Finite saved scalar')
+        return {'saved_f64le': struct.pack('<d', x).hex()}
+    if type(x) in (tuple, list): return [plain(a, depth+1) for a in x]
+    require(type(x) is dict and all(type(k) is str for k in x), 'Only plain original metadata here')
+    return {k: plain(v, depth+1) for k, v in x.items()}
+
+class RiskBounds:
+    """No model evaluator. All operands are saved values or proved upper bounds."""
+    def __init__(self, check): self.check, self.rows = check, []
+    def at(self, p, v, h, beta, tag):
+        self.check()
+        require(len(self.rows) < C.MAX_SQRT and len(p) == len(v) and len(p) in (2, 16)
+            and all(type(x) is F and x.denominator.bit_length()<=1200 for x in p)
+            and sum(p, F(0)) == 1 and min(p) > 0, 'Finite normalized saved law')
+        require((len(p), h, beta) in ((16,F(1,4),F(1,2)),(2,F(1,2),F(1,4)))
+            and all(C.K[0] <= x <= C.K[1] for x in v), 'Correct layer and complete value-box domain')
+        mu,var = moments(p,v)
+        rad = bounded(1+var/h); scale = 1 << C.BITS
+        n = math.isqrt((rad.numerator << (2*C.BITS)) // rad.denominator)
+        sl = F(n, scale); sh = sl if sl*sl == rad else F(n+1, scale)
+        require(sl*sl <= rad <= sh*sh and 0 <= sh-sl <= F(1,scale), 'Directed square witness')
+        lo, hi = bounded(mu+h*beta*(1-sh)), bounded(mu+h*beta*(1-sl))
+        rec = {'id': len(self.rows), 'tag': tag, 'p': [pair(x) for x in p],
+            'values': [pair(x) for x in v], 'h': pair(h), 'beta': pair(beta),
+            'mu': pair(mu), 'variance': pair(var), 'radicand': pair(rad),
+            'sqrt': {'lower': pair(sl), 'upper': pair(sh), 'bits': C.BITS},
+            'raw_value': interval(lo,hi), 'value': intersect(interval(lo,hi),min(v),max(v))}
+        self.rows.append(rec)
+        return rec
+
+def check_parent_point(rec, p, v, h, beta):
+    """Square-check original certificate; never call original sqrt/solver functions."""
+    require(rec['schema'] == 'ndu.Gplus.positive-box.point.v1'
+        and rec['n'] == len(p) and [rational(x) for x in rec['p']] == list(p)
+        and [rational(x) for x in rec['values']] == list(v)
+        and rational(rec['h']) == h and rational(rec['beta']) == beta,
+        'Original risk point operands and layer')
+    require(all(C.K[0] <= x <= C.K[1] for x in v)
+        and all(type(x) is F and x.denominator.bit_length()<=1200 for x in p)
+        and sum(p,F(0)) == 1 and min(p)>0,
+        'Original complete positive-law/cash domain')
+    mu,var = moments(p,v)
+    root = rec['sigma']; sl,sh = rational(root['lower']),rational(root['upper'])
+    rad = bounded(1+var/h)
+    require(rational(rec['mu']) == mu and rational(rec['variance']) == var
+        and rational(root['operand']) == rad and root['grid_bits'] == 72
+        and 1 <= sl <= sh and sl*sl <= rad <= sh*sh
+        and sh-sl <= F(1,1<<72), 'Original finite square bracket and moments')
+    lo, hi = ends(rec['G'])
+    require(lo <= mu+h*beta*(1-sh) <= mu+h*beta*(1-sl) <= hi,
+        'Original outward risk interval contains square-bound value')
+    require(rec['support_clipping_required'] is False and rec['joint_box_proof_required'] is True,
+        'Only qualified positive-box original operator')
+    return lo,hi
+
+def check_parent_enclosure(rec, p, children, h, beta):
+    require(rec['schema'] == 'ndu.Gplus.positive-box.enclosure.v1'
+        and rec['children'] == children, 'Original own-policy child intervals, no optimal substitution')
+    b = [ends(x) for x in children]
+    a = check_parent_point(rec['lower_evaluation'],p,[x[0] for x in b],h,beta)
+    z = check_parent_point(rec['upper_evaluation'],p,[x[1] for x in b],h,beta)
+    raw = ends(rec['unclipped'])
+    require(raw[0] <= a[0] and raw[1] >= z[1]
+        and [rational(x) for x in rec['proved_box']] == list(C.K)
+        and rec['value'] == intersect(rec['unclipped'],*C.K), 'Original enclosure and nonempty K intersection')
+    return ends(rec['value'])
+
+===== INSTALL_SOURCE.py {"bytes": 5333, "sha256": "ddb29aab1a973e342b84b3edb63c8988750d33f9ee422667b908a176c8c5af81"} =====
+"""One root-dispatched source-only install. No project module is imported."""
+from pathlib import Path,PurePosixPath
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+import resource
+import signal
+import stat
+import sys
+import zipfile
+
+ROOT=Path('/data/HeptaRuntimeTasks/ndu-four-modal-saved-frontier-29c21622-v1')
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+def sync(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+def parse(raw):
+    def pairs(items):
+        out={}
+        for k,v in items:require(k not in out,'Duplicate JSON key');out[k]=v
+        return out
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError(x)))
+def main():
+    signal.signal(signal.SIGALRM,lambda *a:os._exit(124));signal.alarm(60)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_CPU,(55,60))
+    resource.setrlimit(resource.RLIMIT_AS,(512<<20,512<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(128,128))
+    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+    raw=sys.stdin.buffer.read((1<<20)+1);require(len(raw)<=1<<20,'Formal stdin1MiB limit')
+    data=parse(raw)
+    require(set(data)=={'schema','root','source_manifest_sha256','archive','base64'}
+        and data['schema']=='ndu.four-modal.saved-frontier-enclosure.v1.source-install'
+        and data['root']==str(ROOT),'One fixed new source namespace')
+    body=base64.b64decode(data['base64'],validate=True)
+    require(pin(body)==data['archive'] and len(body)<=700000
+        and body[-22:-18]==b'PK\x05\x06' and body[-2:]==b'\0\0','Complete bounded source transport')
+    files={};total=0
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        infos=z.infolist();require(1<=len(infos)<=128 and not z.comment,'Bounded complete source namespace')
+        for info in infos:
+            n=info.filename;p=PurePosixPath(n)
+            require(n not in files and n==p.as_posix() and not p.is_absolute() and len(n)<=512
+                and all(x not in ('','.','..') for x in p.parts) and '\\' not in n and '\0' not in n
+                and not info.is_dir() and not info.flag_bits&1
+                and info.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED)
+                and stat.S_IFMT(info.external_attr>>16) in (0,stat.S_IFREG) and info.file_size<=4<<20,
+                'Safe regular complete source member')
+            b=z.read(info);total+=len(b);require(total<=8<<20,'Whole source expansion cap')
+            if n.endswith('.py'):ast.parse(b,filename=n)
+            files[n]=b
+    mfraw=files['SOURCE_MANIFEST.json'];mf=parse(mfraw)
+    require(pin(mfraw)['sha256']==data['source_manifest_sha256']
+        and set(files)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+        and all(pin(files[n])==p for n,p in mf['files'].items()),'Full source manifest SHA/CRC/EOF closure')
+    require(not ROOT.exists() and ROOT.parent.resolve(strict=True)==ROOT.parent,'Create-only owned task root')
+    ROOT.mkdir(mode=0o700);source=ROOT/'source_package';source.mkdir(mode=0o700)
+    dirs={source}
+    for n,b in sorted(files.items()):
+        p=source/n;d=source
+        for part in PurePosixPath(n).parts[:-1]:
+            d=d/part
+            if d not in dirs:d.mkdir(mode=0o700);dirs.add(d)
+        fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+        try:
+            at=0
+            while at<len(b):
+                count=os.write(fd,b[at:at+65536]);require(count>0,'Progressing complete source write');at+=count
+            os.fchmod(fd,0o444);os.fsync(fd)
+        finally:os.close(fd)
+    for d in sorted(dirs,key=lambda x:len(x.parts),reverse=True):os.chmod(d,0o500);sync(d)
+    sync(ROOT);sync(ROOT.parent)
+    actual={}
+    for n,b in files.items():
+        p=source/n;s=p.lstat()
+        require(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and s.st_nlink==1 and not p.is_symlink(),
+            'Actual owned single-link source')
+        v=p.read_bytes();require(v==b,'Every installed byte and EOF');actual[n]=pin(v)
+    report={'schema':data['schema']+'.receipt','passed':True,'root':str(ROOT),
+        'source_manifest_sha256':data['source_manifest_sha256'],'complete_files':actual,
+        'files':len(actual),'bytes':sum(v['bytes'] for v in actual.values()),
+        'AST_parse_only':True,'project_or_consumer_function_calls':0,'scientific_actual':None}
+    raw=(json.dumps(report,sort_keys=True,indent=2)+'\n').encode()
+    fd=os.open(ROOT/'INSTALL_RECEIPT.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        at=0
+        while at<len(raw):
+            count=os.write(fd,raw[at:at+65536]);require(count>0,'Progressing receipt write');at+=count
+        os.fsync(fd)
+    finally:os.close(fd)
+    sync(ROOT);require((ROOT/'INSTALL_RECEIPT.json').read_bytes()==raw,'Complete installed receipt readback')
+    print(json.dumps(report,sort_keys=True),flush=True)
+
+if __name__=='__main__':
+    try:main()
+    except BaseException as exc:
+        print(json.dumps({'passed':False,'error':{'type':type(exc).__name__,'message':str(exc)},
+            'partial_source_is_not_admitted':True,'scientific_actual':None},sort_keys=True),flush=True)
+        raise
