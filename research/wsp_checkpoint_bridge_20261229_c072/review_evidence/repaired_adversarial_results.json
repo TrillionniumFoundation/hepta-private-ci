@@ -1,0 +1,868 @@
+{
+  "schema": "hepta.wsp.independent-prospective-review.v1",
+  "reviewed_source_path": "/workspace/scratch/c072924da547/hepta-private-ci/research/wsp_checkpoint_bridge_20261229_c072/prospective.py",
+  "reviewed_source_sha256": "8fb0440bd1905897bf645e04c710e792931dc884e9d9358c0f0ef424bbd873a9",
+  "qualification_source_sha256": "880067de98ff34275a306000be5a0dffb4eb8f0e9b565b1ed4d4021e375fd944",
+  "probe_source_sha256": "0cd0accb652e3a746896b861ab18611d8273a68a3d091e3790c50733626dd2b6",
+  "actual_market_rows": 0,
+  "synthetic_adversarial_controls": true,
+  "case_count": 95,
+  "matched_expectations": 91,
+  "cases": [
+    {
+      "case": "valid_metadata_baseline",
+      "expected": 1,
+      "actual": 1,
+      "reasons": [],
+      "matched_expectation": true
+    },
+    {
+      "case": "historical_input",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "INPUT_PRECEDES_FROZEN_TRIAL"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "previous_training",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "PREVIOUS_EXPOSURE"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "changed_candidate",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MODEL_BINDING:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "future_input",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_TIME_ORDER",
+        "NONCAUSAL_PREDICTION:parent",
+        "NONCAUSAL_PREDICTION:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_after_label",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_commit_after_decision",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_before_input",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_reversed",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_after_label",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_commit_after_decision",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_before_input",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_reversed",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_missing",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "oldest_input_event_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "oldest_input_event_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "oldest_input_event_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "oldest_input_event_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "oldest_input_event_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "newest_input_event_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "newest_input_event_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "newest_input_event_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "newest_input_event_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "newest_input_event_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "input_available_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "input_available_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "input_available_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "input_available_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "input_available_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "decision_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "decision_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "decision_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "decision_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "decision_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "outcome_end_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "outcome_end_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "outcome_end_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "outcome_end_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "outcome_end_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "label_available_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "label_available_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "label_available_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "label_available_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "label_available_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "evaluated_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "evaluated_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "evaluated_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "evaluated_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "evaluated_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_started_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_forward_completed_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "parent_prediction_committed_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_started_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_forward_completed_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_bool",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_float",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_string",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_negative",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "candidate_prediction_committed_ms_large",
+      "expected": 0,
+      "actual": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:candidate"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "row_model_fit_time_float",
+      "expected": 0,
+      "actual": 1,
+      "reasons": [],
+      "matched_expectation": false
+    },
+    {
+      "case": "row_model_fit_time_bool",
+      "expected": 0,
+      "actual": 1,
+      "reasons": [],
+      "matched_expectation": false
+    },
+    {
+      "case": "price_edit_scorer.3_input",
+      "expected": true,
+      "actual": true,
+      "reasons": [],
+      "matched_expectation": true
+    },
+    {
+      "case": "price_edit_act_head.2_input",
+      "expected": false,
+      "actual": false,
+      "reasons": [
+        "CHANGED_UPSTREAM:model.scorer.3.A"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "valid_cache",
+      "expected": true,
+      "actual": true,
+      "reasons": [],
+      "matched_expectation": true
+    },
+    {
+      "case": "stage_disagreement",
+      "expected": false,
+      "actual": false,
+      "reasons": [
+        "CAPTURE_STAGE_BINDING"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "feature_digest_disagreement",
+      "expected": false,
+      "actual": false,
+      "reasons": [
+        "REQUESTED_FEATURE_BYTES_MISMATCH"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "inference_config_disagreement",
+      "expected": false,
+      "actual": false,
+      "reasons": [
+        "CHANGED_PIN:inference_config_sha256"
+      ],
+      "matched_expectation": true
+    },
+    {
+      "case": "optional_requested_feature_hash",
+      "expected": true,
+      "actual": true,
+      "reasons": [],
+      "matched_expectation": true
+    },
+    {
+      "case": "invalid_duplicate_preempts_valid",
+      "expected": 1,
+      "actual": 0,
+      "reasons": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "MISSING_PAIRED_PREDICTION:candidate"
+          ]
+        },
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "DUPLICATE_INPUT"
+          ]
+        }
+      ],
+      "matched_expectation": false
+    },
+    {
+      "case": "json_overflow",
+      "expected": "rejected",
+      "actual": "inf",
+      "matched_expectation": false
+    }
+  ]
+}
