@@ -803,3 +803,10 @@ pub use control_journal_anchor::control_journal_anchor;
 mod model_cache_freshness;
 #[cfg(feature = "model-cache-freshness")]
 pub use model_cache_freshness::model_cache_freshness;
+
+#[cfg(feature = "model-metadata-lookup")]
+mod model_metadata_lookup;
+#[cfg(feature = "model-metadata-lookup")]
+pub use model_metadata_lookup::ModelMetadataLookupAbiError;
+#[cfg(feature = "model-metadata-lookup")]
+pub use model_metadata_lookup::model_metadata_lookup;

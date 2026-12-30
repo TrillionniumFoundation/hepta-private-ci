@@ -1,0 +1,249 @@
+{
+  "schema": "codex.hia.model-metadata-lookup-buffer-contract.v1",
+  "module": "model_metadata_lookup",
+  "status": "independent source draft; not registered in any executing checkout",
+  "execution_ready": false,
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_revision": null,
+  "semantic_reference": {
+    "revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+    "tree": "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0",
+    "path": "codex-rs/models-manager/src/manager.rs",
+    "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+    "functions": [
+      "find_model_by_longest_prefix",
+      "find_model_by_namespaced_suffix",
+      "construct_model_info_from_candidates"
+    ],
+    "unchanged_model_construction_path": "codex-rs/models-manager/src/model_info.rs",
+    "unchanged_model_construction_sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+    "complete_model_type_source": {
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "bytes": 66104,
+      "sha256": "a43fdd32e2466e22eb17d8af91a8d3292fa940b90e1e456e54b9af6cc382c845",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57"
+    }
+  },
+  "memory_profile": {
+    "name": "model-metadata-owned-slice-extents-v1",
+    "maximum_buffer_extent": 9223372036854775807,
+    "source": "Actual immutable caller-owned Rust slice; complete frame, no artificial string or candidate-count limit.",
+    "output": "Actual exclusive caller-owned Rust slice; at least 64 bytes after request validation.",
+    "workspace": "Actual exclusive Rust slice of exactly zero bytes; never dereferenced.",
+    "dedicated_bridge_required": true,
+    "full_B3_required": true,
+    "seed_only_rejected": true,
+    "existing_borrowed_invoke_changed": false,
+    "existing_locked_1MiB_profile_changed": false,
+    "existing_candidate_profile_changed": false,
+    "over_1MiB_actual_object_gate_required": true
+  },
+  "request_bytes": "32 + query UTF-8 bytes + sum(8 + each candidate slug UTF-8 bytes)",
+  "response_bytes": 64,
+  "workspace_bytes": 0,
+  "request": {
+    "endian": "little",
+    "header_words": [
+      "schema=1",
+      "candidate_count full u64 subject only to actual frame extent",
+      "query byte length full u64 subject only to actual frame extent",
+      "reserved=0"
+    ],
+    "payload": "Complete query bytes followed by candidate_count records, each [LE u64 byte length, exact UTF-8 slug bytes]. Exact source end required. No padding.",
+    "utf8": "Full canonical UTF-8; empty strings and embedded NUL are valid. Reject overlong encodings, isolated continuation bytes, surrogates, values above U+10FFFF and incomplete sequences.",
+    "counts": "Before walking records, count <= remaining_bytes / 8. Each length is bounded by remaining_bytes before casting or adding.",
+    "business_domain": "Every valid Rust str query and every ordered candidate slice representable by actual safe slices. No sorting, deduplication, slug cap, list cap, trimming, case folding or Unicode normalization."
+  },
+  "response": {
+    "words": [
+      "schema=1",
+      "kind:0 no match, 1 direct query, 2 namespaced suffix",
+      "candidate index, or u64::MAX for no match",
+      "selected candidate slug byte length, or zero for no match",
+      "original query byte length",
+      "original candidate count",
+      "complete source frame bytes",
+      "matched query offset: zero for none/direct, suffix byte offset for suffix"
+    ],
+    "success_return": 64,
+    "no_match": "kind=0, index=u64::MAX, selected length=0, offset=0; all request extent echoes remain exact.",
+    "typed_admission": "Exact written/reply lengths, schema, three request extent echoes, kind/index range, selected object's slug length, offset range/UTF-8 boundary and preceding slash for suffix. Admission performs no longest-prefix scan or namespace search.",
+    "scope_limit": "Structural reply admission is not authentication against coordinated replacement of every consistent field; functional equivalence requires actual original/current full-object execution."
+  },
+  "selection_semantics": [
+    "Scan the complete original query first, in input candidate order. Empty candidate slug matches any query.",
+    "Replace the selected candidate only when its matching slug is strictly longer in UTF-8 bytes. Equal lengths and duplicates retain the first.",
+    "A direct match always wins, regardless of namespace grammar or any slash in the remainder.",
+    "Only after no direct match, consider the first slash. Namespace must be nonempty and consist only of ASCII A-Z, a-z, 0-9, underscore or hyphen; the suffix must contain no second slash.",
+    "Unavailable namespace fallback is an ordinary no-match result, not INVALID.",
+    "Apply the same ordered longest-prefix scan to an eligible suffix.",
+    "Rust clones the selected complete ModelInfo once for the original construction; it replaces slug with the original query, sets used_fallback_model_metadata=false, and calls the original with_config_overrides.",
+    "No match takes the existing model_info_from_slug and its warning, followed by the existing overrides. No host selection fallback on native/ABI failure."
+  ],
+  "abi_rejection": {
+    "4294967294": "Complete valid request and zero workspace with output capacity below 64.",
+    "4294967295": "Any actual/declared extent greater than isize::MAX, nonempty workspace, missing/invalid header, malformed lengths, noncanonical UTF-8 or trailing bytes.",
+    "output_and_workspace_unchanged_on_rejection": true,
+    "source_always_unchanged": true,
+    "output_tail_unchanged_on_success": true
+  },
+  "error_order": [
+    "Validate all three raw extent declarations, zero workspace and source header availability before data reads.",
+    "Validate schema/reserved fields, every length, complete query and all candidate UTF-8, and exact source end before any output capacity result.",
+    "Only a fully valid frame can return SHORT_OUTPUT.",
+    "Selection and namespace availability produce a valid result, including no match. Write exactly 64 bytes only after all shape/capacity checks."
+  ],
+  "qualification_requirements": {
+    "status": "pending; no qualification transferred from model-cache freshness or another module",
+    "whole_object_cases": null,
+    "rust_profiles": [
+      "original-checked",
+      "original-optimized",
+      "current-default-checked",
+      "current-default-optimized",
+      "current-native-checked",
+      "current-native-optimized"
+    ],
+    "actual_native_symbols": [
+      "f0",
+      "codex_hia_model_metadata_lookup"
+    ],
+    "cargo_capture_timeout_seconds": 1800,
+    "rust_compile_timeout_seconds": 300,
+    "rust_execute_timeout_seconds": 60,
+    "raw_execute_timeout_seconds": 60,
+    "cleanup_seconds": 3,
+    "full_original_source_required": true,
+    "complete_model_info_results_and_overrides_required": true,
+    "actual_source_over_1MiB_required": true,
+    "all_original_owner_tests_preserved": true,
+    "required_future_evidence": [
+      "Frozen original whole manager/model_info/types and original tests",
+      "Complete ordered corpus from original Rust; no Python expected-selection oracle",
+      "Actual current default/native whole ModelInfo outputs and warning/override behavior",
+      "Both raw exports including invalid/short/no-write/source/output-tail guards",
+      "Actual dedicated safe bridge on complete >1 MiB requests",
+      "B3 build/toolchain exact memory profile admission",
+      "Complete original models-manager default/native owner inventory and JUnit"
+    ]
+  },
+  "historical_qualification_transferred": false,
+  "whole_owner_complete": false,
+  "source_bytes": 30246,
+  "source_sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2",
+  "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
+  "original_source_manifest_sha256": null,
+  "qualification_sources": [
+    {
+      "path": "codex-rs/models-manager/Cargo.toml",
+      "bytes": 1252,
+      "sha256": "8e1854fbb90b2fd3eb7d59c4ca6df811d88b2002d265d074de32dfd2c28f1dfd",
+      "source_git_blob": "49e372ece6ffcaa6c37576feb8b45a04e7427f7d",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/models-manager/src/hia_native_model_metadata_lookup.rs",
+      "bytes": 4720,
+      "sha256": "fdfb4d9a0157c1ec4e41a622e06c9368bd5bd93d9f7087b506b613cb0196b314",
+      "source_git_blob": "2b796b8410cc19e8ac37f324834dd4d36747b1db",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/models-manager/src/hia_native_model_metadata_lookup_tests.rs",
+      "bytes": 8807,
+      "sha256": "9d74e22aa3a109a77ee5ac7dbba2001b32258909f99f8d9a9366757c4fbd03fd",
+      "source_git_blob": "a7e1eb87644716c4bf7f7293a3e275d044c1459d",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/models-manager/src/lib.rs",
+      "bytes": 936,
+      "sha256": "b4d4ffbc205a248032f57e6332c139cd79d5fb60ea513bd48b7d876c45cbd4f1",
+      "source_git_blob": "026e979a515c363b1c76eb7dd13e84218c2e2bc7",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "bytes": 24274,
+      "sha256": "eed0550e4f42d9956d63e02636298b4b952f4073755f92d59c9a7c3ad45f6b4a",
+      "source_git_blob": "3055482c3738bf7d54a72813730d716c98574be6",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5233,
+      "sha256": "3257768839914d726b479079e101fb58d5a04f3869d0d80463fed3222e1fe54c",
+      "source_git_blob": "e7da7d455974d23ca6619e3e90048839306d3439",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 16116,
+      "sha256": "43e1316d789a488a645516a1380cafe851059c52b02a369ad0ba99e0ce876ef9",
+      "source_git_blob": "f34f7e14266a58ada3bc468a25b36aaa1137f58e",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 27550,
+      "sha256": "7e66aa1dd1524f04700ce2cde691d72d4e3539f9532a1cafc06f2aaec7fb6fb7",
+      "source_git_blob": "2a78987cbe2810a7a7ad5efd3352ada904b0ebc7",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/model_metadata_lookup.rs",
+      "bytes": 4305,
+      "sha256": "040ce97e241e28948521ab3bfbfc0614e44a2373144d07fc2a79d6a54b4e2b7d",
+      "source_git_blob": "279c137e3a50f79f8d093321fc29c3687d0c520d",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/model_metadata_lookup_tests.rs",
+      "bytes": 5516,
+      "sha256": "bbdb78ccf7ee362cc1216143a6ef79afe23ec877225e9c2917208c3ad353583b",
+      "source_git_blob": "24fa862dcc7114c4323bb45cdd1edda3d18138e7",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 36569,
+      "sha256": "34d00a4639a5bfb4ed8e8a732776a8337da82bb12228b654fceed2d7f806e17c",
+      "source_git_blob": "bd53fcc8f8292a2f0531999cd2c67bd92c90cea1",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "hia/model_metadata_lookup.hepta",
+      "bytes": 30246,
+      "sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2",
+      "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5508,
+      "sha256": "4eafb03ef318bf4322771157d4176d18f4a3b5afbc9e8b19df1b6d7c95f0c7c4",
+      "source_git_blob": "8bc7bad958646fc5677abd7081b473c5aea0c2cd",
+      "source_revision": null,
+      "binding_status": "uncommitted independent draft; final Git source binding required"
+    }
+  ],
+  "default_projection": {
+    "original_path": "codex-rs/models-manager/src/manager.rs",
+    "original_bytes": 23988,
+    "original_sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+    "complete_file_restored": true,
+    "scope": "Remove the explicitly recorded cfg and native selection additions only."
+  }
+}
