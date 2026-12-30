@@ -8,6 +8,7 @@ import base64
 import contextlib
 import ctypes
 import hashlib
+import importlib
 import json
 import math
 import operator
@@ -17,13 +18,21 @@ import platform
 import sys
 import tempfile
 import traceback
+import types
 
 Q = 1 << 24
 ROW_MAX = Q*122//125
 NAMES = ("db", "g", "rb", "da", "ra")
 NATIVE_SHA = "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028"
 PROFILE_SHA = "a086dc550d29ad61c09636cffe908c67ebe57f82336c3513ca7f022b5d39f14b"
+# Retain the historical constant; it is not the default current comparison.
 MODEL_SHA = "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+CURRENT_SOURCE_PROFILE = "direct-renewal-stable-gap-3e9df1af-v2"
+MODEL_SOURCE_PROFILES = {
+    "direct-renewal-normalized-143a05e-v1": MODEL_SHA,
+    CURRENT_SOURCE_PROFILE: "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+}
+CONFIG_SHA = "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
 
 
 class QualificationError(RuntimeError):
@@ -385,7 +394,7 @@ def rk4(state, coeff):
     return b, a
 
 
-def qualify(directory, output, source_root=None):
+def qualify(directory, output, source_root=None, *, source_profile=CURRENT_SOURCE_PROFILE):
     require_unoptimized()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -394,7 +403,7 @@ def qualify(directory, output, source_root=None):
         with (output/"stdout.log").open("x") as stdout, (output/"stderr.log").open("x") as stderr:
             with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
                 prefix = NativeReturnPrefix(output)
-                report = _qualify(directory, output, source_root, prefix)
+                report = _qualify(directory, output, source_root, prefix, source_profile)
                 retained = prefix.finish("scientific_checks_completed")
                 for stream in (stdout, stderr):
                     stream.flush()
@@ -405,8 +414,9 @@ def qualify(directory, output, source_root=None):
         durable_json(output/"QUALIFICATION.json", report)
         return report
     except BaseException as error:
-        failure = dict(schema="hepta.hcsn.native-affine-renewal.failure.v2", passed=False,
+        failure = dict(schema="hepta.hcsn.native-affine-renewal.failure.v3", passed=False,
                        python_optimize=sys.flags.optimize, error_type=type(error).__name__,
+                       requested_upstream_profile=source_profile if source_root is not None else None,
                        error_message=str(error), traceback=traceback.format_exc(),
                        runtime_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                        normal_terminal_status="external; original normal is never rewritten",
@@ -443,8 +453,12 @@ def qualify(directory, output, source_root=None):
         raise
 
 
-def _qualify(directory, output, source_root, retention):
+def _qualify(directory, output, source_root, retention, source_profile):
     require_unoptimized()
+    require(type(source_profile) is str and source_profile in MODEL_SOURCE_PROFILES,
+            "unknown upstream source profile")
+    if source_root is not None:
+        admit_upstream_import(source_root, source_profile)
     directory = Path(directory)
     native = NativeRenewal(directory, retention)
     errors, ode_error, largest_row = [0., 0.], 0., 0.
@@ -508,7 +522,7 @@ def _qualify(directory, output, source_root, retention):
         else:
             raise QualificationError("invalid native input admitted")
     require(rejected == 12 and native.calls == before, "invalid-input rejection or no-call gate failed")
-    report = dict(schema="hepta.hcsn.native-affine-renewal.qualification.v2", passed=True,
+    report = dict(schema="hepta.hcsn.native-affine-renewal.qualification.v3", passed=True,
                   complete_trajectories=12, steps_per_trajectory=512, state_steps=6144,
                   native_calls=native.calls, native_integer_max_word_error=0,
                   maximum_state_errors=errors, independent_rk4_affine_max_error=ode_error,
@@ -519,7 +533,8 @@ def _qualify(directory, output, source_root, retention):
                   profile_sha256=PROFILE_SHA, native_scope="affine transition only",
                   runtime_slot_changed=False, independent_native_refinement_proved=False)
     if source_root is not None:
-        report["upstream_consumer_comparison"] = compare_upstream(native, source_root)
+        report["upstream_consumer_comparison"] = compare_upstream(
+            native, source_root, source_profile=source_profile)
     report["native_calls"] = native.calls
     report["python_version"] = sys.version
     report["python_optimize"] = sys.flags.optimize
@@ -536,15 +551,105 @@ def _qualify(directory, output, source_root, retention):
     return report
 
 
-def compare_upstream(native, source_root):
+def check_comparison_source(source_root, source_profile):
+    """Hash the exact declared files before either Torch or native work."""
+    root = Path(source_root)
+    require(type(source_profile) is str and source_profile in MODEL_SOURCE_PROFILES,
+            "unknown upstream source profile")
+    model_sha = MODEL_SOURCE_PROFILES[source_profile]
+    source_directory = root/"tools/hcsn/direct_stem_20261227/upstream"
+    source_hashes = {}
+    for name, expected in (("config.py", CONFIG_SHA), ("model.py", model_sha)):
+        observed = hashlib.sha256((source_directory/name).read_bytes()).hexdigest()
+        require(observed == expected, "pinned upstream source profile mismatch: "+name)
+        source_hashes[name] = observed
+    check_import_origins(root)
+    return model_sha, source_hashes
+
+
+def same_function_code(actual, expected):
+    fields = ("co_argcount", "co_posonlyargcount", "co_kwonlyargcount", "co_nlocals",
+              "co_stacksize", "co_flags", "co_code", "co_names", "co_varnames",
+              "co_freevars", "co_cellvars", "co_firstlineno", "co_linetable", "co_exceptiontable")
+    if any(getattr(actual, key, None) != getattr(expected, key, None) for key in fields):
+        return False
+    if len(actual.co_consts) != len(expected.co_consts):
+        return False
+    for left, right in zip(actual.co_consts, expected.co_consts):
+        if isinstance(left, types.CodeType) or isinstance(right, types.CodeType):
+            if not (isinstance(left, types.CodeType) and isinstance(right, types.CodeType) and
+                    same_function_code(left, right)):
+                return False
+        elif type(left) is not type(right) or repr(left) != repr(right):
+            return False
+    return True
+
+
+def check_import_origins(source_root, *, require_model=False):
+    """Reject a different cached package; never clear or relabel sys.modules."""
+    root = Path(source_root).resolve()
+    packages = (
+        ("tools", "tools"), ("tools.hcsn", "tools/hcsn"),
+        ("tools.hcsn.direct_stem_20261227", "tools/hcsn/direct_stem_20261227"),
+        ("tools.hcsn.direct_stem_20261227.upstream", "tools/hcsn/direct_stem_20261227/upstream"),
+    )
+    for name, relative in packages:
+        module = sys.modules.get(name)
+        if module is None:
+            continue
+        expected = root/relative
+        paths = getattr(module, "__path__", None)
+        require(paths is not None and {Path(p).resolve() for p in paths} == {expected},
+                "cached parent package does not belong to source root: "+name)
+        filename = getattr(module, "__file__", None)
+        if filename is not None:
+            require(Path(filename).resolve() == expected/"__init__.py",
+                    "cached parent package file mismatch: "+name)
+    for short in ("config", "model"):
+        name = "tools.hcsn.direct_stem_20261227.upstream."+short
+        module = sys.modules.get(name)
+        if module is None:
+            require(not (require_model and short == "model"), "upstream model was not imported")
+            continue
+        expected = root/"tools/hcsn/direct_stem_20261227/upstream"/(short+".py")
+        filename = getattr(module, "__file__", None)
+        origin = getattr(getattr(module, "__spec__", None), "origin", None)
+        require(isinstance(filename, str) and isinstance(origin, str) and
+                Path(filename).resolve() == expected and Path(origin).resolve() == expected,
+                "actual imported upstream origin mismatch: "+name)
+        if short == "model":
+            compiled = compile(expected.read_bytes(), str(expected), "exec", dont_inherit=True, optimize=0)
+            expected_codes = {item.co_name: item for item in compiled.co_consts
+                              if isinstance(item, types.CodeType)}
+            for function_name in ("affine_coefficients", "renewal_scan"):
+                function = getattr(module, function_name, None)
+                code = getattr(function, "__code__", None)
+                require(code is not None and getattr(function, "__module__", None) == name and
+                        Path(code.co_filename).resolve() == expected,
+                        "actual imported upstream function origin mismatch: "+function_name)
+                require(function_name in expected_codes and
+                        same_function_code(code, expected_codes[function_name]),
+                        "actual imported upstream function body mismatch: "+function_name)
+
+
+def admit_upstream_import(source_root, source_profile):
+    """Complete actual module/path admission before a requested comparison's FFI."""
+    root = Path(source_root).resolve()
+    model_sha, before = check_comparison_source(root, source_profile)
+    sys.path.insert(0, str(root))
+    module = importlib.import_module("tools.hcsn.direct_stem_20261227.upstream.model")
+    check_import_origins(root, require_model=True)
+    after_sha, after = check_comparison_source(root, source_profile)
+    require(model_sha == after_sha and before == after, "upstream source changed during import")
+    return module, model_sha, after
+
+
+def compare_upstream(native, source_root, *, source_profile=CURRENT_SOURCE_PROFILE):
     require_unoptimized()
     root = Path(source_root)
-    model_path = root/"tools/hcsn/direct_stem_20261227/upstream/model.py"
-    require(hashlib.sha256(model_path.read_bytes()).hexdigest() == MODEL_SHA,
-            "pinned upstream model source identity changed")
-    sys.path.insert(0, str(root))
+    module, model_sha, source_hashes = admit_upstream_import(root, source_profile)
     import torch
-    from tools.hcsn.direct_stem_20261227.upstream.model import affine_coefficients, renewal_scan
+    affine_coefficients, renewal_scan = module.affine_coefficients, module.renewal_scan
     torch.set_num_threads(2)
     rng = torch.random.get_rng_state().clone()
     pairs = [(drive, time) for drive in (-10., -3., 0., .5, .82499, .825, .82501, 1., 2., 5., 10.)
@@ -583,7 +688,12 @@ def compare_upstream(native, source_root):
                                   explicit_preparation_roundoff_budget=2.**-23 if dtype == torch.float32 else 0.,
                                   coefficient_adjustment="floor only; no clamp or projection; exact native guards retained")
     require(torch.equal(rng, torch.random.get_rng_state()), "CPU Torch RNG changed")
-    return dict(source_sha256=MODEL_SHA, torch_version=torch.__version__, device="cpu",
+    return dict(source_profile=source_profile, source_sha256=model_sha,
+                upstream_source_sha256=source_hashes,
+                actual_imported_model_path=str(Path(module.__file__).resolve()),
+                cached_parent_origins_checked=True,
+                verified_function_bodies=("affine_coefficients", "renewal_scan"),
+                torch_version=torch.__version__, device="cpu",
                 cpu_rng_unchanged=True, results=result,
                 scope="pinned coefficient preparation and sequential scan; no dense-network native claim")
 
@@ -594,5 +704,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True,
                         help="new output directory; an existing path is rejected")
     parser.add_argument("--source-root")
+    parser.add_argument("--source-profile", choices=tuple(MODEL_SOURCE_PROFILES),
+                        default=CURRENT_SOURCE_PROFILE)
     args = parser.parse_args()
-    print(json.dumps(qualify(args.directory, args.output, args.source_root), indent=2))
+    print(json.dumps(qualify(args.directory, args.output, args.source_root,
+                             source_profile=args.source_profile), indent=2))
