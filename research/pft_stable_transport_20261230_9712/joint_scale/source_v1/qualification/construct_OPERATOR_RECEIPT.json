@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.joint_scale.phase_operator.v1",
+  "stage": "construct",
+  "entry_sha256": "d70d372f1f7491d262440bfe432ad59031736d5603a7b78b6d8255190af5489a",
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "returncode": 0,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "memory_enforcement": "scientific_child_RLIMIT_AS_512MiB",
+  "scientific_retry": false,
+  "entry_unchanged_after_execution": true,
+  "cost": {
+    "wall_seconds": 1.8943666049890453,
+    "child_cpu_user_seconds": 1.353181,
+    "child_cpu_system_seconds": 0.5183949999999999,
+    "child_peak_rss_kib": 74944
+  },
+  "artifacts": [
+    {
+      "name": "construct.stdout",
+      "bytes": 309,
+      "sha256": "6462085dd4d922bc2918ae735deaf4b4a8b4ef4adb407a1f3b53d22eac83be1d"
+    },
+    {
+      "name": "construct.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "construct_CHILD_RESOURCE.json",
+      "bytes": 558,
+      "sha256": "98ce8ab28738f33cb6fa0b30f2283ef7472e3ded12d418be3d94f020ef0db85d"
+    }
+  ]
+}

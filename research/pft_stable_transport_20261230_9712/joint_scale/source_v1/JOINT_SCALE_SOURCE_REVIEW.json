@@ -1,0 +1,32 @@
+{
+  "review": "independent source only",
+  "ready_for_frozen_single_run": true,
+  "source_sha256": {
+    "joint_scale.py": "fe5fc90051d0782bbf1972865b77250a78dec7110ac8f3c14852160ac4e7b243",
+    "dyadic_norms.py": "b55f6db0c376ed11e5c98484431fe00747ca5c513c1024006a0adc2f43178644",
+    "joint_scale_core.py": "5863f3cd889a4b89e00485b52f7471d5522929eec744bb4f820a3b150ae4025c",
+    "run_joint_scale.py": "d70d372f1f7491d262440bfe432ad59031736d5603a7b78b6d8255190af5489a",
+    "run_joint_stage.py": "4ab538539bd0b2572b9ff78e9431839a1fb799c7048d6a92c6f49ba76ef3a612",
+    "JOINT_SCALE_PROTOCOL.json": "ea9ea01d4c8ea5548d55bd81392a87ecd3ba5f4220c242a1b4339c18d6d71e23"
+  },
+  "actual_input_reads": 0,
+  "model_forwards": 0,
+  "tests_rerun": 0,
+  "existing_controls_read": [
+    11,
+    16,
+    19,
+    10
+  ],
+  "nonfinite_failure_fix_reviewed": true,
+  "all_ten_fields_and_phase_exit_gates_reviewed": true,
+  "scalar_root_and_F64_rounding_gap_valid": true,
+  "coefficient_scope": "Computed F64 matrix norms only; no rigorous full floating graph energy bound.",
+  "optimum_scope": "Supplied scalar upper envelope only, not actual family/full-parameter optimum.",
+  "old_floor6_failure_preserved": true,
+  "constant_proof": "pi>2 and e>8/3 give phi(11/2)<0.5*(3/8)^15<2^-21 since 14348907<33554432.",
+  "notes": [
+    "128 is a maximum bisection budget; exact roots can terminate early.",
+    "Bind referenced theory_v2 d409... to actual document; local theory file is 091387... ."
+  ]
+}

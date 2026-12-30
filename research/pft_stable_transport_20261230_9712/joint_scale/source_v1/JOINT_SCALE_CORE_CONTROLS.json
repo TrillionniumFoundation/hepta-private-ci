@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.joint_scale_core.synthetic.v1",
+  "checks": [
+    {
+      "id": "head_scaling_consistency",
+      "passed": true
+    },
+    {
+      "id": "all_admitted_positive_activations",
+      "passed": true
+    },
+    {
+      "id": "preactivation_reconstructed",
+      "passed": true
+    },
+    {
+      "id": "target_group_gauge_equation",
+      "passed": true
+    },
+    {
+      "id": "finite_single_scale_at_least_one",
+      "passed": true
+    },
+    {
+      "id": "represented_scale_inverse_recorded_exactly",
+      "passed": true
+    },
+    {
+      "id": "rounded_scalar_gap_nonnegative",
+      "passed": true
+    },
+    {
+      "id": "toy_real_energy_below_declared_envelope",
+      "passed": true
+    },
+    {
+      "id": "reject_rank_deficient",
+      "passed": true
+    },
+    {
+      "id": "reject_zero_coefficient",
+      "passed": true
+    },
+    {
+      "id": "reject_nonfinite",
+      "passed": true
+    },
+    {
+      "id": "reject_unfrozen_floor",
+      "passed": true
+    },
+    {
+      "id": "all_ten_expected_parameter_fields_bound",
+      "passed": true
+    },
+    {
+      "id": "unselected_body_and_head_unchanged",
+      "passed": true
+    },
+    {
+      "id": "detect_bias_tamper",
+      "passed": true
+    },
+    {
+      "id": "detect_unselected_head_tamper",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "all_passed": true,
+  "source_sha256": {
+    "joint_scale_core.py": "5863f3cd889a4b89e00485b52f7471d5522929eec744bb4f820a3b150ae4025c",
+    "joint_scale.py": "fe5fc90051d0782bbf1972865b77250a78dec7110ac8f3c14852160ac4e7b243",
+    "dyadic_norms.py": "b55f6db0c376ed11e5c98484431fe00747ca5c513c1024006a0adc2f43178644",
+    "column_shift_core.py": "289f5d21427d9fb7a1001cff4656cb703ccd2b79883afdf8f3cd4f92ad9922ff",
+    "reference/one_row_construct.py": "1c9861c80eb76ac82144a38615a37e5c30b7891d0d21b04007ecf1b1eaa4de24",
+    "test_joint_scale_core.py": "081e6a81f10f5fe5a61483d6faa0b4c5da3369d7fbc639fed1c02ee35cc7475a"
+  },
+  "actual_model_inputs_read": 0,
+  "pretrained_model_forwards": 0,
+  "scope": "toy GELU equations and field integrity; no actual sample fitting"
+}

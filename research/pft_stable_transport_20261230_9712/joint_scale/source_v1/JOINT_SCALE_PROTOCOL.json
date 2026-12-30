@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.joint_scale.protocol.v1",
+  "study": "One physical-cost upper-envelope scale on previously exposed captured Laya features",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "groups": 6,
+  "candidates_per_group": 7,
+  "feature_dimension": 768,
+  "design_activation_floor": 6,
+  "admission_activation_floor": 5.5,
+  "body_cost_scale": 1,
+  "head_cost_scale": 1,
+  "scalar_bisections": 128,
+  "candidates": 1,
+  "storage_profiles": [
+    "float32"
+  ],
+  "target": {
+    "target_slot_probability": "901/1000",
+    "each_other_slot_probability": "99/6000",
+    "native_acceptance_target_probability": "9/10"
+  },
+  "selected_rows": "All j >=4 with nonzero original physical head coefficient, ascending; fixed before construction",
+  "editable_fields": [
+    "base_w1 selected rows",
+    "base_w3 selected coefficients"
+  ],
+  "fixed_fields": "Encoder, captured features, all biases, all LoRA factors, LayerNorm, body rows 0..3, unselected body rows and head coefficients",
+  "construction": {
+    "H_and_KS": "Full singular-direction thin SVD, reject rank guard; factor each once",
+    "C_D": "Qv=v-S(KS)^dagger Kv; C=Z0-Q(Z0w)w^T/||w||^2; D=Q(t-c)w^T/||w||^2",
+    "scalar": "Exact dyadic norms of computed binary64 R,T,v,k0,k1; Frobenius norm K; epsilon=||K||F sqrt(nm) 2^-21; At most128 exact rational quartic bisections; exact midpoint root or b=0 may terminate early; choose upper root then record F64 scale and rounding gap",
+    "activation": "Y0=C+uD; kappa=max(0,6-column_min Y0); Y=Y0+1kappa^T; accept Y>=5.5 before inverse, no repair",
+    "inverse": "Positive exact-GELU branch, existing [y,2y] floating bracket with64 iterations; retain residuals",
+    "weight_storage": "One F32 candidate: baseW1_selected += [K(psi(Y)-Z0)]^T, baseW3_selected += (scale-1)*original_physical_head_selected; all others fixed",
+    "coefficient_scope": "Exact supplied dyadic coefficient optimization, not a full floating graph feasibility or exact upper-bound verification"
+  },
+  "validation": {
+    "native": "Original Torch2.13.0+cpu F32 graph,6 baseline and6 candidate groups; bitwise old H1/Z/H3/logits gate; save all10 original/final buffers",
+    "independent": "Check exact F32 fields, argmax, real softmax intervals, physical update norms; retain every failure",
+    "scope": "6 already exposed groups, no unseen examples/encoder forward/production write; no comparison with BP or full parameter optimum"
+  },
+  "resources": {
+    "preferred": "HeptaRuntime permitted private Colab profile, otherwise authorized ai395 bounded CPU",
+    "threads": 1,
+    "construction_wall_seconds": 120,
+    "native_wall_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "per_file_limit_bytes": 4194304
+  },
+  "old_evidence_preserved": "Original column floor6 failure stays false; new5.5 admission is prospective and distinct. This is a new head+body hypothesis, no rerun/relabel of old candidate.",
+  "no_adaptive_search": true,
+  "theory_v2_sha256": "d40932e6b3c0ea5b4922c8f107ddfa1b0979b3f0ff86b607b81e878546c09f42",
+  "theory_v2_path": "JOINT_SCALE_THEORY_V2_ZH.md"
+}
