@@ -1,0 +1,174 @@
+{
+  "artifacts": {
+    "TORCH_FIXED_FLOW_ENVIRONMENT_PREFLIGHT.v2.json": {
+      "bytes": 1402,
+      "sha256": "37092cd9d4f969a05e4c3371791ec4b550694c6f0b71f71a20d1e2cd062e655a"
+    },
+    "TORCH_FIXED_FLOW_RESULTS.v1.json": {
+      "bytes": 233417,
+      "sha256": "a0df3ee01f2817cc5908c4b0b4def5f8338d2d02d711fc91918726886ef45b27"
+    },
+    "TORCH_FIXED_FLOW_RESULTS.v2.json": {
+      "bytes": 247388,
+      "sha256": "65fc70e4e47e599208ba9781649b821d0928ab2956abbae51a732f275622414e"
+    },
+    "TORCH_FLOW_PRIOR_EXACT_REVIEW.json": {
+      "bytes": 5159,
+      "sha256": "a1c465de2a118021f192e005ef7fd08656e71968a57eefdc53052b569be8acf5"
+    },
+    "TORCH_TWO_STATE_DIAGNOSTIC.json": {
+      "bytes": 79828,
+      "sha256": "f45164e1157a90d392de4120b0a66df4a21eeba36bf9eb4daf3f0f9302f8a3ab"
+    }
+  },
+  "cost": {
+    "measured_install_plus_two_qualifications_wall_subtotal_seconds": 62.1371574599907,
+    "measured_subtotal_including_high_precision_diagnostic_wall_seconds": 63.123104626989516,
+    "not_a_training_or_throughput_benchmark": true,
+    "not_total_elapsed_research_cost": true,
+    "peak_RSS_max_across_qualifications_bytes": 271560704,
+    "previous_isolated_install_wall_seconds": 59.67793683698983,
+    "two_actual_qualifications_cpu_seconds": 1.833660885,
+    "two_actual_qualifications_wall_seconds": 2.459220623000874,
+    "unknown_or_excluded": [
+      "first_import_failed_launch_duration",
+      "rational_control_duration",
+      "staging_and_preflight_duration",
+      "transfer_and_remote_tool_waits",
+      "implementation_and_review_time"
+    ],
+    "v2_qualification": {
+      "backward_internal_kernels_not_separately_instrumented": true,
+      "cpu_seconds_before_result_write": 0.904262195,
+      "process_peak_RSS_bytes": 271560704,
+      "wall_seconds_before_result_write": 1.1127386300067883
+    }
+  },
+  "diagnostic_work_separate_from_qualification": {
+    "high_precision_product_evaluations": 400,
+    "mp_diff_calls": 192,
+    "rational_prior_direction_script_ran": true,
+    "rational_prior_direction_wall_time_unavailable": true,
+    "wall_seconds": 0.9859471669988125
+  },
+  "environment": {
+    "device": "cpu",
+    "dtype": "float64",
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.12.3",
+    "scipy": "1.16.3",
+    "torch": "2.9.1+cpu",
+    "torch_threads": 1
+  },
+  "execution_counts_all_numerical_qualifications": {
+    "autograd_backward_calls": 213,
+    "autograd_backward_completed": 213,
+    "continuous_ODE_rhs_calls": 944,
+    "decimal_phi_reference_calls": 11,
+    "decimal_phi_reference_completed": 11,
+    "frozen_scipy_expm_calls": 202,
+    "frozen_scipy_expm_completed": 202,
+    "frozen_scipy_frechet_calls": 808,
+    "frozen_scipy_frechet_completed": 808,
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "private_data_reads": 0,
+    "torch_matrix_exp_forward_calls": 172,
+    "torch_matrix_exp_forward_completed": 172,
+    "torch_phi_calls": 41,
+    "torch_phi_completed": 41,
+    "torch_two_state_forward_calls": 30,
+    "torch_two_state_forward_completed": 30
+  },
+  "execution_counts_v2": {
+    "autograd_backward_calls": 112,
+    "autograd_backward_completed": 112,
+    "continuous_ODE_rhs_calls": 472,
+    "decimal_phi_reference_calls": 11,
+    "decimal_phi_reference_completed": 11,
+    "frozen_scipy_expm_calls": 101,
+    "frozen_scipy_expm_completed": 101,
+    "frozen_scipy_frechet_calls": 404,
+    "frozen_scipy_frechet_completed": 404,
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "private_data_reads": 0,
+    "torch_matrix_exp_forward_calls": 71,
+    "torch_matrix_exp_forward_completed": 71,
+    "torch_phi_calls": 41,
+    "torch_phi_completed": 41,
+    "torch_two_state_forward_calls": 30,
+    "torch_two_state_forward_completed": 30
+  },
+  "historical_numerical_qualification_runs": 2,
+  "historical_qualification_entrypoint_launches_including_import_failure": 3,
+  "launches": [
+    {
+      "exit_code": 1,
+      "job_id": "1a2c657b06d-49c7-20394",
+      "numerical_cases": 0,
+      "status": "import_scipy_failed_before_main",
+      "version": "v1"
+    },
+    {
+      "checks": 623,
+      "exit_code": 1,
+      "failed_checks": 12,
+      "job_id": "1a2c65e8e23-49c7-20536",
+      "status": "completed_with_12_failed_checks",
+      "version": "v1"
+    },
+    {
+      "checks": 676,
+      "exit_code": 0,
+      "failed_checks": 0,
+      "job_id": "1a2c66f0192-49c7-2089e",
+      "log_truncated": false,
+      "output_complete": true,
+      "request_sha256": "977003c2a11cfa3a27b62773560dfb13dbcb96e509848783672971664a79a172",
+      "status": "succeeded",
+      "stderr_bytes": 0,
+      "version": "v2"
+    }
+  ],
+  "original_cases_directions_rejections_and_tolerances_unchanged": true,
+  "original_torch_environment_modified": false,
+  "preflight_job_id": "1a2c66e1483-49c7-2087a",
+  "preflight_request_sha256": "0178d8572b0cb667c368a8a71dd2893ebeaf6897ab4e033594c84d8c8f4cd6d1",
+  "result_download": {
+    "chunks": 4,
+    "local_sha256_matches_remote": true,
+    "pinned_version": "66306:62264976:247388:1798625501856130125:1798625501856130125",
+    "raw_bytes_preserved": true
+  },
+  "schema": "hepta.hcsn.torch-fixed-flow-receipt.v2",
+  "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
+  "source": {
+    "PROTOCOL.json": {
+      "bytes": 5875,
+      "sha256": "2380c205e6bfa1c5a56edab131131e990ab45f5fe87b3ce50a7a339bda06de09"
+    },
+    "README.md": {
+      "bytes": 11356,
+      "sha256": "55173239779ddc9d8aa3fcb7e623429f5b2fa3525f8fb3f3ef5ab5801ada50ec"
+    },
+    "operator.py": {
+      "bytes": 8434,
+      "sha256": "02b5054c8c0c3abde7b7089751252a89d83810201035b89d5f0fe31f7a9546a6"
+    },
+    "phi_controls.py": {
+      "bytes": 3858,
+      "sha256": "16fb4e2a99a709e8f415c915ee28643a1cac8a73ddc93bc45935baf5ef1d1c26"
+    },
+    "qualify.py": {
+      "bytes": 21775,
+      "sha256": "e47aca52e532ac964cd9f666f143f3a626a51884e398c4b488eba6156d7faa4b"
+    }
+  },
+  "status": "completed_all_predeclared_v2_checks_passed",
+  "threshold_adjustment": false,
+  "v1_source_and_raw_result_preserved": true,
+  "v2_dependency_install_calls": 0,
+  "v2_numerical_qualification_runs": 1
+}

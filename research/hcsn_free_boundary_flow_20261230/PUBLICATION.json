@@ -26,7 +26,7 @@
     "CI required",
     "Architecture required"
   ],
-  "status_note": "Published staged code and integration PR. Auto-merge is enabled; current required-check and merge outcomes must be read from GitHub.",
+  "status_note": "Staged commits and integration PR are published. This record accompanies the integration update; the actual branch head, required-check outcomes and merge state must be read from GitHub. Auto-merge was enabled; no required gate is bypassed.",
   "integration_pull_request": 8879,
   "cloud_requests": {
     "core": "hcsn-fbd3-flow-20261230-v1",
@@ -56,6 +56,22 @@
       "path_overlap_with_integration": 0,
       "duplicate_development_cache_files": 16,
       "hia_fifth_obligation": "UNKNOWN: out of memory"
+    },
+    {
+      "commit": "7435d71a6b4ddadefcfc86b7418a1c4568552e59",
+      "tree": "ab97899b21af636e42d6cee2da920778d1946e77",
+      "new_files": 167,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "logical_blob_bytes": 4669524,
+      "new_tree_entries": 42,
+      "content_review_files": 30,
+      "hia_full_content_files": 26,
+      "other_full_summary_files": 4,
+      "metadata_only_files": 137,
+      "path_overlap_with_previously_published_127_files": 0,
+      "hia_fixed_fifth_obligation": "New finite-rule consumer proves the full original difference false under the existing trusted model/caller assumptions; old SMT UNKNOWN/OOM retained.",
+      "old_experiments_reexecuted_for_this_review": false
     }
   ],
   "wsp_v1": {
@@ -92,11 +108,54 @@
     "actual_closed_loop_parameter_qualification": false
   },
   "torch_fixed_flow": {
-    "stage": "frozen source and protocol; first environment import failure retained; numerical qualification recorded separately",
+    "stage": "frozen v1 source retained; import failure followed by one completed numerical qualification with 12 failed checks",
     "operator_sha256": "1129c252432b552489a0a6721cbffcada1b2b9f8aacf473cae035e0c7c2729c6",
     "qualify_sha256": "16de93827355fa0e98ca3b7ce02d370e35e961d68a71127998c33575ce3b7584",
     "protocol_sha256": "090f625c7c280e80b5b702d0e0f6d7e06393aaf6bfd9b7c747be240d6722c79f",
     "torch_version": "2.9.1+cpu",
-    "scope": "CPU fixed T/N external affine rates; not general feedback or strict floating-point gradient bounds"
+    "scope": "CPU fixed T/N external affine rates; not general feedback or strict floating-point gradient bounds",
+    "numerical_checks": 623,
+    "numerical_failures": 12,
+    "numerical_runs": 1,
+    "raw_result_sha256": "a0df3ee01f2817cc5908c4b0b4def5f8338d2d02d711fc91918726886ef45b27",
+    "failed_case": "random_d2_N16"
+  },
+  "torch_fixed_flow_v2": {
+    "stage": "one completed numerical qualification, independently reviewed",
+    "source_directory": "tools/hcsn/torch_fixed_flow_v2_20261230",
+    "protocol_sha256": "2380c205e6bfa1c5a56edab131131e990ab45f5fe87b3ce50a7a339bda06de09",
+    "raw_result_sha256": "65fc70e4e47e599208ba9781649b821d0928ab2956abbae51a732f275622414e",
+    "numerical_runs": 1,
+    "numerical_checks": 676,
+    "numerical_failures": 0,
+    "original_cases_directions_rejections_and_thresholds_preserved": true,
+    "execution_counts": {
+      "torch_two_state_forward_calls": 30,
+      "torch_two_state_forward_completed": 30,
+      "torch_phi_calls": 41,
+      "torch_phi_completed": 41,
+      "decimal_phi_reference_calls": 11,
+      "decimal_phi_reference_completed": 11,
+      "torch_matrix_exp_forward_calls": 71,
+      "torch_matrix_exp_forward_completed": 71,
+      "autograd_backward_calls": 112,
+      "autograd_backward_completed": 112,
+      "frozen_scipy_expm_calls": 101,
+      "frozen_scipy_expm_completed": 101,
+      "frozen_scipy_frechet_calls": 404,
+      "frozen_scipy_frechet_completed": 404,
+      "continuous_ODE_rhs_calls": 472,
+      "optimizer_updates": 0,
+      "private_data_reads": 0,
+      "model_training_calls": 0
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 1.1127386300067883,
+      "cpu_seconds_before_result_write": 0.904262195,
+      "process_peak_RSS_bytes": 271560704,
+      "backward_internal_kernels_not_separately_instrumented": true
+    },
+    "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
+    "github_actions_outcome": "not established by local or ROG qualification"
   }
 }

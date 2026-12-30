@@ -5,14 +5,14 @@ on:
   pull_request:
     paths:
       - ".github/workflows/hcsn-torch-fixed-flow.yml"
-      - "tools/hcsn/torch_fixed_flow_20261230/**"
+      - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
   push:
     branches: [main]
     paths:
       - ".github/workflows/hcsn-torch-fixed-flow.yml"
-      - "tools/hcsn/torch_fixed_flow_20261230/**"
+      - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
   workflow_dispatch:
@@ -53,7 +53,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout: |
-            tools/hcsn/torch_fixed_flow_20261230
+            tools/hcsn/torch_fixed_flow_v2_20261230
             tools/hcsn/time_ordered_flow_20261230
 
       - name: Set up Python
@@ -69,9 +69,10 @@ jobs:
           git rev-parse HEAD > "$HCSN_AUTOGRAD_RESULTS/tested-sha.txt"
           python --version > "$HCSN_AUTOGRAD_RESULTS/python-version.txt"
           sha256sum \
-            tools/hcsn/torch_fixed_flow_20261230/operator.py \
-            tools/hcsn/torch_fixed_flow_20261230/qualify.py \
-            tools/hcsn/torch_fixed_flow_20261230/PROTOCOL.json \
+            tools/hcsn/torch_fixed_flow_v2_20261230/operator.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/phi_controls.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/qualify.py \
+            tools/hcsn/torch_fixed_flow_v2_20261230/PROTOCOL.json \
             tools/hcsn/time_ordered_flow_20261230/flow.py \
             tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
             > "$HCSN_AUTOGRAD_RESULTS/SHA256SUMS"
@@ -90,9 +91,23 @@ jobs:
         if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
         run: |
           set -euo pipefail
-          python -B -m tools.hcsn.torch_fixed_flow_20261230.qualify \
-            --output "$HCSN_AUTOGRAD_RESULTS/torch-fixed-flow.json" \
+          python -B -m tools.hcsn.torch_fixed_flow_v2_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/torch-fixed-flow-v2.json" \
             2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/qualification.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "torch-fixed-flow-v2.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/torch_fixed_flow_v2_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.torch-fixed-flow-result.v2"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 676
+          assert len(result["cases"]) == protocol["expected_cases"] == 20
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 41
+          assert len(result["phi_controls"]) == protocol["expected_phi_controls"] == 11
+          print("Frozen v2 result structure and complete check count match.")
+          PY
 
       - name: Preserve results and failures
         if: always()

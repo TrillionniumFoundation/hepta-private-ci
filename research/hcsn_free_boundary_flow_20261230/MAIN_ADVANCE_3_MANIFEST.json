@@ -1,0 +1,2459 @@
+{
+  "schema": "hepta.hcsn.main-advance-review.v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope": "Complete fixed endpoint path/identity delta with targeted content review; not a new full-repository source audit.",
+  "fixed_observation": {
+    "base_commit": "f3fcce7363a40f408711cab88a21170b9c1a1712",
+    "base_tree": "198ff190d54de6d6769fc6226f372ee2bdabbfd6",
+    "head_commit": "7435d71a6b4ddadefcfc86b7418a1c4568552e59",
+    "head_tree": "ab97899b21af636e42d6cee2da920778d1946e77",
+    "head_parent": "adec59fe38477b53439b6665aca838607a30f645",
+    "head_committer_time_utc": "2026-12-30T09:48:24Z",
+    "head_committer_time_user": "2026-12-30 04:48:24 America/New_York",
+    "head_message": "Archive critic contract metadata",
+    "subsequent_main_reads": 0,
+    "no_unbounded_head_tracking": true,
+    "github_compare": {
+      "ahead_by": 33,
+      "behind_by": 0,
+      "total_commits": 33,
+      "returned_files": 167,
+      "merge_base": "f3fcce7363a40f408711cab88a21170b9c1a1712",
+      "file_set_equals_exact_tree_delta": true,
+      "line_change_totals_not_used": true
+    }
+  },
+  "inventory": {
+    "added_blobs": 167,
+    "modified_blobs": 0,
+    "removed_blobs": 0,
+    "renamed_paths": 0,
+    "mode_changes": 0,
+    "gitlinks": 0,
+    "new_tree_entries_including_group_roots": 42,
+    "total_added_blob_logical_bytes": 4669524,
+    "groups": [
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1",
+        "tree_sha": "2abfb4499d10401286b4d6fc5f0ccc066860cc34",
+        "recursive_entries": 59,
+        "truncated": false,
+        "files": 44,
+        "blob_bytes": 489911,
+        "new_tree_entries_including_group_root": 16
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1",
+        "tree_sha": "669ff2b234dba9ca4d4f75c6826d7e587bc3aa57",
+        "recursive_entries": 120,
+        "truncated": false,
+        "files": 97,
+        "blob_bytes": 3554832,
+        "new_tree_entries_including_group_root": 24
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement",
+        "tree_sha": "12f13fdb076ae805b734b9cefc7cb1c86cb72476",
+        "recursive_entries": 27,
+        "truncated": false,
+        "files": 26,
+        "blob_bytes": 624781,
+        "new_tree_entries_including_group_root": 2
+      }
+    ],
+    "byte_semantics": "Git blob logical byte sizes, not repository/history/disk/download size.",
+    "all_repository_35233_entry_count_belongs_to_commit": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+    "new_entire_repository_count_not_recomputed": true
+  },
+  "full_delta_proof": {
+    "method": "Compare all direct entries on each changed ancestor; retain equal subtree identities, then recursively enumerate each newly added root with truncated=false.",
+    "new_tree_api_reads": 8,
+    "reused_previous_fixed_tree_records": 5,
+    "total_endpoint_tree_objects": 13,
+    "existing_tree_comparisons": [
+      {
+        "path": ".",
+        "old_tree": "198ff190d54de6d6769fc6226f372ee2bdabbfd6",
+        "new_tree": "ab97899b21af636e42d6cee2da920778d1946e77",
+        "old_direct_entries": 56,
+        "new_direct_entries": 56,
+        "unchanged_direct_entries": 55,
+        "changes": [
+          {
+            "name": "research",
+            "status": "modified",
+            "old_sha": "ec472d009987f47029b2f14698c0ac68dd20a2a4",
+            "new_sha": "212fa7125f55f39a9c12e91a5648474a452786d5",
+            "old_type": "tree",
+            "new_type": "tree"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "path": "research",
+        "old_tree": "ec472d009987f47029b2f14698c0ac68dd20a2a4",
+        "new_tree": "212fa7125f55f39a9c12e91a5648474a452786d5",
+        "old_direct_entries": 173,
+        "new_direct_entries": 173,
+        "unchanged_direct_entries": 171,
+        "changes": [
+          {
+            "name": "ndu_portfolio_continuation_20261229",
+            "status": "modified",
+            "old_sha": "c6564bccc7b1db140cc26e9e2e1ca3654cc06364",
+            "new_sha": "118bcf0a9cfd6596f081951d0f0592cc03875654",
+            "old_type": "tree",
+            "new_type": "tree"
+          },
+          {
+            "name": "wsp_checkpoint_bridge_20261229_c072",
+            "status": "modified",
+            "old_sha": "d9ef6f803c3298f0faea06a9b7e11e85e015b4f9",
+            "new_sha": "97cdeaf8e99b782edcc95dc77632722a9ae1ba91",
+            "old_type": "tree",
+            "new_type": "tree"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229",
+        "old_tree": "c6564bccc7b1db140cc26e9e2e1ca3654cc06364",
+        "new_tree": "118bcf0a9cfd6596f081951d0f0592cc03875654",
+        "old_direct_entries": 38,
+        "new_direct_entries": 38,
+        "unchanged_direct_entries": 37,
+        "changes": [
+          {
+            "name": "natural_inputs",
+            "status": "modified",
+            "old_sha": "1673a128a3a1569daa33edf3f214620f3de0bbb0",
+            "new_sha": "a6814059261b543167264c1ad758da1140ffe3bc",
+            "old_type": "tree",
+            "new_type": "tree"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072",
+        "old_tree": "d9ef6f803c3298f0faea06a9b7e11e85e015b4f9",
+        "new_tree": "97cdeaf8e99b782edcc95dc77632722a9ae1ba91",
+        "old_direct_entries": 85,
+        "new_direct_entries": 86,
+        "unchanged_direct_entries": 85,
+        "changes": [
+          {
+            "name": "ndu_box_machine_structural_refinement",
+            "status": "added",
+            "old_sha": null,
+            "new_sha": "12f13fdb076ae805b734b9cefc7cb1c86cb72476",
+            "old_type": null,
+            "new_type": "tree"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs",
+        "old_tree": "1673a128a3a1569daa33edf3f214620f3de0bbb0",
+        "new_tree": "a6814059261b543167264c1ad758da1140ffe3bc",
+        "old_direct_entries": 52,
+        "new_direct_entries": 54,
+        "unchanged_direct_entries": 52,
+        "changes": [
+          {
+            "name": "shared_capture_critic_contract_qualification_v1",
+            "status": "added",
+            "old_sha": null,
+            "new_sha": "2abfb4499d10401286b4d6fc5f0ccc066860cc34",
+            "old_type": null,
+            "new_type": "tree"
+          },
+          {
+            "name": "structured_context_qualification_v1",
+            "status": "added",
+            "old_sha": null,
+            "new_sha": "669ff2b234dba9ca4d4f75c6826d7e587bc3aa57",
+            "old_type": null,
+            "new_type": "tree"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "all_three_new_recursive_trees_untruncated": true,
+    "only_changed_top_level_subtree": "research",
+    "unchanged_tools_tree": "423c9cd5649aef8a096e004e445f3c61bb857018",
+    "unchanged_github_tree": "78c8be57b84e391d5530d267f87b303db63dfe07",
+    "existing_wsp_85_direct_entries_unchanged": true,
+    "existing_natural_inputs_52_direct_entries_unchanged": true
+  },
+  "own_delivery_intersection": {
+    "base_commit": "f3fcce7363a40f408711cab88a21170b9c1a1712",
+    "compared_head_ref": "c8a3f4a2",
+    "resolved_head": "c8a3f4a23a42787f9f0ec46e52d3ac67b0ccc99a",
+    "resolved_tree": "5307474358f25a6499de2fc19cafce5e559b0745",
+    "full_head_identity_source": "Root supplied exact already-pushed identity; compare itself was read via GitHub before rate limiting.",
+    "complete_compare_file_count": 127,
+    "ahead_by": 12,
+    "intersection_count": 0,
+    "intersection_paths": [],
+    "complete_own_changed_paths": [
+      ".github/workflows/hcsn-continuous-numerics.yml",
+      ".github/workflows/hcsn-torch-fixed-flow.yml",
+      "research/hcsn_free_boundary_flow_20261230/ARTIFACTS.json",
+      "research/hcsn_free_boundary_flow_20261230/BASE_DELTA_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/CI_VALIDATION.json",
+      "research/hcsn_free_boundary_flow_20261230/DEPENDENCIES.json",
+      "research/hcsn_free_boundary_flow_20261230/FINITE_NETWORK_CONTRACT.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/FINITE_NETWORK_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/MAIN_ADVANCE_2_MANIFEST.json",
+      "research/hcsn_free_boundary_flow_20261230/MAIN_ADVANCE_2_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/MAIN_ADVANCE_MANIFEST.json",
+      "research/hcsn_free_boundary_flow_20261230/MAIN_ADVANCE_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/MODELING.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/MODELING_INDEPENDENT_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DIAGNOSTIC_FILES.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DOMAIN_DIAGNOSTIC.py",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DOMAIN_PROVENANCE.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DOMAIN_RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_DOMAIN_RESULT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_TARGET_CURVATURE.py",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_TARGET_CURVATURE.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_TARGET_CURVATURE_RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_DECODER_TARGET_CURVATURE_RESULT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_CANDIDATE_REPLAY.py",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_CACHE.py",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_CACHE.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_CACHE_RESULT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_EXECUTION.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_EXPORT.py",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_EXPORT_RESULT.json",
+      "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_FEATURE_FILES.json",
+      "research/hcsn_free_boundary_flow_20261230/PUBLICATION.json",
+      "research/hcsn_free_boundary_flow_20261230/README.md",
+      "research/hcsn_free_boundary_flow_20261230/REPOSITORY_AUDIT.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/RESOLVENT_RESULTS.json",
+      "research/hcsn_free_boundary_flow_20261230/RESOLVENT_THEORY.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/SENSITIVITY_RESULTS.local.json",
+      "research/hcsn_free_boundary_flow_20261230/SENSITIVITY_THEORY.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/SEQUENCE_RESULTS.local.json",
+      "research/hcsn_free_boundary_flow_20261230/SEQUENCE_THEORY.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/THETA_INDEPENDENT_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/THETA_PFT_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/THETA_PROJECTION_RESULTS.json",
+      "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_INDEPENDENT_CONTROLS.json",
+      "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_RESULTS.local.v1.json",
+      "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_RESULTS.local.v2.json",
+      "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/TORCH_FIXED_FLOW_ENVIRONMENT_FAILURE.v1.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_EXACT_SLAB_SOLUTION.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_BINDING_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_EDIT_PROTOCOL.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_EXECUTION.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_INDEPENDENT_REVIEW.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_PARAMETER_IDENTITY_AUDIT.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RANK.py",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RANK.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RANK_PROTOCOL.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RANK_RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RANK_RESULT.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_REPLAY_EXECUTION.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_REPLAY_FILES.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_REPLAY_GD.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_REPLAY_RIDGE.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RESULTS.v1.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RESULTS.v1.json.write.json",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RESULTS.zh.md",
+      "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_RESULT_REVIEW.json",
+      "research/hcsn_free_boundary_flow_20261230/audit/CENSUS_SUMMARY.json",
+      "research/hcsn_free_boundary_flow_20261230/audit/FULL_TREE_00.ndjson.gz",
+      "research/hcsn_free_boundary_flow_20261230/audit/FULL_TREE_01.ndjson.gz",
+      "research/hcsn_free_boundary_flow_20261230/audit/FULL_TREE_02.ndjson.gz",
+      "research/hcsn_free_boundary_flow_20261230/audit/FULL_TREE_03.ndjson.gz",
+      "research/hcsn_free_boundary_flow_20261230/audit/FULL_TREE_MANIFEST.json",
+      "research/hcsn_free_boundary_flow_20261230/audit/HCSN_BRANCHES.json",
+      "research/hcsn_free_boundary_flow_20261230/audit/REVIEWED_SOURCES.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/build_bundle.py",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/VALIDATION.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/resolvent.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/result_summary.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/source_manifest.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/theta/PROTOCOL.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/theta/RESULTS.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/theta/SPECTRA.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab/time_flow.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sensitivity/RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sensitivity/VALIDATION.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sensitivity/result_summary.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sensitivity/sensitivity.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sensitivity/source_manifest.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sequence/RECEIPT.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sequence/VALIDATION.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sequence/result_summary.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sequence/sequence.json",
+      "research/hcsn_free_boundary_flow_20261230/cloud/colab_sequence/source_manifest.json",
+      "research/hcsn_free_boundary_flow_20261230/figures/make_summary.py",
+      "research/hcsn_free_boundary_flow_20261230/figures/source_manifest.json",
+      "research/hcsn_free_boundary_flow_20261230/figures/summary.png",
+      "research/hcsn_free_boundary_flow_20261230/figures/summary.svg",
+      "research/hcsn_free_boundary_flow_20261230/time_flow_archive_v1.zip",
+      "research/hcsn_free_boundary_flow_20261230/wsp_result_review.py",
+      "tools/hcsn/resolvent_flow_20261230/resolvent.py",
+      "tools/hcsn/resolvent_flow_20261230/verify.py",
+      "tools/hcsn/theta_variable_projection_20261230/README.md",
+      "tools/hcsn/theta_variable_projection_20261230/projection.py",
+      "tools/hcsn/theta_variable_projection_20261230/qualification/PROTOCOL.json",
+      "tools/hcsn/theta_variable_projection_20261230/qualification/SPECTRA.json",
+      "tools/hcsn/theta_variable_projection_20261230/qualify.py",
+      "tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json",
+      "tools/hcsn/time_ordered_flow_20261230/README.md",
+      "tools/hcsn/time_ordered_flow_20261230/SENSITIVITY_PROTOCOL.json",
+      "tools/hcsn/time_ordered_flow_20261230/SEQUENCE_PROTOCOL.json",
+      "tools/hcsn/time_ordered_flow_20261230/flow.py",
+      "tools/hcsn/time_ordered_flow_20261230/independent_review.py",
+      "tools/hcsn/time_ordered_flow_20261230/qualify.py",
+      "tools/hcsn/time_ordered_flow_20261230/qualify_sensitivity.py",
+      "tools/hcsn/time_ordered_flow_20261230/qualify_sequence.py",
+      "tools/hcsn/time_ordered_flow_20261230/sensitivity.py",
+      "tools/hcsn/time_ordered_flow_20261230/sequence.py",
+      "tools/hcsn/torch_fixed_flow_20261230/PROTOCOL.json",
+      "tools/hcsn/torch_fixed_flow_20261230/README.md",
+      "tools/hcsn/torch_fixed_flow_20261230/operator.py",
+      "tools/hcsn/torch_fixed_flow_20261230/qualify.py",
+      "tools/hcsn/wsp_speech_line_20261230/PROTOCOL.json",
+      "tools/hcsn/wsp_speech_line_20261230/README.md",
+      "tools/hcsn/wsp_speech_line_20261230/runner.py"
+    ],
+    "requested_scopes_no_intersection": [
+      "tools/hcsn/resolvent_flow_20261230/",
+      "tools/hcsn/theta_variable_projection_20261230/",
+      "tools/hcsn/time_ordered_flow_20261230/",
+      "tools/hcsn/wsp_speech_line_20261230/",
+      "research/hcsn_free_boundary_flow_20261230/",
+      ".github/workflows/"
+    ],
+    "root_separately_reported_all_127_blob_checks_zero_mismatch_zero_missing": true,
+    "this_review_did_not_repeat_root_127_blob_readback": true
+  },
+  "content_review": {
+    "new_files_with_content_review": 30,
+    "new_delta_files_metadata_only": 137,
+    "hia_all_26_bytes_and_git_blob_identities_verified": true,
+    "hia_public_manifest_25_members_verified": true,
+    "hia_six_python_sources_read_without_import": true,
+    "hia_seven_markdown_documents_read": true,
+    "hia_13_json_or_jsonl_files_structurally_reviewed": true,
+    "hia_derivation_not_line_by_line_prose_read": true,
+    "files": [
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DELIVERY_READBACK.public.json",
+        "git_blob_sha": "105373aa0d1e62ec09b1233b9b3b28ae9c75bf2f",
+        "bytes": 1862,
+        "sha256": "1676a7fc5c61a69fbf665157f740f32eb8e51f891fd0160a45679b9c38af7e96",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DELIVERY_RESULT_REVIEW_ZH.md",
+        "git_blob_sha": "bcae41fb07a982dd195e9a53f98c4fd77a07dde9",
+        "bytes": 3447,
+        "sha256": "bf5928f44099394ad215503e8e015e7090e911f554b5b64c31a12e3c0983904e",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DESIGN_AND_RULES_ZH.md",
+        "git_blob_sha": "85563d48a9c4b269281e546236fca3719899d1c0",
+        "bytes": 10598,
+        "sha256": "ad5481ae140554a97cb0a30f30a28e1c8c06e41056b0d9b98befc85aa761ff98",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/EXECUTION_TOOL_RECEIPT.public.json",
+        "git_blob_sha": "e4a5bddca61efe9aa1cf5d8f683efd809aa4959a",
+        "bytes": 840,
+        "sha256": "8dd07d63b16b16877da17c21c8680ffad0d38c671715f583a172a6106a318943",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/finite_bdd.py",
+        "git_blob_sha": "9aaca1b90ffa0d0493cc3a886d10429ed49a98b1",
+        "bytes": 8008,
+        "sha256": "2c103b4d1e07194737d121c06bc3f0604a4a30071c57dea1127f183e953cb329",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/finite_rewrite.py",
+        "git_blob_sha": "21254fc445051b41fd8586e13f839ef36bce1669",
+        "bytes": 8269,
+        "sha256": "cf820d25763325900750d3d345cef232504a4905b5d0a62c2bd01af86baf1e69",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_MATHEMATICAL_SOURCE_REVIEW_ZH.md",
+        "git_blob_sha": "6aab9a9f736468980c54c8cc24553c122804fd09",
+        "bytes": 4954,
+        "sha256": "1449b1bf98fd9e9f262a429e070e16f3e16ff6e87afa99c0b54c1c36ee914bda",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_PUBLIC_TABLE_READBACK.json",
+        "git_blob_sha": "9ba83805d1c8d3741c134eda1559bd89aa666491",
+        "bytes": 3901,
+        "sha256": "22ae62cba150357b320872d8cf6d6f44f3585fad4f555de25b3a5a20f6d75a9d",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RESULT_REVIEW_ZH.md",
+        "git_blob_sha": "4d1e9a074cbde69dd9158282994895e5f32716ad",
+        "bytes": 4110,
+        "sha256": "10d29e38e4d062e7aa9ea9de3b2892cc78ac852e50e0f37afa60cd2767c77e60",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RUNTIME_SOURCE_READBACK.json",
+        "git_blob_sha": "d827ff855f6d23194310acb616b98435587c8707",
+        "bytes": 12811,
+        "sha256": "d87c0050fd47af2d6d269a90b0cba8d5cb71a0fe7d247125c6d4ec580fe56dbf",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RUNTIME_SOURCE_REVIEW_ZH.md",
+        "git_blob_sha": "ede9abea6db422bb3ee7dac5dec0c49213cd6084",
+        "bytes": 8372,
+        "sha256": "44d365c832cd3f99882772fc9fb1fbe4ae333413bb0fe0acb554f80a2cc33268",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/inspect_smt_structure.py",
+        "git_blob_sha": "175635ea73d3bc8f83ce9eb16fca849213743dbf",
+        "bytes": 6750,
+        "sha256": "e6f7aed3ac54938a89c974f4adf9696c7551f4bf09cbe877db17fce9c4583d39",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/MANIFEST_PUBLIC.json",
+        "git_blob_sha": "1967bd4fcf0780d268c12d990b6da00ede07c021",
+        "bytes": 4896,
+        "sha256": "8a14a7576983bef00ef947ef02862eb1c989855f42d90e041472cd0be2fc1508",
+        "public_manifest_match": null,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/PROTOCOL.json",
+        "git_blob_sha": "b7058996e340e9966c766c6098709c3bac9e2ac7",
+        "bytes": 16814,
+        "sha256": "f69debce8358dfc53f33983b777f326154a8b7a8a388d2d164d292e6d7e7db40",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/prove_recorded.py",
+        "git_blob_sha": "7c2fbae9a113641ea9b5f20a0280f0d27d8d7784",
+        "bytes": 11697,
+        "sha256": "769d43e51c3fda3710b881807169673dc29d6b334423da3c46c408226022c9b3",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/DERIVATION.json",
+        "git_blob_sha": "0d8ba1a5de28fa1ec726e7a295b6a5b15f7ff4d9",
+        "bytes": 442745,
+        "sha256": "8e69c829dc758d474acb69070ecf4d88455537d4205bf6001d97675fed0007bf",
+        "public_manifest_match": true,
+        "coverage": "structured_table_integrity_and_linkage"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/OUTPUT_MANIFEST.json",
+        "git_blob_sha": "fd2714467b3c6891c6385b18a6432e3b979bcb60",
+        "bytes": 473,
+        "sha256": "6b05613b819247e632fb56683614013fb022d905550b0fa5213ded679f25dac6",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/PROGRESS.jsonl",
+        "git_blob_sha": "8ce10a6252b8265c927c65fa672ca8d086276a80",
+        "bytes": 194,
+        "sha256": "8b12a293b0e5d006a0a11487328ca41d687a973fc75e5e3f9fe97d4ed34e7a8c",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/RESULT.json",
+        "git_blob_sha": "ed7de39aa29fa5bbc8733fe78dbf84ea6ff7bb08",
+        "bytes": 32140,
+        "sha256": "f1489ae8948d62daa061d37482de08f334cb383b862242f21ebf1fbacc3c8cae",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/README.md",
+        "git_blob_sha": "af36193a85da56638e9087434fdf4e1a2ef1afcb",
+        "bytes": 5685,
+        "sha256": "d4f3cb7029e71ec7fc0a78012e282fea7d261bef0c2c27282869592d434feb6f",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/ROOT_INPUT_READBACK.json",
+        "git_blob_sha": "fbdd059f74d65c2cb63d49de347f3d0b225cd890",
+        "bytes": 6651,
+        "sha256": "df32305a0f5f6ada123dfc8dd4002c333946c9bafd19dabd07369b033722c2c3",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/ROOT_SOURCE_REVIEW_ZH.md",
+        "git_blob_sha": "85fd937cec9d5bbfb22da3113ba3346c62452ce5",
+        "bytes": 1703,
+        "sha256": "d3beaabbc5e1618ab671e05d2e56a1b95cafc1948b0f28a9d0cfe6b79d7b8146",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/run_proof.py",
+        "git_blob_sha": "49932f6ce4988daaecbf82b45fda74fba5c9c386",
+        "bytes": 12096,
+        "sha256": "f3959da621efb9228b1865946f05b8b4c3ebaaee239f7e38c8a85ecad21020e2",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/smt_ast.py",
+        "git_blob_sha": "8ae23e55a43b38eae73d6bdf5df4bdd288a21b12",
+        "bytes": 8370,
+        "sha256": "6cea11e12bf0d42a4ac18a7371c4c351109b44fae086c4c52699f06ed0b1604b",
+        "public_manifest_match": true,
+        "coverage": "full_source_or_prose_read"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/SOURCE_MANIFEST.json",
+        "git_blob_sha": "26b0140aea720967aa15c480f50c8c292a23dc5b",
+        "bytes": 1366,
+        "sha256": "d92bf4043e9b505d658447e306ee73710aa36afa0a787c5dd1ff79cffc1cc00a",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/STRUCTURE_READBACK.public.json",
+        "git_blob_sha": "177ad3f64af2ce0cff7c3b8b268c54867a82e425",
+        "bytes": 6029,
+        "sha256": "970ccc5050c48c0dd07c228845f9c6d2ac4d72c87f7f18bcdd6beaf4fc6093bc",
+        "public_manifest_match": true,
+        "coverage": "structured_identity_and_selected_fields"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/README_ZH.md",
+        "bytes": 8497,
+        "sha256": "e9c564db4e747a6ed9a3c5fc37afc907c6b8cdd8511f193d2ee2a13f8d5a5f52",
+        "git_blob_sha": "db0998695633a0c13854ff4b0730835f63e0a3b8",
+        "coverage": "full_read"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/PUBLICATION_SCOPE_V1.json",
+        "bytes": 1010,
+        "sha256": "53af615439f03556f000badb04fe30249b3dccde64b61861f26d591a6977acc9",
+        "git_blob_sha": "d55d6508433926e8c6c1563e948ee751b106ccf5",
+        "coverage": "full_read"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/README_ZH.md",
+        "bytes": 9017,
+        "sha256": "a7a20afb591581b7c5733f33fbef8e710431a0415494a1faa8e47646ad59fdf6",
+        "git_blob_sha": "ddb73156cd8a3a6eca1ea7361069d15e595c6abe",
+        "coverage": "full_read"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/PUBLICATION_SCOPE_V1.json",
+        "bytes": 1256,
+        "sha256": "8d61c22fec82e7d54b97900b13dc758fe5b42f0d9643f936f1b8cf4ca32efd70",
+        "git_blob_sha": "5ac607c2345c8cb467f752c50762a002b25bf3d9",
+        "coverage": "full_read"
+      }
+    ],
+    "reused_old_validation": {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_proof_resource_v2/qualification/VALIDATION.json",
+      "source_ref": "f3fcce7363a40f408711cab88a21170b9c1a1712",
+      "git_blob_sha": "4aca8b9a513e6f3c42d89a7eac68eceecc60a598",
+      "bytes": 13384,
+      "sha256": "e7ea1d6877f1a26fd2f3b9eaf268096f490a3cadcb69e24061c178d29dc2e8ed",
+      "current_tree_ancestor_unchanged": true
+    },
+    "old_receipt_cross_checks": {
+      "same_subject": true,
+      "same_canonical_core": true,
+      "old_fifth_exactly_retained": true,
+      "old_first_four_exactly_reused": true,
+      "old_assumptions_exact": true,
+      "old_unproved_boundaries_exact": true,
+      "old_status": "UNKNOWN",
+      "old_complete": false,
+      "old_numeric_domain_assumed": false,
+      "old_unrestricted_bits": 320
+    },
+    "hia_structural_table_checks": {
+      "input_pin_receipt_comparisons": 42,
+      "current_source_module_bytes_verified": 4,
+      "source_manifest_entries_verified": 9,
+      "output_manifest_entries_verified": 3,
+      "typed_DAG_nodes": 577,
+      "typed_DAG_unique_backward_references": true,
+      "ROBDD_nodes": 3479,
+      "ROBDD_unique_reduced_ordered_backward_references": true,
+      "ROBDD_variables": 44,
+      "normalization_map": 308,
+      "boolean_map": 125,
+      "original_violation_mapping_to_zero": true,
+      "rewrite_steps": 98,
+      "terminal_bijection": 17,
+      "checks_match": true,
+      "large_integer_literals_preserved_exactly": 4,
+      "source_execution": false,
+      "solver_or_BDD_reexecution": false,
+      "native_or_model_calls": 0,
+      "scope": "Read-only byte identities, receipt linkage and stored table structure; not a second semantic proof or current private-input readback."
+    },
+    "no_new_semantic_proof_run": true,
+    "no_solver_import_or_call": true,
+    "no_subject_native_or_model_call": true,
+    "no_training_or_parameter_edit": true
+  },
+  "hia_current_conclusion": {
+    "old_v1": "Resource-loader failure; exit 1; zero queries; preserved.",
+    "old_v2": "Four expected SAT/UNSAT results; fifth UNKNOWN/out of memory; exit 1; preserved unchanged.",
+    "new_route_status": "RECORDED_QUERY_FINITE_RULE_REFINEMENT_COMPLETE",
+    "assessed_conclusion": "Frozen-source review plus byte-bound single-run evidence supports completion of the same fixed model-level fifth return/abort/caller-array obligation. Combined with the original four obligations, conditional refinement is complete under the retained models and caller assumptions.",
+    "independent_audit_found_soundness_blocker": false,
+    "independent_semantic_rerun": false,
+    "subject": {
+      "core_file_sha256": "fea99d354f9c46a94c1dbb68c55ec58dcf86e65c82fe1801dee147d656f971ea",
+      "core_sha256": "a15cd2d2fe1d4b1fa14ba081d813b76e1d987eff89ac3ed725e0d10381c6dbb9",
+      "entry_symbol": "ndu_box_monotonicity",
+      "final_image_sha256": "8e1e89768c968ba059f74ba1a28a82ddb440da7820cc6673c07376d5aeb6929f",
+      "foreign_buffer_exports": [],
+      "object_sha256": "7980636ffc14726efc0be157e217e121ca1c497aa1facd3945c6d77ffaa345ce"
+    },
+    "prior_fifth_query": {
+      "bytes": 27766,
+      "sha256": "c94e24bbe4dfe5f17bebb93be6a4a4b930a88451caf14210b7d022a2cb02243a",
+      "fresh_query_body_read_this_delta": false,
+      "source": "Original cached validation, unchanged old subtree identity, frozen protocol, exact-source runner and actual pre/post receipt records."
+    },
+    "protocol_sha256": "f69debce8358dfc53f33983b777f326154a8b7a8a388d2d164d292e6d7e7db40",
+    "result_sha256": "f1489ae8948d62daa061d37482de08f334cb383b862242f21ebf1fbacc3c8cae",
+    "derivation_sha256": "8e69c829dc758d474acb69070ecf4d88455537d4205bf6001d97675fed0007bf",
+    "raw_argument_bits": 320,
+    "numeric_argument_domain_assumed": false,
+    "whole_fifth_difference_BDD": 0,
+    "terminal_counts": [
+      17,
+      17
+    ],
+    "recorded_coverage_BDD": [
+      1,
+      1
+    ],
+    "recorded_disjoint_pairs": [
+      136,
+      136
+    ],
+    "complete_terminal_bijection": 17,
+    "original_four_results_reused": true,
+    "old_fifth_not_reclassified_UNSAT": true,
+    "recorded_six_checks": [
+      {
+        "BDD": 0,
+        "expected_BDD": 0,
+        "name": "simultaneous_let_outer_binding"
+      },
+      {
+        "BDD": 1,
+        "expected_BDD": 1,
+        "name": "reject_sequential_let_claim"
+      },
+      {
+        "BDD": 0,
+        "expected_BDD": 0,
+        "name": "entire_original_fifth_violation"
+      },
+      {
+        "BDD": 65,
+        "changed_return_leaves": 1,
+        "expected": "nonzero; no proof",
+        "name": "negative_invalid_status_two_changed_to_zero"
+      },
+      {
+        "BDD": 3478,
+        "changed_guard_leaves": 2,
+        "expected": "nonzero; no proof",
+        "name": "negative_machine_final_unsigned_comparison_reversed"
+      },
+      {
+        "error": "unsupported SMT operator: bvslt",
+        "expected": "rejection",
+        "name": "unsupported_signed_order_rejected",
+        "rejected": true
+      }
+    ],
+    "recorded_statistics": {
+      "ROBDD_apply_cache_entries": 8598,
+      "ROBDD_nodes_including_terminals": 3479,
+      "ROBDD_variables": 44,
+      "arithmetic_bit_blasting": false,
+      "cross_pair_consistency_assumptions": 0,
+      "multiplications_evaluated": 0,
+      "order_term_pairs": 22,
+      "rewrite_rule_counts": {
+        "ALL_ONES_MINUS_ONE_DOMAIN_ENCODING": 2,
+        "BOOLEAN_ASSOC_COMM_IDEMPOTENT": 34,
+        "DOUBLE_NEGATION": 1,
+        "ITE_IDENTICAL_BRANCHES": 34,
+        "LITERAL_OR_REFLEXIVE_EQUALITY": 3,
+        "UNSIGNED_ENDPOINT_ORDER": 1,
+        "UNSIGNED_HIGH_LOW_ORDER": 10,
+        "ZERO_HIGH_BITS_UNSIGNED_BOUND": 13
+      },
+      "rewrite_steps": 98,
+      "type_checks": 1409,
+      "typed_DAG_nodes": 577
+    },
+    "recorded_resources": {
+      "python": "3.12.16",
+      "wall_seconds": 0.46604561300046043,
+      "cpu_seconds": 0.35237367700000005,
+      "max_RSS_KiB": 19264,
+      "address_space": [
+        536870912,
+        536870912
+      ],
+      "CPU_limit": [
+        90,
+        95
+      ],
+      "affinity": [
+        0
+      ],
+      "nice": 10,
+      "cgroup_OOM_counters_observed": false
+    },
+    "recorded_zero_new_solver_queries": true,
+    "recorded_zero_subject_or_model_calls": true,
+    "trust_limits": [
+      "Original independent Python Core/x86/ELF and canonical Core models plus fixed solver results for first four obligations.",
+      "New typed parser, finite rewrites, ROBDD implementation, Python and execution/receipt integrity.",
+      "SysV live nonwrapping stack, loader map and immediate nonreturning abort binding; sequential observations.",
+      "Not complete hardware ISA, whole HIA, concurrency, faults or side-channel proof.",
+      "Not the truth of the probability law, real-checkpoint NDU improvement, whole-network training, execution authorization or production promotion."
+    ]
+  },
+  "other_archive_review": {
+    "coverage": "Only each archive README_ZH.md and PUBLICATION_SCOPE_V1.json were read and byte-identified. Counts below are those fixed documents' reported qualification summaries, not an independent reexecution or full source/result audit.",
+    "critic_contract": {
+      "files": 44,
+      "bytes": 489911,
+      "reported_cases": 52,
+      "reported_positive": 8,
+      "reported_negative": 44,
+      "reported_all_passed": true,
+      "authority": "DENY_ALL",
+      "external_receipt_truth_verified": false,
+      "real_model_calls": 0,
+      "training_updates": 0,
+      "numerical_roots": 0,
+      "synthetic_owner_weights_generations_receipts": true,
+      "reported_original_train_bank_rows": 21,
+      "independent_generalization_evidence": false
+    },
+    "structured_context": {
+      "files": 97,
+      "bytes": 3554832,
+      "reported_scientific_passed": true,
+      "reported_fixed_image_samples": 1,
+      "reported_fixed_speech_samples": 1,
+      "reported_model_root_entries": 2,
+      "reported_structured_streams": 24,
+      "reported_backward": 4,
+      "reported_fd_endpoints": 16,
+      "reported_fd_pairs": 8,
+      "reported_advance_E_plus_C_checks": 1012,
+      "training_updates": 0,
+      "scalar_roots": 0,
+      "native_calls": 0,
+      "qualification_runtime": "Python 3.13.18 / Torch 2.14.1+cpu / CPU float64",
+      "not_torch_2_9_1_flow_qualification": true,
+      "not_joint_cross_modal_law": true,
+      "not_generalization_or_quality_improvement": true,
+      "recovery_scope": "Trusted same-process no_grad state restoration; no new-PID/owner-fencing/crash transaction validation.",
+      "public_private_tensor_count_is_not_the_old_16_reconstruction_outputs": true
+    }
+  },
+  "unchanged_scientific_boundaries": {
+    "prior_16_cache_diagnostic_same_batch_not_independent_generalization": true,
+    "prior_16_cache_files_not_modified": true,
+    "wsp_real_edit_and_zero_output_dev_comparison_not_changed": true,
+    "no_new_HCSN_multimodal_large_model_training_or_benchmark_claim": true,
+    "main_advance_2_historical_UNKNOWN_not_edited": true
+  },
+  "access_limit": {
+    "time_utc": "2026-12-30T09:59:02Z",
+    "http_status": 403,
+    "reason": "GitHub API rate limit",
+    "attempted_additional_reads": [
+      "Pinned old fifth-query body",
+      "Full c8a3f4a2 git-commit lookup"
+    ],
+    "necessary_167_file_tree_and_30_new_content_reads_already_completed": true,
+    "exposed_reset_or_retry_after_headers": false,
+    "no_retry_or_bypass": true
+  },
+  "files": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/outer.stderr.log",
+      "sha": "bbd3c909adb27c886bc3f9d91a84aa319edd2495",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 88
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/outer.stdout.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/RESULT_SUMMARY_V1.json",
+      "sha": "d4cfdbaef77c1e02f253fe64cf85e96b6d961a78",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2751
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/results/CASES.jsonl",
+      "sha": "08597850266178d7d67b5e8c4e38ec7396a87f67",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 136726
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/results/IDENTITIES.json",
+      "sha": "2501818ca327c2ed14c4e24b3eef15f24b4a20d7",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 18747
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/results/QUALIFICATION.json",
+      "sha": "26a765f97540003f1357fcc28ab8fdfa5281302c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 34572
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/results/RESOURCES.json",
+      "sha": "09eb357cd5dd11ca5aab2cd98074fb975b2e6a6c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 478
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/ROG_RUN_RECEIPT_V1.json",
+      "sha": "35f7a27e0cd7096f5f5fa5f07e048f963bbe8ece",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3635
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/execution/PREFLIGHT_V1.json",
+      "sha": "45b9d2c22500a72fc4f9042775537c74699960c5",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 10618
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/execution/ROG_INVOCATION_V1.json",
+      "sha": "53ea541173dc2b34d1da621e634dd8f517203ca9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1681
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_ndu_v1/__init__.py",
+      "sha": "68127777ba25e3b1a642a9591b9bf54252fbc0ba",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 85
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_ndu_v1/decision_types.py",
+      "sha": "fba5e62f5dc123b6f2d1bfda7801e45ec80ed687",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6801
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/__init__.py",
+      "sha": "c1544043fea292aed1f431000c59851c5ca611f3",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 68
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/portfolio_catalog.py",
+      "sha": "a8d50d808b3216cb0cc8aa008941bdac75028d02",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6143
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/return_contract.py",
+      "sha": "61e3b7c1e0f3b698862a1c97bda5d8a6ebc21b34",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7204
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/__init__.py",
+      "sha": "10cace674a165973a760c9fbcc956da791bcabe9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 71
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha": "3ef3328284aed7cdb044f1ff481aa3af7f4c1ea0",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7877
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualification_evidence.py",
+      "sha": "7bc5e9b527db37c10c8f460dfd25f47cbdbc125e",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3601
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualification_fixtures.py",
+      "sha": "b370e183440d5fc15bcc80426926cc2f7ef68261",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6668
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualification_io.py",
+      "sha": "86b129422905e0725b606edf4d18041b2ebda26a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2916
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualification_negative.py",
+      "sha": "d7de239ca7748839ef5cc00a43c97767e78338dd",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 13585
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualification_positive.py",
+      "sha": "0eb548359d472ee2857317169badbbde6c92bbea",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6262
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/qualify_contracts.py",
+      "sha": "d1bccea226811d0d858a4d2ce50d303c205caf78",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 11792
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/__init__.py",
+      "sha": "b61d90d9d7ad20f4deff386df658b2d0abee0480",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 79
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/_wire.py",
+      "sha": "d550afe3b2e944fad3ca3b8727e984d54f7a973e",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2061
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/artifact_contract.py",
+      "sha": "9317682e112551aa0778ed8f3349f95402aca7de",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7926
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/DESIGN_AND_SCOPE_V1_ZH.md",
+      "sha": "5e0f16de92a4ba45becd9d08c7120ad5068ad666",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5505
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/QUALIFICATION_PLAN_V1_ZH.md",
+      "sha": "6d0908ef17cdc8a7899123a4b7d38040d2e6ee67",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5553
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/query_contract.py",
+      "sha": "89ca64ceac17bc6dbdbd00c11b8ada524d1cb40a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7873
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/task_contract.py",
+      "sha": "a0ee0fcb7584b131bc937ce537a5274edc4bff92",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5838
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/transition_contract.py",
+      "sha": "86cdc6e5e69add9ccb092bb5c80d0bbf1c9c0433",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3516
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage/dependencies/CORE_SOURCE_FREEZE_V1.json",
+      "sha": "a23954e55918526866d88800f436573a68238e22",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8439
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage/INPUT_PINS_V1.json",
+      "sha": "f3d540cb517d7ff79aed78c150e6fd2678c457d3",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 734
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage/SOURCE_FREEZE_V1.json",
+      "sha": "0ed07b5f4211b26c48d808b862c86b49056c5e7f",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 20616
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage/SOURCE_LOCATIONS_V1.json",
+      "sha": "99d86d17aa9720b29ef0e453239bbd7d1a820d87",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 15389
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/PUBLICATION_MANIFEST_V1.json",
+      "sha": "2d41049237ef3dd6321c2da205b6ed78059934d6",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 65258
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/publication_preparation/BUILD_SNAPSHOT_V1.py",
+      "sha": "7c933e5080953665a594a0ad72fe7eef45f3d98b",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7719
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/publication_preparation/INPUT_CONFIG_V1.json",
+      "sha": "27d3db0008b8ddccb0c89683c836dece38b74d7d",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6912
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/publication_preparation/INVENTORY_V1.py",
+      "sha": "dfb18900f0516a8e6cdcb0c0096dee347096a4fb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3519
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/publication_preparation/ORIGINAL_INVENTORY_IDENTITY_V1.json",
+      "sha": "3af97d936bcc262505f7a500ad71b3d66e808c70",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 461
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/PUBLICATION_SCOPE_V1.json",
+      "sha": "d55d6508433926e8c6c1563e948ee751b106ccf5",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1010
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/README_ZH.md",
+      "sha": "db0998695633a0c13854ff4b0730835f63e0a3b8",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8497
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/review/ROOT_ACTUAL_GATE_V1.json",
+      "sha": "1b52936391ee8a03312770b0344f7fe47e9c589c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 14145
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/review/ROOT_SOURCE_GATE_V1.json",
+      "sha": "c58f7b6557345b2ecb3221a5012bdd3b1cb87539",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 16492
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/CHILD_COMMAND.json",
+      "sha": "cf7e2edccf5619ec26645cc86b2eb0806d4f1838",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1631
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/CHILD_PREFLIGHT.json",
+      "sha": "a7d6e5dda9b2b1080cfcf80b444c5adab54c2b07",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 851
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/logs/science.stderr.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/logs/science.stdout.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/logs/supervisor.stderr.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/logs/supervisor.stdout.log",
+      "sha": "5356c268f8fc63f2f684a0458675e8326f782953",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 77
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/RECOVERY_RECEIPT.json",
+      "sha": "424f2c5317aaf46ae3ae4becc8822a1063149bc1",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 582
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/RESOURCES.json",
+      "sha": "e598eb3ae6cceb870f265b25e39ac0942dc44239",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 576
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/ENVIRONMENT.json",
+      "sha": "5b8872057487de8065ac91f09d6a397fa94d197d",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1761
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/HOOK_ROWS.jsonl",
+      "sha": "12e764423e883fcd027d6e4a264ad9c059d9f009",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1176837
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/image.QUALIFICATION.json",
+      "sha": "dfeb55a74914c610997d5c153bc460f516e4af99",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 62961
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/INPUT_AFTER.json",
+      "sha": "9e0d49bbab0ced891d0edd4b1e9d3af70f1c55e6",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1032
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/INPUT_BEFORE.json",
+      "sha": "9e0d49bbab0ced891d0edd4b1e9d3af70f1c55e6",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1032
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/PARTIAL.jsonl",
+      "sha": "0725a6c877cd6f6b92f634dfb2a29a23c7197497",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 36908
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/QUALIFICATION.json",
+      "sha": "39daf36f44be94100980755e1796ff6ca7276886",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1365250
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/SOURCE_AFTER.json",
+      "sha": "30eac8f52a2209b89d4d500aa95a6de329f132d2",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5389
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/SOURCE_BEFORE.json",
+      "sha": "30eac8f52a2209b89d4d500aa95a6de329f132d2",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5389
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results/speech.QUALIFICATION.json",
+      "sha": "d5a07f63fec34877ae7ec57e4a751ce027a443ed",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 99562
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/RUN_RECEIPT.json",
+      "sha": "b7404d698eafcd4b84e234b2a2af3a54bbc7fd8b",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 28675
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/INDEPENDENT_HOOK_FILE_STATIC_REVIEW.json",
+      "sha": "0e0f3cb990e073f020e9d9b9cc4a5df60e16f7fa",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7521
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/INDEPENDENT_SCIENTIFIC_SOURCE_REVIEW.json",
+      "sha": "79a5c4e74d82cbc5540d5469d982d03f30de11d9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 19550
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/NUMERICAL_OVERVIEW_V2.json",
+      "sha": "112e0848f3e4628fca119231a9d38ca0c4351829",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6946
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/ROOT_ACTUAL_MIGRATION_GATE_V1.json",
+      "sha": "e95020a55fca61a9243cbb994790ab64c4601c10",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2305
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/ROOT_SCIENTIFIC_SOURCE_GATE.json",
+      "sha": "0ee35c153bf04c274a724ef337e4ec6bd7c6ae99",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2132
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites/STREAMING_VOLUME_FIXTURE_QUALIFICATION.json",
+      "sha": "b3bb0081f20758e11bfad274276acc34f59efe9c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5704
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "sha": "671fca8e26ddc4e5ae9014d182faf06897263afb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5773
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "sha": "f0593b8691ac9f19da48be929e42623066272914",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4981
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/__init__.py",
+      "sha": "69ca5b60690f50b5d6785b154ea40c63708adc50",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 81
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/DECLARED_COUNTS_V1.json",
+      "sha": "5b7c2615d698fec83f4d61ac30fe692a20f8c4e5",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 742
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/model_data.py",
+      "sha": "8b200ca29dfe449b33fcfa866d75323426c48e60",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 9525
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha": "39f0c1710b70f330171711a426ee2c45871a4a70",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 11195
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/prepare_train_batch4.py",
+      "sha": "07529ffed8af4f03e7ef52626ff6f04f95eaaee0",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 10526
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualification_io.py",
+      "sha": "133311e841304197452b721c96f802b26ae7dffe",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 9723
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualified_context_io.py",
+      "sha": "f1edc80be953070eb179aafdff319bdb0c552edb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8724
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualified_context_meter.py",
+      "sha": "3b3200d34ae95c0eea06251b7e3592943531cc2f",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4252
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/qualify_structured.py",
+      "sha": "8babb3ff567a2f67db279a3d6076ce0ece49a359",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8408
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_cases.py",
+      "sha": "972f681d9ce1f7cc49d6dabb9cabde8fd79e1740",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2636
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_common.py",
+      "sha": "408e298344a36461044b1fa1742e5f83ead9e81c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3525
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_context_stream.py",
+      "sha": "7651623b828832d75031db7764f9af9883e428dd",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 13564
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_gradients.py",
+      "sha": "f4c26aea1fccf91c6ad59a6a35b7b62314e908be",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8298
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_io.py",
+      "sha": "81355b2da45d908e21a25fc42511a124990c2389",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 9158
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_lifecycle.py",
+      "sha": "b32db96dffee050bb187a6170b1020ca6afaf61c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8134
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_meter.py",
+      "sha": "8b0a05c38059aab525909372f9d2ea00cf9c5b68",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2524
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_prefixes.py",
+      "sha": "038d14dffecd18f89e54a62760b4c7e080ad60e4",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5092
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/structured_run.py",
+      "sha": "f0ce44c60b64e4d4a81112a6429cb3af1413bb27",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5415
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "sha": "717c24c4f5c1e4f63715e6a40a14e4a13993f572",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2994
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4854
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 13012
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/BUILD_BUNDLE.py",
+      "sha": "2f41f03b35d67ee5cdde597e902c40aed90f6de1",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 10840
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/BUILD_CONFIG_V1.json",
+      "sha": "37af6eb7afe03dda62cec43c70f9476c0056b70d",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4006
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/completion_supervisor.py",
+      "sha": "185114d0364e8b955957771b24dd8562f781b73c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7348
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/ENVIRONMENT_BINDING_V1.json",
+      "sha": "7363749b76cade5f547a40a95213b8d944689669",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1275
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/PUBLIC_ENTRY_TEMPLATE.py",
+      "sha": "232d92db782aa50e562d2492b27f0dda75f9558a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1786
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/RECOVER_VOLUMES.py",
+      "sha": "6e6d2a506afe15c6d07019ea73eaf8cb6d5500a7",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3963
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/RUN_FREEZE_V1.json",
+      "sha": "229be13ed43917200954af3d8227a1eaaf4c6bb3",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 16800
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/SCIENCE_CHILD.py",
+      "sha": "6f8ceb248b693705618482307f1f997b5db3d1b4",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3464
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/SCIENTIFIC_SOURCE_FREEZE_V1.json",
+      "sha": "2badc5d2e006d0012b636f9b6fb2ffc14b675bc2",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5896
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/SCIENTIFIC_SOURCE_LOCATIONS_V1.json",
+      "sha": "6d9c9cef7a4993c80c21c287f2ed294783a91c38",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 9771
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/STATIC_CAPACITY_V1.json",
+      "sha": "dfb0689517bf8647500100e67e32075e087757c6",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2073
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/TRANSPORT_DERIVATION_V1.json",
+      "sha": "32bf60f02b8e24609a92298a39c8e2c5a206a257",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8518
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/TRANSPORT_DRIVER.py",
+      "sha": "d3952200db1a3ad9cefdb3bcb3ce22f26e88213a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 16502
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/transport_io.py",
+      "sha": "ff2cfdb877b4376896c91e34c331728ef54c36fb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 10942
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "sha": "d07e0ee9b4ae88d33207979b433874823bcc1f10",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3573
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/TRANSPORT_SOURCE_FREEZE_V1.json",
+      "sha": "b8d8d071118d019e0bab03d588b6a5c6c33bb4f4",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2262
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport/volume_stream.py",
+      "sha": "7fb4dfefa77f1749e0dcd5865cf04af08fd0bfe9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 15262
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/SUPERVISOR_COMMAND.json",
+      "sha": "ca49126921d8d6eac7b2cc9da0db7354e1a96bd4",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 616
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/SUPERVISOR_RECEIPT.json",
+      "sha": "e659edad7f201f7d76b7b9929634c120e39cd91f",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 786
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/ARTIFACT_MANIFEST_V1.json",
+      "sha": "10b1a8886fbb52478d0969b9f5c11dcb5341a612",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 39369
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/ARTIFACT_REVIEW_V1.json",
+      "sha": "18129902c5f0b7e42208d9f6d7f36cf62981ad62",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 32445
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/provider.stderr.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/provider.stdout.log",
+      "sha": "1696dd4f9e578ea7e2282f6a234b9fc42a9a302b",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 718
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/PUBLIC_LIFECYCLE_V1.json",
+      "sha": "3a7e9722f5d562cbc0fe070434515e59e0f71c9c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1888
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/PUBLIC_RESOURCE_OBSERVATION_V1.json",
+      "sha": "c6f34b7f970db6dbf0804b4b4673ada2854f1153",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3950
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/recovery_private.stderr",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/recovery_private.stdout",
+      "sha": "14e5468608d03d539977af8ef03f1ee15125a329",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 543
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/recovery_public.stderr",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 0
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery/recovery_public.stdout",
+      "sha": "b51606e6af63f96661ec60aac2c988883fcaba94",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 540
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1/REVISION_REASON.json",
+      "sha": "e47871fd8b062661750d0b93462707c94bbab1f8",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1587
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1/SUMMARY_OVERVIEW_V1.py",
+      "sha": "8ed9017e0cb85fa2858caaac9475ad9dc2605f9d",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2901
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1/SUMMARY_OVERVIEW_V2.py",
+      "sha": "6d2f0f4667d8da7dfdb28cd12216fabd4b3661b0",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2902
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1/V1_TO_V2.patch",
+      "sha": "461be2a985b4a1d8bfc3302d80d810ffedb6598a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3041
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1/V1.stderr",
+      "sha": "4e6305a086a5d6bfedf093ea250f1aea6408263c",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 972
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/RESULT_OVERVIEW_V2.json",
+      "sha": "a8975adcebba30974f7c90d3dca2ede17bd805ad",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 33764
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/RESULT_SUMMARY_V1.json",
+      "sha": "bf9474f0dafdab62789bb858ca6dab2a96e899bb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 66580
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/SUMMARIZE_ORIGINALS.py",
+      "sha": "43c8bc53aecb0e77bcd94f5b0601bf9e8cebbf9e",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8774
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/lineage/BUILD_RECEIPT.json",
+      "sha": "2f92a3409903edf649ffa6e575a993cba9078613",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 28521
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/lineage/TRANSPORT_SOURCE_CANDIDATE_V1.json",
+      "sha": "91bde406508c128d47fb994541fc786fde168046",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1804
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/PUBLICATION_MANIFEST_V1.json",
+      "sha": "6c41d74c0951ae4e6f5445a9eb34446c5a807527",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 134325
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/publication_preparation/BUILD_SNAPSHOT_V1.py",
+      "sha": "ac6b5b5691fc235a5f77ed544847c4b6ba0f69fc",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8431
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/publication_preparation/INPUT_CONFIG_V1.json",
+      "sha": "00bcd26ab482dc36570343f158f6cbdb8c097604",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 7591
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/publication_preparation/INVENTORY_V1.py",
+      "sha": "3b7a66340ff0cec5e9c49189c6a066aa0f537ff6",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4041
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/publication_preparation/ORIGINAL_INVENTORY_IDENTITY_V1.json",
+      "sha": "685935bc2d337abfa112bc3dac279129f98c20ed",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 511
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/PUBLICATION_SCOPE_V1.json",
+      "sha": "5ac607c2345c8cb467f752c50762a002b25bf3d9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1256
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/README_ZH.md",
+      "sha": "ddb73156cd8a3a6eca1ea7361069d15e595c6abe",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 9017
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/review/ROOT_ACTUAL_GATE_V1.json",
+      "sha": "5541c4311badb5ec63d5b040669a551d15ea9118",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 41519
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/review/ROOT_BUNDLE_GATE_V1.json",
+      "sha": "33ee5e8a0c4820ba3c7430767683e11c01bc4d56",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 2478
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/review/ROOT_FORMAL_ROUTE_GATE_V1.json",
+      "sha": "7c60bbe46eacc0de0df59b189ba7fde5b8e8f0dd",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3874
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DELIVERY_READBACK.public.json",
+      "sha": "105373aa0d1e62ec09b1233b9b3b28ae9c75bf2f",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1862
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DELIVERY_RESULT_REVIEW_ZH.md",
+      "sha": "bcae41fb07a982dd195e9a53f98c4fd77a07dde9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3447
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/DESIGN_AND_RULES_ZH.md",
+      "sha": "85563d48a9c4b269281e546236fca3719899d1c0",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 10598
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/EXECUTION_TOOL_RECEIPT.public.json",
+      "sha": "e4a5bddca61efe9aa1cf5d8f683efd809aa4959a",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 840
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/finite_bdd.py",
+      "sha": "9aaca1b90ffa0d0493cc3a886d10429ed49a98b1",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8008
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/finite_rewrite.py",
+      "sha": "21254fc445051b41fd8586e13f839ef36bce1669",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8269
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_MATHEMATICAL_SOURCE_REVIEW_ZH.md",
+      "sha": "6aab9a9f736468980c54c8cc24553c122804fd09",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4954
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_PUBLIC_TABLE_READBACK.json",
+      "sha": "9ba83805d1c8d3741c134eda1559bd89aa666491",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 3901
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RESULT_REVIEW_ZH.md",
+      "sha": "4d1e9a074cbde69dd9158282994895e5f32716ad",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4110
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RUNTIME_SOURCE_READBACK.json",
+      "sha": "d827ff855f6d23194310acb616b98435587c8707",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 12811
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/INDEPENDENT_RUNTIME_SOURCE_REVIEW_ZH.md",
+      "sha": "ede9abea6db422bb3ee7dac5dec0c49213cd6084",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8372
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/inspect_smt_structure.py",
+      "sha": "175635ea73d3bc8f83ce9eb16fca849213743dbf",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6750
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/MANIFEST_PUBLIC.json",
+      "sha": "1967bd4fcf0780d268c12d990b6da00ede07c021",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 4896
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/PROTOCOL.json",
+      "sha": "b7058996e340e9966c766c6098709c3bac9e2ac7",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 16814
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/prove_recorded.py",
+      "sha": "7c2fbae9a113641ea9b5f20a0280f0d27d8d7784",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 11697
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/DERIVATION.json",
+      "sha": "0d8ba1a5de28fa1ec726e7a295b6a5b15f7ff4d9",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 442745
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/OUTPUT_MANIFEST.json",
+      "sha": "fd2714467b3c6891c6385b18a6432e3b979bcb60",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 473
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/PROGRESS.jsonl",
+      "sha": "8ce10a6252b8265c927c65fa672ca8d086276a80",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 194
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification/RESULT.json",
+      "sha": "ed7de39aa29fa5bbc8733fe78dbf84ea6ff7bb08",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 32140
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/README.md",
+      "sha": "af36193a85da56638e9087434fdf4e1a2ef1afcb",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 5685
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/ROOT_INPUT_READBACK.json",
+      "sha": "fbdd059f74d65c2cb63d49de347f3d0b225cd890",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6651
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/ROOT_SOURCE_REVIEW_ZH.md",
+      "sha": "85fd937cec9d5bbfb22da3113ba3346c62452ce5",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1703
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/run_proof.py",
+      "sha": "49932f6ce4988daaecbf82b45fda74fba5c9c386",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 12096
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/smt_ast.py",
+      "sha": "8ae23e55a43b38eae73d6bdf5df4bdd288a21b12",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 8370
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/SOURCE_MANIFEST.json",
+      "sha": "26b0140aea720967aa15c480f50c8c292a23dc5b",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 1366
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/STRUCTURE_READBACK.public.json",
+      "sha": "177ad3f64af2ce0cff7c3b8b268c54867a82e425",
+      "type": "blob",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 6029
+    }
+  ],
+  "added_tree_entries": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1",
+      "sha": "2abfb4499d10401286b4d6fc5f0ccc066860cc34",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual",
+      "sha": "2d9fc8cf4647adac325314e83e169f76ee2843e5",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/actual/results",
+      "sha": "6c29f301b61afb8071545d8d041a5aa1dd4de27d",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/execution",
+      "sha": "0dbbd8960b48d1c88d18e6e7dfa5423447c3782e",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo",
+      "sha": "f999db7b8c9ceb64fe6e211739c57f0612777842",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research",
+      "sha": "26f606ccd575a1ca3786eabba0bf222db756559e",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229",
+      "sha": "12480663139c3bf1324f27c9d65056910c831335",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+      "sha": "d959ea916adf26e55bc49cb03e6ab92556e62b97",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_ndu_v1",
+      "sha": "a759294f6d7830c97b0d7c3e1710121f3adb403a",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1",
+      "sha": "7365a0145d28b722e4639c32da29bab0909cbcf9",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1",
+      "sha": "227145ef3a14732731de2127a1e47e3709c83c01",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/frozen_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1",
+      "sha": "c281a99e9e55d9e7d6e548b7e83587a6977a7f3b",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage",
+      "sha": "304ef9ee99e43be9044c184d956fed9fd0b7175d",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/lineage/dependencies",
+      "sha": "a471cf7bc31d479b42c79e76ff6155bf97da38a9",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/publication_preparation",
+      "sha": "7c7f4b6213dc309f905040a366e8fbea7004e62b",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/review",
+      "sha": "6bdc01d2b352b0d43a733e615a10690b3a8f442e",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1",
+      "sha": "669ff2b234dba9ca4d4f75c6826d7e587bc3aa57",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1",
+      "sha": "830abcdeb52e7dbeed686486ffe6b479dd7fe98d",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/logs",
+      "sha": "ec957d7f4a1d5d939693c2ea5d4d1fcc745767e4",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/results",
+      "sha": "be3213b959ce70c968915f321eb40efd7fbfe315",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources",
+      "sha": "ca96cf04b9f3a2c5e70858ffe34fbabb446702b1",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/prerequisites",
+      "sha": "9c39b212730e0d0ef6f0f95b28656d5c8dffad01",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo",
+      "sha": "d5fe0fd52003250ac20aa103cb1d8f83eb3fb0e6",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research",
+      "sha": "e1a08bdf86a1d66d46c72b36050b0d607146ab7a",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229",
+      "sha": "03aa84f1797d6e1aa0065080894ca2432a467448",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+      "sha": "d24a8a4dbb3955069d68b9abd4e0d95c174192c9",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction",
+      "sha": "fc7cd627837fbeca293b2649218e167d802f40bb",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction",
+      "sha": "57c959d8eee788a7b691524dcab7070a328488ae",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1",
+      "sha": "8d126f73d1a784f64862372788c5c300fd63599e",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools",
+      "sha": "fd5be4382fdc718db73fc68f865b8b4cb99c58e6",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools/hcsn",
+      "sha": "944cb5b86510ecee0155fa2c352810b98f990ee6",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools/hcsn/direct_stem_20261227",
+      "sha": "cf981451e0ea25a3dd9700020e6ebefd006d9785",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream",
+      "sha": "aaaeaa8e776fcbc2e8f2dc35b560d92a405a8cc1",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/actual_colab_v1/sources/transport",
+      "sha": "8e9d60b1de5f0d49b4c2299e5b3e4e3bc5631710",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/delivery",
+      "sha": "121499c43f85d8950e9cb04ae7ee0d06bf015445",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation",
+      "sha": "482997ead0eaa795324a0dbb7c2eac00ab138a6f",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/interpretation/overview_source_history_v1",
+      "sha": "1c307083e0cc311321e32272eec6c4ca022ac04a",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/lineage",
+      "sha": "5fe177ed786e27499232998b65bb75564833d2e6",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/publication_preparation",
+      "sha": "7ba5ae35d862341806681de9eb1ceb6c7564f38e",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/structured_context_qualification_v1/review",
+      "sha": "f138f86743a83c4fa24bd05f7b78a766192b6e32",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement",
+      "sha": "12f13fdb076ae805b734b9cefc7cb1c86cb72476",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_box_machine_structural_refinement/qualification",
+      "sha": "60d8b0f058d3583006b3b87636af5c6f658f7509",
+      "type": "tree",
+      "mode": "040000",
+      "status": "added"
+    }
+  ]
+}

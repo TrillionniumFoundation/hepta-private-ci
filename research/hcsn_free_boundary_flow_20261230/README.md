@@ -1,6 +1,6 @@
 # HCSN 连续自由边界网络：审计、增量推导与实测
 
-日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)与[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)。
+日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)与[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)。
 
 ## 1. 结论与本次交付
 
@@ -15,6 +15,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 连续仿射时间传播与概率包络 | [源码及证明](../../tools/hcsn/time_ordered_flow_20261230/README.md)、[独立审查](TIME_FLOW_REVIEW.zh.md) | 保守有限生成元、指定初态、时间冻结及数值误差 |
 | 区间初态的跨 Plan 续算 | [sequence.py](../../tools/hcsn/time_ordered_flow_20261230/sequence.py)、[证明与独立审查](SEQUENCE_THEORY.zh.md) | 精确 simplex-box、固定外部计划、冷进程恢复 |
 | 固定网格参数敏感度 | [sensitivity.py](../../tools/hcsn/time_ordered_flow_20261230/sensitivity.py)、[独立推导与审查](SENSITIVITY_THEORY.zh.md) | 单个参数方向的实数时间误差界及浮点 Fréchet 诊断 |
+| 固定网格Torch autograd | [v2源码](../../tools/hcsn/torch_fixed_flow_v2_20261230/)、[实际结果](TORCH_FIXED_FLOW_RESULTS.v2.json) | 原失败保留，676项通过；固定外部速率的CPU一阶图 |
 | 有限闭环网络的数学合同 | [全局存在、可微与稳定条件](FINITE_NETWORK_CONTRACT.zh.md)、[独立审查](FINITE_NETWORK_REVIEW.zh.md) | 明确概率状态与记忆；条件性定理，未算作真实闭环运行 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
 | 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
@@ -32,10 +33,13 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 - [CENSUS_SUMMARY.json](audit/CENSUS_SUMMARY.json)、[REVIEWED_SOURCES.json](audit/REVIEWED_SOURCES.json)、[HCSN_BRANCHES.json](audit/HCSN_BRANCHES.json)：覆盖范围和来源。
 - [BASE_DELTA_REVIEW.zh.md](BASE_DELTA_REVIEW.zh.md)：从固定全树快照到发布基线的全部 35 个新增文件审阅，另核对真实解码器源码绑定；原快照计数与这次差量分开记录。
 - [MAIN_ADVANCE_2_MANIFEST.json](MAIN_ADVANCE_2_MANIFEST.json)：后续51个提交的920件完整新增清单，由17次未截断的精确树读取取得；与本轮路径零交叉。35件专项内容审阅分为28件全文、6件结构化字段及1件源码区段；不把这些数字写成全仓逐行审计。
+- [MAIN_ADVANCE_3_MANIFEST.json](MAIN_ADVANCE_3_MANIFEST.json)：再后续33个提交的167件新增、4,669,524字节完整清单；30件内容审阅含全部26件固定HIA精化文件及另两包四件摘要。与此前127件本轮交付路径零交叉；其余137件只计元数据覆盖。
 
 重要既有结果：R12 完整分布模型已做 8 种子任务比较，收益与成本门没有通过；概率直接读出修复后，Alice 测试 NLL 约 2.995/2.997，仍弱于同池 bigram 的 2.377；PFT R17 的 119 次更新是手工梯度，独立 64 篇留出平均 ΔNLL=+0.01101750、尾部 CVaR ΔNLL=+0.07173769。它们来自已保存的仓库实验，本轮没有重跑或删去这些失败。
 
-后续 main 的 ALTER 复演通过的是固定公开小矩阵，不是真实 Hepta checkpoint 编辑。其 HIA checked multiply 修复 loader 后前四项义务达到预期，第五项 Core→最终映像精化仍为 UNKNOWN（out of memory）；selector 的四项净优势均为负，另一路 Rust required 原失败仍保留。完整来源和范围见[第二次差量审查](MAIN_ADVANCE_2_REVIEW.zh.md)，不把归档成功计作本轮新运行或当前 CI 成功。
+后续 main 的 ALTER 复演通过的是固定公开小矩阵，不是真实 Hepta checkpoint 编辑；selector 的四项净优势均为负，另一路 Rust required 原失败仍保留。HIA checked multiply 的旧求解记录中，修复 loader 后前四项达到预期，第五项仍为 UNKNOWN（out of memory）。第三次固定增量提供了同一完整第五差异公式的新有限规则证明：原公式 BDD 为0，保留全64位返回、abort及完整caller数组，终态对应与六项检查通过，固定 Core、object、ELF和320位原始输入域均未更换。因此在既有 Core/x86/ELF模型与caller假设下，这一个固定门的模型层精化已有完成证据。旧 UNKNOWN仍保留，不改写旧求解结果，也不扩展为全HIA/硬件/全网络证明。详见[第二次](MAIN_ADVANCE_2_REVIEW.zh.md)和[第三次专项审查](MAIN_ADVANCE_3_REVIEW.zh.md)。
+
+第三次增量的26件HIA内容全部核对字节身份并按源码/结构审阅；另两包只全文审阅四件摘要与范围文件。它们报告的critic元数据52案及固定图像/语音 E_t+C 接线资格，支持有限接口进展，不是新训练收益或独立泛化。本轮未重跑这些归档，当前CI结果也另行判断。
 
 ## 3. 本轮数值结果
 
@@ -123,13 +127,26 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 
 理论界只包含实数时间冻结误差；`expm_frechet`、输入转换及乘加的浮点误差未被严格包住。常 Q/R 案例的理论界为零，而数值参考差约 1.44e-15，结果明确保留 `raw_tangent_error_within_time_budget=false`。133 项通过使用预声明、单独记录的 2e-11 数值比较余量，不能改写为严格浮点梯度包络。本节冻结的 NumPy 模块没有 autograd，后续固定网格 Torch 入口单列如下；自适应 N 仍不参与求导。
 
-### 3.6 可选固定网格 Torch 入口
+### 3.6 固定网格 autograd：保留失败并完成两态修复
 
-新增[可选源码与协议](../../tools/hcsn/torch_fixed_flow_20261230/)，以非负有向 rates 构造保守生成元，用原 tensor 的有序 matrix_exp 乘积推进并保留 autograd 图。T 为固定 Python float，N 为固定整数，当前只接纳 CPU float64；输入检查与显示可读取 detached 数值，实际传播不 detach、不裁剪或重新归一化。方向元数据分别报告双侧半径和边界处的单侧可行性。
+新增 PyTorch CPU float64 入口，直接保留初态与两端速率 tensor 的计算图，固定 Python 常量 T 与整数 N。验证与物理方向元数据可读取 detached 数值，实际传播使用原始图；不裁剪或重新归一化概率。方向元数据分别报告双侧半径和边界处单侧可行性。
 
-四件源码与方案已通过独立静态审查，20案例×4方向、41拒绝控制及2e-11诊断阈值在执行前冻结。首次原Torch环境启动在 import scipy 即失败，没有进入任何案例或反向调用；[原环境失败回执](TORCH_FIXED_FLOW_ENVIRONMENT_FAILURE.v1.json)保留。数值资格结果另行记录，这个源码发布阶段不预先写成通过。
+原 v1 的20案例×4方向、41拒绝控制和2e-11诊断阈值在执行前冻结。首次启动因原环境缺少SciPy，在 import 阶段失败，未进入数值案例；随后只向任务隔离目录安装SciPy1.16.3，保留原Torch环境。唯一一次v1数值资格得到 **623项、12项失败**，全部位于两态16步案例：1个前向、4个切向、3个loss方向导数及4个重复loss值检查。原始失败结果、退出码和源码全部保留。[环境失败](TORCH_FIXED_FLOW_ENVIRONMENT_FAILURE.v1.json)、[v1结果](TORCH_FIXED_FLOW_RESULTS.v1.json)、[v1独审](TORCH_FLOW_REVIEW.zh.md)
 
-严格 binary64 初态质量门会拒绝一般 softmax 或前段浮点输出，不能声称已支持任意跨层概率状态组合。该入口也不微分自适应选步、移动边界或一般状态反馈；固定离散图的梯度不等于连续模型梯度的严格浮点包络。[专项 CPU 工作流](../../.github/workflows/hcsn-torch-fixed-flow.yml)固定依赖与候选源码，保存失败输出，并保留既有必需门。
+对该路径分别使用96/128位两态解析乘积，以及prior方向的精确Fraction交错级数包络定位误差。后者严格确认保存的Torch切向L1误差约1.31e-10，超过原2e-11门；同方向SciPy/Fréchet差约1.08e-16。高精度数值微分另覆盖全部八个两态案例，但未被称作严格浮点区间证明。[高精度诊断](TORCH_TWO_STATE_DIAGNOSTIC.json)、[精确prior控制](TORCH_FLOW_PRIOR_EXACT_REVIEW.json)
+
+独立目录v2仅替换两态指数路径。令 A=h q01、B=h q10、z=A+B，采用
+
+\[
+P=\begin{pmatrix}e^{-z}+B\phi(z)&A\phi(z)\\B\phi(z)&e^{-z}+A\phi(z)\end{pmatrix},
+\qquad\phi(z)=\frac{1-e^{-z}}z,\quad\phi(0)=1.
+\]
+
+常规分支用expm1，小量分支用八阶Horner与安全的非活跃分母，保留phi'(0)=-1/2；更高维仍用原torch.matrix_exp。原案例、方向、拒绝集合及2e-11阈值完全不变，另增加11项Decimal80标量值/一阶导数控制。小量分支的理想实数截断界不包含FP64舍入；分支接缝和行质量缺陷虽小，仍明确保留，不将实现写成全域严格C1或严格随机矩阵。
+
+单次v2数值资格 **676/676全部通过**。全20案例最大前向L1差1.65146e-15、最大切向L1差1.87784e-16、最大loss方向导数差2.22045e-16。原失败的两态16步案例，其前向和组合切向差降为2.22045e-16、1.11022e-16。11项phi控制的值/导数最大差为2.61271e-17、3.33875e-15。实际进入并完成30次两态转移、71次native matrix_exp、112次autograd.grad、101次SciPy expm、404次Fréchet；无训练或optimizer更新。资格墙钟1.112739秒、CPU0.904262秒，不作为训练吞吐测量。[v2源码](../../tools/hcsn/torch_fixed_flow_v2_20261230/)、[原始结果](TORCH_FIXED_FLOW_RESULTS.v2.json)、[综合回执](TORCH_FIXED_FLOW_RECEIPT.v2.json)、[结果解释](TORCH_FIXED_FLOW_RESULTS.zh.md)、[独立审查](TORCH_FLOW_V2_REVIEW.zh.md)
+
+闭合的是固定T/N、外部仿射速率、合法精确初态的CPU一阶autograd数值接口。严格binary64初态质量门会拒绝一般softmax或前段浮点输出，未实现任意跨层状态组合；自适应选步、移动边界、一般状态反馈和严格浮点梯度包络仍需另做。专项CPU工作流已改为v2并核对676条完整结果，同时保存失败输出和候选源码身份；本地资格通过与GitHub Actions实际运行状态分开记录。[工作流](../../.github/workflows/hcsn-torch-fixed-flow.yml)
 
 ## 4. HeptaRuntime / Colab 跨环境复核
 
@@ -162,7 +179,7 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 股权的 smooth-pasting 不自动属于触界风险通道；静态边界不是输入编码；违约吸收必须扩展为可重置 neuron；概率流的可微性与单路径跳跃不同。模型稿还给出可选的风险力变换 F(2−F)：在明确的右侧 C1 条件下可跨边界一阶贴合，原始 F 仍用于概率评价；它改变校准并削弱近边界梯度，本轮未将其替换进冻结模块。[独立数学审查](MODELING_INDEPENDENT_REVIEW.zh.md)
 
-固定有限图可使用 BP，隐式边界需要非退化根。当前离散选步规划器没有 autograd，前向误差界也不是梯度误差界。
+固定有限图可使用BP，隐式边界需要非退化根。本轮Torch v2已验证固定外部网格的一阶反向；离散选步规划器本身没有autograd，前向误差界也不是梯度误差界。
 
 直接赋权具有实际价值。可按公式构造正谱与解析核，利用已识别状态反解控制，在固定特征和可达残差上求保留约束的最小范数更新。最新 WeightCode 报告的安装新计算也值得复用其“保存构造程序、重新适配 checkpoint”的方法，而不是仅保存一个 delta。证据及新旧方法边界见 [THETA_PFT_REVIEW.zh.md](THETA_PFT_REVIEW.zh.md)。
 
@@ -230,11 +247,11 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 | 有限仿射时间输入的传播误差 | 已推导、实现并跨环境复核 | 真实输入到 Q 的误差、非仿射驱动、移动边界和空间极限 |
 | 区间初态与固定 Plan 跨段续算 | 已实现，本地与 Colab 各 94 项及独立控制通过 | 一般闭环反馈、相关性保留、更大预算及原生部署 |
 | 统一 HCSN 网络合同 | 已选定有限概率状态与记忆的闭环对象，存在/可微及充分稳定条件完成独审 | 实例化完整闭环参数与观察、费用并运行；连续空间极限与随机 cell 相关性另验 |
-| 固定外部计划的方向梯度 | 实数敏感度误差已推导，本地与 Colab 各 133 项数值资格通过 | 浮点梯度包络、autograd、闭环反馈、移动边界与退化根 |
+| 固定外部计划的方向梯度 | 实数敏感度误差已推导，本地与Colab各133项通过；Torch v2固定图676项通过 | 浮点梯度包络、任意状态续接、闭环反馈、移动边界与退化根 |
 | 真实解码器凸编辑域 | 同代 H/Z、真实 ridge/GD 拟合、原 NDU 重评与完整模型回放已完成 | 严格浮点目标界、简单基线之外的质量、独立确认数据 |
 | 权重编程替代 BP 的普遍优势 | 固定末层无 BP 拟合已实测；零输出仍赢开发集 | 新独立任务中同信息、同支持、同目标的质量与完整费用优势 |
 | Cell/全模态基础模型优势 | 未闭合 | 学到的表示、真实任务、强基线、独立留出和扩展规律 |
-| HIA 全链执行 | 本轮没有新增原生全链资格 | 浮点/整数范围、完整缓冲区和循环、状态迁移、真实设备结果 |
+| HIA 全链执行 | main第三次增量已完成固定NDU门的条件性模型精化；本轮无原生全网络资格 | 浮点/整数范围、完整缓冲区和循环、状态迁移、真实设备结果 |
 | GitHub main 集成 | 由必需检查决定 | CI required 与 Architecture required 成功后实际合并 |
 
 最有信息量的后续实验应使用完整连续输入轨迹划分留出，比较粗冻结/有界传播是否改变动作与收益；内容任务先固定强简单条件均值，让 HX/theta 学动态残差，并用无状态、打乱状态、相同特征 GD 和学习表示的强基线做对照。当前 Alice/Oz 已反复查看，应采用新的冻结留出。
@@ -250,6 +267,12 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.independent_review --output /tmp/hcsn-independent-new.json
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence --output /tmp/hcsn-sequence-new.json
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m tools.hcsn.time_ordered_flow_20261230.qualify_sensitivity --output /tmp/hcsn-sensitivity-new.json
+```
+
+固定图autograd使用单独的CPU环境，版本与执行命令见[v2模块README](../../tools/hcsn/torch_fixed_flow_v2_20261230/README.md)：
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m tools.hcsn.torch_fixed_flow_v2_20261230.qualify --output /tmp/hcsn-torch-v2-new.json
 ```
 
 使用尚不存在的输出位置。三模块依赖 NumPy、SciPy、mpmath，无需 PyTorch；环境差异记录在各结果中。专项工作流固定 Python 和依赖版本，保存候选 SHA、结果和失败输出。它提供额外数值检查，不替代仓库现有两个必需门。

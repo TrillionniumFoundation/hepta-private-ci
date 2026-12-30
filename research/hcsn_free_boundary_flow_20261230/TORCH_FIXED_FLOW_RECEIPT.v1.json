@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "TORCH_FIXED_FLOW_ENVIRONMENT_FAILURE.v1.json": {
+      "bytes": 1900,
+      "sha256": "7560dea746572d2d5b3e2570a7c31bdaf1e18b6efedfd9908b18ba7056b993ee"
+    },
+    "TORCH_FIXED_FLOW_ENVIRONMENT_PREFLIGHT.v1.json": {
+      "bytes": 1801,
+      "sha256": "9d5db79d3fc5b13db9de0a2ac3ea53e2dd9dd48bd60f9634882b4a8a46ae5de1"
+    },
+    "TORCH_FIXED_FLOW_INSTALL_RECEIPT.v1.json": {
+      "bytes": 326,
+      "sha256": "d19165588c9d11722d7e72c14f9de8668c4c9c124209e97a81131aea76dd97a9"
+    },
+    "TORCH_FIXED_FLOW_RESULTS.v1.json": {
+      "bytes": 233417,
+      "sha256": "a0df3ee01f2817cc5908c4b0b4def5f8338d2d02d711fc91918726886ef45b27"
+    }
+  },
+  "cost": {
+    "first_failed_launch_time_unavailable": true,
+    "isolated_dependency_install_wall_seconds": 59.67793683698983,
+    "not_an_end_to_end_training_benchmark": true,
+    "qualification": {
+      "backward_internal_kernels_not_separately_instrumented": true,
+      "cpu_seconds_before_result_write": 0.92939869,
+      "process_peak_RSS_bytes": 269266944,
+      "wall_seconds_before_result_write": 1.3464819929940859
+    },
+    "sum_of_measured_install_and_qualification_wall_seconds": 61.024418829983915,
+    "transfer_and_remote_tool_wait_times_excluded": true
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "original_venv_modified": false,
+    "python": "3.12.3",
+    "scipy": "1.16.3",
+    "scipy_source": "task-only --target directory; process-only PYTHONPATH",
+    "torch": "2.9.1+cpu"
+  },
+  "execution_counts": {
+    "autograd_backward_calls": 101,
+    "autograd_backward_completed": 101,
+    "continuous_ODE_rhs_calls": 472,
+    "frozen_scipy_expm_calls": 101,
+    "frozen_scipy_expm_completed": 101,
+    "frozen_scipy_frechet_calls": 404,
+    "frozen_scipy_frechet_completed": 404,
+    "model_training_calls": 0,
+    "optimizer_updates": 0,
+    "private_data_reads": 0,
+    "torch_matrix_exp_forward_calls": 101,
+    "torch_matrix_exp_forward_completed": 101
+  },
+  "frozen_source_modified_after_numerical_result": false,
+  "launches": [
+    {
+      "exit_code": 1,
+      "failure_artifact": "TORCH_FIXED_FLOW_ENVIRONMENT_FAILURE.v1.json",
+      "job_id": "1a2c657b06d-49c7-20394",
+      "phase": "import scipy before main",
+      "qualification_cases_started": 0
+    },
+    {
+      "cases": 20,
+      "checks": 623,
+      "exit_code": 1,
+      "failures": 12,
+      "job_id": "1a2c65e8e23-49c7-20536",
+      "output_complete": true,
+      "rejections": 41,
+      "request_sha256": "d889abfc46060391bc035c88559cae158753e7b40395906aeb085b61ac916d9e",
+      "stderr": ""
+    }
+  ],
+  "numerical_qualification_runs": 1,
+  "qualification_entrypoint_launches": 2,
+  "result_download": {
+    "bytes_identical_to_remote": true,
+    "immutable_chunks": 4,
+    "version": "66306:61291998:233417:1798624417390337688:1798624417390337688"
+  },
+  "schema": "hepta.hcsn.torch-fixed-flow-execution-receipt.v1",
+  "scope": "Preserves one import failure and one complete failed numerical qualification. No autograd qualification closure, training result or architecture advantage is asserted.",
+  "source_sha256": {
+    "PROTOCOL.json": "090f625c7c280e80b5b702d0e0f6d7e06393aaf6bfd9b7c747be240d6722c79f",
+    "frozen_flow.py": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "frozen_sensitivity.py": "596a722eefd14e598a4e1eef93db54af6caf0509fb4d3b36598739cbb74a27cd",
+    "operator.py": "1129c252432b552489a0a6721cbffcada1b2b9f8aacf473cae035e0c7c2729c6",
+    "qualify.py": "16de93827355fa0e98ca3b7ce02d370e35e961d68a71127998c33575ce3b7584"
+  },
+  "status": "NUMERICAL_QUALIFICATION_FAILED",
+  "threshold_or_case_adjustment": false
+}
