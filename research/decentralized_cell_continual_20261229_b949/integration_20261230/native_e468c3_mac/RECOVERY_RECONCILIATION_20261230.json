@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.native-dispatch-recovery-observation.v1",
+  "original_source_commit": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "original_source_tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+  "idempotency_key": "b949-round6-e468-native-six-stage-queue-20261230",
+  "exact_original_request_replayed": true,
+  "modified_arguments": false,
+  "new_launch": false,
+  "job_id": null,
+  "execution_status": "unknown",
+  "native_test_results": "unavailable",
+  "host_health_raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"mac\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"macos\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 149.313,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "exact_reconciliation_raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "job start index unavailable; no new launch"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "scoped_file_observations": {
+    "SOURCE_AFTER_BAZEL.json": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'SOURCE_AFTER_BAZEL.json'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    "QUEUE_PLAN.json": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'QUEUE_PLAN.json'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    "01-agentd-lib.json": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: '01-agentd-lib.json'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    "06-worker-native-capture.json": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: '06-worker-native-capture.json'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  },
+  "interpretation": [
+    "Authenticated Mac SSH became reachable.",
+    "The exact original idempotent request was refused with job start index unavailable; no new launch.",
+    "The known original Bazel gate record remains readable at the same evidence directory.",
+    "The four precise Native queue record paths were absent at this observation.",
+    "Absence of those records does not prove the original dispatch failed or had no effect.",
+    "No replacement key, duplicate queue, source mutation or Native pass claim was made."
+  ]
+}
