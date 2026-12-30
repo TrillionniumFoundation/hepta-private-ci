@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.hcsn.saved-output-domain-execution-receipt.v1",
+  "generated_from": "HeptaRuntime terminal process status plus the unchanged diagnostic stdout",
+  "host_alias": "ROG",
+  "job_id": "1a2c60a93bb-49c7-1f48e",
+  "process_state": "succeeded",
+  "exit_code": 0,
+  "status_at_unix_ms": 1798618913563,
+  "result_created_utc": "2026-12-30T08:21:53.334609+00:00",
+  "result_created_timezone": "America/New_York",
+  "result_created_local": "2026-12-30T03:21:53.334609-05:00",
+  "automatic_retry": false,
+  "cancelled": false,
+  "timed_out": false,
+  "audit_recorded": true,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "log_bytes": {
+    "stderr": {
+      "seen": 0,
+      "stored": 0
+    },
+    "stdout": {
+      "seen": 39085,
+      "stored": 39085
+    }
+  },
+  "log_synced": {
+    "stderr": true,
+    "stdout": true
+  },
+  "log_truncated": {
+    "stderr": false,
+    "stdout": false
+  },
+  "log_errors": {
+    "stderr": null,
+    "stdout": null
+  },
+  "cpu_seconds": 0.7594730980000001,
+  "wall_seconds": 0.8569409199990332,
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.9.1+cpu",
+    "map_location": "cpu",
+    "weights_only": true
+  },
+  "scientific_actions": {
+    "verified_reconstruction_files_before_deserialization": 16,
+    "reconstruction_bytes_read": 20055024,
+    "tensor_deserializations": 16,
+    "opaque_current_checkpoints_hashed": 4,
+    "new_forward_calls": 0,
+    "parameter_edits": 0,
+    "training_calls": 0,
+    "solver_calls": 0,
+    "native_HIA_calls": 0
+  },
+  "frozen_deliverables": [
+    {
+      "file": "NDU_DECODER_DOMAIN_DIAGNOSTIC.py",
+      "bytes": 10487,
+      "sha256": "81771176b48536c61fc97c406b37e338ffc0abc0eec8734fa3dede70766f3cb4"
+    },
+    {
+      "file": "NDU_DECODER_DOMAIN_RESULT.json",
+      "bytes": 39086,
+      "sha256": "529d2a891401ad508e279fb7b65c592658d1d8779fa49f704a6d477153175c25",
+      "serialization_note": "The unchanged 39085-byte stdout JSON plus one final newline; parsed JSON is identical."
+    },
+    {
+      "file": "NDU_DECODER_DOMAIN_PROVENANCE.json",
+      "bytes": 16851,
+      "sha256": "04ff513dedb320deb225c6e7578d326743496002c13529f215591d9128f385b6"
+    }
+  ],
+  "publication_boundary": {
+    "private_tensors": false,
+    "private_absolute_paths": false,
+    "raw_launch_command": false,
+    "launch_nonce": false
+  },
+  "interpretation": {
+    "stored_float_output_diagnostic": true,
+    "target_independent_sufficient_interval_only": true,
+    "original_mse_unchanged": true,
+    "raw_preactivation_proof": false,
+    "training_domain_proof": false,
+    "full_edit_budget_domain_proof": false,
+    "pristine_holdout": false
+  }
+}

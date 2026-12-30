@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.hcsn.cloud-receipt.v1",
+  "request_id": "hcsn-fbd3-sensitivity-20261230-v1",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "source_sha256": "01914076fd310ccf30242d483ac729193a9a943d35499e405cab8928919326ec",
+  "accelerator_requested": "cpu",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "artifacts": [
+    {
+      "name": "result_summary.json",
+      "bytes": 674,
+      "sha256": "2646673d55598b1c5616913d47a2b4292ddaa06c1ebb9275882bb06f79b52b28"
+    },
+    {
+      "name": "sensitivity.json",
+      "bytes": 98971,
+      "sha256": "848ef25c5e3bf4919adb4a3b4465416e1446aac542a0b3c22196e59d79c31807"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 676,
+      "sha256": "d7dac9205df12915c14de9fd22bd5171a353a59fe8b7bd7274c1a644f1d66db3"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "updated_at": "2026-12-30T08:37:42.096551+00:00"
+  },
+  "events": [
+    {
+      "at": "2026-12-30T08:33:37.676155+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-30T08:35:35.849100+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-30T08:35:40.839755+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-30T08:35:55.985885+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-30T08:35:55.989691+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-30T08:36:11.592554+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-30T08:36:11.596373+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-30T08:36:12.475998+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-30T08:36:12.479816+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-30T08:36:12.482270+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-30T08:36:33.746388+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-30T08:36:38.820802+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-30T08:37:25.456142+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-30T08:37:29.716283+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-30T08:37:29.720181+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-30T08:37:42.174656+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-30T08:37:42.178922+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "initial_preflight": {
+    "error_code": "NO_READY_ACCOUNT",
+    "blockers": [
+      "ACCOUNT_OR_REQUEST_BUSY"
+    ],
+    "subsequent_action": "The same request and source were planned after the account became ready; one cloud execution was submitted."
+  },
+  "privacy_note": "Account, session, endpoint and private filesystem paths omitted."
+}

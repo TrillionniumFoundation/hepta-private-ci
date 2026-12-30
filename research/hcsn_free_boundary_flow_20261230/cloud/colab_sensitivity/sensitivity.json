@@ -1,0 +1,4698 @@
+{
+  "schema": "hepta.hcsn.fixed-grid-sensitivity-result.v1",
+  "protocol": {
+    "schema": "hepta.hcsn.fixed-grid-sensitivity-protocol.v1",
+    "flow_sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "seed": 20261230,
+    "dimensions": [
+      2,
+      3,
+      5,
+      10
+    ],
+    "fixed_steps": [
+      1,
+      4,
+      16
+    ],
+    "duration": [
+      3,
+      4
+    ],
+    "ode_rtol": 2e-13,
+    "ode_atol": 2e-15,
+    "two_state_digits": 90,
+    "diagnostic_absolute_allowance": 2e-11,
+    "mass_absolute_tolerance": 2e-11,
+    "finite_difference_step": [
+      1,
+      65536
+    ],
+    "finite_difference_absolute_tolerance": 1e-07,
+    "counterexample_tangent_error_minimum": 1e-08,
+    "counterexamples": [
+      "commuting varying Q with constant noncommuting R",
+      "constant Q with varying noncommuting R"
+    ],
+    "extra_controls": [
+      "constant Q and R have zero freezing budget",
+      "zero parameter direction",
+      "mixed signs at zero rates permit only an ambient statement",
+      "initial probability boundary limits symmetric radius"
+    ],
+    "resource_profile": {
+      "maximum_dimension": 16,
+      "maximum_fixed_steps": 128,
+      "maximum_input_fraction_bits": 128,
+      "maximum_scaled_endpoint_norm_per_step": 32
+    },
+    "scope": "Fixed N and T, external affine conservative Q and R. Exact rational time-freezing budget excludes floating evaluation error. No autograd, adaptive-grid differentiation or training-speed claim.",
+    "failure_policy": "Exclusive output; preserve failed checks and exceptions; no post-result threshold adjustment."
+  },
+  "checks": 133,
+  "check_records": [
+    {
+      "name": "frozen_flow_identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "random_d2_N1"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "random_d2_N4"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "random_d2_N16"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d3_N1"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d3_N4"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d3_N16"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d5_N1"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d5_N4"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d5_N16"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d10_N1"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d10_N4"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "random_d10_N16"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "forward_zero_is_not_a_gradient_bound",
+      "passed": true,
+      "detail": "counter_varying_Q"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "forward_zero_is_not_a_gradient_bound",
+      "passed": true,
+      "detail": "counter_varying_R"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "constant_exact"
+    },
+    {
+      "name": "state_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "tangent_time_budget_plus_numeric_allowance",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "state_mass",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "tangent_mass_zero",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "fixed_N_finite_difference",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "finite_difference_stays_feasible",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "high_precision_state",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "high_precision_tangent",
+      "passed": true,
+      "detail": "zero_direction"
+    },
+    {
+      "name": "mixed_sign_zero_rates_are_only_ambient",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "initial_boundary_limits_two_sided_family",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "name": "reject_invalid",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "sources_unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "random_d2_N1",
+      "dimension": 2,
+      "steps": 1,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8"
+      ],
+      "Q0": [
+        [
+          "-5/8",
+          "5/8"
+        ],
+        [
+          "5/8",
+          "-5/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-1/8",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "R1": [
+        [
+          "1/4",
+          "-1/4"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "state": [
+        0.5504964103073802,
+        0.4495035896926199
+      ],
+      "tangent": [
+        0.1449942243744246,
+        -0.1449942243744246
+      ],
+      "ODE_state": [
+        0.5585080853936956,
+        0.4414919146063045
+      ],
+      "ODE_tangent": [
+        0.1534409069754385,
+        -0.1534409069754385
+      ],
+      "ODE_evaluations": 122,
+      "state_l1_error": 0.01602335017263079,
+      "tangent_l1_error": 0.016893365202027777,
+      "finite_difference_l1_error": 7.671641100159832e-14,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "epsilon_R": {
+          "numerator": "3",
+          "denominator": "32"
+        },
+        "R_integral_upper": {
+          "numerator": "21",
+          "denominator": "64"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "tangent_l1_bound": {
+          "numerator": "207",
+          "denominator": "1024"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.01754794200002152,
+      "ODE_seconds": 0.003125205999992886,
+      "finite_difference_seconds": 0.0004415970000195557,
+      "high_precision": {
+        "state": [
+          "0.55850808539369568088317724034787811377667650470131480487820355809449460667709284873016342",
+          "0.44149191460630431911682275965212188622332349529868519512179644190550539332290715126983658"
+        ],
+        "tangent": [
+          "0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338",
+          "-0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338"
+        ],
+        "state_error": "0.0160233501726310803827727392301513634924742557405202347564071161889892133541856974603268397",
+        "tangent_error": "0.0168933652020289928948154854452382683945417669206560129074014002980723947321556041410466751"
+      },
+      "high_precision_seconds": 0.07473782900001424
+    },
+    {
+      "name": "random_d2_N4",
+      "dimension": 2,
+      "steps": 4,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8"
+      ],
+      "Q0": [
+        [
+          "-5/8",
+          "5/8"
+        ],
+        [
+          "5/8",
+          "-5/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-1/8",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "R1": [
+        [
+          "1/4",
+          "-1/4"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "state": [
+        0.5579961505112794,
+        0.44200384948872046
+      ],
+      "tangent": [
+        0.15289770384792803,
+        -0.15289770384792806
+      ],
+      "ODE_state": [
+        0.5585080853936956,
+        0.4414919146063045
+      ],
+      "ODE_tangent": [
+        0.1534409069754385,
+        -0.1534409069754385
+      ],
+      "ODE_evaluations": 122,
+      "state_l1_error": 0.0010238697648321526,
+      "tangent_l1_error": 0.0010864062550209053,
+      "finite_difference_l1_error": 1.0913908665699523e-11,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "64"
+        },
+        "epsilon_R": {
+          "numerator": "3",
+          "denominator": "128"
+        },
+        "R_integral_upper": {
+          "numerator": "21",
+          "denominator": "64"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "64"
+        },
+        "tangent_l1_bound": {
+          "numerator": "207",
+          "denominator": "4096"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -2.220446049250313e-16,
+      "tangent_mass_residual": -2.7755575615628914e-17,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.0012900909999871146,
+      "ODE_seconds": 0.00266822300000058,
+      "finite_difference_seconds": 0.0007871959999761202,
+      "high_precision": {
+        "state": [
+          "0.55850808539369568088317724034787811377667650470131480487820355809449460667709284873016342",
+          "0.44149191460630431911682275965212188622332349529868519512179644190550539332290715126983658"
+        ],
+        "tangent": [
+          "0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338",
+          "-0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338"
+        ],
+        "state_error": "0.00102386976483244271163762792568568217800587195145773475640711618898921335418569746032683969",
+        "tangent_error": "0.00108640625502212124290748556910836176998617915210132540740140029807239473215560414104667513"
+      },
+      "high_precision_seconds": 0.0430582370000252
+    },
+    {
+      "name": "random_d2_N16",
+      "dimension": 2,
+      "steps": 16,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8"
+      ],
+      "Q0": [
+        [
+          "-5/8",
+          "5/8"
+        ],
+        [
+          "5/8",
+          "-5/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-1/8",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "R1": [
+        [
+          "1/4",
+          "-1/4"
+        ],
+        [
+          "3/16",
+          "-3/16"
+        ]
+      ],
+      "state": [
+        0.5584760452926806,
+        0.4415239547073189
+      ],
+      "tangent": [
+        0.15340689628467813,
+        -0.15340689628467813
+      ],
+      "ODE_state": [
+        0.5585080853936956,
+        0.4414919146063045
+      ],
+      "ODE_tangent": [
+        0.1534409069754385,
+        -0.1534409069754385
+      ],
+      "ODE_evaluations": 122,
+      "state_l1_error": 6.408020202941511e-05,
+      "tangent_l1_error": 6.802138152073312e-05,
+      "finite_difference_l1_error": 2.546585164964199e-11,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "256"
+        },
+        "epsilon_R": {
+          "numerator": "3",
+          "denominator": "512"
+        },
+        "R_integral_upper": {
+          "numerator": "21",
+          "denominator": "64"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "256"
+        },
+        "tangent_l1_bound": {
+          "numerator": "207",
+          "denominator": "16384"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -4.440892098500626e-16,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 16,
+      "finite_difference_expm_calls": 32,
+      "frechet_seconds": 0.0035133920000021135,
+      "ODE_seconds": 0.00278194100002338,
+      "finite_difference_seconds": 0.0026319849999936196,
+      "high_precision": {
+        "state": [
+          "0.55850808539369568088317724034787811377667650470131480487820355809449460667709284873016342",
+          "0.44149191460630431911682275965212188622332349529868519512179644190550539332290715126983658"
+        ],
+        "tangent": [
+          "0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338",
+          "-0.153440906975439103763011195384508739421403421302124881453700700149036197366077802070523338"
+        ],
+        "state_error": "0.0000640802020297051835354574534195296768996097444264847564071161889892133541856974603268396928",
+        "tangent_error": "0.0000680213815219490931890620714198708725691106706560129074014002980723947321556041410466751335"
+      },
+      "high_precision_seconds": 0.04360374199995931
+    },
+    {
+      "name": "random_d3_N1",
+      "dimension": 3,
+      "steps": 1,
+      "initial": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-7/8",
+          "1/2",
+          "3/8"
+        ],
+        [
+          "3/8",
+          "-7/8",
+          "1/2"
+        ],
+        [
+          "1/8",
+          "1",
+          "-9/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-11/8",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "-5/4",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1",
+          "-3/2"
+        ]
+      ],
+      "R0": [
+        [
+          "-3/8",
+          "3/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/4",
+          "3/16"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "-3/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-3/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "-1/4",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "3/8"
+        ]
+      ],
+      "state": [
+        0.31207731233604136,
+        0.40720808292754773,
+        0.280714604736411
+      ],
+      "tangent": [
+        -0.03669938643918266,
+        -0.02285850420617632,
+        0.05955789064535898
+      ],
+      "ODE_state": [
+        0.3188205321375644,
+        0.4038278562750272,
+        0.27735161158740823
+      ],
+      "ODE_tangent": [
+        -0.04002182296639979,
+        -0.02649025009426956,
+        0.06651207306066921
+      ],
+      "ODE_evaluations": 146,
+      "state_l1_error": 0.013486439603046352,
+      "tangent_l1_error": 0.013908364830620603,
+      "finite_difference_l1_error": 8.626620251472872e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "epsilon_R": {
+          "numerator": "9",
+          "denominator": "32"
+        },
+        "R_integral_upper": {
+          "numerator": "9",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "tangent_l1_bound": {
+          "numerator": "111",
+          "denominator": "256"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 2.220446049250313e-16,
+      "tangent_mass_residual": -6.938893903907228e-18,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.0009428870000078859,
+      "ODE_seconds": 0.003358130000037818,
+      "finite_difference_seconds": 0.0004047029999583174
+    },
+    {
+      "name": "random_d3_N4",
+      "dimension": 3,
+      "steps": 4,
+      "initial": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-7/8",
+          "1/2",
+          "3/8"
+        ],
+        [
+          "3/8",
+          "-7/8",
+          "1/2"
+        ],
+        [
+          "1/8",
+          "1",
+          "-9/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-11/8",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "-5/4",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1",
+          "-3/2"
+        ]
+      ],
+      "R0": [
+        [
+          "-3/8",
+          "3/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/4",
+          "3/16"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "-3/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-3/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "-1/4",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "3/8"
+        ]
+      ],
+      "state": [
+        0.31839919749999096,
+        0.4040374668915339,
+        0.2775633356084753
+      ],
+      "tangent": [
+        -0.039822028159497834,
+        -0.02625211700677695,
+        0.06607414516627479
+      ],
+      "ODE_state": [
+        0.3188205321375644,
+        0.4038278562750272,
+        0.27735161158740823
+      ],
+      "ODE_tangent": [
+        -0.04002182296639979,
+        -0.02649025009426956,
+        0.06651207306066921
+      ],
+      "ODE_evaluations": 146,
+      "state_l1_error": 0.0008426692751472009,
+      "tangent_l1_error": 0.0008758557887889942,
+      "finite_difference_l1_error": 7.275954144736474e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "64"
+        },
+        "epsilon_R": {
+          "numerator": "9",
+          "denominator": "128"
+        },
+        "R_integral_upper": {
+          "numerator": "9",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "64"
+        },
+        "tangent_l1_bound": {
+          "numerator": "111",
+          "denominator": "1024"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 2.220446049250313e-16,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.0015910879999978533,
+      "ODE_seconds": 0.0032495899999958056,
+      "finite_difference_seconds": 0.0011880029999815633
+    },
+    {
+      "name": "random_d3_N16",
+      "dimension": 3,
+      "steps": 16,
+      "initial": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-7/8",
+          "1/2",
+          "3/8"
+        ],
+        [
+          "3/8",
+          "-7/8",
+          "1/2"
+        ],
+        [
+          "1/8",
+          "1",
+          "-9/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-11/8",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "-5/4",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1",
+          "-3/2"
+        ]
+      ],
+      "R0": [
+        [
+          "-3/8",
+          "3/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/4",
+          "3/16"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "-3/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-3/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "-1/4",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "3/8"
+        ]
+      ],
+      "state": [
+        0.31879419490012756,
+        0.40384095176826845,
+        0.2773648533316039
+      ],
+      "tangent": [
+        -0.04000936665858573,
+        -0.026475319487124838,
+        0.06648468614571054
+      ],
+      "ODE_state": [
+        0.3188205321375644,
+        0.4038278562750272,
+        0.27735161158740823
+      ],
+      "ODE_tangent": [
+        -0.04002182296639979,
+        -0.02649025009426956,
+        0.06651207306066921
+      ],
+      "ODE_evaluations": 146,
+      "state_l1_error": 5.267447487372623e-05,
+      "tangent_l1_error": 5.477382991745175e-05,
+      "finite_difference_l1_error": 3.762407052576577e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "256"
+        },
+        "epsilon_R": {
+          "numerator": "9",
+          "denominator": "512"
+        },
+        "R_integral_upper": {
+          "numerator": "9",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "256"
+        },
+        "tangent_l1_bound": {
+          "numerator": "111",
+          "denominator": "4096"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -1.1102230246251565e-16,
+      "tangent_mass_residual": -2.7755575615628914e-17,
+      "frechet_calls": 16,
+      "finite_difference_expm_calls": 32,
+      "frechet_seconds": 0.004582937000009224,
+      "ODE_seconds": 0.0031726150000395137,
+      "finite_difference_seconds": 0.0038961999999855834
+    },
+    {
+      "name": "random_d5_N1",
+      "dimension": 5,
+      "steps": 1,
+      "initial": [
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-29/8",
+          "1",
+          "5/8",
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-2",
+          "3/8",
+          "3/4",
+          "3/8"
+        ],
+        [
+          "7/8",
+          "7/8",
+          "-19/8",
+          "1/4",
+          "3/8"
+        ],
+        [
+          "5/8",
+          "1/8",
+          "1/8",
+          "-7/4",
+          "7/8"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/4",
+          "1/2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-3/2",
+          "1/4",
+          "1/4",
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "-21/8",
+          "1",
+          "1/2",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1",
+          "-25/8",
+          "1",
+          "1/4"
+        ],
+        [
+          "1",
+          "3/4",
+          "1/8",
+          "-2",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "3/4",
+          "5/8",
+          "5/8",
+          "-11/4"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0",
+          "1/8",
+          "-3/16",
+          "1/16"
+        ],
+        [
+          "-1/16",
+          "5/16",
+          "-3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "1/4",
+          "0",
+          "-3/16"
+        ],
+        [
+          "-1/8",
+          "3/16",
+          "-1/4",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "1/16",
+          "3/16",
+          "1/8",
+          "1/4",
+          "-5/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/16",
+          "3/16",
+          "-1/8",
+          "3/16",
+          "-3/16"
+        ],
+        [
+          "-1/16",
+          "1/2",
+          "-1/8",
+          "-1/8",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "-3/16",
+          "-1/4",
+          "-3/16",
+          "1/2",
+          "1/8"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "1/8",
+          "-3/16",
+          "3/16"
+        ]
+      ],
+      "state": [
+        0.2258395205879643,
+        0.20496294108916924,
+        0.13705083362895026,
+        0.23821950779904144,
+        0.19392719689487484
+      ],
+      "tangent": [
+        -0.012193000702061144,
+        0.017240052209939728,
+        -0.010892175412090735,
+        0.02328882401916325,
+        -0.017443700114951083
+      ],
+      "ODE_state": [
+        0.25572035460805576,
+        0.2017683073756804,
+        0.13721149750185263,
+        0.2289019811901827,
+        0.1763978593242286
+      ],
+      "ODE_tangent": [
+        -0.020836350119988144,
+        0.01647974278839139,
+        -0.01166648424895393,
+        0.02894816540838774,
+        -0.012925073827836989
+      ],
+      "ODE_evaluations": 278,
+      "state_l1_error": 0.06008299578598761,
+      "tangent_l1_error": 0.02035593535267712,
+      "finite_difference_l1_error": 6.307862218668525e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "51",
+          "denominator": "64"
+        },
+        "epsilon_R": {
+          "numerator": "39",
+          "denominator": "128"
+        },
+        "R_integral_upper": {
+          "numerator": "15",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "51",
+          "denominator": "64"
+        },
+        "tangent_l1_bound": {
+          "numerator": "1281",
+          "denominator": "1024"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": 1.3877787807814457e-17,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.0014027570000507694,
+      "ODE_seconds": 0.0059367620000330135,
+      "finite_difference_seconds": 0.0007116819999737345
+    },
+    {
+      "name": "random_d5_N4",
+      "dimension": 5,
+      "steps": 4,
+      "initial": [
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-29/8",
+          "1",
+          "5/8",
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-2",
+          "3/8",
+          "3/4",
+          "3/8"
+        ],
+        [
+          "7/8",
+          "7/8",
+          "-19/8",
+          "1/4",
+          "3/8"
+        ],
+        [
+          "5/8",
+          "1/8",
+          "1/8",
+          "-7/4",
+          "7/8"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/4",
+          "1/2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-3/2",
+          "1/4",
+          "1/4",
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "-21/8",
+          "1",
+          "1/2",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1",
+          "-25/8",
+          "1",
+          "1/4"
+        ],
+        [
+          "1",
+          "3/4",
+          "1/8",
+          "-2",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "3/4",
+          "5/8",
+          "5/8",
+          "-11/4"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0",
+          "1/8",
+          "-3/16",
+          "1/16"
+        ],
+        [
+          "-1/16",
+          "5/16",
+          "-3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "1/4",
+          "0",
+          "-3/16"
+        ],
+        [
+          "-1/8",
+          "3/16",
+          "-1/4",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "1/16",
+          "3/16",
+          "1/8",
+          "1/4",
+          "-5/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/16",
+          "3/16",
+          "-1/8",
+          "3/16",
+          "-3/16"
+        ],
+        [
+          "-1/16",
+          "1/2",
+          "-1/8",
+          "-1/8",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "-3/16",
+          "-1/4",
+          "-3/16",
+          "1/2",
+          "1/8"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "1/8",
+          "-3/16",
+          "3/16"
+        ]
+      ],
+      "state": [
+        0.2535847948381394,
+        0.20204266699850384,
+        0.13723435336323628,
+        0.2295482334846139,
+        0.1775899513155067
+      ],
+      "tangent": [
+        -0.020215657481724526,
+        0.016491781674190194,
+        -0.011615755243010943,
+        0.028540098000822287,
+        -0.013200466950277035
+      ],
+      "ODE_state": [
+        0.25572035460805576,
+        0.2017683073756804,
+        0.13721149750185263,
+        0.2289019811901827,
+        0.1763978593242286
+      ],
+      "ODE_tangent": [
+        -0.020836350119988144,
+        0.01647974278839139,
+        -0.01166648424895393,
+        0.02894816540838774,
+        -0.012925073827836989
+      ],
+      "ODE_evaluations": 278,
+      "state_l1_error": 0.004271119539832724,
+      "tangent_l1_error": 0.0013669210600109113,
+      "finite_difference_l1_error": 6.038825689502758e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "51",
+          "denominator": "256"
+        },
+        "epsilon_R": {
+          "numerator": "39",
+          "denominator": "512"
+        },
+        "R_integral_upper": {
+          "numerator": "15",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "51",
+          "denominator": "256"
+        },
+        "tangent_l1_bound": {
+          "numerator": "1281",
+          "denominator": "4096"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": -2.42861286636753e-17,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.002849809999986519,
+      "ODE_seconds": 0.006326890000025287,
+      "finite_difference_seconds": 0.002443255000002864
+    },
+    {
+      "name": "random_d5_N16",
+      "dimension": 5,
+      "steps": 16,
+      "initial": [
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-29/8",
+          "1",
+          "5/8",
+          "1",
+          "1"
+        ],
+        [
+          "1/2",
+          "-2",
+          "3/8",
+          "3/4",
+          "3/8"
+        ],
+        [
+          "7/8",
+          "7/8",
+          "-19/8",
+          "1/4",
+          "3/8"
+        ],
+        [
+          "5/8",
+          "1/8",
+          "1/8",
+          "-7/4",
+          "7/8"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/4",
+          "1/2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-3/2",
+          "1/4",
+          "1/4",
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "-21/8",
+          "1",
+          "1/2",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1",
+          "-25/8",
+          "1",
+          "1/4"
+        ],
+        [
+          "1",
+          "3/4",
+          "1/8",
+          "-2",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "3/4",
+          "5/8",
+          "5/8",
+          "-11/4"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0",
+          "1/8",
+          "-3/16",
+          "1/16"
+        ],
+        [
+          "-1/16",
+          "5/16",
+          "-3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "1/4",
+          "0",
+          "-3/16"
+        ],
+        [
+          "-1/8",
+          "3/16",
+          "-1/4",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "1/16",
+          "3/16",
+          "1/8",
+          "1/4",
+          "-5/8"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/16",
+          "3/16",
+          "-1/8",
+          "3/16",
+          "-3/16"
+        ],
+        [
+          "-1/16",
+          "1/2",
+          "-1/8",
+          "-1/8",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "1/8",
+          "1/16"
+        ],
+        [
+          "-3/16",
+          "-1/4",
+          "-3/16",
+          "1/2",
+          "1/8"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "1/8",
+          "-3/16",
+          "3/16"
+        ]
+      ],
+      "state": [
+        0.2555857842687945,
+        0.20178573286588783,
+        0.13721303715555228,
+        0.2289426227116977,
+        0.1764728229980677
+      ],
+      "tangent": [
+        -0.020797221744534435,
+        0.01648037648853866,
+        -0.011663310063722211,
+        0.02892246287626361,
+        -0.012942307556545681
+      ],
+      "ODE_state": [
+        0.25572035460805576,
+        0.2017683073756804,
+        0.13721149750185263,
+        0.2289019811901827,
+        0.1763978593242286
+      ],
+      "ODE_tangent": [
+        -0.020836350119988144,
+        0.01647974278839139,
+        -0.01166648424895393,
+        0.02894816540838774,
+        -0.012925073827836989
+      ],
+      "ODE_evaluations": 278,
+      "state_l1_error": 0.000269140678522406,
+      "tangent_l1_error": 8.587252166552227e-05,
+      "finite_difference_l1_error": 7.53956272414591e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "51",
+          "denominator": "1024"
+        },
+        "epsilon_R": {
+          "numerator": "39",
+          "denominator": "2048"
+        },
+        "R_integral_upper": {
+          "numerator": "15",
+          "denominator": "16"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "51",
+          "denominator": "1024"
+        },
+        "tangent_l1_bound": {
+          "numerator": "1281",
+          "denominator": "16384"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": -5.898059818321144e-17,
+      "frechet_calls": 16,
+      "finite_difference_expm_calls": 32,
+      "frechet_seconds": 0.008574986999974499,
+      "ODE_seconds": 0.0058792420000486345,
+      "finite_difference_seconds": 0.009763878999990538
+    },
+    {
+      "name": "random_d10_N1",
+      "dimension": 10,
+      "steps": 1,
+      "initial": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-19/4",
+          "3/4",
+          "7/8",
+          "1/4",
+          "1/2",
+          "1/8",
+          "5/8",
+          "1/4",
+          "1",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "-25/4",
+          "3/8",
+          "1",
+          "3/4",
+          "1",
+          "5/8",
+          "7/8",
+          "1/8",
+          "1"
+        ],
+        [
+          "5/8",
+          "1",
+          "-6",
+          "7/8",
+          "7/8",
+          "7/8",
+          "1/4",
+          "5/8",
+          "1/4",
+          "5/8"
+        ],
+        [
+          "3/4",
+          "1/8",
+          "1/4",
+          "-41/8",
+          "1/4",
+          "1",
+          "3/8",
+          "1",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1/2",
+          "1/4",
+          "3/4",
+          "-21/4",
+          "1/8",
+          "1/8",
+          "7/8",
+          "1",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "7/8",
+          "1/2",
+          "5/8",
+          "1",
+          "-45/8",
+          "1/4",
+          "3/4",
+          "1/4",
+          "7/8"
+        ],
+        [
+          "3/8",
+          "1/4",
+          "1",
+          "3/4",
+          "1",
+          "7/8",
+          "-45/8",
+          "1/4",
+          "1",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "5/8",
+          "1/8",
+          "5/8",
+          "7/8",
+          "3/4",
+          "1",
+          "-11/2",
+          "5/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1/4",
+          "1",
+          "3/4",
+          "1/4",
+          "3/8",
+          "3/8",
+          "1/2",
+          "-35/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "3/4",
+          "3/4",
+          "1",
+          "1/2",
+          "3/4",
+          "1/4",
+          "1/2",
+          "-43/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-41/8",
+          "1/2",
+          "3/4",
+          "1",
+          "3/8",
+          "5/8",
+          "1/8",
+          "1",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "1",
+          "-53/8",
+          "1",
+          "5/8",
+          "1",
+          "3/4",
+          "1/2",
+          "1/2",
+          "7/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "-9/2",
+          "7/8",
+          "7/8",
+          "1/2",
+          "1/8",
+          "7/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "5/8",
+          "7/8",
+          "7/8",
+          "-39/8",
+          "5/8",
+          "3/8",
+          "3/8",
+          "3/8",
+          "1/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "1/2",
+          "3/4",
+          "-39/8",
+          "7/8",
+          "1/2",
+          "3/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "1",
+          "-5",
+          "1/2",
+          "5/8",
+          "5/8",
+          "3/4"
+        ],
+        [
+          "1",
+          "7/8",
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "-45/8",
+          "3/4",
+          "7/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "3/4",
+          "3/8",
+          "1/8",
+          "1/4",
+          "1",
+          "1",
+          "-41/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "5/8",
+          "5/8",
+          "3/8",
+          "1/2",
+          "1/4",
+          "3/8",
+          "1",
+          "3/8",
+          "-17/4",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "1",
+          "5/8",
+          "1/8",
+          "3/4",
+          "1/8",
+          "7/8",
+          "3/4",
+          "3/8",
+          "-43/8"
+        ]
+      ],
+      "R0": [
+        [
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "-1/16",
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "3/16"
+        ],
+        [
+          "0",
+          "-9/16",
+          "1/16",
+          "-1/8",
+          "1/8",
+          "3/16",
+          "0",
+          "1/8",
+          "-1/16",
+          "1/4"
+        ],
+        [
+          "1/16",
+          "-3/16",
+          "-1/2",
+          "1/16",
+          "1/16",
+          "-1/8",
+          "1/16",
+          "1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "-1/8",
+          "1/16",
+          "-1/16",
+          "1/4",
+          "1/8",
+          "0",
+          "3/16",
+          "1/16",
+          "-1/4",
+          "-1/4"
+        ],
+        [
+          "-3/16",
+          "1/4",
+          "-1/8",
+          "-3/16",
+          "-1/8",
+          "-3/16",
+          "3/16",
+          "1/8",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "-1/8",
+          "7/16",
+          "1/4",
+          "1/8",
+          "-3/16",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "1/4",
+          "1/4",
+          "1/4",
+          "-3/16",
+          "1/8",
+          "-7/16",
+          "0",
+          "-1/16",
+          "1/16"
+        ],
+        [
+          "0",
+          "-1/4",
+          "1/8",
+          "-1/4",
+          "0",
+          "0",
+          "-1/16",
+          "1/8",
+          "1/16",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "-1/16",
+          "1/4",
+          "-1/8",
+          "3/16",
+          "3/16",
+          "1/8",
+          "-3/16",
+          "-13/16",
+          "3/16"
+        ],
+        [
+          "-1/16",
+          "-3/16",
+          "1/4",
+          "-3/16",
+          "-1/16",
+          "-3/16",
+          "-1/8",
+          "-1/4",
+          "-1/4",
+          "17/16"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/4",
+          "0",
+          "1/16",
+          "-3/16",
+          "1/4",
+          "-1/16",
+          "0",
+          "3/16",
+          "1/8",
+          "-1/8"
+        ],
+        [
+          "-1/16",
+          "15/16",
+          "-1/4",
+          "-1/16",
+          "1/16",
+          "-1/8",
+          "-1/4",
+          "0",
+          "-3/16",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "1/16",
+          "-15/16",
+          "1/4",
+          "3/16",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16",
+          "-1/8",
+          "5/8",
+          "1/8",
+          "-1/8",
+          "1/16",
+          "-1/4",
+          "-1/4",
+          "-1/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "5/8",
+          "-1/8",
+          "-1/8",
+          "-3/16",
+          "1/4",
+          "-1/8"
+        ],
+        [
+          "-3/16",
+          "-1/8",
+          "3/16",
+          "-3/16",
+          "1/8",
+          "7/16",
+          "-1/16",
+          "-1/8",
+          "0",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "3/16",
+          "1/8",
+          "-1/16",
+          "1/8",
+          "3/16",
+          "-9/8",
+          "3/16",
+          "-1/8",
+          "1/4"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "0",
+          "1/4",
+          "-3/16",
+          "-1/8",
+          "1/8",
+          "-1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "1/8",
+          "1/16",
+          "1/16",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "1/16",
+          "1/4",
+          "-9/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "0",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/4",
+          "1/4",
+          "3/16",
+          "-3/8"
+        ]
+      ],
+      "state": [
+        0.09995366710071216,
+        0.07960449136908468,
+        0.10011392775319398,
+        0.1080100865232032,
+        0.11728651243087529,
+        0.09875357740788407,
+        0.08434527151031249,
+        0.10296601549193857,
+        0.11623139487142041,
+        0.09273505554137555
+      ],
+      "tangent": [
+        -0.003045133961271992,
+        -0.0031087760618055357,
+        -0.004501216645350337,
+        -0.0002030113779064332,
+        0.013834990979676352,
+        0.0033154805914770635,
+        -0.007372543115841342,
+        0.005963856436146124,
+        -0.01946736105844323,
+        0.014583714213319294
+      ],
+      "ODE_state": [
+        0.09519578439295974,
+        0.08060106013865659,
+        0.10947056909600648,
+        0.10085586264159192,
+        0.11730085824233948,
+        0.10004527181838428,
+        0.08800987402875825,
+        0.10532363561712248,
+        0.11200881624339204,
+        0.09118826778078891
+      ],
+      "ODE_tangent": [
+        -0.0012694593182355275,
+        0.001421402828461831,
+        -0.008591885801502282,
+        0.0038896484798629526,
+        0.021273452338076055,
+        0.004100057291119351,
+        -0.015993944438806945,
+        0.003917832683412434,
+        -0.01402482912249819,
+        0.005277725060110266
+      ],
+      "ODE_evaluations": 374,
+      "state_l1_error": 0.03536294595595718,
+      "tangent_l1_error": 0.04812816677012051,
+      "finite_difference_l1_error": 2.1251767435680885e-11,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "27",
+          "denominator": "32"
+        },
+        "epsilon_R": {
+          "numerator": "87",
+          "denominator": "128"
+        },
+        "R_integral_upper": {
+          "numerator": "63",
+          "denominator": "32"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "27",
+          "denominator": "32"
+        },
+        "tangent_l1_bound": {
+          "numerator": "2613",
+          "denominator": "1024"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 4.440892098500626e-16,
+      "tangent_mass_residual": -3.469446951953614e-17,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.00413251599997011,
+      "ODE_seconds": 0.010718373999964115,
+      "finite_difference_seconds": 0.004269748999945477
+    },
+    {
+      "name": "random_d10_N4",
+      "dimension": 10,
+      "steps": 4,
+      "initial": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-19/4",
+          "3/4",
+          "7/8",
+          "1/4",
+          "1/2",
+          "1/8",
+          "5/8",
+          "1/4",
+          "1",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "-25/4",
+          "3/8",
+          "1",
+          "3/4",
+          "1",
+          "5/8",
+          "7/8",
+          "1/8",
+          "1"
+        ],
+        [
+          "5/8",
+          "1",
+          "-6",
+          "7/8",
+          "7/8",
+          "7/8",
+          "1/4",
+          "5/8",
+          "1/4",
+          "5/8"
+        ],
+        [
+          "3/4",
+          "1/8",
+          "1/4",
+          "-41/8",
+          "1/4",
+          "1",
+          "3/8",
+          "1",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1/2",
+          "1/4",
+          "3/4",
+          "-21/4",
+          "1/8",
+          "1/8",
+          "7/8",
+          "1",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "7/8",
+          "1/2",
+          "5/8",
+          "1",
+          "-45/8",
+          "1/4",
+          "3/4",
+          "1/4",
+          "7/8"
+        ],
+        [
+          "3/8",
+          "1/4",
+          "1",
+          "3/4",
+          "1",
+          "7/8",
+          "-45/8",
+          "1/4",
+          "1",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "5/8",
+          "1/8",
+          "5/8",
+          "7/8",
+          "3/4",
+          "1",
+          "-11/2",
+          "5/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1/4",
+          "1",
+          "3/4",
+          "1/4",
+          "3/8",
+          "3/8",
+          "1/2",
+          "-35/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "3/4",
+          "3/4",
+          "1",
+          "1/2",
+          "3/4",
+          "1/4",
+          "1/2",
+          "-43/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-41/8",
+          "1/2",
+          "3/4",
+          "1",
+          "3/8",
+          "5/8",
+          "1/8",
+          "1",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "1",
+          "-53/8",
+          "1",
+          "5/8",
+          "1",
+          "3/4",
+          "1/2",
+          "1/2",
+          "7/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "-9/2",
+          "7/8",
+          "7/8",
+          "1/2",
+          "1/8",
+          "7/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "5/8",
+          "7/8",
+          "7/8",
+          "-39/8",
+          "5/8",
+          "3/8",
+          "3/8",
+          "3/8",
+          "1/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "1/2",
+          "3/4",
+          "-39/8",
+          "7/8",
+          "1/2",
+          "3/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "1",
+          "-5",
+          "1/2",
+          "5/8",
+          "5/8",
+          "3/4"
+        ],
+        [
+          "1",
+          "7/8",
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "-45/8",
+          "3/4",
+          "7/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "3/4",
+          "3/8",
+          "1/8",
+          "1/4",
+          "1",
+          "1",
+          "-41/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "5/8",
+          "5/8",
+          "3/8",
+          "1/2",
+          "1/4",
+          "3/8",
+          "1",
+          "3/8",
+          "-17/4",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "1",
+          "5/8",
+          "1/8",
+          "3/4",
+          "1/8",
+          "7/8",
+          "3/4",
+          "3/8",
+          "-43/8"
+        ]
+      ],
+      "R0": [
+        [
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "-1/16",
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "3/16"
+        ],
+        [
+          "0",
+          "-9/16",
+          "1/16",
+          "-1/8",
+          "1/8",
+          "3/16",
+          "0",
+          "1/8",
+          "-1/16",
+          "1/4"
+        ],
+        [
+          "1/16",
+          "-3/16",
+          "-1/2",
+          "1/16",
+          "1/16",
+          "-1/8",
+          "1/16",
+          "1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "-1/8",
+          "1/16",
+          "-1/16",
+          "1/4",
+          "1/8",
+          "0",
+          "3/16",
+          "1/16",
+          "-1/4",
+          "-1/4"
+        ],
+        [
+          "-3/16",
+          "1/4",
+          "-1/8",
+          "-3/16",
+          "-1/8",
+          "-3/16",
+          "3/16",
+          "1/8",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "-1/8",
+          "7/16",
+          "1/4",
+          "1/8",
+          "-3/16",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "1/4",
+          "1/4",
+          "1/4",
+          "-3/16",
+          "1/8",
+          "-7/16",
+          "0",
+          "-1/16",
+          "1/16"
+        ],
+        [
+          "0",
+          "-1/4",
+          "1/8",
+          "-1/4",
+          "0",
+          "0",
+          "-1/16",
+          "1/8",
+          "1/16",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "-1/16",
+          "1/4",
+          "-1/8",
+          "3/16",
+          "3/16",
+          "1/8",
+          "-3/16",
+          "-13/16",
+          "3/16"
+        ],
+        [
+          "-1/16",
+          "-3/16",
+          "1/4",
+          "-3/16",
+          "-1/16",
+          "-3/16",
+          "-1/8",
+          "-1/4",
+          "-1/4",
+          "17/16"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/4",
+          "0",
+          "1/16",
+          "-3/16",
+          "1/4",
+          "-1/16",
+          "0",
+          "3/16",
+          "1/8",
+          "-1/8"
+        ],
+        [
+          "-1/16",
+          "15/16",
+          "-1/4",
+          "-1/16",
+          "1/16",
+          "-1/8",
+          "-1/4",
+          "0",
+          "-3/16",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "1/16",
+          "-15/16",
+          "1/4",
+          "3/16",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16",
+          "-1/8",
+          "5/8",
+          "1/8",
+          "-1/8",
+          "1/16",
+          "-1/4",
+          "-1/4",
+          "-1/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "5/8",
+          "-1/8",
+          "-1/8",
+          "-3/16",
+          "1/4",
+          "-1/8"
+        ],
+        [
+          "-3/16",
+          "-1/8",
+          "3/16",
+          "-3/16",
+          "1/8",
+          "7/16",
+          "-1/16",
+          "-1/8",
+          "0",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "3/16",
+          "1/8",
+          "-1/16",
+          "1/8",
+          "3/16",
+          "-9/8",
+          "3/16",
+          "-1/8",
+          "1/4"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "0",
+          "1/4",
+          "-3/16",
+          "-1/8",
+          "1/8",
+          "-1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "1/8",
+          "1/16",
+          "1/16",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "1/16",
+          "1/4",
+          "-9/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "0",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/4",
+          "1/4",
+          "3/16",
+          "-3/8"
+        ]
+      ],
+      "state": [
+        0.09555459679670712,
+        0.0805399097416759,
+        0.10871079843644076,
+        0.10142741210587772,
+        0.11733919944833983,
+        0.09996254888979443,
+        0.08771019454927416,
+        0.10513724168711255,
+        0.11230522483359276,
+        0.09131287351118467
+      ],
+      "tangent": [
+        -0.0013911312965107234,
+        0.00102301490465099,
+        -0.008305496679627102,
+        0.003582845853057844,
+        0.020640971206328067,
+        0.004030206928730026,
+        -0.015345311556007022,
+        0.004121858191728693,
+        -0.014396406466702052,
+        0.006039448914351263
+      ],
+      "ODE_state": [
+        0.09519578439295974,
+        0.08060106013865659,
+        0.10947056909600648,
+        0.10085586264159192,
+        0.11730085824233948,
+        0.10004527181838428,
+        0.08800987402875825,
+        0.10532363561712248,
+        0.11200881624339204,
+        0.09118826778078891
+      ],
+      "ODE_tangent": [
+        -0.0012694593182355275,
+        0.001421402828461831,
+        -0.008591885801502282,
+        0.0038896484798629526,
+        0.021273452338076055,
+        0.004100057291119351,
+        -0.015993944438806945,
+        0.003917832683412434,
+        -0.01402482912249819,
+        0.005277725060110266
+      ],
+      "ODE_evaluations": 374,
+      "state_l1_error": 0.0027794347892602933,
+      "tangent_l1_error": 0.0038015427344646807,
+      "finite_difference_l1_error": 8.178829141725075e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "27",
+          "denominator": "128"
+        },
+        "epsilon_R": {
+          "numerator": "87",
+          "denominator": "512"
+        },
+        "R_integral_upper": {
+          "numerator": "63",
+          "denominator": "32"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "27",
+          "denominator": "128"
+        },
+        "tangent_l1_bound": {
+          "numerator": "2613",
+          "denominator": "4096"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -1.1102230246251565e-16,
+      "tangent_mass_residual": -1.8214596497756474e-17,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.008547657999997682,
+      "ODE_seconds": 0.009531716000026336,
+      "finite_difference_seconds": 0.00893960700000207
+    },
+    {
+      "name": "random_d10_N16",
+      "dimension": 10,
+      "steps": 16,
+      "initial": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "initial_tangent": [
+        "1/8",
+        "-1/8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-19/4",
+          "3/4",
+          "7/8",
+          "1/4",
+          "1/2",
+          "1/8",
+          "5/8",
+          "1/4",
+          "1",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "-25/4",
+          "3/8",
+          "1",
+          "3/4",
+          "1",
+          "5/8",
+          "7/8",
+          "1/8",
+          "1"
+        ],
+        [
+          "5/8",
+          "1",
+          "-6",
+          "7/8",
+          "7/8",
+          "7/8",
+          "1/4",
+          "5/8",
+          "1/4",
+          "5/8"
+        ],
+        [
+          "3/4",
+          "1/8",
+          "1/4",
+          "-41/8",
+          "1/4",
+          "1",
+          "3/8",
+          "1",
+          "3/4",
+          "5/8"
+        ],
+        [
+          "7/8",
+          "1/2",
+          "1/4",
+          "3/4",
+          "-21/4",
+          "1/8",
+          "1/8",
+          "7/8",
+          "1",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "7/8",
+          "1/2",
+          "5/8",
+          "1",
+          "-45/8",
+          "1/4",
+          "3/4",
+          "1/4",
+          "7/8"
+        ],
+        [
+          "3/8",
+          "1/4",
+          "1",
+          "3/4",
+          "1",
+          "7/8",
+          "-45/8",
+          "1/4",
+          "1",
+          "1/8"
+        ],
+        [
+          "1/2",
+          "5/8",
+          "1/8",
+          "5/8",
+          "7/8",
+          "3/4",
+          "1",
+          "-11/2",
+          "5/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "1/4",
+          "1",
+          "3/4",
+          "1/4",
+          "3/8",
+          "3/8",
+          "1/2",
+          "-35/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "3/4",
+          "3/4",
+          "1",
+          "1/2",
+          "3/4",
+          "1/4",
+          "1/2",
+          "-43/8"
+        ]
+      ],
+      "Q1": [
+        [
+          "-41/8",
+          "1/2",
+          "3/4",
+          "1",
+          "3/8",
+          "5/8",
+          "1/8",
+          "1",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "1",
+          "-53/8",
+          "1",
+          "5/8",
+          "1",
+          "3/4",
+          "1/2",
+          "1/2",
+          "7/8",
+          "3/8"
+        ],
+        [
+          "1/2",
+          "3/8",
+          "-9/2",
+          "7/8",
+          "7/8",
+          "1/2",
+          "1/8",
+          "7/8",
+          "1/8",
+          "1/4"
+        ],
+        [
+          "5/8",
+          "7/8",
+          "7/8",
+          "-39/8",
+          "5/8",
+          "3/8",
+          "3/8",
+          "3/8",
+          "1/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "1/4",
+          "1/2",
+          "3/4",
+          "-39/8",
+          "7/8",
+          "1/2",
+          "3/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "1",
+          "-5",
+          "1/2",
+          "5/8",
+          "5/8",
+          "3/4"
+        ],
+        [
+          "1",
+          "7/8",
+          "1/8",
+          "1/8",
+          "7/8",
+          "3/8",
+          "-45/8",
+          "3/4",
+          "7/8",
+          "5/8"
+        ],
+        [
+          "1/8",
+          "3/4",
+          "3/8",
+          "1/8",
+          "1/4",
+          "1",
+          "1",
+          "-41/8",
+          "5/8",
+          "7/8"
+        ],
+        [
+          "5/8",
+          "5/8",
+          "3/8",
+          "1/2",
+          "1/4",
+          "3/8",
+          "1",
+          "3/8",
+          "-17/4",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "1",
+          "5/8",
+          "1/8",
+          "3/4",
+          "1/8",
+          "7/8",
+          "3/4",
+          "3/8",
+          "-43/8"
+        ]
+      ],
+      "R0": [
+        [
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "-1/16",
+          "-1/8",
+          "1/16",
+          "1/8",
+          "-1/8",
+          "3/16"
+        ],
+        [
+          "0",
+          "-9/16",
+          "1/16",
+          "-1/8",
+          "1/8",
+          "3/16",
+          "0",
+          "1/8",
+          "-1/16",
+          "1/4"
+        ],
+        [
+          "1/16",
+          "-3/16",
+          "-1/2",
+          "1/16",
+          "1/16",
+          "-1/8",
+          "1/16",
+          "1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "-1/8",
+          "1/16",
+          "-1/16",
+          "1/4",
+          "1/8",
+          "0",
+          "3/16",
+          "1/16",
+          "-1/4",
+          "-1/4"
+        ],
+        [
+          "-3/16",
+          "1/4",
+          "-1/8",
+          "-3/16",
+          "-1/8",
+          "-3/16",
+          "3/16",
+          "1/8",
+          "1/16",
+          "3/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "-1/16",
+          "1/8",
+          "-1/8",
+          "7/16",
+          "1/4",
+          "1/8",
+          "-3/16",
+          "-3/16"
+        ],
+        [
+          "-1/4",
+          "1/4",
+          "1/4",
+          "1/4",
+          "-3/16",
+          "1/8",
+          "-7/16",
+          "0",
+          "-1/16",
+          "1/16"
+        ],
+        [
+          "0",
+          "-1/4",
+          "1/8",
+          "-1/4",
+          "0",
+          "0",
+          "-1/16",
+          "1/8",
+          "1/16",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "-1/16",
+          "1/4",
+          "-1/8",
+          "3/16",
+          "3/16",
+          "1/8",
+          "-3/16",
+          "-13/16",
+          "3/16"
+        ],
+        [
+          "-1/16",
+          "-3/16",
+          "1/4",
+          "-3/16",
+          "-1/16",
+          "-3/16",
+          "-1/8",
+          "-1/4",
+          "-1/4",
+          "17/16"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/4",
+          "0",
+          "1/16",
+          "-3/16",
+          "1/4",
+          "-1/16",
+          "0",
+          "3/16",
+          "1/8",
+          "-1/8"
+        ],
+        [
+          "-1/16",
+          "15/16",
+          "-1/4",
+          "-1/16",
+          "1/16",
+          "-1/8",
+          "-1/4",
+          "0",
+          "-3/16",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "1/16",
+          "-15/16",
+          "1/4",
+          "3/16",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/16",
+          "0"
+        ],
+        [
+          "3/16",
+          "-3/16",
+          "-1/8",
+          "5/8",
+          "1/8",
+          "-1/8",
+          "1/16",
+          "-1/4",
+          "-1/4",
+          "-1/16"
+        ],
+        [
+          "-1/8",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "5/8",
+          "-1/8",
+          "-1/8",
+          "-3/16",
+          "1/4",
+          "-1/8"
+        ],
+        [
+          "-3/16",
+          "-1/8",
+          "3/16",
+          "-3/16",
+          "1/8",
+          "7/16",
+          "-1/16",
+          "-1/8",
+          "0",
+          "-1/16"
+        ],
+        [
+          "1/4",
+          "3/16",
+          "1/8",
+          "-1/16",
+          "1/8",
+          "3/16",
+          "-9/8",
+          "3/16",
+          "-1/8",
+          "1/4"
+        ],
+        [
+          "-3/16",
+          "1/16",
+          "0",
+          "1/4",
+          "-3/16",
+          "-1/8",
+          "1/8",
+          "-1/4",
+          "3/16",
+          "1/8"
+        ],
+        [
+          "1/8",
+          "1/16",
+          "1/16",
+          "-1/4",
+          "1/8",
+          "-1/16",
+          "1/16",
+          "1/4",
+          "-9/16",
+          "3/16"
+        ],
+        [
+          "1/16",
+          "-1/8",
+          "0",
+          "1/16",
+          "0",
+          "3/16",
+          "-1/4",
+          "1/4",
+          "3/16",
+          "-3/8"
+        ]
+      ],
+      "state": [
+        0.09521856225541092,
+        0.08059719782039122,
+        0.10942214949960125,
+        0.10089223621656809,
+        0.11730351207857646,
+        0.10004009701349421,
+        0.08799070900521247,
+        0.1053118115513868,
+        0.11202752243267976,
+        0.09119620212667887
+      ],
+      "tangent": [
+        -0.0012771443139269016,
+        0.0013956949821780334,
+        -0.008573849381149376,
+        0.003870315245975225,
+        0.02123300839355937,
+        0.004095707431267626,
+        -0.015952863022177435,
+        0.003930943800553654,
+        -0.014048185320268086,
+        0.005326372183987832
+      ],
+      "ODE_state": [
+        0.09519578439295974,
+        0.08060106013865659,
+        0.10947056909600648,
+        0.10085586264159192,
+        0.11730085824233948,
+        0.10004527181838428,
+        0.08800987402875825,
+        0.10532363561712248,
+        0.11200881624339204,
+        0.09118826778078891
+      ],
+      "ODE_tangent": [
+        -0.0012694593182355275,
+        0.001421402828461831,
+        -0.008591885801502282,
+        0.0038896484798629526,
+        0.021273452338076055,
+        0.004100057291119351,
+        -0.015993944438806945,
+        0.003917832683412434,
+        -0.01402482912249819,
+        0.005277725060110266
+      ],
+      "ODE_evaluations": 374,
+      "state_l1_error": 0.00017689161768413841,
+      "tangent_l1_error": 0.00024175215600240742,
+      "finite_difference_l1_error": 5.726143517681415e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "27",
+          "denominator": "512"
+        },
+        "epsilon_R": {
+          "numerator": "87",
+          "denominator": "2048"
+        },
+        "R_integral_upper": {
+          "numerator": "63",
+          "denominator": "32"
+        },
+        "initial_tangent_l1": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "state_l1_bound": {
+          "numerator": "27",
+          "denominator": "512"
+        },
+        "tangent_l1_bound": {
+          "numerator": "2613",
+          "denominator": "16384"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": -5.637851296924623e-17,
+      "frechet_calls": 16,
+      "finite_difference_expm_calls": 32,
+      "frechet_seconds": 0.025212145000011787,
+      "ODE_seconds": 0.009460642000021835,
+      "finite_difference_seconds": 0.03557371800002329
+    },
+    {
+      "name": "counter_varying_Q",
+      "dimension": 2,
+      "steps": 1,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-3",
+          "3"
+        ],
+        [
+          "6",
+          "-6"
+        ]
+      ],
+      "R0": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "state": [
+        0.664815167243626,
+        0.3351848327563736
+      ],
+      "tangent": [
+        -0.06832583020969082,
+        0.06832583020969087
+      ],
+      "ODE_state": [
+        0.6648151672436269,
+        0.3351848327563732
+      ],
+      "ODE_tangent": [
+        -0.051891201320372116,
+        0.051891201320372116
+      ],
+      "ODE_evaluations": 314,
+      "state_l1_error": 1.3322676295501878e-15,
+      "tangent_l1_error": 0.03286925777863746,
+      "finite_difference_l1_error": 3.638020440455136e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "2"
+        },
+        "epsilon_R": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "R_integral_upper": {
+          "numerator": "3",
+          "denominator": "4"
+        },
+        "initial_tangent_l1": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "2"
+        },
+        "tangent_l1_bound": {
+          "numerator": "9",
+          "denominator": "8"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -4.440892098500626e-16,
+      "tangent_mass_residual": 4.163336342344337e-17,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.0006472260000123242,
+      "ODE_seconds": 0.0065837900000360605,
+      "finite_difference_seconds": 0.0003277229999980591,
+      "high_precision": {
+        "state": [
+          "0.66481516724362628225064281095217824537141012208237144496226421864443825528191027477223374",
+          "0.33518483275637371774935718904782175462858987791762855503773578135556174471808972522776626"
+        ],
+        "tangent": [
+          "-0.0518912013203713391488526439744714842614871309424267487980969140846624805366234655307336267",
+          "0.0518912013203713391488526439744714842614871309424267487980969140846624805366234655307336267"
+        ],
+        "state_error": "0.000000000000000388578058618804789148271083831787109375",
+        "tangent_error": "0.0328692577786390119835433212044653558229720500658300961538061718306750389267530689385327467"
+      },
+      "high_precision_seconds": 0.0999298159999853,
+      "counterexample": {
+        "Q_commutator_norm": "0",
+        "Q_R_commutator_norm": "5/2"
+      }
+    },
+    {
+      "name": "counter_varying_R",
+      "dimension": 2,
+      "steps": 1,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "state": [
+        0.6491001292396893,
+        0.3508998707603107
+      ],
+      "tangent": [
+        -0.060478190966091395,
+        0.060478190966091395
+      ],
+      "ODE_state": [
+        0.6491001292396824,
+        0.3508998707603177
+      ],
+      "ODE_tangent": [
+        -0.08201975591633857,
+        0.08201975591633857
+      ],
+      "ODE_evaluations": 158,
+      "state_l1_error": 1.3877787807814457e-14,
+      "tangent_l1_error": 0.04308312990049436,
+      "finite_difference_l1_error": 3.637978807091713e-12,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "epsilon_R": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "R_integral_upper": {
+          "numerator": "3",
+          "denominator": "8"
+        },
+        "initial_tangent_l1": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "state_l1_bound": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "tangent_l1_bound": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 1,
+      "finite_difference_expm_calls": 2,
+      "frechet_seconds": 0.0006557119999683891,
+      "ODE_seconds": 0.0033897280000019236,
+      "finite_difference_seconds": 0.00030333099999779733,
+      "high_precision": {
+        "state": [
+          "0.64910012923968927720279705179321698378858482110378702214185931809835281711352488520111721",
+          "0.35089987076031072279720294820678301621141517889621297785814068190164718288647511479888279"
+        ],
+        "tangent": [
+          "-0.0820197559163359522552447970155337278640373006437440991991847488130713850808652227279316976",
+          "0.0820197559163359522552447970155337278640373006437440991991847488130713850808652227279316976"
+        ],
+        "state_error": "0.000000000000000033799983112699312577022363438847113455716281363803294365772950229597765579517836899040919",
+        "tangent_error": "0.0430831299004891135157664734832072933954206019588749171483694976261427701617304454558633953"
+      },
+      "high_precision_seconds": 0.03822228100000302,
+      "counterexample": {
+        "Q_commutator_norm": "0",
+        "Q_R_commutator_norm": "5/2"
+      }
+    },
+    {
+      "name": "constant_exact",
+      "dimension": 2,
+      "steps": 4,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "R0": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "R1": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "state": [
+        0.6491001292396891,
+        0.35089987076031065
+      ],
+      "tangent": [
+        -0.12095638193218278,
+        0.12095638193218278
+      ],
+      "ODE_state": [
+        0.6491001292396866,
+        0.3508998707603135
+      ],
+      "ODE_tangent": [
+        -0.12095638193218207,
+        0.12095638193218207
+      ],
+      "ODE_evaluations": 170,
+      "state_l1_error": 5.2735593669694936e-15,
+      "tangent_l1_error": 1.4155343563970746e-15,
+      "finite_difference_l1_error": 2.7255975254547593e-13,
+      "raw_tangent_error_within_time_budget": false,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "epsilon_R": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "R_integral_upper": {
+          "numerator": "3",
+          "denominator": "4"
+        },
+        "initial_tangent_l1": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "state_l1_bound": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "tangent_l1_bound": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "symmetric_parameter_radius": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": -2.220446049250313e-16,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.0013152379999610275,
+      "ODE_seconds": 0.003814552999983789,
+      "finite_difference_seconds": 0.0007489570000416279,
+      "high_precision": {
+        "state": [
+          "0.64910012923968927720279705179321698378858482110378702214185931809835281711352488520111721",
+          "0.35089987076031072279720294820678301621141517889621297785814068190164718288647511479888279"
+        ],
+        "tangent": [
+          "-0.120956381932182803811188657038909004284180338210115918436481387225401834136723320309473819",
+          "0.120956381932182803811188657038909004284180338210115918436481387225401834136723320309473819"
+        ],
+        "state_error": "0.000000000000000277555756156289135105907917022705078124999999999999999999999999999999999999938636331683778",
+        "tangent_error": "0.0000000000000000533885066886110111944938443800335130868729627744508036682734466406189476376049449232972513"
+      },
+      "high_precision_seconds": 0.033714504999977635
+    },
+    {
+      "name": "zero_direction",
+      "dimension": 2,
+      "steps": 4,
+      "initial": [
+        "1/2",
+        "1/2"
+      ],
+      "initial_tangent": [
+        "0",
+        "0"
+      ],
+      "Q0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "2",
+          "-2"
+        ]
+      ],
+      "Q1": [
+        [
+          "-3",
+          "3"
+        ],
+        [
+          "6",
+          "-6"
+        ]
+      ],
+      "R0": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "R1": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "state": [
+        0.6648151672436263,
+        0.33518483275637373
+      ],
+      "tangent": [
+        0.0,
+        0.0
+      ],
+      "ODE_state": [
+        0.6648151672436208,
+        0.3351848327563795
+      ],
+      "ODE_tangent": [
+        0.0,
+        0.0
+      ],
+      "ODE_evaluations": 326,
+      "state_l1_error": 1.1324274851176597e-14,
+      "tangent_l1_error": 0.0,
+      "finite_difference_l1_error": 0.0,
+      "raw_tangent_error_within_time_budget": true,
+      "error_budget_exact": {
+        "epsilon_Q": {
+          "numerator": "3",
+          "denominator": "8"
+        },
+        "epsilon_R": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "R_integral_upper": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "initial_tangent_l1": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "state_l1_bound": {
+          "numerator": "3",
+          "denominator": "8"
+        },
+        "tangent_l1_bound": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "symmetric_parameter_radius": null,
+        "direction_status": "locally two-sided feasible (unbounded if radius is null)",
+        "scope": "exact-arithmetic time-freezing error; floating evaluation errors excluded"
+      },
+      "numeric_allowance_separate": 2e-11,
+      "state_mass_residual": 0.0,
+      "tangent_mass_residual": 0.0,
+      "frechet_calls": 4,
+      "finite_difference_expm_calls": 8,
+      "frechet_seconds": 0.0013045690000126342,
+      "ODE_seconds": 0.006436331000031714,
+      "finite_difference_seconds": 0.0007666050000239011,
+      "high_precision": {
+        "state": [
+          "0.66481516724362628225064281095217824537141012208237144496226421864443825528191027477223374",
+          "0.33518483275637371774935718904782175462858987791762855503773578135556174471808972522776626"
+        ],
+        "tangent": [
+          "0.0",
+          "0.0"
+        ],
+        "state_error": "0.000000000000000055511151231257827021181583404541015625",
+        "tangent_error": "0.0"
+      },
+      "high_precision_seconds": 0.03730422500001396
+    }
+  ],
+  "rejections": [
+    {
+      "case": 0,
+      "reason": "matrix rows must sum exactly to zero; no diagonal repair"
+    },
+    {
+      "case": 1,
+      "reason": "Q off-diagonal rates must be nonnegative"
+    },
+    {
+      "case": 2,
+      "reason": "matrix rows must sum exactly to zero; no diagonal repair"
+    },
+    {
+      "case": 3,
+      "reason": "immutable square matrices of equal dimension required"
+    },
+    {
+      "case": 4,
+      "reason": "dimension must be in [2, 16]"
+    },
+    {
+      "case": 5,
+      "reason": "positive exact T and fixed integer N in [1, 128] required"
+    },
+    {
+      "case": 6,
+      "reason": "exact Fraction within the 128-bit input profile required"
+    },
+    {
+      "case": 7,
+      "reason": "positive exact T and fixed integer N in [1, 128] required"
+    },
+    {
+      "case": 8,
+      "reason": "positive exact T and fixed integer N in [1, 128] required"
+    },
+    {
+      "case": 9,
+      "reason": "positive exact T and fixed integer N in [1, 128] required"
+    },
+    {
+      "case": 10,
+      "reason": "exact Fraction within the 128-bit input profile required"
+    },
+    {
+      "case": 11,
+      "reason": "per-step scaled endpoint norm exceeds 32"
+    },
+    {
+      "case": 12,
+      "reason": "prior must be a probability and tangent must sum exactly to zero"
+    },
+    {
+      "case": 13,
+      "reason": "prior must be a probability and tangent must sum exactly to zero"
+    },
+    {
+      "case": 14,
+      "reason": "prior must be a probability and tangent must sum exactly to zero"
+    },
+    {
+      "case": 15,
+      "reason": "exact Fraction within the 128-bit input profile required"
+    },
+    {
+      "case": 16,
+      "reason": "positive exact T and fixed integer N in [1, 128] required"
+    }
+  ],
+  "source_sha256": {
+    "flow.py": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+    "sensitivity.py": "596a722eefd14e598a4e1eef93db54af6caf0509fb4d3b36598739cbb74a27cd",
+    "qualify_sensitivity.py": "e34a86932ef5f5d6ffff0320682e5f5b241ab0d563ec483e68ab4addf52b0242",
+    "SENSITIVITY_PROTOCOL.json": "46f8f6e0bdbf3c6820321854bcbe565bf6c27d91b1f71f73eff88a621788e172"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "elapsed_seconds": 0.6315025839999748,
+  "cpu_seconds": 0.611430139,
+  "scope": "Fixed N and T, external affine conservative Q and R. Exact rational time-freezing budget excludes floating evaluation error. No autograd, adaptive-grid differentiation or training-speed claim."
+}

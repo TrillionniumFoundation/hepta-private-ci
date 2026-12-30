@@ -27,6 +27,13 @@ SEQUENCE_FILES = [
     "tools/hcsn/time_ordered_flow_20261230/SEQUENCE_PROTOCOL.json",
 ]
 
+SENSITIVITY_FILES = [
+    "tools/hcsn/time_ordered_flow_20261230/flow.py",
+    "tools/hcsn/time_ordered_flow_20261230/sensitivity.py",
+    "tools/hcsn/time_ordered_flow_20261230/qualify_sensitivity.py",
+    "tools/hcsn/time_ordered_flow_20261230/SENSITIVITY_PROTOCOL.json",
+]
+
 CORE_STAGES = [
     ("time_flow", "tools.hcsn.time_ordered_flow_20261230.qualify", "time_flow.json"),
     ("resolvent", "tools.hcsn.resolvent_flow_20261230.verify", "resolvent.json"),
@@ -35,6 +42,10 @@ CORE_STAGES = [
 
 SEQUENCE_STAGES = [
     ("sequence", "tools.hcsn.time_ordered_flow_20261230.qualify_sequence", "sequence.json"),
+]
+
+SENSITIVITY_STAGES = [
+    ("sensitivity", "tools.hcsn.time_ordered_flow_20261230.qualify_sensitivity", "sensitivity.json"),
 ]
 
 DRIVER = '''import base64, hashlib, io, json, os, pathlib, platform, subprocess, sys, time, zipfile
@@ -83,11 +94,13 @@ raise SystemExit(not summary["all_succeeded"])
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", choices=("core", "sequence"), default="core")
+    parser.add_argument("--suite", choices=("core", "sequence", "sensitivity"), default="core")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
-    files = FILES if args.suite == "core" else SEQUENCE_FILES
-    stages = CORE_STAGES if args.suite == "core" else SEQUENCE_STAGES
+    files = {"core": FILES, "sequence": SEQUENCE_FILES,
+             "sensitivity": SENSITIVITY_FILES}[args.suite]
+    stages = {"core": CORE_STAGES, "sequence": SEQUENCE_STAGES,
+              "sensitivity": SENSITIVITY_STAGES}[args.suite]
     buffer, manifest = io.BytesIO(), {}
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in files:

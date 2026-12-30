@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   numerical:
-    name: HCSN numerical modules and interval continuation
+    name: HCSN numerical modules, continuation and sensitivities
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -92,6 +92,9 @@ jobs:
             tools/hcsn/time_ordered_flow_20261230/sequence.py \
             tools/hcsn/time_ordered_flow_20261230/qualify_sequence.py \
             tools/hcsn/time_ordered_flow_20261230/SEQUENCE_PROTOCOL.json \
+            tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
+            tools/hcsn/time_ordered_flow_20261230/qualify_sensitivity.py \
+            tools/hcsn/time_ordered_flow_20261230/SENSITIVITY_PROTOCOL.json \
             tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py \
             tools/hcsn/rollover_oracle_20261228/oracle.py \
             tools/hcsn/theta_memory_20261229/memory.py \
@@ -144,6 +147,14 @@ jobs:
           python -B -m tools.hcsn.time_ordered_flow_20261230.qualify_sequence \
             --output "$HCSN_RESULTS/sequence.json" \
             2>&1 | tee "$HCSN_RESULTS/sequence.log"
+
+      - name: Qualify fixed grid directional sensitivities
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.time_ordered_flow_20261230.qualify_sensitivity \
+            --output "$HCSN_RESULTS/sensitivity.json" \
+            2>&1 | tee "$HCSN_RESULTS/sensitivity.log"
 
       - name: Preserve results and failure output
         if: always()

@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.hcsn.sensitivity-cloud-verification.v1",
+  "request_id": "hcsn-fbd3-sensitivity-20261230-v1",
+  "sources": [
+    {
+      "path": "tools/hcsn/time_ordered_flow_20261230/SENSITIVITY_PROTOCOL.json",
+      "sha256": "46f8f6e0bdbf3c6820321854bcbe565bf6c27d91b1f71f73eff88a621788e172",
+      "bytes": 1354,
+      "matches_local": true
+    },
+    {
+      "path": "tools/hcsn/time_ordered_flow_20261230/flow.py",
+      "sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+      "bytes": 9866,
+      "matches_local": true
+    },
+    {
+      "path": "tools/hcsn/time_ordered_flow_20261230/qualify_sensitivity.py",
+      "sha256": "e34a86932ef5f5d6ffff0320682e5f5b241ab0d563ec483e68ab4addf52b0242",
+      "bytes": 12505,
+      "matches_local": true
+    },
+    {
+      "path": "tools/hcsn/time_ordered_flow_20261230/sensitivity.py",
+      "sha256": "596a722eefd14e598a4e1eef93db54af6caf0509fb4d3b36598739cbb74a27cd",
+      "bytes": 5681,
+      "matches_local": true
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "result_summary.json",
+      "bytes": 674,
+      "sha256": "2646673d55598b1c5616913d47a2b4292ddaa06c1ebb9275882bb06f79b52b28",
+      "verified": true
+    },
+    {
+      "name": "sensitivity.json",
+      "bytes": 98971,
+      "sha256": "848ef25c5e3bf4919adb4a3b4465416e1446aac542a0b3c22196e59d79c31807",
+      "verified": true
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 676,
+      "sha256": "d7dac9205df12915c14de9fd22bd5171a353a59fe8b7bd7274c1a644f1d66db3",
+      "verified": true
+    }
+  ],
+  "all_artifacts_verified": true,
+  "checks": 133,
+  "all_passed": true,
+  "rejection_checks": 17,
+  "protocol_identical": true,
+  "paired_cases": [
+    {
+      "name": "random_d2_N1",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 0.0
+    },
+    {
+      "name": "random_d2_N4",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 5.551115123125783e-17,
+      "maximum_tangent_coordinate_difference": 0.0
+    },
+    {
+      "name": "random_d2_N16",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 1.1102230246251565e-16,
+      "maximum_tangent_coordinate_difference": 5.551115123125783e-17
+    },
+    {
+      "name": "random_d3_N1",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 5.551115123125783e-17,
+      "maximum_tangent_coordinate_difference": 6.938893903907228e-18
+    },
+    {
+      "name": "random_d3_N4",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 0.0
+    },
+    {
+      "name": "random_d3_N16",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 0.0
+    },
+    {
+      "name": "random_d5_N1",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 2.7755575615628914e-17,
+      "maximum_tangent_coordinate_difference": 6.938893903907228e-18
+    },
+    {
+      "name": "random_d5_N4",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 6.938893903907228e-18
+    },
+    {
+      "name": "random_d5_N16",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 3.469446951953614e-18
+    },
+    {
+      "name": "random_d10_N1",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 4.163336342344337e-17,
+      "maximum_tangent_coordinate_difference": 5.285485590866834e-18
+    },
+    {
+      "name": "random_d10_N4",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 1.3877787807814457e-17,
+      "maximum_tangent_coordinate_difference": 2.6020852139652106e-18
+    },
+    {
+      "name": "random_d10_N16",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 5.551115123125783e-17,
+      "maximum_tangent_coordinate_difference": 3.469446951953614e-18
+    },
+    {
+      "name": "counter_varying_Q",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 5.551115123125783e-17
+    },
+    {
+      "name": "counter_varying_R",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 1.1102230246251565e-16,
+      "maximum_tangent_coordinate_difference": 2.0816681711721685e-17
+    },
+    {
+      "name": "constant_exact",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 0.0
+    },
+    {
+      "name": "zero_direction",
+      "exact_inputs_and_budget_identical": true,
+      "maximum_state_coordinate_difference": 0.0,
+      "maximum_tangent_coordinate_difference": 0.0
+    }
+  ],
+  "cloud_environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "qualification_seconds": 0.6315025839999748,
+  "driver_seconds": 1.6454389470000024,
+  "owned_runtime_released": true,
+  "scope": "The exact time-freezing budgets agree; floating result differences are descriptive and are not a directed floating-gradient enclosure."
+}
