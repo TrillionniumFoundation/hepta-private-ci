@@ -1,0 +1,345 @@
+{
+  "accounting_bytes": {
+    "exact_trace_max": 51968,
+    "input_512": 28672,
+    "output": 56,
+    "plan": 6312,
+    "state": 3592,
+    "static_native_peak_and_sum": 112,
+    "transformer_attention_512": 6291456,
+    "transformer_parameters": 129632
+  },
+  "environment": {
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "cpu": "x86_64",
+    "flags": [
+      "-O3",
+      "-fPIC",
+      "-shared",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno"
+    ],
+    "numpy": "2.3.5",
+    "openblas_threads": "1",
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "first_kernel_build_load_ns": 262894593,
+  "numeric": {
+    "exact_hia": {
+      "correct": 648,
+      "median_ns": 129164,
+      "median_ns_per_700": 109590777,
+      "p95_ns": 291832,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        109590777,
+        114539450,
+        106857308
+      ]
+    },
+    "fast_hia": {
+      "correct": 648,
+      "median_ns": 60331,
+      "median_ns_per_700": 51505608,
+      "p95_ns": 154670,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        50038910,
+        51827691,
+        51505608
+      ]
+    },
+    "online_hia": {
+      "correct": 648,
+      "median_ns": 5727868,
+      "median_ns_per_700": 4325953521,
+      "p95_ns": 10844492,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        4322113859,
+        4325953521,
+        4342349255
+      ]
+    },
+    "static_c": {
+      "correct": 657,
+      "median_ns": 8117,
+      "median_ns_per_700": 7863440,
+      "p95_ns": 15267,
+      "predicted_sha256": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "total_ns": [
+        7315226,
+        8196766,
+        7863440
+      ]
+    },
+    "static_numpy": {
+      "correct": 657,
+      "median_ns": 25600,
+      "median_ns_per_700": 22279427,
+      "p95_ns": 57232,
+      "predicted_sha256": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "total_ns": [
+        20457796,
+        22279427,
+        23305333
+      ]
+    },
+    "transformer": {
+      "correct": 642,
+      "median_ns": 126833,
+      "median_ns_per_700": 109882367,
+      "p95_ns": 312860,
+      "predicted_sha256": "067421c9b5b6d19aa116add01fcc06b0f7fb0ab18fba9e809f3b6d548726038e",
+      "total_ns": [
+        105330917,
+        109882367,
+        115243048
+      ]
+    }
+  },
+  "passes": 3,
+  "plan": "63b682775396ddc33735b206ec8e3568f7694c7693cfd4c9ed634275bef746ba",
+  "real_rows": 700,
+  "real_tokens": 6414,
+  "representative_memory": {
+    "n": 9,
+    "numeric_bytes": {
+      "exact_hia": [
+        45856,
+        45904
+      ],
+      "fast_hia": [
+        4512,
+        4512
+      ],
+      "online_hia": [
+        41331,
+        41331
+      ],
+      "static_c": [
+        576,
+        576
+      ],
+      "static_numpy": [
+        2928,
+        2928
+      ],
+      "transformer": [
+        20552,
+        20552
+      ]
+    },
+    "text_bytes": {
+      "exact_hia": [
+        46504,
+        46408
+      ],
+      "fast_hia": [
+        7560,
+        7512
+      ],
+      "online_hia": [
+        41541,
+        41639
+      ],
+      "static_c": [
+        1688,
+        1688
+      ],
+      "static_numpy": [
+        3528,
+        3528
+      ],
+      "transformer": [
+        21152,
+        21152
+      ]
+    }
+  },
+  "source": {
+    "check.py": "3370dd7752865fe9c23eea353f568ca5ba23fcdf4921b2ec311b7d7291573aea",
+    "fast.py": "c87e3689fa22ff9425fb36424e1c8bfdabac77e9d22b9b8e253bf7128f466a2e",
+    "measure.py": "92c00c9621142f9e553ca004210fc3e7d48be18929314683269500984a39a44a",
+    "stream.c": "d47d938f9f5c799128e15d9b87ee5517a9cd3e07c91e3979dad44d29cc10d095"
+  },
+  "stream_profile": "c5fe4c23d18a13ff498ab438569e58f38553efbbdc418b45e2f9dfd1124b0be2",
+  "synthetic_512": {
+    "exact_hia": {
+      "median_ns": 4344372,
+      "ns": [
+        6705340,
+        4112527,
+        4132596,
+        4694141,
+        4344372
+      ],
+      "p95_ns": 6705340,
+      "traced_bytes": [
+        119955,
+        119835
+      ]
+    },
+    "fast_hia": {
+      "median_ns": 2999237,
+      "ns": [
+        4076831,
+        2556239,
+        2999237,
+        3268189,
+        2823995
+      ],
+      "p95_ns": 4076831,
+      "traced_bytes": [
+        4588,
+        4540
+      ]
+    },
+    "online_hia": {
+      "median_ns": 319539043,
+      "ns": [
+        324417790,
+        315714639,
+        321485678,
+        319539043,
+        317203331
+      ],
+      "p95_ns": 324417790,
+      "traced_bytes": [
+        41706,
+        41412
+      ]
+    },
+    "static_c": {
+      "median_ns": 18606,
+      "ns": [
+        19106,
+        16102,
+        18606,
+        29425,
+        16757
+      ],
+      "p95_ns": 29425,
+      "traced_bytes": [
+        604,
+        604
+      ]
+    },
+    "static_numpy": {
+      "median_ns": 72373,
+      "ns": [
+        106820,
+        69420,
+        68525,
+        333896,
+        72373
+      ],
+      "p95_ns": 333896,
+      "traced_bytes": [
+        91456,
+        91456
+      ]
+    },
+    "transformer": {
+      "median_ns": 6279174,
+      "ns": [
+        12533790,
+        10519370,
+        5954870,
+        6279174,
+        6079020
+      ],
+      "p95_ns": 12533790,
+      "traced_bytes": [
+        6980868,
+        6980868
+      ]
+    }
+  },
+  "text": {
+    "exact_hia": {
+      "correct": 648,
+      "median_ns": 174606,
+      "median_ns_per_700": 157965756,
+      "native_calls_per_700": 2424492,
+      "p95_ns": 415006,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        157965756,
+        151707372,
+        161116529
+      ]
+    },
+    "fast_hia": {
+      "correct": 648,
+      "median_ns": 119235,
+      "median_ns_per_700": 107626550,
+      "native_calls_per_700": 2424492,
+      "p95_ns": 295813,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        106349743,
+        110157856,
+        107626550
+      ]
+    },
+    "online_hia": {
+      "correct": 648,
+      "median_ns": 5909077,
+      "median_ns_per_700": 4628482996,
+      "native_calls_per_700": 2424492,
+      "p95_ns": 12715954,
+      "predicted_sha256": "ab183a901829e23d6c0bd49816fea9485372b957394dc512da9c02c49a167d4d",
+      "total_ns": [
+        4914002367,
+        4628482996,
+        4480634419
+      ]
+    },
+    "static_c": {
+      "correct": 657,
+      "median_ns": 41784,
+      "median_ns_per_700": 41183251,
+      "native_calls_per_700": 0,
+      "p95_ns": 131978,
+      "predicted_sha256": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "total_ns": [
+        41183251,
+        41307062,
+        38846621
+      ]
+    },
+    "static_numpy": {
+      "correct": 657,
+      "median_ns": 54735,
+      "median_ns_per_700": 51430226,
+      "native_calls_per_700": 0,
+      "p95_ns": 164324,
+      "predicted_sha256": "e3dad5ba6c58b54491e1951cfb30bf1cdc4e129719b69ce1e6c88c98158468ab",
+      "total_ns": [
+        51430226,
+        53470822,
+        47249218
+      ]
+    },
+    "transformer": {
+      "correct": 642,
+      "median_ns": 162424,
+      "median_ns_per_700": 146939430,
+      "native_calls_per_700": 0,
+      "p95_ns": 394183,
+      "predicted_sha256": "067421c9b5b6d19aa116add01fcc06b0f7fb0ab18fba9e809f3b6d548726038e",
+      "total_ns": [
+        156466671,
+        144800585,
+        146939430
+      ]
+    }
+  }
+}
