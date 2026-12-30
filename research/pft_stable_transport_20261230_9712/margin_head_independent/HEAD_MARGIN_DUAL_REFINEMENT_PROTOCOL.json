@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.head_margin.dual_refinement_protocol.v1",
+  "original_audit_sha256": "bdca032141daace367431f90d80f444ab104edf59e4a7f39cbd5d8c0f5310a08",
+  "original_private_witness_sha256": "0a56143d69a11833dd9abe5ef56990c459d7cdd84e4f06123b8084dd7de458c7",
+  "created_after_original_results": true,
+  "thresholds": [
+    "1/512",
+    "1/1024"
+  ],
+  "new_dual_ray": "For original nonnegative exact-dyadic alpha, q=||D^T alpha||^2, c_t=alpha^T(t-Dw0), s=max(c_t,0)/q for q>0; L=max(c_t,0)^2/(2q).",
+  "degenerate_ray": "If q=0 and c<=0 use s=0,L=0; q=0,c>0 is unbounded and not compatible with an existing feasible primal.",
+  "original_raw_dual_retained": true,
+  "one_exact_support_check_per_threshold": true,
+  "support": "Indices with original exact alpha_i>0, no tolerance and no support change or search.",
+  "exact_support_system": "Solve G_SS beta=b_S by integer Bareiss elimination with first-nonzero row pivots, then exact back substitution; verify all equations, multiplier signs, all36slacks and complementarity.",
+  "singular_or_negative_or_infeasible": "Retain unresolved/failed KKT conditions; no clipping, no fallback support, no optimizer call.",
+  "optimality_scope": "A successful exact KKT check proves the continuous physical shared-head minimum-norm objective on original captured-H3 only; never claim the original stored candidate itself is optimal unless its own feasible objective equals that optimum.",
+  "new_candidate_changes": 0,
+  "new_model_weights_to_store": 0,
+  "new_model_forwards": 0,
+  "original_small_radius_and_probability_failures": "Retained unchanged."
+}
