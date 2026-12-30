@@ -1593,6 +1593,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_calibration_profile_abi.py",
                           "test_neuron_tick_input_abi.py",
                           "test_neuron_f32_q24_abi.py",
+                          "test_neuron_f32le_q24_abi.py",
                           "test_binary64_affine_abi.py",
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
