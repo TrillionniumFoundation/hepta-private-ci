@@ -1,0 +1,364 @@
+{
+  "schema": "hepta.independent-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "SOURCE_ONLY_PASS_NO_BLOCKING_FINDING",
+  "subject": "Structured E_t plus zero-initialized persistent context qualification",
+  "source_freeze": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 5896,
+    "sha256": "cd283aaa6a30f2fdb660dd7ce15ff31a3d7e9098be2594b775e6e10f18b41bee"
+  },
+  "source_locations": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/SOURCE_LOCATIONS_V1.json",
+    "bytes": 9771,
+    "sha256": "66ffbcf6fa7e58808807c03ae26fe6d0108b751b444fe60b0ab8b1b76f26d526"
+  },
+  "sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_prefixes.py",
+      "bytes": 5092,
+      "sha256": "1421fe1d37de7e0078244e813bbd8d2118f3826d0bdb169084b2f198a7a6b15f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_gradients.py",
+      "bytes": 8298,
+      "sha256": "61a19ba87aee1d25023eeb05ea068279344c66deb115af8e6d2e3cc1a58b138e"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_lifecycle.py",
+      "bytes": 8134,
+      "sha256": "1e1ec770a07a5805fd29b00a3baea1d76da31116c6630d0b84f2b3b9da569f41"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_context_stream.py",
+      "bytes": 13564,
+      "sha256": "0af5e31569a2201604955670763cc9d2197362270e77210195ed8cd623b9c6a3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_common.py",
+      "bytes": 3525,
+      "sha256": "9799696b834b93f3dfb3ade41252b0a2cb4223e9f398d5f9fe02d2a786b8d785"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_cases.py",
+      "bytes": 2636,
+      "sha256": "f2aefa57a949b1c3220ee676d48705831dead7b79ee31bda49f5440f79be27cd"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_run.py",
+      "bytes": 5415,
+      "sha256": "c9e0bbc5511dc5515e767a45f1c411a06c2a79f9c7bc19d122d582c799a4c74e"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_meter.py",
+      "bytes": 2524,
+      "sha256": "de4c9117fdc03fe7dc3a3afd471d851646a1a13ff5f7448663e25c4bb65d3e18"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_io.py",
+      "bytes": 9158,
+      "sha256": "f1c49d5b534bca0c8f843b49feb34680545efdc9d9309d319e66a11a7b9b7c30"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "bytes": 5773,
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "bytes": 4981,
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/model_data.py",
+      "bytes": 9525,
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualified_context_io.py",
+      "bytes": 8724,
+      "sha256": "4514e87c1351873e85b2647af51dad1a02df5c9c9825827704d52f274e145f43"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualified_context_meter.py",
+      "bytes": 4252,
+      "sha256": "d334d0a9129ea539aa1046a171e11919286a05855bf38b3542dec33435e5e139"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "bytes": 11195,
+      "sha256": "1c1f9867ec3e97440a5e71b72cb8e24d957c0b439e975e0edc9005f925f2fdea"
+    }
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "id": "S01",
+      "subject": "Original prefix reference",
+      "evidence": "Pinned HCSNStem cache retains non-detached embedding and b/ready arrays. Prefix order matches both original decoders: layer0 b,ready then layer1 b,ready. Prefix0 uses .5. Speech clamps the cache reference at valid event62 and reuses the actual terminal reconstruction, without accepting padded future states.",
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "subject": "Actual E_t+C wiring",
+      "evidence": "The stream retains input_projection output and feeds its current event plus C into the original _forward_blocks. A first-block pre-hook independently requires exact equality to E_t+C. Diagnostic readdition is not substituted for the actual forward.",
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "subject": "Zero-head identity scope",
+      "evidence": "W=b=0 gives C=0. Original full-sequence and new sequential states/outputs are compared with frozen tolerances. Every fast state freezes after the item's valid events, agreeing with the original speech readout's last-valid cache.",
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "subject": "Theta/input/embedding derivatives",
+      "evidence": "Two separate forward graphs share parameter leaves only. Separate autograd.grad calls request all 18 active parameters plus actual input/embedding with allow_unused=False. Last-layer gate/out are inactive in the exact original source. No detached surrogate or .grad accumulation replaces these derivatives.",
+      "status": "PASS"
+    },
+    {
+      "id": "S05",
+      "subject": "Head chain",
+      "evidence": "For batch1 and C=tanh(W vec(mask E)+b) at zero head, dL/dW=(dL/dC) outer vec(mask E), dL/db=dL/dC. The explicit check uses actual mask and embedding. W=0 makes the extra derivative through the head to E zero. Speech padded-input gradient must be exactly zero.",
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "subject": "Fixed finite differences",
+      "evidence": "Seeded weight/bias unit directions, two fixed h values and both signs give eight endpoints per modality. Each endpoint recomputes the complete path in a new versioned stream; the changed parameter is restored in finally. Absolute, relative and raw-loss-difference gates are simultaneous; weak directions are not reselected. The 64-epsilon floor is explicitly diagnostic rather than a proved IEEE enclosure.",
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "subject": "No-raw continuation",
+      "evidence": "A no_grad episode encodes once, mutates and releases its own caller input and length objects, then runs two full cycles from E/C. Existing private files and other raw objects are disclosed. This is only an in-process API claim.",
+      "status": "PASS"
+    },
+    {
+      "id": "S08",
+      "subject": "Reset and validity",
+      "evidence": "Reset preserves E/C object identities, versions and hashes, reinstates .5 fast states and slot0, and retains valid_steps. Both full cycles are metered, including padded-speech kernels; selected fast states freeze. Zero dense MAC does not omit the documented reset host/allocation cost.",
+      "status": "PASS"
+    },
+    {
+      "id": "S09",
+      "subject": "Mutation and poison paths",
+      "evidence": "E and C mutations occur after encode. Version guards run before the kernel. The test requires the exact ValueError, one failed attempted row with kernel_started=false, and exact poison RuntimeError on retry without another attempt. Slot/state, injected memory, parameters/flags/grad buffers/RNG and hook counts must remain unchanged.",
+      "status": "PASS"
+    },
+    {
+      "id": "S10",
+      "subject": "Restoration and type identity",
+      "evidence": "Exact model/head classes and source pins are retained. Model/head values, flags, grad buffers, training flags and RNG are checked before and after restore. Version counters explicitly do not rewind. No generation/config identity is inferred merely from output closeness.",
+      "status": "PASS"
+    },
+    {
+      "id": "S11",
+      "subject": "Private evidence",
+      "evidence": "Delegated modules use string keys and finite JSON strings for floating metadata, with Tensor lists/stacks retained. Pending evidence is registered before risky work. The bounded writer preserves incomplete file identity; modality finally preserves primary failures on restore errors.",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "subject": "Count algebra",
+      "evidence": "There are 12 stream encodes plus one original projection per modality. Main+8FD+2continuation cycles give 11T steps. Two mutation encodes add no successful step. Original block calls are2 but events2T. Decodes=1+valid+(T+1)+8+2. Attempt rows=12T+26; poisoned retries add no row.",
+      "status": "PASS"
+    },
+    {
+      "id": "S13",
+      "subject": "Physical meter separation",
+      "evidence": "Dense MAC is accumulated by real completed Linear hooks, block events by actual batch*time. Wrappers/completions, attempted stream operations, backward calls and diagnostic hashing/readdition are distinct. Parameter scans, nonlinear work, storage and backward are not presented as forward MAC.",
+      "status": "PASS"
+    },
+    {
+      "id": "S14",
+      "subject": "Qualification boundary",
+      "evidence": "One fixed train example per modality, original weights, zero head, no update/root/native. Functional identity and head-signal/FD gates are separated. Static approval does not imply runtime tolerance, signal, memory, artifact or resource success.",
+      "status": "PASS"
+    }
+  ],
+  "operation_scope": {
+    "candidate_imports": 0,
+    "graph_builds": 0,
+    "tensor_loads": 0,
+    "model_calls": 0,
+    "autograd_calls": 0,
+    "numerical_root_calls": 0,
+    "training_updates": 0,
+    "source_edits": 0,
+    "methods": [
+      "Complete static reading of delegated modules and exact API dependencies",
+      "Literal count algebra",
+      "Byte/hash/AST validation only"
+    ]
+  },
+  "limitations": [
+    "No candidate execution in this review.",
+    "No trained quality or NDU improvement follows from zero-head function and gradient identity.",
+    "Full-sequence and single-step implementations are compared within frozen tolerances; bitwise equality is not claimed.",
+    "Continuation is a trusted single-process API check, not durable owner/fence qualification.",
+    "Weak or zero head signals must remain recorded failures, without retuning.",
+    "Actual byte caps, resource limits and transport/backend capability remain separate gates."
+  ],
+  "derived_counts": {
+    "image": {
+      "projection": 13,
+      "head": 12,
+      "block_entries": 618,
+      "block_events": 672,
+      "decoders": 68,
+      "dense_macs": 7391744,
+      "output_bytes": 426496,
+      "attempt_rows": 362,
+      "advance_checks": 308
+    },
+    "speech": {
+      "projection": 13,
+      "head": 12,
+      "block_entries": 1410,
+      "block_events": 1536,
+      "decoders": 138,
+      "dense_macs": 46088192,
+      "output_bytes": 4521984,
+      "attempt_rows": 794,
+      "advance_checks": 704
+    },
+    "total": {
+      "autograd_calls": 4,
+      "fd_endpoints": 16,
+      "fd_pairs": 8,
+      "streams": 24,
+      "mutation_rejection_calls": 8,
+      "private_files": 16,
+      "dense_macs": 53479936
+    }
+  },
+  "mechanical_verification": {
+    "files": [
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+        "bytes": 5773,
+        "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+        "bytes": 4981,
+        "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/DECLARED_COUNTS_V1.json",
+        "bytes": 742,
+        "sha256": "83df977c6af1fd9bc8b0f1cb3d2eb4a48a92325c36788beb1454645da3513f08"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+        "bytes": 11195,
+        "sha256": "1c1f9867ec3e97440a5e71b72cb8e24d957c0b439e975e0edc9005f925f2fdea"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/__init__.py",
+        "bytes": 81,
+        "sha256": "eb9ead33d18bc1286c04559d94d859bec8110746cd0200c1c9cdc305314919f6"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/model_data.py",
+        "bytes": 9525,
+        "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/prepare_train_batch4.py",
+        "bytes": 10526,
+        "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualification_io.py",
+        "bytes": 9723,
+        "sha256": "9a0b9609cba6a8ce93cade0d6c2b6e1e6734038a6eb1110ecffe0b40e9e80369"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualified_context_io.py",
+        "bytes": 8724,
+        "sha256": "4514e87c1351873e85b2647af51dad1a02df5c9c9825827704d52f274e145f43"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualified_context_meter.py",
+        "bytes": 4252,
+        "sha256": "d334d0a9129ea539aa1046a171e11919286a05855bf38b3542dec33435e5e139"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/qualify_structured.py",
+        "bytes": 8408,
+        "sha256": "7a79d509807ac3e7377dfb91223ecfa29e3bd4624e73883014dbcf9c649f8287"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_cases.py",
+        "bytes": 2636,
+        "sha256": "f2aefa57a949b1c3220ee676d48705831dead7b79ee31bda49f5440f79be27cd"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_common.py",
+        "bytes": 3525,
+        "sha256": "9799696b834b93f3dfb3ade41252b0a2cb4223e9f398d5f9fe02d2a786b8d785"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_context_stream.py",
+        "bytes": 13564,
+        "sha256": "0af5e31569a2201604955670763cc9d2197362270e77210195ed8cd623b9c6a3"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_gradients.py",
+        "bytes": 8298,
+        "sha256": "61a19ba87aee1d25023eeb05ea068279344c66deb115af8e6d2e3cc1a58b138e"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_io.py",
+        "bytes": 9158,
+        "sha256": "f1c49d5b534bca0c8f843b49feb34680545efdc9d9309d319e66a11a7b9b7c30"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_lifecycle.py",
+        "bytes": 8134,
+        "sha256": "1e1ec770a07a5805fd29b00a3baea1d76da31116c6630d0b84f2b3b9da569f41"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_meter.py",
+        "bytes": 2524,
+        "sha256": "de4c9117fdc03fe7dc3a3afd471d851646a1a13ff5f7448663e25c4bb65d3e18"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_prefixes.py",
+        "bytes": 5092,
+        "sha256": "1421fe1d37de7e0078244e813bbd8d2118f3826d0bdb169084b2f198a7a6b15f"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/structured_run.py",
+        "bytes": 5415,
+        "sha256": "c9e0bbc5511dc5515e767a45f1c411a06c2a79f9c7bc19d122d582c799a4c74e"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+        "bytes": 2994,
+        "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/tools/hcsn/direct_stem_20261227/upstream/config.py",
+        "bytes": 4854,
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+      },
+      {
+        "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/structured_context_qualification_source_v1/dependencies/tools/hcsn/direct_stem_20261227/upstream/model.py",
+        "bytes": 13012,
+        "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    ],
+    "file_count": 23,
+    "all_exact": true,
+    "python_ast_only": true,
+    "candidate_imports": 0
+  }
+}
