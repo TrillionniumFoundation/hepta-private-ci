@@ -1,0 +1,246 @@
+{
+  "schema": "hepta.shared_latent_joint.menu.v1",
+  "state": "SOURCE_ONLY_PRE_FROZEN",
+  "scientific_execution_count": 0,
+  "mode": "exact_fraction_full_parameter_2jet",
+  "parameter_dimension": 3,
+  "parameter_region": [
+    [
+      "-1/2",
+      "1/2"
+    ],
+    [
+      "-1/2",
+      "1/2"
+    ],
+    [
+      "-1/2",
+      "1/2"
+    ]
+  ],
+  "delta": "1",
+  "beta": "1/8",
+  "normalization": "positive_square_pair_or_explicit_positive_probability_jets",
+  "head_mapping": {
+    "native_scalar_slots": 10,
+    "latent_gate": [
+      0,
+      1
+    ],
+    "conditional_pairs": [
+      {
+        "h": 0,
+        "m": 0,
+        "slots": [
+          2,
+          3
+        ]
+      },
+      {
+        "h": 0,
+        "m": 1,
+        "slots": [
+          4,
+          5
+        ]
+      },
+      {
+        "h": 1,
+        "m": 0,
+        "slots": [
+          6,
+          7
+        ]
+      },
+      {
+        "h": 1,
+        "m": 1,
+        "slots": [
+          8,
+          9
+        ]
+      }
+    ],
+    "link": "(1+raw_i^2)/sum_pair(1+raw_j^2)",
+    "claim": "new finite joint model; old classification fixtures do not validate joint semantic quality"
+  },
+  "cases": [
+    {
+      "id": "C01_independent",
+      "K": 1,
+      "M": 2,
+      "theta": [
+        "0",
+        "0",
+        "0"
+      ],
+      "x": "0",
+      "description": "constant independent Bernoulli success 1/4 and 3/5; rank counterexample"
+    },
+    {
+      "id": "C02_correlated",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "0",
+        "0",
+        "0"
+      ],
+      "x": "0",
+      "description": "w=(1/2,1/2), both success=(1/4,3/4) across H"
+    },
+    {
+      "id": "C03_anticorrelated",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "0",
+        "0",
+        "0"
+      ],
+      "x": "0",
+      "description": "same marginals as C02; second success=(3/4,1/4)"
+    },
+    {
+      "id": "C04_gate_only",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "1/4",
+        "0",
+        "0"
+      ],
+      "x": "0",
+      "description": "raw gate=(1+theta0,1-theta0); C02 conditional decoders frozen"
+    },
+    {
+      "id": "C05_decoder_only",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "1/8",
+        "-1/4",
+        "0"
+      ],
+      "x": "0",
+      "description": "w=(1/3,2/3); normalized positive-square pairs in separate theta0/theta1 factors"
+    },
+    {
+      "id": "C06_full_chain_input_minus",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "1/4",
+        "-1/8",
+        "1/8"
+      ],
+      "x": "-1/2",
+      "description": "complete encoder, policy, ten-head map, quality, portfolio, joint terminal interaction, cost"
+    },
+    {
+      "id": "C07_full_chain_input_plus",
+      "K": 2,
+      "M": 2,
+      "theta": [
+        "1/4",
+        "-1/8",
+        "1/8"
+      ],
+      "x": "1/2",
+      "description": "same complete parameter vector as C06; fixed input weight 2/3"
+    },
+    {
+      "id": "C08_eight_outputs",
+      "K": 2,
+      "M": 8,
+      "theta": [
+        "0",
+        "0",
+        "0"
+      ],
+      "x": "0",
+      "description": "variable gate, alternating conditional factors; all 256 tuples"
+    }
+  ],
+  "input_objective": {
+    "case_ids": [
+      "C06_full_chain_input_minus",
+      "C07_full_chain_input_plus"
+    ],
+    "weights": [
+      "1/3",
+      "2/3"
+    ],
+    "primary": "mean_of_conditional_NDU",
+    "separate_diagnostic": "single_NDU_over_mixed_input_output_law",
+    "weights_trainable": false
+  },
+  "expected_counts": {
+    "valid_cases": 8,
+    "joint_atoms": 284,
+    "component_atoms": 564,
+    "normalized_factor_vectors": 50,
+    "scalar_factor_entries": 99,
+    "negative_cases": 16,
+    "parameter_dimension": 3,
+    "ordered_hessian_entries_per_scalar": 9,
+    "model_or_provider_calls": 0,
+    "training_steps": 0,
+    "samples": 0,
+    "root_or_inverse_solvers": 0
+  },
+  "negative_cases": [
+    "N01_omit_gate_score",
+    "N02_omit_posterior_score_covariance",
+    "N03_omit_factor_cross_second_derivative",
+    "N04_drop_offdiagonal_covariance",
+    "N05_replace_joint_by_product_marginals",
+    "N06_detach_encoder",
+    "N07_detach_policy",
+    "N08_detach_cost",
+    "N09_discard_H_dependent_terminal_credit",
+    "N10_zero_probability_log_score",
+    "N11_unnormalized_factor",
+    "N12_jet_dimension_mismatch",
+    "N13_asymmetric_jet_hessian",
+    "N14_conditional_NDU_equals_mixture_NDU",
+    "N15_full_covariance_rank_at_most_K_minus_1",
+    "N16_zero_logit_second_means_zero_law_second"
+  ],
+  "output_contract": {
+    "files": [
+      "QUALIFICATION.json",
+      "CASES.jsonl",
+      "ATOMS.jsonl",
+      "CHECKS.jsonl",
+      "NEGATIVES.jsonl",
+      "INPUT_OBJECTIVES.json",
+      "WORK.json",
+      "SOURCE_IDENTITY.json"
+    ],
+    "all_rows_preserved": true,
+    "finite_menu_no_retry": true,
+    "maximum_file_bytes": 4194304,
+    "maximum_total_bytes": 12582912
+  },
+  "execution_contract": {
+    "root_only": true,
+    "after_full_review": true,
+    "python_standard_library_only": true,
+    "normal_provider": true,
+    "proposed_wall_seconds": 120,
+    "proposed_cpu_percent": 100,
+    "proposed_memory_bytes": 1073741824,
+    "candidate_import_in_authoring": false,
+    "authoring_execution_count": 0
+  },
+  "scope_exclusions": [
+    "no empirical fit",
+    "no native forward replay",
+    "no floating libm certificate",
+    "no unknown joint law recovery from marginals",
+    "no general multimodal decoder qualification",
+    "no global optimality claim",
+    "no complete HCSN rollout/encoder/law certificate"
+  ]
+}
