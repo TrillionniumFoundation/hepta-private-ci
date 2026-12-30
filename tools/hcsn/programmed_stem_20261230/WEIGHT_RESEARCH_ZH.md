@@ -18,3 +18,12 @@
 3. **收益归因。** 付出更多计算后，若常数偏移、缩放或更小的投影能产生相同决策，不能据此证明深层主干贡献。若由独立校验位补充信息，则要同时报告不提供该位的结果。已知目标复制的严格对照可见[仓内更正](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/known_target_copy_dominance_v1/README_ZH.md)。
 4. **反馈来源。** 状态切分后继续计算可以逐字节恢复。它不推出分裂后的收益增加。在已知目标和实际可见时刻下，必须同时与强固定公式、重置改进器和无切换改进器比较。对跨任务自动写入还需要独立环境验收。
 5. **效用与边界。** [混合生成元与 NDU 一致性](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/hybrid_generator_ndu_v1/README_ZH.md)的有限活动、局部矩展开和闭域条件不能省略。零耗时极限下的连续风险罚项，不能直接充当一次命中边界后的风险成本。新的 [52 例 critic 合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adb081b28a1daa46552f022510e37db7a520270b/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_qualification_v1/README_ZH.md)验证的是元数据接纳与拒绝。真实外部反馈和消费仍然单列。
+
+## 新增的自然语言读出和证书对照
+
+12 月 30 日补查的预印本和本次如何使用。它们没有验证 Hepta 本身。
+
+- Ok 与 Lee 的 [Weight-Space Programming Doesn't Need Transformers](https://arxiv.org/abs/2611.22055) 在给出少量示例和编写环境的条件下比较固定架构与自行设计。作者报告检索稀疏表在相应问题上可以胜过同一编写者给出的 Transformer，同时保留预训练模型更准确这一限制。这里让[七类英文路由](intent/README_ZH.md)使用同一词证据，单独比较池化、时序和完整注意力。词表知识、检索算子、持续状态和额外设备成本分开评价。
+- [WeightBench](https://arxiv.org/abs/2611.18553) 把写入、阅读、修复、判断不可行以及无数据压缩分开衡量。对应本次的可行性核查为同一观测能否对应不同任务。[旧输入](intent/RESULTS.json)上相同矩阵含不同意图，给出确定性下游读出的经验上界。换表征才可能消除相应冲突。
+- Krüger 等的 [Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs](https://arxiv.org/abs/2612.27474) 比较了 14 个开权重模型。其结果支持记录外部计算和复核的成本。这里按规则赋权、事后改写、开发集候选筛选、无标签图求解分列，不能把借助外部数据选择的候选当作单次无反馈写入。
+- Bhattacharjee 等的 [Spec2Weights](https://arxiv.org/abs/2611.34711) 区分可证明覆盖的输入域、舍入顺序以及越过适用边界后的失效。[连续时钟界](clock_organ/README.md)、[整数就绪电路](ready_circuit/README_ZH.md)与[作用域扩展](intent_field/PROTOCOL_ZH.md)也逐项规定了输入域。图像、音频或指令样本覆盖率不是全域正确性证明。
