@@ -1,0 +1,9 @@
+# 固定85f审计检查点022：租约全状态机与目标观察游标
+
+固定85f378d4738b655294ff3b31647a2817ba87232c；父fcd2aa956506baa0209facd3b6cfceed1bfda18b。
+
+全文完成5505行local_lease_outbox、96行readback及310行cursor。把上一批absence问题接到原实际状态机：本代未定事件可被reconcile终态化，游标不排除target future仍在途；读取时缺行不能证明稍后不会提交。当前仅源调度论证，未执行回归或观察生产事故。Root已要求独立当前main/真实caller核对及最小保守修复，后继另包，不污染固定85f原文。
+
+覆盖新增311+精确继承385=696唯一全文；总29670剩28974身份/未读。hepta/src新增263+继承185=448，剩469/917。记录逐路径notes、原GET、完整before源和v25账。外部tests不因mod引用算已读。
+
+另外记录全链fetch_all后cap、operation校验重复线性找引用，以及继承事件生命周期过滤的独立保守失败风险；不混入当前absence补丁。0H/科学/测试/普通ref。
