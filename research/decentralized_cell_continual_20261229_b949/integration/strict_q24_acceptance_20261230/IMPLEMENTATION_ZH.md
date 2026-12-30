@@ -1,6 +1,6 @@
 # 显式严格 Q24 原目标下降门
 
-源码提交：`2fa643f0b5462c01d9a7e6dbe3a8f85761d6dc25`，基底 `cbb3af528ec0bba8b62988fe08da9ab83ae01b73`。
+源码提交：`b09e6528f9118ffd1ba03789f522b75cfc1d391a`，基底 `cbb3af528ec0bba8b62988fe08da9ab83ae01b73`。
 状态：8 个源文件已远端全文/blob 核对；本后继 Rust 测试、Clippy、fmt 尚未执行。原 cbb3 真实资格的 Native fixture InvalidConfig 失败不因此消失，须另合最小合法宽度修复。
 本切口保留原 ridge candidate / payload，只增加可核验的候选接纳条件，没有安装权重、授权来源或发放收益。
 
@@ -37,7 +37,7 @@ Prepared lineage 增加独立 strict 域和报告 digest，完整原 request / �
 `solve_anchored_head_polished_v1` 证明相对初始舍入 ridge 解的精确 unit-step 下降，其新 words 不符合旧候选/codec 身份。因此本实现不调用它后把新 words 塞回旧 payload，也不改变跨代 anchored campaign 原目标或 prior。Polished payload、跨代 strict 接纳和生产部署仍是后续独立工作。
 
 新单步回归保留明确反例：source a=(0,0)，features=(0,Q,2Q)，targets=(-1,0,1)，lambda=Q。连续 raw 解为 (8/15,-2/5)，表示解为 (1,0)。原目标从 2Q² 增至 4Q²；旧端口可产生该数值候选，严格端口必须 NoUpdate。原跨代量化反例和原 polish 回归不改。
-另包含改变参数但恰好同损失的 tie、真实正收益/旧 payload 兼容、完整请求重放冲突、24 组多 action/分数 feature primal 对照、prior/generation/source 绑定、预算前置拒绝，以及合法大统计导致检查容量失败的真实成本回归。24 组是一个测试内数据，不伪造 24 个测试通过数。
+另包含改变参数但恰好同损失的 tie、真实正收益/旧 payload 兼容、完整请求重放冲突、24 组多 action/分数 feature primal 对照（原 prior、solver 与独立损失同步使用 lambda_q24=Q/2、Q、3Q）、prior/generation/source 绑定、预算前置拒绝，以及合法大统计导致检查容量失败的真实成本回归。24 组是一个测试内数据，不伪造 24 个测试通过数。
 
 ## 待运行资格
 
