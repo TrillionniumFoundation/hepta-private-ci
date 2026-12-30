@@ -18,8 +18,8 @@
 继续使用固定矩阵试验中的 DATA_DIR、BANK、OUTPUT。先生成独立抉择，再用本次 GUARD_PIN 复核。
 
 ```sh
-python3 -I -B r_guard.py capture "$BANK" "$OUTPUT" "$GUARD"
-python3 -I -B r_guard.py grade "$DATA_DIR" "$BANK" "$OUTPUT" "$GUARD" "$GUARD_PIN"
+python3 -I -B r_recheck.py capture "$BANK" "$OUTPUT" "$GUARD"
+python3 -I -B r_recheck.py grade "$DATA_DIR" "$BANK" "$OUTPUT" "$GUARD" "$GUARD_PIN"
 ```
 
-程序按原封存标识读取旧收据。原封存含计时，每次重新运行时必须先以四个已发布的预测文件摘要和投影内容逐一比对，重封后以本次标识替换脚本中的 SAVED 常量。替换后的程序身份应另存。
+GUARD 取全新目录名，GUARD_PIN 为 capture 返回的 pin。复跑计时会改变封存标识。[复核入口](r_recheck.py)先检查四个逐问预测文件、六个原始投影文件、参数和程序的摘要，再绑定本次封存。无需修改源码。[重评分](results/rem_guard_regrade.json)与原始分数组完全相同。参见[增量保护实验](REM_WITNESS_ZH.md)。
