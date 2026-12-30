@@ -93,13 +93,14 @@ selection verifier 同样由可信宿主提供当前配置。它不是在线配�
 待既有 Mac 队列对统一源执行：
 
 ```text
-just fix -p codex-hepta-agentd
-just fmt
 just test -p codex-hepta-agentd --test cell_head_semantics
 just test -p codex-hepta-agentd --test cell_head_publication
 just test -p codex-hepta-agentd --test cell_head_campaign_publication
+just test -p codex-hepta-agentd --test cell_head_native_trajectory
+just fix -p codex-hepta-agentd
+just fmt
 ```
 
-若队列格式化修改源码，应记录格式化后的精确 SHA，并在该源码上报告测试结果。本轮无依赖变化，不要求重新生成 Cargo 或 Bazel 锁；前一 Native Replay 内部依赖边的锁更新仍按原队列安排。
+依照当前 AGENTS，先在固定测试源执行必要测试，再运行最终 fix/fmt，之后不重跑测试。若最终 fix/fmt 修改源码，分别记录实际测试 SHA 与最终源码 SHA；不把原测试结果自动归属到未测试的后继源码。本轮无依赖变化，不要求重新生成 Cargo 或 Bazel 锁；前一 Native Replay 内部依赖边的锁更新仍按原队列安排。
 
 当前可接入的是明确配置的真实宿主调用：已有 published head 和 live bundle → 声明并发布记录 → 外部 selector 指定 exact record → 实际批次解析成数字声明 → 现有来源/学习 owner 校验后才允许下一步。普通 CLI 的 provider 安装、来源标签与业务 action 含义、独立 evaluation、active-head adoption 仍不能由这个记录替代。细化源 pin、测试名、状态及命令见同目录 `SOURCE_SCOPE.json`。

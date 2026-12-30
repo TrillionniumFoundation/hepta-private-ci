@@ -16,6 +16,7 @@ use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::HeadLearningErrorV1;
 use codex_hepta_neuron::anchored_head_ridge_objective_v1;
+use codex_hepta_neuron::trajectory_head_target_units_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -53,7 +54,7 @@ pub fn cell_head_direct_q24_contract_v1(
             &(head.input_width() as u64).to_be_bytes(),
         ]),
         normalization_digest: Digest32::of_bytes(b"hepta.cell-head.normalization.q24-identity.v1\0"),
-        target_units_digest: Digest32::of_bytes(b"hepta.cell-head.target.one-hot-q24.v1\0"),
+        target_units_digest: trajectory_head_target_units_v1(),
         objective_digest: anchored_head_ridge_objective_v1(),
         prior_digest: prior.digest(),
         generation: head.generation(),
