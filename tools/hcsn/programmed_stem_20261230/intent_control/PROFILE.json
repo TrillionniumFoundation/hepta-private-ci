@@ -1,0 +1,164 @@
+{
+  "numpy": "2.3.5",
+  "runs": {
+    "1": {
+      "attention_bytes": 24,
+      "input_bytes": 56,
+      "median_ns": 65070,
+      "runs_ns": [
+        73000,
+        65070,
+        110895,
+        67691,
+        61893,
+        61367,
+        58866
+      ],
+      "traced_peak_bytes": [
+        3080,
+        3080,
+        3080
+      ]
+    },
+    "128": {
+      "attention_bytes": 393216,
+      "input_bytes": 7168,
+      "median_ns": 1848184,
+      "runs_ns": [
+        423345,
+        398447,
+        1848184,
+        5478787,
+        6619909,
+        2245772,
+        1271289
+      ],
+      "traced_peak_bytes": [
+        586680,
+        586680,
+        586680
+      ]
+    },
+    "16": {
+      "attention_bytes": 6144,
+      "input_bytes": 896,
+      "median_ns": 86622,
+      "runs_ns": [
+        131521,
+        88082,
+        82833,
+        81944,
+        90450,
+        86622,
+        82459
+      ],
+      "traced_peak_bytes": [
+        35336,
+        35336,
+        35336
+      ]
+    },
+    "256": {
+      "attention_bytes": 1572864,
+      "input_bytes": 14336,
+      "median_ns": 3271806,
+      "runs_ns": [
+        2173706,
+        4281665,
+        3271806,
+        2480763,
+        3360429,
+        2157359,
+        5506231
+      ],
+      "traced_peak_bytes": [
+        1918184,
+        1918184,
+        1918184
+      ]
+    },
+    "32": {
+      "attention_bytes": 24576,
+      "input_bytes": 1792,
+      "median_ns": 124465,
+      "runs_ns": [
+        122500,
+        107503,
+        258568,
+        124465,
+        184161,
+        221245,
+        111850
+      ],
+      "traced_peak_bytes": [
+        82616,
+        82616,
+        82616
+      ]
+    },
+    "512": {
+      "attention_bytes": 6291456,
+      "input_bytes": 28672,
+      "median_ns": 9123794,
+      "runs_ns": [
+        8256732,
+        9422552,
+        8076779,
+        8878558,
+        9890263,
+        9135721,
+        9123794
+      ],
+      "traced_peak_bytes": [
+        6980868,
+        6980868,
+        6980868
+      ]
+    },
+    "64": {
+      "attention_bytes": 98304,
+      "input_bytes": 3584,
+      "median_ns": 254952,
+      "runs_ns": [
+        196615,
+        217909,
+        388005,
+        443740,
+        239277,
+        711173,
+        254952
+      ],
+      "traced_peak_bytes": [
+        228792,
+        228792,
+        228792
+      ]
+    },
+    "8": {
+      "attention_bytes": 1536,
+      "input_bytes": 448,
+      "median_ns": 72773,
+      "runs_ns": [
+        147756,
+        143281,
+        77062,
+        72221,
+        72773,
+        71603,
+        70915
+      ],
+      "traced_peak_bytes": [
+        18440,
+        18440,
+        18440
+      ]
+    }
+  },
+  "scope": "warm forward; allocation peak excludes pinned model and prepared input",
+  "source": {
+    "WEIGHTS.json": "32f7f149a847a3db992c4aa422d3c9de47562d006bb752fd700041aad1175bda",
+    "transformer.py": "517977736fc17a999d437a7dfe6301178b155af8c291c67e5e84657b2311c99f",
+    "verify.py": "f51cce9e067180974597e7229274ab68ec25009506c37c79b9d01aeadf867951"
+  },
+  "synthetic_only": true
+}
