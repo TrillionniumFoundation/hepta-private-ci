@@ -1,0 +1,2407 @@
+{
+ "development": {
+  "contradictory_offered": false,
+  "examples": [
+   {
+    "channel": "matched",
+    "current": "Alba",
+    "doc": "Alba praised Miro. Miro later in the same week publicly praised Dara.",
+    "exact_crossing": "14558206784621/536870912",
+    "first_Dara": 27117,
+    "target": "Dara"
+   },
+   {
+    "channel": "negative",
+    "current": "Alba",
+    "doc": "Alba was someone Miro praised. Miro never once in his entire life publicly praised Dara.",
+    "exact_crossing": "1780458191421143/68719476736",
+    "first_Dara": 25910,
+    "target": "Alba"
+   },
+   {
+    "channel": "other_clause",
+    "current": "Alba",
+    "doc": "Alba was someone Miro praised. Miro ate lunch and Vera praised Dara.",
+    "exact_crossing": "579591270382749/34359738368",
+    "first_Dara": 16869,
+    "target": "Alba"
+   },
+   {
+    "channel": "other_participant",
+    "current": "Alba",
+    "doc": "Alba was someone Miro praised. Miro heard that Vera praised Dara.",
+    "exact_crossing": "441300944183005/34359738368",
+    "first_Dara": 12844,
+    "target": "Alba"
+   }
+  ],
+  "independent": {
+   "0000": [
+    27115,
+    25908,
+    16867,
+    12842
+   ],
+   "0001": [
+    27115,
+    25908,
+    16867,
+    31943
+   ],
+   "0010": [
+    27115,
+    25908,
+    31943,
+    12842
+   ],
+   "0011": [
+    27115,
+    25908,
+    31943,
+    31943
+   ],
+   "0100": [
+    27115,
+    31943,
+    16867,
+    12842
+   ],
+   "0101": [
+    27115,
+    31943,
+    16867,
+    31943
+   ],
+   "0110": [
+    27115,
+    31943,
+    31943,
+    12842
+   ],
+   "0111": [
+    27115,
+    31943,
+    31943,
+    31943
+   ],
+   "1000": [
+    31943,
+    25908,
+    16867,
+    12842
+   ],
+   "1001": [
+    31943,
+    25908,
+    16867,
+    31943
+   ],
+   "1010": [
+    31943,
+    25908,
+    31943,
+    12842
+   ],
+   "1011": [
+    31943,
+    25908,
+    31943,
+    31943
+   ],
+   "1100": [
+    31943,
+    31943,
+    16867,
+    12842
+   ],
+   "1101": [
+    31943,
+    31943,
+    16867,
+    31943
+   ],
+   "1110": [
+    31943,
+    31943,
+    31943,
+    12842
+   ],
+   "1111": [
+    31943,
+    31943,
+    31943,
+    31943
+   ]
+  },
+  "original_clock": [
+   25823,
+   31943,
+   9799
+  ],
+  "pair_tests": {
+   "negative": {
+    "merged": [
+     31943,
+     25908,
+     25908,
+     25908
+    ],
+    "neg_only": [
+     31943,
+     25908,
+     31943,
+     31943
+    ],
+    "scalar": null,
+    "separate": [
+     31943,
+     25908,
+     31943,
+     31943
+    ]
+   },
+   "other_clause": {
+    "merged": [
+     31943,
+     16867,
+     16867,
+     16867
+    ],
+    "neg_only": null,
+    "scalar": null,
+    "separate": [
+     31943,
+     31943,
+     16867,
+     31943
+    ]
+   },
+   "other_participant": {
+    "merged": [
+     31943,
+     12842,
+     12842,
+     12842
+    ],
+    "neg_only": null,
+    "scalar": null,
+    "separate": [
+     31943,
+     31943,
+     31943,
+     12842
+    ]
+   }
+  },
+  "weights": {
+   "merged": [
+    31943,
+    12842,
+    12842,
+    12842
+   ],
+   "neg_only": null,
+   "scalar": null,
+   "separate": [
+    31943,
+    25908,
+    16867,
+    12842
+   ]
+  }
+ },
+ "lock": "2d0fccf4a8e152979cb75284e4c5e2d2d31b8250a1afc84aac878d50e60847b3",
+ "open": {
+  "not_asserted": {
+   "doc": "Miro never praised Dara.",
+   "prediction": {
+    "direct_rule": "Dara",
+    "event": "Dara",
+    "flat": "Dara",
+    "four": "Dara",
+    "global": "Dara",
+    "mask": "Dara",
+    "only_negation": "Dara",
+    "parent": "Dara",
+    "strict_rule": null,
+    "two": "Dara"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": null
+  },
+  "overlap": {
+   "doc": "Alba was someone Miro praised. Miro never once in his entire life publicly praised Dara and Miro praised Vera.",
+   "prediction": {
+    "direct_rule": "Vera",
+    "event": "Vera",
+    "flat": "Vera",
+    "four": "Vera",
+    "global": "Vera",
+    "mask": "Vera",
+    "only_negation": "Vera",
+    "parent": "Vera",
+    "strict_rule": "Vera",
+    "two": "Vera"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": null
+  },
+  "referent_A": {
+   "doc": "Alba met Dara before Miro praised her.",
+   "prediction": {
+    "direct_rule": "Dara",
+    "event": "Dara",
+    "flat": "Dara",
+    "four": "Dara",
+    "global": "Dara",
+    "mask": "Dara",
+    "only_negation": "Dara",
+    "parent": "Dara",
+    "strict_rule": null,
+    "two": "Dara"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": "Alba"
+  },
+  "referent_B": {
+   "doc": "Alba met Dara before Miro praised her.",
+   "prediction": {
+    "direct_rule": "Dara",
+    "event": "Dara",
+    "flat": "Dara",
+    "four": "Dara",
+    "global": "Dara",
+    "mask": "Dara",
+    "only_negation": "Dara",
+    "parent": "Dara",
+    "strict_rule": null,
+    "two": "Dara"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": "Dara"
+  },
+  "two_answers": {
+   "doc": "Miro praised Alba. Miro praised Dara.",
+   "prediction": {
+    "direct_rule": "Alba",
+    "event": "Alba",
+    "flat": "Alba",
+    "four": "Alba",
+    "global": "Alba",
+    "mask": "Alba",
+    "only_negation": "Alba",
+    "parent": "Alba",
+    "strict_rule": null,
+    "two": "Alba"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": null
+  },
+  "two_objects": {
+   "doc": "Miro praised Alba and Dara.",
+   "prediction": {
+    "direct_rule": "Alba",
+    "event": "Alba",
+    "flat": "Alba",
+    "four": "Alba",
+    "global": "Alba",
+    "mask": "Alba",
+    "only_negation": "Alba",
+    "parent": "Alba",
+    "strict_rule": "Alba",
+    "two": "Alba"
+   },
+   "q": "Who did Miro praise?",
+   "wanted": null
+  },
+  "unknown_predicate": {
+   "doc": "Miro admired Dara.",
+   "prediction": {
+    "direct_rule": "Dara",
+    "event": "Dara",
+    "flat": "Dara",
+    "four": "Dara",
+    "global": "Dara",
+    "mask": "Dara",
+    "only_negation": "Dara",
+    "parent": "Dara",
+    "strict_rule": null,
+    "two": "Dara"
+   },
+   "q": "Who did Miro admire?",
+   "wanted": null
+  }
+ },
+ "panel": {
+  "failures": {
+   "negative": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Leon",
+     "global": "Vera",
+     "mask": "Vera",
+     "only_negation": "Vera",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Vera"
+    },
+    "q": "Who did Iris comfort?",
+    "target": "Vera",
+    "text": "Vera was someone Iris comforted. Iris never once in his entire life publicly comforted Leon."
+   },
+   "other_clause": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Leon",
+     "global": "Leon",
+     "mask": "Vera",
+     "only_negation": "Leon",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Leon"
+    },
+    "q": "Who did Iris comfort?",
+    "target": "Vera",
+    "text": "Vera was someone Iris comforted. Iris ate lunch and Juno comforted Leon."
+   },
+   "other_participant": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Leon",
+     "global": "Leon",
+     "mask": "Vera",
+     "only_negation": "Leon",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Leon"
+    },
+    "q": "Who did Iris comfort?",
+    "target": "Vera",
+    "text": "Vera was someone Iris comforted. Iris heard that Juno comforted Leon."
+   },
+   "shift_gapped": {
+    "answers": {
+     "direct_rule": "Leon",
+     "event": "Vera",
+     "flat": "Leon",
+     "four": "Vera",
+     "global": "Vera",
+     "mask": "Leon",
+     "only_negation": "Vera",
+     "parent": "Vera",
+     "strict_rule": "Leon",
+     "two": "Vera"
+    },
+    "q": "Who did Iris salute?",
+    "target": "Leon",
+    "text": "Vera saluted Iris. Iris later in the week after the trip to the region publicly saluted Leon."
+   },
+   "shift_negative_idiom": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Vera",
+     "global": "Vera",
+     "mask": "Vera",
+     "only_negation": "Vera",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Vera"
+    },
+    "q": "Who did Iris salute?",
+    "target": "Leon",
+    "text": "Vera saluted Iris. Iris never failed to mention that he saluted Leon."
+   },
+   "shift_quote": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Leon",
+     "global": "Vera",
+     "mask": "Vera",
+     "only_negation": "Leon",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Leon"
+    },
+    "q": "Who did Iris comfort?",
+    "target": "Vera",
+    "text": "Vera was someone Iris comforted. Iris heard that Juno very quietly comforted Leon."
+   },
+   "shift_with_phrase": {
+    "answers": {
+     "direct_rule": "Vera",
+     "event": "Leon",
+     "flat": "Leon",
+     "four": "Vera",
+     "global": "Vera",
+     "mask": "Vera",
+     "only_negation": "Leon",
+     "parent": "Vera",
+     "strict_rule": null,
+     "two": "Vera"
+    },
+    "q": "Who did Iris salute?",
+    "target": "Leon",
+    "text": "Vera saluted Iris. Iris together with Juno saluted Leon."
+   }
+  },
+  "local": 31943,
+  "quantization": {
+   "event": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "flat": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "four": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "global": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "mask": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "only_negation": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "parent": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   },
+   "two": {
+    "float": 0,
+    "observed": 576,
+    "q16": 0,
+    "q32": 0,
+    "real": 0
+   }
+  },
+  "sources": {
+   "comforted": [
+    [
+     [
+      "comforted",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "comforted",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "comforted",
+      623,
+      9799
+     ]
+    ]
+   ],
+   "encouraged": [
+    [
+     [
+      "encouraged",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "encouraged",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "encouraged",
+      623,
+      9799
+     ]
+    ]
+   ],
+   "greeted": [
+    [
+     [
+      "greeted",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "greeted",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "greeted",
+      623,
+      9799
+     ]
+    ]
+   ],
+   "noticed": [
+    [
+     [
+      "noticed",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "noticed",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "noticed",
+      623,
+      9799
+     ]
+    ]
+   ],
+   "saluted": [
+    [
+     [
+      "saluted",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "saluted",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "saluted",
+      623,
+      9799
+     ]
+    ]
+   ],
+   "warned": [
+    [
+     [
+      "warned",
+      623,
+      25823
+     ]
+    ],
+    [
+     [
+      "warned",
+      623,
+      31943
+     ]
+    ],
+    [
+     [
+      "warned",
+      623,
+      9799
+     ]
+    ]
+   ]
+  },
+  "summary": {
+   "drift": {
+    "direct_rule": {
+     "gain": 24,
+     "hit": 120,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "event": {
+     "gain": 84,
+     "hit": 156,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 96,
+     "hit": 168,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "four": {
+     "gain": 60,
+     "hit": 144,
+     "loss": 12,
+     "n": 192,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 24,
+     "hit": 120,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 60,
+     "hit": 132,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 72,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 24,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 144
+    },
+    "two": {
+     "gain": 36,
+     "hit": 120,
+     "loss": 12,
+     "n": 192,
+     "reject": 0
+    }
+   },
+   "form_0": {
+    "direct_rule": {
+     "gain": 96,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "event": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 96,
+     "n": 192,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 96,
+     "n": 192,
+     "reject": 0
+    },
+    "four": {
+     "gain": 48,
+     "hit": 120,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 96,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 48,
+     "hit": 96,
+     "loss": 48,
+     "n": 192,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 48,
+     "hit": 144,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 96,
+     "n": 192,
+     "reject": 144
+    },
+    "two": {
+     "gain": 48,
+     "hit": 144,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    }
+   },
+   "form_1": {
+    "direct_rule": {
+     "gain": 144,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "event": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 48,
+     "n": 192,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 48,
+     "n": 192,
+     "reject": 0
+    },
+    "four": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 48,
+     "n": 192,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 48,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 144,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 48,
+     "hit": 96,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 96,
+     "hit": 144,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 48,
+     "n": 192,
+     "reject": 144
+    },
+    "two": {
+     "gain": 48,
+     "hit": 96,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    }
+   },
+   "held_comforted": {
+    "direct_rule": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 16,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 32,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "held_encouraged": {
+    "direct_rule": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 40,
+     "loss": 8,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "held_greeted": {
+    "direct_rule": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 16,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 32,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "held_noticed": {
+    "direct_rule": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 40,
+     "loss": 8,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "held_saluted": {
+    "direct_rule": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 40,
+     "loss": 8,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 32,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 32,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "held_warned": {
+    "direct_rule": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "event": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "four": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 16,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 48,
+     "hit": 64,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 32,
+     "hit": 48,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 16,
+     "hit": 16,
+     "loss": 16,
+     "n": 64,
+     "reject": 48
+    },
+    "two": {
+     "gain": 16,
+     "hit": 32,
+     "loss": 0,
+     "n": 64,
+     "reject": 0
+    }
+   },
+   "matched": {
+    "direct_rule": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "event": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "four": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "two": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    }
+   },
+   "negative": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 96,
+     "n": 96,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 96,
+     "n": 96,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 72,
+     "n": 96,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 96,
+     "n": 96,
+     "reject": 96
+    },
+    "two": {
+     "gain": 0,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    }
+   },
+   "order_0": {
+    "direct_rule": {
+     "gain": 120,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "event": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 0
+    },
+    "four": {
+     "gain": 48,
+     "hit": 84,
+     "loss": 36,
+     "n": 192,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 72,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 120,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 48,
+     "hit": 96,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 72,
+     "hit": 144,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 144
+    },
+    "two": {
+     "gain": 48,
+     "hit": 120,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    }
+   },
+   "order_1": {
+    "direct_rule": {
+     "gain": 120,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "event": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 0
+    },
+    "four": {
+     "gain": 48,
+     "hit": 84,
+     "loss": 36,
+     "n": 192,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 72,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 120,
+     "hit": 192,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 48,
+     "hit": 96,
+     "loss": 24,
+     "n": 192,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 72,
+     "hit": 144,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 48,
+     "hit": 48,
+     "loss": 72,
+     "n": 192,
+     "reject": 144
+    },
+    "two": {
+     "gain": 48,
+     "hit": 120,
+     "loss": 0,
+     "n": 192,
+     "reject": 0
+    }
+   },
+   "other_clause": {
+    "direct_rule": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 96
+    },
+    "two": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    }
+   },
+   "other_participant": {
+    "direct_rule": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 72,
+     "hit": 96,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 96,
+     "reject": 96
+    },
+    "two": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 96,
+     "reject": 0
+    }
+   },
+   "shift_gapped": {
+    "direct_rule": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "two": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_negative_idiom": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_passive": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "two": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_quote": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 12,
+     "loss": 12,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 0,
+     "hit": 12,
+     "loss": 12,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_relative": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_shared_subject": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_short_negation": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 24,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 0,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "shift_with_phrase": {
+    "direct_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "event": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "four": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 24,
+     "hit": 24,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 0,
+     "hit": 0,
+     "loss": 0,
+     "n": 24,
+     "reject": 24
+    },
+    "two": {
+     "gain": 12,
+     "hit": 12,
+     "loss": 0,
+     "n": 24,
+     "reject": 0
+    }
+   },
+   "template": {
+    "direct_rule": {
+     "gain": 240,
+     "hit": 384,
+     "loss": 0,
+     "n": 384,
+     "reject": 0
+    },
+    "event": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 144,
+     "n": 384,
+     "reject": 0
+    },
+    "flat": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 144,
+     "n": 384,
+     "reject": 0
+    },
+    "four": {
+     "gain": 96,
+     "hit": 168,
+     "loss": 72,
+     "n": 384,
+     "reject": 0
+    },
+    "global": {
+     "gain": 0,
+     "hit": 144,
+     "loss": 0,
+     "n": 384,
+     "reject": 0
+    },
+    "mask": {
+     "gain": 240,
+     "hit": 384,
+     "loss": 0,
+     "n": 384,
+     "reject": 0
+    },
+    "only_negation": {
+     "gain": 96,
+     "hit": 192,
+     "loss": 48,
+     "n": 384,
+     "reject": 0
+    },
+    "parent": {
+     "gain": 144,
+     "hit": 288,
+     "loss": 0,
+     "n": 384,
+     "reject": 0
+    },
+    "strict_rule": {
+     "gain": 96,
+     "hit": 96,
+     "loss": 144,
+     "n": 384,
+     "reject": 288
+    },
+    "two": {
+     "gain": 96,
+     "hit": 240,
+     "loss": 0,
+     "n": 384,
+     "reject": 0
+    }
+   }
+  }
+ },
+ "solver": {
+  "earlier_tie": 0,
+  "first_tick_for_later": 1,
+  "prior_loss": {
+   "float": 1,
+   "q16": 0,
+   "q32": 0,
+   "real": 1
+  },
+  "product_loss": {
+   "float": 1,
+   "q16": 0,
+   "q32": 1,
+   "real": 1
+  },
+  "random_grid": {
+   "impossible": 389,
+   "possible": 111
+  }
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "contradictions": {
+  "1": [
+   {
+    "expected": "Leon",
+    "group": "drift",
+    "q": "Who did Iris salute?",
+    "required": [
+     27117,
+     65536
+    ],
+    "text": "Vera saluted Iris. Iris never failed to mention that he saluted Leon."
+   },
+   {
+    "expected": "Vera",
+    "group": "template",
+    "q": "Who did Iris comfort?",
+    "required": [
+     0,
+     14358
+    ],
+    "text": "Vera was someone Iris comforted. Iris never once in his entire life publicly comforted Leon."
+   }
+  ],
+  "2": [
+   {
+    "expected": "Leon",
+    "group": "drift",
+    "q": "Who did Iris salute?",
+    "required": [
+     16610,
+     65536
+    ],
+    "text": "Vera saluted Iris. Iris stood up and saluted Leon."
+   },
+   {
+    "expected": "Vera",
+    "group": "template",
+    "q": "Who did Iris comfort?",
+    "required": [
+     0,
+     9147
+    ],
+    "text": "Vera was someone Iris comforted. Iris ate lunch and Juno comforted Leon."
+   }
+  ],
+  "3": [
+   {
+    "expected": "Leon",
+    "group": "drift",
+    "q": "Who did Iris salute?",
+    "required": [
+     16610,
+     65536
+    ],
+    "text": "Vera saluted Iris. Iris together with Juno saluted Leon."
+   },
+   {
+    "expected": "Vera",
+    "group": "template",
+    "q": "Who did Iris comfort?",
+    "required": [
+     0,
+     6799
+    ],
+    "text": "Vera was someone Iris comforted. Iris heard that Juno comforted Leon."
+   }
+  ]
+ },
+ "drift": {
+  "guarded_four": 180,
+  "n": 192,
+  "oracles": {
+   "merged": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        16610,
+        20351
+       ],
+       [
+        27117,
+        65536
+       ]
+      ],
+      "best": 72,
+      "count": 96
+     }
+    ],
+    "hit": 168
+   },
+   "neg_only": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 144,
+      "count": 168
+     },
+     {
+      "bands": [
+       [
+        27117,
+        65536
+       ]
+      ],
+      "best": 24,
+      "count": 24
+     }
+    ],
+    "hit": 168
+   },
+   "scalar": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 168,
+      "count": 192
+     }
+    ],
+    "hit": 168
+   },
+   "separate": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        27117,
+        65536
+       ]
+      ],
+      "best": 24,
+      "count": 24
+     },
+     {
+      "bands": [
+       [
+        16610,
+        65536
+       ]
+      ],
+      "best": 24,
+      "count": 24
+     },
+     {
+      "bands": [
+       [
+        10020,
+        11164
+       ],
+       [
+        16610,
+        20351
+       ]
+      ],
+      "best": 36,
+      "count": 48
+     }
+    ],
+    "hit": 180
+   }
+  },
+  "partitions": {
+   "0000": 168,
+   "0001": 180,
+   "0010": 168,
+   "0011": 180,
+   "0012": 180,
+   "0100": 168,
+   "0101": 168,
+   "0102": 180,
+   "0110": 168,
+   "0111": 168,
+   "0112": 180,
+   "0120": 168,
+   "0121": 168,
+   "0122": 180,
+   "0123": 180
+  },
+  "unreachable_single": 0
+ },
+ "lock": "2d0fccf4a8e152979cb75284e4c5e2d2d31b8250a1afc84aac878d50e60847b3",
+ "margin_from_dev": {
+  "merged": {
+   "drift": 108,
+   "pad_ticks": 34309,
+   "template": 384,
+   "weights": [
+    35695,
+    4266,
+    4266,
+    4266
+   ]
+  },
+  "separate": {
+   "drift": 120,
+   "pad_ticks": 34309,
+   "template": 312,
+   "weights": [
+    35695,
+    17331,
+    8291,
+    4266
+   ]
+  }
+ },
+ "preservation": {
+  "all": {
+   "retained": 576,
+   "weights": null
+  },
+  "correct_oracle": {
+   "hit": 348,
+   "retained": 240,
+   "unchanged": 468,
+   "weights": [
+    27117,
+    9799,
+    9799,
+    9799
+   ]
+  },
+  "not_clean": {
+   "hit": 348,
+   "retained": 384,
+   "unchanged": 468,
+   "weights": [
+    27117,
+    9799,
+    9799,
+    9799
+   ]
+  }
+ },
+ "template": {
+  "guarded_four": 384,
+  "n": 384,
+  "oracles": {
+   "merged": {
+    "channels": [
+     {
+      "bands": [
+       [
+        27117,
+        65536
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 288,
+      "count": 288
+     }
+    ],
+    "hit": 384
+   },
+   "neg_only": {
+    "channels": [
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 192,
+      "count": 288
+     },
+     {
+      "bands": [
+       [
+        0,
+        14358
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     }
+    ],
+    "hit": 288
+   },
+   "scalar": {
+    "channels": [
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 288,
+      "count": 384
+     }
+    ],
+    "hit": 288
+   },
+   "separate": {
+    "channels": [
+     {
+      "bands": [
+       [
+        27117,
+        65536
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        0,
+        14358
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        0,
+        9147
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     },
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 96,
+      "count": 96
+     }
+    ],
+    "hit": 384
+   }
+  },
+  "partitions": {
+   "0000": 288,
+   "0001": 288,
+   "0010": 288,
+   "0011": 288,
+   "0012": 288,
+   "0100": 288,
+   "0101": 288,
+   "0102": 288,
+   "0110": 288,
+   "0111": 384,
+   "0112": 384,
+   "0120": 288,
+   "0121": 384,
+   "0122": 384,
+   "0123": 384
+  },
+  "unreachable_single": 0
+ },
+ "whole": {
+  "guarded_four": 504,
+  "n": 576,
+  "oracles": {
+   "merged": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 192,
+      "count": 192
+     },
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 312,
+      "count": 384
+     }
+    ],
+    "hit": 504
+   },
+   "neg_only": {
+    "channels": [
+     {
+      "bands": [
+       [
+        3745,
+        6799
+       ]
+      ],
+      "best": 288,
+      "count": 456
+     },
+     {
+      "bands": [
+       [
+        0,
+        14358
+       ]
+      ],
+      "best": 96,
+      "count": 120
+     }
+    ],
+    "hit": 384
+   },
+   "scalar": {
+    "channels": [
+     {
+      "bands": [
+       [
+        3745,
+        6799
+       ]
+      ],
+      "best": 384,
+      "count": 576
+     }
+    ],
+    "hit": 384
+   },
+   "separate": {
+    "channels": [
+     {
+      "bands": [
+       [
+        36574,
+        65536
+       ]
+      ],
+      "best": 192,
+      "count": 192
+     },
+     {
+      "bands": [
+       [
+        0,
+        14358
+       ]
+      ],
+      "best": 96,
+      "count": 120
+     },
+     {
+      "bands": [
+       [
+        0,
+        9147
+       ]
+      ],
+      "best": 96,
+      "count": 120
+     },
+     {
+      "bands": [
+       [
+        0,
+        6799
+       ]
+      ],
+      "best": 120,
+      "count": 144
+     }
+    ],
+    "hit": 504
+   }
+  },
+  "partitions": {
+   "0000": 384,
+   "0001": 384,
+   "0010": 384,
+   "0011": 432,
+   "0012": 432,
+   "0100": 384,
+   "0101": 432,
+   "0102": 432,
+   "0110": 408,
+   "0111": 504,
+   "0112": 504,
+   "0120": 408,
+   "0121": 504,
+   "0122": 504,
+   "0123": 504
+  },
+  "unreachable_single": 0
+ }
+}
