@@ -1,0 +1,18 @@
+{
+  "study": "HCSN paired-feature transport after a frozen backbone perturbation",
+  "created_before_first_evaluation": true,
+  "architecture": "original input_conditioned_frozen_erlang_v1 two-state HCSNStem, NumPy F64 port, width 32, layers 2, row-sequence input 8x8, mean-pooled hidden plus bias",
+  "qualification": "compare a small block against existing independent scalar RK4 reference before evaluation; original Torch parity is a separate check",
+  "dataset": "sklearn built-in digits, all 1797 observations; no network download",
+  "partition": "PCG64 seed 20261229 permutation; first 1000 supervised fit, next 400 unlabelled protection, last 397 held out",
+  "stem_seeds": [8101, 8102, 8103],
+  "initial_weights": "independent normal matrix entries / sqrt(input width); biases normal times 0.05",
+  "base_head": "ridge 0.01 centered-logit least squares, target class probability 0.9 and each other class 0.1/9; bias included in ridge",
+  "backbone_change": "both drive matrices add fixed independent 0.35*normal/sqrt(width), drive biases add 0.1*sin(arange(width)); no training or label dependence",
+  "candidates": ["base", "changed_body_unchanged_head", "exact_first_16_anchors", "exact_first_32_anchors", "projected_all_400_anchors", "supervised_refit_on_same_1000_training_labels"],
+  "rounding": "float64 throughout; F32 is not claimed",
+  "metrics": ["heldout accuracy", "heldout mean NLL", "heldout upper-tail mean of worst 20 percent per-example delta NLL", "heldout forward KL from base", "protection centered-logit residual", "head-update Frobenius norm", "elapsed time"],
+  "selection": "all candidates reported; no candidate selected or revised from heldout results",
+  "scope": "small event-stem classification experiment; does not establish language foundation capability, population retention, federated speedup, privacy, or RSI",
+  "auxiliary": "separately record exact affine basis transport, stale rebase controls, quantified decentralized synthetic summaries, and published WeightCode replay"
+}
