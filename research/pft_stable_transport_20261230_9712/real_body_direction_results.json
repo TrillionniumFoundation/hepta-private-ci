@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.laya_body_direction.diagnostic.v1",
+  "source_sha256": "4248dcce54aa78f60bc01c112faf88896ec44f2aa20a172d10d2c69f0ea97cb9",
+  "input_sha256": {
+    "input": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "alpha": "a494c8b0394e97e7c676b15ae687800111d207a7f8c8fc90d1b467e018839001",
+    "binding": "3e7260c2c2166f1c668e6f1143b3e83a52daba7cdc1fd325f0eea9bebf80a54c",
+    "original_head_input": "d39444f8d7de6ce91c12d92f35cabd2a826b2cbac713ab18ce3ca57ace6b2850"
+  },
+  "recovered_alpha_is_original_lost_bytes": false,
+  "alpha_scope": "Newly rerun recovered witness; applied to newly bound F64 graph by recomputing numerator and derivative.",
+  "group_mapping_matches": true,
+  "original_capture_order_matches": true,
+  "head_matches_old_F64_prior": true,
+  "new_hidden_vs_old_capture_max_abs": 7.643077552188515e-06,
+  "baseline_GELU_consistency_max_abs": 0.0,
+  "body_scale": 1.4272042766125614,
+  "head_scale": 0.4164939674080408,
+  "groups": 6,
+  "unique_historical_inputs": 3,
+  "local_observation_geometry": {
+    "h1": {
+      "rows": 42,
+      "columns": 768,
+      "largest": 169.61242161502938,
+      "smallest": 0.007513252494984075,
+      "rank_threshold": 2.8924049777577247e-11,
+      "numerical_rank": 42,
+      "condition": 22575.09936319382
+    },
+    "projected_h1": {
+      "rows": 42,
+      "columns": 42,
+      "largest": 169.61242161502938,
+      "smallest": 0.007513252494985014,
+      "rank_threshold": 1.5817839722112557e-12,
+      "numerical_rank": 42,
+      "condition": 22575.099363191
+    },
+    "fixed_b": {
+      "rows": 4,
+      "columns": 2,
+      "largest": 0.016823864963633754,
+      "smallest": 0.0017953534945134935,
+      "rank_threshold": 1.4942593796648532e-17,
+      "numerical_rank": 2,
+      "condition": 9.370781305768812
+    },
+    "q_norm_min": 0.0030558077829656214,
+    "q_norm_max": 0.0031083577092850126,
+    "fixed_rank_one_left_direction": [
+      1.0,
+      0.0
+    ],
+    "minimum_abs_projected_q": 0.0030536676703698663,
+    "body_relative": {
+      "rows": 36,
+      "columns": 84,
+      "largest": 0.062084329961818924,
+      "smallest": 2.568179904054349e-05,
+      "rank_threshold": 1.1579812035462188e-15,
+      "numerical_rank": 36,
+      "condition": 2417.444738345911
+    },
+    "head_relative": {
+      "rows": 36,
+      "columns": 46,
+      "largest": 56.48493830406638,
+      "smallest": 0.0023880481693715023,
+      "rank_threshold": 5.769400872572946e-13,
+      "numerical_rank": 36,
+      "condition": 23653.182137834494
+    },
+    "scaled_joint_relative": {
+      "rows": 36,
+      "columns": 130,
+      "largest": 23.52580229333193,
+      "smallest": 0.0009956296658315048,
+      "rank_threshold": 6.79091071849747e-13,
+      "numerical_rank": 36,
+      "condition": 23629.069221922236
+    },
+    "rank_one_relative": {
+      "rows": 36,
+      "columns": 42,
+      "largest": 0.06200331243433869,
+      "smallest": 2.5656792757720045e-05,
+      "rank_threshold": 5.782350425680926e-16,
+      "numerical_rank": 36,
+      "condition": 2416.643148652401
+    }
+  },
+  "rank_one_local_inverse": {
+    "global_jacobian_lipschitz": 8.924871659910524,
+    "numeric_sigma_min": 2.5656792757720045e-05,
+    "numeric_sufficient_relative_target_norm": 1.8439229147951557e-11,
+    "numeric_physical_radius_at_threshold": 1.437376005806747e-06,
+    "rigorous_singular_value_lower_bound_established": false
+  },
+  "witnesses": [
+    {
+      "name": "recovered_qp_alpha",
+      "nonnegative": true,
+      "numerator": 0.010586182780420702,
+      "head_dual_norm": 0.10288902401144091,
+      "head_only_necessary_radius": 0.10288933034531995,
+      "body_aggregate_gradient_frobenius": 0.00011750928131836573,
+      "body_best_rank_one_directional_gain": 0.00011717465143498801,
+      "body_second_singular_value": 8.861842756892106e-06,
+      "signed_feature_lipschitz_sum": 19.725980798863446,
+      "body_quadratic_remainder_coefficient": 0.8229273702322122,
+      "joint_normalized_necessary_radius": 0.03480108249418998,
+      "budgets": [
+        {
+          "normalized_radius": 0.01,
+          "head_cap": 0.004164939674080408,
+          "body_cap": 0.014272042766125615,
+          "head_witness_gap": 0.01015765620228804,
+          "global_body_necessary_lower": 0.044572158650036976,
+          "derivative_body_necessary_lower": 0.06818341367574016,
+          "numerical_outer_caps_obstruction": true
+        },
+        {
+          "normalized_radius": 0.1,
+          "head_cap": 0.04164939674080408,
+          "body_cap": 0.14272042766125614,
+          "head_witness_gap": 0.006300916999094081,
+          "global_body_necessary_lower": 0.005929582335368043,
+          "derivative_body_necessary_lower": 0.006752281379364413,
+          "numerical_outer_caps_obstruction": false
+        }
+      ]
+    },
+    {
+      "name": "strongest_single_head_pair",
+      "nonnegative": true,
+      "numerator": 0.19509266492093236,
+      "head_dual_norm": 2.037641850919021,
+      "head_only_necessary_radius": 0.09574433545961049,
+      "body_aggregate_gradient_frobenius": 0.0026370752091454614,
+      "body_best_rank_one_directional_gain": 0.002636730402159228,
+      "body_second_singular_value": 4.264322946039328e-05,
+      "signed_feature_lipschitz_sum": 52.734807863659356,
+      "body_quadratic_remainder_coefficient": 2.2013559490715373,
+      "joint_normalized_necessary_radius": 0.07968055198067898,
+      "budgets": [
+        {
+          "normalized_radius": 0.01,
+          "head_cap": 0.004164939674080408,
+          "body_cap": 0.014272042766125615,
+          "head_witness_gap": 0.1866060095344731,
+          "global_body_necessary_lower": 0.3062929650262351,
+          "derivative_body_necessary_lower": 0.2397452625776642,
+          "numerical_outer_caps_obstruction": true
+        },
+        {
+          "normalized_radius": 0.1,
+          "head_cap": 0.04164939674080408,
+          "body_cap": 0.14272042766125614,
+          "head_witness_gap": 0.1102261110563397,
+          "global_body_necessary_lower": 0.03880128139636431,
+          "derivative_body_necessary_lower": 0.04278440285678956,
+          "numerical_outer_caps_obstruction": false
+        }
+      ]
+    }
+  ],
+  "interval_rounding_verified": false,
+  "all_bounds_are_ordinary_float_diagnostics": true,
+  "new_candidate_optimized": false,
+  "protocol_modified": false,
+  "native_forward_performed": false,
+  "private_arrays_or_alpha_elements_published": false,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "input_bytes_unchanged": true
+}
