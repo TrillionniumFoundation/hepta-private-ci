@@ -6,6 +6,8 @@ use tokio::task::AbortHandle;
 
 use super::*;
 use crate::PlasticityRuntimeCallErrorV1;
+use crate::resume_agentd_plasticity_writer_v1;
+use crate::resume_agentd_topology_writer_v1;
 use crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite;
 use crate::state::plasticity_admission_test_support::close_runtime_prerequisite;
 
@@ -125,20 +127,22 @@ async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_write
                 LedgerRecovery::Acknowledged(ledger_anchor),
             )
             .expect("recover the same durable ledger");
-            let (parameter_writer, parameter_anchor_store) = reopen_agentd_plasticity_writer_v1(
+            // These fresh registries have a reserved fence but no acknowledged
+            // proposal. Resume that generation without issuing another fence.
+            let (parameter_writer, parameter_anchor_store) = resume_agentd_plasticity_writer_v1(
                 existing_file(&files.parameter_registry),
                 existing_file(&files.parameter_anchor),
                 parameter_scope,
                 /*maximum_records*/ 32,
             )
-            .expect("reopen the same parameter owner");
-            let (topology_writer, topology_anchor_store) = reopen_agentd_topology_writer_v1(
+            .expect("resume the same unacknowledged parameter owner");
+            let (topology_writer, topology_anchor_store) = resume_agentd_topology_writer_v1(
                 existing_file(&files.topology_registry),
                 existing_file(&files.topology_anchor),
                 topology_scope,
                 /*maximum_records*/ 32,
             )
-            .expect("reopen the same topology owner");
+            .expect("resume the same unacknowledged topology owner");
             let bootstrap = PlasticityRuntimeBootstrapV1::new(
                 /*capacity*/ 2,
                 sources.artifacts.clone(),
