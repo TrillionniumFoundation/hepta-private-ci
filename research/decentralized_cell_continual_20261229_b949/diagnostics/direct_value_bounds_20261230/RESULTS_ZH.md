@@ -47,6 +47,8 @@ anchored 保留 14 次公开调用；direct 保留 20 次，其中六次为真�
 
 本目录保存完整、未截断的 job 原日志 ACTIONS_JOB_163610140514.log。LOG_EXTRACTED_ENTERED.json、LOG_EXTRACTED_EXECUTION.json、LOG_EXTRACTED_REFERENCE_RESULT.json 是从这份日志实际输出的 JSON 段提取，保留实际报告字段；它们不是伪称已逐成员核验的 ZIP 原文件。
 
-[原始 87 文件 Actions artifact](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52851541509/artifacts/18283180933) 的 ID 为 18283180933，元数据大小 111991 bytes，GitHub 报告 SHA256 为 a9ba44e9ca1516db7dd78f68b2988cf21a6d2689fdded2a3f67d8060e2f64f81，到期时间 2027-01-29T22:27:03Z。连接器已实际下载 ZIP 并返回文件引用；本地执行环境离线、HeptaRuntime 新派发被索引/审计门拒绝，故此时尚未在本地解包逐个核验 87 个成员。EVIDENCE_MANIFEST 明确区分已经读取的完整日志、日志提取数据与待逐成员核验的下载归档。未重复执行候选来替代原回执。
+[原始 87 文件 Actions artifact](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52851541509/artifacts/18283180933) 已由独立只读进程完整核验并持久保存为 [DIRECT_VALUE_EXECUTION_9577.zip](DIRECT_VALUE_EXECUTION_9577.zip)。原 ZIP 共111991字节，SHA256 为 a9ba44e9ca1516db7dd78f68b2988cf21a6d2689fdded2a3f67d8060e2f64f81；87个成员共625660字节。核验覆盖精确文件名单、每个成员CRC/长度/SHA256、原候选执行前封存清单、全部进程流摘要和1560项独立检查原件。
 
-下一步只读核验原 artifact 的字节摘要及成员清单，再将完整 ZIP 持久化到项目；不为这项保存工作重新运行数学候选。
+核验源为4bcb3949c6052809e9ec093c028e78541138ae25，[实际核验 run 52858361779](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52858361779)，job163633295085，于2026-12-30纽约18:27完成。详细成员表与身份见 [ARCHIVE_VERIFICATION.json](ARCHIVE_VERIFICATION.json)，完整原核验日志为 ACTIONS_ARCHIVE_JOB_163633295085.log。该工作只读取原 artifact，新增候选调用、参考调用、原生运行、模型前向和训练次数全部为0。
+
+此前归档未完成的记录保留在原提交89601db8；本次用实际字节核验关闭这一项，不替换原实验或修改原数据。日志提取JSON仍标注其日志来源，ZIP内原始文件保持原字节。
