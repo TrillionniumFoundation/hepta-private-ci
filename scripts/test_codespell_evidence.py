@@ -459,9 +459,9 @@ class MainEvidenceAddendumTests(unittest.TestCase):
         value, files, expected = gate.load_main_addendum(
             self.data(), gate.MAIN_ADDENDUM_DIGEST
         )
-        self.assertEqual(len(files), 22)
-        self.assertEqual(len(value["entries"]), 15)
-        self.assertEqual(sum(expected.values()), 131)
+        self.assertEqual(len(files), 29)
+        self.assertEqual(len(value["entries"]), 21)
+        self.assertEqual(sum(expected.values()), 139)
         previous = Path(__file__).with_name("codespell_evidence_ledger.json")
         old_files, old_expected, _ = gate.load_ledger(
             previous.read_bytes(), gate.LEDGER_DIGEST

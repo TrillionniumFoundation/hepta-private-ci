@@ -16,9 +16,9 @@ ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 MAIN_ADDENDUM_PATH = "scripts/codespell_main_evidence_addendum.json"
 MAIN_ADDENDUM_DIGEST = (
-    "1e64fcd132b03a6494ed3658f54932ce0b30a502389eff204428876644afd812"
+    "1cc60061e8986dc7692309f81035a3138685df0ed4d90f2b2fe91ca794675d53"
 )
-MAIN_SOURCE_COMMIT = "db55ef2e792dd03a86b890ce6ad3e177fbaa083f"
+MAIN_SOURCE_COMMIT = "9665106b544c28e3c32345b34993aaf3250e19b0"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
 FROZEN_PREFIX = (
     "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2"
@@ -350,26 +350,28 @@ def load_main_addendum(data, expected_digest):
                     "math_variable",
                     "source_variable",
                     "encoded_payload",
+                    "frozen_review_typo",
                 }
             ):
                 raise ValueError("invalid or duplicate main evidence diagnostic")
             expected[key] = count
             classifications[category] += count
     if (
-        len(bindings) != 7
+        len(bindings) != 8
         or used_bindings != bindings
-        or len(value["entries"]) != 15
-        or len(files) != 22
-        or sum(expected.values()) != 131
+        or len(value["entries"]) != 21
+        or len(files) != 29
+        or sum(expected.values()) != 139
         or classifications
         != {
-            "citation_url": 5,
-            "math_variable": 2,
+            "citation_url": 8,
+            "math_variable": 5,
             "source_variable": 20,
             "encoded_payload": 104,
+            "frozen_review_typo": 2,
         }
     ):
-        raise ValueError("main evidence scope must remain 15 files and 131 findings")
+        raise ValueError("main evidence scope must remain 21 files and 139 findings")
     return value, files, expected
 
 
@@ -535,8 +537,8 @@ def main():
             "path, bytes, line, token, suggestion and count ledger. "
             "The separate 4 frozen publication diagnostics also match their "
             "exact source, freeze and manifest bindings. "
-            "The separate 131 main evidence diagnostics match their exact "
-            "15 source files and 7 original provenance records. "
+            "The separate 139 main evidence diagnostics match their exact "
+            "21 source files and 8 original provenance records. "
             "No additional spelling diagnostic was accepted."
         )
         return 0
