@@ -1477,3 +1477,6 @@ async fn live_append_revalidates_warm_history_without_consuming_replay() {
         3
     );
 }
+
+#[path = "qualification_assignment_tests.rs"]
+mod assignment_tests;

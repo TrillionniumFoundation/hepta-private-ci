@@ -1250,20 +1250,23 @@ fn roles_have_distinct_authenticated_identities(
             return false;
         };
         for (principal, signing_identity) in candidates {
-            if used_principals.insert(principal.clone())
-                && used_signing_identities.insert(signing_identity.clone())
-            {
-                if assign(
-                    index + 1,
-                    roles,
-                    identities,
-                    used_principals,
-                    used_signing_identities,
-                ) {
-                    return true;
-                }
-                used_signing_identities.remove(signing_identity);
+            if !used_principals.insert(principal.clone()) {
+                continue;
             }
+            if !used_signing_identities.insert(signing_identity.clone()) {
+                used_principals.remove(principal);
+                continue;
+            }
+            if assign(
+                index + 1,
+                roles,
+                identities,
+                used_principals,
+                used_signing_identities,
+            ) {
+                return true;
+            }
+            used_signing_identities.remove(signing_identity);
             used_principals.remove(principal);
         }
         false
