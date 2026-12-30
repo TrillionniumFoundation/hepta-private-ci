@@ -17,10 +17,10 @@
 | 03 | just test --locked -p codex-hepta-learning-artifacts --success-output final | 全 crate，保留真实 256-node 压力与原 timeout |
 | 04 | just test --locked -p codex-hepta-agentd --lib | 全 lib，包含仍待原生的 bootstrap/budget/owner 路径 |
 | 05 | cargo build --locked -p codex-cli --bin codex | 同一 source、正常退出、实际生成的非空普通 executable 及文件身份/hash |
-| 06 | just test --locked -p codex-hepta-agentd --test cell_head_native_trajectory --test native_turn_replay --test-threads=1 | 依赖阶段 05 的实际 binary，并在用前/用后核对同一身份；至少两项实际测试 |
+| 06 | just test --locked -p codex-hepta-agentd --test cell_head_native_trajectory --test native_turn_replay --test native_replay_cell_head --test-threads=1 | 依赖阶段 05 的实际 binary，并在用前/用后核对同一身份；至少三项实际测试 |
 | 07 | just test --locked -p codex-hepta-infer-worker-host --lib native_app_server::tests::capture_tests --test-threads=1 | 实际非空原 capture 回归 |
 
-阶段 runner 先进入真实 codex-rs 目录，保留原 Cargo workspace、锁、justfile 和 nextest 配置。除 CLI build 不产生测试外，其他阶段均要求观察到非零测试通过；build 的零测试不算测试成功。单阶段失败不吞掉其他独立阶段；CLI 失败或 binary 替换只阻止它的两个真实消费者，原 worker capture 仍可执行。每阶段都有独立命令、JSON 和原始合并 stdout/stderr 日志；每次 nextest 前仅清理本作业 target 中先前已留存的 JUnit，防止编译失败后把旧 JUnit 标成新阶段结果。
+阶段 runner 先进入真实 codex-rs 目录，保留原 Cargo workspace、锁、justfile 和 nextest 配置。除 CLI build 不产生测试外，其他阶段均要求观察到非零测试通过；build 的零测试不算测试成功。单阶段失败不吞掉其他独立阶段；CLI 失败或 binary 替换只阻止它的三个真实消费者，原 worker capture 仍可执行。每阶段都有独立命令、JSON 和原始合并 stdout/stderr 日志；每次 nextest 前仅清理本作业 target 中先前已留存的 JUnit，防止编译失败后把旧 JUnit 标成新阶段结果。
 
 原 hepta_ci_exec.py 验证真实 HEAD/tree/parents、干净 source、命令、开始/结束和退出码，解析真实终态 summary。新 admission 再要求 exact command、minimum-tests、before/after 身份和未超时/未截断。未启动、running、interrupted、缺失、读坏和失败记录均不能变成通过。
 

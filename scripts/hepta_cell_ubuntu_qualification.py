@@ -51,8 +51,9 @@ def plan(binary):
             "env", f"HEPTA_COGNITIVE_TEST_CODEX_EXE={binary}",
             "just", "test", "--locked", "-p", "codex-hepta-agentd",
             "--test", "cell_head_native_trajectory",
-            "--test", "native_turn_replay", "--test-threads=1",
-        ], 2),
+            "--test", "native_turn_replay",
+            "--test", "native_replay_cell_head", "--test-threads=1",
+        ], 3),
         ("07-worker-capture", [
             "just", "test", "--locked", "-p", "codex-hepta-infer-worker-host",
             "--lib", "native_app_server::tests::capture_tests", "--test-threads=1",
