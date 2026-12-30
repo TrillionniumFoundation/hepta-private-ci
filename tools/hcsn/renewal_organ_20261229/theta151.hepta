@@ -1,0 +1,100 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_theta_repair
+fn theta151(patch:readbuf,anchor:readbuf,bank:mutbuf) -> (u32) effects(read,write,trap) entry(open)
+block open(patch:readbuf,anchor:readbuf,bank:mutbuf)
+  card:usize = const() {"value":1208}
+  span:usize = const() {"value":2416}
+  a:usize = buffer.len(patch)
+  b:usize = buffer.len(anchor)
+  c:usize = buffer.len(bank)
+  size_p:bool = compare.eq(a,span)
+  size_f:bool = compare.eq(b,card)
+  size_w:bool = compare.eq(c,card)
+  sized:bool = bool.and(size_p,size_f)
+  all:bool = bool.and(sized,size_w)
+  nil:usize = const() {"value":0}
+  z:u64 = const() {"value":0}
+  branch all scan(patch,anchor,bank,nil,nil,z,z,z) bad()
+block scan(d:readbuf,f:readbuf,w:mutbuf,i:usize,j:usize,r:u64,s:u64,dot:u64)
+  skip:usize = const() {"value":8}
+  j1:usize = int.add.checked(j,skip)
+  old:u64 = buffer.load.u64.le(w,i)
+  check:u64 = buffer.load.u64.le(d,j)
+  biased:u64 = buffer.load.u64.le(d,j1)
+  h:u64 = buffer.load.u64.le(f,i)
+  cap:u64 = const() {"value":16777216}
+  double:u64 = const() {"value":33554432}
+  maximum:u64 = const() {"value":17179869184}
+  match:bool = compare.eq(old,check)
+  baseok:bool = compare.le(old,cap)
+  bounded:bool = compare.le(biased,double)
+  known:bool = compare.le(h,maximum)
+  accepted:bool = bool.and(match,baseok)
+  safe:bool = bool.and(bounded,known)
+  pass:bool = bool.and(accepted,safe)
+  branch pass checkrow(d,f,w,i,j1,r,s,dot,old,biased,h) bad()
+block checkrow(d1:readbuf,f1:readbuf,w1:mutbuf,i1:usize,j2:usize,r1:u64,s1:u64,v:u64,prior:u64,m:u64,x:u64)
+  q:u64 = const() {"value":16777216}
+  twoq:u64 = const() {"value":33554432}
+  one:u64 = const() {"value":1}
+  qnew:u64 = int.add.checked(prior,m)
+  nonnegative:bool = compare.ge(qnew,q)
+  bound:bool = compare.le(qnew,twoq)
+  ok:bool = bool.and(nonnegative,bound)
+  fixed:u64 = select(ok,qnew,q)
+  next:u64 = int.sub.checked(fixed,q)
+  rr:u64 = int.add.checked(r1,prior)
+  ss:u64 = int.add.checked(s1,next)
+  left:bool = compare.le(rr,q)
+  right:bool = compare.le(ss,q)
+  mass:bool = bool.and(left,right)
+  ra:u64 = int.add.checked(rr,one)
+  sa:u64 = int.add.checked(ss,one)
+  side1:bool = compare.le(ss,ra)
+  side2:bool = compare.le(rr,sa)
+  near:bool = bool.and(side1,side2)
+  viable:bool = bool.and(ok,mass)
+  complete:bool = bool.and(viable,near)
+  branch complete advance(d1,f1,w1,i1,j2,rr,ss,v,next,x) bad()
+block advance(d2:readbuf,f2:readbuf,w2:mutbuf,i2:usize,j3:usize,r2:u64,s2:u64,v2:u64,t:u64,x2:u64)
+  step:usize = const() {"value":8}
+  k:usize = int.add.checked(i2,step)
+  n:usize = int.add.checked(j3,step)
+  product:u64 = int.mul.checked(t,x2)
+  acc:u64 = int.add.checked(v2,product)
+  length:usize = buffer.len(w2)
+  more:bool = compare.lt(k,length)
+  branch more scan(d2,f2,w2,k,n,r2,s2,acc) gate(d2,w2,r2,s2,acc)
+block gate(d3:readbuf,w3:mutbuf,u:u64,y:u64,v3:u64)
+  total:u64 = const() {"value":16777216}
+  minimum:u64 = const() {"value":185559345716366979}
+  limit:u64 = const() {"value":185559345774013053}
+  norm1:bool = compare.eq(u,total)
+  norm2:bool = compare.eq(y,total)
+  lo:bool = compare.ge(v3,minimum)
+  hi:bool = compare.le(v3,limit)
+  normalized:bool = bool.and(norm1,norm2)
+  anchorok:bool = bool.and(lo,hi)
+  admit:bool = bool.and(normalized,anchorok)
+  start:usize = const() {"value":0}
+  branch admit commit(d3,w3,start,start) bad()
+block commit(d4:readbuf,w4:mutbuf,i4:usize,j4:usize)
+  eight:usize = const() {"value":8}
+  base:u64 = const() {"value":16777216}
+  j5:usize = int.add.checked(j4,eight)
+  prev:u64 = buffer.load.u64.le(d4,j4)
+  slot:u64 = buffer.load.u64.le(d4,j5)
+  both:u64 = int.add.checked(prev,slot)
+  value:u64 = int.sub.checked(both,base)
+  _ = buffer.store.u64.le(w4,i4,value)
+  tail:usize = int.add.checked(j5,eight)
+  index:usize = int.add.checked(i4,eight)
+  last:usize = buffer.len(w4)
+  leftover:bool = compare.lt(index,last)
+  branch leftover commit(d4,w4,index,tail) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end
