@@ -4,6 +4,11 @@
 
 ## 优先核对的新增证据
 
+- **共用版事实与旧承诺。** [固定矩阵](REM_FILLED_RESULT_ZH.md)让 27513 条英文问题逐条访问同一个全局编辑版本，四组实验的原正确损失为 86、75、32、0。最大组命中 15482/19002。[开发修正](REM_GUARD_RESULT_ZH.md)使未编辑请求的原正确损失均回到零，最大组降到 15438/19002，仅测试案命中 5402/6096。[增量二值保护](REM_WITNESS_ZH.md)完成 175 次逐层重建核对和 110052 次逐题复核。见[冲突上界](results/remcounter/MQ_COUNTER_ZH.md)及[面向未知路径的分化](results/mqfuture/MQ_FUTURE_ZH.md)。保留旧路径依赖真实主体能被命中和未修改路径确实存在。
+- **数学复核。** [时序精度](MQ_ROLE_BITS_ZH.md)在固定实现假设下分析 40 位事件组合与读出位宽。[原跳跃控制后验界](JUMP_ENCLOSED_ZH.md)直接检查 3725 次反求、24576 个 Euler 步和两个闭式值，1260 次有竞争的网格动作均有严格首选。没有识别真实 HCSN 的噪声和收益过程。
+- **自编辑的反例。** [全局限幅](HISTORY_FINITE_ZH.md)保住 48600 条校准决策，却只保留三个新域 5.29% 至 6.72% 的原始增益。[按父子首选分开](HISTORY_COMPARTMENT_ZH.md)将增益保留提高到 76.61% 至 86.63%，但六组逐一排除时 1146 项由对变错，1065 项由错变对。依赖历史候选和旧输出，不能计为新模型自主改进。[量化观测碰撞](HISTORY_OBSERVATION_ZH.md)与[补充通道](HISTORY_CHANNELS_ZH.md)给出何时必须预先保留额外信息。
+- **跨领域测试。** [电影关系投影](results/metaproto/META_PROTOCOL_ZH.md)和[四臂试验](FILM_PLAN_ZH.md)分开编写者与评分者。521 项句式级路径由人工指定，保留作者主题，不属于开放语言生成。
+
 - **新增单问与物理赋权。** [去重补集](MQUAKE_REMAINDER_RESULT_ZH.md)的 14301 问，输入原解析器、只读原图与本世界请求，要求恰好消费每条更新后重排，实体正确 9389→10747，未损失原正确项。仅凭编辑关系可得 9036，故仍需去掉每问专属的编辑集合。[五拍时序角色](MQ_PHYSICAL_ZH.md)在三档完整模型中复现整数法读出，先前 960 个传感器分类及分数保持，未超过宿主算法。逐问和共用版本不可混同。另见[句法回退与旧拒答修补](results/mqsyntax/MQ_SYNTAX_ZH.md)。
 - **消费与撤回。** [原始双输入复核](results/avverify/AV_VERIFY_ZH.md)让两代草稿的误放从 88 降至 6，也把正确放行从 51 降至 23。[私有预览](results/avlife/AV_LIFE_ZH.md)覆盖 12 代、133 个消费进程，拒绝旧授权与重复提交，权威记录损坏仍需隔离。前台真实设备与独立第三方消费未闭合。
 
@@ -29,7 +34,7 @@
 
 ## 对上游十二项的判断
 
-上游来源、主线后续变动见[前期](MAIN_DELTA_NEXT_ZH.md)、[42 项提交](MAIN_DELTA_42_ZH.md)与[26 项提交](MAIN_DELTA_26_ZH.md)、[48 项提交](MAIN_DELTA_CATALOG_ZH.md)与[随后 26 项提交](MAIN_DELTA_AGGREGATION_ZH.md)。下表按上游 B01–B12 编号概括。局部通过以链接内的正式协议为限。
+上游来源、主线后续变动见[前期](MAIN_DELTA_NEXT_ZH.md)、[42 项提交](MAIN_DELTA_42_ZH.md)与[26 项提交](MAIN_DELTA_26_ZH.md)、[48 项提交](MAIN_DELTA_CATALOG_ZH.md)、[随后 26 项提交](MAIN_DELTA_AGGREGATION_ZH.md)、[19 项提交](MAIN_DELTA_FINITE_ZH.md)与[再 18 项提交](MAIN_DELTA_STORAGE_ZH.md)。下表按上游 B01–B12 编号概括。局部通过以链接内的正式协议为限。
 
 |项|实际证据|缺口|
 |---|---|---|
@@ -48,6 +53,6 @@
 
 ## 审计覆盖与复算
 
-[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)累计有 35,576 / 44,762 个不同对象已核，余 9,186 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算。没有所有 GitHub 分支的逐文件语义审计声明。
+[258 个引用](branch_heads.json)与[固定历史对象](history_inventory_ZH.md)统计口径不同。按[地址缺口](HISTORY_ADDRESS_ZH.md)、[历史小网络](HISTORY_SMALL_ZH.md)、[检索](HISTORY_RETRIEVAL_ZH.md)和[隐藏层复核](HISTORY_HIDDEN_ZH.md)及后续三模态、有限编辑与[量化观测清册](HISTORY_OBSERVATION_ZH.md)，累计有 35,880 / 44,762 个不同对象已核，余 8,882 个。对象身份、解析、逐项人工读审、实际运行和独立复验分别计。主线新提交另算，本轮已读至 d055b89b582a6d303f315ab3dfe557a8c530f313。没有所有 GitHub 分支的逐文件语义审计声明。
 
 在这一目录运行 `python3 -B check_release.py` 核实收据、内部链接和摘要。它只检验已有文件的一致性。重建张量、生成新预测和控制应用需依每个专题的命令和依赖分别执行。标为有监督对照的结果使用训练标签，人工编写的权重与有监督结果不合计。原机的个体输入和设备授权材料不随研究分支分发。
