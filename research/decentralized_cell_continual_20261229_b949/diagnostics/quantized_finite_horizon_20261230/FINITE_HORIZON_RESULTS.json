@@ -1,0 +1,1167 @@
+{
+  "schema": "hepta.affine-q24-finite-horizon-controls.v1",
+  "source_sha256": "1be60565a72e14db6348c3e076e5431a81d548cd32ba773a0ae229690f4feceb",
+  "python": "3.12.16",
+  "arithmetic": "Python integers and exact Fraction; no float state or bound calculation",
+  "scenarios": [
+    {
+      "name": "identical_two_cycle_zero_exact_envelope",
+      "raw_weights": [
+        [
+          -8388608
+        ]
+      ],
+      "edited_raw_weights": [
+        [
+          -8388608
+        ]
+      ],
+      "raw_bias": [
+        1
+      ],
+      "edited_raw_bias": [
+        1
+      ],
+      "H": [
+        1
+      ],
+      "domain": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "M": [
+        [
+          "1/2"
+        ]
+      ],
+      "beta": [
+        "0"
+      ],
+      "positive_vector": [
+        1
+      ],
+      "q": "1/2",
+      "horizon": 8,
+      "common_external_forcing": "identically zero",
+      "domain_invariance_checked": true,
+      "records": [
+        {
+          "t": 0,
+          "reference": [
+            0
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "0"
+        },
+        {
+          "t": 1,
+          "reference": [
+            1
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "1"
+        },
+        {
+          "t": 2,
+          "reference": [
+            0
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "3/2"
+        },
+        {
+          "t": 3,
+          "reference": [
+            1
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "7/4"
+        },
+        {
+          "t": 4,
+          "reference": [
+            0
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "15/8"
+        },
+        {
+          "t": 5,
+          "reference": [
+            1
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "31/16"
+        },
+        {
+          "t": 6,
+          "reference": [
+            0
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "63/32"
+        },
+        {
+          "t": 7,
+          "reference": [
+            1
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "127/64"
+        },
+        {
+          "t": 8,
+          "reference": [
+            0
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "255/128"
+        }
+      ]
+    },
+    {
+      "name": "opposite_phases_of_same_two_cycle",
+      "raw_weights": [
+        [
+          -8388608
+        ]
+      ],
+      "edited_raw_weights": [
+        [
+          -8388608
+        ]
+      ],
+      "raw_bias": [
+        1
+      ],
+      "edited_raw_bias": [
+        1
+      ],
+      "H": [
+        1
+      ],
+      "domain": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "M": [
+        [
+          "1/2"
+        ]
+      ],
+      "beta": [
+        "0"
+      ],
+      "positive_vector": [
+        1
+      ],
+      "q": "1/2",
+      "horizon": 8,
+      "common_external_forcing": "identically zero",
+      "domain_invariance_checked": true,
+      "records": [
+        {
+          "t": 0,
+          "reference": [
+            0
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "1"
+        },
+        {
+          "t": 1,
+          "reference": [
+            1
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "3/2"
+        },
+        {
+          "t": 2,
+          "reference": [
+            0
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "7/4"
+        },
+        {
+          "t": 3,
+          "reference": [
+            1
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "15/8"
+        },
+        {
+          "t": 4,
+          "reference": [
+            0
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "31/16"
+        },
+        {
+          "t": 5,
+          "reference": [
+            1
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "63/32"
+        },
+        {
+          "t": 6,
+          "reference": [
+            0
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "127/64"
+        },
+        {
+          "t": 7,
+          "reference": [
+            1
+          ],
+          "edited": [
+            0
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "255/128"
+        },
+        {
+          "t": 8,
+          "reference": [
+            0
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "511/256"
+        }
+      ]
+    },
+    {
+      "name": "bias_edit_same_initial_state",
+      "raw_weights": [
+        [
+          8388608
+        ]
+      ],
+      "edited_raw_weights": [
+        [
+          8388608
+        ]
+      ],
+      "raw_bias": [
+        0
+      ],
+      "edited_raw_bias": [
+        1
+      ],
+      "H": [
+        2
+      ],
+      "domain": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "M": [
+        [
+          "1/2"
+        ]
+      ],
+      "beta": [
+        "1"
+      ],
+      "positive_vector": [
+        1
+      ],
+      "q": "1/2",
+      "horizon": 8,
+      "common_external_forcing": "identically zero",
+      "domain_invariance_checked": true,
+      "records": [
+        {
+          "t": 0,
+          "reference": [
+            2
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "0"
+        },
+        {
+          "t": 1,
+          "reference": [
+            1
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "2"
+        },
+        {
+          "t": 2,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "3"
+        },
+        {
+          "t": 3,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "7/2"
+        },
+        {
+          "t": 4,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "15/4"
+        },
+        {
+          "t": 5,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "31/8"
+        },
+        {
+          "t": 6,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "63/16"
+        },
+        {
+          "t": 7,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "127/32"
+        },
+        {
+          "t": 8,
+          "reference": [
+            0
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            2
+          ],
+          "integer_envelope": [
+            2
+          ],
+          "weighted_error": "2",
+          "weighted_envelope": "2",
+          "relaxed_weighted_bound": "255/64"
+        }
+      ]
+    },
+    {
+      "name": "fractional_weight_edit_budget",
+      "raw_weights": [
+        [
+          8388608
+        ]
+      ],
+      "edited_raw_weights": [
+        [
+          4194304
+        ]
+      ],
+      "raw_bias": [
+        1
+      ],
+      "edited_raw_bias": [
+        1
+      ],
+      "H": [
+        2
+      ],
+      "domain": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "M": [
+        [
+          "1/2"
+        ]
+      ],
+      "beta": [
+        "1/2"
+      ],
+      "positive_vector": [
+        1
+      ],
+      "q": "1/2",
+      "horizon": 8,
+      "common_external_forcing": "identically zero",
+      "domain_invariance_checked": true,
+      "records": [
+        {
+          "t": 0,
+          "reference": [
+            2
+          ],
+          "edited": [
+            2
+          ],
+          "raw_absolute_error": [
+            0
+          ],
+          "integer_envelope": [
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "0"
+        },
+        {
+          "t": 1,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "3/2"
+        },
+        {
+          "t": 2,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "9/4"
+        },
+        {
+          "t": 3,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "21/8"
+        },
+        {
+          "t": 4,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "45/16"
+        },
+        {
+          "t": 5,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "93/32"
+        },
+        {
+          "t": 6,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "189/64"
+        },
+        {
+          "t": 7,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "381/128"
+        },
+        {
+          "t": 8,
+          "reference": [
+            2
+          ],
+          "edited": [
+            1
+          ],
+          "raw_absolute_error": [
+            1
+          ],
+          "integer_envelope": [
+            1
+          ],
+          "weighted_error": "1",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "765/256"
+        }
+      ]
+    },
+    {
+      "name": "two_cell_weighted_norm_and_cross_coupling",
+      "raw_weights": [
+        [
+          0,
+          8388608
+        ],
+        [
+          4194304,
+          0
+        ]
+      ],
+      "edited_raw_weights": [
+        [
+          0,
+          4194304
+        ],
+        [
+          4194304,
+          0
+        ]
+      ],
+      "raw_bias": [
+        1,
+        1
+      ],
+      "edited_raw_bias": [
+        1,
+        1
+      ],
+      "H": [
+        2,
+        2
+      ],
+      "domain": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "M": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/4",
+          "0"
+        ]
+      ],
+      "beta": [
+        "1/2",
+        "0"
+      ],
+      "positive_vector": [
+        2,
+        1
+      ],
+      "q": "1/2",
+      "horizon": 8,
+      "common_external_forcing": "identically zero",
+      "domain_invariance_checked": true,
+      "records": [
+        {
+          "t": 0,
+          "reference": [
+            2,
+            2
+          ],
+          "edited": [
+            2,
+            2
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            0,
+            0
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "0",
+          "relaxed_weighted_bound": "0"
+        },
+        {
+          "t": 1,
+          "reference": [
+            2,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            1,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            0
+          ],
+          "weighted_error": "1/2",
+          "weighted_envelope": "1/2",
+          "relaxed_weighted_bound": "1"
+        },
+        {
+          "t": 2,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "3/2"
+        },
+        {
+          "t": 3,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "7/4"
+        },
+        {
+          "t": 4,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "15/8"
+        },
+        {
+          "t": 5,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "31/16"
+        },
+        {
+          "t": 6,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "63/32"
+        },
+        {
+          "t": 7,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "127/64"
+        },
+        {
+          "t": 8,
+          "reference": [
+            1,
+            1
+          ],
+          "edited": [
+            1,
+            1
+          ],
+          "raw_absolute_error": [
+            0,
+            0
+          ],
+          "integer_envelope": [
+            1,
+            1
+          ],
+          "weighted_error": "0",
+          "weighted_envelope": "1",
+          "relaxed_weighted_bound": "255/128"
+        }
+      ]
+    }
+  ],
+  "scenario_count": 5,
+  "horizon_each": 8,
+  "envelope_is_not_necessarily_time_nondecreasing": [
+    [
+      4
+    ],
+    [
+      2
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "elapsed_seconds": 0.002569680000306107,
+  "original_12288_controls_repeated": false,
+  "native_host_or_shared_encoder_execution": false,
+  "model_training": false,
+  "fixed_point_existence_or_uniqueness_claimed": false,
+  "universal_proof_from_controls": false
+}
