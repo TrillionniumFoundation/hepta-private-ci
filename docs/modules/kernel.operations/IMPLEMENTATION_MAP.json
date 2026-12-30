@@ -36,7 +36,8 @@
       "sourcePathExists": true,
       "designOperation": "prepare_intent",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d952060c81eca0d64d7091ebca928c8740c00ed7"
     },
     {
       "operation": "prepare_operation",
@@ -57,7 +58,8 @@
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "589d2106f2706c6e9f1f23e624838c9396f63e95"
     },
     {
       "operation": "claim_outbox",
@@ -77,7 +79,8 @@
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7"
     },
     {
       "operation": "authorized_dispatch",
@@ -103,7 +106,8 @@
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "589d2106f2706c6e9f1f23e624838c9396f63e95"
     },
     {
       "operation": "observe_cognitive_terminal",
@@ -123,7 +127,8 @@
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "d32961e6bddbd020658f3b60fb1d66d15c0f2e37"
     },
     {
       "operation": "agentd_final_use_host",
@@ -143,7 +148,8 @@
           "module": "runtime.agentd",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91"
     },
     {
       "operation": "agentd_runtime_composition",
@@ -163,11 +169,12 @@
           "module": "runtime.agentd",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
     },
     {
       "operation": "automation_operation_consumer",
-      "nativeSymbol": "AutomationStore::dispatch_authorized_effect",
+      "nativeSymbol": "AutomationStore::execute_authorized_taskflow_effect",
       "sourcePath": "codex-rs/hepta-automation/src/authorized_effect.rs",
       "state": "second_operation_intent_consumer_source_implemented",
       "authority": "kernel.authority_final_use_consumed",
@@ -183,7 +190,8 @@
           "module": "automation.taskflow",
           "role": "declared_module_dependency_not_callsite_proof"
         }
-      ]
+      ],
+      "sourceBlob": "7a34e096893b859ebd20496af360c1c7ff87def4"
     },
     {
       "operation": "reference_operationledger",
@@ -197,7 +205,8 @@
       "sourcePathExists": true,
       "designOperation": "reference_operationledger",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "e6ed053a86608f30e63c703a6ed6e3cdb049abfd"
     },
     {
       "operation": "reference_outbox",
@@ -211,7 +220,8 @@
       "sourcePathExists": true,
       "designOperation": "reference_outbox",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1f172748e56e2fdffa403b485ec0145af66a99f8"
     }
   ],
   "repositoryControlledGaps": [
@@ -263,7 +273,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-        "blobSha": "df466b8c0e721b7f04bbd32aa57ca1b587ccdb38"
+        "blobSha": "d03eba4c798aca46e143877ec2888d616b86f0d7"
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -275,7 +285,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/production_writer.rs",
-        "blobSha": "79739c53d2a9975a563dd8320bc6207653b5a0ed"
+        "blobSha": "589d2106f2706c6e9f1f23e624838c9396f63e95"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
@@ -291,7 +301,7 @@
       },
       {
         "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "blobSha": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+        "blobSha": "7a34e096893b859ebd20496af360c1c7ff87def4"
       },
       {
         "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
@@ -307,7 +317,7 @@
       },
       {
         "path": "codex-rs/hepta-agentd/src/state.rs",
-        "blobSha": "3f95e32841ce326f80be77dac9e0279d1602351b"
+        "blobSha": "8b9bf1619965a6df0615e0124f575bf2832e21b7"
       },
       {
         "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
@@ -320,13 +330,35 @@
     ]
   },
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2",
+    "interpretation": "Read-only current source navigation observation. Historical sourceBase is retained as provenance. No build, product execution, acceptance, activation, or release evidence is renewed."
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-operations"
+    "codex-rs/hepta-agentd",
+    "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+    "codex-rs/hepta-agentd/src/production_writer_host.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-agentd/src/runtime_tests.rs",
+    "codex-rs/hepta-automation",
+    "codex-rs/hepta-automation/src/authorized_effect.rs",
+    "codex-rs/hepta-automation/tests/authorized_effect.rs",
+    "codex-rs/hepta-cognitive-store",
+    "codex-rs/hepta-contracts",
+    "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+    "codex-rs/hepta-memory/src/operation_claims.rs",
+    "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+    "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+    "codex-rs/hepta-memory/src/production_writer.rs",
+    "codex-rs/hepta-operations",
+    "codex-rs/hepta-operations/src/ledger.rs",
+    "codex-rs/hepta-operations/src/ledger_tests.rs",
+    "codex-rs/hepta-operations/src/model.rs",
+    "codex-rs/hepta-operations/src/outbox.rs",
+    "codex-rs/hepta-operations/src/outbox_tests.rs",
+    "docs/modules/kernel.operations/TECHNICAL.md"
   ],
   "productCallers": [
     {
@@ -338,7 +370,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "ac5a76cb1da0a17f1a5e09be19ce6b8a20a92e21"
+      "object": "7cdfc699bc9481d32b18000bab71ec89ae6a71aa"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
@@ -358,15 +390,15 @@
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "910e377e54d75b4e293b3ef4ea527dc6b650c131"
+      "object": "0f3508cdd0af469172652b34daad9c1dfcd0b14d"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-      "object": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+      "object": "7a34e096893b859ebd20496af360c1c7ff87def4"
     },
     {
       "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
-      "object": "cd38411236e725b4c81e40af5e034dfcc40d2071"
+      "object": "74a9486ce79ea6e66123d0ae713bfca1f05a6b5f"
     },
     {
       "path": "codex-rs/hepta-cognitive-store",
@@ -394,11 +426,11 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "79739c53d2a9975a563dd8320bc6207653b5a0ed"
+      "object": "589d2106f2706c6e9f1f23e624838c9396f63e95"
     },
     {
       "path": "codex-rs/hepta-operations",
-      "object": "2c5d6fca7e11642518b511369ad0a47b6578053f"
+      "object": "35389f5208779873f89108c9f6376c48fcbc1b7f"
     },
     {
       "path": "codex-rs/hepta-operations/src/ledger.rs",
@@ -424,5 +456,6 @@
       "path": "docs/modules/kernel.operations/TECHNICAL.md",
       "object": "744afc7479736a81e075a6bce83cb0323f1e8f45"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

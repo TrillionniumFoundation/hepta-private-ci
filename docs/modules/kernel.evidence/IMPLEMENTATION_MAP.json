@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "append_receipt",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "query_claim",
@@ -49,7 +50,8 @@
       "sourcePathExists": true,
       "designOperation": "query_claim",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "verify_chain",
@@ -64,7 +66,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_chain",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "96a2e70141900db02cadfde08c208294d8618068"
     },
     {
       "operation": "recovery_snapshot",
@@ -85,7 +88,8 @@
           "role": "product_restore_verifier",
           "path": "codex-rs/hepta-agentd/src/evidence_frontier.rs"
         }
-      ]
+      ],
+      "sourceBlob": "f49f75782c4733354db709157d6fbe5c8a18452c"
     },
     {
       "operation": "append_provider_effect_intent",
@@ -99,7 +103,8 @@
       "sourcePathExists": true,
       "designOperation": "append_provider_effect_intent",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     },
     {
       "operation": "reconcile_provider_effect_lookup",
@@ -113,7 +118,8 @@
       "sourcePathExists": true,
       "designOperation": "reconcile_provider_effect_lookup",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     }
   ],
   "repositoryControlledGaps": [
@@ -159,7 +165,7 @@
     },
     {
       "path": "codex-rs/hepta-evidence",
-      "object": "81d712c0fa6b89ccc84d99c3ee34bc31fb25a977"
+      "object": "5c38335f6d41207c3d83fef7fa2f95d0af883e50"
     },
     {
       "path": "codex-rs/hepta-evidence/src/provider_effect_store.rs",
@@ -185,5 +191,26 @@
       "path": "docs/modules/kernel.evidence/TECHNICAL.md",
       "object": "9e6543e32181d385de16565949449dd026b4343e"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "04421a85d1a1045b829c0ad9943725492f6b7922",
+    "tree": "4fdffdd3edc2b100aa45f954492cd6b2d3afd6e2",
+    "interpretation": "Read-only current source navigation observation. Historical sourceBase is retained as provenance. No build, product execution, acceptance, activation, or release evidence is renewed."
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/evidence_frontier.rs",
+    "codex-rs/hepta-agentd/src/evidence_host.rs",
+    "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+    "codex-rs/hepta-evidence",
+    "codex-rs/hepta-evidence/src/provider_effect_store.rs",
+    "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
+    "codex-rs/hepta-evidence/src/qualification.rs",
+    "codex-rs/hepta-evidence/src/qualification_tests.rs",
+    "codex-rs/hepta-evidence/src/recovery_frontier.rs",
+    "docs/modules/kernel.evidence/TECHNICAL.md"
   ]
 }
