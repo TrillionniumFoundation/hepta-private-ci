@@ -21,7 +21,7 @@ def exchange(p,args):
     return json.loads(p.stdout.readline())
 
 
-def trial(root,preset,native,worker):
+def trial(root,preset,native,worker,child=None):
     engine = CarryNative() if native else CarryAssembly()
     data = load_digits()
     ids = np.random.default_rng(12741).choice(len(data.images),60,replace=False)
@@ -47,8 +47,12 @@ def trial(root,preset,native,worker):
                         if not np.array_equal(events, saved):
                             raise ValueError('device image mismatch')
                     else:
-                        _,full,_ = forward.run(root,preset,events)
-                        cheap = ink.cheap(events)
+                        if child:
+                            from perception import predict
+                            full,cheap=predict(root,preset,images/240.,child)
+                        else:
+                            _,full,_ = forward.run(root,preset,events)
+                            cheap = ink.cheap(events)
                         saved = events.copy()
                     answers,controls,tones = [],[],[]
                     for j,obs in enumerate(observed):
@@ -74,7 +78,7 @@ def trial(root,preset,native,worker):
             expected = (int(data.target[idx]) + (d if j%2==0 else -d))%10
             trials.append(dict(index=int(idx),touch=touch,expected=expected,
                 sent=int(receipts[j]),cheap=controls[j],tone_sensed=tones[j]==d))
-    return dict(qt=info['version'],mode='offline QTest mouse and touch / same 60 tasks per profile',
+    return dict(qt=info['version'],generation=int(bool(child)),mode='offline QTest mouse and touch / same 60 tasks per profile',
         physical_devices=0,backend=engine.backend,preset=preset,hia_calls=engine.calls,
         weights=o.signature(),trials=trials,dispatched=len(trials),
         tone_correct=sum(r['tone_sensed'] for r in trials),
@@ -88,5 +92,6 @@ if __name__=='__main__':
     p.add_argument('--size',default='0.1B')
     p.add_argument('--native',action='store_true')
     p.add_argument('--worker',default='/usr/bin/python3')
+    p.add_argument('--child',type=Path)
     a=p.parse_args()
-    print(json.dumps(trial(a.root,a.size,a.native,a.worker),indent=1))
+    print(json.dumps(trial(a.root,a.size,a.native,a.worker,a.child),indent=1))
