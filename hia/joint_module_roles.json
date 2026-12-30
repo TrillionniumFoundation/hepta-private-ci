@@ -5444,6 +5444,32 @@
       "abi_contract": "hia/example_validation.buffer_contract.json",
       "authored_from_revision": "420e98c3489953b872611d8cf148cf1f9fa24676",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "timestamp_deadline",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/timestamp_deadline.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_utils_time::Timestamp::expires_after -> typed timestamp_deadline bridge -> native HIA; no host deadline recalculation",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-time",
+          "path": "codex-rs/utils/time",
+          "link_feature": "timestamp-deadline"
+        }
+      ],
+      "raw_abi_gate": "test_timestamp_deadline_abi.py",
+      "abi_contract": "hia/timestamp_deadline.buffer_contract.json",
+      "source_revision": "4acd956dae591290a4eb1d72351d9b2133369029",
+      "source_git_blob": "b3ba2e86b4b27b97b9fafddf39b6329f1243d514",
+      "source_sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
+      "authored_from_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

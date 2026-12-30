@@ -16,6 +16,7 @@ from test_network_host_abi import native_inputs
 
 HERE = Path(__file__).resolve().parent
 EXTRA_SOURCE_PATHS = (
+    "hia/tests/fixtures/timestamp_deadline/default_projection.json",
     "hia/model_cache_freshness.hepta", "hia/toolchain.json", "hia/joint_module_roles.json",
     "hia/validate.py", "hia/BUILD.bazel", "hia/build.py", "hia/cargo_build.rs",
     "codex-rs/models-manager/src/hia_native_model_cache_freshness.rs",

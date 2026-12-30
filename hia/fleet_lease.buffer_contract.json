@@ -95,21 +95,21 @@
       "bytes": 672,
       "id": 3,
       "name": "host_admission",
-      "result": "Insert or Unchanged; original new identity\u2192host capacity\u2192generation/conflict\u2192new-host count order"
+      "result": "Insert or Unchanged; original new identity→host capacity→generation/conflict→new-host count order"
     },
     {
       "body": "now, grant_count, host_present, current_grant_present; new grant; optional host; optional current grant",
       "bytes": 2128,
       "id": 4,
       "name": "issue_preflight",
-      "result": "NeedCapacity or Unchanged; original validate_grant\u2192host\u2192clock\u2192host-generation/failure-domain\u2192expiry\u2192current equivalence/conflict\u2192grant count; revoked ignored only in original equivalent comparison"
+      "result": "NeedCapacity or Unchanged; original validate_grant→host→clock→host-generation/failure-domain→expiry→current equivalence/conflict→grant count; revoked ignored only in original equivalent comparison"
     },
     {
       "body": "now, expected_generation, authority_epoch, disposition(0 revoke/1 renew), requested_expiry(0 for revoke), current_present, host_present; requested allocation/digest text; optional current grant; optional host",
       "bytes": 1544,
       "id": 5,
       "name": "renew_revoke_preflight",
-      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity\u2192digest\u2192lookup\u2192generation\u2192authority/digest\u2192disposition order; no lower observed_at check is added to renew."
+      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity→digest→lookup→generation→authority/digest→disposition order; no lower observed_at check is added to renew."
     },
     {
       "body": "count, now, incoming CPU/memory/accelerator sums, target-host text; original iterator-order rows of host text, expiry, three resources, revoked flag",
@@ -192,22 +192,22 @@
       "sha256": "1b15351cbdd4fa833dc61e99102e0972740e9586885fd85d760157c264c6146d"
     },
     {
-      "bytes": 5194,
-      "git_blob": "9e3e01a34b8042d7deb69f33fc2db305a79e59a2",
+      "bytes": 5230,
+      "git_blob": "6965788fecffb2ab7e9061ccf894cbc949eb1ecb",
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59"
+      "sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8"
     },
     {
-      "bytes": 15989,
-      "git_blob": "417c9a80db1567c613ccf148095dbc1e219d3410",
+      "bytes": 16110,
+      "git_blob": "6749fc45e936119ea1eea8081b3d2a3e1bbabb4b",
       "path": "codex-rs/utils/hia-native/build.rs",
-      "sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad"
+      "sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a"
     },
     {
-      "bytes": 27282,
-      "git_blob": "c1ad4cda11c977d879a06fd177b1318be064cd45",
+      "bytes": 27469,
+      "git_blob": "df6625368ef8c43bccd24996c903a3c510eb2f17",
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89"
+      "sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3"
     },
     {
       "bytes": 1583,
@@ -222,22 +222,22 @@
       "sha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482"
     },
     {
-      "bytes": 5435,
-      "git_blob": "5bdb67a438cb104f4c9ffe9e68b940729a1b493c",
+      "bytes": 5461,
+      "git_blob": "223e549471448c2dd591519e7bdacc42340f8b29",
       "path": "hia/toolchain.json",
-      "sha256": "73011b85183bbbde074cee6d63e3b82e57803b89e6feae819b51b9870f32ee53"
+      "sha256": "5826c644c444e64b605e17af7c601fc92af2557147ed38f210b070ed2880876a"
     },
     {
-      "bytes": 268692,
-      "git_blob": "578f2e13a6278a97189305ab2186b763717744b6",
+      "bytes": 269871,
+      "git_blob": "37bdff6a0c7613aec112695c3d590d5d50bf437a",
       "path": "hia/joint_module_roles.json",
-      "sha256": "10e498dc6a2925a09929d06978edb091033a1f12118e6d47c88e2b29b746396b"
+      "sha256": "1f439be08232e938b7a2ed137336e9d342a570f811f9e868b0dfdbd9043b92fb"
     },
     {
-      "bytes": 115348,
-      "git_blob": "ffbbdca4368038e8086f5f3b3d31b5fb304cc8b8",
+      "bytes": 119469,
+      "git_blob": "5d733831706e1d198444c3419aa18df2f15ce106",
       "path": "hia/validate.py",
-      "sha256": "cff34a3255a1c0c6a267f4a272f37773ec274d147ea0ed647a2befa8c0160c23"
+      "sha256": "bae13afe244e9823bb286d3ca17b03ef78cad68cd61a6d3e05eeb07fc85d562a"
     },
     {
       "bytes": 23113,

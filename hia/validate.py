@@ -482,6 +482,58 @@ def git_oracles(repo):
                          "path": source_path, "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
+    timestamp_deadline = repo / "hia/tests/fixtures/timestamp_deadline/originals.json"
+    component_paths = (timestamp_deadline.parent, repo / "hia/timestamp_deadline.hepta")
+    timestamp_deadline_required = any(path.exists() or path.is_symlink() for path in component_paths)
+    if not timestamp_deadline_required:
+        selection = repo / "hia/toolchain.json"
+        if selection.exists() or selection.is_symlink():
+            selected = json.loads(selection.read_text())
+            require(isinstance(selected, dict)
+                    and selected.get("schema") == "codex.hia.toolchain.v1"
+                    and isinstance(selected.get("modules"), list) and selected["modules"]
+                    and all(isinstance(name, str) and re.fullmatch(r"[a-z0-9_]+", name)
+                            for name in selected["modules"])
+                    and len(selected["modules"]) == len(set(selected["modules"])),
+                    "oracle discovery requires an exact selected module inventory")
+            timestamp_deadline_required = "timestamp_deadline" in selected["modules"]
+    if timestamp_deadline_required:
+        require(sha(timestamp_deadline) == "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+                "original timestamp-deadline source manifest differs")
+        manifest = json.loads(timestamp_deadline.read_text())
+        require(manifest.get("schema") == "codex.hia.timestamp-deadline-originals.v1"
+                and manifest.get("source_revision") == "550ceb4bb925a9704f2d26bfef1199dcf87460ab"
+                and manifest.get("source_tree") == "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0",
+                "original timestamp-deadline commit/tree differs")
+        require(manifest["file_count"] == len(manifest["files"]) == 28
+                and len({row["source_path"] for row in manifest["files"]}) == 28,
+                "original timestamp-deadline complete source inventory differs")
+        raw_commit = timestamp_deadline.with_name("original-commit.raw").read_bytes()
+        require(hashlib.sha1(b"commit " + str(len(raw_commit)).encode() + b"\0" + raw_commit).hexdigest()
+                == manifest["source_revision"]
+                and raw_commit.startswith(("tree " + manifest["source_tree"] + "\n").encode()),
+                "original timestamp-deadline complete commit object differs")
+        for authority in manifest["files"]:
+            source_path = authority["source_path"]
+            relative = Path(authority["fixture_path"])
+            require(set(authority) == {"source_path", "fixture_path", "bytes", "sha256", "git_blob"}
+                    and source_path.startswith(("codex-rs/", "hia/")) and ".." not in Path(source_path).parts
+                    and not relative.is_absolute() and ".." not in relative.parts
+                    and relative.as_posix() == "hia/tests/fixtures/timestamp_deadline/originals/" + source_path + ".txt"
+                    and type(authority["bytes"]) is int and authority["bytes"] >= 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original timestamp-deadline requires exact complete-file identities")
+            retained = (repo / relative).read_bytes()
+            require(len(retained) == authority["bytes"]
+                    and hashlib.sha256(retained).hexdigest() == authority["sha256"]
+                    and hashlib.sha1(b"blob " + str(len(retained)).encode() + b"\0" + retained).hexdigest()
+                    == authority["git_blob"],
+                    "original timestamp-deadline retained source differs")
+            rows.append({"revision": manifest["source_revision"], "tree": manifest["source_tree"],
+                         "path": source_path, "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
     return rows
 
 
@@ -1418,6 +1470,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_temporal_credit_abi.py",
                           "test_neuron_temporal_trace_abi.py",
                           "test_model_cache_freshness_abi.py",
+                          "test_timestamp_deadline_abi.py",
                           "test_neuron_interval_plan_abi.py",
                           "test_neuron_calibration_abi.py",
                           "test_intuition_calibrated_abi.py",
@@ -1487,7 +1540,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             if script == "test_neuron_temporal_trace_abi.py":
                 require("RUSTC" in base, "temporal original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
-            if script == "test_model_cache_freshness_abi.py":
+            if script in ("test_model_cache_freshness_abi.py", "test_timestamp_deadline_abi.py"):
                 require("RUSTC" in base, "model-cache original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script == "test_example_validation_abi.py":
@@ -1495,7 +1548,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             deps = ((build, rust, oracle) if script in
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
                      "test_ndu_fixed_abi.py", "test_model_cache_freshness_abi.py",
-                     "test_example_validation_abi.py")
+                     "test_example_validation_abi.py", "test_timestamp_deadline_abi.py")
                     else (build, rust))
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)

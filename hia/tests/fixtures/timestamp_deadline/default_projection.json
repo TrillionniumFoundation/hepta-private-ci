@@ -1,0 +1,224 @@
+{
+  "schema": "codex.hia.timestamp-deadline-default-projection.v1",
+  "reference_manifest_sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+  "files": {
+    "codex-rs/Cargo.lock": {
+      "original_sha256": "4bee035226aa9c654d4fca2640698cb32f8f549bf5d89205e8936ac34c77a5fc",
+      "current_sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "changes": [
+        {
+          "current_start": 5793,
+          "current_end": 5794,
+          "current_lines": [
+            " \"codex-utils-hia-native\",\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/Cargo.toml": {
+      "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
+      "current_sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8",
+      "changes": [
+        {
+          "current_start": 15,
+          "current_end": 16,
+          "current_lines": [
+            "timestamp-deadline = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/build.rs": {
+      "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
+      "current_sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 9,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_DEADLINE\").is_some() {\n",
+            "        link_native(\"timestamp_deadline\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/src/lib.rs": {
+      "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
+      "current_sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3",
+      "changes": [
+        {
+          "current_start": 154,
+          "current_end": 155,
+          "current_lines": [
+            "    feature = \"timestamp-deadline\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 806,
+          "current_end": 811,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"timestamp-deadline\")]\n",
+            "mod timestamp_deadline;\n",
+            "#[cfg(feature = \"timestamp-deadline\")]\n",
+            "pub use timestamp_deadline::timestamp_deadline;\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/Cargo.toml": {
+      "original_sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
+      "current_sha256": "2d6be33c45117cda058268788d99ffa05b844170402a99dedefed2a2c56c6de0",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 9,
+          "current_lines": [
+            "[features]\n",
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\"]\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 13,
+          "current_end": 14,
+          "current_lines": [
+            "codex-utils-hia-native = { workspace = true, optional = true }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/src/lib.rs": {
+      "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
+      "current_sha256": "796b06186c09ec7f51f15eb3e422ca3a22cac7aaa16121dc5ec3f7f178c8658c",
+      "changes": [
+        {
+          "current_start": 18,
+          "current_end": 21,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_deadline;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 213,
+          "current_end": 221,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_deadline::expires_after(self, duration)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            self.checked_add(duration_from_std(duration)?)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        self.checked_add(duration_from_std(duration)?)\n"
+          ]
+        }
+      ]
+    },
+    "hia/toolchain.json": {
+      "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
+      "current_sha256": "5826c644c444e64b605e17af7c601fc92af2557147ed38f210b070ed2880876a",
+      "changes": [
+        {
+          "current_start": 174,
+          "current_end": 177,
+          "current_lines": [
+            "    \"model_cache_freshness\",\n",
+            "    \"example_validation\",\n",
+            "    \"timestamp_deadline\"\n"
+          ],
+          "original_lines": [
+            "    \"model_cache_freshness\"\n"
+          ]
+        }
+      ]
+    },
+    "hia/build.py": {
+      "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "current_sha256": "dacac67df5f1566970c10ba2874b884eb84f03f842a2023127dc6dd182f52ae5",
+      "changes": [
+        {
+          "current_start": 4,
+          "current_end": 6,
+          "current_lines": [
+            "selects the repository HIA linker for pure products and both closed FD profiles;\n",
+            "legacy unselected linking and the compiler B0 GNU ld boundary remain separate.\n"
+          ],
+          "original_lines": [
+            "selects the repository HIA linker for pure products; legacy/FD/bootstrap GNU ld\n",
+            "boundaries remain separate.\n"
+          ]
+        },
+        {
+          "current_start": 271,
+          "current_end": 274,
+          "current_lines": [
+            "    shared_fd_driver = ROOT / \"native_elf_shared_fd.py\"\n",
+            "    shared_fd_helper = ROOT / \"cargo_native_elf_shared_fd.rs\"\n",
+            "    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper, shared_fd_driver, shared_fd_helper)}\n"
+          ],
+          "original_lines": [
+            "    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper)}\n"
+          ]
+        },
+        {
+          "current_start": 312,
+          "current_end": 314,
+          "current_lines": [
+            "        \"shared_fd_driver_sha256\": hashlib.sha256(shared_inputs[shared_fd_driver]).hexdigest(),\n",
+            "        \"shared_fd_cargo_helper_sha256\": hashlib.sha256(shared_inputs[shared_fd_helper]).hexdigest(),\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 551,
+          "current_end": 552,
+          "current_lines": [
+            "                naming_builder=naming_engine, shared_builder=shared_engine, module=name)\n"
+          ],
+          "original_lines": [
+            "                naming_builder=naming_engine, module=name)\n"
+          ]
+        },
+        {
+          "current_start": 562,
+          "current_end": 563,
+          "current_lines": [
+            "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish([*lock[\"modules\"], *lock.get(\"platform_components\", [])])\n"
+          ],
+          "original_lines": [
+            "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish(lock[\"modules\"])\n"
+          ]
+        }
+      ]
+    },
+    "hia/cargo_build.rs": {
+      "original_sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "current_sha256": "9b1f8aa7c22a12d892328d2a8fa78ba6a6605ace2fa7f73ac94ba7c221d277c6",
+      "changes": [
+        {
+          "current_start": 8,
+          "current_end": 9,
+          "current_lines": [
+            "include!(\"cargo_native_elf_shared_fd.rs\");\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    }
+  }
+}
