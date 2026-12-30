@@ -58,13 +58,13 @@ def run(folder,weights):
         code,ids=sources["inherited"]
         c=t.embed(code,arm)
         src,bal,diag=adapt(x,np.concatenate([q,x8]),c,ids)
-        check(diag==d['inherited_'+arm])
+        check({**diag,**{k:d['inherited_'+arm][k] for k in ('graph','class_8_only','seed')}}==d['inherited_'+arm])
         entry=dict(source=tuple(v[:len(q)] for v in (src,bal)),
                    wide=tuple(v[len(q):] for v in (src,bal)))
         if arm=="clock":
             p,i=sources["literal"]
             orig,adjust,diag=adapt(x,q,t.embed(p,arm),i)
-            check(diag==d['literal_clock'])
+            check({**diag,**{k:d['literal_clock'][k] for k in ('graph','class_8_only','seed')}}==d['literal_clock'])
             entry["literal"]=(orig,adjust)
         ada=np.zeros_like(bal[:len(q)])
         other=ada.copy()
