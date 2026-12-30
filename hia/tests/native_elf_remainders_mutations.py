@@ -22,6 +22,8 @@ def rebind_hashes(directory):
         write(child / "kernel.json", kernel)
         backend["kernel_" + name + "_sha256"] = sha(child / "kernel.json")
     operations = [("fd_object", "fd_object"), ("fd_adapter", "fd_rename")]
+    if "fd_sync" in build["toolchain"].get("platform_components", []):
+        operations.append(("fd_sync_object", "fd_sync_object"))
     if cli:
         operations.insert(0, ("launcher_text", "launcher_text"))
         operations.insert(0, ("budget_object", "budget_object"))
@@ -56,6 +58,8 @@ def rebind_hashes(directory):
         backend["recipe_producer_entry_packing_sha256"] = sha(recipe_path)
     build["platform_components"]["fd_transfer"]["adapter_object_recipe_sha256"] = backend["recipe_fd_object_sha256"]
     build["platform_components"]["fd_transfer"]["adapter_naming_recipe_sha256"] = backend["recipe_fd_adapter_sha256"]
+    if "fd_sync" in build["toolchain"].get("platform_components", []):
+        build["platform_components"]["fd_sync"]["adapter_object_recipe_sha256"] = backend["recipe_fd_sync_object_sha256"]
     if cli:
         producer_path = directory / "native-producer/producer-receipt.json"
         producer = json.loads(producer_path.read_bytes())
@@ -158,6 +162,8 @@ def rejected_cases(directory, check):
             add(name + "-compiler-request-" + field, child / (label + ".request.json"), (field,), value)
 
     operations = [("fd_object", "fd_object"), ("fd_adapter", "fd_rename")]
+    if "fd_sync" in build["toolchain"].get("platform_components", []):
+        operations.append(("fd_sync_object", "fd_sync_object"))
     if cli:
         operations.insert(0, ("launcher_text", "launcher_text"))
         operations.insert(0, ("budget_object", "budget_object"))
@@ -176,27 +182,32 @@ def rejected_cases(directory, check):
             ("cpu", ("limits", "cpu_seconds"), 11), ("dumpable-type", ("limits", "core_dumpable"), 0),
         ):
             add(operation + "-invocation-" + label, calls / (operation + ".receipt.json"), fields, value)
-    for label, value in (("called", True), ("false-type", 0)):
-        add("fd-object-assembler-" + label, root / "fd_object.json", ("assembler_invoked",), value)
-    add("fd-object-hidden-assembler-command", directory / "build.json",
-        ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"),
-        build["platform_components"]["fd_transfer"]["fd_link_abi"]["platform_commands"]
-        + [["as", "--64", "fd_transfer_syscalls.S"]])
-    if build["schema"] == "codex.hia.native-build.v6":
-        for label, value in (
-            ("legacy-linkers", [["ld", "-shared"], ["ld", "-shared"]]),
-            ("hidden-objcopy", [["objcopy", "--redefine-sym", "fd_transfer=hidden"]]),
-            ("empty-command", [[]]),
-            ("wrong-empty-type", {}),
-        ):
-            add("fd-object-native-shared-" + label, directory / "build.json",
-                ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"), value)
-        add("fd-object-native-shared-legacy-selection", directory / "build.json",
-            ("shared_linking",), "gnu-ld-shared")
-    else:
-        for label, value in (("missing-linkers", []), ("missing-linker", [["ld", "-shared"]])):
-            add("fd-object-legacy-shared-" + label, directory / "build.json",
-                ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"), value)
+    fd_profiles = [("fd_transfer", "fd_object")]
+    if "fd_sync" in build["toolchain"].get("platform_components", []):
+        fd_profiles.append(("fd_sync", "fd_sync_object"))
+    for module, operation in fd_profiles:
+        prefix = operation.replace("_", "-")
+        for label, value in (("called", True), ("false-type", 0)):
+            add(prefix + "-assembler-" + label, root / (operation + ".json"), ("assembler_invoked",), value)
+        add(prefix + "-hidden-assembler-command", directory / "build.json",
+            ("platform_components", module, "fd_link_abi", "platform_commands"),
+            build["platform_components"][module]["fd_link_abi"]["platform_commands"]
+            + [["as", "--64", module + "_syscalls.S"]])
+        if build["schema"] == "codex.hia.native-build.v6":
+            for label, value in (
+                ("legacy-linkers", [["ld", "-shared"], ["ld", "-shared"]]),
+                ("hidden-objcopy", [["objcopy", "--redefine-sym", module + "=hidden"]]),
+                ("empty-command", [[]]),
+                ("wrong-empty-type", {}),
+            ):
+                add(prefix + "-native-shared-" + label, directory / "build.json",
+                    ("platform_components", module, "fd_link_abi", "platform_commands"), value)
+            add(prefix + "-native-shared-legacy-selection", directory / "build.json",
+                ("shared_linking",), "gnu-ld-shared")
+        else:
+            for label, value in (("missing-linkers", []), ("missing-linker", [["ld", "-shared"]])):
+                add(prefix + "-legacy-shared-" + label, directory / "build.json",
+                    ("platform_components", module, "fd_link_abi", "platform_commands"), value)
     if cli:
         for label, value in (("called", True), ("false-type", 0)):
             add("budget-object-assembler-" + label, root / "budget_object.json", ("assembler_invoked",), value)
@@ -275,9 +286,10 @@ def rejected_cases(directory, check):
     if cli:
         paths.update((directory / "native-producer" / name for name in
                       ("producer-receipt.json", "execution.elf")))
-    fd_request = directory / "fd_transfer.adapter.request.bin"
-    fd_calls = root / "fd_object/calls"
-    paths.update((fd_request, fd_calls / "fd_object.input.bin"))
+    profiles = [(operation, directory / (module + ".adapter.request.bin"), root / operation / "calls")
+                for module, operation in fd_profiles]
+    for operation, request, calls in profiles:
+        paths.update((request, calls / (operation + ".input.bin")))
     if cli:
         paths.update((directory / "native-producer/budget.request.bin",
                       root / "budget_object/calls/budget_object.input.bin"))
@@ -300,7 +312,6 @@ def rejected_cases(directory, check):
             check("rehashed-remainders-" + label)
         finally:
             restore()
-    profiles = [("fd_object", fd_request, fd_calls)]
     if cli:
         profiles.append(("budget_object", directory / "native-producer/budget.request.bin",
                          root / "budget_object/calls"))

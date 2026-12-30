@@ -668,7 +668,7 @@ fn hia_admit_producer_leaf(
             &hia_json_hash(receipt, "budget_object_recipe_sha256"),
         );
         for (key, expected) in [
-            ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
+            ("schema", "\"codex.hia.native-elf-remainder-emission.v6\""),
             ("operation", "\"budget_object\""),
             ("backend", "\"native-hia-elf-remainders-v1\""),
             ("relative_output", "\"native-producer/budget.o\""),

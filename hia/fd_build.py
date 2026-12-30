@@ -102,8 +102,8 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
         del commands[0]
     executed = []
     for command in commands:
-        if naming_builder is not None and module == "fd_transfer" and command[0] == "as":
-            extra["adapter_object_recipe_sha256"] = naming_builder.remainders.emit_fd_object(raw_adapter)
+        if naming_builder is not None and command[0] == "as":
+            extra["adapter_object_recipe_sha256"] = naming_builder.remainders.emit_fd_object(raw_adapter, module)
         elif module == "fd_sync" and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + entry_symbol]:
             # This first-party adapter declares its final symbols in the bound source.
             adapter.write_bytes(raw_adapter.read_bytes())
