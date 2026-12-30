@@ -1,0 +1,180 @@
+{
+  "browser": [
+    {
+      "calls": 50,
+      "count": 50,
+      "digest": "eb0fb562827a05d3ea0a3be4bd01b0d8fa4e23d1793cd128f978f987ee25241b",
+      "kind": "snapshot",
+      "version": "158.0.8127.0"
+    },
+    {
+      "calls": 208,
+      "count": 50,
+      "digest": "86289ea719e0b8808a6fea7fd081219c0f9ea83c21e73d94947f32b8ac5bde96",
+      "kind": "exhaustive",
+      "version": "158.0.8127.0"
+    },
+    {
+      "calls": 208,
+      "count": 50,
+      "digest": "86289ea719e0b8808a6fea7fd081219c0f9ea83c21e73d94947f32b8ac5bde96",
+      "kind": "exhaustive",
+      "version": "158.0.8127.0"
+    },
+    {
+      "calls": 50,
+      "count": 50,
+      "digest": "627aa18de2728646ad8e1622b6dcc018277dd3e3095da9d2a55a99b46138eac8",
+      "kind": "selected",
+      "version": "158.0.8127.0"
+    }
+  ],
+  "calibration": {
+    "calibration": "a0d697e6082217f9cb6d499373e06451d29a22ed2db4cd6762b74080f120810d",
+    "ece": 545472,
+    "far": 520000,
+    "rejection": "f9f5bcc9de6c1904e4243a9684bc77d16ea2da3b9ad1164f44fea35b143dbac9"
+  },
+  "commit": "cd79f5edd17f6e50c24c00702c6d1b12644d28ad",
+  "formal_admission": false,
+  "instruments": {
+    "decision_cf.py": "49e9551178532cf9a3ffa48606506c1ee2dfdaf2864a4e7079b834d8defd3b07",
+    "decision_cf.rs": "059397643d4a88a0efd6db9dc1717ea8cf4c4b1ecf53d9ecd7cb0237720f12b0",
+    "decision_cf_browser.py": "a9c654e27bc2be338417f000303f10ece5c95f8a8b7e3c42b8ab211ad4d17ae8"
+  },
+  "model": "aabe88a866cc284548273d26883d07085bb74eafa6d5af061f2a5cf1dd684fb4",
+  "native": {
+    "authority": "DENY_ALL",
+    "calls": 50,
+    "cold_replayed": 50,
+    "committed": 50,
+    "cross_case_rejections": 50,
+    "ece_fixture_rejected": true,
+    "far_fixture_rejected": true,
+    "metric_sums": [
+      0,
+      50000000,
+      50000000,
+      0,
+      50000000
+    ],
+    "missing_metric_rejections": 250,
+    "stale_evidence_rejections": 50,
+    "structural_checks": 50,
+    "vm_only_rejections": 50,
+    "wrong_family_rejected": true,
+    "wrong_journal_frontier_rejected": true
+  },
+  "protocol": "241aa8d1ba50601de7b8b9acb0cfa1cfaee1b243bb8ed539e09666eea129780b",
+  "role_receipts_run_specific": "d7f4f7e3ef0fc2795960d8d73f9b567e1173b9c884421f8709c44966393a0993",
+  "rows": "ec010bb9ebcdc642638a9a5e9110fc30c5be2664fb271d3e66bf2661bdc46953",
+  "schema": "research.decision.exhaustive.v1",
+  "selection_seal": "e539da524d55b8036053f3d3a6fe9a2d432113f172d83431521275ff5ef5e389",
+  "statistics": {
+    "tasks": {
+      "click-button": {
+        "abstain_successes": 0,
+        "attainable_successes": 10,
+        "each_pass_arms": 53,
+        "each_pass_timeouts": 33,
+        "first_visible_successes": 3,
+        "metric_sums": {
+          "DecisionAbstention": 0,
+          "DecisionCoverage": 10000000,
+          "DecisionPropensity": 10000000,
+          "DecisionRegret": 0,
+          "DecisionTaskSuccess": 10000000
+        },
+        "n": 10,
+        "successes": 10,
+        "vm_calls": 10
+      },
+      "click-link": {
+        "abstain_successes": 0,
+        "attainable_successes": 10,
+        "each_pass_arms": 55,
+        "each_pass_timeouts": 10,
+        "first_visible_successes": 3,
+        "metric_sums": {
+          "DecisionAbstention": 0,
+          "DecisionCoverage": 10000000,
+          "DecisionPropensity": 10000000,
+          "DecisionRegret": 0,
+          "DecisionTaskSuccess": 10000000
+        },
+        "n": 10,
+        "successes": 10,
+        "vm_calls": 10
+      },
+      "click-tab": {
+        "abstain_successes": 0,
+        "attainable_successes": 10,
+        "each_pass_arms": 40,
+        "each_pass_timeouts": 10,
+        "first_visible_successes": 2,
+        "metric_sums": {
+          "DecisionAbstention": 0,
+          "DecisionCoverage": 10000000,
+          "DecisionPropensity": 10000000,
+          "DecisionRegret": 0,
+          "DecisionTaskSuccess": 10000000
+        },
+        "n": 10,
+        "successes": 10,
+        "vm_calls": 10
+      },
+      "click-test-2": {
+        "abstain_successes": 0,
+        "attainable_successes": 10,
+        "each_pass_arms": 30,
+        "each_pass_timeouts": 10,
+        "first_visible_successes": 10,
+        "metric_sums": {
+          "DecisionAbstention": 0,
+          "DecisionCoverage": 10000000,
+          "DecisionPropensity": 10000000,
+          "DecisionRegret": 0,
+          "DecisionTaskSuccess": 10000000
+        },
+        "n": 10,
+        "successes": 10,
+        "vm_calls": 10
+      },
+      "click-test-transfer": {
+        "abstain_successes": 0,
+        "attainable_successes": 10,
+        "each_pass_arms": 30,
+        "each_pass_timeouts": 10,
+        "first_visible_successes": 0,
+        "metric_sums": {
+          "DecisionAbstention": 0,
+          "DecisionCoverage": 10000000,
+          "DecisionPropensity": 10000000,
+          "DecisionRegret": 0,
+          "DecisionTaskSuccess": 10000000
+        },
+        "n": 10,
+        "successes": 10,
+        "vm_calls": 10
+      }
+    },
+    "total": {
+      "abstain_successes": 0,
+      "attainable_successes": 50,
+      "each_pass_arms": 208,
+      "each_pass_timeouts": 73,
+      "first_visible_successes": 18,
+      "metric_sums": {
+        "DecisionAbstention": 0,
+        "DecisionCoverage": 50000000,
+        "DecisionPropensity": 50000000,
+        "DecisionRegret": 0,
+        "DecisionTaskSuccess": 50000000
+      },
+      "n": 50,
+      "successes": 50,
+      "vm_calls": 50
+    }
+  },
+  "vm_files": 26
+}
