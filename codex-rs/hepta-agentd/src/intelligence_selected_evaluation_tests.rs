@@ -1,0 +1,149 @@
+//! The original seven-owner runner consumes one existing qualification and
+//! obtains only its use attestation after actual selection/context compilation.
+
+use super::*;
+use std::sync::Arc;
+use std::sync::Mutex;
+
+type Calls = Arc<Mutex<Vec<(AgentdEvaluationBindingV1, u64)>>>;
+
+enum Mode {
+    Exact,
+    WrongContext,
+    WrongCandidate,
+    Delay,
+    AdvanceAuthority(PathBuf, Vec<OwnerBindingV1>, Digest32),
+}
+
+struct FixtureEvaluationPort {
+    qualified: Option<AgentdSignedEvaluationV1>,
+    calls: Calls,
+    mode: Mode,
+}
+
+impl AgentdSelectedEvaluationPortV1 for FixtureEvaluationPort {
+    fn material_for_use(
+        &mut self,
+        binding: &AgentdEvaluationBindingV1,
+        remaining_micros: u64,
+    ) -> Result<AgentdSignedEvaluationV1, CanonicalPortFailureV1> {
+        self.calls.lock().expect("call log").push((binding.clone(), remaining_micros));
+        assert!(remaining_micros > 0);
+        let mut signed = self.qualified.take().expect("consume fixture once");
+        // Retain the original bundle, roles, plan and evaluation signatures.
+        // The fixture signs only a new use attestation; no holdout is rerun.
+        let mut signed_binding = binding.clone();
+        match &self.mode {
+            Mode::WrongContext => signed_binding.context_receipt_digest = digest("wrong-context"),
+            Mode::WrongCandidate => signed_binding.selected_candidate_id = id("wrong-candidate"),
+            _ => {}
+        }
+        let payload = intelligence_evaluation_binding_payload_v1(&signed_binding, &signed.evidence)
+            .expect("fixture use payload");
+        signed.use_attestation.payload_digest = Digest32::of_bytes(&payload);
+        let key = SigningKey::from_bytes(&[47; 32]);
+        signed.use_attestation.signature = key.sign(&signed.use_attestation.signing_bytes()).to_bytes();
+        match &self.mode {
+            Mode::Delay => std::thread::sleep(Duration::from_micros(remaining_micros + 2_000)),
+            Mode::AdvanceAuthority(path, owners, frontier) => {
+                write_authority_file(path, owners, *frontier);
+            }
+            _ => {}
+        }
+        Ok(signed)
+    }
+}
+
+fn evaluator(value: &mut Fixture, mode: Mode) -> (Box<dyn AgentdSelectedEvaluationPortV1>, Calls) {
+    let calls = Arc::new(Mutex::new(Vec::new()));
+    let port = FixtureEvaluationPort {
+        qualified: value.inputs.signed_evaluation.take(),
+        calls: Arc::clone(&calls),
+        mode,
+    };
+    (Box::new(port), calls)
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn actual_selected_evaluation_uses_new_context_and_existing_qualification() {
+    let (mut value, trust) = signed::signed_fixture();
+    value.inputs.context_request.items[0].content_digest = digest("new-actual-context");
+    value.inputs.evaluation_request.candidate_id = id("preselection-placeholder");
+    let context = compile(value.inputs.context_request.clone()).expect("actual context");
+    let legal = codex_hepta_intelligence::build_legal_candidates(value.request.legal_candidates.clone())
+        .expect("actual legal set");
+    let expected = AgentdEvaluationBindingV1 {
+        run_id: value.request.run_id.clone(),
+        objective_digest: value.request.snapshot.objective_digest(),
+        snapshot_digest: value.request.snapshot.digest(),
+        context_receipt_digest: context.context_digest,
+        candidate_set_digest: legal.candidate_set_digest,
+        selected_candidate_id: id("action.read"),
+    };
+    let (port, calls) = evaluator(&mut value, Mode::Exact);
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(&path, &value.owners, value.request.snapshot.revocation_frontier_digest());
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner").with_evaluation_trust(trust).expect("host trust");
+    let outcome = runner.prepare_with_selected_evaluation(
+        &product_test_coordinator(), value.request, value.inputs, port,
+    ).await.expect("selected evaluation preparation");
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+        panic!("selected evaluation should reach preparation");
+    };
+    let calls = calls.lock().expect("call log");
+    assert_eq!(calls.len(), 1);
+    assert_eq!(calls[0].0, expected);
+    assert!(calls[0].1 > 0);
+    assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
+    assert!(!prepared.envelope.authority.grants_any());
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn selected_evaluation_rejects_ambiguous_untrusted_stale_and_overbudget_uses() {
+    for case in ["ambiguous", "no-trust", "wrong-context", "wrong-candidate", "delay", "authority-advance"] {
+        let (mut value, trust) = signed::signed_fixture();
+        let original = value.inputs.signed_evaluation.clone();
+        let directory = tempfile::tempdir().expect("directory");
+        let path = directory.path().join("authority.json");
+        let frontier = value.request.snapshot.revocation_frontier_digest();
+        write_authority_file(&path, &value.owners, frontier);
+        let mode = match case {
+            "wrong-context" => Mode::WrongContext,
+            "wrong-candidate" => Mode::WrongCandidate,
+            "delay" => {
+                value.request.budget.evaluation_micros = 5_000;
+                Mode::Delay
+            }
+            "authority-advance" => {
+                let mut next = value.owners.clone();
+                next.iter_mut().find(|owner| owner.owner_id.as_str() == "learning.eval")
+                    .expect("evaluator owner").key_epoch += 1;
+                Mode::AdvanceAuthority(path.clone(), next, frontier)
+            }
+            _ => Mode::Exact,
+        };
+        let (port, calls) = evaluator(&mut value, mode);
+        if case == "ambiguous" {
+            value.inputs.signed_evaluation = original;
+        }
+        let mut runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier()).expect("runner");
+        if case != "no-trust" {
+            runner = runner.with_evaluation_trust(trust).expect("host trust");
+        }
+        let outcome = runner.prepare_with_selected_evaluation(
+            &product_test_coordinator(), value.request, value.inputs, port,
+        ).await;
+        match case {
+            "ambiguous" => assert!(matches!(outcome, Err(AgentdIntelligenceProductError::AmbiguousEvaluationSource))),
+            "no-trust" => assert!(matches!(outcome, Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier))),
+            "authority-advance" => assert!(outcome.is_err(), "{case}"),
+            _ => assert!(matches!(outcome, Err(AgentdIntelligenceProductError::Canonical(
+                CanonicalIntelligenceError::PortFailure { stage: CanonicalStageV1::EvaluationAdmitted, .. }
+            ))), "{case}: {outcome:?}"),
+        }
+        let expected_calls = usize::from(!matches!(case, "ambiguous" | "no-trust"));
+        assert_eq!(calls.lock().expect("call log").len(), expected_calls, "{case}");
+    }
+}
