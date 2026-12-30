@@ -38,6 +38,7 @@ EXTRA_SOURCE_PATHS = (
     "hia/tests/fixtures/model_cache_freshness/cases.py",
     "hia/tests/fixtures/model_cache_freshness/originals.json",
     "hia/tests/fixtures/model_cache_freshness/original-commit.raw",
+    "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
 )
 INPUT_SHA256 = "bdba1264582b6973be1b4ac11fa2e80280a3c85acae39dbc1e7920b91cbf37c9"
 

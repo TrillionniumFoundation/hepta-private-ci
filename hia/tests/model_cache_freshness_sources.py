@@ -41,6 +41,34 @@ def remove_once(text, addition):
 
 def default_projection(report, original):
     values = {path: (ROOT / path).read_text() for path in original}
+    lookup_projection_path = ROOT / "hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+    lookup_projection_identity = track(report, lookup_projection_path)
+    lookup_projection = json.loads(lookup_projection_path.read_bytes())
+    assert lookup_projection["schema"] == "codex.hia.model-metadata-lookup-default-projection.v1"
+    assert lookup_projection["reference_manifest_sha256"] == "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884"
+    lookup_paths = {
+        "codex-rs/models-manager/Cargo.toml", "codex-rs/models-manager/src/lib.rs",
+        "codex-rs/models-manager/src/manager.rs", "codex-rs/utils/hia-native/Cargo.toml",
+        "codex-rs/utils/hia-native/build.rs", "codex-rs/utils/hia-native/src/lib.rs",
+    }
+    assert set(values) & set(lookup_projection["files"]) == lookup_paths
+    for lookup_path in sorted(lookup_paths):
+        change = lookup_projection["files"][lookup_path]
+        assert hashlib.sha256(values[lookup_path].encode()).hexdigest() == change["current_sha256"]
+        lines = values[lookup_path].splitlines(keepends=True)
+        previous = len(lines) + 1
+        for row in reversed(change["changes"]):
+            begin, end = row["current_start"], row["current_end"]
+            assert 0 <= begin <= end <= len(lines) and end < previous
+            assert lines[begin:end] == row["current_lines"]
+            lines[begin:end] = row["original_lines"]
+            previous = begin
+        values[lookup_path] = "".join(lines)
+        assert hashlib.sha256(values[lookup_path].encode()).hexdigest() == change["original_sha256"]
+    report["lookup_migration_inverse_before_cache_inverse"] = {
+        "files": sorted(lookup_paths), "projection": lookup_projection_identity,
+        "all_existing_cache_projection_assertions_retained": True,
+    }
     path = "codex-rs/models-manager/src/cache.rs"
     values[path] = remove_once(values[path], '    #[cfg(not(feature = "hia-native"))]\n')
     added = ('\n    #[cfg(feature = "hia-native")]\n'

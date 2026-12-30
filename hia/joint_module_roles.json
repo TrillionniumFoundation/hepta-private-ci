@@ -5425,6 +5425,32 @@
       "source_sha256": "f7f1b288138448aa2e351f29defada78b215120e5cf893e8ed89b657308fe182",
       "authored_from_revision": "518f21957f4c511126dfc9954b6175aaa822a3ce",
       "historical_qualification_transferred": false
+    },
+    {
+      "abi_contract": "hia/model_metadata_lookup.buffer_contract.json",
+      "authored_from_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+      "consumer_packages": [
+        {
+          "link_feature": "model-metadata-lookup",
+          "package": "codex-models-manager",
+          "path": "codex-rs/models-manager"
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/model_metadata_lookup.hepta",
+      "historical_qualification_transferred": false,
+      "module": "model_metadata_lookup",
+      "production_entry": "construct_model_info_from_candidates: full-query longest prefix first; one eligible namespace retry only after no direct match. Preserve the original complete ModelInfo construction and overrides.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_model_metadata_lookup_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
+      "source_revision": "a339c923deb7bd548a2a295bc2d1d334860f5eac",
+      "source_sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2"
     }
   ],
   "platform_components": [

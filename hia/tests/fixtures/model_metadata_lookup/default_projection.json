@@ -1,0 +1,211 @@
+{
+  "schema": "codex.hia.model-metadata-lookup-default-projection.v1",
+  "reference_manifest_sha256": "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884",
+  "files": {
+    "codex-rs/models-manager/Cargo.toml": {
+      "original_sha256": "444fe7d0de1db7d532c8d481d1918d9257df7bf9b6786ef71178953e7078c8f1",
+      "current_sha256": "8e1854fbb90b2fd3eb7d59c4ca6df811d88b2002d265d074de32dfd2c28f1dfd",
+      "changes": [
+        {
+          "current_start": 17,
+          "current_end": 18,
+          "original_lines": [],
+          "current_lines": [
+            "    \"codex-utils-hia-native/model-metadata-lookup\",\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/models-manager/src/lib.rs": {
+      "original_sha256": "683d82a22dce202023bd2541be801e037dc8f5738c620a6f271e8a926049e5b7",
+      "current_sha256": "b4d4ffbc205a248032f57e6332c139cd79d5fb60ea513bd48b7d876c45cbd4f1",
+      "changes": [
+        {
+          "current_start": 5,
+          "current_end": 7,
+          "original_lines": [],
+          "current_lines": [
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_model_metadata_lookup;\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/models-manager/src/manager.rs": {
+      "original_sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+      "current_sha256": "eed0550e4f42d9956d63e02636298b4b952f4073755f92d59c9a7c3ad45f6b4a",
+      "changes": [
+        {
+          "current_start": 615,
+          "current_end": 616,
+          "original_lines": [],
+          "current_lines": [
+            "#[cfg(not(feature = \"hia-native\"))]\n"
+          ]
+        },
+        {
+          "current_start": 634,
+          "current_end": 635,
+          "original_lines": [],
+          "current_lines": [
+            "#[cfg(not(feature = \"hia-native\"))]\n"
+          ]
+        },
+        {
+          "current_start": 661,
+          "current_end": 662,
+          "original_lines": [],
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ]
+        },
+        {
+          "current_start": 664,
+          "current_end": 667,
+          "original_lines": [],
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    let remote = crate::hia_native_model_metadata_lookup::select_index(model, candidates)\n",
+            "        .map(|index| candidates[index].clone());\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/Cargo.toml": {
+      "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
+      "current_sha256": "3257768839914d726b479079e101fb58d5a04f3869d0d80463fed3222e1fe54c",
+      "changes": [
+        {
+          "current_start": 16,
+          "current_end": 17,
+          "original_lines": [],
+          "current_lines": [
+            "model-metadata-lookup = [\"hia-native\"]\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/build.rs": {
+      "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
+      "current_sha256": "43e1316d789a488a645516a1380cafe851059c52b02a369ad0ba99e0ce876ef9",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 9,
+          "original_lines": [],
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_MODEL_METADATA_LOOKUP\").is_some() {\n",
+            "        link_native(\"model_metadata_lookup\");\n",
+            "    }\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/src/lib.rs": {
+      "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
+      "current_sha256": "7e66aa1dd1524f04700ce2cde691d72d4e3539f9532a1cafc06f2aaec7fb6fb7",
+      "changes": [
+        {
+          "current_start": 805,
+          "current_end": 812,
+          "original_lines": [],
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "mod model_metadata_lookup;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::ModelMetadataLookupAbiError;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::model_metadata_lookup;\n"
+          ]
+        }
+      ]
+    },
+    "hia/build.py": {
+      "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "current_sha256": "34d00a4639a5bfb4ed8e8a732776a8337da82bb12228b654fceed2d7f806e17c",
+      "changes": [
+        {
+          "current_start": 66,
+          "current_end": 68,
+          "original_lines": [],
+          "current_lines": [
+            "    if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
+            "        expected[\"model_metadata_lookup\"] = \"model-metadata-owned-slice-extents-v1\"\n"
+          ]
+        },
+        {
+          "current_start": 69,
+          "current_end": 71,
+          "original_lines": [],
+          "current_lines": [
+            "        if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
+            "            raise ValueError(\"memory profiles must exactly bind the admitted Candidate and model metadata modules\")\n"
+          ]
+        },
+        {
+          "current_start": 72,
+          "current_end": 73,
+          "original_lines": [
+            "    if expected:\n"
+          ],
+          "current_lines": [
+            "    if \"control_candidate_digest\" in expected:\n"
+          ]
+        },
+        {
+          "current_start": 80,
+          "current_end": 88,
+          "original_lines": [],
+          "current_lines": [
+            "    if \"model_metadata_lookup\" in expected:\n",
+            "        entries = lock.get(\"entry_profiles\", {})\n",
+            "        if (not isinstance(entries, dict)\n",
+            "                or entries.get(\"model_metadata_lookup\", \"borrowed-buffers-u32-v1\")\n",
+            "                != \"borrowed-buffers-u32-v1\"):\n",
+            "            raise ValueError(\"Model metadata extent profile requires its borrowed-buffer entry\")\n",
+            "        if seed_only:\n",
+            "            raise ValueError(\"seed-only does not support model-metadata-owned-slice-extents-v1; use the complete B3 build\")\n"
+          ]
+        },
+        {
+          "current_start": 447,
+          "current_end": 449,
+          "original_lines": [],
+          "current_lines": [
+            "                    if name == \"model_metadata_lookup\":\n",
+            "                        raise ValueError(\"Model metadata dynamic extents require the complete B3 borrowed-buffer path\")\n"
+          ]
+        }
+      ]
+    },
+    "hia/toolchain.json": {
+      "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
+      "current_sha256": "4eafb03ef318bf4322771157d4176d18f4a3b5afbc9e8b19df1b6d7c95f0c7c4",
+      "changes": [
+        {
+          "current_start": 174,
+          "current_end": 176,
+          "original_lines": [
+            "    \"model_cache_freshness\"\n"
+          ],
+          "current_lines": [
+            "    \"model_cache_freshness\",\n",
+            "    \"model_metadata_lookup\"\n"
+          ]
+        },
+        {
+          "current_start": 189,
+          "current_end": 191,
+          "original_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n"
+          ],
+          "current_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
+            "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"
+          ]
+        }
+      ]
+    }
+  }
+}
