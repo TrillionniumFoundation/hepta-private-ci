@@ -1,0 +1,507 @@
+{
+  "cases": {
+    "control3": {
+      "full_host_byte_match": true,
+      "mode_consistency": true,
+      "model": "fixture",
+      "omit": {
+        "allocations": 56,
+        "create_vm_ns": 36910720,
+        "external_bytes": [
+          1694,
+          3456,
+          16384
+        ],
+        "extra_vm_steps": 2691,
+        "hash_input_bytes": 63382,
+        "input_sha256": "ea7dd8c20b3bb0241d02913b0f725bbb776f74a5f6e5f3b739f5395e641c9553",
+        "invoke_ns": 3798116339,
+        "original_one_call_steps": 980831,
+        "other_host_ns": 649428,
+        "output_bytes": 3456,
+        "output_sha256": "e6bcaa8e1027903684b7d7fd3ca741e8d7a8f6f1fc4e7c13e94ad29058582d96",
+        "owners": 57,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 0.0,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 3.3881317890172014e-21,
+            "trace": 0.0
+          },
+          "rust_sha256": "4d0b04400357c4b7081b770f996654be95b6d3172a5cd5489fa2c8bd97539885",
+          "unequal_words": 2
+        },
+        "total_ns": 3835676487,
+        "trailer_writes": 32,
+        "vm_steps": [
+          364344,
+          619178
+        ],
+        "vm_total_steps": 983522
+      },
+      "prefix_state_sha256": "bdbec953c6983c01ace92e4fe00cd735bb86584a89242c0cbae1634735a4cfca",
+      "retain": {
+        "allocations": 56,
+        "create_vm_ns": 83843590,
+        "external_bytes": [
+          1694,
+          14208,
+          27136
+        ],
+        "extra_vm_steps": 2691,
+        "hash_input_bytes": 127894,
+        "input_sha256": "9908c3617eb5fd364ede0e449b3b81b85de0394b5340e361cff91927f2395870",
+        "invoke_ns": 3186941932,
+        "original_one_call_steps": 980945,
+        "other_host_ns": 963804,
+        "output_bytes": 14208,
+        "output_sha256": "09ec0e02de96bb8507b6aaab1ab0257d1984ad8226fcf90afd6cf19618d6a7b6",
+        "owners": 57,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 0.0,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 3.3881317890172014e-21,
+            "trace": 2.220446049250313e-16
+          },
+          "rust_sha256": "584eeaa0d8b1519793d069befc6ff41afcaf50f6f44ba6acc2086d67b8fa8bed",
+          "unequal_words": 56
+        },
+        "total_ns": 3271749326,
+        "trailer_writes": 32,
+        "vm_steps": [
+          364382,
+          619254
+        ],
+        "vm_total_steps": 983636
+      },
+      "rows": 3,
+      "schedule": [
+        1,
+        2
+      ],
+      "unique_rows": 1
+    },
+    "folded16": {
+      "full_host_byte_match": true,
+      "mode_consistency": true,
+      "model": "trained_anchored_folded",
+      "omit": {
+        "allocations": 251,
+        "create_vm_ns": 460526084,
+        "external_bytes": [
+          2214,
+          3456,
+          16384
+        ],
+        "extra_vm_steps": 13359,
+        "hash_input_bytes": 281766,
+        "input_sha256": "05ca77490f8f88a07dba45b86e8083f2ad8aa183264cc0be32072eef316b8f93",
+        "invoke_ns": 21860911152,
+        "other_host_ns": 3393063,
+        "output_bytes": 3456,
+        "output_sha256": "81c848abdece007190991185df92902480c555dd6590b9ae95a75e88cb16dd82",
+        "owners": 252,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 3,
+          "max_abs": {
+            "diagnostics": 1.1102230246251565e-16,
+            "events": 8.673617379884035e-18,
+            "features": 1.1102230246251565e-16,
+            "logits": 2.1316282072803006e-14,
+            "state": 5.551115123125783e-17,
+            "trace": 0.0
+          },
+          "rust_sha256": "91f64b4cfa5d7c967ecb4000ca17c758439e312d2bafe7b5df6b87c7b7b6b5a6",
+          "unequal_words": 122
+        },
+        "total_ns": 22324830299,
+        "trailer_writes": 96,
+        "vm_steps": [
+          958078,
+          889056,
+          889066,
+          889071,
+          888896,
+          325532
+        ],
+        "vm_total_steps": 4839699
+      },
+      "prefix_state_sha256": "d6e3c9a5c54ec0c69f7ba0f95dc764ba144e1fc26b993855b2c62b5a58e353af",
+      "retain": {
+        "allocations": 251,
+        "create_vm_ns": 228689678,
+        "external_bytes": [
+          2214,
+          60800,
+          73728
+        ],
+        "extra_vm_steps": 13359,
+        "hash_input_bytes": 1772710,
+        "input_sha256": "38606c1626a27646919980fe722a4e3f7113c7a115e41cc30df5c1656e328d21",
+        "invoke_ns": 22209022692,
+        "other_host_ns": 16185958,
+        "output_bytes": 60800,
+        "output_sha256": "c8881c9d601ebecdca7f89360da199c2c71bbced2d0779c0e76d2c02b91704bd",
+        "owners": 252,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 3,
+          "max_abs": {
+            "diagnostics": 1.1102230246251565e-16,
+            "events": 8.673617379884035e-18,
+            "features": 1.1102230246251565e-16,
+            "logits": 2.1316282072803006e-14,
+            "state": 5.551115123125783e-17,
+            "trace": 1.3322676295501878e-15
+          },
+          "rust_sha256": "f892fb94ebdc2ef80d12970a79a4a5273520c2137c4c6ee46e979d8ba2f362d7",
+          "unequal_words": 1312
+        },
+        "total_ns": 22453898328,
+        "trailer_writes": 96,
+        "vm_steps": [
+          958192,
+          889170,
+          889180,
+          889185,
+          889010,
+          325570
+        ],
+        "vm_total_steps": 4840307
+      },
+      "rows": 16,
+      "schedule": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "unique_rows": 16
+    },
+    "repeat4": {
+      "full_host_byte_match": true,
+      "mode_consistency": true,
+      "model": "fixture",
+      "omit": {
+        "allocations": 71,
+        "create_vm_ns": 37023685,
+        "external_bytes": [
+          1734,
+          3456,
+          16384
+        ],
+        "extra_vm_steps": 2699,
+        "hash_input_bytes": 63582,
+        "input_sha256": "cd1e77f4413760ba3a3bcb1ccce038c15c03c623bc91d5e995e80d5a5d587b93",
+        "invoke_ns": 4876705247,
+        "other_host_ns": 360754,
+        "output_bytes": 3456,
+        "output_sha256": "d5454de405a2f865c4bcbaf5824cbf41f391ff88ca35d05f195cbd8aa99d6c6c",
+        "owners": 72,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 0.0,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 4.235164736271502e-22,
+            "trace": 0.0
+          },
+          "rust_sha256": "3848d6563694e1976d3dafc5b36a39e1a8b159181c1556051306fc6e084ea1a0",
+          "unequal_words": 2
+        },
+        "total_ns": 4914089686,
+        "trailer_writes": 32,
+        "vm_steps": [
+          953642,
+          324529
+        ],
+        "vm_total_steps": 1278171
+      },
+      "prefix_state_sha256": "a0db4f62663e5073f75296b2125f9531bfa85c3c7e1008a36376d3af445d3d63",
+      "retain": {
+        "allocations": 71,
+        "create_vm_ns": 33920295,
+        "external_bytes": [
+          1734,
+          17792,
+          30720
+        ],
+        "extra_vm_steps": 2699,
+        "hash_input_bytes": 149598,
+        "input_sha256": "d7ecd5c53f7c33cff7c4df4a21d3b316799a69177c4ecc4b426232ef82e1c62a",
+        "invoke_ns": 6447036618,
+        "other_host_ns": 682618,
+        "output_bytes": 17792,
+        "output_sha256": "5e13efe7ee89a086b0bfd6de25083f18aa3823f4cd2b499f93e9388ce3d1c3b2",
+        "owners": 72,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 0.0,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 4.235164736271502e-22,
+            "trace": 2.220446049250313e-16
+          },
+          "rust_sha256": "3f286d3257376c96bb01753c16066ff2255048f34aebd9ee2b9a2210a705e5e0",
+          "unequal_words": 74
+        },
+        "total_ns": 6481639531,
+        "trailer_writes": 32,
+        "vm_steps": [
+          953756,
+          324567
+        ],
+        "vm_total_steps": 1278323
+      },
+      "rows": 4,
+      "schedule": [
+        3,
+        1
+      ],
+      "unique_rows": 1
+    },
+    "varied16": {
+      "full_host_byte_match": true,
+      "mode_consistency": true,
+      "model": "fixture",
+      "omit": {
+        "allocations": 251,
+        "create_vm_ns": 378886922,
+        "external_bytes": [
+          2214,
+          3456,
+          16384
+        ],
+        "extra_vm_steps": 13359,
+        "hash_input_bytes": 281766,
+        "input_sha256": "5662012ba401c1d2d1f881de60e33002553ad3d303827d31e13b65811bebc02b",
+        "invoke_ns": 21071232587,
+        "other_host_ns": 4905170,
+        "output_bytes": 3456,
+        "output_sha256": "12d02a37bbde361aae3b4e1426f2c213e6772723a90a78308bc8533cebf7771f",
+        "owners": 252,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 4.336808689942018e-19,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 2.7755575615628914e-17,
+            "trace": 0.0
+          },
+          "rust_sha256": "594645c1962070122b71a35d5d93392ee1afa2ab7e9b7ff64f9016c27b456681",
+          "unequal_words": 55
+        },
+        "total_ns": 21455024679,
+        "trailer_writes": 96,
+        "vm_steps": [
+          953603,
+          886588,
+          886510,
+          886588,
+          886783,
+          324568
+        ],
+        "vm_total_steps": 4824640
+      },
+      "prefix_state_sha256": "b101978bed12ccb3aecb00d388096f74a052d860bf61e34fd8b43dab99568f23",
+      "retain": {
+        "allocations": 251,
+        "create_vm_ns": 237874476,
+        "external_bytes": [
+          2214,
+          60800,
+          73728
+        ],
+        "extra_vm_steps": 13359,
+        "hash_input_bytes": 1772710,
+        "input_sha256": "31722f327c720eade38907b74888d61d20fec242ab59f42376ba363ae877dc11",
+        "invoke_ns": 23424817218,
+        "other_host_ns": 9479111,
+        "output_bytes": 60800,
+        "output_sha256": "08522c4b3dd95e4c8d8f2def914a03bfa9041e2479e7ab568d73f13b95df1223",
+        "owners": 252,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 4.336808689942018e-19,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 2.7755575615628914e-17,
+            "trace": 3.885780586188048e-16
+          },
+          "rust_sha256": "339886a60e4a48f1798911a400f56574c3cbc5b86b660a21db35e7de65b1a70b",
+          "unequal_words": 603
+        },
+        "total_ns": 23672170805,
+        "trailer_writes": 96,
+        "vm_steps": [
+          953717,
+          886702,
+          886624,
+          886702,
+          886897,
+          324606
+        ],
+        "vm_total_steps": 4825248
+      },
+      "rows": 16,
+      "schedule": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "unique_rows": 16
+    },
+    "varied8": {
+      "full_host_byte_match": true,
+      "mode_consistency": true,
+      "model": "fixture",
+      "omit": {
+        "allocations": 131,
+        "create_vm_ns": 181959992,
+        "external_bytes": [
+          1894,
+          3456,
+          16384
+        ],
+        "extra_vm_steps": 5372,
+        "hash_input_bytes": 117368,
+        "input_sha256": "ecc11e15d15b5d9082ef71dd385f05636268a79c45f9595bb82e4969cb6d2cfa",
+        "invoke_ns": 9056818895,
+        "other_host_ns": 6137339,
+        "output_bytes": 3456,
+        "output_sha256": "dfcc6e2e012d6ddf2360b855bebec3ec914f8279c4fb860d12c67b2f40036986",
+        "owners": 132,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 5.293955920339377e-23,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 2.7755575615628914e-17,
+            "trace": 0.0
+          },
+          "rust_sha256": "fee0bbd283f6801aff26fbb1dc5634b0a8e729a85866de84064caff1daa4afd5",
+          "unequal_words": 18
+        },
+        "total_ns": 9244916226,
+        "trailer_writes": 48,
+        "vm_steps": [
+          953603,
+          886588,
+          619139
+        ],
+        "vm_total_steps": 2459330
+      },
+      "prefix_state_sha256": "e4dd5062082748e154f1c2f23900b8cabac174068810f49005be14764e154d3d",
+      "retain": {
+        "allocations": 131,
+        "create_vm_ns": 62998913,
+        "external_bytes": [
+          1894,
+          32128,
+          45056
+        ],
+        "extra_vm_steps": 5372,
+        "hash_input_bytes": 432760,
+        "input_sha256": "c1ad52ccfa13d96c071ead29b9ff5810dc04901bc613b292e9c5575a855dde77",
+        "invoke_ns": 11542931448,
+        "other_host_ns": 731802,
+        "output_bytes": 32128,
+        "output_sha256": "aecbd984f4ebc26995c23027b4f6638f40dd040eb38e64f89db953b250bdbb94",
+        "owners": 132,
+        "peak_owner_bytes": 10144,
+        "rust": {
+          "argmax": 9,
+          "max_abs": {
+            "diagnostics": 0.0,
+            "events": 5.293955920339377e-23,
+            "features": 0.0,
+            "logits": 0.0,
+            "state": 2.7755575615628914e-17,
+            "trace": 3.3306690738754696e-16
+          },
+          "rust_sha256": "b9a78f299ee3eed781fefa18d568aebe928270e11f135f97c13f81b8922d0e67",
+          "unequal_words": 166
+        },
+        "total_ns": 11606662163,
+        "trailer_writes": 48,
+        "vm_steps": [
+          953717,
+          886702,
+          619215
+        ],
+        "vm_total_steps": 2459634
+      },
+      "rows": 8,
+      "schedule": [
+        3,
+        3,
+        2
+      ],
+      "unique_rows": 8
+    }
+  },
+  "cost_ticks": {
+    "new_per_call": 26,
+    "new_per_pause": 2,
+    "new_per_row": 8,
+    "original_prefix": 2613
+  },
+  "derived_assembly_ns": 312684898,
+  "derived_core": "964193599612fcfe37bf8d1b0c8f0d241b1754661d7a8fe550a0e9ad90b4b2a6",
+  "derived_sha256": "e67eb6e0a11d44288ebb4aa159711407303b66b3fe3c3afcaa22cb9767c1d2ea",
+  "device_actions": 0,
+  "hepta": "da1756d9ee9a7b60e6418c8b63ab43edc07a093d",
+  "hepta_private_ci": "cd79f5edd17f6e50c24c00702c6d1b12644d28ad",
+  "hia_native_elf": false,
+  "manifest_sha256": "110f993f33aafa85cc1108ee44204253820cf668ed65288ff9e7857d5607054f",
+  "max_depth": 8,
+  "max_heap_per_call": 16384,
+  "max_steps_per_call": 1000000,
+  "original_assembly_ns": 663463091,
+  "original_core": "b8bb5070daac5565755967de7b017fd32dbfca05c17f869f0dc708ee9d7fde58",
+  "original_sha256": "5174c5ac16826397e67f704aba52413002cbaae8f19267cf7b7f1b354564c719",
+  "production_resume": false,
+  "same_helpers": 49,
+  "schema": "research.hcsn.hia-segments.v1",
+  "state_bit_flip_detected": true,
+  "status_probes": {
+    "empty": 13,
+    "late_nonfinite": 12,
+    "past_end": 13,
+    "regular_pause": 14,
+    "skip": 13,
+    "stale": 13,
+    "too_long": 13
+  },
+  "workers": 3
+}
