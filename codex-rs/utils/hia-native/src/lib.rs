@@ -153,6 +153,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-temporal-trace",
     feature = "model-cache-freshness",
     feature = "timestamp-deadline",
+    feature = "timestamp-validation",
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
