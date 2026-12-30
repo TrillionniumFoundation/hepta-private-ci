@@ -101,7 +101,10 @@ def prepare(args, work, report):
     assert contract["memory_profile"]["name"] == profile
     assert contract["memory_profile"]["maximum_buffer_extent"] == (1 << 63) - 1
     assert contract["native_calling_convention"] == "borrowed-buffers-u32-v1"
-    assert build["toolchain"].get("memory_profiles") == {MODULE: profile}
+    locked_profiles = json.loads((ROOT / "hia/toolchain.json").read_bytes())["memory_profiles"]
+    assert build["toolchain"].get("memory_profiles") == locked_profiles
+    assert set(locked_profiles) <= set(build["modules"])
+    assert locked_profiles.get(MODULE) == profile
     assert build["toolchain"]["borrowed_buffer_capacity"] == 1_048_576
     assert build["modules"][MODULE]["memory_profile"] == profile
     assert build["modules"][MODULE]["entry_profile"] == "borrowed-buffers-u32-v1"
