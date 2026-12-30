@@ -6,7 +6,7 @@
 
 ## 证据
 
-- [PROOF_ZH.md](PROOF_ZH.md) 说明同构、互斥写入、参数场完整状态、theta 迁移、算术条件、反例与成本界。主干、论文和分支指纹见 SOURCES.json。
+- [PROOF_ZH.md](PROOF_ZH.md) 说明同构、互斥写入、参数场完整状态、theta 迁移、算术条件、反例与成本界。公开主干和分支指纹见 SOURCES.json。
 - WEIGHTS.json 保存整数矩阵。单个子版有 2×3×16×16 个 Q24 权重槽。分别修改 13 个和 32 个槽，原输入块保持不动。无关职责读出保持，两个编辑在不相交区域可交换。
 - RESULTS.json 使用原有 UCI PenDigits 测试集 3,498 条和已见 QMNIST test 零基 [10000,12000) 的 2,000 条，光学前端沿用 optical_transfer 的 height。传感变化施加在原始笔迹序列或已归一化的 8×8 光学图上。读出与 knowledge_distill 一致，使用原始手填完整模板压缩出的 gain 四键、Q24 读出、Q48 点积和唯一最高类。同分拒答。
 

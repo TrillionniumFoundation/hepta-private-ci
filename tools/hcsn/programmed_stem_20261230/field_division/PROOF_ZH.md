@@ -2,12 +2,12 @@
 
 ## 1. 对原文的限定
 
-- [PFT 完整状态](https://github.com/TrillionniumFoundation/hepta-papers/blob/11f80de5622fc1f3bd87ad91bf796034c1f0508f/papers/LLM_theory/source/sections/02_framework.tex) 把变化的参数、优化器记忆和抽样上下文共同放入前向过程。[有限动作和价值](https://github.com/TrillionniumFoundation/hepta-papers/blob/11f80de5622fc1f3bd87ad91bf796034c1f0508f/papers/LLM_theory/source/sections/03_analysis.tex) 的回报依赖当前完整状态、动作和资源收费。本实现把动作限制为分裂、写入指定列、原样继续或拒绝切换。没有梯度或优化器动量。状态包括事件缓存、参数版本、动态状态、前端版本、职责与待决输出。使用完整状态和有限成本比较，这里没有求解一般 FBSDE。
+- 用参数场方法记录驱动、参数、动态状态、未决请求以及资源消耗。可选操作包括分裂、改写选定的列、继续或拒绝切换。没有优化器动量或梯度，也未求解一般的 FBSDE。
 - [主干 R17](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d055b89b582a6d303f315ab3dfe557a8c530f313/tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md) 的可观察子空间与 [顺序保护编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d055b89b582a6d303f315ab3dfe557a8c530f313/tools/hcsn/sequential_preserved_edit_20261227/preserved.py) 提供固定特征可解性背景。[同宽保护约束](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d055b89b582a6d303f315ab3dfe557a8c530f313/research/wsp_continuation_20261226_e044/root_theory/BELIEF_PROTECTED_REPRESENTATION.zh.md) 提醒保护有限锚点与保护整域函数不同。本例显式扩充类型输入，从设备约定推导已知线性同构。没有从少量输出反推父权重。
-- [theta 正谱](https://github.com/TrillionniumFoundation/theta-theory/blob/e09ade455d8589dbdeefff417f08a198d4d91c6c/program/clock-audit-20261228-1173/geometry/reciprocal-mode-count.zh.md) 和 [历史与最小实现](https://github.com/TrillionniumFoundation/theta-theory/blob/e09ade455d8589dbdeefff417f08a198d4d91c6c/program/clock-and-generator-20261219/reciprocal-history-range-and-minimal-realization.md) 区分整条边界历史、当前投影和内部状态。这里用本地 27 个正衰减模式的实际更新，既不把有限模式当作精确无限谱，也不将该原文的渐近下界移植至本网络。
+- 使用 [本仓 θ 与参数场审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d055b89b582a6d303f315ab3dfe557a8c530f313/research/hcsn_rollover_theta_20261229/THETA_PFT_AUDIT_ZH.md) 及 [本地数值规则](../HIA_THETA_ZH.md) 区分历史、投影和内部状态。这里显式更新 27 个正衰减模式，不把有限状态解释为无限谱。
 - [此前回放](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2310b12b4b9b8dcd1ba32f689fb7f238d7fa0173/tools/hcsn/programmed_stem_20261230/rehearsal_path/README_ZH.md) 检查有限模板上的首选保持。[两列编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2310b12b4b9b8dcd1ba32f689fb7f238d7fa0173/tools/hcsn/programmed_stem_20261230/intent_field/README_ZH.md) 和 [反馈验收](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2310b12b4b9b8dcd1ba32f689fb7f238d7fa0173/tools/hcsn/programmed_stem_20261230/pair_edit/README_ZH.md) 已展示旧类受损或新误接。这里不改变分类头，以揭示确定性输入同构能保护的范围。[既有四键接口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2310b12b4b9b8dcd1ba32f689fb7f238d7fa0173/tools/hcsn/programmed_stem_20261230/cue_organ/README_ZH.md) 提供读出背景，本实验只重放 Python/NumPy 权重，不声称 HIA 或 Java 执行。
 
-所有原文的提交、blob、文件摘要及实际依赖见 SOURCES.json。
+公开材料的提交、blob、文件摘要及实际依赖见 SOURCES.json。
 
 ## 2. 分裂前后的精确关系
 
