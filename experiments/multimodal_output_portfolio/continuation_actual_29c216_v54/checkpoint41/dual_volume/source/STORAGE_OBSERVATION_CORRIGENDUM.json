@@ -1,0 +1,25 @@
+{
+  "schema": "ndu.dual-volume.observation-scope-corrigendum.v1",
+  "source_manifest_sha256": "984a737d378d7591331c9c9e9f049fb2d148266062a5e47282b344882130d1da",
+  "frozen_source_changed": false,
+  "reported_by": "root full source review",
+  "issue": "RESOURCE_PROOF_ZH.md section 6 inherited design wording says the controller must preserve st_blocks; actual storage_snapshot does not collect per-file st_blocks.",
+  "actual_saved_observations": [
+    "fstatvfs available bytes and free inodes on both real devices",
+    "owned root identity and complete placement-link bytes/tokens",
+    "logical nonrefundable write reservations",
+    "bounded ZIP write high-water including exception close"
+  ],
+  "not_observed_or_proved": [
+    "per-file st_blocks",
+    "ext4 physical allocation peak",
+    "exclusive reservation of filesystem capacity"
+  ],
+  "unchanged_conclusions": [
+    "logical content byte caps",
+    "nonrefundable partial-failure reservations",
+    "complete ZIP write cap",
+    "conditional filesystem overhead assumption"
+  ],
+  "new_H_or_scientific_calls": 0
+}
