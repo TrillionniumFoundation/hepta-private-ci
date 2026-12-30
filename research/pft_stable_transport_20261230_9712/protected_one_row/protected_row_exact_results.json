@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.protected_row.synthetic_exact_checks.v1",
+  "passed": true,
+  "source_sha256": "1d103f5a537ebd2b9532ae7466db245f1e8eeff9c20342f3957c083cd379bae9",
+  "check_count": 21,
+  "checks": [
+    {
+      "name": "projector_symmetric_and_idempotent",
+      "passed": true
+    },
+    {
+      "name": "projection_preserves_protected_preactivations",
+      "passed": true
+    },
+    {
+      "name": "positive_edit_gramian",
+      "passed": true
+    },
+    {
+      "name": "independent_gram_inverse_product",
+      "passed": true
+    },
+    {
+      "name": "exact_edit_interpolation",
+      "passed": true
+    },
+    {
+      "name": "exact_protected_points",
+      "passed": true
+    },
+    {
+      "name": "minimum_norm_formula",
+      "passed": true
+    },
+    {
+      "name": "joint_nullspace_direction",
+      "passed": true
+    },
+    {
+      "name": "minimum_norm_orthogonal_decomposition",
+      "passed": true
+    },
+    {
+      "name": "stacked_rank_identity",
+      "passed": true
+    },
+    {
+      "name": "full_edit_rank_alone_is_insufficient",
+      "passed": true
+    },
+    {
+      "name": "dimension_count_alone_is_insufficient",
+      "passed": true
+    },
+    {
+      "name": "inconsistent_target_detected_exactly",
+      "passed": true
+    },
+    {
+      "name": "particular_rank_deficient_target_feasible",
+      "passed": true
+    },
+    {
+      "name": "distributed_gramian_rank_matches_protected_stack",
+      "passed": true
+    },
+    {
+      "name": "distributed_energy_identity_15",
+      "passed": true
+    },
+    {
+      "name": "distributed_energy_identity_16",
+      "passed": true
+    },
+    {
+      "name": "distributed_energy_identity_17",
+      "passed": true
+    },
+    {
+      "name": "float32_rounding_breaks_exact_protection",
+      "passed": true
+    },
+    {
+      "name": "float16_rounding_breaks_exact_protection",
+      "passed": true
+    },
+    {
+      "name": "original_fraction_protection_is_exact",
+      "passed": true
+    }
+  ],
+  "storage_negative_controls": {
+    "float32": {
+      "protected_preactivation_residual": "1/33554432"
+    },
+    "float16": {
+      "protected_preactivation_residual": "-1/4096"
+    }
+  },
+  "minimum_norm_squared": "35/3",
+  "real_private_inputs_read": false,
+  "model_forwards": 0,
+  "frozen_candidate_protocol_modified": false,
+  "scope": "Exact low-dimensional synthetic linear constraints and rounding examples, not real protected-point or unseen-quality evidence."
+}
