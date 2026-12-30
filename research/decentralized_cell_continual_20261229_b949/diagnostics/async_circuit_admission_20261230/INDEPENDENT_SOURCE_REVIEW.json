@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.async-circuit-independent-source-review.v1",
+  "reviewer": "/root",
+  "review_method": "Complete source/input/protocol reading; independent symbolic derivation and exact hand arithmetic; no execution",
+  "frozen_plan": "5ea6e41b531e5b274935ffdd0ee9dbd85eb6dde3",
+  "frozen_source": "81922df36c62d82293f61073a44903ee3c9a1551",
+  "findings": [
+    "Moving-reference proof preserves negative history, slot-to-state offset, last-update drift, sliding B fairness and a common complete product domain.",
+    "R=(beta+(q*D+B)*nu)/(1-q), M0=max(0,E0+(B-1)*nu-R), and D+B epoch induction are valid under the stated common-domain and gain assumptions.",
+    "F02 exact constants R=31/640, E0=73/64, M0=709/640; D01 path errors 1/64,13/256,71/512 are internally consistent.",
+    "Independent trajectory execution and theoretical envelopes are compared at every retained state; unfair and mixed-version cases preserve the failures of their excluded premises.",
+    "Q24 action and uncertainty guards separately account for input quantization and full-row truncation; controls are not native encoder or production dispatch.",
+    "Local ridge objectives use fixed scalar features 1; the deployed second-cell input changes under the coherent new composition, and this distribution change is explicitly retained.",
+    "U02 gain lower bound 5/32, first strictly profitable declared use count 7; U05 same-action extra-compute loss 1/64 are consistent with the frozen exact linear NDU profile.",
+    "Full five-file source roster, manifest identity, before/after file bytes and finite output limits are checked; no candidate/model/owner permissions are inferred."
+  ],
+  "known_limits": [
+    "No new AST or execution performed during this review.",
+    "No learned-domain gain, natural law coverage, actual deployment delay or independent task gain is established.",
+    "Control assertions and generated trajectories require actual frozen-source execution before reporting results."
+  ],
+  "new_native_runs": 0,
+  "new_model_forwards": 0,
+  "new_training_runs": 0,
+  "new_controls": 0
+}

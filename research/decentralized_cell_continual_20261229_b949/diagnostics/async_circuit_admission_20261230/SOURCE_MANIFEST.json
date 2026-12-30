@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.async-cell-circuit-admission-source-manifest.v1",
+  "plan_commit": "5ea6e41b531e5b274935ffdd0ee9dbd85eb6dde3",
+  "source_commit_before_manifest": "b111bad15f8ecea9b12207f3f6751b17fc1c9af1",
+  "status_at_freeze": "SOURCE_ONLY_NOT_AST_OR_EXECUTED",
+  "files": {
+    "PROTOCOL_AND_THEOREM_ZH.md": {
+      "git_blob": "01f2f36d30d42bf91e005aa6cea4a22e71184bc8"
+    },
+    "INPUTS.json": {
+      "git_blob": "8db31ca3afead89e41536bc03cd46db5ada10d83"
+    },
+    "SOURCE_SCOPE.json": {
+      "git_blob": "810cfb95f4f4cacadd96769f6931a026c7ee238e"
+    },
+    "controls.py": {
+      "git_blob": "c0b325e0cb43440b29f75392f13375d21843576e"
+    },
+    "CONTROL_SOURCE_NOTES.md": {
+      "git_blob": "e0a54c1b76006535cfc04bf2397a11d7b1365ca1"
+    }
+  },
+  "expected_cases": [
+    "D01",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "R01",
+    "R02",
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+  ],
+  "entrypoint": [
+    "python3",
+    "controls.py",
+    "--output",
+    "NEW_ABSOLUTE_DIRECTORY",
+    "--source-commit",
+    "FINAL_FROZEN_SOURCE_COMMIT"
+  ],
+  "executions_before_freeze": 0,
+  "python_ast_checks_before_freeze": 0,
+  "real_model_forwards": 0,
+  "training_runs": 0,
+  "native_runs": 0,
+  "owner_adoptions": 0,
+  "natural_samples": 0
+}
