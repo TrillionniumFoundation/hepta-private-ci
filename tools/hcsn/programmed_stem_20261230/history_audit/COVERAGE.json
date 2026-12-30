@@ -1,0 +1,57 @@
+{
+  "source": "TrillionniumFoundation/hepta-private-ci",
+  "sample": "2026-12-30",
+  "scope": {
+    "roots": [
+      "docs",
+      "qualification",
+      "research",
+      "tools",
+      "experiments",
+      "results",
+      "research_evidence",
+      "evidence",
+      "audit",
+      "AUDIT",
+      "proposals",
+      "qa"
+    ],
+    "topic": "hcsn|rr[-_]?snn|rollover|theta[-_]memory|parameter[-_]field",
+    "documents": "\\.(?:md|markdown|rst|adoc|tex|ipynb)$|(?:^|/)(?:readme|report|design|arch|result|protocol)[^/]*\\.txt$",
+    "exclude": "(^|[/_. -])(private|secrets?|credentials?|tokens?|accounts?|emails?)([/_. -]|$)|[@\\\\]|\\s",
+    "rootExtra": "HEPTA_RESEARCH_STATUS.md"
+  },
+  "tables_sha256": {
+    "HEADS.tsv": "42e0a13a8aedf4ff391cd33bb23fc9bac5c8d49b286cf164edb70d816ceb0899",
+    "ROOTS.tsv": "8c6e4b1bdc32375b0a0bda5cd1fc2fdbdd2a904c81a8ae2fb1f44c311e66ebe8",
+    "CHILDREN.tsv": "cbdd2402aa0c8b68d29c03ada2b3191608d2dc647f522f87a1d9dab9d7062b69",
+    "SOURCES.tsv": "1ce52e14b950c92fcc34457e97629e27b1de9356cd01e27c3d745808b632bca4",
+    "FILES_00.tsv": "8ccc2ed76796c6d0506f07b6ed02c9e747b6e36888ef0f75fbdd1487428fe58d",
+    "FILES_01.tsv": "a99635bb9753ce2c60e610d51e34f9b728f5a72aea5f821f5cf4c4122cd73c36",
+    "FILES_02.tsv": "69aeeda07bcf2e5127af5202a3b761fe560d73297f0581a69590f57d0bcd4586",
+    "FILES_03.tsv": "d85bcab69dc3195fd62a12ed30a882b4e3575d3b35694109ce70cda20aa1a54c",
+    "FILES_04.tsv": "742545fe0b8630f8278d73fdc2f07464e0a7f7d71de5b6d35141c408933b8c4f"
+  },
+  "coverage": {
+    "heads": 264,
+    "root_trees_distinct": 336,
+    "topic_trees_distinct": 725,
+    "topic_trees_fetched": 725,
+    "topic_trees_pending": 0,
+    "heads_complete_in_scope": 264,
+    "heads_partial_in_scope": 0,
+    "doc_head_occurrences": 137120,
+    "doc_paths": 4667,
+    "doc_path_blob_pairs": 4743,
+    "doc_blobs": 4665,
+    "verified_sources": 26,
+    "doc_head_occurrences_by_root": {
+      ".": 191,
+      "experiments": 28914,
+      "proposals": 382,
+      "qualification": 92976,
+      "research": 7089,
+      "tools": 7568
+    }
+  }
+}
