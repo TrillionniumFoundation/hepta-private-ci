@@ -225,3 +225,6 @@ fn cell_head_publication_expiry_and_payload_corruption_fail_closed() {
 
 #[path = "cell_head_ridge_dependency_tests.rs"]
 mod dependency;
+
+#[path = "cell_head_snapshot_reuse_tests.rs"]
+mod snapshot_reuse;

@@ -72,6 +72,9 @@ impl VerifiedCurrentArtifactViewV2 {
             manifest: self.compatibility.clone(),
         }
     }
+    pub(crate) fn registry_view(&self) -> &VerifiedCurrentRegistryViewV1 {
+        &self.current
+    }
     pub(crate) fn into_registry_view(self) -> VerifiedCurrentRegistryViewV1 {
         self.current
     }
