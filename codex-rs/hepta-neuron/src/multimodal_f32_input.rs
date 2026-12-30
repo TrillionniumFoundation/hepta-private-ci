@@ -24,7 +24,12 @@ use crate::SharedEncoderError;
 use crate::SharedEncoderOwnerV1;
 use crate::canonical_multimodal_source_digest_v1;
 use crate::encode_multimodal_for_cells_v1;
+#[cfg(any(not(feature = "hia-native"), test))]
 use crate::f32_word_to_q24_v1;
+
+#[cfg(feature = "hia-native")]
+#[path = "multimodal_f32_input_native.rs"]
+mod native;
 
 /// Tensor semantics for one stem slot. Specs follow the stem's manifest order.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -236,17 +241,24 @@ impl MultimodalF32BindingV1 {
                     actual: input.values_f32le.len(),
                 });
             }
-            let mut features_q24 = Vec::with_capacity(width);
-            for (coordinate, chunk) in input.values_f32le.chunks_exact(4).enumerate() {
-                let word = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
-                let value = f32_word_to_q24_v1(word).map_err(|cause| MultimodalF32Error::Word {
-                    modality: input.modality_id.to_string(),
-                    coordinate,
-                    word,
-                    cause,
-                })?;
-                features_q24.push(value);
-            }
+            #[cfg(feature = "hia-native")]
+            let features_q24 = native::convert(input)?;
+            #[cfg(not(feature = "hia-native"))]
+            let features_q24 = {
+                let mut features_q24 = Vec::with_capacity(width);
+                for (coordinate, chunk) in input.values_f32le.chunks_exact(4).enumerate() {
+                    let word = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+                    let value =
+                        f32_word_to_q24_v1(word).map_err(|cause| MultimodalF32Error::Word {
+                            modality: input.modality_id.to_string(),
+                            coordinate,
+                            word,
+                            cause,
+                        })?;
+                    features_q24.push(value);
+                }
+                features_q24
+            };
             converted.push(ModalityInputV1 {
                 modality_id: (*input.modality_id).clone(),
                 features_q24,
