@@ -1,0 +1,34 @@
+--- v1/FINITE_STATE_JUMP_NDU_THEOREM_V1_ZH.md
++++ v2/FINITE_STATE_JUMP_NDU_THEOREM_V2_ZH.md
+@@ -61,7 +61,7 @@
+ \le C\delta^2\sum_{k=0}^{N-1}\alpha_\delta^k
+ \le C T\delta. \tag{6}
+ \]
+-\(N=0\) 时两侧为0。近似备份的附加误差是相同权重的逐层误差和，详见第 8 节。上述均为实数数学结论，不等于任何固定浮点诊断已经取得严格误差证书。
++\(N=0\) 时两侧为0。近似备份的附加误差是相同权重的逐层误差和，详见第 8 节。上述均为实数数学结论，不等于任何固定浮点诊断已经取得严格误差界。
+ 
+ ## 2. ODE 的存在、闭域与比较
+ 
+@@ -287,7 +287,21 @@
+ \(\eta(\delta)=o(\delta)\)；若 \(\eta(\delta)=O(\delta^2)\)，仍保持一阶全局误差。这里“须”指对一般误差序列的最坏情形保证，不声称每条特殊抵消序列都必须满足该充分条件。
+ 
+ 该尺度确有内容。取单状态、\(\beta=\lambda=R=\bar q=0,\rho>0\)，则
+-\(T_\delta v=\alpha_\delta v\)。在投影尚未激活的一段时长，若每步有同向偏差 \(c\delta\)，
++\(T_\delta v=\alpha_\delta v\)。固定 \(T>0\)，令 \(g=-M/2\)，并选择
++\[
++0<c<\frac{\rho M}{2(e^{\rho T}-1)}.
++\]
++对 \(\delta=T/N\)，定义未投影递推
++\(\widetilde v_0=g,\ \widetilde v_k=\alpha_\delta\widetilde v_{k-1}+c\delta\)。
++其显式式为
++\[
++\widetilde v_k=-\frac M2\alpha_\delta^k+
++\frac{c(1+\rho\delta)}{\rho}(1-\alpha_\delta^k).
++\]
++它随 \(k\) 单调增加，初值为 \(-M/2\)，终点随 \(\delta\downarrow0\) 趋于
++\(-Me^{-\rho T}/2+(c/\rho)(1-e^{-\rho T})<0\)。
++因此对足够小的 \(\delta=T/N\)，全部 \(0\le k\le N\) 离散点均在
++\([-M/2,0)\subset K\) 内，投影从未激活，而
+ \[
+ \widetilde v_N-\alpha_\delta^Ng=c\delta\sum_{k=0}^{N-1}\alpha_\delta^k
+ \longrightarrow \frac c\rho(1-e^{-\rho T})\ne0.

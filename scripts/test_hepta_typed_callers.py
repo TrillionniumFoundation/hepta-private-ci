@@ -588,5 +588,113 @@ class NominalAuthorityCallTests(unittest.TestCase):
                     self.match(self.sources(imported))
 
 
+class CallerIndexSnapshotTests(unittest.TestCase):
+    def test_added_and_removed_field_owner_changes_the_current_decision(self):
+        from hepta_typed_callers import CallIndexes
+
+        indexes = CallIndexes()
+        fields = authority_fields(
+            {"parent": "struct First { retained: Gate }"},
+            "Gate",
+            call_indexes=indexes,
+        )
+        code = "impl Second { fn f(&self) { self.retained.enter(); } }"
+        self.assertFalse(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        fields["Second", "retained"] = "Gate"
+        self.assertTrue(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        del fields["Second", "retained"]
+        self.assertFalse(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+
+    def test_changed_source_and_opaque_receiver_do_not_reuse_a_decision(self):
+        from hepta_typed_callers import CallIndexes
+
+        indexes = CallIndexes()
+        fields = authority_fields({}, "Gate", call_indexes=indexes)
+        unrelated = "fn f(value: &Other) { value.enter(); }"
+        authority = "fn f(value: &Gate) { value.enter(); }"
+        opaque = "fn f(value: &Gate) { let pending = opaque_factory(value); pending.enter(); }"
+        self.assertFalse(
+            has_authority_call(unrelated, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        self.assertTrue(
+            has_authority_call(authority, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        with self.assertRaisesRegex(UnresolvedTypedReceiver, "unresolved possible"):
+            has_authority_call(opaque, "Gate", "enter", fields, call_indexes=indexes)
+
+    def test_changed_authority_type_cannot_reuse_another_type_pattern(self):
+        from hepta_typed_callers import CallIndexes
+
+        indexes = CallIndexes()
+        fields = authority_fields({}, "Gate", call_indexes=indexes)
+        code = "fn f(value: &Gate) { value.enter(); }"
+        self.assertTrue(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        self.assertFalse(
+            has_authority_call(code, "Other", "enter", fields, call_indexes=indexes)
+        )
+        self.assertTrue(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+
+    def test_identifier_boundaries_preserve_unicode_and_raw_spelling(self):
+        from hepta_typed_callers import CallIndexes
+
+        indexes = CallIndexes()
+        fields = authority_fields({}, "Gate", call_indexes=indexes)
+        for spelling in (
+            "GateSuffix",
+            "PrefixGate",
+            "Gate_",
+            "Gate2",
+            "Gateα",
+            "αGate",
+        ):
+            with self.subTest(spelling=spelling):
+                code = f"fn f(value: &{spelling}) {{ value.enter(); }}"
+                self.assertFalse(
+                    has_authority_call(
+                        code, "Gate", "enter", fields, call_indexes=indexes
+                    )
+                )
+        self.assertTrue(
+            has_authority_call(
+                "fn f(value: &r#Gate) { value.enter(); }",
+                "Gate",
+                "enter",
+                fields,
+                call_indexes=indexes,
+            )
+        )
+
+    def test_current_field_type_still_controls_the_resolved_receiver(self):
+        from hepta_typed_callers import CallIndexes
+
+        indexes = CallIndexes()
+        fields = authority_fields(
+            {"parent": "struct Holder { retained: Gate }"},
+            "Gate",
+            call_indexes=indexes,
+        )
+        code = "impl Holder { fn f(&self) { self.retained.enter(); } }"
+        self.assertTrue(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        fields["Holder", "retained"] = "Other"
+        self.assertFalse(
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+        )
+        fields["Holder", "retained"] = None
+        with self.assertRaisesRegex(UnresolvedTypedReceiver, "unresolved possible"):
+            has_authority_call(code, "Gate", "enter", fields, call_indexes=indexes)
+
+
 if __name__ == "__main__":
     unittest.main()

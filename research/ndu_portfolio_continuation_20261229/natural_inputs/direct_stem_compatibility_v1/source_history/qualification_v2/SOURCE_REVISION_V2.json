@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.direct-stem-child-retention-revision.v2",
+  "status": "SOURCE_ONLY",
+  "predecessor_candidate": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/QUALIFICATION_CANDIDATE_V1.json",
+    "bytes": 2648,
+    "sha256": "03292326cb6d07738350c75679cab95b2d94b985dcb6291bf86052421ece3cc6"
+  },
+  "predecessor_freeze": {
+    "bytes": 6264,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "eec5ce215c850dac9bc107fc0cb8df99f0f2923f86792bdb36a663fffd2d701f"
+  },
+  "peer_finding": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/direct_stem_compatibility_qualification_source_v1/INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "bytes": 17031,
+    "sha256": "863eb6de45f69d02455bf1bac70b711b887cca330e9fc2d0553f210e65788b51"
+  },
+  "fixed_finding": "F01",
+  "only_active_source_change": "tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/full.py",
+  "unchanged_active_sources": 19,
+  "changes": [
+    "Explicit stdout/stderr handles; no with-exit close may replace primary.",
+    "Original primary retained separately from per-operation kill/wait/flush/fsync/close errors.",
+    "All cleanup attempts continue; structured actual errors retained in evidence.live.",
+    "Re-raise primary if present; otherwise fail on first secondary; no success masking."
+  ],
+  "unchanged_limits": {
+    "root_forwards": 6,
+    "loaders": 4,
+    "rejections": 25,
+    "child_seconds": 60,
+    "cleanup_wait_seconds": 5,
+    "tree_seconds": 180,
+    "outer_seconds": 300
+  },
+  "unchanged_ast_functions": [
+    "legacy_manifest",
+    "run"
+  ],
+  "patch": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v2/REVISION_V2.patch",
+    "bytes": 3563,
+    "sha256": "7075943b2dbe508d3397954a730cf936e9893ba2b0335e1e4045519f00ed5167"
+  },
+  "imports": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "scientific_execution": 0
+}

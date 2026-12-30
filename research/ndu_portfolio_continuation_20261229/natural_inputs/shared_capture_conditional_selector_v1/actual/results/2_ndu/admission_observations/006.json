@@ -1,0 +1,75 @@
+{
+  "attempted_root_entry": true,
+  "batch_id": "conditional.slot4",
+  "kind": "video",
+  "members": [
+    "controller",
+    "video"
+  ],
+  "process": {
+    "actions": [
+      "advance",
+      "initialize",
+      "readout",
+      "stop"
+    ],
+    "binding": {
+      "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+      "model_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "objective_digest": "3d4130e2e765d2b64c061fe6df7c07b9b9da424ced867fa910c62c3d702e0c09",
+      "resource_profile_digest": "18f125b98311ca3e6f97397b647a9b67d9b02b2491219d8274b9da664ca0c92b",
+      "support_digest": "09b0d33fb6a16b5fa6fb93d9dc0aabe8f940d64419a8fa1f158061db8c382817"
+    },
+    "epoch": 0,
+    "pending_operation": "conditional.slot4:video",
+    "process_id": "video",
+    "revision": 5,
+    "run_id": "conditional",
+    "state_digest": "6fe694abfad87d75f3f301436f42d695d742adb43b3e7a4de5b5c1b7e6f85042",
+    "status": "pending"
+  },
+  "remaining": {
+    "dense_macs": 641024,
+    "events": 64,
+    "neural_calls": 3,
+    "output_bytes": 24576
+  },
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 7,
+        "run_id": "conditional",
+        "state_digest": "be442c21357e8605de838fe0c31ea17943c55afe68896cd79268eef5c39c7e52"
+      },
+      "operation_id": "conditional.slot4:controller"
+    },
+    {
+      "action": "advance",
+      "cost": {
+        "dense_macs": 182272,
+        "events": 64,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 5,
+        "run_id": "conditional",
+        "state_digest": "6fe694abfad87d75f3f301436f42d695d742adb43b3e7a4de5b5c1b7e6f85042"
+      },
+      "operation_id": "conditional.slot4:video"
+    }
+  ],
+  "used_operations": 15,
+  "validation_passed": true
+}

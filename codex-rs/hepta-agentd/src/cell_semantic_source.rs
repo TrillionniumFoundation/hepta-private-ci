@@ -2,7 +2,9 @@
 //! exact producer bytes and original operation prefix are retained together.
 //! This module neither projects into the V1 head nor manufactures an outcome.
 
+#[cfg(unix)]
 use std::collections::BTreeMap;
+#[cfg(unix)]
 use std::collections::BTreeSet;
 
 use codex_hepta_types::Digest32;
@@ -10,9 +12,11 @@ use serde::Deserialize;
 
 use super::cell_semantic_wire::*;
 
+#[cfg(unix)]
 #[path = "cell_semantic_source_cost.rs"]
 mod source_cost;
 
+#[cfg(unix)]
 pub(super) struct SemanticSourceExpectationV1<'a> {
     pub encoder: &'a SemanticEncoderIdentityV1,
     pub checkpoint: Digest32,
@@ -21,6 +25,7 @@ pub(super) struct SemanticSourceExpectationV1<'a> {
     pub implementation_manifest: &'a [u8],
 }
 
+#[cfg(unix)]
 pub(super) struct SemanticProcessSourceV1<'a> {
     pub response: &'a [u8],
     pub operations: &'a [u8],
@@ -28,6 +33,7 @@ pub(super) struct SemanticProcessSourceV1<'a> {
     pub elapsed_nanos: u128,
 }
 
+#[cfg(unix)]
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CandidatePrediction {
@@ -46,6 +52,7 @@ struct CandidatePrediction {
     raw_goal_error_score: f64,
 }
 
+#[cfg(unix)]
 #[derive(Deserialize)]
 struct OriginalReadoutNumbers {
     #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
@@ -54,6 +61,7 @@ struct OriginalReadoutNumbers {
     raw_goal_error_score: f64,
 }
 
+#[cfg(unix)]
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct JournalPrefix {
@@ -70,6 +78,7 @@ pub struct SemanticInferenceCostV1 {
     pub input_tokens: u64,
 }
 
+#[cfg(unix)]
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct PredictionResponse {
@@ -185,6 +194,7 @@ impl SoftwarePredictionObservationV1 {
         (self.request_wall_seconds, self.session_wall_seconds)
     }
 
+    #[cfg(unix)]
     pub(super) fn from_completed_process(
         request: SoftwareInferenceRequestV1,
         expected: SemanticSourceExpectationV1<'_>,

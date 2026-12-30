@@ -21,6 +21,9 @@ on:
       - scripts/hepta-implementation-maps.py
       - scripts/hepta-lane-d-semantic-conformance.py
       - scripts/verify_hepta_callers.py
+      - scripts/hepta_typed_callers.py
+      - scripts/hepta_nominal_types.py
+      - scripts/test_hepta_typed_callers.py
       - .github/workflows/control-runtime-qualification.yml
   push:
     branches: [main]
@@ -43,6 +46,9 @@ on:
       - scripts/hepta-implementation-maps.py
       - scripts/hepta-lane-d-semantic-conformance.py
       - scripts/verify_hepta_callers.py
+      - scripts/hepta_typed_callers.py
+      - scripts/hepta_nominal_types.py
+      - scripts/test_hepta_typed_callers.py
       - .github/workflows/control-runtime-qualification.yml
   workflow_dispatch:
 
@@ -296,6 +302,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -m unittest discover -s scripts -p test_hepta_typed_callers.py -v
+          python3 scripts/verify_hepta_callers.py self-test
           python3 scripts/verify_hepta_callers.py verify | tee "$RUNNER_TEMP/control-source-callers.json"
           python3 scripts/hepta-lane-d-semantic-conformance.py verify | tee "$RUNNER_TEMP/control-source-lane-d.json"
           python3 scripts/hepta-implementation-maps.py verify | tee "$RUNNER_TEMP/control-source-implementation-maps.json"

@@ -48,6 +48,7 @@ impl From<NeuronEffectIntentErrorV1> for NeuronEffectBootstrapErrorV1 {
 /// Require the independently recovered sparse journal to have the same
 /// subject/objective as the separate durable model-effect intent. Validate
 /// before creating or opening the intent journal, not after effect admission.
+#[cfg(any(unix, test))]
 pub(crate) fn verify_neuron_effect_scope_v1(
     runtime_scope: JournalScope,
     intent_scope: JournalScope,

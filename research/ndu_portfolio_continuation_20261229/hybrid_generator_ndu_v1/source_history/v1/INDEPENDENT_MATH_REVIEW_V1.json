@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.hybrid-generator-ndu-independent-math-review.v1",
+  "reviewer": "/root/general_ndu_solver",
+  "status": "CONDITIONAL_CORE_FORMULAS_PASS_FOUR_SCOPE_REVISIONS_REQUIRED",
+  "scope": "Symbolic/local-generator review and primary-reference verification only.",
+  "sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hybrid_generator_ndu_source_v1/HCSN_HYBRID_GENERATOR_NDU_V1_ZH.md",
+      "bytes": 11085,
+      "sha256": "c0837060410f3fca37d4cb3226720671083578375fdbf4410860775253c66da7"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hybrid_generator_ndu_source_v1/SOURCE_FREEZE_V1.json",
+      "bytes": 1948,
+      "sha256": "7d154e2a7b757238a8a2db2dff6ada7d4cc331c6d8ad87be8e5bbc98e9582709"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v2/implicit_ndu.py",
+      "bytes": 6398,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "location": "Proposition 2 deterministic reset",
+      "finding": "A deterministic transition kernel does not remove the boundary choice alpha. The equality with arbitrary alpha needs fixed/unique/optimal-alpha scope.",
+      "fix": "Define B_alpha V=V(R_alpha)-k_alpha and retain V=sup_alpha B_alpha V, unless alpha is unique or an attained optimizer."
+    },
+    {
+      "id": "C2",
+      "location": "Section 5 portfolio",
+      "finding": "Homogeneous Gamma(w)=w^TQw requires net jump gain linear in w, with G and nu fixed. Mean-only c(w) cannot replace random fees in the second moment.",
+      "formula": "For gross w^T ell and w-independent k: Gamma_k(w)=w^TQw-2w^T integral(ell*k)dnu+integral(k^2)dnu.",
+      "example": "At w=0 a random fee retains integral(k^2)dnu, while w^TQw=0. Budget-stopping after the first event can keep this example bounded.",
+      "fix": "Define ell as net linear gain and give the affine-cost alternative; remaining mean costs enter c(w) only once."
+    },
+    {
+      "id": "C3",
+      "location": "Section 2 generator domain",
+      "finding": "Use interior/local or stopped-process moment conditions, not simultaneous global nonlocal domain constraints.",
+      "reason": "Even at zero boundary fee, phi(s)=E phi(R) and phi(s)^2=E phi(R)^2 would force Var(phi(R))=0.",
+      "fix": "Keep the conditional interior expansion without imposing both boundary compatibilities."
+    },
+    {
+      "id": "C4",
+      "location": "Interior reset ending at boundary",
+      "finding": "An interior jump followed by immediate boundary resets has the same O(delta) probability; omitting the cascade loses its mean, variance or fee.",
+      "fix": "Require the reset endpoint to be interior/absorbing, or prove the zero-time cascade finite and combine its actual final state and total fees into the joint event mark."
+    }
+  ],
+  "checks": [
+    {
+      "id": "P01",
+      "status": "PASS_WITH_LOCAL_MOMENT_ASSUMPTIONS",
+      "topic": "Generator convention",
+      "result": "The written drift is the actual drift with an uncompensated finite reset measure. A compensated representation would need its drift correction; derivatives apply only to the continuous state coordinates."
+    },
+    {
+      "id": "P02",
+      "status": "PASS",
+      "topic": "Carré du champ",
+      "result": "L(phi^2)-2phi L(phi) cancels the deterministic drift and equals Dphi^T A Dphi + integral(Delta phi)^2 dnu. The jump term is the raw second moment per unit time, not the conditional variance of marks alone."
+    },
+    {
+      "id": "P03",
+      "status": "PASS",
+      "topic": "Net event fees",
+      "result": "For the augmented cumulative-cost process, F(s,c)=phi(s)-c has jump Delta phi-k. The mean subtracts integral k dnu; the variance uses the full square, including k^2 and the cross term. The reset and fee must share the same event mark."
+    },
+    {
+      "id": "P04",
+      "status": "PASS_WITH_STATED_REGULARITY",
+      "topic": "Time and running rate",
+      "result": "A deterministic time increment contributes to the mean but not the leading local variance. A running integral with the required local regularity is likewise mean-only to first order. Already-accounted event or state costs must not be subtracted twice."
+    },
+    {
+      "id": "P05",
+      "status": "PASS_LIMITATION_EXPLICIT",
+      "topic": "Legal net continuation",
+      "result": "A bounded mark fee and bounded finite Poisson rate do not bound the total cost pathwise. The text correctly requires a separate budget/domain argument yielding net Y in [-M,0], beta*M<=1 and backup closure."
+    },
+    {
+      "id": "P06",
+      "status": "PASS",
+      "topic": "Inverse consistency",
+      "result": "h_delta'(u) lies between 1+delta(rho-lambda) and 1+delta(rho+lambda). Subtracting h_delta(phi) and using the mean value theorem yields exactly -rho*phi-lambda*logcosh(phi) and -beta*(sqrt(1+Gamma_k)-1), with no missing delta or factor two."
+    },
+    {
+      "id": "P07",
+      "status": "PASS_LIMITATION_EXPLICIT",
+      "topic": "Optimization",
+      "result": "Passing sup through the local expansion requires the stated uniform action remainders and finite sup. Local consistency alone supplies neither comparison nor global convergence."
+    },
+    {
+      "id": "P08",
+      "status": "PASS",
+      "topic": "Zero-time boundary",
+      "result": "beta*delta*(sqrt(1+v/delta)-1)=beta*(sqrt(delta^2+delta*v)-delta)<=beta*sqrt(delta*v). Fixed beta and uniformly bounded v give vanishing risk; h_delta^{-1} tends to identity uniformly on bounded sets."
+    },
+    {
+      "id": "P09",
+      "status": "PASS_WITH_C1_C3_C4_REVISIONS",
+      "topic": "Forced boundary",
+      "result": "A first hitting boundary is a separate nonlocal condition, not a finite Poisson-rate term. The interior limit need not hold uniformly in a shrinking boundary layer. A deterministic reset still requires optimization over boundary controls."
+    },
+    {
+      "id": "P10",
+      "status": "PASS_CONDITIONAL",
+      "topic": "No zero-time explosion",
+      "result": "A positive minimum debit from the same finite account without refund or replacement bounds the number of resets. If a mandatory reset becomes unaffordable, a legal terminal/failure rule must exist; the counting argument does not itself construct the process."
+    },
+    {
+      "id": "P11",
+      "status": "PASS_LIMITATION_EXPLICIT",
+      "topic": "Two clocks",
+      "result": "Retaining instantaneous event risk requires an explicitly different positive event step or event aggregator. Globally scaling beta as delta^(-1/2) is not a consequence and would generally violate the fixed beta*M domain or interior rate. No such scaling is claimed."
+    },
+    {
+      "id": "P12",
+      "status": "PASS_LIMITATION_EXPLICIT",
+      "topic": "Global event accumulation",
+      "result": "Pointwise disappearance of a boundary penalty is not by itself a global accumulated-error theorem. Such a theorem would require control of event counts and integration. The text claims local consistency only; its positive-cost gate can provide a deterministic bound on the charged resets."
+    },
+    {
+      "id": "P13",
+      "status": "PASS_AFTER_C2",
+      "topic": "Portfolio scope",
+      "result": "With fixed G and nu and net mark w^T ell, Q=GG^T+integral ell ell^T dnu is PSD and the displayed quadratic risk is exact. A w-dependent law or a fixed random fee requires the stated alternative rather than the homogeneous formula."
+    },
+    {
+      "id": "P14",
+      "status": "PASS_LIMITATION_EXPLICIT",
+      "topic": "Current HCSN",
+      "result": "The pinned HCSN stem supplies deterministic state flow; the existing experiments do not identify a physical diffusion or reset-intensity kernel. This draft does not retroactively validate either."
+    },
+    {
+      "id": "P15",
+      "status": "PASS_SCOPE_SEPARATION",
+      "topic": "Actual scalar implementation",
+      "result": "The pinned implicit_ndu V2 is finite atomic CPU FP64 with 1..64 atoms and delta in [0.001,4], exact Fraction domain admission and first-order autograd. Its formula agrees with h_delta, but a symbolic delta->0 result is not an executable limit inside that frozen profile."
+    },
+    {
+      "id": "P16",
+      "status": "PASS_REFERENCE_SCOPE_ONLY",
+      "topic": "Primary sources",
+      "result": "He-Xiong is used for financial diffusion/shock/default-boundary background. Bandini's publisher abstract distinguishes internal and boundary PDMP jumps. No comparison, uniqueness or viscosity convergence theorem is transferred to the new NDU operator."
+    }
+  ],
+  "operation_counts": {
+    "candidate_imports": 0,
+    "torch_imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "numerical_roots": 0,
+    "training_updates": 0,
+    "compute_provider_operations": 0
+  },
+  "independent_real_model_error_bound": null,
+  "primary_reference_checks": [
+    {
+      "url": "https://www.princeton.edu/~wxiong/papers/rollover.pdf",
+      "scope": "Author-hosted published full text; background mechanisms only."
+    },
+    {
+      "url": "https://epubs.siam.org/doi/abs/10.1137/18M1171205?journalCode=sjcodc",
+      "scope": "Publisher abstract and bibliographic metadata only; no use of a full comparison theorem."
+    }
+  ],
+  "conclusion": "Core interior consistency and bounded zero-time risk calculations are correct under the written hypotheses. Preserve V1 with four concrete scope findings. The authorized V2 is a new author revision requiring root delta review; this report does not retroactively mark V1 unqualified PASS."
+}

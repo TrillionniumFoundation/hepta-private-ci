@@ -1,0 +1,24 @@
+--- before/qualification_child.py
++++ after/qualification_child.py
+@@ -1,5 +1,6 @@
+ """Fresh-process crash/restore entry; only the crash side can read raw or run native."""
+ import argparse
++import hashlib
+ from dataclasses import asdict
+ from pathlib import Path
+ import os
+@@ -32,7 +33,13 @@
+         def committed_then_exit(batch_id, completions):
+             frontiers = original(batch_id, completions)
+             if batch_id != "conditional.slot0": raise ValueError("only the fixed first-slot crash")
+-            saved = session.owner.load_current("conditional", "controller", session.joint.binding)
++            # The actual API has no load_current helper: read the just-committed owner row.
++            with session.owner._connect() as db:
++                saved = dict(db.execute("SELECT * FROM snapshots WHERE run_id=? AND process_id=?",
++                    ("conditional", "controller")).fetchone())
++            if (hashlib.sha256(saved["payload"]).hexdigest() != saved["payload_digest"]
++                    or saved["state_digest"] != frontiers[0].state_digest):
++                raise ValueError("actual committed controller payload identity")
+             control = decode(saved["payload"])
+             actual = session.owner.inspect_batch("conditional", batch_id)
+             if (control.get("conditional_slot") != 1 or session.joint.control.get("conditional_slot") != 0

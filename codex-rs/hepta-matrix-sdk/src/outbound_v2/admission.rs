@@ -9,6 +9,11 @@ pub(super) enum Admission<'claim> {
     Entered(EnteredSend<'claim>),
 }
 
+pub(super) struct AdmissionRequest<'claim> {
+    pub(super) claim: &'claim MatrixFencedOutboxClaim,
+    pub(super) max_attempts: u64,
+}
+
 pub(super) async fn admit_claim<
     'claim,
     T: MatrixOutboundTransport + ?Sized,
@@ -17,12 +22,15 @@ pub(super) async fn admit_claim<
     store: &MatrixDurableStore,
     transport: &T,
     authorizer: &A,
-    claim: &'claim MatrixFencedOutboxClaim,
-    max_attempts: u64,
+    request: AdmissionRequest<'claim>,
     clock: &DispatchClock,
     cancel: &CancellationToken,
     stats: &mut OutboxDispatchStats,
 ) -> Result<Admission<'claim>, OutboxDispatchError> {
+    let AdmissionRequest {
+        claim,
+        max_attempts,
+    } = request;
     if cancel.is_cancelled() {
         return Err(OutboxDispatchError::Canceled);
     }

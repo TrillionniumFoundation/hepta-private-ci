@@ -237,6 +237,17 @@ impl ObjectiveRuntimeHost {
         request: AuthBusObjectiveIngress,
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
+        // Keep the complete submission state on the heap so finite callers do
+        // not embed the canonical and physical execution futures in their frames.
+        Box::pin(self.submit_inner(agentd, request, current_generation)).await
+    }
+
+    async fn submit_inner(
+        &self,
+        agentd: &AgentdState,
+        request: AuthBusObjectiveIngress,
+        current_generation: u64,
+    ) -> Result<ObjectiveStartResult, AgentdError> {
         authbus_ingress::require_objective_ready(agentd)?;
         let now_ms = authbus_ingress::now_ms()?;
         let payload = objective_payload(agentd.identity(), &request.body, current_generation)?;

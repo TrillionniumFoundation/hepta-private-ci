@@ -1,0 +1,19 @@
+--- before/conditional_selector.py
++++ after/conditional_selector.py
+@@ -7,7 +7,7 @@
+ from .conditional_law import EmpiricalCellEstimator
+ from .conditional_values import parse_group, select_values
+ from .portfolio_catalog import PRICE_SPEC, PROFILE_SPEC, PaidQuery, catalog
+-from .return_contract import FEATURE_SPEC, SCORE_SPEC, canonical, digest
++from .return_contract import FEATURE_SPEC, SCORE_SPEC, canonical, digest, sha
+ from .native_runner import BINARY_PIN, QualifiedStochasticRunner
+ 
+ 
+@@ -29,6 +29,7 @@
+     def __init__(self, estimator, runner, source_generation):
+         if type(estimator) is not EmpiricalCellEstimator or type(runner) is not QualifiedStochasticRunner:
+             raise ValueError("frozen empirical estimator and actual pinned native invoker")
++        sha(source_generation, "selector scientific source generation")
+         self.estimator, self.runner = estimator, runner
+         self.objective = objective_manifest(estimator.model_family_generation,
+                                             estimator.bank_sha256, source_generation)

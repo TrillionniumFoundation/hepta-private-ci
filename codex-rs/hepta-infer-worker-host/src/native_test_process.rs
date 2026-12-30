@@ -61,6 +61,16 @@ fn stop_host_process(child: &mut Child) -> std::io::Result<()> {
     child.kill()
 }
 
+// libtest normally prints a returned test error after the whole binary finishes.
+// Preserve the original child diagnostic immediately if a different Tokio task
+// later aborts the parent process before that final summary can be printed.
+fn report_isolated_host_failure(failure: String) -> String {
+    use std::io::Write as _;
+
+    let _ = writeln!(std::io::stderr().lock(), "{failure}");
+    failure
+}
+
 /// The outer harness waits; only the exact child test may initialize a host.
 pub(super) async fn isolate_host(test_name: &'static str) -> Result<Option<HostCompletion>> {
     if let Some(marker) = std::env::var_os(HOST_CASE_ENV) {
@@ -108,22 +118,22 @@ pub(super) async fn isolate_host(test_name: &'static str) -> Result<Option<HostC
             // Cleanup cannot turn timeout into success. A failed wait retains
             // this same child and directory after the original error return.
             let _ = process.terminate_and_wait();
-            return Err(failure.into());
+            return Err(report_isolated_host_failure(failure).into());
         }
         tokio::time::sleep(Duration::from_millis(10)).await;
     };
     if !status.success() {
-        return Err(format!(
+        return Err(report_isolated_host_failure(format!(
             "isolated native host {test_name} failed ({status}): {}",
             std::fs::read_to_string(&log_path)?,
-        )
+        ))
         .into());
     }
     if std::fs::read(&completion_path).ok().as_deref() != Some(test_name.as_bytes()) {
-        return Err(format!(
+        return Err(report_isolated_host_failure(format!(
             "isolated native host {test_name} exited without completing its assertions: {}",
             std::fs::read_to_string(&log_path)?,
-        )
+        ))
         .into());
     }
     Ok(None)

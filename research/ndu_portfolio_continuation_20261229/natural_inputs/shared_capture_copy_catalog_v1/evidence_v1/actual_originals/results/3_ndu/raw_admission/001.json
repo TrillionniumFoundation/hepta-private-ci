@@ -1,0 +1,54 @@
+{
+  "batch_id": "copy.slot.0",
+  "index": 1,
+  "kind": "video",
+  "original_reader_entered": true,
+  "owner_checked": true,
+  "remaining": {
+    "dense_macs": 1777152,
+    "events": 220,
+    "neural_calls": 9,
+    "output_bytes": 52288
+  },
+  "request_id": "davis:test:scooter-black:w0000",
+  "returned": true,
+  "returned_bytes": 12288,
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 3,
+        "run_id": "copy-catalog",
+        "state_digest": "5a408ba61fbe73704369d02b8181c2efac9b5f56fa0d72e9e837b387daecdca8"
+      },
+      "operation_id": "copy.slot.0:controller"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 729088,
+        "events": 256,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 1,
+        "run_id": "copy-catalog",
+        "state_digest": "22dcb85c1e019c2b02e9f2513c5c5168a5fd18a12a8955478a7c3e14421545f0"
+      },
+      "operation_id": "copy.slot.0:video"
+    }
+  ],
+  "used_operations": 5,
+  "wall_seconds": 0.0034234870108775795
+}

@@ -4,6 +4,7 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+#[cfg(unix)]
 mod cell_semantic_number;
 #[cfg(unix)]
 mod cell_semantic_process;

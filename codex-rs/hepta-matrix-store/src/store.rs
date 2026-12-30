@@ -1027,7 +1027,13 @@ impl MatrixDurableStore {
         if let Some(queued_submission_id) = draft.queued_submission_id.as_deref() {
             validate_local_identity(queued_submission_id)?;
         }
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        // Reserve the writer before reading admission state so a concurrent
+        // sync or outbox commit cannot leave a stale WAL snapshot to upgrade.
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ReadDispatch);
         let existing = inbox_dispatch_by_event_tx(&mut transaction, &draft.event_id)
             .await?

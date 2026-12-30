@@ -30,6 +30,7 @@ class CallIndexes:
     def __init__(self):
         self.normalizations: dict[tuple[str, str, frozenset[str]], str] = {}
         self.delimiters: dict[tuple[str, str, str], dict[int, int]] = {}
+        self.type_name_patterns: dict[frozenset[str], re.Pattern[str]] = {}
 
 
 def _end(
@@ -356,8 +357,22 @@ def has_authority_call(
     # The field index is derived from type declarations, including declarations
     # in a parent module. A typed variable/impl must name either the authority
     # or an indexed field owner. Avoid parsing unrelated crates' homonyms.
-    type_names = {target, *(owner for owner, _ in fields)}
-    if not any(re.search(rf"\b{re.escape(name)}\b", code) for name in type_names):
+    type_names = frozenset({target, *(owner for owner, _ in fields)})
+    # Search the complete finite spelling set once per body. Cache only the
+    # pattern, never a caller decision: changing fields changes this key, and
+    # every source body still passes through the original receiver checks.
+    type_pattern = (
+        call_indexes.type_name_patterns.get(type_names)
+        if call_indexes is not None
+        else None
+    )
+    if type_pattern is None:
+        type_pattern = re.compile(
+            r"\b(?:" + "|".join(re.escape(name) for name in sorted(type_names)) + r")\b"
+        )
+        if call_indexes is not None:
+            call_indexes.type_name_patterns[type_names] = type_pattern
+    if type_pattern.search(code) is None:
         return False
     qualified = rf"\b{re.escape(target)}\s*::\s*{re.escape(method)}\s*\("
     found = bool(re.search(qualified, code))

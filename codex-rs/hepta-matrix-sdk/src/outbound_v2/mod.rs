@@ -31,6 +31,7 @@ mod retry;
 mod settlement;
 mod telemetry;
 use admission::Admission;
+use admission::AdmissionRequest;
 use admission::admit_claim;
 use clock::DispatchClock;
 use gate::FinalSendGate;
@@ -287,8 +288,10 @@ async fn dispatch_pass<
             store,
             transport,
             authorizer,
-            claim,
-            config.max_attempts,
+            AdmissionRequest {
+                claim,
+                max_attempts: config.max_attempts,
+            },
             &clock,
             cancel,
             stats,
