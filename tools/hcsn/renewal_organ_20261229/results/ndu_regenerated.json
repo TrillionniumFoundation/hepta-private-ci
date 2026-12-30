@@ -1,0 +1,100 @@
+{
+  "changed_abort_return_memory_at_zero": [
+    "sat",
+    "sat",
+    "sat"
+  ],
+  "checker_inputs": 60,
+  "elapsed_seconds": 1.743190223001875,
+  "machine_instructions": 261,
+  "machine_paths": 17,
+  "max_rss_kib": 109400,
+  "mul": 12,
+  "original_runner_modified": false,
+  "queries": [
+    {
+      "obligation": "caller_contract_nonvacuous",
+      "observed": "sat",
+      "occurrences": 0,
+      "original": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "products": 0,
+      "transformed": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f"
+    },
+    {
+      "obligation": "machine_memory_access_bounds",
+      "observed": "unsat",
+      "occurrences": 0,
+      "original": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "products": 0,
+      "transformed": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+    },
+    {
+      "obligation": "sysv_stack_alignment_and_preservation",
+      "observed": "unsat",
+      "occurrences": 18,
+      "original": "fb6ab197c9a1119d1ca4d7237185fa09c2a27d930bfa9ee044c4728d42eef243",
+      "products": 15,
+      "transformed": "145c57f056facb66c98c5543495af0d613108c38e06a28f9a08c55581a7fd18c"
+    },
+    {
+      "obligation": "all_inputs_reach_a_terminal_model_outcome",
+      "observed": "unsat",
+      "occurrences": 21,
+      "original": "a1300e6b82acc3e7ee1fbb61aa1a9080beb73cecd3012e64cce86da0b9499f80",
+      "products": 15,
+      "transformed": "3d510ea0be99f93bcc0f76c0d3dea2f06346541fc29dc38d09b83dcd44693aaf"
+    },
+    {
+      "obligation": "core_to_final_image_return_abort_and_caller_bytes",
+      "observed": "unsat",
+      "occurrences": 21,
+      "original": "c94e24bbe4dfe5f17bebb93be6a4a4b930a88451caf14210b7d022a2cb02243a",
+      "products": 15,
+      "transformed": "79c4794b35055bb82a68ee0eca6b1cd6208eadf88964ab2e90c553bf02b44d60"
+    }
+  ],
+  "solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "source_paths": 17,
+  "steps": 279,
+  "subject": {
+    "core_file_sha256": "fea99d354f9c46a94c1dbb68c55ec58dcf86e65c82fe1801dee147d656f971ea",
+    "core_sha256": "a15cd2d2fe1d4b1fa14ba081d813b76e1d987eff89ac3ed725e0d10381c6dbb9",
+    "entry_symbol": "ndu_box_monotonicity",
+    "final_image_sha256": "8e1e89768c968ba059f74ba1a28a82ddb440da7820cc6673c07376d5aeb6929f",
+    "foreign_buffer_exports": [],
+    "object_sha256": "7980636ffc14726efc0be157e217e121ca1c497aa1facd3945c6d77ffaa345ce"
+  },
+  "subject_calls": 0,
+  "unproved": [
+    {
+      "property": "complete_x86_hardware_refinement",
+      "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+      "status": "unproved"
+    },
+    {
+      "property": "whole_HIA_language_refinement",
+      "reason": "Only the declared finite Safe Core profile is admitted.",
+      "status": "unproved"
+    },
+    {
+      "property": "foreign_pointer_provenance_and_liveness",
+      "reason": "The synchronous caller supplies the live private allocation and stack.",
+      "status": "assumed"
+    },
+    {
+      "property": "concurrency_signals_faults_and_side_channels",
+      "reason": "These observations lie outside the sequential return/abort/byte model.",
+      "status": "unproved"
+    },
+    {
+      "property": "execution_authorization",
+      "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+      "status": "not_granted"
+    }
+  ]
+}
