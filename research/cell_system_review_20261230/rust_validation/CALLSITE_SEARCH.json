@@ -1,0 +1,58 @@
+{
+  "baseline": "adb081b28a1daa46552f022510e37db7a520270b",
+  "scope": "Materialized codex-rs source; this is source search, not evidence that external embedders cannot implement the interfaces.",
+  "queries": [
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "CellUpdatePortV1 for",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-neuron/src/cell_tests.rs:444:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_parent_fence_tests.rs:67:impl CellUpdatePortV1 for Learner {\ncodex-rs/hepta-neuron/src/cell_update_typed_journal_tests.rs:103:impl CellUpdatePortV1 for RecordingLearner {\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "AgentdIntelligenceInvocationProviderV1 for",
+        "codex-rs"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "CellSplitExecutionPortsV1 for",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs:89:impl CellSplitExecutionPortsV1 for MockOwners {\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "--glob",
+        "*.rs",
+        "dispatch_prepared_cell\\(|recover_cell_step\\(",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:32:            .dispatch_prepared_cell(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:92:                .dispatch_prepared_cell(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:141:            caller.recover_cell_step(&mut run, &reader, &host.context, &control, input, || {\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:193:    let mut operation = Box::pin(caller.dispatch_prepared_cell(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:231:        caller.recover_cell_step(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:287:            .dispatch_prepared_cell(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:322:    let receipt = caller.recover_cell_step(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:388:            .dispatch_prepared_cell(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs:455:            caller.recover_cell_step(\ncodex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs:145:                self.recover_cell_step(run, reader, context, control, input, clock_micros)\n",
+      "stderr": ""
+    }
+  ]
+}

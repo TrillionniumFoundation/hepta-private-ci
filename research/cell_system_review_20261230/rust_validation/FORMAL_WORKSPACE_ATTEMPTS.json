@@ -1,0 +1,20 @@
+{
+  "baseline": "adb081b28a1daa46552f022510e37db7a520270b",
+  "working_directory": "/workspace/scratch/0a2cda146d50/hepta-private-ci/codex-rs",
+  "raw_logs_retained": false,
+  "records": [
+    {
+      "command": "just test -p codex-hepta-neuron --locked --offline --retries 0",
+      "exit_code": 101,
+      "stage": "workspace dependency resolution before test compilation",
+      "observed_error": "crossterm Git revision 45fecb9508105988f42fe6ff0441783ed3717f92 unavailable offline"
+    },
+    {
+      "command": "just test -p codex-hepta-neuron --locked --retries 0",
+      "exit_code": 101,
+      "stage": "unrelated workspace runfiles/rules_rust Git dependency fetch before target tests",
+      "observed_error": "fatal: write error: No space left on device"
+    }
+  ],
+  "claim": "Both failed. These records summarize observed tool output; they are not retained raw build logs."
+}

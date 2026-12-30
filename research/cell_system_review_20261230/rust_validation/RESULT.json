@@ -1,0 +1,43 @@
+{
+  "baseline": "adb081b28a1daa46552f022510e37db7a520270b",
+  "scope": "codex-hepta-neuron package, source-identical three-crate harness. Not a full original-workspace run.",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--locked",
+    "--offline",
+    "--retries",
+    "0"
+  ],
+  "working_directory": "/tmp/hepta-cell-0a2c-qualification/source/codex-rs",
+  "exit_code": 0,
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_HOME": "/tmp/hepta-cell-0a2c-qualification/cargo-home",
+    "CARGO_TARGET_DIR": "/tmp/hepta-cell-0a2c-qualification/target"
+  },
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "just": "1.60.0",
+    "cargo-nextest": "0.9.155 (2c82cc5b3 2026-12-29)"
+  },
+  "tests": {
+    "run": 395,
+    "passed": 395,
+    "failed": 0,
+    "skipped": 0,
+    "slow": 1,
+    "test_wall_seconds": 43.667
+  },
+  "new_test_pass_lines": [
+    "PASS [   0.013s] ( 86/395) codex-hepta-neuron cell_journal::tests::temporal::v2::mixed::update::population::population_parent_fence_blocks_updates_after_restart",
+    "PASS [   0.046s] ( 92/395) codex-hepta-neuron cell_journal::tests::temporal::v2::mixed::update::population::population_updates_follow_the_live_frontier_after_reset_and_restart",
+    "PASS [   0.157s] ( 99/395) codex-hepta-neuron cell_journal::tests::temporal::v2::mixed::update::population::population_role_update_mode_survives_cold_reopen",
+    "PASS [   0.185s] (101/395) codex-hepta-neuron cell_journal::tests::temporal::v2::mixed::update::population::population_update_uses_frozen_mixed_definitions_without_adopting_candidates"
+  ],
+  "post_test_policy": "Run fix/fmt once after test. Do not rerun tests afterward. Record source differences separately."
+}

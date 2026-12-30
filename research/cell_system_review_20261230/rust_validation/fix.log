@@ -1,0 +1,1405 @@
+cargo clippy --fix --tests --allow-dirty {args}
+    Checking typenum v1.20.0
+    Checking generic-array v0.14.7
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking serde_core v1.0.229
+    Checking cfg-if v1.0.4
+    Checking cpufeatures v0.2.17
+    Checking sha2 v0.10.9
+    Checking zmij v1.0.19
+    Checking itoa v1.0.17
+    Checking memchr v2.8.1
+    Checking serde_json v1.0.157
+    Checking serde v1.0.229
+    Checking codex-hepta-types v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-types)
+    Checking codex-hepta-infer-core v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-infer-core)
+    Checking diff v0.1.13
+    Checking yansi v1.0.1
+    Checking pretty_assertions v1.4.1
+    Checking codex-hepta-neuron v0.0.0 (/tmp/hepta-cell-0a2c-qualification/source/codex-rs/hepta-neuron)
+warning: used `unwrap()` on a `Result` value
+  --> hepta-neuron/tests/hcsn_shadow_readout.rs:50:36
+   |
+50 |     let raw_rows: Vec<[u64; 10]> = serde_json::from_str(ROWS).unwrap();
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+   = note: requested on the command line with `-D clippy::unwrap-used`
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-neuron/tests/hcsn_shadow_readout.rs:62:16
+   |
+62 |     let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, scope).unwrap();
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-neuron/tests/hcsn_shadow_readout.rs:69:17
+   |
+69 |         let y = head.predict(scope.origin, row(&v)).unwrap();
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+  --> hepta-neuron/tests/hcsn_shadow_readout.rs:98:17
+   |
+98 |                 HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap_err(),
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Ok`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:142:28
+    |
+142 |         let mut a: Value = serde_json::from_slice(ARTIFACT).unwrap();
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:143:9
+    |
+143 |         a.pointer_mut(path).unwrap()[key] = value;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:144:19
+    |
+144 |         let raw = serde_json::to_vec(&a).unwrap();
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:150:13
+    |
+150 |             HcsnShadowReadoutV1::load(&raw, CONTRACT, s).unwrap_err(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:154:16
+    |
+154 |     let text = std::str::from_utf8(ARTIFACT).unwrap().replacen(
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:164:9
+    |
+164 |         HcsnShadowReadoutV1::load(text.as_bytes(), CONTRACT, s).unwrap_err(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:168:9
+    |
+168 |         HcsnShadowReadoutV1::load(&[0; 4097], CONTRACT, scope()).unwrap_err(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:181:28
+    |
+181 |         let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:182:10
+    |
+182 |         *c.pointer_mut(pointer).unwrap() = Value::Null;
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:183:19
+    |
+183 |         let raw = serde_json::to_vec(&c).unwrap();
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:189:13
+    |
+189 |             HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:198:16
+    |
+198 |     let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap();
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:211:24
+    |
+211 |     let mut a: Value = serde_json::from_slice(ARTIFACT).unwrap();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:213:15
+    |
+213 |     let raw = serde_json::to_vec(&a).unwrap();
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:214:19
+    |
+214 |       let changed = HcsnShadowReadoutV1::load(
+    |  ___________________^
+215 | |         &raw,
+216 | |         CONTRACT,
+217 | |         ReadoutScope {
+...   |
+222 | |     .unwrap();
+    | |_____________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:231:24
+    |
+231 |     let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:233:15
+    |
+233 |     let raw = serde_json::to_vec(&c).unwrap();
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:239:9
+    |
+239 |         HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:243:24
+    |
+243 |     let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:244:5
+    |
+244 | /     c["graph"]["ordered_physical_features"]
+245 | |         .as_array_mut()
+246 | |         .unwrap()
+    | |_________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:249:37
+    |
+249 |     let graph = Digest32::of_bytes(&serde_json::to_vec(&c["graph"]).unwrap());
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:252:47
+    |
+252 |     let base_checkpoint = Digest32::of_bytes(&serde_json::to_vec(&base).unwrap());
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:255:15
+    |
+255 |     let raw = serde_json::to_vec(&c).unwrap();
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:266:9
+    |
+266 |         HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:274:16
+    |
+274 |     let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap();
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap_err()` on a `Result` value
+   --> hepta-neuron/tests/hcsn_shadow_readout.rs:284:9
+    |
+284 | /         HcsnShadowReadoutV1::load(
+285 | |             ARTIFACT,
+286 | |             CONTRACT,
+287 | |             ReadoutScope {
+...   |
+292 | |         .unwrap_err(),
+    | |_____________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: `codex-hepta-neuron` (test "hcsn_shadow_readout") generated 30 warnings
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:47:18
+   |
+47 |     let changes: &[(&str, fn(&mut [CellTemporalSplitChildV1]))] = &[
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity
+   = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: this call to `clone` can be replaced with `std::slice::from_ref`
+   --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:435:51
+    |
+435 |     let history = checked(owner.witnessed_history(&[query.clone()]));
+    |                                                   ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&query)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#cloned_ref_to_slice_refs
+    = note: `#[warn(clippy::cloned_ref_to_slice_refs)]` on by default
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/cell_population_tests.rs:418:13
+    |
+418 |             times.next().expect("exact admission samples")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/journal_segment_tests.rs:184:16
+    |
+184 |     let seed = checked(root.current()).expect("root seed");
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:25:9
+   |
+25 | /         OpenOptions::new()
+26 | |             .read(true)
+27 | |             .write(true)
+28 | |             .create(true)
+29 | |             .truncate(false)
+30 | |             .open(&self.0)
+31 | |             .expect("open")
+   | |___________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:46:5
+   |
+46 |     Generation::new(/*value*/ 1).expect("generation")
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:67:22
+   |
+67 |       let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+   |  ______________________^
+68 | |         .expect("open");
+   | |_______________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:69:19
+   |
+69 |     let receipt = writer.append_group(&[event(1), event(2)]).expect("commit");
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:75:22
+   |
+75 |       let mut replay = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+   |  ______________________^
+76 | |         .expect("reopen");
+   | |_________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:78:9
+   |
+78 | /         replay
+79 | |             .append_group(&[event(3)])
+80 | |             .expect("append")
+   | |_____________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:90:5
+   |
+90 | /     file.seek(SeekFrom::Start(4_096))
+91 | |         .expect("position empty file");
+   | |______________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:92:22
+   |
+92 |       let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
+   |  ______________________^
+93 | |         .expect("initialize positioned empty file");
+   | |___________________________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_tests.rs:95:19
+   |
+95 |       let receipt = writer
+   |  ___________________^
+96 | |         .append_group(std::slice::from_ref(&metric))
+97 | |         .expect("commit");
+   | |_________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:100:20
+    |
+100 |       let reopened = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+    |  ____________________^
+101 | |         .expect("reopen");
+    | |_________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:113:22
+    |
+113 |       let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+    |  ______________________^
+114 | |         .expect("open");
+    | |_______________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:115:5
+    |
+115 |     writer.append_group(&[event(1)]).expect("commit");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:119:5
+    |
+119 |     file.seek(SeekFrom::End(0)).expect("seek");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:120:5
+    |
+120 |     file.write_all(&[0, 0]).expect("partial prefix");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:121:5
+    |
+121 |     file.sync_data().expect("sync");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:124:9
+    |
+124 | /         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+125 | |             .expect("recover");
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:127:9
+    |
+127 | /         reopened
+128 | |             .append_group(&[event(2)])
+129 | |             .expect("commit")
+    | |_____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:135:5
+    |
+135 |     file.seek(SeekFrom::End(-1)).expect("seek");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:137:5
+    |
+137 |     file.read_exact(&mut old_byte).expect("read");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:138:5
+    |
+138 |     file.seek(SeekFrom::End(-1)).expect("seek");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:139:5
+    |
+139 |     file.write_all(&[old_byte[0] ^ 0xFF]).expect("tamper");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:140:5
+    |
+140 |     file.sync_data().expect("sync");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:151:18
+    |
+151 |       let writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+    |  __________________^
+152 | |         .expect("first owner");
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:171:22
+    |
+171 |       let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+    |  ______________________^
+172 | |         .expect("open");
+    | |_______________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:175:18
+    |
+175 |       let intent = writer
+    |  __________________^
+176 | |         .record_dispatch_intent(plan, candidate.request_count)
+177 | |         .expect("persist intent");
+    | |_________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:184:9
+    |
+184 | /         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+185 | |             .expect("reopen intent");
+    | |____________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:200:9
+    |
+200 | /         reopened
+201 | |             .append_group(std::slice::from_ref(&candidate))
+202 | |             .expect("terminal")
+    | |_______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_tests.rs:209:9
+    |
+209 | /         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+210 | |             .expect("reopen terminal");
+    | |______________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:21:20
+   |
+21 |           let file = OpenOptions::new()
+   |  ____________________^
+22 | |             .read(true)
+23 | |             .write(true)
+24 | |             .create(true)
+25 | |             .truncate(false)
+26 | |             .open(&self.0)
+27 | |             .expect("fixture file");
+   | |___________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:28:9
+   |
+28 | /         NeuronMetricsGroupCommitWriterV1::open(
+29 | |             file,
+30 | |             d("scope"),
+31 | |             Generation::new(/*value*/ 1).expect("generation"),
+32 | |         )
+33 | |         .expect("writer")
+   | |_________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:31:13
+   |
+31 |             Generation::new(/*value*/ 1).expect("generation"),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:68:5
+   |
+68 | /     writer
+69 | |         .append_group(std::slice::from_ref(&legacy))
+70 | |         .expect("legacy complete");
+   | |__________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:71:5
+   |
+71 | /     writer
+72 | |         .record_dispatch_intent(dispatched.plan_digest, /*request_count*/ 1)
+73 | |         .expect("intent");
+   | |_________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:74:5
+   |
+74 | /     writer
+75 | |         .append_group(std::slice::from_ref(&dispatched))
+76 | |         .expect("complete");
+   | |___________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:86:9
+   |
+86 | /         writer
+87 | |             .recorded_execution(legacy.plan_digest)
+88 | |             .expect("legacy"),
+   | |_____________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:92:9
+   |
+92 | /         writer
+93 | |             .recorded_execution(dispatched.plan_digest)
+94 | |             .expect("dispatched"),
+   | |_________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-neuron/src/metrics_recovery_tests.rs:99:17
+   |
+99 |     let bytes = std::fs::read(&fixture.0).expect("bytes");
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:103:9
+    |
+103 | /         writer
+104 | |             .recorded_execution(legacy.plan_digest)
+105 | |             .expect("legacy"),
+    | |_____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:109:9
+    |
+109 | /         writer
+110 | |             .recorded_execution(dispatched.plan_digest)
+111 | |             .expect("dispatched"),
+    | |_________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:115:16
+    |
+115 |     assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:123:5
+    |
+123 | /     writer
+124 | |         .record_dispatch_intent(terminal.plan_digest, /*request_count*/ 2)
+125 | |         .expect("intent");
+    | |_________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:133:9
+    |
+133 | /         writer
+134 | |             .recorded_execution(terminal.plan_digest)
+135 | |             .expect("pending"),
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:140:5
+    |
+140 | /     writer
+141 | |         .append_group(std::slice::from_ref(&terminal))
+142 | |         .expect("matching terminal");
+    | |____________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:144:9
+    |
+144 | /         writer
+145 | |             .recorded_execution(terminal.plan_digest)
+146 | |             .expect("terminal"),
+    | |_______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:160:5
+    |
+160 | /     writer
+161 | |         .record_dispatch_intent(terminal.plan_digest, /*request_count*/ 1)
+162 | |         .expect("intent");
+    | |_________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:163:19
+    |
+163 |     writer.file = std::fs::File::open(&fixture.0).expect("read-only handle");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:164:5
+    |
+164 |     writer.file.try_lock().expect("exclusive owner");
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/metrics_recovery_tests.rs:176:9
+    |
+176 | /         writer
+177 | |             .recorded_execution(terminal.plan_digest)
+178 | |             .expect("cold pending"),
+    | |___________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+  --> hepta-neuron/src/runtime_bound_tests.rs:45:22
+   |
+45 |         let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:139:9
+    |
+139 |         checked(legacy.current_anchor()).expect("legacy anchor")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:203:9
+    |
+203 |         checked(runtime.current_anchor()).expect("committed anchor")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:335:9
+    |
+335 |         checked(runtime.current_anchor()).expect("committed anchor")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:409:9
+    |
+409 |         checked(runtime.current_anchor()).expect("fourth checkpoint")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:420:23
+    |
+420 |     let root_anchor = checked(recovered.current_anchor()).expect("root checkpoint");
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_bound_tests.rs:428:9
+    |
+428 | /         checked(recovered.current_anchor())
+429 | |             .expect("fifth checkpoint")
+    | |_______________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+  --> hepta-neuron/src/runtime_export_tests.rs:41:22
+   |
+41 |         let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+  --> hepta-neuron/src/runtime_export_tests.rs:78:24
+   |
+78 |       let pending_tick = runtime
+   |  ________________________^
+79 | |         .pending
+80 | |         .as_ref()
+81 | |         .expect("pending witness")
+   | |__________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/runtime_export_tests.rs:109:6
+    |
+109 |     *witness.current.lock().expect("witness lock") = Some(JournalAnchor {
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/runtime_export_tests.rs:117:6
+    |
+117 |     *witness.current.lock().expect("witness lock") = anchor;
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_prepared_tests.rs:237:21
+    |
+237 |     let committed = checked(runtime.current_anchor()).expect("journal already committed");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/src/runtime_prepared_tests.rs:273:18
+    |
+273 |     let anchor = checked(runtime.current_anchor()).unwrap();
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+    = note: requested on the command line with `-D clippy::unwrap-used`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:306:23
+    |
+306 |     let eligibility = checked(runtime.current_eligibility_sample()).expect("committed eligibility");
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:309:24
+    |
+309 |     let first_anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:371:9
+    |
+371 |         checked(runtime.current_anchor()).unwrap().checkpoint_digest,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:375:9
+    |
+375 |         checked(witness.current()).unwrap().checkpoint_digest,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:436:16
+    |
+436 |     assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:463:16
+    |
+463 |     assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:491:26
+    |
+491 |     let current_anchor = checked(runtime.current_anchor()).expect("reconciled anchor");
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:516:20
+    |
+516 |     let expected = checked(independent_witness.current()).expect("reference checkpoint");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:646:24
+    |
+646 |     let first_anchor = checked(runtime.current_anchor()).expect("first anchor");
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:653:9
+    |
+653 | /         checked(runtime.current_anchor())
+654 | |             .expect("second anchor")
+    | |____________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:697:9
+    |
+697 | /         checked(recovered.current_anchor())
+698 | |             .expect("root end")
+    | |_______________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:779:18
+    |
+779 |     let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:881:9
+    |
+881 |         checked(runtime.current_anchor()).expect("fully acknowledged chain")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-neuron/src/runtime_tests.rs:892:26
+    |
+892 |     let partial_anchor = checked(recovered.current_anchor()).expect("root segment anchor");
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:421:32
+    |
+421 |     let candidate_generation = Generation::new(/*value*/ 2).expect("candidate generation");
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:422:16
+    |
+422 |       let plan = CellStateSplitPlanV1::shared_partition(
+    |  ________________^
+423 | |         StableId::new("cell:parent").expect("parent id"),
+424 | |         vec![
+425 | |             StableId::new("cell:child:a").expect("child a id"),
+...   |
+436 | |     .expect("split plan");
+    | |_________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:423:9
+    |
+423 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:425:13
+    |
+425 |             StableId::new("cell:child:a").expect("child a id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:426:13
+    |
+426 |             StableId::new("cell:child:b").expect("child b id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:438:20
+    |
+438 |     let children = parent.split_state_v1(&plan).expect("child projections");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:476:23
+    |
+476 |       let overlapping = CellStateSplitPlanV1::shared_partition(
+    |  _______________________^
+477 | |         StableId::new("cell:parent").expect("parent id"),
+478 | |         vec![
+479 | |             StableId::new("cell:child:a").expect("child a id"),
+...   |
+490 | |     .expect("shape-only plan");
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:477:9
+    |
+477 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:479:13
+    |
+479 |             StableId::new("cell:child:a").expect("child a id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:480:13
+    |
+480 |             StableId::new("cell:child:b").expect("child b id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:487:9
+    |
+487 |         Generation::new(/*value*/ 2).expect("candidate generation"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:496:22
+    |
+496 |       let incomplete = CellStateSplitPlanV1::shared_partition(
+    |  ______________________^
+497 | |         StableId::new("cell:parent").expect("parent id"),
+498 | |         vec![
+499 | |             StableId::new("cell:child:a").expect("child a id"),
+...   |
+510 | |     .expect("shape-only plan");
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:497:9
+    |
+497 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:499:13
+    |
+499 |             StableId::new("cell:child:a").expect("child a id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:500:13
+    |
+500 |             StableId::new("cell:child:b").expect("child b id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:507:9
+    |
+507 |         Generation::new(/*value*/ 2).expect("candidate generation"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:521:9
+    |
+521 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:523:13
+    |
+523 |             StableId::new("cell:child").expect("child id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:524:13
+    |
+524 |             StableId::new("cell:child").expect("duplicate child id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:531:9
+    |
+531 |         Generation::new(/*value*/ 2).expect("candidate generation"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:542:9
+    |
+542 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:544:13
+    |
+544 |             StableId::new("cell:child:a").expect("child a id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:545:13
+    |
+545 |             StableId::new("cell:child:b").expect("child b id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:549:9
+    |
+549 |         Generation::new(/*value*/ 2).expect("candidate generation"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:565:22
+    |
+565 |       let valid_plan = CellStateSplitPlanV1::shared_partition(
+    |  ______________________^
+566 | |         StableId::new("cell:parent").expect("parent id"),
+567 | |         vec![
+568 | |             StableId::new("cell:child:a").expect("child a id"),
+...   |
+579 | |     .expect("valid split plan");
+    | |_______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:566:9
+    |
+566 |         StableId::new("cell:parent").expect("parent id"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:568:13
+    |
+568 |             StableId::new("cell:child:a").expect("child a id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:569:13
+    |
+569 |             StableId::new("cell:child:b").expect("child b id"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/sparse_tests.rs:576:9
+    |
+576 |         Generation::new(/*value*/ 2).expect("candidate generation"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/cell_split_tests.rs:115:38
+    |
+115 |         checkpoint().split_state_v1(&overlap.expect("shape is checked at dimensions")),
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-neuron/src/cell_split_tests.rs:135:38
+    |
+135 |         checkpoint().split_state_v1(&gap.expect("shape is checked at dimensions")),
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-neuron` (lib test) generated 110 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 42s
