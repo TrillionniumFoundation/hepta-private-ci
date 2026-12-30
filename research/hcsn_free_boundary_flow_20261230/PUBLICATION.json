@@ -561,5 +561,26 @@
     "scientific_runs": 0,
     "checkpoint_edits": 0,
     "scope": "Fixed deterministic drift features and fixed x,sigma,r,T reset count. Global Hessian/Taylor bounds, Gram minimum-energy linear response, reachability, exact linear protection, actual-increment error controls, and deterministic log-boundary compilation with synchronized relative-gap reset. Not a general nonlinear inverse, finite random-network result, NDU gain or training-advantage claim."
+  },
+  "hia_pair_return_abi_correction": {
+    "report": "HIA_RETURN_WORD_ABI_CORRECTION.zh.md",
+    "sha256": "0c33ea5c7e8e08d2470aa8b87c14e5a21c26c64f48ee63692363d526b8fede8a",
+    "finding": "External wrapper return is uint64 with upper32 ABI error, although the Core result is u32. The frozen old README prototype and unqualified extent table were incorrect.",
+    "old_frozen_package_modified": false,
+    "old_maximum_test_extent": 32,
+    "new_extent33_execution_claimed_at_correction": false,
+    "old_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd"
+  },
+  "drift_weight_program_v1": {
+    "stage": "frozen source and pre-execution plan; no scientific execution yet",
+    "source_directory": "tools/hcsn/drift_weight_program_20261230",
+    "protocol_sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04",
+    "execution_plan": "DRIFT_WEIGHT_PROGRAM_EXECUTION_PLAN.v1.json",
+    "execution_plan_sha256": "90587168cffe47bb94e8726b8a5cc1dfb9a5596d11bf3811c54c39fbb410e0d5",
+    "source_files": 12,
+    "task_bytes": 91500,
+    "task_sha256": "fbcd1108f6c221eb6232ecc1744d2efc988babb964773d88d815d77378bbe641",
+    "scientific_runs": 0,
+    "scope": "Two b=0 analytic bases and eight bounded Q32 finite-response proposals; synthetic native pair writes followed by rollback. No new nonzero-b forward evaluation, BP, gradient descent, quadrature, real checkpoint access, or architecture benchmark."
   }
 }

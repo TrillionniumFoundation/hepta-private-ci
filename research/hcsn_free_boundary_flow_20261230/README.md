@@ -288,6 +288,8 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 本轮公开Core v9/runtime支持整数和字节资源，尚无F64及renewal特殊函数合同；仓库已有Q24 affine native更新仍保留。新增一个16字节独占同步缓冲区原语，只有两个旧u64位型均匹配才写入两个新位型。一次冻结评估使用同一个产物作为两臂，每臂16例，合计32次native和32个VM观察；64组返回码、全范围长度与SHA一致，22次原生拒绝保持完整范围摘要不变。工具返回的是全范围摘要，未返回调用后raw buffer。
 
+新一轮逐字节静态核对发现旧HIA冻结说明的外部返回原型写成u32，实际wrapper返回的是高32位错误加低32位Core结果的u64字。已发布独立[ABI勘误](HIA_RETURN_WORD_ABI_CORRECTION.zh.md)，原冻结包与旧执行结果保持原字节。新绑定保留完整返回字，长度33的wrapper拒绝控制列入单独新资格；旧工作负载没有执行该控制。
+
 已取回并核对13720字节Linux x86-64 ELF；直接后端无C/Rust/LLVM codegen，使用GNU ld链接。两臂同产物得到unchanged，不是速度或优化收益对比。原生内层16次调用合计81801/81928ns含ctypes FFI；外层成本另计且不完整。当前借用profile没有独立普遍native精化，原语也没有并发CAS、崩溃事务或实际checkpoint激活保证。[HIA_OPERATOR_INTEGRATION.zh.md](HIA_OPERATOR_INTEGRATION.zh.md)、[唯一公开清单](hia_pair_edit_v1/MANIFEST.json)
 
 | 工作 | 本轮状态 | 下一项可检查的完成标准 |
@@ -338,3 +340,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m tools.hc
 使用尚不存在的输出位置。三模块依赖 NumPy、SciPy、mpmath，无需 PyTorch；环境差异记录在各结果中。专项工作流固定 Python 和依赖版本，保存候选 SHA、结果和失败输出。它提供额外数值检查，不替代仓库现有两个必需门。
 
 本报告只计实际完成的研究、源码和运行，不将检查数、参数规模或数分钟计算兑换成已完成的 20 小时研究或全项目闭合。
+
+## 严格区间漂移权重程序：冻结源码阶段
+
+新增 [drift_weight_program_20261230](../../tools/hcsn/drift_weight_program_20261230/README.md) 与 [执行计划](DRIFT_WEIGHT_PROGRAM_EXECUTION_PLAN.v1.json)：两个固定 b=0 基点，八个有限响应目标，Q192 向外有理区间、实际 Q32 参数误差界及合成 HIA 字写入/回滚。源码与 11 件输入身份已冻结；本条记录源码阶段，不声称运行通过。实际运行及结果复核另行发布。

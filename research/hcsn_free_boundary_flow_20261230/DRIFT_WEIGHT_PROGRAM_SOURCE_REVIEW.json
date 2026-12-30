@@ -1,0 +1,81 @@
+{
+  "kind": "independent_static_source_and_mathematical_review",
+  "verdict": "no_required_corrections_under_stated_scope",
+  "sources": [
+    {
+      "file": "interval.py",
+      "bytes": 10166,
+      "sha256": "63f6290a9e9a94b7c848b779b5ecc5a54d66fe6d4ba19cef3dd44a1d733a0631"
+    },
+    {
+      "file": "oracle.py",
+      "bytes": 5700,
+      "sha256": "d1b4d471b895a1bad61845a3c52b211ed738004a8eb047cc08450915a279c9b9"
+    },
+    {
+      "file": "proposal.py",
+      "bytes": 11700,
+      "sha256": "9183027e14f409f0665643e80c46912b70bc496bbbb05be3149d9aa0c0e6a2f0"
+    },
+    {
+      "file": "native.py",
+      "bytes": 5023,
+      "sha256": "03141d43988631b9d21373345aa37d83992e119ce0dfa25e06c339a863e808d9"
+    }
+  ],
+  "review": {
+    "file": "DRIFT_WEIGHT_PROGRAM_SOURCE_REVIEW.zh.md",
+    "bytes": 13334,
+    "sha256": "22b1d196c0ca4986bb7da852669d5b36b970001632e572106fd0d3515c465305"
+  },
+  "scientific_module_imports": 0,
+  "oracle_evaluations": 0,
+  "proposal_evaluations": 0,
+  "native_library_loads": 0,
+  "native_calls": 0,
+  "static_disassembly_invocations": 1,
+  "source_edits": 0,
+  "qualification_or_protocol_reviewed": false,
+  "reviewed_claims": [
+    "Q192 outward signed arithmetic and isqrt square-root enclosure",
+    "Machin alternating intervals and exponential 64/65-term enclosure",
+    "erfc 384-term exact-rational sum with decreasing omitted tail",
+    "fixed-base continuous M/Ma/Mb formulas and exact argument domains",
+    "actual Q32 delta and full interval linear residual plus global quadratic remainder",
+    "exact old-mean-relative target semantics and conservative three-gate acceptance",
+    "retained six-word SysV ABI with uint64 wrapper status",
+    "live buffer span and exclusive synchronous caller contract"
+  ],
+  "predicted_per_oracle_counts": {
+    "a=0": {
+      "evaluate_completed": 1,
+      "event_term_completed": 8,
+      "pi_completed": 9,
+      "sqrt_completed": 25,
+      "sqrt_isqrt_calls": 34,
+      "exp_completed": 9,
+      "exp_series_terms": 585,
+      "erfc_completed": 8,
+      "erfc_series_terms": 3072,
+      "erfc_next_terms": 8,
+      "atan_series_terms": 1728,
+      "atan_next_terms": 18
+    },
+    "a=-1/4": {
+      "evaluate_completed": 1,
+      "event_term_completed": 8,
+      "pi_completed": 24,
+      "sqrt_completed": 55,
+      "sqrt_isqrt_calls": 79,
+      "exp_completed": 25,
+      "exp_series_terms": 1560,
+      "erfc_completed": 24,
+      "erfc_series_terms": 8832,
+      "erfc_next_terms": 23,
+      "atan_series_terms": 4608,
+      "atan_next_terms": 48
+    }
+  },
+  "prediction_scope": "static structural counts for one successful oracle call, not observed scientific results; excludes qualification controls",
+  "retained_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd"
+}
