@@ -21,8 +21,8 @@ from pixel_data import HERE, DEV, HELD, records, observation, references
 _WORKER = r"""
 import contextlib, io, json, operator, sys, types
 sys.path[:0] = json.loads(sys.stdin.readline())
-module = types.ModuleType("pixel_policy")
-module.__file__ = "pixel_policy.py"
+module = types.ModuleType("_pixel_entry")
+module.__file__ = "_pixel_entry.py"
 sys.modules[module.__name__] = module
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(json.loads(sys.stdin.readline()), module.__file__, "exec"), module.__dict__)
