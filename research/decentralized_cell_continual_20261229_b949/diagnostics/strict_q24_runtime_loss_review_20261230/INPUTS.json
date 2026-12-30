@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.strict-q24-runtime-loss-counterexample.symbolic.v1",
+  "status": "FROZEN_SYMBOLIC_INPUTS_NOT_EXECUTED",
+  "source_commit": "2fa643f0b5462c01d9a7e6dbe3a8f85761d6dc25",
+  "execution": {
+    "python_ast_checks": 0,
+    "python_runs": 0,
+    "rust_builds": 0,
+    "native_head_forwards": 0,
+    "training_runs": 0
+  },
+  "meaning": "One feature and one action; unit row weights; raw integers divided by Q. Mathematical inputs, not an authorized dataset or native receipt.",
+  "scale_q24": "16777216",
+  "feature_width": 1,
+  "action_width": 1,
+  "source_action_weights_q24": [
+    "2"
+  ],
+  "source_action_bias_q24": [
+    "0"
+  ],
+  "lambda_q24": "16777216",
+  "candidate_action_weights_q24": [
+    "1"
+  ],
+  "candidate_action_bias_q24": [
+    "0"
+  ],
+  "fixed_prior": "the exact source action parameters for this one-generation comparison",
+  "continuous_candidate_raw": {
+    "weight": "104/73",
+    "bias": "0"
+  },
+  "rounding": "round_ties_even; 1/2 < 104/73 < 3/2",
+  "rows": [
+    {
+      "label": "r01",
+      "features_q24": [
+        "10485760"
+      ],
+      "targets_q24": [
+        "1"
+      ]
+    },
+    {
+      "label": "r02",
+      "features_q24": [
+        "-10485760"
+      ],
+      "targets_q24": [
+        "-1"
+      ]
+    },
+    {
+      "label": "r03",
+      "features_q24": [
+        "4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r04",
+      "features_q24": [
+        "-4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r05",
+      "features_q24": [
+        "4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r06",
+      "features_q24": [
+        "-4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r07",
+      "features_q24": [
+        "4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r08",
+      "features_q24": [
+        "-4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r09",
+      "features_q24": [
+        "4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    },
+    {
+      "label": "r10",
+      "features_q24": [
+        "-4194304"
+      ],
+      "targets_q24": [
+        "0"
+      ]
+    }
+  ],
+  "expected_symbolic": {
+    "augmented_gram_q48": [
+      [
+        "41*Q^2/32",
+        "0"
+      ],
+      [
+        "0",
+        "10*Q^2"
+      ]
+    ],
+    "rhs_q48": [
+      "5*Q/4",
+      "0"
+    ],
+    "represented_old_data_loss_times_q4": "68*Q^2/32",
+    "represented_new_data_loss_times_q4": "25*Q^2/32",
+    "represented_new_prior_loss_times_q4": "32*Q^2/32",
+    "represented_old_total_loss_times_q4": "68*Q^2/32",
+    "represented_new_total_loss_times_q4": "57*Q^2/32",
+    "represented_change_times_q4": "-11*Q^2/32",
+    "represented_change_q96_integer": "-96757023244288",
+    "strict_represented_gate_expected": "accept subject to all ordinary binding/budget/owner preconditions",
+    "old_runtime_action_outputs_q24": [
+      "1",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "new_runtime_action_outputs_q24": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "runtime_old_data_loss": "0",
+    "runtime_new_data_loss": "2/Q^2",
+    "runtime_new_prior_loss": "1/Q^2",
+    "runtime_regularized_change_times_q4": "3*Q^2"
+  },
+  "native_embedding_requirements": [
+    "Use real CellHeadV1 and immutable source/candidate identities; do not invent a receipt.",
+    "Keep unchanged value/uncertainty rows valid and non-abstaining, for example constant value Q/4, uncertainty Q/8 and threshold Q/2.",
+    "Use distinct nonzero real sample identities and original contract/owner bindings.",
+    "Rebind identical numerical features separately to each exact head generation through existing SharedFeatureBatchV1 construction.",
+    "Execute actual ridge and CellHeadV1::evaluate before labeling native behavior as executed."
+  ],
+  "authority": {
+    "training_authorized": false,
+    "publication_authorized": false,
+    "useful_work_reward_authorized": false,
+    "task_quality_improved": false
+  },
+  "scope_exclusions": [
+    "No actual native execution for this counterexample.",
+    "No claim of task quality, natural-law calibration, adoption or reward.",
+    "No modification of the strict production gate."
+  ]
+}

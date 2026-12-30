@@ -16,6 +16,8 @@ use codex_hepta_types::StableId;
 use crate::AnchoredHeadPriorV1;
 use crate::CellExecutionError;
 use crate::CellHeadLearningDeclarationV1;
+use crate::CellHeadQ24ObjectiveChangeV1;
+use crate::CellHeadQ24ObjectiveErrorV1;
 use crate::CellHeadRidgeCandidateV1;
 use crate::CellHeadV1;
 use crate::CellScopeV1;
@@ -25,6 +27,7 @@ use crate::CellUpdatePortV1;
 use crate::CellUpdateRequestV1;
 use crate::HeadStatisticsV1;
 use crate::anchored_head_ridge_objective_v1;
+use crate::cell_head_ridge_q24_objective_change_v1;
 use crate::encode_cell_head_ridge_payload_v1;
 use crate::propose_cell_head_ridge_v1;
 
@@ -61,6 +64,11 @@ pub struct CellHeadUpdateAttemptCostV1 {
     pub elapsed_micros: u64,
     pub working_bytes_upper_bound: u64,
     pub replayed_receipt: bool,
+    /// Actual exact objective checks in this attempt; a receipt replay is zero.
+    pub objective_checks: u64,
+    /// Also retained for NoUpdate and failed verification. On an exact replay
+    /// this is the original check, not a second objective gain or new work.
+    pub objective_check: Option<Result<CellHeadQ24ObjectiveChangeV1, CellHeadQ24ObjectiveErrorV1>>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -70,6 +78,7 @@ pub struct PreparedCellHeadUpdateV1 {
     candidate: CellHeadRidgeCandidateV1,
     payload: Vec<u8>,
     binding_digest: Digest32,
+    q24_objective_change: Option<CellHeadQ24ObjectiveChangeV1>,
 }
 
 impl PreparedCellHeadUpdateV1 {
@@ -84,6 +93,11 @@ impl PreparedCellHeadUpdateV1 {
     }
     pub fn payload(&self) -> &[u8] {
         &self.payload
+    }
+    /// Present only for an explicitly strict port's admitted negative change.
+    /// Publication lineage must still bind this prepared update's full identity.
+    pub fn q24_objective_change(&self) -> Option<&CellHeadQ24ObjectiveChangeV1> {
+        self.q24_objective_change.as_ref()
     }
     /// Pins the admitted request, numerical candidate and complete row mapping.
     /// Publication includes this identity in lineage; it is not a capability.
@@ -104,6 +118,7 @@ pub struct CellHeadRidgeUpdatePortV1<'a> {
     solver: CellHeadUpdateSolverV1,
     prepared: Option<PreparedCellHeadUpdateV1>,
     last_attempt: Option<CellHeadUpdateAttemptCostV1>,
+    require_strict_q24_decrease: bool,
 }
 
 impl<'a> CellHeadRidgeUpdatePortV1<'a> {
@@ -158,7 +173,25 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             solver,
             prepared: None,
             last_attempt: None,
+            require_strict_q24_decrease: false,
         })
+    }
+
+    /// Retain the original ridge/payload contract and require actual Q24 loss
+    /// descent from the source head on the same statistics and source prior.
+    /// Equal or increased objectives return NoUpdate. Checked arithmetic failure
+    /// refuses with an explicit error in last_attempt_cost().objective_check.
+    /// This does not substitute polished words or promise task-quality gains.
+    pub fn new_strict_q24(
+        source: &'a CellHeadV1,
+        declaration: &'a CellHeadLearningDeclarationV1,
+        statistics: &'a HeadStatisticsV1,
+        binding: CellHeadUpdateBindingV1,
+        solver: CellHeadUpdateSolverV1,
+    ) -> Result<Self, CellExecutionError> {
+        let mut port = Self::new(source, declaration, statistics, binding, solver)?;
+        port.require_strict_q24_decrease = true;
+        Ok(port)
     }
 
     /// Incremental storage bound: eight 64 KiB codec buffers; 128 bytes per
@@ -254,10 +287,13 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         if let Some(previous) = &self.prepared
             && previous.request.proposal_id == request.proposal_id
         {
-            if previous.request != *request {
+            if previous.request != *request
+                || previous.q24_objective_change.is_some() != self.require_strict_q24_decrease
+            {
                 return Err(CellExecutionError::OperationConflict);
             }
             cost.replayed_receipt = true;
+            cost.objective_check = previous.q24_objective_change.clone().map(Ok);
             return Ok(Some(previous.clone()));
         }
         cost.solver_invocations = 1;
@@ -288,6 +324,23 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         {
             return Err(CellExecutionError::InvalidInput);
         }
+        let q24_objective_change = if self.require_strict_q24_decrease {
+            cost.objective_checks = 1;
+            let checked = cell_head_ridge_q24_objective_change_v1(
+                self.source, &candidate, self.statistics, self.solver.lambda_q24,
+            );
+            cost.objective_check = Some(checked.clone());
+            let checked = checked.map_err(|error| match error {
+                CellHeadQ24ObjectiveErrorV1::Binding => CellExecutionError::ModelBindingMismatch,
+                CellHeadQ24ObjectiveErrorV1::ArithmeticOverflow => CellExecutionError::CapacityExceeded,
+            })?;
+            if !checked.is_strict_decrease() {
+                return Ok(None);
+            }
+            Some(checked)
+        } else {
+            None
+        };
         if changed_parameters.is_empty() {
             return Ok(None);
         }
@@ -329,6 +382,12 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
         ] {
             identity.extend_from_slice(&value.to_be_bytes());
         }
+        // Keep legacy lineage byte-for-byte stable. Strict lineage additionally
+        // binds the acceptance mode and the complete computed objective change.
+        if let Some(change) = &q24_objective_change {
+            identity.extend_from_slice(b"hepta.cell-head.strict-q24-decrease.v1\0");
+            identity.extend_from_slice(change.digest().as_array());
+        }
         Ok(Some(PreparedCellHeadUpdateV1 {
             request: request.clone(),
             receipt: CellUpdateCandidateV1 {
@@ -348,6 +407,7 @@ impl<'a> CellHeadRidgeUpdatePortV1<'a> {
             candidate,
             payload,
             binding_digest: Digest32::of_bytes(&identity),
+            q24_objective_change,
         }))
     }
 }
@@ -364,6 +424,8 @@ impl CellUpdatePortV1 for CellHeadRidgeUpdatePortV1<'_> {
             elapsed_micros: 0,
             working_bytes_upper_bound: self.working_bytes_upper_bound(request),
             replayed_receipt: false,
+            objective_checks: 0,
+            objective_check: None,
         };
         let prepared = self.prepare(request, &mut cost);
         cost.elapsed_micros =

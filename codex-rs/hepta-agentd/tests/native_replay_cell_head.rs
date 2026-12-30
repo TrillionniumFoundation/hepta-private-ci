@@ -82,7 +82,7 @@ async fn run_fixture() -> TestResult<()> {
     let mut state = NativeCellState::new(&artifacts, &consumer)?;
     let original_registry_len = artifacts.artifacts.registry().records().len();
     let original_state = state.owner.snapshot(&state.scope)?;
-    let mut update_host = artifacts.host(state.config(&consumer))?;
+    let mut update_host = artifacts.strict_host(state.config(&consumer))?;
     let contract = update_host.current_contract()?;
     let cell = state.scope.cell_id.clone();
 
@@ -114,6 +114,13 @@ async fn run_fixture() -> TestResult<()> {
     std::assert_eq!(prepared.request(), &request);
     std::assert_eq!(prepared.candidate().head().generation(), request.candidate_generation);
     std::assert_eq!(proposal.update_cost().ok_or("missing solver cost")?.solver_invocations, 1);
+    std::assert_eq!(proposal.update_cost().ok_or("missing solver cost")?.objective_checks, 1);
+    let strict_change = prepared.q24_objective_change().ok_or("strict host omitted objective check")?;
+    assert!(strict_change.is_strict_decrease());
+    std::assert_eq!(strict_change.statistics_digest(), observed.trajectories().statistics().digest()?);
+    std::assert_eq!(strict_change.source_head_digest(), prepared.candidate().declaration().source_head_digest);
+    std::assert_eq!(strict_change.candidate_head_digest(), prepared.candidate().head().head_digest());
+    std::assert_eq!(strict_change.authority(), AuthorityPosture::DENY_ALL);
     std::assert_eq!(proposal.publication_source().dataset_digest, observed.trajectories().digest());
     std::assert_eq!(proposal.authority(), AuthorityPosture::DENY_ALL);
     std::assert_eq!(state.owner.snapshot(&state.scope)?, original_state);
@@ -122,6 +129,8 @@ async fn run_fixture() -> TestResult<()> {
     let retry = observed.propose(&store, &mut update_host, &state.definition, &state.owner, &request).await?;
     std::assert_eq!(retry.prepared(), proposal.prepared());
     std::assert_eq!(retry.update_cost().ok_or("missing retry cost")?.solver_invocations, 0);
+    std::assert_eq!(retry.update_cost().ok_or("missing retry cost")?.objective_checks, 0);
+    std::assert_eq!(retry.prepared().and_then(PreparedCellHeadUpdateV1::q24_objective_change), Some(strict_change));
     assert!(retry.update_cost().ok_or("missing retry cost")?.replayed_receipt);
     let mut altered = request.clone();
     altered.dataset_bytes += 1;
