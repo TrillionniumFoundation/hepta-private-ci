@@ -1,0 +1,54 @@
+--- original/_Theory.reference
++++ extension/CheckedMulTheory.reference
+@@ -35,6 +35,11 @@
+                     value = self.normalized(a + b if name.startswith("int.add.") else a - b, typ)
+                     if name.endswith("checked"):
+                         trap = z.ULT(value, a) if name.startswith("int.add.") else z.ULT(a, b)
++                elif name == "int.mul.checked":
++                    require(typ == "u64", "checked MUL extension is u64 only")
++                    full = z.ZeroExt(64, args[0]) * z.ZeroExt(64, args[1])
++                    value = z.Extract(63, 0, full)
++                    trap = z.Extract(127, 64, full) != 0
+                 elif name == "int.mul.wrap":
+                     value = self.normalized(args[0] * args[1], typ)
+                 elif name in ("bit.and", "bool.and", "bit.or", "bool.or", "bit.xor"):
+--- original/decode
++++ extension/decode
+@@ -156,9 +156,14 @@
+             op, args = ("shl" if group == 4 else "shr"), (rm, count)
+         elif opcode == 0xf7:
+             mode, reg, rm, disp, group = modrm()
+-            require(wide and mode == 3 and high_r == 0 and group == 2,
+-                    "unreviewed unary instruction")
+-            op, args = "not", (rm,)
++            if rex == 0x48 and mode == 3 and group == 4 and rm == 1:
++                # Exactly 48 F7 E1: unsigned RDX:RAX = RAX * RCX.
++                # No other MUL width, register, memory operand or prefix.
++                op, args = "mul_u64_rcx", ()
++            else:
++                require(wide and mode == 3 and high_r == 0 and group == 2,
++                        "unreviewed unary instruction")
++                op, args = "not", (rm,)
+         else:
+             raise SafeCoreMachineRejected(f"unsupported machine opcode at byte {begin}")
+         result[begin] = Instruction(op, args, pc - begin)
+--- original/Executor.run
++++ extension/CheckedMulExecutor.run
+@@ -44,6 +44,17 @@
+                     # this also preserves self-aliases. CMOV never changes flags.
+                     regs[destination] = z.simplify(z.If(z.Not(state.flags["zf"]),
+                         regs[source], regs[destination]))
++                elif op == "mul_u64_rcx":
++                    # Read both pre-instruction registers before either write.
++                    # 128 bits contain the full unsigned product without wrap.
++                    full = z.ZeroExt(64, regs[0]) * z.ZeroExt(64, regs[1])
++                    low, high = z.Extract(63, 0, full), z.Extract(127, 64, full)
++                    regs[0], regs[2] = z.simplify(low), z.simplify(high)
++                    # Only CF/ZF are used by this decoder's condition set.
++                    # ZF is undefined by MUL; a fresh arbitrary value safely
++                    # overapproximates it. The actual following TEST replaces it.
++                    state.flags = {"cf": high != 0,
++                        "zf": z.Bool("mul_undefined_zf_step_" + str(self.steps), ctx=self.ctx)}
+                 elif op == "imul":
+                     destination, source = args
+                     # Two-operand IMUL keeps the low product. CF (and OF,

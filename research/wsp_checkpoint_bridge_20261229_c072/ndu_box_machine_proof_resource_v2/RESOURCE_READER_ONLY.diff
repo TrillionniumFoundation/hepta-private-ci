@@ -1,0 +1,18 @@
+--- frozen-v1/proof_custody.py
++++ resource-v2/proof_custody.py
+@@ -50,6 +50,15 @@
+ class PinnedLoader(importlib.abc.Loader):
+     def __init__(self, entry, loaded):
+         self.entry, self.loaded = entry, loaded
++        self.path = entry["path"]
++
++    def get_resource_reader(self, fullname):
++        # Standard package resource interface: the already pinned package path.
++        # FileReader returns that real directory; no extraction or download.
++        if Path(self.path).name != "__init__.py":
++            return None
++        from importlib.resources.readers import FileReader
++        return FileReader(self)
+ 
+     def create_module(self, spec):
+         return None
