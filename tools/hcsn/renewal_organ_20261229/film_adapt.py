@@ -36,6 +36,7 @@ class Edits:
         self.empty=self.bank.fingerprint()
         self.counts=Counter()
         self.loaded={}
+        self.stack=[]
     def ref(self,k):
         return key(self.keys[k]),'P'+str(101+k[0])
     def write(self,k,code):
@@ -52,6 +53,10 @@ class Edits:
         if k not in self.loaded:self.loaded[k]=number(self.bank.get(self.ref(k)))
         return self.loaded[k]
     def apply(self,hist,reverse=False):
+        if reverse:
+            check(bool(self.stack) and hist==self.stack[-1],'not latest')
+        check(bool(hist) and all(src in self.model.exact and type(dst) is str and
+              type(n) is int and n>0 for (src,dst),n in hist.items()),'bad batch')
         touched=set()
         for (src,dst),n in hist.items():
             code=self.codes[self.model.exact[src]]
@@ -63,6 +68,17 @@ class Edits:
                 if c[code]==0:del c[code]
                 touched.add(k)
         for k in touched:self.write(k,unique(self.used[k]))
+        if reverse:
+            # Undo in LIFO order. Remove the retired suffix from the address book
+            # as well as the learned weights. Removing pages alone leaks future keys.
+            drop=[k for k in touched if not self.used[k]]
+            left=len(self.keys)-len(drop)
+            check(all(self.keys[k]>left for k in drop),'requires reverse batch order')
+            for k in drop:
+                del self.keys[k],self.used[k]
+                self.loaded.pop(k,None)
+            self.stack.pop()
+        else:self.stack.append(hist.copy())
         self.verify()
     def verify(self):
         self.loaded.clear()
@@ -148,7 +164,7 @@ def experiment(folder,pairs,out):
         edit.apply(chunks[i-1],reverse=True)
         check(edit.bank.fingerprint()==states[i-1],'rollback')
     check(not any(edit.used.values()),'uncleared')
-    check(not edit.bank.pages,'empty')
+    check(not edit.bank.pages and not edit.keys and not edit.loaded,'empty')
     pre=time.monotonic()
     g=base.Cinema(base.read(folder,'kb.txt'),engine)
     questions=base.read(folder,'blind_questions.jsonl')
