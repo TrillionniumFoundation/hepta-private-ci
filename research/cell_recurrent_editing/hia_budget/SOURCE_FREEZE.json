@@ -1,0 +1,55 @@
+{
+  "acyclic": true,
+  "blocks": 5,
+  "files": [
+    {
+      "path": "author_inputs.py",
+      "sha256": "fda5b9fec32464d02e63ed69819caf002a270ab902387ded03fe2bf9600d1164",
+      "size_bytes": 8146
+    },
+    {
+      "path": "source.core.json",
+      "sha256": "82f4aeb5fdd2e89af572245c98c8d006e762ee86bff4dfe74ffd189d9e29aedc",
+      "size_bytes": 9606
+    },
+    {
+      "path": "workload.json",
+      "sha256": "ce00e45c578786f788f9ec5793b6e60fc99c8cbe36c56935e42a7d2849f7d28a",
+      "size_bytes": 127033
+    },
+    {
+      "path": "workload.compact.json",
+      "sha256": "25a608d568f136f577c19297c6e6568de9620532c114abde56699ce3e1807887",
+      "size_bytes": 63525
+    },
+    {
+      "path": "workload_tags.json",
+      "sha256": "5b8935352b72b909be09c7220159cc6f43c6efb23681d4a202399a6183d20bd3",
+      "size_bytes": 37014
+    },
+    {
+      "path": "objective.json",
+      "sha256": "8c24ad32944d3ab27ff54976aa4f75a8df2056b486cd4f1fbc1d9568780446ed",
+      "size_bytes": 266
+    },
+    {
+      "path": "cost_policy.json",
+      "sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef",
+      "size_bytes": 226
+    }
+  ],
+  "finite_case_count": 512,
+  "input_count": 4,
+  "input_type": "u64",
+  "maximum_exact_product": 18446744065119617025,
+  "operations": 20,
+  "product_less_than_2_to_64": true,
+  "profile_max_factor": 4294967295,
+  "schema": "hepta.rational-budget.source-freeze.v1",
+  "status_meaning": {
+    "0": "valid in-profile fraction exceeds budget",
+    "1": "valid in-profile fraction is within budget",
+    "2": "zero denominator (priority over factor range)",
+    "3": "outside this bounded factor profile; no infeasibility claim"
+  }
+}

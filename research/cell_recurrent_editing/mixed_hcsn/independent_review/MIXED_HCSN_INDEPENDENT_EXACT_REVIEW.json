@@ -1,0 +1,42 @@
+{
+  "review_method": "Independent batch RREF over all prefix words through length 5, then exact closure verification; no import or execution of experiment.py/upstream/model.py",
+  "arithmetic": "Exact Fraction of serialized binary64 coefficients and initial state",
+  "fixtures_sha256": "cd93047002eeefbe2880db5fc4af70f337e32fcac43dfe0a9a21f4f1ce6ae381",
+  "results": {
+    "False": {
+      "enumerated_prefix_words": 63,
+      "maximum_prefix_length": 5,
+      "state_rank_by_maximum_length": [
+        1,
+        3,
+        5,
+        5,
+        5,
+        5
+      ],
+      "state_rank": 5,
+      "basis_closed_under_all_maps": true,
+      "feature_rank": 3,
+      "head_edit_dimensions": 0,
+      "delta_annihilates_all_enumerated_feature_vectors": false
+    },
+    "True": {
+      "enumerated_prefix_words": 63,
+      "maximum_prefix_length": 5,
+      "state_rank_by_maximum_length": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "state_rank": 3,
+      "basis_closed_under_all_maps": true,
+      "feature_rank": 2,
+      "head_edit_dimensions": 1,
+      "delta_annihilates_all_enumerated_feature_vectors": true
+    }
+  },
+  "shared_boundary": "Uses the same captured coefficient fixture; does not independently validate channel formulas or transcendental coefficients"
+}

@@ -1,0 +1,1844 @@
+{
+  "schema": "hepta.research.independent-protected-edit-review.v1",
+  "solver_source_sha256": "40c350e6ad48f01de8a2ce3e9b65cbaea065c2ccebc91c82c39c25d3b3209cea",
+  "solver_source_unchanged_during_run": true,
+  "python": "3.12.16",
+  "method": "Hand fixtures: original constraints plus exact Fraction dual identities; no pseudoinverse oracle",
+  "exact_case_count": 19,
+  "quantization_case_count": 6,
+  "budget_call_count": 19,
+  "all_checks_passed": true,
+  "exact_cases": [
+    {
+      "id": "T01_basic",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "4",
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "4",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "4",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "4",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "4",
+            "delta": [
+              [
+                "0",
+                "2"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        },
+        {
+          "squared": "399/100",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "399/100",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "budget_exceeded",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "4",
+            "delta": [
+              [
+                "0",
+                "2"
+              ]
+            ],
+            "within_budget": false,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02_zero_target",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 2,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "0",
+        "delta": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "0",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "0",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 2,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "0",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "0",
+            "delta": [
+              [
+                "0",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T03_capacity_exhausted_zero_target",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 2,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 2,
+        "editable_dimensions_per_output": 0,
+        "projected_target_rank": 0,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "0",
+        "delta": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "0",
+        "protection_residual": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "0",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 2,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 2,
+            "editable_dimensions_per_output": 0,
+            "projected_target_rank": 0,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "0",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "0",
+            "delta": [
+              [
+                "0",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T04_capacity_exhausted_nonzero_target",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 2,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 2,
+        "editable_dimensions_per_output": 0,
+        "projected_target_rank": 0,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "constraints_infeasible",
+        "constraints_feasible": false,
+        "minimum_norm_squared": null,
+        "delta": null,
+        "within_budget": null,
+        "witness": {
+          "target_relation": [
+            "1"
+          ],
+          "protected_relation": [
+            "1",
+            "0"
+          ],
+          "nonzero_target_change": [
+            [
+              "1"
+            ]
+          ],
+          "identity": "X v = F c and Y v != 0"
+        }
+      },
+      "returned_witness_independently_checked": true,
+      "budget_runs": []
+    },
+    {
+      "id": "T05_target_in_protected_span",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 0,
+        "free_dimensions_after_targets_per_output": 1,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "constraints_infeasible",
+        "constraints_feasible": false,
+        "minimum_norm_squared": null,
+        "delta": null,
+        "within_budget": null,
+        "witness": {
+          "target_relation": [
+            "1"
+          ],
+          "protected_relation": [
+            "1"
+          ],
+          "nonzero_target_change": [
+            [
+              "1"
+            ]
+          ],
+          "identity": "X v = F c and Y v != 0"
+        }
+      },
+      "returned_witness_independently_checked": true,
+      "budget_runs": []
+    },
+    {
+      "id": "T06_compatible_targets",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 2,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1",
+        "delta": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 2,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1",
+            "delta": [
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T07_incompatible_targets",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 2,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "constraints_infeasible",
+        "constraints_feasible": false,
+        "minimum_norm_squared": null,
+        "delta": null,
+        "within_budget": null,
+        "witness": {
+          "target_relation": [
+            "-2",
+            "1"
+          ],
+          "protected_relation": [
+            "0"
+          ],
+          "nonzero_target_change": [
+            [
+              "1"
+            ]
+          ],
+          "identity": "X v = F c and Y v != 0"
+        }
+      },
+      "returned_witness_independently_checked": true,
+      "budget_runs": []
+    },
+    {
+      "id": "T08_conflict_after_projection",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 2,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "constraints_infeasible",
+        "constraints_feasible": false,
+        "minimum_norm_squared": null,
+        "delta": null,
+        "within_budget": null,
+        "witness": {
+          "target_relation": [
+            "-1",
+            "1"
+          ],
+          "protected_relation": [
+            "1"
+          ],
+          "nonzero_target_change": [
+            [
+              "1"
+            ]
+          ],
+          "identity": "X v = F c and Y v != 0"
+        }
+      },
+      "returned_witness_independently_checked": true,
+      "budget_runs": []
+    },
+    {
+      "id": "T09_multiple_outputs",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 3,
+          "p": 1,
+          "n": 2,
+          "r": 2
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 2,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "30",
+        "delta": [
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "-3",
+            "4"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "30",
+        "protection_residual": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "30",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 2,
+              "r": 2
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 2,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "30",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "30",
+            "delta": [
+              [
+                "0",
+                "1",
+                "2"
+              ],
+              [
+                "0",
+                "-3",
+                "4"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        },
+        {
+          "squared": "29",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 2,
+              "r": 2
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 2,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "29",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "budget_exceeded",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "30",
+            "delta": [
+              [
+                "0",
+                "1",
+                "2"
+              ],
+              [
+                "0",
+                "-3",
+                "4"
+              ]
+            ],
+            "within_budget": false,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T10_redundant_protection",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 2,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "4",
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "4",
+        "protection_residual": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "4",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 2,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "4",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "4",
+            "delta": [
+              [
+                "0",
+                "2"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T11_free_direction_minimum",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 3,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 1,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1",
+        "delta": [
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 1,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1",
+            "delta": [
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T12_near_zero_large_edit",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1000000000000000000000000",
+        "delta": [
+          [
+            "0",
+            "1000000000000"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1000000000000000000000000",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1000000000000000000000000",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "1000000000000000000000000",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1000000000000000000000000",
+            "delta": [
+              [
+                "0",
+                "1000000000000"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        },
+        {
+          "squared": "999999999999999999999999",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "999999999999999999999999",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "budget_exceeded",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1000000000000000000000000",
+            "delta": [
+              [
+                "0",
+                "1000000000000"
+              ]
+            ],
+            "within_budget": false,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T13_near_zero_small_target",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1",
+        "delta": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1",
+            "delta": [
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T14_no_protection",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 0,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 0,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 1,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "9",
+        "delta": [
+          [
+            "3",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "9",
+        "protection_residual": [
+          []
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "9",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 0,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 0,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 1,
+            "budget_squared": "9",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "9",
+            "delta": [
+              [
+                "3",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T15_no_targets",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 3,
+          "p": 1,
+          "n": 0,
+          "r": 2
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 0,
+        "free_dimensions_after_targets_per_output": 2,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "0",
+        "delta": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "0",
+        "protection_residual": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [],
+          []
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "0",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 0,
+              "r": 2
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 0,
+            "free_dimensions_after_targets_per_output": 2,
+            "budget_squared": "0",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "0",
+            "delta": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T16_zero_budget_nonzero_target",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "4",
+        "delta": [
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "4",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "0",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "0",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "budget_exceeded",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "4",
+            "delta": [
+              [
+                "0",
+                "2"
+              ]
+            ],
+            "within_budget": false,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "T18_zero_protection_columns",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 3,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 0,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 1,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1",
+        "delta": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1",
+        "protection_residual": [
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 3,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 0,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 1,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1",
+            "delta": [
+              [
+                "1",
+                "0"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q01_exact_before_quantization",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 2,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 1,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 0,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "5/36",
+        "delta": [
+          [
+            "1/3",
+            "-1/6"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "5/36",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 2,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 1,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 0,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "5/36",
+            "delta": [
+              [
+                "1/3",
+                "-1/6"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q02_exact_before_quantization",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.exact-protected-edit.v1",
+        "shape": {
+          "d": 3,
+          "p": 1,
+          "n": 1,
+          "r": 1
+        },
+        "protected_rank": 1,
+        "editable_dimensions_per_output": 2,
+        "projected_target_rank": 1,
+        "free_dimensions_after_targets_per_output": 1,
+        "budget_squared": null,
+        "budget_checked": false,
+        "arithmetic": "exact-rational-frozen-linear-readout",
+        "adoption_performed": false,
+        "status": "feasible",
+        "constraints_feasible": true,
+        "minimum_norm_squared": "1/5",
+        "delta": [
+          [
+            "0",
+            "1/5",
+            "2/5"
+          ]
+        ],
+        "within_budget": null,
+        "witness": null
+      },
+      "independent_candidate_check": {
+        "feasible": true,
+        "minimum": true,
+        "norm_squared": "1/5",
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "budget_runs": [
+        {
+          "squared": "11/50",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 1,
+            "budget_squared": "11/50",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1/5",
+            "delta": [
+              [
+                "0",
+                "1/5",
+                "2/5"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        },
+        {
+          "squared": "1",
+          "returned": {
+            "schema": "hepta.research.exact-protected-edit.v1",
+            "shape": {
+              "d": 3,
+              "p": 1,
+              "n": 1,
+              "r": 1
+            },
+            "protected_rank": 1,
+            "editable_dimensions_per_output": 2,
+            "projected_target_rank": 1,
+            "free_dimensions_after_targets_per_output": 1,
+            "budget_squared": "1",
+            "budget_checked": true,
+            "arithmetic": "exact-rational-frozen-linear-readout",
+            "adoption_performed": false,
+            "status": "feasible",
+            "constraints_feasible": true,
+            "minimum_norm_squared": "1/5",
+            "delta": [
+              [
+                "0",
+                "1/5",
+                "2/5"
+              ]
+            ],
+            "within_budget": true,
+            "witness": null
+          }
+        }
+      ]
+    }
+  ],
+  "quantization_cases": [
+    {
+      "id": "Q01_protection_and_target_failure",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "1/4",
+            "-1/4"
+          ]
+        ],
+        "protection_residual": [
+          [
+            "-1/4"
+          ]
+        ],
+        "target_residual": [
+          [
+            "-1/12"
+          ]
+        ],
+        "norm_squared": "1/8",
+        "within_budget": true,
+        "candidate_passed": false,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      }
+    },
+    {
+      "id": "Q02_other_grid_solution_exists",
+      "passed": true,
+      "rounded": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "0",
+            "1/4",
+            "1/2"
+          ]
+        ],
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "1/4"
+          ]
+        ],
+        "norm_squared": "5/16",
+        "within_budget": true,
+        "candidate_passed": false,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      },
+      "alternative": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "0",
+            "1/2",
+            "1/4"
+          ]
+        ],
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ],
+        "norm_squared": "5/16",
+        "within_budget": true,
+        "candidate_passed": true,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      }
+    },
+    {
+      "id": "Q03_equations_pass_budget_fails",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ],
+        "protection_residual": [
+          [
+            "0"
+          ]
+        ],
+        "target_residual": [
+          [
+            "0"
+          ]
+        ],
+        "norm_squared": "1/4",
+        "within_budget": false,
+        "candidate_passed": false,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      }
+    },
+    {
+      "id": "Q04_stored_addition_loses_edit",
+      "passed": true,
+      "returned": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "0"
+          ]
+        ],
+        "protection_residual": [
+          []
+        ],
+        "target_residual": [
+          [
+            "-1"
+          ]
+        ],
+        "norm_squared": "0",
+        "within_budget": true,
+        "candidate_passed": false,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      }
+    },
+    {
+      "id": "Q05_nonfinite_and_underflow",
+      "passed": true,
+      "nonfinite_rejected": true,
+      "underflow": {
+        "schema": "hepta.research.stored-protected-edit-check.v1",
+        "effective_delta": [
+          [
+            "0"
+          ]
+        ],
+        "protection_residual": [
+          []
+        ],
+        "target_residual": [
+          [
+            "-1/1427247692705959881058285969449495136382746624"
+          ]
+        ],
+        "norm_squared": "0",
+        "within_budget": true,
+        "candidate_passed": false,
+        "quantized_domain_global_feasibility": "not_assessed",
+        "adoption_performed": false
+      }
+    },
+    {
+      "id": "Q06_actual_tie_outputs",
+      "passed": true,
+      "tie_cases": [
+        {
+          "wanted": "1/8",
+          "stored": [
+            [
+              "0"
+            ]
+          ],
+          "returned": {
+            "schema": "hepta.research.stored-protected-edit-check.v1",
+            "effective_delta": [
+              [
+                "0"
+              ]
+            ],
+            "protection_residual": [
+              []
+            ],
+            "target_residual": [
+              [
+                "-1/8"
+              ]
+            ],
+            "norm_squared": "0",
+            "within_budget": true,
+            "candidate_passed": false,
+            "quantized_domain_global_feasibility": "not_assessed",
+            "adoption_performed": false
+          }
+        },
+        {
+          "wanted": "3/8",
+          "stored": [
+            [
+              "1/2"
+            ]
+          ],
+          "returned": {
+            "schema": "hepta.research.stored-protected-edit-check.v1",
+            "effective_delta": [
+              [
+                "1/2"
+              ]
+            ],
+            "protection_residual": [
+              []
+            ],
+            "target_residual": [
+              [
+                "1/8"
+              ]
+            ],
+            "norm_squared": "1/4",
+            "within_budget": true,
+            "candidate_passed": false,
+            "quantized_domain_global_feasibility": "not_assessed",
+            "adoption_performed": false
+          }
+        },
+        {
+          "wanted": "-1/8",
+          "stored": [
+            [
+              "0"
+            ]
+          ],
+          "returned": {
+            "schema": "hepta.research.stored-protected-edit-check.v1",
+            "effective_delta": [
+              [
+                "0"
+              ]
+            ],
+            "protection_residual": [
+              []
+            ],
+            "target_residual": [
+              [
+                "1/8"
+              ]
+            ],
+            "norm_squared": "0",
+            "within_budget": true,
+            "candidate_passed": false,
+            "quantized_domain_global_feasibility": "not_assessed",
+            "adoption_performed": false
+          }
+        },
+        {
+          "wanted": "-3/8",
+          "stored": [
+            [
+              "-1/2"
+            ]
+          ],
+          "returned": {
+            "schema": "hepta.research.stored-protected-edit-check.v1",
+            "effective_delta": [
+              [
+                "-1/2"
+              ]
+            ],
+            "protection_residual": [
+              []
+            ],
+            "target_residual": [
+              [
+                "-1/8"
+              ]
+            ],
+            "norm_squared": "1/4",
+            "within_budget": true,
+            "candidate_passed": false,
+            "quantized_domain_global_feasibility": "not_assessed",
+            "adoption_performed": false
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Frozen rational readout and supplied stored weights; no native HIA or actual model adoption"
+}
