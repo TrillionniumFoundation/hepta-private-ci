@@ -41,6 +41,35 @@ def remove_once(text, addition):
 
 def default_projection(report, original):
     values = {path: (ROOT / path).read_text() for path in original}
+    projection_path = ROOT / "hia/tests/fixtures/timestamp_deadline/default_projection.json"
+    track(report, projection_path)
+    projection = json.loads(projection_path.read_bytes())
+    assert projection["schema"] == "codex.hia.timestamp-deadline-default-projection.v1"
+    expected = {
+        "codex-rs/utils/time/Cargo.toml", "codex-rs/utils/time/src/lib.rs",
+        "codex-rs/utils/hia-native/Cargo.toml", "codex-rs/utils/hia-native/build.rs",
+        "codex-rs/utils/hia-native/src/lib.rs", "codex-rs/Cargo.lock", "hia/toolchain.json",
+    }
+    assert set(projection["files"]) == expected
+    targets = expected & set(values)
+    assert targets == expected - {"hia/toolchain.json"}
+    for source in sorted(targets):
+        row = projection["files"][source]
+        assert hashlib.sha256(values[source].encode()).hexdigest() == row["current_sha256"]
+        lines = values[source].splitlines(keepends=True)
+        last_start = len(lines) + 1
+        for change in reversed(row["changes"]):
+            start, end = change["current_start"], change["current_end"]
+            assert 0 <= start <= end <= len(lines) and end < last_start
+            assert lines[start:end] == change["current_lines"]
+            lines[start:end] = change["original_lines"]
+            last_start = start
+        values[source] = "".join(lines)
+        assert hashlib.sha256(values[source].encode()).hexdigest() == row["original_sha256"]
+    report["timestamp_deadline_prior_inverse"] = {
+        "complete_current_files_restored": len(targets),
+        "original_cache_inverse_and_all_96_files_follow_unchanged": True,
+    }
     path = "codex-rs/models-manager/src/cache.rs"
     values[path] = remove_once(values[path], '    #[cfg(not(feature = "hia-native"))]\n')
     added = ('\n    #[cfg(feature = "hia-native")]\n'

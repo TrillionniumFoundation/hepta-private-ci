@@ -1,0 +1,117 @@
+{
+  "schema": "codex.hia.timestamp-deadline-buffer-contract.v1",
+  "module": "timestamp_deadline",
+  "entry": "f0",
+  "native_symbol": "codex_hia_timestamp_deadline",
+  "baseline": {
+    "commit": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+    "tree": "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0"
+  },
+  "operation": "codex_utils_time::Timestamp::expires_after(std::time::Duration)",
+  "request": {
+    "bytes": 64,
+    "endianness": "little",
+    "words": [
+      "schema=1",
+      "timestamp_seconds_twos_complement_i64",
+      "timestamp_nanoseconds",
+      "duration_seconds_u64",
+      "duration_nanoseconds",
+      "reserved_zero",
+      "reserved_zero",
+      "reserved_zero"
+    ]
+  },
+  "reply": {
+    "bytes": 64,
+    "words": [
+      "schema=1",
+      "present_0_or_1",
+      "result_seconds_twos_complement_i64_or_zero",
+      "result_nanoseconds_or_zero",
+      "echo_timestamp_seconds",
+      "echo_timestamp_nanoseconds",
+      "echo_duration_seconds",
+      "echo_duration_nanoseconds"
+    ]
+  },
+  "abi": {
+    "source_bytes": 64,
+    "output_maximum_bytes": 1048576,
+    "workspace_bytes": 0,
+    "success": 64,
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "validation_order": [
+      "extents",
+      "all_schema_and_operand_shapes",
+      "output_capacity",
+      "complete_deadline_decision"
+    ],
+    "failure_writes": false,
+    "success_write_bytes": 64,
+    "source_mutated": false
+  },
+  "timestamp": {
+    "minimum_seconds": -8334601228800,
+    "maximum_seconds": 8210266876799,
+    "maximum_nanoseconds_exclusive": 2000000000,
+    "explicit_leap_rule": "nanoseconds >= 1000000000 requires seconds.rem_euclid(60) == 59"
+  },
+  "duration": {
+    "canonical_fraction_maximum_exclusive": 1000000000,
+    "maximum_admitted_nanoseconds": 9223372036854775807000000,
+    "maximum_admitted_seconds": 9223372036854775,
+    "maximum_admitted_fraction_at_boundary": 807000000,
+    "greater_than_signed_millisecond_limit": "successful absent result"
+  },
+  "leap_semantics": {
+    "preserved_if": "explicit leap timestamp and duration_seconds == 0 and timestamp_nanoseconds + duration_nanoseconds < 2000000000",
+    "otherwise": "nonnegative ordinary calendar addition from timestamp seconds and timestamp_nanoseconds % 1000000000"
+  },
+  "result_policy": {
+    "duration_limit_or_calendar_overflow": "present=0 and zero result words",
+    "valid_deadline": "present=1 and complete seconds/nanoseconds",
+    "short_precedes_absent_decision": true
+  },
+  "native_host": {
+    "role": "encode operands, call HIA, validate complete reply and operand echoes, construct Timestamp",
+    "deadline_recalculation": false,
+    "runtime_fallback": false
+  },
+  "default_projection": {
+    "cargo_restores_original_bytes": true,
+    "lib_restores_original_bytes": true,
+    "original_time_tests_untouched": true
+  },
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+  "semantic_reference": "550ceb4bb925a9704f2d26bfef1199dcf87460ab:codex-rs/utils/time/src/lib.rs::Timestamp::expires_after, checked_add, duration_from_std",
+  "source_bytes": 10726,
+  "source_sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
+  "source_git_blob": "b3ba2e86b4b27b97b9fafddf39b6329f1243d514",
+  "request_bytes": 64,
+  "response_bytes": 64,
+  "workspace_bytes": 0,
+  "original_source_manifest_sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+  "qualification_requirements": {
+    "profiles": [
+      "original-checked",
+      "original-optimized",
+      "current-default-checked",
+      "current-default-optimized",
+      "current-native-checked",
+      "current-native-optimized"
+    ],
+    "actual_symbols": [
+      "f0",
+      "codex_hia_timestamp_deadline"
+    ],
+    "complete_original_time_crate": true,
+    "full_default_and_native_owner_tests_required": true,
+    "actual_runtime_fallback_allowed": false
+  },
+  "historical_qualification_transferred": false,
+  "whole_owner_complete": false,
+  "scope": "Complete existing nonnegative standard-duration Timestamp::expires_after decision. Other Timestamp operations, complete caller integration, whole crate execution and full product migration require their own actual qualification."
+}

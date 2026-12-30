@@ -17,6 +17,9 @@ use std::time::SystemTime;
 use time::Duration;
 use time::OffsetDateTime;
 
+#[cfg(feature = "hia-native")]
+mod hia_native_timestamp_deadline;
+
 mod local;
 mod parse;
 
@@ -208,7 +211,14 @@ impl Timestamp {
     }
 
     pub fn expires_after(self, duration: std::time::Duration) -> Option<Self> {
-        self.checked_add(duration_from_std(duration)?)
+        #[cfg(feature = "hia-native")]
+        {
+            hia_native_timestamp_deadline::expires_after(self, duration)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.checked_add(duration_from_std(duration)?)
+        }
     }
 
     pub fn signed_duration_since(self, earlier: Self) -> Duration {
