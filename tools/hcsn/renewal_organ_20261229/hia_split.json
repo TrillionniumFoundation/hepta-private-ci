@@ -1,0 +1,259 @@
+{
+  "schema": "hepta-research-hia-typed-shadow-probe.v1",
+  "description": "10 selected channel pairs, first layer only, no classification",
+  "transport_checks": {
+    "round_trip_cases": 52,
+    "invalid_packets_rejected": 4,
+    "ten_independent_words_minimum_fixed_bits": 241
+  },
+  "elf_sha256": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+  "assembly_sha256": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "results": [
+    {
+      "source": {
+        "preset": "0.1B",
+        "first_block_channel_indices": [
+          0,
+          113,
+          227,
+          341,
+          454,
+          568,
+          682,
+          795,
+          909,
+          1023
+        ],
+        "manifest_sha256": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+        "coefficient_generator_sha256": "39f638586950dc5fb4749a005845b473361c7b0e642d3c1010ae96b8045911b8",
+        "source_images_u8_sha256": "62dda779093120f129514a4a7fba9f5df14ac9d9960d74e1b19237201730d342",
+        "q38_rows_sha256": "fbdd8874df1f68986c5765f214988cf27186d40f709bb958ba7373f62b13e983"
+      },
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 640,
+      "events": 128,
+      "split_after": 64,
+      "minimum_foreign_coefficient_q38": 63110841,
+      "tail_digest": "a7c55a2638e2f227a10a32b4476e5b68d507926ec4f75660c4256f4a3a3fe0e8",
+      "max_abs_state_error_vs_fp64": 5.383800305569508e-08,
+      "checkpoint_with_tail_sha256": "5710408182fb2ca54228e6cadef6543bbca357579415fb85780ea9566df09c11",
+      "comparisons": {
+        "keep_pairs": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "a7c55a2638e2f227a10a32b4476e5b68d507926ec4f75660c4256f4a3a3fe0e8"
+        },
+        "remote_ready": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 640,
+          "transport_payload_bytes": 1984,
+          "i64_payload_bytes": 5120,
+          "trace_sha256": "a7c55a2638e2f227a10a32b4476e5b68d507926ec4f75660c4256f4a3a3fe0e8"
+        },
+        "drop_remote_ready": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 640,
+          "different_q38_carries": 640,
+          "maximum_abs_q24_word_error": 766468,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "3adb99425ca747b08f2279a56bf9b8bcd8995f432641037671a94efe4268eaf4"
+        },
+        "reset_carry": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 146,
+          "different_q38_carries": 1280,
+          "maximum_abs_q24_word_error": 1,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "07e5a6f4a92da4467b282121e248e3af06ff56942505f3e02d0325572e7628cf"
+        }
+      },
+      "cold_subprocess": {
+        "restored_trace_sha256": "a7c55a2638e2f227a10a32b4476e5b68d507926ec4f75660c4256f4a3a3fe0e8",
+        "calls": 128,
+        "backend": "hia-direct-native-linux-x86_64",
+        "foreign_words": 0,
+        "payload_bytes": 0
+      }
+    },
+    {
+      "source": {
+        "preset": "0.5B",
+        "first_block_channel_indices": [
+          0,
+          227,
+          454,
+          682,
+          909,
+          1137,
+          1364,
+          1592,
+          1819,
+          2047
+        ],
+        "manifest_sha256": "3d4de4c5a28d194e71e953ef3cf0ed7ad3a96af146123124dc06711c496c3de5",
+        "coefficient_generator_sha256": "39f638586950dc5fb4749a005845b473361c7b0e642d3c1010ae96b8045911b8",
+        "source_images_u8_sha256": "62dda779093120f129514a4a7fba9f5df14ac9d9960d74e1b19237201730d342",
+        "q38_rows_sha256": "93df258c6ab4680cf6c18c600ac3fc7fdf080857eb7ab27d36392567f24de961"
+      },
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 640,
+      "events": 128,
+      "split_after": 64,
+      "minimum_foreign_coefficient_q38": 22922123,
+      "tail_digest": "9fc28bfd3644679d065ba906890ba5eda7f6b5fb1cf72f44f350ba8b6b60d907",
+      "max_abs_state_error_vs_fp64": 5.787811918622765e-08,
+      "checkpoint_with_tail_sha256": "c6cce6d8ebb460fe60c9b830b0b8a0c33e3e014fa343725cb7f5a23fe2988de3",
+      "comparisons": {
+        "keep_pairs": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "9fc28bfd3644679d065ba906890ba5eda7f6b5fb1cf72f44f350ba8b6b60d907"
+        },
+        "remote_ready": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 640,
+          "transport_payload_bytes": 1984,
+          "i64_payload_bytes": 5120,
+          "trace_sha256": "9fc28bfd3644679d065ba906890ba5eda7f6b5fb1cf72f44f350ba8b6b60d907"
+        },
+        "drop_remote_ready": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 640,
+          "different_q38_carries": 640,
+          "maximum_abs_q24_word_error": 802004,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "db3afc904b97f50e6758361a6eb475df77df1f6577861882fae2fcb09d738015"
+        },
+        "reset_carry": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 165,
+          "different_q38_carries": 1280,
+          "maximum_abs_q24_word_error": 1,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "0ba7d686ae2b1dd30849b5a6b50e08d701e292b68edef7bf5ad692f1f6ff9be3"
+        }
+      },
+      "cold_subprocess": {
+        "restored_trace_sha256": "9fc28bfd3644679d065ba906890ba5eda7f6b5fb1cf72f44f350ba8b6b60d907",
+        "calls": 128,
+        "backend": "hia-direct-native-linux-x86_64",
+        "foreign_words": 0,
+        "payload_bytes": 0
+      }
+    },
+    {
+      "source": {
+        "preset": "1B",
+        "first_block_channel_indices": [
+          0,
+          284,
+          568,
+          853,
+          1137,
+          1421,
+          1706,
+          1990,
+          2274,
+          2559
+        ],
+        "manifest_sha256": "efe6f582ca5a69d5d6c269dc6f025c10cb84c8f85700dcbfbac1281c1c97a404",
+        "coefficient_generator_sha256": "39f638586950dc5fb4749a005845b473361c7b0e642d3c1010ae96b8045911b8",
+        "source_images_u8_sha256": "62dda779093120f129514a4a7fba9f5df14ac9d9960d74e1b19237201730d342",
+        "q38_rows_sha256": "7c92600255f8e5e79723dfdd95d2d3f5d9d01ac747aa7844411b953d07e9a1a6"
+      },
+      "backend": "hia-direct-native-linux-x86_64",
+      "calls": 640,
+      "events": 128,
+      "split_after": 64,
+      "minimum_foreign_coefficient_q38": 15194661,
+      "tail_digest": "cf3b050a65473af7a78140a95db7df507d28cfb6f600f28466816101dbf88633",
+      "max_abs_state_error_vs_fp64": 5.387644175236517e-08,
+      "checkpoint_with_tail_sha256": "c50307550e1feca0dabcb0c783a5a297d46623eb8dabf41184559aa1720fb773",
+      "comparisons": {
+        "keep_pairs": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "cf3b050a65473af7a78140a95db7df507d28cfb6f600f28466816101dbf88633"
+        },
+        "remote_ready": {
+          "different_steps": 0,
+          "first_difference_event_1based": null,
+          "different_q24_states": 0,
+          "different_q38_carries": 0,
+          "maximum_abs_q24_word_error": 0,
+          "remote_i64_words": 640,
+          "transport_payload_bytes": 1984,
+          "i64_payload_bytes": 5120,
+          "trace_sha256": "cf3b050a65473af7a78140a95db7df507d28cfb6f600f28466816101dbf88633"
+        },
+        "drop_remote_ready": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 640,
+          "different_q38_carries": 640,
+          "maximum_abs_q24_word_error": 811651,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "743b3326e2f8437d4e40da2048b69c4f9cc4e829e5472dcbc64c9524290afade"
+        },
+        "reset_carry": {
+          "different_steps": 64,
+          "first_difference_event_1based": 65,
+          "different_q24_states": 135,
+          "different_q38_carries": 1280,
+          "maximum_abs_q24_word_error": 1,
+          "remote_i64_words": 0,
+          "transport_payload_bytes": 0,
+          "i64_payload_bytes": 0,
+          "trace_sha256": "094aadf5c4b49bea95a08bcd73b8ed3806c651859ec2908b5fa9b17d66332e6f"
+        }
+      },
+      "cold_subprocess": {
+        "restored_trace_sha256": "cf3b050a65473af7a78140a95db7df507d28cfb6f600f28466816101dbf88633",
+        "calls": 128,
+        "backend": "hia-direct-native-linux-x86_64",
+        "foreign_words": 0,
+        "payload_bytes": 0
+      }
+    }
+  ]
+}
