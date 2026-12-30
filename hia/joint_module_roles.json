@@ -5693,6 +5693,32 @@
       "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
       "source_revision": "a339c923deb7bd548a2a295bc2d1d334860f5eac",
       "source_sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2"
+    },
+    {
+      "module": "neuron_f32_q24",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_f32_q24.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The public f32_word_to_q24_v1 converter delegates under codex-hepta-neuron/hia-native to exact native HIA integer operations. Original NaN/Infinity precedence, closed finite [-8,8] input range, signed zero and nearest ties-even rounding are preserved. Rust only frames input and admits the complete reply; no host floating-point conversion or failed-native fallback. The outer F32LE modality decoder, shared encoder, product default dispatch and whole-owner migration are separate obligations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-f32-q24"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_f32_q24_abi.py",
+      "source_revision": null,
+      "source_git_blob": "66e6089a883f51e167ea28fc6b326555ed00f375",
+      "source_sha256": "d0663890af0ddadaccf8abeed546d3c1af028a86adc777211c036076c37a43ba",
+      "authored_from_revision": "70fcd2631943096f75f7e0388c4d2092e4847205",
+      "historical_qualification_transferred": false,
+      "abi_contract": "hia/neuron_f32_q24.buffer_contract.json"
     }
   ],
   "platform_components": [
