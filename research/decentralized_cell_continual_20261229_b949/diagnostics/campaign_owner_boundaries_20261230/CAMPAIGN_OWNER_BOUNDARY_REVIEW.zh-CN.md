@@ -11,7 +11,7 @@
 | 发布与重试 | 原 owner 对 payload、registry、CURRENT 的持久发布及历史 ACK | 发布 append 不是某个 Cell 当前采用 head 的 CAS |
 | 多来源声明 | anchor A0 与每个保留 partition 的来源映射；manifest 包含其精确 dataset 并集 | 宿主必须从原 source/semantic owners 核实声明；摘要本身不授权 |
 | 候选冷载 | 固定文件、manifest、CURRENT、trust、payload codec 和撤回检查 | 不自动产生独立评估、选择或生产采用资格 |
-| artifact 多前驱 | V2 sidecar 保留多个 artifact 前驱 | V1 compatibility registry 不能表达多边；后继在 CellHead 消费处明确拒绝 |
+| artifact 多前驱 | 请求/内存 transaction snapshot 保留 V2 前驱声明；旧磁盘 checkpoint 只保留承诺及 V1 投影 | 旧 V1 消费限制见下；后继完整正文/DAG 源码已另行发布，原生验证仍待完成 |
 | 时间窗口 | 860 在原 Native writer 等待后、47b 在 Pen CURRENT 后与输出前重验 | 尚不是跨 Memory、artifact 与效果 owner 的分布式原子 FinalUse |
 | 撤回后 anchor 恢复 | A/B dataset 撤回不删除 A0；新 generation 的无统计量 payload | artifact 历史关系与实际内容依赖仍共用 predecessor 图 |
 | 不同 Cell 独立 generation | 单个 head 可逐代更新 | V1 shared feature batch 仍要求同代；见显式 epoch bundle 方案 |
@@ -70,7 +70,7 @@ withdrawal frontier 的安装还需要宿主完成认证、持久化和传播。
 
 V2 publication 在仅有一个 artifact 前驱时投影为 V1 `Some(parent)`；零个或多个前驱都会投影为 `None`。原 CellHead consumer 依靠这一 V1 图，所以多边情况可能被当作根候选消费。后继 `47b09f2` 在 ridge/campaign 共用 `load_bound` 与 `predict` 中调用 `require_compatibility_lineage`，明确拒绝超过一个 artifact 前驱。predict 在取走 cache 后检查，失败保持关闭。[原投影](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e9920642b2f2acb6fed9d1dcb1d0e13771635294/codex-rs/hepta-learning-artifacts/src/owner_host.rs#L547) · [修复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47b09f2bad27206a91bafb4b6885181c6b03a97f/codex-rs/hepta-agentd/src/cell_head_publication.rs#L333)
 
-两项新测试使用实际签名 owner 发布原 V2 sidecar、重开 owner、打开真实 snapshot/payload，再断言 cold load 拒绝。campaign 测试同时保留 A0/A/B 三个 dataset，历史 ACK 仍可读。测试中的两个前驱是明确的已声明 fixture IDs，用于验证不受支持图的消费限制；它不证明这些父 artifact 的真实授权链或多边撤回协议。[ridge 回归](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47b09f2bad27206a91bafb4b6885181c6b03a97f/codex-rs/hepta-agentd/tests/cell_head_publication.rs#L29) · [campaign 回归](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47b09f2bad27206a91bafb4b6885181c6b03a97f/codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs#L617)
+两项新测试使用实际签名 owner 发布请求，磁盘保留声明承诺及 V1 投影，完整 V2 声明由请求/内存 transaction snapshot 保留；随后重开 owner、打开真实 snapshot/payload，断言 cold load 拒绝。它们没有验证从磁盘独立恢复完整 V2 正文。campaign 测试同时保留 A0/A/B 三个 dataset，历史 ACK 仍可读。测试中的两个前驱是明确的已声明 fixture IDs，用于验证不受支持图的消费限制；它不证明这些父 artifact 的真实授权链或多边撤回协议。[ridge 回归](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47b09f2bad27206a91bafb4b6885181c6b03a97f/codex-rs/hepta-agentd/tests/cell_head_publication.rs#L29) · [campaign 回归](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47b09f2bad27206a91bafb4b6885181c6b03a97f/codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs#L617)
 
 这关闭的是源码中的静默丢失多前驱检查，原生回归执行尚待单队列结果。真正的 V2 多边消费仍为未实现项；多 dataset 来源继续受支持，不能把二者混称为“不支持多源训练”。
 
@@ -83,3 +83,8 @@ Memory 的 grant 在 `now >= expires` 时失效，时间为 Unix seconds；artif
 ## 6. 后续确认的 terminal 消费遗漏
 
 沿原 terminal consumer 的进一步检查确认，签名 CURRENT 不能替代当前 V2 dataset 准入，多 artifact 前驱也存在相同兼容投影限制。独立后继 `128eb928cdb17bad8c5a3d6ae1020a68f2ef0a6f` 已补实际 owner 检查与三项 Native dispatch 回归，仍保留测试待执行状态。详见 [TERMINAL_CURRENT_ADMISSION.zh-CN.md](TERMINAL_CURRENT_ADMISSION.zh-CN.md) 与其独立 evidence JSON；此前 860/47b 的格式观察仍保持原固定源码范围。
+
+
+## 2026-12-30 完整正文勘误与后继
+
+此前“V2 sidecar 保留”不能解释为普通 owner 已持久化可独立冷读的完整正文。48a 的 checkpoint 只保存声明/事务承诺与 receipts；原请求/transaction snapshot 才保留完整 manifest/admission。后继 97a941f 首次加入此普通 owner 正文持久化，7a9430d 接通有界同 kind/objective 版本祖先消费；这是源码状态，原生编译/测试仍待统一队列，生产 adoption、lifecycle publisher 和跨 kind Circuit 未闭合。完整范围、证据和限制见 [V2_OWNER_BODY_DAG.zh-CN.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7bfba49c317c788f0df3ace89758373b6d904724/research/decentralized_cell_continual_20261229_b949/diagnostics/campaign_owner_boundaries_20261230/V2_OWNER_BODY_DAG.zh-CN.md)。原格式和测试待执行记录保持历史原貌，不事后改写为通过。
