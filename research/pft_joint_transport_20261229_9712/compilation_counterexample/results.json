@@ -1,0 +1,171 @@
+{
+  "case": "positive_pre_hi_at_most_1e-9_with_exact_power_of_two_gain",
+  "source": {
+    "repository": "https://github.com/ahmedehabb/wsp-compiler",
+    "path": "wsp_compiler/static_analysis.py",
+    "git_blob": "b884384e44f243822d47fbca6fea0d9701bc1754",
+    "sha256": "65411cf41d6fc248bcd34d6a10a982a22ac4494a528413174fb51b91c37d1eb0",
+    "module_loaded_unchanged": true,
+    "source_unchanged_after_call": true
+  },
+  "execution": {
+    "python": "3.12.16",
+    "executable_name": "python",
+    "numpy": "2.3.5",
+    "torch": "2.10.0+cpu",
+    "function": "prune",
+    "branch": "NumPy dictionary",
+    "torch_model_created": false,
+    "models_downloaded": false,
+    "third_party_examples_or_tests_run": false
+  },
+  "inputs": {
+    "domain": [
+      0.0,
+      1.0
+    ],
+    "sample_inputs": [
+      [
+        0.0
+      ],
+      [
+        0.5
+      ],
+      [
+        1.0
+      ]
+    ],
+    "weights": {
+      "W1": {
+        "dtype": "float64",
+        "shape": [
+          1,
+          1
+        ],
+        "values": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "b1": {
+        "dtype": "float64",
+        "shape": [
+          1
+        ],
+        "values": [
+          4.656612873077393e-10
+        ]
+      },
+      "W2": {
+        "dtype": "float64",
+        "shape": [
+          1,
+          1
+        ],
+        "values": [
+          [
+            2147483648.0
+          ]
+        ]
+      },
+      "b2": {
+        "dtype": "float64",
+        "shape": [
+          1
+        ],
+        "values": [
+          0.0
+        ]
+      }
+    }
+  },
+  "preactivation_upper_bound": 4.656612873077393e-10,
+  "upstream_dead_threshold": 1e-09,
+  "original_hidden_activation": 4.656612873077393e-10,
+  "downstream_gain": 2147483648.0,
+  "returned": {
+    "weights": {
+      "W1": {
+        "dtype": "float32",
+        "shape": [
+          1,
+          1
+        ],
+        "values": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "b1": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "values": [
+          0.0
+        ]
+      },
+      "W2": {
+        "dtype": "float32",
+        "shape": [
+          1,
+          1
+        ],
+        "values": [
+          [
+            0.0
+          ]
+        ]
+      },
+      "b2": {
+        "dtype": "float32",
+        "shape": [
+          1
+        ],
+        "values": [
+          0.0
+        ]
+      }
+    },
+    "report": {
+      "dead_per_layer": [
+        1
+      ],
+      "total_dead": 1,
+      "total_hidden": 1,
+      "pct_neurons_pruned": 100.0
+    }
+  },
+  "outputs_before": [
+    [
+      1.0
+    ],
+    [
+      1.0
+    ],
+    [
+      1.0
+    ]
+  ],
+  "outputs_after": [
+    [
+      0.0
+    ],
+    [
+      0.0
+    ],
+    [
+      0.0
+    ]
+  ],
+  "max_absolute_output_difference": 1.0,
+  "interpretation": {
+    "counterexample_to_unconditional_exact_zero_interference": true,
+    "valid_for_all_inputs_in_domain": "The first-layer weight is zero, so both outputs are constant on the entire declared domain.",
+    "dtype_rounding_is_not_the_cause": "The nonzero constants 2**-31 and 2**31 are exact in both F32 and F64.",
+    "report_scope": "The actual report contains pruning counts only; it neither discloses a nonzero error budget nor returns a numeric zero-error measurement.",
+    "limitation": "This establishes a specific threshold/contract mismatch in the pinned dictionary path, not a general failure of interval propagation or weight-space compilation."
+  }
+}
