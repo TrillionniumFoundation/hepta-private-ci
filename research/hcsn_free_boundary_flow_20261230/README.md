@@ -6,7 +6,7 @@
 
 Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记忆能够组成有明确状态与训练条件的 HCSN。有限维概率流可微，固定特征中的部分参数能直接构造或反解。当前证据支持它成为可组合动态 neuron/cell 核心；尚未得到超过强 SNN/Transformer 的全模态质量或总训练成本证据。
 
-这次新增并运行了三项数值研究，以及严格区间初态的跨 Plan 续算扩展；完成全仓元数据盘点和关键模块内容审阅，并通过 HeptaRuntime 在 Colab CPU 复核冻结源码。已有的 CTMC、Erlang 恢复、首达重置和原生静态传播直接复用，全部负面结果保留。
+这次完成股权、记忆、连续输入传播三项数值研究，扩展了区间初态续算和固定网格敏感度；随后读取真实 checkpoint，在原 NDU 目标下执行末层 ridge/GD 对比，并把候选装回完整模型回放。全仓元数据盘点、关键模块内容审阅和 HeptaRuntime Colab CPU 复核均有独立记录。已有的 CTMC、Erlang 恢复、首达重置和原生静态传播直接复用，全部负面结果保留。
 
 | 本轮新增 | 实际产出 | 验证范围 |
 |---|---|---|
@@ -16,6 +16,7 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 | 区间初态的跨 Plan 续算 | [sequence.py](../../tools/hcsn/time_ordered_flow_20261230/sequence.py)、[证明与独立审查](SEQUENCE_THEORY.zh.md) | 精确 simplex-box、固定外部计划、冷进程恢复 |
 | 固定网格参数敏感度 | [sensitivity.py](../../tools/hcsn/time_ordered_flow_20261230/sensitivity.py)、[独立推导与审查](SENSITIVITY_THEORY.zh.md) | 单个参数方向的实数时间误差界及浮点 Fréchet 诊断 |
 | 真实 HCSN 解码器域诊断 | [统一区间](NDU_DECODER_DOMAIN_DIAGNOSTIC.zh.md)、[目标依赖曲率](NDU_DECODER_TARGET_CURVATURE.zh.md) | 16 件已保存重建、匹配目标、有效 mask 和精确身份 |
+| 原目标下的真实末层编辑 | [运行器](../../tools/hcsn/wsp_speech_line_20261230/)、[原始结果](WSP_SPEECH_RESULTS.v1.json) | 冻结 ridge/GD/零/均值比较及完整 checkpoint 回放 |
 
 三个阶段分别发布为 [#8873](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8873)、[#8874](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8874)、[#8877](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8877)。总报告、完整盘点元数据、云端结果、区间续算及专项工作流随 [整合 PR #8879](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8879) 发布。该 PR 已启用自动合并；GitHub 必需检查与实际合并状态以实时 PR 为准，计算通过不替代仓库门禁。
 
@@ -172,6 +173,34 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 
 直接 ridge 方向、同支持 GD、零输出和训练坐标均值的比较规则已由 [WSP_SPEECH_EDIT_PROTOCOL.zh.md](WSP_SPEECH_EDIT_PROTOCOL.zh.md) 在拟合前冻结。训练选择只用原 train 的 128 原子 NDU；既有 validation/test 作为已暴露 development 评价。这一准备条目不预先宣告拟合通过、成本优势或泛化。
 
+### 5.3 已执行真实末层编辑及梯度比较
+
+冻结协议之后只执行一次 v1：原父模型的上游 H、原目标和 profile 固定，只修改 speech 最后 W、b。直接臂以 masked SVD 构造方向，再用原 128 原子 NDU 选步；梯度臂最多八步，每步使用完全相同的有效 logit 归一化和 25 点射线。所有训练选择先锁定，再评价已暴露的 validation/test。
+
+| 方法 | train 语音 MSE | validation 语音 MSE | test 语音 MSE |
+|---|---:|---:|---:|
+| 父 checkpoint | 0.0054465026 | 0.0008973472 | 0.0007522147 |
+| 直接 ridge 方向＋原 NDU 选步 | 0.0044845507 | 0.0003950718 | 0.0002508411 |
+| 八步 GD，同射线规则 | 0.0048365076 | 0.0003878526 | 0.0002435201 |
+| 训练有效计数均值 | 0.0048565209 | 0.0003938542 | 0.0002494867 |
+| 零输出 | 0.0049297055 | 0.0003065045 | 0.0001626565 |
+
+两个编辑臂都通过原训练接受门。直接臂的训练 Delta F=0.0002397501753、Delta U=0.0002353630224；GD 分别为 0.0001520206914、0.0001492389165。全部 train/validation/test 有效 logits 都在已声明凸域内。实际直接候选是一次真实监督拟合，不是无训练；它执行 45 个复用的 SVD、4096 个右端求解、25 个 trial、零 backward。GD 执行 8 次 backward 和 200 个 trial。
+
+该次 CPU 测量中，包含本臂拟合、搜索和最终训练重评的时间为直接臂 **0.197219 秒**、GD **1.299571 秒**；预算不同，不能将比值当作等算力或全模型训练加速。GD 的八次实际梯度计算合计约0.039127秒，200个试探点搜索约1.166435秒；该耗时比主要反映搜索和迭代预算，不能归因于 BP 本身。两个候选的262144个W元素和4096个b元素全部变化，不属于稀疏参数编辑。整个比较 runner（四方法、共同载入、开发评价和私有导出）约 **2.293692 秒**，加上已测特征构造和格式导出约 **3.862415 秒**，另有公共结果写入和后续完整模型回放。早先网络传输耗时没有记录，不填零。
+
+开发集最强的是零输出。validation 和 test 各64例中，零输出对父模型、两个编辑臂和训练均值都逐例取得更低 MSE；因此不能把相对父点改善升级为语音语义能力。零输出 MSE 正是原目标的均方能量，train 平均能量分别为 validation/test 的约16.08/30.31倍，提示本固定样本间存在明显能量分布差异。直接臂末层改变量相对父头范数约63.86%，GD约4.30%；训练集更优也不能抹掉前述开发集比较。
+
+两个选中 W/b 又分别装回全新私有完整 checkpoint。独立路径执行 48 个实际 batch、384 次样本前向；全部三个 split 的重建、逐例 MSE 和原 F/U 与候选缓存逐值一致，上游 H 逐位一致、其余42参数 SHA保持一致。直接重新调用原 NDU 的12次根求解也全部一致；原 CURRENT 前后 SHA不变。它们是可重放的研究候选，未部署为生产模型。
+
+完整原始 trial、参数身份、失败与费用字段见 [WSP_SPEECH_RESULTS.v1.json](WSP_SPEECH_RESULTS.v1.json)；[运行回执](WSP_SPEECH_EXECUTION.json)、[静态独审](WSP_SPEECH_INDEPENDENT_REVIEW.zh.md)、[323 项结果重算](WSP_SPEECH_RESULT_REVIEW.json)及[结果解释](WSP_SPEECH_RESULTS.zh.md)区分各层证据。真实完整 checkpoint 的[独立绑定审查](WSP_SPEECH_BINDING_REVIEW.zh.md)、[回放收据](WSP_SPEECH_REPLAY_EXECUTION.json)、[44 件参数身份](WSP_SPEECH_PARAMETER_IDENTITY_AUDIT.json)与[冻结文件清单](WSP_SPEECH_REPLAY_FILES.json)分别保存。
+
+另外推导了一个明确的实数特例：若固定有效特征可达盒内逐坐标最优 logits，逐列伪逆可以同时最小化每条语音的原 MSE，从而全局最大化原训练 F/U；带线性保留条件时使用标准正交的保护零空间。其范围、最小范数性质及有限精度限制见 [WSP_EXACT_SLAB_SOLUTION.zh.md](WSP_EXACT_SLAB_SOLUTION.zh.md)。该命题不改变已冻结 v1，也没有运行第三个拟合臂。
+
+随后只解码冻结的 train_H，以精确整数提升和唯一预声明素数65521检查 X=[H,1] 的实数行秩。高斯与独立 Faddeev–LeVerrier 两法得到同一个非零64阶子式模值5249，确认存储 binary64 X 满行秩；其任意 mask 行子集均满行秩。因此上述命题无附加保护约束时的实数可达性已在本批数据上成立。本次没有读取 targets、拟合、评分或修改参数。[完整推导和结果](WSP_SPEECH_RANK.zh.md)、[原始结果](WSP_SPEECH_RANK_RESULT.json)、[执行收据](WSP_SPEECH_RANK_RECEIPT.json)
+
+满行秩针对已存储数值，不证明舍入前理想网络特征满秩、FP64 求解稳定或留出有效。64×65 的 X 仅留下1维核；对全部64行，两个独立线性保留约束已使可行参数维数不足以任意实现64维响应。保护条件和参数预算仍必须单独验证。
+
 ## 6. Blocker 的实际状态
 
 | 工作 | 本轮状态 | 下一项可检查的完成标准 |
@@ -182,8 +211,8 @@ ROG 的 55 项检查通过。7,003 个独立评价时间点下，Q4 与同状态
 | 区间初态与固定 Plan 跨段续算 | 已实现，本地与 Colab 各 94 项及独立控制通过 | 一般闭环反馈、相关性保留、更大预算及原生部署 |
 | 统一 HCSN 网络合同 | 明确建模条件并映射现有实现 | 选定一个完整可执行对象，串联观察、时间、reset、反馈、读出与费用 |
 | 固定外部计划的方向梯度 | 实数敏感度误差已推导，本地与 Colab 各 133 项数值资格通过 | 浮点梯度包络、autograd、闭环反馈、移动边界与退化根 |
-| 真实解码器凸编辑域 | 保存输出/目标诊断、原模型精确回放及同代 H/Z 缓存已完成 | 按冻结 slab/射线协议执行真实末层拟合与强基线比较 |
-| 权重编程替代 BP 的普遍优势 | 未闭合 | 同信息、同可调支持、同保留目标的独立质量/总费用比较 |
+| 真实解码器凸编辑域 | 同代 H/Z、真实 ridge/GD 拟合、原 NDU 重评与完整模型回放已完成 | 严格浮点目标界、简单基线之外的质量、独立确认数据 |
+| 权重编程替代 BP 的普遍优势 | 固定末层无 BP 拟合已实测；零输出仍赢开发集 | 新独立任务中同信息、同支持、同目标的质量与完整费用优势 |
 | Cell/全模态基础模型优势 | 未闭合 | 学到的表示、真实任务、强基线、独立留出和扩展规律 |
 | HIA 全链执行 | 本轮没有新增原生全链资格 | 浮点/整数范围、完整缓冲区和循环、状态迁移、真实设备结果 |
 | GitHub main 集成 | 由必需检查决定 | CI required 与 Architecture required 成功后实际合并 |

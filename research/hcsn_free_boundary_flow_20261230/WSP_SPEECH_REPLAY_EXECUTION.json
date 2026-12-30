@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.wsp.two-candidate-real-replay-execution.v1",
+  "script": {
+    "file": "research/hcsn_free_boundary_flow_20261230/NDU_SPEECH_CANDIDATE_REPLAY.py",
+    "bytes": 21675,
+    "lines": 312,
+    "sha256": "cac77bbb53af767c0d9170a5398340d282b265fe4cabb7e25ff202cd6a670c1d"
+  },
+  "reviewed_runner_sha256": "78b8b4df185d36c9b7972cd69befaca5809c6ed3487bfeb9cbb586d083312fd1",
+  "reviewed_machine_protocol_sha256": "d8e3c5002c889a2c29373edc47b57c5140a3ebba9049f33cd9c0d3347c80cb40",
+  "reviewed_theory_protocol_sha256": "45d680fb649544ca866d704440e2ad99f19f3a292394f7a11a90348e4aef9aa7",
+  "jobs": [
+    {
+      "arm": "ridge",
+      "host_alias": "ROG",
+      "job_id": "1a2c638f8e7-49c7-1fd94",
+      "created_unix_ms": 1798621952231,
+      "status_at_unix_ms": 1798621954380,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "cancelled": false,
+      "timed_out": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 7685,
+          "stored": 7685
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "actual_forward_batches": 24,
+      "actual_forward_examples": 192,
+      "original_NDU_root_calls": 6,
+      "original_scalar_iterations": 480,
+      "total_cpu_seconds": 0.83802198,
+      "total_wall_seconds": 1.178689590000431,
+      "private_checkpoint": {
+        "bytes": 2842143,
+        "file": "candidate.CURRENT.pt",
+        "sha256": "7ebcbe0ec6b62e0881ad5809248b1dd9514e385acfcf7f3da9490ef97f819d7c"
+      },
+      "private_checkpoint_manifest": {
+        "bytes": 16584,
+        "file": "candidate.manifest.json",
+        "sha256": "ffcfb3bdd181fff51ff8c9e6b5b59c96a9282700439ead15f40deebcb991b8be"
+      },
+      "private_output_alias": "WSP_REAL_REPLAY_RIDGE",
+      "on_disk_artifact_hashes_independently_verified": true
+    },
+    {
+      "arm": "gd",
+      "host_alias": "ROG",
+      "job_id": "1a2c639032c-49c7-1fd99",
+      "created_unix_ms": 1798621954860,
+      "status_at_unix_ms": 1798621957143,
+      "state": "succeeded",
+      "exit_code": 0,
+      "automatic_retry": false,
+      "cancelled": false,
+      "timed_out": false,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 7683,
+          "stored": 7683
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "actual_forward_batches": 24,
+      "actual_forward_examples": 192,
+      "original_NDU_root_calls": 6,
+      "original_scalar_iterations": 480,
+      "total_cpu_seconds": 0.869520357,
+      "total_wall_seconds": 1.3386471900012111,
+      "private_checkpoint": {
+        "bytes": 2842143,
+        "file": "candidate.CURRENT.pt",
+        "sha256": "fc77fa2cca3d8c358efca1c79ae1033cf06920b72f3acf58d2d61f12e3bc58b6"
+      },
+      "private_checkpoint_manifest": {
+        "bytes": 16577,
+        "file": "candidate.manifest.json",
+        "sha256": "94f5c38d6f7f71c7a39c48e130384fd8041094b5fdf1400a0ed5cd07523fceb2"
+      },
+      "private_output_alias": "WSP_REAL_REPLAY_GD",
+      "on_disk_artifact_hashes_independently_verified": true
+    }
+  ],
+  "total_actual_forward_batches": 48,
+  "total_actual_forward_examples": 384,
+  "total_original_NDU_root_calls": 12,
+  "total_original_scalar_iterations": 960,
+  "backward_calls": 0,
+  "new_optimization_steps": 0,
+  "source_checkpoint_writes": 0,
+  "production_replacements": 0,
+  "predeclared_gates": {
+    "prediction_and_per_example_MSE_max_abs": 1e-12,
+    "original_F_U_max_abs": 2e-12,
+    "nonzero_edit_training_delta_F_minimum": 8e-12,
+    "nonzero_edit_training_delta_U_minimum": 0,
+    "post_cast_valid_train_slab": "log(2)/2-2^-20",
+    "other_parameter_tensor_hashes_unchanged": 42
+  },
+  "observed": {
+    "all_six_prediction_max_abs_errors": 0,
+    "all_six_per_example_MSE_max_abs_errors": 0,
+    "all_six_original_F_U_max_abs_errors": 0,
+    "all_six_hidden_feature_arrays_exactly_match": true,
+    "source_CURRENT_hash_unchanged": true
+  },
+  "numerical_scope": "Original Torch NDU was independently called on actual full-model and cached-reference MSE. U equality was not only inferred from MSE equality. Floating-point checks do not establish outward-rounded full-budget proofs.",
+  "privacy": {
+    "private_absolute_paths": false,
+    "private_parameter_values": false,
+    "private_prediction_tensors": false,
+    "public_identity_hashes_and_aggregates_only": true
+  }
+}
