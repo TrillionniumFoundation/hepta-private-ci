@@ -45,7 +45,7 @@ impl Fixture {
             digest: store.authority_frontier_digest().await?,
         };
         store.pool.close().await;
-        write_private_atomic(&checkpoint, OWNER, initial)?;
+        write_private_atomic(&checkpoint, OWNER, initial, &FileCheckpointBarrier)?;
         Ok(Self {
             _root: root,
             database,
