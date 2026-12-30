@@ -79,3 +79,7 @@ V2 publication 在仅有一个 artifact 前驱时投影为 V1 `Some(parent)`；�
 Memory 的 grant 在 `now >= expires` 时失效，时间为 Unix seconds；artifact manifest/CURRENT 的既有接口使用其原有 host 时间与边界条件。本轮按 NativeMilliseconds 转换后调用原 Memory 不透明对象的方法，不全局改变比较运算符，也不让逻辑 Fixed fixture 时间冒充 Unix 毫秒。[Memory 时间语义](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e9920642b2f2acb6fed9d1dcb1d0e13771635294/codex-rs/hepta-memory/src/shared_experience.rs#L110)
 
 860 修复真实 writer 等待后的过期检查；47b 修复 HCSN CURRENT 文件读取后的新时间重验及输出前检查。二者不证明跨 owner 的原子性：Memory revalidation 完成后发生的新撤回，仍需真实 FinalUse 协议处理。数值输出继续 DENY_ALL，也没有获得外部执行或生产采用权限。精确测试范围、状态和日志见同目录的有效窗口报告。
+
+## 6. 后续确认的 terminal 消费遗漏
+
+沿原 terminal consumer 的进一步检查确认，签名 CURRENT 不能替代当前 V2 dataset 准入，多 artifact 前驱也存在相同兼容投影限制。独立后继 `128eb928cdb17bad8c5a3d6ae1020a68f2ef0a6f` 已补实际 owner 检查与三项 Native dispatch 回归，仍保留测试待执行状态。详见 [TERMINAL_CURRENT_ADMISSION.zh-CN.md](TERMINAL_CURRENT_ADMISSION.zh-CN.md) 与其独立 evidence JSON；此前 860/47b 的格式观察仍保持原固定源码范围。
