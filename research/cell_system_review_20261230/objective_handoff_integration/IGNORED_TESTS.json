@@ -1,0 +1,74 @@
+{
+  "stage": "phase3 and phase4 original default profile",
+  "observed_nextest_summary": "525 tests run: 525 passed (2 slow), 6 skipped",
+  "record_sha256": "06b212fcd7994b67763670c32e29d076a65b89eb7945145234dbf79b9d47e4db",
+  "evidence_boundary": "Phase3 raw nextest log reported six skips. Phase4 kept these source declarations and default features unchanged; its three compiled test binaries independently returned these exact six names with --list --ignored. This lists tests and executes none of them.",
+  "tests": [
+    {
+      "package": "codex-hepta-agentd",
+      "name": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "source_path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "attribute_line": 283,
+      "function_line": 285,
+      "ignore_reason_verbatim": "requires the explicit qualification-cognitive-write profile; local-development keeps remember/correct/forget disabled",
+      "source_sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "two_real_agentd_app_servers_never_cross_recall",
+      "source_path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "attribute_line": 970,
+      "function_line": 972,
+      "ignore_reason_verbatim": "requires the explicit qualification-cognitive-write profile; default/local binary keeps cognitive writes disabled",
+      "source_sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "real_agentd_loopback_provider_read_only_smoke",
+      "source_path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "attribute_line": 857,
+      "function_line": 858,
+      "ignore_reason_verbatim": "set HEPTA_LOCAL_PROVIDER_BASE_URL and HEPTA_LOCAL_PROVIDER_MODEL for a loopback model smoke",
+      "source_sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "source_path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "attribute_line": 903,
+      "function_line": 904,
+      "ignore_reason_verbatim": "set HEPTA_EXTERNAL_CODEX_AUTH_JSON to run the bounded GPT-5.3 Spark provider smoke",
+      "source_sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "optional_module_process_entrypoint",
+      "source_path": "codex-rs/hepta-agentd/tests/optional_module_restart.rs",
+      "attribute_line": 446,
+      "function_line": 447,
+      "ignore_reason_verbatim": "subprocess entrypoint; invoked by the parent regression with exact arguments",
+      "source_sha256": "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "durable_owner_history_and_concurrent_training_profile",
+      "source_path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+      "attribute_line": 299,
+      "function_line": 300,
+      "ignore_reason_verbatim": "explicit local-host history/concurrent training profile, not an SLO",
+      "source_sha256": "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5"
+    }
+  ],
+  "actual_compiled_readback": {
+    "record": "../numeric_head_integration/validation/PHASE4_SUMMARY_V1.json",
+    "sha256": "faf1c3dfc68a34bafdfa372203e5769428ab474b7ba858984adf9c7fa55e5cfe",
+    "binary_count": 3,
+    "test_count": 6,
+    "test_execution_count": 0,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  }
+}

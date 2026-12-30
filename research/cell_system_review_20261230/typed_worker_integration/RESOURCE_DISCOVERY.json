@@ -1,0 +1,222 @@
+{
+  "observed_date": "2026-12-30",
+  "host": "rog",
+  "host_health": {
+    "reachable": true,
+    "authenticated": true,
+    "ssh_roundtrip_ms": 12.617667
+  },
+  "inventory_job": "1a2c6923654-49c7-20f6e",
+  "source_preflight_job": "1a2c6931d1e-49c7-20fa4",
+  "old_source": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/source",
+  "old_head": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "old_target_bytes": 7104729088,
+  "observed_free_filesystem_bytes": 60330774528,
+  "observed_mem_available_kib": 33418672,
+  "target_baseline_object_in_old_repo": true,
+  "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+  "observed_loadavg": "5.34 4.07 3.96",
+  "commands_found": [
+    "rustc",
+    "cargo",
+    "just",
+    "cargo-nextest",
+    "git"
+  ],
+  "commands_not_on_path": [
+    "hepta",
+    "heptaruntime",
+    "hepta-runtime",
+    "kaggle"
+  ],
+  "cloud_scope": "No Colab/Kaggle callable in current h tool catalog or host aliases and no cloud execution receipt in this task. This is not proof that no cloud provider exists elsewhere.",
+  "new_task_root": "/home/qian-qi/hepta-cell-main-0a2c-20261230",
+  "preparation_attempts": [
+    {
+      "job": "1a2c696501f-49c7-21045",
+      "key": "cell-0a2c-typed-worker-20261230-prepare-v1",
+      "result": "failed before source clone; local upload-pack could not fetch a missing promisor object"
+    },
+    {
+      "job": "1a2c6982a7e-49c7-210c0",
+      "key": "cell-0a2c-typed-worker-20261230-prepare-v2",
+      "result": "succeeded, exit 0; exact baseline plus seven-file port installed; isolated target and cargo-home copied without writing original task"
+    }
+  ],
+  "preparation_record_sha256": "03b178b148aad420e4cd2d3325bca2844c03ae1c613e82c9cd70e66e17ce2eb2",
+  "validation_attempts": [
+    {
+      "job": "1a2c69e3394-49c7-211ee",
+      "key": "cell-0a2c-typed-worker-20261230-qualification-v1",
+      "record": "PHASE2_VALIDATION.json",
+      "exit_code": 101,
+      "result": "failed before compilation: crates.io log index transfer timeout"
+    },
+    {
+      "job": "1a2c6a20ff5-49c7-212c9",
+      "key": "cell-0a2c-typed-worker-20261230-qualification-v2-offline",
+      "record": "PHASE2_VALIDATION_V2.json",
+      "exit_code": 101,
+      "result": "failed before compilation: log absent from copied registry index; original global cache also lacked this index"
+    },
+    {
+      "job": "1a2c6a4d2f6-49c7-21373",
+      "key": "cell-0a2c-typed-worker-20261230-qualification-v3-transport",
+      "record": "PHASE2_VALIDATION_V3.json",
+      "result": "failed before compilation: heck official index transfer returned no bytes for 120 seconds; Cargo populated some other index records",
+      "exit_code": 101
+    }
+  ],
+  "build_limits": {
+    "cargo_build_jobs": 4,
+    "nice": 10
+  },
+  "crate_index_direct_check": {
+    "url": "https://index.crates.io/3/l/log",
+    "http_status": 200,
+    "bytes": 69403,
+    "seconds": 9.082110520990682,
+    "job": "1a2c6a31489-49c7-21309"
+  },
+  "tool_versions": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "just": "1.58.0",
+    "nextest": "0.9.154 (9849ad241 2026-12-14)"
+  },
+  "archive_cache_recovery": {
+    "job": "1a2c6ad5cd1-49c7-21566",
+    "exit_code": 0,
+    "source": "/home/qian-qi/hepta-cell-rsi-0cac303a-20261229/continuation_cargo_deny_019_v1/cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f",
+    "record": "ARCHIVE_CACHE_RESTORE.json",
+    "copied_and_checksum_verified": 701,
+    "copied_bytes": 189436968,
+    "already_present": 604,
+    "unavailable": 0,
+    "original_source_modified": false
+  },
+  "official_index_recovery": {
+    "job": "1a2c6ad0ada-49c7-21551",
+    "key": "cell-0a2c-typed-worker-20261230-official-index-restore-v1",
+    "driver_sha256": "f0b92ef0cf124d2cc3ce3f95b230c3e6d33272d5d92f76f9d5d2710b50aaf1e0",
+    "record": "registry-index-restoration/RESULT.json",
+    "parallel_requests": 4,
+    "status": "succeeded",
+    "scope": "Official raw response preserved; every locked version/checksum checked; only task-private Cargo sparse cache populated; package selection/build still real Cargo --locked --offline",
+    "exit_code": 0,
+    "package_names": 1155,
+    "existing_verified": 270,
+    "restored_verified": 885,
+    "failed": 0,
+    "raw_bytes": 610184,
+    "raw_sha256": "2c2061a26fc446ebd072d7075c39c3d650b41fcefff843b85c2a6670f1f6ab5d",
+    "gzip_bytes": 175411,
+    "gzip_sha256": "9c6278fcc50e8a5c6b04a6c37f0d36228b5b69a27707706ea839dd58b71882ab",
+    "gzip_mtime": 0
+  },
+  "phase2_v4_driver": {
+    "path": "qualify_phase2_v4.py",
+    "sha256": "bd7b39b763da14e42eb775d2d1257c43ec7c7f5a83bbb2d36f931dd300ad9e51",
+    "status": "completed",
+    "order": [
+      "neuron full package",
+      "exact frozen source codex CLI build",
+      "worker full package"
+    ],
+    "job": "1a2c6b67b41-49c7-21791",
+    "key": "cell-0a2c-typed-worker-20261230-qualification-v4-locked-offline",
+    "exit_code": 0,
+    "neuron_tests": 395,
+    "worker_tests": 191,
+    "skipped": 0,
+    "source_unchanged_after_tests": true,
+    "record_sha256": "58b7eaacb6d8fcdb6b8a9d0f278a11e71e5f6b33f0a53becb6781e7bc6eb2bfa"
+  },
+  "phase3_payload": {
+    "path": "PHASE3_PAYLOAD.json",
+    "sha256": "9f3ab3f91a1b935c41ea495fa21022f6f19c46552bcf66cc5370b593c3c068f3",
+    "bytes": 58600,
+    "source_files": 9,
+    "status": "completed; source stage unchanged after tests",
+    "job": "1a2c6c7205f-49c7-21af7",
+    "key": "cell-0a2c-objective-handoff-20261230-qualification-v1",
+    "combined_source_files": 16,
+    "test_packages": [
+      "codex-hepta-agentd",
+      "codex-hepta-infer-worker-host"
+    ],
+    "passed_by_package": {
+      "codex-hepta-agentd": 334,
+      "codex-hepta-infer-worker-host": 191
+    },
+    "ignored": 6,
+    "record_sha256": "06b212fcd7994b67763670c32e29d076a65b89eb7945145234dbf79b9d47e4db"
+  },
+  "phase2_cli": {
+    "bytes": 1458361728,
+    "sha256": "f69b559249e3071964c1373b1c89db62e473e6f4ec701950a3465cd4f640056a",
+    "built_from_frozen_source": true,
+    "profile": "default dev"
+  },
+  "phase2_evidence": {
+    "manifest_sha256": "f0ed03460a3974d38fa7c94c7c340732457ade60db11d92f863a7aa46ac64b5c",
+    "files_including_manifest": 24,
+    "stored_file_bytes": 806468,
+    "transfer_bundle_bytes": 297774,
+    "transfer_bundle_sha256": "66685d22c3bb244dcac3e18ccdbbb35a45906c5a8270259d6f2f2ef459b0aab3",
+    "all_raw_logs_preserved": true,
+    "compression_rule": "files over 500 KiB: gzip mtime=0; raw/stored sizes and SHA verified"
+  },
+  "phase2_incremental_cleanup": {
+    "job": "1a2c6c60df7-49c7-21aab",
+    "exit_code": 0,
+    "only_directory": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/incremental",
+    "after_stage_terminal_and_evidence_archived": true,
+    "available_before_bytes": 4977393664,
+    "available_after_bytes": 21585551360,
+    "deps_cli_test_binaries_preserved": true
+  },
+  "phase4_qualification": {
+    "job": "1a2c6db6179-49c7-21dee",
+    "key": "cell-0a2c-numeric-head-20261230-qualification-v1-locked-offline",
+    "exit_code": 0,
+    "source_files": 31,
+    "passed_by_package": {
+      "codex-hepta-neuron": 410,
+      "codex-hepta-intelligence": 118,
+      "codex-hepta-agentd": 334,
+      "codex-hepta-infer-worker-host": 191
+    },
+    "ignored": 6,
+    "new_original_numeric_tests_observed_passed": 30,
+    "record_sha256": "8034c44071ac7db0740a8f020104cf87f9d0ed36f0404a3dcaff899d57933e2d",
+    "summary_sha256": "faf1c3dfc68a34bafdfa372203e5769428ab474b7ba858984adf9c7fa55e5cfe",
+    "source_unchanged": true,
+    "scope": "Four complete selected packages in original workspace/default profile; not the entire workspace test matrix"
+  },
+  "final_fix_fmt": {
+    "job": "1a2c6e472c1-49c7-21fb5",
+    "scoped_fix_exit_code": 0,
+    "fmt_exit_code": 0,
+    "unrelated_baseline_method_reference_fixes_restored": 2,
+    "reconciliation_job": "1a2c6e9900a-49c7-220b9",
+    "reconciliation_sha256": "c77b39611792e883fe978af4e5603f2c91651b2acc520abdebdd8070fa6cd8ea",
+    "final_31_source_files_identical_to_tested_bytes": true,
+    "tests_after_fix_fmt": 0,
+    "observed_warning_headers": 106,
+    "unique_warning_messages": 57,
+    "warning_count_qualification": "Headers may be repeated across targets; not distinct defects"
+  },
+  "final_target_cleanup": {
+    "job": "1a2c6eda53e-49c7-2219e",
+    "exit_code": 0,
+    "record": "resource_evidence/FINAL_BUILD_TARGET_CLEANUP.json",
+    "record_sha256": "28b6e784238dac5ae525338ce2d385e2223d3d6bfe66dbd219ee7cce2195d925",
+    "allocated_bytes_removed": 27291004928,
+    "filesystem_available_bytes_before": 41959665664,
+    "filesystem_available_bytes_after": 69250523136,
+    "removed_only": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target",
+    "target_exists_after": false,
+    "source_and_cargo_cache_preserved": true
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "stage": "phase2-base76-typed-worker-seven-file-port",
+  "base": "76c27c9f4eaaef35b37c26a02ce45646fe375446",
+  "port_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "before_sha256": "dc04f61f74b83d17895adc41dd9aa7eaec2d13ef339b1796ec8e72166823c2e3",
+      "after_sha256": "49401bf94629abf1950a00674d1ff7b50ae4b6bfcf9a5b3446385e32c0c6fff1",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs",
+      "before_sha256": "02d93aa2801fe4418ff820f7205b1b6dbd74497c5fcc93ca78134a085b91c111",
+      "after_sha256": "24bbb83d5800d64880e09a95aacbfb8f8b1975769af7ba91086951982c22d9aa",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
+      "before_sha256": "af2354176eec01a0e07cb4805c9bd971f33122d2da4f8471cfc6526927bdca37",
+      "after_sha256": "ab935d968643015a842a5a0db10dcb5c6ed02f8604516cd9af724a7c208520a1",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+      "before_sha256": "3277d7f58aae29ec6760b6aeb043167c354945c3738ad47473b4b914207117ec",
+      "after_sha256": "94e23d0b1751f22f7bc6c9a66100a059f327eb7810daeb7de1442cd6f0b25165",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "c3c0de6830f30562faae47834c61e8fc39e1e17992570effd0f56b1dff6b9078",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "3423ffb7231655b3af8a9522626199e426a5a45dcb9f993841a88dc692affae7",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+      "before_sha256": "1c18c6f689497c09bee273eb7f22788f1bc001d413d7562d0ddd1cd387802993",
+      "after_sha256": "405d9dafe04336346722c0d36bf6cc69e867c897a35e69f01a468c7d977cfd48",
+      "donor_commit": "147d79f7aa3ddd941b7630b6aea95f3ec3555935"
+    }
+  ],
+  "git_status_before": " M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_input_v1.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_process_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_typed_tests.rs\n",
+  "workspace_configuration_sha256": {
+    "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+    "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+    "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+    "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+    "scripts/format.py": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+    "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+    "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+  },
+  "tool_versions": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "just": "just 1.58.0",
+    "nextest": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu"
+  },
+  "cargo_target_dir": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target",
+  "cargo_home": "/home/qian-qi/hepta-cell-main-0a2c-20261230/cargo-home",
+  "cargo_build_jobs": 4,
+  "feature_selection": "Cargo defaults; no manifest or lock projection",
+  "nextest_profile": "local (just test repository default)",
+  "runs": [
+    {
+      "label": "neuron-full",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs",
+      "log": "/home/qian-qi/hepta-cell-main-0a2c-20261230/neuron-full-transport-retry.log",
+      "start_unix": 1798629021.6694415,
+      "status": "failed",
+      "end_unix": 1798629144.4591246,
+      "exit_code": 101,
+      "log_sha256": "6baa4861907cfe31064082f9ea346bf6da44b7345f3b751b4aa06048d0686e49",
+      "log_size": 1255
+    }
+  ],
+  "cargo_transport": {
+    "CARGO_HTTP_MULTIPLEXING": "false",
+    "CARGO_HTTP_TIMEOUT": "120",
+    "CARGO_HTTP_LOW_SPEED_LIMIT": "1",
+    "CARGO_NET_RETRY": "2"
+  }
+}

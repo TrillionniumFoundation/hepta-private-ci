@@ -1,0 +1,22 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Updating crates.io index
+error: failed to get `heck` as a dependency of package `strum_macros v0.28.0`
+    ... which satisfies dependency `strum_macros = "^0.28.0"` (locked to 0.28.0) of package `codex-app-server-protocol v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/app-server-protocol)`
+    ... which satisfies path dependency `codex-app-server-protocol` (locked to 0.0.0) of package `codex-analytics v0.0.0 (/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/analytics)`
+
+Caused by:
+  failed to load source for dependency `heck`
+
+Caused by:
+  unable to update registry `crates-io`
+
+Caused by:
+  download of he/ck/heck failed
+
+Caused by:
+  curl failed
+
+Caused by:
+  [28] Timeout was reached (Operation timed out after 120001 milliseconds with 0 bytes received)
+error: command `/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test '--manifest-path=/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-neuron' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101
