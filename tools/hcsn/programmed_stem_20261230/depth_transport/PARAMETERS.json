@@ -1,0 +1,26 @@
+{
+  "version": "hepta.intent.depth.prefix.q48.v1",
+  "prior": {
+    "tier_circuit/circuit.py": "9b76ef978c5ac1a10bfbf5e8c18219ac724c6d8445190eb9b5ae3552c97882d5",
+    "tier_circuit/PARAMETERS.json": "548db7180e1d54e502a4d4c6b069bb61bde85e6e39dd4ce7e502bf5078ab1d98",
+    "tier_circuit/SMOKE.json": "7c58f771f76eb7b1b1d7fdc31813ed8f54b7bec21fda94b9442449aa997d5bd4",
+    "tier_circuit/0.1B.json": "ff3861e7e44ea815272a5ac65abb433700d47da617353903326d2e7decaec47d",
+    "tier_intent/compile.py": "0f4a0b2ec05b89cab29d466ecc342e7e526b7506517c79bd866c947393a7d0e4",
+    "tier_intent/run.py": "4ad17945200464ecb2c33cdfe2901f8e245118dd01de4c4c5da90daf2f196b4c",
+    "tier_check/audit.py": "2b85e83a9aa27c4e712315125d32104039eec42a0f05ff5867f3b4cba6071b31",
+    "hia_theta.py": "f67fe08b53e875d30ea919b33634603a19daf5479293f7d3fd4b9ec586daa1e7"
+  },
+  "presets": {"smoke": [64, 1, 1], "0.1B": [1024, 12, 24]},
+  "controls": ["prefix", "original", "uniform", "write_off", "read_off", "mismatch", "reset_context"],
+  "primary": "prefix",
+  "primary_read_gain": "N/j",
+  "uniform_read_gain": "2*N/(N+1)",
+  "original_read_gain": "1",
+  "shared_tail": "0.001*(I-BB^T-UU^T)*C^T[7:,:]",
+  "numeric": {"smoke_max_token_error": 0.0001, "0.1B_max_token_error": 0.001, "inputs": "F32 / 16", "projected": "F64", "theta": "Q48", "limit": 512},
+  "data": "seven frozen validation files only",
+  "columns": ["AddToPlaylist", "BookRestaurant", "GetWeather", "PlayMusic", "RateBook", "SearchCreativeWork", "SearchScreeningEvent"],
+  "active_threshold": 1e-10,
+  "zero_score": 0,
+  "external_projection": "unprotected parent only"
+}
