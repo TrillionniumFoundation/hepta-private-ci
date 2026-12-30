@@ -290,14 +290,22 @@ fn reconcile_failed_recovery_candidate(
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active
     // generation. A later trusted recovery ceremony must reconcile it.
-    let active = resolve_active_database_path(root).ok();
-    if active.as_deref() == Some(candidate) {
-        return CognitiveRecoveryError::Indeterminate(format!(
-            "active generation publication became ambiguous after pointer rename: {error}"
-        ));
+    match resolve_active_database_path(root) {
+        Ok(active) if active.as_path() == candidate => CognitiveRecoveryError::Indeterminate(
+            format!("active generation publication became ambiguous after pointer rename: {error}"),
+        ),
+        Ok(_) => {
+            cleanup_recovery_candidate(candidate);
+            error
+        }
+        Err(observation) => {
+            // Failed inspection is not evidence that the generation is inactive.
+            // Retain the complete candidate and both errors for host reconciliation.
+            CognitiveRecoveryError::Indeterminate(format!(
+                "cannot determine whether recovered generation is active; recovery error: {error}; active-pointer observation error: {observation}"
+            ))
+        }
     }
-    cleanup_recovery_candidate(candidate);
-    error
 }
 
 fn cleanup_candidate_sidecars(path: &std::path::Path) -> Result<(), CognitiveRecoveryError> {

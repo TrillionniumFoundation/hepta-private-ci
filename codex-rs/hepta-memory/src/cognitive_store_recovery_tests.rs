@@ -638,3 +638,105 @@ impl MetadataImage {
         }
     }
 }
+
+#[cfg(unix)]
+#[tokio::test]
+async fn failed_active_pointer_observation_retains_candidate_and_both_errors() {
+    let temp = TempDir::new().expect("temp");
+    let owner = agent_id(/*suffix*/ 79);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let anchor = store.recovery_anchor().await.expect("current cut");
+    let authority = recovery_authority(&owner);
+    let fence = authority.fencing_token_digest().expect("recovery fence");
+    let original = store.path().to_path_buf();
+    let root = original.parent().expect("cognitive root").to_path_buf();
+    store.close().await;
+
+    let candidate = root.join(recovered_database_filename(&anchor, &fence));
+    std::fs::copy(&original, &candidate).expect("candidate file");
+    protect_database_file(&candidate).expect("private candidate");
+    publish_active_database(&root, &candidate).expect("publish candidate");
+    for suffix in ["-wal", "-shm", "-journal"] {
+        let mut name = candidate.as_os_str().to_os_string();
+        name.push(suffix);
+        std::fs::write(PathBuf::from(name), suffix.as_bytes()).expect("candidate sidecar");
+    }
+    let pointer = root.join(super::super::COGNITIVE_ACTIVE_DB_POINTER);
+    std::fs::write(&pointer, b"invalid-generation\n").expect("pointer observation fault");
+    let observation = resolve_active_database_path(&root).expect_err("unknown active generation");
+    let primary =
+        CognitiveRecoveryError::Unavailable("publication sync failed after rename".to_string());
+    let primary_text = primary.to_string();
+    let observation_text = observation.to_string();
+    let before = capture_recovery_tree(&root);
+
+    let error = reconcile_failed_recovery_candidate(&root, &candidate, primary);
+
+    assert!(
+        matches!(
+            &error,
+            CognitiveRecoveryError::Indeterminate(message)
+                if message.contains(&primary_text) && message.contains(&observation_text)
+        ),
+        "failed inspection must preserve both causes: {error:?}"
+    );
+    assert_eq!(capture_recovery_tree(&root), before);
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn confirmed_inactive_candidate_cleanup_preserves_active_generation_and_error() {
+    let temp = TempDir::new().expect("temp");
+    let owner = agent_id(/*suffix*/ 80);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let anchor = store.recovery_anchor().await.expect("current cut");
+    let authority = recovery_authority(&owner);
+    let fence = authority.fencing_token_digest().expect("recovery fence");
+    let original = store.path().to_path_buf();
+    let root = original.parent().expect("cognitive root").to_path_buf();
+    store.close().await;
+
+    let active = root.join(recovered_database_filename(&anchor, &fence));
+    let other_fence = Sha256Digest::for_bytes(b"inactive-recovery-fence");
+    let candidate = root.join(recovered_database_filename(&anchor, &other_fence));
+    assert_ne!(active, candidate);
+    for path in [&active, &candidate] {
+        std::fs::copy(&original, path).expect("generation file");
+        protect_database_file(path).expect("private generation");
+    }
+    publish_active_database(&root, &active).expect("publish other generation");
+    let mut removed = vec![
+        candidate
+            .file_name()
+            .expect("candidate name")
+            .to_os_string(),
+    ];
+    for suffix in ["-wal", "-shm", "-journal"] {
+        let mut name = candidate.as_os_str().to_os_string();
+        name.push(suffix);
+        let path = PathBuf::from(name);
+        std::fs::write(&path, suffix.as_bytes()).expect("candidate sidecar");
+        removed.push(path.file_name().expect("sidecar name").to_os_string());
+    }
+    let mut expected_entries = capture_recovery_tree(&root).entries;
+    for name in removed {
+        assert!(expected_entries.remove(&name).is_some());
+    }
+
+    let error = reconcile_failed_recovery_candidate(
+        &root,
+        &candidate,
+        CognitiveRecoveryError::AccessDenied("candidate rejected before publication".to_string()),
+    );
+
+    assert!(matches!(
+        error,
+        CognitiveRecoveryError::AccessDenied(message)
+            if message == "candidate rejected before publication"
+    ));
+    assert_eq!(
+        resolve_active_database_path(&root).expect("active generation"),
+        active
+    );
+    assert_eq!(capture_recovery_tree(&root).entries, expected_entries);
+}
