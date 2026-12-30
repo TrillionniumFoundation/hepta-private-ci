@@ -14,6 +14,11 @@ import sys
 LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
+MAIN_ADDENDUM_PATH = "scripts/codespell_main_evidence_addendum.json"
+MAIN_ADDENDUM_DIGEST = (
+    "1e64fcd132b03a6494ed3658f54932ce0b30a502389eff204428876644afd812"
+)
+MAIN_SOURCE_COMMIT = "db55ef2e792dd03a86b890ce6ad3e177fbaa083f"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
 FROZEN_PREFIX = (
     "research/ndu_portfolio_continuation_20261229/continuous_ndu_portfolio_v2"
@@ -259,6 +264,149 @@ def verify_files(root, files):
             raise ValueError(f"reviewed evidence or scanner config changed: {path}")
 
 
+def strict_json(data):
+    def object_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate review or provenance key")
+            result[key] = value
+        return result
+
+    def nonfinite(_):
+        raise ValueError("nonfinite review or provenance number")
+
+    return json.loads(
+        data.decode("utf-8"), object_pairs_hook=object_pairs, parse_constant=nonfinite
+    )
+
+
+def load_main_addendum(data, expected_digest):
+    """Admit only the exact reviewed diagnostics in later immutable main evidence."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main evidence addendum changed")
+    value = strict_json(data)
+    if (
+        value.get("schema") != 1
+        or value.get("review_state") != "task-authorized-frozen-evidence-review"
+        or value.get("source_commit") != MAIN_SOURCE_COMMIT
+        or value.get("scanner_version") != SCANNER_VERSION
+    ):
+        raise ValueError("unreviewed main evidence source or scanner")
+
+    files = {}
+    bindings = set()
+    for row in value["bindings"]:
+        path = canonical_path(row["path"])
+        if (
+            path in files
+            or not HEX40.fullmatch(row["blob"])
+            or not HEX64.fullmatch(row["sha256"])
+            or type(row["bytes"]) is not int
+            or not 0 < row["bytes"] <= 1_000_000
+        ):
+            raise ValueError("invalid main evidence provenance binding")
+        files[path] = row["blob"]
+        bindings.add(path)
+
+    expected = Counter()
+    classifications = Counter()
+    used_bindings = set()
+    for entry in value["entries"]:
+        path = canonical_path(entry["path"])
+        reference = entry["provenance"]
+        if (
+            path in files
+            or not HEX40.fullmatch(entry["blob"])
+            or not HEX64.fullmatch(entry["sha256"])
+            or type(entry["bytes"]) is not int
+            or not 0 < entry["bytes"] <= 4_000_000
+            or reference["path"] not in bindings
+            or type(reference["row_index"]) is not int
+            or reference["row_index"] < 0
+            or reference["path_key"] not in {"path", "relative_path"}
+            or not isinstance(reference["path_value"], str)
+            or not reference["path_value"]
+            or reference["blob_key"] not in {None, "git_blob_sha1"}
+            or not entry["diagnostics"]
+        ):
+            raise ValueError("invalid main evidence entry or provenance reference")
+        files[path] = entry["blob"]
+        used_bindings.add(reference["path"])
+        for item in entry["diagnostics"]:
+            line, digest, count = item["line"], item["diagnostic_sha256"], item["count"]
+            category = item["classification"]
+            key = (path, line, digest)
+            if (
+                type(line) is not int
+                or line < 1
+                or not HEX64.fullmatch(digest)
+                or type(count) is not int
+                or not 1 <= count <= 131
+                or key in expected
+                or category
+                not in {
+                    "citation_url",
+                    "math_variable",
+                    "source_variable",
+                    "encoded_payload",
+                }
+            ):
+                raise ValueError("invalid or duplicate main evidence diagnostic")
+            expected[key] = count
+            classifications[category] += count
+    if (
+        len(bindings) != 7
+        or used_bindings != bindings
+        or len(value["entries"]) != 15
+        or len(files) != 22
+        or sum(expected.values()) != 131
+        or classifications
+        != {
+            "citation_url": 5,
+            "math_variable": 2,
+            "source_variable": 20,
+            "encoded_payload": 104,
+        }
+    ):
+        raise ValueError("main evidence scope must remain 15 files and 131 findings")
+    return value, files, expected
+
+
+def verify_main_bindings(root, value):
+    """Preserve original publication rows as well as checked-out source identities."""
+    documents = {}
+    for binding in value["bindings"]:
+        data = (root / binding["path"]).read_bytes()
+        if (
+            len(data) != binding["bytes"]
+            or hashlib.sha256(data).hexdigest() != binding["sha256"]
+        ):
+            raise ValueError("main evidence provenance bytes changed")
+        documents[binding["path"]] = strict_json(data)
+    for entry in value["entries"]:
+        reference = entry["provenance"]
+        rows = documents[reference["path"]]["files"]
+        if not isinstance(rows, list) or reference["row_index"] >= len(rows):
+            raise ValueError("missing original main evidence provenance row")
+        row = rows[reference["row_index"]]
+        data = (root / entry["path"]).read_bytes()
+        if (
+            not isinstance(row, dict)
+            or row.get(reference["path_key"]) != reference["path_value"]
+            or type(row.get("bytes")) is not int
+            or row.get("bytes") != entry["bytes"]
+            or row.get("sha256") != entry["sha256"]
+            or len(data) != entry["bytes"]
+            or hashlib.sha256(data).hexdigest() != entry["sha256"]
+            or (
+                reference["blob_key"] is not None
+                and row.get(reference["blob_key"]) != entry["blob"]
+            )
+        ):
+            raise ValueError("main evidence source or publication identity mismatch")
+
+
 def parse_output(stdout, stderr, status, expected_warnings=None):
     """Require the complete original scanner output and its independent count."""
     findings = []
@@ -331,12 +479,21 @@ def main():
         if files.keys() & frozen_files.keys():
             raise ValueError("frozen addendum overlaps the original reviewed ledger")
         files.update(frozen_files)
+        main_path = root / MAIN_ADDENDUM_PATH
+        main_addendum, main_files, main_expected = load_main_addendum(
+            main_path.read_bytes(), MAIN_ADDENDUM_DIGEST
+        )
+        main_blob = actual_blob(root, MAIN_ADDENDUM_PATH)
+        if files.keys() & main_files.keys():
+            raise ValueError("main addendum overlaps previously reviewed evidence")
+        files.update(main_files)
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
         files.update({".codespellrc": CONFIG_BLOB, ".codespellignore": IGNORE_BLOB})
         verify_files(root, files)
         verify_frozen_bindings(root, addendum)
+        verify_main_bindings(root, main_addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
             raise ValueError("scanner version changed")
@@ -364,16 +521,22 @@ def main():
             raise ValueError("reviewed ledger changed during scan")
         if actual_blob(root, ADDENDUM_PATH) != addendum_blob:
             raise ValueError("frozen evidence addendum changed during scan")
+        if actual_blob(root, MAIN_ADDENDUM_PATH) != main_blob:
+            raise ValueError("main evidence addendum changed during scan")
         verify_files(root, files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         verify_frozen_bindings(root, addendum)
-        verify_reviewed_findings(findings, expected, frozen_expected)
+        load_main_addendum(main_path.read_bytes(), MAIN_ADDENDUM_DIGEST)
+        verify_main_bindings(root, main_addendum)
+        verify_reviewed_findings(findings, expected + main_expected, frozen_expected)
         print(
             "All 220 reviewed diagnostics match the exact "
             "path, bytes, line, token, suggestion and count ledger. "
             "The separate 4 frozen publication diagnostics also match their "
             "exact source, freeze and manifest bindings. "
+            "The separate 131 main evidence diagnostics match their exact "
+            "15 source files and 7 original provenance records. "
             "No additional spelling diagnostic was accepted."
         )
         return 0
