@@ -6,9 +6,11 @@
 
 **新的对话来源**　[冻结预测与复验](DIALOGUE_RESULT_ZH.md)记录七类首轮 487→699 / 772，64 类 1,150→1,333 / 1,825，查闹钟和查列车两个组退化。七类首轮只覆盖三个不同目标。[第二套评分](dialogue_recheck_ZH.md)复核了样本冲突与换意图风险。随后用三处权重修正做同集回归，保留父本作对照。
 
-**近期审计**　[第一批 3,216 份机器回执](history_records_ZH.md)与源码、文档合计覆盖 16,780 个历史对象。另见[双语草稿的字符边界](card_bound_ZH.md)和[重开后重复投递](CARD_JOURNAL_ZH.md)。
+**近期审计**　继[第一批 3,216 份机器回执](history_records_ZH.md)后，[第二批快照](results/records_7937.json)累计 7,937 份，152,685,318 字节。第 7,733 件第 17 行字符串未闭合，原始 Git 哈希相符，按格式异常保留。加上源码和文档累计覆盖 21,501 个不同历史对象。另见[权重和分片](history_payloads_ZH.md)中的原始读出复算。另见[双语草稿的字符边界](card_bound_ZH.md)和[重开后重复投递](CARD_JOURNAL_ZH.md)。
 
 **下一分区**　[预先登记的对照与结果](DIALOGUE_DEV_RESULT_ZH.md)核实首轮保护策略在同源另一分区的收益。多轮中双状态耦合没有胜过简单请求锁存。另见[单轮参数头](argument_head_ZH.md)、[完整请求计分](argument_score_ZH.md)和[评分前摘要](results/argument_seal.json)。
+
+**从用户原话推断字段**　[单句完整请求](ARGUMENT_RESULT_ZH.md)在两个分区分别命中 62/2,190 和 33/1,370。[逐字复制上界](argument_observable_ZH.md)量化历史可见性的影响。[接口映射与日期](ARGUMENT_FIELD_ZH.md)和[跨轮暂存摘要](results/argument_dialogue_seal.json)用于独立验收。
 
 **任务信息和记忆**　[完整参数的承载上界](dialogue_fields_ZH.md)表明只写类别无法复原服务请求。[弱信号的最短区分路径](dialogue_memory_bound_ZH.md)另给出耦合和去耦合的可检验差异。[离线读出原型](ROLE_STREAM_ZH.md)恢复两个决策头需要的数值。
 

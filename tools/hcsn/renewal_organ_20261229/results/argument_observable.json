@@ -1,0 +1,1894 @@
+{
+  "dev": {
+    "counts": {
+      "calls": 1370,
+      "nonempty": 1259,
+      "users": 24363
+    },
+    "files": 20,
+    "phases": {
+      "first": {
+        "calls": 326,
+        "literal_nonempty": {
+          "current": 93,
+          "dialogue": 93,
+          "users": 93
+        },
+        "nonempty": 235,
+        "users": 2482
+      },
+      "later": {
+        "calls": 1044,
+        "literal_nonempty": {
+          "current": 96,
+          "dialogue": 242,
+          "users": 124
+        },
+        "nonempty": 1024,
+        "users": 21881
+      }
+    },
+    "uids_sha256": "42e2f9c76b050b067108cb2ae57fab86930faae392c9dd123eedbdb701ac9bfe",
+    "views": {
+      "current": {
+        "all": {
+          "also_outside_calls": 257,
+          "calls": 1370,
+          "conflict_calls": 181,
+          "conflict_patterns": 48,
+          "deterministic": {
+            "casefold": 395,
+            "digit_bag": 690,
+            "digit_types": 693,
+            "folded_bag": 452,
+            "literal": 300,
+            "raw_bag": 333
+          },
+          "feasible": {
+            "casefold": 395,
+            "digit_bag": 750,
+            "digit_types": 753,
+            "folded_bag": 452,
+            "literal": 300,
+            "raw_bag": 333
+          },
+          "no_outside_emission_ceiling": 1102,
+          "patterns": 1220,
+          "unavoidable_errors": 133,
+          "unrestricted": 1237
+        },
+        "api": {
+          "Media_2.FindMovies": {
+            "calls": 201,
+            "casefold_nonempty": 95,
+            "digit_bag_deficit_calls": 0,
+            "fields": 329,
+            "literal_nonempty": 47,
+            "nonempty": 201,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_2.FindMovies": {
+            "calls": 178,
+            "casefold_nonempty": 76,
+            "digit_bag_deficit_calls": 0,
+            "fields": 186,
+            "literal_nonempty": 47,
+            "nonempty": 104,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_1.LookupSong": {
+            "calls": 103,
+            "casefold_nonempty": 36,
+            "digit_bag_deficit_calls": 25,
+            "fields": 114,
+            "literal_nonempty": 24,
+            "nonempty": 66,
+            "numeric_calls": 32,
+            "numeric_fields": 32
+          },
+          "Music_1.PlaySong": {
+            "calls": 196,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 0,
+            "fields": 436,
+            "literal_nonempty": 0,
+            "nonempty": 196,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "calls": 346,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 346,
+            "fields": 1730,
+            "literal_nonempty": 0,
+            "nonempty": 346,
+            "numeric_calls": 346,
+            "numeric_fields": 1070
+          },
+          "Weather_1.GetWeather": {
+            "calls": 346,
+            "casefold_nonempty": 77,
+            "digit_bag_deficit_calls": 249,
+            "fields": 595,
+            "literal_nonempty": 71,
+            "nonempty": 346,
+            "numeric_calls": 249,
+            "numeric_fields": 249
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 679,
+            "digit_bag": 2046,
+            "digit_types": 2049,
+            "folded_bag": 802,
+            "literal": 525,
+            "raw_bag": 567
+          },
+          "total": 3390,
+          "with_ascii_digits": 1351
+        },
+        "nonempty": {
+          "also_outside_calls": 236,
+          "calls": 1259,
+          "conflict_calls": 179,
+          "conflict_patterns": 47,
+          "deterministic": {
+            "casefold": 284,
+            "digit_bag": 580,
+            "digit_types": 583,
+            "folded_bag": 341,
+            "literal": 189,
+            "raw_bag": 222
+          },
+          "feasible": {
+            "casefold": 284,
+            "digit_bag": 639,
+            "digit_types": 642,
+            "folded_bag": 341,
+            "literal": 189,
+            "raw_bag": 222
+          },
+          "no_outside_emission_ceiling": 1012,
+          "patterns": 1125,
+          "unavoidable_errors": 132,
+          "unrestricted": 1127
+        }
+      },
+      "dialogue": {
+        "all": {
+          "also_outside_calls": 20,
+          "calls": 1370,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 637,
+            "digit_bag": 856,
+            "digit_types": 889,
+            "folded_bag": 805,
+            "literal": 446,
+            "raw_bag": 614
+          },
+          "feasible": {
+            "casefold": 637,
+            "digit_bag": 856,
+            "digit_types": 889,
+            "folded_bag": 805,
+            "literal": 446,
+            "raw_bag": 614
+          },
+          "no_outside_emission_ceiling": 1350,
+          "patterns": 1356,
+          "unavoidable_errors": 0,
+          "unrestricted": 1370
+        },
+        "api": {
+          "Media_2.FindMovies": {
+            "by_field": {
+              "actors": {
+                "casefold": 63,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 63,
+                "literal": 56,
+                "only_literal_failure": 0,
+                "values": 63,
+                "with_digits": 0
+              },
+              "director": {
+                "casefold": 65,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 65,
+                "literal": 57,
+                "only_literal_failure": 0,
+                "values": 65,
+                "with_digits": 0
+              },
+              "genre": {
+                "casefold": 118,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 185,
+                "literal": 60,
+                "only_literal_failure": 129,
+                "values": 201,
+                "with_digits": 0
+              }
+            },
+            "calls": 201,
+            "casefold_nonempty": 118,
+            "digit_bag_deficit_calls": 0,
+            "fields": 329,
+            "literal_nonempty": 60,
+            "nonempty": 201,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_2.FindMovies": {
+            "by_field": {
+              "director": {
+                "casefold": 56,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 56,
+                "literal": 46,
+                "only_literal_failure": 2,
+                "values": 56,
+                "with_digits": 0
+              },
+              "genre": {
+                "casefold": 43,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 63,
+                "literal": 16,
+                "only_literal_failure": 42,
+                "values": 65,
+                "with_digits": 0
+              },
+              "starring": {
+                "casefold": 65,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 65,
+                "literal": 53,
+                "only_literal_failure": 4,
+                "values": 65,
+                "with_digits": 0
+              }
+            },
+            "calls": 178,
+            "casefold_nonempty": 82,
+            "digit_bag_deficit_calls": 0,
+            "fields": 186,
+            "literal_nonempty": 47,
+            "nonempty": 104,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_1.LookupSong": {
+            "by_field": {
+              "album": {
+                "casefold": 26,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 26,
+                "literal": 20,
+                "only_literal_failure": 1,
+                "values": 26,
+                "with_digits": 0
+              },
+              "artist": {
+                "casefold": 22,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 22,
+                "literal": 21,
+                "only_literal_failure": 0,
+                "values": 22,
+                "with_digits": 0
+              },
+              "genre": {
+                "casefold": 34,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 34,
+                "literal": 15,
+                "only_literal_failure": 12,
+                "values": 34,
+                "with_digits": 0
+              },
+              "year": {
+                "casefold": 9,
+                "digit_bag_deficit": 22,
+                "digit_types_deficit": 22,
+                "folded_bag": 10,
+                "literal": 9,
+                "only_literal_failure": 14,
+                "values": 32,
+                "with_digits": 32
+              }
+            },
+            "calls": 103,
+            "casefold_nonempty": 43,
+            "digit_bag_deficit_calls": 22,
+            "fields": 114,
+            "literal_nonempty": 29,
+            "nonempty": 66,
+            "numeric_calls": 32,
+            "numeric_fields": 32
+          },
+          "Music_1.PlaySong": {
+            "by_field": {
+              "artist": {
+                "casefold": 53,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 53,
+                "literal": 47,
+                "only_literal_failure": 1,
+                "values": 53,
+                "with_digits": 0
+              },
+              "playback_device": {
+                "casefold": 187,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 187,
+                "literal": 119,
+                "only_literal_failure": 46,
+                "values": 187,
+                "with_digits": 0
+              },
+              "song_name": {
+                "casefold": 196,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 196,
+                "literal": 166,
+                "only_literal_failure": 9,
+                "values": 196,
+                "with_digits": 0
+              }
+            },
+            "calls": 196,
+            "casefold_nonempty": 196,
+            "digit_bag_deficit_calls": 0,
+            "fields": 436,
+            "literal_nonempty": 118,
+            "nonempty": 196,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "by_field": {
+              "date": {
+                "casefold": 0,
+                "digit_bag_deficit": 250,
+                "digit_types_deficit": 230,
+                "folded_bag": 78,
+                "literal": 0,
+                "only_literal_failure": 119,
+                "values": 346,
+                "with_digits": 346
+              },
+              "location": {
+                "casefold": 346,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 346,
+                "literal": 311,
+                "only_literal_failure": 0,
+                "values": 346,
+                "with_digits": 0
+              },
+              "number_of_seats": {
+                "casefold": 346,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 346,
+                "literal": 346,
+                "only_literal_failure": 0,
+                "values": 346,
+                "with_digits": 346
+              },
+              "restaurant_name": {
+                "casefold": 346,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 346,
+                "literal": 293,
+                "only_literal_failure": 0,
+                "values": 346,
+                "with_digits": 32
+              },
+              "time": {
+                "casefold": 147,
+                "digit_bag_deficit": 101,
+                "digit_types_deficit": 89,
+                "folded_bag": 236,
+                "literal": 147,
+                "only_literal_failure": 0,
+                "values": 346,
+                "with_digits": 346
+              }
+            },
+            "calls": 346,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 252,
+            "fields": 1730,
+            "literal_nonempty": 0,
+            "nonempty": 346,
+            "numeric_calls": 346,
+            "numeric_fields": 1070
+          },
+          "Weather_1.GetWeather": {
+            "by_field": {
+              "city": {
+                "casefold": 314,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 332,
+                "literal": 287,
+                "only_literal_failure": 16,
+                "values": 346,
+                "with_digits": 0
+              },
+              "date": {
+                "casefold": 0,
+                "digit_bag_deficit": 240,
+                "digit_types_deficit": 225,
+                "folded_bag": 1,
+                "literal": 0,
+                "only_literal_failure": 206,
+                "values": 249,
+                "with_digits": 249
+              }
+            },
+            "calls": 346,
+            "casefold_nonempty": 87,
+            "digit_bag_deficit_calls": 240,
+            "fields": 595,
+            "literal_nonempty": 81,
+            "nonempty": 346,
+            "numeric_calls": 249,
+            "numeric_fields": 249
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 2436,
+            "digit_bag": 2777,
+            "digit_types": 2824,
+            "folded_bag": 2710,
+            "literal": 2069,
+            "raw_bag": 2387
+          },
+          "total": 3390,
+          "with_ascii_digits": 1351
+        },
+        "nonempty": {
+          "also_outside_calls": 0,
+          "calls": 1259,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 526,
+            "digit_bag": 745,
+            "digit_types": 778,
+            "folded_bag": 694,
+            "literal": 335,
+            "raw_bag": 503
+          },
+          "feasible": {
+            "casefold": 526,
+            "digit_bag": 745,
+            "digit_types": 778,
+            "folded_bag": 694,
+            "literal": 335,
+            "raw_bag": 503
+          },
+          "no_outside_emission_ceiling": 1259,
+          "patterns": 1259,
+          "unavoidable_errors": 0,
+          "unrestricted": 1259
+        }
+      },
+      "users": {
+        "all": {
+          "also_outside_calls": 20,
+          "calls": 1370,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 441,
+            "digit_bag": 752,
+            "digit_types": 758,
+            "folded_bag": 680,
+            "literal": 328,
+            "raw_bag": 392
+          },
+          "feasible": {
+            "casefold": 441,
+            "digit_bag": 752,
+            "digit_types": 758,
+            "folded_bag": 680,
+            "literal": 328,
+            "raw_bag": 392
+          },
+          "no_outside_emission_ceiling": 1350,
+          "patterns": 1356,
+          "unavoidable_errors": 0,
+          "unrestricted": 1370
+        },
+        "api": {
+          "Media_2.FindMovies": {
+            "calls": 201,
+            "casefold_nonempty": 118,
+            "digit_bag_deficit_calls": 0,
+            "fields": 329,
+            "literal_nonempty": 60,
+            "nonempty": 201,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_2.FindMovies": {
+            "calls": 178,
+            "casefold_nonempty": 82,
+            "digit_bag_deficit_calls": 0,
+            "fields": 186,
+            "literal_nonempty": 47,
+            "nonempty": 104,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_1.LookupSong": {
+            "calls": 103,
+            "casefold_nonempty": 43,
+            "digit_bag_deficit_calls": 23,
+            "fields": 114,
+            "literal_nonempty": 29,
+            "nonempty": 66,
+            "numeric_calls": 32,
+            "numeric_fields": 32
+          },
+          "Music_1.PlaySong": {
+            "calls": 196,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 0,
+            "fields": 436,
+            "literal_nonempty": 0,
+            "nonempty": 196,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "calls": 346,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 346,
+            "fields": 1730,
+            "literal_nonempty": 0,
+            "nonempty": 346,
+            "numeric_calls": 346,
+            "numeric_fields": 1070
+          },
+          "Weather_1.GetWeather": {
+            "calls": 346,
+            "casefold_nonempty": 87,
+            "digit_bag_deficit_calls": 249,
+            "fields": 595,
+            "literal_nonempty": 81,
+            "nonempty": 346,
+            "numeric_calls": 249,
+            "numeric_fields": 249
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 1524,
+            "digit_bag": 2364,
+            "digit_types": 2387,
+            "folded_bag": 2181,
+            "literal": 1262,
+            "raw_bag": 1497
+          },
+          "total": 3390,
+          "with_ascii_digits": 1351
+        },
+        "nonempty": {
+          "also_outside_calls": 0,
+          "calls": 1259,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 330,
+            "digit_bag": 641,
+            "digit_types": 647,
+            "folded_bag": 569,
+            "literal": 217,
+            "raw_bag": 281
+          },
+          "feasible": {
+            "casefold": 330,
+            "digit_bag": 641,
+            "digit_types": 647,
+            "folded_bag": 569,
+            "literal": 217,
+            "raw_bag": 281
+          },
+          "no_outside_emission_ceiling": 1259,
+          "patterns": 1259,
+          "unavoidable_errors": 0,
+          "unrestricted": 1259
+        }
+      }
+    }
+  },
+  "pooled_without_split_hint": {
+    "current": {
+      "all": {
+        "also_outside_calls": 767,
+        "calls": 3560,
+        "conflict_calls": 615,
+        "conflict_patterns": 139,
+        "deterministic": {
+          "casefold": 1013,
+          "digit_bag": 1805,
+          "digit_types": 1808,
+          "folded_bag": 1149,
+          "literal": 814,
+          "raw_bag": 877
+        },
+        "feasible": {
+          "casefold": 1034,
+          "digit_bag": 2003,
+          "digit_types": 2006,
+          "folded_bag": 1170,
+          "literal": 835,
+          "raw_bag": 898
+        },
+        "no_outside_emission_ceiling": 2777,
+        "patterns": 3062,
+        "unavoidable_errors": 458,
+        "unrestricted": 3102
+      },
+      "api": {
+        "Media_2.FindMovies": {
+          "calls": 201,
+          "casefold_nonempty": 95,
+          "digit_bag_deficit_calls": 0,
+          "fields": 329,
+          "literal_nonempty": 47,
+          "nonempty": 201,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Media_3.FindMovies": {
+          "calls": 343,
+          "casefold_nonempty": 148,
+          "digit_bag_deficit_calls": 0,
+          "fields": 507,
+          "literal_nonempty": 94,
+          "nonempty": 343,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_1.GetTimesForMovie": {
+          "calls": 84,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 84,
+          "fields": 341,
+          "literal_nonempty": 0,
+          "nonempty": 84,
+          "numeric_calls": 84,
+          "numeric_fields": 127
+        },
+        "Movies_2.FindMovies": {
+          "calls": 178,
+          "casefold_nonempty": 76,
+          "digit_bag_deficit_calls": 0,
+          "fields": 186,
+          "literal_nonempty": 47,
+          "nonempty": 104,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_3.FindMovies": {
+          "calls": 277,
+          "casefold_nonempty": 116,
+          "digit_bag_deficit_calls": 0,
+          "fields": 292,
+          "literal_nonempty": 90,
+          "nonempty": 157,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_1.LookupSong": {
+          "calls": 103,
+          "casefold_nonempty": 36,
+          "digit_bag_deficit_calls": 25,
+          "fields": 114,
+          "literal_nonempty": 24,
+          "nonempty": 66,
+          "numeric_calls": 32,
+          "numeric_fields": 32
+        },
+        "Music_1.PlaySong": {
+          "calls": 196,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 0,
+          "fields": 436,
+          "literal_nonempty": 0,
+          "nonempty": 196,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_3.LookupMusic": {
+          "calls": 240,
+          "casefold_nonempty": 89,
+          "digit_bag_deficit_calls": 48,
+          "fields": 292,
+          "literal_nonempty": 67,
+          "nonempty": 147,
+          "numeric_calls": 66,
+          "numeric_fields": 66
+        },
+        "Music_3.PlayMedia": {
+          "calls": 347,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 0,
+          "fields": 873,
+          "literal_nonempty": 0,
+          "nonempty": 347,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Restaurants_2.ReserveRestaurant": {
+          "calls": 835,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 835,
+          "fields": 4175,
+          "literal_nonempty": 0,
+          "nonempty": 835,
+          "numeric_calls": 835,
+          "numeric_fields": 2587
+        },
+        "Weather_1.GetWeather": {
+          "calls": 756,
+          "casefold_nonempty": 150,
+          "digit_bag_deficit_calls": 565,
+          "fields": 1321,
+          "literal_nonempty": 142,
+          "nonempty": 756,
+          "numeric_calls": 565,
+          "numeric_fields": 565
+        }
+      },
+      "fields": {
+        "feasible": {
+          "casefold": 1769,
+          "digit_bag": 5524,
+          "digit_types": 5527,
+          "folded_bag": 2160,
+          "literal": 1460,
+          "raw_bag": 1551
+        },
+        "total": 8866,
+        "with_ascii_digits": 3377
+      },
+      "nonempty": {
+        "also_outside_calls": 700,
+        "calls": 3236,
+        "conflict_calls": 562,
+        "conflict_patterns": 126,
+        "deterministic": {
+          "casefold": 710,
+          "digit_bag": 1503,
+          "digit_types": 1506,
+          "folded_bag": 846,
+          "literal": 511,
+          "raw_bag": 574
+        },
+        "feasible": {
+          "casefold": 710,
+          "digit_bag": 1679,
+          "digit_types": 1682,
+          "folded_bag": 846,
+          "literal": 511,
+          "raw_bag": 574
+        },
+        "no_outside_emission_ceiling": 2522,
+        "patterns": 2795,
+        "unavoidable_errors": 436,
+        "unrestricted": 2800
+      }
+    },
+    "dialogue": {
+      "all": {
+        "also_outside_calls": 66,
+        "calls": 3560,
+        "conflict_calls": 51,
+        "conflict_patterns": 12,
+        "deterministic": {
+          "casefold": 1661,
+          "digit_bag": 2214,
+          "digit_types": 2280,
+          "folded_bag": 2069,
+          "literal": 1185,
+          "raw_bag": 1661
+        },
+        "feasible": {
+          "casefold": 1682,
+          "digit_bag": 2235,
+          "digit_types": 2301,
+          "folded_bag": 2090,
+          "literal": 1206,
+          "raw_bag": 1682
+        },
+        "no_outside_emission_ceiling": 3492,
+        "patterns": 3506,
+        "unavoidable_errors": 21,
+        "unrestricted": 3539
+      },
+      "api": {
+        "Media_2.FindMovies": {
+          "calls": 201,
+          "casefold_nonempty": 118,
+          "digit_bag_deficit_calls": 0,
+          "fields": 329,
+          "literal_nonempty": 60,
+          "nonempty": 201,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Media_3.FindMovies": {
+          "calls": 343,
+          "casefold_nonempty": 187,
+          "digit_bag_deficit_calls": 0,
+          "fields": 507,
+          "literal_nonempty": 116,
+          "nonempty": 343,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_1.GetTimesForMovie": {
+          "calls": 84,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 77,
+          "fields": 341,
+          "literal_nonempty": 0,
+          "nonempty": 84,
+          "numeric_calls": 84,
+          "numeric_fields": 127
+        },
+        "Movies_2.FindMovies": {
+          "calls": 178,
+          "casefold_nonempty": 82,
+          "digit_bag_deficit_calls": 0,
+          "fields": 186,
+          "literal_nonempty": 47,
+          "nonempty": 104,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_3.FindMovies": {
+          "calls": 277,
+          "casefold_nonempty": 118,
+          "digit_bag_deficit_calls": 0,
+          "fields": 292,
+          "literal_nonempty": 91,
+          "nonempty": 157,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_1.LookupSong": {
+          "calls": 103,
+          "casefold_nonempty": 43,
+          "digit_bag_deficit_calls": 22,
+          "fields": 114,
+          "literal_nonempty": 29,
+          "nonempty": 66,
+          "numeric_calls": 32,
+          "numeric_fields": 32
+        },
+        "Music_1.PlaySong": {
+          "calls": 196,
+          "casefold_nonempty": 196,
+          "digit_bag_deficit_calls": 0,
+          "fields": 436,
+          "literal_nonempty": 118,
+          "nonempty": 196,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_3.LookupMusic": {
+          "calls": 240,
+          "casefold_nonempty": 95,
+          "digit_bag_deficit_calls": 45,
+          "fields": 292,
+          "literal_nonempty": 72,
+          "nonempty": 147,
+          "numeric_calls": 66,
+          "numeric_fields": 66
+        },
+        "Music_3.PlayMedia": {
+          "calls": 347,
+          "casefold_nonempty": 347,
+          "digit_bag_deficit_calls": 0,
+          "fields": 873,
+          "literal_nonempty": 185,
+          "nonempty": 347,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Restaurants_2.ReserveRestaurant": {
+          "calls": 835,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 635,
+          "fields": 4175,
+          "literal_nonempty": 0,
+          "nonempty": 835,
+          "numeric_calls": 835,
+          "numeric_fields": 2587
+        },
+        "Weather_1.GetWeather": {
+          "calls": 756,
+          "casefold_nonempty": 172,
+          "digit_bag_deficit_calls": 546,
+          "fields": 1321,
+          "literal_nonempty": 164,
+          "nonempty": 756,
+          "numeric_calls": 565,
+          "numeric_fields": 565
+        }
+      },
+      "fields": {
+        "feasible": {
+          "casefold": 6405,
+          "digit_bag": 7275,
+          "digit_types": 7370,
+          "folded_bag": 7092,
+          "literal": 5622,
+          "raw_bag": 6460
+        },
+        "total": 8866,
+        "with_ascii_digits": 3377
+      },
+      "nonempty": {
+        "also_outside_calls": 0,
+        "calls": 3236,
+        "conflict_calls": 0,
+        "conflict_patterns": 0,
+        "deterministic": {
+          "casefold": 1358,
+          "digit_bag": 1911,
+          "digit_types": 1977,
+          "folded_bag": 1766,
+          "literal": 882,
+          "raw_bag": 1358
+        },
+        "feasible": {
+          "casefold": 1358,
+          "digit_bag": 1911,
+          "digit_types": 1977,
+          "folded_bag": 1766,
+          "literal": 882,
+          "raw_bag": 1358
+        },
+        "no_outside_emission_ceiling": 3236,
+        "patterns": 3236,
+        "unavoidable_errors": 0,
+        "unrestricted": 3236
+      }
+    },
+    "users": {
+      "all": {
+        "also_outside_calls": 66,
+        "calls": 3560,
+        "conflict_calls": 51,
+        "conflict_patterns": 12,
+        "deterministic": {
+          "casefold": 1123,
+          "digit_bag": 1988,
+          "digit_types": 2001,
+          "folded_bag": 1807,
+          "literal": 882,
+          "raw_bag": 1088
+        },
+        "feasible": {
+          "casefold": 1144,
+          "digit_bag": 2009,
+          "digit_types": 2022,
+          "folded_bag": 1828,
+          "literal": 903,
+          "raw_bag": 1109
+        },
+        "no_outside_emission_ceiling": 3492,
+        "patterns": 3506,
+        "unavoidable_errors": 21,
+        "unrestricted": 3539
+      },
+      "api": {
+        "Media_2.FindMovies": {
+          "calls": 201,
+          "casefold_nonempty": 118,
+          "digit_bag_deficit_calls": 0,
+          "fields": 329,
+          "literal_nonempty": 60,
+          "nonempty": 201,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Media_3.FindMovies": {
+          "calls": 343,
+          "casefold_nonempty": 187,
+          "digit_bag_deficit_calls": 0,
+          "fields": 507,
+          "literal_nonempty": 116,
+          "nonempty": 343,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_1.GetTimesForMovie": {
+          "calls": 84,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 84,
+          "fields": 341,
+          "literal_nonempty": 0,
+          "nonempty": 84,
+          "numeric_calls": 84,
+          "numeric_fields": 127
+        },
+        "Movies_2.FindMovies": {
+          "calls": 178,
+          "casefold_nonempty": 82,
+          "digit_bag_deficit_calls": 0,
+          "fields": 186,
+          "literal_nonempty": 47,
+          "nonempty": 104,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Movies_3.FindMovies": {
+          "calls": 277,
+          "casefold_nonempty": 118,
+          "digit_bag_deficit_calls": 0,
+          "fields": 292,
+          "literal_nonempty": 91,
+          "nonempty": 157,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_1.LookupSong": {
+          "calls": 103,
+          "casefold_nonempty": 43,
+          "digit_bag_deficit_calls": 23,
+          "fields": 114,
+          "literal_nonempty": 29,
+          "nonempty": 66,
+          "numeric_calls": 32,
+          "numeric_fields": 32
+        },
+        "Music_1.PlaySong": {
+          "calls": 196,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 0,
+          "fields": 436,
+          "literal_nonempty": 0,
+          "nonempty": 196,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Music_3.LookupMusic": {
+          "calls": 240,
+          "casefold_nonempty": 95,
+          "digit_bag_deficit_calls": 46,
+          "fields": 292,
+          "literal_nonempty": 72,
+          "nonempty": 147,
+          "numeric_calls": 66,
+          "numeric_fields": 66
+        },
+        "Music_3.PlayMedia": {
+          "calls": 347,
+          "casefold_nonempty": 7,
+          "digit_bag_deficit_calls": 0,
+          "fields": 873,
+          "literal_nonempty": 2,
+          "nonempty": 347,
+          "numeric_calls": 0,
+          "numeric_fields": 0
+        },
+        "Restaurants_2.ReserveRestaurant": {
+          "calls": 835,
+          "casefold_nonempty": 0,
+          "digit_bag_deficit_calls": 833,
+          "fields": 4175,
+          "literal_nonempty": 0,
+          "nonempty": 835,
+          "numeric_calls": 835,
+          "numeric_fields": 2587
+        },
+        "Weather_1.GetWeather": {
+          "calls": 756,
+          "casefold_nonempty": 170,
+          "digit_bag_deficit_calls": 565,
+          "fields": 1321,
+          "literal_nonempty": 162,
+          "nonempty": 756,
+          "numeric_calls": 565,
+          "numeric_fields": 565
+        }
+      },
+      "fields": {
+        "feasible": {
+          "casefold": 4194,
+          "digit_bag": 6304,
+          "digit_types": 6358,
+          "folded_bag": 5850,
+          "literal": 3564,
+          "raw_bag": 4271
+        },
+        "total": 8866,
+        "with_ascii_digits": 3377
+      },
+      "nonempty": {
+        "also_outside_calls": 0,
+        "calls": 3236,
+        "conflict_calls": 0,
+        "conflict_patterns": 0,
+        "deterministic": {
+          "casefold": 820,
+          "digit_bag": 1685,
+          "digit_types": 1698,
+          "folded_bag": 1504,
+          "literal": 579,
+          "raw_bag": 785
+        },
+        "feasible": {
+          "casefold": 820,
+          "digit_bag": 1685,
+          "digit_types": 1698,
+          "folded_bag": 1504,
+          "literal": 579,
+          "raw_bag": 785
+        },
+        "no_outside_emission_ceiling": 3236,
+        "patterns": 3236,
+        "unavoidable_errors": 0,
+        "unrestricted": 3236
+      }
+    }
+  },
+  "source": {
+    "commit": "e852981ae34990f4358979625854259302feaa78",
+    "inventory_sha256": "5b6b9d6b9ae38e169d4199dd5006e1c68e629b0daed6ac2fef67ceb884874391",
+    "schema_sha256": {
+      "dev": "8fee8b1211500a4a1fb071765150e3267d20148bcad72a22c04bb1fdcd649366",
+      "test": "0b4af32e01695aec4788681fe6b22fb7ee908907269f5ac7167d01f4c4132bcb"
+    },
+    "schema_verified": true,
+    "scorer_sha256": "74539cf4cc6c77e3ba0760a1a6fb39ebb752fa6efaa792bf2f8c59084d754c8b",
+    "script_sha256": "809d5ebb50363d6cc1d5874c69bcf2ea1e1ade27cc3ca1087fc49b5bc52d04d8",
+    "service_calls_executed": 0
+  },
+  "synthetic": {
+    "checked_functions": 7776,
+    "passed": true
+  },
+  "test": {
+    "counts": {
+      "calls": 2190,
+      "nonempty": 1977,
+      "users": 42297
+    },
+    "files": 34,
+    "phases": {
+      "first": {
+        "calls": 564,
+        "literal_nonempty": {
+          "current": 158,
+          "dialogue": 158,
+          "users": 158
+        },
+        "nonempty": 382,
+        "users": 4201
+      },
+      "later": {
+        "calls": 1626,
+        "literal_nonempty": {
+          "current": 164,
+          "dialogue": 389,
+          "users": 204
+        },
+        "nonempty": 1595,
+        "users": 38096
+      }
+    },
+    "uids_sha256": "391059056bf2d945ed82a635b88ecd233f0f95e854d9a2342291393fbb437b5a",
+    "views": {
+      "current": {
+        "all": {
+          "also_outside_calls": 439,
+          "calls": 2190,
+          "conflict_calls": 323,
+          "conflict_patterns": 77,
+          "deterministic": {
+            "casefold": 639,
+            "digit_bag": 1162,
+            "digit_types": 1162,
+            "folded_bag": 718,
+            "literal": 535,
+            "raw_bag": 565
+          },
+          "feasible": {
+            "casefold": 639,
+            "digit_bag": 1253,
+            "digit_types": 1253,
+            "folded_bag": 718,
+            "literal": 535,
+            "raw_bag": 565
+          },
+          "no_outside_emission_ceiling": 1744,
+          "patterns": 1912,
+          "unavoidable_errors": 246,
+          "unrestricted": 1944
+        },
+        "api": {
+          "Media_3.FindMovies": {
+            "calls": 343,
+            "casefold_nonempty": 148,
+            "digit_bag_deficit_calls": 0,
+            "fields": 507,
+            "literal_nonempty": 94,
+            "nonempty": 343,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_1.GetTimesForMovie": {
+            "calls": 84,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 84,
+            "fields": 341,
+            "literal_nonempty": 0,
+            "nonempty": 84,
+            "numeric_calls": 84,
+            "numeric_fields": 127
+          },
+          "Movies_3.FindMovies": {
+            "calls": 277,
+            "casefold_nonempty": 116,
+            "digit_bag_deficit_calls": 0,
+            "fields": 292,
+            "literal_nonempty": 90,
+            "nonempty": 157,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_3.LookupMusic": {
+            "calls": 240,
+            "casefold_nonempty": 89,
+            "digit_bag_deficit_calls": 48,
+            "fields": 292,
+            "literal_nonempty": 67,
+            "nonempty": 147,
+            "numeric_calls": 66,
+            "numeric_fields": 66
+          },
+          "Music_3.PlayMedia": {
+            "calls": 347,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 0,
+            "fields": 873,
+            "literal_nonempty": 0,
+            "nonempty": 347,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "calls": 489,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 489,
+            "fields": 2445,
+            "literal_nonempty": 0,
+            "nonempty": 489,
+            "numeric_calls": 489,
+            "numeric_fields": 1517
+          },
+          "Weather_1.GetWeather": {
+            "calls": 410,
+            "casefold_nonempty": 73,
+            "digit_bag_deficit_calls": 316,
+            "fields": 726,
+            "literal_nonempty": 71,
+            "nonempty": 410,
+            "numeric_calls": 316,
+            "numeric_fields": 316
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 1090,
+            "digit_bag": 3478,
+            "digit_types": 3478,
+            "folded_bag": 1358,
+            "literal": 935,
+            "raw_bag": 984
+          },
+          "total": 5476,
+          "with_ascii_digits": 2026
+        },
+        "nonempty": {
+          "also_outside_calls": 411,
+          "calls": 1977,
+          "conflict_calls": 323,
+          "conflict_patterns": 77,
+          "deterministic": {
+            "casefold": 426,
+            "digit_bag": 949,
+            "digit_types": 949,
+            "folded_bag": 505,
+            "literal": 322,
+            "raw_bag": 352
+          },
+          "feasible": {
+            "casefold": 426,
+            "digit_bag": 1040,
+            "digit_types": 1040,
+            "folded_bag": 505,
+            "literal": 322,
+            "raw_bag": 352
+          },
+          "no_outside_emission_ceiling": 1559,
+          "patterns": 1728,
+          "unavoidable_errors": 246,
+          "unrestricted": 1731
+        }
+      },
+      "dialogue": {
+        "all": {
+          "also_outside_calls": 28,
+          "calls": 2190,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 1045,
+            "digit_bag": 1379,
+            "digit_types": 1412,
+            "folded_bag": 1285,
+            "literal": 760,
+            "raw_bag": 1068
+          },
+          "feasible": {
+            "casefold": 1045,
+            "digit_bag": 1379,
+            "digit_types": 1412,
+            "folded_bag": 1285,
+            "literal": 760,
+            "raw_bag": 1068
+          },
+          "no_outside_emission_ceiling": 2162,
+          "patterns": 2162,
+          "unavoidable_errors": 0,
+          "unrestricted": 2190
+        },
+        "api": {
+          "Media_3.FindMovies": {
+            "by_field": {
+              "genre": {
+                "casefold": 187,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 315,
+                "literal": 117,
+                "only_literal_failure": 220,
+                "values": 343,
+                "with_digits": 0
+              },
+              "starring": {
+                "casefold": 164,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 164,
+                "literal": 157,
+                "only_literal_failure": 1,
+                "values": 164,
+                "with_digits": 0
+              }
+            },
+            "calls": 343,
+            "casefold_nonempty": 187,
+            "digit_bag_deficit_calls": 0,
+            "fields": 507,
+            "literal_nonempty": 116,
+            "nonempty": 343,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_1.GetTimesForMovie": {
+            "by_field": {
+              "location": {
+                "casefold": 84,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 84,
+                "literal": 81,
+                "only_literal_failure": 0,
+                "values": 84,
+                "with_digits": 0
+              },
+              "movie_name": {
+                "casefold": 84,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 84,
+                "literal": 77,
+                "only_literal_failure": 0,
+                "values": 84,
+                "with_digits": 8
+              },
+              "show_date": {
+                "casefold": 0,
+                "digit_bag_deficit": 77,
+                "digit_types_deficit": 72,
+                "folded_bag": 6,
+                "literal": 0,
+                "only_literal_failure": 58,
+                "values": 84,
+                "with_digits": 84
+              },
+              "show_type": {
+                "casefold": 37,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 37,
+                "literal": 37,
+                "only_literal_failure": 0,
+                "values": 37,
+                "with_digits": 2
+              },
+              "theater_name": {
+                "casefold": 37,
+                "digit_bag_deficit": 5,
+                "digit_types_deficit": 5,
+                "folded_bag": 46,
+                "literal": 30,
+                "only_literal_failure": 0,
+                "values": 52,
+                "with_digits": 33
+              }
+            },
+            "calls": 84,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 77,
+            "fields": 341,
+            "literal_nonempty": 0,
+            "nonempty": 84,
+            "numeric_calls": 84,
+            "numeric_fields": 127
+          },
+          "Movies_3.FindMovies": {
+            "by_field": {
+              "cast": {
+                "casefold": 91,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 91,
+                "literal": 85,
+                "only_literal_failure": 3,
+                "values": 91,
+                "with_digits": 0
+              },
+              "directed_by": {
+                "casefold": 103,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 103,
+                "literal": 97,
+                "only_literal_failure": 2,
+                "values": 103,
+                "with_digits": 0
+              },
+              "genre": {
+                "casefold": 59,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 83,
+                "literal": 38,
+                "only_literal_failure": 57,
+                "values": 98,
+                "with_digits": 0
+              }
+            },
+            "calls": 277,
+            "casefold_nonempty": 118,
+            "digit_bag_deficit_calls": 0,
+            "fields": 292,
+            "literal_nonempty": 91,
+            "nonempty": 157,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_3.LookupMusic": {
+            "by_field": {
+              "album": {
+                "casefold": 78,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 78,
+                "literal": 74,
+                "only_literal_failure": 1,
+                "values": 78,
+                "with_digits": 0
+              },
+              "artist": {
+                "casefold": 71,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 71,
+                "literal": 69,
+                "only_literal_failure": 0,
+                "values": 71,
+                "with_digits": 0
+              },
+              "genre": {
+                "casefold": 71,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 75,
+                "literal": 40,
+                "only_literal_failure": 25,
+                "values": 77,
+                "with_digits": 0
+              },
+              "year": {
+                "casefold": 19,
+                "digit_bag_deficit": 45,
+                "digit_types_deficit": 45,
+                "folded_bag": 21,
+                "literal": 19,
+                "only_literal_failure": 34,
+                "values": 66,
+                "with_digits": 66
+              }
+            },
+            "calls": 240,
+            "casefold_nonempty": 95,
+            "digit_bag_deficit_calls": 45,
+            "fields": 292,
+            "literal_nonempty": 72,
+            "nonempty": 147,
+            "numeric_calls": 66,
+            "numeric_fields": 66
+          },
+          "Music_3.PlayMedia": {
+            "by_field": {
+              "album": {
+                "casefold": 105,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 105,
+                "literal": 100,
+                "only_literal_failure": 2,
+                "values": 105,
+                "with_digits": 0
+              },
+              "artist": {
+                "casefold": 106,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 106,
+                "literal": 101,
+                "only_literal_failure": 0,
+                "values": 106,
+                "with_digits": 0
+              },
+              "device": {
+                "casefold": 315,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 315,
+                "literal": 164,
+                "only_literal_failure": 133,
+                "values": 315,
+                "with_digits": 0
+              },
+              "track": {
+                "casefold": 347,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 347,
+                "literal": 322,
+                "only_literal_failure": 8,
+                "values": 347,
+                "with_digits": 0
+              }
+            },
+            "calls": 347,
+            "casefold_nonempty": 347,
+            "digit_bag_deficit_calls": 0,
+            "fields": 873,
+            "literal_nonempty": 185,
+            "nonempty": 347,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "by_field": {
+              "date": {
+                "casefold": 0,
+                "digit_bag_deficit": 377,
+                "digit_types_deficit": 352,
+                "folded_bag": 82,
+                "literal": 0,
+                "only_literal_failure": 159,
+                "values": 489,
+                "with_digits": 489
+              },
+              "location": {
+                "casefold": 489,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 489,
+                "literal": 473,
+                "only_literal_failure": 0,
+                "values": 489,
+                "with_digits": 0
+              },
+              "number_of_seats": {
+                "casefold": 489,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 489,
+                "literal": 489,
+                "only_literal_failure": 0,
+                "values": 489,
+                "with_digits": 489
+              },
+              "restaurant_name": {
+                "casefold": 488,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 488,
+                "literal": 450,
+                "only_literal_failure": 0,
+                "values": 489,
+                "with_digits": 50
+              },
+              "time": {
+                "casefold": 176,
+                "digit_bag_deficit": 168,
+                "digit_types_deficit": 157,
+                "folded_bag": 301,
+                "literal": 176,
+                "only_literal_failure": 0,
+                "values": 489,
+                "with_digits": 489
+              }
+            },
+            "calls": 489,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 383,
+            "fields": 2445,
+            "literal_nonempty": 0,
+            "nonempty": 489,
+            "numeric_calls": 489,
+            "numeric_fields": 1517
+          },
+          "Weather_1.GetWeather": {
+            "by_field": {
+              "city": {
+                "casefold": 369,
+                "digit_bag_deficit": 0,
+                "digit_types_deficit": 0,
+                "folded_bag": 399,
+                "literal": 357,
+                "only_literal_failure": 11,
+                "values": 410,
+                "with_digits": 0
+              },
+              "date": {
+                "casefold": 0,
+                "digit_bag_deficit": 306,
+                "digit_types_deficit": 299,
+                "folded_bag": 3,
+                "literal": 0,
+                "only_literal_failure": 274,
+                "values": 316,
+                "with_digits": 316
+              }
+            },
+            "calls": 410,
+            "casefold_nonempty": 85,
+            "digit_bag_deficit_calls": 306,
+            "fields": 726,
+            "literal_nonempty": 83,
+            "nonempty": 410,
+            "numeric_calls": 316,
+            "numeric_fields": 316
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 3969,
+            "digit_bag": 4498,
+            "digit_types": 4546,
+            "folded_bag": 4382,
+            "literal": 3553,
+            "raw_bag": 4073
+          },
+          "total": 5476,
+          "with_ascii_digits": 2026
+        },
+        "nonempty": {
+          "also_outside_calls": 0,
+          "calls": 1977,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 832,
+            "digit_bag": 1166,
+            "digit_types": 1199,
+            "folded_bag": 1072,
+            "literal": 547,
+            "raw_bag": 855
+          },
+          "feasible": {
+            "casefold": 832,
+            "digit_bag": 1166,
+            "digit_types": 1199,
+            "folded_bag": 1072,
+            "literal": 547,
+            "raw_bag": 855
+          },
+          "no_outside_emission_ceiling": 1977,
+          "patterns": 1977,
+          "unavoidable_errors": 0,
+          "unrestricted": 1977
+        }
+      },
+      "users": {
+        "all": {
+          "also_outside_calls": 28,
+          "calls": 2190,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 703,
+            "digit_bag": 1257,
+            "digit_types": 1264,
+            "folded_bag": 1148,
+            "literal": 575,
+            "raw_bag": 717
+          },
+          "feasible": {
+            "casefold": 703,
+            "digit_bag": 1257,
+            "digit_types": 1264,
+            "folded_bag": 1148,
+            "literal": 575,
+            "raw_bag": 717
+          },
+          "no_outside_emission_ceiling": 2162,
+          "patterns": 2162,
+          "unavoidable_errors": 0,
+          "unrestricted": 2190
+        },
+        "api": {
+          "Media_3.FindMovies": {
+            "calls": 343,
+            "casefold_nonempty": 187,
+            "digit_bag_deficit_calls": 0,
+            "fields": 507,
+            "literal_nonempty": 116,
+            "nonempty": 343,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Movies_1.GetTimesForMovie": {
+            "calls": 84,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 84,
+            "fields": 341,
+            "literal_nonempty": 0,
+            "nonempty": 84,
+            "numeric_calls": 84,
+            "numeric_fields": 127
+          },
+          "Movies_3.FindMovies": {
+            "calls": 277,
+            "casefold_nonempty": 118,
+            "digit_bag_deficit_calls": 0,
+            "fields": 292,
+            "literal_nonempty": 91,
+            "nonempty": 157,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Music_3.LookupMusic": {
+            "calls": 240,
+            "casefold_nonempty": 95,
+            "digit_bag_deficit_calls": 46,
+            "fields": 292,
+            "literal_nonempty": 72,
+            "nonempty": 147,
+            "numeric_calls": 66,
+            "numeric_fields": 66
+          },
+          "Music_3.PlayMedia": {
+            "calls": 347,
+            "casefold_nonempty": 7,
+            "digit_bag_deficit_calls": 0,
+            "fields": 873,
+            "literal_nonempty": 2,
+            "nonempty": 347,
+            "numeric_calls": 0,
+            "numeric_fields": 0
+          },
+          "Restaurants_2.ReserveRestaurant": {
+            "calls": 489,
+            "casefold_nonempty": 0,
+            "digit_bag_deficit_calls": 487,
+            "fields": 2445,
+            "literal_nonempty": 0,
+            "nonempty": 489,
+            "numeric_calls": 489,
+            "numeric_fields": 1517
+          },
+          "Weather_1.GetWeather": {
+            "calls": 410,
+            "casefold_nonempty": 83,
+            "digit_bag_deficit_calls": 316,
+            "fields": 726,
+            "literal_nonempty": 81,
+            "nonempty": 410,
+            "numeric_calls": 316,
+            "numeric_fields": 316
+          }
+        },
+        "fields": {
+          "feasible": {
+            "casefold": 2670,
+            "digit_bag": 3940,
+            "digit_types": 3971,
+            "folded_bag": 3669,
+            "literal": 2302,
+            "raw_bag": 2774
+          },
+          "total": 5476,
+          "with_ascii_digits": 2026
+        },
+        "nonempty": {
+          "also_outside_calls": 0,
+          "calls": 1977,
+          "conflict_calls": 0,
+          "conflict_patterns": 0,
+          "deterministic": {
+            "casefold": 490,
+            "digit_bag": 1044,
+            "digit_types": 1051,
+            "folded_bag": 935,
+            "literal": 362,
+            "raw_bag": 504
+          },
+          "feasible": {
+            "casefold": 490,
+            "digit_bag": 1044,
+            "digit_types": 1051,
+            "folded_bag": 935,
+            "literal": 362,
+            "raw_bag": 504
+          },
+          "no_outside_emission_ceiling": 1977,
+          "patterns": 1977,
+          "unavoidable_errors": 0,
+          "unrestricted": 1977
+        }
+      }
+    }
+  }
+}
