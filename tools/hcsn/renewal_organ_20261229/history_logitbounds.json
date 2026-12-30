@@ -1,0 +1,92 @@
+{
+ "archive_bytes": 46122553,
+ "archive_count": 39,
+ "check_mode": "storage_receipts_plus_live_logits_and_reports",
+ "fisher_upstream_chosen_means": {
+  "bp": {
+   "different_step_count": 0,
+   "raw": {
+    "nll": 4.129706663554132,
+    "top1": 0.03483346046275108
+   },
+   "temperature_prior": {
+    "nll": 4.046616067922422,
+    "top1": 0.06178489702517163
+   }
+  },
+  "full": {
+   "different_step_count": 1,
+   "raw": {
+    "nll": 4.2760967382902,
+    "top1": 0.04474955504703789
+   },
+   "temperature_prior": {
+    "nll": 4.204171393496925,
+    "top1": 0.047037884566488684
+   }
+  },
+  "head": {
+   "different_step_count": 0,
+   "raw": {
+    "nll": 4.2741094000408415,
+    "top1": 0.04169844902110348
+   },
+   "temperature_prior": {
+    "nll": 4.2008372589119505,
+    "top1": 0.050343249427917625
+   }
+  },
+  "shuffled": {
+   "different_step_count": 1,
+   "raw": {
+    "nll": 4.2761992739045205,
+    "top1": 0.03254513094330028
+   },
+   "temperature_prior": {
+    "nll": 4.204423574866382,
+    "top1": 0.046529366895499615
+   }
+  }
+ },
+ "numbered_blocks": 1665,
+ "pickle_loaded": false,
+ "qvi": {
+  "disagreements": 360,
+  "first_change_count_guaranteeing_positive_net": 139,
+  "first_worst": 1,
+  "gains_bounds": [
+   222,
+   291
+  ],
+  "losses_bounds": [
+   0,
+   69
+  ],
+  "net_gain": 222,
+  "preceding_worst": 0,
+  "raw_labels_loaded": false,
+  "upstream_counts_and_recomputed_logit_margins": {
+   "trained_anchored_folded": {
+    "argmax_disagreements": 0,
+    "examples": 1495,
+    "gap_exceeds_2x_reported_error": 1495,
+    "max_logit_error": 0.0001210438408669745,
+    "median_gap": 3.684018095763573,
+    "min_gap": 0.0032008347751091293,
+    "native_correct": 1357,
+    "torch_correct": 1357
+   },
+   "trained_raw": {
+    "argmax_disagreements": 0,
+    "examples": 1495,
+    "gap_exceeds_2x_reported_error": 1495,
+    "max_logit_error": 2.0798746762640263e-05,
+    "median_gap": 1.1855024055241499,
+    "min_gap": 4.925754078355382e-05,
+    "native_correct": 1135,
+    "torch_correct": 1135
+   }
+  }
+ },
+ "training_performed": false
+}
