@@ -1,0 +1,95 @@
+"""Recompute aggregate membership across historical R, P, C and T objects. No raw record paths are emitted."""
+from pathlib import Path
+import argparse,hashlib,json
+ROOT=Path(__file__).resolve().parent
+P=[[251,274],[1291,1308],[1696,1804],[1910,2116],[2278,2296],[2299,2319],[2351,2351]]
+CAUSAL=[[449,453],[2786,2822],[2825,2826],[2831,2834],[2849,2877],[2885,2885],[2893,2897],[2900,2906],[2919,2920],[2924,2927],[2931,2934],[2938,2947]]
+PROBE=[[419,448],[458,477],[480,816],[829,978],[1311,1410],[2949,2949],[10074,10116]]
+
+CHECKS=[7,93,193,235,265,282,291,489,931,1090,1387,1514,1518,1824,2200,2462,2556,2923,3300,3492,3496,3510,3647,3789,3900,3934,4031,4336,4599,4880,4929,5097,5351,5816,5947,6188,6241,7062,7208,7243,7440,7446,8058,8075,8147,8169,8210,8519,8592,8604,8876,8903,9097,9098,9216,9419,9606,10091,10172,10223,10309,10382,10671,10679,10697,10775,11181,11406,11612,11692,11977,12028,12075,12211,12267,12355,12439,12440,12491,12621,13061,13102,13476,13667,14189,14297,14446,14509,14614,14620,14970,15109,15664,15760,16019,16104,16200,16211,16814,16815,17009,17246,17269,17533,17550,17676,17761,18107,18108,18145,18210,18224,18667,18746,18769,18835,18943,19480,19483,19590,19822,19953,19989,20041,20047,20092,20341,20351,20357,20399,20400,20439,20528,20566,20906,20969,21227,21556,21824,21979,22034,22195,22246,22518,22716,22846,23530,23533,23679,23804,23944,24392,24417,24426,24435,24648,25220,25274,25311,25361,25593,26297,26370,26468,26498,26875,27042,27114,27124,27174,27180,27535,27820,27987,28229,28789,28842,29619,29925,30049,30097,30637,30767,30833,30917,31044,31231,31380,31427,31435,31563,31593,31710,31779,32168,32597,32835,32858,33200,33455,33459,33809,34196,34286,34343,34382,34702,34918,35179,35313,35391,35451,35555,35561,35590,35764,35803,35924,36256,36568,37060,37341,37479,38048,38663,39026,39192,39437,39552,39611,39626,39777,39788,39961,40061,40273,40576,40742,40872,41007,41179,41245,41366,41508,41509,41587,41607,41901,42248,42389,42751,42888,42963,43110,43144,43227,43230,43388,43416,43455,43668,43687,43792,43984,44372,44397]
+TABLES=[439,494,980,1097,1191,1200,1243,1322,1345,1370,1674,1870,2047,2499,2677,2776,2810,3011,3061,3125,3560,3587,3707,3780,3967,4291,4324,4353,4427,4512,4569,4606,5393,5406,5553,5601,6199,6394,6398,6450,6489,6627,6987,7281,7759,7771,7998,8046,8111,8121,8216,8517,8566,8720,9282,9331,9387,9720,9722,9772,10136,10370,10840,11132,11270,11434,11735,11767,11912,12138,12206,12896,13581,13844,13920,13924,13977,14089,14395,14424,14486,14530,14577,14851,14981,15026,15299,15550,15592,16204,16217,16258,16289,16335,16591,16792,16891,16940,16966,17161,17214,17438,17586,18383,18618,18716,18876,18963,19322,19790,19875,19934,20114,20165,20451,20474,20505,20593,20957,21039,21376,21416,21941,22010,22368,22458,22567,22633,22940,22997,23029,23191,23611,23726,23791,24099,24170,24317,24561,24624,24700,24776,25201,25245,26011,26103,26178,26382,26569,26919,27152,27392,27454,27589,28236,28267,28274,28316,28469,28603,28936,29123,29389,29431,29447,29829,30261,30396,30484,30500,30620,30865,31072,31222,31243,31356,31621,31700,31928,31929,32277,32436,32451,32587,32784,32806,33074,33151,33367,33492,33582,33873,33950,33984,34081,34667,34752,35289,35335,36564,36565,36595,36923,36995,37384,37442,37517,37544,37569,37585,37670,37709,37837,37858,37860,38011,38108,38135,38323,38539,38559,38589,38636,38761,38840,39023,39374,39539,40063,40087,40183,40432,40674,40722,40988,41256,41257,41273,42151,42200,42221,42282,42483,42510,42814,42900,42943,42970,43141,43489,43495,43517,43862,44207,44638,44738]
+def need(v):
+    if not v:raise ValueError("identity")
+def pack(v):return json.dumps(v,separators=(',',':')).encode()
+def sha(v):return hashlib.sha256(v).hexdigest()
+def main(a):
+    raw=a.ledger.read_bytes()
+    need(sha(raw)=='c90044b7c51fed47dbf7dffe66aa9287e669e73ce5aa0d2376f94ce10656aa7a')
+    ordered=sorted(map(json.loads,raw.splitlines()),key=lambda t:t[0])
+    need(len(ordered)==44762)
+    checks={}
+    for i in CHECKS:
+        b,c,g,j,s,p,t=ordered[i]
+        need(g not in ('P','R') and c=='checksum' and s=='unverified')
+        checks['C'+str(i)]=b
+    need(sha(pack(checks))=='4fa37b9ec3ac3cd40d69824d11d4f60e92b799ffd10993c083c8344ba98875f4')
+    numeric=json.loads((ROOT/'history_numeric109.json').read_bytes())
+    prior=set(map(int,numeric['payload_rank_to_git_oid_and_bytes']))
+    ranks=prior|{n for left,right in P+PROBE+CAUSAL for n in range(left,right+1)}
+    by={i:b for b,c,g,i,s,p,t in ordered if s=='unverified' and g=='P'}
+    payloads={'P'+str(i):by[i]for i in sorted(ranks)}
+    need(sha(pack(payloads))=='02d5849abab95c99beece1bb49f1d38aca9051794fc567656ece06d664f0d643')
+    need(len(payloads)==1299 and len(checks)==266 and len(set(payloads.values())|set(checks.values()))==1565)
+    tables={}
+    for i in TABLES:
+        b,c,g,j,s,p,t=ordered[i]
+        need(g not in ('P','R') and c=='tabular_media' and s=='unverified')
+        tables['T'+str(i)]=b
+    need(sha(pack(tables))=='2b90719b4d14f71bc7ecd411e2b80bb84fe1b6d35fe27ed39828435d86bb9814')
+    need(len(tables)==256)
+    checked=json.loads((ROOT/'history_checksum_replay.json').read_bytes())
+    tabular=json.loads((ROOT/'history_tables.json').read_bytes())
+    need([x[0] for x in checked['row_data']]==CHECKS)
+    need([x[0] for x in tabular['rows']]==TABLES)
+    need(sum(x[1] for x in tabular['rows'])==3016251)
+    need(sum(x[1] for x in checked['row_data'])==400601)
+    extra=json.loads((ROOT/'history_task_value.json').read_bytes())['source_ranks']
+    clock=json.loads((ROOT/'history_clock_replay.json').read_bytes())
+    need(clock['R']==13096 and clock['bytes']==3937265)
+    extra[str(clock['R'])]=clock['git']
+    rmap={i:b for b,c,g,i,s,p,t in ordered if g=='R' and s=='unverified'}
+    need(set(map(int,extra))=={13096,17809,17818,17826})
+    need(all(rmap[int(i)]==b for i,b in extra.items()))
+    m=json.loads(a.machine.read_bytes())
+    need(m['baseline']==22184 and m['new_payloads']==109 and m['ledger']==sha(raw))
+    bits=int(m['new_machine_bits'],16)
+    seen={i for i in rmap if bits>>(i-1)&1}
+    need(len(seen)==bits.bit_count()==m['machine']['total'])
+    prior={b for b,c,g,j,s,p,t in ordered if s!='unverified'}
+    new_r={rmap[i] for i in seen}|set(extra.values())
+    need(len(prior)==22184 and len(rmap)==10175 and len(by)==9946)
+    rest_R=len(rmap)-len(new_r)
+    rest_P=len(by)-len(payloads)
+    unranked=2457-len(tables)-len(checks)
+    used=prior|new_r|set(tables.values())|set(checks.values())|set(payloads.values())
+    need(len(used)+rest_P+rest_R+unranked==44762)
+    fits={'P'+str(i):by[i] for i in [828]+list(range(2951,3007))}
+    need(sha(pack(fits))=='dcb1855c0131bdcd01cfb1e102f0ae5e37705d7f8f88f98d62e9991d22aa00b2')
+    need(len(set(fits.values())-used)==57)
+    used|=set(fits.values())
+    rest_P-=len(fits)
+    need(len(used)+rest_P+rest_R+unranked==44762)
+    prior_records={i:b for b,c,g,i,s,p,t in ordered if g=='R' and s!='unverified'}
+    sample={'P'+str(i):by[i] for i in range(8507,8676)}
+    need(len(set(sample.values())-used)==169)
+    used|=set(sample.values())
+    rest_P-=169
+    sample.update({'R'+str(i):prior_records[i] for i in (337,341,344,346,357)})
+    need(sha(pack(sample))=='9df1ad59a73e070b9e1b83e7f127640e940ac1399dfd09dc485f50f52ef48933')
+    sample={'P'+str(i):by[i] for i in [22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,1417,1418,1419,1421,1422,1423,1424,1425,1426,1427,1428,1429,1430,1431,1432,1433,1434,1435,1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1611,1617]}
+    need(len(set(sample.values())-used)==274)
+    used|=set(sample.values())
+    rest_P-=274
+    ranks=[2057,2060,2066,2068,2069,2072,2075,2078,2081,2084,2087,2090,2093,2096,2099,2107,2108,2110,2111,2112,2120,2121,2123,2124,2125,2132,2133,2135,2136,2137,2144,2145,2147,2148,2149,2156,2157,2159,2160,2161,2169,2170,2172,2173,2174,2182,2183,2185,2186,2187,2194,2195,2197,2198,2199,2206,2207,2209,2210,2211,2218,2219,2221,2222,2245,2248,2258,2261,2270,2273,2283,2286,2296,2299,2308,2311,2321,2324,2334,2337,2346,2349,2358,2361,2370,2373,2382,2385,2395,2504,2726]
+    sample.update({'R'+str(i):prior_records[i] for i in ranks})
+    need(sha(pack(sample))=='dc5a03484c62e919ea0eab47cca7d8f6541a9d911bd5d16d5350374a29454361')
+    need(len(used)+rest_P+rest_R+unranked==44762)
+    if a.output:
+        with a.output.open('xb') as f:f.write(pack(sample))
+    print(json.dumps(dict(baseline=len(prior),new_R=len(new_r),new_P=1799,new_C=len(checks),new_T=len(tables),covered=len(used),remaining=44762-len(used),unverified_R=rest_R,unverified_P=rest_P,unranked_remaining=unranked)))
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('ledger',type=Path)
+    p.add_argument('machine',type=Path)
+    p.add_argument('--output',type=Path)
+    main(p.parse_args())
