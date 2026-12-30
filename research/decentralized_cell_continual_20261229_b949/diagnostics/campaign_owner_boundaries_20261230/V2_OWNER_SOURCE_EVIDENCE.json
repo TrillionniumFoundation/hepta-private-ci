@@ -1,0 +1,512 @@
+{
+  "schema": "hepta-original-owner-v2-body-ancestry-source-observation-v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "feature/v2-owner-body-consumer-20261230-b949",
+    "base": "48a30b21984ffb0c208b89749f92adc2edae8bb6",
+    "head": "7a9430da1589a6ed6802a0c65159cb0881472d06",
+    "tree": "dfdc054e3df206418cf0eb0f0de4788be74f5baf",
+    "merge_requirement": "Root must preserve the separate 0d20 native-fixture fixes in the combined validation source; this branch starts at 48a."
+  },
+  "scope": {
+    "classification": "same-kind/objective version ancestry, not arbitrary neural-circuit data flow",
+    "limits": {
+      "nodes": 256,
+      "edges": 4096,
+      "encoded_body_bytes_per_node": 65536,
+      "total_encoded_body_bytes": 16777216
+    },
+    "source_claims": "Original trainer/source owner remains responsible for retained-source completeness and authentic training provenance.",
+    "dataset_withdrawal": "Target exact retained sources only; no union of historical ancestor datasets.",
+    "artifact_state": "Candidate required at every full predecessor edge. Product lifecycle-to-CURRENT writer remains absent.",
+    "authority": "DENY_ALL; no selection, adoption, serving switch, FinalUse, or payment authority."
+  },
+  "validation": {
+    "native_compilation": "not run by this agent; pending shared provider queue on final combined SHA",
+    "native_tests": "not run by this agent; no passing claim",
+    "final_gate": "original just test, then scoped just fix and just fmt; provider owns the single queue",
+    "prospective_tests": {
+      "learning_artifacts_body_unix": 5,
+      "learning_artifacts_body_other": 4,
+      "learning_artifacts_dag": 8,
+      "cell_head_publication": 6,
+      "cell_head_campaign_publication": 6
+    },
+    "commands": [
+      "just test -p codex-hepta-learning-artifacts",
+      "just test -p codex-hepta-agentd --test cell_head_publication --test cell_head_campaign_publication"
+    ],
+    "target_filters": [
+      "owner_service::tests::manifest_record",
+      "owner_service::tests::dependency_view"
+    ],
+    "boundary_cases": {
+      "nodes": [
+        256,
+        257
+      ],
+      "edges": [
+        4064,
+        4128
+      ],
+      "dense_nodes": [
+        96,
+        97
+      ]
+    },
+    "runtime_measurements": "none; boundary fixtures are correctness checks, not throughput benchmarks"
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+      "blob": "743589053bb346f56ad1ed002f66e19adc63f5c2",
+      "sha256": "b285a196189f6fb9bb9c0e00aed217c2a1aff329a0e865d6475129724d102910",
+      "bytes": 16750,
+      "lines": 440,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_campaign_dependency_tests.rs",
+      "blob": "d7f045a258c90870119b07668dc732cc354b5193",
+      "sha256": "9d275d4d1cd435eec17470735dfc29eb88b32d8060610bc0c7c3d3b62c72d5e5",
+      "bytes": 9605,
+      "lines": 293,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs",
+      "blob": "fc1422b2e216580f230f42e8cec0771b3fa0ae11",
+      "sha256": "3f527902737c233b2042d66376b64335a4177660e66dc6476f66690cb88d9366",
+      "bytes": 22114,
+      "lines": 672,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_publication.rs",
+      "blob": "76fc4b6837f12a2d060dd492c9a44caf9e376d5e",
+      "sha256": "384619da17407c9f7487bbc9870a67fe4c6bc13c66599de62bbe19baa87b3ccb",
+      "bytes": 9097,
+      "lines": 227,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_ridge_dependency_tests.rs",
+      "blob": "00c98606faec3579a4f9da6eeb5c2f40f24eaa18",
+      "sha256": "762069b4c3de67740e529236647c5a7ca09c82eb330c208c99e1bd3a188ba0be",
+      "bytes": 4360,
+      "lines": 129,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "blob": "958b1cffcbd230e8fb685c719764a75f65579b2c",
+      "sha256": "36e68ecd6ba28f8303e78939080e56406788cdecaeeb2f5c37b3c5094710b436",
+      "bytes": 11379,
+      "lines": 246,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_dependency_state_tests.rs",
+      "blob": "bd3161c600931d7295738eb6c312911e0fef7592",
+      "sha256": "aec9ba7f90584a2d7182906d8138457abf8dc51207f7c080c8c78ab406d53fc3",
+      "bytes": 4816,
+      "lines": 130,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_dependency_view.rs",
+      "blob": "901cdb7ddaf1897b1167284a0514b1da4fc46407",
+      "sha256": "bff6b8ad1f480927f57f0ca2994e1ba1f02bd01886f1ef5836b0641a4bdecda2",
+      "bytes": 10793,
+      "lines": 275,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_dependency_view_tests.rs",
+      "blob": "818d780b330a4c6a9cdb4b478681aeda01ed0516",
+      "sha256": "1bdd34445f1d15bf475e4d1a855268c23bbf3da02cf1dd9afd3b36816f4ae283",
+      "bytes": 14640,
+      "lines": 452,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "blob": "fb9b143c3b14f29416c1603b37260f8e2bd56d7f",
+      "sha256": "594c782151f6be2ff501784f81a213c2b3407f5699404a8b31c4b383b1139ca8",
+      "bytes": 86718,
+      "lines": 2302,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs",
+      "blob": "0435b1dd49266bddbdf66a11e4c55370c62c962c",
+      "sha256": "f34b75cfc026205e254e9561fda9f434fd58e53a953a9bf8d7baa2a67845cad0",
+      "bytes": 10007,
+      "lines": 265,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs",
+      "blob": "56ff2c9f00a5139269dfedc61f639505332d64e9",
+      "sha256": "15a87ade13abdd87e302bee90afbdd2b0bbc7cfb507fde886babb2213e8b299e",
+      "bytes": 9397,
+      "lines": 239,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_record_tests.rs",
+      "blob": "6374ec3ee07ca349b74d2abf0b38176957994669",
+      "sha256": "3364c2558cb498f92728e07f4ee34d98b3b3b746fb1d5523cb579eef451d2d1e",
+      "bytes": 11458,
+      "lines": 318,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "blob": "1b91e09dbe53bd2f618cc4083b8ae7051a658f5e",
+      "sha256": "80b41e9df40befe397ee12ca5a4aa9a3626cc772edea38e68aa99f1f9f55b1ab",
+      "bytes": 33957,
+      "lines": 838,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+      "blob": "55e8993bb49b10b030729df03f612345817e21c5",
+      "sha256": "9848bd4948b1eec2a2b867695f5b9f1486e9f9027e32faa526642d2beb04e302",
+      "bytes": 25400,
+      "lines": 726,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+      "blob": "a4f6a2cd5a9c5a2496e1f272c49c20a341464fea",
+      "sha256": "453440b15355a776b0e3f06b709090af2c1f4201690995bb4c72854ea9cd7ec9",
+      "bytes": 11375,
+      "lines": 327,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pinned_v2.rs",
+      "blob": "631d56410b1a8cd9180ea43e1a78de1f12777731",
+      "sha256": "f684dac3345dbce3bae0cdf08f35d81d99fd92f01d1a3b4199980bb59eb28156",
+      "bytes": 1423,
+      "lines": 34,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+      "blob": "0cadd2f67574eafa07f39f63e769231a26f3cfdc",
+      "sha256": "a7f3288c0e518640725fee033349a70f886f1839f76ae8896e95559efad0a3c3",
+      "bytes": 32672,
+      "lines": 888,
+      "fixed_ref": "7a9430da1589a6ed6802a0c65159cb0881472d06"
+    }
+  ],
+  "formatting": [
+    {
+      "job": "1a2c8408454-49c7-26338",
+      "stdout_bytes": 185993,
+      "stderr_bytes": 0,
+      "all_wrapper_bytes_read": true,
+      "summary": {
+        "schema": "hepta-v2-owner-body-format-observation-v1",
+        "source_parent": "48a30b21984ffb0c208b89749f92adc2edae8bb6",
+        "format_exit": 0,
+        "format_command": [
+          "just",
+          "fmt"
+        ],
+        "test_execution": false,
+        "compilation_execution": false,
+        "partial_formatting_workspace": true,
+        "original_format_entrypoints": true,
+        "files": {
+          "codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs": {
+            "sha256": "f34b75cfc026205e254e9561fda9f434fd58e53a953a9bf8d7baa2a67845cad0",
+            "bytes": 10007,
+            "lines": 265
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs": {
+            "sha256": "15a87ade13abdd87e302bee90afbdd2b0bbc7cfb507fde886babb2213e8b299e",
+            "bytes": 9397,
+            "lines": 239
+          },
+          "codex-rs/hepta-learning-artifacts/src/publication.rs": {
+            "sha256": "a7f3288c0e518640725fee033349a70f886f1839f76ae8896e95559efad0a3c3",
+            "bytes": 32672,
+            "lines": 888
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+            "sha256": "594c782151f6be2ff501784f81a213c2b3407f5699404a8b31c4b383b1139ca8",
+            "bytes": 86718,
+            "lines": 2302
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": {
+            "sha256": "0e8106679448aa095042f1a1970dff449ea9536af43fea9eb435ee5dea0ae492",
+            "bytes": 25335,
+            "lines": 723
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_manifest_record_tests.rs": {
+            "sha256": "3364c2558cb498f92728e07f4ee34d98b3b3b746fb1d5523cb579eef451d2d1e",
+            "bytes": 11458,
+            "lines": 318
+          }
+        }
+      },
+      "execution": [
+        {
+          "args": [
+            "git",
+            "init"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-body-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.025784375000000005,
+          "stdout": "Initialized empty Git repository in /Users/qianqi/hepta-v2-owner-body-format-20261230-b949/.git/\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "add",
+            "--",
+            "codex-rs/Cargo.toml",
+            "codex-rs/hepta-learning-artifacts/Cargo.toml",
+            "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_manifest_record_tests.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+            "codex-rs/hepta-learning-artifacts/src/publication.rs",
+            "codex-rs/rust-toolchain.toml",
+            "codex-rs/rustfmt.toml",
+            "justfile",
+            "scripts/format.py",
+            "scripts/just-shell.py"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-body-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.037475499999999995,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "-c",
+            "user.name=Hepta Formatting Workspace",
+            "-c",
+            "user.email=local-formatting@invalid.example",
+            "commit",
+            "-m",
+            "Retain fixed formatting inputs; not a repository source release"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-body-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.027268749999999994,
+          "stdout": "[main (root-commit) c1a2275] Retain fixed formatting inputs; not a repository source release\n 13 files changed, 5437 insertions(+)\n create mode 100644 codex-rs/Cargo.toml\n create mode 100644 codex-rs/hepta-learning-artifacts/Cargo.toml\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_host.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_manifest_codec.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_manifest_record.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_manifest_record_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/publication.rs\n create mode 100644 codex-rs/rust-toolchain.toml\n create mode 100644 codex-rs/rustfmt.toml\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-body-format-20261230-b949/codex-rs",
+          "exit": 0,
+          "elapsed_seconds": 0.709924833,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-body-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.03538037500000002,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "job": "1a2c85412ae-49c7-266c7",
+      "stdout_bytes": 188707,
+      "stderr_bytes": 0,
+      "all_wrapper_bytes_read": true,
+      "summary": {
+        "schema": "hepta-v2-owner-dag-cellhead-format-observation-v1",
+        "source_parent": "97a941f8019abdf1e536169c43df4e675a3d921c",
+        "format_exit": 0,
+        "format_command": [
+          "just",
+          "fmt"
+        ],
+        "test_execution": false,
+        "compilation_execution": false,
+        "partial_formatting_workspace": true,
+        "original_format_entrypoints": true,
+        "files": {
+          "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": {
+            "sha256": "9848bd4948b1eec2a2b867695f5b9f1486e9f9027e32faa526642d2beb04e302",
+            "bytes": 25400,
+            "lines": 726
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_dependency_view.rs": {
+            "sha256": "bff6b8ad1f480927f57f0ca2994e1ba1f02bd01886f1ef5836b0641a4bdecda2",
+            "bytes": 10793,
+            "lines": 275
+          },
+          "codex-rs/hepta-learning-artifacts/src/pinned_v2.rs": {
+            "sha256": "f684dac3345dbce3bae0cdf08f35d81d99fd92f01d1a3b4199980bb59eb28156",
+            "bytes": 1423,
+            "lines": 34
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_service.rs": {
+            "sha256": "80b41e9df40befe397ee12ca5a4aa9a3626cc772edea38e68aa99f1f9f55b1ab",
+            "bytes": 33957,
+            "lines": 838
+          },
+          "codex-rs/hepta-learning-artifacts/src/pinned.rs": {
+            "sha256": "453440b15355a776b0e3f06b709090af2c1f4201690995bb4c72854ea9cd7ec9",
+            "bytes": 11375,
+            "lines": 327
+          },
+          "codex-rs/hepta-learning-artifacts/src/lib.rs": {
+            "sha256": "36e68ecd6ba28f8303e78939080e56406788cdecaeeb2f5c37b3c5094710b436",
+            "bytes": 11379,
+            "lines": 246
+          },
+          "codex-rs/hepta-agentd/src/cell_head_publication.rs": {
+            "sha256": "b285a196189f6fb9bb9c0e00aed217c2a1aff329a0e865d6475129724d102910",
+            "bytes": 16750,
+            "lines": 440
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_dependency_view_tests.rs": {
+            "sha256": "1bdd34445f1d15bf475e4d1a855268c23bbf3da02cf1dd9afd3b36816f4ae283",
+            "bytes": 14640,
+            "lines": 452
+          },
+          "codex-rs/hepta-learning-artifacts/src/owner_dependency_state_tests.rs": {
+            "sha256": "aec9ba7f90584a2d7182906d8138457abf8dc51207f7c080c8c78ab406d53fc3",
+            "bytes": 4816,
+            "lines": 130
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_publication.rs": {
+            "sha256": "384619da17407c9f7487bbc9870a67fe4c6bc13c66599de62bbe19baa87b3ccb",
+            "bytes": 9097,
+            "lines": 227
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs": {
+            "sha256": "3f527902737c233b2042d66376b64335a4177660e66dc6476f66690cb88d9366",
+            "bytes": 22114,
+            "lines": 672
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_campaign_dependency_tests.rs": {
+            "sha256": "9d275d4d1cd435eec17470735dfc29eb88b32d8060610bc0c7c3d3b62c72d5e5",
+            "bytes": 9605,
+            "lines": 293
+          },
+          "codex-rs/hepta-agentd/tests/cell_head_ridge_dependency_tests.rs": {
+            "sha256": "762069b4c3de67740e529236647c5a7ca09c82eb330c208c99e1bd3a188ba0be",
+            "bytes": 4360,
+            "lines": 129
+          }
+        }
+      },
+      "execution": [
+        {
+          "args": [
+            "git",
+            "init"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.06593416700000002,
+          "stdout": "Initialized empty Git repository in /Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949/.git/\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "add",
+            "--",
+            "codex-rs/Cargo.toml",
+            "codex-rs/hepta-agentd/Cargo.toml",
+            "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_campaign_dependency_tests.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_publication.rs",
+            "codex-rs/hepta-agentd/tests/cell_head_ridge_dependency_tests.rs",
+            "codex-rs/hepta-learning-artifacts/Cargo.toml",
+            "codex-rs/hepta-learning-artifacts/src/lib.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_dependency_state_tests.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_dependency_view.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_dependency_view_tests.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+            "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+            "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+            "codex-rs/hepta-learning-artifacts/src/pinned_v2.rs",
+            "codex-rs/rust-toolchain.toml",
+            "codex-rs/rustfmt.toml",
+            "justfile",
+            "scripts/format.py",
+            "scripts/just-shell.py"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.130341792,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "-c",
+            "user.name=Hepta Formatting Workspace",
+            "-c",
+            "user.email=local-formatting@invalid.example",
+            "commit",
+            "-m",
+            "Retain fixed formatting inputs; not a repository source release"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.15446325,
+          "stdout": "[main (root-commit) 56777ac] Retain fixed formatting inputs; not a repository source release\n 21 files changed, 5161 insertions(+)\n create mode 100644 codex-rs/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/Cargo.toml\n create mode 100644 codex-rs/hepta-agentd/src/cell_head_publication.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_campaign_dependency_tests.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_campaign_publication.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_publication.rs\n create mode 100644 codex-rs/hepta-agentd/tests/cell_head_ridge_dependency_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/Cargo.toml\n create mode 100644 codex-rs/hepta-learning-artifacts/src/lib.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_dependency_state_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_dependency_view.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_dependency_view_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_service.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/pinned.rs\n create mode 100644 codex-rs/hepta-learning-artifacts/src/pinned_v2.rs\n create mode 100644 codex-rs/rust-toolchain.toml\n create mode 100644 codex-rs/rustfmt.toml\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949/codex-rs",
+          "exit": 0,
+          "elapsed_seconds": 1.664478125,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "cwd": "/Users/qianqi/hepta-v2-owner-dag-cellhead-format-20261230-b949",
+          "exit": 0,
+          "elapsed_seconds": 0.01383920800000027,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "corrections": {
+    "prior_body_persistence": "Before this branch, complete V2/admission data was retained in requests/in-memory transaction snapshots; ordinary checkpoints persisted commitments and V1 projections, not independently cold-readable full bodies.",
+    "legacy_revocation_helper": "prepare_dataset_revocation is snapshot-local and compares V1 support_digest; V2 support_digest commits to the full manifest, so it is not a dataset-digest lookup or an automatic V2 withdrawal publisher."
+  }
+}

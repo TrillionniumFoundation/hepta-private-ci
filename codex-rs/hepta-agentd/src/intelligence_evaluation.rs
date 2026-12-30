@@ -71,6 +71,7 @@ pub(super) struct AgentdEvaluationSourceV1 {
     pub current_owner: CurrentOwnerStateV1,
     pub trust: Arc<ActivatedLearningTrustV1>,
     pub material: AgentdEvaluationMaterialV1,
+    pub execution_deadline: Instant,
 }
 
 impl AgentdEvaluationSourceV1 {
@@ -86,7 +87,13 @@ impl AgentdEvaluationSourceV1 {
             class: CanonicalPortFailureClassV1::TimedOut,
             evidence_digest: Digest32::of_bytes(b"hepta.agentd.selected-evaluation-timeout.v1"),
         };
-        let budget = Duration::from_micros(input.budget_micros);
+        let stage_deadline = started
+            .checked_add(Duration::from_micros(input.budget_micros))
+            .ok_or_else(timed_out)?;
+        let deadline = stage_deadline.min(self.execution_deadline);
+        if Instant::now() >= deadline {
+            return Err(timed_out());
+        }
         let signed = match self.material {
             AgentdEvaluationMaterialV1::Prebuilt(signed) => {
                 if legacy_request.objective_digest != input.objective_digest
@@ -110,15 +117,15 @@ impl AgentdEvaluationSourceV1 {
                     candidate_set_digest: input.candidate_set_digest,
                     selected_candidate_id: candidate.clone(),
                 };
-                let remaining_micros = budget
-                    .checked_sub(started.elapsed())
+                let remaining_micros = deadline
+                    .checked_duration_since(Instant::now())
                     .and_then(|remaining| u64::try_from(remaining.as_micros()).ok())
                     .filter(|remaining| *remaining > 0)
                     .ok_or_else(timed_out)?;
                 port.material_for_use(&binding, remaining_micros)?
             }
         };
-        if started.elapsed() >= budget {
+        if Instant::now() >= deadline {
             return Err(timed_out());
         }
         let now = super::wall_clock_ms().map_err(|_| reject("evaluation clock"))?;
@@ -131,7 +138,7 @@ impl AgentdEvaluationSourceV1 {
         let receipt = session
             .evaluate(input, candidate, now)
             .map_err(|_| reject("signed evaluation binding or evidence"))?;
-        if started.elapsed() >= budget {
+        if Instant::now() >= deadline {
             return Err(timed_out());
         }
         Ok(receipt)

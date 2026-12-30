@@ -150,4 +150,16 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         self.build(identity, record)
     }
+
+    /// Open a host-owned evaluator after the published invocation is validated.
+    /// Its evidence is requested later for the actual selected candidate and
+    /// compiled context. Returning None preserves the existing prebuilt source;
+    /// a port and prebuilt evidence together are rejected by the runner.
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        Ok(None)
+    }
 }
