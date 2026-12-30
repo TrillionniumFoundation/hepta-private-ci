@@ -28,7 +28,9 @@ R2 新请求已实际成功并于 08:46:53 UTC 确认 COLLECTED，释放 confirm
 | [52479358365](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52479358365) | `193fac52`：theta R5 跨后端负控制 | completed/success，job 及上传步骤成功 |
 | [52480307703](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52480307703) | `32528c1`：扩为六模块，含解析 R1 | completed/success，job 及上传步骤成功 |
 | [52483398639](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52483398639) | `7079125`：解析 R2，runner 要求 41 项 | completed/success，原 artifact 已下载、digest 与 18 个执行输入身份全部核对 |
-| [52490923799](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52490923799) | `67d1d8a`：扩为八模块，加入 count-risk 1550 与 Q48 195，显式固定 mpmath 1.3.0 | 2026-12-29 09:27:32 UTC 读取为 queued；尚无本次八模块完整 CI 回执 |
+| [52490923799](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52490923799) | `67d1d8a`：扩为八模块，加入 count-risk 1550 与 Q48 195，显式固定 mpmath 1.3.0 | 早期 2026-12-29 09:27:32 UTC 为 queued；后续已读取 completed/success，八模块全部通过，原 artifact 与 26 个输入身份均已回读 |
+
+续研阶段于 2026-12-30 01:55:48 UTC 完成八模块原始输入核对。该原作业科学主体为 12.821651761 秒，Python 3.12.16 / NumPy 2.2.6 / SciPy 1.15.3 / Torch 2.7.1+cpu / mpmath 1.3.0；artifact `18131757996` 为 376,327 字节。原 ZIP、SHA256、26/26 输入回读和范围说明见 [八模块最终审阅](../hcsn_continuation_20261229_r2/ci_previous/REVIEW_ZH.md)。这是原排队任务的终态收集，没有重跑科学网格。
 
 上述成功状态于 2026-12-29 09:09:34 UTC 读取。最新六模块总用时 7.188347973999981 秒，环境为 NumPy 2.2.6 / SciPy 1.15.3 / Torch 2.7.1+cpu；原 Torch 四项、HX、theta R5 42 项、readout、opposed 和解析 R2 41 项均通过。最新原 artifact 为 202,898 字节，SHA256 与 GitHub digest 一致；18 个输入身份核对包含 17 个本地冻结文件与 1 个固定 Git 源文件。完整回执见 [成功 CI 审阅](ci_qualification/SUCCESS_CI_REVIEW_ZH.md)。旧失败 CI 的日志和 artifact 仍保留。R5 修复针对测试夹具，不改生产 memory.py 或准入阈值；此六模块尚未包括后续新 count-risk 算子。
 

@@ -1,0 +1,66 @@
+{
+  "id": "continuous-memory-feedback-pdmp-20261229-r2-v1",
+  "status": "frozen before scientific execution",
+  "base_commit": "036e737ce7c5ba3c811ff5eaef6444c1569acd3a",
+  "object": "Joint PDMP (R,q), with actual random feedback and no independence closure.",
+  "definitions": {
+    "lowpass": "q_ik'=lambda_k*(R_i-q_ik), q_ik in [0,1]",
+    "raw": "q_ik'=R_i-lambda_k*q_ik, q_ik in [0,1/lambda_k]",
+    "hazard": "hi(y), y_i=sum_k w_k q_ik, uniform coordinate Lipschitz L; diagonal L is allowed",
+    "D": "rho_i+hmin_i",
+    "gain": "G=sum w_k*b_k/(lambda_k-gamma), b=lambda for lowpass and b=1 for raw",
+    "admission": "0<=gamma<min(lambda); alpha>0; slack_j=(D_j-gamma)*alpha_j-G*(L^T alpha)_j>0",
+    "memory_metric": "beta_jk=w_k*(C_j+slack_j/(2G))/(lambda_k-gamma), C=L^T alpha",
+    "arithmetic": "Exact Fraction admission and independently assembled sparse column checks."
+  },
+  "small_banks": [
+    {"rates": ["1"], "weights": ["1"]},
+    {"rates": ["1/4", "2"], "weights": ["1/3", "2/3"]},
+    {"rates": ["1/100", "3/10", "3"], "weights": ["1/10", "3/10", "3/5"]}
+  ],
+  "networks": [
+    {"name":"zero","rho":["1/2"],"lower":["0"],"L":[["0"]],"alpha":["1"]},
+    {"name":"weak_self","rho":["1/2"],"lower":["0"],"L":[["1/10"]],"alpha":["1"]},
+    {"name":"weak_cross","rho":["1/2","1/2"],"lower":["0","0"],"L":[["0","1/10"],["1/5","0"]],"alpha":["1","1"]},
+    {"name":"star_unweighted","rho":["1/2","1/2","1/2"],"lower":["0","0","0"],"L":[["0","0","0"],["2/5","0","0"],["2/5","0","0"]],"alpha":["1","1","1"]},
+    {"name":"star_weighted","rho":["1/2","1/2","1/2"],"lower":["0","0","0"],"L":[["0","0","0"],["2/5","0","0"],["2/5","0","0"]],"alpha":["4","1","1"]},
+    {"name":"strong_cross","rho":["1/2","1/2"],"lower":["0","0"],"L":[["0","1"],["1","0"]],"alpha":["1","1"]}
+  ],
+  "gamma_ratios": ["0","1/10","1/4","1/2","9/10"],
+  "small_case_count": 180,
+  "pointwise_pdmp": {
+    "bank_index": 1,
+    "rho": ["1/2","7/10"], "lower": ["1/20","1/10"],
+    "L": [["1/20","1/10"],["3/40","1/40"]],
+    "alpha": ["1","2"], "gamma": "1/100",
+    "hazard": "lower_i+sum_j L_ij*y_j",
+    "edited_hazard_offset": ["1/100","1/50"],
+    "memory_patterns": [["0","0","0","0"],["1","1","1","1"],["0","1","0","1"],["1","0","1","0"],["1/2","1/2","1/2","1/2"],["0","1","1/2","1/4"]],
+    "states": "All four R states crossed with six patterns; raw divides each pattern coordinate by its mode rate.",
+    "pairs_per_variant": 576,
+    "checks": "Exact marked-jump generator and one-sided absolute drift, including edited hazards; no simulation."
+  },
+  "theta_bank": {
+    "source": "tools/hcsn/theta_memory_20261229/memory.py",
+    "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+    "constructor": "from_tolerance(1e-6)", "expected_modes": 151,
+    "normalization": "Exact rational interpretation of stored F64 values, followed by exact unit-sum weight normalization; discrepancy is recorded.",
+    "gain_ratios": ["0","1/4","1/2","9/10"],
+    "admission_networks": ["zero","weak_self","weak_cross","star_weighted"],
+    "admission_gamma_ratio": "1/2",
+    "independent_gain_reference": "mpmath80; relative tolerance 2e-14",
+    "hx_allowed_column_abs_weight": "(1/2-gamma)/(G*(2189/1600))"
+  },
+  "independent_checks": {
+    "columns": "Independent sparse comparison matrix assembly; exact weighted residual signs.",
+    "small_spectrum": "Small banks only: spectral abscissa <= -gamma+2e-12 for admitted cases.",
+    "one_mode": "Dominant eigenvalue against explicit quadratic root; absolute tolerance 2e-12.",
+    "wrong_row": "Uniform-weight star at gamma=lambda_min/10: row condition admits but correct column condition rejects.",
+    "wrong_no_memory_gain": "D=1/2,L=2/5,lambda=1/100,gamma=1/200: G=1 falsely admits; full G rejects.",
+    "raw_transfer": "Report actual raw DC gain and its own admission limits; do not transfer lowpass gates.",
+    "strong_feedback": "Gate rejection remains inconclusive about actual stability."
+  },
+  "retention": "Exclusive new RESULTS.local.vN.json for every attempt; full failures and source hashes retained; no gate relaxation.",
+  "limits": ["No independence of R and memory","No simulation as proof","No infinite fractional-history theorem","No lowpass/raw equivalence","No training superiority claim"],
+  "stages": ["Protocol and admission compiler <800 manual lines","Independent qualification <800 manual lines","Proof and actual results <800 manual lines"]
+}

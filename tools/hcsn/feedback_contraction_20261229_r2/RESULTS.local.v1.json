@@ -1,0 +1,579 @@
+{
+  "schema": "hepta.feedback-contraction.qualification.v1",
+  "checks": 1859,
+  "failed": 0,
+  "all_checks_passed": true,
+  "failures": [],
+  "profiles": [
+    {
+      "name": "independent_two",
+      "cells": 2,
+      "paired_states": 16,
+      "base": [
+        "1/5",
+        "1/3"
+      ],
+      "signed_influences": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "hazard_table": [
+        [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1/3",
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      ],
+      "recovery": [
+        "1/2",
+        "2/3"
+      ],
+      "exact_bounds": {
+        "lower": [
+          "1/5",
+          "1/3"
+        ],
+        "upper": [
+          "1/5",
+          "1/3"
+        ],
+        "influence": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "gate": {
+        "admitted": true,
+        "gamma": "7/10",
+        "coordinate_margins": [
+          "7/10",
+          "1"
+        ],
+        "weights": [
+          "1",
+          "1"
+        ],
+        "count_gain": "1/3",
+        "scope": "sufficient conditional stochastic stability, not task quality"
+      },
+      "maximum_drift_slack": "0"
+    },
+    {
+      "name": "weak_cycle_four",
+      "cells": 4,
+      "paired_states": 256,
+      "base": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "signed_influences": [
+        [
+          0,
+          "1/10",
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          "1/10",
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          "1/10"
+        ],
+        [
+          "1/10",
+          0,
+          0,
+          0
+        ]
+      ],
+      "hazard_table": [
+        [
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        [
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5",
+          "1/10",
+          "1/5"
+        ]
+      ],
+      "recovery": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "exact_bounds": {
+        "lower": [
+          "1/10",
+          "1/10",
+          "1/10",
+          "1/10"
+        ],
+        "upper": [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        "influence": [
+          [
+            "0",
+            "1/10",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/10",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/10"
+          ],
+          [
+            "1/10",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "gate": {
+        "admitted": true,
+        "gamma": "1/2",
+        "coordinate_margins": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "weights": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "count_gain": "3/10",
+        "scope": "sufficient conditional stochastic stability, not task quality"
+      },
+      "maximum_drift_slack": "0"
+    },
+    {
+      "name": "asymmetric_star_three",
+      "cells": 3,
+      "paired_states": 64,
+      "base": [
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "signed_influences": [
+        [
+          0,
+          "1/40",
+          "1/40"
+        ],
+        [
+          "9/20",
+          0,
+          0
+        ],
+        [
+          "9/20",
+          0,
+          0
+        ]
+      ],
+      "hazard_table": [
+        [
+          "1/10",
+          "1/10",
+          "1/8",
+          "1/8",
+          "1/8",
+          "1/8",
+          "3/20",
+          "3/20"
+        ],
+        [
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20"
+        ],
+        [
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20",
+          "1/10",
+          "11/20"
+        ]
+      ],
+      "recovery": [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "exact_bounds": {
+        "lower": [
+          "1/10",
+          "1/10",
+          "1/10"
+        ],
+        "upper": [
+          "3/20",
+          "11/20",
+          "11/20"
+        ],
+        "influence": [
+          [
+            "0",
+            "1/40",
+            "1/40"
+          ],
+          [
+            "9/20",
+            "0",
+            "0"
+          ],
+          [
+            "9/20",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "gate": {
+        "admitted": true,
+        "gamma": "3/20",
+        "coordinate_margins": [
+          "3/20",
+          "11/20",
+          "11/20"
+        ],
+        "weights": [
+          "2",
+          "1",
+          "1"
+        ],
+        "count_gain": "23/40",
+        "scope": "sufficient conditional stochastic stability, not task quality"
+      },
+      "maximum_drift_slack": "0"
+    },
+    {
+      "name": "inhibitory_cycle_three",
+      "cells": 3,
+      "paired_states": 64,
+      "base": [
+        "7/10",
+        "7/10",
+        "7/10"
+      ],
+      "signed_influences": [
+        [
+          0,
+          "-1/5",
+          0
+        ],
+        [
+          0,
+          0,
+          "-1/5"
+        ],
+        [
+          "-1/5",
+          0,
+          0
+        ]
+      ],
+      "hazard_table": [
+        [
+          "7/10",
+          "7/10",
+          "1/2",
+          "1/2",
+          "7/10",
+          "7/10",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "7/10",
+          "7/10",
+          "7/10",
+          "7/10",
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "7/10",
+          "1/2",
+          "7/10",
+          "1/2",
+          "7/10",
+          "1/2",
+          "7/10",
+          "1/2"
+        ]
+      ],
+      "recovery": [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "exact_bounds": {
+        "lower": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "upper": [
+          "7/10",
+          "7/10",
+          "7/10"
+        ],
+        "influence": [
+          [
+            "0",
+            "1/5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/5"
+          ],
+          [
+            "1/5",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "gate": {
+        "admitted": true,
+        "gamma": "4/5",
+        "coordinate_margins": [
+          "4/5",
+          "4/5",
+          "4/5"
+        ],
+        "weights": [
+          "1",
+          "1",
+          "1"
+        ],
+        "count_gain": "9/10",
+        "scope": "sufficient conditional stochastic stability, not task quality"
+      },
+      "maximum_drift_slack": "0"
+    },
+    {
+      "name": "strong_cycle_two",
+      "cells": 2,
+      "paired_states": 16,
+      "base": [
+        0,
+        0
+      ],
+      "signed_influences": [
+        [
+          0,
+          "9/10"
+        ],
+        [
+          "9/10",
+          0
+        ]
+      ],
+      "hazard_table": [
+        [
+          "0",
+          "0",
+          "9/10",
+          "9/10"
+        ],
+        [
+          "0",
+          "9/10",
+          "0",
+          "9/10"
+        ]
+      ],
+      "recovery": [
+        "1/10",
+        "1/10"
+      ],
+      "exact_bounds": {
+        "lower": [
+          "0",
+          "0"
+        ],
+        "upper": [
+          "9/10",
+          "9/10"
+        ],
+        "influence": [
+          [
+            "0",
+            "9/10"
+          ],
+          [
+            "9/10",
+            "0"
+          ]
+        ]
+      },
+      "gate": {
+        "admitted": false,
+        "gamma": "-4/5",
+        "coordinate_margins": [
+          "-4/5",
+          "-4/5"
+        ],
+        "weights": [
+          "1",
+          "1"
+        ],
+        "count_gain": "9/5",
+        "scope": "sufficient conditional stochastic stability, not task quality"
+      },
+      "maximum_drift_slack": "0"
+    }
+  ],
+  "paired_states": 416,
+  "perturbation_paired_states": 64,
+  "wrong_unweighted_row_sum_counterexamples": [
+    {
+      "pair": [
+        6,
+        7
+      ],
+      "violation": "2/5",
+      "true_drift": "1/4",
+      "wrong_gamma": "3/20"
+    },
+    {
+      "pair": [
+        7,
+        6
+      ],
+      "violation": "2/5",
+      "true_drift": "1/4",
+      "wrong_gamma": "3/20"
+    }
+  ],
+  "source_sha256": {
+    "PROTOCOL.json": "e560ee1e1421343cd95a5cdf29e6f8c3f33e1ab9ce79e9a21f27be81eed06e7c",
+    "gate.py": "90d55ed675c5d796022175456e0ce54ace28d8b93e964a66e369d748ef730072",
+    "qualify.py": "96dea83b1c418d8b6f5a76c171fa990212dd274d35032d4455ae1e38c8924d3b"
+  },
+  "elapsed_seconds": 0.21766574699995545,
+  "arithmetic": "Exact rational throughout; no numerical tolerance",
+  "limits": "Finite joint readiness law and supplied influence bounds; no semantic quality or native execution"
+}

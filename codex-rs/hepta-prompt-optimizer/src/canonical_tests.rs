@@ -647,3 +647,72 @@ fn revoke_registry(
         )
         .expect("final-use revocation");
 }
+
+#[test]
+fn canonical_selection_rejects_default_support_budget_exhaustion() {
+    let factors = ["factor:a", "factor:b", "factor:c", "factor:d", "factor:e"];
+    let mut relations = Vec::new();
+    for (index, left) in factors.iter().enumerate() {
+        for right in &factors[index + 1..] {
+            relations.push((*left, KnowledgeRelationKindV2::PromptConflicts, *right));
+        }
+    }
+    let mut source = graph(&factors, relations);
+    let template = support("budget");
+    let supports = (1..=codex_hepta_kg::MAX_SUPPORTS_PER_RELATION_V2)
+        .map(|revision| KnowledgeSupportV2 {
+            source_revision: Revision::new(u64::try_from(revision).expect("support revision"))
+                .expect("nonzero support revision"),
+            ..template.clone()
+        })
+        .collect::<Vec<_>>();
+    for edge in &mut source.edges {
+        edge.supports = supports.clone();
+    }
+    let graph = build_complete_generation(
+        source.generation,
+        KnowledgeProjectionInputV2 {
+            source_snapshot_digest: source.source_snapshot_digest,
+            generation_vector_digest: source.generation_vector_digest,
+            graph_profile_digest: source.graph_profile_digest,
+            complete_source_cut: true,
+            nodes: source.nodes,
+            edges: source.edges,
+        },
+    )
+    .expect("complete graph within per-relation support limits");
+    let priced = priced(vec![
+        ("factor:a", "realization:a", 1, 100),
+        ("factor:b", "realization:b", 1, 90),
+        ("factor:c", "realization:c", 1, 80),
+        ("factor:d", "realization:d", 1, 70),
+        ("factor:e", "realization:e", 1, 60),
+    ]);
+
+    // Five node visibility checks plus inspecting and cloning the 500,000
+    // retained edge supports exceed the ordinary external-query allowance.
+    // Selection must reject the whole query without returning a portfolio.
+    let error = select_portfolio_v1(
+        &priced,
+        &graph,
+        Vec::new(),
+        &verifier(),
+        PromptPortfolioRequestV1 {
+            portfolio_id: id("portfolio:bounded-support"),
+            graph_query_id: id("query:bounded-support"),
+            token_budget: 5,
+            maximum_selected_factors: 5,
+            requested_valid_until_unix_ms: 5_000,
+        },
+        /*now_unix_ms*/ 100,
+    )
+    .expect_err("canonical selection must enforce the default support-work budget");
+    let expected = codex_hepta_kg::KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+        maximum_support_work: codex_hepta_kg::DEFAULT_QUERY_SUPPORT_WORK_V2,
+        attempted_support_work: codex_hepta_kg::DEFAULT_QUERY_SUPPORT_WORK_V2 + 1,
+    };
+    assert_eq!(
+        error,
+        CanonicalPromptError::KnowledgeGraph(format!("{expected:?}"))
+    );
+}

@@ -1451,6 +1451,69 @@
           "count": 1
         }
       ]
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py",
+      "blob": "4e5f921f23a0edd4424cfcc933fd91170756d538",
+      "review_reason": "The lower byte offset of the A tensor is a local identifier in an executed source bound by its frozen protocol.",
+      "diagnostics": [
+        {
+          "line": 158,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        },
+        {
+          "line": 160,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py",
+      "blob": "8b0c13184096bab8027a86ef23cb82b740d6cd59",
+      "review_reason": "The lower byte offset of the A tensor is a local identifier in an executed source bound by its frozen protocol.",
+      "diagnostics": [
+        {
+          "line": 166,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        },
+        {
+          "line": 168,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py",
+      "blob": "bfa3484df2e85a6b907f25eb0047bd40a2c938d7",
+      "review_reason": "The reported substring lies inside an exact base64 archive. Decoded archive and task source digests match the retained build and cloud lifecycle records.",
+      "diagnostics": [
+        {
+          "line": 14,
+          "diagnostic_sha256": "548ca22f74fed66ebde8264b783be573b59bf628b864bb912a131d3829ce6f0e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py",
+      "blob": "8ec634a5e27896142899c80708ad9fde2ec4a1f9",
+      "review_reason": "The lower byte offset of the A tensor is a local identifier in the original source bound by the retained public file manifest.",
+      "diagnostics": [
+        {
+          "line": 164,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        },
+        {
+          "line": 166,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        }
+      ]
     }
   ],
   "existing_encoding_warnings": [
@@ -1651,5 +1714,48 @@
       ],
       "retired_by_commit": "d868d6baecdc4127c80cd8bddd85f1abbae59a49"
     }
-  ]
+  ],
+  "current_main_incremental_review": {
+    "authority": "Current repository maintenance task authorization.",
+    "source_commit": "2b59076f64d65e5068fddbbae5590b07c517368f",
+    "previous_ledger_sha256": "500bb143e7631d7350791efc44ad745fe368ff021ae1e86940f9e40c4e6bc681",
+    "additional_diagnostic_paths": 3,
+    "additional_diagnostic_occurrences": 5,
+    "additional_encoding_warning_paths": 0,
+    "review_method": "Checked both tensor offset definitions and uses; checked the base64 payload without executing it. Every source digest matches its retained protocol or lifecycle record. Source bytes and original scanner configuration remain unchanged.",
+    "source_bindings": [
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/checkpoint_ablation.py",
+        "source_sha256": "005e0e9c0e0e8b3654c2debab3172718e089a9048882cdb3e09ec2e6a5b2af12",
+        "binding": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/PROTOCOL.public.json"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball_ablation.py",
+        "source_sha256": "57a4219e1310d6d0f2d58fd300570df9f62c6f58d2c0e47f0fe2831fc84fe89c",
+        "binding": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/full_parent_ball/PROTOCOL.public.json"
+      },
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/cloud_task.py",
+        "source_sha256": "d93e9a2b36fa0908ccaf011f2e10b3d1ff8ac29d65eda4b4ba545bad0f3eee9f",
+        "archive_sha256": "7bd95df091036751ade7b791c8e671d60148994e2332737a1e3e1e4c69da80d5",
+        "binding": "research/wsp_checkpoint_bridge_20261229_c072/cloud_cpu/LIFECYCLE.public.json"
+      }
+    ]
+  },
+  "current_main_followup_review": {
+    "authority": "Current repository maintenance task authorization.",
+    "source_commit": "07111fcb2be4c72dd75695acb45d32dd5958f318",
+    "previous_ledger_sha256": "15b05accc070e54121cdd5df561ccfd9a0b6c90902d6dfd3fa605b7f1b87c03b",
+    "additional_diagnostic_paths": 1,
+    "additional_diagnostic_occurrences": 2,
+    "additional_encoding_warning_paths": 0,
+    "review_method": "Checked the exact A tensor lower byte offset definition and slice use. The source hash matches its retained public file manifest and independent review. Source bytes and scanner configuration remain unchanged.",
+    "source_bindings": [
+      {
+        "path": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/representation_reachability/scorer1_reachability.py",
+        "source_sha256": "84efdca8f3d284d047494b6742bda4a247a59c9f87668edc8f8ece1248120d57",
+        "binding": "research/wsp_checkpoint_bridge_20261229_c072/checkpoint_ablation/FILE_MANIFEST.public.json"
+      }
+    ]
+  }
 }

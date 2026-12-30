@@ -1,0 +1,100 @@
+{
+  "actual_tokenizer_constructor": "Pinned laya_cell.tokenizer.load_local_tokenizer; unchanged AutoTokenizer.from_pretrained full local configuration, use_fast=True, local_files_only=True, trust_remote_code=False",
+  "all_rows_previously_TRAIN_measurement_calibration_selection_exposed": true,
+  "checks": [
+    "Original training row identity",
+    "Original RAW price_input_id",
+    "Original target class",
+    "Seven marker positions point to actual mask tokens",
+    "Uncapped complete option token spans equal actual head spans, in original class order",
+    "Full instruction survives",
+    "No state truncation",
+    "All seven options remain distinct",
+    "Full head equals sequence prefix",
+    "Original saved marker_mask matches seven active slots"
+  ],
+  "class0_bias_unique_cause_claimed": false,
+  "cpu_quota_percent": 100,
+  "encoder_loaded": false,
+  "expected_library_versions": {
+    "tokenizers": "0.23.1",
+    "transformers": "5.20.2"
+  },
+  "failure_handling": "Retain failures; no larger resources, larger sequence budget, changed tokenizer, changed options, or model rerun",
+  "head_max_len": 256,
+  "historical_GPU_encoded_tensor_identity_proved": false,
+  "installed_common_git_blob": "45b5e2a43d437cb50e4ac41320c4c18181749cda",
+  "max_len": 1024,
+  "memory_limit_bytes": 1073741824,
+  "model_forwards": 0,
+  "network": "Offline flags plus Python connect/connect_ex/create_connection/getaddrinfo denied; any attempt fails success gate",
+  "new_fitting_steps": 0,
+  "new_observations": 0,
+  "no_alternative_tokenizer_or_vocab": true,
+  "no_private_raw_text_or_input_token_ids_published": true,
+  "no_retrospective_trace_fabrication": true,
+  "option_order": "Original q.crit insertion order 0..6; no permutation",
+  "original_dataset_encode_rows_executed": false,
+  "pins": {
+    "base_manifest": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+    "child_manifest": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "cpu_inputs": "b7ef0f463da2d21df42fa0a89a97872f18949afa93450029d8aeb34a9714e5ff",
+    "features": "a05a2d95e7f34f256c503294752fb96dfd943d5974cdb6d84b6452730dc50a1e",
+    "installed_common": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "original_capture_instrumentation": "21035237e1f065af7b58a15f0b6a0efd4daa2b03fc22331fb4236fdd84991ce7",
+    "original_dataset": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "original_job": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7"
+  },
+  "production_writes": 0,
+  "pure_common_assignments": [
+    "_DEFAULT_NOUL_LABELS",
+    "_TOKENIZE_LOCK",
+    "_QUESTION_TOKEN_CACHE"
+  ],
+  "pure_common_functions": [
+    "encode_text",
+    "_encode_question_text",
+    "serialize_state",
+    "render_criterion",
+    "_resolve_noul_labels",
+    "render_options",
+    "build_head",
+    "build_sequence",
+    "parallel_layout"
+  ],
+  "required_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "USE_FLAX": "0",
+    "USE_TF": "0",
+    "USE_TORCH": "0"
+  },
+  "row_count": 32,
+  "row_selection": "Exact original measurement row IDs regenerated from pinned dataset/outcome digest, same order; verify per-row price_input_id and original target class",
+  "runtime_modules_before_import": [
+    "learn/laya_cell/__init__.py",
+    "learn/laya_cell/integrity.py",
+    "learn/laya_cell/dataset.py",
+    "learn/laya_cell/resident_row_accounting.py",
+    "learn/laya_cell/resident_price_baselines.py",
+    "learn/laya_cell/resident_price_input.py",
+    "learn/laya_cell/tokenizer.py"
+  ],
+  "saved_historical_token_or_marker_bytes_available": false,
+  "schema": "hepta.pinned-original-input-tokenizer-replay.predeclared.v1",
+  "sequence_scope": "Exact original pure build_sequence/build_head function ASTs, excluding model/Torch imports and tensor collation; same RAW profile and sequence arguments as original capture",
+  "source_sha256": "ab7ab6277c1083bec3323ddec5fc39d5914b84aa32483a193531cd298d517793",
+  "timeout_seconds": 120,
+  "torch_import_allowed": false,
+  "unclosed_historical_comparison_fields": [
+    "input_ids",
+    "attention_mask",
+    "marker_pos",
+    "qtype"
+  ]
+}

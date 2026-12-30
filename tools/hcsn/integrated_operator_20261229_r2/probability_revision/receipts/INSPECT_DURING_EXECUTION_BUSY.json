@@ -1,0 +1,44 @@
+{
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "inspect",
+        "--request-id",
+        "hcsn-hx-theta-probability-20261230-r2-v1"
+      ],
+      "created_unix_ms": 1798599641559,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c4e489d7-49c7-1c6a6",
+      "idempotency_key": "hcsn-probability-r2-inspect-during-execution-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c4e489d7-49c7-1c6a6",
+      "request_digest": "c28c347ac6f6808a3f2117521e292d9e7fdf59ab042b630780efac552128034a",
+      "request_fingerprint": 14018637442026210000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2c4e489d7-49c7-1c6a6"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2c4e489d7-49c7-1c6a6"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "result": {
+    "error": {
+      "code": "ACCOUNT_OR_REQUEST_BUSY",
+      "details": {}
+    },
+    "ok": false
+  },
+  "interpretation": "Read-only inspect was blocked while execute held the request/account. This is not evidence that the scientific job failed."
+}

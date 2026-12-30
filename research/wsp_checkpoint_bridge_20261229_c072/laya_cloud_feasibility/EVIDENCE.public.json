@@ -1,0 +1,278 @@
+{
+  "schema": "hepta.wsp.laya-cloud-feasibility-readonly.v1",
+  "scope": "No cloud allocation, input staging, encoder execution, or training; deployed contract review and bounded metadata reads only",
+  "deployed_release": "v23-readiness-diagnostics-29c21622-v2",
+  "source_hashes": [
+    {
+      "bytes": 134515,
+      "name": "hepta_compute_base.py",
+      "release_manifest_match": true,
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2"
+    },
+    {
+      "bytes": 27201,
+      "name": "hepta_compute_adoption.py",
+      "release_manifest_match": true,
+      "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1"
+    },
+    {
+      "bytes": 14926,
+      "name": "resource_profiles.py",
+      "release_manifest_match": true,
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    {
+      "bytes": 15695,
+      "name": "colab_private_protocol.py",
+      "release_manifest_match": true,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+    },
+    {
+      "bytes": 16064,
+      "name": "colab_private_cpu600.py",
+      "release_manifest_match": true,
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+    },
+    {
+      "bytes": 149178,
+      "name": "colab_private_owned_encoder.py",
+      "release_manifest_match": true,
+      "sha256": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276"
+    }
+  ],
+  "configured_accounts": {
+    "colab_count": 3,
+    "kaggle_count": 3,
+    "previous_successful_colab_alias_configured": true,
+    "account_names_redacted": true
+  },
+  "public_base_metadata": {
+    "authenticated": false,
+    "files": [
+      {
+        "blobId": "b99c8bea239c53f6f6bce734557dc6c403fa6b3e",
+        "lfs": {
+          "pointerSize": 134,
+          "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "size": 643835514
+        },
+        "rfilename": "model.safetensors",
+        "size": 643835514
+      },
+      {
+        "blobId": "56d765858ed38eaabd35cd90759cbb1f89b0baa4",
+        "lfs": {
+          "pointerSize": 133,
+          "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+          "size": 34363188
+        },
+        "rfilename": "tokenizer/tokenizer.json",
+        "size": 34363188
+      },
+      {
+        "blobId": "eea1ed61121530d74c1722dc2aab6ec917a75909",
+        "rfilename": "tokenizer/tokenizer_config.json",
+        "size": 502
+      }
+    ],
+    "gated": false,
+    "id": "convaiinnovations/laya-multilingual",
+    "metadata_bytes": 3313,
+    "private": false,
+    "schema": "hepta.wsp.public-base-metadata-read.v1",
+    "sha": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+    "status": 200,
+    "weight_download_bytes": 0
+  },
+  "colab_cpu_readiness": {
+    "observed_at": "2026-12-30T03:27:25.413774+00:00",
+    "provider": "colab",
+    "accelerator": "cpu",
+    "authenticated": true,
+    "ready": true,
+    "eligible": true,
+    "eligibility_evidence": "public_runtime_specs_eligible_true",
+    "active_runtime_count": 0,
+    "profile_binding_ready": true,
+    "blockers": [],
+    "allocation_blockers": [],
+    "automatic_account_rotation": false,
+    "quota_is_allocation_guarantee": false,
+    "selection_implies_spec": {
+      "variant": "DEFAULT",
+      "accelerator": "NONE",
+      "shape": "STANDARD"
+    },
+    "physical_ram_cpu_count_and_dependency_versions_observed": false
+  },
+  "limits": {
+    "private60": {
+      "files": 16,
+      "per_file_bytes": 4194304,
+      "total_bytes": 8388608,
+      "bundle_bytes": 9437184,
+      "scientific_wall_seconds": 60,
+      "scientific_CPU_seconds": [
+        45,
+        46
+      ],
+      "scientific_AS_bytes": 1073741824,
+      "scientific_FSIZE_bytes": 4194304,
+      "aggregate_cgroup_enforced": false
+    },
+    "private600": {
+      "files": 16,
+      "per_file_bytes": 4194304,
+      "total_bytes": 8388608,
+      "bundle_bytes": 9437184,
+      "scientific_wall_seconds": 600,
+      "scientific_CPU_seconds": [
+        550,
+        560
+      ],
+      "scientific_AS_bytes": 17179869184,
+      "scientific_FSIZE_bytes": 4194304,
+      "work_file_bytes": 4194304,
+      "aggregate_cgroup_enforced": false
+    },
+    "kaggle_private_manifest": {
+      "per_file_and_total_bytes": 67108864
+    },
+    "public_ml": {
+      "work_file_bytes": 1073741824,
+      "private_input_manifest_forbidden": true
+    },
+    "owned_encoder": {
+      "parent_wall_seconds": 1560,
+      "private_per_file_bytes": 4194304,
+      "private_total_bytes": 8388608,
+      "work_file_bytes": 4194304,
+      "fixed_science_source_sha256": "7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5",
+      "fixed_names": [
+        "SCIENCE_SOURCES.json",
+        "CURRENT.f32",
+        "BANK_ORIGINALS.tar.gz",
+        "QUALIFIED_COHORT.json",
+        "ROOT_QUALIFICATION.json",
+        "ENCODER_REQUEST.json"
+      ],
+      "generic_laya_task_admissible": false
+    }
+  },
+  "jobs": [
+    {
+      "role": "source_and_account_metadata",
+      "job_id": "1a2c4fbb28e-49c7-1c95e",
+      "idempotency_key": "wsp-c072-laya-cloud-feasibility-readonly-metadata-v1",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "role": "public_metadata_only",
+      "job_id": "1a2c4fc7f2b-49c7-1c973",
+      "idempotency_key": "wsp-c072-laya-public-base-metadata-only-v1",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "role": "readonly_colab_evaluation",
+      "job_id": "1a2c4fcbdd5-49c7-1c97a",
+      "idempotency_key": "wsp-c072-laya-cloud-feasibility-readonly-colab-v1",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "role": "readonly_kaggle_single_account",
+      "job_id": "1a2c4ffb909-49c7-1c9ec",
+      "idempotency_key": "wsp-c072-laya-cloud-feasibility-readonly-kaggle-v1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "provider_ready": false
+    },
+    {
+      "role": "readonly_kaggle_configured_inventory",
+      "job_id": "1a2c5017730-49c7-1ca27",
+      "idempotency_key": "wsp-c072-laya-cloud-feasibility-readonly-kaggle-configured-v1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "ready_candidates": 0
+    }
+  ],
+  "outcome": "NO_READY_ADMISSIBLE_ROUTE_ESTABLISHED",
+  "no_new_runtime": true,
+  "no_weight_download": true,
+  "no_private_input_upload": true,
+  "no_encoder_forward": true,
+  "kaggle_cpu_readiness": {
+    "previous_successful_colab_account_alias_probe": {
+      "observed_at": "2026-12-30T03:30:26.214307+00:00",
+      "automatic_account_rotation": false,
+      "quota_is_allocation_guarantee": false,
+      "candidates": [
+        {
+          "account_slot": 1,
+          "provider": "kaggle",
+          "accelerator": "cpu",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-30T03:30:26.213935+00:00"
+        }
+      ],
+      "sensitive_aliases_and_identity_fields_redacted": true
+    },
+    "all_configured_kaggle_accounts": {
+      "observed_at": "2026-12-30T03:32:21.902914+00:00",
+      "automatic_account_rotation": false,
+      "quota_is_allocation_guarantee": false,
+      "candidates": [
+        {
+          "account_slot": 1,
+          "provider": "kaggle",
+          "accelerator": "cpu",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-30T03:32:21.896778+00:00"
+        },
+        {
+          "account_slot": 2,
+          "provider": "kaggle",
+          "accelerator": "cpu",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-30T03:32:21.902558+00:00"
+        },
+        {
+          "account_slot": 3,
+          "provider": "kaggle",
+          "accelerator": "cpu",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-30T03:32:21.896983+00:00"
+        }
+      ],
+      "sensitive_aliases_and_identity_fields_redacted": true
+    },
+    "HTTP_ERROR_does_not_identify_authentication_cause": true
+  },
+  "kaggle_existing_route": {
+    "private_notebook": true,
+    "explicit_internet_flag_exists": true,
+    "private_manifest_max_total_bytes": 67108864,
+    "public_base_may_be_downloaded_from_pinned_public_origin": true,
+    "currently_ready": false,
+    "cloud_CPU_RAM_disk_prices_and_dependency_versions_unobserved": true,
+    "remaining_quota_unavailable": true
+  }
+}
