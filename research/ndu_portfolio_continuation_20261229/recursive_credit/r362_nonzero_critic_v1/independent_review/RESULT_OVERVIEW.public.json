@@ -1,0 +1,167 @@
+{
+  "S23_physical_update_or_global_parameter_optimality": false,
+  "adopted_theory_blob": "58a4afddd049d2f19807e06f289e57b2b0403ef7",
+  "adopted_theory_pin": {
+    "bytes": 16319,
+    "sha256": "9e3dea70b4e2be2494ef406145244abf71c006b4f94743c7cae2ec2b8dba7ec7"
+  },
+  "candidate_imports": 0,
+  "certificates": 6,
+  "check_total": 3262,
+  "display_approximations_only": {
+    "C1_steps_1": {
+      "encoder_error_bound": 0.5269488533958793,
+      "encoder_error_reference": 0.5269488533958793,
+      "estimated_encoder_gradient": 0.17617614660412073,
+      "root_error_bound": [
+        0.5345432156391325,
+        0.2107658009044826,
+        0.10541725158691406
+      ],
+      "root_error_reference": [
+        0.5345432156391325,
+        0.2107658009044826,
+        0.10541725158691406
+      ],
+      "root_normal_l1": 0.4213346177328958
+    },
+    "C1_steps_64": {
+      "encoder_error_bound": 0.08020549429687958,
+      "encoder_error_reference": 0.08020549429687958,
+      "estimated_encoder_gradient": 0.6229195057031204,
+      "root_error_bound": [
+        0.07273307359623889,
+        0.032079339917074005,
+        0.016046814462731557
+      ],
+      "root_error_reference": [
+        0.07273307359623889,
+        0.032079339917074005,
+        0.016046814462731557
+      ],
+      "root_normal_l1": 1.0855925427969095e-21
+    },
+    "C1_steps_8": {
+      "encoder_error_bound": 0.08307852408866773,
+      "encoder_error_reference": 0.08307852408866773,
+      "estimated_encoder_gradient": 0.6200464759113322,
+      "root_error_bound": [
+        0.07539470117288806,
+        0.03322760549876657,
+        0.016623313091134594
+      ],
+      "root_error_reference": [
+        0.07539470117288806,
+        0.03322760549876657,
+        0.016623313091134594
+      ],
+      "root_normal_l1": 0.0029086043939643568
+    },
+    "C2": {
+      "encoder_error_bound": 0.08783852682353581,
+      "encoder_error_reference_upper": 0.054358150418267394,
+      "estimated_encoder_gradient": 0.42817168289843216,
+      "root_error_bound": [
+        0.059953728310682304,
+        0.032184267698883946,
+        0.023469991425767927
+      ],
+      "root_error_reference": [
+        0.05780118519420691,
+        0.0203335636289573,
+        0.0136910231603528
+      ],
+      "root_normal_l1": 8.92235373736248e-22
+    },
+    "C3_correct_score": {
+      "encoder_error_bound": 0.029411764705882353,
+      "normal_l1": 1.0893112279542746e-21,
+      "parameter_credit_error": 0.029411764705882353,
+      "value_error": 0.04411764705882353
+    },
+    "C3_omitted_score": {
+      "encoder_error_bound": 0.5,
+      "normal_l1": 6.535867367725648e-22,
+      "parameter_credit_error": 0.5,
+      "value_error": 0.04411764705882353
+    }
+  },
+  "elapsed_seconds": 0.2918849909983692,
+  "endpoint_witness_precision_bits": 192,
+  "endpoint_witness_series_terms": 40,
+  "negative_cases": 12,
+  "new_inverse_calls": 0,
+  "new_live_resource_observation": false,
+  "new_model_forward_backward_or_AD": 0,
+  "new_provider_calls": 0,
+  "new_root_searches": 0,
+  "new_sampling": 0,
+  "new_sqrt_calls": 0,
+  "new_training_optimizer_steps": 0,
+  "nonzero_finite_critic_training_qualification": true,
+  "ordinary_ref_writes": 0,
+  "original_total_bytes": 758234,
+  "original_work": {
+    "actual_provider_cost": "External normal receipt required",
+    "counter_scope": "Named critic objective/gradient, coefficient updates, rational primitives and inverse/enclosure operations; not all Python/system instructions",
+    "critic": {
+      "certificate_rows": 6,
+      "coefficient_updates": 1078,
+      "fits": 10,
+      "fresh_samples": 0,
+      "gradient_calls": 412,
+      "negative_rows": 12,
+      "objective_calls": 412,
+      "optimizer_steps": 402,
+      "physical_theta_updates": 0,
+      "provider_calls": 0,
+      "ref_writes": 0,
+      "trace_rows": 412
+    },
+    "elapsed_before_receipt": 3.301378889000034,
+    "numeric": {
+      "checks": 82071,
+      "dyadic_round_attempts": 105978,
+      "inverse_attempts": 2,
+      "inverse_iterations": 192,
+      "inverse_returns": 2,
+      "max_operand_integer_bits": 3366,
+      "max_predicted_intermediate_bits": 6694,
+      "rational_primitive_attempts": 230500,
+      "sqrt_attempts": 2,
+      "sqrt_returns": 2
+    }
+  },
+  "private_control_body_read": false,
+  "public_normal_receipt_pin": {
+    "bytes": 3586,
+    "sha256": "68bd80b2a91fb4c8459c1119b30fe8dcfff3804e1fad86c39e78affa00226b44"
+  },
+  "real_multimodal_or_continuous_all_initial_domain": false,
+  "recorded_coefficient_updates": 1078,
+  "recorded_fits": 10,
+  "recorded_optimizer_steps": 402,
+  "recorded_trace_rows": 412,
+  "resource_observation_attribution": "Root performed live normal collection; this peer verified the saved public receipt bytes and scientific joins only.",
+  "resource_status_from_parent_live_observation": "COLLECTED; release confirmed",
+  "schema": "hepta.r362.independent-saved-peer-review.v1",
+  "scope": "Complete declared finite training traces and population certificates at recorded parameter points; saved-data arithmetic only.",
+  "source_blob": "f029e33b7a149074675ef1518e28648641e5c7f8",
+  "source_pin": {
+    "bytes": 31199,
+    "sha256": "a1c132d8b9b74906276fc53b10a51f1aa82e34eaebc653148467e3f8094af8a0"
+  },
+  "status": "SAVED_CRITIC_ARITHMETIC_PASS",
+  "unique_saved_H_endpoints": 4,
+  "projection": "Public overview; complete exact original remains preserved at the immutable result identity below.",
+  "original_result": {
+    "blob": "47dba911024eaf6eaa6c4bd6d3086677e174e5ae",
+    "bytes": 48574,
+    "sha256": "fbe62e9b60e46e458c9dd7b1f14062da1ef261b939627ff9f5a049312ae5adb8"
+  },
+  "independent_review_bundle": {
+    "blob": "236491017f11c35e1aec88a93fce0f9b2fc75978",
+    "bytes": 115151,
+    "sha256": "036bf73da2920428a717f7b42fa006a0ebdcdda1c1d4a778eb47e8d27347dc97"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.ndu.r362.normal-collection.public.v1",
+  "source": {
+    "bytes": 31199,
+    "sha256": "a1c132d8b9b74906276fc53b10a51f1aa82e34eaebc653148467e3f8094af8a0"
+  },
+  "normal_route": "hepta-compute Colab",
+  "request_id": "ndu-r362-nonzero-critic-282018-cloud-v1",
+  "normal_state": "COLLECTED",
+  "compute_succeeded": true,
+  "scientific_submit_attempts": 1,
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "local_only_cancel": false,
+  "release_status": "confirmed",
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "output_bytes": 758234,
+  "output_pins": [
+    {
+      "name": "FAILURE.json",
+      "bytes": 102,
+      "sha256": "e36c1c807667f51ac1faa9072b0c9df467005138003f5ff48968a834be5c3475"
+    },
+    {
+      "name": "FINAL_RECEIPT.json",
+      "bytes": 1035,
+      "sha256": "48d384edf69f82698d3b265052d589b471d650b86d287153383326fca23295b1"
+    },
+    {
+      "name": "NEGATIVE_CASES.jsonl",
+      "bytes": 5695,
+      "sha256": "f9489745b2db505e3e16865b70c55672a668c5683d9842d520af64775964976d"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 404,
+      "sha256": "2eca08a252e00b84e1abd9bed9e0163ed6d0a19d785bd6e72ffdc4f18dc7501d"
+    },
+    {
+      "name": "STARTED.json",
+      "bytes": 994,
+      "sha256": "faff8b939fb8a37055401441cccd2659dcce0a290d457a144b7328e3161d2523"
+    },
+    {
+      "name": "WORK.json",
+      "bytes": 780,
+      "sha256": "65917b2d9b866c649fd719b42de3eee522126e3dde9e05272def32f616250e96"
+    },
+    {
+      "name": "stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stdout",
+      "bytes": 1088,
+      "sha256": "047b50c064fc72f736830524497d1833ec041cc2cbb3708a7467f5b50c6afcbf"
+    },
+    {
+      "name": "CERTIFICATES.jsonl",
+      "bytes": 68832,
+      "sha256": "f6c169e0d4987569f91fccc514dbb6cdef49ef7cdc836ec56a80628af57d01e0"
+    },
+    {
+      "name": "TRAINING_TRACE.jsonl",
+      "bytes": 679304,
+      "sha256": "12cdbe093ead95c355856d22406f913dbb3a54e6ed2add9dcfe1b9d974447fb9"
+    }
+  ],
+  "task_work": {
+    "actual_provider_cost": "External normal receipt required",
+    "counter_scope": "Named critic objective/gradient, coefficient updates, rational primitives and inverse/enclosure operations; not all Python/system instructions",
+    "critic": {
+      "certificate_rows": 6,
+      "coefficient_updates": 1078,
+      "fits": 10,
+      "fresh_samples": 0,
+      "gradient_calls": 412,
+      "negative_rows": 12,
+      "objective_calls": 412,
+      "optimizer_steps": 402,
+      "physical_theta_updates": 0,
+      "provider_calls": 0,
+      "ref_writes": 0,
+      "trace_rows": 412
+    },
+    "elapsed_before_receipt": 3.301378889000034,
+    "numeric": {
+      "checks": 82071,
+      "dyadic_round_attempts": 105978,
+      "inverse_attempts": 2,
+      "inverse_iterations": 192,
+      "inverse_returns": 2,
+      "max_operand_integer_bits": 3366,
+      "max_predicted_intermediate_bits": 6694,
+      "rational_primitive_attempts": 230500,
+      "sqrt_attempts": 2,
+      "sqrt_returns": 2
+    }
+  },
+  "root_output_byte_readback_pass": true,
+  "root_independent_science_arithmetic_review": "pending",
+  "provider_latency_scope": "External resource setup, transport and collection are retained in private normal receipts; task elapsed counter is not total provider or wall cost.",
+  "private_control": "Original normal receipts preserved separately in Library delivery; no endpoint, nonce, account identity or private input payload published."
+}
