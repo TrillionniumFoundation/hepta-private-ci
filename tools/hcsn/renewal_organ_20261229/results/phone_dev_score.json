@@ -1,0 +1,696 @@
+{
+  "passes": true,
+  "pin": "5c42600076312d0cfe946a5067711a6047b990a70c6e58dbcfbeacd4c8d37bb0",
+  "result": {
+    "test": {
+      "class_n": [
+        4,
+        6,
+        4,
+        8,
+        5,
+        8,
+        8,
+        5,
+        6,
+        10
+      ],
+      "no_regression": false,
+      "paired": {
+        "full_vs_old": {
+          "descriptive_sign_p": 0.0070003666914999485,
+          "losses": 8,
+          "ties": 32,
+          "wins": 24
+        },
+        "full_vs_prefix": {
+          "descriptive_sign_p": 1.0,
+          "losses": 0,
+          "ties": 64,
+          "wins": 0
+        },
+        "full_vs_reverse": {
+          "descriptive_sign_p": 1.5497207641601562e-06,
+          "losses": 1,
+          "ties": 39,
+          "wins": 24
+        },
+        "prefix_vs_old": {
+          "descriptive_sign_p": 0.0070003666914999485,
+          "losses": 8,
+          "ties": 32,
+          "wins": 24
+        },
+        "prefix_vs_restored": {
+          "descriptive_sign_p": 0.18924713134765625,
+          "losses": 7,
+          "ties": 43,
+          "wins": 14
+        }
+      },
+      "passes": true,
+      "scores": {
+        "full": {
+          "accuracy": 0.53125,
+          "class_correct": [
+            3,
+            5,
+            1,
+            5,
+            5,
+            6,
+            0,
+            2,
+            4,
+            3
+          ],
+          "correct": 34,
+          "macro": 0.5575,
+          "total": 64,
+          "wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ]
+        },
+        "muted_cues": {
+          "accuracy": 0.6875,
+          "class_correct": [
+            3,
+            4,
+            1,
+            7,
+            5,
+            5,
+            6,
+            5,
+            6,
+            2
+          ],
+          "correct": 44,
+          "macro": 0.7116666666666667,
+          "total": 64,
+          "wilson95": [
+            0.5660766429725185,
+            0.7876893346051795
+          ]
+        },
+        "muted_spectrum": {
+          "accuracy": 0.25,
+          "class_correct": [
+            0,
+            4,
+            0,
+            0,
+            4,
+            1,
+            0,
+            1,
+            1,
+            5
+          ],
+          "correct": 16,
+          "macro": 0.2458333333333333,
+          "total": 64,
+          "wilson95": [
+            0.16014926530970577,
+            0.36816276458669694
+          ]
+        },
+        "old": {
+          "accuracy": 0.28125,
+          "class_correct": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            2,
+            9
+          ],
+          "correct": 18,
+          "macro": 0.23500000000000001,
+          "total": 64,
+          "wilson95": [
+            0.18593372333727837,
+            0.40133930282207403
+          ]
+        },
+        "prefix": {
+          "accuracy": 0.53125,
+          "class_correct": [
+            3,
+            5,
+            1,
+            5,
+            5,
+            6,
+            0,
+            2,
+            4,
+            3
+          ],
+          "correct": 34,
+          "macro": 0.5575,
+          "total": 64,
+          "wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ]
+        },
+        "restored": {
+          "accuracy": 0.421875,
+          "class_correct": [
+            0,
+            5,
+            3,
+            0,
+            5,
+            3,
+            0,
+            2,
+            5,
+            4
+          ],
+          "correct": 27,
+          "macro": 0.45916666666666667,
+          "total": 64,
+          "wilson95": [
+            0.30869782474345486,
+            0.5438996845991709
+          ]
+        },
+        "reverse": {
+          "accuracy": 0.171875,
+          "class_correct": [
+            0,
+            4,
+            0,
+            0,
+            5,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "correct": 11,
+          "macro": 0.19583333333333333,
+          "total": 64,
+          "wilson95": [
+            0.09877742301244645,
+            0.282132116226582
+          ]
+        }
+      },
+      "speakers": [
+        {
+          "correct": {
+            "full": 34,
+            "muted_cues": 44,
+            "muted_spectrum": 16,
+            "old": 18,
+            "prefix": 34,
+            "restored": 27,
+            "reverse": 11
+          },
+          "n": 64
+        }
+      ]
+    },
+    "train": {
+      "class_n": [
+        26,
+        26,
+        27,
+        22,
+        29,
+        27,
+        23,
+        30,
+        20,
+        26
+      ],
+      "no_regression": false,
+      "paired": {
+        "full_vs_old": {
+          "descriptive_sign_p": 4.922410555981159e-17,
+          "losses": 23,
+          "ties": 113,
+          "wins": 120
+        },
+        "full_vs_prefix": {
+          "descriptive_sign_p": 0.25,
+          "losses": 0,
+          "ties": 253,
+          "wins": 3
+        },
+        "full_vs_reverse": {
+          "descriptive_sign_p": 2.3538835344558564e-21,
+          "losses": 8,
+          "ties": 148,
+          "wins": 100
+        },
+        "prefix_vs_old": {
+          "descriptive_sign_p": 4.154432818198808e-16,
+          "losses": 24,
+          "ties": 114,
+          "wins": 118
+        },
+        "prefix_vs_restored": {
+          "descriptive_sign_p": 0.15565646371399713,
+          "losses": 35,
+          "ties": 172,
+          "wins": 49
+        }
+      },
+      "passes": true,
+      "scores": {
+        "full": {
+          "accuracy": 0.5703125,
+          "class_correct": [
+            19,
+            18,
+            3,
+            14,
+            19,
+            17,
+            15,
+            17,
+            12,
+            12
+          ],
+          "correct": 146,
+          "macro": 0.573573275522301,
+          "total": 256,
+          "wilson95": [
+            0.5090737118284735,
+            0.6294723083616384
+          ]
+        },
+        "muted_cues": {
+          "accuracy": 0.54296875,
+          "class_correct": [
+            23,
+            8,
+            1,
+            15,
+            26,
+            17,
+            21,
+            3,
+            14,
+            11
+          ],
+          "correct": 139,
+          "macro": 0.5573464666268265,
+          "total": 256,
+          "wilson95": [
+            0.4817606408924305,
+            0.6029063714459713
+          ]
+        },
+        "muted_spectrum": {
+          "accuracy": 0.2578125,
+          "class_correct": [
+            2,
+            2,
+            5,
+            0,
+            8,
+            5,
+            13,
+            15,
+            3,
+            13
+          ],
+          "correct": 66,
+          "macro": 0.2515295984486389,
+          "total": 256,
+          "wilson95": [
+            0.20808593083982155,
+            0.31469999961646
+          ]
+        },
+        "old": {
+          "accuracy": 0.19140625,
+          "class_correct": [
+            10,
+            10,
+            6,
+            2,
+            1,
+            0,
+            5,
+            3,
+            1,
+            11
+          ],
+          "correct": 49,
+          "macro": 0.19073130684075212,
+          "total": 256,
+          "wilson95": [
+            0.14791734057779737,
+            0.24401957081004516
+          ]
+        },
+        "prefix": {
+          "accuracy": 0.55859375,
+          "class_correct": [
+            18,
+            18,
+            3,
+            14,
+            19,
+            17,
+            15,
+            16,
+            12,
+            11
+          ],
+          "correct": 143,
+          "macro": 0.56254763449666,
+          "total": 256,
+          "wilson95": [
+            0.49734573849859953,
+            0.6181092783264936
+          ]
+        },
+        "restored": {
+          "accuracy": 0.50390625,
+          "class_correct": [
+            7,
+            17,
+            11,
+            11,
+            24,
+            14,
+            11,
+            12,
+            8,
+            14
+          ],
+          "correct": 129,
+          "macro": 0.4993311463926157,
+          "total": 256,
+          "wilson95": [
+            0.4430558870480185,
+            0.5646411140736544
+          ]
+        },
+        "reverse": {
+          "accuracy": 0.2109375,
+          "class_correct": [
+            0,
+            6,
+            0,
+            1,
+            18,
+            4,
+            15,
+            0,
+            6,
+            4
+          ],
+          "correct": 54,
+          "macro": 0.21510816464339705,
+          "total": 256,
+          "wilson95": [
+            0.16542210475657976,
+            0.26499981223962715
+          ]
+        }
+      },
+      "speakers": [
+        {
+          "correct": {
+            "full": 34,
+            "muted_cues": 28,
+            "muted_spectrum": 13,
+            "old": 4,
+            "prefix": 32,
+            "restored": 23,
+            "reverse": 17
+          },
+          "n": 64
+        },
+        {
+          "correct": {
+            "full": 19,
+            "muted_cues": 28,
+            "muted_spectrum": 5,
+            "old": 12,
+            "prefix": 19,
+            "restored": 23,
+            "reverse": 5
+          },
+          "n": 64
+        },
+        {
+          "correct": {
+            "full": 53,
+            "muted_cues": 42,
+            "muted_spectrum": 29,
+            "old": 15,
+            "prefix": 52,
+            "restored": 38,
+            "reverse": 19
+          },
+          "n": 64
+        },
+        {
+          "correct": {
+            "full": 40,
+            "muted_cues": 41,
+            "muted_spectrum": 19,
+            "old": 18,
+            "prefix": 40,
+            "restored": 45,
+            "reverse": 13
+          },
+          "n": 64
+        }
+      ]
+    },
+    "validation": {
+      "class_n": [
+        4,
+        7,
+        8,
+        8,
+        3,
+        4,
+        8,
+        6,
+        7,
+        9
+      ],
+      "no_regression": false,
+      "paired": {
+        "full_vs_old": {
+          "descriptive_sign_p": 0.028959274291992188,
+          "losses": 7,
+          "ties": 38,
+          "wins": 19
+        },
+        "full_vs_prefix": {
+          "descriptive_sign_p": 1.0,
+          "losses": 0,
+          "ties": 64,
+          "wins": 0
+        },
+        "full_vs_reverse": {
+          "descriptive_sign_p": 0.0002771615982055664,
+          "losses": 3,
+          "ties": 40,
+          "wins": 21
+        },
+        "prefix_vs_old": {
+          "descriptive_sign_p": 0.028959274291992188,
+          "losses": 7,
+          "ties": 38,
+          "wins": 19
+        },
+        "prefix_vs_restored": {
+          "descriptive_sign_p": 0.14961278438568115,
+          "losses": 11,
+          "ties": 33,
+          "wins": 20
+        }
+      },
+      "passes": true,
+      "scores": {
+        "full": {
+          "accuracy": 0.609375,
+          "class_correct": [
+            4,
+            7,
+            0,
+            5,
+            1,
+            1,
+            8,
+            4,
+            3,
+            6
+          ],
+          "correct": 39,
+          "macro": 0.5970238095238096,
+          "total": 64,
+          "wilson95": [
+            0.4869191788027247,
+            0.7194443081175993
+          ]
+        },
+        "muted_cues": {
+          "accuracy": 0.625,
+          "class_correct": [
+            1,
+            4,
+            0,
+            8,
+            3,
+            2,
+            8,
+            4,
+            5,
+            5
+          ],
+          "correct": 40,
+          "macro": 0.6257936507936508,
+          "total": 64,
+          "wilson95": [
+            0.502503786840045,
+            0.7333401982117536
+          ]
+        },
+        "muted_spectrum": {
+          "accuracy": 0.390625,
+          "class_correct": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            8,
+            4,
+            2,
+            7
+          ],
+          "correct": 25,
+          "macro": 0.33015873015873015,
+          "total": 64,
+          "wilson95": [
+            0.2805556918824008,
+            0.5130808211972754
+          ]
+        },
+        "old": {
+          "accuracy": 0.421875,
+          "class_correct": [
+            2,
+            6,
+            5,
+            0,
+            1,
+            1,
+            7,
+            1,
+            0,
+            4
+          ],
+          "correct": 27,
+          "macro": 0.40515873015873016,
+          "total": 64,
+          "wilson95": [
+            0.30869782474345486,
+            0.5438996845991709
+          ]
+        },
+        "prefix": {
+          "accuracy": 0.609375,
+          "class_correct": [
+            4,
+            7,
+            0,
+            5,
+            1,
+            1,
+            8,
+            4,
+            3,
+            6
+          ],
+          "correct": 39,
+          "macro": 0.5970238095238096,
+          "total": 64,
+          "wilson95": [
+            0.4869191788027247,
+            0.7194443081175993
+          ]
+        },
+        "restored": {
+          "accuracy": 0.46875,
+          "class_correct": [
+            0,
+            4,
+            7,
+            1,
+            0,
+            2,
+            7,
+            4,
+            3,
+            2
+          ],
+          "correct": 30,
+          "macro": 0.42638888888888893,
+          "total": 64,
+          "wilson95": [
+            0.35175987425176036,
+            0.5892791294852899
+          ]
+        },
+        "reverse": {
+          "accuracy": 0.328125,
+          "class_correct": [
+            0,
+            6,
+            0,
+            0,
+            1,
+            0,
+            8,
+            0,
+            1,
+            5
+          ],
+          "correct": 21,
+          "macro": 0.28888888888888886,
+          "total": 64,
+          "wilson95": [
+            0.22570557904469185,
+            0.45000894150908505
+          ]
+        }
+      },
+      "speakers": [
+        {
+          "correct": {
+            "full": 39,
+            "muted_cues": 40,
+            "muted_spectrum": 25,
+            "old": 27,
+            "prefix": 39,
+            "restored": 30,
+            "reverse": 21
+          },
+          "n": 64
+        }
+      ]
+    }
+  }
+}
