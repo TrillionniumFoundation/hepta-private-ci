@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.finite-jump-public-profile-compatibility.v1",
+  "status": "SOURCE_ONLY_INSTALLED_CONTRACT_REVIEWED_NO_PROVIDER_CALL",
+  "installed_contract_sources": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "bytes": 470,
+      "sha256": "bb872d00d0b7139d972d196c0e0059423713bf722ee77c5247d44f21dcb00d85"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/resource_profiles.py",
+      "bytes": 14926,
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/remote_runner.py",
+      "bytes": 42920,
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/hepta_compute_base.py",
+      "bytes": 134515,
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2"
+    }
+  ],
+  "provider": "colab",
+  "account": "qiqian",
+  "accelerator": "cpu",
+  "selected_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract_without_derived_sha": {
+    "schema": "hepta-colab-resource-v2",
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "limits": {
+      "max_wall_seconds": 600,
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_work_file_bytes": 1073741824
+    }
+  },
+  "intended_task_wall_seconds": 300,
+  "no_private_inputs": true,
+  "no_Torch_or_version_pin": true,
+  "standard_library_only": true,
+  "readiness": "not_observed_for_this_request",
+  "formal_admission_required": true,
+  "ordinary_public_branch": true,
+  "release_directory_name_does_not_select_owned_protocol": true,
+  "profile_modified": false,
+  "max_artifact_bytes_scope": "per returned regular file in ordinary public branch; not aggregate",
+  "intended_collect_total_bytes": 67108864,
+  "provider_aggregate_memory_limit": "not established",
+  "historical_metric_status": "UNKNOWN_submit1_unchanged",
+  "three_capacities": {
+    "worker_finite_jump_work_tree": {
+      "raw_scientific_bytes": 25165824,
+      "raw_transport_bytes": 10485760,
+      "archive_and_manifest_bytes": 41943040,
+      "total_frozen_bytes": 83886080,
+      "includes_originals_and_archives": true,
+      "excludes_provider_outer_files": true
+    },
+    "returned_user_artifacts": {
+      "count": 3,
+      "total_including_manifest_bytes": 41943040,
+      "zip_each_bytes": 33554432,
+      "manifest_bytes": 1048576
+    },
+    "formal_collect_set": {
+      "users": 3,
+      "platform_reserved": 2,
+      "total_budget_bytes": 67108864,
+      "platform_stdout_stderr_each_bytes": 8388608,
+      "actual_post_collect_readback_required": true
+    }
+  },
+  "evidence": [
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/resource_profiles.py",
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+      "first_line": 16,
+      "last_line": 53,
+      "text": "NAMES = (LEGACY, RESEARCH, PUBLIC_ML, PRIVATE_CPU600, PRIVATE_OWNED_ENCODER)\nLIMITS = {\n    LEGACY: (600, 32 << 20, 8 << 20),\n    RESEARCH: (3600, 128 << 20, 8 << 20),\n    PUBLIC_ML: (600, 32 << 20, 8 << 20),\n    PRIVATE_CPU600: (600, 96 << 20, 8 << 20),\n    PRIVATE_OWNED_ENCODER: (1560, 96 << 20, 2 << 20),\n}\nFIELDS = (\"max_wall_seconds\", \"max_artifact_bytes\", \"max_output_bytes\")\n\n\nclass ResourceProfileError(ValueError):\n    def __init__(self, code):\n        self.code = code\n        super().__init__(code)\n\n\ndef canonical(value):\n    return json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()\n\n\ndef contract(name=LEGACY):\n    if type(name) is not str or name not in LIMITS:\n        raise ResourceProfileError(\"RESOURCE_PROFILE_NOT_SUPPORTED\")\n    value = {\"schema\": \"hepta-colab-resource-v1\", \"name\": name,\n             \"limits\": dict(zip(FIELDS, LIMITS[name]))}\n    if name == PUBLIC_ML:\n        value[\"schema\"] = \"hepta-colab-resource-v2\"\n        value[\"limits\"][\"max_work_file_bytes\"] = 1 << 30\n    elif name == PRIVATE_CPU600:\n        value[\"schema\"] = \"hepta-colab-resource-private-v1\"\n        value[\"limits\"][\"max_work_file_bytes\"] = 4 << 20\n    if name == PRIVATE_OWNED_ENCODER:\n        value[\"schema\"] = \"hepta-colab-resource-private-prepared-v1\"\n        value[\"limits\"][\"max_work_file_bytes\"] = 4 << 20\n    return value | {\"sha256\": hashlib.sha256(canonical(value)).hexdigest()}\n\n"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/remote_runner.py",
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+      "first_line": 99,
+      "last_line": 124,
+      "text": "def _hepta_public_resource_contract(payload):\n    \"\"\"Validate the fixed public work-file contract before claim or child.\"\"\"\n    if not {\"resource_contract\", \"max_work_file_bytes\"}.intersection(payload):\n        return None\n    if payload.get(\"private_inputs\") is not None:\n        raise ValueError(\"public_resource_private_inputs_forbidden\")\n    import hashlib\n    import json\n    value = {\"schema\": \"hepta-colab-resource-v2\",\n             \"name\": \"public-ml-600s-work1g-art32m-v1\",\n             \"limits\": {\"max_wall_seconds\": 600,\n                        \"max_artifact_bytes\": 32 << 20,\n                        \"max_output_bytes\": 8 << 20,\n                        \"max_work_file_bytes\": 1 << 30}}\n    canonical = lambda item: json.dumps(item, sort_keys=True, separators=(\",\", \":\"),\n                                        allow_nan=False).encode()\n    expected = value | {\"sha256\": hashlib.sha256(canonical(value)).hexdigest()}\n    if (not isinstance(payload.get(\"resource_contract\"), dict)\n            or canonical(payload[\"resource_contract\"]) != canonical(expected)):\n        raise ValueError(\"public_resource_contract_mismatch\")\n    for name in (\"max_artifact_bytes\", \"max_output_bytes\", \"max_work_file_bytes\"):\n        if type(payload.get(name)) is not int or payload[name] != value[\"limits\"][name]:\n            raise ValueError(\"public_resource_limit_mismatch\")\n    if type(payload.get(\"wall_seconds\")) is not int or not 1 <= payload[\"wall_seconds\"] <= 600:\n        raise ValueError(\"public_resource_wall_limit\")\n    return expected"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/remote_runner.py",
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+      "first_line": 410,
+      "last_line": 439,
+      "text": "    entries = {}\n    artifact_errors = []\n    for name, file_path in ((\"stdout\", root / \"stdout.bin\"),\n                            (\"stderr\", root / \"stderr.bin\")):\n        sha, size = digest_file(file_path)\n        entries[name] = {\"remote_path\": str(file_path), \"sha256\": sha, \"size\": size}\n    for name in payload[\"artifacts\"]:\n        relative = PurePosixPath(name)\n        path = work.joinpath(*relative.parts)\n        try:\n            if relative.is_absolute() or any(p in (\"\", \".\", \"..\") for p in relative.parts):\n                raise ValueError(\"invalid_artifact_path\")\n            cursor = work\n            for part in relative.parts:\n                cursor = cursor / part\n                if cursor.is_symlink():\n                    raise ValueError(\"artifact_symlink\")\n            info = path.stat()\n            if not stat.S_ISREG(info.st_mode):\n                raise ValueError(\"artifact_not_regular\")\n            if info.st_size > payload[\"max_artifact_bytes\"]:\n                raise ValueError(\"artifact_too_large\")\n            sha, size = digest_file(path)\n            entries[name] = {\"remote_path\": str(path), \"sha256\": sha, \"size\": size}\n        except (OSError, ValueError) as exc:\n            artifact_errors.append({\"artifact\": name, \"error\": type(exc).__name__})\n    if artifact_errors and state == \"succeeded\":\n        state, reason = \"failed\", \"artifact_contract_failed\"\n    manifest = {**identity, **resource_context, \"entries\": entries, \"errors\": artifact_errors}\n    atomic_json(\"artifacts.json\", manifest)"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/hepta_compute_base.py",
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+      "first_line": 1919,
+      "text": "            if entry.get(\"bytes\", -1) < 0 or entry[\"bytes\"] > max_bytes:\n                raise RouterError(\"ARTIFACT_COLLECTION_LIMIT\")\n            if (resource_contract is not None\n                    and entry[\"bytes\"] > resource_contract[\"limits\"][\"max_artifact_bytes\"]):\n                raise RouterError(\"PUBLIC_ARTIFACT_FILE_LIMIT\")\n            payload = path.read_bytes()\n            if len(payload) != entry[\"bytes\"] or digest(payload) != entry.get(\"sha256\"):\n                raise RouterError(\"RETAINED_OUTPUT_INTEGRITY_MISMATCH\")"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/hepta_compute_base.py",
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+      "first_line": 2132,
+      "text": "                        if not isinstance(entry, dict) or not isinstance(entry.get(\"size\"), int):\n                            raise RouterError(\"ARTIFACT_MANIFEST_UNVERIFIED\")\n                        if (resource_contract is not None\n                                and entry[\"size\"] > resource_contract[\"limits\"][\"max_artifact_bytes\"]):\n                            raise RouterError(\"PUBLIC_ARTIFACT_FILE_LIMIT\")\n                        total += entry[\"size\"]\n                        if total > max_bytes or entry[\"size\"] < 0:\n                            raise RouterError(\"ARTIFACT_COLLECTION_LIMIT\")"
+    }
+  ],
+  "previous_read_only_discovery": {
+    "help_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/finite_state_jump_route_preparation_v1",
+    "legacy_default_cli_read_is_not_used_as_current_contract": true,
+    "provider_calls": 0,
+    "scientific_runs": 0
+  }
+}
