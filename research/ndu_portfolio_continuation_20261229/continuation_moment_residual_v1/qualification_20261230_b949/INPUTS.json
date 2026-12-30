@@ -1,0 +1,555 @@
+{
+  "expected_policies": {
+    "P09": [
+      null
+    ],
+    "P10": [
+      0,
+      null
+    ],
+    "P11": [
+      0,
+      null,
+      null
+    ],
+    "P12": [
+      0,
+      null,
+      null,
+      0
+    ],
+    "P13": [
+      0,
+      null,
+      null
+    ],
+    "P14": [
+      1,
+      null,
+      null
+    ],
+    "P16": [
+      null
+    ]
+  },
+  "negative_statuses": {
+    "N01": "UNKNOWN_INPUT",
+    "N02": "UNKNOWN_INPUT",
+    "N03": "INPUT_REJECTED",
+    "N04": "INPUT_REJECTED",
+    "N05": "INPUT_REJECTED",
+    "N06": "EMPTY_MOMENT_SET",
+    "N07": "EMPTY_MOMENT_SET",
+    "N08": "UNKNOWN_INPUT",
+    "N09": "INPUT_REJECTED",
+    "N10": "INPUT_REJECTED",
+    "N11": "INPUT_REJECTED",
+    "N12": "INPUT_REJECTED",
+    "N13": "INPUT_REJECTED",
+    "N14": "INPUT_REJECTED",
+    "N15": "INPUT_REJECTED",
+    "N16": "TIMED_OUT"
+  },
+  "schema": "hepta.momentbox.qualification.inputs.v1",
+  "standalone": {
+    "P01": {
+      "fee": [
+        "0",
+        "0"
+      ],
+      "moments": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "P02": {
+      "fee": [
+        "0",
+        "0"
+      ],
+      "moments": [
+        "-4",
+        "-4",
+        "16",
+        "16"
+      ]
+    },
+    "P03": {
+      "fee": [
+        "1/32",
+        "1/32"
+      ],
+      "moments": [
+        "-1",
+        "-1",
+        "1",
+        "1"
+      ]
+    },
+    "P04": {
+      "fee": [
+        "0",
+        "1/32"
+      ],
+      "moments": [
+        "-4",
+        "0",
+        "0",
+        "16"
+      ]
+    },
+    "P05": {
+      "fee": [
+        "0",
+        "0"
+      ],
+      "moments": [
+        "-4",
+        "0",
+        "0",
+        "2"
+      ]
+    },
+    "P06": {
+      "fee": [
+        "0",
+        "0"
+      ],
+      "moments": [
+        "-4",
+        "0",
+        "4",
+        "4"
+      ]
+    },
+    "P07": {
+      "fee": [
+        "-1",
+        "1"
+      ],
+      "moments": [
+        "-8",
+        "1",
+        "-1",
+        "32"
+      ]
+    },
+    "P08": {
+      "fee": [
+        "1/96",
+        "1/96"
+      ],
+      "moments": [
+        "-1/3",
+        "-1/3",
+        "1/9",
+        "1/9"
+      ]
+    }
+  },
+  "trees": {
+    "P09": {
+      "maximum_depth": 0,
+      "nodes": [
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-3/4",
+            "-1/4"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    },
+    "P10": {
+      "maximum_depth": 1,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "only",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-1/2",
+            "-1/2"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    },
+    "P11": {
+      "maximum_depth": 1,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "first",
+              "probabilities": [
+                "1"
+              ]
+            },
+            {
+              "children": [
+                2
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "second",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-1/2",
+            "-1/2"
+          ]
+        },
+        {
+          "actions": [],
+          "critic": "-3/4",
+          "terminal": [
+            "-3/4",
+            "-3/4"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    },
+    "P12": {
+      "maximum_depth": 2,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1,
+                3
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "mixed",
+              "probabilities": [
+                "1/2",
+                "1/2"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "0",
+          "terminal": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "actions": [],
+          "critic": "-1",
+          "terminal": [
+            "-1",
+            "-1"
+          ]
+        },
+        {
+          "actions": [
+            {
+              "children": [
+                2
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "deep",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        }
+      ],
+      "supplied_policy": null
+    },
+    "P13": {
+      "maximum_depth": 1,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "tie_first",
+              "probabilities": [
+                "1"
+              ]
+            },
+            {
+              "children": [
+                2
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "tie_second",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "-1",
+          "terminal": [
+            "-1",
+            "-1"
+          ]
+        },
+        {
+          "actions": [],
+          "critic": "-1",
+          "terminal": [
+            "-1",
+            "-1"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    },
+    "P14": {
+      "maximum_depth": 1,
+      "nodes": [
+        {
+          "actions": [
+            {
+              "children": [
+                1
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "first",
+              "probabilities": [
+                "1"
+              ]
+            },
+            {
+              "children": [
+                2
+              ],
+              "fee": [
+                "0",
+                "0"
+              ],
+              "name": "second",
+              "probabilities": [
+                "1"
+              ]
+            }
+          ],
+          "critic": "-1/2",
+          "terminal": null
+        },
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-1/2",
+            "-1/2"
+          ]
+        },
+        {
+          "actions": [],
+          "critic": "-3/4",
+          "terminal": [
+            "-3/4",
+            "-3/4"
+          ]
+        }
+      ],
+      "supplied_policy": [
+        1,
+        null,
+        null
+      ]
+    },
+    "P15": {
+      "metadata_only": [
+        {
+          "maximum_depth": 1,
+          "nodes": [
+            {
+              "actions": [
+                {
+                  "children": [
+                    1
+                  ],
+                  "fee": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "first",
+                  "probabilities": [
+                    "1"
+                  ]
+                },
+                {
+                  "children": [
+                    2
+                  ],
+                  "fee": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "second",
+                  "probabilities": [
+                    "1"
+                  ]
+                }
+              ],
+              "critic": "-1/2",
+              "terminal": null
+            },
+            {
+              "actions": [],
+              "critic": "-1/2",
+              "terminal": [
+                "-1/2",
+                "-1/2"
+              ]
+            },
+            {
+              "actions": [],
+              "critic": "-3/4",
+              "terminal": [
+                "-3/4",
+                "-3/4"
+              ]
+            }
+          ],
+          "supplied_policy": null
+        },
+        {
+          "maximum_depth": 1,
+          "nodes": [
+            {
+              "actions": [
+                {
+                  "children": [
+                    1
+                  ],
+                  "fee": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "first",
+                  "probabilities": [
+                    "1"
+                  ]
+                },
+                {
+                  "children": [
+                    2
+                  ],
+                  "fee": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "second",
+                  "probabilities": [
+                    "1"
+                  ]
+                }
+              ],
+              "critic": "-1/2",
+              "terminal": null
+            },
+            {
+              "actions": [],
+              "critic": "-1/4",
+              "terminal": [
+                "-1/2",
+                "-1/2"
+              ]
+            },
+            {
+              "actions": [],
+              "critic": "-3/4",
+              "terminal": [
+                "-3/4",
+                "-3/4"
+              ]
+            }
+          ],
+          "supplied_policy": null
+        }
+      ]
+    },
+    "P16": {
+      "maximum_depth": 0,
+      "nodes": [
+        {
+          "actions": [],
+          "critic": "-1/2",
+          "terminal": [
+            "-4",
+            "0"
+          ]
+        }
+      ],
+      "supplied_policy": null
+    }
+  }
+}
