@@ -14,7 +14,7 @@ fn must<T, E: fmt::Debug>(value: Result<T, E>) -> T {
     }
 }
 
-fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCampaignV1 {
+pub(crate) fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCampaignV1 {
     let cell = must(StableId::new("cell:anchored-campaign"));
     let generation = must(Generation::new(generation));
     let encoder = Digest32::of_bytes(b"fixture:encoder");
@@ -52,7 +52,7 @@ fn fixture(anchor_bias: i64, generation: u64) -> AnchoredCellHeadCampaignV1 {
     ))
 }
 
-fn part(campaign: &AnchoredCellHeadCampaignV1, id: &str, sample: u64, target: i64) -> HeadStatisticsPartitionV1 {
+pub(crate) fn part(campaign: &AnchoredCellHeadCampaignV1, id: &str, sample: u64, target: i64) -> HeadStatisticsPartitionV1 {
     let row = HeadTrainingRowV1 {
         sample_id: Digest32::of_bytes(&sample.to_be_bytes()),
         features_q24: vec![0], targets_q24: vec![target],
@@ -63,7 +63,7 @@ fn part(campaign: &AnchoredCellHeadCampaignV1, id: &str, sample: u64, target: i6
     ))
 }
 
-fn removal(partition: &HeadStatisticsPartitionV1) -> HeadStatisticsPartitionRemovalV1 {
+pub(crate) fn removal(partition: &HeadStatisticsPartitionV1) -> HeadStatisticsPartitionRemovalV1 {
     HeadStatisticsPartitionRemovalV1 {
         partition_id: partition.partition_id().clone(),
         expected_partition_digest: partition.digest(),

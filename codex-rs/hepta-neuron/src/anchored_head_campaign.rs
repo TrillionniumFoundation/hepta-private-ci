@@ -231,6 +231,16 @@ impl AnchoredCellHeadCampaignV1 {
         Ok(next)
     }
 
+    pub fn anchor_head(&self) -> &CellHeadV1 {
+        &self.anchor
+    }
+    pub fn lambda_q24(&self) -> i64 {
+        self.prior.lambda_q24()
+    }
+    pub fn limits(&self) -> AnchoredHeadCampaignLimitsV1 {
+        self.limits
+    }
+
     pub fn head(&self) -> &CellHeadV1 {
         &self.head
     }
@@ -285,4 +295,4 @@ impl AnchoredCellHeadCampaignV1 {
 
 #[cfg(test)]
 #[path = "anchored_head_campaign_tests.rs"]
-mod tests;
+pub(crate) mod tests;

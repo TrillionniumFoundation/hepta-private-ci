@@ -220,6 +220,15 @@ impl HeadStatisticsWindowV1 {
         Ok(next)
     }
 
+    pub fn window_id(&self) -> &StableId {
+        &self.window_id
+    }
+    pub fn maximum_partitions(&self) -> usize {
+        self.maximum_partitions
+    }
+    pub fn partitions(&self) -> impl ExactSizeIterator<Item = &HeadStatisticsPartitionV1> {
+        self.partitions.values()
+    }
     pub fn contract(&self) -> &HeadLearningContractV1 {
         &self.contract
     }

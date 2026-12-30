@@ -72,6 +72,10 @@ impl AnchoredHeadPriorV1 {
         })
     }
 
+    pub fn lambda_q24(&self) -> i64 {
+        self.lambda_q24
+    }
+
     /// Pins actual prior numbers. Action permutations retain the same meaning.
     pub fn digest(&self) -> Digest32 {
         let width = self.feature_width + 1;
