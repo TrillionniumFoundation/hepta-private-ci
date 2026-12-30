@@ -596,6 +596,16 @@ def check():
             and paths["two_paths"] and paths["content_equal"] and not paths["production_admission"]
             and paths["active_digest"]==records["weights/card_generations"]["receipt"]["versions"][2],
             "history vs weights")
+    import dialogue_release
+    sealed=dialogue_release.recover(HERE/"results/sgd")
+    require(sealed["rows"]==42297 and sealed["calls"]==229865 and not sealed["labels_for_prediction"]
+            and all(sha(k)==v for k,v in sealed["pins"].items()),"dialogue predictions")
+    jt=records["results/card_journal"]
+    require(jt["source"]==sha("card_journal.py") and len(jt["observations"])==4 and
+            all(a["malformed_rejected"]==3 and not a["service_actions"] and
+                [r["first_retry_status"] for r in a["replays"]]==[1,0] and
+                all(r["committed"]==58 and r["conflicts"]==3 for r in a["replays"])
+                for a in jt["observations"].values()),"reopened retry")
     logged=records["results/card_comparison"]
     require(all(sha(k)==v for k,v in logged["sources"].items()),"draft implementation")
     rt=logged["results"]
