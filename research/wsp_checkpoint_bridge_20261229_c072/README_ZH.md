@@ -8,6 +8,8 @@
 
 后续放宽到W1全部768行、任意秩扰动与head联合修改，weighted v2仍在原预算、固定h1/bias/LN/encoder及ACT计费条件下排除31/31，最小间隔/上界比1.863912、最小剩余间隔0.075233。原较松全层v1仅排除14/31的结果完整保留。这个更强的实数模型结论将停止重复同域优化的依据推广到整个两层有效算子外包络。
 
+新增[严格向外区间资格](weighted_full_layer_interval/)进一步用Q149精确输入、Q128整数包围和有理GELU界补足F64舍入依据。唯一实际作业79控制通过，31/31整数余量严格为正；最小下端为25600550950590421311432112904607334450/2^128，约0.07523325755089295。原budget按binary64精确值保留，四个child预算门通过。47616个768项点积和47616个GELU包围耗时8.76347秒，peak107069440 B，0 OOM；没有新增训练、候选或模型模块调用。全部通过只推出该原曝光缓存实数外包络中最多1/32正确，仍不覆盖任意native F32执行、不同因子路径或新encoder表示。
+
 92 个原实验臂与 24 个完整父球补充臂也支持该机制解释：直接解与 normalized SGD 的平方代理结果几乎相同，分类均未改善。原始概率的温度/先验对照比微小权重编辑更能改善 CE/Brier，说明概率锐度和类别分布必须单独检查。当前证据尚未证明实际交易收益或 NDU 改善。
 
 本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
@@ -39,6 +41,8 @@ PRICE 训练目标是未来 300 秒 midprice 的七分类交叉熵。ACT 表示 
 现场采样时梯度 worker 为 0，训练/评价守护进程存活，累计完成作业为 114。已有记录显示每个作业从固定 parent 开始并重置优化器，连续继承限于作业内四个 epoch；不能把完成作业计数解释为一条持续累积的训练轨迹。完整现场身份与限制见 [Checkpoint 报告](checkpoint_ablation/CHECKPOINT_REPORT_ZH.md)。
 
 [末次只读观察](final_pocket4_status/)窗口为纽约时间2026-12-29 23:32:10–23:32:16。调度器仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2，报告因可用内存不足8GiB与内存压力处于HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；评价worker为0、promotion为false。当前child完整SHA及manifest均与本轮固定对象相同。两份状态非原子读取，旧NO_FORWARD_TRIAL不是此次新质量拒绝。
+
+随后[再次只读刷新](pocket4_status_refresh_20261230/)至纽约12月30日00:57:22–01:00:14，训练/评价计数与两件checkpoint身份仍相同。当前collector段233条FAILURE、0条QUOTE，尾部5条均连接失败；readiness报告最新源报价仍为11月3日23:59:12.990、24个输入均不可用。保留两次分页版本冲突，另一个128MiB/30秒标准库进程通过单descriptor取得一致状态；它不是科学实验，也没有请求行情或操作服务。两个不同时间快照保持独立。
 
 历史 parent adapter SHA-256：`52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73`。
 
@@ -251,6 +255,8 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 [v1原失败](conditional_native_restore_replay/)与[旧parser限额诊断](conditional_parser_limit_audit/)保留不变；[当前继承限额快照](conditional_inherited_limits_snapshot/)是另一个只读作业。v2仅使自身FSIZE soft16/hard64MiB与旧parser合同兼容，原binary/config/policy不变。旧公开执行投影曾移除私有launch_nonce，原SHA与新投影的对应关系在[版本说明](CONDITIONAL_EXECUTION_PROJECTION_HISTORY.json)中保存，未改写科学结果或旧输入绑定。
 
 条件链组合为Python控制、HIA质量数值核和Rust工件操作，复用已知历史TRAIN输出，新增模型/拟合/行情为0。Rust receipt仍为behavior_evaluated=false、production_eligible=false；没有切换active pointer、注册正式MCP PRICE图评价或取得生产crash recovery资格。它补齐受控历史条件接线，不改变真实模型质量与完整原生WSP边界。
+
+进一步的[正式接入审查](native_price_gate_integration_gap/README_ZH.md)将缺口定位到固定图定义、受控输出来源、HIA正式profile以及新语义journal四处。现有线性前向支持4096维；实际A3的768维合格，但其单输出因子不等于完整PRICE。既有多输出ActionValue已有列argmax，也不能与跨候选行分组混同。只读[新进程恢复合同](fresh_process_recovery_contract_readonly/README_ZH.md)确认原生artifact持久ID的源码路径，同时明确v2 harness没有resume入口、RPC回应与效果鉴定不同、文件fsync不单独建立断电持久性。两份审查未运行新增模型、工件或故障实验。
 
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
