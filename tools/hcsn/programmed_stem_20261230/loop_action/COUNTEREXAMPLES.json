@@ -1,0 +1,572 @@
+{
+ "contrasting_pairs": 60,
+ "exact_cap": "1/2",
+ "examples": {
+  "context_pairs_en": {
+   "pair": [
+    {
+     "labels": [
+      [
+       "time",
+       8,
+       23
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       8,
+       23
+      ]
+     ],
+     "synthetic": "between 05:09 and 15:31",
+     "table": [
+      {
+       "left": 8,
+       "right": 10,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 8,
+       "right": 13,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 8,
+       "right": 20,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 8,
+       "right": 23,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 18,
+       "right": 20,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 18,
+       "right": 23,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    },
+    {
+     "labels": [
+      [
+       "time",
+       8,
+       13
+      ],
+      [
+       "time",
+       18,
+       23
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       8,
+       13
+      ],
+      [
+       "time",
+       18,
+       23
+      ]
+     ],
+     "synthetic": "both at 05:09 and 15:31",
+     "table": [
+      {
+       "left": 8,
+       "right": 10,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 8,
+       "right": 13,
+       "row": "clock",
+       "slot": "time",
+       "weight": 14
+      },
+      {
+       "left": 8,
+       "right": 20,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 10
+      },
+      {
+       "left": 8,
+       "right": 23,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 10
+      },
+      {
+       "left": 18,
+       "right": 20,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 14
+      },
+      {
+       "left": 18,
+       "right": 23,
+       "row": "clock",
+       "slot": "time",
+       "weight": 14
+      }
+     ]
+    }
+   ],
+   "prior": [
+    {
+     "left": 8,
+     "right": 10,
+     "row": "bare_hour",
+     "slot": "time",
+     "weight": 11
+    },
+    {
+     "left": 8,
+     "right": 13,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    },
+    {
+     "left": 18,
+     "right": 20,
+     "row": "bare_hour",
+     "slot": "time",
+     "weight": 11
+    },
+    {
+     "left": 18,
+     "right": 23,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    }
+   ]
+  },
+  "context_pairs_zh": {
+   "pair": [
+    {
+     "labels": [
+      [
+       "time",
+       2,
+       13
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       2,
+       13
+      ]
+     ],
+     "synthetic": "介于05:09和15:31之间",
+     "table": [
+      {
+       "left": 2,
+       "right": 7,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 2,
+       "right": 13,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 8,
+       "right": 13,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    },
+    {
+     "labels": [
+      [
+       "time",
+       2,
+       7
+      ],
+      [
+       "time",
+       8,
+       13
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       2,
+       7
+      ],
+      [
+       "time",
+       8,
+       13
+      ]
+     ],
+     "synthetic": "分别05:09和15:31提醒",
+     "table": [
+      {
+       "left": 2,
+       "right": 7,
+       "row": "clock",
+       "slot": "time",
+       "weight": 14
+      },
+      {
+       "left": 2,
+       "right": 13,
+       "row": "bounded_range",
+       "slot": "time",
+       "weight": 10
+      },
+      {
+       "left": 8,
+       "right": 13,
+       "row": "clock",
+       "slot": "time",
+       "weight": 14
+      }
+     ]
+    }
+   ],
+   "prior": [
+    {
+     "left": 2,
+     "right": 7,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    },
+    {
+     "left": 8,
+     "right": 13,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    }
+   ]
+  },
+  "hidden_policy_en": {
+   "pair": [
+    {
+     "labels": [
+      [
+       "time",
+       5,
+       19
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       5,
+       19
+      ]
+     ],
+     "synthetic": "from 05:03 to 15:37",
+     "table": [
+      {
+       "left": 5,
+       "right": 7,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 10,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 16,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 19,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 14,
+       "right": 16,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 14,
+       "right": 19,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    },
+    {
+     "labels": [
+      [
+       "time",
+       5,
+       10
+      ],
+      [
+       "time",
+       14,
+       19
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       5,
+       19
+      ]
+     ],
+     "synthetic": "from 05:03 to 15:37",
+     "table": [
+      {
+       "left": 5,
+       "right": 7,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 10,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 16,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 5,
+       "right": 19,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 14,
+       "right": 16,
+       "row": "bare_hour",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 14,
+       "right": 19,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    }
+   ],
+   "prior": [
+    {
+     "left": 5,
+     "right": 7,
+     "row": "bare_hour",
+     "slot": "time",
+     "weight": 11
+    },
+    {
+     "left": 5,
+     "right": 10,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    },
+    {
+     "left": 5,
+     "right": 16,
+     "row": "clock_range",
+     "slot": "time",
+     "weight": 16
+    },
+    {
+     "left": 5,
+     "right": 19,
+     "row": "clock_range",
+     "slot": "time",
+     "weight": 16
+    },
+    {
+     "left": 14,
+     "right": 16,
+     "row": "bare_hour",
+     "slot": "time",
+     "weight": 11
+    },
+    {
+     "left": 14,
+     "right": 19,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    }
+   ]
+  },
+  "hidden_policy_zh": {
+   "pair": [
+    {
+     "labels": [
+      [
+       "time",
+       1,
+       12
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       1,
+       12
+      ]
+     ],
+     "synthetic": "从05:03到15:37",
+     "table": [
+      {
+       "left": 1,
+       "right": 6,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 1,
+       "right": 12,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 7,
+       "right": 12,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    },
+    {
+     "labels": [
+      [
+       "time",
+       1,
+       6
+      ],
+      [
+       "time",
+       7,
+       12
+      ]
+     ],
+     "readout": [
+      [
+       "time",
+       1,
+       12
+      ]
+     ],
+     "synthetic": "从05:03到15:37",
+     "table": [
+      {
+       "left": 1,
+       "right": 6,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      },
+      {
+       "left": 1,
+       "right": 12,
+       "row": "clock_range",
+       "slot": "time",
+       "weight": 16
+      },
+      {
+       "left": 7,
+       "right": 12,
+       "row": "clock",
+       "slot": "time",
+       "weight": 11
+      }
+     ]
+    }
+   ],
+   "prior": [
+    {
+     "left": 1,
+     "right": 6,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    },
+    {
+     "left": 1,
+     "right": 12,
+     "row": "clock_range",
+     "slot": "time",
+     "weight": 16
+    },
+    {
+     "left": 7,
+     "right": 12,
+     "row": "clock",
+     "slot": "time",
+     "weight": 13
+    }
+   ]
+  }
+ },
+ "independent_set_checks": 300,
+ "invalid_rejected": 6,
+ "pooled_f1_cap": "4/7"
+}

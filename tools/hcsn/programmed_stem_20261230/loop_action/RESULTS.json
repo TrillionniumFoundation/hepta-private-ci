@@ -1,0 +1,2287 @@
+{
+ "collisions": {
+  "context_pairs": {
+   "distinct_decisions": 48,
+   "pairs": 48,
+   "same_edited": 0,
+   "same_input": 0,
+   "same_old": 48,
+   "same_untagged_edited": 48
+  },
+  "hidden_policy": {
+   "distinct_decisions": 0,
+   "pairs": 12,
+   "same_edited": 12,
+   "same_input": 12,
+   "same_old": 12,
+   "same_untagged_edited": 12
+  }
+ },
+ "corpus_size": 1261,
+ "full_vs_prior": {
+  "context_pairs": {
+   "changed": 48,
+   "gained": 48,
+   "lost": 0,
+   "new_hit_gained": 48,
+   "old_hit_lost": 0
+  },
+  "generated": {
+   "changed": 160,
+   "gained": 160,
+   "lost": 0,
+   "new_hit_gained": 479,
+   "old_hit_lost": 0
+  },
+  "generated_en": {
+   "changed": 80,
+   "gained": 80,
+   "lost": 0,
+   "new_hit_gained": 188,
+   "old_hit_lost": 0
+  },
+  "generated_zh": {
+   "changed": 80,
+   "gained": 80,
+   "lost": 0,
+   "new_hit_gained": 291,
+   "old_hit_lost": 0
+  },
+  "hidden_policy": {
+   "changed": 0,
+   "gained": 0,
+   "lost": 0,
+   "new_hit_gained": 0,
+   "old_hit_lost": 0
+  },
+  "length_1024": {
+   "changed": 4,
+   "gained": 4,
+   "lost": 0,
+   "new_hit_gained": 163,
+   "old_hit_lost": 0
+  },
+  "length_128": {
+   "changed": 4,
+   "gained": 4,
+   "lost": 0,
+   "new_hit_gained": 20,
+   "old_hit_lost": 0
+  },
+  "length_256": {
+   "changed": 4,
+   "gained": 4,
+   "lost": 0,
+   "new_hit_gained": 40,
+   "old_hit_lost": 0
+  },
+  "length_512": {
+   "changed": 4,
+   "gained": 4,
+   "lost": 0,
+   "new_hit_gained": 80,
+   "old_hit_lost": 0
+  },
+  "long": {
+   "changed": 16,
+   "gained": 16,
+   "lost": 0,
+   "new_hit_gained": 303,
+   "old_hit_lost": 0
+  },
+  "mixed": {
+   "changed": 48,
+   "gained": 48,
+   "lost": 0,
+   "new_hit_gained": 80,
+   "old_hit_lost": 0
+  },
+  "month_position": {
+   "changed": 24,
+   "gained": 24,
+   "lost": 0,
+   "new_hit_gained": 24,
+   "old_hit_lost": 0
+  },
+  "outside": {
+   "changed": 0,
+   "gained": 0,
+   "lost": 0,
+   "new_hit_gained": 0,
+   "old_hit_lost": 0
+  },
+  "same_day": {
+   "changed": 24,
+   "gained": 24,
+   "lost": 0,
+   "new_hit_gained": 24,
+   "old_hit_lost": 0
+  },
+  "seen_en": {
+   "changed": 1,
+   "gained": 1,
+   "lost": 0,
+   "new_hit_gained": 1,
+   "old_hit_lost": 0
+  },
+  "seen_zh": {
+   "changed": 5,
+   "gained": 4,
+   "lost": 0,
+   "new_hit_gained": 5,
+   "old_hit_lost": 0
+  },
+  "tie_control": {
+   "changed": 7,
+   "gained": 7,
+   "lost": 0,
+   "new_hit_gained": 7,
+   "old_hit_lost": 0
+  }
+ },
+ "limits": {
+  "context_pairs": {
+   "full": {
+    "absent": 0,
+    "components": 96,
+    "edges": 432,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 144,
+    "present": 144
+   },
+   "old": {
+    "absent": 48,
+    "components": 192,
+    "edges": 288,
+    "exact_impossible": 48,
+    "f1_cap_allow_deletion": 0.8,
+    "f1_cap_positive": 0.5714285714285714,
+    "forced_fp": 96,
+    "gold": 144,
+    "present": 96
+   }
+  },
+  "generated": {
+   "full": {
+    "absent": 37,
+    "components": 668,
+    "edges": 2656,
+    "exact_impossible": 20,
+    "f1_cap_allow_deletion": 0.9753497668221186,
+    "f1_cap_positive": 0.9372599231754162,
+    "forced_fp": 61,
+    "gold": 769,
+    "present": 732
+   },
+   "old": {
+    "absent": 516,
+    "components": 1318,
+    "edges": 1878,
+    "exact_impossible": 180,
+    "f1_cap_allow_deletion": 0.49510763209393344,
+    "f1_cap_positive": 0.24245328222328702,
+    "forced_fp": 1065,
+    "gold": 769,
+    "present": 253
+   }
+  },
+  "generated_en": {
+   "full": {
+    "absent": 17,
+    "components": 274,
+    "edges": 1237,
+    "exact_impossible": 10,
+    "f1_cap_allow_deletion": 0.9719934102141681,
+    "f1_cap_positive": 0.9247648902821317,
+    "forced_fp": 31,
+    "gold": 312,
+    "present": 295
+   },
+   "old": {
+    "absent": 205,
+    "components": 560,
+    "edges": 865,
+    "exact_impossible": 90,
+    "f1_cap_allow_deletion": 0.5107398568019093,
+    "f1_cap_positive": 0.24541284403669725,
+    "forced_fp": 453,
+    "gold": 312,
+    "present": 107
+   }
+  },
+  "generated_zh": {
+   "full": {
+    "absent": 20,
+    "components": 394,
+    "edges": 1419,
+    "exact_impossible": 10,
+    "f1_cap_allow_deletion": 0.9776286353467561,
+    "f1_cap_positive": 0.9458874458874459,
+    "forced_fp": 30,
+    "gold": 457,
+    "present": 437
+   },
+   "old": {
+    "absent": 311,
+    "components": 758,
+    "edges": 1013,
+    "exact_impossible": 90,
+    "f1_cap_allow_deletion": 0.4842454394693201,
+    "f1_cap_positive": 0.2403292181069959,
+    "forced_fp": 612,
+    "gold": 457,
+    "present": 146
+   }
+  },
+  "hidden_policy": {
+   "full": {
+    "absent": 0,
+    "components": 24,
+    "edges": 108,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 36,
+    "present": 36
+   },
+   "old": {
+    "absent": 0,
+    "components": 24,
+    "edges": 108,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 36,
+    "present": 36
+   }
+  },
+  "length_1024": {
+   "full": {
+    "absent": 0,
+    "components": 196,
+    "edges": 823,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 229,
+    "present": 229
+   },
+   "old": {
+    "absent": 163,
+    "components": 406,
+    "edges": 579,
+    "exact_impossible": 4,
+    "f1_cap_allow_deletion": 0.44745762711864406,
+    "f1_cap_positive": 0.2078740157480315,
+    "forced_fp": 340,
+    "gold": 229,
+    "present": 66
+   }
+  },
+  "length_128": {
+   "full": {
+    "absent": 0,
+    "components": 24,
+    "edges": 101,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 28,
+    "present": 28
+   },
+   "old": {
+    "absent": 20,
+    "components": 50,
+    "edges": 71,
+    "exact_impossible": 4,
+    "f1_cap_allow_deletion": 0.4444444444444444,
+    "f1_cap_positive": 0.20512820512820512,
+    "forced_fp": 42,
+    "gold": 28,
+    "present": 8
+   }
+  },
+  "length_256": {
+   "full": {
+    "absent": 0,
+    "components": 48,
+    "edges": 202,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 56,
+    "present": 56
+   },
+   "old": {
+    "absent": 40,
+    "components": 100,
+    "edges": 142,
+    "exact_impossible": 4,
+    "f1_cap_allow_deletion": 0.4444444444444444,
+    "f1_cap_positive": 0.20512820512820512,
+    "forced_fp": 84,
+    "gold": 56,
+    "present": 16
+   }
+  },
+  "length_512": {
+   "full": {
+    "absent": 0,
+    "components": 96,
+    "edges": 404,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 112,
+    "present": 112
+   },
+   "old": {
+    "absent": 80,
+    "components": 198,
+    "edges": 284,
+    "exact_impossible": 4,
+    "f1_cap_allow_deletion": 0.4444444444444444,
+    "f1_cap_positive": 0.2064516129032258,
+    "forced_fp": 166,
+    "gold": 112,
+    "present": 32
+   }
+  },
+  "long": {
+   "full": {
+    "absent": 0,
+    "components": 364,
+    "edges": 1530,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 425,
+    "present": 425
+   },
+   "old": {
+    "absent": 303,
+    "components": 754,
+    "edges": 1076,
+    "exact_impossible": 16,
+    "f1_cap_allow_deletion": 0.4460694698354662,
+    "f1_cap_positive": 0.20695504664970313,
+    "forced_fp": 632,
+    "gold": 425,
+    "present": 122
+   }
+  },
+  "mixed": {
+   "full": {
+    "absent": 0,
+    "components": 96,
+    "edges": 420,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 112,
+    "present": 112
+   },
+   "old": {
+    "absent": 80,
+    "components": 202,
+    "edges": 294,
+    "exact_impossible": 48,
+    "f1_cap_allow_deletion": 0.4444444444444444,
+    "f1_cap_positive": 0.20382165605095542,
+    "forced_fp": 170,
+    "gold": 112,
+    "present": 32
+   }
+  },
+  "month_position": {
+   "full": {
+    "absent": 0,
+    "components": 24,
+    "edges": 96,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 24,
+    "present": 24
+   },
+   "old": {
+    "absent": 24,
+    "components": 58,
+    "edges": 72,
+    "exact_impossible": 24,
+    "f1_cap_allow_deletion": 0.0,
+    "f1_cap_positive": 0.0,
+    "forced_fp": 58,
+    "gold": 24,
+    "present": 0
+   }
+  },
+  "outside": {
+   "full": {
+    "absent": 37,
+    "components": 64,
+    "edges": 70,
+    "exact_impossible": 20,
+    "f1_cap_allow_deletion": 0.13953488372093023,
+    "f1_cap_positive": 0.057692307692307696,
+    "forced_fp": 61,
+    "gold": 40,
+    "present": 3
+   },
+   "old": {
+    "absent": 37,
+    "components": 64,
+    "edges": 70,
+    "exact_impossible": 20,
+    "f1_cap_allow_deletion": 0.13953488372093023,
+    "f1_cap_positive": 0.057692307692307696,
+    "forced_fp": 61,
+    "gold": 40,
+    "present": 3
+   }
+  },
+  "same_day": {
+   "full": {
+    "absent": 0,
+    "components": 24,
+    "edges": 108,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 24,
+    "present": 24
+   },
+   "old": {
+    "absent": 24,
+    "components": 48,
+    "edges": 78,
+    "exact_impossible": 24,
+    "f1_cap_allow_deletion": 0.0,
+    "f1_cap_positive": 0.0,
+    "forced_fp": 48,
+    "gold": 24,
+    "present": 0
+   }
+  },
+  "seen_en": {
+   "full": {
+    "absent": 27,
+    "components": 333,
+    "edges": 461,
+    "exact_impossible": 39,
+    "f1_cap_allow_deletion": 0.957345971563981,
+    "f1_cap_positive": 0.9126506024096386,
+    "forced_fp": 31,
+    "gold": 330,
+    "present": 303
+   },
+   "old": {
+    "absent": 28,
+    "components": 334,
+    "edges": 460,
+    "exact_impossible": 40,
+    "f1_cap_allow_deletion": 0.9556962025316456,
+    "f1_cap_positive": 0.9082706766917293,
+    "forced_fp": 33,
+    "gold": 330,
+    "present": 302
+   }
+  },
+  "seen_zh": {
+   "full": {
+    "absent": 43,
+    "components": 350,
+    "edges": 511,
+    "exact_impossible": 61,
+    "f1_cap_allow_deletion": 0.9300813008130081,
+    "f1_cap_positive": 0.8399412628487518,
+    "forced_fp": 66,
+    "gold": 329,
+    "present": 286
+   },
+   "old": {
+    "absent": 45,
+    "components": 352,
+    "edges": 508,
+    "exact_impossible": 62,
+    "f1_cap_allow_deletion": 0.9265905383360522,
+    "f1_cap_positive": 0.8316251830161054,
+    "forced_fp": 70,
+    "gold": 329,
+    "present": 284
+   }
+  },
+  "tie_control": {
+   "full": {
+    "absent": 0,
+    "components": 13,
+    "edges": 32,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 19,
+    "present": 19
+   },
+   "old": {
+    "absent": 0,
+    "components": 13,
+    "edges": 32,
+    "exact_impossible": 0,
+    "f1_cap_allow_deletion": 1.0,
+    "f1_cap_positive": 1.0,
+    "forced_fp": 0,
+    "gold": 19,
+    "present": 19
+   }
+  }
+ },
+ "lock": "b29413c8cc3920d825cf4ed6371d9fd5ba5252c83800a3b4d7543b2ea8e55edb",
+ "pins": {
+  "anno.gz": "48b669ca4046dd2d90169c87ab4e26f169d28869527cc32c2c726c80b9903af7",
+  "massive-view.gz": "2ebbcc0af2b044982df80487e07a7f3d2d0ae3b39803d296b4d50a39fc968071"
+ },
+ "request_generator": "5fbf24eef985157c03868256c100a09e6b2acf08a40806a3a82f2b74ee67de9f",
+ "scope": "known en-US and zh-CN test and constructed semantic contracts",
+ "scores": {
+  "context_pairs": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 144,
+    "hits": 0,
+    "n": 96,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "flat": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.4,
+    "gold": 144,
+    "hits": 48,
+    "n": 96,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "full": {
+    "exact": 96,
+    "exact_tagged": 96,
+    "f1": 1.0,
+    "gold": 144,
+    "hits": 144,
+    "n": 96,
+    "predicted": 144,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "grammar": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.5714285714285714,
+    "gold": 144,
+    "hits": 96,
+    "n": 96,
+    "predicted": 192,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "greedy": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.4,
+    "gold": 144,
+    "hits": 48,
+    "n": 96,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "local": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.4,
+    "gold": 144,
+    "hits": 48,
+    "n": 96,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "old": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.5714285714285714,
+    "gold": 144,
+    "hits": 96,
+    "n": 96,
+    "predicted": 192,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "old_greedy": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.5714285714285714,
+    "gold": 144,
+    "hits": 96,
+    "n": 96,
+    "predicted": 192,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   },
+   "tie": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.5714285714285714,
+    "gold": 144,
+    "hits": 96,
+    "n": 96,
+    "predicted": 192,
+    "spurious_on_empty": 0,
+    "tagged": 96
+   }
+  },
+  "generated": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 769,
+    "hits": 0,
+    "n": 228,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "flat": {
+    "exact": 119,
+    "exact_tagged": 119,
+    "f1": 0.5949966193373901,
+    "gold": 769,
+    "hits": 440,
+    "n": 228,
+    "predicted": 710,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "full": {
+    "exact": 208,
+    "exact_tagged": 208,
+    "f1": 0.9372599231754162,
+    "gold": 769,
+    "hits": 732,
+    "n": 228,
+    "predicted": 793,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "grammar": {
+    "exact": 64,
+    "exact_tagged": 64,
+    "f1": 0.3090085556114746,
+    "gold": 769,
+    "hits": 307,
+    "n": 228,
+    "predicted": 1218,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "greedy": {
+    "exact": 129,
+    "exact_tagged": 129,
+    "f1": 0.6708420320111343,
+    "gold": 769,
+    "hits": 482,
+    "n": 228,
+    "predicted": 668,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "local": {
+    "exact": 129,
+    "exact_tagged": 129,
+    "f1": 0.6708420320111343,
+    "gold": 769,
+    "hits": 482,
+    "n": 228,
+    "predicted": 668,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "old": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.24245328222328702,
+    "gold": 769,
+    "hits": 253,
+    "n": 228,
+    "predicted": 1318,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "old_greedy": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.24245328222328702,
+    "gold": 769,
+    "hits": 253,
+    "n": 228,
+    "predicted": 1318,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   },
+   "tie": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 0.24245328222328702,
+    "gold": 769,
+    "hits": 253,
+    "n": 228,
+    "predicted": 1318,
+    "spurious_on_empty": 0,
+    "tagged": 228
+   }
+  },
+  "generated_en": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 312,
+    "hits": 0,
+    "n": 114,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "flat": {
+    "exact": 65,
+    "exact_tagged": 65,
+    "f1": 0.6518771331058021,
+    "gold": 312,
+    "hits": 191,
+    "n": 114,
+    "predicted": 274,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "full": {
+    "exact": 104,
+    "exact_tagged": 104,
+    "f1": 0.9247648902821317,
+    "gold": 312,
+    "hits": 295,
+    "n": 114,
+    "predicted": 326,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "grammar": {
+    "exact": 40,
+    "exact_tagged": 40,
+    "f1": 0.4170984455958549,
+    "gold": 312,
+    "hits": 161,
+    "n": 114,
+    "predicted": 460,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "greedy": {
+    "exact": 65,
+    "exact_tagged": 65,
+    "f1": 0.6518771331058021,
+    "gold": 312,
+    "hits": 191,
+    "n": 114,
+    "predicted": 274,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "local": {
+    "exact": 65,
+    "exact_tagged": 65,
+    "f1": 0.6518771331058021,
+    "gold": 312,
+    "hits": 191,
+    "n": 114,
+    "predicted": 274,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "old": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.24541284403669725,
+    "gold": 312,
+    "hits": 107,
+    "n": 114,
+    "predicted": 560,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "old_greedy": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.24541284403669725,
+    "gold": 312,
+    "hits": 107,
+    "n": 114,
+    "predicted": 560,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "tie": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.24541284403669725,
+    "gold": 312,
+    "hits": 107,
+    "n": 114,
+    "predicted": 560,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   }
+  },
+  "generated_zh": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 457,
+    "hits": 0,
+    "n": 114,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "flat": {
+    "exact": 54,
+    "exact_tagged": 54,
+    "f1": 0.5576707726763718,
+    "gold": 457,
+    "hits": 249,
+    "n": 114,
+    "predicted": 436,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "full": {
+    "exact": 104,
+    "exact_tagged": 104,
+    "f1": 0.9458874458874459,
+    "gold": 457,
+    "hits": 437,
+    "n": 114,
+    "predicted": 467,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "grammar": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.2403292181069959,
+    "gold": 457,
+    "hits": 146,
+    "n": 114,
+    "predicted": 758,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "greedy": {
+    "exact": 64,
+    "exact_tagged": 64,
+    "f1": 0.6839012925969448,
+    "gold": 457,
+    "hits": 291,
+    "n": 114,
+    "predicted": 394,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "local": {
+    "exact": 64,
+    "exact_tagged": 64,
+    "f1": 0.6839012925969448,
+    "gold": 457,
+    "hits": 291,
+    "n": 114,
+    "predicted": 394,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "old": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.2403292181069959,
+    "gold": 457,
+    "hits": 146,
+    "n": 114,
+    "predicted": 758,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "old_greedy": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.2403292181069959,
+    "gold": 457,
+    "hits": 146,
+    "n": 114,
+    "predicted": 758,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   },
+   "tie": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 0.2403292181069959,
+    "gold": 457,
+    "hits": 146,
+    "n": 114,
+    "predicted": 758,
+    "spurious_on_empty": 0,
+    "tagged": 114
+   }
+  },
+  "hidden_policy": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 36,
+    "hits": 0,
+    "n": 24,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "flat": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "full": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "grammar": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "greedy": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "local": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old_greedy": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "tie": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 36,
+    "hits": 12,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   }
+  },
+  "length_1024": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 229,
+    "hits": 0,
+    "n": 4,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "flat": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.6666666666666666,
+    "gold": 229,
+    "hits": 147,
+    "n": 4,
+    "predicted": 212,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "full": {
+    "exact": 4,
+    "exact_tagged": 4,
+    "f1": 1.0,
+    "gold": 229,
+    "hits": 229,
+    "n": 4,
+    "predicted": 229,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.27107438016528923,
+    "gold": 229,
+    "hits": 82,
+    "n": 4,
+    "predicted": 376,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7670588235294118,
+    "gold": 229,
+    "hits": 163,
+    "n": 4,
+    "predicted": 196,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "local": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7670588235294118,
+    "gold": 229,
+    "hits": 163,
+    "n": 4,
+    "predicted": 196,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2078740157480315,
+    "gold": 229,
+    "hits": 66,
+    "n": 4,
+    "predicted": 406,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2078740157480315,
+    "gold": 229,
+    "hits": 66,
+    "n": 4,
+    "predicted": 406,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2078740157480315,
+    "gold": 229,
+    "hits": 66,
+    "n": 4,
+    "predicted": 406,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   }
+  },
+  "length_128": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 28,
+    "hits": 0,
+    "n": 4,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "flat": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.6666666666666666,
+    "gold": 28,
+    "hits": 18,
+    "n": 4,
+    "predicted": 26,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "full": {
+    "exact": 4,
+    "exact_tagged": 4,
+    "f1": 1.0,
+    "gold": 28,
+    "hits": 28,
+    "n": 4,
+    "predicted": 28,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2702702702702703,
+    "gold": 28,
+    "hits": 10,
+    "n": 4,
+    "predicted": 46,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "greedy": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.7692307692307693,
+    "gold": 28,
+    "hits": 20,
+    "n": 4,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "local": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.7692307692307693,
+    "gold": 28,
+    "hits": 20,
+    "n": 4,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 28,
+    "hits": 8,
+    "n": 4,
+    "predicted": 50,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 28,
+    "hits": 8,
+    "n": 4,
+    "predicted": 50,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 28,
+    "hits": 8,
+    "n": 4,
+    "predicted": 50,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   }
+  },
+  "length_256": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 56,
+    "hits": 0,
+    "n": 4,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "flat": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.6666666666666666,
+    "gold": 56,
+    "hits": 36,
+    "n": 4,
+    "predicted": 52,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "full": {
+    "exact": 4,
+    "exact_tagged": 4,
+    "f1": 1.0,
+    "gold": 56,
+    "hits": 56,
+    "n": 4,
+    "predicted": 56,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2702702702702703,
+    "gold": 56,
+    "hits": 20,
+    "n": 4,
+    "predicted": 92,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7692307692307693,
+    "gold": 56,
+    "hits": 40,
+    "n": 4,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "local": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7692307692307693,
+    "gold": 56,
+    "hits": 40,
+    "n": 4,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 56,
+    "hits": 16,
+    "n": 4,
+    "predicted": 100,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 56,
+    "hits": 16,
+    "n": 4,
+    "predicted": 100,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20512820512820512,
+    "gold": 56,
+    "hits": 16,
+    "n": 4,
+    "predicted": 100,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   }
+  },
+  "length_512": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 112,
+    "hits": 0,
+    "n": 4,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "flat": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.6666666666666666,
+    "gold": 112,
+    "hits": 72,
+    "n": 4,
+    "predicted": 104,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "full": {
+    "exact": 4,
+    "exact_tagged": 4,
+    "f1": 1.0,
+    "gold": 112,
+    "hits": 112,
+    "n": 4,
+    "predicted": 112,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2702702702702703,
+    "gold": 112,
+    "hits": 40,
+    "n": 4,
+    "predicted": 184,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7692307692307693,
+    "gold": 112,
+    "hits": 80,
+    "n": 4,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "local": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.7692307692307693,
+    "gold": 112,
+    "hits": 80,
+    "n": 4,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2064516129032258,
+    "gold": 112,
+    "hits": 32,
+    "n": 4,
+    "predicted": 198,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2064516129032258,
+    "gold": 112,
+    "hits": 32,
+    "n": 4,
+    "predicted": 198,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.2064516129032258,
+    "gold": 112,
+    "hits": 32,
+    "n": 4,
+    "predicted": 198,
+    "spurious_on_empty": 0,
+    "tagged": 4
+   }
+  },
+  "long": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 425,
+    "hits": 0,
+    "n": 16,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "flat": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.6666666666666666,
+    "gold": 425,
+    "hits": 273,
+    "n": 16,
+    "predicted": 394,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "full": {
+    "exact": 16,
+    "exact_tagged": 16,
+    "f1": 1.0,
+    "gold": 425,
+    "hits": 425,
+    "n": 16,
+    "predicted": 425,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.27070347284060553,
+    "gold": 425,
+    "hits": 152,
+    "n": 16,
+    "predicted": 698,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "greedy": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.7680608365019012,
+    "gold": 425,
+    "hits": 303,
+    "n": 16,
+    "predicted": 364,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "local": {
+    "exact": 1,
+    "exact_tagged": 1,
+    "f1": 0.7680608365019012,
+    "gold": 425,
+    "hits": 303,
+    "n": 16,
+    "predicted": 364,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20695504664970313,
+    "gold": 425,
+    "hits": 122,
+    "n": 16,
+    "predicted": 754,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20695504664970313,
+    "gold": 425,
+    "hits": 122,
+    "n": 16,
+    "predicted": 754,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20695504664970313,
+    "gold": 425,
+    "hits": 122,
+    "n": 16,
+    "predicted": 754,
+    "spurious_on_empty": 0,
+    "tagged": 16
+   }
+  },
+  "mixed": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 112,
+    "hits": 0,
+    "n": 48,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "flat": {
+    "exact": 28,
+    "exact_tagged": 28,
+    "f1": 0.6915887850467289,
+    "gold": 112,
+    "hits": 74,
+    "n": 48,
+    "predicted": 102,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "full": {
+    "exact": 48,
+    "exact_tagged": 48,
+    "f1": 1.0,
+    "gold": 112,
+    "hits": 112,
+    "n": 48,
+    "predicted": 112,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "grammar": {
+    "exact": 4,
+    "exact_tagged": 4,
+    "f1": 0.3013698630136986,
+    "gold": 112,
+    "hits": 44,
+    "n": 48,
+    "predicted": 180,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "greedy": {
+    "exact": 32,
+    "exact_tagged": 32,
+    "f1": 0.7692307692307693,
+    "gold": 112,
+    "hits": 80,
+    "n": 48,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "local": {
+    "exact": 32,
+    "exact_tagged": 32,
+    "f1": 0.7692307692307693,
+    "gold": 112,
+    "hits": 80,
+    "n": 48,
+    "predicted": 96,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20382165605095542,
+    "gold": 112,
+    "hits": 32,
+    "n": 48,
+    "predicted": 202,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20382165605095542,
+    "gold": 112,
+    "hits": 32,
+    "n": 48,
+    "predicted": 202,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.20382165605095542,
+    "gold": 112,
+    "hits": 32,
+    "n": 48,
+    "predicted": 202,
+    "spurious_on_empty": 0,
+    "tagged": 48
+   }
+  },
+  "month_position": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "flat": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "full": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "grammar": {
+    "exact": 12,
+    "exact_tagged": 12,
+    "f1": 0.4,
+    "gold": 24,
+    "hits": 12,
+    "n": 24,
+    "predicted": 36,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "greedy": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "local": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 58,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 58,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 58,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   }
+  },
+  "outside": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 40,
+    "hits": 0,
+    "n": 20,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "flat": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "full": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "local": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.057692307692307696,
+    "gold": 40,
+    "hits": 3,
+    "n": 20,
+    "predicted": 64,
+    "spurious_on_empty": 0,
+    "tagged": 20
+   }
+  },
+  "same_day": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "flat": {
+    "exact": 18,
+    "exact_tagged": 18,
+    "f1": 0.6666666666666666,
+    "gold": 24,
+    "hits": 18,
+    "n": 24,
+    "predicted": 30,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "full": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "grammar": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "greedy": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "local": {
+    "exact": 24,
+    "exact_tagged": 24,
+    "f1": 1.0,
+    "gold": 24,
+    "hits": 24,
+    "n": 24,
+    "predicted": 24,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "old_greedy": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   },
+   "tie": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 24,
+    "hits": 0,
+    "n": 24,
+    "predicted": 48,
+    "spurious_on_empty": 0,
+    "tagged": 24
+   }
+  },
+  "seen_en": {
+   "cold": {
+    "exact": 237,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 330,
+    "hits": 0,
+    "n": 498,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 261
+   },
+   "flat": {
+    "exact": 454,
+    "exact_tagged": 224,
+    "f1": 0.8959276018099548,
+    "gold": 330,
+    "hits": 297,
+    "n": 498,
+    "predicted": 333,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "full": {
+    "exact": 454,
+    "exact_tagged": 224,
+    "f1": 0.8959276018099548,
+    "gold": 330,
+    "hits": 297,
+    "n": 498,
+    "predicted": 333,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "grammar": {
+    "exact": 453,
+    "exact_tagged": 223,
+    "f1": 0.891566265060241,
+    "gold": 330,
+    "hits": 296,
+    "n": 498,
+    "predicted": 334,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "greedy": {
+    "exact": 454,
+    "exact_tagged": 224,
+    "f1": 0.8959276018099548,
+    "gold": 330,
+    "hits": 297,
+    "n": 498,
+    "predicted": 333,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "local": {
+    "exact": 454,
+    "exact_tagged": 224,
+    "f1": 0.8959276018099548,
+    "gold": 330,
+    "hits": 297,
+    "n": 498,
+    "predicted": 333,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "old": {
+    "exact": 453,
+    "exact_tagged": 223,
+    "f1": 0.891566265060241,
+    "gold": 330,
+    "hits": 296,
+    "n": 498,
+    "predicted": 334,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "old_greedy": {
+    "exact": 453,
+    "exact_tagged": 223,
+    "f1": 0.891566265060241,
+    "gold": 330,
+    "hits": 296,
+    "n": 498,
+    "predicted": 334,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   },
+   "tie": {
+    "exact": 453,
+    "exact_tagged": 223,
+    "f1": 0.891566265060241,
+    "gold": 330,
+    "hits": 296,
+    "n": 498,
+    "predicted": 334,
+    "spurious_on_empty": 7,
+    "tagged": 261
+   }
+  },
+  "seen_zh": {
+   "cold": {
+    "exact": 237,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 329,
+    "hits": 0,
+    "n": 498,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 261
+   },
+   "flat": {
+    "exact": 415,
+    "exact_tagged": 190,
+    "f1": 0.7543352601156069,
+    "gold": 329,
+    "hits": 261,
+    "n": 498,
+    "predicted": 363,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "full": {
+    "exact": 433,
+    "exact_tagged": 208,
+    "f1": 0.8264705882352941,
+    "gold": 329,
+    "hits": 281,
+    "n": 498,
+    "predicted": 351,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "grammar": {
+    "exact": 429,
+    "exact_tagged": 204,
+    "f1": 0.8135095447870778,
+    "gold": 329,
+    "hits": 277,
+    "n": 498,
+    "predicted": 352,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "greedy": {
+    "exact": 428,
+    "exact_tagged": 203,
+    "f1": 0.8070692194403535,
+    "gold": 329,
+    "hits": 274,
+    "n": 498,
+    "predicted": 350,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "local": {
+    "exact": 433,
+    "exact_tagged": 208,
+    "f1": 0.8264705882352941,
+    "gold": 329,
+    "hits": 281,
+    "n": 498,
+    "predicted": 351,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "old": {
+    "exact": 429,
+    "exact_tagged": 204,
+    "f1": 0.8093841642228738,
+    "gold": 329,
+    "hits": 276,
+    "n": 498,
+    "predicted": 353,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "old_greedy": {
+    "exact": 427,
+    "exact_tagged": 202,
+    "f1": 0.7988252569750367,
+    "gold": 329,
+    "hits": 272,
+    "n": 498,
+    "predicted": 352,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   },
+   "tie": {
+    "exact": 432,
+    "exact_tagged": 207,
+    "f1": 0.8181818181818182,
+    "gold": 329,
+    "hits": 279,
+    "n": 498,
+    "predicted": 353,
+    "spurious_on_empty": 12,
+    "tagged": 261
+   }
+  },
+  "tie_control": {
+   "cold": {
+    "exact": 0,
+    "exact_tagged": 0,
+    "f1": 0.0,
+    "gold": 19,
+    "hits": 0,
+    "n": 13,
+    "predicted": 0,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "flat": {
+    "exact": 6,
+    "exact_tagged": 6,
+    "f1": 0.631578947368421,
+    "gold": 19,
+    "hits": 12,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "full": {
+    "exact": 13,
+    "exact_tagged": 13,
+    "f1": 1.0,
+    "gold": 19,
+    "hits": 19,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "grammar": {
+    "exact": 6,
+    "exact_tagged": 6,
+    "f1": 0.631578947368421,
+    "gold": 19,
+    "hits": 12,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "greedy": {
+    "exact": 6,
+    "exact_tagged": 6,
+    "f1": 0.631578947368421,
+    "gold": 19,
+    "hits": 12,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "local": {
+    "exact": 13,
+    "exact_tagged": 13,
+    "f1": 1.0,
+    "gold": 19,
+    "hits": 19,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "old": {
+    "exact": 6,
+    "exact_tagged": 6,
+    "f1": 0.631578947368421,
+    "gold": 19,
+    "hits": 12,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "old_greedy": {
+    "exact": 6,
+    "exact_tagged": 6,
+    "f1": 0.631578947368421,
+    "gold": 19,
+    "hits": 12,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   },
+   "tie": {
+    "exact": 13,
+    "exact_tagged": 13,
+    "f1": 1.0,
+    "gold": 19,
+    "hits": 19,
+    "n": 13,
+    "predicted": 19,
+    "spurious_on_empty": 0,
+    "tagged": 13
+   }
+  }
+ },
+ "steps_including_padding": {
+  "cold": 102300,
+  "flat": 102300,
+  "full": 102300,
+  "grammar": 102300,
+  "local": 102300,
+  "old": 100474,
+  "tie": 100474
+ }
+}
