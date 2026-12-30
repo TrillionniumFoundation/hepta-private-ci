@@ -33,7 +33,7 @@
     "sequence": "hcsn-fbd3-sequence-20261230-v1",
     "sensitivity": "hcsn-fbd3-sensitivity-20261230-v1",
     "closed_loop": "hcsn-fbd3-closed-loop-20261230-v1",
-    "renewal_planned": "hcsn-fbd3-renewal-20261230-v1"
+    "renewal": "hcsn-fbd3-renewal-20261230-v1"
   },
   "main_updates": [
     {
@@ -161,7 +161,7 @@
     "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
     "github_actions_outcome": "not established by local or ROG qualification"
   },
-  "previous_integration_stage": "171a1df275f907bbf2e9b84e5f2d1b7dcfa2e729",
+  "previous_integration_stage": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
   "closed_loop_v1": {
     "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
     "source_directory": "tools/hcsn/closed_loop_flow_20261230",
@@ -240,12 +240,57 @@
     "scope": "Explicit real-arithmetic finite-time error bound for complete p/q/W/H tangents, separately derived; not a new numerical qualification or a floating enclosure."
   },
   "renewal_boundary_v1": {
-    "stage": "frozen theory, source and qualification protocol before execution",
+    "stage": "one completed Colab qualification after source publication; all nine inputs, six outputs and actual versions verified",
     "protocol_sha256": "eb28426d6ac200a8a7067f388aed39d352cf986a551e3dd17da894a907d8f803",
     "theory_sha256": "0e72d26a470d917448e92b8c9122842a9f7a39a2657be7e0d71880c64d6ecd3c",
     "expected_checks": 568,
-    "numerical_runs": 0,
+    "numerical_runs": 1,
     "request_id": "hcsn-fbd3-renewal-20261230-v1",
-    "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution."
+    "scope": "Constant-window Brownian first-passage/reset expectation primitive and static boundary chain. No recurrent joint closure, moving-boundary dynamics, strict floating error enclosure, foundation-model quality, comparative training advantage or native HIA execution.",
+    "source_publication_commit": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
+    "numerical_checks": 568,
+    "numerical_failures": 0,
+    "raw_result_sha256": "2c1430ec188fdc507fd890de73da7ed9e37ee77e9b862916226970c578c007c2",
+    "actual_environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "dtype": "float64",
+      "torch_threads": 1
+    },
+    "execution_counts": {
+      "model_training_calls": 0,
+      "optimizer_updates": 0,
+      "checkpoint_reads": 0,
+      "training_sample_reads": 0,
+      "torch_renewal_calls": 278,
+      "torch_renewal_completed": 255,
+      "boundary_renewal_calls": 7,
+      "boundary_renewal_completed": 3,
+      "inverse_calls": 12,
+      "inverse_completed": 4,
+      "reference_renewal_calls": 31,
+      "reference_renewal_completed": 31,
+      "reference_first_passage_calls": 2015,
+      "reference_first_passage_completed": 2015,
+      "mpmath_values_calls": 12,
+      "mpmath_values_completed": 12,
+      "autograd_calls": 69,
+      "autograd_completed": 69,
+      "torch_log_ndtr_calls": 255,
+      "torch_log_ndtr_completed": 255
+    },
+    "cost": {
+      "wall_seconds_before_result_write": 5.165545433000034,
+      "cpu_seconds_before_result_write": 3.322506728,
+      "process_peak_RSS_bytes": 272875520,
+      "native_internal_kernels_and_scalar_operations_not_separately_instrumented": true
+    },
+    "inverse_forward_evaluations": 228,
+    "runtime_released": true
   }
 }
