@@ -1,0 +1,46 @@
+import java.io.EOFException;
+import java.io.InputStream;
+import java.security.MessageDigest;
+
+/** In-memory JVM probe. Sensor records are independent and carry no request or slot. */
+public final class BindingSensor {
+    /* INSERT_PINNED_JAVA */
+
+    private static int[] features(byte[] raw) {
+        int[] x = new int[WIDTH];
+        for (int i = 0; i < WIDTH; ++i) {
+            x[i] = le32(raw,4*i);
+            require(x[i] >= -Q && x[i] <= Q);
+        }
+        return x;
+    }
+
+    private static void score(int[] w, int mode, int[] x, byte[] output, int offset) {
+        require(mode >= 0 && mode < 3);
+        long[] v = new long[10];
+        for (int k = 0; k < 4; ++k) {
+            for (int d = 0; d < 10; ++d) {
+                int base = ((mode*4+k)*10+d)*WIDTH;
+                long z = dot(w,base,x,0);
+                v[d] = k==0 ? z : Math.max(v[d],z);
+            }
+            output[offset+k] = (byte)(best(v,0)+1);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        require(args.length==0);
+        InputStream in = System.in;
+        int[] weights = unpack(read(in,KEY_BYTES),KEYS);
+        int n = le32(read(in,4),0);
+        require(n > 0 && n <= 24000);
+        byte[] predictions = new byte[4*n];
+        for (int i = 0; i < n; ++i) {
+            int m = in.read();
+            score(weights,m,features(read(in,4*WIDTH)),predictions,4*i);
+        }
+        require(in.read()==-1);
+        System.out.write(predictions);
+        System.out.flush();
+    }
+}
