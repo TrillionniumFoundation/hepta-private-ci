@@ -117,11 +117,11 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
 pub async fn completed_work_does_not_keep_current_authorization(live: &live::Live,
     runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()>
 {
-    for change in ["base", "adapter", "head", "head-generation", "selector"] {
+    for change in ["base", "adapter", "head", "head-generation", "selector", "source"] {
         let mut fixture = Q24Artifacts::new(1024)?;
         let cell = fixture.candidate.head().cell_id().clone();
         let generation = fixture.candidate.head().generation();
-        let (replay, _, profile) = live.grant(&format!("fixture.q24.after.{change}"), live::seconds()? + 3600).await?;
+        let (replay, grant, profile) = live.grant(&format!("fixture.q24.after.{change}"), live::seconds()? + 3600).await?;
         let mut loaded = fixture.load()?;
         let prepared = replay.prepare_native_q24_encoder(&live.store, &live.control, &profile,
             fixture.session(&mut loaded), runtime.clone(), final_use::context(milliseconds()? + 60_000)).await?;
@@ -153,9 +153,19 @@ pub async fn completed_work_does_not_keep_current_authorization(live: &live::Liv
                 fixture.selector.verifier = codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1::new(
                     trust, &fixture.publication.config.trust)?;
             }
+            "source" => {
+                live.store.revoke_shared_experience(&live.owner, &grant).await?;
+                assert!(replay.read_observation(&live.store).await.is_err());
+            }
             _ => return Err("unknown after-completion change".into()),
         }
-        assert!(fixture.session(&mut loaded).material(milliseconds()?).is_err(), "{change}");
+        if change == "source" {
+            // Artifact selection is independent of the withdrawn Replay use.
+            // Neither this valid material snapshot nor the old ACK restores it.
+            fixture.session(&mut loaded).material(milliseconds()?)?;
+        } else {
+            assert!(fixture.session(&mut loaded).material(milliseconds()?).is_err(), "{change}");
+        }
         std::assert_eq!(receipt.plan_digest, plan.digest());
         std::assert_eq!(historical.projection_invocations, 2);
     }
