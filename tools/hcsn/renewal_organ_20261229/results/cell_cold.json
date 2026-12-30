@@ -1,0 +1,156 @@
+{
+  "controls": {
+    "cancel": {
+      "example_sha256": "9a465d6f6eb873a625e19861624ada2ab051723c1e8e879a7d5f6a592bdd319c",
+      "model_calls": 0,
+      "processes": 6,
+      "runner_sha256": "a854138b3889f99b3042fb024f53ec1949b5c463c235492b847b456fd594fa24"
+    },
+    "cell_relaxed": {
+      "cold_exact_rows": 50,
+      "correct": 50,
+      "errors_without_writes": {
+        "different_event_same_id": "OperationConflict",
+        "duplicate_weight": "not_bijective",
+        "stale_time": "StateTransitionRejected",
+        "unknown_field": "invalid_json_or_schema",
+        "unknown_pitch": "InvalidInput",
+        "wrong_bijection": "JournalCorrupt",
+        "wrong_generation": "JournalCorrupt",
+        "zero_generation": "Zero",
+        "zero_id": "invalid_id_or_clock"
+      },
+      "events": 50,
+      "input_manifest_sha256": "4213d046bac19d8542b61d4bab26703b7b99553b9aacd22ef8bcbcff1e4ce9df",
+      "lock_sha256": "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d",
+      "patch_sha256": "1184c6f61c93a8cb62e3dde68baf3af9679b5e98e6e80ddb36ccb8a2afec142e",
+      "processes": 33,
+      "replay_inference_count": 0,
+      "rotation_cases": 49,
+      "rotations": 7,
+      "runner_sha256": "ba5179d9eefb46b2deaa6edc49bdea6579c0ca283b5a524f4e591be0ef8e1807",
+      "source_sha256": "11ed120adc408cec7c177881106b709b196c4421c47626a153fa9731c9e0ace5",
+      "time_boundary": [
+        {
+          "actual": 1,
+          "dt": 150000,
+          "instant": 7,
+          "trace": [
+            15252014,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1525201,
+            0
+          ]
+        },
+        {
+          "actual": 1,
+          "dt": 1499999,
+          "instant": 7,
+          "trace": [
+            8388610,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8388605,
+            0
+          ]
+        },
+        {
+          "actual": 1,
+          "dt": 1500000,
+          "instant": 7,
+          "trace": [
+            8388608,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8388608,
+            0
+          ]
+        },
+        {
+          "actual": 7,
+          "dt": 1500001,
+          "instant": 7,
+          "trace": [
+            8388605,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8388610,
+            0
+          ]
+        },
+        {
+          "actual": 7,
+          "dt": 3000000,
+          "instant": 7,
+          "trace": [
+            5592405,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11184810,
+            0
+          ]
+        }
+      ]
+    },
+    "pending": {
+      "checker_sha256": "de0afcf1fa369395a29f4bd8051ba378ad5684bd925201fab42aa7c814861f22",
+      "example_sha256": "98ad47eab58207b6267833830959c4874316c338bb51974c0d0e4d8c1173d099",
+      "patch_sha256": "1184c6f61c93a8cb62e3dde68baf3af9679b5e98e6e80ddb36ccb8a2afec142e",
+      "processes": 17
+    },
+    "queue": {
+      "checker_sha256": "99006a2412abd6e4ebce9ed6f92a304c8a4bfed2d81f43c4120941ab313ff5f6",
+      "example_sha256": "b266f707b5eb552ef9f514575021c2173470a56bb0932ce2e6df52ecd9a76cd1",
+      "patch_sha256": "1184c6f61c93a8cb62e3dde68baf3af9679b5e98e6e80ddb36ccb8a2afec142e",
+      "processes": 33
+    },
+    "ram": {
+      "exact": 49,
+      "next_process_sequence": 0,
+      "runner_sha256": "5042b4ba65aee10fe1345f98f42cad3becbdd8c9b3e3404e3fd971ab9ec42e17",
+      "source_sha256": "303f0c66157f38512a12b2364f32a05c81f1e7041fd7e0c06112fd27aca76b9b",
+      "within_batch_replayed": 1
+    }
+  },
+  "examples": [
+    "av_cell",
+    "av_native",
+    "av_cancel",
+    "av_cell_ram",
+    "av_cell_relaxed",
+    "av_pending",
+    "av_queue"
+  ],
+  "external_actions": 0,
+  "objects": 234,
+  "primary": {
+    "cell_authority": "DENY_ALL",
+    "decision_state_digest": "150fdf775eb2c5e9d1ba368055b0c7056f9547a8129d980adce393c6f1dafade",
+    "external_service_actions": 0,
+    "journal": "tmpfs",
+    "metrics": {
+      "children": 18,
+      "decisions": 672,
+      "duplicates_without_inference": 18,
+      "q61_elements": 288,
+      "restart_boundaries": 36
+    },
+    "rust_source": "f10e049cc20fcaa7e792e0f4e26fe5ef25d321e24913c7d7421c10ddcf40a0c0"
+  }
+}

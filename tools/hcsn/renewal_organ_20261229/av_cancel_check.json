@@ -1,0 +1,50 @@
+{
+  "example_sha256": "9a465d6f6eb873a625e19861624ada2ab051723c1e8e879a7d5f6a592bdd319c",
+  "model_calls": 0,
+  "processes": 6,
+  "runner_sha256": "a854138b3889f99b3042fb024f53ec1949b5c463c235492b847b456fd594fa24",
+  "scenarios": [
+    {
+      "cancellations": 0,
+      "mode": "before",
+      "outcome": "stopped_before_admission",
+      "pending": false,
+      "reads": 0
+    },
+    {
+      "cancellations": 0,
+      "mode": "before",
+      "outcome": "stopped_before_admission",
+      "pending": false,
+      "reads": 0
+    },
+    {
+      "cancellations": 1,
+      "mode": "cancel",
+      "outcome": "Backend(Rejected)",
+      "pending": true,
+      "reads": 0
+    },
+    {
+      "cancellations": 0,
+      "mode": "recover",
+      "outcome": "Backend(Rejected)",
+      "pending": true,
+      "reads": 1
+    },
+    {
+      "cancellations": 0,
+      "mode": "late",
+      "outcome": "Backend(Rejected)",
+      "pending": true,
+      "reads": 1
+    },
+    {
+      "cancellations": 0,
+      "mode": "reconcile",
+      "outcome": "InferencePending",
+      "pending": true,
+      "reads": 0
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "artifact": "native_cell_temporal_v2_offline",
+  "cold_exact_rows": 50,
+  "cold_processes": 7,
+  "committed_prefix": 1,
+  "correct": 50,
+  "definition_digest": "a467d469c60e73a2cc3973a371ff0cc2a0854d47ec812c6e00d603bba5857cda",
+  "equal_final_checkpoint": "5e5378e7dd35fa342bc98023dd679b01460e9b305acc6770722b2eb658716acc",
+  "errors_without_writes": {
+    "different_event_same_id": "OperationConflict",
+    "duplicate_weight": "not_bijective",
+    "stale_time": "StateTransitionRejected",
+    "unknown_field": "invalid_json_or_schema",
+    "unknown_pitch": "InvalidInput",
+    "wrong_bijection": "JournalCorrupt",
+    "wrong_generation": "JournalCorrupt",
+    "zero_generation": "Zero",
+    "zero_id": "invalid_id_or_clock"
+  },
+  "events": 50,
+  "files_bytes": {
+    "av-cell-v1.journal": 83405,
+    "av-cell-v1.witness": 16912
+  },
+  "head_digest": "8792b92b71d89c6a6150c7ebd94de6d50ae37a75e0aec5d1b7f95c1372813aff",
+  "input_files": 202,
+  "input_manifest_sha256": "4213d046bac19d8542b61d4bab26703b7b99553b9aacd22ef8bcbcff1e4ce9df",
+  "interval_us": 4000000,
+  "lock_sha256": "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d",
+  "ordered_pairs": 49,
+  "patch_sha256": "1184c6f61c93a8cb62e3dde68baf3af9679b5e98e6e80ddb36ccb8a2afec142e",
+  "permutation": [
+    1,
+    2,
+    7,
+    6,
+    5,
+    3,
+    4
+  ],
+  "processes": 33,
+  "q61_fractional_ticks": 49,
+  "replay_inference_count": 0,
+  "retry_inferences": 2,
+  "rotation_cases": 49,
+  "rotations": 7,
+  "runner_sha256": "ba5179d9eefb46b2deaa6edc49bdea6579c0ca283b5a524f4e591be0ef8e1807",
+  "same_file_replays": 4,
+  "scope": "DENY_ALL",
+  "source_sha256": "11ed120adc408cec7c177881106b709b196c4421c47626a153fa9731c9e0ace5",
+  "tau_us": 1500000,
+  "time_boundary": [
+    {
+      "actual": 1,
+      "dt": 150000,
+      "instant": 7,
+      "trace": [
+        15252014,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1525201,
+        0
+      ]
+    },
+    {
+      "actual": 1,
+      "dt": 1499999,
+      "instant": 7,
+      "trace": [
+        8388610,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8388605,
+        0
+      ]
+    },
+    {
+      "actual": 1,
+      "dt": 1500000,
+      "instant": 7,
+      "trace": [
+        8388608,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8388608,
+        0
+      ]
+    },
+    {
+      "actual": 7,
+      "dt": 1500001,
+      "instant": 7,
+      "trace": [
+        8388605,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8388610,
+        0
+      ]
+    },
+    {
+      "actual": 7,
+      "dt": 3000000,
+      "instant": 7,
+      "trace": [
+        5592405,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11184810,
+        0
+      ]
+    }
+  ]
+}

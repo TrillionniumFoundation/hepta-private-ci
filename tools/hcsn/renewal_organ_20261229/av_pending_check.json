@@ -1,0 +1,51 @@
+{
+  "checker_sha256": "de0afcf1fa369395a29f4bd8051ba378ad5684bd925201fab42aa7c814861f22",
+  "example_sha256": "98ad47eab58207b6267833830959c4874316c338bb51974c0d0e4d8c1173d099",
+  "patch_sha256": "1184c6f61c93a8cb62e3dde68baf3af9679b5e98e6e80ddb36ccb8a2afec142e",
+  "processes": 17,
+  "scenarios": [
+    {
+      "conflict": "OperationConflict",
+      "cost_preserved": true,
+      "deadline_exceeded": false,
+      "deny_all": true,
+      "exit_code": 73,
+      "missing": "InferencePending",
+      "origin_digest_matched": true,
+      "original_calls": 1,
+      "outcome": "next",
+      "pending_after": false,
+      "reads": 1,
+      "recovery_calls": 0,
+      "replay_exact": true,
+      "scenario": "normal"
+    },
+    {
+      "conflict": "OperationConflict",
+      "cost_preserved": true,
+      "deadline_exceeded": true,
+      "deny_all": true,
+      "exit_code": 73,
+      "missing": "InferencePending",
+      "origin_digest_matched": true,
+      "original_calls": 1,
+      "outcome": "abstain",
+      "pending_after": false,
+      "reads": 1,
+      "recovery_calls": 0,
+      "replay_exact": true,
+      "scenario": "late"
+    },
+    {
+      "conflict": "OperationConflict",
+      "exit_code": 74,
+      "missing": "UnmeasuredQueueCost",
+      "original_calls": 1,
+      "outcome": "UnmeasuredQueueCost",
+      "pending_after": true,
+      "reads": 0,
+      "recovery_calls": 0,
+      "scenario": "unmeasured"
+    }
+  ]
+}
