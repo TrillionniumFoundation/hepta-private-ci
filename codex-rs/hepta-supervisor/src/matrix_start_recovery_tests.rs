@@ -136,3 +136,92 @@ fn matrix_failed_publication_remembers_absence_after_failed_directory_sync() -> 
     Ok(())
 }
 
+#[test]
+fn matrix_rejected_adoption_retains_owner_and_lease_until_terminal_poll() -> Result<()> {
+    for kill_failures in [0, 1] {
+        let mut fixture = Fixture::new()?;
+        fixture.prepare_companion_creation()?;
+        let layout = fixture.registry.layout().agent(&fixture.agent);
+        let path = layout.matrixd_process_lease();
+        write_matrix_lease(path, &fixture.lease)?;
+        fixture.slot.runtime.as_mut().expect("parent").generation += 1;
+        fixture.calls.lock().expect("calls").kill_failures = kill_failures;
+        let record = fixture.supervisor.record(&fixture.agent)?;
+        let result = fixture.supervisor.recover_matrix_companion(
+            &fixture.agent,
+            &mut fixture.slot,
+            &record,
+            fixture.now,
+        );
+        assert_eq!(result.is_err(), kill_failures != 0);
+        if kill_failures != 0 {
+            assert!(matches!(result, Err(SupervisorError::Driver { .. })));
+        }
+        fixture.assert_owned();
+        assert!(fixture.slot.matrix.runtime.as_ref().expect("owner").fenced);
+        assert_eq!(fixture.supervisor.driver.matrix_adoptions, 1);
+        assert_eq!(fixture.calls.lock().expect("calls").kills, 1);
+        assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
+
+        // The parent can become exact again, but this rejected incarnation
+        // remains fenced and retains its lease after a successful kill request.
+        fixture.slot.runtime.as_mut().expect("parent").generation =
+            record.lifecycle.generation;
+        fixture.tick(fixture.now)?;
+        fixture.assert_owned();
+        assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
+        assert!(matches!(
+            fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
+            MatrixRuntimePhase::Killing
+        ));
+        let exit = ProcessExit { success: false, code: Some(23) };
+        fixture.calls.lock().expect("calls").exit = Some(exit);
+        fixture.tick(fixture.now)?;
+        assert!(fixture.slot.matrix.runtime.is_none());
+        assert_eq!(read_matrix_lease(path)?, None);
+        let calls = fixture.calls.lock().expect("calls");
+        assert_eq!(
+            (calls.kills, calls.polls, calls.drops),
+            (1 + kill_failures, 2, 1)
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn matrix_deadline_overflow_precedes_spawn_and_exact_adoption() -> Result<()> {
+    let mut fixture = Fixture::new()?;
+    fixture.prepare_companion_creation()?;
+    fixture.supervisor.config.health_timeout = std::time::Duration::MAX;
+    assert!(crate::runtime::deadline(
+        fixture.now,
+        fixture.supervisor.config.health_timeout
+    ).is_err());
+    fixture.supervisor.start_matrix_companion(
+        &fixture.agent,
+        &mut fixture.slot,
+        fixture.now,
+    );
+    assert!(fixture.slot.matrix.runtime.is_none());
+    assert_eq!(fixture.supervisor.driver.matrix_spawns, 0);
+    let layout = fixture.registry.layout().agent(&fixture.agent);
+    let path = layout.matrixd_process_lease();
+    assert_eq!(read_matrix_lease(path)?, None);
+    write_matrix_lease(path, &fixture.lease)?;
+    let record = fixture.supervisor.record(&fixture.agent)?;
+    assert!(matches!(
+        fixture.supervisor.recover_matrix_companion(
+            &fixture.agent,
+            &mut fixture.slot,
+            &record,
+            fixture.now,
+        ),
+        Err(SupervisorError::Invalid(_))
+    ));
+    assert!(fixture.slot.matrix.runtime.is_none());
+    assert_eq!(fixture.supervisor.driver.matrix_adoptions, 0);
+    assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
+    let calls = fixture.calls.lock().expect("calls");
+    assert_eq!((calls.kills, calls.polls, calls.drops), (0, 0, 0));
+    Ok(())
+}
