@@ -1,0 +1,78 @@
+{
+ "all_differences": [
+  {
+   "absolute": 1.1205673217773438e-05,
+   "baseline": 1.0390501022338867,
+   "observed": 1.0390613079071045,
+   "path": "/exhaustive/lowest_abs"
+  },
+  {
+   "absolute": 6.4165200930332844e-12,
+   "baseline": 0.054697622650020886,
+   "observed": 0.054697622643604366,
+   "path": "/inverse_bound/margin/gate_inverse_error"
+  },
+  {
+   "absolute": 6.3667751626361735e-12,
+   "baseline": 2.958562202215372e-08,
+   "observed": 2.9579255246991083e-08,
+   "path": "/inverse_bound/margin/max_gate_row_error"
+  },
+  {
+   "absolute": 2.268020840578977e-14,
+   "baseline": 0.0037280082729285627,
+   "observed": 0.0037280082729058825,
+   "path": "/inverse_bound/margin/rounding"
+  },
+  {
+   "absolute": 6.439203337205157e-12,
+   "baseline": 0.05842659725132465,
+   "observed": 0.05842659724488545,
+   "path": "/inverse_bound/margin/uniform_score_error"
+  },
+  {
+   "absolute": 6.439293542825908e-12,
+   "baseline": 0.9415734027486753,
+   "observed": 0.9415734027551146,
+   "path": "/inverse_bound/margin/worst_margin"
+  },
+  {
+   "absolute": 1.0000000000287557e-06,
+   "baseline": 0.945302,
+   "observed": 0.945303,
+   "path": "/replay/events/dual/min_abs"
+  },
+  {
+   "absolute": 1.0000000000287557e-06,
+   "baseline": 0.945302,
+   "observed": 0.945303,
+   "path": "/replay/events/s1/min_abs"
+  },
+  {
+   "absolute": 1.0000000000287557e-06,
+   "baseline": 0.945302,
+   "observed": 0.945303,
+   "path": "/replay/events/s2/min_abs"
+  }
+ ],
+ "bound": 0.9415734027551146,
+ "exact": {
+  "BUILD.json": true,
+  "HEADS.json": true,
+  "RECORD.json": false,
+  "SESSIONS.json": true
+ },
+ "exhaustive": {
+  "independent_inverse_oracles": 2,
+  "lowest_abs": 1.0390613079071045,
+  "physical_columns_tested": 65536,
+  "raw_f32_matches": 1048576,
+  "unique_output_columns": 65536
+ },
+ "heads": "cfefc769dc9cb5d590304db71895cbc2a3bead8ffd8a6b12336000f0d60218d7",
+ "numpy": "2.3.5",
+ "platform": "x86_64",
+ "python": "3.12.16",
+ "rebuild": "fa3be684d05f50ada61d91a49b07fae31520a555596cc4a438097788850f63ea",
+ "reference": "fc6d74b3767e00a7a05d17728dccf57dc8bd462f4ca9c75b5dfc5397fc48e573"
+}
