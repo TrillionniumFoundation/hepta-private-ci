@@ -25,7 +25,7 @@
 | 如何直接填权重 | [构造器](forge.py) · [基础笔画](ink.py) · [更新后的视觉权重](ink_alt.md) · [压缩格式](pack.py) | 基矩阵直接赋值，笔画编译成矩阵，测量每条路径的实际贡献 |
 | 怎样保留其他能力 | [θ 正谱记忆与参数场](THEORY_ZH.md) · [切换反例](SWITCH_ZH.md) · [实际改动界](RADIUS_ZH.md) · [跨读出编辑](field_preserve_ZH.md) · [末层 31 秩补丁](field_preserve_exact_ZH.md) | 固定表征下的分块可达性与保留性，跨代还需共同稳定性条件 |
 | 记忆能否直接写进末层 | [末态重建](TERMINAL_ZH.md) · [三至四事件](multimemory_ZH.md) · [稳定时钟](stable_clock_ZH.md) · [两条指令与控制器](WORKBENCH_ZH.md) | 只读末态时 341 提到 639 / 700，普通 70 位存储也能保持相同分数 |
-| 怎样分裂 | [HIA 分裂和冷恢复](HIA_SPLIT_ZH.md) · [全宽 HIA 混合前向](HIA_FORWARD_ZH.md) · [共享时钟](clock_joint_ZH.md) | 保持 b/ready 配对或显式传递旧值，持续保存余数。抽样迁移和全宽更新分开验证 |
+| 怎样分裂 | [HIA 分裂和冷恢复](HIA_SPLIT_ZH.md) · [全宽 HIA 混合前向](HIA_FORWARD_ZH.md) · [共享时钟](clock_joint_ZH.md) · [真实首达两时点](COUNT_BRIDGE_ZH.md) | 保持 b/ready 配对或显式传递旧值，持续保存余数。抽样迁移和全宽更新分开验证 |
 | 英文指令怎么分配 | [直接赋权和七类路由](LANGUAGE_ZH.md) · [64 类家庭指令](HOME_ZH.md) · [九折更新](HOME_EDIT_ZH.md) · [动作风险](home_risk_ZH.md) · [独立复核](action_guard_ZH.md) | 700 条英文测试中正确 639 条。轻量加法逐项相同，仍不可直接授权执行 |
 | 怎样完成任务 | [原生感知](hia_readout_ZH.md) · [HIA 联合路径](hia_joint_ZH.md) · [98 处原生投影](hia_project_ZH.md) · [重写请求](REDRAW_ZH.md) · [进程恢复](qt_recover_ZH.md) · [界面与序列](SEQUENCE_ZH.md) · [语音手写联合提案](cross_organ_ZH.md) · [配对上下界](pairing_bound_ZH.md) · [第二批书写者](results/transfer.json) | 单动作执行成功与整题正确分开。32 位首次 0/56，提供额外同类图像后选择性重写 29/56 |
 | 时间状态有没有收益 | [语音单包](temporal_extra.md) · [40 ms 连续丢包](temporal_span.md) · [鼓击与节拍](event_refractory_ZH.md) · [周、月实测](event_alt.md) · [延迟反馈](DELAYED_ZH.md) | 周、月预测超过重置但输给固定 EMA。语音补包中重置时钟更好 |

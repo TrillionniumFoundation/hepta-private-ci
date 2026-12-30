@@ -360,6 +360,22 @@ def check():
             not control["second_pair_symbols_changed"] and
             all(v["passed"] and v["calibration"] == 32+int(k)
                 for k,v in lab["controls"].items()), "offline workbench")
+    bridges = records["results/count_bridge"]
+    window = records["results/refractory_window"]
+    require(bridges["script"] == sha("count_bridge.py") and
+            bridges["raw_native_calls"] == bridges["interpreter_calls"] == 129 and
+            len(bridges["rows"]) == 12 and
+            all(v["expected_brier"]["direct"] < v["expected_brier"]["two_bridges"]
+                and v["max_cell_gap_mc"] < .0032 and
+                max(d["upstream_marginal_l1"] for d in v["diagnostics"]) < 1e-12
+                for v in bridges["rows"]), "joint arrival law")
+    require(window["prior"] == sha("results/count_bridge.json") and
+            window["script"] == sha("refractory_window.py") and
+            window["assembly_calls"] == window["native_calls"] == 2064 and
+            len(window["rows"]) == 6 and
+            all(len(v["grids"]) == 4 and all(g["naive_double"] > .001 and g["native_double"] == 0
+                 and g["native_total_variation"] < 3e-8 for g in v["grids"].values())
+                for v in window["rows"]), "short-window state")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

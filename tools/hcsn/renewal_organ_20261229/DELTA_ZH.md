@@ -35,3 +35,10 @@
 
 - [二细胞列判定](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14f3088db850d9e957c0adb6a6f9bb6471dfc3f4/research/wsp_checkpoint_bridge_20261229_c072/hcsn_two_cell_proof/INDEPENDENT_REVIEW_ZH.md)的零对角、同模型同单位和调用者参数完整性均在外部约束中。只有返回值 1 通过。无法由此给允许连续自记忆项的联合 PDMP、434 个末层通道或整个执行程序授予资格。
 - [联合输出分布 V2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14f3088db850d9e957c0adb6a6f9bb6471dfc3f4/research/ndu_portfolio_continuation_20261229/output_portfolio_law_v1/OUTPUT_PORTFOLIO_LAW_THEORY_V2_ZH.md)区分随机抽选单项和同一情景多项组合，修正不等深叶子终止的伴随界。[语音与手写核验](cross_organ_ZH.md)的两套模态人为配对。它能测同一配对规则下的联合决策错误，无法估计真实用户情景中的组合收益和相关性。
+
+## 第六次主线回读
+
+[14f3088 至 f93ae73](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/14f3088db850d9e957c0adb6a6f9bb6471dfc3f4...f93ae73a44f3865c4c55be3d21e2a1bcb64802d5)再增加 7 次提交和 45 条变更路径。复核其中 6 份 HCSN 主题文稿，基线之后六段比较共覆盖 98 次主线提交。以下新增实验以该提交为依赖快照。
+
+1. [真实首次触及与重置](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5/research/hcsn_continuation_20261229_r2/FIRST_PASSAGE_RESET_ZH.md)区别于把单次到期概率当成时间率的旧路径。已按内容摘要加载上游 model.py 并重算边缘分布。由此扩展出[两时点可靠读出与 HIA 短窗口纠正](COUNT_BRIDGE_ZH.md)。这套真实计数算子保留为时间统计头，尚未替代输入随事件变化的全宽双状态主干。
+2. [直接概率读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93ae73a44f3865c4c55be3d21e2a1bcb64802d5/tools/hcsn/integrated_operator_20261229_r2/probability_revision/REPORT_ZH.md)修正既有标签坐标错配，但在 Alice 和 Oz 上均未超过同训练池 bigram。仓库中有带 BP 的既有对照，本分支没有运行 GPU 训练。与本文的七类路由和两指令顺序保持是不同任务，不能把闭集意图准确率折算为语言模型生成能力。
