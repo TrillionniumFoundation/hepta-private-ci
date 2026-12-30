@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.exact_margin.synthetic.v1",
+  "checks": {
+    "closed_form_0": true,
+    "closed_form_kkt_0": true,
+    "closed_form_1": true,
+    "closed_form_kkt_1": true,
+    "closed_form_2": true,
+    "closed_form_kkt_2": true,
+    "closed_form_3": true,
+    "closed_form_kkt_3": true,
+    "closed_form_4": true,
+    "closed_form_kkt_4": true,
+    "negative_component_removed_at_exact_boundary": true,
+    "exhaustive_support_0": true,
+    "exact_primal_dual_0": true,
+    "exhaustive_support_1": true,
+    "exact_primal_dual_1": true,
+    "exhaustive_support_2": true,
+    "exact_primal_dual_2": true,
+    "exhaustive_support_3": true,
+    "exact_primal_dual_3": true,
+    "exhaustive_support_4": true,
+    "exact_primal_dual_4": true,
+    "exhaustive_support_5": true,
+    "exact_primal_dual_5": true,
+    "exhaustive_support_6": true,
+    "exact_primal_dual_6": true,
+    "constraint_unit_scaling": true,
+    "physical_energy_unit_invariance": true,
+    "constraint_order_invariance": true,
+    "solve_cap_retains_incomplete_status": true,
+    "time_cap_retains_incomplete_status": true,
+    "singular_rejected": true,
+    "indefinite_rejected": true,
+    "nonsymmetric_rejected": true,
+    "unlabelled_float_input_rejected": true,
+    "equality_without_dual_sign_is_not_accepted": true,
+    "dual_feasibility_without_primal_feasibility_is_not_accepted": true,
+    "different_denominator_bareiss_residual": true
+  },
+  "passed": 37,
+  "total": 37,
+  "cases": [
+    {
+      "case": 0,
+      "solves": 1,
+      "outer_steps": 1,
+      "removal_count": 0
+    },
+    {
+      "case": 1,
+      "solves": 3,
+      "outer_steps": 2,
+      "removal_count": 1
+    },
+    {
+      "case": 2,
+      "solves": 2,
+      "outer_steps": 2,
+      "removal_count": 0
+    },
+    {
+      "case": 3,
+      "solves": 0,
+      "outer_steps": 0,
+      "removal_count": 0
+    },
+    {
+      "case": 4,
+      "solves": 1,
+      "outer_steps": 1,
+      "removal_count": 0
+    }
+  ],
+  "exhaustive_supports_examined": 112,
+  "source_sha256": "20dc95bda7564090f5c329aa0abf3b7bc6a47f88bf34ca0feb4b07673712a60f",
+  "test_sha256": "c47827aa598a046f189dc989c709c401e251793cb541747d3a5b9c85ea06e1b1",
+  "private_inputs_read": 0,
+  "new_model_weights": 0,
+  "model_forwards": 0,
+  "wall_seconds": 0.03549941600067541
+}
