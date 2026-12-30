@@ -1,0 +1,146 @@
+{
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 281474976710656
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "s",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "s",
+                "acc"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_acc",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "s",
+                "tau"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_tau",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "acc",
+                "tau"
+              ],
+              "attrs": {},
+              "op": "compare.gt",
+              "out": [
+                {
+                  "name": "open",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "acc",
+                "tau"
+              ],
+              "attrs": {},
+              "op": "int.sub.wrap",
+              "out": [
+                {
+                  "name": "excess",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "open",
+                "excess",
+                "zero"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "acc",
+              "type": "u64"
+            },
+            {
+              "name": "tau",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "gate_q48",
+      "params": [
+        {
+          "name": "acc",
+          "type": "u64"
+        },
+        {
+          "name": "tau",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "hcsn_feedback_q24_gate_q48",
+  "schema": "hepta.hia.program.v8"
+}

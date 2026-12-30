@@ -16,7 +16,7 @@
 
 ## 实测与复现
 
-在连接的 Linux 开发机临时目录离线构建，任务 `1a2c644b993-49c7-1ff60` 退出 0。双实现均使用仓库单元测试的模拟 grant。原始标准输出完整 2,215 字节，保存在 `PROPOSAL_RUST_CHECK.json`。本次构建保留了 [原始 Rust 编解码与测试](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cd79f5edd17f6e50c24c00702c6d1b12644d28ad/codex-rs/hepta-compiled-use/src) 和 hepta-types 的 bounded、identity、digest 模块。离线最小 Cargo 清单只导入所需的这三个类型模块和 sha2 0.10.9，未编译完整产品工作区。
+在连接的 Linux 开发机临时目录离线构建，验证进程退出 0。双实现均使用仓库单元测试的模拟 grant。原始标准输出完整 2,215 字节，保存在 `PROPOSAL_RUST_CHECK.json`。本次构建保留了 [原始 Rust 编解码与测试](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cd79f5edd17f6e50c24c00702c6d1b12644d28ad/codex-rs/hepta-compiled-use/src) 和 hepta-types 的 bounded、identity、digest 模块。离线最小 Cargo 清单只导入所需的这三个类型模块和 sha2 0.10.9，未编译完整产品工作区。
 
 原有 11 个单元测试通过。独立 Rust 程序与 Python 适配器对五个操作码生成六帧，包含中文、最大长度文本、整型和面积边界。1,536 字节及整个提议摘要完全一致。每次单独翻转一帧一个字节的最低位，对所有字节分别测试，两个实现各拒绝 1,536 项。Python 另拒绝 36 个越界、过期、掩码变化等输入。未穷举所有位或所有字节组合。
 

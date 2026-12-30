@@ -1,0 +1,153 @@
+{
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 16777216
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "q",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 281474976710656
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "s",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q",
+                "w"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_w",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "q",
+                "p"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "complement",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "s",
+                "acc"
+              ],
+              "attrs": {},
+              "op": "int.sub.checked",
+              "out": [
+                {
+                  "name": "guard_acc",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "w",
+                "p"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "mass",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "acc",
+                "mass"
+              ],
+              "attrs": {},
+              "op": "int.add.checked",
+              "out": [
+                {
+                  "name": "total",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "w",
+              "type": "u64"
+            },
+            {
+              "name": "p",
+              "type": "u64"
+            },
+            {
+              "name": "acc",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "total"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "mass_q24",
+      "params": [
+        {
+          "name": "w",
+          "type": "u64"
+        },
+        {
+          "name": "p",
+          "type": "u64"
+        },
+        {
+          "name": "acc",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "hcsn_feedback_mass_q24",
+  "schema": "hepta.hia.program.v8"
+}
