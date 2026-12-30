@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.common_column_shift.synthetic.v1",
+  "source_sha256": "71dd38f78840b75e10d6ab027e32899c517e4bc016b677c4de4f8eca32cd6ba3",
+  "checks": {
+    "gauge_normal_equation_exact": true,
+    "mixed_head_target_equalities": true,
+    "activation_floor": true,
+    "orthogonal_cross_term_zero": true,
+    "squared_norm_decomposition": true,
+    "unconstrained_lower_bound": true,
+    "fixed_y0_larger_shift_cost_0": true,
+    "fixed_y0_larger_shift_cost_1": true,
+    "full_qp_nonoptimality_counterexample_feasible": true,
+    "full_qp_nonoptimality_counterexample_lower_cost": true,
+    "joint_gauge_ansatz_counterexample_144_vs_72": true,
+    "joint_alternate_remains_same_ansatz": true,
+    "nonorthogonal_gamma_missing_cross_85_vs_73": true,
+    "negative_head_feasible": true,
+    "already_feasible_no_shift_no_update": true,
+    "zero_head_rejected": true,
+    "rank_deficient_operator_rejected": true,
+    "negative_floor_rejected": true
+  },
+  "passed": 18,
+  "total": 18,
+  "exact_counterexamples": {
+    "joint_gauge_fixed_first_stage": {
+      "two_stage_squared_norm": "144",
+      "joint_ansatz_feasible_squared_norm": "72"
+    },
+    "general_floor_qp": {
+      "two_stage_squared_norm": "528",
+      "other_feasible_squared_norm": "2248/5"
+    },
+    "nonorthogonal_approximate_gauge": {
+      "actual_squared_norm": "85",
+      "omitted_cross_expression": "73",
+      "cross": "12"
+    }
+  },
+  "scope": "Fixed Y0 common-column-shift optimality only; neither joint-gauge ansatz nor full floor QP optimality.",
+  "real_inputs_read": 0,
+  "real_candidates_created": 0,
+  "numerical_qp_calls": 0,
+  "gelu_inverse_executed": false,
+  "gelu_inverse_error_bound_source": "ACTIVATION_DOMAIN_TRANSPORT_ZH.md, section 5"
+}
