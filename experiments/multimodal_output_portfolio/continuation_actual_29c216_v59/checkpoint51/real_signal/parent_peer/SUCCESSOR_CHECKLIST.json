@@ -1,0 +1,260 @@
+{
+  "cases": [
+    {
+      "acks": 1,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "request_reserved",
+        "request_durable",
+        "ack",
+        "stub_entered",
+        "arm_close",
+        "work_denied",
+        "preserved",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "REQUEST.bytes",
+        "NORMAL.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 0,
+      "name": "normal_ack_then_stub",
+      "request_reserved": 1,
+      "stub_entries": 1,
+      "work_expired": false
+    },
+    {
+      "acks": 0,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "arm_close",
+        "caught_work_signal",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "FAILURE.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 1,
+      "name": "signal_before_unwind",
+      "request_reserved": 0,
+      "stub_entries": 0,
+      "work_expired": true
+    },
+    {
+      "acks": 0,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "request_reserved",
+        "request_durable",
+        "arm_close",
+        "cooperative_request_refused",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "REQUEST.bytes",
+        "FAILURE.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 2,
+      "name": "slow_request_cooperative",
+      "request_reserved": 1,
+      "stub_entries": 0,
+      "work_expired": true
+    },
+    {
+      "acks": 0,
+      "case_result_required": false,
+      "events_only_in_order": [
+        "start",
+        "arm_close",
+        "ordinary_error_close_armed",
+        "preserved",
+        "blocking_preservation"
+      ],
+      "expected_exit": 124,
+      "files_only": [
+        "EVENTS.jsonl",
+        "ERROR_HEADER.json"
+      ],
+      "index": 3,
+      "name": "ordinary_error_blocked_close",
+      "request_reserved": 0,
+      "stub_entries": 0,
+      "work_expired": false
+    },
+    {
+      "acks": 0,
+      "case_result_required": false,
+      "events_only_in_order": [
+        "start",
+        "arm_close",
+        "enter_baseexception_catch_loop"
+      ],
+      "expected_exit": 124,
+      "files_only": [
+        "EVENTS.jsonl"
+      ],
+      "index": 4,
+      "name": "hard_close_not_catchable",
+      "request_reserved": 0,
+      "stub_entries": 0,
+      "work_expired": false
+    },
+    {
+      "acks": 0,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "request_reserved",
+        "arm_close",
+        "file_fsync_failed",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "UNACKED_REQUEST.bytes",
+        "FAILURE.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 5,
+      "name": "file_fsync_failure",
+      "request_reserved": 1,
+      "stub_entries": 0,
+      "work_expired": false
+    },
+    {
+      "acks": 0,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "request_reserved",
+        "entry_durable",
+        "comparison_reserved",
+        "arm_close",
+        "comparison_failed_before_write",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "ENTRY.bytes",
+        "FAILURE.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 6,
+      "name": "entry_without_comparison",
+      "request_reserved": 1,
+      "stub_entries": 0,
+      "work_expired": false
+    },
+    {
+      "acks": 0,
+      "case_result_required": true,
+      "events_only_in_order": [
+        "start",
+        "arm_close",
+        "caught_reentrant_signal",
+        "arm_close",
+        "work_denied",
+        "preserved",
+        "finish"
+      ],
+      "expected_exit": 0,
+      "files_only": [
+        "EVENTS.jsonl",
+        "REENTRANT.json",
+        "CASE_RESULT.json"
+      ],
+      "index": 7,
+      "name": "signal_during_close_publication",
+      "request_reserved": 0,
+      "stub_entries": 0,
+      "work_expired": true
+    }
+  ],
+  "common_case_root_files": [
+    "REQUEST.json",
+    "CAPTURE.json",
+    "stdout.original.bin",
+    "stderr.original.bin"
+  ],
+  "frozen_parent_manifest_sha256": "4a09a20255045fe90fd7ce18ff9b9569b3c35cff67d34d9bb8ae9f257f3d1b5c",
+  "future_negative_checks_not_executed": [
+    "integer1/0 substituted for all bool gates",
+    "bool substituted for counts/pins",
+    "changed archived review with unchanged request pin",
+    "changed any child argv/source/case/output",
+    "removed source entry or changed pin",
+    "removed mandatory failure header/file while reindexing",
+    "changed event pin/name/body",
+    "extra successful-prefix artifact",
+    "wrong hard-exit versus expected prefix",
+    "extra/mismatched complete stream record"
+  ],
+  "new_actual": null,
+  "requirements": [
+    {
+      "id": "RS-B01-ROOT",
+      "rule": "Exact key sets and type is bool for every review/admission flag; exact expected True/False, schema/source/pin fields."
+    },
+    {
+      "id": "RS-B01-COUNTS",
+      "rule": "All counts/pin bytes/exit/PID/errno/sequence/token/resource integers must have type is int, not bool, and declared finite bounds/value. Every other bool strict; finite timestamp type excludes bool/nonfinite."
+    },
+    {
+      "id": "RS-B02-REVIEW",
+      "rule": "Archived ROOT_REVIEW original whole bytes to REQUEST.review_sha; exact fixed review/source/output paths and root schema/flags. Do not claim direct H-page verification."
+    },
+    {
+      "id": "RS-B02-REQUESTS",
+      "rule": "All eight child REQUEST files: exact case registry/order/unique set, argv/interpreter/options/subject/source/output, parent25 and reap2; no unused request records."
+    },
+    {
+      "id": "RS-B02-SOURCE",
+      "rule": "Before/after exact schemas and key sets; each file pin and complete manifest/token joined both to frozen MF and current whole source snapshot; no omitted/extra entries."
+    },
+    {
+      "id": "RS-B02-EVENT-BODY",
+      "rule": "Each request_durable/entry_durable/preserved pin/name joined to full original body; request/ENTRY bytes exact constants; preserved JSON complete keys/types/values/state links."
+    },
+    {
+      "id": "RS-B02-CASES",
+      "rule": "All-only case files and event sequences below; every failure header/file mandatory, hard-close only its fixed prefixes; reject unexpected failure/extra/missing successful artifacts."
+    },
+    {
+      "id": "RS-B02-STREAMS",
+      "rule": "All full stdout/stderr pins; one completed JSON joined to case for exit0, fixed empty stderr; hard cases preserve exact original streams; no substitution by summaries."
+    },
+    {
+      "id": "REVISION",
+      "rule": "New namespace/key/MF/normals, complete frozen-parent diff, retain original subject/case meanings/resources. No old source changes and no actual or root approval filled."
+    }
+  ],
+  "root_flags_remain_false": true,
+  "schema": "ndu.ds-real-signal.peer-successor-checklist.v1",
+  "status": "REQUIRED_SOURCE_REPAIRS_NOT_EXECUTED",
+  "subject_must_remain_exact": {
+    "bytes": 5971,
+    "sha256": "80f8af4766e3dc09358f1a31a20fa2cfa1c86b80c99aa367179ff30b087e9e7f"
+  }
+}

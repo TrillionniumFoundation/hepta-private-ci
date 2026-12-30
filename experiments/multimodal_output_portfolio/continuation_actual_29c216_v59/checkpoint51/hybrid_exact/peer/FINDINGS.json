@@ -1,0 +1,40 @@
+{
+  "schema": "ndu.hybrid_jump.independent_findings.v1",
+  "subject_manifest": {"bytes": 7628, "sha256": "efb491f2873abac6488a8fe964781f033bf7500ee545b7add302fcfbc5d9464a"},
+  "verdict": "HOLD_SOURCE_ONLY_MUST_FIX",
+  "actual": null,
+  "findings": [
+    {
+      "id": "HJ-B01",
+      "severity": "MUST_FIX_LIFECYCLE",
+      "path": "source/hj_runtime.py",
+      "source_pin": {"bytes": 12327, "sha256": "ef04121d79dd5416b271e170e1f0495c03ea85afa3fd5bfd6b1b0b76bf221b8b"},
+      "lines": [16, 43],
+      "specific_lines": [27, 28, 29, 30, 31],
+      "fact": "begin_close publishes closing=True before setting close_end. SIGALRM or SIGXCPU can reenter work_alarm in that interval. The nested begin_close skips initialization and compares now >= None before installing a hard-close timer.",
+      "scope": "Statically reachable lifecycle defect shared by producer and saved; not an observed execution failure or a mathematical counterexample.",
+      "required_successor": "Use a once-only valid deadline as the closure state, publish it consistently before raising/unwinding, and make reentry retain or shorten the original entry+180/first-close+60 bound. Preserve frozen source and use a new task/root/key. Do not extend the resource contract.",
+      "validation_plan_not_executed": ["Static state-publication and signal-handler audit", "Small real-signal control stub at publication boundary under a separate root-reviewed contract", "Repeated begin_close must not extend the first deadline"]
+    },
+    {
+      "id": "HJ-B02",
+      "severity": "MUST_FIX_SAVED_SOURCE_JOIN",
+      "path": "source/hj_origin.py",
+      "source_pin": {"bytes": 10840, "sha256": "b36e97ae294c932ff118185d5646dca48407a07eaa7996eaa411aa59a07dbf84"},
+      "lines": [104, 144],
+      "specific_lines": [124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134],
+      "fact": "The two INPUT_SNAPSHOTS originals are only compared byte-for-byte. Neither is parsed or checked against the exact producer role set, REQUEST, archived root review/source ZIP, or the current original files. PROCESS.source_manifest is also not checked in the process predicate.",
+      "scope": "Independent saved-consumer completeness defect; an external root collection flag and whole ZIP pin do not implement these missing semantic comparisons. No forged input was executed, and no bypass of trusted root authority is claimed.",
+      "required_successor": "Validate exact two-role snapshots, five-field record schema, strict cap/pin/token/bool types, fixed paths, complete original bytes and stable tokens against original REQUEST and current role originals; require PROCESS.source_manifest to equal the reviewed SHA. Preserve before/after exact equality and all existing gates. Any added current-original read must be budgeted and closed explicitly.",
+      "validation_plan_not_executed": ["Empty or missing-role before/after snapshots", "Wrong role cap/path/pin/token/streaming_archive", "PROCESS source_manifest mismatch", "Complete valid records remain accepted"]
+    }
+  ],
+  "non_findings_and_limits": [
+    "No additional definite core-mathematics error found in the complete 15 active files.",
+    "Inputs are read by fixed file paths; no exact namespace scan is applied to ROOT/inputs. Provider upload lock sidecars there do not reproduce the separate 303d collector issue.",
+    "SOURCE is an exact namespace. Only the create-only inline installer may populate it; do not upload provider sidecars into SOURCE.",
+    "Original content[].text is parsed with Python integers. request_fingerprint is preserved in the full original but not semantically joined by lifecycle(); this peer does not invent a digest algorithm or claim such a join.",
+    "145 roots applies only to these fixed 16 cases and four h values, not a universal support solver cost.",
+    "No project, mathematical, H, cloud or Git operation was executed by this peer."
+  ]
+}

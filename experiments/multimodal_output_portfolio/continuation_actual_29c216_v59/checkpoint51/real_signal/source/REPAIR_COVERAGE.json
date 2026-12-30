@@ -1,0 +1,82 @@
+{
+  "candidate_functions_executed": 0,
+  "coverage": [
+    {
+      "id": "RS-B01-ROOT",
+      "implementation": [
+        "stub_io.exact",
+        "RUN_STUBS.main review gate",
+        "CHECK_SAVED.verify root review",
+        "CHECK_SAVED.main actual admission/receipt"
+      ]
+    },
+    {
+      "id": "RS-B01-COUNTS",
+      "implementation": [
+        "CHECK_SAVED.integer",
+        "CHECK_SAVED.number",
+        "CHECK_SAVED.checked_pin",
+        "CHECK_SAVED.checked_token",
+        "CHECK_SAVED.check_state",
+        "CHECK_SAVED.verify complete typed records"
+      ]
+    },
+    {
+      "id": "RS-B02-REVIEW",
+      "implementation": [
+        "CHECK_SAVED.verify review bytes -> REQUEST.review_sha and fixed paths"
+      ]
+    },
+    {
+      "id": "RS-B02-REQUESTS",
+      "implementation": [
+        "CHECK_SAVED.verify all eight REQUEST argv/spec/deadline/reap"
+      ]
+    },
+    {
+      "id": "RS-B02-SOURCE",
+      "implementation": [
+        "CHECK_SAVED.source_relation both complete snapshots -> frozen MF + current full source + exact tokens"
+      ]
+    },
+    {
+      "id": "RS-B02-EVENT-BODY",
+      "implementation": [
+        "CHECK_SAVED.verify request/entry/preserved full pins and exact JSON/raw bodies"
+      ]
+    },
+    {
+      "id": "RS-B02-CASES",
+      "implementation": [
+        "CHECK_SAVED.CASES",
+        "CHECK_SAVED.EVENT_FIELDS",
+        "CHECK_SAVED.full_archive fixed namespace",
+        "CHECK_SAVED.verify exact event sequence and all fields"
+      ]
+    },
+    {
+      "id": "RS-B02-STREAMS",
+      "implementation": [
+        "CHECK_SAVED.verify whole stream pins; one exact exit0 completion; fixed empty hard-exit streams"
+      ]
+    },
+    {
+      "id": "REVISION",
+      "implementation": [
+        "new v1r1 root/key/MF/normals; old source and peer in delivery; original subject/child/resources byte equal"
+      ]
+    }
+  ],
+  "future_mutation_validation": {
+    "executed": false,
+    "must_not_be_reported_as_actual_tests": true,
+    "reference": "provenance/peer/SUCCESSOR_CHECKLIST.json:future_negative_checks_not_executed"
+  },
+  "new_actual": null,
+  "parent_source_hold": [
+    "RS-B01",
+    "RS-B02"
+  ],
+  "root_approval": null,
+  "schema": "ndu.ds.real-signal.repair-coverage.v1r1"
+}

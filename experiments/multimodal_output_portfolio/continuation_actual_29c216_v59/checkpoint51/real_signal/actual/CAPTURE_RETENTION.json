@@ -1,0 +1,352 @@
+{
+  "DS_Store_model_native_qualification": false,
+  "archive": {
+    "bytes": 96689,
+    "sha256": "af7b15eff24d694613c8711b7512834caf5f786cf604fa05c52a37d77fc41169"
+  },
+  "capture_job_id": "1a2c8656a16-49c7-269ea",
+  "complete_archive_members": 67,
+  "complete_index_members": 66,
+  "complete_source_pins": 25,
+  "eight_actual_cases": [
+    {
+      "actual_exit": 0,
+      "case": "normal_ack_then_stub",
+      "elapsed_seconds": 0.22157968999817967,
+      "events": [
+        "start",
+        "request_reserved",
+        "request_durable",
+        "ack",
+        "stub_entered",
+        "arm_close",
+        "work_denied",
+        "preserved",
+        "finish"
+      ],
+      "owned_child_pid": 2516863,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 1,
+          "case": "normal_ack_then_stub",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 1800.0164225819753,
+            "close_started_offset": 0.016422581975348294,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "outer_finally",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": false,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 1,
+          "stub_entries": 1
+        },
+        "NORMAL.json": {
+          "acks": 1,
+          "stubs": 1
+        }
+      }
+    },
+    {
+      "actual_exit": 0,
+      "case": "signal_before_unwind",
+      "elapsed_seconds": 1.1957894960069098,
+      "events": [
+        "start",
+        "arm_close",
+        "caught_work_signal",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "owned_child_pid": 2516879,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 0,
+          "case": "signal_before_unwind",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 16200.0,
+            "close_started_offset": 14400.000086260989,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "signal_work_limit",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": true,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 0,
+          "stub_entries": 0
+        },
+        "FAILURE.json": {
+          "message": "Real OS work signal; close already armed",
+          "type": "WorkExpired"
+        }
+      }
+    },
+    {
+      "actual_exit": 0,
+      "case": "slow_request_cooperative",
+      "elapsed_seconds": 1.4658179469988681,
+      "events": [
+        "start",
+        "request_reserved",
+        "request_durable",
+        "arm_close",
+        "cooperative_request_refused",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "owned_child_pid": 2516886,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 0,
+          "case": "slow_request_cooperative",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 16200.0,
+            "close_started_offset": 14400.257305951003,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "cooperative_work_limit",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": true,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 1,
+          "stub_entries": 0
+        },
+        "FAILURE.json": {
+          "type": "WorkExpired"
+        }
+      }
+    },
+    {
+      "actual_exit": 124,
+      "case": "ordinary_error_blocked_close",
+      "elapsed_seconds": 1.6846563820145093,
+      "events": [
+        "start",
+        "arm_close",
+        "ordinary_error_close_armed",
+        "preserved",
+        "blocking_preservation"
+      ],
+      "owned_child_pid": 2516917,
+      "preserved_originals": {
+        "ERROR_HEADER.json": {
+          "errno": 5,
+          "type": "OSError"
+        }
+      }
+    },
+    {
+      "actual_exit": 124,
+      "case": "hard_close_not_catchable",
+      "elapsed_seconds": 1.6858274870028254,
+      "events": [
+        "start",
+        "arm_close",
+        "enter_baseexception_catch_loop"
+      ],
+      "owned_child_pid": 2516927,
+      "preserved_originals": {}
+    },
+    {
+      "actual_exit": 0,
+      "case": "file_fsync_failure",
+      "elapsed_seconds": 0.20998178998706862,
+      "events": [
+        "start",
+        "request_reserved",
+        "arm_close",
+        "file_fsync_failed",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "owned_child_pid": 2516935,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 0,
+          "case": "file_fsync_failure",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 1800.01161052502,
+            "close_started_offset": 0.011610525019932538,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "outer_error",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": false,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 1,
+          "stub_entries": 0
+        },
+        "FAILURE.json": {
+          "durable_ACK": false,
+          "errno": 9,
+          "reservation_refunded": false
+        }
+      }
+    },
+    {
+      "actual_exit": 0,
+      "case": "entry_without_comparison",
+      "elapsed_seconds": 0.22062989202095196,
+      "events": [
+        "start",
+        "request_reserved",
+        "entry_durable",
+        "comparison_reserved",
+        "arm_close",
+        "comparison_failed_before_write",
+        "preserved",
+        "work_denied",
+        "finish"
+      ],
+      "owned_child_pid": 2516936,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 0,
+          "case": "entry_without_comparison",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 1800.014598482987,
+            "close_started_offset": 0.014598482986912131,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "outer_error",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": false,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 1,
+          "stub_entries": 0
+        },
+        "FAILURE.json": {
+          "comparison_present": false,
+          "comparison_reserved": 1,
+          "durable_ACK": false,
+          "entry_present": true
+        }
+      }
+    },
+    {
+      "actual_exit": 0,
+      "case": "signal_during_close_publication",
+      "elapsed_seconds": 0.2175194330047816,
+      "events": [
+        "start",
+        "arm_close",
+        "caught_reentrant_signal",
+        "arm_close",
+        "work_denied",
+        "preserved",
+        "finish"
+      ],
+      "owned_child_pid": 2516939,
+      "preserved_originals": {
+        "CASE_RESULT.json": {
+          "acks": 0,
+          "case": "signal_during_close_publication",
+          "lifetime": {
+            "absolute_total_wall_seconds": 16200,
+            "close_deadline_offset": 1800.0095575879968,
+            "close_started_offset": 0.009557587996823713,
+            "closing_wall_seconds": 1800,
+            "complete_archive_guaranteed_at_hard_close": false,
+            "first_close_reason": "signal_work_limit",
+            "new_budget_or_retry_authorized": false,
+            "one_irreversible_absolute_close": true,
+            "phase": "preservation",
+            "schema": "ndu.ds.work-preservation-lifetime.v1",
+            "work_closed": true,
+            "work_deadline_offset": 14400.0,
+            "work_expired": true,
+            "work_wall_seconds": 14400
+          },
+          "passed_control_assertions": true,
+          "real_Store_or_DS": false,
+          "real_signal_or_IO": true,
+          "request_reserved": 0,
+          "stub_entries": 0
+        },
+        "REENTRANT.json": {
+          "absolute_total_wall_seconds": 16200,
+          "close_deadline_offset": 1800.0095575879968,
+          "close_started_offset": 0.009557587996823713,
+          "closing_wall_seconds": 1800,
+          "complete_archive_guaranteed_at_hard_close": false,
+          "first_close_reason": "signal_work_limit",
+          "new_budget_or_retry_authorized": false,
+          "one_irreversible_absolute_close": true,
+          "phase": "preservation",
+          "schema": "ndu.ds.work-preservation-lifetime.v1",
+          "work_closed": true,
+          "work_deadline_offset": 14400.0,
+          "work_expired": true,
+          "work_wall_seconds": 14400
+        }
+      }
+    }
+  ],
+  "exact_full_lifecycle_and_all_archive_members_joined": true,
+  "independent_saved_actual": null,
+  "process_elapsed_seconds": 7.060704265983077,
+  "receipt": {
+    "bytes": 393,
+    "sha256": "a48687a9c0afd0e4a0f785f9571a2ffe301add96bd5a200338e888a93d2b99d5"
+  },
+  "request_fingerprint_u64": "14927037107236784070",
+  "schema": "ndu.ds-real-signal.root-capture-retention.v1r1",
+  "source_before_after_equal": true,
+  "source_manifest": {
+    "bytes": 4339,
+    "sha256": "176219bf131e1cc7404c9cebb0170810718cce00fae3441c49134f7fe60d54e5"
+  }
+}

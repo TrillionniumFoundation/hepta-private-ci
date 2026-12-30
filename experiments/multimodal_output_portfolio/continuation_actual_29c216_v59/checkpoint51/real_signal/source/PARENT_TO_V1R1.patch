@@ -1,0 +1,809 @@
+--- 4a09/AUTHOR_STATIC_REVIEW.json
++++ v1r1/AUTHOR_STATIC_REVIEW.json
+@@ -2,15 +2,9 @@
+   "AST_files": [
+     {
+       "AST": "parsed_without_import",
+-      "bytes": 14163,
+-      "path": "CHECK_SAVED.py",
+-      "sha256": "47c38b1e1b8a43ae428c57bbc16fdb9b001d20b3de7798c523fff6244db801fb"
+-    },
+-    {
+-      "AST": "parsed_without_import",
+-      "bytes": 10355,
++      "bytes": 10514,
+       "path": "RUN_STUBS.py",
+-      "sha256": "0471acf906f6fee129af47797eebc2619b60bee029c68420de7681cef21278b8"
++      "sha256": "9d3b1420630d0208f2089f89905ae3574da5fd69b8aaa171c7b3b6d2b5f0e270"
+     },
+     {
+       "AST": "parsed_without_import",
+@@ -20,9 +14,15 @@
+     },
+     {
+       "AST": "parsed_without_import",
+-      "bytes": 4331,
++      "bytes": 28956,
++      "path": "CHECK_SAVED.py",
++      "sha256": "2faf86da3a9105890e0ef81c8303ee075f27a467b6091fcdb71757b6c345247d"
++    },
++    {
++      "AST": "parsed_without_import",
++      "bytes": 4891,
+       "path": "stub_io.py",
+-      "sha256": "bbc2e8c2e8f024030884afdfd5ec8a72041215228656ad5d68b84695db424d72"
++      "sha256": "d782c7b634e1707273c48333320d142e26d16ef46c4390bbcabf4b6bd841106f"
+     },
+     {
+       "AST": "parsed_without_import",
+@@ -31,65 +31,31 @@
+       "sha256": "80f8af4766e3dc09358f1a31a20fa2cfa1c86b80c99aa367179ff30b087e9e7f"
+     }
+   ],
++  "CASE_SPEC_exact_original": true,
++  "RESOURCE_CONTRACT_exact_original": true,
+   "actual": null,
+-  "eight_cases": [
+-    {
+-      "expected_exit": 0,
+-      "name": "normal_ack_then_stub"
+-    },
+-    {
+-      "expected_exit": 0,
+-      "name": "signal_before_unwind"
+-    },
+-    {
+-      "expected_exit": 0,
+-      "name": "slow_request_cooperative"
+-    },
+-    {
+-      "expected_exit": 124,
+-      "name": "ordinary_error_blocked_close"
+-    },
+-    {
+-      "expected_exit": 124,
+-      "name": "hard_close_not_catchable"
+-    },
+-    {
+-      "expected_exit": 0,
+-      "name": "file_fsync_failure"
+-    },
+-    {
+-      "expected_exit": 0,
+-      "name": "entry_without_comparison"
+-    },
+-    {
+-      "expected_exit": 0,
+-      "name": "signal_during_close_publication"
+-    }
+-  ],
++  "case_child_exact_original": true,
+   "exact_trace_publication_line": 90,
++  "known_original_HOLD_preserved": true,
+   "not_claimed": [
+     "real control execution",
++    "past fsync re-observation",
++    "direct H page verification",
+     "true Store/typed retention",
+     "DS science",
+     "universal timing or filesystem durability"
+   ],
++  "original_case_meanings_and_time_resources_unchanged": true,
++  "parent_manifest_sha256": "4a09a20255045fe90fd7ce18ff9b9569b3c35cff67d34d9bb8ae9f257f3d1b5c",
+   "project_stub_lifetime_math_H_Git_calls": 0,
++  "registered_FILE_INDEX_rows": 66,
++  "registered_success_archive_members": 67,
+   "root_approval": null,
+-  "saved_imports": [
+-    "pathlib",
+-    "argparse",
+-    "io",
+-    "json",
+-    "math",
+-    "os",
+-    "resource",
+-    "signal",
+-    "sys",
+-    "time",
+-    "traceback",
+-    "zipfile",
+-    "stub_io"
++  "schema": "ndu.ds.real-signal.stub.source-only-author-review.v1r1",
++  "source_only_review_not_runtime_rejection_test": true,
++  "source_repairs": [
++    "RS-B01",
++    "RS-B02"
+   ],
+-  "schema": "ndu.ds.real-signal.stub.source-only-author-review.v1",
+   "subject_exact_original": true
+ }
+--- 4a09/CHECK_SAVED.py
++++ v1r1/CHECK_SAVED.py
+@@ -1,103 +1,356 @@
+-"""Independent saved records only. Never imports or calls the tested Lifetime."""
++"""Independent saved originals only; never imports/calls Lifetime or case_child."""
+ from pathlib import Path
+-import argparse,io,json,math,os,resource,signal,sys,time,traceback,zipfile
++import argparse,io,json,math,os,resource,signal,stat,struct,sys,time,traceback,zipfile
+ sys.dont_write_bytecode=True
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import stub_io as I
+ 
+-ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1')
++ROOT=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1r1')
+ SOURCE=ROOT/'source_package'
++OUTPUT=ROOT/'control_once_v1'
++
++# Independent finite fixture contract. These literals describe saved records;
++# they do not execute a subject method, emit a signal, or reproduce a case.
++CASES=(
++ ('normal_ack_then_stub',0,('EVENTS.jsonl','REQUEST.bytes','NORMAL.json','CASE_RESULT.json'),
++  ('start','request_reserved','request_durable','ack','stub_entered','arm_close','work_denied','preserved','finish'),(1,1,1),False,'outer_finally'),
++ ('signal_before_unwind',0,('EVENTS.jsonl','FAILURE.json','CASE_RESULT.json'),
++  ('start','arm_close','caught_work_signal','preserved','work_denied','finish'),(0,0,0),True,'signal_work_limit'),
++ ('slow_request_cooperative',0,('EVENTS.jsonl','REQUEST.bytes','FAILURE.json','CASE_RESULT.json'),
++  ('start','request_reserved','request_durable','arm_close','cooperative_request_refused','preserved','work_denied','finish'),(0,0,1),True,'cooperative_work_limit'),
++ ('ordinary_error_blocked_close',124,('EVENTS.jsonl','ERROR_HEADER.json'),
++  ('start','arm_close','ordinary_error_close_armed','preserved','blocking_preservation'),(0,0,0),False,'outer_error'),
++ ('hard_close_not_catchable',124,('EVENTS.jsonl',),
++  ('start','arm_close','enter_baseexception_catch_loop'),(0,0,0),False,'outer_error'),
++ ('file_fsync_failure',0,('EVENTS.jsonl','UNACKED_REQUEST.bytes','FAILURE.json','CASE_RESULT.json'),
++  ('start','request_reserved','arm_close','file_fsync_failed','preserved','work_denied','finish'),(0,0,1),False,'outer_error'),
++ ('entry_without_comparison',0,('EVENTS.jsonl','ENTRY.bytes','FAILURE.json','CASE_RESULT.json'),
++  ('start','request_reserved','entry_durable','comparison_reserved','arm_close','comparison_failed_before_write','preserved','work_denied','finish'),(0,0,1),False,'outer_error'),
++ ('signal_during_close_publication',0,('EVENTS.jsonl','REENTRANT.json','CASE_RESULT.json'),
++  ('start','arm_close','caught_reentrant_signal','arm_close','work_denied','preserved','finish'),(0,0,0),True,'signal_work_limit'),
++)
++EVENT_FIELDS={
++ 'start':{'case','entry','work_end','total_end','euid','affinity','subject'},
++ 'request_reserved':{'count'},'request_durable':{'pin'},'ack':{'count'},
++ 'stub_entered':{'count'},'arm_close':{'absolute_end'},'work_denied':set(),
++ 'preserved':{'name','pin'},'finish':{'state','acks','stub_entries','request_reserved'},
++ 'caught_work_signal':{'state'},'cooperative_request_refused':{'state','reserved','acks'},
++ 'ordinary_error_close_armed':{'state'},'blocking_preservation':set(),
++ 'enter_baseexception_catch_loop':{'state'},'file_fsync_failed':{'errno','reserved','acks'},
++ 'entry_durable':{'pin'},'comparison_reserved':{'count'},
++ 'comparison_failed_before_write':{'errno'},'caught_reentrant_signal':{'state'},
++}
++GLOBAL_FILES={'REQUEST.json','ROOT_REVIEW.original.json','SOURCE_BEFORE.json',
++ 'SOURCE_MANIFEST.original.json','SUBJECT.original.py','CASE_SPEC.original.json',
++ 'CAPTURE_RESULT.json','SOURCE_AFTER.json','PROCESS.json','FILE_INDEX.json'}
++CASE_ROOT_FILES={'REQUEST.json','CAPTURE.json','stdout.original.bin','stderr.original.bin'}
++
+ 
+ def require(value,message):
+     if not value:raise ValueError(message)
+ 
+-def same(a,b):return json.dumps(a,sort_keys=True,allow_nan=False)==json.dumps(b,sort_keys=True,allow_nan=False)
+-
+-def verify(archive_raw,source_sha):
++
++def fields(value,names,where):
++    require(type(value) is dict and all(type(k) is str for k in value)
++            and set(value)==set(names),'Exact fields: '+where)
++
++
++def integer(value,low,high,where):
++    require(type(value) is int and low<=value<=high,'Strict bounded integer: '+where)
++    return value
++
++
++def number(value,low,high,where):
++    require(type(value) in (int,float) and math.isfinite(value) and low<=value<=high,
++            'Finite registered clock, excluding bool: '+where)
++    return value
++
++
++def sha(value,where):
++    require(type(value) is str and len(value)==64
++            and all(c in '0123456789abcdef' for c in value),'Exact SHA256: '+where)
++
++
++def checked_pin(value,raw,cap,where):
++    fields(value,{'bytes','sha256'},where)
++    integer(value['bytes'],0,cap,where+'.bytes');sha(value['sha256'],where+'.sha256')
++    require(I.exact(value,I.pin(raw)),'Complete original pin: '+where)
++
++
++def checked_token(value,original_pin,uid,mode,where):
++    require(type(value) is list and len(value)==8,'Exact eight-field token: '+where)
++    for ix,x in enumerate(value):integer(x,0,(1<<64)-1,where+'.token.'+str(ix))
++    require(value[2]==stat.S_IFREG|mode and value[3]==1 and value[4]==uid
++            and value[5]==original_pin['bytes'],'Owned regular token/size/mode: '+where)
++
++
++def expected_review(source_sha):
++    return {'schema':'ndu.ds.real-signal.stub.root-review.v1',
++            'source_manifest_sha256':source_sha,'source_review_passed':True,
++            'allow_eight_control_children':True,'allow_DS_model_native':False}
++
++
++def source_relation(body,source_sha,current):
++    raw,_=I.read(SOURCE/'SOURCE_MANIFEST.json')
++    require(body['SOURCE_MANIFEST.original.json']==raw,'Complete current/frozen MF original')
++    mf=I.parse(raw);files=mf['files']
++    require(type(files) is dict and 1<=len(files)<=32,'Finite frozen source entries')
++    uid=os.geteuid()
++    for label in ('SOURCE_BEFORE.json','SOURCE_AFTER.json'):
++        saved=I.parse(body[label]);fields(saved,{'manifest','manifest_token','files'},label)
++        checked_pin(saved['manifest'],raw,65536,label+'.manifest')
++        require(saved['manifest']['sha256']==source_sha,'Source request/MF identity')
++        checked_token(saved['manifest_token'],saved['manifest'],uid,0o444,label+'.manifest')
++        fields(saved['files'],files,label+'.files')
++        for name,expected_pin in files.items():
++            row=saved['files'][name];fields(row,{'pin','token'},label+'.'+name)
++            current_raw,_=I.read(SOURCE/name,1<<20)
++            checked_pin(row['pin'],current_raw,1<<20,label+'.'+name)
++            require(I.exact(row['pin'],expected_pin),'All frozen MF file pins: '+name)
++            checked_token(row['token'],row['pin'],uid,0o444,label+'.'+name)
++        require(I.exact(saved,current),'Whole frozen/current/capture source token closure: '+label)
++    require(body['SUBJECT.original.py']==I.read(SOURCE/'subject/ds_lifetime.py')[0],
++            'Whole original tested subject')
++    require(body['CASE_SPEC.original.json']==I.read(SOURCE/'CASE_SPEC.json')[0],
++            'Whole frozen fixed-case registry')
++    return uid
++
++
++def check_state(state,first,arms,case,where):
++    fields(state,{'schema','work_wall_seconds','closing_wall_seconds','absolute_total_wall_seconds',
++        'phase','work_closed','work_expired','work_deadline_offset','close_deadline_offset',
++        'close_started_offset','first_close_reason','one_irreversible_absolute_close',
++        'new_budget_or_retry_authorized','complete_archive_guaranteed_at_hard_close'},where)
++    constants={'schema':'ndu.ds.work-preservation-lifetime.v1','work_wall_seconds':14400,
++        'closing_wall_seconds':1800,'absolute_total_wall_seconds':16200,'phase':'preservation',
++        'work_closed':True,'work_expired':case[5],'first_close_reason':case[6],
++        'one_irreversible_absolute_close':True,'new_budget_or_retry_authorized':False,
++        'complete_archive_guaranteed_at_hard_close':False}
++    require(I.exact({k:state[k] for k in constants},constants),'Exact immutable state fields: '+where)
++    for key in ('work_deadline_offset','close_deadline_offset','close_started_offset'):
++        number(state[key],0,16200,where+'.'+key)
++    require(I.exact(state['work_deadline_offset'],first['work_end']-first['entry']),
++            'Original work clock offset: '+where)
++    require(I.exact(state['close_deadline_offset'],arms[0]['absolute_end']-first['entry']),
++            'Same actual alarm end: '+where)
++    require(state['close_started_offset']<=arms[0]['monotonic']-first['entry']
++            and state['close_started_offset']<=state['close_deadline_offset'],
++            'Recorded close began before its first arm: '+where)
++
++
++def full_archive(archive_raw):
++    require(type(archive_raw) is bytes and 22<=len(archive_raw)<=10<<20,'Whole bounded original ZIP')
++    tail=struct.unpack('<4s4H2LH',archive_raw[-22:])
++    require(tail[0]==b'PK\x05\x06' and tail[1:3]==(0,0) and tail[-1]==0,
++            'Exact single-disk ordinary EOCD at EOF')
++    require(tail[3]==tail[4] and 1<=tail[3]<=401 and tail[5]+tail[6]==len(archive_raw)-22,
++            'Complete central directory extent; no trailing original bytes')
++    body={};total=0;cursor=0
+     with zipfile.ZipFile(io.BytesIO(archive_raw)) as z:
+         infos=z.infolist()
+-        require(len(infos)<=401 and len({i.filename for i in infos})==len(infos),'Complete unique finite ZIP')
+-        total=0;body={}
++        require(len(infos)==tail[3] and len({i.filename for i in infos})==len(infos),
++                'Complete unique finite ZIP namespace')
+         for inf in infos:
+             path=Path(inf.filename)
+-            require(not inf.is_dir() and not path.is_absolute() and '..' not in path.parts and str(path)==inf.filename,'Canonical complete archive name')
+-            require(inf.compress_type==zipfile.ZIP_STORED and inf.file_size<=1<<20,'Stored bounded whole original')
++            require(not inf.is_dir() and not path.is_absolute() and '..' not in path.parts
++                    and str(path)==inf.filename and len(path.parts)<=4,
++                    'Canonical complete archive member')
++            require(inf.compress_type==zipfile.ZIP_STORED and inf.flag_bits==0
++                    and not inf.extra and not inf.comment and inf.file_size==inf.compress_size
++                    and 0<=inf.file_size<=1<<20,'Exact stored original member')
++            require(inf.header_offset==cursor,'Contiguous original local headers')
++            header=archive_raw[cursor:cursor+30]
++            require(len(header)==30,'Whole local header')
++            local=struct.unpack('<4s5H3L2H',header)
++            encoded=inf.filename.encode('ascii')
++            require(local[0]==b'PK\x03\x04' and local[2]==0 and local[3]==0
++                    and local[6]==inf.CRC and local[7]==inf.compress_size and local[8]==inf.file_size
++                    and local[9]==len(encoded) and local[10]==0,
++                    'Local/central original lengths and CRC')
++            require(archive_raw[cursor+30:cursor+30+len(encoded)]==encoded,'Local/central filename')
+             raw=z.read(inf.filename);total+=len(raw);body[inf.filename]=raw
+-            require(total<=(9<<20) and len(raw)==inf.file_size,'Whole expanded bytes/CRC/EOF')
+-        require(z.testzip() is None,'Complete CRC')
+-    index=I.parse(body['FILE_INDEX.json'])
+-    require(set(body)==set(index)|{'FILE_INDEX.json'},'All-and-only saved raw prefix')
+-    for name,row in index.items():require(I.pin(body[name])==row['pin'],'Every whole original member identity')
+-    before=I.parse(body['SOURCE_BEFORE.json']);after=I.parse(body['SOURCE_AFTER.json'])
+-    require(same(before,after) and before['manifest']['sha256']==source_sha,'Complete source-before/after relation')
+-    require(body['SOURCE_MANIFEST.original.json']==I.read(SOURCE/'SOURCE_MANIFEST.json')[0],'Same exact source manifest')
+-    subject_raw=I.read(SOURCE/'subject/ds_lifetime.py')[0]
+-    require(body['SUBJECT.original.py']==subject_raw,'Original tested Lifetime source bytes')
+-    require(body['CASE_SPEC.original.json']==I.read(SOURCE/'CASE_SPEC.json')[0],'Fixed eight complete scenarios')
+-    spec=I.parse(body['CASE_SPEC.original.json']);result=I.parse(body['CAPTURE_RESULT.json'])
+-    require(result['complete_eight_lifecycles'] is True and result['semantic_saved_check_actual'] is None and result['DS_Store_model_native_calls']==0 and len(result['rows'])==8,'Capture scope and complete eight rows')
+-    request=I.parse(body['REQUEST.json']);require(request['source_sha']==source_sha,'Actual source request')
++            require(total<=9<<20 and len(raw)==inf.file_size,'Full expanded bytes/CRC/EOF')
++            cursor+=30+len(encoded)+len(raw)
++        require(cursor==tail[6] and z.testzip() is None,'Complete local extent and all CRCs')
++    expected=set(GLOBAL_FILES)
++    for ix,case in enumerate(CASES):
++        prefix='cases/%02d/'%ix
++        expected.update(prefix+x for x in CASE_ROOT_FILES)
++        expected.update(prefix+'files/'+x for x in case[2])
++    require(set(body)==expected,'All-and-only registered successful capture originals')
++    index=I.parse(body['FILE_INDEX.json']);fields(index,expected-{'FILE_INDEX.json'},'FILE_INDEX')
++    expected_order=sorted(index)+['FILE_INDEX.json']
++    require(list(body)==expected_order,'Original archive writer order')
++    raw_total=0;uid=os.geteuid()
++    for name,row in index.items():
++        fields(row,{'pin','token'},'index.'+name)
++        checked_pin(row['pin'],body[name],70<<10,'index.'+name)
++        checked_token(row['token'],row['pin'],uid,0o600,'index.'+name)
++        raw_total+=len(body[name])
++    require(raw_total<=8<<20,'All original raw payloads within unchanged capture cap')
++    return body,index
++
++
++def verify(archive_raw,source_sha,current_source):
++    body,index=full_archive(archive_raw)
++    uid=source_relation(body,source_sha,current_source)
++    subject_pin=I.pin(body['SUBJECT.original.py'])
++    spec=I.parse(body['CASE_SPEC.original.json'])
++    expected_spec={'schema':'ndu.ds.real-signal-owned-io.stub-cases.v1',
++        'cases':[{'name':x[0],'expected_exit':x[1]} for x in CASES],
++        'per_child_parent_deadline_seconds':25,'per_child_kill_reap_seconds':2,
++        'subject_fixed_seconds':[14400,1800,16200],'source_constants_modified':False,
++        'real_monotonic_clock':True,'uses_past_entry_for_registered_boundary':True,
++        'Store_numpy_model_native_target_imports':False,'actual':None}
++    require(I.exact(spec,expected_spec),'Exact independent eight-case fixture schema')
++    review_raw=body['ROOT_REVIEW.original.json'];review=I.parse(review_raw)
++    require(I.exact(review,expected_review(source_sha)),'Strict root source/control-only review')
++    request=I.parse(body['REQUEST.json'])
++    require(I.exact(request,{'source_sha':source_sha,'review':str(ROOT/'ROOT_REVIEW.json'),
++        'review_sha':I.pin(review_raw)['sha256'],'output':str(OUTPUT)}),
++        'Root review original SHA and whole registered capture request')
++    result=I.parse(body['CAPTURE_RESULT.json'])
++    fields(result,{'schema','rows','complete_eight_lifecycles','semantic_saved_check_actual',
++        'DS_Store_model_native_calls'},'CAPTURE_RESULT')
++    require(I.exact({k:result[k] for k in result if k!='rows'},
++        {'schema':'ndu.ds.real-signal.capture-result.v1','complete_eight_lifecycles':True,
++         'semantic_saved_check_actual':None,'DS_Store_model_native_calls':0}),
++        'Strict capture scope flags and zero scientific-call count')
++    require(type(result['rows']) is list and len(result['rows'])==8,'Complete eight capture rows')
+     process=I.parse(body['PROCESS.json'])
+-    require(process['error'] is None and process['preservation_errors']==[] and same(process['rows'],result['rows']),'Outer close success, not semantic substitution')
+-    require(process['scientific_success_claimed'] is False and process['work_close_absolute']==[225,15,240],'Control-only finite outer')
+-    checks=[]
+-    for ix,(fixed,row) in enumerate(zip(spec['cases'],result['rows'])):
+-        prefix='cases/%02d/'%ix;capture=I.parse(body[prefix+'CAPTURE.json'])
+-        require(same(capture,row) and row['case']==fixed['name'],'Exact case capture join')
+-        require(type(row['actual_exit']) is int and type(row['expected_exit']) is int and row['actual_exit']==row['expected_exit']==fixed['expected_exit'],'True exact process exit')
+-        require(row['streams_complete'] is True and row['failure'] is None,'Complete child stdout/stderr')
+-        require(type(row['owned_child_pid']) is int and row['owned_child_pid']>0,'Actual distinct child identity')
+-        require(type(row['elapsed_seconds']) in (int,float) and math.isfinite(row['elapsed_seconds']) and 0<=row['elapsed_seconds']<45,'Real finite child/capture duration')
++    fields(process,{'error','preservation_errors','rows','work_close_absolute',
++        'source_manifest_sha256','elapsed_seconds','close_deadline_offset',
++        'actual_control_only','scientific_success_claimed'},'PROCESS')
++    require(I.exact({k:process[k] for k in process if k not in ('rows','elapsed_seconds','close_deadline_offset')},
++        {'error':None,'preservation_errors':[],'work_close_absolute':[225,15,240],
++         'source_manifest_sha256':source_sha,'actual_control_only':True,
++         'scientific_success_claimed':False}) and I.exact(process['rows'],result['rows']),
++        'Complete exact capture/process closure, not semantic substitution')
++    number(process['elapsed_seconds'],0,240,'PROCESS.elapsed_seconds')
++    number(process['close_deadline_offset'],0,240,'PROCESS.close_deadline_offset')
++    require(process['elapsed_seconds']<=process['close_deadline_offset'],'Process record before hard close')
++    checks=[];pids=[]
++    for ix,(case,row) in enumerate(zip(CASES,result['rows'])):
++        name,expected_exit,case_files,event_order,counts,work_expired,reason=case
++        acks,stubs,reserved=counts;prefix='cases/%02d/'%ix;files=prefix+'files/'
++        fixed={'name':name,'expected_exit':expected_exit}
++        child_request=I.parse(body[prefix+'REQUEST.json'])
++        require(I.exact(child_request,{'case':fixed,'argv':['/usr/bin/python3','-I','-B','-u',
++            str(SOURCE/'case_child.py'),'--case',name,'--output',str(OUTPUT/prefix/'files'),
++            '--subject-sha',subject_pin['sha256']],'parent_deadline_seconds':25,'kill_reap_seconds':2}),
++            'All fixed child request/argv/source/output/clock fields: '+name)
++        capture=I.parse(body[prefix+'CAPTURE.json'])
++        require(I.exact(capture,row),'Complete capture/result row: '+name)
++        fields(row,{'case','expected_exit','actual_exit','elapsed_seconds','streams_complete','failure',
++            'stream_pins','owned_child_pid','actual_DS_or_Store'},'CAPTURE.'+name)
++        require(I.exact({k:row[k] for k in ('case','expected_exit','actual_exit','streams_complete','failure','actual_DS_or_Store')},
++            {'case':name,'expected_exit':expected_exit,'actual_exit':expected_exit,
++             'streams_complete':True,'failure':None,'actual_DS_or_Store':False}),
++            'Strict actual exit/flags/scope: '+name)
++        integer(row['owned_child_pid'],1,(1<<31)-1,'CAPTURE.pid');pids.append(row['owned_child_pid'])
++        number(row['elapsed_seconds'],0,45,'CAPTURE.elapsed_seconds')
++        require(row['elapsed_seconds']<45,'Original per-case elapsed limit')
++        fields(row['stream_pins'],{'stdout','stderr'},'CAPTURE.stream_pins')
+         for stream in ('stdout','stderr'):
+-            require(I.pin(body[prefix+stream+'.original.bin'])==row['stream_pins'][stream],'Whole child stream bytes')
+-        raw=body[prefix+'files/EVENTS.jsonl'];require(raw.endswith(b'\n'),'Complete expected event prefix through hard boundary')
+-        events=[I.parse(line) for line in raw.splitlines()];require(1<=len(events)<=48,'Finite complete event sequence')
++            raw=body[prefix+stream+'.original.bin']
++            checked_pin(row['stream_pins'][stream],raw,65536,name+'.'+stream)
++        require(body[prefix+'stderr.original.bin']==b'','Complete fixed empty child stderr')
++        stdout=body[prefix+'stdout.original.bin']
++        if expected_exit==0:
++            require(stdout.endswith(b'\n') and len(stdout.splitlines())==1
++                    and I.exact(I.parse(stdout),{'case':name,'completed':True}),
++                    'One complete actual child completion JSON')
++        else:require(stdout==b'','Hard-close case has complete empty stdout')
++        event_raw=body[files+'EVENTS.jsonl']
++        require(event_raw.endswith(b'\n') and len(event_raw)<=65536,'Full saved event prefix at EOF')
++        lines=event_raw.splitlines();require(1<=len(lines)<=48 and all(len(x)+1<=2048 for x in lines),
++            'Unchanged full event line/count caps')
++        events=[I.parse(line) for line in lines]
++        require([e.get('event') if type(e) is dict else None for e in events]==list(event_order),
++                'All and only fixed event sequence: '+name)
+         for j,event in enumerate(events):
+-            require(type(event['sequence']) is int and event['sequence']==j+1,'Strict sequence type/order')
+-            require(type(event['monotonic']) in (int,float) and math.isfinite(event['monotonic']),'Real finite event timestamp')
+-            if j:require(event['monotonic']>=events[j-1]['monotonic'],'Monotonic event order')
+-        first=events[0];require(first['event']=='start' and first['case']==fixed['name'] and first['subject']==I.pin(subject_raw),'Case/start/source join')
+-        require(type(first['euid']) is int and len(first['affinity'])==1 and type(first['affinity'][0]) is int,'One CPU and real owner')
+-        require(first['work_end']==first['entry']+14400 and first['total_end']==first['entry']+16200,'Original clock constants unchanged')
+-        kinds=[e['event'] for e in events];arms=[e for e in events if e['event']=='arm_close']
+-        require(arms and all(e['absolute_end']==arms[0]['absolute_end'] for e in arms),'Every real alarm arm retains the first deadline')
+-        require(arms[0]['absolute_end']<=first['total_end'] and arms[0]['absolute_end']<=arms[0]['monotonic']+1800,'No expanded original close/absolute end')
+-        require('catch_loop_observed_exception' not in kinds,'Hard close is not a catchable exception')
+-        count_acks=kinds.count('ack');count_stubs=kinds.count('stub_entered')
+-        if ix==0:
+-            require(count_acks==count_stubs==1 and kinds.index('request_reserved')<kinds.index('request_durable')<kinds.index('ack')<kinds.index('stub_entered'),'Request durable ACK precedes only admitted control stub')
+-        else:require(count_acks==count_stubs==0,'No unintended new stub/ACK')
+-        if fixed['expected_exit']==0:
+-            finish=events[-1];require(finish['event']=='finish' and 'work_denied' in kinds,'Complete allowed preservation and denied work')
+-            value=I.parse(body[prefix+'files/CASE_RESULT.json'])
+-            require(value['passed_control_assertions'] is True and value['real_Store_or_DS'] is False and value['case']==fixed['name'],'Result scope')
+-            require(same(value['lifetime'],finish['state']) and value['acks']==count_acks and value['stub_entries']==count_stubs,'Complete result/event state')
+-            state=value['lifetime'];require(state['work_closed'] is True and state['phase']=='preservation','Irreversible closure state')
+-            require(state['close_deadline_offset']==arms[0]['absolute_end']-first['entry'],'Recorded close end same as real arms')
++            kind=event['event'];fields(event,{'sequence','event','monotonic'}|EVENT_FIELDS[kind],name+'.'+kind)
++            integer(event['sequence'],j+1,j+1,name+'.sequence')
++            number(event['monotonic'],0,1<<53,name+'.monotonic')
++            if j:require(event['monotonic']>=events[j-1]['monotonic'],'Monotonic full event order')
++        first=events[0]
++        require(type(first['case']) is str and first['case']==name,'Case/start label')
++        checked_pin(first['subject'],body['SUBJECT.original.py'],65536,'start.subject')
++        integer(first['euid'],uid,uid,'start.euid')
++        require(type(first['affinity']) is list and len(first['affinity'])==1,'Exactly one allowed CPU')
++        integer(first['affinity'][0],0,(1<<31)-1,'start.affinity')
++        for key in ('entry','work_end','total_end'):number(first[key],-(1<<53),1<<53,'start.'+key)
++        require(first['entry']<=first['monotonic'] and first['work_end']==first['entry']+14400
++                and first['total_end']==first['entry']+16200,'Original real-clock constants')
++        arms=[e for e in events if e['event']=='arm_close']
++        for arm in arms:number(arm['absolute_end'],first['entry'],first['total_end'],'arm.absolute_end')
++        require(all(I.exact(arm['absolute_end'],arms[0]['absolute_end']) for arm in arms)
++                and arms[0]['absolute_end']<=arms[0]['monotonic']+1800,
++                'Every arm keeps first close end within original absolute/close clocks')
++        if ix in (1,2):require(arms[0]['monotonic']>=first['work_end'],'Work boundary reached before closure')
++        states=[]
++        for event in events:
++            kind=event['event']
++            if 'state' in event:
++                check_state(event['state'],first,arms,case,name+'.'+kind);states.append(event['state'])
++            if kind in ('request_reserved','ack','stub_entered','comparison_reserved'):
++                integer(event['count'],1,1,name+'.'+kind+'.count')
++            if kind in ('request_durable','entry_durable'):
++                target='REQUEST.bytes' if kind=='request_durable' else 'ENTRY.bytes'
++                checked_pin(event['pin'],body[files+target],65536,name+'.'+kind)
++            if kind=='cooperative_request_refused':
++                integer(event['reserved'],1,1,name+'.refused.reserved');integer(event['acks'],0,0,name+'.refused.acks')
++            if kind=='file_fsync_failed':
++                integer(event['errno'],9,9,name+'.errno');integer(event['reserved'],1,1,name+'.reserved');integer(event['acks'],0,0,name+'.acks')
++            if kind=='comparison_failed_before_write':integer(event['errno'],9,9,name+'.errno')
++            if kind=='finish':
++                for key,expected in zip(('acks','stub_entries','request_reserved'),counts):
++                    integer(event[key],expected,expected,name+'.finish.'+key)
++        require(states and all(I.exact(s,states[0]) for s in states),'Complete immutable state across all recorded events')
++        if 'REQUEST.bytes' in case_files:
++            require(body[files+'REQUEST.bytes']==b'finite-owned-control-request\n','Whole exact original request body')
++        if 'ENTRY.bytes' in case_files:
++            require(body[files+'ENTRY.bytes']==b'whole-entry-before-comparison\n','Whole exact original entry body')
++        if 'UNACKED_REQUEST.bytes' in case_files:
++            require(body[files+'UNACKED_REQUEST.bytes']==b'complete-bytes-with-failed-file-fsync\n',
++                    'Whole explicitly unacked original bytes; not a durability claim')
++        expected_preserved={
++            0:('NORMAL.json',{'acks':1,'stubs':1}),
++            1:('FAILURE.json',{'type':'WorkExpired','message':'Real OS work signal; close already armed'}),
++            2:('FAILURE.json',{'type':'WorkExpired'}),
++            3:('ERROR_HEADER.json',{'type':'OSError','errno':5}),
++            5:('FAILURE.json',{'errno':9,'durable_ACK':False,'reservation_refunded':False}),
++            6:('FAILURE.json',{'entry_present':True,'comparison_present':False,'durable_ACK':False,'comparison_reserved':1}),
++            7:('REENTRANT.json',states[0]),
++        }
++        preserved=[e for e in events if e['event']=='preserved']
++        if ix==4:require(not preserved,'Hard loop has no invented preserved body')
+         else:
+-            require('finish' not in kinds and prefix+'files/CASE_RESULT.json' not in body,'Hard exit preserves prefix, not full case result')
+-        if ix==1:
+-            require('caught_work_signal' in kinds and 'preserved' in kinds,'Actual alarm unwind retained')
+-            require(next(e for e in events if e['event']=='caught_work_signal')['state']['work_expired'] is True,'Work signal marks expiration')
+-        if ix==2:
+-            require('request_durable' in kinds and 'cooperative_request_refused' in kinds,'Slow request bytes retained but ACK refused')
+-            refusal=next(e for e in events if e['event']=='cooperative_request_refused')
+-            require(refusal['reserved']==1 and refusal['acks']==0 and refusal['state']['first_close_reason']=='cooperative_work_limit','No refund or operation after slow write')
+-        if ix==3:require('ordinary_error_close_armed' in kinds and 'blocking_preservation' in kinds,'Ordinary-error blocking close captured')
+-        if ix==4:require('enter_baseexception_catch_loop' in kinds,'Real hard close inside BaseException loop')
+-        if ix==5:
+-            e=next(e for e in events if e['event']=='file_fsync_failed');require(type(e['errno']) is int and e['errno']==9 and e['reserved']==1 and e['acks']==0,'Actual EBADF and nonrefunded unacked file')
+-        if ix==6:
+-            require('entry_durable' in kinds and 'comparison_reserved' in kinds and 'comparison_failed_before_write' in kinds,'Entry/comparison barrier distinction')
+-            require(prefix+'files/ENTRY.bytes' in body and prefix+'files/COMPARISON.bytes' not in body,'Full entry remains, absent comparison is not invented')
+-        if ix==7:
+-            require('caught_reentrant_signal' in kinds and len(arms)>=2,'Real signal interrupted exact publication line')
+-            require(value['lifetime']['first_close_reason']=='signal_work_limit' and value['lifetime']['work_expired'] is True,'Reentry retained first reason/deadline')
+-        checks.append({'case':fixed['name'],'complete_event_count':len(events),'actual_exit':row['actual_exit'],'whole_streams':row['stream_pins'],'passed_control_relations':True})
+-    require(len({r['owned_child_pid'] for r in result['rows']})==8,'Eight distinct owned child PIDs')
+-    return {'schema':'ndu.ds.real-signal.saved-relations.v1','passed':True,'cases':checks,'source_manifest_sha256':source_sha,
+-        'candidate_imports':0,'candidate_reexecutions':0,'real_control_only':True,'DS_Store_model_native_qualification':False,
++            require(len(preserved)==1,'Exactly one complete registered preserved record')
++            file_name,expected_body=expected_preserved[ix];event=preserved[0]
++            require(type(event['name']) is str and event['name']==file_name,'Registered preservation filename')
++            raw=body[files+file_name]
++            checked_pin(event['pin'],raw,65536,name+'.preserved')
++            require(I.exact(I.parse(raw),expected_body),'All exact preserved body fields/types: '+name)
++        if expected_exit==0:
++            value=I.parse(body[files+'CASE_RESULT.json'])
++            require(I.exact(value,{'case':name,'passed_control_assertions':True,'acks':acks,
++                'stub_entries':stubs,'request_reserved':reserved,'lifetime':states[0],
++                'real_signal_or_IO':True,'real_Store_or_DS':False}),
++                'Full CASE_RESULT/finish/body/counter/schema relation')
++        checks.append({'case':name,'complete_event_count':len(events),'actual_exit':row['actual_exit'],
++            'whole_streams':row['stream_pins'],'request_pin':I.pin(body[prefix+'REQUEST.json']),
++            'events_pin':I.pin(event_raw),'required_files':[x for x in case_files],
++            'strict_source_request_event_body_joins':True,'passed_control_relations':True})
++    require(len(set(pids))==8,'Eight distinct actual owned child PIDs')
++    return {'schema':'ndu.ds.real-signal.saved-relations.v1','passed':True,'cases':checks,
++        'source_manifest_sha256':source_sha,'root_review_pin':I.pin(review_raw),
++        'complete_archive_members':len(body),'complete_index_members':len(index),
++        'complete_current_source_files':len(current_source['files']),
++        'candidate_imports':0,'candidate_reexecutions':0,'real_control_only':True,
++        'DS_Store_model_native_qualification':False,
+         'all_actual_H_lifecycle_requires_external_root_admission':True}
++
+ 
+ def main():
+     started=time.monotonic();closing_end=None;out=None;writer=None;error=None;notes=[];result=None;before=None
+@@ -121,19 +374,44 @@
+     try:
+         ap=argparse.ArgumentParser()
+         for name in ('source-sha','input','input-sha','output'):ap.add_argument('--'+name,required=True)
+-        args=ap.parse_args();require(Path(__file__).resolve()==SOURCE/'CHECK_SAVED.py' and Path(args.output)==ROOT/'saved_once_v1','Independent saved namespace')
+-        before=I.source_snapshot(SOURCE,args.source_sha);input_raw,_=I.read(Path(args.input));require(I.pin(input_raw)['sha256']==args.input_sha,'Exact full saved input')
+-        inp=I.parse(input_raw);require(set(inp)=={'schema','source_manifest_sha256','archive','receipt','root_admission'} and inp['schema']=='ndu.ds.real-signal.saved-input.v1' and inp['source_manifest_sha256']==args.source_sha,'Complete saved input schema')
+-        originals={}
++        args=ap.parse_args()
++        require(Path(__file__).resolve()==SOURCE/'CHECK_SAVED.py' and args.output==str(ROOT/'saved_once_v1')
++                and args.input==str(ROOT/'SAVED_INPUT.json') and sys.executable=='/usr/bin/python3',
++                'Independent exact saved source/input/output/interpreter identity')
++        sha(args.source_sha,'source-sha');sha(args.input_sha,'input-sha')
++        before=I.source_snapshot(SOURCE,args.source_sha)
++        input_raw,_=I.read(Path(args.input));require(I.pin(input_raw)['sha256']==args.input_sha,'Whole exact saved input')
++        inp=I.parse(input_raw)
++        fields(inp,{'schema','source_manifest_sha256','archive','receipt','root_admission'},'SAVED_INPUT')
++        require(I.exact({k:inp[k] for k in ('schema','source_manifest_sha256')},
++            {'schema':'ndu.ds.real-signal.saved-input.v1','source_manifest_sha256':args.source_sha}),
++            'Exact saved input identity')
++        originals={};paths={'archive':OUTPUT/'ORIGINALS.zip','receipt':OUTPUT/'RECEIPT.json',
++                           'root_admission':ROOT/'ROOT_ACTUAL_ADMISSION.json'}
+         for name in ('archive','receipt','root_admission'):
+-            desc=inp[name];require(set(desc)=={'path','bytes','sha256'} and type(desc['bytes']) is int,'Exact original descriptor')
+-            raw,_=I.read(Path(desc['path']),10<<20 if name=='archive' else 65536);require(I.pin(raw)=={k:desc[k] for k in ('bytes','sha256')},'Whole saved actual '+name);originals[name]=raw
+-        require(inp['archive']['path']==str(ROOT/'control_once_v1/ORIGINALS.zip') and inp['receipt']['path']==str(ROOT/'control_once_v1/RECEIPT.json'),'Same own actual paths')
+-        admission=I.parse(originals['root_admission']);require(admission=={'schema':'ndu.ds.real-signal.actual-root-admission.v1','source_manifest_sha256':args.source_sha,'archive':I.pin(originals['archive']),'capture_passed':True,'H_lifecycle_passed':True,'actual_root_review_passed':True},'Root actual lifecycle admission must be separately supplied')
+-        receipt=I.parse(originals['receipt']);require(receipt['passed_capture_only'] is True and receipt['error'] is None and receipt['preservation_errors']==[] and receipt['archive']==I.pin(originals['archive']),'Complete actual parent receipt')
++            desc=inp[name];fields(desc,{'path','bytes','sha256'},name+'.descriptor')
++            cap=10<<20 if name=='archive' else 65536
++            require(type(desc['path']) is str and desc['path']==str(paths[name]),'Same registered actual path: '+name)
++            integer(desc['bytes'],1,cap,name+'.bytes');sha(desc['sha256'],name+'.sha256')
++            raw,_=I.read(paths[name],cap)
++            checked_pin({k:desc[k] for k in ('bytes','sha256')},raw,cap,name);originals[name]=raw
++        admission=I.parse(originals['root_admission'])
++        require(I.exact(admission,{'schema':'ndu.ds.real-signal.actual-root-admission.v1',
++            'source_manifest_sha256':args.source_sha,'archive':I.pin(originals['archive']),
++            'capture_passed':True,'H_lifecycle_passed':True,'actual_root_review_passed':True}),
++            'Strict external root actual lifecycle admission; never generated here')
++        receipt=I.parse(originals['receipt'])
++        require(I.exact(receipt,{'schema':'ndu.ds.real-signal.capture-receipt.v1',
++            'passed_capture_only':True,'error':None,'preservation_errors':[],
++            'archive':I.pin(originals['archive']),'full_saved_semantic_actual':None,
++            'real_DS_Store_or_scientific_success':False,'hard_close_only_previously_fsynced_prefix':True}),
++            'Exact complete capture receipt and its limited claim')
+         out=Path(args.output);I.create_dir(out);writer=I.Writer(out,total=4<<20)
+-        writer.raw('INPUT.original.json',input_raw);writer.raw('ROOT_ACTUAL_ADMISSION.original.json',originals['root_admission']);writer.raw('CAPTURE_RECEIPT.original.json',originals['receipt'])
+-        writer.json('SOURCE_BEFORE.json',before);result=verify(originals['archive'],args.source_sha);writer.json('RESULT.json',result)
++        writer.raw('INPUT.original.json',input_raw)
++        writer.raw('ROOT_ACTUAL_ADMISSION.original.json',originals['root_admission'])
++        writer.raw('CAPTURE_RECEIPT.original.json',originals['receipt'])
++        writer.json('SOURCE_BEFORE.json',before)
++        result=verify(originals['archive'],args.source_sha,before);writer.json('RESULT.json',result)
+     except BaseException as exc:
+         close();error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+     finally:
+@@ -143,13 +421,16 @@
+                 try:writer.json('FAILED_PREFIX.json',error)
+                 except BaseException as exc:notes.append({'phase':'failure','error':repr(exc)})
+             try:
+-                after=I.source_snapshot(SOURCE,args.source_sha);require(same(before,after),'Saved source unchanged');writer.json('SOURCE_AFTER.json',after)
++                after=I.source_snapshot(SOURCE,args.source_sha)
++                require(I.exact(before,after),'Saved complete source unchanged');writer.json('SOURCE_AFTER.json',after)
+             except BaseException as exc:notes.append({'phase':'source_after','error':repr(exc)})
+-        receipt={'schema':'ndu.ds.real-signal.saved-receipt.v1','passed':result is not None and error is None and not notes,'error':error,'preservation_errors':notes,
+-            'elapsed_seconds':time.monotonic()-started,'candidate_imports':0,'DS_scientific_success':False,'actual_H_join_source':'separate exact root admission'}
++        receipt={'schema':'ndu.ds.real-signal.saved-receipt.v1','passed':result is not None and error is None and not notes,
++            'error':error,'preservation_errors':notes,'elapsed_seconds':time.monotonic()-started,
++            'candidate_imports':0,'DS_scientific_success':False,'actual_H_join_source':'separate exact root admission'}
+         if writer is not None:
+             try:writer.json('RECEIPT.json',receipt)
+             except BaseException as exc:receipt['passed']=False;notes.append({'phase':'receipt','error':repr(exc)})
+-        print(json.dumps(receipt,sort_keys=True,allow_nan=False),flush=True);os._exit(0 if receipt['passed'] else 1)
++        print(json.dumps(receipt,sort_keys=True,allow_nan=False),flush=True)
++        os._exit(0 if receipt['passed'] else 1)
+ 
+ if __name__=='__main__':main()
+--- 4a09/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -1,36 +1,68 @@
+-# DS 真实信号与小目录 I/O 控制 stub
++# DS 真实信号控制 stub：严格保存关系 v1r1
+ 
+-本包是独立控制资格候选，尚未执行。它不运行原 DS、Store、typed encoder、模型、native worker、target、codec 或训练图。八个新子进程只使用 Python 标准库以及 6a35228 中逐字保全的 `ds_lifetime.py`。原 14400/1800/16200 常量不改；工作边界案例令真实 monotonic 的 entry 位于过去，使 W 在约1秒后；硬关闭案例使 T 在约1.5秒后。时钟仍真实前进，不注入虚拟 now，不等待四小时，也不据此声称四小时性能或保全容量已通过。
++本包是独立源码后继，所有安装、capture、saved actual 均为 null，root flags 仍为 false。旧 4a09 原版因 RS-B01 / RS-B02 保持 HOLD；该 HOLD 是静态审查结论，不是曾执行本包或原 DS 后得到的失败。旧完整源码 ZIP 和完整同行包在 delivery 保全，旧改动文件前像和原 MF 在本包 provenance 保全。
+ 
+-## 八个固定问题
++## 1. 不变的被测问题
+ 
+-1. 正常 request 完整写入、file fsync、directory fsync、EOF/hash 回读后 ACK，再进入唯一无计算stub；关闭后拒绝新work。
+-2. 真正 ITIMER_REAL/SIGALRM 触发工作异常；首次close先arm再展开；完整失败原件可以保存，新work拒绝。
+-3. 故意不arm该例工作signal，仅靠真实时钟后置工作门检查慢请求：原请求已保存，但跨W后不返回ACK。其真实sleep固定1.25秒，不模拟文件系统阻塞。
+-4. 普通错误进入关闭后故意sleep阻塞保全；T的硬信号应exit124，保存已fsync ERROR_HEADER/事件，不能要求最终CASE_RESULT。
+-5. 在BaseException捕获循环中等待硬关闭，验证os._exit不能被catch并继续；exit124是预期边界，不改写为数学成功。
+-6. 真正创建/写入任务自有小文件，关闭其fd后执行os.fsync触发实际EBADF；保留未获ACK的原件与非退款预留。这个明确注入不是声称真实硬盘自然失效。
+-7. 完整ENTRY已耐久，comparison已预留但对无效fd的os.write实际失败；保留entry、完整失败、无comparison/ACK事实。
+-8. 以精确冻结源的trace行90为单次调度注入点，对本进程发送真实SIGALRM，打断begin_close发布；信号路径的首个reason/end不能被被打断的普通close覆盖，随后重入仍同end。
++`subject/ds_lifetime.py` 完整 5,971 B / `80f8af4766e3dc09358f1a31a20fa2cfa1c86b80c99aa367179ff30b087e9e7f`，`case_child.py`、CASE_SPEC 和 RESOURCE_CONTRACT 全部逐字继承。八个案例、真实 signal/小文件调用、trace 行 90、原 14400 / 1800 / 16200 秒时钟，以及原资源上限均不变。
+ 
+-源级证明仍是必要前提。trace调度只验证这个固定注入点，不覆盖任意调度；文件/目录fsync读回通过也不证明真实Store的CAS、alias和typed图。这里只验证实际标准库signal与小文件边界。
++八个案例依次为：正常请求耐久 ACK 后进入唯一无计算 stub；实际工作信号先 arm 再 unwind；慢请求已保存但跨工作门后拒绝 ACK；普通错误关闭中阻塞导致硬退出；BaseException 循环中的不可捕获硬退出；关闭 fd 后真实 fsync/EBADF；ENTRY 已写而 comparison 对无效 fd 写失败；精确发布行被真实信号打断后重复 arm 保持第一 deadline/reason。
+ 
+-## 执行与完整来源
++这里没有原 DS Store、typed encoder、模型、native worker、target、codec 或训练调用。过去 entry 配合真实 monotonic 使固定边界在约一秒到达；它不证明四小时性能或大图保全。硬退出只能保留此前已 fsync 的前缀，不保证任何外层硬截止后还有最终 ZIP 或 receipt。手工未 ACK 文件即使后来能读全，也不被解释为已完成当时的耐久屏障。
+ 
+-`RUN_STUBS.py` 只允许新 task `ndu-ds-real-signal-control-29c21622-v1`；以完整 SOURCE_MANIFEST 和 root review 原字进入。依序八个child，所有stdin为DEVNULL，单独session，父仅终止自己刚创建的child process group。每case父deadline25秒，kill/reap最多2秒，保存的真实完整case耗时须小于45秒。任何未收齐流、异常exit、source变化或超帽均使capture失败，无自动重试。
++## 2. 两组修复
+ 
+-保存完整stdout/stderr、actual exit/PID、每个case的原argv、全部事件行与文件、source before/after及固定输入。父ZIP包含完整raw prefix、FILE_INDEX及每成员SHA/CRC/EOF；失败依实际形成的完整或partial原件记录，不保证硬截止后必有receipt。`RECEIPT.json` 在归档之外以避免自摘要，根须原字单独读取。`passed_capture_only` 仅说明八个预期进程边界和完整收集，语义资格由fresh独立CHECK_SAVED给出。
++### RS-B01：严格类型和完整 schema
+ 
+-`CHECK_SAVED.py` 不import/call Lifetime或child，不重跑任何case。它消费whole STORED ZIP、原receipt以及root另外签署的实际H生命周期admission，逐字核原源码/输入、八个distinctPID/exit/流、每个事件、ACK顺序、相同绝对end、无迟到stub、hard-close前缀和所有特定故障关系。root admission的True不能由本包填；输入/源/normal占位和root flags均保持false/null。它对外层H只声明采用另行保存的root准入，不伪装已经直接核验H所有页。
++新增 `stub_io.exact` 只作 JSON 类型保持比较：字典完整键集、列表完整长度、标量原类型均须一致。布尔值不得与 0 / 1 互换，unsupported 类型拒绝。原 duplicate-key、NaN / Infinity、1e999 有限解析门不变。
+ 
+-两个normal分别为新capture和fresh saved阶段。源安装/外部进程封套与saved自身完整归档由root的受审运输流程负责；本包无远端安装或调度副作用。仅源码构建、AST与ZIP元数据验证已执行，所有控制actual均null。
++capture 的 root review 改用该比较；review 路径和实际 `sys.executable` 固定到新 normal 中的路径与 `/usr/bin/python3`。当前源码前后比较也按同类型完整对象处理。
+ 
+-## 资源和失败边界
++saved 对所有 review/admission/receipt 布尔标志、零调用数、exit、PID、sequence、errno、reservation/ACK/stub 计数、pin bytes、八字段 token 和资源整数分别作严格类型与范围检查。时间只在声明的 clock 字段允许有限 int/float，排除 bool。root actual admission 是由根另行完整核过实际 H 生命周期后提供的原件，本 checker 不代根生成批准，也不称自己读取了 H 全部日志页。
+ 
+-父work225+close15/absolute240秒，normal270；CPU30/45、AS256MiB、一CPU/nice15。每childCPU3/5、AS128MiB、FSIZE64KiB、NOFILE32，父FSIZE10MiB。每条event最多2048B、48条且实际event文件≤64KiB。全部child均只保留小字节/日志，无大图。
++### RS-B02：完整保存原件关系
+ 
+-父Writer非退款32MiB；八个case的父Writer各1MiB；八个child Writer各256KiB，加event64KiB和一个≤4KiB手工故障文件。即使失败部分都保留，逻辑raw上界为32MiB+8MiB+8×324KiB=42.53125MiB。唯一ZIP由RLIMIT_FSIZE约束在10MiB内（异常close写同一fd），合52.53125MiB；source≤1MiB，saved输出≤4MiB，仍低于独立64MiB逻辑内容规划。此表不是文件系统物理块充分性定理，外部H日志/未来运输副本须另算。
++读取器按独立固定清单核成功 capture 的全部 67 个 ZIP 成员及 66 条 FILE_INDEX。标准库写出的 STORED、单盘普通 ZIP 的 local/central 长度、CRC、成员顺序、EOCD 末尾及完整 EOF 都核对；有缺件、额外失败件、重复成员、未知事件或额外成功前缀即拒绝。两个预注册 exit 124 的有限前缀有自己的精确文件集合，不是放行外层失败的例外。
+ 
+-成功whole ZIP要求原raw prefix≤8MiB、≤400文件；FILE_INDEX额外≤1MiB，STORED格式及固定短名称有充足10MiB内余量。若实际prefix超门，保全失败，不丢文件把它缩成成功归档。已有写入不退款，源/输出create-only；父的实际I/O可能触及总关闭而只有prefix，这是预期失败边界。
++原 ROOT_REVIEW 全字 SHA 接回外层 REQUEST.review_sha；完整外层请求路径、source identity 与正常请求固定值相等。八份 child REQUEST 的 case、argv、解释器、选项、source/output、subject SHA、25 秒 parent deadline 和 2 秒 kill/reap 全部逐项相等。
+ 
+-saved work30+close15/absolute45秒，normal60；CPU25/35、AS256MiB、source全核、输出≤4MiB。source、peer、当前code尚未由root或真实OS执行准入。本包不改变6a35228、不重放旧DS job。
++SOURCE_BEFORE、SOURCE_AFTER 的每个字段、文件集合、完整 pin、八字段 token 同时接当前完整 source_snapshot 和 frozen MF；原 MF、subject、CASE_SPEC 原字单独核。保留源码当前 before/after 门，不用两份相同但不完整的保存摘要替代完整源码。
++
++每一 request_durable、entry_durable、preserved 事件中的 pin 直接接对应原字 body。REQUEST、ENTRY、UNACKED_REQUEST 的完整字节常量逐字核；NORMAL、FAILURE、ERROR_HEADER、REENTRANT 的完整 JSON 字段和类型核固定语义；finish / CASE_RESULT / 所有保存 state 完整相等。按原案例核恰好这些事件、顺序与字段，不只搜索某个成功标签。
++
++全部 stdout/stderr 原字和 pin 均读取。六个 exit 0 案例必须且仅有一条对应 case 的完成 JSON，stderr 为空；两个 exit 124 案例两流按原 source 均为空。八个 PID 独立、真实 exit 和完整捕获范围核过后，才形成 saved 控制关系结论。
++
++## 3. 完整八案集合
++
++| 例 | `files/` 内恰好这些原件 | 结束边界 |
++|---|---|---|
++| 0 | EVENTS、REQUEST.bytes、NORMAL、CASE_RESULT | ACK=1、stub=1、reservation=1，exit 0 |
++| 1 | EVENTS、FAILURE、CASE_RESULT | WorkExpired、ACK/stub/reservation 均 0，exit 0 |
++| 2 | EVENTS、REQUEST.bytes、FAILURE、CASE_RESULT | reservation=1、ACK/stub=0，exit 0 |
++| 3 | EVENTS、ERROR_HEADER | OSError/EIO 原 header 后阻塞，exit 124 |
++| 4 | EVENTS | 进入捕获循环的原前缀，exit 124 |
++| 5 | EVENTS、UNACKED_REQUEST.bytes、FAILURE、CASE_RESULT | EBADF=9、未 ACK、reservation 不退款，exit 0 |
++| 6 | EVENTS、ENTRY.bytes、FAILURE、CASE_RESULT | comparison reserved=1、无 comparison 原件、无 ACK，exit 0 |
++| 7 | EVENTS、REENTRANT、CASE_RESULT | 两次 arm 同 end，首 signal reason，exit 0 |
++
++表中 JSON 名称的完整 `.json` 后缀及精确事件序列在 `CHECK_SAVED.py::CASES` 与保存的独立同行 SUCCESSOR_CHECKLIST 中。每个 case 根还必须且仅有 REQUEST、CAPTURE 和两份完整流。成功集合不含 FAILED_PREFIX 或 UNEXPECTED_FAILURE；真实失败仍由父控制器保留已有原件，不会被新 checker 改写成通过。
++
++## 4. 正式入口与实际边界
++
++新 task/root/key：`ndu-ds-real-signal-control-29c21622-v1r1`，位于 ROG `/home/qian-qi/HeptaRuntimeTasks/`。外部 installer 只新建该根；原完整 4a09 根不改、不覆写。
++
++`NORMAL_INSTALL_SOURCE.future.json` 是源码安装。capture normal 只待根补 root review 的原字 SHA；saved normal 只待根补 SAVED_INPUT 的原字 SHA。源内三模板 MF 为 null，delivery 模板填本次 MF；root source flags 和 actual flags 保持 false。所有 raw descriptors 的 actual bytes/SHA 仍由未来真实收集填写。
++
++saved 不 import subject、不启动 child、不发信号、不重演 fsync，也不运行项目 helper。它核保存的原件关系；过去真正调用过哪些 OS 操作，仍依赖完整源码、actual request/start/status/full logs 和根签署的独立 lifecycle 准入。完整 receipt 放在 capture ZIP 之外，避免自摘要；根必须单独保存原字并接 stdout。
++
++## 5. 资源与失败
++
++资源合同原字不变。安装 work 60 + close 15 / absolute 75，normal 90；capture work 225 + close 15 / absolute 240，normal 270，CPU 30/45、AS 256 MiB；八个 child 顺序执行，每个 parent deadline 25、kill/reap 2、CPU 3/5、AS 128 MiB，实际完整 capture elapsed 必须小于 45。saved work 30 + close 15 / absolute 45，normal 60、CPU 25/35、AS 256 MiB。全部单 CPU / nice 15。
++
++非退款 raw Writer 规划仍为 44,597,248 B；唯一 capture ZIP 上限 10 MiB，source 展开最多 1 MiB / 32 payload，saved 输出最多 4 MiB。总逻辑规划仍低于 64 MiB；不声称物理 blocks、外部 H 日志或额外运输副本自动计入。成功 capture 的 raw 输入最多 8 MiB，FILE_INDEX 额外最多 1 MiB。新来源文稿只增加 source 内字节，source 仍完整处于原 1 MiB 帽内。
++
++信号超时先装原 hard-close 再 raise，普通异常先 close 再格式化，原硬截止不因新检查延长。所有未知/超帽/不完整原件仍为失败，已有 prefix 保留。固定 67 成员是本注册成功 fixture 的计数，不是任意系统失败后能完整归档的保证。
++
++## 6. 本次验证状态
++
++完成本地纯元数据 AST、完整 source/delivery ZIP、原件 pin/CRC/EOF、独立同行清单对照与精确差分。没有运行任何候选/subject/case/saved function，没有 H、科学、云或 Git 调用。负例修复覆盖表为静态可读的代码对应，不写已运行拒绝结果。新版本仍等待独立后继 peer、根全文审查和分别真实执行。
+--- 4a09/RUN_STUBS.py
++++ v1r1/RUN_STUBS.py
+@@ -5,7 +5,7 @@
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import stub_io as I
+ 
+-KEY='ndu-ds-real-signal-control-29c21622-v1'
++KEY='ndu-ds-real-signal-control-29c21622-v1r1'
+ ROOT=Path('/home/qian-qi/HeptaRuntimeTasks')/KEY
+ SOURCE=ROOT/'source_package'
+ OUTPUT=ROOT/'control_once_v1'
+@@ -40,10 +40,12 @@
+         ap=argparse.ArgumentParser()
+         for name in ('source-sha','review','review-sha','output'):ap.add_argument('--'+name,required=True)
+         args=ap.parse_args()
+-        if Path(__file__).resolve()!=SOURCE/'RUN_STUBS.py' or Path(args.output)!=OUTPUT:raise ValueError('New fixed owned source/output identity')
++        if (Path(__file__).resolve()!=SOURCE/'RUN_STUBS.py' or Path(args.output)!=OUTPUT
++                or args.review!=str(ROOT/'ROOT_REVIEW.json') or sys.executable!='/usr/bin/python3'):
++            raise ValueError('New fixed owned source/output/review/interpreter identity')
+         before=I.source_snapshot(SOURCE,args.source_sha)
+         review_raw,_=I.read(Path(args.review));review=I.parse(review_raw)
+-        if I.pin(review_raw)['sha256']!=args.review_sha or review!={'schema':'ndu.ds.real-signal.stub.root-review.v1','source_manifest_sha256':args.source_sha,'source_review_passed':True,'allow_eight_control_children':True,'allow_DS_model_native':False}:
++        if I.pin(review_raw)['sha256']!=args.review_sha or not I.exact(review,{'schema':'ndu.ds.real-signal.stub.root-review.v1','source_manifest_sha256':args.source_sha,'source_review_passed':True,'allow_eight_control_children':True,'allow_DS_model_native':False}):
+             raise ValueError('Exact root scope admission')
+         I.create_dir(OUTPUT);output=OUTPUT;writer=I.Writer(output,total=32<<20)
+         writer.json('REQUEST.json',vars(args));writer.raw('ROOT_REVIEW.original.json',review_raw)
+@@ -107,7 +109,7 @@
+                 except BaseException as exc:notes.append({'phase':'failure','error':repr(exc)})
+             try:
+                 after=I.source_snapshot(SOURCE,args.source_sha)
+-                if after!=before:raise ValueError('Complete source changed')
++                if not I.exact(after,before):raise ValueError('Complete source changed')
+                 writer.json('SOURCE_AFTER.json',after)
+             except BaseException as exc:notes.append({'phase':'source_after','error':repr(exc)})
+             try:
+--- 4a09/SAVED_INPUT.template.json
++++ v1r1/SAVED_INPUT.template.json
+@@ -1,17 +1,17 @@
+ {
+   "archive": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1/control_once_v1/ORIGINALS.zip",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1r1/control_once_v1/ORIGINALS.zip",
+     "sha256": null
+   },
+   "receipt": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1/control_once_v1/RECEIPT.json",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1r1/control_once_v1/RECEIPT.json",
+     "sha256": null
+   },
+   "root_admission": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1/ROOT_ACTUAL_ADMISSION.json",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ds-real-signal-control-29c21622-v1r1/ROOT_ACTUAL_ADMISSION.json",
+     "sha256": null
+   },
+   "schema": "ndu.ds.real-signal.saved-input.v1",
+--- 4a09/stub_io.py
++++ v1r1/stub_io.py
+@@ -4,6 +4,20 @@
+ 
+ FILE_CAP=65536
+ RAW_CAP=8<<20
++
++def exact(a,b):
++    """Type-preserving JSON equality: bool never substitutes for an integer."""
++    if type(a) is not type(b):return False
++    if type(a) is dict:
++        return (all(type(k) is str for k in a) and set(a)==set(b)
++                and all(exact(a[k],b[k]) for k in a))
++    if type(a) is list:
++        return len(a)==len(b) and all(exact(x,y) for x,y in zip(a,b))
++    if type(a) is float:
++        import math
++        return math.isfinite(a) and math.isfinite(b) and a==b
++    if a is None or type(a) in (str,int,bool):return a==b
++    return False
+ 
+ def pin(raw):
+     return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}

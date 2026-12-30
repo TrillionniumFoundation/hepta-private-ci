@@ -1,0 +1,36 @@
+{
+  "Git_calls": 0,
+  "H_calls": 0,
+  "actual": null,
+  "decision": "HOLD_RS_B01_RS_B02",
+  "findings": [
+    {
+      "executed_counterexample": false,
+      "finding": "Ordinary equality accepts bool/int substitutions in exact root flags and several saved counts.",
+      "id": "RS-B01",
+      "locations": [
+        "RUN_STUBS.py:45-47",
+        "CHECK_SAVED.py:132",
+        "CHECK_SAVED.py:38,74,85,89"
+      ],
+      "minimum_fix": "Strict registered types, finite ranges, exact schemas; root flags remain false in future templates.",
+      "severity": "MUST_FIX_BEFORE_DISPATCH"
+    },
+    {
+      "executed_counterexample": false,
+      "finding": "Root review and child REQUEST originals are not semantically consumed; complete source snapshot entries and event/body/mandatory-case originals lack required joins.",
+      "id": "RS-B02",
+      "locations": [
+        "CHECK_SAVED.py:28-42",
+        "CHECK_SAVED.py:44-96"
+      ],
+      "minimum_fix": "Complete finite source/request/event/body/all-only case joins in SUCCESSOR_CHECKLIST; keep whole ZIP and external root H admission.",
+      "severity": "MUST_FIX_BEFORE_SAVED_QUALIFICATION"
+    }
+  ],
+  "no_change_requested_to_original_Lifetime_or_case_meanings": true,
+  "root_review": null,
+  "schema": "ndu.ds-real-signal.independent-findings.v1",
+  "source_manifest_sha256": "4a09a20255045fe90fd7ce18ff9b9569b3c35cff67d34d9bb8ae9f257f3d1b5c",
+  "subject_or_project_functions_executed": 0
+}
