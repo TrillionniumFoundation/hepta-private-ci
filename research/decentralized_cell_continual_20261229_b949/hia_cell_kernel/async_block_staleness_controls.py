@@ -85,8 +85,9 @@ def choose_step(p):
         if eta * p["k"] * p["t"] <= p["t"] - p["e"]:
             mode = "epsilon" if p["epsilon2"] <= p["t"] / 4 else "current_e"
             return eta, halves, mode
-        eta /= 2
-    return None, 65, "step_budget"
+        if halves < 64:
+            eta /= 2
+    return None, 64, "step_budget"
 
 
 def apply_checked(a, b, current, p, eta, mode):
@@ -215,7 +216,23 @@ def main():
     fresh = proposal(a, b, current, [[0]], [current])
     eta, _, mode = choose_step(fresh)
     refreshed = apply_checked(a, b, current, fresh, eta, mode)
+    tiny = [[F(1, 1 << 70)]]
+    limited = proposal(a, b, tiny, [[0]], [[[F(1)]]])
+    assert limited["e"] < limited["t"]
+    assert choose_step(limited) == (None, 64, "step_budget")
+    limited_fresh = proposal(a, b, tiny, [[0]], [tiny])
+    limited_eta, _, limited_mode = choose_step(limited_fresh)
+    assert limited_eta is not None
+    limited_result = apply_checked(a, b, tiny, limited_fresh, limited_eta, limited_mode)
     witnesses = dict(
+        positive_direction_exhausts_finite_step_budget=dict(
+            current=str(tiny[0][0]), stale="1", T=str(limited["t"]),
+            E=str(limited["e"]), S=str(limited["s"]),
+            strict_descent_direction_exists=True,
+            decision="refresh_after_64_halvings", old_edit_applied=False,
+            refreshed_eta=str(limited_eta), refreshed_current=str(limited_result[0][0]),
+            refreshed_loss_change=str(objective(a, b, limited_result) - objective(a, b, tiny)),
+        ),
         opposite_scalar=dict(
             current="1", stale="-1", delta="1",
             T=str(stale["t"]), E=str(stale["e"]), S=str(stale["s"]),
@@ -240,6 +257,7 @@ def main():
         synthetic_spd_cases=24, main_proposals_per_case=12,
         snapshot_history="one verified descending Newton overshoot, then three fresh warmups and actual accepted updates",
         step_rule="1/(2k); halve until eta*k*T <= T-E, at most 64 halvings; reject/refresh otherwise",
+        counts_scope="24 cases including seed/warmups where named; separate witnesses are not added to these counters",
         counts=counts, witnesses=witnesses, case_summaries=summaries,
         elapsed_seconds=time.perf_counter() - started,
         scope=dict(
