@@ -325,12 +325,44 @@ def cargo_source_inputs(manifests: dict[str, dict], owners: dict[str, str]):
     return frozenset(inputs)
 
 
+def cargo_example_sources(manifests, owners, tracked):
+    """Keep declared examples when Cargo disables automatic example discovery.
+
+    Unselected files remain owned source paths. They are not compilation roots,
+    but module/include traversal can still reach them from a real target.
+    Missing or ambiguous declared roots retain the consumer's opaque fallback.
+    """
+    prefixes, inputs, opaque = set(), set(), set()
+    for folder, document in manifests.items():
+        if document["package"].get("autoexamples") is not False:
+            continue
+        owner = owners[folder]
+        prefixes.add((folder + "/examples/", owner))
+        for target in document.get("example", []):
+            if "path" in target:
+                # cargo_source_inputs already validates and binds this path.
+                continue
+            name = target.get("name")
+            if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+                opaque.add(owner)
+                continue
+            candidates = {
+                f"{folder}/examples/{name}.rs",
+                f"{folder}/examples/{name}/main.rs",
+            } & tracked
+            if len(candidates) != 1:
+                opaque.add(owner)
+            inputs.update((path, owner) for path in candidates)
+    return frozenset(prefixes), frozenset(inputs), frozenset(opaque)
+
+
 def embedded_inputs(
     root: Path,
     revision: str,
     owners: dict[str, str],
     source_inputs: frozenset[tuple[str, str]] = frozenset(),
     *,
+    disabled_example_prefixes: frozenset[tuple[str, str]] = frozenset(),
     tree: ExactTree | None = None,
 ):
     """Read exact-tree includes without executing candidate build scripts.
@@ -343,7 +375,14 @@ def embedded_inputs(
     """
     if tree is None:
         with ExactTree(root, revision) as reader:
-            return embedded_inputs(root, revision, owners, source_inputs, tree=reader)
+            return embedded_inputs(
+                root,
+                revision,
+                owners,
+                source_inputs,
+                disabled_example_prefixes=disabled_example_prefixes,
+                tree=reader,
+            )
     tracked = set(tree.entries)
     result = subprocess.run(
         [
@@ -381,7 +420,10 @@ def embedded_inputs(
         folder = posixpath.dirname(path)
         while folder and folder not in owners:
             folder = posixpath.dirname(folder)
-        if folder:
+        if folder and not any(
+            path.startswith(prefix) and owners[folder] == owner
+            for prefix, owner in disabled_example_prefixes
+        ):
             pending.append((path, owners[folder]))
 
     @lru_cache(maxsize=None)
@@ -548,7 +590,19 @@ def _graph(root: Path, revision: str, tree: ExactTree) -> Graph:
     # semantics. Keep the conservative escape hatch instead of guessing.
     conservative = bool(root_manifest.get("replace"))
     source_inputs = cargo_source_inputs(manifests, owners)
-    inputs, opaque = embedded_inputs(root, revision, owners, source_inputs, tree=tree)
+    example_prefixes, example_inputs, example_opaque = cargo_example_sources(
+        manifests, owners, paths
+    )
+    source_inputs |= example_inputs
+    inputs, opaque = embedded_inputs(
+        root,
+        revision,
+        owners,
+        source_inputs,
+        disabled_example_prefixes=example_prefixes,
+        tree=tree,
+    )
+    opaque |= example_opaque
     # Build scripts can read arbitrary files without include! declarations.
     # Only a reviewed path AND full-body match supplies explicit inputs; neither
     # Cargo rerun hints nor candidate-declared lists authorize a narrower scope.

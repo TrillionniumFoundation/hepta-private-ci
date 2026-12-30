@@ -28,8 +28,7 @@ use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
-#[path = "native_terminal_owners_test_support.rs"]
-mod owners;
+use crate::native_terminal_owners_test_support as owners;
 pub(crate) use owners::digest;
 
 #[cfg(windows)]
@@ -109,32 +108,30 @@ pub(super) fn learning(
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
     #[cfg(windows)]
     let mut witness_fault = None;
-    let (writer, signing) = owners::learning_with_witness_file(
-        path,
-        |witness_file, binding| {
-            let witness = match mode {
-                WitnessMode::Writable => LedgerWitnessStore::create(witness_file, binding)?,
-                WitnessMode::ReadOnly => {
-                    #[cfg(windows)]
-                    {
-                        let writable =
-                            LedgerWitnessStore::create(witness_file.try_clone()?, binding)?;
-                        witness_fault =
-                            Some(witness_failure::WitnessTailFault::capture(witness_file)?);
-                        writable
-                    }
-                    #[cfg(not(windows))]
-                    {
-                        let writable = LedgerWitnessStore::create(witness_file, binding)?;
-                        drop(writable);
-                        LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-                    }
+    let (writer, signing) = match mode {
+        WitnessMode::Writable => owners::learning(path, |witness, _binding| Ok(witness), now),
+        WitnessMode::ReadOnly => owners::learning_with_witness_file(
+            path,
+            |witness_file, binding| {
+                #[cfg(windows)]
+                {
+                    let writable = LedgerWitnessStore::create(witness_file.try_clone()?, binding)?;
+                    witness_fault = Some(witness_failure::WitnessTailFault::capture(witness_file)?);
+                    Ok(writable)
                 }
-            };
-            Ok(witness)
-        },
-        now,
-    )
+                #[cfg(not(windows))]
+                {
+                    let writable = LedgerWitnessStore::create(witness_file, binding)?;
+                    drop(writable);
+                    Ok(LedgerWitnessStore::recover(
+                        File::open(path.join("witness"))?,
+                        binding,
+                    )?)
+                }
+            },
+            now,
+        ),
+    }
     .expect("fixture learning owner");
     #[cfg(windows)]
     if let Some(fault) = &witness_fault {

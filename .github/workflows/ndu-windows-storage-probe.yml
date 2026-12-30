@@ -20,6 +20,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -42,6 +51,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - name: Preserve committed source bytes on checkout
         shell: pwsh
         run: git config --global core.autocrlf false

@@ -661,6 +661,121 @@ class DocumentInputTests(unittest.TestCase):
         )
 
 
+class CargoExampleDiscoveryTests(unittest.TestCase):
+    setUp = DocumentInputTests.setUp
+    git = DocumentInputTests.git
+    write = DocumentInputTests.write
+    commit = DocumentInputTests.commit
+
+    def test_disabled_automatic_examples_keep_declared_roots_and_external_inputs(self):
+        for relative, upward in (
+            ("named.rs", "../../../"),
+            ("named/main.rs", "../../../../"),
+        ):
+            with self.subTest(relative=relative):
+                self.write(
+                    "codex-rs/leaf/Cargo.toml",
+                    '[package]\nname="leaf"\nversion="0.1.0"\nautoexamples=false\n'
+                    '[[example]]\nname="named"\n',
+                )
+                self.write(
+                    "codex-rs/leaf/examples/unselected.rs",
+                    '#[path = "../../omitted/sibling.rs"]\nmod sibling;\n',
+                )
+                old = self.root / "codex-rs/leaf/examples/named.rs"
+                if old.exists():
+                    old.unlink()
+                self.write(
+                    "codex-rs/leaf/examples/" + relative,
+                    'const DOC: &str = include_str!("' + upward + self.doc + '");\n',
+                )
+                revision = self.commit()
+                graph = ci.graph(self.root, revision)
+                self.assertEqual(graph.opaque_input_consumers, frozenset())
+                self.assertIn((self.doc, "leaf"), graph.external_inputs)
+                self.assertIn(
+                    ("codex-rs/leaf/examples/" + relative, "leaf"),
+                    graph.external_inputs,
+                )
+                self.assertEqual(
+                    ci.select_packages(
+                        ["codex-rs/leaf/examples/unselected.rs"], graph, graph
+                    )["packages"],
+                    ["host", "leaf"],
+                )
+
+    def test_automatic_example_inputs_remain_conservative_across_revisions(self):
+        self.write(
+            "codex-rs/leaf/examples/unselected.rs",
+            '#[path = "../../omitted/sibling.rs"]\nmod sibling;\n',
+        )
+        before = ci.graph(self.root, self.commit())
+        self.assertEqual(before.opaque_input_consumers, frozenset({"leaf"}))
+        self.write(
+            "codex-rs/leaf/Cargo.toml",
+            '[package]\nname="leaf"\nversion="0.1.0"\nautoexamples=false\n',
+        )
+        after = ci.graph(self.root, self.commit())
+        self.assertEqual(after.opaque_input_consumers, frozenset())
+        self.assertEqual(
+            ci.select_packages([self.doc], before, after)["packages"],
+            ["host", "leaf"],
+        )
+
+    def test_disabled_examples_keep_explicit_nonstandard_source_paths(self):
+        self.write(
+            "codex-rs/leaf/Cargo.toml",
+            '[package]\nname="leaf"\nversion="0.1.0"\nautoexamples=false\n'
+            '[[example]]\nname="outside"\npath="../outside/source.input"\n',
+        )
+        self.write(
+            "codex-rs/outside/source.input",
+            'const DOC: &str = include_str!("../../' + self.doc + '");\n',
+        )
+        graph = ci.graph(self.root, self.commit())
+        self.assertEqual(graph.opaque_input_consumers, frozenset())
+        self.assertIn(("codex-rs/outside/source.input", "leaf"), graph.external_inputs)
+        self.assertIn((self.doc, "leaf"), graph.external_inputs)
+
+    def test_disabled_examples_reached_from_modules_or_includes_are_still_parsed(self):
+        self.write(
+            "codex-rs/leaf/Cargo.toml",
+            '[package]\nname="leaf"\nversion="0.1.0"\nautoexamples=false\n',
+        )
+        self.write(
+            "codex-rs/leaf/examples/retained.rs",
+            '#[path = "missing.rs"]\nmod missing;\n',
+        )
+        for entry in (
+            '#[path = "../examples/retained.rs"]\nmod retained;\n',
+            'include!("../examples/retained.rs");\n',
+        ):
+            with self.subTest(entry=entry):
+                self.write("codex-rs/leaf/src/lib.rs", entry)
+                graph = ci.graph(self.root, self.commit())
+                self.assertEqual(graph.opaque_input_consumers, frozenset({"leaf"}))
+                self.assertIn(
+                    ("codex-rs/leaf/examples/retained.rs", "leaf"),
+                    graph.external_inputs,
+                )
+
+    def test_missing_or_ambiguous_declared_examples_keep_opaque_fallback(self):
+        for name in ("missing", "ambiguous", "invalid/name"):
+            with self.subTest(name=name):
+                self.write(
+                    "codex-rs/leaf/Cargo.toml",
+                    '[package]\nname="leaf"\nversion="0.1.0"\nautoexamples=false\n'
+                    '[[example]]\nname="' + name + '"\n',
+                )
+                if name == "ambiguous":
+                    self.write("codex-rs/leaf/examples/ambiguous.rs", "fn main() {}\n")
+                    self.write(
+                        "codex-rs/leaf/examples/ambiguous/main.rs", "fn main() {}\n"
+                    )
+                graph = ci.graph(self.root, self.commit())
+                self.assertEqual(graph.opaque_input_consumers, frozenset({"leaf"}))
+
+
 class ExecutionShardTests(unittest.TestCase):
     def test_shards_run_every_selected_package_once(self):
         packages = [f"package-{index:03d}" for index in range(137)]

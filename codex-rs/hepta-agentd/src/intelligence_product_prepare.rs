@@ -65,18 +65,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         let worker_checkpointed_custody = checkpointed_custody.clone();
         #[cfg(unix)]
         let final_checkpointed_custody = checkpointed_custody.clone();
-        let candidate_ids = request
+        let mut candidate_ids = request
             .legal_candidates
             .candidates
             .iter()
             .map(|candidate| candidate.candidate_id.clone())
             .collect::<Vec<_>>();
-        let intuition_ids = inputs
+        let mut intuition_ids = inputs
             .intuition_request
             .candidates
             .iter()
             .map(|candidate| candidate.candidate_id.clone())
             .collect::<Vec<_>>();
+        // Legal candidates are canonicalized by their owner. Compare the same
+        // candidate multiset without changing Intuition's separately bound order.
+        candidate_ids.sort();
+        intuition_ids.sort();
         if candidate_ids != intuition_ids {
             self.telemetry.record_run_identity_rejection();
             return Err(AgentdIntelligenceProductError::CandidateSetMismatch);

@@ -256,10 +256,10 @@ mod stable_id {
 mod generation {
     use super::*;
     pub(super) fn serialize<S: Serializer>(
-        value: &Generation,
+        value: impl std::borrow::Borrow<Generation>,
         serializer: S,
     ) -> Result<S::Ok, S::Error> {
-        value.get().serialize(serializer)
+        value.borrow().get().serialize(serializer)
     }
     pub(super) fn deserialize<'de, D: Deserializer<'de>>(
         deserializer: D,

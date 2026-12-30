@@ -249,3 +249,188 @@ fn utility_owner_rejects_foreign_and_missing_contributions_before_ndu() {
         );
     }
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_preparation_accepts_permuted_legal_candidates_with_unchanged_commitment() {
+    let (mut value, trust) = signed_fixture();
+    let expected_request =
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&value.request)
+            .expect("original canonical request");
+    let expected_legal =
+        build_legal_candidates(value.request.legal_candidates.clone()).expect("original legal set");
+    let intuition = value.inputs.intuition_request.clone();
+    value.request.legal_candidates.candidates.reverse();
+    assert_eq!(
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&value.request)
+            .expect("permuted canonical request"),
+        expected_request
+    );
+    assert_eq!(value.inputs.intuition_request, intuition);
+    let directory = authority_test_directory().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = fixture_runner(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let outcome = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await
+        .expect("signed preparation with permuted legal candidates");
+    let AgentdIntelligenceAdmittedOutcomeV1::Ready {
+        prepared,
+        run_receipt,
+    } = outcome
+    else {
+        panic!("the same complete legal set must reach ready");
+    };
+    assert_eq!(prepared.canonical_request_digest(), expected_request);
+    assert_eq!(
+        prepared.envelope.candidate_set_digest,
+        expected_legal.candidate_set_digest
+    );
+    assert_eq!(
+        prepared.candidate_ids,
+        vec![id("abstain"), id("action.read")]
+    );
+    assert_eq!(
+        prepared.envelope.decision.decision,
+        codex_hepta_intelligence::AdvisoryDecisionV1::Selected {
+            candidate_id: id("action.read"),
+            propensity: ProbabilityQ32::ONE,
+        }
+    );
+    assert!(!prepared.envelope.authority.grants_any());
+    assert_eq!(run_receipt.run_id, prepared.run_snapshot().run_id);
+    assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_preparation_rejects_candidate_membership_and_multiplicity_mismatches() {
+    for variant in ["foreign", "missing", "duplicate"] {
+        let (mut value, trust) = signed_fixture();
+        match variant {
+            "foreign" => {
+                value.request.legal_candidates.candidates[0].candidate_id = id("foreign");
+            }
+            "missing" => value
+                .request
+                .legal_candidates
+                .candidates
+                .retain(|candidate| candidate.candidate_id != id("abstain")),
+            "duplicate" => {
+                let duplicate = value.request.legal_candidates.candidates[0].clone();
+                value.request.legal_candidates.candidates.push(duplicate);
+            }
+            _ => unreachable!("three candidate-set mismatches"),
+        }
+        let run_id = value.request.run_id.clone();
+        let directory = authority_test_directory().expect("directory");
+        let path = directory.path().join("authority.json");
+        write_authority_file(
+            &path,
+            &value.owners,
+            value.request.snapshot.revocation_frontier_digest(),
+        );
+        let runner = fixture_runner(path, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("host-root trust");
+        let checkpoint = runner.authority_rollback.current().expect("checkpoint");
+        let mut coordinator = product_test_coordinator();
+        let outcome = runner
+            .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+            .await;
+        assert!(
+            matches!(
+                outcome,
+                Err(AgentdIntelligenceProductError::CandidateSetMismatch)
+            ),
+            "{variant}"
+        );
+        assert_eq!(coordinator.run(run_id.as_str()), None, "{variant}");
+        assert_eq!(coordinator.active_run_count(), 0, "{variant}");
+        assert_eq!(
+            runner.authority_rollback.current().expect("checkpoint"),
+            checkpoint,
+            "{variant}"
+        );
+        assert_eq!(
+            runner.worker_slots.available_permits(),
+            MAX_CANONICAL_OWNER_WORKERS,
+            "{variant}"
+        );
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_preparation_keeps_duplicate_rejection_when_both_sets_agree() {
+    let (mut value, trust) = signed_fixture();
+    let duplicate = value.request.legal_candidates.candidates[0].clone();
+    value.request.legal_candidates.candidates.push(duplicate);
+    let duplicate = value.inputs.intuition_request.candidates[0].clone();
+    value.inputs.intuition_request.candidates.push(duplicate);
+    let run_id = value.request.run_id.clone();
+    let directory = authority_test_directory().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = fixture_runner(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let outcome = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await;
+    assert!(matches!(
+        outcome,
+        Err(AgentdIntelligenceProductError::Canonical(
+            CanonicalIntelligenceError::DuplicateCandidate(candidate)
+        )) if candidate == id("abstain")
+    ));
+    assert_eq!(coordinator.run(run_id.as_str()), None);
+    assert_eq!(coordinator.active_run_count(), 0);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_preparation_keeps_intuition_candidate_order_bound_to_its_receipt() {
+    let (mut value, trust) = signed_fixture();
+    value.inputs.intuition_request.candidates.reverse();
+    let run_id = value.request.run_id.clone();
+    let directory = authority_test_directory().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = fixture_runner(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let outcome = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await;
+    assert!(matches!(
+        outcome,
+        Err(AgentdIntelligenceProductError::Canonical(
+            CanonicalIntelligenceError::PortFailure {
+                stage: CanonicalStageV1::IntuitionDecided,
+                class: CanonicalPortFailureClassV1::Rejected,
+                ..
+            }
+        ))
+    ));
+    assert_eq!(coordinator.run(run_id.as_str()), None);
+    assert_eq!(coordinator.active_run_count(), 0);
+}

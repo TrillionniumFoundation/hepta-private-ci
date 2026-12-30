@@ -13,7 +13,10 @@ impl<D, O> MeasurementAdapter<D, O> {
         Ok(value.clone())
     }
 
-    fn loaded_handle(&self, model_id: &str) -> Result<AttestedModelHandle, LocalModelError> {
+    pub(super) fn loaded_handle(
+        &self,
+        model_id: &str,
+    ) -> Result<AttestedModelHandle, LocalModelError> {
         Ok(self.loaded_record(model_id)?.handle)
     }
 

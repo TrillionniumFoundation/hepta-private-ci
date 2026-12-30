@@ -3,8 +3,14 @@ name: Hepta native multimodal Head
 on:
   pull_request:
     paths:
-      - codex-rs/hepta-neuron/**
-      - codex-rs/hepta-types/**
+      - codex-rs/**
+      - .cargo/**
+      - third_party/**
+      - scripts/hepta_ci_runtime_binaries.py
+      - scripts/tests/test_hepta_ci_dependencies.py
+      - scripts/run-nextest.py
+      - scripts/just-shell.py
+      - justfile
       - qa/stem-bakeoff/**
       - .github/workflows/hepta-native-multimodal-head.yml
   workflow_dispatch:
@@ -51,6 +57,26 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.51.0,nextest@0.9.103
+      - name: Build and bind the required Joint helper
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' 2>&1 | tee "$RUNNER_TEMP/hepta-native-head/joint-helper-build.log"
+          import os
+          import sys
+          from pathlib import Path
+
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          sys.path.insert(0, str(root / "scripts"))
+          from hepta_ci_runtime_binaries import joint_helper_environment, stage_joint_helper
+
+          workspace = root / "codex-rs"
+          helper_dir = Path(os.environ["RUNNER_TEMP"]) / "hepta-native-head" / "joint-helper"
+          stage_joint_helper(workspace, helper_dir, target=None, profile=None)
+          environment = joint_helper_environment(workspace, helper_dir, target=None, profile=None)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for name, value in sorted(environment.items()):
+                  stream.write(f"{name}={value}\n")
+          PY
       - name: Verify the native artifact and inference boundaries
         working-directory: codex-rs
         run: |
@@ -174,6 +200,7 @@ jobs:
           path: |
             ${{ runner.temp }}/hepta-native-head/*.log
             ${{ runner.temp }}/hepta-native-head/source.txt
+            ${{ runner.temp }}/hepta-native-head/joint-helper/joint-binding.json
             ${{ runner.temp }}/hepta-native-head/binary.sha256
             ${{ runner.temp }}/hepta-native-head/pool-binary.sha256
             ${{ runner.temp }}/hepta-native-head/pool-audit.json

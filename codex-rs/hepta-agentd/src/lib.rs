@@ -544,6 +544,8 @@ mod native_memory_test_support;
 mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
+#[cfg(test)]
+mod native_terminal_owners_test_support;
 mod neural_holdout;
 mod neuron_control_frontier;
 mod neuron_effect_bootstrap;

@@ -28,8 +28,7 @@ use serde_json::json;
 use super::*;
 use crate::AgentdConfig;
 
-#[path = "native_terminal_owners_test_support.rs"]
-mod native_owners;
+use crate::native_terminal_owners_test_support as native_owners;
 
 struct Fixture {
     _directory: tempfile::TempDir,

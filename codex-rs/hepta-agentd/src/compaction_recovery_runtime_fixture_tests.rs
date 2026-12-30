@@ -44,11 +44,7 @@ use sqlx::Connection;
 use sqlx::SqlitePool;
 
 #[cfg(any(unix, windows))]
-use crate as recovery_api;
-
-#[cfg(any(unix, windows))]
-#[path = "../tests/support/recovery.rs"]
-mod recovery;
+use crate::evidence_image_preparation::recovery_test_support as recovery;
 
 use super::AgentdConfig;
 use crate::AgentdProductionWriterHost;

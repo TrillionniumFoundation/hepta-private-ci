@@ -22,17 +22,24 @@ use numerical::*;
 
 type Journal = CellHeadSourceSetTrainingJournalV1<WatchedWitness>;
 
+struct MemoryReplayInputs<'a> {
+    memory: &'a MemoryFixture,
+    target: &'a CellHeadMemoryReplayTargetV1,
+    rows: &'a CellHeadSourceRowsViewV1,
+}
+
 async fn preview(
     root: &std::path::Path,
     n: &Numerical,
     sources: &Sources,
     learner: &CellHeadUpdateLearnerV1<'_>,
     request: &CellUpdateRequestV1,
-    memory: &MemoryFixture,
-    target: &CellHeadMemoryReplayTargetV1,
-    rows: &CellHeadSourceRowsViewV1,
+    replay: &MemoryReplayInputs<'_>,
     checks: Arc<AtomicUsize>,
 ) -> TestResult<(Journal, CellHeadSourceSetTrainingPreviewV1)> {
+    let memory = replay.memory;
+    let target = replay.target;
+    let rows = replay.rows;
     let original = file(root, "strict-attempt")?;
     let witness = WatchedWitness {
         original: witness(root)?,
@@ -76,9 +83,11 @@ async fn actual_memory_sources_cover_strict_fit_persistence_and_cold_readback() 
         &sources,
         &learner,
         &request,
-        &memory,
-        &target,
-        &rows,
+        &MemoryReplayInputs {
+            memory: &memory,
+            target: &target,
+            rows: &rows,
+        },
         checks.clone(),
     )
     .await?;
@@ -173,9 +182,11 @@ async fn source_revision_and_actual_memory_budget_change_refuse_the_old_preview(
         &sources,
         &learner,
         &request,
-        &memory,
-        &target,
-        &rows,
+        &MemoryReplayInputs {
+            memory: &memory,
+            target: &target,
+            rows: &rows,
+        },
         Arc::new(AtomicUsize::new(0)),
     )
     .await?;
@@ -270,9 +281,11 @@ async fn model_revocation_inside_live_source_entry_keeps_original_unknown_withou
         &sources,
         &learner,
         &request,
-        &memory,
-        &target,
-        &rows,
+        &MemoryReplayInputs {
+            memory: &memory,
+            target: &target,
+            rows: &rows,
+        },
         checks.clone(),
     )
     .await?;
