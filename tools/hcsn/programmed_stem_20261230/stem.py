@@ -1,6 +1,7 @@
 """Analytically programmed recurrent encoder. All drivers are in [-1,1]."""
 from pathlib import Path
 import hashlib
+import re
 import struct
 import numpy as np
 from hia_theta import ThetaMemory
@@ -60,9 +61,12 @@ def envelope(raw, encoder_digest, generation, request_id):
     """Produce the compact vector and shared-encoder digest inputs, without a runtime receipt."""
     if type(raw)!=bytes or len(raw)!=16 or max(raw)>100:
         raise ValueError("expected exactly 8 coordinate pairs in 0..100")
-    if type(generation)!=int or not 0<=generation<2**64 or not request_id:
+    if type(generation)!=int or not 1<=generation<2**64:
+        raise ValueError("invalid generation")
+    if type(request_id)!=str or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}",request_id):
         raise ValueError("invalid request")
-    if len(encoder_digest)!=64 or any(a not in "0123456789abcdef" for a in encoder_digest):
+    if (type(encoder_digest)!=str or encoder_digest=="0"*64
+            or not re.fullmatch(r"[0-9a-f]{64}",encoder_digest)):
         raise ValueError("invalid encoder digest")
     xy = np.frombuffer(raw, "u1").astype(float).reshape(1,8,2)/50-1
     inp = np.rint(xy.ravel()*(1<<24)).astype(np.int64)
