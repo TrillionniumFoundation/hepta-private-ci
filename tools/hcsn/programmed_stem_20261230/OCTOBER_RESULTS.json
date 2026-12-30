@@ -1,0 +1,367 @@
+{
+  "HIA": {
+    "calls": 55296,
+    "modes": 27,
+    "prefixes": 256,
+    "theta_vs_f64_max_abs": 1.5543122344752192e-15
+  },
+  "collected": {
+    "ineligible": 18,
+    "ok": 25,
+    "unknown_history": 0,
+    "unknown_target": 0
+  },
+  "coverage": {
+    "failure_sources": 5,
+    "failures": 9,
+    "scored": 25,
+    "targets": 399
+  },
+  "data": "75c3a92b8a13d968a33be03904c4a52294d679c8eb853085c601276f9de19b27",
+  "gates": {
+    "coverage": false,
+    "decisions": true,
+    "improvement": false,
+    "leave_one": false,
+    "paired_sign": false
+  },
+  "guarded_minus_four": 0.000518395108164631,
+  "leave_one_range": [
+    0.00041532798465910393,
+    0.0012106042849445973
+  ],
+  "metrics": {
+    "0.1B": {
+      "brier_macro": 0.04190129435845539,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 6,
+        "FP": 38,
+        "changed": 32,
+        "new_FN": 0
+      },
+      "nll_micro": 0.1980339392250021
+    },
+    "0.5B": {
+      "brier_macro": 0.04201928829768455,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 6,
+        "FP": 38,
+        "changed": 32,
+        "new_FN": 0
+      },
+      "nll_micro": 0.19870049265248713
+    },
+    "1B": {
+      "brier_macro": 0.04229214512840731,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 6,
+        "FP": 38,
+        "changed": 32,
+        "new_FN": 0
+      },
+      "nll_micro": 0.1998396663883315
+    },
+    "constant90": {
+      "brier_macro": 0.0310545489679689,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 9,
+        "new_FN": 0
+      },
+      "nll_micro": 0.15492199280502159
+    },
+    "continuous": {
+      "brier_macro": 0.028373534269995167,
+      "cost1": {
+        "FN": 9,
+        "FP": 1,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 8,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "nll_micro": 0.1069618918592303
+    },
+    "edited": {
+      "brier_macro": 0.029218559138314927,
+      "cost1": {
+        "FN": 9,
+        "FP": 1,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 9,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "nll_micro": 0.11369911183302912
+    },
+    "fixed_mix": {
+      "brier_macro": 0.029570884755345153,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 8,
+        "FP": 15,
+        "changed": 7,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12838893486090008
+    },
+    "four": {
+      "brier_macro": 0.02921859560559413,
+      "cost1": {
+        "FN": 9,
+        "FP": 1,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 9,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "nll_micro": 0.11369915313873284
+    },
+    "four_half": {
+      "brier_macro": 0.03243764836584824,
+      "cost1": {
+        "FN": 9,
+        "FP": 1,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 6,
+        "FP": 38,
+        "changed": 32,
+        "new_FN": 0
+      },
+      "nll_micro": 0.14695149127128304
+    },
+    "guarded": {
+      "brier_macro": 0.029736990713758762,
+      "cost1": {
+        "FN": 9,
+        "FP": 1,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 9,
+        "changed": 0,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12383392997092525
+    },
+    "jeffreys": {
+      "brier_macro": 0.03416978610664603,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 6,
+        "FP": 46,
+        "changed": 40,
+        "new_FN": 0
+      },
+      "nll_micro": 0.14480137275872873
+    },
+    "online": {
+      "brier_macro": 0.028193911742157917,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 10,
+        "changed": 3,
+        "new_FN": 0
+      },
+      "nll_micro": 0.1229788420613161
+    },
+    "programmed": {
+      "brier_macro": 0.03290105396489558,
+      "cost1": {
+        "FN": 9,
+        "FP": 6,
+        "changed": 5,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 8,
+        "FP": 15,
+        "changed": 7,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12186158227141017
+    },
+    "renewal": {
+      "brier_macro": 0.03464586803735263,
+      "cost1": {
+        "FN": 9,
+        "FP": 6,
+        "changed": 5,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 8,
+        "FP": 19,
+        "changed": 11,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12638851001495072
+    },
+    "reset_hidden": {
+      "brier_macro": 0.02643007390940018,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 8,
+        "changed": 7,
+        "new_FN": 0
+      },
+      "nll_micro": 0.11093363728161913
+    },
+    "theta": {
+      "brier_macro": 0.032223429904225435,
+      "cost1": {
+        "FN": 9,
+        "FP": 6,
+        "changed": 5,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 7,
+        "changed": 2,
+        "new_FN": 0
+      },
+      "nll_micro": 0.11962982824239968
+    },
+    "without_four": {
+      "brier_macro": 0.028989177796787457,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 11,
+        "changed": 4,
+        "new_FN": 0
+      },
+      "nll_micro": 0.13142712061507808
+    },
+    "without_joint": {
+      "brier_macro": 0.027988759237177224,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 10,
+        "changed": 3,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12551518062142641
+    },
+    "without_renewal": {
+      "brier_macro": 0.02802352494926915,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 9,
+        "changed": 2,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12247174866926452
+    },
+    "without_theta": {
+      "brier_macro": 0.028408177874810578,
+      "cost1": {
+        "FN": 9,
+        "FP": 0,
+        "changed": 1,
+        "new_FN": 0
+      },
+      "cost5": {
+        "FN": 9,
+        "FP": 14,
+        "changed": 5,
+        "new_FN": 0
+      },
+      "nll_micro": 0.12352494115199185
+    }
+  },
+  "model_lock": "29446bba0aa9c10ce1d52a597068ced080e3d4a62d85a7dac0921e02fe689e0f",
+  "off_first_lane": 38,
+  "online_digest": "54ba66e4f2ec4eaa5e3d5e9473bc904be2ba6a8e4e5e62f397d322f506585cfe",
+  "qualified": false,
+  "scope": "Independent October cross-source historical replay",
+  "second_queue_max_abs": 2.220446049250313e-16,
+  "sign_p": 0.9999902844429016,
+  "wins_ties_losses": [
+    3,
+    0,
+    22
+  ]
+}
