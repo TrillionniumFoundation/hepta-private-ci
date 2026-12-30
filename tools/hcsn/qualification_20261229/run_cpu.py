@@ -61,6 +61,7 @@ def main():
         "positive_weight_q48_20261229/compiler.py", "positive_weight_q48_20261229/qualify.py",
         "positive_weight_q48_20261229/PROTOCOL.json",
         "theta_edit_selection_20261229/RESULTS.local.json",
+        "theta_edit_selection_20261229/SELECTION.lock.json",
     ]
     report["source_sha256"] = {
         "tools/hcsn/" + p: hashlib.sha256((ROOT / "tools/hcsn" / p).read_bytes()).hexdigest()
