@@ -1,0 +1,25 @@
+# 固定85f审计检查点002
+
+固定main 85f378d4738b655294ff3b31647a2817ba87232c，tree eee74624a5298d89daeb1000a3ded54535275ee8。沿用检查点001的完整29670文件身份清单；没有追随并发main更新，没有重新解释旧647/163等历史统计。
+
+本增量新增29条逐文件全文语义阅读记录，正文全部随包。当前53件新全文阅读与385件精确路径/blob继承，共438路径；其余29232路径仍仅身份或未读。hepta-neuron/src 下按既定implementation-candidate分类的65件全部覆盖（37继承＋28本轮全文）。这个分类包括CLI、资格辅助器和纯机制，绝不等于65个真实生产接入或整crate含测试全文完成。
+
+## 已落实的调用边界
+
+HCSN TaskFlow驱动消费签名intent/final-use绑定并监督原身份，未知只查询，不重派；它仍是泛型supervisor接缝，没有在这两个文件中提供真实张量训练backend或自动采用。NeuronModelPort明确要求底层真实调用；tick只有1..512个Q24特征，和2049维text/image Head的独立ABI不同，不能直接混接。
+
+Cell批量队列先持久准入、再重采实际时钟，逐请求核对完整receipt与队列费用。Sparse/Population/TemporalTrace三种内核均消费已有drive/prediction；其状态、局部eligibility、校准摘要、独立witness和迁移载荷是可复用的生产边界，不会自行证明自然内容encoder/真实联合law/全局NDU梯度已闭合。
+
+IndependentModulatorV1私有构造边界尚无本模块/两子模块的生产factory。不得为了接训练把caller label当全局NDU或绕过NduCredit拒绝门。runtime execution_micros明确不包含witness CAS/reconciliation/Ready等外层工作；完整物理费用须由实际owner补接。
+
+固定85f的journal仍保留partial截断后sync_all再无条件sync_data，研究分支以前的已验证最小优化尚不能算作main代码。本次没有再运行旧边界测试，亦不推断新耗时或根因。
+
+## Root并行修复的独立问题
+
+evaluator借用digest入口在profile/policy clone或sort前未完成长度准入，Agentd elapsed检查在evaluate返回之后。已给Root完整85f身份和范围；本代理没有修改这些文件，也不重新造learned_strict修复。所有正常Rust门仍由Root安排。
+
+## 未完成项
+
+继续全文读controller/context/price/owner publication、infer-core真实调度、learning-artifacts采用边界。当前未建立完整仓库caller不存在证明；rg只在已精确物化的来源集合中作为定位工具。真实R354私有媒体实际另存Library/研究证据，不能用它冒称85f main已采用。
+
+本检查点仅文本/身份审核：H process、模型、solver、参考、编译、测试和普通ref写入均0。来源全文和所有负面范围保留。
