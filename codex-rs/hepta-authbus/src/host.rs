@@ -1,8 +1,9 @@
+use std::fs::File;
+use std::future::Future;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 
-#[cfg(unix)]
-use std::fs::File;
 #[cfg(unix)]
 use std::fs::OpenOptions;
 #[cfg(unix)]
@@ -15,6 +16,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
+use tokio::sync::Semaphore;
 
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
@@ -43,9 +45,13 @@ const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 const MAX_CHECKPOINT_BYTES: u64 = 4096;
 const RECOVERY_BATCH: u32 = 256;
 
+/// One live mutation owner for one database and independently retained witness.
+/// Share this host; separate hosts or direct store writes need external exclusion.
 pub struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
     checkpoint: AuthorityCheckpointFile,
+    // Private single-permit operation gate; never closed or replenished.
+    mutation: Semaphore,
 }
 
 impl AuthBusAuthorityHost {
@@ -54,9 +60,24 @@ impl AuthBusAuthorityHost {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
+        Self::open_with_barrier(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            Arc::new(FileCheckpointBarrier),
+        )
+        .await
+    }
+
+    async fn open_with_barrier(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+        barrier: Arc<dyn CheckpointBarrier>,
+    ) -> Result<Self, AuthBusAuthorityError> {
         let store = AuthBusAuthorityStore::open(database_path).await?;
         let (checkpoint, external) =
-            AuthorityCheckpointFile::open(checkpoint_path, database_path, owner_id)?;
+            AuthorityCheckpointFile::open(checkpoint_path, database_path, owner_id, barrier)?;
         match store.authority_checkpoint().await? {
             None => store.initialize_authority_checkpoint(external).await?,
             Some(_) => {
@@ -69,12 +90,26 @@ impl AuthBusAuthorityHost {
             }
         }
         while !store.reconcile_after_restart(RECOVERY_BATCH).await? {}
-        let host = Self { store, checkpoint };
+        let host = Self {
+            store,
+            checkpoint,
+            mutation: Semaphore::new(/*permits*/ 1),
+        };
         host.sync_checkpoint().await?;
         Ok(host)
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
+        let _owner = self
+            .mutation
+            .acquire()
+            .await
+            .map_err(|_| AuthBusAuthorityError::MutationOwnerClosed)?;
+        self.sync_checkpoint_locked().await
+    }
+
+    // The caller holds the sole operation permit.
+    async fn sync_checkpoint_locked(&self) -> Result<(), AuthBusAuthorityError> {
         let external = self.checkpoint.read()?;
         if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
             self.checkpoint.replace(external, next)?;
@@ -94,12 +129,29 @@ impl AuthBusAuthorityHost {
         self.store.operational_snapshot(expiry_cutoff_ms).await
     }
 
-    async fn finish<T>(
+    async fn mutate<T>(
         &self,
-        result: Result<T, AuthBusAuthorityError>,
+        work: impl Future<Output = Result<T, AuthBusAuthorityError>>,
     ) -> Result<T, AuthBusAuthorityError> {
-        self.sync_checkpoint().await?;
-        result
+        let _owner = self
+            .mutation
+            .acquire()
+            .await
+            .map_err(|_| AuthBusAuthorityError::MutationOwnerClosed)?;
+        // A dropped future may have committed SQLite or published a witness.
+        // Complete that frontier before polling another mutation.
+        self.sync_checkpoint_locked().await?;
+        let result = work.await;
+        let checkpoint = self.sync_checkpoint_locked().await;
+        match (result, checkpoint) {
+            (Ok(value), Ok(())) => Ok(value),
+            (Err(primary), Ok(())) => Err(primary),
+            (Ok(_), Err(checkpoint)) => Err(checkpoint),
+            (Err(primary), Err(checkpoint)) => Err(AuthBusAuthorityError::MutationAndCheckpoint {
+                primary: Box::new(primary),
+                checkpoint: Box::new(checkpoint),
+            }),
+        }
     }
 
     pub async fn enroll_issuer(
@@ -107,8 +159,8 @@ impl AuthBusAuthorityHost {
         purpose: IssuerPurpose,
         spec: IssuerSpec,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self.store.enroll_issuer(purpose, spec).await;
-        self.finish(result).await
+        let work = self.store.enroll_issuer(purpose, spec);
+        self.mutate(work).await
     }
 
     pub async fn rotate_issuer(
@@ -118,11 +170,10 @@ impl AuthBusAuthorityHost {
         expected_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .rotate_issuer(purpose, spec, expected_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .rotate_issuer(purpose, spec, expected_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn revoke_issuer(
@@ -132,11 +183,10 @@ impl AuthBusAuthorityHost {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRecord, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .revoke_issuer(purpose, issuer_id, key_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .revoke_issuer(purpose, issuer_id, key_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn retire_issuer_epoch(
@@ -146,22 +196,18 @@ impl AuthBusAuthorityHost {
         key_epoch: Generation,
         expected_revision: u64,
     ) -> Result<IssuerRetirement, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .retire_issuer_epoch(purpose, issuer_id, key_epoch, expected_revision)
-            .await;
-        self.finish(result).await
+            .retire_issuer_epoch(purpose, issuer_id, key_epoch, expected_revision);
+        self.mutate(work).await
     }
 
     pub async fn observe_trusted_time_attestation(
         &self,
         attestation: &SignedTrustedTimeAttestation,
     ) -> Result<TrustedTimeSample, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .observe_trusted_time_attestation(attestation)
-            .await;
-        self.finish(result).await
+        let work = self.store.observe_trusted_time_attestation(attestation);
+        self.mutate(work).await
     }
 
     pub async fn message_issuer(
@@ -185,8 +231,8 @@ impl AuthBusAuthorityHost {
         spec: PolicySpec,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self.store.create_policy(spec, time).await;
-        self.finish(result).await
+        let work = self.store.create_policy(spec, time);
+        self.mutate(work).await
     }
 
     pub async fn replace_policy(
@@ -195,11 +241,8 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .replace_policy(spec, expected_revision, time)
-            .await;
-        self.finish(result).await
+        let work = self.store.replace_policy(spec, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn revoke_policy(
@@ -208,11 +251,8 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<AuthPolicy, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .revoke_policy(policy_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+        let work = self.store.revoke_policy(policy_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn retire_policy(
@@ -221,11 +261,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         retired_at_ms: u64,
     ) -> Result<(), AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .retire_policy(policy_id, expected_revision, retired_at_ms)
-            .await;
-        self.finish(result).await
+            .retire_policy(policy_id, expected_revision, retired_at_ms);
+        self.mutate(work).await
     }
 
     pub async fn authorize(
@@ -236,11 +275,10 @@ impl AuthBusAuthorityHost {
         policy_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<PolicyDecision, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .authorize(principal, action, scope_digest, policy_revision, time)
-            .await;
-        self.finish(result).await
+            .authorize(principal, action, scope_digest, policy_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn create_quota(
@@ -248,8 +286,8 @@ impl AuthBusAuthorityHost {
         spec: QuotaSpec,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        let result = self.store.create_quota(spec, time).await;
-        self.finish(result).await
+        let work = self.store.create_quota(spec, time);
+        self.mutate(work).await
     }
 
     pub async fn replace_quota(
@@ -258,11 +296,8 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .replace_quota(spec, expected_revision, time)
-            .await;
-        self.finish(result).await
+        let work = self.store.replace_quota(spec, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn reserve(
@@ -271,8 +306,8 @@ impl AuthBusAuthorityHost {
         request: ReservationRequest,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self.store.reserve(decision, request, time).await;
-        self.finish(result).await
+        let work = self.store.reserve(decision, request, time);
+        self.mutate(work).await
     }
 
     pub async fn mark_dispatch_attempted(
@@ -282,11 +317,13 @@ impl AuthBusAuthorityHost {
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .mark_dispatch_attempted(reservation_id, expected_revision, dispatch_digest, time)
-            .await;
-        self.finish(result).await
+        let work = self.store.mark_dispatch_attempted(
+            reservation_id,
+            expected_revision,
+            dispatch_digest,
+            time,
+        );
+        self.mutate(work).await
     }
 
     pub async fn mark_indeterminate(
@@ -295,11 +332,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .mark_indeterminate(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .mark_indeterminate(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn cancel_reservation(
@@ -308,11 +344,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .cancel_reservation(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+            .cancel_reservation(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn reconcile_expired_reservation(
@@ -321,11 +356,10 @@ impl AuthBusAuthorityHost {
         expected_revision: u64,
         time: TrustedTimeSample,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
-        let result = self
-            .store
-            .reconcile_expired_reservation(reservation_id, expected_revision, time)
-            .await;
-        self.finish(result).await
+        let work =
+            self.store
+                .reconcile_expired_reservation(reservation_id, expected_revision, time);
+        self.mutate(work).await
     }
 
     pub async fn settle(
@@ -334,8 +368,8 @@ impl AuthBusAuthorityHost {
         evidence: &SignedSettlementEvidence,
         time: TrustedTimeSample,
     ) -> Result<Settlement, AuthBusAuthorityError> {
-        let result = self.store.settle(issuer, evidence, time).await;
-        self.finish(result).await
+        let work = self.store.settle(issuer, evidence, time);
+        self.mutate(work).await
     }
 
     pub async fn compact_terminal_reservations(
@@ -343,11 +377,10 @@ impl AuthBusAuthorityHost {
         older_than_ms: u64,
         limit: u32,
     ) -> Result<u32, AuthBusAuthorityError> {
-        let result = self
+        let work = self
             .store
-            .compact_terminal_reservations(older_than_ms, limit)
-            .await;
-        self.finish(result).await
+            .compact_terminal_reservations(older_than_ms, limit);
+        self.mutate(work).await
     }
 
     pub async fn quota_snapshot(
@@ -374,9 +407,26 @@ struct CheckpointDocument {
     digest: String,
 }
 
+/// Synchronize the supplied checkpoint or parent descriptor, or report failure.
+/// Implementations must not acknowledge a barrier on a different file.
+trait CheckpointBarrier: Send + Sync {
+    fn sync_file(&self, file: &File) -> std::io::Result<()> {
+        file.sync_all()
+    }
+
+    fn sync_parent(&self, directory: &File) -> std::io::Result<()> {
+        directory.sync_all()
+    }
+}
+
+struct FileCheckpointBarrier;
+
+impl CheckpointBarrier for FileCheckpointBarrier {}
+
 struct AuthorityCheckpointFile {
     path: PathBuf,
     owner_id: String,
+    barrier: Arc<dyn CheckpointBarrier>,
 }
 
 impl AuthorityCheckpointFile {
@@ -384,6 +434,7 @@ impl AuthorityCheckpointFile {
         path: PathBuf,
         database_path: &Path,
         owner_id: &str,
+        barrier: Arc<dyn CheckpointBarrier>,
     ) -> Result<(Self, AuthorityCheckpoint), AuthBusAuthorityError> {
         if owner_id.is_empty() || owner_id.len() > 256 {
             return Err(AuthBusAuthorityError::UnsafeCheckpoint);
@@ -392,13 +443,14 @@ impl AuthorityCheckpointFile {
         let file = Self {
             path,
             owner_id: owner_id.to_owned(),
+            barrier,
         };
         let checkpoint = file.read()?;
         Ok((file, checkpoint))
     }
 
     fn read(&self) -> Result<AuthorityCheckpoint, AuthBusAuthorityError> {
-        let bytes = read_private_file(&self.path)?;
+        let (bytes, file) = read_private_file(&self.path)?;
         let document: CheckpointDocument =
             serde_json::from_slice(&bytes).map_err(|_| AuthBusAuthorityError::UnsafeCheckpoint)?;
         if document.schema_version != CHECKPOINT_SCHEMA_VERSION
@@ -414,6 +466,20 @@ impl AuthorityCheckpointFile {
         if digest.is_zero() {
             return Err(AuthBusAuthorityError::UnsafeCheckpoint);
         }
+        // A visible replacement is not evidence that its earlier fsync succeeded.
+        // Validate first, then repair durability on this same retained descriptor.
+        let parent = self
+            .path
+            .parent()
+            .ok_or(AuthBusAuthorityError::UnsafeCheckpoint)?;
+        let directory = File::open(parent)
+            .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        self.barrier
+            .sync_file(&file)
+            .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        self.barrier
+            .sync_parent(&directory)
+            .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         Ok(AuthorityCheckpoint {
             generation: document.generation,
             digest,
@@ -439,7 +505,7 @@ impl AuthorityCheckpointFile {
         {
             return Err(AuthBusAuthorityError::RollbackDetected);
         }
-        write_private_atomic(&self.path, &self.owner_id, next)?;
+        write_private_atomic(&self.path, &self.owner_id, next, self.barrier.as_ref())?;
         if self.read()? != next {
             return Err(AuthBusAuthorityError::UnsafeCheckpoint);
         }
@@ -497,7 +563,7 @@ fn validate_path(_path: &Path, _database_path: &Path) -> Result<(), AuthBusAutho
 }
 
 #[cfg(unix)]
-fn read_private_file(path: &Path) -> Result<Vec<u8>, AuthBusAuthorityError> {
+fn read_private_file(path: &Path) -> Result<(Vec<u8>, File), AuthBusAuthorityError> {
     use std::os::unix::fs::MetadataExt;
 
     let before = std::fs::symlink_metadata(path)
@@ -538,11 +604,11 @@ fn read_private_file(path: &Path) -> Result<Vec<u8>, AuthBusAuthorityError> {
     {
         return Err(AuthBusAuthorityError::UnsafeCheckpoint);
     }
-    Ok(bytes)
+    Ok((bytes, file))
 }
 
 #[cfg(not(unix))]
-fn read_private_file(_path: &Path) -> Result<Vec<u8>, AuthBusAuthorityError> {
+fn read_private_file(_path: &Path) -> Result<(Vec<u8>, File), AuthBusAuthorityError> {
     Err(AuthBusAuthorityError::UnsafeCheckpoint)
 }
 
@@ -551,6 +617,7 @@ fn write_private_atomic(
     path: &Path,
     owner_id: &str,
     next: AuthorityCheckpoint,
+    barrier: &dyn CheckpointBarrier,
 ) -> Result<(), AuthBusAuthorityError> {
     use std::os::unix::fs::OpenOptionsExt;
 
@@ -585,12 +652,13 @@ fn write_private_atomic(
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         file.write_all(&payload)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-        file.sync_all()
+        barrier
+            .sync_file(&file)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         std::fs::rename(&temporary, path)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         File::open(parent)
-            .and_then(|directory| directory.sync_all())
+            .and_then(|directory| barrier.sync_parent(&directory))
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
         Ok(())
     })();
@@ -605,6 +673,15 @@ fn write_private_atomic(
     _path: &Path,
     _owner_id: &str,
     _next: AuthorityCheckpoint,
+    _barrier: &dyn CheckpointBarrier,
 ) -> Result<(), AuthBusAuthorityError> {
     Err(AuthBusAuthorityError::UnsafeCheckpoint)
 }
+
+#[cfg(all(test, unix))]
+#[path = "host_tests.rs"]
+mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_checkpoint_tests.rs"]
+mod checkpoint_tests;
