@@ -240,24 +240,7 @@ impl crate::FinalUseProductionOutboxTarget for LostAckTarget {
         &'a self,
         request: &'a ProductionDispatchRequest,
     ) -> ProductionTerminalObservationFuture<'a> {
-        Box::pin(async move {
-            match self.inner.observe_terminal(request).await {
-                CognitiveSourceTerminalObservation::Applied { receipt } => {
-                    ProductionTerminalObservation::Applied { receipt }
-                }
-                CognitiveSourceTerminalObservation::NotApplied => {
-                    ProductionTerminalObservation::NotApplied {
-                        reason: "destination has no committed source row".to_string(),
-                    }
-                }
-                CognitiveSourceTerminalObservation::Quarantined { reason } => {
-                    ProductionTerminalObservation::Quarantined { reason }
-                }
-                CognitiveSourceTerminalObservation::Unavailable { reason } => {
-                    ProductionTerminalObservation::Unavailable { reason }
-                }
-            }
-        })
+        crate::FinalUseProductionOutboxTarget::observe_terminal(&self.inner, request)
     }
 }
 
@@ -407,3 +390,6 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
 
 #[path = "production_terminal_journal_tests.rs"]
 mod terminal_journal_tests;
+
+#[path = "production_cognitive_source_inflight_tests.rs"]
+mod inflight_tests;
