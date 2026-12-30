@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.quadratic-cloud-execution-plan.v1",
+  "request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "frozen_scientific_protocol_commit": "56d6dd015981a7cd8b6dc2c55d5ddce32e25646d",
+  "original_input_recovery_commit": "deb42739c70f2d02ba140062e737176cae9b0d80",
+  "complete_driver_commit": "67bb141d8ba2049f3b9130535650645fb44ac616",
+  "provider": "colab",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "private_input_contract": "hepta-colab-private-inputs-cpu600-v1",
+  "seeds": [
+    2941,
+    2942,
+    2943,
+    2944
+  ],
+  "all_original_preflights_before_any_new_quadratic_fit": true,
+  "qualification": "18 finite controls in actual target runtime before science; no encoder calls or natural-text fit",
+  "full_attempts": 1,
+  "account_rotation": false,
+  "resume_partial_or_split_seeds": false,
+  "dependency_installation": false,
+  "private_input_archives": [
+    "original_whitelist.tar.gz",
+    "quadratic_executor.tar.gz"
+  ],
+  "original_archive": {
+    "bytes": 1098016,
+    "sha256": "50bf6b6b8ef7161bf80dae32786bd80b0b2b6d4fe31f75cca3551f4f43ed8b24",
+    "members": 29
+  },
+  "resource_contract": {
+    "original_soft_seconds": 840,
+    "original_hard_seconds": 900,
+    "provider_wall_seconds": 600,
+    "internal_work_deadline_seconds": 570,
+    "provider_cpu_soft_seconds": 550,
+    "provider_cpu_hard_seconds": 560,
+    "provider_address_space_bytes": 17179869184,
+    "provider_file_bytes": 4194304,
+    "provider_nofile": 64,
+    "provider_nice": 15,
+    "provider_affinity_count": 1,
+    "provider_limits_modified": false,
+    "torch_threads": 2,
+    "torch_interop_threads": 1,
+    "blas_threads": 2,
+    "software_threads_share_inherited_single_cpu_affinity": true,
+    "torch_deterministic_algorithms": true,
+    "max_process_rss_bytes": 1073741824,
+    "max_numeric_bytes": 134217728,
+    "max_working_files_bytes": 134217728,
+    "max_final_artifact_bytes": 33554432
+  },
+  "numeric_storage_accounting": {
+    "retained_cache_bytes_all_four": 42077856,
+    "non_cache_reservation_bytes": 83886080,
+    "maximum_conservative_sum_bytes": 125963936,
+    "non_cache_reservation_covers": [
+      "four encoder parameter states and immutable input arrays",
+      "four retained baseline validation row arrays",
+      "raw and normalized quadratic sufficient statistics",
+      "one eigenvalue and linear solve working matrices",
+      "bounded 512-row feature/score/projection temporaries",
+      "one quadratic validation row set and save concatenations"
+    ],
+    "measurement": "explicit algorithm storage reservation plus actual independent process RSS; not all NumPy/BLAS internal allocations instrumented"
+  },
+  "estimated_work_not_measurement": {
+    "gram_two_flops_per_multiply_add_all_four": 128450560000,
+    "encoder_forward_calls_maximum": 612,
+    "wall_time_prediction_seconds": null,
+    "reason": "provider CPU model and BLAS throughput not assumed; accept only measured completion under tighter cap"
+  },
+  "output": "per seed separate moments, readout and paired validation NPZ plus partial STATUS; no artifact exceeds provider 4 MiB; complete scientific exports at most 32 MiB",
+  "failure_policy": "Preserve exact first failure and partial artifacts; no weakened identity gate, retry/jitter, changed design, selected seed, rebuilt original checkpoint, extra test evaluation or claim from incomplete comparison",
+  "result_interpretation": "exploratory within-book frozen-encoder readout diagnostic only; no native 560x256 deployment or foundation-model/BP-replacement claim"
+}
