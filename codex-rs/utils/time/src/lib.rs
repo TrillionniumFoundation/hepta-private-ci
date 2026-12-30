@@ -18,11 +18,11 @@ use time::Duration;
 use time::OffsetDateTime;
 
 #[cfg(feature = "hia-native")]
+mod hia_native_timestamp_arithmetic;
+#[cfg(feature = "hia-native")]
 mod hia_native_timestamp_deadline;
 #[cfg(feature = "hia-native")]
 mod hia_native_timestamp_validation;
-#[cfg(feature = "hia-native")]
-mod hia_native_timestamp_arithmetic;
 
 mod local;
 mod parse;
@@ -264,7 +264,9 @@ impl Timestamp {
                 seconds -= 1;
             }
             Duration::seconds(seconds)
-                + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))
+                + Duration::nanoseconds(
+                    i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds),
+                )
         }
     }
 
