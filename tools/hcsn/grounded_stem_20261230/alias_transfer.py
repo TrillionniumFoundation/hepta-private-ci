@@ -1,4 +1,5 @@
 """New task, fixed world dictionary. Only the scorer reads WordNet labels."""
+import argparse
 from collections import Counter
 from hashlib import sha256
 import itertools
