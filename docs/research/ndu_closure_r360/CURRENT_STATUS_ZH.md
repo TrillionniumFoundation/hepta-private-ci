@@ -1,4 +1,4 @@
-# 多模态NDU输出组合：当前闭合账 R366
+# 多模态NDU输出组合：当前闭合账 R367
 
 本账替代较早CURRENT_STATUS的执行状态；历史原件、失败和负结果保留。客户端日期为2026-12-22 America/New_York，运行器原时间戳按原字保存。条件证明、固定实验、源码修复分别记账，不合并成全仓或所有blocker已完成。
 
@@ -16,7 +16,7 @@ Z0可含可变长编码context、neuron state、有效索引和时钟游标，�
 |R360|连续路径+离散score的omega/A公式、完整初态链式法则、路径credit、条件二阶矩和近似误差|空间critic、真实概率分支、采样矩和完整encoder项|
 |R362|冻结下层critic的实际训练；value/spatial/parameter残差非循环递推；经验到总体backup统计桥接；完整初态梯度误差|真实物理参数更新的整段条件与多模态目标接合|
 |R363/S23|完整更新线段的有限C2界、实际位移和critic误差改进式；源码与独立保存核验器已推|唯一正常云请求仍allocation未确认，0科学执行证据|
-|一般neural S23/QVI|完整路径/参数/输入/law score的二阶合同、真实QVI primitive推导、beta非负补充已推|全域常数、真实encoder二阶量、原生二阶候选的实际资格|
+|一般neural S23/QVI|完整路径/参数/输入/law score的二阶合同、真实QVI primitive推导、beta非负补充已推|全域常数、真实encoder二阶量、原生已验证有限菜单与整段/联合law的接合|
 
 R360已采纳独立同行的定义补充：近似参数credit须按Chat+Qhat·Ghat_next反向递推。任意critic AD不自动满足该方程；backward residual另计几何误差和。空间传播含DzF，完整encoder项也需独立L2界。原稿、补丁、同行报告及反例已提交。
 
@@ -31,6 +31,7 @@ R360已采纳独立同行的定义补充：近似参数credit须按Chat+Qhat·Gh
 |R359|一次正常Colab，20产物+双流完整收集/release。4完整梯度/1固定步长/4拒绝，123程序断言、85Root接合。theta=.5全局-4/9≠局部-1/3，q(theta)时-8/9；固定1/32步长收益2/147≥47/3456。独立保存审计2029项已通过，原科学入口未重跑。|
 |R361|正常Colab一次执行548行；Root保存核验27,695项，另独立同行算术核验67,191项通过，两数不合并成独立实验数。2,064菜单决策中117个严格正界、1,280个不可用界保留。131次逆/12,576迭代、582平方根、14,064,747有理数操作尝试，0模型F/B/训练。8输出完整、科学停止；后续正常观察将预约收口为RETIRED_REMOTE_ABSENT。原release unknown/FIXED_RUNTIME_NOT_FOUND保留，后续收口没有远端变更。|
 |R362|一次正常Colab，10次critic拟合、402优化步、1,078系数更新、412轨迹点；6完整梯度误差界、12负例。全部10输出758,234B完整；COLLECTED且正常release确认。独立保存算术3,262项通过，Root完整审阅515行核验器并接合原件身份。0物理theta更新、0新采样。|
+|原生QVI二阶导数v1.2.1|六基点196曲线，正常Colab运行2.193382182秒；796 forward、992 legacy JVP、208 second jets、12mutants、14拒绝均按原固定菜单。28产物完整收回且release；独立保存审计16707行/0fail，其中1965 receipt-only，1754704标量比较；全29审计成员及3296194B完整ledger已Root核同。详见NATIVE_SECOND_JET_V121_ROOT_ACTUAL_JOIN.json和完整证据索引。|
 |HIA主错修复|固定异常菜单23例实际通过，0native/model/F/B/求根；不扩增原65 native数值调用资格。|
 
 R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34bit、科学入口0.170640802秒；不代表整体云延迟或长期运行时长。
@@ -67,18 +68,18 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 
 ## 正在闭合的blocker
 
-1. **原14F私有路线与版本升级。** 原第七PUT超时和被覆盖主错均保留，原阶段未进入科学wrapper；partial upload与remote停止仍须正常owner收口。当前冻结契约真实Router63/63、Colab93/93通过，0skip；测试后65源码/测试逐件核同。v24 R2完整222成员包24ca9b6762e86482547c8831d48ac6d3562ac073已immutable全文回读，Root独立核同全部成员。后继加入精确readonly ABI配对、安装helper已审字节执行及同一SQLite事务核验、normal reconcile有界首错诊断；保留旧15条release并恰追加第16条。八组261项已在唯一正常作业实际通过，0fail/error/skip，35条SQLite ResourceWarning保留；独立保存接合7612项通过，222源码/56production/82offline首末一致。Root完整审阅独立核验器，现场before身份通过、原15个release保持；88个文件已create-only写入三个新目录并完整核同，固定bootstrap compute --help正常退出0。现场staged与active身份均通过；对4239条Router记录和2577个Manager文件的只读盘点未见CPU600 pending/plan包络，Root在两项独立CAS期间暂停自身control派发。release-map与wrapper已分别CAS并全文回读，原15条release原值保留且总数16；切换过程0provider/0科学执行。原typed-Z0第九次和R363第四次正常inspect现已返回新的accepted observation，早先BOOTSTRAP_OPERATION_FAILED不再是当前返回；两者仍allocation_unknown/0kernel，正在读取原Manager原因，不把安装成功当科学执行。父156不计入本次261。实际资格、当次身份及pending-control归属通过后，才进入正常切换和原14F既有plan-close流程。
+1. **原14F私有路线与版本升级。** CPU600原请求的资源收口现已完成。R3.1沿原九组正常离线入口实际275/275通过，0fail/error/skip；154成员、56production、83offline首末一致，18条完整测试双流均核同。目录冲突修复只改变两处control IO镜像的parent-directory调用；原16条科学release和router保持。create-only新control目录全量回读后，active map独立CAS并再次全文回读。原sunfo账户非交互授权成功后，正常plan/close绑定原请求、原adapter、原source与快照：plan 6c01728653cb9fea8a6dbfa37af7a058031740400ddf836cd265e616c32f61d8；唯一close job1a2c85c055f-49c7-26865退出0且双EOF。两份相隔至少2秒的scope-bound缺席观测共六次provider读取，0unassign/0分配/0科学执行，终态CLOSED_CPU600_PRE_SCIENCE、mode ALREADY_ABSENT。资源缺席闭合与历史上传效果unknown分别保留；第七PUT超时、六次先前成功PUT和旧R2两次目录失败没有改写成科学成功。详见runtime/v24_r3_actual_v1/ROOT_CLOSURE_JOIN.json。
 2. **完整typed Z0。** 原37件与输入23纯数据成员绑定已完成；原10F/8B/0训练菜单只有一次正常execute。第八次inspect仍RECONCILIATION_REQUIRED/ALLOCATION_NOT_CONFIRMED：runtime提交1、kernel0、owned=false、无绑定endpoint；15:20原回执为BOOTSTRAP_OPERATION_FAILED。记录保留的14:31三读结果为assignments=[]且消费count精确int0，它只是那一份旧accepted observation，不能当15:20新观察或重复计两次。13:12的count1冲突是更早历史。原键不重放、不改身份，新诊断须经实际正常路径定位根因；未取得两份满足原时间窗及scope合同的独立观察，不宣称absence或释放。
 3. **R361有限改进界与预约收口。** 科学、Root保存审核与独立同行67,191项核验均通过；后续正常inspect按原endpoint/account、输出完整性和时间门取得缺席证据并收口预约。历史release未知保持原样，原请求不能重放。
 4. **旧R353 recenter。** RECONCILIATION_REQUIRED/IntegrityError、cloud_execution_stopped=false；原cancel和后inspect保留，科学未知。无重派或强行释放。
 5. **共同多模态目标。** 联合条件law、质量量纲、完整费用、deadline、STOP和预算须同controller实测。四历史输入不构成共同语义world或新holdout。已有共享capture选择器仍须完整读回其真实结果，不能把经验联合law等同生成优势。
-6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第三次inspect仍kernel0，15:20同为BOOTSTRAP_OPERATION_FAILED且仅保留一份14:31有效观察。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet固定196曲线菜单已封存，v1.2将同一18140264逻辑字节向量拆成9个不超过2MiB的物理片，ZIP也按固定上限分片；v1.2.1另修8个实际fixture路径。数学模块和科学菜单未变，未编译/未科学执行；其forward同义对象为实际native Model，不替未审Python入口作保证。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
+6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第三次inspect仍kernel0，15:20同为BOOTSTRAP_OPERATION_FAILED且仅保留一份14:31有效观察。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet固定196曲线菜单已封存，v1.2将同一18140264逻辑字节向量拆成9个不超过2MiB的物理片，ZIP也按固定上限分片；v1.2.1另修8个实际fixture路径。数学模块和科学菜单未变；已在ROG按原37源构建静态x86-64二进制，再经正常Colab执行固定菜单并完整收集/release。1920项原程序检查零失败，独立保存核验16707行零失败，1965行receipt-only单列；1754704次标量比较。其forward同义对象为实际native Model。整段exact-rational界的196曲线后继已另行启动正常Colab，结果尚未收回；它不把点上2-jet冒充整段上界。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
 7. **全仓与实时main。** 未读源码、实际owner、当前main适用性、合并与平台资格继续审计。R359独立保存审核2029项已经闭合；前三阶段原START缺失仍按原件保留。
-8. **嵌入式停机与Exec预留。** 停机选择器的3文件409行候选已正常stage，22项固定输入核同；完整app-server测试尚未开始。同基点CLI/code-mode-host前置构建因v8 150.4.0要求的sandbox预编译URL404退出101，完整53801B日志保留，正在核同版本正常源构建，不换ABI、不减测试。Exec process-id准入顺序的2文件147行候选已封存，Root尚未完成源码/实际core及全workspace资格，不能计已修闭合。
+8. **嵌入式停机与Exec预留。** 停机选择器的3文件409行候选已正常stage，22项固定输入核同；完整app-server测试尚未开始。同基点v8 150.4.0已按原sandbox/feature正常源构建成功，原Cargo耗时58m18s，完整Cargo/Ninja及匹配artifact封存。接入前READINESS发现旧target/release目录已缺失，完整失败保留；98MB匹配归档仍在且全hash一致，正在create-only恢复两件原字节到新独占目录，随后走readiness→debug前置→TEST/FIX/FMT；目前不计drain测试通过。旧预编译URL404及53801B日志仍保留。Exec process-id准入顺序的2文件147行候选已封存，Root尚未完成源码/实际core及全workspace资格，不能计已修闭合。
 
 ## 当前运行路径的新发现
 
-V24 R2的261项离线资格及active identity保持其原结果；正常CPU600关闭计划的两次尝试均在`private_directory`返回`authorize_colab.AuthFailure`，provider调用为0，尚无close/unassign。原账户正常非交互授权另已成功。源码显示目录创建后再次进入时，把已有目录传给只接受普通文件叶子的`_open_status_parent`，构成实际API合同冲突；正在补真实文件系统回归与独立control后继，不修改原科学runner或原失败记录。
+V24 R2的261项离线资格及当时active identity保持历史结果。其两次正常CPU600 plan的private_directory/AuthFailure已由独立R3 control后继修复并实际闭合原资源。R3首次离线执行因缺原bootstrap fixture在197项后停止；补齐原父包fixture、未改生产或测试逻辑后，R3.1完整275项通过。R3激活后的首次正常plan又遇账户Backend构造IntegrityError，该失败和随后成功的正常非交互authorize均保留；第二次plan成功，唯一close按正常路径证明当前资源缺席。源码安装、账户授权、科学执行及资源终态四项不互相替代。
 
 正常资源评估的一次观测中，三个Colab账户均ready且两路数量读数为0；它不是分配或释放保证。typed-Z0第十次及R363第五次inspect各取得一份新的scope-bound三读缺席观测，后一次inspect又遇`ALLOCATION_ABSENCE_INVENTORY_CONFLICT`并清除该链，因此两个原请求仍未retire、kernel提交仍0。Kaggle三账户当前均HTTP401。详见`runtime/v24_r2_actual_v1/POST_ACTIVATION_FINDINGS.json`。
 

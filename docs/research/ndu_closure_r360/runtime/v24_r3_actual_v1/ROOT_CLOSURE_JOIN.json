@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.ndu.cpu600-original-resource-closure.root-join.v1",
+  "client_date": "2026-12-22",
+  "client_timezone": "America/New_York",
+  "status": "CLOSED_CPU600_PRE_SCIENCE",
+  "original_request_id": "ndu-observed-content-initial-radius-282018-cloud14-v2",
+  "original_adapter_job_id": "37e6d9c5-fd2e-4691-9256-b5b3e1c37974",
+  "closure_h_job": "1a2c85c055f-49c7-26865",
+  "normal_control_revision": "v24-r3 control; r3.1 complete offline qualification",
+  "qualification": {
+    "groups": [
+      63,
+      93,
+      41,
+      7,
+      20,
+      8,
+      12,
+      17,
+      14
+    ],
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_members": 154,
+    "production_files": 56,
+    "offline_files": 83,
+    "source_before_after_unchanged": true,
+    "all_18_gate_streams_full_readback": true
+  },
+  "active_control_map": {
+    "bytes": 33167,
+    "sha256": "3abea6ea6fe219035a425976647dabe33d2acf0a8f9e9a78e7a419375288465c",
+    "compare_and_swap": true,
+    "complete_post_write_readback": true,
+    "scientific_release_entries_retained": 16
+  },
+  "approved_plan_sha256": "6c01728653cb9fea8a6dbfa37af7a058031740400ddf836cd265e616c32f61d8",
+  "root_plan_full_snapshot_join": {
+    "plan_file": {
+      "bytes": 5594,
+      "sha256": "b5af885837ea53db0439cf4a0444710a82ec9088e8c2d45156bbe404bfcc765d"
+    },
+    "snapshot_file": {
+      "bytes": 312207,
+      "sha256": "0597ea9ff0e5302e1bb76b86832c3e09cdd341f22a9baf7f2073c46fe3a00c7a"
+    },
+    "canonical_plan_sha256": "6c01728653cb9fea8a6dbfa37af7a058031740400ddf836cd265e616c32f61d8",
+    "canonical_snapshot_sha256": "ea8acabcd2f6535dc5ac55639af9d6a36ff4f8992ecc570133acae5fc4da69a9",
+    "canonical_original_normal_sha256": "72b00def0e0a55f549883ae58bac83104806468db7b7b9450b68ceb5c133da99",
+    "scope_join": true,
+    "failure_join": true,
+    "allowed_effects": {
+      "allocation": 0,
+      "execute": 0,
+      "interrupt": 0,
+      "kernel_delete": 0,
+      "scientific_ledger_writes": 0,
+      "unassign_max": 1,
+      "upload": 0
+    },
+    "original_request_must_not_be_replayed": true,
+    "scientific_state_unchanged": "unknown"
+  },
+  "closure": {
+    "mode": "ALREADY_ABSENT",
+    "scope_bound_observations": 2,
+    "provider_reads": 6,
+    "unassign_attempts": 0,
+    "new_allocation_attempts": 0,
+    "new_scientific_executions": 0,
+    "original_rechecked": true,
+    "normal_terminal": "CLOSED_CPU600_PRE_SCIENCE",
+    "manager_terminal_closed": true,
+    "full_stdout_bytes": 76104,
+    "full_stderr_bytes": 0,
+    "normal_h_succeeded": true
+  },
+  "full_receipt_readback": {
+    "router": {
+      "bytes": 78167,
+      "sha256": "bebb602c203ab5080378f80052f5ea88418111af4cd57acc5a4a0f602c3d200b"
+    },
+    "files": [
+      {
+        "path": "/home/qian-qi/.local/state/hepta-colab/accounts/sunfo/bootstrap/cpu600-stage-close-v1/4031b7a4f10e3b38be4661c336456316df7227bc233880fdf1b9404f83bb9308/CLOSURE_PROOF.json",
+        "bytes": 5071,
+        "sha256": "46610c800ae396b432d46e078cdd59ef841af46baead8c2ca694e36a8fb2a19f"
+      },
+      {
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/4bb0282f2750813c97cdb5f044895f3908158de897139ed4d141d623261cefa0/cpu600-close-v1/MANAGER_05b27dd85d024d63ab8bb8822f5ca4a9.json",
+        "bytes": 37116,
+        "sha256": "ab19e56ea364814684432dc2f6e65881f33fd0e044ea91a7d327851554d492ae"
+      },
+      {
+        "path": "/home/qian-qi/.local/state/hepta-colab/accounts/sunfo/bootstrap/cpu600-stage-close-v1/4031b7a4f10e3b38be4661c336456316df7227bc233880fdf1b9404f83bb9308/OPERATION_5aab2f39b4044bdd99c4ea773011e88c.json",
+        "bytes": 35136,
+        "sha256": "bd66bc4be5597ec6241745f6dafbae3add21fdd0773e7344b13b70d0718c3f6f"
+      }
+    ],
+    "proof_stdout_file_match": true,
+    "full_both_eof": true
+  },
+  "observations": [
+    {
+      "started_at_raw_host": "2026-12-30T19:10:10.268141+00:00",
+      "observed_at_raw_host": "2026-12-30T19:10:13.489850+00:00",
+      "scope_sha256": "390849508a7cbda6e5709dac643150bca01e49a844ee8e6cfa47a4af6d81095f",
+      "account_identity_verified": true,
+      "notebook_identity_verified": true,
+      "request_spec_bound": true,
+      "provider_read_count": 3,
+      "original_endpoint_count": 0,
+      "assignment_list_count": 0,
+      "consumption_assignment_count": 0,
+      "atomic_provider_snapshot": false
+    },
+    {
+      "started_at_raw_host": "2026-12-30T19:10:15.498779+00:00",
+      "observed_at_raw_host": "2026-12-30T19:10:17.487863+00:00",
+      "scope_sha256": "390849508a7cbda6e5709dac643150bca01e49a844ee8e6cfa47a4af6d81095f",
+      "account_identity_verified": true,
+      "notebook_identity_verified": true,
+      "request_spec_bound": true,
+      "provider_read_count": 3,
+      "original_endpoint_count": 0,
+      "assignment_list_count": 0,
+      "consumption_assignment_count": 0,
+      "atomic_provider_snapshot": false
+    }
+  ],
+  "historical_remote_effect": "unknown",
+  "scientific_state_unchanged": "unknown",
+  "original_request_must_not_be_replayed": true,
+  "preserved_failures": [
+    "Original seventh input PUT failed after six successful PUT receipts; original scientific wrapper was not reached.",
+    "R2 normal plan directory-leaf API conflict, twice.",
+    "First R3 offline attempt lacked original bootstrap fixtures; R3.1 restores exact parent fixture bytes.",
+    "First R3 live plan Backend construction IntegrityError; successful normal authorize then normal plan."
+  ],
+  "scope": "Original request resource reservation closed; does not supply historical science output or release other pending requests."
+}
