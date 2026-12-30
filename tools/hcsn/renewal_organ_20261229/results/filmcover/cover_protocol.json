@@ -1,0 +1,10 @@
+{
+  "archive_catalogue": "6fd600685dd931382791b970ee4ac0f4b3182008461899b613d0542cdc5eaed2",
+  "goal": "No official question types, labels or any test split used. Cover each missing masked Vanilla template once from the author training archives. Preserve all 288 older entries and prepend them, then append the new rows in a deterministic, unlabeled independent order. Do not deduplicate existing instances.",
+  "masks": "41643e0114149558471051a779642554143ad2d6e2280b48e18e415c33b95642",
+  "prior_npz": "06ebe04df9f9d57a8bf35fa0cfda995e994c8e631d7f6e0a36a96e0d9872343f",
+  "prior_text": "618b143fcc651426bab082fd783d2bf8320b5d8067c60fe20c1d6987253485f0",
+  "scope": "Minimize total complete-member byte ranges per new template. One label-free training question identifies exactly one template. Archive offsets in the cached complete central directories determine spans ending before the next member or first CD record. Pick the shortest whole record for each currently uncovered template, break exact ties by public SHA256 over hop and source index, coalesce directly adjacent ranges, never select based on text contents except exact template coverage. Keep this as a bandwidth-minimal pilot; selection can bias toward shorter synthetic utterances. No content-based substitution or reranking.",
+  "source": "b6decd3ce96cdcc7aaccfb93dabfda82165c9a42673a4f1ef3af57b9256fc57f",
+  "version": "train-521-v1"
+}
