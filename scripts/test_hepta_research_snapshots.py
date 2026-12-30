@@ -1,7 +1,9 @@
 """Preserve frozen sources while removing their non-portable checkout paths."""
 
 import copy
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -161,6 +163,143 @@ class SnapshotTests(unittest.TestCase):
         self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
         with self.assertRaisesRegex(ValueError, "checkout budget"):
             snapshots.check_paths(self.root)
+
+    def test_new_snapshot_after_retirement_restores_both_exact_commits(self):
+        source = self.root / "later/code"
+        source.mkdir(parents=True)
+        content = b"print('later source')\n"
+        (source / "later.py").write_bytes(content)
+        self.git("add", "later")
+        self.git("commit", "-qm", "publish after prior source retirement")
+        later_commit = self.git("rev-parse", "HEAD")
+        first = {**copy.deepcopy(self.snapshot), "source_commit": self.commit}
+        second = {
+            "id": "later",
+            "source_commit": later_commit,
+            "source_prefix": "later",
+            "source_tree": self.git("rev-parse", "HEAD:later"),
+            "file_count": 1,
+            "total_bytes": len(content),
+            "files": [
+                {
+                    "path": "code/later.py",
+                    "mode": "100644",
+                    "blob": self.git("rev-parse", "HEAD:later/code/later.py"),
+                    "bytes": len(content),
+                    "sha256": hashlib.sha256(content).hexdigest(),
+                }
+            ],
+        }
+        index = {"schema": snapshots.SCHEMA_V2, "snapshots": [first, second]}
+        (self.root / snapshots.INDEX).write_text(json.dumps(index))
+        self.git("rm", "-qr", "later")
+        self.git("add", "--all")
+        self.git("commit", "-qm", "retire second source without rebinding first")
+        checkout = self.directory / "shallow-mixed"
+        subprocess.run(
+            ["git", "clone", "-q", "--depth=1", self.root.as_uri(), str(checkout)],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        loaded = snapshots.load_index(checkout)
+        for row in loaded["snapshots"]:
+            with self.assertRaisesRegex(ValueError, "rerun with --fetch"):
+                snapshots.source_payloads(checkout, loaded, row)
+        output = io.StringIO()
+        with (
+            patch.object(snapshots, "ROOT", checkout),
+            patch.object(snapshots.sys, "argv", ["snapshots", "verify", "--fetch"]),
+            patch.dict("os.environ", {"GH_TOKEN": ""}),
+            patch.object(snapshots, "prepare", wraps=snapshots.prepare) as prepare,
+            redirect_stdout(output),
+        ):
+            self.assertEqual(snapshots.main(), 0)
+        prepare.assert_called_once_with(
+            checkout, sorted([self.commit, later_commit]), with_blobs=True
+        )
+        receipts = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(
+            {row["snapshot"]: row["source_commit"] for row in receipts},
+            {"fixture": self.commit, "later": later_commit},
+        )
+        for row, expected in zip(
+            loaded["snapshots"], [self.original, {"code/later.py": content}]
+        ):
+            payloads = snapshots.source_payloads(checkout, loaded, row)
+            destination = self.directory / ("export-" + row["id"])
+            snapshots.export(checkout, destination, payloads)
+            self.assertEqual(
+                {
+                    str(p.relative_to(destination)): p.read_bytes()
+                    for p in destination.rglob("*")
+                    if p.is_file()
+                },
+                expected,
+            )
+        self.assertFalse((checkout / "nested").exists())
+        self.assertFalse((checkout / "later").exists())
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "-C", str(checkout), "status", "--porcelain"]
+            ),
+            b"",
+        )
+
+    def test_per_snapshot_source_identity_is_exact_and_schema_bound(self):
+        valid = {
+            "schema": snapshots.SCHEMA_V2,
+            "snapshots": [
+                {**copy.deepcopy(self.snapshot), "source_commit": self.commit}
+            ],
+        }
+        for value in (None, "main", "--all", 1, "0" * 39):
+            with self.subTest(value=value):
+                candidate = copy.deepcopy(valid)
+                candidate["snapshots"][0]["source_commit"] = value
+                (self.root / snapshots.INDEX).write_text(json.dumps(candidate))
+                with self.assertRaisesRegex(ValueError, "exact Git commit"):
+                    snapshots.load_index(self.root)
+        ambiguous = copy.deepcopy(valid)
+        ambiguous["source_commit"] = self.commit
+        (self.root / snapshots.INDEX).write_text(json.dumps(ambiguous))
+        with self.assertRaisesRegex(ValueError, "individual snapshots"):
+            snapshots.load_index(self.root)
+        ambiguous["schema"] = snapshots.SCHEMA_V1
+        (self.root / snapshots.INDEX).write_text(json.dumps(ambiguous))
+        with self.assertRaisesRegex(ValueError, "require the v2 schema"):
+            snapshots.load_index(self.root)
+
+    def test_tree_and_tag_objects_cannot_stand_in_for_source_commits(self):
+        self.git(
+            "-c",
+            "tag.gpgSign=false",
+            "tag",
+            "-a",
+            "frozen-source",
+            self.commit,
+            "-m",
+            "annotated source fixture",
+        )
+        objects = {
+            "tree": self.git("rev-parse", self.commit + "^{tree}"),
+            "tag": self.git("rev-parse", "refs/tags/frozen-source"),
+        }
+        for schema in (snapshots.SCHEMA_V1, snapshots.SCHEMA_V2):
+            for kind, oid in objects.items():
+                with self.subTest(schema=schema, kind=kind):
+                    index = copy.deepcopy(self.index)
+                    index["schema"] = schema
+                    row = index["snapshots"][0]
+                    if schema == snapshots.SCHEMA_V1:
+                        index["source_commit"] = oid
+                    else:
+                        del index["source_commit"]
+                        row["source_commit"] = oid
+                    with self.assertRaisesRegex(
+                        ValueError, "source must name a commit object"
+                    ):
+                        snapshots.source_payloads(self.root, index, row)
 
 
 if __name__ == "__main__":

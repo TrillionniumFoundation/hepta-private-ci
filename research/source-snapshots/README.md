@@ -2,7 +2,7 @@
 
 Nineteen expanded research source and historical transport trees are represented by `INDEX.json` so their repeated repository prefixes do not create non-portable checkout paths. A twentieth snapshot retains the complete ten-file layout of a frozen experiment bundle: its unchanged ZIP remains in the checkout while nine identical expanded siblings are restored on demand. The index covers 652 recoverable files; 651 expanded copies were removed. Every original file remains available in the pinned Git commit.
 
-The index records the original prefix, complete Git tree, every file object, file mode, byte count and SHA256. Export verifies the entire tree and every byte before creating a new directory. It does not execute scientific code, alter the checkout, overwrite an existing destination or report an experiment as rerun.
+The v2 index pins a separate exact source commit for each snapshot, together with its original prefix, complete Git tree, every file object, file mode, byte count and SHA256. This allows later publications to be indexed after earlier expanded trees have been retired, without rebinding any historical source. The reader continues to support original v1 indexes; v2 rejects ambiguous global commit pins. Export verifies the entire tree and every byte before creating a new directory. It does not execute scientific code, alter the checkout, overwrite an existing destination or report an experiment as rerun.
 
 ## Verify and restore
 
@@ -15,7 +15,7 @@ python3 scripts/hepta_research_snapshots.py export \
   --destination /tmp/hepta-completion --fetch
 ```
 
-Create the destination parent first. On Windows, use a short parent such as `C:/hs` and a nonexistent child. The tool enforces a 240-character absolute export-path budget. `--fetch` obtains only the exact indexed commit from `origin` when objects are absent, including in a shallow clone. Without it, missing history fails with the pinned commit and recovery instruction. It never changes the checked-out branch.
+Create the destination parent first. On Windows, use a short parent such as `C:/hs` and a nonexistent child. The tool enforces a 240-character absolute export-path budget. `--fetch` obtains only the distinct exact commits required by the selected snapshots from `origin` when objects are absent, including in a shallow clone. Without it, missing history fails with the pinned commit and recovery instruction. It never changes the checked-out branch.
 
 The export contains the original contents **inside** `source_prefix`. For repository-shaped snapshots, its directory is the frozen repository root. `content-ndu-gradient-v1` also includes transport metadata: its runtime repository is the `science_repo` child. `native-joint-local-fallback` restores the experiment bundle directory rather than a repository root. Source paths in retained publication manifests and freeze records continue to describe their original layout; map their indexed prefix to the export directory. Original result, receipt, manifest and checker bytes remain unchanged. Private inputs and qualified binaries are not supplied by a source export.
 

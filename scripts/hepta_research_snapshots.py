@@ -24,6 +24,25 @@ OID = re.compile(r"[0-9a-f]{40}\Z")
 MAX_FILES = 4096
 MAX_BYTES = 16 * 1024 * 1024
 MAX_PATH = 180
+SCHEMA_V1 = "hepta.research-source-snapshots.v1"
+SCHEMA_V2 = "hepta.research-source-snapshots.v2"
+
+
+def source_commit(index, snapshot):
+    """Bind each frozen tree without rebinding previously retired sources."""
+    if index.get("schema") == SCHEMA_V1:
+        if "source_commit" in snapshot:
+            raise ValueError("per-snapshot source commits require the v2 schema")
+        commit = index.get("source_commit")
+    elif index.get("schema") == SCHEMA_V2:
+        if "source_commit" in index:
+            raise ValueError("v2 source commits belong to individual snapshots")
+        commit = snapshot.get("source_commit")
+    else:
+        raise ValueError("unsupported snapshot index schema")
+    if not isinstance(commit, str) or not OID.fullmatch(commit):
+        raise ValueError("snapshot source must be an exact Git commit")
+    return commit
 
 
 def relative_path(value):
@@ -49,14 +68,15 @@ def load_index(root):
     if path.stat().st_size > 2 * 1024 * 1024:
         raise ValueError("snapshot index exceeds the size bound")
     index = json.loads(path.read_bytes())
-    if index.get("schema") != "hepta.research-source-snapshots.v1":
+    if index.get("schema") not in {SCHEMA_V1, SCHEMA_V2}:
         raise ValueError("unsupported snapshot index schema")
-    commit = index.get("source_commit", "")
-    if not OID.fullmatch(commit):
-        raise ValueError("snapshot source must be an exact Git commit")
     snapshots = index.get("snapshots")
     if not isinstance(snapshots, list) or not 0 < len(snapshots) <= 128:
         raise ValueError("invalid snapshot inventory")
+    for snapshot in snapshots:
+        if not isinstance(snapshot, dict):
+            raise ValueError("invalid snapshot entry")
+        source_commit(index, snapshot)
     identifiers = [snapshot.get("id") for snapshot in snapshots]
     if any(
         not isinstance(value, str) or not re.fullmatch(r"[a-z0-9-]+", value)
@@ -71,8 +91,10 @@ def source_payloads(root, index, snapshot):
     expected_tree = snapshot["source_tree"]
     if not OID.fullmatch(expected_tree):
         raise ValueError("snapshot tree must be an exact Git object")
-    commit = index["source_commit"]
+    commit = source_commit(index, snapshot)
     try:
+        if git(root, "cat-file", "-t", commit).strip() != b"commit":
+            raise ValueError("snapshot source must name a commit object")
         actual_tree = git(root, "rev-parse", f"{commit}:{prefix}").decode().strip()
         if actual_tree != expected_tree:
             raise ValueError("snapshot tree differs from the pinned source commit")
@@ -182,7 +204,8 @@ def main():
         if args.action == "export" and (not args.snapshot or args.destination is None):
             raise ValueError("export requires --snapshot and --destination")
         if args.fetch:
-            prepare(ROOT, [index["source_commit"]], with_blobs=True)
+            commits = sorted({source_commit(index, row) for row in snapshots})
+            prepare(ROOT, commits, with_blobs=True)
         for snapshot in snapshots:
             payloads = source_payloads(ROOT, index, snapshot)
             if args.action == "export":
@@ -191,7 +214,7 @@ def main():
                 json.dumps(
                     {
                         "snapshot": snapshot["id"],
-                        "source_commit": index["source_commit"],
+                        "source_commit": source_commit(index, snapshot),
                         "verified_files": len(payloads),
                         "verified_bytes": snapshot["total_bytes"],
                         "exported": args.action == "export",

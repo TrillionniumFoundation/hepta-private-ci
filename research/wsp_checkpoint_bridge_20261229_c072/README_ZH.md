@@ -6,6 +6,8 @@
 
 当前最有价值的结果是明确了一条可以停止浪费算力的路径：**在固定编码输入和原历史 parent 预算下，PRICE 头层编辑的实数界排除了 31 个错误分类的翻转；随后把 scorer.1 的四个允许行一起纳入，联合实数界仍排除了全部 31 行。** 这不是仅凭优化器失败作出的判断。固定 h3 的头层间隔/可改动上界最小为 44.06；两层联合的细化界最小为 36.32。它们对应明确的有效算子模型，未覆盖冻结 encoder 以外的编辑，也不是原生 FP32 全域舍入证明。
 
+后续放宽到W1全部768行、任意秩扰动与head联合修改，weighted v2仍在原预算、固定h1/bias/LN/encoder及ACT计费条件下排除31/31，最小间隔/上界比1.863912、最小剩余间隔0.075233。原较松全层v1仅排除14/31的结果完整保留。这个更强的实数模型结论将停止重复同域优化的依据推广到整个两层有效算子外包络。
+
 92 个原实验臂与 24 个完整父球补充臂也支持该机制解释：直接解与 normalized SGD 的平方代理结果几乎相同，分类均未改善。原始概率的温度/先验对照比微小权重编辑更能改善 CE/Brier，说明概率锐度和类别分布必须单独检查。当前证据尚未证明实际交易收益或 NDU 改善。
 
 本次还完成了冻结后配对记录检查器、保护缓存依赖、完整 parent 球数学推导、两组官方 WSP 方法复现，以及 Runtime 三通道首达质量守恒补丁和真实 HIA 数值核。各项结果与接口边界如下。
@@ -132,6 +134,24 @@ R_3\|h_{p,j}-h_{p,y}\|+
 
 这里的数学命题针对实际存储有效权重所定义的实数合并算子，数值计算使用 F64；没有提供向外舍入证明或任意 LoRA 因子化下的原生 FP32 全域误差界。它不能证明整个 encoder 或另一参数族无效，也没有新增未见数据。原始 [结果](checkpoint_ablation/representation_reachability/RESULT.public.json) 与 [独立审查](checkpoint_ablation/representation_reachability/INDEPENDENT_REVIEW_ZH.md) 分开保存。
 
+### 按parent读出耦合改选四行的只读界
+
+另在运行前固定选择规则：只按完整历史parent有效head的绝对值取四个最大行，同值按行号，不使用标签、激活或新界的结果。实际得 `[454,467,298,456]`，对应head范数0.1516813。新族在这四行之外完整冻结当前child差分（含旧0..3行），仍扣除旧差分和固定ACT的费用，未重定义parent；变量半径为R1=0.04860812、R3=0.002082188。
+
+三角界排除25/31，六行只表示未被粗界排除；有限扰动配对抵消界进一步排除 **31/31**，最小间隔/上界比8.20052，最小剩余间隔0.135935。该界保留GELU有限扰动与head交叉项，不是仅线性化近似。此新有效算子族的rank限制被放宽、耦合预算被外包络，结论不等于已实现或批准新的RowLoRA profile。
+
+实际wall0.510秒，cgroup峰值105,652,224 B / 512MiB，无OOM；候选/拟合/encoder/ACT/GPU/新观察均为0。更强耦合的四行仍未在原预算内突破该实数模型的排除，说明旧四行耦合弱不是当前失败的唯一解释。详见 [原推导、源码与结果](top4_support_reachability/) 及 [独立审查](top4_support_reachability/INDEPENDENT_REVIEW_ZH.md)。
+
+### 全层放宽与固定选项均值
+
+预先固定允许第一层全部768行变化、继续保留原parent和原预算，ACT固定child并计费。全层v1的R1=0.04898182、R3=0.002082188，三角界与配对界均排除14/31，仍有17行未被该界排除。配对界最小间隔/上界比0.695548、最小剩余间隔−0.348311。它只说明当前充分界不能解决其余17行，尚无可行编辑或可修复证明；不得沿用原四行/top4的31/31结论。详见 [全层v1原始结果与独立审查](full_layer_reachability/)。
+
+单独冻结的 [weighted v2](weighted_full_layer_v2/) 保持全部输入、支持及预算。固定parent head项改为按 `||w⊙(a_j−a_y)||₂` 控制，变量head交叉项仍使用原不加权界；完整上界为 `R1*Cw+R3*||h_j−h_y||+R1*R3*Cu`。实际逐行重现v1的margin与上界，最大差均0；新界不大于旧界并排除31/31，最小比1.863912、最小剩余间隔0.075233。这不是梯度线性化，包含有限扰动交叉项。wall0.303秒、cgroup峰107,085,824 B / 512MiB，无OOM，无候选/拟合/模型前向。结论仍限定固定h1的F64实数模型求值，未证明全部native F32舍入，也不能移用到不同encoder输出。
+
+独立 [固定选项均值与行间变化诊断](option_state_anova/) 对每行七候选先中心化，再按32行分解经验均值与残差。child h3的固定均值能量占68.3662%，logits占67.6762%；均值argmax为类别0，20/32个原预测与它一致。parent及固定child特征换parent head的控制保留相同预测计数。经验均值包含平均状态、文本、位置和交互，没有识别纯文本因果或证明encoder失效。
+
+固定6×768 Helmert对比SVD的六个奇异值全部保留、条件数1745.7400。完全消除当前child h3经验均值对比所需的最小parent-head距离为0.1015233821，达到原head半径的48.7580倍；固定W1/ACT后的global相对距离下界0.00518927，也超过原0.0025门。只计算距离与残差，没有构造或评分投影head；它不是最小分类翻转成本。wall0.0292秒、cgroup峰54,214,656 B，0模型/encoder/ACT前向、拟合或新观察。原始历史数据暴露不变。
+
 ### 真实 Torch CPU 算子、预算与恢复复核
 
 随后冻结六个配置：原 parent、child，以及原 24 臂中的直接解和 normalized-SGD 平方目标 seed 0，各自保护开/关。使用部署源码中的实际 `RowLoRALinear` 双分支运算、Torch exact GELU 和 marker mask，在原缓存的 LayerNorm 输出后逐行执行 PRICE 路径，没有重新拟合或按结果选择 seed。
@@ -198,6 +218,10 @@ Rust 正式 guard 对不守恒候选走已有逆工件路径，检查原始全�
 
 针对原24臂已冻结的无保护直接候选，进一步准备了真实 `model.scorer.3.A` 的768项精确字节替换；部署中的目录暂存和 `h_weight_artifact_patch` 实际返回 Linux 平台前置拒绝。源文件未暂存，原生候选/恢复数量为0，操作后原child及原冻结候选完整SHA均未变。该 [真实平台拒绝包](native_checkpoint_artifact_chain/) 保留原回执，没有将先前Python恢复冒称原生恢复，也没有把未执行的旧字节负控标记通过。符合现有合同的Linux执行入口另行检查。
 
+随后通过只读检查定位到x230已有Linux release及其原隔离stdio配置，并在保持binary/config/workspace/state合同不变的条件下完成 [真实原生工件链](native_linux_checkpoint_artifact_chain/README_ZH.md)。768元素patch生成9,988 B文件，全SHA精确等于原冻结候选；使用真实artifact ID调用restore，全部字节与原child相同。一次预声明旧字节错误准确触发 `tensor element 0 does not match its exact expected bytes`，源与工件目录不变。内部wall约0.9065秒，正常EOF/exit0，后续7次独立完整SHA核对通过。
+
+该成功关闭同checkpoint的Rust原生文件编辑/恢复缺口，原Mac拒绝包保持冻结。实际完整binary源为`2d6af0fc`，其artifact/tensor组件与新`0d1ca654`相同；没有继承新版本CI或FirstPassageMass资格，也没有新增模型质量评估、生产激活或HIA全栈资格。完整 [独立审查](NATIVE_ARTIFACT_CHAIN_INDEPENDENT_REVIEW_ZH.md) 区分了这些范围。
+
 Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github.com/TrillionniumFoundation/hepta-runtime/tree/codex/wsp-first-passage-20261229-c072)。原提交 `e8ca503341bbd4224ba6e02b748084c570d1fad9` 的 GitHub CI 实际执行 all-features nextest：**3,019 运行、3,019 通过、46 跳过**，其中包含全部 5 项 First-Passage helper、13 项 guard 和 11 项 journal 测试。随后原 REA 映射检查发现源码记录过期，完整 job 因而失败，no-default nextest 与后续发布门未执行。此前 sparse 输入缺失和 4 GiB OOM 的尝试记录也保留。
 
 提交 `0d1ca654727a3f1cd9c2ae6bd33239bc0bd22dd3` 使用仓库原生成流程仅刷新 ledger 的两个源码记录和总摘要，共五行变化。原环境、探针、检查器、资格范围都未改变；原 229 项 open / 0 项 qualified 仍保持，严格 parity 门仍返回未闭合。轻量复核 29 项 ledger、9 项 capture 测试以及映射检查通过。该新源的完整 CI [run 52666158966](https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52666158966) 已触发，最终状态必须以独立终态回执为准，不能继承旧运行的通过状态。能力矩阵见固定提交中的 `docs/weight-runtime/WSP_CAPABILITY_AUDIT_20261229.md`。
@@ -229,6 +253,12 @@ Runtime 工作分支为 [`codex/wsp-first-passage-20261229-c072`](https://github
 针对有限期 J=E[X]−λCVaR₁₋α(−X)−κE[N]，固定父策略的最优 CVaR 阈值 η₀，可把目标写成终端效用 Uη 的上确界。若候选提高同一 η₀ 下的真实期望效用，则 J 不下降。在共同初始律和环境律、状态充分、期望可积的有限增广 MDP 中，性能差等于候选轨迹上父策略优势之和。
 
 这给出可执行的充分条件：用可信的优势误差界保留非负优势动作，再对真实访问分布和全部成本评价。它不能仅由旧行上的 Q 拟合分数获得。一般非线性递归 NDU 仍需要其 driver 单调性、状态闭合和比较原理。完整证明、真零空间编辑公式、浮点写回与事件边界见 [数学接口](MATHEMATICS_ZH.md)。
+
+### 既有递归比较与配对风险界
+
+补充只读核对了仓库已有有限DAG递归NDU安全编辑证明、含Z Euler的非单调反例及成对风险有限样本界。坐标保序的动作算子、固定目标/转移律/终值及覆盖新到达状态的非负parent优势，足以经逆序归纳保持全局值。该条件不能用旧状态Q的低MSE替代；只对generator的y变量证明单调也不足以覆盖Z依赖。
+
+原协议的三份Python科学源与结果SHA一致。原d41e766的recursive.rs和实现说明在固定e5c00fb字节未变，完整NDU规范的文献/工程迁移小节则有变化，真实diff保留。原192策略对、2268/6804 Q32对及729 Euler对均为参考算术，Rust/HIA执行0，本次重跑0。成对风险界要求独立world、精确条件PMF和预先固定的比较族，不能直接用于当前相关旧行情。详细来源、计数和条件见 [独立源码审计](ndu_existing_theory_source_audit/README_ZH.md)。
 
 ### 最新联合 HCSN 结果如何进入编辑预算
 
