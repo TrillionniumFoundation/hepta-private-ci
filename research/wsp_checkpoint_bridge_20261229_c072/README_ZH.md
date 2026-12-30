@@ -171,6 +171,8 @@ AlphaEdit 的最终更新有代数结构，但 [官方目标构造代码](https:
 
 三组公开入口随后在 HeptaRuntime 分配的 Colab CPU 上实际复验并收回：32 个准入控制、56 个原语案例、38 个 LoopedWSP 案例均完成，三段程序退出码均为 0，源码未变。Python 3.13.18 / NumPy 2.4.6 环境中的总 wall 为 25.4057 秒；公开复验未传输实际交易 checkpoint 或行情数据。原请求已达到 COLLECTED，所拥有的运行资源已释放。原始回执与逐值比较在 [云端目录](cloud_cpu/)。
 
+针对真实Laya完整前向，另完成 [云合同与readiness只读预检](laya_cloud_feasibility/FEASIBILITY_ZH.md)：固定公开base和tokenizer的LFS SHA及大小与pocket4相符，无须把它们当成私有大文件上传。现有Colab账户ready，但通用私有CPU600仍受4MiB工作文件限制；特定owned-encoder配方不能替换为Laya。普通Kaggle已有“公开下载＋小private manifest”的合同组合，但本次3/3配置账户均返回HTTP_ERROR，不能据此断言具体鉴权原因。此项未分配云资源、未传输权重/私有样本、未执行encoder；三条固定样本的设计已冻结，完整runner与可用执行环境另行核对。
+
 ## 5. 六个模块的修复对象
 
 | 模块 | 当前证据与下一项具体接口 |
