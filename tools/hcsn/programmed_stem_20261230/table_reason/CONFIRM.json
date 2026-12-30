@@ -1,0 +1,815 @@
+{
+ "authority": "DENY_ALL",
+ "columns": {
+  "arms": [
+   "generated",
+   "strict",
+   "approximate",
+   "accepted_new",
+   "gain_over_edit",
+   "loss_over_edit"
+  ],
+  "comparisons": [
+   "different_output",
+   "gain_to_clock",
+   "loss_to_clock"
+  ],
+  "roles": [
+   "routed",
+   "accepted",
+   "accepted_hit",
+   "gain_over_edit",
+   "loss_over_edit",
+   "accepted_filtered"
+  ]
+ },
+ "external_actions": 0,
+ "lock": "052cef9d46121c38e85d167257d07187462281437febe07daa942edb7383272f",
+ "partition": {
+  "content_overlap": 2,
+  "counts": {
+   "old_table": 4,
+   "old_wording": 13,
+   "repeated_wording": 5
+  },
+  "distinct_pairs": 3533,
+  "distinct_table_hashes": 1453,
+  "distinct_words": 3515,
+  "pair_indices": "2d2cc8304611e9852cd3e96b738025283728fe45f858ef7401d97d02d322b530",
+  "path_overlap": 0,
+  "word_indices": "2baf43368876d66be840f0d0b66d473f7cbf8113a55dcc625cb893bc81038a72"
+ },
+ "proposals": {
+  "alignment_calls": 486,
+  "answers": {
+   "clock": "099f6bb3e853f38833500093dda074944d2dcf5a765fc2cfaeb4e6a70ee8e0a1",
+   "direct": "6e5bb4ab0bc834f448e5b1ab5dc128a9c88bc66658de845b81dad640b4ee34c8",
+   "edit": "4df34ee95a26958a44e7b1e12292d98216df55ac8484b077fb46f7c1a3e84ad1",
+   "inverted": "e5192f9b68324f9074c473078e382bf98808495547d10a8ab9adbda5f2d2ab91",
+   "no_filters": "074f5a023c5de47dc66b8472fa19639e6a054cc1bf532ce844bbec784aac2881",
+   "no_theta": "099f6bb3e853f38833500093dda074944d2dcf5a765fc2cfaeb4e6a70ee8e0a1",
+   "parent": "afc69ba3fe602ccc1db75b46519859e6314fc6fadafdec7dfed9fa33d64a9e40",
+   "raw_filters": "1bc0d686afd5491af17d22cb9c1079c837f48f9895d5a5bb923f7af589d2190a",
+   "rollback": "099f6bb3e853f38833500093dda074944d2dcf5a765fc2cfaeb4e6a70ee8e0a1",
+   "static": "f11d4133ffbf8b5474e6e8acd5754f172ace969d35a4e7c4f57c916cb6787a0a",
+   "static_old": "5200aa7fce066683c30382d29f95ce770aa3df603f3929a5f213e1b1255a979a",
+   "wrong_filters": "417297d3de49478f4b5ae9caec96c8d2853a8aaff9ac35d277aad729d19ded67"
+  },
+  "base_calls": 515754,
+  "calls": [
+   422766,
+   422766,
+   422766
+  ],
+  "decisions": "9fb952d29d0e72cd55d541b13cba5dbaab06932a68e6f28ecc79626316e6ae7b",
+  "events": [
+   "2a09bb07695169b727c1338f45c247fc99892c03ca8c5dad49ced761499d0f35",
+   "6bbe24cf003cfeefd4f23c48cdb5f172a505f3ecd3e4f18a09752bfdc160b204",
+   "2a09bb07695169b727c1338f45c247fc99892c03ca8c5dad49ced761499d0f35"
+  ]
+ },
+ "results": {
+  "all": {
+   "arms": {
+    "clock": [
+     3257,
+     886,
+     916,
+     978,
+     415,
+     18
+    ],
+    "direct": [
+     3255,
+     823,
+     846,
+     904,
+     346,
+     12
+    ],
+    "edit": [
+     2976,
+     489,
+     503,
+     0,
+     0,
+     0
+    ],
+    "inverted": [
+     3256,
+     797,
+     822,
+     977,
+     331,
+     23
+    ],
+    "no_filters": [
+     3275,
+     881,
+     908,
+     999,
+     419,
+     27
+    ],
+    "no_theta": [
+     3257,
+     886,
+     916,
+     978,
+     415,
+     18
+    ],
+    "parent": [
+     2980,
+     487,
+     501,
+     0,
+     0,
+     2
+    ],
+    "raw_filters": [
+     3250,
+     817,
+     842,
+     836,
+     343,
+     15
+    ],
+    "rollback": [
+     3257,
+     886,
+     916,
+     978,
+     415,
+     18
+    ],
+    "static": [
+     3257,
+     885,
+     915,
+     978,
+     414,
+     18
+    ],
+    "static_old": [
+     2968,
+     487,
+     501,
+     0,
+     11,
+     13
+    ],
+    "wrong_filters": [
+     3200,
+     853,
+     880,
+     825,
+     380,
+     16
+    ]
+   },
+   "comparisons": {
+    "direct": [
+     305,
+     90,
+     27
+    ],
+    "inverted": [
+     305,
+     102,
+     13
+    ],
+    "no_filters": [
+     151,
+     35,
+     30
+    ],
+    "no_theta": [
+     0,
+     0,
+     0
+    ],
+    "raw_filters": [
+     148,
+     73,
+     4
+    ],
+    "rollback": [
+     0,
+     0,
+     0
+    ],
+    "static": [
+     2,
+     1,
+     0
+    ],
+    "wrong_filters": [
+     157,
+     37,
+     4
+    ]
+   },
+   "filtering": {
+    "attempts": 325,
+    "none_to_clock": [
+     35,
+     30
+    ],
+    "rotated_to_clock": [
+     37,
+     4
+    ],
+    "succeeded": 162,
+    "visible_changed": 151
+   },
+   "n": 3537,
+   "rejected": {
+    "ambiguous_anchor": 142,
+    "ambiguous_endpoint": 39,
+    "blank_cell": 10,
+    "count_question": 172,
+    "date_unit": 1,
+    "edge": 5,
+    "empty_filter": 21,
+    "missing_anchor": 11,
+    "missing_endpoint": 1,
+    "missing_key": 90,
+    "no_key": 64,
+    "no_trigger": 1934,
+    "rank": 6,
+    "scalar_extreme": 26,
+    "temporal_filter": 31,
+    "untyped_filter": 6
+   },
+   "roles": {
+    "difference": [
+     101,
+     49,
+     25,
+     24,
+     0,
+     1
+    ],
+    "first": [
+     270,
+     231,
+     104,
+     92,
+     10,
+     59
+    ],
+    "keep": [
+     1934,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": [
+     187,
+     179,
+     91,
+     84,
+     1,
+     34
+    ],
+    "max": [
+     384,
+     240,
+     78,
+     71,
+     3,
+     37
+    ],
+    "min": [
+     234,
+     114,
+     38,
+     36,
+     2,
+     22
+    ],
+    "next": [
+     242,
+     98,
+     72,
+     72,
+     0,
+     5
+    ],
+    "previous": [
+     185,
+     67,
+     37,
+     36,
+     2,
+     4
+    ]
+   },
+   "strict_progress": false
+  },
+  "novel_wording": {
+   "arms": {
+    "clock": [
+     3236,
+     873,
+     903,
+     967,
+     407,
+     18
+    ],
+    "direct": [
+     3234,
+     811,
+     834,
+     893,
+     339,
+     12
+    ],
+    "edit": [
+     2963,
+     484,
+     498,
+     0,
+     0,
+     0
+    ],
+    "inverted": [
+     3235,
+     784,
+     809,
+     966,
+     323,
+     23
+    ],
+    "no_filters": [
+     3254,
+     868,
+     895,
+     988,
+     411,
+     27
+    ],
+    "no_theta": [
+     3236,
+     873,
+     903,
+     967,
+     407,
+     18
+    ],
+    "parent": [
+     2967,
+     482,
+     496,
+     0,
+     0,
+     2
+    ],
+    "raw_filters": [
+     3229,
+     804,
+     829,
+     825,
+     335,
+     15
+    ],
+    "rollback": [
+     3236,
+     873,
+     903,
+     967,
+     407,
+     18
+    ],
+    "static": [
+     3236,
+     872,
+     902,
+     967,
+     406,
+     18
+    ],
+    "static_old": [
+     2955,
+     482,
+     496,
+     0,
+     11,
+     13
+    ],
+    "wrong_filters": [
+     3179,
+     840,
+     867,
+     814,
+     372,
+     16
+    ]
+   },
+   "comparisons": {
+    "direct": [
+     304,
+     89,
+     27
+    ],
+    "inverted": [
+     303,
+     102,
+     13
+    ],
+    "no_filters": [
+     151,
+     35,
+     30
+    ],
+    "no_theta": [
+     0,
+     0,
+     0
+    ],
+    "raw_filters": [
+     148,
+     73,
+     4
+    ],
+    "rollback": [
+     0,
+     0,
+     0
+    ],
+    "static": [
+     2,
+     1,
+     0
+    ],
+    "wrong_filters": [
+     157,
+     37,
+     4
+    ]
+   },
+   "filtering": {
+    "attempts": 325,
+    "none_to_clock": [
+     35,
+     30
+    ],
+    "rotated_to_clock": [
+     37,
+     4
+    ],
+    "succeeded": 162,
+    "visible_changed": 151
+   },
+   "n": 3515,
+   "rejected": {
+    "ambiguous_anchor": 142,
+    "ambiguous_endpoint": 39,
+    "blank_cell": 10,
+    "count_question": 172,
+    "date_unit": 1,
+    "edge": 5,
+    "empty_filter": 21,
+    "missing_anchor": 11,
+    "missing_endpoint": 1,
+    "missing_key": 90,
+    "no_key": 64,
+    "no_trigger": 1923,
+    "rank": 6,
+    "scalar_extreme": 26,
+    "temporal_filter": 31,
+    "untyped_filter": 6
+   },
+   "roles": {
+    "difference": [
+     101,
+     49,
+     25,
+     24,
+     0,
+     1
+    ],
+    "first": [
+     266,
+     227,
+     100,
+     88,
+     10,
+     59
+    ],
+    "keep": [
+     1923,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": [
+     182,
+     174,
+     87,
+     80,
+     1,
+     34
+    ],
+    "max": [
+     382,
+     238,
+     78,
+     71,
+     3,
+     37
+    ],
+    "min": [
+     234,
+     114,
+     38,
+     36,
+     2,
+     22
+    ],
+    "next": [
+     242,
+     98,
+     72,
+     72,
+     0,
+     5
+    ],
+    "previous": [
+     185,
+     67,
+     37,
+     36,
+     2,
+     4
+    ]
+   },
+   "strict_progress": false
+  },
+  "unseen_deduplicated": {
+   "arms": {
+    "clock": [
+     3253,
+     885,
+     915,
+     977,
+     415,
+     18
+    ],
+    "direct": [
+     3251,
+     822,
+     845,
+     903,
+     346,
+     12
+    ],
+    "edit": [
+     2972,
+     488,
+     502,
+     0,
+     0,
+     0
+    ],
+    "inverted": [
+     3252,
+     796,
+     821,
+     976,
+     331,
+     23
+    ],
+    "no_filters": [
+     3271,
+     880,
+     907,
+     998,
+     419,
+     27
+    ],
+    "no_theta": [
+     3253,
+     885,
+     915,
+     977,
+     415,
+     18
+    ],
+    "parent": [
+     2976,
+     486,
+     500,
+     0,
+     0,
+     2
+    ],
+    "raw_filters": [
+     3246,
+     816,
+     841,
+     835,
+     343,
+     15
+    ],
+    "rollback": [
+     3253,
+     885,
+     915,
+     977,
+     415,
+     18
+    ],
+    "static": [
+     3253,
+     884,
+     914,
+     977,
+     414,
+     18
+    ],
+    "static_old": [
+     2964,
+     486,
+     500,
+     0,
+     11,
+     13
+    ],
+    "wrong_filters": [
+     3196,
+     852,
+     879,
+     824,
+     380,
+     16
+    ]
+   },
+   "comparisons": {
+    "direct": [
+     305,
+     90,
+     27
+    ],
+    "inverted": [
+     304,
+     102,
+     13
+    ],
+    "no_filters": [
+     151,
+     35,
+     30
+    ],
+    "no_theta": [
+     0,
+     0,
+     0
+    ],
+    "raw_filters": [
+     148,
+     73,
+     4
+    ],
+    "rollback": [
+     0,
+     0,
+     0
+    ],
+    "static": [
+     2,
+     1,
+     0
+    ],
+    "wrong_filters": [
+     157,
+     37,
+     4
+    ]
+   },
+   "filtering": {
+    "attempts": 325,
+    "none_to_clock": [
+     35,
+     30
+    ],
+    "rotated_to_clock": [
+     37,
+     4
+    ],
+    "succeeded": 162,
+    "visible_changed": 151
+   },
+   "n": 3533,
+   "rejected": {
+    "ambiguous_anchor": 142,
+    "ambiguous_endpoint": 39,
+    "blank_cell": 10,
+    "count_question": 172,
+    "date_unit": 1,
+    "edge": 5,
+    "empty_filter": 21,
+    "missing_anchor": 11,
+    "missing_endpoint": 1,
+    "missing_key": 90,
+    "no_key": 64,
+    "no_trigger": 1931,
+    "rank": 6,
+    "scalar_extreme": 26,
+    "temporal_filter": 31,
+    "untyped_filter": 6
+   },
+   "roles": {
+    "difference": [
+     101,
+     49,
+     25,
+     24,
+     0,
+     1
+    ],
+    "first": [
+     270,
+     231,
+     104,
+     92,
+     10,
+     59
+    ],
+    "keep": [
+     1931,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": [
+     187,
+     179,
+     91,
+     84,
+     1,
+     34
+    ],
+    "max": [
+     383,
+     239,
+     78,
+     71,
+     3,
+     37
+    ],
+    "min": [
+     234,
+     114,
+     38,
+     36,
+     2,
+     22
+    ],
+    "next": [
+     242,
+     98,
+     72,
+     72,
+     0,
+     5
+    ],
+    "previous": [
+     185,
+     67,
+     37,
+     36,
+     2,
+     4
+    ]
+   },
+   "strict_progress": false
+  }
+ },
+ "schema": "hepta.table_reason.v1",
+ "source": {
+  "archive": "e96b3957ce20c4aa619a1863cfd09cbc803fea0380b102e092b9ce1d215c8b84",
+  "n": 3537,
+  "question_digest": "b80201154c2e50bd0ff26bf10d7be33c726e1f3e4f254d779719de15521d1aae",
+  "split": "pristine-seen-tables",
+  "table_digest": "19ff233d7bde3234a2ded8c1346a26e2d267dd50cc945b24538adbc5133fd937",
+  "tables": 1455
+ },
+ "sql_execution": false,
+ "targets": {
+  "tagged_digest": "4b03d5861ccf5fbcf128d1d8cc87d48a83805465f031c09e563a26f66ad00210",
+  "tagged_raw_differences": 0
+ },
+ "tests": {
+  "answer": 13,
+  "finite": 12,
+  "relations": 19
+ }
+}

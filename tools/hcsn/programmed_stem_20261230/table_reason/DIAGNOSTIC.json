@@ -1,0 +1,331 @@
+{
+ "authority": "DENY_ALL",
+ "columns": {
+  "arms": [
+   "generated",
+   "strict",
+   "approximate",
+   "accepted_new",
+   "gain_over_edit",
+   "loss_over_edit"
+  ],
+  "comparisons": [
+   "different_output",
+   "gain_to_clock",
+   "loss_to_clock"
+  ],
+  "roles": [
+   "routed",
+   "accepted",
+   "accepted_hit",
+   "gain_over_edit",
+   "loss_over_edit",
+   "accepted_filtered"
+  ]
+ },
+ "external_actions": 0,
+ "lock": "052cef9d46121c38e85d167257d07187462281437febe07daa942edb7383272f",
+ "partition": {
+  "content_overlap": 0,
+  "counts": {
+   "repeated_pair": 1,
+   "repeated_wording": 10
+  },
+  "distinct_pairs": 4343,
+  "distinct_table_hashes": 421,
+  "distinct_words": 4333,
+  "pair_indices": "eb862612d184e3e20fe6ca24cb96c849fe05bd5db3bdf29e2dc410840146d877",
+  "path_overlap": 0,
+  "word_indices": "9e38834e00bbf80955386194928707e09fbf995d6d64a1d19190e1d1279a91c3"
+ },
+ "proposals": {
+  "alignment_calls": 486,
+  "answers": {
+   "clock": "5703aaa3f874979bf1121b613c93c604fbc900cad81883acd38c4b06e844e902",
+   "direct": "7947642728b961216b019230535ec2ff109ec009896ae74a82485998e88418ed",
+   "edit": "0ac8103abff8ba0cd020034654fbb1bcb6ed5ed8c5a75b4bd02df443374b5202",
+   "inverted": "2404eb4d3d2cbdb6dcf12868c1b7401bae34304787be275e7692d45af1bf5801",
+   "no_filters": "413c36a9af0a4c6edc53ff230ccc91abbe004b404ea142123605e2992de10d0b",
+   "no_theta": "5703aaa3f874979bf1121b613c93c604fbc900cad81883acd38c4b06e844e902",
+   "parent": "5503521a03f06696962a27d68146da7e6e0a3a236f536fa0ec7941c3ebf17263",
+   "raw_filters": "6b9b82e6dbac1c74a76f7ba6f3394e76aed89109511d5b757fc89e05f2ba4cce",
+   "rollback": "5703aaa3f874979bf1121b613c93c604fbc900cad81883acd38c4b06e844e902",
+   "static": "8d67a9eeba7d778e3145c38d72f15a12a8392eacb9e13caed81ef140e87731ee",
+   "static_old": "899cb68d81d8d4a87cd15c85bd6b369ad3852046e687d2478227aae4927d33ee",
+   "wrong_filters": "f4bf08fe7d01bcfeab5fc0144ad35af08a9a69775457f347aa7d1e64a2fd5adc"
+  },
+  "base_calls": 488538,
+  "calls": [
+   393984,
+   393984,
+   393984
+  ],
+  "decisions": "2ee1d7d6f322624c077fef8ff6a9b1676d1f64d6499d6ded4c07db8f0161c04f",
+  "events": [
+   "2a09bb07695169b727c1338f45c247fc99892c03ca8c5dad49ced761499d0f35",
+   "6bbe24cf003cfeefd4f23c48cdb5f172a505f3ecd3e4f18a09752bfdc160b204",
+   "2a09bb07695169b727c1338f45c247fc99892c03ca8c5dad49ced761499d0f35"
+  ]
+ },
+ "results": {
+  "all": {
+   "arms": {
+    "clock": [
+     4064,
+     1101,
+     1138,
+     1153,
+     488,
+     22
+    ],
+    "direct": [
+     4055,
+     1018,
+     1049,
+     1081,
+     397,
+     14
+    ],
+    "edit": [
+     3788,
+     635,
+     640,
+     0,
+     0,
+     0
+    ],
+    "inverted": [
+     4068,
+     1025,
+     1056,
+     1156,
+     414,
+     24
+    ],
+    "no_filters": [
+     4074,
+     1072,
+     1109,
+     1166,
+     475,
+     38
+    ],
+    "no_theta": [
+     4064,
+     1101,
+     1138,
+     1153,
+     488,
+     22
+    ],
+    "parent": [
+     3795,
+     634,
+     639,
+     0,
+     0,
+     1
+    ],
+    "raw_filters": [
+     4055,
+     1011,
+     1040,
+     977,
+     388,
+     12
+    ],
+    "rollback": [
+     4064,
+     1101,
+     1138,
+     1153,
+     488,
+     22
+    ],
+    "static": [
+     4064,
+     1099,
+     1136,
+     1153,
+     486,
+     22
+    ],
+    "static_old": [
+     3784,
+     643,
+     648,
+     0,
+     17,
+     9
+    ],
+    "wrong_filters": [
+     4007,
+     1058,
+     1091,
+     982,
+     443,
+     20
+    ]
+   },
+   "comparisons": {
+    "direct": [
+     313,
+     110,
+     27
+    ],
+    "inverted": [
+     366,
+     108,
+     32
+    ],
+    "no_filters": [
+     160,
+     46,
+     17
+    ],
+    "no_theta": [
+     0,
+     0,
+     0
+    ],
+    "raw_filters": [
+     180,
+     101,
+     11
+    ],
+    "rollback": [
+     0,
+     0,
+     0
+    ],
+    "static": [
+     2,
+     2,
+     0
+    ],
+    "wrong_filters": [
+     178,
+     46,
+     3
+    ]
+   },
+   "filtering": {
+    "attempts": 389,
+    "none_to_clock": [
+     46,
+     17
+    ],
+    "rotated_to_clock": [
+     46,
+     3
+    ],
+    "succeeded": 183,
+    "visible_changed": 160
+   },
+   "n": 4344,
+   "rejected": {
+    "ambiguous_anchor": 160,
+    "ambiguous_endpoint": 68,
+    "blank_cell": 15,
+    "count_question": 198,
+    "date_unit": 2,
+    "edge": 7,
+    "empty_filter": 14,
+    "missing_anchor": 10,
+    "missing_key": 88,
+    "no_key": 85,
+    "no_trigger": 2453,
+    "rank": 5,
+    "scalar_extreme": 45,
+    "temporal_filter": 36,
+    "untyped_filter": 5
+   },
+   "roles": {
+    "difference": [
+     135,
+     46,
+     26,
+     25,
+     2,
+     0
+    ],
+    "first": [
+     345,
+     298,
+     142,
+     122,
+     10,
+     69
+    ],
+    "keep": [
+     2453,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": [
+     209,
+     195,
+     95,
+     87,
+     3,
+     43
+    ],
+    "max": [
+     464,
+     291,
+     97,
+     90,
+     2,
+     37
+    ],
+    "min": [
+     254,
+     126,
+     31,
+     28,
+     2,
+     26
+    ],
+    "next": [
+     274,
+     127,
+     89,
+     88,
+     3,
+     5
+    ],
+    "previous": [
+     210,
+     70,
+     48,
+     48,
+     0,
+     3
+    ]
+   },
+   "strict_progress": false
+  }
+ },
+ "schema": "hepta.table_reason.v1",
+ "source": {
+  "archive": "e96b3957ce20c4aa619a1863cfd09cbc803fea0380b102e092b9ce1d215c8b84",
+  "n": 4344,
+  "question_digest": "df232f69e78e5b7b61b9aa62efcaa01c75697a7411fd80348cf55107ad9fbdcd",
+  "split": "pristine-unseen-tables",
+  "table_digest": "9018cc7053afa5631ddb3567dd6e89e193ee7651fb87c6d27fe5e3390a73bc80",
+  "tables": 421
+ },
+ "sql_execution": false,
+ "targets": {
+  "tagged_digest": "371953b2a9fac16036c9b25de5b5f7f02a15c1f01246f197854e9d73b826b15c",
+  "tagged_raw_differences": 0
+ },
+ "tests": {
+  "answer": 13,
+  "finite": 12,
+  "relations": 19
+ }
+}
