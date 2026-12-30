@@ -1,0 +1,66 @@
+{
+  "name": "Hepta asynchronous Cell circuit admission controls",
+  "on": {
+    "push": {
+      "branches": [
+        "research/decentralized-cell-continual-20261229-b949"
+      ],
+      "paths": [
+        ".github/workflows/hepta-async-cell-circuit-controls.yml",
+        "research/decentralized_cell_continual_20261229_b949/diagnostics/async_circuit_admission_20261230/SOURCE_MANIFEST.json",
+        "research/decentralized_cell_continual_20261229_b949/diagnostics/async_circuit_admission_20261230/run_frozen_controls.py"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "hepta-async-cell-circuit-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "qualify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 8,
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SOURCE_SHA": "${{ github.sha }}"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact frozen source",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "sparse-checkout": "research/decentralized_cell_continual_20261229_b949/diagnostics/async_circuit_admission_20261230"
+          }
+        },
+        {
+          "name": "Run bounded exact controls and retain all outcomes",
+          "shell": "bash",
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\"\ngit diff --exit-code\npython3 --version\npython3 -B research/decentralized_cell_continual_20261229_b949/diagnostics/async_circuit_admission_20261230/run_frozen_controls.py --output \"$RUNNER_TEMP/async-cell-circuit-controls\" --source-commit \"$SOURCE_SHA\""
+        },
+        {
+          "name": "Retain raw original control outputs",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "async-cell-circuit-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/async-cell-circuit-controls/",
+            "if-no-files-found": "error",
+            "retention-days": 30
+          }
+        },
+        {
+          "name": "Confirm unchanged source",
+          "if": "always()",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit diff --exit-code\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\""
+        }
+      ]
+    }
+  }
+}
