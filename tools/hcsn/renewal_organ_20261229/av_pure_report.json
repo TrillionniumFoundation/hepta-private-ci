@@ -1,0 +1,555 @@
+{
+  "after_one": {
+    "after": {
+      "exact_echo_no_journal_change": true,
+      "observed_forwards": 2,
+      "observer": {
+        "calls": 1,
+        "drive": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16777216,
+          0
+        ],
+        "observer_inference_us": 224,
+        "observer_wait_us": 126816
+      },
+      "post_cost": {
+        "committed": true,
+        "completed": [
+          1,
+          2
+        ],
+        "confirmed_macs": 63,
+        "issued": 2,
+        "last_infer_us": 225,
+        "last_wait_us": 256753,
+        "max_duplicate": 1,
+        "op": "pitch-1",
+        "reserve_macs": 126,
+        "unknown": 1
+      },
+      "post_state": {
+        "at_micros": 4000000,
+        "checkpoint": "eb3e5e3fee79eda58ca77e12dfc5a2b21eacf97e9bb39e1d4843915ab4e093e0",
+        "revision": 1,
+        "sequence": 1,
+        "trace_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16777216,
+          0
+        ],
+        "trace_q61": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2305843009213693952",
+          "0"
+        ]
+      },
+      "pre_cost": {
+        "committed": false,
+        "completed": [
+          0,
+          1
+        ],
+        "confirmed_macs": 0,
+        "issued": 1,
+        "last_infer_us": null,
+        "last_wait_us": null,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 1
+      },
+      "rejected": {
+        "commit": "InferencePending",
+        "different_committed_request": "OperationConflict",
+        "generation": "JournalCorrupt",
+        "head": "JournalCorrupt",
+        "late": "DeadlineExceeded",
+        "legacy": "OperationConflict",
+        "operation": "OperationConflict",
+        "readback": "UnmeasuredQueueCost",
+        "regress": "OperationConflict",
+        "source": "OperationConflict",
+        "stale_hold": "DeadlineExceeded",
+        "stop": "OperationConflict",
+        "wrong_map": "ModelBindingMismatch"
+      }
+    },
+    "before": {
+      "exact_echo_no_journal_change": true,
+      "observed_forwards": 1,
+      "observer": {
+        "calls": 0
+      },
+      "post_cost": {
+        "committed": true,
+        "completed": [
+          1,
+          2
+        ],
+        "confirmed_macs": 63,
+        "issued": 2,
+        "last_infer_us": 329,
+        "last_wait_us": 465973,
+        "max_duplicate": 1,
+        "op": "pitch-1",
+        "reserve_macs": 126,
+        "unknown": 1
+      },
+      "post_state": {
+        "at_micros": 4000000,
+        "checkpoint": "eb3e5e3fee79eda58ca77e12dfc5a2b21eacf97e9bb39e1d4843915ab4e093e0",
+        "revision": 1,
+        "sequence": 1,
+        "trace_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16777216,
+          0
+        ],
+        "trace_q61": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2305843009213693952",
+          "0"
+        ]
+      },
+      "pre_cost": {
+        "committed": false,
+        "completed": [
+          0,
+          1
+        ],
+        "confirmed_macs": 0,
+        "issued": 1,
+        "last_infer_us": null,
+        "last_wait_us": null,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 1
+      },
+      "rejected": {
+        "commit": "InferencePending",
+        "different_committed_request": "OperationConflict",
+        "generation": "JournalCorrupt",
+        "head": "JournalCorrupt",
+        "late": "DeadlineExceeded",
+        "legacy": "OperationConflict",
+        "operation": "OperationConflict",
+        "readback": "UnmeasuredQueueCost",
+        "regress": "OperationConflict",
+        "source": "OperationConflict",
+        "stale_hold": "DeadlineExceeded",
+        "stop": "OperationConflict",
+        "wrong_map": "ModelBindingMismatch"
+      }
+    }
+  },
+  "baseline": {
+    "candidates": [
+      "play",
+      "pause",
+      "next",
+      "previous",
+      "minus",
+      "stop",
+      "plus"
+    ],
+    "confirmed_macs": 441,
+    "events": 7,
+    "observed_forwards": 7,
+    "observed_macs": 441,
+    "reserved_macs": 441,
+    "trajectory_sha256": "e59192fd9e8f1fcd8b9fe730a10b8bbacf10d53b997c04799189aebd3ced29c7"
+  },
+  "competition": {
+    "busy": 5,
+    "contenders": 6,
+    "cost": {
+      "committed": true,
+      "completed": [
+        1,
+        2
+      ],
+      "confirmed_macs": 63,
+      "issued": 2,
+      "last_infer_us": 354,
+      "last_wait_us": 363270,
+      "max_duplicate": 1,
+      "op": "pitch-1",
+      "reserve_macs": 126,
+      "unknown": 1
+    },
+    "echoes": 0,
+    "new_commits": 1,
+    "observed_forwards_before": 1,
+    "observed_forwards_during": 1,
+    "while_locked": "Busy"
+  },
+  "durable": {
+    "commit": {
+      "cost": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 360,
+        "last_wait_us": 195817,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "exact_echo": true,
+      "recovery_head_calls": 0,
+      "rejected": {
+        "force": "InferenceNotAdmitted",
+        "readback": "InferenceNotAdmitted",
+        "stop": "InferenceNotAdmitted",
+        "wrong_map": "InferenceNotAdmitted"
+      },
+      "state": {
+        "at_micros": 4000000,
+        "checkpoint": "eb3e5e3fee79eda58ca77e12dfc5a2b21eacf97e9bb39e1d4843915ab4e093e0",
+        "revision": 1,
+        "sequence": 1,
+        "trace_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16777216,
+          0
+        ],
+        "trace_q61": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2305843009213693952",
+          "0"
+        ]
+      }
+    },
+    "result": {
+      "cost": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 292,
+        "last_wait_us": 183651,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "exact_echo": false,
+      "recovery_head_calls": 0,
+      "rejected": {
+        "before_finish": "DeadlineExceeded",
+        "changed_source": "OperationConflict",
+        "force": "OperationConflict",
+        "readback": "UnmeasuredQueueCost",
+        "stop": "OperationConflict",
+        "wrong_map": "ModelBindingMismatch"
+      },
+      "state": {
+        "at_micros": 4000000,
+        "checkpoint": "eb3e5e3fee79eda58ca77e12dfc5a2b21eacf97e9bb39e1d4843915ab4e093e0",
+        "revision": 1,
+        "sequence": 1,
+        "trace_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16777216,
+          0
+        ],
+        "trace_q61": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2305843009213693952",
+          "0"
+        ]
+      }
+    }
+  },
+  "exhausted": {
+    "after": {
+      "cost": {
+        "committed": false,
+        "completed": [
+          0,
+          3
+        ],
+        "confirmed_macs": 0,
+        "issued": 3,
+        "last_infer_us": null,
+        "last_wait_us": null,
+        "max_duplicate": 2,
+        "op": "pitch-1",
+        "reserve_macs": 189,
+        "unknown": 3
+      },
+      "observed_forwards": 3,
+      "refused_fourth": "CapacityExceeded"
+    },
+    "before": {
+      "cost": {
+        "committed": false,
+        "completed": [
+          0,
+          3
+        ],
+        "confirmed_macs": 0,
+        "issued": 3,
+        "last_infer_us": null,
+        "last_wait_us": null,
+        "max_duplicate": 2,
+        "op": "pitch-1",
+        "reserve_macs": 189,
+        "unknown": 3
+      },
+      "observed_forwards": 0,
+      "refused_fourth": "CapacityExceeded"
+    }
+  },
+  "first_prefix": {
+    "av-pure-v1.journal": {
+      "sha256": "52bdff5e83ebd10689af0be4c4230829390f8f6421172e68b8c8764123cb8365",
+      "size": 779
+    },
+    "av-pure-v1.witness": {
+      "sha256": "ff3ebf87871daf5f4fc40b0e6212c1285fc897a67c4b484fc62b172e459cc6ae",
+      "size": 336
+    }
+  },
+  "first_prefix_equal": true,
+  "lost_ack": {
+    "commit": {
+      "caller_observed": {
+        "calls": 1,
+        "error": "CommitUncertain",
+        "lose_ack": 4,
+        "ok": false
+      },
+      "post": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 437,
+        "last_wait_us": 255432,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "recovered_before_retry": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 437,
+        "last_wait_us": 255432,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "retry_evaluations": 0
+    },
+    "issue": {
+      "caller_observed": {
+        "calls": 0,
+        "error": "CommitUncertain",
+        "lose_ack": 2,
+        "ok": false
+      },
+      "post": {
+        "committed": true,
+        "completed": [
+          1,
+          2
+        ],
+        "confirmed_macs": 63,
+        "issued": 2,
+        "last_infer_us": 233,
+        "last_wait_us": 372028,
+        "max_duplicate": 1,
+        "op": "pitch-1",
+        "reserve_macs": 126,
+        "unknown": 1
+      },
+      "recovered_before_retry": {
+        "committed": false,
+        "completed": [
+          0,
+          1
+        ],
+        "confirmed_macs": 0,
+        "issued": 1,
+        "last_infer_us": null,
+        "last_wait_us": null,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 1
+      },
+      "retry_evaluations": 1
+    },
+    "result": {
+      "caller_observed": {
+        "calls": 1,
+        "error": "CommitUncertain",
+        "lose_ack": 3,
+        "ok": false
+      },
+      "post": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 346,
+        "last_wait_us": 203174,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "recovered_before_retry": {
+        "committed": false,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 346,
+        "last_wait_us": 203174,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "retry_evaluations": 0
+    },
+    "tight_capacity": "CapacityExceeded"
+  },
+  "mechanism": "SIGKILL own child after flushed observer barrier; restart from journal and witness",
+  "negative": {
+    "grant_missing_history": "AcknowledgedHistoryMissing",
+    "grant_missing_witness": "CommitUncertain",
+    "late_durable": {
+      "cost": {
+        "committed": true,
+        "completed": [
+          1,
+          1
+        ],
+        "confirmed_macs": 63,
+        "issued": 1,
+        "last_infer_us": 414,
+        "last_wait_us": 260054,
+        "max_duplicate": 0,
+        "op": "pitch-1",
+        "reserve_macs": 63,
+        "unknown": 0
+      },
+      "decision": "abstain"
+    },
+    "legacy": {
+      "commit_error": "OperationConflict",
+      "original_error": "DeadlineExceeded",
+      "retry_error": "OperationConflict"
+    },
+    "result_missing_history": "AcknowledgedHistoryMissing",
+    "result_missing_witness": "CommitUncertain",
+    "stop": {
+      "commit_error": "OperationConflict",
+      "original_error": null,
+      "retry_error": "OperationConflict"
+    }
+  },
+  "restarting": {
+    "candidates": [
+      "play",
+      "pause",
+      "next",
+      "previous",
+      "minus",
+      "stop",
+      "plus"
+    ],
+    "confirmed_macs": 441,
+    "events": 7,
+    "observed_forwards": 9,
+    "observed_macs": 567,
+    "reserved_macs": 693,
+    "trajectory_sha256": "e59192fd9e8f1fcd8b9fe730a10b8bbacf10d53b997c04799189aebd3ced29c7"
+  },
+  "scope": "pure-pitch-v1 offline numerical profile only; no effects, no monetary billing",
+  "third_prefix": {
+    "av-pure-v1.journal": {
+      "sha256": "ba9626a806c69b1046f5b6cc761c911902cea0e4aaf3322f976e10c019a0be1d",
+      "size": 965
+    },
+    "av-pure-v1.witness": {
+      "sha256": "85d8cdbb18ca27fbb85655e252a1958b3dfdc69e38f72ba437de90bbf569745f",
+      "size": 560
+    }
+  },
+  "three_prefixes_equal": true,
+  "trajectory_equal": true
+}
