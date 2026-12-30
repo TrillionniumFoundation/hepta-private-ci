@@ -30,7 +30,7 @@ fn target(entries: &[(&str, f64)]) -> FrozenJointEntropicTargetV1 {
     FrozenJointEntropicTargetV1::new(
         id("target"),
         Digest32::of_bytes(b"net-reward-contract"),
-        1.0,
+        /*eta*/ 1.0,
         entries
             .iter()
             .map(|(successor, value)| (id(successor), *value))
@@ -61,7 +61,10 @@ fn fixture() -> (
 fn complete_table_matches_individual_estimates_and_repeated_identity() {
     let (fitted_model, frozen_target, actions) = fixture();
     let state = id("state");
-    let (control, _) = WorkControlV1::new(60_000, 12).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 12,
+    )
+    .unwrap();
     let expected: Vec<_> = actions
         .iter()
         .map(|action| {
@@ -108,7 +111,10 @@ fn complete_table_matches_individual_estimates_and_repeated_identity() {
 fn whole_table_rejects_budget_that_each_individual_action_passes() {
     let (fitted_model, frozen_target, actions) = fixture();
     let state = id("state");
-    let (control, _) = WorkControlV1::new(60_000, 6).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
+    )
+    .unwrap();
     for action in &actions {
         evaluate_joint_entropic_controlled_v1(
             &fitted_model,
@@ -146,7 +152,10 @@ fn action_bounds_reject_empty_duplicates_and_overflow_but_accept_sixty_four() {
     let fitted_model = model(&rows);
     let frozen_target = target(&[("low", 0.0)]);
     let state = id("state");
-    let (control, _) = WorkControlV1::new(60_000, 192).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 192,
+    )
+    .unwrap();
     for (invalid_actions, expected_error) in [
         (Vec::new(), JointActionTableError::EmptyActions),
         (
@@ -184,7 +193,10 @@ fn action_bounds_reject_empty_duplicates_and_overflow_but_accept_sixty_four() {
 fn unsupported_second_action_rejects_the_entire_table() {
     let (fitted_model, frozen_target, actions) = fixture();
     let requested = [actions[0].clone(), id("unsupported")];
-    let (control, _) = WorkControlV1::new(60_000, 12).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 12,
+    )
+    .unwrap();
     assert_eq!(
         evaluate_joint_action_table_controlled_v1(
             &fitted_model,
@@ -205,7 +217,10 @@ fn missing_second_continuation_rejects_a_valid_first_estimate() {
     let frozen_target = target(&[("known", 0.25)]);
     let actions = [id("first"), id("second")];
     let state = id("state");
-    let (control, _) = WorkControlV1::new(60_000, 6).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
+    )
+    .unwrap();
     evaluate_joint_entropic_controlled_v1(
         &fitted_model,
         &state,
@@ -231,7 +246,10 @@ fn missing_second_continuation_rejects_a_valid_first_estimate() {
 #[test]
 fn cancelled_control_rejects_the_whole_table() {
     let (fitted_model, frozen_target, actions) = fixture();
-    let (control, cancellation) = WorkControlV1::new(60_000, 12).unwrap();
+    let (control, cancellation) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 12,
+    )
+    .unwrap();
     cancellation.cancel();
     assert_eq!(
         evaluate_joint_action_table_controlled_v1(
@@ -251,7 +269,10 @@ fn cancelled_control_rejects_the_whole_table() {
 fn input_order_is_preserved_and_changes_table_identity() {
     let (fitted_model, frozen_target, mut actions) = fixture();
     let state = id("state");
-    let (control, _) = WorkControlV1::new(60_000, 12).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 12,
+    )
+    .unwrap();
     let original = evaluate_joint_action_table_controlled_v1(
         &fitted_model,
         &state,

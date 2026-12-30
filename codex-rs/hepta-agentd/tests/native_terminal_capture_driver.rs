@@ -6,11 +6,13 @@ use std::future::poll_fn;
 use std::pin::pin;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 use std::time::Duration;
 
 use codex_hepta_agentd::*;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_worker_host::native_app_server::NativeLearningCaptureV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeTerminalLearningV1;
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_types::Digest32;
@@ -29,7 +31,20 @@ mod observer;
 mod owners;
 use host::DriverHost;
 use observer::Observer;
-use observer::ObserverMode;
+
+fn learning_for(
+    host: &DriverHost,
+    observer: Arc<Observer>,
+    timeout: Duration,
+) -> TestResult<NativeTerminalLearningV1> {
+    NativeTerminalLearningV1::new(
+        host.handle.clone(),
+        host.policy.clone(),
+        host.original.clone(),
+        observer,
+        timeout,
+    )
+}
 
 async fn mount_response(server: &wiremock::MockServer, label: &str) -> responses::ResponseMock {
     responses::mount_sse_once(
@@ -53,31 +68,38 @@ async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply()
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first_mock = mount_response(&server, "capture-first").await;
-    let mut host = DriverHost::start(&server.uri()).await?;
+    let (mut host, identity, registry) = DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("capture fixture startup: {error}"))?;
     let mut control = DurableInferenceControl::open(host.root.path().join("native.journal"), 8)?;
-    let observer = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
-    let learning = host.learning(Arc::clone(&observer), Duration::from_secs(5))?;
+    let observer = Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
+    let learning = learning_for(&host, Arc::clone(&observer), Duration::from_secs(5))?;
     let owner_client = AgentdClient::new(
-        host.identity.control_socket.clone(),
-        host.identity.agent_id.clone(),
-        host.identity.spawn_generation,
+        identity.control_socket.clone(),
+        identity.agent_id.clone(),
+        identity.spawn_generation,
     )?;
     let initial_run = owner_client
         .run_status(host.intelligence.run_id.clone())
         .await?
         .ok_or("missing admitted run")?;
-    assert_eq!(host.identity.spawn_generation, 1);
+    assert_eq!(identity.spawn_generation, 1);
     assert_eq!(
         initial_run.generation, 2,
         "Running generation differs from the control spawn"
     );
+    // An unauthenticated handoff retains its reservation. Keep that negative
+    // probe in its own one-slot journal instead of borrowing the positive slot.
+    let mut stale_control =
+        DurableInferenceControl::open(host.root.path().join("stale-native.journal"), 8)?;
     let mut stale = host.request();
     stale.admission.request_id.push_str(".stale-fence");
     stale.intelligence.expected_revision += 1;
+    let stale_request_id = stale.admission.request_id.clone();
     let stale_error = match host
         .driver
         .run_intelligence_with_learning(
-            &mut control,
+            &mut stale_control,
             stale,
             Some(&learning),
             &CancellationToken::new(),
@@ -105,7 +127,21 @@ async fn run_fixture() -> TestResult<()> {
         "stale handoff must stop before the physical model"
     );
 
+    let stale_record = stale_control
+        .native_record(&stale_request_id)
+        .ok_or("stale handoff must retain its reservation")?
+        .clone();
+    assert_eq!(
+        stale_record.state,
+        codex_hepta_infer_core::durable_control::native::NativeReservationState::Reserved
+    );
+    assert!(stale_record.owner_binding.is_none());
+    assert!(stale_record.dispatch.is_none());
+    assert!(stale_record.observation.is_none());
+    assert!(stale_record.pre_dispatch_stop.is_none());
+    assert!(control.native_record(&stale_request_id).is_none());
     let request_id = host.request().admission.request_id;
+    assert!(control.native_record(&request_id).is_none());
     let result = host
         .driver
         .run_intelligence_with_learning(
@@ -114,7 +150,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first physical capture: {error}"))?;
     assert!(result.output.succeeded());
     assert!(
         result
@@ -156,7 +193,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable record")
+            .ok_or("missing durable record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -170,15 +207,16 @@ async fn run_fixture() -> TestResult<()> {
             None,
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay without learning: {error}"))?;
     assert_eq!(absent.output, result.output);
     assert!(matches!(
         absent.capture,
         NativeLearningCaptureV1::Refused { .. }
     ));
 
-    let hanging = Observer::new(Arc::clone(&host.signing), ObserverMode::NeverReturns);
-    let bounded = host.learning(Arc::clone(&hanging), Duration::from_millis(500))?;
+    let hanging = Observer::new(Arc::clone(&host.signing), Poll::Pending);
+    let bounded = learning_for(&host, Arc::clone(&hanging), Duration::from_millis(500))?;
     let bounded_result = host
         .driver
         .run_intelligence_with_learning(
@@ -187,7 +225,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&bounded),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("capture replay with bounded observer: {error}"))?;
     assert_eq!(bounded_result.output, result.output);
     assert!(matches!(
         bounded_result.capture,
@@ -196,8 +235,12 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(hanging.calls.load(Ordering::SeqCst), 1);
     assert!(!hanging.active.load(Ordering::SeqCst));
 
-    let cancelled_observer = Observer::new(Arc::clone(&host.signing), ObserverMode::NeverReturns);
-    let configured = host.learning(Arc::clone(&cancelled_observer), Duration::from_secs(5))?;
+    let cancelled_observer = Observer::new(Arc::clone(&host.signing), Poll::Pending);
+    let configured = learning_for(
+        &host,
+        Arc::clone(&cancelled_observer),
+        Duration::from_secs(5),
+    )?;
     let cancelled = CancellationToken::new();
     let run = host.driver.run_intelligence_with_learning(
         &mut control,
@@ -215,8 +258,9 @@ async fn run_fixture() -> TestResult<()> {
         Ok::<(), tokio::time::error::Elapsed>(())
     };
     let (cancelled_result, cancel) = tokio::join!(run, cancel);
-    cancel?;
-    let cancelled_result = cancelled_result?;
+    cancel.map_err(|error| format!("cancel observer entry wait: {error}"))?;
+    let cancelled_result =
+        cancelled_result.map_err(|error| format!("cancelled capture replay: {error}"))?;
     assert_eq!(cancelled_result.output, result.output);
     assert!(matches!(
         cancelled_result.capture,
@@ -230,10 +274,19 @@ async fn run_fixture() -> TestResult<()> {
         "capture retries cannot rerun the teacher"
     );
 
-    host.admit_next().await?;
+    let (original, intelligence) = host::admit(
+        &host.handle,
+        &host.signing,
+        &identity,
+        &registry,
+        "capture-recovery",
+    )
+    .await?;
+    host.original = original;
+    host.intelligence = intelligence;
     let second_mock = mount_response(&server, "capture-recovery").await;
-    let observed = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
-    let configured = host.learning(Arc::clone(&observed), Duration::from_secs(5))?;
+    let observed = Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
+    let configured = learning_for(&host, Arc::clone(&observed), Duration::from_secs(5))?;
     let cancelled = CancellationToken::new();
     let request_id = host.request().admission.request_id;
     let result = {
@@ -253,7 +306,8 @@ async fn run_fixture() -> TestResult<()> {
             }
             polled
         })
-        .await?
+        .await
+        .map_err(|error| format!("second physical capture and cancellation: {error}"))?
     };
     assert!(result.output.succeeded());
     let intent = match result.capture {
@@ -275,7 +329,11 @@ async fn run_fixture() -> TestResult<()> {
         _ => return Err("admitted capture lost its known-or-unknown signed intent".into()),
     };
     assert_eq!(
-        observed.intent.lock().expect("fixture intent").as_ref(),
+        observed
+            .intent
+            .lock()
+            .map_err(|error| format!("fixture intent lock: {error}"))?
+            .as_ref(),
         Some(&intent)
     );
     let SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt)) = tokio::time::timeout(
@@ -287,7 +345,8 @@ async fn run_fixture() -> TestResult<()> {
                 evidence: Box::new(intent.evidence),
             }),
     )
-    .await??
+    .await
+    .map_err(|error| format!("exact historical capture acknowledgement wait: {error}"))??
     else {
         return Err("exact historical capture ACK missing".into());
     };
@@ -298,7 +357,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable physical record")
+            .ok_or("missing durable physical record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -313,6 +372,11 @@ async fn run_fixture() -> TestResult<()> {
             .filter(|request| request.url.path().ends_with("/responses"))
             .count(),
         2
+    );
+    assert_eq!(
+        stale_control.native_record(&stale_request_id),
+        Some(&stale_record),
+        "successful captures must not release the unauthenticated reservation"
     );
     host.shutdown().await;
     Ok(())

@@ -21,10 +21,13 @@ jobs:
     name: Validate canonical branch and contract metadata
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      CHECKOUT_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ env.CHECKOUT_EXPECTED_SHA }}
           fetch-depth: 0
           persist-credentials: false
       - name: Validate branch policy
@@ -32,6 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m unittest discover -v -s scripts -p 'test_hepta_branch_policy.py'
+          python3 -m unittest discover -v -s scripts -p 'test_hepta_implementation_map_namespaces.py'
           python3 -m json.tool docs/branch-policy.json >/dev/null
           python3 - <<'PY'
           import fnmatch
@@ -67,7 +71,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_EXPECTED_SHA"
           git diff --check
           git diff --quiet
           git diff --cached --quiet
@@ -78,5 +82,5 @@ jobs:
           # Includes module, algorithm, readiness, CNS and HNMF checks.
           # Historical source evidence is revalidated only by qualification.
           python3 scripts/hepta-docs.py verify --profile "$VERIFICATION_PROFILE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_EXPECTED_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"

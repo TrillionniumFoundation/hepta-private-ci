@@ -1,0 +1,54 @@
+{
+  "schema": "hcsn-adaptive-field-official-compute-cli-contract-v1",
+  "launcher_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+  "help_records": [
+    {
+      "argv": [
+        "hepta-compute",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\n\nSix-account router with a separate signed completed-target adoption route.\nEligibility uses current provider observations, not historical job rows.\nExplicit inspection can still reconcile the original request without replay.\n\npositional arguments:\n  {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect}\n    execute\n    inspect\n    collect\n    adoption-intent     Export the frozen intent for the current Mac to sign\n    authorize-adoption  Verify the transported Mac signature and freeze the\n                        provider plan\n    batch-plan          Freeze independent task sources and spread across\n                        ready account slots; no cloud dispatch\n    batch-execute       Parallel execute of the same frozen independent\n                        children; no account rotation\n    batch-inspect       Parallel inspect of the same frozen independent\n                        children; no account rotation\n    batch-collect       Parallel collect of the same frozen independent\n                        children; no account rotation\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n\nAdoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-\nauthorize -> ROG import-authorization -> authorize-adoption (VERIFIED) ->\nexecute -> inspect/collect. One registered CPU target permits one new frozen\nrequest permanently.\n",
+      "stdout_sha256": "94f56a72d14c5bb0c9d733c663363513618d1b91bd24a552799fb1b3c86b0886",
+      "step": "official_compute_cli_contract"
+    },
+    {
+      "argv": [
+        "hepta-compute",
+        "evaluate",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "usage: bootstrap_fixed.py evaluate [-h] [--provider {kaggle,colab}]\n                                   [--account ACCOUNT]\n                                   [--accelerator {T4,cpu}]\n                                   [--timeout TIMEOUT] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n",
+      "stdout_sha256": "bab105ccd9837a3c67f295f896f07ec236b3e283286f343b7152aac6eff5c6f0",
+      "step": "official_compute_cli_contract"
+    },
+    {
+      "argv": [
+        "hepta-compute",
+        "plan",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]\n                               [--account ACCOUNT] [--accelerator {T4,cpu}]\n                               [--timeout TIMEOUT] [--json]\n                               --request-id REQUEST_ID --source SOURCE\n                               [--artifact ARTIFACT] [--internet]\n                               [--dataset-source DATASET_SOURCE]\n                               [--kernel-source KERNEL_SOURCE]\n                               [--model-source MODEL_SOURCE]\n                               [--competition-source COMPETITION_SOURCE]\n                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n  --request-id REQUEST_ID\n  --source SOURCE\n  --artifact ARTIFACT\n  --internet            Explicitly allow network access for this frozen Kaggle\n                        task\n  --dataset-source DATASET_SOURCE\n  --kernel-source KERNEL_SOURCE\n  --model-source MODEL_SOURCE\n  --competition-source COMPETITION_SOURCE\n  --private-input-manifest PRIVATE_INPUT_MANIFEST\n                        Complete task-owned private dataset declaration\n",
+      "stdout_sha256": "dc1bf33fde8beaf52c66080bf7d4de02fa756bc67ac832181054196930bd9867",
+      "step": "official_compute_plan_contract"
+    }
+  ],
+  "non_scientific_source_introspection_failure": {
+    "reason": "The installed launcher is a shell dispatcher; parsing it as Python raised SyntaxError before any provider operation.",
+    "retained_as_readonly_diagnostic": true
+  },
+  "provider_private_intent_evidence": {
+    "kaggle_private": true,
+    "execution_configuration": {
+      "network": "disabled",
+      "visibility": "private_notebook"
+    }
+  }
+}

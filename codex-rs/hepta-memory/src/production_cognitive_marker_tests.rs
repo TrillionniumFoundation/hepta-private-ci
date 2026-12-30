@@ -34,7 +34,10 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
     let auth = authority(1);
     let (access, source, draft, facts) = drafts();
     let fleet_path = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_path).unwrap();
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_path).unwrap();
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner()))
         .await

@@ -10,6 +10,11 @@ use std::time::UNIX_EPOCH;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_control_plane::RuntimeModuleAbiV1;
+use codex_hepta_control_plane::RuntimeModulePromotionWitnessV1;
+use codex_hepta_control_plane::RuntimeModuleRegistryError;
+use codex_hepta_control_plane::RuntimeModuleRegistryV1;
+use codex_hepta_control_plane::RuntimeModuleStateClassV1;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::ProductionAuthorityLease;
 use codex_hepta_memory::ProductionAuthorityToken;
@@ -60,7 +65,7 @@ fn authority(agent: AgentId, owner_epoch: u64, label: &str) -> ProductionAuthori
     ProductionAuthorityLease::from_verified_parts(
         agent,
         Sha256Digest::for_bytes(format!("signed-grant:{label}").as_bytes()),
-        9,
+        /*authority_epoch*/ 9,
         owner_epoch,
         now_unix_seconds() + 3_600,
         ProductionAuthorityToken::from_verified_bytes(
@@ -73,6 +78,8 @@ fn authority(agent: AgentId, owner_epoch: u64, label: &str) -> ProductionAuthori
 
 async fn store(temp: &TempDir) -> CognitiveStore {
     let root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&root).expect("private fleet root"));
     std::fs::create_dir_all(&root).expect("fleet root");
     let fleet = HeptaFleetRoot::parse(root.canonicalize().expect("canonical fleet"))
         .expect("typed fleet root");
@@ -110,11 +117,16 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     let store = store(&temp).await;
     let owner = store.owner_agent_id().clone();
     let lease_id = "production:handoff:memory";
-    let old_authority = authority(owner.clone(), 4, "old");
-    let old =
-        ProductionDurableWriter::open(store.clone(), old_authority, &AllowVerifier, lease_id, 1)
-            .await
-            .expect("old writer");
+    let old_authority = authority(owner.clone(), /*owner_epoch*/ 4, "old");
+    let old = ProductionDurableWriter::open(
+        store.clone(),
+        old_authority,
+        &AllowVerifier,
+        lease_id,
+        /*generation*/ 1,
+    )
+    .await
+    .expect("old writer");
 
     old.admit("occurrence:before-handoff", "memory.write", "payload-v1")
         .await
@@ -128,8 +140,8 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         domain_id: id("memory.cognitive"),
         source_writer: id("memory.writer.old"),
         target_writer: id("memory.writer.new"),
-        old_generation: Generation::new(1).expect("old generation"),
-        new_generation: Generation::new(2).expect("new generation"),
+        old_generation: Generation::new(/*value*/ 1).expect("old generation"),
+        new_generation: Generation::new(/*value*/ 2).expect("new generation"),
         authority_epoch: 9,
         migration_plan_digest: digest("migration-plan"),
         schema_digest: digest("schema"),
@@ -141,7 +153,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::AdmissionStopped,
             "admission-stopped",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("stop admission");
     journal
@@ -153,7 +165,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::OldWriterFenced,
             "old-writer-fenced",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("record old fence");
 
@@ -179,21 +191,33 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     assert!(!recovered.checkpoint().new_writer_admission_open());
 
     recovered
-        .advance(step(WriterHandoffPhaseV1::Snapshotted, "snapshot", None))
+        .advance(step(
+            WriterHandoffPhaseV1::Snapshotted,
+            "snapshot",
+            /*outbox_watermark*/ None,
+        ))
         .expect("snapshot");
     recovered
-        .advance(step(WriterHandoffPhaseV1::Migrated, "migrated", None))
+        .advance(step(
+            WriterHandoffPhaseV1::Migrated,
+            "migrated",
+            /*outbox_watermark*/ None,
+        ))
         .expect("migrate");
     recovered
-        .advance(step(WriterHandoffPhaseV1::Validated, "validated", None))
+        .advance(step(
+            WriterHandoffPhaseV1::Validated,
+            "validated",
+            /*outbox_watermark*/ None,
+        ))
         .expect("validate");
 
     let successor = ProductionDurableWriter::open(
         store,
-        authority(owner, 5, "successor"),
+        authority(owner, /*owner_epoch*/ 5, "successor"),
         &AllowVerifier,
         lease_id,
-        2,
+        /*generation*/ 2,
     )
     .await
     .expect("successor writer after durable predecessor release");
@@ -201,7 +225,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::NewWriterFenced,
             "new-writer-fenced",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("record successor fence");
     assert!(!recovered.checkpoint().new_writer_admission_open());
@@ -210,7 +234,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::RoutePublished,
             "route-published",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("publish route");
     assert!(recovered.checkpoint().new_writer_admission_open());
@@ -218,7 +242,129 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .admit("occurrence:after-handoff", "memory.write", "payload-v2")
         .await
         .expect("successor admission after route publication");
+    let acknowledged_successor = successor
+        .status("occurrence:after-handoff")
+        .await
+        .expect("acknowledged successor state");
+    // The registry owns routing, not this database. Even authentic regression
+    // evidence cannot prove that predecessor code can read successor state or
+    // that the current writer has stopped. Keep its ordinary rollback shortcut
+    // closed while actual successor acknowledgements remain under this fence.
+    // This registry is an independent trusted-host fixture with its own module
+    // and content identities. The handoff receipt is an opaque trusted witness
+    // here; this does not validate its correspondence to those registry IDs.
+    // The original distinct-writer handoff above remains unchanged. This check
+    // only denies an unqualified stateful rollback and observes that its real
+    // successor admission remains retained, not end-to-end module selection.
+    let mut registry = RuntimeModuleRegistryV1::new();
+    let mut abi = RuntimeModuleAbiV1 {
+        module_id: id("memory.writer"),
+        owner_id: id("memory.owner"),
+        generation: Generation::new(1).expect("generation"),
+        implementation_digest: digest("predecessor-code"),
+        candidate_artifact_digest: digest("predecessor-code"),
+        predecessor_generation: None,
+        rollback_predecessor_digest: Digest32::ZERO,
+        state_class: RuntimeModuleStateClassV1::Stateful,
+        dependencies: Vec::new(),
+        input_ports: Vec::new(),
+        output_ports: Vec::new(),
+        authoritative_domains: [id("memory.cognitive")].into_iter().collect(),
+        effect_scope: Default::default(),
+    };
+    registry.register_candidate(abi.clone()).expect("old ABI");
+    registry
+        .activate_bootstrap(&abi.module_id, abi.generation)
+        .expect("old route");
+    abi.predecessor_generation = Some(abi.generation);
+    abi.rollback_predecessor_digest = abi.implementation_digest;
+    abi.generation = Generation::new(2).expect("generation");
+    abi.implementation_digest = digest("successor-code");
+    abi.candidate_artifact_digest = digest("successor-code");
+    registry
+        .register_candidate(abi.clone())
+        .expect("successor ABI");
+    registry
+        .enter_shadow(&abi.module_id, abi.generation)
+        .expect("shadow");
+    registry
+        .enter_canary(&abi.module_id, abi.generation)
+        .expect("canary");
+    registry
+        .promote_after_handoff(
+            &abi.module_id,
+            abi.generation,
+            RuntimeModulePromotionWitnessV1 {
+                selection_digest: digest("fixture-selected-successor"),
+                canary_digest: digest("fixture-canary"),
+                handoff_digest: recovered.checkpoint().receipt_digest,
+            },
+        )
+        .expect("successor route");
+    let predecessor_generation = abi.predecessor_generation.expect("retained predecessor");
+    let rollback_generation = Generation::new(/*value*/ 3).expect("generation");
+    // Compare every public payload for this fixture plus the dispatch snapshot.
+    // This is an in-memory observation, not a durable recovery checkpoint.
+    let before = (
+        registry.snapshot(),
+        registry.active_generation(&abi.module_id),
+        registry
+            .record(&abi.module_id, predecessor_generation)
+            .cloned(),
+        registry.record(&abi.module_id, abi.generation).cloned(),
+        registry
+            .record(&abi.module_id, rollback_generation)
+            .cloned(),
+    );
+    assert_eq!(
+        registry.rollback_active_to_predecessor_content(
+            &abi.module_id,
+            abi.generation,
+            rollback_generation,
+            digest("regression-without-domain-compatibility"),
+        ),
+        Err(RuntimeModuleRegistryError::MissingWriterHandoff)
+    );
+    assert_eq!(
+        (
+            registry.snapshot(),
+            registry.active_generation(&abi.module_id),
+            registry
+                .record(&abi.module_id, predecessor_generation)
+                .cloned(),
+            registry.record(&abi.module_id, abi.generation).cloned(),
+            registry
+                .record(&abi.module_id, rollback_generation)
+                .cloned(),
+        ),
+        before
+    );
+    assert_eq!(
+        successor
+            .status("occurrence:after-handoff")
+            .await
+            .expect("retained acknowledgement"),
+        acknowledged_successor
+    );
+    // A failed rollback must not reserve the next generation either.
+    let mut next = abi.clone();
+    next.predecessor_generation = Some(abi.generation);
+    next.rollback_predecessor_digest = abi.implementation_digest;
+    next.generation = rollback_generation;
+    next.implementation_digest = digest("future-code");
+    next.candidate_artifact_digest = next.implementation_digest;
+    registry
+        .register_candidate(next)
+        .expect("rejected rollback leaves the next generation available");
+    assert_eq!(
+        registry.active_generation(&abi.module_id),
+        Some(abi.generation)
+    );
     recovered
-        .advance(step(WriterHandoffPhaseV1::Retired, "retired", None))
+        .advance(step(
+            WriterHandoffPhaseV1::Retired,
+            "retired",
+            /*outbox_watermark*/ None,
+        ))
         .expect("retire old writer");
 }

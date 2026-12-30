@@ -1,0 +1,2334 @@
+{
+  "audit": {
+    "archives": 8,
+    "calls": 19699,
+    "distinct_nonempty_keys": [
+      11647,
+      10830,
+      11646,
+      10828
+    ],
+    "episodes": 2624,
+    "excluded_no_reply": 2624,
+    "owners": 87,
+    "rows": 15607,
+    "tasks": 164,
+    "unique_61": 7519
+  },
+  "central_max_errors_below": 1e-08,
+  "reports": {
+    "purge": {
+      "collisions": {
+        "ambiguous_groups": 271,
+        "ambiguous_n": 815,
+        "ambiguous_oracle": 502,
+        "fold_groups": 10596,
+        "fold_oracle": 15294,
+        "methods": {
+          "average": {
+            "above_sum": 15,
+            "ambiguous_hit": 392,
+            "groups_above": 15,
+            "losses": 65,
+            "paired_both_right": 22,
+            "ties": 0,
+            "wins": 255
+          },
+          "central": {
+            "above_sum": 26,
+            "ambiguous_hit": 408,
+            "groups_above": 24,
+            "losses": 87,
+            "paired_both_right": 42,
+            "ties": 0,
+            "wins": 233
+          },
+          "joint": {
+            "above_sum": 26,
+            "ambiguous_hit": 408,
+            "groups_above": 24,
+            "losses": 87,
+            "paired_both_right": 42,
+            "ties": 0,
+            "wins": 233
+          },
+          "language": {
+            "above_sum": 28,
+            "ambiguous_hit": 384,
+            "groups_above": 25,
+            "losses": 65,
+            "paired_both_right": 47,
+            "ties": 0,
+            "wins": 255
+          },
+          "lexical": {
+            "above_sum": 29,
+            "ambiguous_hit": 418,
+            "groups_above": 27,
+            "losses": 99,
+            "paired_both_right": 45,
+            "ties": 0,
+            "wins": 221
+          },
+          "mute": {
+            "above_sum": 0,
+            "ambiguous_hit": 334,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          },
+          "now": {
+            "above_sum": 28,
+            "ambiguous_hit": 416,
+            "groups_above": 26,
+            "losses": 43,
+            "paired_both_right": 44,
+            "ties": 146,
+            "wins": 131
+          },
+          "past": {
+            "above_sum": 2,
+            "ambiguous_hit": 352,
+            "groups_above": 2,
+            "losses": 103,
+            "paired_both_right": 3,
+            "ties": 6,
+            "wins": 211
+          },
+          "residual": {
+            "above_sum": 16,
+            "ambiguous_hit": 392,
+            "groups_above": 16,
+            "losses": 76,
+            "paired_both_right": 17,
+            "ties": 0,
+            "wins": 244
+          },
+          "swap29": {
+            "above_sum": 5,
+            "ambiguous_hit": 363,
+            "groups_above": 5,
+            "losses": 204,
+            "paired_both_right": 9,
+            "ties": 0,
+            "wins": 116
+          },
+          "swap47": {
+            "above_sum": 6,
+            "ambiguous_hit": 362,
+            "groups_above": 6,
+            "losses": 111,
+            "paired_both_right": 3,
+            "ties": 0,
+            "wins": 209
+          },
+          "swap71": {
+            "above_sum": 3,
+            "ambiguous_hit": 348,
+            "groups_above": 3,
+            "losses": 185,
+            "paired_both_right": 1,
+            "ties": 0,
+            "wins": 135
+          },
+          "wsp": {
+            "above_sum": 0,
+            "ambiguous_hit": 361,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          },
+          "wsp_wide": {
+            "above_sum": 0,
+            "ambiguous_hit": 361,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          }
+        },
+        "owner_disjoint_pairs": 320,
+        "single_oracle": 14693
+      },
+      "comparisons": {
+        "joint_vs_average": {
+          "airline": {
+            "gained": 138,
+            "hit_delta": -7,
+            "hit_pp": [
+              -1.64446,
+              1.18545
+            ],
+            "lost": 145,
+            "net_delta": -105,
+            "net_pp": [
+              -4.96747,
+              -0.15937
+            ]
+          },
+          "all": {
+            "gained": 478,
+            "hit_delta": 19,
+            "hit_pp": [
+              -0.55225,
+              0.73158
+            ],
+            "lost": 459,
+            "net_delta": -231,
+            "net_pp": [
+              -2.64273,
+              -0.43172
+            ]
+          },
+          "retail": {
+            "gained": 340,
+            "hit_delta": 26,
+            "hit_pp": [
+              -0.54026,
+              0.884
+            ],
+            "lost": 314,
+            "net_delta": -126,
+            "net_pp": [
+              -2.43131,
+              -0.00884
+            ]
+          }
+        },
+        "joint_vs_language": {
+          "airline": {
+            "gained": 508,
+            "hit_delta": 293,
+            "hit_pp": [
+              5.31239,
+              8.23844
+            ],
+            "lost": 215,
+            "net_delta": 218,
+            "net_pp": [
+              3.32671,
+              6.8089
+            ]
+          },
+          "all": {
+            "gained": 1179,
+            "hit_delta": 431,
+            "hit_pp": [
+              1.78057,
+              3.80019
+            ],
+            "lost": 748,
+            "net_delta": 211,
+            "net_pp": [
+              0.0,
+              2.67936
+            ]
+          },
+          "retail": {
+            "gained": 671,
+            "hit_delta": 138,
+            "hit_pp": [
+              0.17479,
+              2.25167
+            ],
+            "lost": 533,
+            "net_delta": -7,
+            "net_pp": [
+              -1.70941,
+              1.5048
+            ]
+          }
+        },
+        "joint_vs_now": {
+          "airline": {
+            "gained": 69,
+            "hit_delta": -22,
+            "hit_pp": [
+              -1.30829,
+              0.18199
+            ],
+            "lost": 91,
+            "net_delta": -33,
+            "net_pp": [
+              -2.42902,
+              0.52743
+            ]
+          },
+          "all": {
+            "gained": 251,
+            "hit_delta": -62,
+            "hit_pp": [
+              -0.76955,
+              -0.02542
+            ],
+            "lost": 313,
+            "net_delta": -124,
+            "net_pp": [
+              -1.40856,
+              -0.22039
+            ]
+          },
+          "retail": {
+            "gained": 182,
+            "hit_delta": -40,
+            "hit_pp": [
+              -0.78511,
+              0.07436
+            ],
+            "lost": 222,
+            "net_delta": -91,
+            "net_pp": [
+              -1.43479,
+              -0.22282
+            ]
+          }
+        },
+        "joint_vs_wsp": {
+          "airline": {
+            "gained": 269,
+            "hit_delta": 119,
+            "hit_pp": [
+              1.29018,
+              4.16266
+            ],
+            "lost": 150,
+            "net_delta": 151,
+            "net_pp": [
+              1.02325,
+              5.80072
+            ]
+          },
+          "all": {
+            "gained": 1029,
+            "hit_delta": 486,
+            "hit_pp": [
+              2.3811,
+              3.85626
+            ],
+            "lost": 543,
+            "net_delta": 556,
+            "net_pp": [
+              2.3854,
+              4.77486
+            ]
+          },
+          "retail": {
+            "gained": 760,
+            "hit_delta": 367,
+            "hit_pp": [
+              2.40315,
+              4.11201
+            ],
+            "lost": 393,
+            "net_delta": 405,
+            "net_pp": [
+              2.27484,
+              5.0209
+            ]
+          }
+        },
+        "joint_vs_wsp_wide": {
+          "airline": {
+            "gained": 350,
+            "hit_delta": 148,
+            "hit_pp": [
+              2.07551,
+              4.6724
+            ],
+            "lost": 202,
+            "net_delta": 250,
+            "net_pp": [
+              3.72796,
+              7.47219
+            ]
+          },
+          "all": {
+            "gained": 1236,
+            "hit_delta": 555,
+            "hit_pp": [
+              2.58839,
+              4.52971
+            ],
+            "lost": 681,
+            "net_delta": 838,
+            "net_pp": [
+              3.79245,
+              6.98654
+            ]
+          },
+          "retail": {
+            "gained": 886,
+            "hit_delta": 407,
+            "hit_pp": [
+              2.35505,
+              4.85168
+            ],
+            "lost": 479,
+            "net_delta": 588,
+            "net_pp": [
+              3.14983,
+              7.37918
+            ]
+          }
+        },
+        "lexical_vs_joint": {
+          "airline": {
+            "gained": 178,
+            "hit_delta": 62,
+            "hit_pp": [
+              0.22413,
+              2.72991
+            ],
+            "lost": 116,
+            "net_delta": 99,
+            "net_pp": [
+              0.30363,
+              4.47006
+            ]
+          },
+          "all": {
+            "gained": 647,
+            "hit_delta": 223,
+            "hit_pp": [
+              0.80003,
+              2.13434
+            ],
+            "lost": 424,
+            "net_delta": 312,
+            "net_pp": [
+              1.07507,
+              3.03628
+            ]
+          },
+          "retail": {
+            "gained": 469,
+            "hit_delta": 161,
+            "hit_pp": [
+              0.69755,
+              2.24138
+            ],
+            "lost": 308,
+            "net_delta": 213,
+            "net_pp": [
+              0.86568,
+              3.05345
+            ]
+          }
+        },
+        "lexical_vs_wsp": {
+          "airline": {
+            "gained": 295,
+            "hit_delta": 181,
+            "hit_pp": [
+              2.93248,
+              5.70151
+            ],
+            "lost": 114,
+            "net_delta": 250,
+            "net_pp": [
+              3.85964,
+              7.97309
+            ]
+          },
+          "all": {
+            "gained": 1134,
+            "hit_delta": 709,
+            "hit_pp": [
+              3.86606,
+              5.25626
+            ],
+            "lost": 425,
+            "net_delta": 868,
+            "net_pp": [
+              4.5918,
+              6.57886
+            ]
+          },
+          "retail": {
+            "gained": 839,
+            "hit_delta": 528,
+            "hit_pp": [
+              3.88701,
+              5.4511
+            ],
+            "lost": 311,
+            "net_delta": 618,
+            "net_pp": [
+              4.32723,
+              6.61108
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "airline": {
+          "average": {
+            "false_fire": 279,
+            "hit": 2847,
+            "n": 4358,
+            "net": 2568,
+            "nonempty_hit": 1089
+          },
+          "central": {
+            "false_fire": 377,
+            "hit": 2840,
+            "n": 4358,
+            "net": 2463,
+            "nonempty_hit": 1180
+          },
+          "joint": {
+            "false_fire": 377,
+            "hit": 2840,
+            "n": 4358,
+            "net": 2463,
+            "nonempty_hit": 1180
+          },
+          "language": {
+            "false_fire": 302,
+            "hit": 2547,
+            "n": 4358,
+            "net": 2245,
+            "nonempty_hit": 812
+          },
+          "lexical": {
+            "false_fire": 340,
+            "hit": 2902,
+            "n": 4358,
+            "net": 2562,
+            "nonempty_hit": 1205
+          },
+          "mute": {
+            "false_fire": 294,
+            "hit": 2596,
+            "n": 4358,
+            "net": 2302,
+            "nonempty_hit": 853
+          },
+          "now": {
+            "false_fire": 366,
+            "hit": 2862,
+            "n": 4358,
+            "net": 2496,
+            "nonempty_hit": 1191
+          },
+          "past": {
+            "false_fire": 421,
+            "hit": 2721,
+            "n": 4358,
+            "net": 2300,
+            "nonempty_hit": 1105
+          },
+          "residual": {
+            "false_fire": 398,
+            "hit": 2822,
+            "n": 4358,
+            "net": 2424,
+            "nonempty_hit": 1183
+          },
+          "swap29": {
+            "false_fire": 418,
+            "hit": 2693,
+            "n": 4358,
+            "net": 2275,
+            "nonempty_hit": 1074
+          },
+          "swap47": {
+            "false_fire": 424,
+            "hit": 2697,
+            "n": 4358,
+            "net": 2273,
+            "nonempty_hit": 1084
+          },
+          "swap71": {
+            "false_fire": 412,
+            "hit": 2697,
+            "n": 4358,
+            "net": 2285,
+            "nonempty_hit": 1072
+          },
+          "wsp": {
+            "false_fire": 409,
+            "hit": 2721,
+            "n": 4358,
+            "net": 2312,
+            "nonempty_hit": 1093
+          },
+          "wsp_wide": {
+            "false_fire": 479,
+            "hit": 2692,
+            "n": 4358,
+            "net": 2213,
+            "nonempty_hit": 1134
+          }
+        },
+        "all": {
+          "average": {
+            "false_fire": 820,
+            "hit": 11091,
+            "n": 15607,
+            "net": 10271,
+            "nonempty_hit": 4911
+          },
+          "central": {
+            "false_fire": 1070,
+            "hit": 11110,
+            "n": 15607,
+            "net": 10040,
+            "nonempty_hit": 5180
+          },
+          "joint": {
+            "false_fire": 1070,
+            "hit": 11110,
+            "n": 15607,
+            "net": 10040,
+            "nonempty_hit": 5180
+          },
+          "language": {
+            "false_fire": 850,
+            "hit": 10679,
+            "n": 15607,
+            "net": 9829,
+            "nonempty_hit": 4529
+          },
+          "lexical": {
+            "false_fire": 981,
+            "hit": 11333,
+            "n": 15607,
+            "net": 10352,
+            "nonempty_hit": 5314
+          },
+          "mute": {
+            "false_fire": 637,
+            "hit": 9901,
+            "n": 15607,
+            "net": 9264,
+            "nonempty_hit": 3538
+          },
+          "now": {
+            "false_fire": 1008,
+            "hit": 11172,
+            "n": 15607,
+            "net": 10164,
+            "nonempty_hit": 5180
+          },
+          "past": {
+            "false_fire": 1218,
+            "hit": 10629,
+            "n": 15607,
+            "net": 9411,
+            "nonempty_hit": 4847
+          },
+          "residual": {
+            "false_fire": 1114,
+            "hit": 11045,
+            "n": 15607,
+            "net": 9931,
+            "nonempty_hit": 5159
+          },
+          "swap29": {
+            "false_fire": 1206,
+            "hit": 10524,
+            "n": 15607,
+            "net": 9318,
+            "nonempty_hit": 4730
+          },
+          "swap47": {
+            "false_fire": 1241,
+            "hit": 10500,
+            "n": 15607,
+            "net": 9259,
+            "nonempty_hit": 4741
+          },
+          "swap71": {
+            "false_fire": 1198,
+            "hit": 10541,
+            "n": 15607,
+            "net": 9343,
+            "nonempty_hit": 4739
+          },
+          "wsp": {
+            "false_fire": 1140,
+            "hit": 10624,
+            "n": 15607,
+            "net": 9484,
+            "nonempty_hit": 4764
+          },
+          "wsp_wide": {
+            "false_fire": 1353,
+            "hit": 10555,
+            "n": 15607,
+            "net": 9202,
+            "nonempty_hit": 4908
+          }
+        },
+        "c": {
+          "average": {
+            "false_fire": 157,
+            "hit": 2749,
+            "n": 3718,
+            "net": 2592,
+            "nonempty_hit": 1154
+          },
+          "central": {
+            "false_fire": 227,
+            "hit": 2736,
+            "n": 3718,
+            "net": 2509,
+            "nonempty_hit": 1211
+          },
+          "joint": {
+            "false_fire": 227,
+            "hit": 2736,
+            "n": 3718,
+            "net": 2509,
+            "nonempty_hit": 1211
+          },
+          "language": {
+            "false_fire": 186,
+            "hit": 2613,
+            "n": 3718,
+            "net": 2427,
+            "nonempty_hit": 1047
+          },
+          "lexical": {
+            "false_fire": 216,
+            "hit": 2789,
+            "n": 3718,
+            "net": 2573,
+            "nonempty_hit": 1253
+          },
+          "mute": {
+            "false_fire": 115,
+            "hit": 2514,
+            "n": 3718,
+            "net": 2399,
+            "nonempty_hit": 877
+          },
+          "now": {
+            "false_fire": 191,
+            "hit": 2753,
+            "n": 3718,
+            "net": 2562,
+            "nonempty_hit": 1192
+          },
+          "past": {
+            "false_fire": 260,
+            "hit": 2653,
+            "n": 3718,
+            "net": 2393,
+            "nonempty_hit": 1161
+          },
+          "residual": {
+            "false_fire": 242,
+            "hit": 2731,
+            "n": 3718,
+            "net": 2489,
+            "nonempty_hit": 1221
+          },
+          "swap29": {
+            "false_fire": 267,
+            "hit": 2624,
+            "n": 3718,
+            "net": 2357,
+            "nonempty_hit": 1139
+          },
+          "swap47": {
+            "false_fire": 274,
+            "hit": 2613,
+            "n": 3718,
+            "net": 2339,
+            "nonempty_hit": 1135
+          },
+          "swap71": {
+            "false_fire": 240,
+            "hit": 2618,
+            "n": 3718,
+            "net": 2378,
+            "nonempty_hit": 1106
+          },
+          "wsp": {
+            "false_fire": 223,
+            "hit": 2657,
+            "n": 3718,
+            "net": 2434,
+            "nonempty_hit": 1128
+          },
+          "wsp_wide": {
+            "false_fire": 293,
+            "hit": 2591,
+            "n": 3718,
+            "net": 2298,
+            "nonempty_hit": 1132
+          }
+        },
+        "f": {
+          "average": {
+            "false_fire": 139,
+            "hit": 2667,
+            "n": 3690,
+            "net": 2528,
+            "nonempty_hit": 1122
+          },
+          "central": {
+            "false_fire": 205,
+            "hit": 2650,
+            "n": 3690,
+            "net": 2445,
+            "nonempty_hit": 1171
+          },
+          "joint": {
+            "false_fire": 205,
+            "hit": 2650,
+            "n": 3690,
+            "net": 2445,
+            "nonempty_hit": 1171
+          },
+          "language": {
+            "false_fire": 152,
+            "hit": 2574,
+            "n": 3690,
+            "net": 2422,
+            "nonempty_hit": 1042
+          },
+          "lexical": {
+            "false_fire": 165,
+            "hit": 2708,
+            "n": 3690,
+            "net": 2543,
+            "nonempty_hit": 1189
+          },
+          "mute": {
+            "false_fire": 136,
+            "hit": 2313,
+            "n": 3690,
+            "net": 2177,
+            "nonempty_hit": 765
+          },
+          "now": {
+            "false_fire": 189,
+            "hit": 2674,
+            "n": 3690,
+            "net": 2485,
+            "nonempty_hit": 1179
+          },
+          "past": {
+            "false_fire": 249,
+            "hit": 2524,
+            "n": 3690,
+            "net": 2275,
+            "nonempty_hit": 1089
+          },
+          "residual": {
+            "false_fire": 217,
+            "hit": 2638,
+            "n": 3690,
+            "net": 2421,
+            "nonempty_hit": 1171
+          },
+          "swap29": {
+            "false_fire": 233,
+            "hit": 2532,
+            "n": 3690,
+            "net": 2299,
+            "nonempty_hit": 1081
+          },
+          "swap47": {
+            "false_fire": 236,
+            "hit": 2532,
+            "n": 3690,
+            "net": 2296,
+            "nonempty_hit": 1084
+          },
+          "swap71": {
+            "false_fire": 268,
+            "hit": 2504,
+            "n": 3690,
+            "net": 2236,
+            "nonempty_hit": 1088
+          },
+          "wsp": {
+            "false_fire": 230,
+            "hit": 2533,
+            "n": 3690,
+            "net": 2303,
+            "nonempty_hit": 1079
+          },
+          "wsp_wide": {
+            "false_fire": 285,
+            "hit": 2529,
+            "n": 3690,
+            "net": 2244,
+            "nonempty_hit": 1130
+          }
+        },
+        "m": {
+          "average": {
+            "false_fire": 410,
+            "hit": 2893,
+            "n": 4424,
+            "net": 2483,
+            "nonempty_hit": 1387
+          },
+          "central": {
+            "false_fire": 476,
+            "hit": 2926,
+            "n": 4424,
+            "net": 2450,
+            "nonempty_hit": 1486
+          },
+          "joint": {
+            "false_fire": 476,
+            "hit": 2926,
+            "n": 4424,
+            "net": 2450,
+            "nonempty_hit": 1486
+          },
+          "language": {
+            "false_fire": 383,
+            "hit": 2854,
+            "n": 4424,
+            "net": 2471,
+            "nonempty_hit": 1321
+          },
+          "lexical": {
+            "false_fire": 453,
+            "hit": 2989,
+            "n": 4424,
+            "net": 2536,
+            "nonempty_hit": 1526
+          },
+          "mute": {
+            "false_fire": 276,
+            "hit": 2642,
+            "n": 4424,
+            "net": 2366,
+            "nonempty_hit": 1002
+          },
+          "now": {
+            "false_fire": 469,
+            "hit": 2918,
+            "n": 4424,
+            "net": 2449,
+            "nonempty_hit": 1471
+          },
+          "past": {
+            "false_fire": 530,
+            "hit": 2734,
+            "n": 4424,
+            "net": 2204,
+            "nonempty_hit": 1348
+          },
+          "residual": {
+            "false_fire": 479,
+            "hit": 2869,
+            "n": 4424,
+            "net": 2390,
+            "nonempty_hit": 1432
+          },
+          "swap29": {
+            "false_fire": 522,
+            "hit": 2698,
+            "n": 4424,
+            "net": 2176,
+            "nonempty_hit": 1304
+          },
+          "swap47": {
+            "false_fire": 540,
+            "hit": 2685,
+            "n": 4424,
+            "net": 2145,
+            "nonempty_hit": 1309
+          },
+          "swap71": {
+            "false_fire": 502,
+            "hit": 2727,
+            "n": 4424,
+            "net": 2225,
+            "nonempty_hit": 1313
+          },
+          "wsp": {
+            "false_fire": 512,
+            "hit": 2719,
+            "n": 4424,
+            "net": 2207,
+            "nonempty_hit": 1315
+          },
+          "wsp_wide": {
+            "false_fire": 563,
+            "hit": 2718,
+            "n": 4424,
+            "net": 2155,
+            "nonempty_hit": 1365
+          }
+        },
+        "o": {
+          "average": {
+            "false_fire": 114,
+            "hit": 2782,
+            "n": 3775,
+            "net": 2668,
+            "nonempty_hit": 1248
+          },
+          "central": {
+            "false_fire": 162,
+            "hit": 2798,
+            "n": 3775,
+            "net": 2636,
+            "nonempty_hit": 1312
+          },
+          "joint": {
+            "false_fire": 162,
+            "hit": 2798,
+            "n": 3775,
+            "net": 2636,
+            "nonempty_hit": 1312
+          },
+          "language": {
+            "false_fire": 129,
+            "hit": 2638,
+            "n": 3775,
+            "net": 2509,
+            "nonempty_hit": 1119
+          },
+          "lexical": {
+            "false_fire": 147,
+            "hit": 2847,
+            "n": 3775,
+            "net": 2700,
+            "nonempty_hit": 1346
+          },
+          "mute": {
+            "false_fire": 110,
+            "hit": 2432,
+            "n": 3775,
+            "net": 2322,
+            "nonempty_hit": 894
+          },
+          "now": {
+            "false_fire": 159,
+            "hit": 2827,
+            "n": 3775,
+            "net": 2668,
+            "nonempty_hit": 1338
+          },
+          "past": {
+            "false_fire": 179,
+            "hit": 2718,
+            "n": 3775,
+            "net": 2539,
+            "nonempty_hit": 1249
+          },
+          "residual": {
+            "false_fire": 176,
+            "hit": 2807,
+            "n": 3775,
+            "net": 2631,
+            "nonempty_hit": 1335
+          },
+          "swap29": {
+            "false_fire": 184,
+            "hit": 2670,
+            "n": 3775,
+            "net": 2486,
+            "nonempty_hit": 1206
+          },
+          "swap47": {
+            "false_fire": 191,
+            "hit": 2670,
+            "n": 3775,
+            "net": 2479,
+            "nonempty_hit": 1213
+          },
+          "swap71": {
+            "false_fire": 188,
+            "hit": 2692,
+            "n": 3775,
+            "net": 2504,
+            "nonempty_hit": 1232
+          },
+          "wsp": {
+            "false_fire": 175,
+            "hit": 2715,
+            "n": 3775,
+            "net": 2540,
+            "nonempty_hit": 1242
+          },
+          "wsp_wide": {
+            "false_fire": 212,
+            "hit": 2717,
+            "n": 3775,
+            "net": 2505,
+            "nonempty_hit": 1281
+          }
+        },
+        "retail": {
+          "average": {
+            "false_fire": 541,
+            "hit": 8244,
+            "n": 11249,
+            "net": 7703,
+            "nonempty_hit": 3822
+          },
+          "central": {
+            "false_fire": 693,
+            "hit": 8270,
+            "n": 11249,
+            "net": 7577,
+            "nonempty_hit": 4000
+          },
+          "joint": {
+            "false_fire": 693,
+            "hit": 8270,
+            "n": 11249,
+            "net": 7577,
+            "nonempty_hit": 4000
+          },
+          "language": {
+            "false_fire": 548,
+            "hit": 8132,
+            "n": 11249,
+            "net": 7584,
+            "nonempty_hit": 3717
+          },
+          "lexical": {
+            "false_fire": 641,
+            "hit": 8431,
+            "n": 11249,
+            "net": 7790,
+            "nonempty_hit": 4109
+          },
+          "mute": {
+            "false_fire": 343,
+            "hit": 7305,
+            "n": 11249,
+            "net": 6962,
+            "nonempty_hit": 2685
+          },
+          "now": {
+            "false_fire": 642,
+            "hit": 8310,
+            "n": 11249,
+            "net": 7668,
+            "nonempty_hit": 3989
+          },
+          "past": {
+            "false_fire": 797,
+            "hit": 7908,
+            "n": 11249,
+            "net": 7111,
+            "nonempty_hit": 3742
+          },
+          "residual": {
+            "false_fire": 716,
+            "hit": 8223,
+            "n": 11249,
+            "net": 7507,
+            "nonempty_hit": 3976
+          },
+          "swap29": {
+            "false_fire": 788,
+            "hit": 7831,
+            "n": 11249,
+            "net": 7043,
+            "nonempty_hit": 3656
+          },
+          "swap47": {
+            "false_fire": 817,
+            "hit": 7803,
+            "n": 11249,
+            "net": 6986,
+            "nonempty_hit": 3657
+          },
+          "swap71": {
+            "false_fire": 786,
+            "hit": 7844,
+            "n": 11249,
+            "net": 7058,
+            "nonempty_hit": 3667
+          },
+          "wsp": {
+            "false_fire": 731,
+            "hit": 7903,
+            "n": 11249,
+            "net": 7172,
+            "nonempty_hit": 3671
+          },
+          "wsp_wide": {
+            "false_fire": 874,
+            "hit": 7863,
+            "n": 11249,
+            "net": 6989,
+            "nonempty_hit": 3774
+          }
+        }
+      }
+    },
+    "reference": {
+      "collisions": {
+        "ambiguous_groups": 271,
+        "ambiguous_n": 815,
+        "ambiguous_oracle": 502,
+        "fold_groups": 10596,
+        "fold_oracle": 15294,
+        "methods": {
+          "average": {
+            "above_sum": 16,
+            "ambiguous_hit": 397,
+            "groups_above": 16,
+            "losses": 64,
+            "paired_both_right": 24,
+            "ties": 0,
+            "wins": 256
+          },
+          "central": {
+            "above_sum": 24,
+            "ambiguous_hit": 408,
+            "groups_above": 22,
+            "losses": 88,
+            "paired_both_right": 42,
+            "ties": 0,
+            "wins": 232
+          },
+          "joint": {
+            "above_sum": 24,
+            "ambiguous_hit": 408,
+            "groups_above": 22,
+            "losses": 88,
+            "paired_both_right": 42,
+            "ties": 0,
+            "wins": 232
+          },
+          "language": {
+            "above_sum": 28,
+            "ambiguous_hit": 389,
+            "groups_above": 26,
+            "losses": 64,
+            "paired_both_right": 45,
+            "ties": 0,
+            "wins": 256
+          },
+          "lexical": {
+            "above_sum": 29,
+            "ambiguous_hit": 416,
+            "groups_above": 27,
+            "losses": 99,
+            "paired_both_right": 46,
+            "ties": 0,
+            "wins": 221
+          },
+          "mute": {
+            "above_sum": 0,
+            "ambiguous_hit": 333,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          },
+          "now": {
+            "above_sum": 26,
+            "ambiguous_hit": 413,
+            "groups_above": 24,
+            "losses": 43,
+            "paired_both_right": 42,
+            "ties": 146,
+            "wins": 131
+          },
+          "past": {
+            "above_sum": 2,
+            "ambiguous_hit": 353,
+            "groups_above": 2,
+            "losses": 106,
+            "paired_both_right": 3,
+            "ties": 6,
+            "wins": 208
+          },
+          "residual": {
+            "above_sum": 15,
+            "ambiguous_hit": 393,
+            "groups_above": 15,
+            "losses": 78,
+            "paired_both_right": 19,
+            "ties": 0,
+            "wins": 242
+          },
+          "swap29": {
+            "above_sum": 8,
+            "ambiguous_hit": 361,
+            "groups_above": 8,
+            "losses": 177,
+            "paired_both_right": 2,
+            "ties": 0,
+            "wins": 143
+          },
+          "swap47": {
+            "above_sum": 2,
+            "ambiguous_hit": 349,
+            "groups_above": 2,
+            "losses": 169,
+            "paired_both_right": 2,
+            "ties": 0,
+            "wins": 151
+          },
+          "swap71": {
+            "above_sum": 6,
+            "ambiguous_hit": 365,
+            "groups_above": 6,
+            "losses": 160,
+            "paired_both_right": 6,
+            "ties": 0,
+            "wins": 160
+          },
+          "wsp": {
+            "above_sum": 0,
+            "ambiguous_hit": 363,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          },
+          "wsp_wide": {
+            "above_sum": 0,
+            "ambiguous_hit": 361,
+            "groups_above": 0,
+            "losses": 0,
+            "paired_both_right": 0,
+            "ties": 320,
+            "wins": 0
+          }
+        },
+        "owner_disjoint_pairs": 320,
+        "single_oracle": 14693
+      },
+      "comparisons": {
+        "joint_vs_average": {
+          "airline": {
+            "gained": 140,
+            "hit_delta": 1,
+            "hit_pp": [
+              -1.35564,
+              1.33827
+            ],
+            "lost": 139,
+            "net_delta": -91,
+            "net_pp": [
+              -4.45366,
+              0.10208
+            ]
+          },
+          "all": {
+            "gained": 481,
+            "hit_delta": 29,
+            "hit_pp": [
+              -0.51295,
+              0.80955
+            ],
+            "lost": 452,
+            "net_delta": -209,
+            "net_pp": [
+              -2.50279,
+              -0.27905
+            ]
+          },
+          "retail": {
+            "gained": 341,
+            "hit_delta": 28,
+            "hit_pp": [
+              -0.56835,
+              0.93309
+            ],
+            "lost": 313,
+            "net_delta": -118,
+            "net_pp": [
+              -2.39142,
+              0.09579
+            ]
+          }
+        },
+        "joint_vs_language": {
+          "airline": {
+            "gained": 508,
+            "hit_delta": 298,
+            "hit_pp": [
+              5.40992,
+              8.4221
+            ],
+            "lost": 210,
+            "net_delta": 227,
+            "net_pp": [
+              3.54811,
+              7.01502
+            ]
+          },
+          "all": {
+            "gained": 1185,
+            "hit_delta": 436,
+            "hit_pp": [
+              1.79671,
+              3.84293
+            ],
+            "lost": 749,
+            "net_delta": 224,
+            "net_pp": [
+              0.07583,
+              2.76573
+            ]
+          },
+          "retail": {
+            "gained": 677,
+            "hit_delta": 138,
+            "hit_pp": [
+              0.17333,
+              2.26182
+            ],
+            "lost": 539,
+            "net_delta": -3,
+            "net_pp": [
+              -1.64623,
+              1.49538
+            ]
+          }
+        },
+        "joint_vs_now": {
+          "airline": {
+            "gained": 72,
+            "hit_delta": -17,
+            "hit_pp": [
+              -1.1245,
+              0.28542
+            ],
+            "lost": 89,
+            "net_delta": -24,
+            "net_pp": [
+              -2.04188,
+              0.66948
+            ]
+          },
+          "all": {
+            "gained": 263,
+            "hit_delta": -43,
+            "hit_pp": [
+              -0.66498,
+              0.11547
+            ],
+            "lost": 306,
+            "net_delta": -86,
+            "net_pp": [
+              -1.1716,
+              0.04256
+            ]
+          },
+          "retail": {
+            "gained": 191,
+            "hit_delta": -26,
+            "hit_pp": [
+              -0.69535,
+              0.24165
+            ],
+            "lost": 217,
+            "net_delta": -62,
+            "net_pp": [
+              -1.22169,
+              0.11683
+            ]
+          }
+        },
+        "joint_vs_wsp": {
+          "airline": {
+            "gained": 256,
+            "hit_delta": 111,
+            "hit_pp": [
+              1.21146,
+              3.89578
+            ],
+            "lost": 145,
+            "net_delta": 141,
+            "net_pp": [
+              1.04124,
+              5.42813
+            ]
+          },
+          "all": {
+            "gained": 1014,
+            "hit_delta": 479,
+            "hit_pp": [
+              2.35029,
+              3.78444
+            ],
+            "lost": 535,
+            "net_delta": 552,
+            "net_pp": [
+              2.37926,
+              4.7359
+            ]
+          },
+          "retail": {
+            "gained": 758,
+            "hit_delta": 368,
+            "hit_pp": [
+              2.41303,
+              4.09974
+            ],
+            "lost": 390,
+            "net_delta": 411,
+            "net_pp": [
+              2.27632,
+              5.07909
+            ]
+          }
+        },
+        "joint_vs_wsp_wide": {
+          "airline": {
+            "gained": 352,
+            "hit_delta": 154,
+            "hit_pp": [
+              2.25377,
+              4.79556
+            ],
+            "lost": 198,
+            "net_delta": 263,
+            "net_pp": [
+              4.09173,
+              7.7361
+            ]
+          },
+          "all": {
+            "gained": 1232,
+            "hit_delta": 562,
+            "hit_pp": [
+              2.68543,
+              4.55211
+            ],
+            "lost": 670,
+            "net_delta": 860,
+            "net_pp": [
+              3.97805,
+              7.13907
+            ]
+          },
+          "retail": {
+            "gained": 880,
+            "hit_delta": 408,
+            "hit_pp": [
+              2.42561,
+              4.83154
+            ],
+            "lost": 472,
+            "net_delta": 597,
+            "net_pp": [
+              3.25542,
+              7.45834
+            ]
+          }
+        },
+        "lexical_vs_joint": {
+          "airline": {
+            "gained": 168,
+            "hit_delta": 53,
+            "hit_pp": [
+              0.14898,
+              2.38313
+            ],
+            "lost": 115,
+            "net_delta": 84,
+            "net_pp": [
+              0.18207,
+              3.8374
+            ]
+          },
+          "all": {
+            "gained": 634,
+            "hit_delta": 203,
+            "hit_pp": [
+              0.74309,
+              1.91578
+            ],
+            "lost": 431,
+            "net_delta": 274,
+            "net_pp": [
+              0.90671,
+              2.69188
+            ]
+          },
+          "retail": {
+            "gained": 466,
+            "hit_delta": 150,
+            "hit_pp": [
+              0.67166,
+              2.03918
+            ],
+            "lost": 316,
+            "net_delta": 190,
+            "net_pp": [
+              0.7087,
+              2.73169
+            ]
+          }
+        },
+        "lexical_vs_wsp": {
+          "airline": {
+            "gained": 281,
+            "hit_delta": 164,
+            "hit_pp": [
+              2.58011,
+              5.27183
+            ],
+            "lost": 117,
+            "net_delta": 225,
+            "net_pp": [
+              3.30089,
+              7.33795
+            ]
+          },
+          "all": {
+            "gained": 1108,
+            "hit_delta": 682,
+            "hit_pp": [
+              3.73076,
+              5.02673
+            ],
+            "lost": 426,
+            "net_delta": 826,
+            "net_pp": [
+              4.34661,
+              6.25712
+            ]
+          },
+          "retail": {
+            "gained": 827,
+            "hit_delta": 518,
+            "hit_pp": [
+              3.84613,
+              5.30644
+            ],
+            "lost": 309,
+            "net_delta": 601,
+            "net_pp": [
+              4.20349,
+              6.41859
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "airline": {
+          "average": {
+            "false_fire": 280,
+            "hit": 2844,
+            "n": 4358,
+            "net": 2564,
+            "nonempty_hit": 1087
+          },
+          "central": {
+            "false_fire": 372,
+            "hit": 2845,
+            "n": 4358,
+            "net": 2473,
+            "nonempty_hit": 1180
+          },
+          "joint": {
+            "false_fire": 372,
+            "hit": 2845,
+            "n": 4358,
+            "net": 2473,
+            "nonempty_hit": 1180
+          },
+          "language": {
+            "false_fire": 301,
+            "hit": 2547,
+            "n": 4358,
+            "net": 2246,
+            "nonempty_hit": 811
+          },
+          "lexical": {
+            "false_fire": 341,
+            "hit": 2898,
+            "n": 4358,
+            "net": 2557,
+            "nonempty_hit": 1202
+          },
+          "mute": {
+            "false_fire": 293,
+            "hit": 2606,
+            "n": 4358,
+            "net": 2313,
+            "nonempty_hit": 862
+          },
+          "now": {
+            "false_fire": 365,
+            "hit": 2862,
+            "n": 4358,
+            "net": 2497,
+            "nonempty_hit": 1190
+          },
+          "past": {
+            "false_fire": 424,
+            "hit": 2725,
+            "n": 4358,
+            "net": 2301,
+            "nonempty_hit": 1112
+          },
+          "residual": {
+            "false_fire": 393,
+            "hit": 2830,
+            "n": 4358,
+            "net": 2437,
+            "nonempty_hit": 1186
+          },
+          "swap29": {
+            "false_fire": 436,
+            "hit": 2689,
+            "n": 4358,
+            "net": 2253,
+            "nonempty_hit": 1088
+          },
+          "swap47": {
+            "false_fire": 418,
+            "hit": 2692,
+            "n": 4358,
+            "net": 2274,
+            "nonempty_hit": 1073
+          },
+          "swap71": {
+            "false_fire": 406,
+            "hit": 2691,
+            "n": 4358,
+            "net": 2285,
+            "nonempty_hit": 1060
+          },
+          "wsp": {
+            "false_fire": 402,
+            "hit": 2734,
+            "n": 4358,
+            "net": 2332,
+            "nonempty_hit": 1099
+          },
+          "wsp_wide": {
+            "false_fire": 481,
+            "hit": 2691,
+            "n": 4358,
+            "net": 2210,
+            "nonempty_hit": 1135
+          }
+        },
+        "all": {
+          "average": {
+            "false_fire": 819,
+            "hit": 11099,
+            "n": 15607,
+            "net": 10280,
+            "nonempty_hit": 4918
+          },
+          "central": {
+            "false_fire": 1057,
+            "hit": 11128,
+            "n": 15607,
+            "net": 10071,
+            "nonempty_hit": 5185
+          },
+          "joint": {
+            "false_fire": 1057,
+            "hit": 11128,
+            "n": 15607,
+            "net": 10071,
+            "nonempty_hit": 5185
+          },
+          "language": {
+            "false_fire": 845,
+            "hit": 10692,
+            "n": 15607,
+            "net": 9847,
+            "nonempty_hit": 4537
+          },
+          "lexical": {
+            "false_fire": 986,
+            "hit": 11331,
+            "n": 15607,
+            "net": 10345,
+            "nonempty_hit": 5317
+          },
+          "mute": {
+            "false_fire": 635,
+            "hit": 9920,
+            "n": 15607,
+            "net": 9285,
+            "nonempty_hit": 3555
+          },
+          "now": {
+            "false_fire": 1014,
+            "hit": 11171,
+            "n": 15607,
+            "net": 10157,
+            "nonempty_hit": 5185
+          },
+          "past": {
+            "false_fire": 1223,
+            "hit": 10633,
+            "n": 15607,
+            "net": 9410,
+            "nonempty_hit": 4856
+          },
+          "residual": {
+            "false_fire": 1115,
+            "hit": 11056,
+            "n": 15607,
+            "net": 9941,
+            "nonempty_hit": 5171
+          },
+          "swap29": {
+            "false_fire": 1235,
+            "hit": 10548,
+            "n": 15607,
+            "net": 9313,
+            "nonempty_hit": 4783
+          },
+          "swap47": {
+            "false_fire": 1225,
+            "hit": 10515,
+            "n": 15607,
+            "net": 9290,
+            "nonempty_hit": 4740
+          },
+          "swap71": {
+            "false_fire": 1203,
+            "hit": 10528,
+            "n": 15607,
+            "net": 9325,
+            "nonempty_hit": 4731
+          },
+          "wsp": {
+            "false_fire": 1130,
+            "hit": 10649,
+            "n": 15607,
+            "net": 9519,
+            "nonempty_hit": 4779
+          },
+          "wsp_wide": {
+            "false_fire": 1355,
+            "hit": 10566,
+            "n": 15607,
+            "net": 9211,
+            "nonempty_hit": 4921
+          }
+        },
+        "c": {
+          "average": {
+            "false_fire": 159,
+            "hit": 2750,
+            "n": 3718,
+            "net": 2591,
+            "nonempty_hit": 1157
+          },
+          "central": {
+            "false_fire": 223,
+            "hit": 2739,
+            "n": 3718,
+            "net": 2516,
+            "nonempty_hit": 1210
+          },
+          "joint": {
+            "false_fire": 223,
+            "hit": 2739,
+            "n": 3718,
+            "net": 2516,
+            "nonempty_hit": 1210
+          },
+          "language": {
+            "false_fire": 181,
+            "hit": 2609,
+            "n": 3718,
+            "net": 2428,
+            "nonempty_hit": 1038
+          },
+          "lexical": {
+            "false_fire": 216,
+            "hit": 2791,
+            "n": 3718,
+            "net": 2575,
+            "nonempty_hit": 1255
+          },
+          "mute": {
+            "false_fire": 112,
+            "hit": 2523,
+            "n": 3718,
+            "net": 2411,
+            "nonempty_hit": 883
+          },
+          "now": {
+            "false_fire": 191,
+            "hit": 2759,
+            "n": 3718,
+            "net": 2568,
+            "nonempty_hit": 1198
+          },
+          "past": {
+            "false_fire": 265,
+            "hit": 2647,
+            "n": 3718,
+            "net": 2382,
+            "nonempty_hit": 1160
+          },
+          "residual": {
+            "false_fire": 241,
+            "hit": 2735,
+            "n": 3718,
+            "net": 2494,
+            "nonempty_hit": 1224
+          },
+          "swap29": {
+            "false_fire": 271,
+            "hit": 2616,
+            "n": 3718,
+            "net": 2345,
+            "nonempty_hit": 1135
+          },
+          "swap47": {
+            "false_fire": 251,
+            "hit": 2619,
+            "n": 3718,
+            "net": 2368,
+            "nonempty_hit": 1118
+          },
+          "swap71": {
+            "false_fire": 250,
+            "hit": 2616,
+            "n": 3718,
+            "net": 2366,
+            "nonempty_hit": 1114
+          },
+          "wsp": {
+            "false_fire": 219,
+            "hit": 2658,
+            "n": 3718,
+            "net": 2439,
+            "nonempty_hit": 1125
+          },
+          "wsp_wide": {
+            "false_fire": 294,
+            "hit": 2597,
+            "n": 3718,
+            "net": 2303,
+            "nonempty_hit": 1139
+          }
+        },
+        "f": {
+          "average": {
+            "false_fire": 138,
+            "hit": 2669,
+            "n": 3690,
+            "net": 2531,
+            "nonempty_hit": 1123
+          },
+          "central": {
+            "false_fire": 200,
+            "hit": 2660,
+            "n": 3690,
+            "net": 2460,
+            "nonempty_hit": 1176
+          },
+          "joint": {
+            "false_fire": 200,
+            "hit": 2660,
+            "n": 3690,
+            "net": 2460,
+            "nonempty_hit": 1176
+          },
+          "language": {
+            "false_fire": 153,
+            "hit": 2579,
+            "n": 3690,
+            "net": 2426,
+            "nonempty_hit": 1048
+          },
+          "lexical": {
+            "false_fire": 167,
+            "hit": 2704,
+            "n": 3690,
+            "net": 2537,
+            "nonempty_hit": 1187
+          },
+          "mute": {
+            "false_fire": 134,
+            "hit": 2318,
+            "n": 3690,
+            "net": 2184,
+            "nonempty_hit": 768
+          },
+          "now": {
+            "false_fire": 193,
+            "hit": 2668,
+            "n": 3690,
+            "net": 2475,
+            "nonempty_hit": 1177
+          },
+          "past": {
+            "false_fire": 252,
+            "hit": 2517,
+            "n": 3690,
+            "net": 2265,
+            "nonempty_hit": 1085
+          },
+          "residual": {
+            "false_fire": 216,
+            "hit": 2643,
+            "n": 3690,
+            "net": 2427,
+            "nonempty_hit": 1175
+          },
+          "swap29": {
+            "false_fire": 257,
+            "hit": 2513,
+            "n": 3690,
+            "net": 2256,
+            "nonempty_hit": 1086
+          },
+          "swap47": {
+            "false_fire": 256,
+            "hit": 2504,
+            "n": 3690,
+            "net": 2248,
+            "nonempty_hit": 1076
+          },
+          "swap71": {
+            "false_fire": 247,
+            "hit": 2516,
+            "n": 3690,
+            "net": 2269,
+            "nonempty_hit": 1079
+          },
+          "wsp": {
+            "false_fire": 224,
+            "hit": 2546,
+            "n": 3690,
+            "net": 2322,
+            "nonempty_hit": 1086
+          },
+          "wsp_wide": {
+            "false_fire": 287,
+            "hit": 2528,
+            "n": 3690,
+            "net": 2241,
+            "nonempty_hit": 1131
+          }
+        },
+        "m": {
+          "average": {
+            "false_fire": 408,
+            "hit": 2900,
+            "n": 4424,
+            "net": 2492,
+            "nonempty_hit": 1392
+          },
+          "central": {
+            "false_fire": 477,
+            "hit": 2927,
+            "n": 4424,
+            "net": 2450,
+            "nonempty_hit": 1488
+          },
+          "joint": {
+            "false_fire": 477,
+            "hit": 2927,
+            "n": 4424,
+            "net": 2450,
+            "nonempty_hit": 1488
+          },
+          "language": {
+            "false_fire": 382,
+            "hit": 2859,
+            "n": 4424,
+            "net": 2477,
+            "nonempty_hit": 1325
+          },
+          "lexical": {
+            "false_fire": 455,
+            "hit": 2986,
+            "n": 4424,
+            "net": 2531,
+            "nonempty_hit": 1525
+          },
+          "mute": {
+            "false_fire": 283,
+            "hit": 2638,
+            "n": 4424,
+            "net": 2355,
+            "nonempty_hit": 1005
+          },
+          "now": {
+            "false_fire": 473,
+            "hit": 2917,
+            "n": 4424,
+            "net": 2444,
+            "nonempty_hit": 1474
+          },
+          "past": {
+            "false_fire": 531,
+            "hit": 2738,
+            "n": 4424,
+            "net": 2207,
+            "nonempty_hit": 1353
+          },
+          "residual": {
+            "false_fire": 484,
+            "hit": 2875,
+            "n": 4424,
+            "net": 2391,
+            "nonempty_hit": 1443
+          },
+          "swap29": {
+            "false_fire": 529,
+            "hit": 2711,
+            "n": 4424,
+            "net": 2182,
+            "nonempty_hit": 1324
+          },
+          "swap47": {
+            "false_fire": 520,
+            "hit": 2698,
+            "n": 4424,
+            "net": 2178,
+            "nonempty_hit": 1302
+          },
+          "swap71": {
+            "false_fire": 503,
+            "hit": 2711,
+            "n": 4424,
+            "net": 2208,
+            "nonempty_hit": 1298
+          },
+          "wsp": {
+            "false_fire": 516,
+            "hit": 2732,
+            "n": 4424,
+            "net": 2216,
+            "nonempty_hit": 1332
+          },
+          "wsp_wide": {
+            "false_fire": 564,
+            "hit": 2720,
+            "n": 4424,
+            "net": 2156,
+            "nonempty_hit": 1368
+          }
+        },
+        "o": {
+          "average": {
+            "false_fire": 114,
+            "hit": 2780,
+            "n": 3775,
+            "net": 2666,
+            "nonempty_hit": 1246
+          },
+          "central": {
+            "false_fire": 157,
+            "hit": 2802,
+            "n": 3775,
+            "net": 2645,
+            "nonempty_hit": 1311
+          },
+          "joint": {
+            "false_fire": 157,
+            "hit": 2802,
+            "n": 3775,
+            "net": 2645,
+            "nonempty_hit": 1311
+          },
+          "language": {
+            "false_fire": 129,
+            "hit": 2645,
+            "n": 3775,
+            "net": 2516,
+            "nonempty_hit": 1126
+          },
+          "lexical": {
+            "false_fire": 148,
+            "hit": 2850,
+            "n": 3775,
+            "net": 2702,
+            "nonempty_hit": 1350
+          },
+          "mute": {
+            "false_fire": 106,
+            "hit": 2441,
+            "n": 3775,
+            "net": 2335,
+            "nonempty_hit": 899
+          },
+          "now": {
+            "false_fire": 157,
+            "hit": 2827,
+            "n": 3775,
+            "net": 2670,
+            "nonempty_hit": 1336
+          },
+          "past": {
+            "false_fire": 175,
+            "hit": 2731,
+            "n": 3775,
+            "net": 2556,
+            "nonempty_hit": 1258
+          },
+          "residual": {
+            "false_fire": 174,
+            "hit": 2803,
+            "n": 3775,
+            "net": 2629,
+            "nonempty_hit": 1329
+          },
+          "swap29": {
+            "false_fire": 178,
+            "hit": 2708,
+            "n": 3775,
+            "net": 2530,
+            "nonempty_hit": 1238
+          },
+          "swap47": {
+            "false_fire": 198,
+            "hit": 2694,
+            "n": 3775,
+            "net": 2496,
+            "nonempty_hit": 1244
+          },
+          "swap71": {
+            "false_fire": 203,
+            "hit": 2685,
+            "n": 3775,
+            "net": 2482,
+            "nonempty_hit": 1240
+          },
+          "wsp": {
+            "false_fire": 171,
+            "hit": 2713,
+            "n": 3775,
+            "net": 2542,
+            "nonempty_hit": 1236
+          },
+          "wsp_wide": {
+            "false_fire": 210,
+            "hit": 2721,
+            "n": 3775,
+            "net": 2511,
+            "nonempty_hit": 1283
+          }
+        },
+        "retail": {
+          "average": {
+            "false_fire": 539,
+            "hit": 8255,
+            "n": 11249,
+            "net": 7716,
+            "nonempty_hit": 3831
+          },
+          "central": {
+            "false_fire": 685,
+            "hit": 8283,
+            "n": 11249,
+            "net": 7598,
+            "nonempty_hit": 4005
+          },
+          "joint": {
+            "false_fire": 685,
+            "hit": 8283,
+            "n": 11249,
+            "net": 7598,
+            "nonempty_hit": 4005
+          },
+          "language": {
+            "false_fire": 544,
+            "hit": 8145,
+            "n": 11249,
+            "net": 7601,
+            "nonempty_hit": 3726
+          },
+          "lexical": {
+            "false_fire": 645,
+            "hit": 8433,
+            "n": 11249,
+            "net": 7788,
+            "nonempty_hit": 4115
+          },
+          "mute": {
+            "false_fire": 342,
+            "hit": 7314,
+            "n": 11249,
+            "net": 6972,
+            "nonempty_hit": 2693
+          },
+          "now": {
+            "false_fire": 649,
+            "hit": 8309,
+            "n": 11249,
+            "net": 7660,
+            "nonempty_hit": 3995
+          },
+          "past": {
+            "false_fire": 799,
+            "hit": 7908,
+            "n": 11249,
+            "net": 7109,
+            "nonempty_hit": 3744
+          },
+          "residual": {
+            "false_fire": 722,
+            "hit": 8226,
+            "n": 11249,
+            "net": 7504,
+            "nonempty_hit": 3985
+          },
+          "swap29": {
+            "false_fire": 799,
+            "hit": 7859,
+            "n": 11249,
+            "net": 7060,
+            "nonempty_hit": 3695
+          },
+          "swap47": {
+            "false_fire": 807,
+            "hit": 7823,
+            "n": 11249,
+            "net": 7016,
+            "nonempty_hit": 3667
+          },
+          "swap71": {
+            "false_fire": 797,
+            "hit": 7837,
+            "n": 11249,
+            "net": 7040,
+            "nonempty_hit": 3671
+          },
+          "wsp": {
+            "false_fire": 728,
+            "hit": 7915,
+            "n": 11249,
+            "net": 7187,
+            "nonempty_hit": 3680
+          },
+          "wsp_wide": {
+            "false_fire": 874,
+            "hit": 7875,
+            "n": 11249,
+            "net": 7001,
+            "nonempty_hit": 3786
+          }
+        }
+      }
+    }
+  },
+  "seeds": [
+    29,
+    47,
+    71
+  ],
+  "sources": {
+    "design.md": "32483a9621d69c8058a320e8b79e3845b66b675ab85e45d15852f37ce3e029bd",
+    "evaluate.py": "2f9ced808f0d16a863753e9ff1ef5417c8a6bf0f5b5d33338f5564114471692a",
+    "prefix.py": "c62da33255916fe43cc3aed6ce9ca14986099a1cd193df85485d9b9703f5cb02",
+    "solve.py": "acecebd5d02cc50da58e86fc89f5e82e169966357cfdf051b2a557be37274a99"
+  }
+}

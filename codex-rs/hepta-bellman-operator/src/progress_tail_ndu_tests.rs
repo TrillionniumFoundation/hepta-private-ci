@@ -49,8 +49,8 @@ fn macro_contains_exactly_the_declared_number_of_waits() {
         let result = solve(&forced_tail(
             linear(),
             horizon,
-            10_000_000_000,
-            2_500_000_000,
+            /*loss*/ 10_000_000_000,
+            /*fee*/ 2_500_000_000,
         ));
         encloses(result.optimal_value_intervals_f64[0], exact);
         encloses(result.policy_value_intervals_f64[0], exact);
@@ -106,16 +106,16 @@ fn a_strict_service_bound_prunes_a_nonlinear_wait_tail() {
     assert!(!result.tail_refined[0]);
     assert_eq!(result.numeric_stats.tail_scalar_steps, 0);
     assert!(result.action_intervals_f64[0][0][0] > result.action_intervals_f64[0][1][1]);
-    encloses(result.policy_value_intervals_f64[0], 0.0);
+    encloses(result.policy_value_intervals_f64[0], /*exact*/ 0.0);
 }
 
 #[test]
 fn a_forced_nonlinear_high_negative_tail_uses_bounded_refinement() {
     let bytes = forced_tail(
         [1.0, 0.02, 0.005, 0.1, 4.0, 0.02],
-        2,
-        40_000_000_000,
-        100_000_000,
+        /*horizon*/ 2,
+        /*loss*/ 40_000_000_000,
+        /*fee*/ 100_000_000,
     );
     let result = solve(&bytes);
     assert!(result.tail_refined[0]);
@@ -131,7 +131,12 @@ fn a_forced_nonlinear_high_negative_tail_uses_bounded_refinement() {
 
 #[test]
 fn the_maximum_horizon_linear_tail_matches_its_dyadic_closed_form() {
-    let result = solve(&forced_tail(linear(), 39, 10_000_000_000, 2_500_000_000));
+    let result = solve(&forced_tail(
+        linear(),
+        /*horizon*/ 39,
+        /*loss*/ 10_000_000_000,
+        /*fee*/ 2_500_000_000,
+    ));
     let exact = -0.25 - 0.75 / ((1_u64 << 39) as f64);
     encloses(result.optimal_value_intervals_f64[0], exact);
     encloses(result.policy_value_intervals_f64[0], exact);
@@ -144,11 +149,21 @@ fn the_maximum_horizon_linear_tail_matches_its_dyadic_closed_form() {
 fn exact_tick_admission_and_semantic_shape_are_rejected_before_a_plan() {
     let mut profile = linear();
     profile[5] = 0.25;
-    let bytes = forced_tail(profile, 1, 10_000_000_000, 2_500_000_000);
+    let bytes = forced_tail(
+        profile,
+        /*horizon*/ 1,
+        /*loss*/ 10_000_000_000,
+        /*fee*/ 2_500_000_000,
+    );
     assert!(solve_progress_tail_ndu_tsv_controlled_v1(&bytes, &control()).is_ok());
     profile[5] = 0.25_f64.next_down();
     let error = solve_progress_tail_ndu_tsv_controlled_v1(
-        &forced_tail(profile, 1, 10_000_000_000, 2_500_000_000),
+        &forced_tail(
+            profile,
+            /*horizon*/ 1,
+            /*loss*/ 10_000_000_000,
+            /*fee*/ 2_500_000_000,
+        ),
         &control(),
     )
     .unwrap_err();
@@ -170,7 +185,12 @@ fn exact_tick_admission_and_semantic_shape_are_rejected_before_a_plan() {
     other_delta[0] = 2.0;
     assert!(
         solve_progress_tail_ndu_tsv_controlled_v1(
-            &forced_tail(other_delta, 1, 10_000_000_000, 0),
+            &forced_tail(
+                other_delta,
+                /*horizon*/ 1,
+                /*loss*/ 10_000_000_000,
+                /*fee*/ 0
+            ),
             &control()
         )
         .is_err()
@@ -181,9 +201,9 @@ fn exact_tick_admission_and_semantic_shape_are_rejected_before_a_plan() {
 fn the_shared_counter_cancels_or_exhausts_without_returning_a_policy() {
     let bytes = forced_tail(
         [1.0, 0.02, 0.005, 0.1, 4.0, 0.02],
-        2,
-        40_000_000_000,
-        100_000_000,
+        /*horizon*/ 2,
+        /*loss*/ 40_000_000_000,
+        /*fee*/ 100_000_000,
     );
     let count = solve(&bytes).completed_operations;
     let (short, _) = WorkControlV1::new(

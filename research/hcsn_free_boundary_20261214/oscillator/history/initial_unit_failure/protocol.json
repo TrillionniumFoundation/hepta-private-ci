@@ -1,0 +1,77 @@
+{
+  "schema": "hcsn-autonomous-oscillator-protocol-v1",
+  "study_label": "2026-12-14",
+  "frozen_before_proof_tests_and_integration": true,
+  "source_sha256": {
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "build_cache.py": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf",
+    "centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "model.py": "e4cca5479fd1cc85611e5b343bca8de95b88966a7acc934b6e9ccf5aa3a73e37",
+    "proof.py": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f",
+    "validate.py": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba",
+    "test_model.py": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+  },
+  "variant": "Isolated autonomous fixed-centre cached dual-channel field, inward C1 guard and recovery. Existing field gain1.62 remains a comparison; new selected gain1.8.",
+  "cache_field": "Saved rounded centre-cache coefficients interpreted exactly as real constants; A>=0 and0<R<1 checked by exact Bernstein bounds. No true-financial-field approximation certificate.",
+  "outer_interval": [
+    -1.0,
+    0.3
+  ],
+  "guard": {
+    "margin": 0.05,
+    "strength": 8.0
+  },
+  "section": 0.05,
+  "epsilon": 0.03,
+  "gains": [
+    1.62,
+    1.8
+  ],
+  "comparison_gain": 1.62,
+  "selected_gain": 1.8,
+  "gain_selection": "1.8 was prescribed before numerical trajectories from the linear trace threshold near1.6313512309. No gain scan, loss optimization, or retrospective tuning.",
+  "initial": [
+    0.018,
+    0.0
+  ],
+  "duration": 400.0,
+  "output_step": 0.1,
+  "tail_window_start": 300.0,
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.05,
+    "max_rhs_calls": 150000
+  },
+  "event_policy": "All numerically detected x=.05 roots, both directions, with event state and velocity. No early stop; fixedT400. Upward return periods and sampled cycle amplitudes retained without fitting.",
+  "finite_bp": {
+    "duration": 2.0,
+    "steps": 400,
+    "target": [
+      0.05,
+      0.1
+    ],
+    "fd_steps": [
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-07
+    ],
+    "complex_step": 1e-28,
+    "gradient_absolute_budget": 1e-05,
+    "gradient_relative_budget": 2e-05,
+    "state_absolute_budget": 2e-05
+  },
+  "acceptance": "Exact source/cache/sign and rectangle checks pass; both finite solves finish within budget; sampled rectangle/clock floor holds; finite discrete reverse-BP gradients meet fixed budgets. Crossing counts and convergence observations are descriptive, with five-upward-crossing indicator reported separately.",
+  "limits": [
+    "The theorem is for one autonomous 2D approximate cached field and fixed gain/epsilon, not a coupled network or the exact financial model.",
+    "At gain1.62 local stability of the equilibrium does not exclude other periodic orbits.",
+    "The positive trace threshold is not a nondegenerate Hopf proof.",
+    "Poincare-Bendixson gives existence of a nonconstant periodic orbit, not uniqueness, a globally unique cycle, or a stability/convergence rate.",
+    "The real-arithmetic certificate does not enclose binary64 solver trajectories.",
+    "At zero liquidity amplitude the default boundary b is constant; only a continuous margin or channel output varies and can serve as a future message.",
+    "Finite discrete-BP checks do not prove event-time derivative quality, persistent long-horizon gradients, task accuracy, training-speed or hardware-energy advantage."
+  ]
+}

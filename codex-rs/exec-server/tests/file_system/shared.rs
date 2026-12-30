@@ -34,9 +34,8 @@ use test_case::test_case;
 
 use super::support::FileSystemImplementation;
 use super::support::absolute_path;
+use super::support::assert_windows_isolation_refusal;
 use super::support::create_file_system_context;
-#[cfg(windows)]
-use super::support::is_unsupported_restricted_token_host;
 #[cfg(windows)]
 use super::support::lock_elevated_sandbox_test_accounts;
 use super::support::read_only_sandbox;
@@ -162,12 +161,13 @@ async fn file_system_create_directory_creates_nested_directories(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
+    if assert_windows_isolation_refusal(&result, sandboxed) {
+        assert!(!nested_dir.exists());
+        assert!(!nested_dir.parent().expect("fixture parent").exists());
+    } else {
+        result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
+        assert!(nested_dir.is_dir());
     }
-    result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
-    assert!(nested_dir.is_dir());
 
     Ok(())
 }
@@ -203,25 +203,29 @@ async fn file_system_write_file_writes_bytes(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
+    if assert_windows_isolation_refusal(&result, sandboxed) {
+        assert!(!file_path.exists());
+    } else {
+        result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
+        assert_eq!(std::fs::read(file_path)?, b"hello from trait");
     }
-    result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
-    assert_eq!(std::fs::read(file_path)?, b"hello from trait");
 
     let file_path = root.join("existing.txt");
     std::fs::write(&file_path, b"before")?;
-    file_system
+    let result = file_system
         .write_file(
             &PathUri::from_host_native_path(&file_path)?,
             b"after".to_vec(),
             WriteFileOptions { follow_symlinks },
             sandbox.as_ref(),
         )
-        .await
-        .with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
-    assert_eq!(std::fs::read(file_path)?, b"after");
+        .await;
+    if assert_windows_isolation_refusal(&result, sandboxed) {
+        assert_eq!(std::fs::read(file_path)?, b"before");
+    } else {
+        result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
+        assert_eq!(std::fs::read(file_path)?, b"after");
+    }
 
     Ok(())
 }
@@ -281,6 +285,8 @@ async fn file_system_read_file_returns_bytes(
 async fn file_system_read_file_stream_returns_bounded_chunks(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -291,28 +297,31 @@ async fn file_system_read_file_stream_returns_bounded_chunks(
         .collect::<Vec<_>>();
     std::fs::write(&file_path, &contents)?;
 
-    let path = PathUri::from_host_native_path(file_path)?;
+    let path = PathUri::from_host_native_path(&file_path)?;
     let sandbox = read_only_sandbox(tmp.path().to_path_buf());
     for sandbox in [None, Some(&sandbox)] {
-        let chunks = file_system
-            .read_file_stream(&path, sandbox)
-            .await
-            .with_context(|| format!("mode={implementation}"))?
-            .try_collect::<Vec<_>>()
-            .await?;
+        let result = file_system.read_file_stream(&path, sandbox).await;
+        if assert_windows_isolation_refusal(&result, sandbox.is_some()) {
+            assert_eq!(std::fs::read(&file_path)?, contents);
+        } else {
+            let chunks = result
+                .with_context(|| format!("mode={implementation}"))?
+                .try_collect::<Vec<_>>()
+                .await?;
 
-        assert!(
-            chunks
-                .iter()
-                .all(|chunk| !chunk.is_empty() && chunk.len() <= FILE_READ_CHUNK_SIZE)
-        );
-        assert_eq!(
-            chunks
-                .iter()
-                .flat_map(|chunk| chunk.iter().copied())
-                .collect::<Vec<_>>(),
-            contents
-        );
+            assert!(
+                chunks
+                    .iter()
+                    .all(|chunk| !chunk.is_empty() && chunk.len() <= FILE_READ_CHUNK_SIZE)
+            );
+            assert_eq!(
+                chunks
+                    .iter()
+                    .flat_map(|chunk| chunk.iter().copied())
+                    .collect::<Vec<_>>(),
+                contents
+            );
+        }
     }
 
     Ok(())
@@ -672,6 +681,8 @@ async fn file_system_walk_handles_invalid_roots_and_limits(
 async fn file_system_walk_honors_read_sandbox(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -694,19 +705,24 @@ async fn file_system_walk_honors_read_sandbox(
             },
             Some(&sandbox),
         )
-        .await
-        .with_context(|| format!("mode={implementation}"))?;
-    assert_eq!(
-        outcome,
-        WalkOutcome {
-            entries: vec![WalkEntry {
-                path: PathUri::from_host_native_path(file_path)?,
-                kind: WalkEntryKind::File,
-            }],
-            errors: Vec::new(),
-            truncated: false,
-        }
-    );
+        .await;
+    if assert_windows_isolation_refusal(&outcome, true) {
+        assert_eq!(std::fs::read_to_string(&file_path)?, "sandboxed");
+        assert_eq!(std::fs::read_dir(&source_dir)?.count(), 1);
+    } else {
+        let outcome = outcome.with_context(|| format!("mode={implementation}"))?;
+        assert_eq!(
+            outcome,
+            WalkOutcome {
+                entries: vec![WalkEntry {
+                    path: PathUri::from_host_native_path(file_path)?,
+                    kind: WalkEntryKind::File,
+                }],
+                errors: Vec::new(),
+                truncated: false,
+            }
+        );
+    }
 
     Ok(())
 }
@@ -774,24 +790,29 @@ async fn file_system_remove_no_follow_removes_file_and_empty_directory(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
+    if assert_windows_isolation_refusal(&result, sandboxed) {
+        assert_eq!(std::fs::read(&file_path)?, b"remove");
+    } else {
+        result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
+        assert!(!file_path.exists());
     }
-    result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
-    assert!(!file_path.exists());
 
     let directory_path = root.join("remove-me");
     std::fs::create_dir(&directory_path)?;
-    file_system
+    let result = file_system
         .remove(
             &PathUri::from_host_native_path(&directory_path)?,
             options,
             sandbox.as_ref(),
         )
-        .await
-        .with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
-    assert!(!directory_path.exists());
+        .await;
+    if assert_windows_isolation_refusal(&result, sandboxed) {
+        assert!(directory_path.is_dir());
+        assert_eq!(std::fs::read_dir(&directory_path)?.count(), 0);
+    } else {
+        result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
+        assert!(!directory_path.exists());
+    }
 
     Ok(())
 }
@@ -867,6 +888,8 @@ async fn file_system_copy_rejects_directory_without_recursive(
 async fn file_system_sandboxed_metadata_and_read_allow_readable_root(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -883,19 +906,23 @@ async fn file_system_sandboxed_metadata_and_read_allow_readable_root(
             Default::default(),
             Some(&sandbox),
         )
-        .await
-        .with_context(|| format!("mode={implementation}"))?;
-    assert_eq!(
-        metadata,
-        FileMetadata {
-            is_directory: false,
-            is_file: true,
-            is_symlink: false,
-            size: 15,
-            created_at_ms: metadata.created_at_ms,
-            modified_at_ms: metadata.modified_at_ms,
-        }
-    );
+        .await;
+    if assert_windows_isolation_refusal(&metadata, true) {
+        assert_eq!(std::fs::read_to_string(&file_path)?, "sandboxed hello");
+    } else {
+        let metadata = metadata.with_context(|| format!("mode={implementation}"))?;
+        assert_eq!(
+            metadata,
+            FileMetadata {
+                is_directory: false,
+                is_file: true,
+                is_symlink: false,
+                size: 15,
+                created_at_ms: metadata.created_at_ms,
+                modified_at_ms: metadata.modified_at_ms,
+            }
+        );
+    }
 
     let contents = file_system
         .read_file(
@@ -903,17 +930,26 @@ async fn file_system_sandboxed_metadata_and_read_allow_readable_root(
             Default::default(),
             Some(&sandbox),
         )
-        .await
-        .with_context(|| format!("mode={implementation}"))?;
-    assert_eq!(contents, b"sandboxed hello");
+        .await;
+    if assert_windows_isolation_refusal(&contents, true) {
+        assert_eq!(std::fs::read_to_string(&file_path)?, "sandboxed hello");
+    } else {
+        let contents = contents.with_context(|| format!("mode={implementation}"))?;
+        assert_eq!(contents, b"sandboxed hello");
+    }
 
-    let chunks = file_system
+    let stream = file_system
         .read_file_stream(&PathUri::from_host_native_path(&file_path)?, Some(&sandbox))
-        .await
-        .with_context(|| format!("stream mode={implementation}"))?
-        .try_collect::<Vec<_>>()
-        .await?;
-    assert_eq!(chunks.concat(), b"sandboxed hello");
+        .await;
+    if assert_windows_isolation_refusal(&stream, true) {
+        assert_eq!(std::fs::read_to_string(&file_path)?, "sandboxed hello");
+    } else {
+        let chunks = stream
+            .with_context(|| format!("stream mode={implementation}"))?
+            .try_collect::<Vec<_>>()
+            .await?;
+        assert_eq!(chunks.concat(), b"sandboxed hello");
+    }
 
     Ok(())
 }
@@ -1039,6 +1075,8 @@ pub(crate) async fn assert_sandboxed_canonicalize_resolves_directory_alias(
     implementation: FileSystemImplementation,
     create_directory_alias: impl FnOnce(&Path, &Path) -> Result<()>,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -1058,9 +1096,21 @@ pub(crate) async fn assert_sandboxed_canonicalize_resolves_directory_alias(
 
     let canonical_path = file_system
         .canonicalize(&requested_path, Some(&sandbox))
-        .await
-        .with_context(|| format!("mode={implementation}"))?;
-    assert_eq!(canonical_path, expected_path);
+        .await;
+    if assert_windows_isolation_refusal(&canonical_path, true) {
+        assert_eq!(
+            std::fs::read_to_string(&file_path)?,
+            "sandboxed canonical hello"
+        );
+        assert!(
+            std::fs::symlink_metadata(&alias_dir)?
+                .file_type()
+                .is_symlink()
+        );
+    } else {
+        let canonical_path = canonical_path.with_context(|| format!("mode={implementation}"))?;
+        assert_eq!(canonical_path, expected_path);
+    }
 
     Ok(())
 }
@@ -1076,6 +1126,8 @@ pub(crate) async fn assert_sandboxed_canonicalize_resolves_directory_alias(
 async fn file_system_sandboxed_write_allows_additional_write_root(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 

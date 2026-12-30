@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-outward-interval-oracle-protocol-v1",
+  "date": "2026-12-14",
+  "objective": "Outward enclosures and total actual-kernel output error bounds for exact action/JVP of fixed binary64 inputs; no empirical comparison margin is part of a bound.",
+  "fixed_cases": 7,
+  "primitive_exact_fraction_checks": 40,
+  "independent_exp_refinement_checks": 6,
+  "input_semantics": "Each fixed_inputs.json float.hex string denotes its exact binary64 rational number. Plan rate/duration also mean their exact binary64 values.",
+  "oracle_domain": {
+    "states": "1..12",
+    "rewards": "1..2",
+    "matrix_entry_absolute_max": 64,
+    "initial_entry_absolute_max": 16,
+    "rate": "1/4..64",
+    "duration": "0..4",
+    "order": "0..80",
+    "substeps": "1..8",
+    "mean_per_step_max": 16,
+    "state_transition_norm_max": 2,
+    "growth_exponent_max": 128
+  },
+  "arithmetic_assumptions": [
+    "IEEE binary64 basic arithmetic lies in adjacent representable rounding neighbors of the exact result.",
+    "math.nextafter steps to the adjacent representable number.",
+    "Standalone enclose checks binary64 storage and exact Fraction gradual-underflow identities for normal_min*0.5 and smallest_subnormal*2; FTZ/DAZ behavior is rejected."
+  ],
+  "strict_bound_method": [
+    "Exact Fraction conversion of inputs.",
+    "Positive Taylor sum plus rational geometric remainder bounds exp; reciprocals bound exp(-q).",
+    "CDF rational lower bounds produce T0/T1/T2 upper bounds and rational growth upper bounds.",
+    "Explicit nextafter interval basic arithmetic encloses full augmented finite polynomial and JVP.",
+    "Distance from each actual kernel float to finite polynomial intervals plus the rational tail gives total error.",
+    "Final upper float conversion is checked against the exact rational bound."
+  ],
+  "criteria": {
+    "primitive_operations": "All 40 exact Fraction point/corner tests inside outward intervals.",
+    "exp_refinement": "All 6 independently computed higher-order rational exp intervals inside oracle exp bounds.",
+    "zero_denominator": "Reject an interval denominator crossing zero.",
+    "finite_polynomials": "All 7 separately implemented Fraction polynomial enclosures inside oracle finite-polynomial enclosures; no tolerance.",
+    "output_conversion": "Each recorded binary64 upper endpoint is >= exact rational bound.",
+    "zero_time": "All four total error upper bounds exactly zero.",
+    "accuracy": "All four total error bounds <1e-8 for six non-N0 cases; N0 deliberately gives a large valid bound.",
+    "roundoff_gap": "The t=0.1 scalar has a nonrepresentable exact reward-direction target; observed error exceeds a pure truncation bound and stays under the total bound.",
+    "mpmath_diagnostic": "140-digit independent block exp values lie inside enclosures; this is diagnostic, not a basis of the proof."
+  },
+  "dependencies": {
+    "oracle": [
+      "Python standard library"
+    ],
+    "qualifier": [
+      "Python >=3.10",
+      "NumPy",
+      "mpmath"
+    ]
+  },
+  "resources": {
+    "CPU": true,
+    "GPU_required": false,
+    "network_required": false,
+    "threads": 1,
+    "timeout_seconds": 120
+  },
+  "development_record": "Initial six cases had valid enclosures but an extra expectation of nonzero roundoff in the t=1 scalar failed because the computed values were exactly 1 and 1/2. All six were retained; a seventh algebraically nonrepresentable t=0.1 squared target was added, without changing thresholds or enclosure rules. Original inputs, source and result are retained in exploratory/. A reviewer then requested standalone gradual-underflow rejection guards, added before this cloud freeze.",
+  "limits": [
+    "Scope is fixed finite matrix inputs, not upstream spatial discretization or input uncertainty.",
+    "HCSN case is a 10-state source-formula transcription with signed marks and two rewards, not native model execution.",
+    "Small reference oracle is slower than the numerical kernel and makes no throughput/speedup claim.",
+    "No complete network derivative, parameter inverse or decentralized training result is implied."
+  ]
+}

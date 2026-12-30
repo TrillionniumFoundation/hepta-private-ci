@@ -1,0 +1,290 @@
+{
+  "schema": "hepta-independent-replay-speaker-intervals-v1",
+  "status": "pass",
+  "scope": "speaker-cluster paired bootstrap conditional on three fixed parents; no population interval over model initializations",
+  "bootstrap": {
+    "seed": 440334,
+    "replicates": 10000,
+    "average_seeds_before_speaker_resampling": true
+  },
+  "script_sha256": "b36143e15f882db7e5b05105f9cea1a14316678140d395b8d922eb9994efe255",
+  "cold_replay_sha256": "4ffec6e4fc55b2b596c1ebcbfbf0792ff671b56aeaa7c8d4fb9a9c09f3a02201",
+  "seal_sha256": "6e9a555869a87db5833c7d480964bad1962ffc43727a04c57660e0c24cab36ce",
+  "checked_source_files": [
+    {
+      "name": "confirm.py",
+      "sha256": "5b7b0a63f1a444e4fe021bd0049ee1b35c6b6dafd40eb6e247cfa03e1311d6a0"
+    },
+    {
+      "name": "data.py",
+      "sha256": "2b9764e40ab0adf2305f92f841058ef213dc7a3657b0fd6bc31f8bf990efc758"
+    },
+    {
+      "name": "fit_model.py",
+      "sha256": "df33fb2a131342b7dc288ee3539cff39bb31b0c26dca8c73ca9f01db77bd432a"
+    },
+    {
+      "name": "fresh_data.py",
+      "sha256": "2f023d7ca496805a1fb1f6b29d1eaeb50c0f97b3bb337a9a315ff0a222318c1a"
+    },
+    {
+      "name": "model.py",
+      "sha256": "2da8cb02c5b7f867bcc3a551621be5ce410aa2c75a9a3a719a47d03e4abb597f"
+    },
+    {
+      "name": "score.py",
+      "sha256": "1db8efb4a21b83abdff342085c9152b66c23c239290d72d9f55107ca41f9eaf6"
+    },
+    {
+      "name": "seal.py",
+      "sha256": "646e6de69c0b2f2dd77ad42919ba97c17190ef11fc434c853a1040138eed8caf"
+    },
+    {
+      "name": "sensitivity.py",
+      "sha256": "1767d05b64e656f771a6ead602b8181c3c6d0e9d4cd3d3a23bc6366b4470253e"
+    }
+  ],
+  "paired_intervals": [
+    {
+      "method": "lm_joint",
+      "comparator": "keep",
+      "panel": "old",
+      "independent": {
+        "mean": -0.0022222222222222188,
+        "ci": [
+          -0.016666666666666666,
+          0.013333333333333343
+        ]
+      },
+      "reported": {
+        "mean": -0.0022222222222222188,
+        "ci": [
+          -0.016666666666666666,
+          0.013333333333333343
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "keep",
+      "panel": "A",
+      "independent": {
+        "mean": 0.13333333333333333,
+        "ci": [
+          0.11185897435897438,
+          0.15705128205128205
+        ]
+      },
+      "reported": {
+        "mean": 0.13333333333333333,
+        "ci": [
+          0.11185897435897438,
+          0.15705128205128205
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "keep",
+      "panel": "B",
+      "independent": {
+        "mean": 0.1346153846153846,
+        "ci": [
+          0.10096153846153845,
+          0.17243589743589743
+        ]
+      },
+      "reported": {
+        "mean": 0.1346153846153846,
+        "ci": [
+          0.10096153846153845,
+          0.17243589743589743
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "keep",
+      "panel": "C",
+      "independent": {
+        "mean": 0.029465967177831585,
+        "ci": [
+          -0.007344969061070756,
+          0.06727972827549097
+        ]
+      },
+      "reported": {
+        "mean": 0.029465967177831585,
+        "ci": [
+          -0.007344969061070756,
+          0.06727972827549097
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "bp",
+      "panel": "old",
+      "independent": {
+        "mean": 0.012222222222222226,
+        "ci": [
+          -0.0011111111111111061,
+          0.02888888888888889
+        ]
+      },
+      "reported": {
+        "mean": 0.012222222222222226,
+        "ci": [
+          -0.0011111111111111061,
+          0.02888888888888889
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "bp",
+      "panel": "A",
+      "independent": {
+        "mean": 0.012499999999999995,
+        "ci": [
+          -0.0009615384615384612,
+          0.025961538461538463
+        ]
+      },
+      "reported": {
+        "mean": 0.012499999999999995,
+        "ci": [
+          -0.0009615384615384612,
+          0.025961538461538463
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "bp",
+      "panel": "B",
+      "independent": {
+        "mean": 0.012499999999999994,
+        "ci": [
+          -0.00032051282051282246,
+          0.024679487179487168
+        ]
+      },
+      "reported": {
+        "mean": 0.012499999999999994,
+        "ci": [
+          -0.00032051282051282246,
+          0.024679487179487168
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "lm_joint",
+      "comparator": "bp",
+      "panel": "C",
+      "independent": {
+        "mean": 0.008521657250470811,
+        "ci": [
+          -0.026035781544256117,
+          0.04355108286252353
+        ]
+      },
+      "reported": {
+        "mean": 0.008521657250470811,
+        "ci": [
+          -0.026035781544256117,
+          0.04355108286252353
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "ridge",
+      "comparator": "bp",
+      "panel": "old",
+      "independent": {
+        "mean": 0.007777777777777786,
+        "ci": [
+          -0.012222222222222209,
+          0.03
+        ]
+      },
+      "reported": {
+        "mean": 0.007777777777777786,
+        "ci": [
+          -0.012222222222222209,
+          0.03
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "ridge",
+      "comparator": "bp",
+      "panel": "A",
+      "independent": {
+        "mean": 0.031089743589743583,
+        "ci": [
+          0.017307692307692305,
+          0.044871794871794865
+        ]
+      },
+      "reported": {
+        "mean": 0.031089743589743583,
+        "ci": [
+          0.017307692307692305,
+          0.044871794871794865
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "ridge",
+      "comparator": "bp",
+      "panel": "B",
+      "independent": {
+        "mean": 0.027884615384615376,
+        "ci": [
+          0.012820512820512813,
+          0.04262820512820512
+        ]
+      },
+      "reported": {
+        "mean": 0.027884615384615376,
+        "ci": [
+          0.012820512820512813,
+          0.04262820512820512
+        ]
+      },
+      "max_error": 0.0
+    },
+    {
+      "method": "ridge",
+      "comparator": "bp",
+      "panel": "C",
+      "independent": {
+        "mean": -0.027374226526768897,
+        "ci": [
+          -0.07368223701910143,
+          0.021005347054075856
+        ]
+      },
+      "reported": {
+        "mean": -0.027374226526768897,
+        "ci": [
+          -0.07368223701910143,
+          0.021005347054075856
+        ]
+      },
+      "max_error": 0.0
+    }
+  ],
+  "maximum_interval_error": 0.0
+}

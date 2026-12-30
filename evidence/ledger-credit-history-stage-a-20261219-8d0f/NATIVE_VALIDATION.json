@@ -1,0 +1,93 @@
+{
+  "base_commit": "51658ea5294b4ba235e2f68d135df125dd1245a2",
+  "command_presentation": {
+    "argv": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--locked"
+    ],
+    "scope": "normalized executable basename; complete original argv is owner-retained"
+  },
+  "outcome": {
+    "cases": 270,
+    "explicit_junit_retry_elements": 0,
+    "junit_uuid": "3f18661f-2ae8-439e-a9a1-091308c9c102",
+    "new_cases": [
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "intuition_policy::shared_terminal_runtime_tests::credit_history::native_credit_history_preserves_partial_batch_scope_and_current_gates",
+        "recorded_seconds": "6.365"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "intuition_policy::shared_terminal_runtime_tests::credit_history::native_credit_history_reopens_after_expiry_and_preserves_lost_reply",
+        "recorded_seconds": "8.701"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "intuition_policy::shared_terminal_runtime_tests::credit_history::native_credit_history_reopens_committed_unacknowledged_witness_failure",
+        "recorded_seconds": "8.433"
+      }
+    ],
+    "original_console_summary": "270 passed (1 slow), 0 skipped",
+    "passed": 270,
+    "skipped": 0
+  },
+  "preserved_history": [
+    {
+      "failed": 3,
+      "passed": 267,
+      "rewritten": false,
+      "stage": "first original native suite"
+    },
+    {
+      "controller_state": "STOP_FAILED_AFTER_REAL_CLIPPY_SOURCE_CHANGE",
+      "fix_returncode": 0,
+      "fmt_returncode": 0,
+      "rewritten": false,
+      "stage": "later original fmt/fix gate"
+    },
+    {
+      "failed": 0,
+      "passed": 270,
+      "skipped": 0,
+      "stage": "current exact-source native suite"
+    }
+  ],
+  "qualification": {
+    "authbus_durable_qualified": false,
+    "automatic_ack_qualified": false,
+    "final_use_qualified": false,
+    "new_credit_or_payment_qualified": false,
+    "ordinary_consumer_qualified": false,
+    "production_qualified": false
+  },
+  "raw_junit_identity": {
+    "bytes": 61158,
+    "sha256": "fa15752427373cf962e6e6a7b4ef4d54c1a407ab1e70e27a36334e1f0a9ea0c5"
+  },
+  "raw_result_identity": {
+    "bytes": 27813,
+    "sha256": "e791f3abf61c89568903b541c6039724234055728869dc37e235a03f0e114238"
+  },
+  "schema": "hepta-stage-a-public-native-validation-subset-r1",
+  "tested_source_tree": "dade7dd58412293da9a829baad9ad380400185f7",
+  "timing": {
+    "nextest_reported_suite_seconds": "152.001",
+    "not_a_throughput_measurement": true,
+    "not_additive": true,
+    "original_command_including_build_seconds": 741.679636572022,
+    "target_cache_explicitly_reused": true,
+    "whole_supervisor_readback_seconds": 751.086221548263
+  },
+  "unchanged_source": {
+    "all_six_published_rust_files_equal_actual_tested_bytes": true,
+    "cargo_dependencies_lock_and_test_profile_changed": false,
+    "git_before_after_equal": true,
+    "rows": 12602,
+    "source_before_after_bytes_equal": true
+  }
+}

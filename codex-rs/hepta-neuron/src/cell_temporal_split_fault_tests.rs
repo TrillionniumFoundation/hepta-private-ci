@@ -19,8 +19,11 @@ fn pending_source_cannot_prepare_genesis_or_change_its_durable_history() {
         /*now_micros*/ 13,
     ));
     let before = (
-        checked(fs::read(source.fixture.0.join("source"))),
-        checked(fs::read(source.fixture.0.join("witness"))),
+        held_journal_bytes(&mut source.journal, &source.fixture.0.join("source")),
+        held_witness_bytes(
+            &mut source.journal.witness,
+            &source.fixture.0.join("witness"),
+        ),
         checked(source.journal.snapshot(&source.spec.scope)),
         checked(source.journal.pending_inference(&source.spec.scope)),
         source.model.0,
@@ -31,8 +34,11 @@ fn pending_source_cannot_prepare_genesis_or_change_its_durable_history() {
     );
     assert_eq!(
         (
-            checked(fs::read(source.fixture.0.join("source"))),
-            checked(fs::read(source.fixture.0.join("witness"))),
+            held_journal_bytes(&mut source.journal, &source.fixture.0.join("source")),
+            held_witness_bytes(
+                &mut source.journal.witness,
+                &source.fixture.0.join("witness")
+            ),
             checked(source.journal.snapshot(&source.spec.scope)),
             checked(source.journal.pending_inference(&source.spec.scope)),
             source.model.0
@@ -113,8 +119,8 @@ fn invalid_second_child_is_rejected_before_any_target_or_witness_write() {
     for &(label, change) in changes {
         let target = Fixture::new();
         let file = target.file("children");
-        let witness = target.witness();
-        let before = checked(fs::read(target.0.join("witness")));
+        let mut witness = target.witness();
+        let before = held_witness_bytes(&mut witness, &target.0.join("witness"));
         let mut altered = children();
         change(&mut altered);
         let result = source.prepare(altered).and_then(|genesis| {
@@ -129,8 +135,8 @@ fn invalid_second_child_is_rejected_before_any_target_or_witness_write() {
     }
     let valid = checked(source.prepare(children()));
     let target = Fixture::new();
-    let witness = target.witness();
-    let before = checked(fs::read(target.0.join("witness")));
+    let mut witness = target.witness();
+    let before = held_witness_bytes(&mut witness, &target.0.join("witness"));
     assert!(matches!(
         TraceJournal::open_with_split_genesis(
             target.file("children"),
@@ -251,7 +257,7 @@ fn complete_unacknowledged_genesis_cold_replays_without_repeating_source_work() 
     assert_eq!(checked(target.witness().current()), None);
     let bytes = checked(fs::read(target.0.join("children")));
     assert!(bytes.len() > 72 + 36);
-    let owner = checked(TraceJournal::reopen_with_split_genesis(
+    let mut owner = checked(TraceJournal::reopen_with_split_genesis(
         target.file("children"),
         target.witness(),
         source.spec.clone(),
@@ -270,7 +276,10 @@ fn complete_unacknowledged_genesis_cold_replays_without_repeating_source_work() 
         assert!(checked(owner.snapshot(&child.scope)).checkpoint.is_some());
         assert_eq!(checked(owner.pending_inference(&child.scope)), None);
     }
-    assert_eq!(checked(fs::read(target.0.join("children"))), bytes);
+    assert_eq!(
+        held_journal_bytes(&mut owner, &target.0.join("children")),
+        bytes
+    );
     assert_eq!(source.model.0, 3);
 }
 
@@ -455,8 +464,14 @@ fn migration_is_not_a_decision_but_successor_history_survives_cold_reopen() {
     ));
     assert_eq!(checked(reopened.split_genesis_receipt()), migration);
     assert_eq!(checked(reopened.witnessed_history(&[query])), history);
-    assert_eq!(checked(fs::read(target.0.join("children"))), bytes);
-    assert_eq!(checked(fs::read(target.0.join("witness"))), witness_bytes);
+    assert_eq!(
+        held_journal_bytes(&mut reopened, &target.0.join("children")),
+        bytes
+    );
+    assert_eq!(
+        held_witness_bytes(&mut reopened.witness, &target.0.join("witness")),
+        witness_bytes
+    );
     assert_eq!(model.0, 2);
 }
 

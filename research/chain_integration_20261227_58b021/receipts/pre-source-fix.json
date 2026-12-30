@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-original-workflow-native-execution-v1",
+  "operation": "pre-fix",
+  "run_id": "pre-source-fix-01",
+  "started_at_utc": "2026-12-27T19:40:08.004083+00:00",
+  "hepta_expected_head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+  "chain_source_commit": "4951454836c9330acec7e2984802baefb2d41f34",
+  "tested_commit": null,
+  "pre_source_mutation_workflow": true,
+  "hepta_input_inventory_sha256": "7261d529f3091cc73d8e79f9a305be1b167909b7f1d92661a9e444093c4be132",
+  "chain_input_inventory_sha256": "5ec12197b8e0052d3ca9f4f02ac7e359daacd252ee2461597e7a531be490f27a",
+  "argv": [
+    "just",
+    "fix",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/hepta-private-ci",
+  "environment_overrides": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-target",
+    "TMPDIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/runtime-tmp",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "scoped_path_prefix": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/tools/cargo-nextest-0.9.154/bin",
+  "inherited_build_controls": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_INCREMENTAL": null,
+    "NEXTEST_PROFILE": null,
+    "NEXTEST_USER_CONFIG_FILE": null
+  },
+  "requested_outer_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "timeout_seconds": 600
+  },
+  "inner_limits": {
+    "task_directory_bytes": 2147483648,
+    "filesystem_minimum_free_bytes": 134217728,
+    "initial_task_headroom_bytes": 134217728,
+    "command_output_bytes": 8388608,
+    "wall_seconds": 570
+  },
+  "cgroup_before": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b90475e7-49c7-d86.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "40542208",
+    "memory.peak": "40542208",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 72938\nuser_usec 55474\nsystem_usec 17464\nnice_usec 53000\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "runner_sha256": "b45d1bfcff1998e2adf421380133609ddc9bb5ecff4b3a4529966728862d8cc1",
+  "project_tests_run_by_wrapper": false,
+  "hepta_observed_head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+  "hepta_observed_tree": "4d78c211552513a567c9c60e68584c6d02c7c996",
+  "before_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "hepta_git_status_before": " M codex-rs/hepta-learning-artifacts/DATASET_REVOCATION.md\n M codex-rs/hepta-learning-artifacts/src/closure_v2.rs\n M codex-rs/hepta-learning-artifacts/src/dataset_revocation.rs\n M codex-rs/hepta-learning-artifacts/src/lib.rs\n M codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs\n M codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs\n M codex-rs/hepta-learning-artifacts/src/owner_host.rs\n M codex-rs/hepta-learning-artifacts/src/owner_service.rs\n?? codex-rs/hepta-learning-artifacts/DATASET_REVOCATION_PUBLICATION_V1.md\n?? codex-rs/hepta-learning-artifacts/MANIFEST_PROVENANCE_RESTORE_V1.md\n?? codex-rs/hepta-learning-artifacts/src/manifest_provenance.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_restore.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_restore_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation_records.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_service_provenance_restore.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_service_revocation.rs\n",
+  "initial_task_bytes": 286862692,
+  "peak_observed_task_bytes": 443527882,
+  "initial_filesystem_free_bytes": 339805179904,
+  "child_exit_code": 0,
+  "stop_reason": null,
+  "final_task_bytes": 443527882,
+  "stdout": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/pre-source-fix-01/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/pre-source-fix-01/stderr.log",
+    "bytes": 2236,
+    "sha256": "52573bb16cfaca950ad6fc365ca31558af11481964666cfbade0c8b91c23b61e"
+  },
+  "hepta_git_status_after": " M codex-rs/hepta-learning-artifacts/DATASET_REVOCATION.md\n M codex-rs/hepta-learning-artifacts/src/closure_v2.rs\n M codex-rs/hepta-learning-artifacts/src/dataset_revocation.rs\n M codex-rs/hepta-learning-artifacts/src/lib.rs\n M codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs\n M codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs\n M codex-rs/hepta-learning-artifacts/src/owner_host.rs\n M codex-rs/hepta-learning-artifacts/src/owner_service.rs\n?? codex-rs/hepta-learning-artifacts/DATASET_REVOCATION_PUBLICATION_V1.md\n?? codex-rs/hepta-learning-artifacts/MANIFEST_PROVENANCE_RESTORE_V1.md\n?? codex-rs/hepta-learning-artifacts/src/manifest_provenance.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_restore.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_restore_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation_records.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_revocation_tests.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_service_provenance_restore.rs\n?? codex-rs/hepta-learning-artifacts/src/owner_service_revocation.rs\n",
+  "source_changes": [],
+  "source_after_verified": true,
+  "after_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "post_source_inventory": {
+    "name": "pre-source-fix-01.post-source-inventory.json",
+    "bytes": 2964841,
+    "sha256": "b34f88a7adde8df377d2804f16d9a71ab77a6f79fc5ff236ea8707d875229bd0"
+  },
+  "source_changes_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMMAND_EXIT_ZERO_SOURCE_VERIFIED",
+  "monitor_observations": {
+    "vanished_mutable_entries": 0,
+    "observed_mutable_symlinks": 0,
+    "observed_allowed_source_symlinks": 24,
+    "observed_mutable_special_files": 0
+  },
+  "cgroup_after": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b90475e7-49c7-d86.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "391442432",
+    "memory.peak": "764637184",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 15135883\nuser_usec 12307662\nsystem_usec 2828220\nnice_usec 12297000\ncore_sched.force_idle_usec 0\nnr_periods 158\nnr_throttled 68\nthrottled_usec 2825369\nnr_bursts 0\nburst_usec 0"
+  },
+  "completed_children_maxrss_kib": 340828,
+  "elapsed_seconds": 15.630055,
+  "completed_at_utc": "2026-12-27T19:40:23.634151+00:00"
+}

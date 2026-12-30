@@ -40,3 +40,27 @@ layout, trailing punctuation, single-expression block layout and same-order
 derive grouping. Existing minimal dependency patches, upstream README files
 and license bytes are retained. This record does not claim a new runtime test
 result or a successful full-repository formatting check.
+
+## Explicit legacy-default entry compatibility
+
+The import and formatting records above describe the earlier baseline. The later
+compatibility change adds `Store::build_legacy_default` for Codex's existing
+default credential consumer while leaving the generic `Store::build` contract
+unchanged. It preserves the former keyring 3.x lookup order: first search all
+collections for the exact service, user and `target=default`; only when there are
+no matches, search the default collection by service and user. That historical
+fallback does not require a missing target attribute. Multiple matches remain an
+error, and new legacy-default entries retain `target=default`.
+
+The default Codex wrapper selects this path only for the existing concrete
+Secret Service store. Custom stores and the current Apple and Windows stores keep
+the original entry construction. The current keyring-core API, dependency graph,
+Secret Service Diffie-Hellman session and `crypto-rust` feature are retained.
+The historical formatting record remains unchanged and is not a receipt for this
+later behavior change.
+
+The 21 original backend tests, including their existing interactive ignored case,
+are retained byte for byte. Three additional real-backend regressions cover the
+explicit target, historical fallback and ambiguous read/write/delete behavior.
+They require the same private D-Bus/Gnome Keyring session as the original suite;
+source review does not claim that these tests or platform consumers have run.

@@ -16,7 +16,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         .lock()
         .take(2_097_153)
         .read_to_end(&mut bytes)?;
-    let (control, _) = WorkControlV1::new(30_000, 10_000_000)?;
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 30_000, /*max_operations*/ 10_000_000,
+    )?;
     let plan = solve_finite_moment_ndu_tsv_controlled_v1(&bytes, &control)?;
     if plan.authority != AuthorityPosture::DENY_ALL {
         return Err("unexpected authority".into());

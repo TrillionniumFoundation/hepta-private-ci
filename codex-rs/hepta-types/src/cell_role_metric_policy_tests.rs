@@ -9,10 +9,10 @@ fn digest(seed: u8) -> Digest32 {
 fn profile() -> CellRoleMetricProfileV1 {
     CellRoleMetricProfileV1::standard_for_role(
         CellRoleV1::Representation,
-        digest(1),
-        digest(2),
-        digest(3),
-        digest(4),
+        digest(/*seed*/ 1),
+        digest(/*seed*/ 2),
+        digest(/*seed*/ 3),
+        digest(/*seed*/ 4),
     )
 }
 
@@ -41,7 +41,7 @@ fn receipt(
 ) -> CellRoleMetricReceiptV1 {
     CellRoleMetricReceiptV1 {
         cell_id: StableId::new("cell.metric-policy").expect("id"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         role: profile.role,
         proposer_id: StableId::new("proposal.metric-policy").expect("id"),
         evaluator_id: StableId::new("evaluator.metric-policy").expect("id"),
@@ -59,7 +59,7 @@ fn receipt(
                 observation_digest: digest(kind.tag().saturating_add(10)),
             })
             .collect(),
-        evidence_digest: digest(30),
+        evidence_digest: digest(/*seed*/ 30),
         authority: AuthorityPosture::DENY_ALL,
     }
 }
@@ -84,7 +84,7 @@ fn executable_policy_rejects_threshold_and_low_support() {
             .disposition,
         RoleMetricDecisionDispositionV1::Fail
     );
-    let insufficient = receipt(&profile, 1, 900_000);
+    let insufficient = receipt(&profile, /*sample_count*/ 1, /*value*/ 900_000);
     assert_eq!(
         policy
             .evaluate(&profile, &insufficient)
@@ -98,7 +98,7 @@ fn executable_policy_rejects_threshold_and_low_support() {
 fn replay_rejects_forged_pass_disposition_and_metric_lists() {
     let profile = profile();
     let policy = policy(&profile);
-    let failed = receipt(&profile, 2, 900_001);
+    let failed = receipt(&profile, /*sample_count*/ 2, /*value*/ 900_001);
     let mut forged = policy.evaluate(&profile, &failed).expect("decision");
     forged.disposition = RoleMetricDecisionDispositionV1::Pass;
     forged.failed_metrics.clear();

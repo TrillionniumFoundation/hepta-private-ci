@@ -1,0 +1,15 @@
+Local CPU validation in the archived package layout
+python3 -B test_gates.py
+PASS: exhaustive cube, explicit least squares, conflicts and Q24 invariants
+python3 -B analysis.py --verify
+Verified both panels
+python3 -B ledger.py --verify
+verified ledger
+python3 -B replay.py agent --verify
+verified agent
+python3 -B replay.py digits --verify
+verified digits
+
+Round 2 producer ran 3 repeats per method/fold with equality assertions on report fields.
+Round 3 producer checked dense-vs-tree Q48 equality on all rows, 70 folds x 4 budgets x 2 learners.
+The optional separate support.py --verify and cubes.py --verify full retrains were not used to generate this record.

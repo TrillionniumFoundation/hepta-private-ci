@@ -989,6 +989,27 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     .execute(&pool)
     .await
     .expect("create legacy task");
+    let legacy_objects: Vec<String> = sqlx::query_scalar(
+        "SELECT name FROM sqlite_master
+         WHERE name NOT LIKE 'sqlite_%' AND name != '_sqlx_migrations'
+         ORDER BY name",
+    )
+    .fetch_all(&pool)
+    .await
+    .expect("inspect v1 schema objects");
+    assert_eq!(
+        legacy_objects,
+        [
+            "automation_due_idx",
+            "automation_meta",
+            "automation_meta_no_delete",
+            "automation_meta_no_update",
+            "automation_recovery_idx",
+            "automation_runs",
+            "automation_tasks",
+        ],
+        "the fixture must contain only the original v1 schema objects"
+    );
     pool.close().await;
 
     let migrated = AutomationStore::open(layout)

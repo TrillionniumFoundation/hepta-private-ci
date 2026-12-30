@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.pft.token-bootstrap.freeze.v1",
+  "worker": "pft_token_worker.py",
+  "worker_bytes": 8139,
+  "worker_sha256": "f517783c5623fdb69da7b586044e41930f1d8874eb2ef5d2b5955fa97011e6e1",
+  "source_commit": "9a088db4b69e9ffe791825c56b9395c5f6b4835f",
+  "r1_input_commit": "eb2b6f88976e225af4990f8b0408251a4d9d27e3",
+  "files": {
+    "field.py": {
+      "bytes": 9273,
+      "sha256": "2ca99a736afc8e9900cc497ea91f5c11ad350181528b4783d969e12e78ca7933",
+      "role": "source",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/9a088db4b69e9ffe791825c56b9395c5f6b4835f/qualification/pft-single-input-20261213/field.py"
+    },
+    "live.py": {
+      "bytes": 15209,
+      "sha256": "9f8947092fa90b442d072d449e0a14bc32c48849a635e3f7c40c9e7027ed8a45",
+      "role": "source",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/9a088db4b69e9ffe791825c56b9395c5f6b4835f/qualification/pft-single-input-20261213/live.py"
+    },
+    "token_field.py": {
+      "bytes": 3263,
+      "sha256": "50d113139e974c46037430e800b678a42768fde162b8b8f0880e7f048eb3a82b",
+      "role": "source",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/9a088db4b69e9ffe791825c56b9395c5f6b4835f/qualification/pft-single-input-20261213/token_field.py"
+    },
+    "token_live.py": {
+      "bytes": 32080,
+      "sha256": "46f19096dd7ba454a11246817fa29501898f85eda9999383c590fdcba46640bf",
+      "role": "source",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/9a088db4b69e9ffe791825c56b9395c5f6b4835f/qualification/pft-single-input-20261213/token_live.py"
+    },
+    "TOKEN_FIELD_PROTOCOL.md": {
+      "bytes": 4897,
+      "sha256": "9f59562fce21d79a8a440173b5ede58566ff6eac8bf0c4c6ad091328e45c56d3",
+      "role": "source",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/9a088db4b69e9ffe791825c56b9395c5f6b4835f/qualification/pft-single-input-20261213/TOKEN_FIELD_PROTOCOL.md"
+    },
+    "fresh_training.npz": {
+      "bytes": 862163,
+      "sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82",
+      "role": "training",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/eb2b6f88976e225af4990f8b0408251a4d9d27e3/qualification/pft-single-input-20261213/evidence/r1/fresh_training.npz"
+    },
+    "r1_results.json": {
+      "bytes": 186583,
+      "sha256": "cf436a6768d6327909137b4fbe057e758f3499bb7c194cace1b6e3883c04efd9",
+      "role": "replay_metadata",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/eb2b6f88976e225af4990f8b0408251a4d9d27e3/qualification/pft-single-input-20261213/evidence/r1/results.json"
+    },
+    "r1_task.json": {
+      "bytes": 17403,
+      "sha256": "a1104fd2fa118af1c457d97798077f72163ed327e5b8404ecab1f587da32c4a1",
+      "role": "replay_metadata",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/eb2b6f88976e225af4990f8b0408251a4d9d27e3/qualification/pft-single-input-20261213/evidence/r1/task.json"
+    }
+  },
+  "declared_artifacts": [
+    "token_results.json",
+    "token_selection.json",
+    "submitted_source.json",
+    "token_artifacts_manifest.json",
+    "token_artifacts.zip"
+  ],
+  "optional_failure_artifact": "failure.json",
+  "colab": {
+    "source_max_bytes": 262144,
+    "source_fits": true,
+    "requested_timeout_seconds": 600,
+    "network": "provider_default",
+    "explicit_internet_flag": false,
+    "private_input_manifest": false
+  },
+  "collection": "Three scientific JSON files plus full task-owned rank outputs in a hash-manifested ZIP; provider stdout/stderr collected separately"
+}

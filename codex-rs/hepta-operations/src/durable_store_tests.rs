@@ -140,6 +140,30 @@ async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
         first.renew_claim(&stale, Duration::from_secs(1)).await,
         Err(DurableOperationError::StaleLease)
     ));
+    first.close().await;
+    second.close().await;
+    let reopened = DurableOperationStore::open(&path).await.expect("reopen");
+    let mut wrong_generation = current.clone();
+    wrong_generation.owner_generation = generation(1);
+    assert!(matches!(
+        reopened
+            .renew_claim(&wrong_generation, Duration::from_secs(1))
+            .await,
+        Err(DurableOperationError::StaleLease)
+    ));
+    let mut wrong_fence = current.clone();
+    wrong_fence.fence = stale.fence;
+    assert!(matches!(
+        reopened
+            .renew_claim(&wrong_fence, Duration::from_secs(1))
+            .await,
+        Err(DurableOperationError::StaleLease)
+    ));
+    // A live positive control prevents expiration from making both negatives pass.
+    reopened
+        .renew_claim(&current, Duration::from_secs(1))
+        .await
+        .expect("current lease remains valid after reopen");
 }
 
 #[cfg(unix)]
@@ -381,6 +405,25 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
     assert_eq!(outbox.state, DurableOutboxState::Acknowledged);
     assert_eq!(outbox.fence, adopted.writer_fence);
 
+    store.close().await;
+    let store = DurableOperationStore::open(&path)
+        .await
+        .expect("reopen successor");
+    assert_eq!(
+        store
+            .operation(&operation.scope_id, &operation.operation_id)
+            .await
+            .expect("recovered operation")
+            .expect("durable adopted row"),
+        adopted
+    );
+    assert!(matches!(
+        store
+            .renew_claim(&stale_claim, Duration::from_secs(1))
+            .await,
+        Err(DurableOperationError::StaleLease)
+    ));
+
     assert!(matches!(
         store
             .observe_terminal(
@@ -417,6 +460,118 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .await
         .expect("current generation terminal observation");
     assert_eq!(terminal.state, DurableOperationState::Applied);
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn newer_generation_handoff_before_effect_entry_keeps_old_effect_count_zero() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"handoff-before-entry");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    let stale_claim = store
+        .claim_next(
+            &operation.destination,
+            &stable_id("worker:old-generation"),
+            generation(1),
+            Duration::from_secs(30),
+        )
+        .await
+        .expect("claim")
+        .expect("row");
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent, 31);
+    let authorized = store
+        .authorize_dispatch(&authority, &signed, &stale_claim)
+        .await
+        .expect("authorize");
+
+    let adopted = store
+        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(2))
+        .await
+        .expect("handoff");
+    assert_eq!(adopted.state, DurableOperationState::Indeterminate);
+
+    let effect_count = std::cell::Cell::new(0_u32);
+    let result = store
+        .execute_authorized(authorized, |_| {
+            effect_count.set(effect_count.get() + 1);
+            DispatchEffect::Dispatched {
+                value: (),
+                dispatch_digest: Digest32::of_bytes(b"must-not-dispatch"),
+                acknowledgement_digest: None,
+            }
+        })
+        .await;
+    assert!(matches!(result, Err(DurableOperationError::StaleLease)));
+    assert_eq!(
+        effect_count.get(),
+        0,
+        "a predecessor generation must not cross the physical effect entry"
+    );
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn revocation_before_effect_entry_keeps_effect_count_zero_and_requeues() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"revoked-before-entry");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    let claim = store
+        .claim_next(
+            &operation.destination,
+            &stable_id("worker:revoked"),
+            generation(1),
+            Duration::from_secs(30),
+        )
+        .await
+        .expect("claim")
+        .expect("row");
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, 32);
+    let authorized = store
+        .authorize_dispatch(&authority, &signed, &claim)
+        .await
+        .expect("authorize");
+    authority
+        .update_revocations(FinalUseRevocations {
+            authority_epoch: 9,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::from([signed.grant.grant_id.clone()]),
+        })
+        .expect("revoke before entry");
+
+    let effect_count = std::cell::Cell::new(0_u32);
+    let result = store
+        .execute_authorized(authorized, |_| {
+            effect_count.set(effect_count.get() + 1);
+            DispatchEffect::Dispatched {
+                value: (),
+                dispatch_digest: Digest32::of_bytes(b"must-not-dispatch"),
+                acknowledgement_digest: None,
+            }
+        })
+        .await;
+    assert!(matches!(result, Err(DurableOperationError::Authority(_))));
+    assert_eq!(effect_count.get(), 0);
+    let record = store
+        .operation(&operation.scope_id, &operation.operation_id)
+        .await
+        .expect("lookup")
+        .expect("operation");
+    assert_eq!(record.state, DurableOperationState::Prepared);
+    let outbox = store
+        .outbox_status(
+            &operation.destination,
+            &operation.scope_id,
+            &operation.operation_id,
+        )
+        .await
+        .expect("outbox")
+        .expect("row");
+    assert_eq!(outbox.state, DurableOutboxState::Queued);
+    assert!(outbox.fence > claim.fence);
 }
 
 #[cfg(unix)]

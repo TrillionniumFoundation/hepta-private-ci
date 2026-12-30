@@ -1,0 +1,247 @@
+{
+  "actual_lifetime_failure_bound": null,
+  "coupling": {
+    "checks": 864,
+    "moment": {
+      "cs_squared": "2758495/2458624",
+      "independent": "62263/78400",
+      "worst": "3821/3920"
+    },
+    "p": "1/5",
+    "q": "13/20",
+    "risk": [
+      {
+        "always_high": "27/100",
+        "always_low": "23/100",
+        "endpoint": "23/100",
+        "endpoint_limit": "4/13",
+        "gap_units": 1,
+        "horizon": 2,
+        "inside": "27/100",
+        "inside_limit": "52/133"
+      },
+      {
+        "always_high": "0",
+        "always_low": "27033059/320000000",
+        "endpoint": "27033059/320000000",
+        "endpoint_limit": "16/169",
+        "gap_units": 2,
+        "horizon": 8,
+        "inside": "168874251/1600000000",
+        "inside_limit": "16/133"
+      },
+      {
+        "always_high": "0",
+        "always_low": "6639998720569717074468846468218443/26214400000000000000000000000000000000",
+        "endpoint": "6639998720569717074468846468218443/26214400000000000000000000000000000000",
+        "endpoint_limit": "16384/62748517",
+        "gap_units": 7,
+        "horizon": 32,
+        "inside": "1684038476562344753952531414376251/5242880000000000000000000000000000000",
+        "inside_limit": "16384/49381969"
+      },
+      {
+        "always_high": "0",
+        "always_low": "21691818607590599384099978906021536527268758415615684507098970274768837587110047285871088752052922780570995803973193843993403795371962803574694533924333085803/83076749736557242056487941267521536000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "endpoint": "21691818607590599384099978906021536527268758415615684507098970274768837587110047285871088752052922780570995803973193843993403795371962803574694533924333085803/83076749736557242056487941267521536000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "endpoint_limit": "16384/62748517",
+        "gap_units": 7,
+        "horizon": 128,
+        "inside": "689082207173497103526194002138929582641130238636075379949226806294014334373324256575203864921019715849788187672294940448965221376152569909510803634970232890031/2076918743413931051412198531688038400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "inside_limit": "16384/49381969"
+      }
+    ],
+    "step": 2,
+    "z": "7/4"
+  },
+  "frontier": {
+    "cuts": {
+      "early_competition": 17024,
+      "first_competition": 20592,
+      "missed": 0,
+      "positive_gap_and_mismatch": 10245,
+      "positive_initial_gap": 14336,
+      "traces": 24576,
+      "view_mismatch": 20485
+    },
+    "intervals": {
+      "disjoint_subsets": 33,
+      "families": 59049,
+      "finish_first": 4,
+      "lag_trials": 9,
+      "nonempty_prefixes": 214244,
+      "optimal": 14,
+      "sharp_at_width_gt_one": 12218,
+      "width_gt_one": 149616
+    }
+  },
+  "lifetime": {
+    "first_10000_spent": "25250353613880353357824/427174570767995728985930077",
+    "illustrative_budget": "1/10000",
+    "sampled_thresholds": [
+      {
+        "allocation": "1/20000",
+        "conditional_bound": "262144/8345552761",
+        "gap_credit": 18,
+        "gap_units": 9,
+        "registration": 1
+      },
+      {
+        "allocation": "1/60000",
+        "conditional_bound": "1048576/108492185893",
+        "gap_credit": 20,
+        "gap_units": 10,
+        "registration": 2
+      },
+      {
+        "allocation": "1/1100000",
+        "conditional_bound": "67108864/238357332406921",
+        "gap_credit": 26,
+        "gap_units": 13,
+        "registration": 10
+      },
+      {
+        "allocation": "1/101000000",
+        "conditional_bound": "4294967296/523671059298005437",
+        "gap_credit": 32,
+        "gap_units": 16,
+        "registration": 100
+      },
+      {
+        "allocation": "1/10010000000",
+        "conditional_bound": "1099511627776/14956569124610333286157",
+        "gap_credit": 40,
+        "gap_units": 20,
+        "registration": 1000
+      },
+      {
+        "allocation": "1/1000100000000",
+        "conditional_bound": "281474976710656/427174570767995728985930077",
+        "gap_credit": 48,
+        "gap_units": 24,
+        "registration": 10000
+      }
+    ]
+  },
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "quality": {
+    "count": {
+      "exhaustive_cases": 16443,
+      "max_nonhonest": 300,
+      "min_honest_by_max_weight": 19,
+      "min_honest_by_min_weight": 0,
+      "min_honest_count": 27,
+      "segment_blocks": 64,
+      "total": 2608,
+      "weights_per_16": [
+        2,
+        7,
+        31,
+        123
+      ]
+    },
+    "rectangle_checks": 556,
+    "scenarios": [
+      {
+        "deficit": 0,
+        "direct": {
+          "honest_share": "3/8",
+          "low_high_tie_nodes": [
+            2831,
+            1887,
+            6722
+          ],
+          "next_stricter_ratio": "18/29",
+          "next_stricter_risk": "22148565690241396365295095771404428058437/429496729600000000000000000000000000000000",
+          "risk": "19271246048376322994559922835850886127429/429496729600000000000000000000000000000000"
+        },
+        "failure_budget": "1/20",
+        "growth_credit": 24,
+        "inventory": 0,
+        "min_progress_units": 12,
+        "n": 32,
+        "rectangle": {
+          "honest_share": "5/16",
+          "max_x": 11,
+          "min_y": 16,
+          "risk": "3746145122941869106551725123414137001849/85899345920000000000000000000000000000000"
+        }
+      },
+      {
+        "deficit": 4,
+        "direct": {
+          "honest_share": "29/70",
+          "low_high_tie_nodes": [
+            16201,
+            14877,
+            58362
+          ],
+          "next_stricter_ratio": "55/94",
+          "next_stricter_risk": "9597438175155728867102466725217636445442263745324770893451842390468590030743663357/184467440737095516160000000000000000000000000000000000000000000000000000000000000000",
+          "risk": "9030533327029385439001980398157585420333346124941416067870628705802303062297801469/184467440737095516160000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "failure_budget": "1/20",
+        "growth_credit": 56,
+        "inventory": 3,
+        "min_progress_units": 30,
+        "n": 64,
+        "rectangle": {
+          "honest_share": "23/64",
+          "max_x": 19,
+          "min_y": 34,
+          "risk": "7475274509815269698777263590884476709812883564170306348981889938492500334536289123/184467440737095516160000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    ]
+  },
+  "scope": "conditional-arithmetic-only",
+  "source_manifest_sha256": "f8a465c91aa5430d290c3dc99ccd7de9ff2ccf5f451da0bf6f3771f2cd03576d",
+  "temporal": {
+    "clock_cases": [
+      {
+        "count": 0,
+        "headroom": 0,
+        "max_added_credit": 0
+      },
+      {
+        "count": 1,
+        "headroom": 1,
+        "max_added_credit": 7
+      },
+      {
+        "count": 12,
+        "headroom": 4,
+        "max_added_credit": 84
+      },
+      {
+        "count": 48,
+        "headroom": 10,
+        "max_added_credit": 2576
+      },
+      {
+        "count": 168,
+        "headroom": 30,
+        "max_added_credit": 97374120
+      },
+      {
+        "count": 708,
+        "headroom": 120,
+        "max_added_credit": 12862361190910297541980556436
+      }
+    ],
+    "exhaustive": {
+      "continuation_prefixes": 4250,
+      "median_windows": 265719,
+      "mixed_retargets": 152,
+      "truncated_by_clock": 302
+    },
+    "max_bits_with_genesis_credit": 320,
+    "stress": {
+      "adjustments": 1600,
+      "nonmonotone_timestamps": 9096,
+      "prefixes": 25600,
+      "strict_credit": 19810
+    }
+  }
+}

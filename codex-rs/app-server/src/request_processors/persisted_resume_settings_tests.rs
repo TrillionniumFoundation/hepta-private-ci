@@ -101,6 +101,7 @@ fn latest_settings_snapshot_wins() {
         approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
         active_permission_profile: Some(ActivePermissionProfile::new("dev")),
         runtime_permission_profile: None,
+        runtime_effective_permission_profile: None,
         runtime_cwd: None,
         runtime_workspace_roots: None,
     };
@@ -127,6 +128,7 @@ fn latest_turn_context_wins_over_earlier_settings_update() {
         approvals_reviewer: Some(ApprovalsReviewer::User),
         active_permission_profile: Some(ActivePermissionProfile::read_only()),
         runtime_permission_profile: Some(ActivePermissionProfile::read_only()),
+        runtime_effective_permission_profile: Some(PermissionProfile::read_only()),
         runtime_cwd: Some(cwd()),
         runtime_workspace_roots: Some(vec![workspace_root("turn-2-root")]),
     };
@@ -174,6 +176,7 @@ fn older_reviewer_is_used_when_latest_turn_context_omits_it() {
             approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
             active_permission_profile: None,
             runtime_permission_profile: None,
+            runtime_effective_permission_profile: Some(PermissionProfile::read_only()),
             runtime_cwd: Some(cwd()),
             runtime_workspace_roots: Some(vec![workspace_root("turn-2-root")]),
         })
@@ -205,6 +208,7 @@ fn later_settings_snapshot_does_not_erase_turn_context_workspace_roots() {
             approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
             active_permission_profile: Some(ActivePermissionProfile::new("dev")),
             runtime_permission_profile: None,
+            runtime_effective_permission_profile: Some(PermissionProfile::read_only()),
             runtime_cwd: Some(cwd()),
             runtime_workspace_roots: Some(vec![persisted_root]),
         })
@@ -259,5 +263,43 @@ fn turn_context_without_workspace_roots_restores_explicit_empty_list() {
             .expect("persisted settings")
             .runtime_workspace_roots,
         Some(Vec::new())
+    );
+}
+
+#[test]
+fn later_settings_keep_permission_body_bound_to_the_turn_environment() {
+    let profile = ActivePermissionProfile::new("dev");
+    let root = workspace_root("saved-permission-body-root");
+    let mut turn = turn_context_item(
+        "turn-1",
+        AskForApproval::Never,
+        Some(ApprovalsReviewer::User),
+        Some(profile.clone()),
+        Some(vec![root.clone()]),
+    );
+    let RolloutItem::TurnContext(context) = &mut turn else {
+        panic!("turn context fixture")
+    };
+    context.permission_profile = Some(PermissionProfile::Disabled);
+    let history = vec![
+        turn,
+        settings_item(
+            AskForApproval::OnRequest,
+            ApprovalsReviewer::AutoReview,
+            Some(profile.clone()),
+        ),
+    ];
+
+    assert_eq!(
+        latest_persisted_resume_settings(&history),
+        Some(PersistedResumeSettings {
+            approval_policy: AskForApproval::OnRequest,
+            approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
+            active_permission_profile: Some(profile.clone()),
+            runtime_permission_profile: Some(profile),
+            runtime_effective_permission_profile: Some(PermissionProfile::Disabled),
+            runtime_cwd: Some(cwd()),
+            runtime_workspace_roots: Some(vec![root]),
+        })
     );
 }

@@ -17,6 +17,7 @@ use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
 use codex_app_server_protocol::UserInput as V2UserInput;
@@ -109,7 +110,7 @@ async fn standalone_image_generation_returns_saved_path_hint_to_model() -> Resul
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -224,11 +225,11 @@ async fn transparent_image_preserves_output_metadata_and_persisted_history() -> 
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -335,10 +336,10 @@ async fn automatic_image_background_preserves_unknown_transparency() -> Result<(
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -402,11 +403,11 @@ async fn standalone_image_generation_failure_emits_terminal_item() -> Result<()>
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     assert_eq!(
@@ -500,11 +501,11 @@ async fn image_generation_usage_limit_preserves_correlated_failure_metadata() ->
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     let thread_id = completed.thread_id.clone();
@@ -577,13 +578,13 @@ async fn image_generation_usage_limit_preserves_correlated_failure_metadata() ->
 }
 
 #[tokio::test]
-async fn standalone_image_edit_uses_attached_model_visible_image() -> Result<()> {
+async fn standalone_image_edit_enforces_attached_image_read_boundary() -> Result<()> {
     skip_if_remote!(
         Ok(()),
         "remote executors use different imagegen storage approaches, so host-local image paths are unavailable"
     );
 
-    let (edit_request, _) = run_image_edit_test(|codex_home| {
+    let outcome = run_image_edit_test(|codex_home| {
         let image_path = codex_home.join("attached.png");
         std::fs::write(&image_path, TINY_PNG_BYTES)?;
         Ok((
@@ -604,8 +605,16 @@ async fn standalone_image_edit_uses_attached_model_visible_image() -> Result<()>
         ))
     })
     .await?;
-    assert_eq!(edit_request["prompt"], "add a red hat");
-    assert_eq!(edit_request["images"][0]["image_url"], TINY_PNG_DATA_URL);
+    if cfg!(windows) {
+        assert!(
+            outcome.is_none(),
+            "unqualified Windows image reads must be refused"
+        );
+    } else {
+        let (edit_request, _) = outcome.context("attached image edit should complete")?;
+        assert_eq!(edit_request["prompt"], "add a red hat");
+        assert_eq!(edit_request["images"][0]["image_url"], TINY_PNG_DATA_URL);
+    }
 
     Ok(())
 }
@@ -631,7 +640,8 @@ async fn transparent_image_edit_preserves_metadata_and_recent_pathless_image() -
             ],
         ))
     })
-    .await?;
+    .await?
+    .context("pathless image edit should complete")?;
     assert_eq!(edit_request["prompt"], "add a red hat");
     assert_eq!(edit_request["images"][0]["image_url"], image_url);
     assert_eq!(completed_image.transparent_background, Some(true));
@@ -762,6 +772,52 @@ generatedImage(result);
     Ok(())
 }
 
+#[tokio::test]
+async fn image_generation_wait_reports_completed_turn_without_image_item() -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let response_mock = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![
+            responses::ev_assistant_message("msg-1", "Done"),
+            responses::ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+
+    let codex_home = TempDir::new()?;
+    create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
+    write_chatgpt_auth(
+        codex_home.path(),
+        ChatGptAuthFixture::new("access-chatgpt"),
+        AuthCredentialsStoreMode::File,
+    )?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .with_env_overrides(&[("OPENAI_API_KEY", None)])
+        .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
+        .await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+
+    let error = timeout(
+        DEFAULT_READ_TIMEOUT,
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
+    )
+    .await?
+    .expect_err("a terminal turn without an image item must fail");
+    assert_eq!(
+        error.to_string(),
+        format!(
+            "turn {turn_id} completed without an image-generation item (status: Completed, error: None)"
+        )
+    );
+    assert!(
+        response_mock
+            .single_request()
+            .body_contains_text("Generate an image")
+    );
+    Ok(())
+}
+
 async fn start_image_generation_turn(
     mcp: &mut TestAppServer,
     thread_start_params: ThreadStartParams,
@@ -779,13 +835,42 @@ async fn start_image_generation_turn(
 
 async fn run_image_edit_test(
     input: impl FnOnce(&Path) -> Result<(serde_json::Value, Vec<V2UserInput>)>,
-) -> Result<(serde_json::Value, ImageGenerationItem)> {
+) -> Result<Option<(serde_json::Value, ImageGenerationItem)>> {
     let call_id = "image-edit-1";
     let server = responses::start_mock_server().await;
-    mount_image_edit_response(&server).await;
 
     let codex_home = TempDir::new()?;
     let (arguments, input) = input(codex_home.path())?;
+    let local_images = input
+        .iter()
+        .filter_map(|item| match item {
+            V2UserInput::LocalImage { path, .. } => Some(path),
+            _ => None,
+        })
+        .map(|path| std::fs::read(path).map(|bytes| (path.clone(), bytes)))
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let expects_read_refusal = cfg!(windows) && !local_images.is_empty();
+    mount_image_edit_response(&server, u64::from(!expects_read_refusal)).await;
+    #[cfg(windows)]
+    let windows_sandbox = if input
+        .iter()
+        .any(|item| matches!(item, V2UserInput::LocalImage { .. }))
+    {
+        let account_lock = app_test_support::lock_elevated_sandbox_test_accounts()?;
+        let (runtime, program) = app_test_support::stage_windows_sandbox_test_binary(
+            /*binary_name*/ "codex-app-server",
+            /*helper_names*/
+            &[
+                "codex-command-runner",
+                "codex-windows-sandbox-setup",
+                "codex-code-mode-host",
+                "codex-fs-helper",
+            ],
+        )?;
+        Some((account_lock, runtime, program))
+    } else {
+        None
+    };
     let response_mock = responses::mount_sse_sequence(
         &server,
         vec![
@@ -814,9 +899,18 @@ async fn run_image_edit_test(
         AuthCredentialsStoreMode::File,
     )?;
 
-    let mut mcp = TestAppServer::builder()
+    let builder = TestAppServer::builder()
         .with_codex_home(codex_home.path())
-        .with_env_overrides(&[("OPENAI_API_KEY", None)])
+        .with_env_overrides(&[("OPENAI_API_KEY", None)]);
+    #[cfg(windows)]
+    let builder = if let Some((_, _, program)) = &windows_sandbox {
+        builder
+            .with_program(program)
+            .with_args(/*args*/ &["-c", r#"windows.sandbox="elevated""#])
+    } else {
+        builder
+    };
+    let mut mcp = builder
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
     let turn_id = start_turn(
@@ -830,9 +924,46 @@ async fn run_image_edit_test(
     .await?;
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
-    .await??;
+    .await?;
+    if expects_read_refusal {
+        let error = match completed {
+            Ok(_) => anyhow::bail!("unqualified Windows image read unexpectedly completed"),
+            Err(error) => error,
+        };
+        assert_eq!(
+            error.to_string(),
+            format!(
+                "turn {turn_id} completed without an image-generation item (status: Completed, error: None)"
+            )
+        );
+        let requests = response_mock.requests();
+        assert_eq!(requests.len(), 2);
+        let output = requests[1].function_call_output(call_id).to_string();
+        assert!(output.contains("unable to read referenced image"));
+        assert!(output.contains("Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"));
+        for (path, bytes) in local_images {
+            assert_eq!(std::fs::read(path)?, bytes);
+        }
+        let received = server
+            .received_requests()
+            .await
+            .context("failed to fetch received requests")?;
+        assert!(
+            received
+                .iter()
+                .all(|request| request.url.path() != "/api/codex/images/edits")
+        );
+        server.verify().await;
+        let status = timeout(DEFAULT_READ_TIMEOUT, mcp.shutdown_gracefully()).await??;
+        anyhow::ensure!(
+            status.success(),
+            "app-server exited unsuccessfully: {status}"
+        );
+        return Ok(None);
+    }
+    let completed = completed?;
     let ThreadItem::ImageGeneration(completed_image) = completed.item else {
         panic!("expected completed image-generation item");
     };
@@ -861,10 +992,10 @@ async fn run_image_edit_test(
         "chatgpt_cca"
     );
     assert_image_turn_id_header(image_request, &turn_id)?;
-    Ok((
+    Ok(Some((
         image_request.body_json::<serde_json::Value>()?,
         completed_image,
-    ))
+    )))
 }
 
 fn assert_image_turn_id_header(request: &wiremock::Request, expected_turn_id: &str) -> Result<()> {
@@ -906,11 +1037,52 @@ async fn start_turn(
 
 async fn wait_for_image_generation_completed(
     mcp: &mut TestAppServer,
+    turn_id: &str,
 ) -> Result<ItemCompletedNotification> {
     loop {
-        let completed: ItemCompletedNotification = mcp.read_notification("item/completed").await?;
-        if matches!(&completed.item, ThreadItem::ImageGeneration(_)) {
-            return Ok(completed);
+        let notification = mcp
+            .read_stream_until_matching_notification(
+                "image-generation item or matching turn completion",
+                |notification| {
+                    let notification_turn_id = match notification.method.as_str() {
+                        "item/completed" => notification
+                            .params
+                            .as_ref()
+                            .and_then(|params| params.get("turnId")),
+                        "turn/completed" => notification
+                            .params
+                            .as_ref()
+                            .and_then(|params| params.pointer("/turn/id")),
+                        _ => return false,
+                    };
+                    notification_turn_id
+                        .and_then(|id| id.as_str())
+                        .is_none_or(|id| id == turn_id)
+                },
+            )
+            .await?;
+        let method = notification.method;
+        let params = notification
+            .params
+            .with_context(|| format!("notification `{method}` is missing parameters"))?;
+        match method.as_str() {
+            "item/completed" => {
+                let completed: ItemCompletedNotification = serde_json::from_value(params)
+                    .context("failed to deserialize image-generation item completion")?;
+                if matches!(&completed.item, ThreadItem::ImageGeneration(_)) {
+                    return Ok(completed);
+                }
+            }
+            "turn/completed" => {
+                let completed: TurnCompletedNotification = serde_json::from_value(params)
+                    .context("failed to deserialize image-generation turn completion")?;
+                let status = completed.turn.status;
+                let error = completed.turn.error;
+                anyhow::bail!(
+                    "turn {turn_id} completed without an image-generation item (status: {status:?}, error: {error:?})"
+                );
+            }
+            _ => unreachable!("expected image-generation completion notification"),
         }
     }
 }
@@ -932,7 +1104,7 @@ async fn mount_image_response_with_background(server: &MockServer, background: &
         .await;
 }
 
-async fn mount_image_edit_response(server: &MockServer) {
+async fn mount_image_edit_response(server: &MockServer, expected_requests: u64) {
     Mock::given(method("POST"))
         .and(path("/api/codex/images/edits"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
@@ -940,7 +1112,7 @@ async fn mount_image_edit_response(server: &MockServer) {
             "background": "transparent",
             "data": [{"b64_json": RESULT}],
         })))
-        .expect(1)
+        .expect(expected_requests)
         .mount(server)
         .await;
 }

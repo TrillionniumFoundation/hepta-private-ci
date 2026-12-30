@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.pft.static-worker.freeze.v1",
+  "worker": "pft_static_worker_candidate.py",
+  "worker_bytes": 1229951,
+  "worker_sha256": "e0efe221868e860e5658c0889d0d30ef6009f3cafc59365c760a7be17d351488",
+  "payload_sha256": "37d3aa7c21832638d2029a4c6d0e343539d9982620b03fb649ee0ba137788cf0",
+  "files": {
+    "field.py": {
+      "bytes": 9273,
+      "sha256": "2ca99a736afc8e9900cc497ea91f5c11ad350181528b4783d969e12e78ca7933"
+    },
+    "live.py": {
+      "bytes": 15209,
+      "sha256": "9f8947092fa90b442d072d449e0a14bc32c48849a635e3f7c40c9e7027ed8a45"
+    },
+    "static_head.py": {
+      "bytes": 4965,
+      "sha256": "b8104668f5f5c6efa4e47fcc217e9a44586136bc1fd0a578379998bbe56a922a"
+    },
+    "static_live.py": {
+      "bytes": 35551,
+      "sha256": "49a3145b728fb80371af9179634b062152e58603e88060d88c62908373da93e3"
+    },
+    "STATIC_HEAD_PROTOCOL.md": {
+      "bytes": 6246,
+      "sha256": "c8a5b4127f02d3bc6492b2636433e981b89943e684e1c97abf452cc84d7f4489"
+    },
+    "fresh_training.npz": {
+      "bytes": 862163,
+      "sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82"
+    },
+    "r1_results.json": {
+      "bytes": 186583,
+      "sha256": "cf436a6768d6327909137b4fbe057e758f3499bb7c194cace1b6e3883c04efd9"
+    },
+    "r1_selection.json": {
+      "bytes": 22857,
+      "sha256": "d0c4cec7ffabe9b287824fd7cd83c37756ff2aed2a568d428735f95f19f4cee7"
+    },
+    "r1_task.json": {
+      "bytes": 17403,
+      "sha256": "a1104fd2fa118af1c457d97798077f72163ed327e5b8404ecab1f587da32c4a1"
+    }
+  },
+  "declared_artifacts": [
+    "static_results.json",
+    "static_selection.json",
+    "submitted_source.json"
+  ],
+  "optional_failure_artifact": "failure.json",
+  "provider_contract": {
+    "colab": {
+      "source_fits": false,
+      "source_max_bytes": 262144,
+      "timeout_max_seconds": 600,
+      "network": "provider_default",
+      "private_input_manifest_supported": false
+    },
+    "kaggle": {
+      "source_fits": true,
+      "source_max_bytes": 2097152,
+      "requested_timeout_seconds": 2400,
+      "internet_required": true
+    }
+  }
+}

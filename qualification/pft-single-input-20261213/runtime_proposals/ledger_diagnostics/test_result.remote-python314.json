@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-dispatch-ledger-diagnostic-offline-tests-v1",
+  "source_sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+  "python_version": "3.14.4",
+  "files": {
+    "release_dispatcher_original.py": {
+      "bytes": 25558,
+      "sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800"
+    },
+    "release_dispatcher.py": {
+      "bytes": 28050,
+      "sha256": "114aa47d25f0a106af4e00eb0801235a68f2b83741ee9f6305549f18d2fe00ed"
+    },
+    "test_ledger_diagnostics.py": {
+      "bytes": 9656,
+      "sha256": "efdd774aba49502a33fcef41c748aeb68e86e618e42013311e3f28d18b1269be"
+    },
+    "release_dispatcher.patch": {
+      "bytes": 7338,
+      "sha256": "339cf7fd852a7fef94b300d13da137632b5b08f1d9278ffb05629b23a6164c35"
+    }
+  },
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_cli_reports_fixed_metadata_without_exec (__main__.LedgerDiagnosticTests.test_cli_reports_fixed_metadata_without_exec) ... ok\ntest_existing_and_absent_keys_preserve_bytes (__main__.LedgerDiagnosticTests.test_existing_and_absent_keys_preserve_bytes) ... <frozen importlib._bootstrap>:491: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7d015c725b70>\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_extended_and_unknown_sqlite_codes (__main__.LedgerDiagnosticTests.test_extended_and_unknown_sqlite_codes) ... ok\ntest_io_failure_remains_blocked_and_redacted (__main__.LedgerDiagnosticTests.test_io_failure_remains_blocked_and_redacted) ... ok\ntest_missing_and_symlink_paths_still_block (__main__.LedgerDiagnosticTests.test_missing_and_symlink_paths_still_block) ... ok\ntest_missing_required_column_remains_invalid (__main__.LedgerDiagnosticTests.test_missing_required_column_remains_invalid) ... ok\ntest_missing_uniqueness_still_blocks (__main__.LedgerDiagnosticTests.test_missing_uniqueness_still_blocks) ... ok\ntest_non_database_remains_invalid (__main__.LedgerDiagnosticTests.test_non_database_remains_invalid) ... ok\ntest_original_progress_guard_still_interrupts (__main__.LedgerDiagnosticTests.test_original_progress_guard_still_interrupts) ... ok\ntest_real_exclusive_lock_is_busy_not_corruption (__main__.LedgerDiagnosticTests.test_real_exclusive_lock_is_busy_not_corruption) ... ok\ntest_unrelated_malformed_history_still_blocks_absence (__main__.LedgerDiagnosticTests.test_unrelated_malformed_history_still_blocks_absence) ... ok\ntest_untrusted_error_name_is_not_published (__main__.LedgerDiagnosticTests.test_untrusted_error_name_is_not_published) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 4.108s\n\nOK\n",
+  "live_configuration_changed": false,
+  "live_ledger_changed": false,
+  "deployment_performed": false
+}

@@ -1,0 +1,378 @@
+name: Hepta Agentd Strict Clippy Convergence
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "codex-rs/**"
+      - "apps/hepta-control-ui/rust/**"
+      - "third_party/**"
+      - "scripts/**"
+      - ".cargo/**"
+      - ".github/actions/**"
+      - ".github/scripts/**"
+      - ".github/workflows/hepta-neuron-stem-agentd-clippy.yml"
+      - "justfile"
+      - "rust-toolchain"
+      - "rust-toolchain.toml"
+      - "qualification/neuron-stem/AGENTD_STRICT_CLIPPY.md"
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+  HEPTA_CI_LANE: source-head
+  RUSTUP_TOOLCHAIN: 1.96.0
+  CARGO_INCREMENTAL: "0"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  exact-source-format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt
+      - name: Verify exact source head before formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TESTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+          git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
+      - uses: ./.github/actions/check-clean-worktree
+      - name: Whole workspace format
+        run: cargo +1.96.0 fmt --all -- --config imports_granularity=Item --check
+      - name: Verify source head after formatting
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+
+  agentd-strict-clippy:
+    runs-on: ubuntu-24.04
+    # The former 55-minute job did not prepare the current native/V8 inputs.
+    # Each unchanged strict command is bounded at 50 minutes; setup has margin.
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install current Linux build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev bubblewrap
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: clippy
+      - name: Verify current V8 archive and generated binding
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-unknown-linux-gnu
+      - name: Verify exact source head before Clippy
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TESTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+          git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
+      - uses: ./.github/actions/check-clean-worktree
+      - name: Strict Agentd owner lib, with transitive dependencies
+        run: |
+          python3 ../scripts/hepta_ci_exec.py \
+            --output "$RUNNER_TEMP/hepta-focused-clippy/agentd.json" \
+            --timeout-seconds 3000 -- \
+            cargo +1.96.0 clippy --locked -p codex-hepta-agentd --lib -- -D warnings
+      - name: Strict inference owner and full Worker targets, with transitive dependencies
+        run: |
+          python3 ../scripts/hepta_ci_exec.py \
+            --output "$RUNNER_TEMP/hepta-focused-clippy/inference.json" \
+            --timeout-seconds 3000 -- \
+            cargo +1.96.0 clippy --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D warnings
+      - name: Verify source head after Clippy
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+      - name: Retain complete strict-command records and logs
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: hepta-agentd-strict-clippy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-focused-clippy/
+          if-no-files-found: warn
+
+  owner-contract-tests:
+    runs-on: ubuntu-24.04
+    # The former 45-minute lib-only job is migrated to the complete package,
+    # including three real normal-main helpers. The recorded process is 130m.
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install current Linux build and sandbox dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev bubblewrap
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.111
+      - name: Verify current V8 archive and generated binding
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-unknown-linux-gnu
+      - name: Verify exact source head before owner tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TESTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+          git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
+      - uses: ./.github/actions/check-clean-worktree
+      - name: Build genuine helpers and execute the complete Agentd package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import textwrap
+          import re
+          import stat
+          import uuid
+          import xml.etree.ElementTree as ET
+
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          records = Path(os.environ['RUNNER_TEMP']) / 'hepta-focused-owner'
+          records.mkdir(mode=0o700)
+          sys.path.insert(0, str(root / 'scripts'))
+          from hepta_ci_exec import run
+
+          def read_evidence(path):
+              descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+              with os.fdopen(descriptor, 'rb') as stream:
+                  before = os.fstat(stream.fileno())
+                  if not stat.S_ISREG(before.st_mode):
+                      raise ValueError('execution evidence is not a regular file')
+                  raw = stream.read()
+                  after = os.fstat(stream.fileno())
+              fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+              identity = [getattr(before, field) for field in fields]
+              if identity != [getattr(after, field) for field in fields] or len(raw) != before.st_size:
+                  raise ValueError('execution evidence changed while it was read')
+              return raw, {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'identity': identity}
+
+
+          def junit_summary(raw):
+              document = ET.fromstring(raw)
+              run_id = document.get('uuid')
+              if document.tag != 'testsuites' or str(uuid.UUID(run_id or '')) != run_id:
+                  raise ValueError('nextest JUnit does not contain a valid run UUID')
+              counts = {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}
+              for suite in document.iter('testsuite'):
+                  for case in suite.findall('testcase'):
+                      status = 'failed' if case.find('failure') is not None else 'error' if case.find('error') is not None else 'skipped' if case.find('skipped') is not None else 'passed'
+                      counts[status] += 1
+              return {'run_id': run_id, 'counts': counts, 'case_count': sum(counts.values()), 'executed_cases': sum(counts[key] for key in ('passed', 'failed', 'error')), 'original_counters': dict(document.attrib)}
+
+
+          def preserve_prior_junit(path, records):
+              try:
+                  raw, observed = read_evidence(path)
+              except FileNotFoundError:
+                  return {'present': False, 'path': str(path)}
+              with (records / 'prior-junit.xml').open('xb') as stream:
+                  stream.write(raw)
+              prior = {'present': True, 'source': observed, 'archive': 'prior-junit.xml'}
+              try:
+                  prior.update(junit_summary(raw))
+              except (ValueError, ET.ParseError) as error:
+                  prior['parse_error'] = str(error)
+              return prior
+
+
+          def archive_current_junit(path, records, before, execution_record, gate_code):
+              report = {'source_path': str(path), 'source_sha': os.environ['SOURCE_SHA'], 'tested_sha': os.environ['TESTED_SHA'], 'execution_record': str(execution_record), 'execution_gate_exit_code': gate_code, 'before': before, 'valid': False, 'credited_executed_cases': 0}
+              try:
+                  raw, observed = read_evidence(path)
+                  with (records / 'owner-junit.xml').open('xb') as stream:
+                      stream.write(raw)
+                  report.update({'present': True, 'source': observed, 'archive': 'owner-junit.xml'})
+                  summary = junit_summary(raw)
+                  report.update(summary)
+                  if before.get('present') and (observed['sha256'] == before['source']['sha256'] or summary['run_id'] == before.get('run_id')):
+                      raise ValueError('nextest JUnit is from the prior run')
+                  record_raw, record_identity = read_evidence(execution_record)
+                  record = json.loads(record_raw)
+                  log_name = record.get('log_file')
+                  if not isinstance(log_name, str) or Path(log_name).name != log_name:
+                      raise ValueError('execution record does not name its own complete log')
+                  log_raw, log_identity = read_evidence(records / log_name)
+                  if log_identity['bytes'] != record.get('log_bytes') or log_identity['sha256'] != record.get('log_sha256'):
+                      raise ValueError('execution log differs from its recorded bytes')
+                  log_text = re.sub(r'\x1b\[[0-9;]*m', '', log_raw.decode('utf-8', errors='replace'))
+                  run_ids = re.findall(r'Nextest run ID ([0-9a-f-]{36})', log_text)
+                  report.update({'execution_record_identity': record_identity, 'log': log_identity, 'log_run_ids': run_ids})
+                  if run_ids != [summary['run_id']]:
+                      raise ValueError('complete execution log and JUnit run UUID differ')
+                  if summary['executed_cases'] == 0:
+                      raise ValueError('nextest JUnit contains no executed cases')
+                  if gate_code == 0 and (record.get('status') != 'passed' or summary['counts']['failed'] or summary['counts']['error']):
+                      raise ValueError('successful execution gate has inconsistent JUnit results')
+                  report['valid'] = True
+                  if gate_code == 0:
+                      report['credited_executed_cases'] = summary['executed_cases']
+              except (OSError, ValueError, ET.ParseError) as error:
+                  report['error'] = str(error)
+                  gate_code = gate_code or 1
+              report['final_gate_exit_code'] = gate_code
+              with (records / 'owner-junit-record.json').open('x', encoding='utf-8') as stream:
+                  json.dump(report, stream, indent=2, sort_keys=True)
+                  stream.write(chr(10))
+              print(json.dumps(report, sort_keys=True), flush=True)
+              return gate_code
+
+
+          # This child and its raw Cargo/just children stay in the original
+          # execution-record process group. No nested fake qualification run.
+          driver = textwrap.dedent('''\
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          records = Path(os.environ['RUNNER_TEMP']) / 'hepta-focused-owner'
+          sys.path.insert(0, str(root / 'scripts'))
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, file_digest, test_environment
+
+          packages = ['codex-hepta-agentd']
+          plan = binary_plan(packages)
+          plan.append({'package': 'codex-hepta-agentd', 'manifest': 'hepta-agentd/Cargo.toml', 'binaries': ['codex-hepta-agentd']})
+          expected = {('codex-cli', 'codex'), ('codex-hepta-infer-worker-host', 'hepta-joint-propose'), ('codex-hepta-agentd', 'codex-hepta-agentd')}
+          if {(p['package'], b) for p in plan for b in p['binaries']} != expected:
+              raise ValueError('current runtime helper plan differs')
+          artifacts = build_binaries(root / 'codex-rs', plan)
+          if len(artifacts) != 3 or {(a['package'], a['target']) for a in artifacts} != expected:
+              raise ValueError('real compiler artifact set differs')
+          target_dirs = {a['target_directory'] for a in artifacts}
+          if len(target_dirs) != 1:
+              raise ValueError('helper artifacts disagree on the actual Cargo target directory')
+          copies = Path(next(iter(target_dirs))) / ('hepta-focused-helpers-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          copies.mkdir(mode=0o700)
+          staged = []
+          for artifact in artifacts:
+              source = Path(artifact['path'])
+              if file_digest(source) != artifact['sha256']:
+                  raise ValueError('compiler helper bytes changed before staging')
+              destination = copies / artifact['target']
+              shutil.copy2(source, destination)
+              if destination.stat().st_nlink != 1 or file_digest(destination) != artifact['sha256'] or file_digest(source) != artifact['sha256']:
+                  raise ValueError('helper staging did not preserve independent exact compiler bytes')
+              staged.append({**artifact, 'compiler_path': artifact['path'], 'path': str(destination)})
+          binding = {'source_sha': os.environ['SOURCE_SHA'], 'tested_sha': os.environ['TESTED_SHA'], 'plan': plan, 'artifacts': staged, 'driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+          with (records / 'runtime-bindings.json').open('x', encoding='utf-8') as stream:
+              json.dump(binding, stream, indent=2, sort_keys=True)
+              stream.write(chr(10))
+          environment = test_environment(staged, packages, os.environ)
+          command = ['just', 'test', '--locked', '-p', 'codex-hepta-agentd', '--retries', '0']
+          code = subprocess.call(command, cwd=root, env=environment)
+          post = {'command': command, 'native_exit_code': code, 'helper_bytes_preserved': False}
+          try:
+              test_environment(staged, packages, os.environ)
+              post['helper_bytes_preserved'] = True
+          except (OSError, ValueError) as error:
+              post['error'] = str(error)
+              code = code or 1
+          with (records / 'runtime-postflight.json').open('x', encoding='utf-8') as stream:
+              json.dump(post, stream, indent=2, sort_keys=True)
+              stream.write(chr(10))
+          print(json.dumps(post, sort_keys=True), flush=True)
+          raise SystemExit(code if code >= 0 else 128 - code)
+          ''')
+          path = records / 'build-and-test.py'
+          with path.open('x', encoding='utf-8') as stream:
+              stream.write(driver)
+          print(json.dumps({'driver_sha256': hashlib.sha256(driver.encode()).hexdigest(), 'driver_path': str(path)}), flush=True)
+          os.chdir(root)
+          # The original local profile writes beneath the workspace target store,
+          # independently of the Cargo compilation target directory.
+          junit_path = root / 'codex-rs/target/nextest/local/junit.xml'
+          prior_junit = preserve_prior_junit(junit_path, records)
+          with (records / 'prior-junit-record.json').open('x', encoding='utf-8') as stream:
+              json.dump(prior_junit, stream, indent=2, sort_keys=True)
+              stream.write(chr(10))
+          execution_record = records / 'owner-tests.json'
+          code = run(execution_record, [sys.executable, '-B', str(path)], minimum_tests=1, timeout_seconds=7800)
+          raise SystemExit(archive_current_junit(junit_path, records, prior_junit, execution_record, code))
+          PY
+      - name: Verify source head after owner tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code --quiet
+          git --no-replace-objects diff --cached --exit-code --quiet
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+      - name: Retain complete owner execution evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: hepta-agentd-owner-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-focused-owner/
+            ${{ github.workspace }}/codex-rs/target/nextest/**/junit.xml
+            ${{ env.CARGO_TARGET_DIR }}/nextest/**/junit.xml
+          if-no-files-found: warn

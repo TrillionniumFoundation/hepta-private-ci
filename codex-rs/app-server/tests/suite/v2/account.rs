@@ -1653,6 +1653,7 @@ async fn logout_managed_bedrock_preserves_changed_provider_without_experimental_
                 version: "0.1.0".to_string(),
             },
             Some(InitializeCapabilities {
+                process_indeterminate: false,
                 experimental_api: false,
                 ..Default::default()
             }),
@@ -1711,6 +1712,7 @@ async fn managed_bedrock_login_requires_experimental_api() -> Result<()> {
                 version: "0.1.0".to_string(),
             },
             Some(InitializeCapabilities {
+                process_indeterminate: false,
                 experimental_api: false,
                 ..Default::default()
             }),
@@ -2432,6 +2434,11 @@ async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> 
 
     let token_redirect_uri = callback_url.clone();
     let mut callback_url = Url::parse(&callback_url)?;
+    assert_eq!(callback_url.scheme(), "http");
+    assert_eq!(callback_url.host_str(), Some("localhost"));
+    // The login listener binds IPv4; keep the advertised URI unchanged for the
+    // OAuth assertion while connecting directly to that listener in the fixture.
+    callback_url.set_host(Some("127.0.0.1"))?;
     let callback_state = format!("{state}.onboarding_entrypoint=life_sciences");
     callback_url
         .query_pairs_mut()

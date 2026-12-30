@@ -659,7 +659,7 @@ fn map_ws_error(err: WsError, url: &Url) -> ApiError {
             ApiError::Transport(TransportError::Http {
                 status,
                 url: Some(url.to_string()),
-                headers: Some(headers),
+                headers: Some(Box::new(headers)),
                 body,
             })
         }
@@ -735,7 +735,10 @@ fn map_wrapped_websocket_error_event(
     Some(ApiError::Transport(TransportError::Http {
         status,
         url: None,
-        headers: headers.as_ref().map(json_headers_to_http_headers),
+        headers: headers
+            .as_ref()
+            .map(json_headers_to_http_headers)
+            .map(Box::new),
         body: Some(original_payload),
     }))
 }

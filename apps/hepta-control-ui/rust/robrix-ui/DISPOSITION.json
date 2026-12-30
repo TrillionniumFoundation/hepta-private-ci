@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.robrix-ui.source-disposition.v1",
+  "sourceBranch": "integration/r3-repairs-and-locks-20261106",
+  "sourceCommit": "17c6b903a5d5d470b72035f95bb6e087291d7e04",
+  "integrationBase": "5efbc3b5ef1fee295db0b300fb5d32ebd149cdc1",
+  "scope": "Add the reviewed Robrix-derived Rust package to the current control UI workspace. Preserve the current core/web implementation and all existing dependency versions.",
+  "retainedImplementation": [
+    "Authority-free ChatWorkspace, bounded timeline projection, per-principal isolation and typed owner admission remain in hepta-control-core.",
+    "Original Robrix-derived Rust widgets, IME routing and native observation adapters are copied from the identified source revision.",
+    "The current web controller, authentication, transport, tests and npm commands remain available."
+  ],
+  "dependencies": {
+    "makepadRevision": "337566c8b25d47f7e4fff6a202157b65bf183330",
+    "fontManifest": "resources/fonts/MANIFEST.json",
+    "upstreamAttribution": "UPSTREAM.json"
+  },
+  "adaptations": [
+    "Add the package without reverting current workspace dependency pins.",
+    "Use Rust 1.96.0 for the standalone desktop launcher, consistent with the integration toolchain.",
+    "Prepare hash-verified CJK resources outside tracked source and stage each desktop invocation independently."
+  ],
+  "qualificationBoundary": "This source import does not transfer historical browser, native rendering, physical IME or platform acceptance results. Current validation is recorded separately by exact source revision.",
+  "remainingComposition": [
+    "Production owner/signer and authenticated browser bridge.",
+    "Operational Console controls.",
+    "Current browser and native rendering, accessibility and physical IME qualification.",
+    "Desktop installation/package integration."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "hcsn-torch-crosscheck-result-v1",
+  "status": "error",
+  "requested_device": "cuda",
+  "error_type": "ValueError",
+  "message": "CUDA requested but unavailable; no fallback executed",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-source-1rdyg7ao/train.py\", line 42, in <module>\n    result = module.run(config)\n  File \"/tmp/hcsn-crosscheck-ldq8wjsm/torch_crosscheck.py\", line 200, in run\n    require(torch.cuda.is_available(),\"CUDA requested but unavailable; no fallback executed\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hcsn-crosscheck-ldq8wjsm/torch_crosscheck.py\", line 40, in require\n    raise ValueError(message)\nValueError: CUDA requested but unavailable; no fallback executed\n",
+  "optimizer_updates": 0,
+  "runtime_probe": {
+    "torch_import_error": null,
+    "torch_version": "2.11.0+cpu",
+    "cuda_available": false,
+    "cuda_build": null,
+    "device_count": 0
+  },
+  "provider_exit_scope": "Artifact delivery only; scientific status must independently equal pass.",
+  "embedded_sources": {
+    "torch_crosscheck.py": {
+      "bytes": 15620,
+      "sha256": "948d4c76f44f28c8bc8d50b8e97300e46c15e9ace678f6fcbb5f27d852d5835c"
+    },
+    "torch_crosscheck_cases_v1.json": {
+      "bytes": 14398,
+      "sha256": "5dec33678f136e5b9a477cd6b11eb48d9d30037a994a6d5be327c56eeee3bd56"
+    },
+    "liquidity_field_table_v1.json": {
+      "bytes": 28878,
+      "sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+    }
+  },
+  "wrapper_sha256": "04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560"
+}

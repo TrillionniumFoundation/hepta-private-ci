@@ -42,15 +42,18 @@ fn draft(prompt: &str) -> AutomationTaskDraft {
         "019153a4-3088-7e03-a56a-9b1964f75ddd",
         prompt,
         AutomationSchedule::Once,
-        20_000,
-        10_000,
+        /*first_run_at_ms*/ 20_000,
+        /*created_at_ms*/ 10_000,
     )
 }
 
 async fn apply(store: &AutomationStore, request: Request) {
-    let intent =
-        automation_task_operation_intent(store.owner_agent_id(), &request.draft, generation(1))
-            .unwrap();
+    let intent = automation_task_operation_intent(
+        store.owner_agent_id(),
+        &request.draft,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let result = store
         .create_task_from_operation(&intent, &request.draft)
         .await;
@@ -138,7 +141,7 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
                     .is_err()
             );
         }
-        assert_eq!(store.list_tasks(10).await.unwrap().len(), 1);
+        assert_eq!(store.list_tasks(/*limit*/ 10).await.unwrap().len(), 1);
         assert!(store.quiesce_timer().await.unwrap().can_handoff());
         host.retire_optional_generation(NAME, generation(epoch))
             .await
@@ -160,7 +163,7 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
             let intent = automation_task_operation_intent(
                 store.owner_agent_id(),
                 &new_effect,
-                generation(1),
+                generation(/*value*/ 1),
             )
             .unwrap();
             assert_eq!(
@@ -185,9 +188,12 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
         reopened.resume_timer().await,
         Err(AutomationError::TimerFenced)
     );
-    let intent =
-        automation_task_operation_intent(reopened.owner_agent_id(), &original, generation(1))
-            .unwrap();
+    let intent = automation_task_operation_intent(
+        reopened.owner_agent_id(),
+        &original,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let retained = reopened
         .create_task_from_operation(&intent, &original)
         .await
@@ -196,7 +202,7 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
         retained.disposition,
         DestinationApplyDisposition::AlreadyApplied
     );
-    assert_eq!(reopened.list_tasks(10).await.unwrap().len(), 1);
+    assert_eq!(reopened.list_tasks(/*limit*/ 10).await.unwrap().len(), 1);
     drop(first_writer);
     reopened.close().await;
 }

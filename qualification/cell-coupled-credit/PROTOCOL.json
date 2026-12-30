@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.cell_coupled_credit.protocol.v1",
+  "purpose": "Finite deterministic qualification of a joint recurrent sensitivity contract; no efficacy or RSI claim.",
+  "base_main_commit": "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+  "matrix": [["1/2", "3/8"], ["-3/8", "1/2"]],
+  "initial_state": ["0", "0"],
+  "initial_sensitivity": [["0", "0"], ["0", "0"]],
+  "output_coordinate": 1,
+  "loss": "(output - target)^2 / 2",
+  "horizon_min": 1,
+  "horizon_max": 32,
+  "input_families": ["impulse_first", "impulse_second", "constant_opposed", "quarter_turn"],
+  "input_definitions": {
+    "impulse_first": "x[0]=(1,0); x[t]=(0,0) for t>0",
+    "impulse_second": "x[0]=(0,1); x[t]=(0,0) for t>0",
+    "constant_opposed": "x[t]=(1,-1) for every t",
+    "quarter_turn": "repeat ((1,0),(0,1),(-1,0),(0,-1)), starting at index 0"
+  },
+  "parameter_pairs": [["1", "0"], ["0", "1"], ["1", "-1"]],
+  "targets": ["0", "1/2", "-1/2"],
+  "step_size": "1/4",
+  "fraction_finite_difference_epsilon": "1/4096",
+  "float_finite_difference_epsilon": "1/1048576",
+  "float_absolute_tolerance": 1e-8,
+  "float_relative_tolerance": 1e-7,
+  "methods": {
+    "exact_coupled": "S[t+1]=A*S[t]+diag(x[t]); gradient=(output-target)*S[T][1,:]",
+    "fraction_central_difference": "two state-only rational forward passes per parameter; no sensitivity recurrence",
+    "float_central_difference": "two binary64 state-only forward passes per parameter; numerical diagnostic",
+    "diagonal_broadcast": "d_i[t+1]=A_ii*d_i[t]+x_i[t]; gradient_i=(output-target)*d_i[T]",
+    "diagonal_readout": "same d; gradient=(output-target)*(0,d_2[T]); isolates the loss of cross-cell paths"
+  },
+  "expected_rows": 1152,
+  "checks": [
+    "all Fraction central differences equal the exact coupled gradient",
+    "all binary64 central differences meet frozen absolute-plus-relative tolerance",
+    "all state and sensitivity infinity bounds hold",
+    "all readout sensitivity squared norms meet the spectral bound",
+    "exact-gradient update never increases loss and strictly decreases it when the exact gradient is nonzero",
+    "the predeclared T=2 impulse_first counterexample has exact rational gradients and loss differences stated in README.md"
+  ],
+  "reporting": "Retain every row, including all approximation failures; report aggregate and per-family counts. No candidate selection or data-dependent stopping.",
+  "development_exposure": "The analytic T=2 counterexample and T=1 direct-readout case may be executed before freeze as development sanity. This is a known-answer arithmetic qualification, not an unseen scientific confirmation set.",
+  "execution_gate": "Execute the full sweep only after the parent records a pushed freeze commit. Verify the recorded file hashes against that commit before execution. The runner itself does not verify remote publication.",
+  "out_of_scope": ["learned A", "nonlinear cells", "stochastic rewards", "discrete routing derivatives", "truncated credit", "native HIA execution", "production owner integration", "architecture superiority", "general RSI"]
+}

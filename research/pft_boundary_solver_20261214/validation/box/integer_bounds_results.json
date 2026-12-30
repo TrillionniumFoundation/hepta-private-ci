@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cell-head-box.exact-boundary-check.v1",
+  "complete": true,
+  "signed_cases": 1374,
+  "uncertainty_cases": 1374,
+  "box_configurations": 750,
+  "raw_box_points": 18000,
+  "q24_boundaries": [
+    {
+      "accumulator": "-2251799830462464",
+      "output_word": -134217729,
+      "signed_ok": false,
+      "uncertainty_ok": false
+    },
+    {
+      "accumulator": "-2251799830462463",
+      "output_word": -134217728,
+      "signed_ok": true,
+      "uncertainty_ok": false
+    },
+    {
+      "accumulator": "-16777216",
+      "output_word": -1,
+      "signed_ok": true,
+      "uncertainty_ok": false
+    },
+    {
+      "accumulator": "-16777215",
+      "output_word": 0,
+      "signed_ok": true,
+      "uncertainty_ok": true
+    },
+    {
+      "accumulator": "0",
+      "output_word": 0,
+      "signed_ok": true,
+      "uncertainty_ok": true
+    },
+    {
+      "accumulator": "2251799830462463",
+      "output_word": 134217728,
+      "signed_ok": true,
+      "uncertainty_ok": true
+    },
+    {
+      "accumulator": "2251799830462464",
+      "output_word": 134217729,
+      "signed_ok": false,
+      "uncertainty_ok": false
+    }
+  ],
+  "sources": {
+    "cell_head_box.rs": "72ea28ea134aff11cebd2d340bf607d449eb23e9ecd612aef584d4d45c0fe3fe",
+    "cell_head_box_tests.rs": "22fbf1816b949458aec29539330aceb31543d557921d2ac8451084e01f05e240",
+    "qualify_box_integer_bounds.py": "299fa6041bb220ff606ea86605ba7c9313b7101b090191b84573c45520c27411",
+    "README.zh-CN.md": "6318acd44ec4a51315098096fc817194bd4510745dbc9a8a2299a7e2b79b3d7c"
+  },
+  "cpu_ns": 51944773,
+  "wall_ns": 52075178,
+  "rust_tests_executed": false,
+  "source_bound_native_execution": false,
+  "live_installation": false,
+  "performance_claim": false
+}

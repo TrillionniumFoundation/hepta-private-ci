@@ -55,7 +55,7 @@ fn lower_hex(word: &str, length: usize) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 fn word64(word: &str) -> Result<u64, ErrorKind> {
-    if !lower_hex(word, 16) {
+    if !lower_hex(word, /*length*/ 16) {
         return Err(ErrorKind::InvalidInput("noncanonical profile word"));
     }
     u64::from_str_radix(word, 16).map_err(|_| ErrorKind::InvalidInput("profile word"))
@@ -112,7 +112,7 @@ fn terminal_word(word: &str, bound: f64) -> Result<[f64; 2], ErrorKind> {
     negative_ticks(loss, bound)
 }
 
-pub(super) fn parse(
+pub(crate) fn parse(
     bytes: &[u8],
     control: &WorkControlV1,
     completed: &mut u64,
@@ -132,18 +132,18 @@ pub(super) fn parse(
         control,
         completed,
     };
-    reader.row("HEPTA_PROGRESS_TAIL_NDU_V1", 1)?;
-    let bind = reader.row("BIND", 5)?;
+    reader.row("HEPTA_PROGRESS_TAIL_NDU_V1", /*count*/ 1)?;
+    let bind = reader.row("BIND", /*count*/ 5)?;
     let mut bindings = [Digest32::ZERO; 4];
     for (out, value) in bindings.iter_mut().zip(&bind[1..]) {
-        if !lower_hex(value, 64) {
+        if !lower_hex(value, /*length*/ 64) {
             return Err(ErrorKind::InvalidInput("noncanonical binding"));
         }
         *out = value
             .parse()
             .map_err(|_| ErrorKind::InvalidInput("binding digest"))?;
     }
-    let row = reader.row("PROFILE", 7)?;
+    let row = reader.row("PROFILE", /*count*/ 7)?;
     let mut words = [0_u64; 6];
     for (out, value) in words.iter_mut().zip(&row[1..]) {
         *out = word64(value)?;
@@ -161,7 +161,7 @@ pub(super) fn parse(
     if p[0] != 1.0 || p[4] > 4.0 {
         return Err(ErrorKind::InvalidInput("macro delta or enclosure domain"));
     }
-    let row = reader.row("GRAPH", 6)?;
+    let row = reader.row("GRAPH", /*count*/ 6)?;
     let (layers, n, edges, initial) = (
         index(row[1])?,
         index(row[2])?,
@@ -181,7 +181,7 @@ pub(super) fn parse(
     let mut previous_layer = 0;
     let mut seen_edges = 0;
     for id in 0..n {
-        let row = reader.row("NODE", 4)?;
+        let row = reader.row("NODE", /*count*/ 4)?;
         let (actual_id, layer, count) = (index(row[1])?, index(row[2])?, index(row[3])?);
         if actual_id != id || layer >= layers || layer < previous_layer || count > 15 {
             return Err(ErrorKind::InvalidInput(
@@ -197,7 +197,7 @@ pub(super) fn parse(
             if count != 0 {
                 return Err(ErrorKind::InvalidInput("terminal with actions"));
             }
-            let row = reader.row("TERMINAL", 3)?;
+            let row = reader.row("TERMINAL", /*count*/ 3)?;
             if index(row[1])? != id {
                 return Err(ErrorKind::InvalidInput("terminal identity"));
             }
@@ -210,7 +210,7 @@ pub(super) fn parse(
             if seen_edges > edges {
                 return Err(ErrorKind::InvalidInput("edge and macro count exceeded"));
             }
-            let row = reader.row("TAIL", 4)?;
+            let row = reader.row("TAIL", /*count*/ 4)?;
             if index(row[1])? != id {
                 return Err(ErrorKind::InvalidInput("tail identity"));
             }
@@ -218,7 +218,7 @@ pub(super) fn parse(
             let wait_reward = negative_ticks(integer(row[3])?, p[5])?;
             let mut actions = Vec::with_capacity(count);
             for order in 0..count {
-                let row = reader.row("ACTION", 5)?;
+                let row = reader.row("ACTION", /*count*/ 5)?;
                 if index(row[1])? != id || index(row[2])? != order {
                     return Err(ErrorKind::InvalidInput("action order"));
                 }

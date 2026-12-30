@@ -1,0 +1,533 @@
+{
+  "schema": "hcsn.first-event-discrete-adjoint.cpu.execution.v1",
+  "request_id": "hcsn-event-time-cpu-execute-20261214-v1",
+  "source_sha256": "446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d",
+  "source_bytes": 69674,
+  "protocol_sha256": "1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c",
+  "manifest_sha256": "ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6",
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "numeric_threads": 1,
+  "memory_max_bytes": 2147483648,
+  "outer_limit_seconds": 600,
+  "cooperative_study_seconds": 550,
+  "existing_interpreter_dependency_check": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import sys,json,numpy,scipy; print(json.dumps({'python':sys.version,'executable':sys.executable,'numpy':numpy.__version__,'scipy':scipy.__version__,'purpose':'read_only_existing_event_time_dependencies'}))"
+      ],
+      "idempotency_key": "hcsn-event-time-existing-dependencies-20261214-v1",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 2147483648,
+      "timeout_seconds": 60,
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import sys,json,numpy,scipy; print(json.dumps({'python':sys.version,'executable':sys.executable,'numpy':numpy.__version__,'scipy':scipy.__version__,'purpose':'read_only_existing_event_time_dependencies'}))"
+        ],
+        "created_unix_ms": 1797256542700,
+        "cwd": null,
+        "env_keys": [
+          "MKL_NUM_THREADS",
+          "NUMEXPR_NUM_THREADS",
+          "OMP_NUM_THREADS",
+          "OPENBLAS_NUM_THREADS",
+          "VECLIB_MAXIMUM_THREADS"
+        ],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a274d679ec-10ced-19639",
+        "idempotency_key": "hcsn-event-time-existing-dependencies-20261214-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274d679ec-10ced-19639",
+        "request_digest": "2c2b108161388f47b4847c67e05cc0ab08d7dbf55b702996ff4861ea847dbfb5",
+        "request_fingerprint": 3182655709535310000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a274d679ec-10ced-19639"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a274d679ec-10ced-19639"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "terminal_status": {
+      "at_unix_ms": 1797256544460,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a274d679ec-10ced-19639",
+      "launch_nonce": "439df59caac6d820cdca4d719dfa995d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 192,
+          "stored": 192
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "observed": {
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "executable": "/usr/bin/python3",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "purpose": "read_only_existing_event_time_dependencies"
+    },
+    "scientific_trajectory_run": false,
+    "packages_installed": false
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,ast,base64,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-event-time-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or hashlib.sha256(raw).hexdigest()!=\"446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\na=json.loads(zlib.decompress(base64.b64decode(packed)))\nif hashlib.sha256(base64.b64decode(a[\"files\"][\"learning/event_time_protocol_v1.json\"][\"base64\"])).hexdigest()!=\"1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c\":raise RuntimeError(\"PROTOCOL_CHANGED\")\nif hashlib.sha256((json.dumps(a[\"manifest\"],sort_keys=True,indent=2)+\"\\n\").encode()).hexdigest()!=\"ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6\":raise RuntimeError(\"MANIFEST_CHANGED\")\nfor name,item in a[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_event_time_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_EVENT_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d\",\"source_bytes\":69674,\"protocol_sha256\":\"1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c\",\"runtime_manifest_sha256\":\"ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6\",\"embedded_files_verified\":len(a[\"files\"]),\"fixed_outer_iterations\":16,\"device\":\"cpu\",\"external_timeout_seconds\":600}),flush=True)\npython=\"/usr/bin/python3\"\nos.execv(python,[python,\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797256635731,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274d7e553-10ced-19668",
+      "idempotency_key": "hcsn-event-time-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274d7e553-10ced-19668",
+      "request_digest": "245a1057c8c88e4a705122f6f6b7bd32b51a5b41c2c7e090dde75cc01cf45966",
+      "request_fingerprint": 2619424102486150700,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274d7e553-10ced-19668"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274d7e553-10ced-19668"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797256744079,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274d7e553-10ced-19668",
+    "launch_nonce": "b4f6c4946f18d62b49dc7c3417eeb85d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 10420,
+        "stored": 10420
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_upload": {
+    "mode": 384,
+    "sha256": "446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d",
+    "size": 69674,
+    "version": "66306:45419227:69674:1797256615963936944:1797256615965275075",
+    "written": 69674
+  },
+  "source_readback": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-event-time-20261214-v1.py",
+    "sha256": "446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d",
+    "size": 69674,
+    "version": "66306:45419227:69674:1797256615963936944:1797256615965275075"
+  },
+  "embedded_files_verified": 9,
+  "execution_count": 1,
+  "other_own_runtime_work_parallel": false,
+  "source_or_protocol_changed_after_launch": false,
+  "archive": {
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_event_time_v1/event_time_results_v1.zip",
+    "version": "66306:45937934:149798:1797256744037280752:1797256744037280752",
+    "bytes": 149798,
+    "sha256": "4af719a5482715a9be6226aebc536cc02c259b21dd021159e4e6a424b991fd3c",
+    "chunks": [
+      {
+        "offset": 0,
+        "next_offset": 65536,
+        "sha256": "de915b31abd7ad52c0db23fb125432a4e665fadaa98a3f06ae711e56aac0508c"
+      },
+      {
+        "offset": 65536,
+        "next_offset": 131072,
+        "sha256": "b1b4623498d4165119cf9be0f1fa49dc91b290a2fdfde2cba55a5b0b2814e013"
+      },
+      {
+        "offset": 131072,
+        "next_offset": 149798,
+        "sha256": "055f639cf002e61e5a7d5a27ef388a39f36385100c9527f96e6c30131cd26908"
+      }
+    ],
+    "retained_local_outside_repository": "runtime_notes/event_time_results_v1.zip",
+    "stored_in_repository": false
+  },
+  "artifact_reads": {
+    "manifest": {
+      "chunk_sha256": "ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6",
+      "eof": true,
+      "next_offset": 1186,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_event_time_v1/payload_manifest.json",
+      "size": 1186,
+      "version": "66306:45937907:1186:1797256637537507855:1797256637537507855"
+    },
+    "completed": {
+      "chunk_sha256": "7fe848992faa8bd6ab015a2fdfd28eee94ac5e6e5fcf3ffefc291f660140478c",
+      "eof": true,
+      "next_offset": 4395,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_event_time_v1/payload_completed.json",
+      "size": 4395,
+      "version": "66306:45937935:4395:1797256744040359525:1797256744040359525"
+    }
+  },
+  "collection_errors": [],
+  "all_archive_members_complete_and_sha256_verified": true,
+  "scope": "One fully specified one-cell first downward event task, frozen 16-update discrete adjoint training of one gain, two train and two heldout drives. Continuous DOP853/Brent references only after training. No reset/refractory sequence, natural-data task, or optimizer speed comparison.",
+  "scientific_complete": true,
+  "scientific_all_pass": true,
+  "scientific_checks": {
+    "training_event_gradients": true,
+    "heldout_event_gradients_after_training": true,
+    "all_visited_event_adjoint_forward_agreement": true,
+    "initial_loss_gradient": true,
+    "all_fixed_outer_iterations_completed": true,
+    "armijo_not_exhausted": true,
+    "accepted_training_losses_monotone": true,
+    "final_training_events_qualified": true,
+    "final_heldout_events_qualified": true,
+    "training_event_rmse": true,
+    "heldout_event_rmse": true,
+    "training_loss_fraction": true,
+    "gain_recovery": true,
+    "separate_continuous_reference_checks": true
+  },
+  "iterations_completed": 16,
+  "line_search_exhausted": false,
+  "payload_completed": {
+    "payload_sha256": "446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d",
+    "protocol_sha256": "1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c",
+    "payload_seconds": 106.50274365802761,
+    "runner_exit_code": 0,
+    "outputs": {
+      "payload_manifest.json": {
+        "bytes": 1186,
+        "sha256": "ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6"
+      },
+      "event_time_results_v1.zip": {
+        "bytes": 149798,
+        "sha256": "4af719a5482715a9be6226aebc536cc02c259b21dd021159e4e6a424b991fd3c"
+      },
+      "results/execution_start.json": {
+        "bytes": 1039,
+        "sha256": "90c645b71d15738c09ef8713faee794dea41ba960a1d23f0fc1457bd9d5f7eb2"
+      },
+      "results/gradient_heldout_teacher_1.json": {
+        "bytes": 7055,
+        "sha256": "aaae2a0d5e96c8d740a093aef3fdcbadb038b70f1f080b2ce711c463587ac385"
+      },
+      "results/gradient_train_initial_0.json": {
+        "bytes": 6992,
+        "sha256": "8026ecd4fa5f60908b58e1fd07115b715b1f80fca63e36b2c672c09b060202b1"
+      },
+      "results/baseline_training.json": {
+        "bytes": 4247,
+        "sha256": "6d27150f5d39146cff53e503cb4a0118794c2af964113502ecbf88df31b25a7c"
+      },
+      "results/training_result.json": {
+        "bytes": 210797,
+        "sha256": "a7f73bc4cde05b54ad3f7154ca68c4da69e7a7e11b3ad26453a94d549ea9a738"
+      },
+      "results/continuous_final_3.json": {
+        "bytes": 1585,
+        "sha256": "469ee5d97176f694ba336baf91538e99bb62a674b8a913af2708c04abf7e1ff4"
+      },
+      "results/gradient_train_teacher_1.json": {
+        "bytes": 6973,
+        "sha256": "9604e44dc5c2b75409b825047a67d3e19fe39aa19139234c4f324eca6a72b259"
+      },
+      "results/progress.jsonl": {
+        "bytes": 312348,
+        "sha256": "ddf9f2ab0a7211b3a59c40e4ee24c1d5fb89e8463aa6d25dc4622a9022ea6ff6"
+      },
+      "results/continuous_teacher_2.json": {
+        "bytes": 1566,
+        "sha256": "6b2bf7f26a7c5848dc28200543c9ada1d96fba7972091a050c64055d67c4c488"
+      },
+      "results/gradient_heldout_teacher_0.json": {
+        "bytes": 6972,
+        "sha256": "799bc6a33ce4982dfd2efeb7267ef4a4223d5fae13072c3055044f39d35e9ec2"
+      },
+      "results/physical_initial.json": {
+        "bytes": 391,
+        "sha256": "977d65f7f19c369ab2acd0de032900cf436efb5faf050c4bc99a5d639a493431"
+      },
+      "results/continuous_teacher_0.json": {
+        "bytes": 1572,
+        "sha256": "745215a8621587be4f946b72205345f26824c3ba6c051ee5f0edd4a6dd940711"
+      },
+      "results/continuous_final_1.json": {
+        "bytes": 1603,
+        "sha256": "a693e0046856a92dfcedf574591d087dabe4e6f9aeb57e567ed8fca00ddafcb6"
+      },
+      "results/heldout_targets.json": {
+        "bytes": 2300,
+        "sha256": "b2c80e29a959e590a76c6831f7c7573c48d18d6081fde08b03f1f6bce52fb7c5"
+      },
+      "results/summary.json": {
+        "bytes": 329673,
+        "sha256": "e912f03d21a2e0bc723ccab85abbeaf2a8bf9d1d6bc028527f1854bfcd932a72"
+      },
+      "results/gradient_train_initial_1.json": {
+        "bytes": 6997,
+        "sha256": "bf9365e5fa3b2f3f0bf07ab3802b7672861cfc78e673035bb665bc2e91c49e7f"
+      },
+      "results/training_targets.json": {
+        "bytes": 2285,
+        "sha256": "36cc1044fe82d21aae95b1d8da05da984e496dba70e30046e7c8a1b7bfb4f200"
+      },
+      "results/gradient_heldout_initial_0.json": {
+        "bytes": 6994,
+        "sha256": "6687edc34ebcb750f37779a1c5a7d5ff38b19cddf1b6a5c0ee35aecf55983adf"
+      },
+      "results/continuous_final_0.json": {
+        "bytes": 1601,
+        "sha256": "ebebef28dea278366f362bc0c66095f0b9f602678c8dd395f54b31839b0ef9a6"
+      },
+      "results/discrete_event_results.json": {
+        "bytes": 20314,
+        "sha256": "1ad5c69ffa4343c2c66b27bf69e2c73abdea749b36d972d3206a86128add3ef9"
+      },
+      "results/gradient_train_teacher_0.json": {
+        "bytes": 6977,
+        "sha256": "ef93a7093991867b3a0a35248bf1e032231b464b0b7d48ee26b68ddb3c7b6e81"
+      },
+      "results/continuous_teacher_3.json": {
+        "bytes": 1559,
+        "sha256": "101c812570e27c422bdbf27fe775f07a900573f9131da955d53076473569c041"
+      },
+      "results/continuous_final_2.json": {
+        "bytes": 1595,
+        "sha256": "d11bad4703c3016d5123ac3e6f25e9056bcd28633f189ec3f69f846fa4b0bfff"
+      },
+      "results/gradient_heldout_initial_1.json": {
+        "bytes": 7006,
+        "sha256": "0f7b742845fa7f67a4881c0626ec0bab3cb0d0f41c521d5171f9faa05db87528"
+      },
+      "results/continuous_teacher_1.json": {
+        "bytes": 1573,
+        "sha256": "63a90bcf776bb2670f90227b4ecb137c1ba723266a469d9e497b202f32941469"
+      }
+    }
+  },
+  "retained_artifacts": {
+    "baseline_training.json": {
+      "bytes": 4247,
+      "sha256": "6d27150f5d39146cff53e503cb4a0118794c2af964113502ecbf88df31b25a7c"
+    },
+    "continuous_final_0.json": {
+      "bytes": 1601,
+      "sha256": "ebebef28dea278366f362bc0c66095f0b9f602678c8dd395f54b31839b0ef9a6"
+    },
+    "continuous_final_1.json": {
+      "bytes": 1603,
+      "sha256": "a693e0046856a92dfcedf574591d087dabe4e6f9aeb57e567ed8fca00ddafcb6"
+    },
+    "continuous_final_2.json": {
+      "bytes": 1595,
+      "sha256": "d11bad4703c3016d5123ac3e6f25e9056bcd28633f189ec3f69f846fa4b0bfff"
+    },
+    "continuous_final_3.json": {
+      "bytes": 1585,
+      "sha256": "469ee5d97176f694ba336baf91538e99bb62a674b8a913af2708c04abf7e1ff4"
+    },
+    "continuous_teacher_0.json": {
+      "bytes": 1572,
+      "sha256": "745215a8621587be4f946b72205345f26824c3ba6c051ee5f0edd4a6dd940711"
+    },
+    "continuous_teacher_1.json": {
+      "bytes": 1573,
+      "sha256": "63a90bcf776bb2670f90227b4ecb137c1ba723266a469d9e497b202f32941469"
+    },
+    "continuous_teacher_2.json": {
+      "bytes": 1566,
+      "sha256": "6b2bf7f26a7c5848dc28200543c9ada1d96fba7972091a050c64055d67c4c488"
+    },
+    "continuous_teacher_3.json": {
+      "bytes": 1559,
+      "sha256": "101c812570e27c422bdbf27fe775f07a900573f9131da955d53076473569c041"
+    },
+    "discrete_event_results.json": {
+      "bytes": 20314,
+      "sha256": "1ad5c69ffa4343c2c66b27bf69e2c73abdea749b36d972d3206a86128add3ef9"
+    },
+    "execution_start.json": {
+      "bytes": 1039,
+      "sha256": "90c645b71d15738c09ef8713faee794dea41ba960a1d23f0fc1457bd9d5f7eb2"
+    },
+    "gradient_heldout_initial_0.json": {
+      "bytes": 6994,
+      "sha256": "6687edc34ebcb750f37779a1c5a7d5ff38b19cddf1b6a5c0ee35aecf55983adf"
+    },
+    "gradient_heldout_initial_1.json": {
+      "bytes": 7006,
+      "sha256": "0f7b742845fa7f67a4881c0626ec0bab3cb0d0f41c521d5171f9faa05db87528"
+    },
+    "gradient_heldout_teacher_0.json": {
+      "bytes": 6972,
+      "sha256": "799bc6a33ce4982dfd2efeb7267ef4a4223d5fae13072c3055044f39d35e9ec2"
+    },
+    "gradient_heldout_teacher_1.json": {
+      "bytes": 7055,
+      "sha256": "aaae2a0d5e96c8d740a093aef3fdcbadb038b70f1f080b2ce711c463587ac385"
+    },
+    "gradient_train_initial_0.json": {
+      "bytes": 6992,
+      "sha256": "8026ecd4fa5f60908b58e1fd07115b715b1f80fca63e36b2c672c09b060202b1"
+    },
+    "gradient_train_initial_1.json": {
+      "bytes": 6997,
+      "sha256": "bf9365e5fa3b2f3f0bf07ab3802b7672861cfc78e673035bb665bc2e91c49e7f"
+    },
+    "gradient_train_teacher_0.json": {
+      "bytes": 6977,
+      "sha256": "ef93a7093991867b3a0a35248bf1e032231b464b0b7d48ee26b68ddb3c7b6e81"
+    },
+    "gradient_train_teacher_1.json": {
+      "bytes": 6973,
+      "sha256": "9604e44dc5c2b75409b825047a67d3e19fe39aa19139234c4f324eca6a72b259"
+    },
+    "heldout_targets.json": {
+      "bytes": 2300,
+      "sha256": "b2c80e29a959e590a76c6831f7c7573c48d18d6081fde08b03f1f6bce52fb7c5"
+    },
+    "payload_completed.json": {
+      "bytes": 4395,
+      "sha256": "7fe848992faa8bd6ab015a2fdfd28eee94ac5e6e5fcf3ffefc291f660140478c"
+    },
+    "payload_manifest.json": {
+      "bytes": 1186,
+      "sha256": "ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6"
+    },
+    "physical_initial.json": {
+      "bytes": 391,
+      "sha256": "977d65f7f19c369ab2acd0de032900cf436efb5faf050c4bc99a5d639a493431"
+    },
+    "progress.jsonl": {
+      "bytes": 312348,
+      "sha256": "ddf9f2ab0a7211b3a59c40e4ee24c1d5fb89e8463aa6d25dc4622a9022ea6ff6"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.txt": {
+      "bytes": 10420,
+      "sha256": "934c10a9812c9a677858d803b4bf02f8162352e180462f5f5fc5f3aa26cfde11"
+    },
+    "summary.json": {
+      "bytes": 329673,
+      "sha256": "e912f03d21a2e0bc723ccab85abbeaf2a8bf9d1d6bc028527f1854bfcd932a72"
+    },
+    "training_result.json": {
+      "bytes": 210797,
+      "sha256": "a7f73bc4cde05b54ad3f7154ca68c4da69e7a7e11b3ad26453a94d549ea9a738"
+    },
+    "training_targets.json": {
+      "bytes": 2285,
+      "sha256": "36cc1044fe82d21aae95b1d8da05da984e496dba70e30046e7c8a1b7bfb4f200"
+    }
+  }
+}

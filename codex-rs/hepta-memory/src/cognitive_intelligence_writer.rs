@@ -26,6 +26,7 @@ use crate::SourceRevisionId;
 use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
+use crate::typed_memory_storage::RevisionAdmissionV1;
 
 #[path = "cognitive_fact_digest_batch.rs"]
 mod fact_digest_batch;
@@ -91,11 +92,7 @@ impl CognitiveStore {
         draft: &MemoryDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .remember_with_kg_tx(&mut transaction, access, source, draft, facts)
             .await?;
@@ -111,6 +108,26 @@ impl CognitiveStore {
         draft: &MemoryDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
+        self.remember_admitted_with_kg_tx(
+            transaction,
+            access,
+            source,
+            draft,
+            facts,
+            &RevisionAdmissionV1::legacy_fact(),
+        )
+        .await
+    }
+
+    pub(crate) async fn remember_admitted_with_kg_tx(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        access: &CognitiveAccess,
+        source: &SourceDraft,
+        draft: &MemoryDraft,
+        facts: &KgFactSetDraft,
+        admission: &RevisionAdmissionV1,
+    ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
         validate_source_binding(source, &draft.revision.scope, &draft.revision.content)?;
         if draft.revision.lifecycle != MemoryLifecycleState::Active {
             return Err(CognitiveStoreError::Invalid(
@@ -122,7 +139,7 @@ impl CognitiveStore {
         let mut bound_draft = draft.clone();
         bind_exact_citation(&mut bound_draft.revision, &citation)?;
         let memory = self
-            .create_memory_revision_tx(transaction, access, &bound_draft)
+            .create_memory_revision_admitted_tx(transaction, access, &bound_draft, admission)
             .await?;
         let canonical =
             self.canonicalize_fact_set(&memory, &citation, facts, EXTRACTOR_CONTRACT)?;
@@ -150,11 +167,7 @@ impl CognitiveStore {
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .correct_with_kg_tx(
                 &mut transaction,
@@ -185,6 +198,32 @@ impl CognitiveStore {
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
+        self.correct_admitted_with_kg_tx(
+            transaction,
+            access,
+            target,
+            source,
+            draft,
+            facts,
+            /*admission*/ None,
+        )
+        .await
+    }
+
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the typed admission, exact correction target and caller-owned transaction stay explicit at the atomic owner boundary"
+    )]
+    pub(crate) async fn correct_admitted_with_kg_tx(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        access: &CognitiveAccess,
+        target: CorrectionTarget<'_>,
+        source: &SourceDraft,
+        draft: &MemoryRevisionDraft,
+        facts: &KgFactSetDraft,
+        admission: Option<&RevisionAdmissionV1>,
+    ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
         validate_source_binding(source, &draft.scope, &draft.content)?;
         if draft.verification != MemoryVerification::Verified
             || draft.lifecycle != MemoryLifecycleState::Active
@@ -198,12 +237,13 @@ impl CognitiveStore {
         let mut bound_draft = draft.clone();
         bind_exact_citation(&mut bound_draft, &citation)?;
         let memory = self
-            .revise_memory_revision_tx(
+            .revise_memory_revision_admitted_tx(
                 transaction,
                 access,
                 target.memory_id,
                 target.expected_revision,
                 &bound_draft,
+                admission,
             )
             .await?;
         let canonical =
@@ -231,11 +271,7 @@ impl CognitiveStore {
         source: &SourceDraft,
         draft: &ForgetMemoryDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .forget_with_kg_tx(
                 &mut transaction,

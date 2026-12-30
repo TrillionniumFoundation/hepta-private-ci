@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
 SPEC = importlib.util.spec_from_file_location(
     "lane_e_registry", SCRIPTS / "hepta-lane-e-closure.py"
 )
@@ -164,6 +165,46 @@ class RegisteredSourceTests(unittest.TestCase):
         self.assertEqual(
             [finding.code for finding in findings.items],
             ["legacy_learning_writer_product_bypass"],
+        )
+
+
+class ProductWriterClassificationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.patch = patch.object(lane, "ROOT", self.root)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.manifest = self.root / "codex-rs/product/Cargo.toml"
+        self.manifest.parent.mkdir(parents=True)
+        self.manifest.write_text(
+            '[package]\nname = "product"\n[features]\ndefault = []\n'
+            'qualification-legacy-learning-write = ["ledger/qualification-legacy-write"]\n'
+        )
+        self.source = self.manifest.parent / "src/lib.rs"
+        self.source.parent.mkdir()
+
+    def verify(self, source):
+        self.source.write_text(source)
+        findings = lane.Findings()
+        lane.verify_product_writer_exclusivity(findings)
+        return findings.items
+
+    def test_read_only_record_patterns_and_read_trait_import_are_not_appends(self):
+        self.assertEqual(
+            self.verify("""
+use codex_hepta_learning_ledger::DurableLearningJournal;
+fn id(event: &LedgerEvent) {
+    match event {
+        LedgerEvent::Decision(value) => &value.record_id,
+        LedgerEvent::Outcome(value) => &value.record_id,
+        LedgerEvent::Credit(value) => &value.record_id,
+        LedgerEvent::Revocation(value) => &value.record_id,
+    }
+}
+"""),
+            [],
         )
 
 

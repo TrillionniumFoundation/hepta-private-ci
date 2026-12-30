@@ -1,0 +1,877 @@
+{
+  "cases": [
+    {
+      "checks": {
+        "A_local_bounds": true,
+        "B_local_bounds": true,
+        "all_suffix_error_bounds": true,
+        "all_whitened_slot_bounds": true,
+        "hard_analysis_passed": true,
+        "model_discrepancies_deliberately_nonzero": true,
+        "nominal_design_from_independent_pulses": true,
+        "noncommuting_nominal_suffix": true,
+        "physical_control_error_bound": true,
+        "rollout_actual_residual_matches_soft": true,
+        "rollout_nominal_residual_matches_soft": true,
+        "soft_analysis_passed": true,
+        "solver_residual_deliberately_nonzero": true,
+        "theta_free_error_bound": true,
+        "theta_optimizer_error_bound": true,
+        "theta_prediction_error_bound": true,
+        "theta_total_prediction_to_optimum_bound": true,
+        "theta_whole_operator_error_bound": true,
+        "true_design_from_independent_pulses": true
+      },
+      "hard": {
+        "bounds": {
+          "energy": "2672178434771929700410455/2417851639229258349412352",
+          "nominal_sigma_lower": "1/4",
+          "parameter": "329642390045/1099511627776",
+          "parameter_squared": "811521400800027090286765621879080654896748990489983403157883161/9028456745317072065348042687679723890152312366204491709965926400",
+          "repair": "1190396621196664271852018491/5799450174233132993211269120",
+          "true_sigma_lower": "130785750745/549755813888"
+        },
+        "checks": {
+          "feasible_repair_exact": true,
+          "hard_energy_bound": true,
+          "hard_parameter_bound": true,
+          "nominal_full_kkt_equal": true,
+          "nominal_hard_endpoint_exact": true,
+          "orthogonal_decomposition_exact": true,
+          "orthogonal_squared_identity": true,
+          "repair_norm_bound": true,
+          "true_full_kkt_equal": true,
+          "true_hard_endpoint_exact": true,
+          "true_nominal_candidate_residual_bound": true,
+          "true_sigma_lower_bound": true
+        },
+        "correction": [
+          "734590165228347208566852374769359/503171759935548228618260909289639936",
+          "284086152147271579665477182212126789/85874647029000231017516528518765215744",
+          "38511659855387898750435897346489/62318321501451546456833474977333248"
+        ],
+        "energy_difference": "87800233359629529159309719799783810303667565/9724978139372742193857728432074017525309898752",
+        "nominal_control": [
+          "-196399/161226",
+          "266902/80613",
+          "-8791/35828"
+        ],
+        "null_component": [
+          "20423758240422667826791604480/40948222651004901417501701602347",
+          "17061030169981336438798206755/245689335906029408505010209614082",
+          "-253882592317388844532950428125/163792890604019605670006806409388"
+        ],
+        "passed": true,
+        "true_control": [
+          "-22792597514851026433929013206295/18725457181926546411308135510016",
+          "10591378710909064060743758891611555/3195811359048797254196588460376064",
+          "-388608659506658829392859675593953/1597905679524398627098294230188032"
+        ],
+        "true_minus_nominal_control": [
+          "483623023970033466311237138919119/503171759935548228618260909289639936",
+          "834368669670296389158782278190049487/257623941087000693052549585556295647232",
+          "31029443973603947833432030100710307/14312441171500038502919421419794202624"
+        ]
+      },
+      "name": "noncommuting_uncertainty",
+      "nominal_design": [
+        [
+          "9/20",
+          "39/40",
+          "1/2"
+        ],
+        [
+          "1",
+          "1/2",
+          "1"
+        ]
+      ],
+      "nominal_free_output": [
+        "9/40",
+        "-7/36"
+      ],
+      "nominal_target_residual": [
+        "41/40",
+        "-17/36"
+      ],
+      "nominal_whitened_design": [
+        [
+          "9/20",
+          "39/80",
+          "1/6"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/3"
+        ]
+      ],
+      "passed": true,
+      "propagation": {
+        "epsilon": "6653202727/549755813888",
+        "eta": "1911918346400195468802744831/316912650057057350374175801344",
+        "propagation": [
+          "8681011729301281/864691128455135232",
+          "9856677547169/1688849860263936",
+          "5/2048",
+          "0"
+        ],
+        "psi_hat": [
+          [
+            [
+              "9/10",
+              "27/40"
+            ],
+            [
+              "1/3",
+              "13/12"
+            ]
+          ],
+          [
+            [
+              "9/10",
+              "9/20"
+            ],
+            [
+              "1/3",
+              "1"
+            ]
+          ],
+          [
+            [
+              "3/4",
+              "9/20"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "1/4"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ],
+        "psi_norm_upper": [
+          "219487350359/137438953472",
+          "96145891177/68719476736",
+          "1450355448203/1099511627776",
+          "5/4"
+        ],
+        "slot_error_upper": [
+          "4896047551188385/432345564227567616",
+          "2221346909563/562949953421312",
+          "5/3072"
+        ]
+      },
+      "soft": {
+        "bounds": {
+          "candidate_objective_error": "17738850520268626840989814769286222679202359264197368552457/1556721230375896829431275776955501271193384150227080559198208",
+          "endpoint_discrepancy": "2855488773843821887186887167/316912650057057350374175801344",
+          "epsilon": "6653202727/549755813888",
+          "eta": "1911918346400195468802744831/316912650057057350374175801344",
+          "gamma": "130170577214864780962866784163084140821851/2700480863884567646045340884578512526114816",
+          "objective_gap": "16944379172451074075996843835506969844788757878965329031234015581969327761719066201/14585193792413481540262522597323450541276195096321141249398372857492867328767229427712",
+          "parameter_error": "130170577214864780962866784163084140821851/2700480863884567646045340884578512526114816",
+          "rho": "21361424897/1099511627776",
+          "true_minus_nominal_optimum": [
+            "-183142775805288915735245735220339583449736844423487172942772353164874062256207593049/14585193792413481540262522597323450541276195096321141249398372857492867328767229427712",
+            "18032643650673190184588237341796731417792128118144613161993/1556721230375896829431275776955501271193384150227080559198208"
+          ],
+          "true_optimum_value": [
+            "9487524573697601947113412925452878604906913966431644060222199443468224269396655388503548613/24425459414310047198439140030672649535211712022931607221836220065121867593803259941853593600",
+            "1075074101185908391148034516806302226266073970469655957192500481867/2607002126479755022827821761772954091335780601781536135475258982400"
+          ]
+        },
+        "candidate": [
+          "-21769/119088",
+          "75071/476352",
+          "-10099/211712"
+        ],
+        "candidate_parameter_error": [
+          "10736071814719761693883792659158759/1373540129631085311297941133007613952",
+          "-7210478854115199690053522532119392793/703252546371115679384545860099898343424",
+          "238910781948205278623646453271538395/39069585909506426632474770005549907968"
+        ],
+        "checks": {
+          "actual_endpoint_residual_bound": true,
+          "candidate_objective_value_bound": true,
+          "endpoint_discrepancy_bound": true,
+          "free_target_error_bound": true,
+          "nominal_primal_dual_equal": true,
+          "nominal_solver_gap_bound": true,
+          "nominal_strong_convexity_exact": true,
+          "soft_parameter_bound": true,
+          "soft_quadratic_gap_identity": true,
+          "soft_true_objective_gap_bound": true,
+          "true_gradient_bound": true,
+          "true_minus_nominal_optimum_interval": true,
+          "true_optimum_value_interval": true,
+          "true_primal_dual_equal": true,
+          "true_strong_convexity_exact": true,
+          "whole_F_error_bound": true
+        },
+        "nominal_endpoint_residual": [
+          "-13190267/12702720",
+          "298123/952704"
+        ],
+        "nominal_normal_residual": [
+          "4423/297600",
+          "-1807/198400",
+          "383/44640"
+        ],
+        "nominal_optimum": [
+          "-181595/952704",
+          "80033/476352",
+          "-57111/1058560"
+        ],
+        "passed": true,
+        "true_endpoint_residual": [
+          "-7964474636607907/7672185980190720",
+          "120038530257737/383609299009536"
+        ],
+        "true_gradient": [
+          "14269472620668759659123197/957661335080825843928268800",
+          "-5565152042653875068927/623477431693245992140800",
+          "3088391404857734323/365318807632761323520"
+        ],
+        "true_optimum": [
+          "-105528377357458682230572780461335/553623591145137166988287437729792",
+          "15859198775099571730663369497015715/94485092888770076499334389372551168",
+          "-2542433290132751344331178635005153/47242546444385038249667194686275584"
+        ],
+        "values": {
+          "nominal_candidate": "682133985917/1701148262400",
+          "nominal_optimum": "274963273/685946880",
+          "true_candidate": "91423530165479389940980009869239/228091946144210776203459349708800",
+          "true_objective_gap": "1334299112073149741133717823140860379238990604566013545451/10276455268199966850494164729394919244475216414817029141299200",
+          "true_optimum": "1429134282181727662501575093243539750983657/3566692827393658982473178040145639687323648"
+        }
+      },
+      "theta": {
+        "actual_candidate": [
+          "144016428169183/479511623761920"
+        ],
+        "nominal_candidate": [
+          "11434529/38108160"
+        ],
+        "optimizer_bound": "69418008332357536730542934657756694557472987359347871/2969210110427659663069297365103724043261307049230729216",
+        "prediction_bound": "1917979352239894882744697009/316912650057057350374175801344",
+        "propagation": {
+          "epsilon": "2192820323/274877906944",
+          "eta": "1295999083674367089215176881/316912650057057350374175801344",
+          "propagation": [
+            "5884447559030831/864691128455135232",
+            "6964840550575/1688849860263936",
+            "1/512",
+            "0"
+          ],
+          "psi_hat": [
+            [
+              [
+                "49/60",
+                "97/240"
+              ]
+            ],
+            [
+              [
+                "49/60",
+                "1/5"
+              ]
+            ],
+            [
+              [
+                "3/4",
+                "1/5"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "psi_norm_upper": [
+            "250470211715/274877906944",
+            "924469248771/1099511627776",
+            "853450529509/1099511627776",
+            "1"
+          ],
+          "slot_error_upper": [
+            "3209948787610031/432345564227567616",
+            "1470243698597/562949953421312",
+            "1/768"
+          ]
+        },
+        "true_optimum": [
+          "670133144774798501194016724222263/2214494364580548667953149750919168"
+        ]
+      },
+      "true_design": [
+        [
+          "29072825359/64424509440",
+          "20430331/20971520",
+          "4105/8192"
+        ],
+        [
+          "3226473475/3221225472",
+          "523775/1048576",
+          "2049/2048"
+        ]
+      ],
+      "true_free_output": [
+        "34881571349/154618822656",
+        "-7503056375/38654705664"
+      ],
+      "true_target_residual": [
+        "158391956971/154618822656",
+        "-18266747401/38654705664"
+      ],
+      "true_whitened_design": [
+        [
+          "29072825359/64424509440",
+          "20430331/41943040",
+          "4105/24576"
+        ],
+        [
+          "3226473475/3221225472",
+          "523775/2097152",
+          "683/2048"
+        ]
+      ]
+    },
+    {
+      "checks": {
+        "A_local_bounds": true,
+        "B_local_bounds": true,
+        "all_suffix_error_bounds": true,
+        "all_whitened_slot_bounds": true,
+        "all_zero_limits_exact": true,
+        "hard_analysis_passed": true,
+        "nominal_design_from_independent_pulses": true,
+        "noncommuting_nominal_suffix": true,
+        "physical_control_error_bound": true,
+        "rollout_actual_residual_matches_soft": true,
+        "rollout_nominal_residual_matches_soft": true,
+        "soft_analysis_passed": true,
+        "theta_free_error_bound": true,
+        "theta_optimizer_error_bound": true,
+        "theta_prediction_error_bound": true,
+        "theta_total_prediction_to_optimum_bound": true,
+        "theta_whole_operator_error_bound": true,
+        "true_design_from_independent_pulses": true
+      },
+      "hard": {
+        "bounds": {
+          "energy": "0",
+          "nominal_sigma_lower": "1/4",
+          "parameter": "0",
+          "parameter_squared": "0",
+          "repair": "0",
+          "true_sigma_lower": "1/4"
+        },
+        "checks": {
+          "feasible_repair_exact": true,
+          "hard_energy_bound": true,
+          "hard_parameter_bound": true,
+          "nominal_full_kkt_equal": true,
+          "nominal_hard_endpoint_exact": true,
+          "orthogonal_decomposition_exact": true,
+          "orthogonal_squared_identity": true,
+          "repair_norm_bound": true,
+          "true_full_kkt_equal": true,
+          "true_hard_endpoint_exact": true,
+          "true_nominal_candidate_residual_bound": true,
+          "true_sigma_lower_bound": true
+        },
+        "correction": [
+          "0",
+          "0",
+          "0"
+        ],
+        "energy_difference": "0",
+        "nominal_control": [
+          "-196399/161226",
+          "266902/80613",
+          "-8791/35828"
+        ],
+        "null_component": [
+          "0",
+          "0",
+          "0"
+        ],
+        "passed": true,
+        "true_control": [
+          "-196399/161226",
+          "266902/80613",
+          "-8791/35828"
+        ],
+        "true_minus_nominal_control": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "name": "zero_uncertainty_exact_solve",
+      "nominal_design": [
+        [
+          "9/20",
+          "39/40",
+          "1/2"
+        ],
+        [
+          "1",
+          "1/2",
+          "1"
+        ]
+      ],
+      "nominal_free_output": [
+        "9/40",
+        "-7/36"
+      ],
+      "nominal_target_residual": [
+        "41/40",
+        "-17/36"
+      ],
+      "nominal_whitened_design": [
+        [
+          "9/20",
+          "39/80",
+          "1/6"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/3"
+        ]
+      ],
+      "passed": true,
+      "propagation": {
+        "epsilon": "0",
+        "eta": "0",
+        "propagation": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "psi_hat": [
+          [
+            [
+              "9/10",
+              "27/40"
+            ],
+            [
+              "1/3",
+              "13/12"
+            ]
+          ],
+          [
+            [
+              "9/10",
+              "9/20"
+            ],
+            [
+              "1/3",
+              "1"
+            ]
+          ],
+          [
+            [
+              "3/4",
+              "9/20"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "1/4"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ],
+        "psi_norm_upper": [
+          "219487350359/137438953472",
+          "96145891177/68719476736",
+          "1450355448203/1099511627776",
+          "5/4"
+        ],
+        "slot_error_upper": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "soft": {
+        "bounds": {
+          "candidate_objective_error": "0",
+          "endpoint_discrepancy": "0",
+          "epsilon": "0",
+          "eta": "0",
+          "gamma": "0",
+          "objective_gap": "0",
+          "parameter_error": "0",
+          "rho": "0",
+          "true_minus_nominal_optimum": [
+            "0",
+            "0"
+          ],
+          "true_optimum_value": [
+            "274963273/685946880",
+            "274963273/685946880"
+          ]
+        },
+        "candidate": [
+          "-181595/952704",
+          "80033/476352",
+          "-57111/1058560"
+        ],
+        "candidate_parameter_error": [
+          "0",
+          "0",
+          "0"
+        ],
+        "checks": {
+          "actual_endpoint_residual_bound": true,
+          "candidate_objective_value_bound": true,
+          "endpoint_discrepancy_bound": true,
+          "free_target_error_bound": true,
+          "nominal_primal_dual_equal": true,
+          "nominal_solver_gap_bound": true,
+          "nominal_strong_convexity_exact": true,
+          "soft_parameter_bound": true,
+          "soft_quadratic_gap_identity": true,
+          "soft_true_objective_gap_bound": true,
+          "true_gradient_bound": true,
+          "true_minus_nominal_optimum_interval": true,
+          "true_optimum_value_interval": true,
+          "true_primal_dual_equal": true,
+          "true_strong_convexity_exact": true,
+          "whole_F_error_bound": true
+        },
+        "nominal_endpoint_residual": [
+          "-13183651/12702720",
+          "1455881/4763520"
+        ],
+        "nominal_normal_residual": [
+          "0",
+          "0",
+          "0"
+        ],
+        "nominal_optimum": [
+          "-181595/952704",
+          "80033/476352",
+          "-57111/1058560"
+        ],
+        "passed": true,
+        "true_endpoint_residual": [
+          "-13183651/12702720",
+          "1455881/4763520"
+        ],
+        "true_gradient": [
+          "0",
+          "0",
+          "0"
+        ],
+        "true_optimum": [
+          "-181595/952704",
+          "80033/476352",
+          "-57111/1058560"
+        ],
+        "values": {
+          "nominal_candidate": "274963273/685946880",
+          "nominal_optimum": "274963273/685946880",
+          "true_candidate": "274963273/685946880",
+          "true_objective_gap": "0",
+          "true_optimum": "274963273/685946880"
+        }
+      },
+      "theta": {
+        "actual_candidate": [
+          "2304769/7621632"
+        ],
+        "nominal_candidate": [
+          "2304769/7621632"
+        ],
+        "optimizer_bound": "0",
+        "prediction_bound": "0",
+        "propagation": {
+          "epsilon": "0",
+          "eta": "0",
+          "propagation": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "psi_hat": [
+            [
+              [
+                "49/60",
+                "97/240"
+              ]
+            ],
+            [
+              [
+                "49/60",
+                "1/5"
+              ]
+            ],
+            [
+              [
+                "3/4",
+                "1/5"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "psi_norm_upper": [
+            "250470211715/274877906944",
+            "924469248771/1099511627776",
+            "853450529509/1099511627776",
+            "1"
+          ],
+          "slot_error_upper": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "true_optimum": [
+          "2304769/7621632"
+        ]
+      },
+      "true_design": [
+        [
+          "9/20",
+          "39/40",
+          "1/2"
+        ],
+        [
+          "1",
+          "1/2",
+          "1"
+        ]
+      ],
+      "true_free_output": [
+        "9/40",
+        "-7/36"
+      ],
+      "true_target_residual": [
+        "41/40",
+        "-17/36"
+      ],
+      "true_whitened_design": [
+        [
+          "9/20",
+          "39/80",
+          "1/6"
+        ],
+        [
+          "1",
+          "1/4",
+          "1/3"
+        ]
+      ]
+    },
+    {
+      "checks": {
+        "energy_exact": true,
+        "nominal_rank_one_true_rank_two": true,
+        "nominal_unreachable_true_reachable": true,
+        "perturbation_operator_norm_exact": true,
+        "positive_rational_perturbation": true,
+        "rank_one_perturbation": true,
+        "true_control_exact": true
+      },
+      "delta": "1/64",
+      "name": "rank_one_rank_jump",
+      "nominal_matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "passed": true,
+      "target": [
+        "0",
+        "1"
+      ],
+      "true_control": [
+        "0",
+        "64"
+      ],
+      "true_energy": "2048",
+      "true_matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1/64"
+        ]
+      ]
+    },
+    {
+      "checks": {
+        "both_rank_one": true,
+        "nominal_reachable_true_unreachable": true,
+        "nominal_soft_formula_exact": true,
+        "nonzero_singular_values_at_least_one": true,
+        "rank_free_soft_bounds_pass": true,
+        "rank_one_perturbation": true,
+        "true_soft_formula_exact": true
+      },
+      "delta": "1/64",
+      "name": "fixed_rank_range_rotation",
+      "nominal_matrix": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "passed": true,
+      "soft": {
+        "bounds": {
+          "candidate_objective_error": "129/32768",
+          "endpoint_discrepancy": "1/128",
+          "epsilon": "1/64",
+          "eta": "0",
+          "gamma": "129/8192",
+          "objective_gap": "16641/134217728",
+          "parameter_error": "129/8192",
+          "rho": "0",
+          "true_minus_nominal_optimum": [
+            "-545025/134217728",
+            "129/32768"
+          ],
+          "true_optimum_value": [
+            "33009407/134217728",
+            "8321/32768"
+          ]
+        },
+        "candidate": [
+          "1/2"
+        ],
+        "candidate_parameter_error": [
+          "1/16386"
+        ],
+        "checks": {
+          "actual_endpoint_residual_bound": true,
+          "candidate_objective_value_bound": true,
+          "endpoint_discrepancy_bound": true,
+          "free_target_error_bound": true,
+          "nominal_primal_dual_equal": true,
+          "nominal_solver_gap_bound": true,
+          "nominal_strong_convexity_exact": true,
+          "soft_parameter_bound": true,
+          "soft_quadratic_gap_identity": true,
+          "soft_true_objective_gap_bound": true,
+          "true_gradient_bound": true,
+          "true_minus_nominal_optimum_interval": true,
+          "true_optimum_value_interval": true,
+          "true_primal_dual_equal": true,
+          "true_strong_convexity_exact": true,
+          "whole_F_error_bound": true
+        },
+        "nominal_endpoint_residual": [
+          "-1/2",
+          "0"
+        ],
+        "nominal_normal_residual": [
+          "0"
+        ],
+        "nominal_optimum": [
+          "1/2"
+        ],
+        "passed": true,
+        "true_endpoint_residual": [
+          "-1/2",
+          "1/128"
+        ],
+        "true_gradient": [
+          "1/8192"
+        ],
+        "true_optimum": [
+          "4096/8193"
+        ],
+        "values": {
+          "nominal_candidate": "1/4",
+          "nominal_optimum": "1/4",
+          "true_candidate": "8193/32768",
+          "true_objective_gap": "1/268468224",
+          "true_optimum": "4097/16386"
+        }
+      },
+      "target": [
+        "1",
+        "0"
+      ],
+      "true_matrix": [
+        [
+          "1"
+        ],
+        [
+          "1/64"
+        ]
+      ]
+    }
+  ],
+  "counts": {
+    "fixed_target_problems": 4,
+    "hard_counterexamples": 2,
+    "noncommuting_systems": 2,
+    "problems": 4,
+    "soft_analyses": 3
+  },
+  "error": null,
+  "execution": {
+    "cpu_seconds": 0.012159458000000005,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "wall_seconds": 0.013642580997839104
+  },
+  "passed": true,
+  "schema": "hepta-reachability-perturbation-rational-v1",
+  "scope": "Exact rational checks for fixed known finite linear systems. No HCSN-to-full-model derivative chain, training, stochastic inverse, WAN, or speedup result.",
+  "source_identities": {
+    "PROTOCOL.zh-CN.md": {
+      "bytes": 3928,
+      "sha256": "b93fd4b45a0c5f262fe07a1430eb57c2e6d0be2fd7e0ec8ae66aa91d0d172621"
+    },
+    "fixed_inputs.json": {
+      "bytes": 1141,
+      "sha256": "5eec2c81d8da4e056af686a575e6c8b64deddd3efd0593161738f135196591ba"
+    },
+    "qualify_perturbation.py": {
+      "bytes": 24759,
+      "sha256": "1fcb52d8a8c1eed6ed359d41363be2588f49f8da865b5ea423c21f1bf80ef307"
+    }
+  }
+}

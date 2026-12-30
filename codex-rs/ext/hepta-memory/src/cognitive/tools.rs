@@ -893,6 +893,10 @@ fn mutation_error(error: ProductionCognitiveMutationError) -> FunctionCallError 
             "hepta_cognitive_write_authority_rejected",
             "production cognitive mutation authority was rejected",
         ),
+        ProductionCognitiveMutationError::TransactionSettlementUnknown { .. } => typed_error(
+            "hepta_cognitive_settlement_unknown",
+            "production cognitive transaction settlement is unknown; owner recovery is required",
+        ),
     }
 }
 

@@ -196,7 +196,7 @@ impl ResearchJointPortfolioV1 {
     ) -> Result<ResearchPortfolioDecisionV1, ResearchPortfolioError> {
         let started = Instant::now();
         control
-            .checkpoint(0)
+            .checkpoint(/*completed_operations*/ 0)
             .map_err(ResearchPortfolioError::Work)?;
         if emit.context.snapshot != self.snapshot()
             || emit.context.binding_digest != self.binding_digest

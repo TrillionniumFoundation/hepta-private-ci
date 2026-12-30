@@ -56,13 +56,13 @@ fn pairing_changes_risk_and_public_prediction_cannot_mutate_model() {
     let half = FixedQ32::ONE.raw() / 2;
     let aligned_model = model(&[("a", half), ("b", -half)]);
     let opposed_model = model(&[("a", -half), ("b", half)]);
-    let frozen_target = target(1.0, &[("a", 0.5), ("b", -0.5)]);
+    let frozen_target = target(/*eta*/ 1.0, &[("a", 0.5), ("b", -0.5)]);
     let (aligned_estimate, opposed_estimate) = (
         call(&aligned_model, &frozen_target).unwrap(),
         call(&opposed_model, &frozen_target).unwrap(),
     );
     close(aligned_estimate.value_f64, -1.0_f64.cosh().ln());
-    close(opposed_estimate.value_f64, 0.0);
+    close(opposed_estimate.value_f64, /*expected*/ 0.0);
     close(
         aligned_estimate.tilted_weights_f64[0],
         1.0 / (1.0 + 2.0_f64.exp()),
@@ -84,25 +84,39 @@ fn pairing_changes_risk_and_public_prediction_cannot_mutate_model() {
 #[test]
 fn constant_translation_small_eta_and_identity_binding() {
     let single_atom_model = model(&[("a", FixedQ32::ONE.raw() / 4)]);
-    let constant = call(&single_atom_model, &target(0.7, &[("a", 2.0)])).unwrap();
-    close(constant.value_f64, 2.25);
+    let constant = call(&single_atom_model, &target(/*eta*/ 0.7, &[("a", 2.0)])).unwrap();
+    close(constant.value_f64, /*expected*/ 2.25);
     assert_eq!(
         (constant.source.sample_count, constant.tilted_weights_f64),
         (1, vec![1.0])
     );
     let two_atom_model = model(&[("a", 0), ("b", 0)]);
-    let frozen_target = target(0.7, &[("a", 1.0), ("b", 3.0)]);
-    assert_eq!(frozen_target, target(0.7, &[("b", 3.0), ("a", 1.0)]));
+    let frozen_target = target(/*eta*/ 0.7, &[("a", 1.0), ("b", 3.0)]);
+    assert_eq!(
+        frozen_target,
+        target(/*eta*/ 0.7, &[("b", 3.0), ("a", 1.0)])
+    );
     let original = call(&two_atom_model, &frozen_target).unwrap();
-    let shifted = call(&two_atom_model, &target(0.7, &[("a", 3.0), ("b", 5.0)])).unwrap();
-    close(shifted.value_f64 - original.value_f64, 2.0);
+    let shifted = call(
+        &two_atom_model,
+        &target(/*eta*/ 0.7, &[("a", 3.0), ("b", 5.0)]),
+    )
+    .unwrap();
+    close(
+        shifted.value_f64 - original.value_f64,
+        /*expected*/ 2.0,
+    );
     assert_ne!(shifted.target_digest, original.target_digest);
-    let tiny = call(&two_atom_model, &target(1e-8, &[("a", 1.0), ("b", 3.0)])).unwrap();
+    let tiny = call(
+        &two_atom_model,
+        &target(/*eta*/ 1e-8, &[("a", 1.0), ("b", 3.0)]),
+    )
+    .unwrap();
     close(tiny.value_f64, 2.0 - 0.5e-8);
     let other = FrozenJointEntropicTargetV1::new(
         id("target"),
         digest("other-contract"),
-        0.7,
+        /*eta*/ 0.7,
         vec![(id("a"), 1.0), (id("b"), 3.0)],
     )
     .unwrap();
@@ -129,7 +143,7 @@ fn three_samples_use_exact_counts_not_q32_projection() {
     close(result.value_f64, -(2.0_f64 / 3.0).ln() / eta);
     assert_eq!(result.source.sample_count, 3);
     for tilted_weight in &result.tilted_weights_f64 {
-        close(*tilted_weight, 0.5);
+        close(*tilted_weight, /*expected*/ 0.5);
     }
     let row = predict_joint_transition(&fitted_model, &id("state"), &id("action")).unwrap();
     let scale = 4_294_967_296.0;
@@ -165,11 +179,16 @@ fn target_domain_and_missing_continuation_are_rejected() {
         );
     }
     assert_eq!(
-        FrozenJointEntropicTargetV1::new(id("t"), Digest32::ZERO, 1.0, vec![(id("a"), 0.0)]),
+        FrozenJointEntropicTargetV1::new(
+            id("t"),
+            Digest32::ZERO,
+            /*eta*/ 1.0,
+            vec![(id("a"), 0.0)]
+        ),
         Err(JointEntropicError::EmptyContractDigest)
     );
     let fitted_model = model(&[("a", 0), ("b", 0)]);
-    let frozen_target = target(1.0, &[("a", 0.0)]);
+    let frozen_target = target(/*eta*/ 1.0, &[("a", 0.0)]);
     assert_eq!(
         call(&fitted_model, &frozen_target),
         Err(JointEntropicError::MissingContinuation("b".into()))
@@ -207,8 +226,11 @@ fn numerical_domain_rejects_lost_positive_mass_and_overflow() {
 #[test]
 fn controlled_evaluation_has_the_same_target_and_bounded_work() {
     let fitted_model = model(&[("a", 0), ("b", 0)]);
-    let frozen_target = target(0.7, &[("a", 1.0), ("b", 3.0)]);
-    let (control, _) = WorkControlV1::new(60_000, 6).unwrap();
+    let frozen_target = target(/*eta*/ 0.7, &[("a", 1.0), ("b", 3.0)]);
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
+    )
+    .unwrap();
     let expected = call(&fitted_model, &frozen_target).unwrap();
     assert_eq!(
         evaluate_joint_entropic_controlled_v1(
@@ -221,7 +243,10 @@ fn controlled_evaluation_has_the_same_target_and_bounded_work() {
         .unwrap(),
         expected
     );
-    let (limited, cancel) = WorkControlV1::new(60_000, 5).unwrap();
+    let (limited, cancel) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 5,
+    )
+    .unwrap();
     let attempt = || {
         evaluate_joint_entropic_controlled_v1(
             &fitted_model,
@@ -311,7 +336,7 @@ fn synthetic_equal_marginals_with_different_pairings_flip_portfolio_choice_again
     let half = FixedQ32::ONE.raw() / 2;
     let aligned_model = model(&[("positive", half), ("negative", -half)]);
     let opposed_model = model(&[("positive", -half), ("negative", half)]);
-    let frozen_target = target(1.0, &[("positive", 0.5), ("negative", -0.5)]);
+    let frozen_target = target(/*eta*/ 1.0, &[("positive", 0.5), ("negative", -0.5)]);
     let aligned = call(&aligned_model, &frozen_target).unwrap();
     let opposed = call(&opposed_model, &frozen_target).unwrap();
     let marginals = |prediction: &JointWorldModelPredictionV1| {

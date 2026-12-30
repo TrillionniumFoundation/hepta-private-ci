@@ -1,3 +1,4 @@
+use super::legacy_thread_items::paginate_legacy_thread_items;
 use super::persisted_resume_settings::PersistedResumeSettings;
 use super::persisted_resume_settings::latest_persisted_resume_settings;
 use super::thread_enrichment::enrich_loaded_threads;
@@ -20,6 +21,7 @@ use codex_protocol::config_types::MultiAgentMode;
 use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::mcp::ClientMcpExtensions;
 use codex_protocol::models::ActivePermissionProfile as RuntimePermissionProfile;
+use codex_protocol::models::PermissionProfile;
 use codex_protocol::protocol::ThreadHistoryMode;
 use codex_thread_store::PersistContext;
 
@@ -32,6 +34,7 @@ const THREAD_ROLLBACK_DEPRECATION_SUMMARY: &str =
 
 struct PersistedResumeEnvironment {
     permission_profile: Option<RuntimePermissionProfile>,
+    effective_permission_profile: PermissionProfile,
     cwd: Option<AbsolutePathBuf>,
     workspace_roots: Vec<AbsolutePathBuf>,
 }
@@ -3292,6 +3295,22 @@ impl ThreadRequestProcessor {
             .await
         {
             Ok(thread) if thread.history_mode == ThreadHistoryMode::Paginated => {
+                let error_context = if self.thread_store.supports_paginated_history_lists()
+                    && thread.thread_id == thread_uuid
+                    && thread.first_user_message.is_none()
+                    && let Ok(loaded_thread) = self.thread_manager.get_thread(thread_uuid).await
+                {
+                    let config_snapshot = loaded_thread.config_snapshot().await;
+                    if !config_snapshot.ephemeral
+                        && matches!(config_snapshot.history_mode, ThreadHistoryMode::Paginated)
+                    {
+                        ThreadTurnsListErrorContext::UnmaterializedLive
+                    } else {
+                        ThreadTurnsListErrorContext::General
+                    }
+                } else {
+                    ThreadTurnsListErrorContext::General
+                };
                 return self
                     .paginated_thread_turns_list_response(
                         thread_uuid,
@@ -3299,6 +3318,7 @@ impl ThreadRequestProcessor {
                         limit,
                         sort_direction,
                         items_view,
+                        error_context,
                     )
                     .await;
             }
@@ -3421,6 +3441,7 @@ impl ThreadRequestProcessor {
         limit: Option<u32>,
         sort_direction: Option<SortDirection>,
         items_view: Option<TurnItemsView>,
+        error_context: ThreadTurnsListErrorContext,
     ) -> Result<ThreadTurnsListResponse, JSONRPCErrorError> {
         let items_view = items_view.unwrap_or(TurnItemsView::Summary);
         let page_size = thread_turns_page_size(limit);
@@ -3446,16 +3467,7 @@ impl ThreadRequestProcessor {
                 items_view: stored_items_view,
             })
             .await
-            .map_err(|err| match err {
-                ThreadStoreError::InvalidRequest { message } => invalid_request(message),
-                ThreadStoreError::Unsupported { operation } => {
-                    unsupported_thread_store_operation(operation)
-                }
-                ThreadStoreError::ThreadNotFound { thread_id } => {
-                    invalid_request(format!("no rollout found for thread id {thread_id}"))
-                }
-                err => internal_error(format!("failed to list thread history: {err}")),
-            })?;
+            .map_err(|err| paginated_thread_turns_list_error(thread_id, err, error_context))?;
         let mut turns = Vec::with_capacity(page.turns.len());
         for turn in page.turns {
             let mut turn = stored_turn_to_api_turn(turn, items_view)?;
@@ -3540,6 +3552,7 @@ impl ThreadRequestProcessor {
                     Some(THREAD_TURNS_MAX_LIMIT as u32),
                     Some(SortDirection::Asc),
                     Some(TurnItemsView::Full),
+                    ThreadTurnsListErrorContext::General,
                 )
                 .await?;
             turns.extend(page.data);
@@ -3566,6 +3579,7 @@ impl ThreadRequestProcessor {
             params.limit,
             params.sort_direction,
             params.items_view,
+            ThreadTurnsListErrorContext::General,
         )
         .await
         .map(Into::into)
@@ -3645,32 +3659,108 @@ impl ThreadRequestProcessor {
             .map(|value| value as usize)
             .unwrap_or(THREAD_ITEMS_DEFAULT_LIMIT)
             .clamp(1, THREAD_ITEMS_MAX_LIMIT);
+        let sort_direction = sort_direction.unwrap_or(SortDirection::Asc);
         let page = self
             .thread_store
             .list_items(StoreListItemsParams {
                 thread_id,
-                turn_id,
+                turn_id: turn_id.clone(),
                 include_archived: true,
-                cursor,
+                cursor: cursor.clone(),
                 page_size,
-                sort_direction: match sort_direction.unwrap_or(SortDirection::Asc) {
+                sort_direction: match sort_direction {
                     SortDirection::Asc => StoreSortDirection::Asc,
                     SortDirection::Desc => StoreSortDirection::Desc,
                 },
                 sort_key: StoreItemSortKey::CreatedAtOrdinal,
                 after_updated_at_ordinal: None,
             })
-            .await
-            .map_err(|err| match err {
-                ThreadStoreError::InvalidRequest { message } => invalid_request(message),
-                ThreadStoreError::Unsupported { .. } => {
-                    method_not_found("thread/items/list is not supported yet")
+            .await;
+        let page = match page {
+            Err(ThreadStoreError::Unsupported {
+                operation: "list_items",
+            }) => {
+                let stored_thread = match self
+                    .thread_store
+                    .read_thread(StoreReadThreadParams {
+                        thread_id,
+                        include_archived: true,
+                        include_history: true,
+                    })
+                    .await
+                {
+                    Ok(thread) if thread.history_mode == ThreadHistoryMode::Legacy => thread,
+                    Ok(_) | Err(ThreadStoreError::Unsupported { .. }) => {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::ThreadNotFound {
+                        thread_id: missing_id,
+                    }) if missing_id == thread_id => {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::InvalidRequest { message })
+                        if message == format!("no rollout found for thread id {thread_id}") =>
+                    {
+                        return Err(method_not_found("thread/items/list is not supported yet"));
+                    }
+                    Err(ThreadStoreError::InvalidRequest { message }) => {
+                        return Err(invalid_request(message));
+                    }
+                    Err(err) => {
+                        return Err(internal_error(format!(
+                            "failed to read thread items: {err}"
+                        )));
+                    }
+                };
+                if stored_thread.thread_id != thread_id {
+                    return Err(internal_error("thread store returned a different thread"));
                 }
-                ThreadStoreError::ThreadNotFound { thread_id } => {
-                    invalid_request(format!("no rollout found for thread id {thread_id}"))
-                }
-                err => internal_error(format!("failed to list thread items: {err}")),
-            })?;
+                let history = stored_thread.history.ok_or_else(|| {
+                    internal_error(format!(
+                        "thread store did not return history for thread {thread_id}"
+                    ))
+                })?;
+                let loaded_thread = self.thread_manager.get_thread(thread_id).await.ok();
+                let has_live_running_thread = match loaded_thread.as_ref() {
+                    Some(thread) => matches!(thread.agent_status().await, AgentStatus::Running),
+                    None => false,
+                };
+                let active_turn = if loaded_thread.is_some() {
+                    let thread_state = self.thread_state_manager.thread_state(thread_id).await;
+                    let state = thread_state.lock().await;
+                    state.active_turn_snapshot()
+                } else {
+                    None
+                };
+                let turns = reconstruct_thread_turns_for_turns_list(
+                    &history.items,
+                    self.thread_watch_manager
+                        .loaded_status_for_thread(&thread_id.to_string())
+                        .await,
+                    has_live_running_thread,
+                    active_turn,
+                );
+                return paginate_legacy_thread_items(
+                    &thread_id.to_string(),
+                    turns,
+                    turn_id.as_deref(),
+                    cursor.as_deref(),
+                    page_size,
+                    sort_direction,
+                );
+            }
+            page => page,
+        }
+        .map_err(|err| match err {
+            ThreadStoreError::InvalidRequest { message } => invalid_request(message),
+            ThreadStoreError::Unsupported { .. } => {
+                method_not_found("thread/items/list is not supported yet")
+            }
+            ThreadStoreError::ThreadNotFound { thread_id } => {
+                invalid_request(format!("no rollout found for thread id {thread_id}"))
+            }
+            err => internal_error(format!("failed to list thread items: {err}")),
+        })?;
         let data = page
             .items
             .into_iter()
@@ -4104,13 +4194,21 @@ impl ThreadRequestProcessor {
             )
             .await;
 
+        // Load cwd-dependent configuration for the selected persisted environment so
+        // Core's fallback cwd agrees with the environment restored below.
+        let resume_cwd = persisted_runtime_environment
+            .as_ref()
+            .and_then(|environment| environment.cwd.as_ref())
+            .map(codex_utils_absolute_path::AbsolutePathBuf::to_path_buf)
+            .or(history_cwd);
+
         // Resolve current policy before letting an earlier turn contribute workspace roots.
         let mut config = match self
             .config_manager
             .load_for_cwd(
                 request_overrides.clone(),
                 typesafe_overrides.clone(),
-                history_cwd.clone(),
+                resume_cwd.clone(),
             )
             .await
         {
@@ -4126,17 +4224,22 @@ impl ThreadRequestProcessor {
         if let Some(persisted) = persisted_runtime_environment
             && config.permissions.active_permission_profile() == persisted.permission_profile
         {
-            typesafe_overrides.workspace_roots = Some(persisted.workspace_roots.clone());
-            match self
+            let mut overrides_with_environment = typesafe_overrides.clone();
+            overrides_with_environment.workspace_roots = Some(persisted.workspace_roots.clone());
+            let with_environment = match self
                 .config_manager
-                .load_for_cwd(request_overrides, typesafe_overrides, history_cwd)
+                .load_for_cwd(
+                    request_overrides.clone(),
+                    overrides_with_environment,
+                    resume_cwd.clone(),
+                )
                 .await
             {
                 Ok(with_environment)
                     if with_environment.permissions.active_permission_profile()
                         == persisted.permission_profile =>
                 {
-                    config = with_environment;
+                    with_environment
                 }
                 Ok(_) => {
                     self.outgoing
@@ -4153,11 +4256,34 @@ impl ThreadRequestProcessor {
                         .await;
                     return Ok(());
                 }
+            };
+            // A stable profile name does not authenticate its current policy body.
+            // Compare after materializing the same roots used by the saved turn.
+            if with_environment.permissions.effective_permission_profile()
+                == persisted.effective_permission_profile
+            {
+                config = with_environment;
+                resume_environments = persisted.cwd.as_ref().map(|cwd| {
+                    self.thread_manager
+                        .default_environment_selections(cwd, &persisted.workspace_roots)
+                });
+            } else {
+                // Reload current policy without the rejected inferred roots. This
+                // also observes policy changes between the two configuration reads.
+                config = match self
+                    .config_manager
+                    .load_for_cwd(request_overrides, typesafe_overrides, resume_cwd)
+                    .await
+                {
+                    Ok(config) => config,
+                    Err(err) => {
+                        self.outgoing
+                            .send_error(request_id, config_load_error(&err))
+                            .await;
+                        return Ok(());
+                    }
+                };
             }
-            resume_environments = persisted.cwd.as_ref().map(|cwd| {
-                self.thread_manager
-                    .default_environment_selections(cwd, &persisted.workspace_roots)
-            });
         }
         if !has_explicit_model_resume_override
             && persisted_metadata
@@ -4427,18 +4553,21 @@ impl ThreadRequestProcessor {
                 && !has_raw_workspace_roots_override
                 && !has_explicit_permissions
             {
-                persisted_runtime_environment =
-                    persisted_settings
-                        .runtime_workspace_roots
-                        .map(|workspace_roots| PersistedResumeEnvironment {
+                persisted_runtime_environment = persisted_settings
+                    .runtime_workspace_roots
+                    .zip(persisted_settings.runtime_effective_permission_profile)
+                    .map(|(workspace_roots, effective_permission_profile)| {
+                        PersistedResumeEnvironment {
                             permission_profile: persisted_settings.runtime_permission_profile,
+                            effective_permission_profile,
                             cwd: if typesafe_overrides.cwd.is_none() && !has_raw_cwd_override {
                                 persisted_settings.runtime_cwd
                             } else {
                                 None
                             },
                             workspace_roots,
-                        });
+                        }
+                    });
             }
             if typesafe_overrides.approval_policy.is_none() {
                 typesafe_overrides.approval_policy = Some(persisted_settings.approval_policy);
@@ -4500,6 +4629,22 @@ impl ThreadRequestProcessor {
         } else if let Ok(existing_thread_id) = ThreadId::from_string(&params.thread_id)
             && let Ok(existing_thread) = self.thread_manager.get_thread(existing_thread_id).await
         {
+            // A live thread can exist before its lazy rollout is materialized.
+            // Rejoin that SAME Core instance through its original store writer;
+            // do not fall into cold resume or create a replacement thread just
+            // because no user turn has been submitted yet. Corrupt/unavailable
+            // metadata still fails closed through the existing typed reader.
+            if self
+                .read_stored_thread_for_read(existing_thread_id, /*include_history*/ false)
+                .await
+                .map_err(thread_read_view_error)?
+                .is_none()
+            {
+                self.thread_store
+                    .persist_thread(existing_thread_id, PersistContext::Standard)
+                    .await
+                    .map_err(thread_store_resume_read_error)?;
+            }
             let source_thread = self
                 .read_stored_thread_for_resume(
                     &params.thread_id,
@@ -5228,6 +5373,7 @@ impl ThreadRequestProcessor {
                     approval_policy: snapshot.approval_policy,
                     approvals_reviewer: Some(snapshot.approvals_reviewer),
                     runtime_permission_profile: snapshot.active_permission_profile.clone(),
+                    runtime_effective_permission_profile: Some(snapshot.permission_profile.clone()),
                     active_permission_profile: snapshot.active_permission_profile,
                     runtime_cwd: Some(snapshot.environments.legacy_fallback_cwd),
                     runtime_workspace_roots: Some(snapshot.workspace_roots),
@@ -5785,7 +5931,7 @@ fn thread_backwards_cursor_for_sort_key(
         SortDirection::Asc => timestamp.checked_add(TimeDuration::milliseconds(1))?,
         SortDirection::Desc => timestamp.checked_sub(TimeDuration::milliseconds(1))?,
     };
-    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, true))
+    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true))
 }
 
 struct ThreadTurnsPage {
@@ -6034,6 +6180,39 @@ fn thread_read_view_error(err: ThreadReadViewError) -> JSONRPCErrorError {
         ThreadReadViewError::Internal(message) => internal_error(message),
         ThreadReadViewError::JsonRpc(error) => error,
     }
+}
+
+#[derive(Clone, Copy)]
+enum ThreadTurnsListErrorContext {
+    General,
+    UnmaterializedLive,
+}
+
+fn paginated_thread_turns_list_error(
+    thread_id: ThreadId,
+    err: ThreadStoreError,
+    error_context: ThreadTurnsListErrorContext,
+) -> JSONRPCErrorError {
+    let missing_turns = matches!(
+        &err,
+        ThreadStoreError::Unsupported {
+            operation: "list_turns"
+        }
+    ) || matches!(
+        &err,
+        ThreadStoreError::ThreadNotFound { thread_id: missing_thread_id }
+            if *missing_thread_id == thread_id
+    );
+    if matches!(
+        error_context,
+        ThreadTurnsListErrorContext::UnmaterializedLive
+    ) && missing_turns
+    {
+        return invalid_request(format!(
+            "thread {thread_id} is not materialized yet; thread/turns/list is unavailable before first user message"
+        ));
+    }
+    paginated_history_list_error(err)
 }
 
 fn paginated_history_list_error(err: ThreadStoreError) -> JSONRPCErrorError {
@@ -6339,12 +6518,12 @@ fn summary_from_stored_thread(
         timestamp: Some(
             thread
                 .created_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         updated_at: Some(
             thread
                 .updated_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         model_provider: if thread.model_provider.is_empty() {
             fallback_provider.to_string()

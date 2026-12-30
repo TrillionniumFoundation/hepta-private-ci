@@ -134,6 +134,9 @@ impl TryFrom<SupervisordResponse> for RobrixSupervisordResponse {
                 message,
                 actual,
             },
+            SupervisordPayload::RosterPage { .. } => {
+                return Err(RobrixProtocolError::InvalidEnvelope);
+            }
             SupervisordPayload::MutationAccepted { .. }
             | SupervisordPayload::ReleaseSelection { .. }
             | SupervisordPayload::ProductionMutationStatus { .. } => {

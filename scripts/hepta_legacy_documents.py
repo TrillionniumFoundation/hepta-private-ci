@@ -1,5 +1,6 @@
 """Distinguish the base native terminal receipt contract from legacy prose."""
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,12 +13,15 @@ def _unique_object(items):
     return value
 
 
-def native_terminal_receipt(root: Path, path: str) -> bool:
+def native_terminal_receipt(
+    root: Path, path: str, *, expected_identity: tuple[int, str] | None = None
+) -> bool:
     """Recognize a closed wire shape, without certifying its outcome or origin.
 
     Failure, incomplete output and log errors remain execution observations.
     Other status variants and added fields need separate contract review; a
     filename, digest or claimed consumer alone never establishes this shape.
+    A supplied exact identity is an additional constraint on the parsed bytes.
     """
     relative = Path(path)
     if (
@@ -32,9 +36,16 @@ def native_terminal_receipt(root: Path, path: str) -> bool:
             return False
         if not target.resolve().is_relative_to(root.resolve()):
             return False
-        value = json.loads(
-            target.read_text(encoding="utf-8"), object_pairs_hook=_unique_object
-        )
+        if expected_identity is None:
+            text = target.read_text(encoding="utf-8")
+        else:
+            expected_bytes, _ = expected_identity
+            with target.open("rb") as stream:
+                body = stream.read(expected_bytes + 1)
+            if (len(body), hashlib.sha256(body).hexdigest()) != expected_identity:
+                return False
+            text = body.decode("utf-8")
+        value = json.loads(text, object_pairs_hook=_unique_object)
     except (OSError, UnicodeError, ValueError, RecursionError):
         return False
     flags = {
@@ -113,7 +124,13 @@ def native_terminal_receipt(root: Path, path: str) -> bool:
     return True
 
 
-def legacy_path_hits(root: Path, system: dict, paths) -> list[dict]:
+def legacy_path_hits(
+    root: Path,
+    system: dict,
+    paths,
+    *,
+    pinned_receipts: dict[str, tuple[int, str]] | None = None,
+) -> list[dict]:
     """Apply every path rule; only naming heuristics admit typed contracts."""
     canonical = set(system["canonicalPaths"])
     rules = [
@@ -133,7 +150,11 @@ def legacy_path_hits(root: Path, system: dict, paths) -> list[dict]:
             if (
                 name == "versioned-development-plan"
                 and preserve
-                and native_terminal_receipt(root, path)
+                and native_terminal_receipt(
+                    root,
+                    path,
+                    expected_identity=(pinned_receipts or {}).get(path),
+                )
             ):
                 continue
             hits.append({"path": path, "rule": name})

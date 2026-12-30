@@ -12,8 +12,12 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+qualification-lease-clock = []
+
 [dependencies]
 base64 = { workspace = true }
+codex-hepta-agent-protocol = { workspace = true }
 codex-hepta-cognitive-read = { path = "../hepta-cognitive-read" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
@@ -35,6 +39,13 @@ sqlx = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 unicode-segmentation = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+codex-hepta-hos2-io = { path = "../hepta-hos2-io" }
+rustix = { workspace = true, features = ["fs", "process", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

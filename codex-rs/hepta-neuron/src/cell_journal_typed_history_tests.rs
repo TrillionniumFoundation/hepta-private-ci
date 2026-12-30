@@ -42,8 +42,16 @@ fn assert_history_is_read_only<K: CellKernelV1>(
     checked(journal.file.seek(SeekFrom::Start(7)));
     let observe = |owner: &mut CellOwnerJournalV1<FileAnchorWitnessStore, K>| {
         (
-            checked(fs::read(fixture.0.join(file_name))),
-            checked(fs::read(fixture.0.join("witness"))),
+            if cfg!(windows) {
+                checked(crate::journal_lock::snapshot_bytes(&mut owner.file))
+            } else {
+                checked(fs::read(fixture.0.join(file_name)))
+            },
+            if cfg!(windows) {
+                checked(owner.witness.snapshot_bytes())
+            } else {
+                checked(fs::read(fixture.0.join("witness")))
+            },
             checked(owner.witness.current()),
             checked(owner.file.stream_position()),
             queries

@@ -213,11 +213,11 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         drop(worker);
         drop(control);
         drop(authority);
+        let before = fs::read(fixture.root.path().join("control")).expect("control bytes");
+        let metric_before = fs::read(fixture.root.path().join("metrics")).expect("metrics bytes");
         let authority = fixture.authority();
         let mut worker = fixture.worker(&authority);
         let mut control = fixture.control();
-        let before = fs::read(fixture.root.path().join("control")).expect("control bytes");
-        let metric_before = fs::read(fixture.root.path().join("metrics")).expect("metrics bytes");
         assert_eq!(
             recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("joint readback"),
             Some(receipt)
@@ -227,6 +227,8 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
             Err(NeuronFeatureControlErrorV2::ReconcileOnly)
         );
         assert_eq!(backend.calls, 1);
+        drop(worker);
+        drop(control);
         assert_eq!(
             fs::read(fixture.root.path().join("control")).expect("control bytes"),
             before
@@ -235,5 +237,17 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
             fs::read(fixture.root.path().join("metrics")).expect("metrics bytes"),
             metric_before
         );
+    }
+}
+
+#[test]
+fn sequence_receipts_preserve_order_through_two_clean_reopens() {
+    let cases = [([Q, 0, 0, Q], 10_485_760), ([0, Q, Q, 0], 5_592_405)];
+    for (input, expected) in cases {
+        let (fixture, mut backend) = sequence_fixture(input.to_vec());
+        let receipt = recover_after_two_clean_reopens(&fixture, &mut backend);
+        assert_eq!(backend.calls, 1);
+        assert_eq!(receipt.runtime_tuple, backend.runtime);
+        assert_eq!(receipt.drive_q24, vec![expected]);
     }
 }

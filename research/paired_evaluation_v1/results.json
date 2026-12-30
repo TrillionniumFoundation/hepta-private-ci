@@ -1,0 +1,449 @@
+{
+  "permissions_issued": 0,
+  "production_trials": 0,
+  "simulated_only": true,
+  "worker_complete": {
+    "accounting": {
+      "all_slots_have_cost_observations": true,
+      "authorization_issued": false,
+      "automatic_upgrade": false,
+      "book_available": true,
+      "cluster_count": 16,
+      "costs_unknown_for_absences": 0,
+      "counts": {
+        "absent": 0,
+        "ack_by_due": 128,
+        "failed": 0,
+        "late": 0,
+        "successful": 128,
+        "unacknowledged": 0
+      },
+      "defects": [],
+      "exceptions": [],
+      "external_clock_verified": false,
+      "inventory": 128,
+      "mode": "synthetic",
+      "observations_missing_or_late": 0,
+      "observed_costs": {
+        "evaluation": 128,
+        "inference": 256,
+        "training": 128,
+        "transfer": 0
+      },
+      "real_utility_accepted": false,
+      "scheduled": 128,
+      "signatures_verified": false,
+      "slot_count": 8,
+      "source_independence_proved": false,
+      "status": "HOLD_NO_GO",
+      "through": 1059,
+      "unit": "SIM_TICK",
+      "validated_rows": 128
+    },
+    "automatic_upgrade": false,
+    "native_candidates": [
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      }
+    ],
+    "native_replay_equal": true,
+    "required_wins": 14
+  },
+  "worker_incomplete": {
+    "accounting": {
+      "all_slots_have_cost_observations": false,
+      "authorization_issued": false,
+      "automatic_upgrade": false,
+      "book_available": true,
+      "cluster_count": 16,
+      "costs_unknown_for_absences": 1,
+      "counts": {
+        "absent": 1,
+        "ack_by_due": 124,
+        "failed": 1,
+        "late": 2,
+        "successful": 126,
+        "unacknowledged": 1
+      },
+      "defects": [],
+      "exceptions": [
+        {
+          "index": 3,
+          "reason": "failed"
+        },
+        {
+          "index": 21,
+          "reason": "late"
+        },
+        {
+          "index": 51,
+          "reason": "unacknowledged"
+        },
+        {
+          "index": 83,
+          "reason": "absent"
+        },
+        {
+          "index": 115,
+          "reason": "late"
+        }
+      ],
+      "external_clock_verified": false,
+      "inventory": 128,
+      "mode": "synthetic",
+      "observations_missing_or_late": 4,
+      "observed_costs": {
+        "evaluation": 127,
+        "inference": 254,
+        "training": 127,
+        "transfer": 8
+      },
+      "real_utility_accepted": false,
+      "scheduled": 128,
+      "signatures_verified": false,
+      "slot_count": 8,
+      "source_independence_proved": false,
+      "status": "HOLD_NO_GO",
+      "through": 1059,
+      "unit": "SIM_TICK",
+      "validated_rows": 127
+    },
+    "automatic_upgrade": false,
+    "native_candidates": [
+      {
+        "blocked": [
+          "sign_test",
+          "incomplete",
+          "cost",
+          "retention"
+        ],
+        "count_threshold_met": false,
+        "late_or_invalid": 4,
+        "missing": 1,
+        "reason_counts": {
+          "below_or_equal_margin": 2,
+          "cost": 1,
+          "failed": 1,
+          "late": 2,
+          "missing": 1,
+          "retention": 1,
+          "unacknowledged": 1
+        },
+        "returned": 15,
+        "screen_pass": false,
+        "timely": 11,
+        "wins": 8
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      }
+    ],
+    "native_replay_equal": true,
+    "required_wins": 14
+  },
+  "wsp_complete": {
+    "accounting": {
+      "all_slots_have_cost_observations": true,
+      "authorization_issued": false,
+      "automatic_upgrade": false,
+      "book_available": true,
+      "cluster_count": 16,
+      "costs_unknown_for_absences": 0,
+      "counts": {
+        "absent": 0,
+        "ack_by_due": 128,
+        "failed": 0,
+        "late": 0,
+        "successful": 128,
+        "unacknowledged": 0
+      },
+      "defects": [],
+      "exceptions": [],
+      "external_clock_verified": false,
+      "inventory": 128,
+      "mode": "synthetic",
+      "observations_missing_or_late": 0,
+      "observed_costs": {
+        "evaluation": 128,
+        "inference": 256,
+        "training": 128,
+        "transfer": 0
+      },
+      "real_utility_accepted": false,
+      "scheduled": 128,
+      "signatures_verified": false,
+      "slot_count": 8,
+      "source_independence_proved": false,
+      "status": "HOLD_NO_GO",
+      "through": 1059,
+      "unit": "SIM_TICK",
+      "validated_rows": 128
+    },
+    "automatic_upgrade": false,
+    "native_candidates": [
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      },
+      {
+        "blocked": [],
+        "count_threshold_met": true,
+        "late_or_invalid": 0,
+        "missing": 0,
+        "reason_counts": {},
+        "returned": 16,
+        "screen_pass": true,
+        "timely": 16,
+        "wins": 16
+      }
+    ],
+    "native_replay_equal": true,
+    "required_wins": 14
+  },
+  "wsp_incomplete": {
+    "accounting": {
+      "all_slots_have_cost_observations": false,
+      "authorization_issued": false,
+      "automatic_upgrade": false,
+      "book_available": true,
+      "cluster_count": 16,
+      "costs_unknown_for_absences": 1,
+      "counts": {
+        "absent": 1,
+        "ack_by_due": 124,
+        "failed": 1,
+        "late": 2,
+        "successful": 126,
+        "unacknowledged": 1
+      },
+      "defects": [],
+      "exceptions": [
+        {
+          "index": 3,
+          "reason": "failed"
+        },
+        {
+          "index": 21,
+          "reason": "late"
+        },
+        {
+          "index": 51,
+          "reason": "unacknowledged"
+        },
+        {
+          "index": 83,
+          "reason": "absent"
+        },
+        {
+          "index": 115,
+          "reason": "late"
+        }
+      ],
+      "external_clock_verified": false,
+      "inventory": 128,
+      "mode": "synthetic",
+      "observations_missing_or_late": 4,
+      "observed_costs": {
+        "evaluation": 127,
+        "inference": 254,
+        "training": 127,
+        "transfer": 8
+      },
+      "real_utility_accepted": false,
+      "scheduled": 128,
+      "signatures_verified": false,
+      "slot_count": 8,
+      "source_independence_proved": false,
+      "status": "HOLD_NO_GO",
+      "through": 1059,
+      "unit": "SIM_TICK",
+      "validated_rows": 127
+    },
+    "automatic_upgrade": false,
+    "native_candidates": [
+      {
+        "blocked": [
+          "sign_test",
+          "incomplete",
+          "cost",
+          "retention"
+        ],
+        "count_threshold_met": false,
+        "late_or_invalid": 4,
+        "missing": 1,
+        "reason_counts": {
+          "below_or_equal_margin": 2,
+          "cost": 1,
+          "failed": 1,
+          "late": 2,
+          "missing": 1,
+          "retention": 1,
+          "unacknowledged": 1
+        },
+        "returned": 15,
+        "screen_pass": false,
+        "timely": 11,
+        "wins": 8
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      },
+      {
+        "blocked": [
+          "incomplete"
+        ],
+        "count_threshold_met": true,
+        "late_or_invalid": 1,
+        "missing": 0,
+        "reason_counts": {
+          "late": 1
+        },
+        "returned": 16,
+        "screen_pass": false,
+        "timely": 15,
+        "wins": 15
+      }
+    ],
+    "native_replay_equal": true,
+    "required_wins": 14
+  }
+}

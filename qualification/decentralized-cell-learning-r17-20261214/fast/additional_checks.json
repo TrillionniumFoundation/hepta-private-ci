@@ -1,0 +1,97 @@
+{
+  "optimized_mode": {
+    "exit_code": 1,
+    "expected_rejection": true
+  },
+  "q24_strict_boundary": [
+    {
+      "action": 0,
+      "delta_q24": -1,
+      "engine": "IntegerRidgeState",
+      "proposed": 0,
+      "reason": "residual_certified",
+      "residual": [
+        [
+          16777214,
+          0
+        ]
+      ]
+    },
+    {
+      "action": null,
+      "delta_q24": 0,
+      "engine": "IntegerRidgeState",
+      "proposed": 0,
+      "reason": "unresolved",
+      "residual": [
+        [
+          16777216,
+          0
+        ]
+      ]
+    },
+    {
+      "action": null,
+      "delta_q24": 1,
+      "engine": "IntegerRidgeState",
+      "proposed": 0,
+      "reason": "unresolved",
+      "residual": [
+        [
+          16777218,
+          0
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "delta_q24": -1,
+      "engine": "ExactBlasIntegerRidgeState",
+      "proposed": 0,
+      "reason": "residual_certified",
+      "residual": [
+        [
+          16777214,
+          0
+        ]
+      ]
+    },
+    {
+      "action": null,
+      "delta_q24": 0,
+      "engine": "ExactBlasIntegerRidgeState",
+      "proposed": 0,
+      "reason": "unresolved",
+      "residual": [
+        [
+          16777216,
+          0
+        ]
+      ]
+    },
+    {
+      "action": null,
+      "delta_q24": 1,
+      "engine": "ExactBlasIntegerRidgeState",
+      "proposed": 0,
+      "reason": "unresolved",
+      "residual": [
+        [
+          16777218,
+          0
+        ]
+      ]
+    }
+  ],
+  "scope": "post-freeze correctness probes, no timing or generalization evidence",
+  "source_restoration": {
+    "ast_unchanged": true,
+    "canonical_bytes": 9033,
+    "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+    "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+    "original_repository_bytes_unchanged": true,
+    "restored_bytes": 9034,
+    "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+    "transformation": "append exactly one LF at EOF"
+  }
+}

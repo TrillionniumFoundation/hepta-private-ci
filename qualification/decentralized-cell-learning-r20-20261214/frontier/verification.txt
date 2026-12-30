@@ -1,0 +1,9 @@
+本机复验范围
+states.py 从父归档及 scan 的配方计算了全域隐藏缓存，并核对 3,568 条固定任务的 59 个位置。
+separate.py 对四个目标分别求解，写回浮点字，逆向恢复起点。
+repeat.py 又对 check、select、protected 从头求解，剔除 CPU 时间后与首份 JSON 对应记录完全相等。
+replay.py 从父归档重新计算全部 20,910 条命令的前向，并对照每个监督槽的隐藏向量。
+certify.py、gauge.py、interpolate.py、account.py 生成各自结果后另以 --verify 方式重算并通过。
+smooth.py 保留两次未决和两次可行路径，后两者由 account.py 单独重算评分与补丁逆向。
+check_archive.py 通过所有关联记录的一致性检查，test_separate.py 的三个合成对照通过。
+本次未对 free 的线性规划和四条平方铰链路径另行重启第二次相同的优化过程。未做跨设备重跑。

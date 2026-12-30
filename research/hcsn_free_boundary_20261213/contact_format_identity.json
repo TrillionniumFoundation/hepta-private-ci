@@ -1,0 +1,22 @@
+{
+  "formatter": "just fmt via repository scripts/format.py",
+  "status": "passed",
+  "qualification_receipt": "contact_native_verification.json",
+  "qualification_binary_sha256": "eada4c711a5b8ec23b6bda7bb990d2be05cf1cc3065b709735ea5f0a40026846",
+  "formatted_build_binary_sha256": "ca212f141dd2ef23b802c4d49cbd0a550c9f193c586735d4a8c2d03354d1369d",
+  "change_scope": "rustfmt import splitting and destructuring line wrapping only; no algorithm changes",
+  "tests_repeated_after_format": false,
+  "notes": "The original qualification receipt is preserved. Exact preformat source hashes were reconstructed and matched; the patches below bind them to final formatted sources. Binaries differ, so no binary identity is claimed.",
+  "files": {
+    "tools/hcsn/native_contact_20261213/main.rs": {
+      "qualified_source_sha256": "40beca84c2e90e6dce070dc91337d92ef5769d81ed4770bb9925cfdc41a64741",
+      "formatted_source_sha256": "f79c11843c9570c5a6f1038fa96ff94bfa7173f189f364b7840f588af16d6b57",
+      "mechanical_diff": "--- qualified/main.rs\n+++ formatted/main.rs\n@@ -4,7 +4,9 @@\n mod dual;\n mod kernel;\n mod quadrature;\n-use std::io::{self, Read, Write};\n+use std::io::Read;\n+use std::io::Write;\n+use std::io::{self};\n \n fn run() -> Result<(), Box<dyn std::error::Error>> {\n     if std::env::args().len() != 1 {\n"
+    },
+    "tools/hcsn/native_contact_20261213/kernel.rs": {
+      "qualified_source_sha256": "5a67bbe71a67d19fec492aab6e3bdc0e3a6b36ab5c71e611d5f4528e5b62b3e0",
+      "formatted_source_sha256": "07dde421381892cdd42055c973dfefe16e65e1040d842072953cf3065c8da119",
+      "mechanical_diff": "--- qualified/kernel.rs\n+++ formatted/kernel.rs\n@@ -2,7 +2,9 @@\n //! Quadrature reference with forward-mode analytic derivatives in FP64.\n //! Floating-point rounding remains; this is not a GPU/HIA kernel.\n use crate::dual::Dual;\n-use crate::quadrature::{cdf, integrate, tail_pair};\n+use crate::quadrature::cdf;\n+use crate::quadrature::integrate;\n+use crate::quadrature::tail_pair;\n \n pub const LOWER: [f64; 8] = [0.0795, 0.0198, 0.268, 6.36, 61.5, 0.228, 0.0345, 0.995];\n pub const UPPER: [f64; 8] = [0.0805, 0.0202, 0.272, 6.42, 61.86, 0.232, 0.0355, 1.005];\n@@ -16,17 +18,8 @@\n     if !values[8].is_finite() || !(-0.1..=0.3).contains(&values[8]) {\n         return Err(\"log-margin outside dual-contact profile [-0.1, 0.3]\");\n     }\n-    let [\n-        r,\n-        delta,\n-        tax,\n-        coupon,\n-        principal,\n-        sigma,\n-        liquidity,\n-        maturity,\n-        x,\n-    ] = std::array::from_fn(|index| Dual::variable(values[index], index));\n+    let [r, delta, tax, coupon, principal, sigma, liquidity, maturity, x] =\n+        std::array::from_fn(|index| Dual::variable(values[index], index));\n     let s2 = sigma * sigma;\n     let rate = r + liquidity;\n     let a = (r - delta - s2 / 2.0) / s2;\n"
+    }
+  }
+}

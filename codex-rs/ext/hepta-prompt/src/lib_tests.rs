@@ -455,3 +455,160 @@ async fn absent_attachment_is_cached_without_repeated_owner_calls() {
     }
     assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
+
+struct GuardFixtureTokenizer;
+
+impl codex_extension_api::ModelProviderExactTokenizer for GuardFixtureTokenizer {
+    fn tokenize(
+        &self,
+        _request: codex_extension_api::ModelProviderExactTokenizerRequest<'_>,
+    ) -> Result<codex_extension_api::ModelProviderExactTokenizationReceipt, ModelProviderPolicyError>
+    {
+        Err(ModelProviderPolicyError::new(
+            "fixture_not_called",
+            "the prompt guard consumes Core's separately tested tokenization state",
+        ))
+    }
+}
+
+#[tokio::test]
+async fn provider_bound_guard_checks_receipt_before_owner_dispatch() {
+    use codex_extension_api::ModelProviderExactTokenizationReceipt;
+    use codex_extension_api::ModelProviderExactTokenizationState;
+    use codex_extension_api::ModelProviderExactTokenizerDescriptor;
+    use codex_extension_api::ModelProviderExactTokenizerHost;
+
+    for scenario in ["missing", "wrong-wire", "wrong-instance", "bound"] {
+        let dispatches = Arc::new(StdMutex::new(Vec::new()));
+        let records = Arc::new(StdMutex::new(Vec::new()));
+        let tokenizer =
+            ModelProviderExactTokenizerHost::new("exact-prompt-fixture", GuardFixtureTokenizer)
+                .expect("fixture tokenizer");
+        let extension = PromptRuntimeExtension {
+            host: host(Arc::clone(&dispatches), Arc::clone(&records))
+                .with_exact_tokenizer(tokenizer.clone()),
+        };
+        let (session_store, thread_store, turn_store) = stores();
+        if scenario == "wrong-instance" {
+            turn_store.insert(
+                ModelProviderExactTokenizerHost::new("exact-prompt-fixture", GuardFixtureTokenizer)
+                    .expect("distinct tokenizer with the same public label"),
+            );
+        }
+        let thread_id = ThreadId::from_string(thread_store.level_id()).expect("thread id");
+        let fragments = extension
+            .contribute_turn_context(TurnContextContributionInput {
+                thread_id,
+                turn_id: turn_store.level_id(),
+                session_store: &session_store,
+                thread_store: &thread_store,
+                turn_store: &turn_store,
+                model_context_window: Some(128_000),
+            })
+            .await;
+        assert_eq!(fragments.len(), 1);
+        let installed = turn_store
+            .get::<ModelProviderExactTokenizerHost>()
+            .expect("installed");
+        if scenario == "wrong-instance" {
+            assert_ne!(
+                installed.as_ref(),
+                &tokenizer,
+                "a conflicting implementation must not be replaced"
+            );
+        } else {
+            assert_eq!(installed.as_ref(), &tokenizer);
+        }
+        let provider_config = provider_digest("provider-config");
+        let endpoint = provider_digest("endpoint");
+        let logical = provider_digest("logical");
+        let wire = provider_digest("wire");
+        if scenario != "missing" {
+            let receipt_wire = if scenario == "wrong-wire" {
+                provider_digest("other-wire")
+            } else {
+                wire.clone()
+            };
+            turn_store
+                .get_or_init(ModelProviderExactTokenizationState::default)
+                .record(
+                    ModelProviderExactTokenizationReceipt::new(
+                        "provider-attempt:bound",
+                        tokenizer.capability_id(),
+                        ModelProviderExactTokenizerDescriptor::new(
+                            "test-provider",
+                            "gpt-test",
+                            provider_digest("tokenizer-binary"),
+                            "fixture-v1",
+                            provider_digest("vocabulary"),
+                            provider_digest("normalization"),
+                        )
+                        .expect("descriptor"),
+                        receipt_wire.clone(),
+                        receipt_wire,
+                        /*final_request_bytes*/ 32,
+                        /*token_count*/ 8,
+                    )
+                    .expect("receipt"),
+                )
+                .expect("record fixture receipt");
+        }
+        let decision = extension
+            .begin(ModelProviderInvocationInput {
+                schema_version: codex_extension_api::MODEL_PROVIDER_POLICY_INPUT_SCHEMA_VERSION,
+                session_store: &session_store,
+                thread_store: &thread_store,
+                turn_store: &turn_store,
+                attempt_id: "provider-attempt:bound",
+                request_binding_id: "provider-request:bound",
+                thread_id: thread_store.level_id(),
+                turn_id: turn_store.level_id(),
+                request_kind: ModelProviderRequestKind::Turn,
+                provider_id: "test-provider",
+                provider_config_sha256: &provider_config,
+                model: "gpt-test",
+                transport: ModelProviderTransport::Http,
+                endpoint_sha256: &endpoint,
+                logical_request_sha256: &logical,
+                wire_semantic_sha256: &wire,
+                ephemeral_input_sha256: None,
+                ephemeral_input_witness_sha256: None,
+                previous_response_id_sha256: None,
+                generate: true,
+            })
+            .await
+            .expect("policy decision");
+        if scenario == "bound" {
+            let ModelProviderPolicyDecision::Allow { lease } = decision else {
+                panic!("matching Core receipt must reach the existing prompt owner");
+            };
+            assert_eq!(dispatches.lock().expect("dispatch lock").len(), 1);
+            lease
+                .finish(ModelProviderTerminal::NotDispatched {
+                    reason_code: "test_cancelled_before_send".to_owned(),
+                })
+                .await
+                .expect("existing terminal owner");
+            let records = records.lock().expect("record lock");
+            assert_eq!(records.len(), 1);
+            assert_eq!(
+                records[0].outcome,
+                PromptRuntimeTerminalOutcomeV1::NotDispatched
+            );
+            assert!(records[0].delivery_observation.is_none());
+        } else {
+            let ModelProviderPolicyDecision::Block { reason_code, .. } = decision else {
+                panic!("invalid tokenization must be blocked before dispatch");
+            };
+            let expected = match scenario {
+                "missing" => "prompt_runtime_exact_tokenization_missing",
+                "wrong-wire" => "prompt_runtime_exact_tokenization_binding_mismatch",
+                "wrong-instance" => "prompt_runtime_exact_tokenizer_conflict",
+                _ => unreachable!(),
+            };
+            assert_eq!(reason_code, expected);
+            assert!(dispatches.lock().expect("dispatch lock").is_empty());
+            assert!(records.lock().expect("record lock").is_empty());
+        }
+    }
+}

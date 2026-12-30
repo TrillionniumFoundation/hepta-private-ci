@@ -1,0 +1,726 @@
+{
+  "schema": "hcsn-fixed-event-sensitivity-v1",
+  "scope": "Two dynamic parameters of one frozen-boundary two-state autonomous oscillator; fixed second upward margin crossing. Not a network-training or speed claim.",
+  "protocol_sha256": "05ec9383e10d8047326c92f84c8d56e13b1d4e88a8c3055207118552b2bdc94b",
+  "runner_sha256": "13ddba20cd8fa05795420bc03bb68b232dd755b9a23211c2c720ee34b1b0df98",
+  "source_sha256": {
+    "oscillator/model.py": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb",
+    "oscillator/protocol.json": "ca4a99dcb30590fe3146712176791389f3aa37ca4c836df9fde2f67d4f70f22f",
+    "oscillator/centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "records": [
+    {
+      "label": "baseline_tangent",
+      "theta_gain_epsilon": [
+        1.8,
+        0.03
+      ],
+      "tangent": true,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3368,
+      "event_times": [
+        27.08593668464947,
+        161.72953316501273
+      ],
+      "event_states": [
+        [
+          0.050000000000000294,
+          0.3922397115432826
+        ],
+        [
+          0.05000000000000281,
+          0.37559729660902474
+        ]
+      ],
+      "event_velocities": [
+        0.2226401110258266,
+        0.20807799795834975
+      ],
+      "event_found": true,
+      "terminal_time": 161.72953316501273,
+      "event_time": 161.72953316501273,
+      "event_velocity": 0.20807799795834975,
+      "transverse": true,
+      "fixed_time_state_sensitivity": [
+        [
+          -26.803644784741376,
+          907.7249246062174
+        ],
+        [
+          1.438266350234805,
+          -26.919627706808715
+        ]
+      ],
+      "event_time_derivative": [
+        128.81537234949064,
+        -4362.4262704984
+      ],
+      "moving_event_state_derivative": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6341570066925543,
+          0.3121200313781287
+        ]
+      ],
+      "normal_consistency_error": 0.0,
+      "rhs_evaluations": 41588,
+      "event_evaluations": 3383,
+      "elapsed_seconds": 4.126802799999496
+    },
+    {
+      "label": "baseline_primal",
+      "theta_gain_epsilon": [
+        1.8,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3264,
+      "event_times": [
+        27.085936697934077,
+        161.72953318217665
+      ],
+      "event_states": [
+        [
+          0.05000000000000005,
+          0.3922397115607474
+        ],
+        [
+          0.04999999999999925,
+          0.37559729660936114
+        ]
+      ],
+      "event_velocities": [
+        0.2226401110411085,
+        0.20807799795864593
+      ],
+      "event_found": true,
+      "terminal_time": 161.72953318217665,
+      "event_time": 161.72953318217665,
+      "event_velocity": 0.20807799795864593,
+      "transverse": true,
+      "rhs_evaluations": 39548,
+      "event_evaluations": 3279,
+      "elapsed_seconds": 1.138267676000396
+    },
+    {
+      "label": "gain_h0.001_-1",
+      "theta_gain_epsilon": [
+        1.7990000000000002,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3260,
+      "event_times": [
+        27.0375189941492,
+        161.60078696761917
+      ],
+      "event_states": [
+        [
+          0.05000000000000038,
+          0.3917349023337679
+        ],
+        [
+          0.049999999999999635,
+          0.37496292953327137
+        ]
+      ],
+      "event_velocities": [
+        0.2222653860989316,
+        0.20758990989849743
+      ],
+      "event_found": true,
+      "terminal_time": 161.60078696761917,
+      "event_time": 161.60078696761917,
+      "event_velocity": 0.20758990989849743,
+      "transverse": true,
+      "rhs_evaluations": 39452,
+      "event_evaluations": 3275,
+      "elapsed_seconds": 1.0287519739995332
+    },
+    {
+      "label": "gain_h0.001_+1",
+      "theta_gain_epsilon": [
+        1.801,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3266,
+      "event_times": [
+        27.13427354655096,
+        161.8584181024353
+      ],
+      "event_states": [
+        [
+          0.04999999999999846,
+          0.3927446994693234
+        ],
+        [
+          0.04999999999999423,
+          0.3762312455227524
+        ]
+      ],
+      "event_velocities": [
+        0.2230149923296831,
+        0.2085657201264356
+      ],
+      "event_found": true,
+      "terminal_time": 161.8584181024353,
+      "event_time": 161.8584181024353,
+      "event_velocity": 0.2085657201264356,
+      "transverse": true,
+      "rhs_evaluations": 39572,
+      "event_evaluations": 3279,
+      "elapsed_seconds": 1.0768545169994468
+    },
+    {
+      "label": "gain_h0.0005_-1",
+      "theta_gain_epsilon": [
+        1.7995,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3264,
+      "event_times": [
+        27.061738014627636,
+        161.66514279642556
+      ],
+      "event_states": [
+        [
+          0.04999999999999979,
+          0.3919872845793387
+        ],
+        [
+          0.05000000000000178,
+          0.3752801657126356
+        ]
+      ],
+      "event_velocities": [
+        0.22245272899809118,
+        0.20783399998972496
+      ],
+      "event_found": true,
+      "terminal_time": 161.66514279642556,
+      "event_time": 161.66514279642556,
+      "event_velocity": 0.20783399998972496,
+      "transverse": true,
+      "rhs_evaluations": 39536,
+      "event_evaluations": 3279,
+      "elapsed_seconds": 1.050887301998955
+    },
+    {
+      "label": "gain_h0.0005_+1",
+      "theta_gain_epsilon": [
+        1.8005,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3266,
+      "event_times": [
+        27.11011509760023,
+        161.79395815468726
+      ],
+      "event_states": [
+        [
+          0.04999999999999998,
+          0.3924921831316576
+        ],
+        [
+          0.05000000000000123,
+          0.37591432296638805
+        ]
+      ],
+      "event_velocities": [
+        0.22282753209993986,
+        0.20832190445532828
+      ],
+      "event_found": true,
+      "terminal_time": 161.79395815468726,
+      "event_time": 161.79395815468726,
+      "event_velocity": 0.20832190445532828,
+      "transverse": true,
+      "rhs_evaluations": 39512,
+      "event_evaluations": 3281,
+      "elapsed_seconds": 1.0765892189992883
+    },
+    {
+      "label": "gain_h0.00025_-1",
+      "theta_gain_epsilon": [
+        1.79975,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3267,
+      "event_times": [
+        27.07383987481497,
+        161.69733364112835
+      ],
+      "event_states": [
+        [
+          0.0499999999999999,
+          0.39211349246314403
+        ],
+        [
+          0.05000000000000294,
+          0.3754387442747132
+        ]
+      ],
+      "event_velocities": [
+        0.2225464151135632,
+        0.20795601044868464
+      ],
+      "event_found": true,
+      "terminal_time": 161.69733364112835,
+      "event_time": 161.69733364112835,
+      "event_velocity": 0.20795601044868464,
+      "transverse": true,
+      "rhs_evaluations": 39620,
+      "event_evaluations": 3282,
+      "elapsed_seconds": 1.0894020480009203
+    },
+    {
+      "label": "gain_h0.00025_+1",
+      "theta_gain_epsilon": [
+        1.8002500000000001,
+        0.03
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3267,
+      "event_times": [
+        27.098028432502403,
+        161.76174134580947
+      ],
+      "event_states": [
+        [
+          0.050000000000000114,
+          0.39236594178214934
+        ],
+        [
+          0.050000000000002265,
+          0.3757558228085526
+        ]
+      ],
+      "event_velocities": [
+        0.2227338167019776,
+        0.2081999626000793
+      ],
+      "event_found": true,
+      "terminal_time": 161.76174134580947,
+      "event_time": 161.76174134580947,
+      "event_velocity": 0.2081999626000793,
+      "transverse": true,
+      "rhs_evaluations": 39632,
+      "event_evaluations": 3282,
+      "elapsed_seconds": 1.0097368499991717
+    },
+    {
+      "label": "epsilon_h0.0001_-1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.0299
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3268,
+      "event_times": [
+        27.170015406385485,
+        162.16713736136097
+      ],
+      "event_states": [
+        [
+          0.04999999999999973,
+          0.3920483017817795
+        ],
+        [
+          0.04999999999999989,
+          0.3755655315479989
+        ]
+      ],
+      "event_velocities": [
+        0.2224726274845118,
+        0.2080502035299536
+      ],
+      "event_found": true,
+      "terminal_time": 162.16713736136097,
+      "event_time": 162.16713736136097,
+      "event_velocity": 0.2080502035299536,
+      "transverse": true,
+      "rhs_evaluations": 39548,
+      "event_evaluations": 3283,
+      "elapsed_seconds": 1.0305653449995589
+    },
+    {
+      "label": "epsilon_h0.0001_+1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.0301
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3256,
+      "event_times": [
+        27.00235951717367,
+        161.29464324073325
+      ],
+      "event_states": [
+        [
+          0.04999999999999985,
+          0.39243072717564476
+        ],
+        [
+          0.050000000000002716,
+          0.3756279566022117
+        ]
+      ],
+      "event_velocities": [
+        0.22280724970414378,
+        0.20810482545238843
+      ],
+      "event_found": true,
+      "terminal_time": 161.29464324073325,
+      "event_time": 161.29464324073325,
+      "event_velocity": 0.20810482545238843,
+      "transverse": true,
+      "rhs_evaluations": 39464,
+      "event_evaluations": 3271,
+      "elapsed_seconds": 1.0154599679990497
+    },
+    {
+      "label": "epsilon_h5e-05_-1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.029949999999999997
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3272,
+      "event_times": [
+        27.127913019121067,
+        161.94799429513486
+      ],
+      "event_states": [
+        [
+          0.04999999999999989,
+          0.39214405602784985
+        ],
+        [
+          0.049999999999998566,
+          0.3755815524087043
+        ]
+      ],
+      "event_velocities": [
+        0.2225564124498232,
+        0.20806422178307155
+      ],
+      "event_found": true,
+      "terminal_time": 161.94799429513486,
+      "event_time": 161.94799429513486,
+      "event_velocity": 0.20806422178307155,
+      "transverse": true,
+      "rhs_evaluations": 39788,
+      "event_evaluations": 3286,
+      "elapsed_seconds": 0.9757624729991221
+    },
+    {
+      "label": "epsilon_h5e-05_+1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.03005
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3258,
+      "event_times": [
+        27.044085717053033,
+        161.51175057168817
+      ],
+      "event_states": [
+        [
+          0.049999999999998566,
+          0.39233526850767547
+        ],
+        [
+          0.050000000000006734,
+          0.37561276454237563
+        ]
+      ],
+      "event_velocities": [
+        0.22272372336967142,
+        0.20809153240002976
+      ],
+      "event_found": true,
+      "terminal_time": 161.51175057168817,
+      "event_time": 161.51175057168817,
+      "event_velocity": 0.20809153240002976,
+      "transverse": true,
+      "rhs_evaluations": 39536,
+      "event_evaluations": 3271,
+      "elapsed_seconds": 1.0097238260004815
+    },
+    {
+      "label": "epsilon_h2.5e-05_-1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.029974999999999998
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3268,
+      "event_times": [
+        27.1069091496908,
+        161.8386787152734
+      ],
+      "event_states": [
+        [
+          0.05000000000000008,
+          0.39219189612821553
+        ],
+        [
+          0.04999999999999778,
+          0.3755894590669025
+        ]
+      ],
+      "event_velocities": [
+        0.22259827253764303,
+        0.2080711401089954
+      ],
+      "event_found": true,
+      "terminal_time": 161.8386787152734,
+      "event_time": 161.8386787152734,
+      "event_velocity": 0.2080711401089954,
+      "transverse": true,
+      "rhs_evaluations": 39584,
+      "event_evaluations": 3283,
+      "elapsed_seconds": 0.928526518999206
+    },
+    {
+      "label": "epsilon_h2.5e-05_+1",
+      "theta_gain_epsilon": [
+        1.8,
+        0.030025
+      ],
+      "tangent": false,
+      "initial_state": [
+        0.018,
+        0.0
+      ],
+      "solver_success": true,
+      "solver_status": 1,
+      "solver_message": "A termination event occurred.",
+      "accepted_steps": 3259,
+      "event_times": [
+        27.064995566141732,
+        161.62055725388578
+      ],
+      "event_states": [
+        [
+          0.04999999999999895,
+          0.3922875023255944
+        ],
+        [
+          0.05000000000000033,
+          0.3756050650839635
+        ]
+      ],
+      "event_velocities": [
+        0.22268192796035025,
+        0.20808479537392244
+      ],
+      "event_found": true,
+      "terminal_time": 161.62055725388578,
+      "event_time": 161.62055725388578,
+      "event_velocity": 0.20808479537392244,
+      "transverse": true,
+      "rhs_evaluations": 39440,
+      "event_evaluations": 3273,
+      "elapsed_seconds": 0.9799675310005114
+    }
+  ],
+  "comparisons": [
+    {
+      "parameter": "gain",
+      "step": 0.001,
+      "tangent": 128.81537234949064,
+      "central_difference": 128.81556740806843,
+      "absolute_error": 0.00019505857778767677,
+      "scaled_error": 1.5142492253056633e-06,
+      "tolerance": 0.002586307446989813,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    },
+    {
+      "parameter": "gain",
+      "step": 0.0005,
+      "tangent": 128.81537234949064,
+      "central_difference": 128.8153582617042,
+      "absolute_error": 1.40877864396316e-05,
+      "scaled_error": 1.093641712373415e-07,
+      "tolerance": 0.002586307446989813,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    },
+    {
+      "parameter": "gain",
+      "step": 0.00025,
+      "tangent": 128.81537234949064,
+      "central_difference": 128.81540936223246,
+      "absolute_error": 3.701274181366898e-05,
+      "scaled_error": 2.873317146749321e-07,
+      "tolerance": 0.002586307446989813,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    },
+    {
+      "parameter": "epsilon",
+      "step": 0.0001,
+      "tangent": -4362.4262704984,
+      "central_difference": -4362.470603138604,
+      "absolute_error": 0.044332640203720075,
+      "scaled_error": 1.0162381540640948e-05,
+      "tolerance": 0.08725852540996801,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    },
+    {
+      "parameter": "epsilon",
+      "step": 5e-05,
+      "tangent": -4362.4262704984,
+      "central_difference": -4362.437234466938,
+      "absolute_error": 0.010963968537907931,
+      "scaled_error": 2.5132730865971325e-06,
+      "tolerance": 0.08725852540996801,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    },
+    {
+      "parameter": "epsilon",
+      "step": 2.5e-05,
+      "tangent": -4362.4262704984,
+      "central_difference": -4362.4292277525,
+      "absolute_error": 0.002957254099783313,
+      "scaled_error": 6.778920528198294e-07,
+      "tolerance": 0.08725852540996801,
+      "within_derivative_tolerance": true,
+      "status": "evaluated"
+    }
+  ],
+  "baseline_event_time_difference": 1.716392716843984e-08,
+  "parameter_qualification": {
+    "gain": {
+      "all_predeclared_events_present_and_transverse": true,
+      "finest_step_within_tolerance": true,
+      "error_decreases_coarse_to_fine": true,
+      "observed_orders": [
+        3.7913905935373373,
+        -1.3935770666644345
+      ],
+      "qualified": true
+    },
+    "epsilon": {
+      "all_predeclared_events_present_and_transverse": true,
+      "finest_step_within_tolerance": true,
+      "error_decreases_coarse_to_fine": true,
+      "observed_orders": [
+        2.0155991905577224,
+        1.890439976981023
+      ],
+      "qualified": true
+    }
+  },
+  "baseline_time_qualified": true,
+  "status": "qualified_for_this_fixed_event"
+}

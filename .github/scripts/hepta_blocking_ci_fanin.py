@@ -18,6 +18,7 @@ EXPECTED_JOBS = frozenset(
     {
         "scope",
         "hepta-contract-gate",
+        "memory-federation",
         "bazel",
         "blob-size-policy",
         "cargo-deny",
@@ -34,17 +35,22 @@ FULL_REPO_ONLY = frozenset({"bazel", "cargo-deny", "repo-checks", "rust-ci", "sd
 
 
 def allowed_skipped(
-    native: str | None, full_repo: str | None, windows_wal: str | None
+    native: str | None,
+    full_repo: str | None,
+    windows_wal: str | None,
+    memory_federation: str | None,
 ) -> set[str]:
     if any(
-        value not in ("true", "false") for value in (native, full_repo, windows_wal)
+        value not in ("true", "false")
+        for value in (native, full_repo, windows_wal, memory_federation)
     ):
         raise ValueError(
-            "native, full_repo and windows_wal must be explicit lowercase booleans"
+            "native, full_repo, windows_wal and memory_federation must be explicit lowercase booleans"
         )
     has_native = native == "true"
     is_full = full_repo == "true"
     has_windows_wal = windows_wal == "true"
+    has_memory_federation = memory_federation == "true"
     if is_full and not has_native:
         raise ValueError("full_repo=true requires native=true")
     if has_windows_wal and not has_native:
@@ -52,7 +58,12 @@ def allowed_skipped(
     if is_full and not has_windows_wal:
         raise ValueError("full_repo=true requires windows_wal=true")
 
+    if has_native and not has_memory_federation:
+        raise ValueError("native=true requires memory_federation=true")
+
     allowed: set[str] = set()
+    if not has_memory_federation:
+        allowed.add("memory-federation")
     if not has_native:
         allowed.add("hepta-contract-gate")
     if not is_full:
@@ -67,9 +78,17 @@ def allowed_skipped(
 
 
 def check(
-    needs: object, native: str | None, full_repo: str | None, windows_wal: str | None
+    needs: object,
+    native: str | None,
+    full_repo: str | None,
+    windows_wal: str | None,
+    memory_federation: str | None,
 ) -> None:
-    validate(needs, allowed_skipped(native, full_repo, windows_wal), set(EXPECTED_JOBS))
+    validate(
+        needs,
+        allowed_skipped(native, full_repo, windows_wal, memory_federation),
+        set(EXPECTED_JOBS),
+    )
 
 
 def main() -> None:
@@ -80,6 +99,7 @@ def main() -> None:
             os.environ.get("NATIVE"),
             os.environ.get("FULL_REPO"),
             os.environ.get("WINDOWS_WAL"),
+            os.environ.get("MEMORY_FEDERATION"),
         )
     except (KeyError, ValueError, TypeError) as error:
         print(f"Blocking CI rejected: {error}")

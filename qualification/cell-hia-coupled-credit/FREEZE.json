@@ -1,0 +1,37 @@
+{
+  "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+  "development": {
+    "attempts": {
+      "development_01": {
+        "compressed_steps_sha256": "51c259a33972d354af08ffe86493bb87ad30984ff00e17f9c37dc00b5b34ac99",
+        "native_calls_completed": 4,
+        "native_source_sha256": "74590a1ae74da7a09964f3fd5337bf0cf0b529235cfe743df66fc31a19827203",
+        "report_sha256": "bbcc10a685a4dea09575a919c83c585e94ae6de2626bbb6581b0276d945a3fc2",
+        "status": "PASS_DEVELOPMENT_TWO_CASES"
+      },
+      "development_02": {
+        "compressed_steps_sha256": "6d0138eac535b31dbbb300f32f78957533e4634ea92bca791868941d7f27e018",
+        "native_calls_completed": 4,
+        "native_source_sha256": "74590a1ae74da7a09964f3fd5337bf0cf0b529235cfe743df66fc31a19827203",
+        "report_sha256": "fc7d2d18bb8ebc70597a7cdf33619cd2ca258fa5e23e0c25f39acac49302e0fe",
+        "status": "PASS_DEVELOPMENT_TWO_CASES"
+      }
+    },
+    "change_between_attempts": "Added exact rejection-status checks, actual Q48/smooth-state bound checks, and per-loaded-module pinned-blob verification including package initializer; the native kernel was unchanged.",
+    "final_source_qualified_by": "development_02",
+    "full_grid_executed": false,
+    "total_native_calls": 8,
+    "unique_cases": 2
+  },
+  "files": {
+    "PROTOCOL.json": "8211662fa10fb7b7b82a0a1cb40cdef152b18967cc020f23336425dce22b10c5",
+    "README.md": "ed309ce76ae0f761622e1ee9b802322d9b9f1cdb9a1c479e825f6ef82d17cde5",
+    "coupled_q24.hepta": "74590a1ae74da7a09964f3fd5337bf0cf0b529235cfe743df66fc31a19827203",
+    "qualify.py": "865cb643c1a3fa814e453674d9259e6fd9440fe4119621d16a6d60bb1d9409a4"
+  },
+  "formal_gate": "Parent reviews and publishes exact frozen files before the full run. Runner checks local and committed files; remote push is verified by the parent.",
+  "helper_origin_commit": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+  "reference_commit": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+  "schema": "hepta.cell.hia_coupled_credit.freeze.v1",
+  "verbatim_helper_body_sha256": "f8656d89ca2fb564e017da98877ac03c8d205d6f606cee95e7aee4999088a6b6"
+}

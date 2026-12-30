@@ -2,16 +2,24 @@
 
 #![forbid(unsafe_code)]
 
+mod checkpoint_codec;
 mod decision;
 mod engram;
 mod fast_memory;
 mod generation_bound;
 mod generator;
+mod lifecycle;
+mod lifecycle_append;
 mod memory_cell;
+mod memory_cell_shadow;
+mod meta_network;
 mod v2;
 
 pub use memory_cell::MemorySourceVerifierV1;
 pub use memory_cell::revalidate_memory_readout_v1;
+pub use memory_cell_shadow::MemoryCellRuntimeErrorV1;
+pub use memory_cell_shadow::MemoryCellShadowTickV1;
+pub use memory_cell_shadow::run_memory_cell_tick;
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
@@ -24,6 +32,19 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+pub use checkpoint_codec::LegacyGeneratedRecallV1;
+pub use checkpoint_codec::LegacyRecallPacketV1;
+pub use checkpoint_codec::LegacyRecallSelectionV1;
+pub use checkpoint_codec::MAX_ENGRAM_CHECKPOINT_BYTES_V1;
+pub use checkpoint_codec::MAX_RECALL_CHECKPOINT_BYTES_V1;
+pub use checkpoint_codec::MAX_RECALL_CHECKPOINT_BYTES_V2;
+pub use checkpoint_codec::MemoryCheckpointCodecErrorV1;
+pub use checkpoint_codec::decode_engram_checkpoint_v1;
+pub use checkpoint_codec::decode_recall_checkpoint_v1;
+pub use checkpoint_codec::decode_recall_checkpoint_v2;
+pub use checkpoint_codec::encode_engram_checkpoint_v1;
+pub use checkpoint_codec::encode_recall_checkpoint_v1;
+pub use checkpoint_codec::encode_recall_checkpoint_v2;
 pub use decision::AssignmentErrorV1;
 pub use decision::RetrievalAssignmentCompletenessV1;
 pub use decision::RetrievalAssignmentObservationV1;
@@ -93,6 +114,36 @@ pub use generator::build_candidate_union_from_generated;
 pub use generator::compile_cue;
 pub use generator::recall_generated;
 pub use generator::recall_generated_with_engram;
+pub use lifecycle::AcknowledgedRetrievalV1;
+pub use lifecycle::ConsumedRetrievalV1;
+pub use lifecycle::DurableDecisionPortV1;
+pub use lifecycle::DurableDecisionRecordV1;
+pub use lifecycle::LifecycleErrorV1;
+pub use lifecycle::PublishedRetrievalV1;
+pub use lifecycle::QualifiedDecisionV1;
+pub use lifecycle::QuarantinedUnknownOutcomeV1;
+pub use lifecycle::RetrievalExecutionIdentityPartsV1;
+pub use lifecycle::RetrievalExecutionIdentityV1;
+pub use lifecycle::RetrievalLifecyclePhaseV1;
+pub use lifecycle::SealedSnapshotV1;
+pub use lifecycle::TenantBoundExecutionV1;
+pub use lifecycle::ValidatedRequestV1;
+pub use lifecycle_append::DurableDecisionAppendErrorV1;
+pub use lifecycle_append::DurableDecisionTransitionErrorV1;
+pub use lifecycle_append::append_durable_decision_checked_v1;
+pub use lifecycle_append::validate_durable_decision_append_v1;
+pub use meta_network::MemoryMetaBatchErrorV1;
+pub use meta_network::MemoryMetaCellTickSpecV1;
+pub use meta_network::MemoryMetaEvidenceLookupV1;
+pub use meta_network::MemoryMetaPreTickPlanV1;
+pub use meta_network::MemoryMetaPreselectedShadowV1;
+pub use meta_network::MemoryMetaRecordLookupV1;
+pub use meta_network::MemoryMetaShadowBatchV1;
+pub use meta_network::plan_memory_meta_pre_ticks_shadow_v1;
+pub use meta_network::run_memory_meta_batch_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_evidence_checked_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_record_checked_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_shadow_v1;
 pub use v2::RetrievalReceiptV2;
 pub use v2::retrieve_v2;
 

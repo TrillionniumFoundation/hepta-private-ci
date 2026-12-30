@@ -1,0 +1,299 @@
+{
+  "schema": "hcsn-vectorized-torch-smooth-qualification-protocol-v1",
+  "frozen_before_any_torch_qualification_execution": true,
+  "model_parameters_fixed": {
+    "eta": 0.7,
+    "amplitude": 0.0004,
+    "kappa": 2.0
+  },
+  "cooperative_seconds": 800,
+  "value_absolute_tolerance": 5e-12,
+  "gradient_absolute_tolerance": 2e-08,
+  "gradient_relative_tolerance": 2e-06,
+  "finite_difference_step": 2e-06,
+  "inverse_gradient_absolute_tolerance": 2e-10,
+  "cases": [
+    {
+      "name": "two_sample_core",
+      "modes": [
+        "financial",
+        "linearized"
+      ],
+      "steps": 4,
+      "margin_state": [
+        [
+          [
+            0.04,
+            0.11,
+            0.08,
+            0.06
+          ],
+          [
+            0.08,
+            0.14,
+            0.16,
+            0.12
+          ]
+        ],
+        [
+          [
+            0.025,
+            0.1,
+            -0.12,
+            -0.04
+          ],
+          [
+            0.065,
+            0.13,
+            0.24,
+            0.2
+          ]
+        ]
+      ],
+      "weights": [
+        [
+          0.12,
+          -0.06
+        ],
+        [
+          0.04,
+          0.08
+        ]
+      ],
+      "drive": [
+        [
+          0.012,
+          -0.019
+        ],
+        [
+          -0.009,
+          0.017
+        ]
+      ]
+    },
+    {
+      "name": "exterior_financial",
+      "modes": [
+        "financial"
+      ],
+      "steps": 4,
+      "margin_state": [
+        [
+          [
+            -0.35,
+            0.7,
+            -0.8,
+            -0.7
+          ],
+          [
+            0.25,
+            1.2,
+            0.5,
+            0.4
+          ]
+        ]
+      ],
+      "weights": [
+        [
+          0.12,
+          -0.06
+        ],
+        [
+          0.04,
+          0.08
+        ]
+      ],
+      "drive": [
+        [
+          0.018,
+          -0.027
+        ]
+      ]
+    },
+    {
+      "name": "eight_cell_full_matrix",
+      "modes": [
+        "financial",
+        "linearized"
+      ],
+      "steps": 2,
+      "margin_state": [
+        [
+          [
+            0.035,
+            0.105,
+            -0.18,
+            -0.1
+          ],
+          [
+            0.04,
+            0.109,
+            -0.12,
+            -0.060000000000000005
+          ],
+          [
+            0.045000000000000005,
+            0.11299999999999999,
+            -0.06,
+            -0.020000000000000004
+          ],
+          [
+            0.05,
+            0.11699999999999999,
+            0.0,
+            0.01999999999999999
+          ],
+          [
+            0.05500000000000001,
+            0.121,
+            0.06,
+            0.06
+          ],
+          [
+            0.060000000000000005,
+            0.125,
+            0.12,
+            0.1
+          ],
+          [
+            0.065,
+            0.129,
+            0.18,
+            0.13999999999999999
+          ],
+          [
+            0.07,
+            0.133,
+            0.24,
+            0.18000000000000002
+          ]
+        ]
+      ],
+      "weights": [
+        [
+          0.018185948536513636,
+          0.002822400161197344,
+          -0.015136049906158565,
+          -0.01917848549326277,
+          -0.005588309963978517,
+          0.013139731974375781,
+          0.019787164932467637,
+          0.008242369704835132
+        ],
+        [
+          -0.015136049906158565,
+          -0.005588309963978517,
+          0.019787164932467637,
+          -0.010880422217787396,
+          -0.0107314583600087,
+          0.019812147113897408,
+          -0.005758066333301306,
+          -0.015019744935433522
+        ],
+        [
+          -0.005588309963978517,
+          0.008242369704835132,
+          -0.0107314583600087,
+          0.013005756803142338,
+          -0.015019744935433522,
+          0.01673311277072112,
+          -0.01811156724013248,
+          0.01912751856809006
+        ],
+        [
+          0.019787164932467637,
+          -0.0107314583600087,
+          -0.005758066333301306,
+          0.018258905014552552,
+          -0.01811156724013248,
+          0.005418115766157381,
+          0.011028533624833812,
+          -0.019835577068862315
+        ],
+        [
+          -0.010880422217787396,
+          0.013005756803142338,
+          0.018258905014552552,
+          -0.002647035001955461,
+          -0.01976063248185724,
+          -0.00856365338992302,
+          0.014902263209586977,
+          0.01701807049068237
+        ],
+        [
+          -0.0107314583600087,
+          -0.015019744935433522,
+          -0.01811156724013248,
+          -0.01976063248185724,
+          -0.019835577068862315,
+          -0.018330430958312677,
+          -0.015365093226473336,
+          -0.011175780977032326
+        ],
+        [
+          0.019812147113897408,
+          0.01673311277072112,
+          0.005418115766157381,
+          -0.00856365338992302,
+          -0.018330430958312677,
+          -0.019075053055189438,
+          -0.010431020041738237,
+          0.0033471140060561382
+        ],
+        [
+          -0.005758066333301306,
+          -0.01811156724013248,
+          0.011028533624833812,
+          0.014902263209586977,
+          -0.015365093226473336,
+          -0.010431020041738237,
+          0.018400520763935814,
+          0.0050764672552407256
+        ]
+      ],
+      "drive": [
+        [
+          0.021036774620197415,
+          0.022732435670642044,
+          0.0035280002014966803,
+          -0.018920062382698208,
+          -0.023973106866578463,
+          -0.006985387454973147,
+          0.016424664967969727,
+          0.024733956165584547
+        ]
+      ]
+    }
+  ],
+  "benchmark": {
+    "seed": 2026121491,
+    "batch": 32,
+    "cells": 8,
+    "frames": 6,
+    "substeps": 16,
+    "dt": 0.0078125,
+    "warmups": 1,
+    "repeats": 2
+  },
+  "parameter_counts": {
+    "hcsn": 850,
+    "linearized_hcsn": 850,
+    "lif": 858,
+    "sdpa": 954
+  },
+  "dummy_model_seed": 2026121492,
+  "gradient_policy": "Every physical initial scalar, physical W entry and drive scalar is checked against complete NumPy primal central differences; boundary endpoint initial Jacobian uses frozen NumPy actual A; ordinary Torch inverse is a separate first-derivative comparator. No ideal inverse replacement.",
+  "timing_policy": "Each core benchmark includes fresh differentiable inputs, all96 SSPRK steps, physical observations, scalar loss, first backward, complete guard collection and finite gradients. One warmup and two retained measured repetitions per mode. Process peak RSS is cumulative, not an isolated activation allocator peak.",
+  "scope": "Synthetic first-order operator qualification and no-label cost/parameter-layout check; no optimizer, no real dataset access, no classification result, no superiority claim, no double backward contract.",
+  "source_sha256": {
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "smooth_receiver.py": "86d9ec6035fac70c15b773a1a5b4718af96306f6bc63d1c040bbce05e08f4152",
+    "learning/vectorized_torch_smooth.py": "3af8424c335a5629573aef066ce437db1f7d2003ff0d65a85adbbb2ada323831",
+    "learning/qualify_vectorized_torch_smooth.py": "ca7c4f4515d2983f9ca5ad175d1f7d501dc04e3ed0a7edeb54b9fa5cbabe9260",
+    "learning/speech_models.py": "7c311f7ae45975c7cf01927a377a277de24a2c8fea43fba99ebce28d86dcd390",
+    "learning/freeze_vectorized_torch_smooth.py": "1451058b6b0c9b00963bb5aaa37096ca377ed31a94cd37fd10f441e52567f8e7"
+  }
+}

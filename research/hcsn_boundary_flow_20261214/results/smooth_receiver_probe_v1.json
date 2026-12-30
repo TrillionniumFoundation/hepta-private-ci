@@ -1,0 +1,1082 @@
+{
+  "schema": "hcsn-c1-saturating-receiver-probe-v1",
+  "status": "pass",
+  "checks": {
+    "scalar_projection_range_slopes_and_joins": true,
+    "projection_bias": true,
+    "independent_inverse": true,
+    "core_identity": true,
+    "local_state_gradients": true,
+    "local_parameter_gradients": true,
+    "local_noise_gradients": true,
+    "all_noisy_internal_stages_in_domain": true,
+    "full_trajectory_state_gradients": true,
+    "full_trajectory_parameter_gradients": true,
+    "core_value_and_derivative_equivalence": true
+  },
+  "source_manifest": {
+    "smooth_receiver_sha256": "86d9ec6035fac70c15b773a1a5b4718af96306f6bc63d1c040bbce05e08f4152",
+    "clean_causal_sha256": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "prototype_sha256": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "base_sha256": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "financial_table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "financial_field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903"
+  },
+  "protocol_sha256": "8c666cb8928126b99cf696866bf5c34440c6f17b6a3abeedfa9abe39d15b78d4",
+  "probe_sha256": "24ee1f1103f6a5e2897f92bc0b69edebc7023310d4bbe8b6bd0a4778101d468c",
+  "scalar": [
+    {
+      "amplitude": 0.0003,
+      "lower": -2.4940611299318296,
+      "upper": 1.3864063441381793,
+      "width": 0.003880467474070009,
+      "projected_values": [
+        -2.4921208961947947,
+        -2.4921208961947947,
+        -2.491635837760536,
+        -2.4901806624577594,
+        -0.5538273928968251,
+        1.3825258766641093,
+        1.3839810519668854,
+        1.3844661104011442,
+        1.3844661104011442,
+        -2.4921208961947947,
+        1.3844661104011442
+      ],
+      "slopes": [
+        0.0,
+        0.0,
+        0.4999999999999708,
+        1.0,
+        1.0,
+        1.0,
+        0.500000000000028,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "received": [
+        -1.9895066323389983,
+        -1.9895066323389983,
+        -1.9869161074933135,
+        -1.9792211810859939,
+        -0.21767671924981882,
+        0.5978883165174076,
+        0.5986796364229531,
+        0.5989435592485889,
+        0.5989435592485889,
+        -1.9895066323389983,
+        0.5989435592485889
+      ],
+      "independent_received": [
+        -1.9895066323389972,
+        -1.9895066323389972,
+        -1.9869161074933124,
+        -1.9792211810859972,
+        -0.21767671924981885,
+        0.5978883165174076,
+        0.5986796364229532,
+        0.598943559248589,
+        0.598943559248589,
+        -1.9895066323389972,
+        0.598943559248589
+      ],
+      "value_range": true,
+      "slope_range": true,
+      "join_slopes_match": true,
+      "hard_projection_difference": 0.001940233737035113,
+      "half_width": 0.0019402337370350044,
+      "inverse_oracle_max_error": 3.3306690738754696e-15,
+      "core_projection_bit_identity": true,
+      "core_inverse_max_error": 5.551115123125783e-17
+    },
+    {
+      "amplitude": 0.0004,
+      "lower": -3.3269615440449427,
+      "upper": 1.8480648336758823,
+      "width": 0.005175026377720825,
+      "projected_values": [
+        -3.3243740308560823,
+        -3.3243740308560823,
+        -3.323727152558867,
+        -3.321786517667222,
+        -0.7394483551845302,
+        1.8428898072981614,
+        1.8448304421898067,
+        1.8454773204870218,
+        1.8454773204870218,
+        -3.3243740308560823,
+        1.8454773204870218
+      ],
+      "slopes": [
+        0.0,
+        0.0,
+        0.5000000000000001,
+        1.0,
+        1.0,
+        1.0,
+        0.5000000000000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "received": [
+        -1.9895141435060202,
+        -1.9895141435060202,
+        -1.9869254485674253,
+        -1.9792359015497167,
+        -0.217961194110798,
+        0.5978867930744574,
+        0.598678683103981,
+        0.5989427962816728,
+        0.5989427962816728,
+        -1.9895141435060202,
+        0.5989427962816728
+      ],
+      "independent_received": [
+        -1.9895141435060206,
+        -1.9895141435060206,
+        -1.986925448567427,
+        -1.9792359015497172,
+        -0.217961194110798,
+        0.5978867930744574,
+        0.598678683103981,
+        0.5989427962816727,
+        0.5989427962816727,
+        -1.9895141435060206,
+        0.5989427962816727
+      ],
+      "value_range": true,
+      "slope_range": true,
+      "join_slopes_match": true,
+      "hard_projection_difference": 0.002587513188860413,
+      "half_width": 0.0025875131888604126,
+      "inverse_oracle_max_error": 1.7763568394002505e-15,
+      "core_projection_bit_identity": true,
+      "core_inverse_max_error": 5.551115123125783e-17
+    },
+    {
+      "amplitude": 0.00049,
+      "lower": -4.077235039040462,
+      "upper": 2.2633539000765084,
+      "width": 0.006340588939116971,
+      "projected_values": [
+        -4.0740647445709035,
+        -4.0740647445709035,
+        -4.073272170953514,
+        -4.0708944501013455,
+        -0.906940569481977,
+        2.2570133111373916,
+        2.2593910319895603,
+        2.26018360560695,
+        2.26018360560695,
+        -4.0740647445709035,
+        2.26018360560695
+      ],
+      "slopes": [
+        0.0,
+        0.0,
+        0.5000000000000582,
+        1.0,
+        1.0,
+        1.0,
+        0.4999999999999881,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "received": [
+        -1.9895209026163831,
+        -1.9895209026163831,
+        -1.9869338543943584,
+        -1.9792491483061203,
+        -0.21821734138908375,
+        0.597885420801855,
+        0.5986778243814657,
+        0.598942109022635,
+        0.598942109022635,
+        -1.9895209026163831,
+        0.598942109022635
+      ],
+      "independent_received": [
+        -1.989520902616388,
+        -1.989520902616388,
+        -1.9869338543943589,
+        -1.979249148306125,
+        -0.21821734138908383,
+        0.5978854208018549,
+        0.5986778243814657,
+        0.5989421090226352,
+        0.5989421090226352,
+        -1.989520902616388,
+        0.5989421090226352
+      ],
+      "value_range": true,
+      "slope_range": true,
+      "join_slopes_match": true,
+      "hard_projection_difference": 0.003170294469558854,
+      "half_width": 0.0031702944695584856,
+      "inverse_oracle_max_error": 4.884981308350689e-15,
+      "core_projection_bit_identity": true,
+      "core_inverse_max_error": 5.551115123125783e-17
+    }
+  ],
+  "local_derivatives": [
+    {
+      "branches": [
+        "lower_plateau",
+        "lower_transition",
+        "core",
+        "upper_transition"
+      ],
+      "fixed_additive_noise": [
+        -2.022368477287632,
+        -0.14385800989679565,
+        -2.0473022597342174,
+        4.721784156445865
+      ],
+      "state_jacobian_max_error": 1.8631449716366433e-09,
+      "parameter_scaled_jacobian_max_error": 5.865996082548008e-09,
+      "noise_jacobian_max_error": 3.6839069572636163e-09,
+      "inverse_residual": 4.440892098500626e-16
+    },
+    {
+      "branches": [
+        "upper_plateau",
+        "core",
+        "lower_transition",
+        "upper_transition"
+      ],
+      "fixed_additive_noise": [
+        3.1630079531886346,
+        2.4410676657747565,
+        -4.632227935405769,
+        4.721784156445865
+      ],
+      "state_jacobian_max_error": 6.772720162473433e-10,
+      "parameter_scaled_jacobian_max_error": 1.7506278163637035e-09,
+      "noise_jacobian_max_error": 2.865589099343424e-09,
+      "inverse_residual": 4.440892098500626e-16
+    }
+  ],
+  "domain": [
+    {
+      "graph": "two_layer",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 0.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "3ba4c70ef02f7ae697bcedcb4eccd2b43e1189df0364876f40085fcc14e0e345",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.3322676295501878e-15,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 0.02,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "9c55c45d6337501ecda2509e47b5f28b7f2ecce132c79949a677dbbd000e5d0f",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.7763568394002505e-15,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 10.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "ddb0df687cd6f8a4995adb195fa27fe748d2c8ac68411c20507cbcff81ba6f3f",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 1e+300,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "ddb0df687cd6f8a4995adb195fa27fe748d2c8ac68411c20507cbcff81ba6f3f",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 0.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "2b4cb2a85f8a47e818d5848af60f063afe47894f13c1a95d217714990dc3c5df",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 0.02,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "1041e0b9bd3e4f1dd4b8937becc721db14ed6907ec60c8d1c8b06d143ff06b93",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 10.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "9f88a38744e8d8510f6e5fdd2c37a32746c24ee12287cd62e123b14c2a11bdbb",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 4.440892098500626e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "two_layer",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 1e+300,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "9f88a38744e8d8510f6e5fdd2c37a32746c24ee12287cd62e123b14c2a11bdbb",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 4.440892098500626e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 0.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "105d9c10ef422cbc9f1d0c1e773d281980e27466049d1238b4c97de1d4e6b70c",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.7763568394002505e-15,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 0.02,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "8d3bc70e9d61e5ecf9dfeb6521cb6bbd4c6435611faedcc422aabbebebad0249",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.7763568394002505e-15,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 10.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "33a2ca7eb2af6440365eb6f3e361f66bbd33ca98e0597f716d804039992466b0",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        0.5,
+        1.2,
+        0.00049,
+        3.0
+      ],
+      "noise_amplitude": 1e+300,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "33a2ca7eb2af6440365eb6f3e361f66bbd33ca98e0597f716d804039992466b0",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 8.881784197001252e-16,
+      "maximum_decoded_output": 3.584281353924575
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 0.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "f948cb91b612928ae824bd56df519eb8375cc32c19493ef8c0b53643adc09d32",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.3322676295501878e-15,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 0.02,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "0fbc590760c0980f3037bf4c1d0c3fcb5d69d6c864d6ffc5ad015ea4b99277f2",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 1.3322676295501878e-15,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 10.0,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "7d4edb97a984dee21a4523d95643631956cc2c932a09ed86c11a7433ebbec2b1",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 4.440892098500626e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    },
+    {
+      "graph": "recurrent_cycle",
+      "theta": [
+        -0.5,
+        0.3,
+        0.0003,
+        0.5
+      ],
+      "noise_amplitude": 1e+300,
+      "batch_trajectories": 16,
+      "steps_each": 64,
+      "stage_state_vectors_checked": 6144,
+      "stage_bytes_sha256": "7d4edb97a984dee21a4523d95643631956cc2c932a09ed86c11a7433ebbec2b1",
+      "state_component_min": [
+        -1.0,
+        0.0,
+        -2.0,
+        -2.0
+      ],
+      "state_component_max": [
+        0.3,
+        1.62,
+        0.6,
+        0.6
+      ],
+      "all_stages_in_domain": true,
+      "inverse_evaluations": 12288,
+      "maximum_inverse_residual": 4.440892098500626e-16,
+      "maximum_decoded_output": 0.9973766580847496
+    }
+  ],
+  "trajectory_gradients": [
+    {
+      "graph": "two_layer",
+      "noise": [
+        0.03,
+        -0.02,
+        0.01,
+        -0.04
+      ],
+      "terminal_loss": 0.8420182847234507,
+      "terminal_state": [
+        -0.39509754847175826,
+        0.055676672739580296,
+        -0.5203360512367368,
+        0.2139782668768363,
+        0.23728669154898874,
+        1.4889521287838694,
+        -1.266656340772649,
+        -1.6959155444101608,
+        0.01205963268820375,
+        0.1499705746379557,
+        0.34536416968936734,
+        0.04019376693043232,
+        0.12153087686331918,
+        0.09969732231149711,
+        -0.9643118603018925,
+        0.026654381158627585
+      ],
+      "state_gradient": [
+        -0.0993565225913791,
+        -0.06482910294993732,
+        -0.08361403051384578,
+        0.01555683387751717,
+        -0.0060791024022351335,
+        0.4161946707891446,
+        -0.2568515542349242,
+        -0.12130934521899828,
+        0.036380049269185796,
+        0.021149358219978796,
+        0.059112777538873375,
+        0.002832406829159098,
+        0.04752333861143842,
+        0.020279915655186338,
+        -0.1610092920013692,
+        0.0018783024579750267
+      ],
+      "parameter_gradient": [
+        -0.005584901700737832,
+        -0.20085145507324131,
+        -4.549378983030751,
+        -0.009436195380534132
+      ],
+      "state_difference_gradient": [
+        -0.09935652258800479,
+        -0.0648291029377764,
+        -0.08361403053084673,
+        0.015556833871110952,
+        -0.006079102372417525,
+        0.4161946707899784,
+        -0.25685155424411593,
+        -0.12130934523568725,
+        0.0363800492749385,
+        0.021149358223060407,
+        0.0591127775497376,
+        0.002832406824822738,
+        0.04752333861065179,
+        0.020279915662520704,
+        -0.16100929198792355,
+        0.0018783024543130482
+      ],
+      "parameter_difference_gradient": [
+        -0.005584901704066187,
+        -0.20085145503260604,
+        -4.549378969838831,
+        -0.00943619535750025
+      ],
+      "state_gradient_max_error": 2.98176084517765e-11,
+      "parameter_scaled_gradient_max_error": 6.910164628004534e-11,
+      "inverse_residual": 8.881784197001252e-16
+    },
+    {
+      "graph": "two_layer",
+      "noise": [
+        5.0,
+        -5.0,
+        5.0,
+        -5.0
+      ],
+      "terminal_loss": 0.8837738695082455,
+      "terminal_state": [
+        -0.39509754847175826,
+        0.055676672739580296,
+        -0.5203360512367368,
+        0.5292189875206378,
+        0.23728669154898874,
+        1.4889521287838694,
+        -1.266656340772649,
+        -1.855965786314779,
+        0.04752760620431083,
+        0.14981548003736833,
+        0.3514302354371529,
+        0.10640614182820157,
+        0.0720656329714854,
+        0.09981424600408828,
+        -0.972290078503812,
+        -0.23518321116043986
+      ],
+      "state_gradient": [
+        -0.09990165942858172,
+        -0.06487652394611973,
+        -0.08838092985930658,
+        0.036466493978004055,
+        -0.005094515969991648,
+        0.41632238677141004,
+        -0.21247843292605362,
+        -0.13211018246781706,
+        0.07154982822464347,
+        0.029896928967124103,
+        0.05914933120257551,
+        0.00749831393758913,
+        0.004445019372204181,
+        0.008875481565455296,
+        -0.1631580992635434,
+        -0.016573080461638415
+      ],
+      "parameter_gradient": [
+        -0.009314803641771612,
+        -0.11884758875732038,
+        -0.5524194239728847,
+        0.012970430443877624
+      ],
+      "state_difference_gradient": [
+        -0.09990165941720085,
+        -0.06487652394933836,
+        -0.08838092986536888,
+        0.03646649397633557,
+        -0.005094515923934987,
+        0.41632238678146466,
+        -0.212478432929745,
+        -0.13211018247509068,
+        0.07154982822980363,
+        0.02989692896767278,
+        0.059149331206135664,
+        0.0074983139466041245,
+        0.004445019365547272,
+        0.008875481576538686,
+        -0.16315809925893096,
+        -0.016573080462619256
+      ],
+      "parameter_difference_gradient": [
+        -0.009314803622872956,
+        -0.11884758874998919,
+        -0.5524194536995115,
+        0.012970430427842551
+      ],
+      "state_gradient_max_error": 4.60566610890889e-11,
+      "parameter_scaled_gradient_max_error": 4.810521772591336e-11,
+      "inverse_residual": 4.440892098500626e-16
+    },
+    {
+      "graph": "recurrent_cycle",
+      "noise": [
+        0.03,
+        -0.02,
+        0.01,
+        -0.04
+      ],
+      "terminal_loss": 0.8644720025378002,
+      "terminal_state": [
+        -0.42947771814850055,
+        0.055827516543300114,
+        -0.5281766700279015,
+        0.2129907314298086,
+        0.23391221030860673,
+        1.48895758979705,
+        -1.2676896964039164,
+        -1.6960785798811426,
+        0.08492367023696983,
+        0.1496743769478599,
+        0.3579926594158496,
+        0.04160098666658097,
+        0.1553791711331656,
+        0.09962423712184991,
+        -0.9580471689695127,
+        0.02740717784842673
+      ],
+      "state_gradient": [
+        -0.10537906330785,
+        -0.06809662863112936,
+        -0.08357779786599807,
+        0.014748449309526639,
+        -0.006338434649233766,
+        0.4162318619666302,
+        -0.2647264547609682,
+        -0.1176707065350996,
+        0.10811180479918317,
+        0.03890520462123625,
+        0.06839675379414847,
+        -0.0005161789582488812,
+        0.07296227159949656,
+        0.02759383561316656,
+        -0.17113338977567866,
+        0.007286233439657034
+      ],
+      "parameter_gradient": [
+        0.06927060184803079,
+        -0.2070984089547188,
+        -6.027545129054045,
+        -0.002340368721825742
+      ],
+      "state_difference_gradient": [
+        -0.10537906332726737,
+        -0.06809662863501338,
+        -0.08357779788155846,
+        0.014748449305342541,
+        -0.006338434666945206,
+        0.41623186195586614,
+        -0.26472645473970174,
+        -0.11767070654163564,
+        0.1081118047789135,
+        0.038905204618096725,
+        0.06839675382730447,
+        -0.0005161789199773873,
+        0.07296227161982896,
+        0.027593835621083265,
+        -0.17113338982577272,
+        0.007286233429567208
+      ],
+      "parameter_difference_gradient": [
+        0.06927060188048154,
+        -0.2070984089534248,
+        -6.027545116730574,
+        -0.0023403686942128723
+      ],
+      "state_gradient_max_error": 5.0094067782779916e-11,
+      "parameter_scaled_gradient_max_error": 8.283860966976087e-11,
+      "inverse_residual": 1.3322676295501878e-15
+    },
+    {
+      "graph": "recurrent_cycle",
+      "noise": [
+        5.0,
+        -5.0,
+        5.0,
+        -5.0
+      ],
+      "terminal_loss": 0.9240233365754288,
+      "terminal_state": [
+        -0.4537305494566688,
+        0.05591949100765547,
+        -0.5330483223366951,
+        0.5292189875206378,
+        0.23903590348824386,
+        1.4889493755623169,
+        -1.2661232422611468,
+        -1.855965786314779,
+        0.10666064948374976,
+        0.1496133254525115,
+        0.3613016415679394,
+        0.10640614182820157,
+        0.16944663020890205,
+        0.09960029564450373,
+        -0.9556845403117054,
+        -0.23518321116043986
+      ],
+      "state_gradient": [
+        -0.11102143775993853,
+        -0.07065118732697588,
+        -0.09065601805339295,
+        0.037020112666605924,
+        -0.00506286103399058,
+        0.4163020107446249,
+        -0.2123873650706853,
+        -0.12856575746964574,
+        0.1260834345827956,
+        0.0437947928180171,
+        0.06097919227816732,
+        0.0036248010481895075,
+        0.08677486610657816,
+        0.030938493494573355,
+        -0.1602647124637791,
+        -0.010967043521574037
+      ],
+      "parameter_gradient": [
+        0.13058208884823427,
+        -0.12422023087412488,
+        -0.8225362932772775,
+        0.02849306692661577
+      ],
+      "state_difference_gradient": [
+        -0.1110214377662381,
+        -0.07065118731904481,
+        -0.09065601804432905,
+        0.037020112667966266,
+        -0.005062861060019704,
+        0.41630201071026396,
+        -0.21238736511441922,
+        -0.1285657574614148,
+        0.12608343457435703,
+        0.04379479281261625,
+        0.06097919227991225,
+        0.0036248010519083582,
+        0.08677486609450408,
+        0.03093849347638825,
+        -0.16026471246951185,
+        -0.010967043528875562
+      ],
+      "parameter_difference_gradient": [
+        0.1305820888549321,
+        -0.12422023087377275,
+        -0.8225362807534607,
+        0.028493066933643615
+      ],
+      "state_gradient_max_error": 4.3733905386034166e-11,
+      "parameter_scaled_gradient_max_error": 2.1083530754584245e-11,
+      "inverse_residual": 4.440892098500626e-16
+    }
+  ],
+  "core_equivalence": [
+    {
+      "graph": "two_layer",
+      "rhs_max_error": 1.9040324872321435e-14,
+      "state_jacobian_max_error": 0.0,
+      "parameter_scaled_jacobian_max_error": 2.856048730848215e-14
+    },
+    {
+      "graph": "recurrent_cycle",
+      "rhs_max_error": 1.9040324872321435e-14,
+      "state_jacobian_max_error": 0.0,
+      "parameter_scaled_jacobian_max_error": 2.856048730848215e-14
+    }
+  ],
+  "seconds": 26.125487561919726,
+  "scope": "Finite numerical checks; rational bounds and ideal/finite-inverse static conclusions are separate. No task learning or speed comparison.",
+  "progress_sha256": "56b79622927c2003811ed8aed97fa7a68860a25e450b1bb260a12de19a385273"
+}

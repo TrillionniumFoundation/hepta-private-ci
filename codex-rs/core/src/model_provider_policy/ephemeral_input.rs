@@ -10,6 +10,9 @@ use codex_extension_api::ModelProviderSha256Digest;
 use codex_protocol::models::ContentItem;
 use codex_protocol::models::ResponseItem;
 
+use crate::context::ContextCompilerDeveloperPolicy;
+use crate::context::ContextualUserFragment;
+
 use super::binding::ModelProviderAttemptEnvelope;
 use super::binding::ModelProviderPolicyContext;
 use super::binding::bytes_sha256;
@@ -23,6 +26,7 @@ const HEPTA_MEMORY_SAME_THREAD_SOURCE: &str = "hepta_memory_same_thread_v1";
 const HEPTA_COGNITIVE_PLANE_SOURCE: &str = "hepta_cognitive_plane_v1";
 const HEPTA_COGNITIVE_FEDERATION_SOURCE: &str = "hepta_cognitive_federation_v1";
 const HEPTA_COGNITIVE_COMBINED_SOURCE: &str = "hepta_cognitive_combined_v1";
+const HEPTA_CONTEXT_COMPILER_SOURCE: &str = "hepta_context_compiler_v2";
 
 /// Digest-only binding consumed by the final provider-attempt envelope.
 pub(crate) struct EphemeralModelInputBinding {
@@ -153,14 +157,18 @@ pub(super) fn prepare_ephemeral_model_input(
     proposal: EphemeralModelInputProposal,
 ) -> Result<PreparedEphemeralModelInput, ModelProviderPolicyError> {
     validate_host_context(context)?;
+    let developer_policy = proposal.is_developer_policy();
+    let source = proposal.source().as_str();
+    let valid_source_and_slot = match source {
+        HEPTA_CONTEXT_COMPILER_SOURCE => developer_policy,
+        HEPTA_MEMORY_SAME_THREAD_SOURCE
+        | HEPTA_COGNITIVE_PLANE_SOURCE
+        | HEPTA_COGNITIVE_FEDERATION_SOURCE
+        | HEPTA_COGNITIVE_COMBINED_SOURCE => !developer_policy,
+        _ => false,
+    };
     if proposal.schema_version() != context.schema_version
-        || !matches!(
-            proposal.source().as_str(),
-            HEPTA_MEMORY_SAME_THREAD_SOURCE
-                | HEPTA_COGNITIVE_PLANE_SOURCE
-                | HEPTA_COGNITIVE_FEDERATION_SOURCE
-                | HEPTA_COGNITIVE_COMBINED_SOURCE
-        )
+        || !valid_source_and_slot
         || proposal.attempt_id() != context.attempt_id
         || proposal.base_logical_request_sha256() != context.base_logical_request_sha256
         || proposal.thread_id() != context.thread_id
@@ -169,14 +177,19 @@ pub(super) fn prepare_ephemeral_model_input(
         return Err(invalid_binding());
     }
 
-    let source = proposal.source().as_str().to_string();
+    let source = source.to_string();
     let source_binding_sha256 = proposal.source_binding_sha256().clone();
     let claimed_token_count = proposal.claimed_token_count();
     let claimed_content_sha256 = proposal.content_sha256().clone();
     let (content, final_use_guard) = proposal.into_content_and_final_use_guard();
-    if content.len() > context.max_content_bytes as usize
+    if developer_policy && final_use_guard.is_none() {
+        return Err(invalid_binding());
+    }
+    let max_content_bytes = context.max_content_bytes;
+    let max_content_tokens = context.max_content_tokens;
+    if content.len() > max_content_bytes as usize
         || claimed_token_count == 0
-        || claimed_token_count > context.max_content_tokens
+        || claimed_token_count > max_content_tokens
         || context
             .model_context_window
             .is_some_and(|window| window <= 0 || i64::from(claimed_token_count) > window)
@@ -189,26 +202,79 @@ pub(super) fn prepare_ephemeral_model_input(
         return Err(content_digest_mismatch());
     }
 
-    let item = render_quoted_reference(&content)?;
-    let input_sha256 = canonical_sha256(&[&item])?;
     let cwd_sha256 = bytes_sha256(context.cwd.as_os_str().as_encoded_bytes())?;
-    let claimed_token_count = claimed_token_count.to_string();
-    let max_content_bytes = context.max_content_bytes.to_string();
-    let max_content_tokens = context.max_content_tokens.to_string();
-    let authority_sha256 = digest_parts_sha256([
-        "codex:ephemeral-model-input-authority:v2",
-        source.as_str(),
-        source_binding_sha256.as_str(),
-        context.attempt_id,
-        context.thread_id,
-        context.turn_id,
-        cwd_sha256.as_str(),
-        content_sha256.as_str(),
-        input_sha256.as_str(),
-        claimed_token_count.as_str(),
-        max_content_bytes.as_str(),
-        max_content_tokens.as_str(),
-    ])?;
+    let claimed_token_count_text = claimed_token_count.to_string();
+    let max_content_bytes_text = max_content_bytes.to_string();
+    let max_content_tokens_text = max_content_tokens.to_string();
+    let (item, input_sha256, authority_sha256) = if developer_policy {
+        let item = ContextualUserFragment::into(ContextCompilerDeveloperPolicy::new(content));
+        let ResponseItem::Message {
+            role,
+            content: items,
+            ..
+        } = &item
+        else {
+            return Err(invalid_binding());
+        };
+        let [ContentItem::InputText { text }] = items.as_slice() else {
+            return Err(invalid_binding());
+        };
+        if role != "developer" {
+            return Err(invalid_binding());
+        }
+        // Charge the actual rendered UTF-8 bytes conservatively as well as the
+        // bound provider token claim checked above. A small claim cannot enlarge
+        // this host-owned slot, and rendering must not add uncharged content.
+        let rendered_byte_charge = u64::try_from(text.len()).map_err(|_| budget_exceeded())?;
+        if text.len() > max_content_bytes as usize
+            || rendered_byte_charge > u64::from(max_content_tokens)
+            || context
+                .model_context_window
+                .is_some_and(|window| window <= 0 || rendered_byte_charge > window as u64)
+        {
+            return Err(budget_exceeded());
+        }
+        let input_sha256 = bytes_sha256(text.as_bytes())?;
+        if input_sha256 != content_sha256 {
+            return Err(content_digest_mismatch());
+        }
+        let authority_sha256 = digest_parts_sha256([
+            "codex:context-compiler-input-authority:v1",
+            source.as_str(),
+            source_binding_sha256.as_str(),
+            context.attempt_id,
+            context.thread_id,
+            context.turn_id,
+            context.provider_id,
+            context.model,
+            cwd_sha256.as_str(),
+            content_sha256.as_str(),
+            input_sha256.as_str(),
+            claimed_token_count_text.as_str(),
+            max_content_bytes_text.as_str(),
+            max_content_tokens_text.as_str(),
+            "developer_policy",
+        ])?;
+        (item, input_sha256, authority_sha256)
+    } else {
+        let item = render_quoted_reference(&content)?;
+        let input_sha256 = canonical_sha256(&[&item])?;
+        let authority_sha256 = digest_parts_sha256([
+            "codex:ephemeral-model-input-authority:v2",
+            source.as_str(),
+            source_binding_sha256.as_str(),
+            context.attempt_id,
+            context.thread_id,
+            context.turn_id,
+            cwd_sha256.as_str(),
+            content_sha256.as_str(),
+            input_sha256.as_str(),
+            claimed_token_count_text.as_str(),
+            max_content_bytes_text.as_str(),
+            max_content_tokens_text.as_str(),
+        ])?;
+        (item, input_sha256, authority_sha256)
+    };
 
     Ok(PreparedEphemeralModelInput {
         item,
@@ -275,7 +341,7 @@ fn invalid_scope() -> ModelProviderPolicyError {
 fn invalid_binding() -> ModelProviderPolicyError {
     ModelProviderPolicyError::new(
         "ephemeral_model_input_binding_mismatch",
-        "ephemeral model input does not match the exact physical send",
+        "ephemeral model input does not match the exact physical send and role slot",
     )
 }
 
@@ -650,3 +716,7 @@ mod tests {
 #[cfg(test)]
 #[path = "ephemeral_input_resolver_tests.rs"]
 mod resolver_tests;
+
+#[cfg(test)]
+#[path = "ephemeral_input_v2_tests.rs"]
+mod developer_policy_tests;

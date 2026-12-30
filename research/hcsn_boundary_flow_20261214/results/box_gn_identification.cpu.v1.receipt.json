@@ -1,0 +1,113 @@
+{
+  "schema": "hcsn.box-gn-identification.cpu.execution.v1",
+  "request_id": "hcsn-box-gn-identification-cpu-execute-20261214-v1",
+  "source_sha256": "48270ec688b889f737fd644ccbc59055142b1417f8ca3a0fd36ebccbd589a6cb",
+  "source_bytes": 134331,
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "external_timeout_seconds": 600,
+  "internal_budget_seconds": 240,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-box-gn-identification-20261214-v1.py\"\nif source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest()!=\"48270ec688b889f737fd644ccbc59055142b1417f8ca3a0fd36ebccbd589a6cb\":raise RuntimeError(\"SOURCE_CHANGED\")\noutput=root/\"hcsn_box_gn_identification_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_TRAINING_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"48270ec688b889f737fd644ccbc59055142b1417f8ca3a0fd36ebccbd589a6cb\",\"source_bytes\":134331,\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600,\"internal_budget_seconds\":240}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797250986642,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a27481b292-10ced-18ee3",
+      "idempotency_key": "hcsn-box-gn-identification-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a27481b292-10ced-18ee3",
+      "request_digest": "3ed064d41de9e6caa4ea012131ae689a6ee016fbc4ba4c363efa703880fc8405",
+      "request_fingerprint": 4526228487705061000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a27481b292-10ced-18ee3"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a27481b292-10ced-18ee3"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1797250999929,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a27481b292-10ced-18ee3",
+    "launch_nonce": "78ec11b79def62f432bb4c1d5235485b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 30603,
+        "stored": 30603
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_stage_result": {
+    "mode": 384,
+    "sha256": "48270ec688b889f737fd644ccbc59055142b1417f8ca3a0fd36ebccbd589a6cb",
+    "size": 134331,
+    "version": "66306:45420625:134331:1797250965475543161:1797250965477844380",
+    "written": 134331
+  },
+  "artifacts": [
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_box_gn_identification_v1/box_gn_identification_result_v1.json",
+      "sha256": "49724912ac348bcf4d27a448b5779b8df0be4f9fc6c5d40ac33615e35090c9eb",
+      "size": 38877,
+      "version": "66306:47124579:38877:1797250999008603366:1797250999008603366"
+    },
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_box_gn_identification_v1/box_gn_identification_progress_v1.jsonl",
+      "sha256": "0c4e1aa64d6174470c83d5f9bcecfb1ad2cf0d8236cefba2f670ab39e1875277",
+      "size": 24778,
+      "version": "66306:47124578:24778:1797250998560036155:1797250998560036155"
+    }
+  ],
+  "science_status": "pass",
+  "science_pass": true,
+  "prior_failed_methods_preserved": true,
+  "serial_after_rocm_crosscheck": true
+}

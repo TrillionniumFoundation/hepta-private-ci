@@ -1,0 +1,259 @@
+{
+  "schema": "hcsn-delivery-main-refresh-v1",
+  "observed_at_utc": "2026-12-15 05:41:51 UTC",
+  "initial_main": "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+  "current_main": "b71d226f55a5ce627ee138d9e7294d5f001570e6",
+  "tree": "da7b9c9a0e130e244b39c95d6af9fe4c03e51fb1",
+  "parents": [
+    "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+    "cc450b936d20668bc5dbd37a9462736cf32e6f37"
+  ],
+  "stats": {
+    "total": 122,
+    "additions": 98,
+    "deletions": 24
+  },
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "status": "modified",
+      "sha": "c5a3f030f2fef5e7ceaeaae42f017171b3fb0b42",
+      "additions": 32,
+      "deletions": 5,
+      "patch": "@@ -1,6 +1,8 @@\n //! Public AgentdConfig/run composition; no private AgentdState test export.\n use std::fs::Permissions;\n use std::os::unix::fs::PermissionsExt;\n+use std::path::Path;\n+use std::path::PathBuf;\n use std::sync::Arc;\n use std::time::Duration;\n \n@@ -51,22 +53,30 @@ impl DriverHost {\n             .prefix(\"ncap\")\n             .permissions(Permissions::from_mode(0o700));\n         let agent = AgentId::parse(\"00000000-0000-4000-8000-000000000032\")?;\n+        let socket_tmp = std::env::var_os(\"HEPTA_TEST_SOCKET_TMPDIR\").map(PathBuf::from);\n+        if socket_tmp.as_ref().is_some_and(|path| !path.is_absolute()) {\n+            return Err(\"HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory\".into());\n+        }\n         // On Linux, Bazel may put TMPDIR under writable scratch ancestors\n         // that the production Observer correctly rejects. The root-owned\n         // sticky system directory also keeps the Darwin socket path short.\n         #[cfg(any(target_os = \"linux\", target_os = \"macos\"))]\n-        let root = {\n-            // An explicit short, private directory lets local tests avoid a\n-            // quota on /tmp without relaxing the Observer's ancestry checks.\n+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {\n+            fixture.tempdir_in(socket_tmp)?\n+        } else {\n+            // Keep the existing native-capture override when no common socket\n+            // root was requested.\n             let fixture_root = std::env::var_os(\"HEPTA_NATIVE_CAPTURE_TEST_TMPDIR\");\n             fixture.tempdir_in(\n                 fixture_root\n                     .as_deref()\n-                    .map_or_else(|| std::path::Path::new(\"/tmp\"), std::path::Path::new),\n+                    .map_or_else(|| Path::new(\"/tmp\"), Path::new),\n             )?\n         };\n         #[cfg(not(any(target_os = \"linux\", target_os = \"macos\")))]\n-        let root = {\n+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {\n+            fixture.tempdir_in(socket_tmp)?\n+        } else {\n             let root = fixture.tempdir()?;\n             let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join(\"fleet\"))?;\n             let layout = fleet.layout().agent(&agent);\n@@ -79,6 +89,23 @@ impl DriverHost {\n         let canonical = root.path().canonicalize()?;\n         let fleet_path = canonical.join(\"fleet\");\n         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;\n+        if socket_tmp.is_some() {\n+            let layout = fleet.layout().agent(&agent);\n+            let observer_socket = canonical.join(\"observer-timeout/observer.sock\");\n+            for socket in [\n+                layout.agentd_control_socket(),\n+                layout.matrixd_control_socket(),\n+                layout.app_server_socket(),\n+                observer_socket.as_path(),\n+            ] {\n+                std::os::unix::net::SocketAddr::from_pathname(socket).map_err(|error| {\n+                    format!(\n+                        \"cannot use socket {}: {error}; select a shorter HEPTA_TEST_SOCKET_TMPDIR\",\n+                        socket.display(),\n+                    )\n+                })?;\n+            }\n+        }\n         let registry = FleetRegistry::initialize(fleet.clone())?;\n         let workspace = canonical.join(\"workspace\");\n         std::fs::create_dir(&workspace)?;"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/control.rs",
+      "status": "modified",
+      "sha": "9a9c213802234aed2a82b4bceeaa1d64b292b56a",
+      "additions": 34,
+      "deletions": 19,
+      "patch": "@@ -878,31 +878,46 @@ mod tests {\n     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {\n         let mut builder = tempfile::Builder::new();\n         builder.prefix(\"hmx-\");\n-        // Keep the fixture on the caller's private filesystem when the real\n-        // socket fits. Retain the short root on Darwin and for long Linux TMPDIRs.\n-        #[cfg(target_os = \"linux\")]\n-        let temp = {\n-            let candidate = builder.tempdir()?;\n-            let layout = layout(&candidate, &agent_id()?)?;\n-            if layout\n-                .matrixd_control_socket()\n-                .as_os_str()\n-                .as_encoded_bytes()\n-                .len()\n-                < 108\n+        let socket_tmp = std::env::var_os(\"HEPTA_TEST_SOCKET_TMPDIR\").map(PathBuf::from);\n+        let temp = if let Some(socket_tmp) = &socket_tmp {\n+            if !socket_tmp.is_absolute() {\n+                return Err(\"HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory\".into());\n+            }\n+            builder.tempdir_in(socket_tmp.canonicalize()?)?\n+        } else {\n+            // Keep the default fixture on the caller's private filesystem when\n+            // it fits. Retain the short fallback for Darwin or a deep TMPDIR.\n+            #[cfg(target_os = \"linux\")]\n             {\n-                candidate\n-            } else {\n-                builder.tempdir_in(\"/tmp\")?\n+                let candidate = builder.tempdir()?;\n+                let layout = layout(&candidate, &agent_id()?)?;\n+                if layout\n+                    .matrixd_control_socket()\n+                    .as_os_str()\n+                    .as_encoded_bytes()\n+                    .len()\n+                    < 108\n+                {\n+                    candidate\n+                } else {\n+                    builder.tempdir_in(\"/tmp\")?\n+                }\n             }\n+            #[cfg(not(target_os = \"linux\"))]\n+            builder.tempdir_in(\"/tmp\")?\n         };\n-        #[cfg(not(target_os = \"linux\"))]\n-        let temp = builder.tempdir_in(\"/tmp\")?;\n-        let fake = Arc::new(FakeTransport::default());\n-        let (state, connections) = state(&temp, fake).await?;\n         let socket = layout(&temp, &agent_id()?)?\n             .matrixd_control_socket()\n             .to_path_buf();\n+        if socket_tmp.is_some() && socket.as_os_str().as_encoded_bytes().len() >= 104 {\n+            return Err(format!(\n+                \"test socket exceeds the portable Unix socket limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}\",\n+                socket.display(),\n+            )\n+            .into());\n+        }\n+        let fake = Arc::new(FakeTransport::default());\n+        let (state, connections) = state(&temp, fake).await?;\n         let cancel = CancellationToken::new();\n         let server =\n             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/daemon_product.rs",
+      "status": "modified",
+      "sha": "3cd9c38c48cead7cc1a72a54770c57668b16cfa9",
+      "additions": 13,
+      "deletions": 0,
+      "patch": "@@ -131,6 +131,19 @@ fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {\n     let mut builder = tempfile::Builder::new();\n     builder.prefix(\"hsup-product-\");\n \n+    if let Some(socket_tmp) = std::env::var_os(\"HEPTA_TEST_SOCKET_TMPDIR\").map(PathBuf::from) {\n+        ensure!(\n+            socket_tmp.is_absolute(),\n+            \"HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory\"\n+        );\n+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;\n+        let root = candidate.path().canonicalize()?;\n+        let fleet = HeptaFleetRoot::parse(root.join(\"fleet\"))?;\n+        std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket())\n+            .context(\"select a shorter HEPTA_TEST_SOCKET_TMPDIR for the Supervisor socket\")?;\n+        return Ok((candidate, root));\n+    }\n+\n     // Keep Darwin's short root. Elsewhere prefer caller storage only when the\n     // real daemon socket fits after resolving any parent symlinks.\n     #[cfg(not(target_os = \"macos\"))]"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "status": "modified",
+      "sha": "bc4079689c3f01a56830f891808ef924e67e3f43",
+      "additions": 19,
+      "deletions": 0,
+      "patch": "@@ -208,6 +208,25 @@ fn paired_product_tempdir() -> Result<tempfile::TempDir> {\n     let mut builder = tempfile::Builder::new();\n     builder.prefix(\"hsup-pairs-\");\n \n+    if let Some(socket_tmp) = std::env::var_os(\"HEPTA_TEST_SOCKET_TMPDIR\").map(PathBuf::from) {\n+        anyhow::ensure!(\n+            socket_tmp.is_absolute(),\n+            \"HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory\"\n+        );\n+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;\n+        let fleet = HeptaFleetRoot::parse(candidate.path().canonicalize()?.join(\"fleet\"))?;\n+        let first = AgentId::parse(IDS[0])?;\n+        let layout = fleet.layout().agent(&first);\n+        for socket in [\n+            layout.agentd_control_socket(),\n+            layout.matrixd_control_socket(),\n+        ] {\n+            std::os::unix::net::SocketAddr::from_pathname(socket)\n+                .context(\"select a shorter HEPTA_TEST_SOCKET_TMPDIR for the paired sockets\")?;\n+        }\n+        return Ok(candidate);\n+    }\n+\n     // Preserve Darwin's established short root. On other Unix platforms,\n     // prefer the caller's temporary filesystem for the executable copies\n     // when the production control socket still fits."
+    }
+  ],
+  "checks": {
+    "total": 33,
+    "returned": 33,
+    "counts": {
+      "queued": 31,
+      "in_progress": 2
+    },
+    "records": [
+      {
+        "name": "Analyze (javascript-typescript)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471397880/job/152292426613"
+      },
+      {
+        "name": "Analyze (actions)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471397880/job/152292426506"
+      },
+      {
+        "name": "Analyze (c-cpp)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471397880/job/152292426354"
+      },
+      {
+        "name": "Analyze (python)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471397880/job/152292426326"
+      },
+      {
+        "name": "Analyze (rust)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471397880/job/152292426012"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — windows-latest - x86_64-pc-windows-msvc (release)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422571"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04 - x86_64-unknown-linux-musl (release)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422563"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — windows-11-arm - aarch64-pc-windows-msvc (release)",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422547"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04-arm - aarch64-unknown-linux-musl (release)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422535"
+      },
+      {
+        "name": "rust-ci-full / Tests — windows-11-arm - aarch64-pc-windows-msvc / Build nextest archive",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422496"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04 - x86_64-unknown-linux-gnu",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422470"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04 - x86_64-unknown-linux-musl",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422436"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — macos-15 - aarch64-apple-darwin (release)",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422433"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04-arm - aarch64-unknown-linux-gnu",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422420"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — windows-11-arm - aarch64-pc-windows-msvc",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422411"
+      },
+      {
+        "name": "rust-ci-full / Tests — ubuntu-24.04-arm - aarch64-unknown-linux-gnu / Build nextest archive",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422408"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — ubuntu-24.04-arm - aarch64-unknown-linux-musl",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422401"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — macos-15 - aarch64-apple-darwin",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422396"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — macos-15 - x86_64-apple-darwin",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422369"
+      },
+      {
+        "name": "rust-ci-full / Tests — ubuntu-24.04 - x86_64-unknown-linux-gnu (remote) / Build nextest archive",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422306"
+      },
+      {
+        "name": "v8-canary / metadata",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422305"
+      },
+      {
+        "name": "rust-ci-full / Argument comment lint - macOS",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422240"
+      },
+      {
+        "name": "rust-ci-full / Argument comment lint - Linux",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422163"
+      },
+      {
+        "name": "rust-ci-full / Format / etc",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422161"
+      },
+      {
+        "name": "rust-ci-full / Tests — windows-latest - x86_64-pc-windows-msvc / Build nextest archive",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422132"
+      },
+      {
+        "name": "rust-ci-full / Tests — macos-15 - aarch64-apple-darwin / Build nextest archive",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422099"
+      },
+      {
+        "name": "rust-ci-full / cargo shear",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422068"
+      },
+      {
+        "name": "rust-ci-full / Argument comment lint - Windows",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292422049"
+      },
+      {
+        "name": "rust-ci-full / Lint/Build — windows-latest - x86_64-pc-windows-msvc",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292421995"
+      },
+      {
+        "name": "rust-ci-full / Argument comment lint package",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398223/job/152292421766"
+      },
+      {
+        "name": "Codespell / Check for spelling errors",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398251/job/152292421325"
+      },
+      {
+        "name": "Blob size policy / Blob size policy",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398251/job/152292421253"
+      },
+      {
+        "name": "Select blocking CI scope",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49471398251/job/152292420883"
+      }
+    ]
+  },
+  "interpretation": "Direct first-parent advance changes four existing Rust test fixture files; HCSN research/core paths and file inventory path counts are unchanged. Initial byte totals and 95-check conclusions remain pinned to the earlier main. Current checks observed here are queued/in-progress, not inherited failures or a completed CI pass."
+}

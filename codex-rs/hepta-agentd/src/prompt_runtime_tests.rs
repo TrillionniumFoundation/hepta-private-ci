@@ -54,7 +54,7 @@ fn attachment() -> PromptRuntimeAttachmentV1 {
         digest("attachment"),
         digest("payload"),
         "gpt-test",
-        10_000,
+        /*deadline_ms*/ 10_000,
         vec![
             PromptRuntimeDeveloperFragmentV1::new("Verify before mutation.")
                 .unwrap_or_else(|error| panic!("fragment: {error}")),
@@ -139,6 +139,41 @@ fn delivered_terminal(
         delivery_observation: Some(observation),
         observed_unix_ms,
     }
+}
+
+#[test]
+fn owner_drop_releases_retained_descriptor_without_releasing_successor_lock() {
+    let temporary = tempfile::tempdir().expect("private owner directory");
+    let root = temporary
+        .path()
+        .canonicalize()
+        .expect("canonical owner directory")
+        .join("prompt-runtime-lock");
+    let first = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("first owner");
+    stage_raw(&first, "thread:one", "turn:one", attachment());
+    // A duplicate retains the same open file description as a forked child.
+    let retained = first
+        .store
+        .as_ref()
+        .expect("durable owner")
+        ._lock
+        .try_clone()
+        .expect("retain inherited descriptor");
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(first);
+    let successor = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor owner");
+    assert_eq!(successor.staged_count().expect("retained prompt"), 1);
+    drop(retained);
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(successor);
+    let reopened = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor exit");
+    assert_eq!(reopened.staged_count().expect("retained prompt"), 1);
 }
 
 #[test]
@@ -249,7 +284,7 @@ fn final_delivered_terminal_releases_staged_turn() {
             "attempt:final",
             "request:final",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("record: {error}"));
     assert_eq!(
@@ -315,7 +350,7 @@ fn not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirem
                 "attempt:second",
                 "request:second",
                 second_digest,
-                11,
+                /*observed_unix_ms*/ 11,
             ))
             .unwrap_or_else(|error| panic!("delivered record: {error}"));
         assert_eq!(
@@ -453,7 +488,7 @@ fn indeterminate_terminal_reopens_blocked_and_reconciles_monotonically() {
             "attempt:indeterminate",
             "request:indeterminate",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("reconcile delivered: {error}"));
     assert_eq!(
@@ -517,161 +552,17 @@ fn post_rename_ack_loss_poison_reopens_to_dispatch_claim_not_absent() {
 
 #[test]
 fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
-    let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error}"));
-    let registry_root = temporary.path().join("prompt-registry");
-    let runtime_root = temporary.path().join("prompt-runtime");
-    let authority_root = temporary.path().join("prompt-authority");
-    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(&registry_root, &runtime_root, 64)
-        .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
-    let payload = b"Inspect evidence before mutation.";
-    let factor = PromptFactor {
-        factor_id: id("factor:agentd-product"),
-        proposer_id: id("proposer:agentd-product"),
-        semantic_version: id("v1"),
-        semantic_purpose: "inspect evidence before mutation".to_owned(),
-        authority_class: "registered_prompt_factor".to_owned(),
-        eligible_objective_dimensions: vec![id("dimension:truth")],
-        content_digest: digest("factor:agentd-product"),
-        source: FactorSource::GovernedInternal,
-        lifecycle: Lifecycle::Draft,
-    };
-    let signing_key = SigningKey::from_bytes(&[61; 32]);
-    let authority = FinalUseAuthority::open_state_dir(
-        &authority_root,
-        "review-authority:agentd-prompt".to_owned(),
-        signing_key.verifying_key().to_bytes(),
-        FinalUseRevocations {
-            authority_epoch: 1,
-            revision: 1,
-            revoked_grant_ids: BTreeSet::new(),
-        },
-    )
-    .unwrap_or_else(|error| panic!("authority: {error}"));
-    let wall_now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_else(|error| panic!("clock: {error}"))
-        .as_millis() as u64;
-    let reviewer = id("reviewer:agentd-prompt");
-    let admission_scope = digest("scope:agentd-prompt-admission");
-    let admission_evidence = digest("evidence:agentd-prompt");
-    let admission_binding =
-        final_use_admission_binding(&factor, &reviewer, admission_scope, admission_evidence)
-            .unwrap_or_else(|error| panic!("admission binding: {error}"));
-    let admission_grant = FinalUseGrant {
-        schema_version: 1,
-        signer_id: "review-authority:agentd-prompt".to_owned(),
-        authority_epoch: 1,
-        grant_id: "grant:agentd-prompt-admission".to_owned(),
-        nonce: [62; 32],
-        binding: admission_binding,
-        not_before_unix_ms: wall_now.saturating_sub(1_000),
-        expires_at_unix_ms: wall_now + 30_000,
-    };
-    let signed_admission = SignedFinalUseGrant {
-        signature: signing_key
-            .sign(
-                &admission_grant
-                    .signing_bytes()
-                    .unwrap_or_else(|error| panic!("admission signing bytes: {error}")),
-            )
-            .to_bytes()
-            .to_vec(),
-        grant: admission_grant,
-    };
-
-    let tuple = PromptModelTupleV2 {
-        model_id: id("model:agentd-product"),
-        model_version: "2026-09-20".to_owned(),
-        model_digest: digest("model:agentd-product"),
-        tokenizer_digest: digest("tokenizer:agentd-product"),
-        template_digest: digest("template:agentd-product"),
-        tool_schema_digest: digest("tool-schema:agentd-product"),
-        context_profile_digest: digest("context-profile:agentd-product"),
-        locale_id: id("locale:en-US"),
-    };
-    let realization = PromptRealizationBindingV2 {
-        realization_id: id("realization:agentd-product"),
-        factor_id: factor.factor_id.clone(),
-        model_id: tuple.model_id.clone(),
-        model_version: tuple.model_version.clone(),
-        model_digest: tuple.model_digest,
-        tokenizer_digest: tuple.tokenizer_digest,
-        template_digest: tuple.template_digest,
-        tool_schema_digest: tuple.tool_schema_digest,
-        context_profile_digest: tuple.context_profile_digest,
-        locale_id: tuple.locale_id.clone(),
-        role: PromptRoleV2::DeveloperInstruction,
-        payload_digest: Digest32::of_bytes(payload),
-        token_cost: u32::try_from(payload.len()).expect("bounded test payload"),
-        expires_unix_ms: None,
-    };
-    let publisher = id("publisher:agentd-prompt");
-    let realization_scope = digest("scope:agentd-prompt-realization");
-
-    {
-        let mut registry = pipeline
-            .registry
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        registry
-            .register_factor(factor.clone())
-            .unwrap_or_else(|error| panic!("register factor: {error}"));
-        registry
-            .admit_factor_final_use(
-                &authority,
-                &signed_admission,
-                &factor.factor_id,
-                admission_scope,
-                admission_evidence,
-            )
-            .unwrap_or_else(|error| panic!("admit factor: {error}"));
-        let admitted_factor = registry
-            .registry()
-            .unwrap_or_else(|error| panic!("registry read: {error}"))
-            .factor(&factor.factor_id)
-            .cloned()
-            .unwrap_or_else(|| panic!("admitted factor missing"));
-        let realization_binding = final_use_realization_binding(
-            &admitted_factor,
-            &publisher,
-            realization_scope,
-            &realization,
-            None,
-        )
-        .unwrap_or_else(|error| panic!("realization binding: {error}"));
-        let realization_grant = FinalUseGrant {
-            schema_version: 1,
-            signer_id: "review-authority:agentd-prompt".to_owned(),
-            authority_epoch: 1,
-            grant_id: "grant:agentd-prompt-realization".to_owned(),
-            nonce: [63; 32],
-            binding: realization_binding,
-            not_before_unix_ms: wall_now.saturating_sub(1_000),
-            expires_at_unix_ms: wall_now + 30_000,
-        };
-        let signed_realization = SignedFinalUseGrant {
-            signature: signing_key
-                .sign(
-                    &realization_grant
-                        .signing_bytes()
-                        .unwrap_or_else(|error| panic!("realization signing bytes: {error}")),
-                )
-                .to_bytes()
-                .to_vec(),
-            grant: realization_grant,
-        };
-        registry
-            .register_realization_payload_final_use_v2(
-                &authority,
-                &signed_realization,
-                &publisher,
-                realization_scope,
-                realization.clone(),
-                payload.to_vec(),
-                None,
-            )
-            .unwrap_or_else(|error| panic!("register realization: {error}"));
-    }
+    let product_tests::PromptProductFixture {
+        _temporary,
+        _authority,
+        pipeline,
+        payload,
+        factor,
+        tuple,
+        realization,
+        wall_now,
+    } = product_tests::prompt_product_fixture()
+        .unwrap_or_else(|error| panic!("prompt product fixture: {error}"));
 
     let logical_now = 100_u64;
     let candidates = pipeline
@@ -812,3 +703,6 @@ fn owner_remains_send_sync_with_fault_injection() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<super::AgentdPromptRuntimeOwner>();
 }
+
+#[path = "prompt_optimizer_product_tests.rs"]
+mod product_tests;

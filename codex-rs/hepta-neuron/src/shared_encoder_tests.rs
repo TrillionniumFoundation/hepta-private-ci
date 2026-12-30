@@ -1,6 +1,10 @@
 use std::fmt::Debug;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
+use crate::CellHeadV1;
+use crate::canonical_cell_head_digest_v1;
 
 struct FakeDriver {
     calls: usize,
@@ -76,6 +80,27 @@ fn one_forward_is_shared_by_all_cells() {
         Some([11, 12, 13, 14].as_slice())
     );
     assert_eq!(batch.features_for_cell(&id("cell:missing")), None);
+}
+
+#[test]
+fn maximum_cell_capacity_keeps_input_order_and_rejects_late_duplicate() {
+    let request = shared_encoder_request();
+    let mut owner = owner();
+    let mut cells: Vec<StableId> = (0..MAX_SHARED_ENCODER_CELLS_V1)
+        .map(|index| id(&format!("cell:{index:04}")))
+        .collect();
+    let batch = must(owner.encode_for_cells(&request, &cells));
+    assert_eq!(batch.cell_ids(), cells.as_slice());
+    assert_eq!(owner.driver.calls, 1);
+
+    // A duplicate in the final slot must be rejected before the driver is
+    // called a second time, even with the full 4,096-Cell admission budget.
+    cells[MAX_SHARED_ENCODER_CELLS_V1 - 1] = cells[0].clone();
+    assert_eq!(
+        owner.encode_for_cells(&request, &cells),
+        Err(SharedEncoderError::DuplicateCellId("cell:0000".to_owned()))
+    );
+    assert_eq!(owner.driver.calls, 1);
 }
 
 #[test]
@@ -281,4 +306,66 @@ fn maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates() {
         Err(SharedEncoderError::CellLimitExceeded(cells.len()))
     );
     assert_eq!(owner.driver.calls, 1);
+}
+
+#[test]
+fn owned_cell_slices_release_the_complete_feature_allocation() {
+    let width = MAX_SHARED_ENCODER_FEATURES_V1;
+    let request = shared_encoder_request();
+    let cell = id("cell:local-slices");
+    let mut owner = must(SharedEncoderOwnerV1::new(
+        request.encoder_digest,
+        request.generation,
+        FakeDriver {
+            calls: 0,
+            output_features: (0..width).map(|i| i as i64).collect(),
+        },
+    ));
+    let batch = must(owner.encode_for_cells(&request, &[cell.clone(), id("cell:other")]));
+    let complete_features = Arc::downgrade(&batch.feature_vector_q24);
+    let mut weights = vec![0; width * 3];
+    weights[..width].fill(1 << 24);
+    let bias = vec![0, 0, 1];
+    let digest = canonical_cell_head_digest_v1(
+        &cell,
+        request.generation,
+        request.encoder_digest,
+        width,
+        /*action_width*/ 1,
+        &weights,
+        &bias,
+        /*abstain_threshold_q24*/ 0,
+    );
+    let head = must(CellHeadV1::new(
+        cell,
+        request.generation,
+        request.encoder_digest,
+        digest,
+        width,
+        /*action_width*/ 1,
+        weights,
+        bias,
+        /*abstain_threshold_q24*/ 0,
+    ));
+    let expected = head.evaluate(&batch).map_err(Into::into);
+    let plan = head.merge_plan();
+    let context = must(plan.merge_context(&batch));
+    let workers = [0..1, 1..2048, 2048..width].map(|columns| {
+        let shard = must(head.column_shard(columns.clone()));
+        let slice = must(shard.feature_slice(&batch));
+        assert_eq!(slice.columns(), columns);
+        assert_eq!(slice.features_q24(), &batch.feature_vector_q24()[columns]);
+        (shard, slice)
+    });
+    drop(head);
+    drop(batch);
+    drop(owner);
+    assert!(complete_features.upgrade().is_none());
+    drop(complete_features);
+    let parts: Vec<_> = workers
+        .iter()
+        .rev()
+        .map(|(shard, slice)| must(shard.evaluate_feature_slice(slice)))
+        .collect();
+    assert_eq!(plan.merge_with_context(&context, &parts), expected);
 }

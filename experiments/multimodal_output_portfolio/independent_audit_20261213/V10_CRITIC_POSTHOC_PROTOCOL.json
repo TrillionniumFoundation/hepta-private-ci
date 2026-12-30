@@ -1,0 +1,27 @@
+{
+  "schema": "frozen_v10_critic_posthoc_protocol_v1",
+  "designation": "posthoc_diagnostic",
+  "purpose": "Measure existing critic error and a necessary unconditional tower condition after the frozen policy comparison; do not select methods, tune parameters, refit, or revise original results.",
+  "source_commit": "b06697dcd64f41ab740f00a82ea3be3b0047927a",
+  "original_protocol_sha256": "25d37a3b722acb9e3a406228b4d42f962d32cee598b8dcfa0ac4f3c6dd52b1f2",
+  "subsets": ["additional", "reference"],
+  "models": "The same ten frozen models, equally weighted",
+  "pairing_seeds": [412513, 412514, 412515],
+  "actor_clusters": 27,
+  "eta": 1.5,
+  "paths": "All twelve existing refine paths r with last action > 0; q is the existing path with the same first action and last action zero",
+  "target": "T=exp(1.5*scoring_terminal_loss[q])-exp(1.5*scoring_terminal_loss[r])",
+  "cost_alignment": "Exactly symmetry.target: moments use emit_all.loss, including PRICE*(control.MAC-control.BASE). Export replay verified loss=raw+PRICE*(executed_MAC-bellman.INITIAL)=raw+PRICE*INCREMENT. No initial cost or price term is added or removed.",
+  "predictors": {
+    "early": "visible_early[request,r]",
+    "late": "stage2_benefits[mask=3,request,first[r]-1,last[r]]",
+    "forecast_continuation": "mean_scenario(visible_forecast[request,:,r])-mean_scenario(visible_forecast[request,:,q])"
+  },
+  "metrics": ["prediction minus realized target bias", "MAE", "MSE", "RMSE", "predictor mean", "target mean"],
+  "aggregation": "For each model, pairing, actor and refine path, average over that actor's requests. Average equally over ten models and three pairings. Aggregate paths with equal weight; never count repeated requests or models as independent samples.",
+  "tower_check": "Report mean(late-early) per refine path and across paths, with 27-actor bootstrap. Zero unconditional mean is necessary under exact nested conditional-expectation assumptions, not sufficient for a tower property, calibration, Markov sufficiency or time consistency.",
+  "bootstrap": {"seed": 412513, "replicates": 9999, "cluster": "actor", "interval": [0.025, 0.975]},
+  "scale_comparison": "Compare measured moment-unit prediction MAE to the original mean per-request Bellman first-choice proxy gain, and to half the new per-pair robust lower-value gain. Ratios are descriptive only; average gains dilute unchanged cases and sample MAE includes irreducible outcome variation.",
+  "limitations": ["Realized-target prediction errors are not conditional-mean estimation errors", "Empirical average errors are not uniform error bounds delta", "Mean-zero late-minus-early does not prove a conditional tower property", "Prior heldout reuse and posthoc analysis preclude untouched confirmation", "No method-selection or parameter-tuning use is permitted"],
+  "failure_rule": "Require both export and policy comparison receipts to pass with the original protocol/cache hashes. Reject a missing or nonunique same-first stop path, nonfinite arrays or missing actor/model/pairing cells. Do not alter costs or targets to force comparability."
+}

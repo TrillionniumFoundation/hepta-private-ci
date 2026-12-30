@@ -1,3 +1,5 @@
+import { BrowserProfileHost } from "./runtime.js";
+import { retainedOperationObservation } from "./retained-operation.js";
 import {
   AgentdBrowserFrameDecoder,
   encodeAgentdBrowserFrame,
@@ -57,6 +59,8 @@ export class AgentdBrowserChannel {
   #waiters = [];
   #failed = null;
   #ended = false;
+  #closure;
+  #resolveClosure;
 
   constructor({ input, output }) {
     if (!input?.on || typeof output?.write !== "function") {
@@ -66,10 +70,17 @@ export class AgentdBrowserChannel {
     }
     this.#input = input;
     this.#output = output;
+    this.#closure = new Promise((resolve) => {
+      this.#resolveClosure = resolve;
+    });
     input.on("data", (chunk) => this.#onBytes(chunk));
     input.on("end", () => this.#onEnd());
     input.on("error", (error) => this.#fail(error));
     output.on?.("error", (error) => this.#fail(error));
+  }
+
+  whenClosed() {
+    return this.#closure;
   }
 
   async nextFrame() {
@@ -132,12 +143,14 @@ export class AgentdBrowserChannel {
       return;
     }
     this.#ended = true;
+    this.#resolveClosure();
     for (const waiter of this.#waiters.splice(0)) waiter.resolve(null);
   }
 
   #fail(error) {
     if (this.#failed) return;
     this.#failed = error instanceof Error ? error : new Error(String(error));
+    this.#resolveClosure();
     for (const waiter of this.#waiters.splice(0)) waiter.reject(this.#failed);
   }
 }
@@ -145,6 +158,7 @@ export class AgentdBrowserChannel {
 export class ParentFinalUseAuthority {
   #channel;
   #activeRequestId = null;
+  #requestPhase = null;
 
   constructor(channel) {
     if (!(channel instanceof AgentdBrowserChannel)) {
@@ -162,11 +176,24 @@ export class ParentFinalUseAuthority {
       );
     }
     this.#activeRequestId = requestId;
+    this.#requestPhase = "observing";
     try {
       return await call();
     } finally {
       this.#activeRequestId = null;
+      this.#requestPhase = null;
     }
+  }
+
+  retainedObservation(record) {
+    if (this.#activeRequestId === null || this.#requestPhase !== "observing") {
+      throw new TypeError(
+        "stored operation replay cannot follow an authority challenge",
+      );
+    }
+    const observation = retainedOperationObservation(record);
+    this.#requestPhase = "replayed";
+    return observation;
   }
 
   async withVerifiedUse(request, consumer) {
@@ -176,6 +203,12 @@ export class ParentFinalUseAuthority {
         "final-use authority may only run inside one Agentd request",
       );
     }
+    if (this.#requestPhase !== "observing") {
+      throw new TypeError(
+        "browser request cannot enter final-use authority more than once",
+      );
+    }
+    this.#requestPhase = "challenged";
     const requestId = this.#activeRequestId;
     const requestDigest = digest(request.requestDigest, "requestDigest");
     const authorityEpoch = positiveInteger(
@@ -229,7 +262,8 @@ export class BrowserAgentdService {
   #authority;
 
   constructor({ host, channel, authority }) {
-    requireRecord(host, "browser host");
+    if (!(host instanceof BrowserProfileHost))
+      requireRecord(host, "browser host");
     for (const method of [
       "openProfile",
       "admitEffectGrant",
@@ -287,11 +321,29 @@ export class BrowserAgentdService {
         case "observe_page":
           result = await this.#host.observePage(input);
           break;
-        case "navigate_or_act":
+        case "navigate_or_act": {
+          let retained = null;
           result = await this.#authority.withRequest(frame.requestId, () =>
-            this.#host.navigateOrAct(input),
+            this.#host.navigateOrAct(input, {
+              onRetainedObservation: (record) => {
+                retained = this.#authority.retainedObservation(record);
+              },
+            }),
           );
+          if (retained !== null) {
+            if (retained.receipt !== result) {
+              throw new TypeError(
+                "stored operation replay changed the recorded receipt",
+              );
+            }
+            await this.#channel.send("operation_replay", frame.requestId, {
+              record: retained.record,
+              result,
+            });
+            return;
+          }
           break;
+        }
         case "reconcile_operation":
           result = await this.#host.reconcileOperation(input);
           break;

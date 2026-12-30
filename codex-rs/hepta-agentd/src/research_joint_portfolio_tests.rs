@@ -78,7 +78,7 @@ fn target(entries: &[(&str, f64)]) -> FrozenJointEntropicTargetV1 {
     FrozenJointEntropicTargetV1::new(
         id("target"),
         digest("net-node-reward"),
-        1.0,
+        /*eta*/ 1.0,
         entries
             .iter()
             .map(|(state, value)| (id(state), *value))
@@ -112,7 +112,10 @@ fn native_joint_values_drive_two_real_fixture_steps_then_reserved_four_output_de
     let model = model("");
     let target = target(&[("low", -0.5), ("high", 0.5)]);
     let mut owner = adaptive(&model, &target);
-    let (control, _) = WorkControlV1::new(60_000, 24).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 24,
+    )
+    .unwrap();
     let mut fixture_latent = [0_i32; 4];
     for depth in 1..=2 {
         let decision = owner
@@ -179,7 +182,10 @@ fn native_joint_values_drive_two_real_fixture_steps_then_reserved_four_output_de
 
 #[test]
 fn unsupported_eligible_action_and_missing_continuation_do_not_charge() {
-    let (control, _) = WorkControlV1::new(60_000, 24).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 24,
+    )
+    .unwrap();
     for (model, target, expected) in [
         (
             model("refine-video"),
@@ -212,14 +218,20 @@ fn complete_table_budget_and_cancellation_fail_before_mutation() {
     let target = target(&[("low", -0.5), ("high", 0.5)]);
     let mut owner = adaptive(&model, &target);
     let before = owner.snapshot();
-    let (limited, _) = WorkControlV1::new(60_000, 6).unwrap();
+    let (limited, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
+    )
+    .unwrap();
     assert_eq!(
         owner.decide(emit(&owner), &model, &target, &limited),
         Err(ResearchPortfolioError::Table(
             JointActionTableError::WorkControl(WorkControlError::OperationBudgetExceeded)
         ))
     );
-    let (cancelled, cancellation) = WorkControlV1::new(60_000, 24).unwrap();
+    let (cancelled, cancellation) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 24,
+    )
+    .unwrap();
     cancellation.cancel();
     assert_eq!(
         owner.decide(emit(&owner), &model, &target, &cancelled),
@@ -234,7 +246,10 @@ fn context_model_target_and_emit_mismatches_leave_snapshot_unchanged() {
     let target = target(&[("low", -0.5), ("high", 0.5)]);
     let mut owner = adaptive(&model, &target);
     let before = owner.snapshot();
-    let (control, _) = WorkControlV1::new(60_000, 24).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 24,
+    )
+    .unwrap();
     for field in 0..6 {
         let mut supplied = emit(&owner);
         match field {
@@ -283,7 +298,10 @@ fn real_ack_rejects_other_modality_mutation_or_missing_execution_source() {
     let model = model("");
     let target = target(&[("low", -0.5), ("high", 0.5)]);
     let mut owner = adaptive(&model, &target);
-    let (control, _) = WorkControlV1::new(60_000, 24).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 24,
+    )
+    .unwrap();
     owner
         .decide(emit(&owner), &model, &target, &control)
         .unwrap();
@@ -315,7 +333,10 @@ fn clean_policy_needs_no_counterfactual_refinement_support() {
     let mut owner =
         ResearchJointPortfolioV1::new(config(Mp1PolicyV1::Clean), contract(), &model, &target)
             .unwrap();
-    let (control, _) = WorkControlV1::new(60_000, 1).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 1,
+    )
+    .unwrap();
     let decision = owner
         .decide(emit(&owner), &model, &target, &control)
         .unwrap();

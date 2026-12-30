@@ -1,0 +1,89 @@
+{
+  "stdout": {
+    "ok": true,
+    "result": {
+      "account": "sunfo",
+      "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+      "created_at": "2026-12-14T10:42:41.252656+00:00",
+      "digest": "24ec3dc1f6308c49c76bc8abc2e039848647fb9a07dfba36643ee6ddffba1a58",
+      "effects": {},
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "sunfo",
+            "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T10:42:41.225942+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T10:42:36.099673+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 5.127,
+        "observed_at": "2026-12-14T10:42:41.226150+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-14T10:42:41.252674+00:00",
+          "event": "planned"
+        }
+      ],
+      "execution_configuration": {
+        "network": "disabled",
+        "visibility": "private_notebook"
+      },
+      "execution_source_pending_private_inputs": true,
+      "intent": {
+        "accelerator": "cpu",
+        "artifacts": [
+          "hepta-input-attestation.json",
+          "weightcode_artifacts.zip",
+          "weightcode_execution.json",
+          "weightcode_receipt.json"
+        ],
+        "kaggle_internet": false,
+        "kaggle_private": true,
+        "private_input_files": [
+          {
+            "bytes": 21662163,
+            "name": "weightcode_inputs.zip",
+            "sha256": "0f431599fdcdac95d58e2230892694c7cc5368c6d46a4f4f3c77dd1fb5871bad"
+          }
+        ],
+        "private_input_manifest_sha256": "06aa7b79c5b2f45f8b7e6ddf690f1e9c1bad787b8bd24703b4237ace7298fad3",
+        "private_input_total_bytes": 21662163,
+        "requested_account": "sunfo",
+        "requested_provider": "kaggle",
+        "source_sha256": "851d26d755d725017bd1a5c483f8bf872133058f4e7b25d568a882e25e15c6a7",
+        "timeout": 900
+      },
+      "lease_until": 1797245861.252673,
+      "private_input_manifest": "/home/qian-qi/.local/state/hepta-compute/jobs/76742fafbe29aada6511036c04f625792fcd3877ee5f7142bcea2f22d41f7616/private-input-manifest.json",
+      "provider": "kaggle",
+      "provider_request_id": "hc-76742fafbe29aada6511036c04f625792fcd3877",
+      "provision_key": "hc-76742fafbe29aada6511036c04f625792fcd3877",
+      "receipts": {},
+      "request_id": "cell-r18-weightcode-scan-f14e-20261214-v4",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "source": "/home/qian-qi/.local/state/hepta-compute/jobs/76742fafbe29aada6511036c04f625792fcd3877ee5f7142bcea2f22d41f7616/source.py",
+      "state": "PLANNED",
+      "updated_at": "2026-12-14T10:42:41.252669+00:00"
+    }
+  },
+  "stderr": "",
+  "eof": true,
+  "job_id": "1a27425a704-10ced-18481"
+}

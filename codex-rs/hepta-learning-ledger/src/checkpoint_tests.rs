@@ -72,7 +72,7 @@ fn checkpoint_is_content_addressed_and_supports_binary_lookup() {
 #[test]
 fn checkpoint_revocation_frontier_changes_without_rewriting_history() {
     let mut ledger = LearningLedger::new();
-    let source = must(ledger.append(decision(0)));
+    let source = must(ledger.append(decision(/*index*/ 0)));
     let before = must(build_ledger_index_checkpoint(&ledger.snapshot()));
     match ledger.append(LedgerEvent::UnlearningLineageV1(
         crate::UnlearningLineageEventV1 {

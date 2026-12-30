@@ -29,10 +29,16 @@ pub struct ImmutableFeatureSnapshotV1 {
     generation: Generation,
     encoder_digest: Digest32,
     input_digest: Digest32,
+    source_input_bound: bool,
     features: Arc<[i64]>,
 }
 
 impl ImmutableFeatureSnapshotV1 {
+    /// Construct a feature-only snapshot for synthetic inputs and head evaluation.
+    ///
+    /// Its input digest is a fingerprint of the feature values, not evidence of
+    /// an original source input. It cannot be admitted to `FeatureCacheV1`.
+    /// Use `new_for_input` or `encode` when the snapshot will enter that cache.
     pub fn new(
         generation: Generation,
         encoder_digest: Digest32,
@@ -52,6 +58,7 @@ impl ImmutableFeatureSnapshotV1 {
             generation,
             encoder_digest,
             input_digest: Digest32::of_bytes(&feature_bytes),
+            source_input_bound: false,
             features: Arc::from(features),
         })
     }
@@ -88,6 +95,11 @@ impl ImmutableFeatureSnapshotV1 {
         )
     }
 
+    /// Bind immutable features to the digest of the original source input.
+    ///
+    /// Distinct inputs can encode into identical features. The caller must
+    /// independently verify this provenance; supplying a digest declares the
+    /// binding and does not authenticate the input or encoder.
     pub fn new_for_input(
         generation: Generation,
         encoder_digest: Digest32,
@@ -99,6 +111,7 @@ impl ImmutableFeatureSnapshotV1 {
         }
         let mut snapshot = Self::new(generation, encoder_digest, features)?;
         snapshot.input_digest = input_digest;
+        snapshot.source_input_bound = true;
         Ok(snapshot)
     }
 
@@ -112,9 +125,16 @@ impl ImmutableFeatureSnapshotV1 {
         self.encoder_digest
     }
 
+    /// Return the bound source digest, or the feature fingerprint from `new`.
+    /// Feature-only fingerprints are not eligible source identities for the cache.
     #[must_use]
     pub const fn input_digest(&self) -> Digest32 {
         self.input_digest
+    }
+
+    #[must_use]
+    pub(crate) const fn has_source_input_binding(&self) -> bool {
+        self.source_input_bound
     }
 
     #[must_use]
@@ -144,6 +164,13 @@ impl FeatureBatchV1 {
             .any(|snapshot| snapshot.generation() != generation)
         {
             return Err(CellBatchError::GenerationMismatch);
+        }
+        let encoder_digest = first.encoder_digest();
+        if snapshots
+            .iter()
+            .any(|snapshot| snapshot.encoder_digest() != encoder_digest)
+        {
+            return Err(CellBatchError::EncoderMismatch);
         }
         Ok(Self {
             generation,
@@ -178,6 +205,7 @@ pub struct CellAdapterHeadV1 {
     pub cell_id: StableId,
     pub scope_id: StableId,
     pub generation: Generation,
+    encoder_digest: Digest32,
     weights: Arc<[i64]>,
     bias: i64,
 }
@@ -187,9 +215,13 @@ impl CellAdapterHeadV1 {
         cell_id: StableId,
         scope_id: StableId,
         generation: Generation,
+        encoder_digest: Digest32,
         weights: Vec<i64>,
         bias: i64,
     ) -> Result<Self, CellBatchError> {
+        if encoder_digest.is_zero() {
+            return Err(CellBatchError::ZeroDigest("encoder"));
+        }
         if weights.is_empty() || weights.len() > MAX_FEATURE_WIDTH {
             return Err(CellBatchError::FeatureWidth);
         }
@@ -197,13 +229,34 @@ impl CellAdapterHeadV1 {
             cell_id,
             scope_id,
             generation,
+            encoder_digest,
             weights: Arc::from(weights),
             bias,
         })
     }
 
-    /// Construct a successor head without mutating the active head.
+    /// Preserve the active head for a zero delta. Nonzero updates must use
+    /// `with_successor_delta` so changed weights carry the next generation.
     pub fn with_delta(&self, delta: &[i64]) -> Result<Self, CellBatchError> {
+        if delta.len() != self.weights.len() {
+            return Err(CellBatchError::DeltaWidth);
+        }
+        if delta.iter().any(|update| *update != 0) {
+            return Err(CellBatchError::ParameterUpdateRequiresSuccessor);
+        }
+        Ok(self.clone())
+    }
+
+    /// Stage an updated candidate in the exact next generation. Control still
+    /// owns signed artifact admission, selection and the route cutover.
+    pub fn with_successor_delta(
+        &self,
+        successor_generation: Generation,
+        delta: &[i64],
+    ) -> Result<Self, CellBatchError> {
+        if self.generation.next() != Ok(successor_generation) {
+            return Err(CellBatchError::GenerationNotSuccessor);
+        }
         if delta.len() != self.weights.len() {
             return Err(CellBatchError::DeltaWidth);
         }
@@ -220,7 +273,8 @@ impl CellAdapterHeadV1 {
         Self::new(
             self.cell_id.clone(),
             self.scope_id.clone(),
-            self.generation,
+            successor_generation,
+            self.encoder_digest,
             weights,
             self.bias,
         )
@@ -232,6 +286,9 @@ impl CellAdapterHeadV1 {
     ) -> Result<CellActivationV1, CellBatchError> {
         if self.generation != snapshot.generation() {
             return Err(CellBatchError::GenerationMismatch);
+        }
+        if self.encoder_digest != snapshot.encoder_digest() {
+            return Err(CellBatchError::EncoderMismatch);
         }
         if self.weights.len() != snapshot.features().len() {
             return Err(CellBatchError::FeatureWidth);
@@ -443,9 +500,11 @@ pub enum CellBatchError {
     EmptyInput,
     FeatureWidth,
     DeltaWidth,
+    ParameterUpdateRequiresSuccessor,
     ZeroDigest(&'static str),
     GenerationNotSuccessor,
     GenerationMismatch,
+    EncoderMismatch,
     ZeroCapacity,
     QueueFull,
     DuplicateRequest,

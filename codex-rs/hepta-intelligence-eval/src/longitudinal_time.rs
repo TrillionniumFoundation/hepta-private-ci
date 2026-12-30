@@ -47,18 +47,32 @@ pub fn future_window_signing_payload_v1(
     timing: &LongitudinalTimeEvidenceV1,
     minimum_window_micros: u64,
 ) -> Result<Vec<u8>, SignedEvaluationError> {
-    if bundle.claim_scope != EvaluationClaimScopeV1::SystemLongitudinal
+    future_window_payload_v1(
+        bundle.claim_scope,
+        bundle.frozen_plan.plan_digest,
+        bundle.dataset_digest,
+        bundle.objective_digest,
+        timing,
+        minimum_window_micros,
+    )
+}
+
+pub(crate) fn future_window_payload_v1(
+    claim_scope: EvaluationClaimScopeV1,
+    plan_digest: Digest32,
+    dataset_digest: Digest32,
+    objective_digest: Digest32,
+    timing: &LongitudinalTimeEvidenceV1,
+    minimum_window_micros: u64,
+) -> Result<Vec<u8>, SignedEvaluationError> {
+    if claim_scope != EvaluationClaimScopeV1::SystemLongitudinal
         || minimum_window_micros == 0
         || !(2..=32).contains(&timing.windows.len())
     {
         return Err(SignedEvaluationError::Timing("scope_or_bounds"));
     }
     let mut bytes = b"hepta.intelligence-eval.observed-future-windows.unix-micros.v1\0".to_vec();
-    for digest in [
-        bundle.frozen_plan.plan_digest,
-        bundle.dataset_digest,
-        bundle.objective_digest,
-    ] {
+    for digest in [plan_digest, dataset_digest, objective_digest] {
         bytes.extend_from_slice(digest.as_array());
     }
     bytes.extend_from_slice(&minimum_window_micros.to_be_bytes());
@@ -166,16 +180,36 @@ pub(crate) fn validate_observed_windows(
 ) -> Result<(), SignedEvaluationError> {
     // Bounds also apply when this validation is invoked in isolation.
     future_window_signing_payload_v1(bundle, timing, minimum_window_micros)?;
+    validate_observed_window_ids(
+        &bundle.future_window_ids,
+        &bundle.snapshot_ids,
+        &bundle.frozen_plan.final_holdout_window_id,
+        timing,
+        frozen_signature_time,
+        minimum_window_micros,
+        now,
+    )
+}
+
+pub(crate) fn validate_observed_window_ids(
+    future_window_ids: &[StableId],
+    snapshot_ids: &[StableId],
+    final_holdout_window_id: &StableId,
+    timing: &LongitudinalTimeEvidenceV1,
+    frozen_signature_time: u64,
+    minimum_window_micros: u64,
+    now: u64,
+) -> Result<(), SignedEvaluationError> {
     if timing.frozen_unix_micros == 0 || timing.frozen_unix_micros != frozen_signature_time {
         return Err(SignedEvaluationError::Timing("freeze_binding"));
     }
-    let expected = bundle.future_window_ids.iter().collect::<BTreeSet<_>>();
+    let expected = future_window_ids.iter().collect::<BTreeSet<_>>();
     let mut seen = BTreeSet::new();
     let mut cuts = BTreeSet::new();
     let mut previous_end = timing.frozen_unix_micros;
     for window in &timing.windows {
         if !seen.insert(&window.window_id)
-            || !bundle.snapshot_ids.contains(&window.snapshot_id)
+            || !snapshot_ids.contains(&window.snapshot_id)
             || window.observation_count == 0
             || window.observed_source_cut.is_zero()
             || !cuts.insert(window.observed_source_cut)
@@ -195,9 +229,9 @@ pub(crate) fn validate_observed_windows(
         }
         previous_end = window.ends_unix_micros;
     }
-    if expected.len() != bundle.future_window_ids.len()
+    if expected.len() != future_window_ids.len()
         || seen != expected
-        || !seen.contains(&bundle.frozen_plan.final_holdout_window_id)
+        || !seen.contains(final_holdout_window_id)
     {
         return Err(SignedEvaluationError::Timing("window_set"));
     }

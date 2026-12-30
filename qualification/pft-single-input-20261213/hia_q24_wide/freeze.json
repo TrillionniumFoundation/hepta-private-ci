@@ -1,0 +1,53 @@
+{
+  "domain": {
+    "bias_abs_max": "134217728",
+    "partial_abs_max": "4611686018427387904",
+    "q24_scale": "16777216"
+  },
+  "files": {
+    "PROTOCOL.zh-CN.md": {
+      "bytes": 6130,
+      "sha256": "8bfde885e2e45a33e8d790d9d5ed9c71d6b1d9033fd912f210d7388627be7b8f"
+    },
+    "core.json": {
+      "bytes": 14428,
+      "sha256": "1e599cba07ae454216f64837e7b98a2949a84d13e461413ce1fb422e772c2ea0"
+    },
+    "cost_policy.json": {
+      "bytes": 226,
+      "sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef"
+    },
+    "objective.json": {
+      "bytes": 207,
+      "sha256": "121bbd6e3f04e4721b99f45e07f104b161b44c39020b1a0838cf198f020e9f80"
+    },
+    "positive_cases.json.gz": {
+      "bytes": 41091,
+      "sha256": "248068358143246025652f9dadf5f129c02d0e294a730c3e74afd96bef1e5308"
+    },
+    "prepare_wide.py": {
+      "bytes": 6743,
+      "sha256": "080986d7b252b82a7b9b2f03b0ee76247ed12a9a64dd0cb56f38576dc6a0b528"
+    },
+    "trap_cases.json": {
+      "bytes": 1729,
+      "sha256": "1780afcad6f26d06eade7a592db62e96fe9cf061418c9587c19d4ae02543f6c5"
+    },
+    "verify_wide.py": {
+      "bytes": 6521,
+      "sha256": "ab9f319e5730b0e8d6d9b0e58dc589186236ef4ae2b21adade1e226f89fc2935"
+    },
+    "workload.json": {
+      "bytes": 3113,
+      "sha256": "ac030a1f7a75541bd93b3134c07bbada3fc5820f435453c8a79cc8fd95b1fea3"
+    }
+  },
+  "native_executed": false,
+  "original_collected_rows": 300,
+  "original_workload_sha256": "a0ce59813c3999924c98f2aa932dde508c97635aeff1fefeb3d99404a6edb4ae",
+  "out_of_domain_cases": 12,
+  "positive_cases": 2837,
+  "schema": "pft-q24-wide-freeze-v1",
+  "scope": "Exact bounded scalar aggregation; no new dot products or model training",
+  "seed": 60912402
+}

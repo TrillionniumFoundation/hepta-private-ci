@@ -596,3 +596,45 @@ fn prompt_delivery_rejection_and_positions_fail_closed() {
         Err(Error::NonCanonicalTokenPositions)
     );
 }
+
+#[test]
+fn request_digest_is_length_framed_and_field_sensitive() {
+    let base = product_intent();
+    let base_digest = request_digest(&base);
+    let mut variants = Vec::new();
+
+    let mut operation = base.clone();
+    operation.operation_id = id("operation:test-2");
+    variants.push(operation);
+
+    let mut thread = base.clone();
+    thread.thread_id = id("thread:test-2");
+    variants.push(thread);
+
+    let mut deadline = base.clone();
+    deadline.deadline_ms += 1;
+    variants.push(deadline);
+
+    let mut session = base.clone();
+    session
+        .app_server_binding
+        .as_mut()
+        .expect("product binding")
+        .session_id = id("session:test-2");
+    variants.push(session);
+
+    let mut connection = base;
+    connection
+        .app_server_binding
+        .as_mut()
+        .expect("product binding")
+        .connection_id += 1;
+    variants.push(connection);
+
+    let mut seen = std::collections::BTreeSet::new();
+    seen.insert(base_digest.to_string());
+    for variant in variants {
+        let digest = request_digest(&variant).to_string();
+        assert!(seen.insert(digest), "distinct bound field collided");
+    }
+}

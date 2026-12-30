@@ -3,7 +3,7 @@
 //! This module is read-only. It never terminalizes a transaction, changes a
 //! Fleet release state, kills a process, or manufactures authority. It turns
 //! durable ambiguity into bounded blocker classes and explicit operator work.
-//! The two records and caller observations are not an atomic snapshot; this
+//! The durable records and caller observations are not an atomic snapshot; this
 //! diagnostic is advisory and is never authority to act.
 
 use std::path::Path;
@@ -14,6 +14,7 @@ use serde::Serialize;
 
 use crate::ReleaseTransactionPhase;
 use crate::SignedIntentStatus;
+use crate::lease::read_lease;
 use crate::read_signed_intent;
 use crate::release_transaction::read_release_transaction;
 
@@ -65,6 +66,18 @@ pub struct RecoveryDiagnostic {
     pub release_transaction_phase: Option<ReleaseTransactionPhase>,
     pub intent_sha256: Option<Sha256Digest>,
     pub release_transaction_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_exit_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_exit_witness_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_launch_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_launch_witness_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_absence_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_absence_witness_sha256: Option<Sha256Digest>,
     pub blockers: Vec<RecoveryBlockerDiagnostic>,
 }
 
@@ -79,8 +92,17 @@ pub fn diagnose_recovery(
         release_transaction_phase: None,
         intent_sha256: None,
         release_transaction_sha256: None,
+        process_exit_witness_phase: None,
+        process_exit_witness_sha256: None,
+        process_launch_witness_phase: None,
+        process_launch_witness_sha256: None,
+        process_absence_witness_phase: None,
+        process_absence_witness_sha256: None,
         blockers: Vec::new(),
     };
+
+    #[cfg(unix)]
+    inspect_process_witnesses(run_root, &mut diagnostic);
 
     let intent = match read_signed_intent(run_root) {
         Ok(intent) => intent,
@@ -109,27 +131,52 @@ pub fn diagnose_recovery(
         }
     };
     let intent_pending = intent.as_ref().is_some_and(|intent| {
-        matches!(
-            intent.status,
-            SignedIntentStatus::Prepared
-                | SignedIntentStatus::Queued
-                | SignedIntentStatus::RecoveryRequired
-        )
+        intent.requires_recovery()
+            || matches!(
+                intent.status,
+                SignedIntentStatus::Prepared | SignedIntentStatus::Queued
+            )
     });
     let release_pending = transaction
         .as_ref()
         .is_some_and(|transaction| !transaction.phase.terminal());
     diagnostic.recovery_required |= intent_pending || release_pending;
 
+    // A persisted lease is evidence of unresolved process identity, not proof
+    // of liveness. Preserve the diagnostic's existing terminal/unsigned rules
+    // by observing it only while a signed transition remains unresolved.
+    let process_lease_present = if intent_pending {
+        match read_lease(run_root) {
+            Ok(lease) => lease.is_some(),
+            Err(_) => {
+                push_blocker(
+                    &mut diagnostic,
+                    RecoveryBlockerKind::DurabilityFailure,
+                    "the process lease cannot be read and decoded",
+                    RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+                );
+                diagnostic.recovery_required = true;
+                false
+            }
+        }
+    } else {
+        false
+    };
+
     if let Some(intent) = intent.as_ref() {
         diagnostic.agent_id = Some(intent.agent_id.clone());
         diagnostic.intent_status = Some(intent.status);
         diagnostic.intent_sha256 = Some(intent.intent_sha256.clone());
-        if context.live_process_present && intent_pending {
+        if (context.live_process_present || process_lease_present) && intent_pending {
+            let detail = if context.live_process_present {
+                "a live process still overlaps an unresolved signed transition"
+            } else {
+                "a durable process lease overlaps an unresolved signed transition; exact process liveness is unproven"
+            };
             push_blocker(
                 &mut diagnostic,
                 RecoveryBlockerKind::ProcessAmbiguity,
-                "a live process still overlaps an unresolved signed transition",
+                detail,
                 RecoveryOperatorAction::FenceExactProcessAndObserveExit,
             );
         }
@@ -243,6 +290,106 @@ pub fn diagnose_recovery(
     diagnostic
 }
 
+#[cfg(unix)]
+type ProcessWitnessObservation = (&'static str, String, bool);
+
+#[cfg(unix)]
+fn inspect_process_witnesses(run_root: &Path, diagnostic: &mut RecoveryDiagnostic) {
+    let launch = crate::process_launch_witness::read(run_root).and_then(|record| {
+        let Some(record) = record else {
+            return Ok(None);
+        };
+        let completed =
+            record.completed() && (!record.has_recovery_fence() || read_lease(run_root)?.is_none());
+        Ok(Some((
+            record.phase_label(),
+            record.record_sha256().to_owned(),
+            completed,
+        )))
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "main launch", launch)
+    {
+        diagnostic.process_launch_witness_phase = Some(phase);
+        diagnostic.process_launch_witness_sha256 = Some(digest);
+    }
+    let exit = crate::process_exit_witness::read(run_root).map(|record| {
+        record.map(|record| {
+            (
+                record.phase_label(),
+                record.record_sha256().to_owned(),
+                record.completed(),
+            )
+        })
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "observed exit", exit)
+    {
+        diagnostic.process_exit_witness_phase = Some(phase);
+        diagnostic.process_exit_witness_sha256 = Some(digest);
+    }
+    let absence = crate::process_absence_witness::read(run_root).map(|record| {
+        record.map(|record| {
+            (
+                record.phase_label(),
+                record.record_sha256().to_owned(),
+                record.completed(),
+            )
+        })
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "observed absence", absence)
+    {
+        diagnostic.process_absence_witness_phase = Some(phase);
+        diagnostic.process_absence_witness_sha256 = Some(digest);
+    }
+}
+
+#[cfg(unix)]
+fn inspect_process_witness(
+    diagnostic: &mut RecoveryDiagnostic,
+    label: &str,
+    observation: Result<Option<ProcessWitnessObservation>, crate::SupervisorError>,
+) -> Option<(String, Sha256Digest)> {
+    let (phase, raw_digest, completed) = match observation {
+        Ok(Some(observation)) => observation,
+        Ok(None) => return None,
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                &format!("the {label} witness cannot be read and validated"),
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+            return None;
+        }
+    };
+    let digest = match serde_json::from_value(serde_json::Value::String(raw_digest)) {
+        Ok(digest) => digest,
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                &format!("the {label} witness digest is invalid"),
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+            return None;
+        }
+    };
+    if !completed {
+        diagnostic.recovery_required = true;
+        push_blocker(
+            diagnostic,
+            RecoveryBlockerKind::ProcessAmbiguity,
+            &format!("the exact {label} witness has not reached durable completion"),
+            RecoveryOperatorAction::FenceExactProcessAndObserveExit,
+        );
+    }
+    Some((phase.to_owned(), digest))
+}
+
 fn push_blocker(
     diagnostic: &mut RecoveryDiagnostic,
     kind: RecoveryBlockerKind,
@@ -275,7 +422,9 @@ mod tests {
     use crate::release_transaction::write_release_transaction;
     use crate::signed_intent::write_intent;
 
-    fn unresolved_state(run_root: &Path) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
+    pub(super) fn unresolved_state(
+        run_root: &Path,
+    ) -> (SignedSupervisorIntent, DurableReleaseTransaction) {
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixed agent");
         let intent = SignedSupervisorIntent::new(
             Sha256Digest::for_bytes(b"grant"),
@@ -283,9 +432,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            3,
-            7,
-            11,
+            /*expected_control_revision*/ 3,
+            /*expected_lifecycle_generation*/ 7,
+            /*authority_epoch*/ 11,
             SignedIntentStatus::RecoveryRequired,
         )
         .expect("intent");
@@ -295,10 +444,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("transaction")
         .with_authority(intent.grant_sha256.clone(), intent.authority_epoch)
@@ -369,10 +518,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("unsigned transaction")
         .with_phase(ReleaseTransactionPhase::RecoveryRequired)
@@ -391,3 +540,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "recovery_diagnostic_lease_tests.rs"]
+mod lease_tests;

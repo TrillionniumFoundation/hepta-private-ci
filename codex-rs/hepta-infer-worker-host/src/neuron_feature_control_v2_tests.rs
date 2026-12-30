@@ -124,14 +124,25 @@ impl Fixture {
         .expect("fixture verifier")
     }
 
-    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
-        let file = OpenOptions::new()
+    fn metrics_file(&self) -> fs::File {
+        OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file");
+            .expect("metrics file")
+    }
+
+    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        self.worker_from_file(authority, self.metrics_file())
+    }
+
+    fn worker_from_file(
+        &self,
+        authority: &FinalUseAuthority,
+        file: fs::File,
+    ) -> NeuronMicrobatchWorkerV1 {
         NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
@@ -233,7 +244,7 @@ enum Fault {
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(fs::File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -268,12 +279,15 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(file) => {
+                use std::io::Seek;
+                use std::io::SeekFrom;
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
+                // The fixture cloned this exact open-file object before moving
+                // the original into the writer. Its cursor is shared; append at
+                // EOF once, then the writer's length check observes the same tail.
+                let mut file = file;
+                file.seek(SeekFrom::End(0)).expect("fixture metrics tail");
                 file.write_all(&[0]).expect("partial trailing frame");
                 file.sync_all().expect("sync fixture tail");
             }
@@ -319,10 +333,10 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
     drop(authority);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
@@ -342,6 +356,8 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes
@@ -353,3 +369,69 @@ mod failure;
 
 #[path = "neuron_feature_sequence_integration_tests.rs"]
 mod sequence_integration;
+
+#[path = "neuron_feature_control_v2_execution_tests.rs"]
+mod execution;
+
+#[track_caller]
+fn require_step<T, E: std::fmt::Debug>(result: Result<T, E>, label: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{label}: {error:?}"),
+    }
+}
+
+fn recover_after_two_clean_reopens<B: NeuronFeatureBackendV2>(
+    fixture: &Fixture,
+    backend: &mut B,
+) -> NeuronFeatureReceiptV1 {
+    let read_closed_journals = || {
+        let capture = |name| require_step(fs::read(fixture.root.path().join(name)), name);
+        (capture("control"), capture("metrics"))
+    };
+    let (original, receipt) = {
+        let authority = fixture.authority();
+        let mut worker = fixture.worker(&authority);
+        let mut control = fixture.control();
+        fixture.assign(&mut control);
+        let owner = control.get("request").cloned();
+        let signed = fixture.signed(fixture.plan.final_use_binding());
+        let result = require_step(
+            fixture.run(&mut control, &mut worker, backend, &signed),
+            "completed feature",
+        );
+        assert_eq!(control.get("request").cloned(), owner);
+        assert_eq!(worker.metrics.recorded_sequence(), 2);
+        assert!(!result.authority.grants_any());
+        (owner, result)
+    };
+
+    let committed = read_closed_journals();
+    assert!(!committed.0.is_empty());
+    assert!(!committed.1.is_empty());
+    for _ in 0..2 {
+        {
+            let authority = fixture.authority();
+            let worker = fixture.worker(&authority);
+            let control = fixture.control();
+            let recovered = require_step(
+                recover_neuron_feature_v2(&control, &worker, &fixture.plan),
+                "joint receipt",
+            );
+            assert_eq!(recovered.as_ref(), Some(&receipt));
+            assert_eq!(worker.metrics.recorded_sequence(), 2);
+            assert_eq!(control.get("request").cloned(), original);
+        }
+        assert_eq!(read_closed_journals(), committed);
+    }
+    receipt
+}
+
+#[test]
+fn matrix_receipt_and_metrics_survive_two_clean_reopens() {
+    let fixture = Fixture::new();
+    let mut backend = MatrixBackend::default();
+    let receipt = recover_after_two_clean_reopens(&fixture, &mut backend);
+    assert_eq!(backend.calls, 1);
+    assert_eq!(receipt.drive_q24, vec![3 * Q / 4, -3 * Q / 4]);
+}

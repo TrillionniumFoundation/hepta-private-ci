@@ -66,7 +66,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             .iter()
             .map(|v| v.parse())
             .collect::<Result<_, _>>()?;
-        let (control, _) = WorkControlV1::new(2_000, 2_000_000)?;
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
+        )?;
         let result = improve_stationary_policy_interval_controlled_v1(
             &model,
             &policy,

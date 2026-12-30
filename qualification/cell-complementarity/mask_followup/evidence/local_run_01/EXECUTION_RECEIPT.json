@@ -1,0 +1,26 @@
+{
+  "commands": {
+    "confirmation": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -u qualification/cell-complementarity/mask_followup/run_mask.py confirm --source-root /workspace/scratch/dbbcea0714cb/cell-joint-source-b983/scripts --output /tmp/hepta-cell-dbbcea/mask-confirmation-001",
+    "prepare": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -u qualification/cell-complementarity/mask_followup/run_mask.py prepare --source-root /workspace/scratch/dbbcea0714cb/cell-joint-source-b983/scripts --output /tmp/hepta-cell-dbbcea/mask-confirmation-001 --protocol-commit 3467bd04764b03b64e6d7519b4f444cd2850c0ce"
+  },
+  "confirm": {
+    "process_cpu_seconds": 61.751745255,
+    "wall_seconds": 62.31219934100045
+  },
+  "energy_joules": null,
+  "execution": "local CPU with one BLAS thread; shared machine, no cloud execution claim",
+  "models_frozen_sha256": "3fe259006282c7a19410222774ed6dbea7a6ed18f4f66ebe83dcd67d8d415809",
+  "numpy": "2.3.5",
+  "observed_exit_codes": {
+    "confirmation": 0,
+    "prepare": 0
+  },
+  "prepare": {
+    "process_cpu_seconds": 206.225416251,
+    "wall_seconds": 243.18618461099868
+  },
+  "protocol_commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce",
+  "protocol_sha256": "ded910e0e0a1f0b2aad34cd7a164802754dbc4ac903fd2e6574c5013db1a81d8",
+  "python": "3.12.16",
+  "scope": "paired training, artifact I/O and evaluation; not twenty hours of operation or end-to-end RSI"
+}

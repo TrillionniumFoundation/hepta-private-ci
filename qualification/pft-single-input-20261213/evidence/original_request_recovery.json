@@ -1,0 +1,220 @@
+{
+  "schema": "hepta-pft-original-request-recovery-v3",
+  "prepared_at_utc": "2026-12-14T06:57:21.632963+00:00",
+  "new_h_calls_paused": false,
+  "r2": {
+    "request_id": "pft-static-head-20261213-91d79-v1",
+    "provider": "kaggle",
+    "provider_request_id": "hc-a438ae9024a7f03cdc3b29f56c3da56680baf948",
+    "source_sha256": "e0efe221868e860e5658c0889d0d30ef6009f3cafc59365c760a7be17d351488",
+    "source_bytes": 1229951,
+    "plan_job": "1a27306b184-10ced-16898",
+    "execute_job": "1a2730757fe-10ced-168a5",
+    "last_completed_inspect_job": "1a27312e0e8-10ced-169cd",
+    "state": "RETIRED_REMOTE_ABSENT",
+    "original_submit_at": "2026-12-14T05:29:54.463672+00:00",
+    "submission_state": "UNKNOWN",
+    "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+    "error": {
+      "http_status": 400,
+      "api_error_status": "INVALID_ARGUMENT",
+      "remote_effect_unknown": true
+    },
+    "allowed_official_observations": [
+      "hepta-compute inspect using original request_id",
+      "hepta-compute collect using original request_id; no effect replay",
+      "adapter original-key read-only resume/inspection through the existing router"
+    ],
+    "earliest_reservation_retirement_utc": "2026-12-14T07:09:54.463672+00:00",
+    "retirement_conditions": [
+      "Original submit effect age >= timeout2400 +3600 seconds; all effects age >=3600 seconds",
+      "Verified original account identity and scoped original source/time-limit binding",
+      "Fresh <=60s exact session typed_not_found and authorized notebook absence class",
+      "Complete owner inventory, all pages, no collision"
+    ],
+    "retirement_semantics": "Current reservation may be retired only with existing official evidence; execution_history remains historical_effect_unchanged. This is not a proof that the original scientific execution never happened.",
+    "resubmission_authorized": false,
+    "reservation_retirement": {
+      "at": "2026-12-14T07:33:02.388481+00:00",
+      "evidence": {
+        "execution_history": "historical_effect_unchanged",
+        "inventory": {
+          "all_pages_completed": true,
+          "atomic_remote_create": false,
+          "collision_found": false,
+          "method": "ListKernels.PROFILE",
+          "notebooks_seen": 100,
+          "pages": 1,
+          "pages_sha256": "110a1986c35f5aaaf0fe8bae11549c48a4b2128baa0f6c31fc066e5e9a98172e",
+          "redacted_notebooks": 0,
+          "target_checked": true
+        },
+        "method": "kaggle_exact_session_not_found",
+        "notebook_lookup": "masked_with_original_validation_rejection",
+        "observed_at": "2026-12-14T07:33:02.337887+00:00"
+      },
+      "original_request_must_not_be_replayed": true,
+      "prior_state": "RECONCILIATION_REQUIRED",
+      "remote_mutation_performed": false,
+      "schema": "hepta-compute-reservation-retirement-v1"
+    },
+    "latest_official_collection_job": "1a27377d008-10ced-172ba",
+    "scientific_outputs_collected": false,
+    "original_submit_history_still_unknown": true
+  },
+  "r3": {
+    "request_id": "pft-token-field-20261213-91d79-v1",
+    "provider": "colab",
+    "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
+    "source_sha256": "f517783c5623fdb69da7b586044e41930f1d8874eb2ef5d2b5955fa97011e6e1",
+    "source_bytes": 8139,
+    "plan_job": "1a27311ebf2-10ced-169bf",
+    "execute_job": "1a27313e292-10ced-169e8",
+    "last_completed_inspect_job": "1a273e3dbc7-10ced-17c10",
+    "state": "RECONCILIATION_REQUIRED",
+    "allocation_confirmed": true,
+    "binding_confirmed": true,
+    "submit_local": {
+      "at": "2026-12-14T05:44:18.631411+00:00",
+      "status": "unknown",
+      "error_code": "DISPATCH_LEDGER_INVALID"
+    },
+    "run_effect_present": false,
+    "adapter_job_id": null,
+    "release_acknowledged": false,
+    "cleanup_job": "1a273279b0a-10ced-16b95",
+    "cleanup_error": "FIXED_RUNTIME_NOT_FOUND",
+    "allowed_official_observations": [
+      "Original-key inspect-key --key via original configured account and provisioning key",
+      "Original request inspect/collect through existing router without replay",
+      "Exact original management key reconciliation as an observation"
+    ],
+    "existing_recovery_gap": "close_unstarted first requires original bound endpoint in current inventory. Existing colab_evidence retirement accepts neither submit_local unknown with no adapter_job_id nor a later absent-key lookup, so no currently observed official path completes cleanup for this state.",
+    "resubmission_authorized": false,
+    "historical_official_key_probe": {
+      "job": "1a27332af93-10ced-16cd5",
+      "found": false,
+      "absence_verified": true,
+      "ledger_present": true,
+      "exact_key_matches": true,
+      "qualification": "Historical successful CLI observation, valid at its own timestamp only. A later stronger binding probe was blocked and does not establish fresh absence."
+    },
+    "historical_inventory": {
+      "observed_at": "2026-12-14T06:13:04.341694+00:00",
+      "assignment_count": 0,
+      "inventory_consistent": true,
+      "original_endpoint_present": false
+    },
+    "latest_observation": {
+      "official_inspect": {
+        "job": "1a273e3dbc7-10ced-17c10",
+        "observed_at_utc": "2026-12-14T09:30:50.313172+00:00",
+        "returncode": 2,
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "resubmitted": false
+      },
+      "isolated_guard": {
+        "job": "1a273e0d6db-10ced-17bc2",
+        "observed_at_utc": "2026-12-14T09:27:26.870314+00:00",
+        "currently_configured_accounts_checked": 3,
+        "valid_current_ledgers_without_original_key": 3,
+        "original_account_mapping_claimed": false,
+        "historical_nonexecution_proven": false
+      },
+      "official_readiness": {
+        "observed_at_utc": "2026-12-14T09:30:58.940604+00:00",
+        "kaggle_accounts_ready": 3,
+        "colab_accounts_ready": 3,
+        "colab_active_runtime_count_each": 0,
+        "allocation_confirmed": false
+      },
+      "release_acknowledged": false,
+      "scientific_outputs_collected": false
+    },
+    "latest_observation_job": "1a273e3dbc7-10ced-17c10",
+    "prior_observation_0737": {
+      "schema": "hepta-pft-r3-original-identity-observation-v1",
+      "request_id": "pft-token-field-20261213-91d79-v1",
+      "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
+      "read_only": true,
+      "configuration_modified": false,
+      "submission_replayed": false,
+      "binding": {
+        "source_sha256": "f517783c5623fdb69da7b586044e41930f1d8874eb2ef5d2b5955fa97011e6e1",
+        "dispatcher_sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+        "launcher_sha256": "86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8"
+      },
+      "local_ledger": {
+        "returncode": 2,
+        "started_at": "2026-12-14T07:35:57.684200+00:00",
+        "observed_at": "2026-12-14T07:36:30.634947+00:00",
+        "status": "blocked",
+        "error_code": "DISPATCH_LEDGER_INVALID",
+        "original_key_matches": null,
+        "profile_matches_original_bind": null,
+        "scope": "original_configured_account_and_provision_key",
+        "identity_fields_returned": false,
+        "binding_verification_status": "not_observed_due_to_dispatch_error"
+      },
+      "current_inventory": {
+        "returncode": 3,
+        "started_at": "2026-12-14T07:36:30.634975+00:00",
+        "observed_at": "2026-12-14T07:36:45.775146+00:00",
+        "provider_observed_at": null,
+        "inventory_consistent": false,
+        "assignment_count": null,
+        "owned_endpoint_present": null
+      },
+      "router_observation": {
+        "returncode": 2,
+        "started_at": "2026-12-14T07:36:45.775170+00:00",
+        "observed_at": "2026-12-14T07:36:46.733945+00:00",
+        "run_effect_present": false,
+        "close_unstarted_effect_present": false,
+        "original_request_matches": null,
+        "error": {
+          "code": "AUTH_KEYRING_LOCKED"
+        }
+      },
+      "release_acknowledged": false,
+      "scientific_outputs_collected": false,
+      "qualifications": [
+        "Fresh local ledger absence and current provider allocation absence are distinct from a release acknowledgement.",
+        "This observation does not overwrite the original unknown submit effect or create a retry under another identity.",
+        "No fresh local-absence or inventory-absence claim is made by this failed observation; earlier successful observations retain only their own timestamps."
+      ]
+    },
+    "prior_observation_job_0737": "1a2737ab7f8-10ced-17308"
+  },
+  "qualification": [
+    "No unknown cloud effect was replayed, relabeled as absent, or replaced by a new request.",
+    "Diagnostic and current-absence proposals are isolated and do not restore either original request.",
+    "The original exact-Python diagnostic job has been collected. The original binding observer remains launch_unknown; a separately timestamped read-only observation of the same scientific request returned dispatch/authentication errors."
+  ],
+  "updated_at_utc": "2026-12-14T09:41:35.025451+00:00",
+  "original_observation_jobs": [
+    {
+      "job_id": "1a27338c53e-10ced-16d59",
+      "role": "Exact installed Python3.14 isolated dispatcher diagnostic tests",
+      "idempotency_key": "pft-ledger-diagnostics-20261214-91d79-v1-isolated-tests",
+      "launch_observed": true,
+      "completion_observed": true,
+      "timeout_seconds": 90,
+      "returncode": 0,
+      "tests_passed": 12,
+      "python": "3.14.4",
+      "seconds": 4.108
+    },
+    {
+      "job_id": "1a2733a643f-10ced-16d7b",
+      "role": "Original R3 key/profile/source/dispatcher + current inventory + router observation",
+      "idempotency_key": "pft-token-field-20261213-91d79-v1-original-identity-observation-0619",
+      "launch_observed": false,
+      "completion_observed": false,
+      "timeout_seconds": 280,
+      "launch_state": "launch_unknown",
+      "latest_status_error": "original remote job directory missing; INVALID_ARGUMENT",
+      "execution_proven_absent": false
+    }
+  ]
+}

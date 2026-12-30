@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used)]
 use anyhow::Context;
 use codex_core::config::ConfigBuilder;
-use codex_core::init_state_db;
+use codex_core::init_state_db_bound;
 use codex_protocol::ThreadId;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
@@ -253,14 +253,14 @@ async fn exec_resume_last_repairs_rollout_missing_from_state_db() -> anyhow::Res
     let server = MockServer::start().await;
     let response_mock = mount_exec_responses(&server, /*count*/ 2).await;
     let repo_root = exec_repo_root()?;
-    let config = ConfigBuilder::default()
+    let mut config = ConfigBuilder::default()
         .codex_home(test.home_path().to_path_buf())
         .build()
         .await?;
     // Complete startup backfill before the rollout exists. The first process
     // uses another private SQLite owner, leaving this index genuinely absent
     // rather than permanently sealing the thread with delete_thread().
-    let state_db = init_state_db(&config)
+    let state_db = init_state_db_bound(&mut config)
         .await
         .expect("state DB should initialize");
     state_db
@@ -322,11 +322,11 @@ async fn exec_resume_last_trusts_usable_state_db_candidate() -> anyhow::Result<(
     let _response_mock = mount_exec_responses(&server, /*count*/ 3).await;
     let repo_root = exec_repo_root()?;
     let sessions_dir = test.home_path().join("sessions");
-    let config = ConfigBuilder::default()
+    let mut config = ConfigBuilder::default()
         .codex_home(test.home_path().to_path_buf())
         .build()
         .await?;
-    let state_db = init_state_db(&config)
+    let state_db = init_state_db_bound(&mut config)
         .await
         .expect("state DB should initialize");
     state_db
@@ -416,11 +416,11 @@ async fn exec_resume_rejects_hard_deleted_thread_with_retained_rollout() -> anyh
         .expect("retained rollout after first run");
     let original_rollout = std::fs::read(&path)?;
     let thread_id = ThreadId::from_string(&extract_conversation_id(&path))?;
-    let config = ConfigBuilder::default()
+    let mut config = ConfigBuilder::default()
         .codex_home(test.home_path().to_path_buf())
         .build()
         .await?;
-    let state_db = init_state_db(&config)
+    let state_db = init_state_db_bound(&mut config)
         .await
         .expect("state DB should initialize");
     assert_eq!(state_db.delete_thread(thread_id).await?, 1);
@@ -490,11 +490,11 @@ async fn exec_resume_last_skips_mismatched_state_db_candidate() -> anyhow::Resul
         .expect("no mismatched session file after second run");
     let newer_thread_id = ThreadId::from_string(&extract_conversation_id(&newer_path))?;
 
-    let config = ConfigBuilder::default()
+    let mut config = ConfigBuilder::default()
         .codex_home(test.home_path().to_path_buf())
         .build()
         .await?;
-    let state_db = init_state_db(&config)
+    let state_db = init_state_db_bound(&mut config)
         .await
         .expect("state DB should initialize");
     let mut mismatched = state_db
@@ -576,17 +576,34 @@ async fn exec_resume_last_accepts_prompt_after_flag_in_json_mode() -> anyhow::Re
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<()> {
+    let test_started = std::time::Instant::now();
+    let record_phase = |phase: &str| {
+        eprintln!(
+            "resume_cwd_filter phase={phase} cumulative_ms={}",
+            test_started.elapsed().as_millis()
+        );
+    };
+    record_phase("test_body_start");
     skip_if_no_network!(Ok(()));
 
+    record_phase("fixture_setup_start");
     let test = test_codex_exec();
+    record_phase("fixture_setup_end");
+    record_phase("mock_server_start");
     let server = MockServer::start().await;
-    let _response_mock = mount_exec_responses(&server, /*count*/ 5).await;
+    record_phase("mock_server_ready");
+    record_phase("response_mock_mount_start");
+    let response_mock = mount_exec_responses(&server, /*count*/ 5).await;
+    record_phase("response_mock_mount_end");
 
+    record_phase("cwd_dirs_create_start");
     let dir_a = TempDir::new()?;
     let dir_b = TempDir::new()?;
+    record_phase("cwd_dirs_create_end");
 
     let marker_a = format!("resume-cwd-a-{}", Uuid::new_v4());
     let prompt_a = format!("echo {marker_a}");
+    record_phase("create_a_start");
     test.cmd_with_server(&server)
         .arg("--skip-git-repo-check")
         .arg("-C")
@@ -594,9 +611,11 @@ async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<(
         .arg(&prompt_a)
         .assert()
         .success();
+    record_phase("create_a_end");
 
     let marker_b = format!("resume-cwd-b-{}", Uuid::new_v4());
     let prompt_b = format!("echo {marker_b}");
+    record_phase("create_b_start");
     test.cmd_with_server(&server)
         .arg("--skip-git-repo-check")
         .arg("-C")
@@ -604,21 +623,31 @@ async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<(
         .arg(&prompt_b)
         .assert()
         .success();
+    record_phase("create_b_end");
 
     let sessions_dir = test.home_path().join("sessions");
+    record_phase("find_marker_a_start");
     find_session_file_containing_marker(&sessions_dir, &marker_a)
         .expect("no session file found for marker_a");
+    record_phase("find_marker_a_end");
+    record_phase("find_marker_b_start");
     let path_b = find_session_file_containing_marker(&sessions_dir, &marker_b)
         .expect("no session file found for marker_b");
+    record_phase("find_marker_b_end");
 
     // `updated_at` is second-granularity, so ensure the touch lands in a later second
     // than the initial session creation on fast CI (especially Windows).
+    record_phase("sleep_before_touch_b_start");
     std::thread::sleep(std::time::Duration::from_millis(1100));
+    record_phase("sleep_before_touch_b_end");
 
     // Make thread B deterministically newest according to rollout metadata.
+    record_phase("read_session_id_b_start");
     let session_id_b = extract_conversation_id(&path_b);
+    record_phase("read_session_id_b_end");
     let marker_b_touch = format!("resume-cwd-b-touch-{}", Uuid::new_v4());
     let prompt_b_touch = format!("echo {marker_b_touch}");
+    record_phase("touch_b_start");
     test.cmd_with_server(&server)
         .arg("--skip-git-repo-check")
         .arg("-C")
@@ -628,14 +657,18 @@ async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<(
         .arg(&prompt_b_touch)
         .assert()
         .success();
+    record_phase("touch_b_end");
 
     // `resume --last` sorts by `updated_at`, which is second-granularity. Sleep so
     // the upcoming `resume --last --all` write lands in a later second and becomes
     // deterministically newest (instead of tying and falling back to UUID order).
+    record_phase("sleep_before_resume_all_start");
     std::thread::sleep(std::time::Duration::from_millis(1100));
+    record_phase("sleep_before_resume_all_end");
 
     let marker_b2 = format!("resume-cwd-b-2-{}", Uuid::new_v4());
     let prompt_b2 = format!("echo {marker_b2}");
+    record_phase("resume_all_start");
     test.cmd_with_server(&server)
         .arg("--skip-git-repo-check")
         .arg("-C")
@@ -646,16 +679,22 @@ async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<(
         .arg(&prompt_b2)
         .assert()
         .success();
+    record_phase("resume_all_end");
 
+    record_phase("find_marker_b2_start");
     let resumed_path_all = find_session_file_containing_marker(&sessions_dir, &marker_b2)
         .expect("no resumed session file containing marker_b2");
+    record_phase("find_marker_b2_end");
+    record_phase("assert_resume_all_start");
     assert_eq!(
         resumed_path_all, path_b,
         "resume --last --all should pick newest session"
     );
+    record_phase("assert_resume_all_end");
 
     let marker_a2 = format!("resume-cwd-a-2-{}", Uuid::new_v4());
     let prompt_a2 = format!("echo {marker_a2}");
+    record_phase("resume_cwd_start");
     test.cmd_with_server(&server)
         .arg("--skip-git-repo-check")
         .arg("-C")
@@ -665,16 +704,38 @@ async fn exec_resume_last_respects_cwd_filter_and_all_flag() -> anyhow::Result<(
         .arg(&prompt_a2)
         .assert()
         .success();
+    record_phase("resume_cwd_end");
 
+    record_phase("find_marker_a2_start");
     let resumed_path_cwd = find_session_file_containing_marker(&sessions_dir, &marker_a2)
         .expect("no resumed session file containing marker_a2");
+    record_phase("find_marker_a2_end");
     // The `--all` resume above appends a new turn to `path_b` while running from `dir_a`, so the
     // session's latest cwd now matches `dir_a`. A subsequent `resume --last` should therefore pick
     // the newest matching session (`path_b`).
+    record_phase("assert_resume_cwd_start");
     assert_eq!(
         resumed_path_cwd, path_b,
         "resume --last should prefer sessions whose latest turn context matches the current cwd"
     );
+    record_phase("assert_resume_cwd_end");
+
+    record_phase("drop_dir_b_start");
+    drop(dir_b);
+    record_phase("drop_dir_b_end");
+    record_phase("drop_dir_a_start");
+    drop(dir_a);
+    record_phase("drop_dir_a_end");
+    record_phase("drop_response_mock_start");
+    drop(response_mock);
+    record_phase("drop_response_mock_end");
+    record_phase("drop_server_start");
+    drop(server);
+    record_phase("drop_server_end");
+    record_phase("drop_fixture_start");
+    drop(test);
+    record_phase("drop_fixture_end");
+    record_phase("test_body_end");
 
     Ok(())
 }
@@ -1065,11 +1126,11 @@ async fn exec_fork_creates_distinct_threads_with_and_without_a_prompt() -> anyho
     assert_eq!(response_mock.requests().len(), 1);
 
     let source_name = format!("fork-named-{}", Uuid::new_v4());
-    let config = ConfigBuilder::default()
+    let mut config = ConfigBuilder::default()
         .codex_home(test.home_path().to_path_buf())
         .build()
         .await?;
-    let state_db = init_state_db(&config)
+    let state_db = init_state_db_bound(&mut config)
         .await
         .expect("state DB should initialize");
     assert!(

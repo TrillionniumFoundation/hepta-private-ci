@@ -25,6 +25,8 @@ use super::NeuronFeatureRequest;
 use super::NeuronSharedFeatureBatchDriverV2;
 use super::SharedNeuronFeatureRequestV2;
 use super::WorkerRequest;
+use super::dynamic_gate::DynamicGateArtifactV3;
+use super::dynamic_gate::DynamicGateCandidateV3;
 use super::validate_manifest;
 
 const Q24: i64 = 1 << 24;
@@ -64,6 +66,7 @@ struct GatedHeadArtifactV2 {
 pub struct GatedHeadCpuDriverV2 {
     selected_manifest: ModelManifest,
     heads: BTreeMap<String, GatedHeadArtifactV2>,
+    dynamic_heads: BTreeMap<String, DynamicGateArtifactV3>,
     registered_cells: BTreeSet<String>,
     loaded: bool,
     sealed: bool,
@@ -77,6 +80,7 @@ impl GatedHeadCpuDriverV2 {
         Ok(Self {
             selected_manifest,
             heads: BTreeMap::new(),
+            dynamic_heads: BTreeMap::new(),
             registered_cells: BTreeSet::new(),
             loaded: false,
             sealed: false,
@@ -91,7 +95,7 @@ impl GatedHeadCpuDriverV2 {
         if self.sealed {
             return Err(Error::ActiveRequests);
         }
-        if self.heads.len() >= MAX_REGISTERED_HEADS {
+        if self.heads.len() + self.dynamic_heads.len() >= MAX_REGISTERED_HEADS {
             return Err(Error::ModelCapacity);
         }
         validate_candidate(&candidate)?;
@@ -111,7 +115,7 @@ impl GatedHeadCpuDriverV2 {
             return Err(Error::ModelCapacity);
         }
         let head_digest = candidate_digest(&candidate);
-        if self.heads.contains_key(&head_digest) {
+        if self.heads.contains_key(&head_digest) || self.dynamic_heads.contains_key(&head_digest) {
             return Err(Error::ModelAlreadyLoaded);
         }
         self.registered_cells
@@ -127,8 +131,76 @@ impl GatedHeadCpuDriverV2 {
         Ok(head_digest)
     }
 
+    /// Register a separately trained, frozen dynamic gate. This does not update
+    /// a serving Head in-place; loading seals the complete catalog and digest.
+    pub fn register_dynamic_head(
+        &mut self,
+        candidate: DynamicGateCandidateV3,
+    ) -> Result<String, Error> {
+        if self.sealed {
+            return Err(Error::ActiveRequests);
+        }
+        if self.heads.len() + self.dynamic_heads.len() >= MAX_REGISTERED_HEADS {
+            return Err(Error::ModelCapacity);
+        }
+        let head = DynamicGateArtifactV3::new(candidate)?;
+        if self
+            .registered_cells
+            .contains(&head.candidate.cell_identity)
+        {
+            return Err(Error::ModelAlreadyLoaded);
+        }
+        let bytes = head.tensor_bytes()?;
+        let total = self
+            .tensor_bytes
+            .checked_add(bytes)
+            .ok_or(Error::ArithmeticOverflow)?;
+        if total > MAX_TENSOR_BYTES {
+            return Err(Error::ModelCapacity);
+        }
+        let digest = head.digest().to_string();
+        if self.heads.contains_key(&digest) || self.dynamic_heads.contains_key(&digest) {
+            return Err(Error::ModelAlreadyLoaded);
+        }
+        self.registered_cells
+            .insert(head.candidate.cell_identity.clone());
+        self.dynamic_heads.insert(digest.clone(), head);
+        self.tensor_bytes = total;
+        Ok(digest)
+    }
+
     pub fn parameter_bytes(&self) -> usize {
         self.tensor_bytes
+    }
+
+    /// Report temporary Q24 tensors actually allocated by a dynamic Head,
+    /// not just the input and two outputs of the older static reference.
+    fn transient_bytes_for_head(
+        &self,
+        digest: &str,
+        input_width: usize,
+        output_width: usize,
+    ) -> Result<u64, Error> {
+        let base = transient_dimensions_bytes(input_width, output_width)?;
+        let Some(head) = self.dynamic_heads.get(digest) else {
+            return Ok(base);
+        };
+        let extra_values = head
+            .candidate
+            .rank
+            .checked_mul(/*rhs*/ 2)
+            .and_then(|ranks| {
+                head.candidate
+                    .groups
+                    .checked_mul(/*rhs*/ 2)
+                    .and_then(|groups| ranks.checked_add(groups))
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
+        let extra_bytes = extra_values
+            .checked_mul(std::mem::size_of::<i64>())
+            .ok_or(Error::ArithmeticOverflow)?;
+        base.checked_add(u64::try_from(extra_bytes).map_err(|_| Error::ArithmeticOverflow)?)
+            .ok_or(Error::ArithmeticOverflow)
     }
 
     /// Calculate an exact bundle identity from the admitted immutable tensors,
@@ -153,6 +225,26 @@ impl GatedHeadCpuDriverV2 {
         {
             return Err(Error::ModelAlreadyLoaded);
         }
+        Ok(catalog_digest_sorted(&digests))
+    }
+
+    /// Computes the selected dynamic catalog identity without loading or admitting it.
+    pub fn catalog_digest_for_dynamic(
+        candidates: &[DynamicGateCandidateV3],
+    ) -> Result<String, Error> {
+        if candidates.is_empty() || candidates.len() > MAX_REGISTERED_HEADS {
+            return Err(Error::ModelCapacity);
+        }
+        let mut digests = Vec::with_capacity(candidates.len());
+        let mut cells = std::collections::BTreeSet::new();
+        for candidate in candidates {
+            let head = DynamicGateArtifactV3::new(candidate.clone())?;
+            if !cells.insert(candidate.cell_identity.as_str()) {
+                return Err(Error::ModelAlreadyLoaded);
+            }
+            digests.push(head.digest().to_string());
+        }
+        digests.sort();
         Ok(catalog_digest_sorted(&digests))
     }
 
@@ -187,6 +279,12 @@ impl GatedHeadCpuDriverV2 {
         output_width: usize,
         cell_id: Option<&str>,
     ) -> Result<(Vec<i64>, Vec<i64>), Error> {
+        if let Some(head) = self.dynamic_heads.get(head_digest) {
+            // Legacy V1 has no authenticated Cell identity. Dynamic Heads
+            // therefore require the V2 Cell-scoped owner-private path.
+            let cell_id = cell_id.ok_or(Error::FeatureContract)?;
+            return head.compute(encoder_digest, cell_id, features_q24, output_width);
+        }
         let head = self.heads.get(head_digest).ok_or(Error::ModelNotLoaded)?;
         let candidate = &head.candidate;
         if head.head_digest != head_digest
@@ -226,11 +324,17 @@ impl ModelDriver for GatedHeadCpuDriverV2 {
         manifest: &ModelManifest,
         remaining_memory_bytes: u64,
     ) -> Result<DriverModelHandle, Error> {
-        let selected_catalog =
-            catalog_digest_sorted(&self.heads.keys().cloned().collect::<Vec<_>>());
+        let mut digests: Vec<_> = self
+            .heads
+            .keys()
+            .chain(self.dynamic_heads.keys())
+            .cloned()
+            .collect();
+        digests.sort();
+        let selected_catalog = catalog_digest_sorted(&digests);
         if *manifest != self.selected_manifest
             || self.loaded
-            || self.heads.is_empty()
+            || (self.heads.is_empty() && self.dynamic_heads.is_empty())
             || selected_catalog != manifest.weights_digest
         {
             return Err(Error::ModelMismatch);
@@ -350,6 +454,7 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
         if requests.is_empty() || requests.len() > 32 {
             return Err(Error::RequestCapacity);
         }
+        super::shared_v2::validate_batch_partition_v2(requests)?;
         let next_batch_calls = self
             .batch_calls
             .checked_add(1)
@@ -377,7 +482,8 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
                     drive_q24: drive,
                     prediction_q24: prediction,
                     observed_memory_bytes: handle.observed_memory_bytes,
-                    transient_allocation_bytes: transient_dimensions_bytes(
+                    transient_allocation_bytes: self.transient_bytes_for_head(
+                        &request.head_digest,
                         request.snapshot.features_q24.len(),
                         request.expected_output_width,
                     )?,
@@ -742,6 +848,33 @@ mod tests {
             weights_digest: selected.weights_digest.clone(),
             expected_output_width: 1,
         };
+        // Recompute each changed request's identity and payload to prove the
+        // low-level batch rejects mixed domains, rather than stale digests.
+        for (principal, purpose) in [
+            ("principal.other", "purpose.decision"),
+            ("principal.a", "purpose.other"),
+        ] {
+            let mut mixed = valid.clone();
+            // A distinct Cell keeps the duplicate-Cell fence from masking this oracle.
+            mixed.cell_id = id("cell.partition-other");
+            mixed.principal_id = id(principal);
+            mixed.purpose_id = id(purpose);
+            mixed.authorization.request_id = "request.mixed".into();
+            mixed.authorization.reservation_id = "reservation.mixed".into();
+            let mut scoped_snapshot = (*mixed.snapshot).clone();
+            scoped_snapshot.identity.principal_id = mixed.principal_id.clone();
+            scoped_snapshot.identity.purpose_id = mixed.purpose_id.clone();
+            mixed.snapshot = Arc::new(scoped_snapshot);
+            let payload = super::super::canonical_shared_neuron_payload_digest_v3(&mixed)
+                .expect("fully rebound mixed-domain payload");
+            mixed.authorization.payload_digest = payload.clone();
+            mixed.authorization.lease_payload_digest = payload;
+            assert_eq!(
+                driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), mixed]),
+                Err(Error::FeatureContract)
+            );
+            assert_eq!(driver.batch_calls(), 0);
+        }
         let mut late_invalid = valid.clone();
         late_invalid.cell_id = id("cell.b");
         assert!(matches!(
@@ -752,6 +885,10 @@ mod tests {
             driver.run_shared_neuron_features_batch_v2(&handle, &vec![valid.clone(); 33]),
             Err(Error::RequestCapacity)
         ));
+        assert_eq!(
+            driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), valid.clone()]),
+            Err(Error::FeatureContract)
+        );
         assert!(matches!(
             driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), late_invalid]),
             Err(Error::FeatureOutputMismatch)
@@ -1361,3 +1498,7 @@ mod tests {
         assert_ne!(candidate_digest(&a), candidate_digest(&revised));
     }
 }
+
+#[cfg(test)]
+#[path = "model_worker_dynamic_integration_tests.rs"]
+mod dynamic_integration_tests;

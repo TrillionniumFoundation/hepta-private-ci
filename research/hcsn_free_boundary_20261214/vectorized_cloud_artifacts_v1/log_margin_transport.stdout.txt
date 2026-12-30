@@ -1,0 +1,128 @@
+{
+  "status": "pass",
+  "created_utc": "2026-12-14T06:58:34.082958+00:00",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "torch": "2.14.1+cu130"
+  },
+  "source_sha256": {
+    "log_margin_transport.py": "cf1a2563d3ccfa6970cf3d3d3fbfe1d3ba3eec104fb40adba6a56e387b3516aa",
+    "verify_log_margin_transport.py": "6fd113dc6893ab8be13d79612b26b26cfe4647afeba96ee294817f514ab573a1",
+    "LOG_MARGIN_PROTOCOL_ZH.md": "b71545f1b616abfb093ea3a99c05273f9cfdaa6881b799bdfc0decda509b973a"
+  },
+  "kernel_sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+  "budgets": {
+    "gradient_abs": 1e-10,
+    "finest_coordinate_error": 5e-08,
+    "omitted_boundary_drift_minimum_gap": 0.0001
+  },
+  "common_increment_cancellation": {
+    "stored_x": 9.999999960041972e-13,
+    "net_first_result": 9.999999960041972e-13,
+    "sequential_result": 0.0
+  },
+  "certified_quadratic_toys": [
+    {
+      "method": "exact_boundary_increment",
+      "steps": 256,
+      "initial_x_exact": "1/10000",
+      "boundary_coefficient_exact": "1/1000",
+      "max_node_error": 5.3457915782928466e-11,
+      "final_node_radius": 1.5031342343263531e-09,
+      "final_node_radius_exact": "264434171/175921860444160000",
+      "max_linear_path_radius": 5.317831499951353e-09,
+      "max_linear_path_radius_exact": "935522811/175921860444160000",
+      "max_local_rounding_budget": 2.864908310584724e-11,
+      "max_local_message_and_discretization_defect": 4.4383341446518897e-13,
+      "certified_sign_counts": {
+        "-1": 176,
+        "0": 0,
+        "1": 81
+      },
+      "monotone_event_bracket": [
+        0.3125,
+        0.31640625
+      ],
+      "event_time_estimate": 0.3162267151566422,
+      "event_time_radius": 7.858146216221939e-06,
+      "event_time_interval_exact": [
+        "300526890091223556203/950376245529579356160",
+        "300541826482219147157/950376245529579356160"
+      ],
+      "exact_rational_node_and_event_checks": true,
+      "scope": "specified quadratic flow and observed CPU binary32 operations; not HCSN flow"
+    },
+    {
+      "method": "velocity_Euler",
+      "steps": 256,
+      "initial_x_exact": "1/10000",
+      "boundary_coefficient_exact": "1/1000",
+      "max_node_error": 3.906273376196623e-06,
+      "final_node_radius": 3.9077200771998834e-06,
+      "final_node_radius_exact": "171863346519/43980465111040000",
+      "max_linear_path_radius": 3.911534774465508e-06,
+      "max_linear_path_radius_exact": "172031118679/43980465111040000",
+      "max_local_rounding_budget": 2.864908310584724e-11,
+      "max_local_message_and_discretization_defect": 1.5259181964211167e-08,
+      "certified_sign_counts": {
+        "-1": 175,
+        "0": 1,
+        "1": 81
+      },
+      "monotone_event_bracket": [
+        0.3125,
+        0.3203125
+      ],
+      "event_time_estimate": 0.3181809358229295,
+      "event_time_radius": 0.002510295098500137,
+      "event_time_interval_exact": [
+        "1109813502568373597/3515732410278871040",
+        "1127464554242695843/3515732410278871040"
+      ],
+      "exact_rational_node_and_event_checks": true,
+      "scope": "specified quadratic flow and observed CPU binary32 operations; not HCSN flow"
+    }
+  ],
+  "static_reencoding_gradients": {
+    "old_encoding_parameter_gradient_abs": 8.638575743754285e-16,
+    "transport_vs_fixedV_value_abs": 7.771561172376096e-16,
+    "transport_vs_fixedV_gradient_abs": 7.194245199571014e-14,
+    "complete_chain_vs_fixedV_gradient_abs": 1.7069679003611782e-15,
+    "fixedx_vs_fixedV_gradient_norm": 6.495806663927208,
+    "final_margin": 0.01913923916385407
+  },
+  "contact_coordinate_flow": {
+    "time_interval": [
+      0.0,
+      0.5
+    ],
+    "log_boundary_quadratic_coefficient": 0.004,
+    "refinements": [
+      {
+        "steps": 16,
+        "relative_vs_DOP853_abs": 1.7608036556593376e-08,
+        "physical_vs_relative_RK4_abs": 4.30823779429268e-12
+      },
+      {
+        "steps": 32,
+        "relative_vs_DOP853_abs": 1.9929708300336912e-09,
+        "physical_vs_relative_RK4_abs": 3.3252383051934897e-13
+      },
+      {
+        "steps": 64,
+        "relative_vs_DOP853_abs": 6.872348939923612e-10,
+        "physical_vs_relative_RK4_abs": 2.0865145548831787e-14
+      }
+    ],
+    "omitted_boundary_drift_endpoint_gap": 0.0010645625926217206,
+    "observed_margin_range": [
+      -0.06288755447152941,
+      0.01
+    ],
+    "crossed_zero_in_computed_trajectory": true,
+    "scope": "CPU FP64 numerical coordinate evidence; DOP853 is not a certified exact solution",
+    "global_trajectory_or_event_certificate": false
+  }
+}

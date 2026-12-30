@@ -1,4 +1,8 @@
 codex-rs/app-server-protocol/schema/** linguist-generated
+# Generated app-server fixture bytes are compared with checked-in compressed exports.
+# Force the same LF bytes on Windows, Linux and macOS without modifying .zst binaries.
+codex-rs/app-server-protocol/schema/typescript/** text eol=lf
+codex-rs/app-server-protocol/schema/json/** text eol=lf
 codex-rs/hooks/schema/generated/** linguist-generated
 # The embedded oracle is hashed byte-for-byte, including its final LF.
 codex-rs/hepta-shadow-qualification/fixtures/live_product_oracle_v2_2f704.json text eol=lf
@@ -9,3 +13,15 @@ codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json text eol=lf
 codex-rs/hepta-evidence/migrations/*.sql text eol=lf
 codex-rs/hepta-memory/migrations/*.sql text eol=lf
 codex-rs/hepta-supervisor/fixtures/robrix-control-v2/** text eol=lf
+# Embedded compaction DDL must match the exact schema created by Rust literals.
+codex-rs/hepta-compact-engine/src/durable_v2/*.sql text eol=lf
+# Native acquisition qualification binds these production/patch bytes exactly.
+codex-rs/utils/path-utils/src/private_state_windows_directory.rs text eol=lf
+.github/fixtures/windows-private-state-acquisition/*.patch text eol=lf
+codex-rs/utils/windows-private-state/BUILD.bazel text eol=lf
+# Perception interoperability binds these canonical bytes before digest checks.
+codex-rs/hepta-neuron/tests/fixtures/perception-bytes-v1.json text eol=lf
+# Fleet's retained release claim binds the complete catalog bytes, including LF.
+docs/modules/MODULES.json text eol=lf
+# Fleet's retained profile ID also binds the exact embedded configuration bytes.
+codex-rs/third_party/trillionnium-chain-660e56d/trillionnium/crates/trnm-protocol/config/pon/work-profile-v1.json text eol=lf

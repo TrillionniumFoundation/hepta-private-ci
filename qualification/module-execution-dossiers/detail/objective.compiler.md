@@ -1,5 +1,57 @@
 # objective.compiler: implementation design
 
+<!-- BEGIN GENERATED OBJECTIVE.COMPILER STATUS -->
+## Generated source-state status
+
+This block is generated from `docs/modules/objective.compiler/CURRENT_STATE.json`. The manifest contains static source and policy facts only. Exact source-head, synthetic-merge and target-host observations are never hand-maintained here; they are emitted by the receipt-bound evidence projection named below.
+
+- Manifest SHA-256: `8aa306955e08ed3fa1eeea04b50940ab8995e8c03ec65bec92c52df9daddf299`
+- Core: `source_complete`
+- Product composition: `default_authenticated_and_explicit_checkpointed_host_source_composed_not_activated`
+- Semantic hardening: `default_compatibility_preserved_checkpointed_source_pending_exact_candidate_receipts`
+- Qualification evidence policy: `dynamic_receipt_projection_required`
+- Independent acceptance: `external_receipt_required`
+- Canary/promotion/rollback: `source_policy_not_activated`
+- Dynamic projection schema: `hepta.objective-evidence-projection.v2`
+- Dynamic projection producer: `scripts/hepta-objective-evidence-project.py`
+- Manual dynamic pass fields: `forbidden`
+
+| Source claim | Value |
+| --- | --- |
+| `productionImplementation` | `false` |
+| `accepted` | `false` |
+| `activated` | `false` |
+| `released` | `false` |
+
+### Dynamic claims projected only from artifacts
+
+- `sourceHeadQualification`
+- `syntheticMergeQualification`
+- `targetHostMeasurement`
+
+### Required repository checks
+
+- `Hepta objective admission qualification`
+- `Hepta objective product composition / source-head`
+- `Hepta objective product composition / synthetic-merge`
+- `Hepta Lane D semantic conformance`
+- `objective.compiler current-state projection`
+- `Agentd objective product E2E`
+- `strict objective clippy`
+- `objective release guard`
+
+### External evidence gates
+
+- selected deployment target-host measurement and resource-policy acceptance
+- independent semantic and security review
+- operator acceptance
+- canary observation
+- promotion approval
+- rollback authority validation
+- release authority approval
+
+<!-- END GENERATED OBJECTIVE.COMPILER STATUS -->
+
 Parent: `docs/modules/objective.compiler/TECHNICAL.md`. Lane: `LANE-D-OBJECTIVE-VALUE`.
 Status: source candidate and authenticated Agentd product-source composition implemented; exact-head/synthetic-merge qualification, named target-host observation, independent acceptance and activation remain separate. Common requirements: `../EXECUTION_SEMANTICS.md`, `../TECHNICAL.md`, `docs/readiness/OBJECTIVE_COMPILER_EXECUTION.md` and `docs/contracts/OBJECTIVE_ERRORS.json`.
 
@@ -78,3 +130,97 @@ The candidate issues no model/provider/tool/effect/secret/fleet/acceptance/promo
 - **Source tests:** [codex-rs/hepta-objective/src/objective_admission_tests.rs](../../../codex-rs/hepta-objective/src/objective_admission_tests.rs), [codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs](../../../codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs), [codex-rs/hepta-learning-ledger/src/run_start_tests.rs](../../../codex-rs/hepta-learning-ledger/src/run_start_tests.rs), [codex-rs/hepta-intelligence/src/objective_run_tests.rs](../../../codex-rs/hepta-intelligence/src/objective_run_tests.rs), [codex-rs/hepta-agentd/src/objective_runtime_tests.rs](../../../codex-rs/hepta-agentd/src/objective_runtime_tests.rs). These are source identities; pass/fail remains exact-candidate workflow evidence.
 - **Implementation and operating references:** [docs/readiness/OBJECTIVE_COMPILER_EXECUTION.md](../../../docs/readiness/OBJECTIVE_COMPILER_EXECUTION.md), [docs/modules/objective.compiler/IMPLEMENTATION_MAP.json](../../../docs/modules/objective.compiler/IMPLEMENTATION_MAP.json).
 - **Remaining work:** obtain current exact-head and deterministic synthetic-merge green receipts for the canonical branch; run ordinary and maximum-conflict measurements on the selected target-host profile; qualify crash/restart/backpressure and deployed trust/store ownership there; retain independent semantic acceptance and activation/release as external gates.
+
+## 9. Explicit checkpointed owner composition
+
+Sections 1–8 retain the existing authenticated/default journal composition.
+The additive checkpointed path is selected explicitly; it does not replace
+`ObjectiveRuntimeHost`, the default `run_start` namespace, retained historical
+readers, Initial Root, or the current canonical/finite/circuit owners.
+
+The source-composed path is:
+
+```text
+CheckpointedObjectiveRuntimeHost::open
+-> State/profile-bound owned child root
+-> independent typed checkpoint owner
+-> frozen ValidatedAdmissionProfileV1
+
+CheckpointedObjectiveRuntimeHost::submit
+-> current signed AuthBus authentication
+-> fresh owner-observed admission context
+-> checkpointed_objective_run::compile_and_publish_validated_objective_run_v1
+-> compile_authoritative_objective_v1
+-> ProofBearingObjectiveCompileV1
+-> encode_proof_bearing_objective_function_v1
+-> checkpointed_run_start durable RunStart V3 or conflict V2
+-> external checkpoint acknowledgement
+-> typed stored-publication validation and current admission
+-> explicit abstain or the checkpointed runtime entry
+```
+
+A compiled compatibility result nests the unchanged admission receipt and an
+optional eight-field execution binding. The binding comes from the same
+admitted durable record and runtime observation. It does not grant context,
+provider, tool or effect authority, and the client does not reconstruct it.
+
+### Storage and historical-read boundary
+
+The host owns the literal child directory
+`checkpointed-objective-run-start-v1`. It binds the actual State identity and
+profile, retains home/parent/root directory identities, checks them again at
+submit and reconcile, and rejects a default `journal.bin` at this boundary.
+The checkpoint has a separate typed domain and compare-and-swap frontier.
+Changing a profile is not permission to reset a checkpoint or replay consumed
+message identities.
+
+The writer lease covers rotation and compaction. Compaction can retain
+authenticated index summaries after expired full payloads are retired. Those
+summaries cannot reconstruct the complete RunStart record required by default
+objective history or Initial Root. No new file, active segment or summary may
+stand in for a retained original descriptor, prefix and frame coordinate.
+The default history continues to preserve records independently of present-day
+expiry or revocation.
+
+### Proof, time and replay compatibility
+
+The frozen admission proof contains its domain and five exact digests.
+RunStart V3 and conflict V2 bind that historical proof in the same durable
+transaction. Recovery preserves old byte versions and does not manufacture a
+compiler capability or a current grant from integrity bytes.
+
+The shared typed publication validator consumes the stored compiled result
+after publication. It checks native and protocol bytes/digests, protocol
+revision, disposition, source/profile/compiler/admitted-source identities and
+fresh admission. The six original changed-identity mutations and eight
+assertions remain associated with this real host boundary. It does not run a
+second hard-feasibility solve or publish a replacement record.
+
+Default public raw/authenticated protocol encoders keep their exact-millisecond
+precision rejection and the existing runtime keeps its ceiling conversion.
+The proof-bearing projection and the explicit checkpointed entry share a
+conservative millisecond floor. Default scalar conflict extraction also keeps
+its original full-set deletion order and genuine published-receipt replay.
+The new deterministic API is not substituted into old default receipts.
+
+The default canonical owner and a checkpointed typed canonical composition are
+distinct contracts. A compatibility runtime projection alone does not connect
+the current canonical/finite/circuit/current-objective owners. Such a
+composition must supply its dedicated typed provenance and authenticated
+provider inputs, preserve the original cutoff, and retain current final-use
+checks; a runner alone is not an installed provider.
+
+### Original qualification scope
+
+Existing default package tests remain whole-package commands. The
+`qualification-legacy-compile` feature and ignored measurement cases remain
+explicit, separate selections. The original lifecycle, cross-process writer,
+non-regular-file platform branches, rollback/checkpoint and recovery oracles
+are retained; inventory is not a runtime pass receipt.
+
+The exact-candidate recorder keeps source-head and synthetic-merge observations
+separate. The resource recorder retains complete Cargo/binaries metadata and
+invokes the original just/nextest path with one exact ignored sample. Reported
+resource usage includes that declared runner overhead. Source review and these
+documentation changes do not supply host measurement, independent acceptance,
+activation or release evidence.

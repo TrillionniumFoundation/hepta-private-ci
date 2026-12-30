@@ -1,0 +1,349 @@
+{
+  "admission": {
+    "evaluator": {
+      "bytes": 1257,
+      "data": {
+        "admit_new_worker": false,
+        "at_ms": 1793766318497,
+        "automatic_trading": false,
+        "existing_workers_interrupted": false,
+        "full_memory_psi": {
+          "avg10": 0,
+          "avg60": 0
+        },
+        "historical_dataset_validation": null,
+        "memory_bytes": {
+          "MemAvailable": 13722492928,
+          "MemTotal": 26357305344,
+          "SwapFree": 4443156480,
+          "SwapTotal": 17179860992
+        },
+        "minimum_available_bytes": 8589934592,
+        "reasons": [
+          "LATEST_SOURCE_QUOTE_NOT_FRESH",
+          "SOURCE_CONTINUITY_NOT_READY",
+          "SOURCE_QUALITY_HOLD_NO_REFRESH_AUTHORITY"
+        ],
+        "resource_profile": "ROLE_MEMORY_PSI_V2",
+        "resource_role": "evaluator",
+        "role": "evaluator",
+        "schema": "heptatrader.resident-resource-admission.v1"
+      },
+      "mtime_ns": 1793766318499900700,
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/resident-resource-guard-20261008/evaluator-admission.json",
+      "sha256": "0d7da429899299d47f0166a1d4c10640400b2d5255bda0c2204d7313abc97128"
+    },
+    "trainer": {
+      "bytes": 903,
+      "data": {
+        "admit_new_worker": true,
+        "at_ms": 1797836017453,
+        "automatic_trading": false,
+        "existing_workers_interrupted": false,
+        "full_memory_psi": {
+          "avg10": 0,
+          "avg60": 0
+        },
+        "historical_dataset_validation": "PENDING_IN_RESIDENT_STEP",
+        "memory_bytes": {
+          "MemAvailable": 9727799296,
+          "MemTotal": 32171085824,
+          "SwapFree": 12057133056,
+          "SwapTotal": 60129529856
+        },
+        "minimum_available_bytes": 8589934592,
+        "reasons": [],
+        "resource_profile": "ROLE_MEMORY_PSI_V2",
+        "resource_role": "trainer",
+        "role": "trainer",
+        "schema": "heptatrader.resident-resource-admission.v1"
+      },
+      "mtime_ns": 1797836017455220000,
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/resident-resource-guard-20261008/trainer-admission.json",
+      "sha256": "5202fc292a8e6451e6bfe9e83a088cf87b20942973559efb08688bd4c886e709"
+    }
+  },
+  "base_hash_recomputed": false,
+  "candidates": {
+    "count": 116,
+    "latest": [
+      {
+        "artifact_files": [
+          {
+            "bytes": 9988,
+            "mtime_ns": 1793830627072894000,
+            "name": "adapter.safetensors"
+          },
+          {
+            "bytes": 219353,
+            "mtime_ns": 1793830627846965000,
+            "name": "candidate.json"
+          }
+        ],
+        "children": [
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793830627845964800,
+            "name": "artifact"
+          },
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793830579552956000,
+            "name": "gpu-tmp"
+          },
+          {
+            "bytes": 246,
+            "directory": false,
+            "mtime_ns": 1793830524761537300,
+            "name": "sandbox-train.json"
+          }
+        ],
+        "mtime_ns": 1793830627068893700,
+        "name": "c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286"
+      },
+      {
+        "artifact_files": [
+          {
+            "bytes": 9988,
+            "mtime_ns": 1793768273642856000,
+            "name": "adapter.safetensors"
+          },
+          {
+            "bytes": 219366,
+            "mtime_ns": 1793768275128901000,
+            "name": "candidate.json"
+          }
+        ],
+        "children": [
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793768275127901000,
+            "name": "artifact"
+          },
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793768229469859600,
+            "name": "gpu-tmp"
+          },
+          {
+            "bytes": 246,
+            "directory": false,
+            "mtime_ns": 1793768180361391000,
+            "name": "sandbox-train.json"
+          }
+        ],
+        "mtime_ns": 1793768273623855400,
+        "name": "edd94c4458fac42489a116728cd4344da1a48227fcc0d20cc1dc288ae5723aa8"
+      },
+      {
+        "artifact_files": [
+          {
+            "bytes": 9988,
+            "mtime_ns": 1793767364667254800,
+            "name": "adapter.safetensors"
+          },
+          {
+            "bytes": 219637,
+            "mtime_ns": 1793767365425279200,
+            "name": "candidate.json"
+          }
+        ],
+        "children": [
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793767365424279000,
+            "name": "artifact"
+          },
+          {
+            "bytes": 4096,
+            "directory": true,
+            "mtime_ns": 1793767316945114000,
+            "name": "gpu-tmp"
+          },
+          {
+            "bytes": 246,
+            "directory": false,
+            "mtime_ns": 1793767264659395800,
+            "name": "sandbox-train.json"
+          }
+        ],
+        "mtime_ns": 1793767364663254500,
+        "name": "f059ba9f1b75b46359816e332c20a0299e08949fc9871d6031312d5c6ca67e35"
+      }
+    ],
+    "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/candidates"
+  },
+  "checkpoint_bytes_read": 0,
+  "finished": {
+    "new_york": "2026-12-21T01:53:47.157993-05:00",
+    "utc": "2026-12-21T06:53:47.157993+00:00"
+  },
+  "fresh_memory": {
+    "meminfo": [
+      "MemTotal:       31417076 kB",
+      "MemAvailable:    9744068 kB",
+      "SwapTotal:      58720244 kB",
+      "SwapFree:       11776688 kB"
+    ],
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.02 total=33067598927\nfull avg10=0.00 avg60=0.00 avg300=0.02 total=31996182897\n"
+  },
+  "matched_research_processes": [
+    {
+      "argv": [
+        "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+        "-B",
+        "-m",
+        "historical_training.resident_resource_guard",
+        "--config",
+        "/home/alex/.local/share/heptatrader/laya-guard/releases/d0cd7ea3c18b9eaef9c28559a812785830c042f0fa829b7b29db67895890d9e1/evaluator.json",
+        "--role",
+        "evaluator"
+      ],
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-laya-evaluator.service",
+      "cwd": "/home/alex/.local/share/heptatrader/laya-resident/releases/08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "pid": 3209,
+      "status": {
+        "Name": "python",
+        "PPid": "2744",
+        "State": "S (sleeping)",
+        "Threads": "1",
+        "VmRSS": "20200 kB"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "laya_cell.source_readiness",
+        "--config",
+        "/home/alex/.config/heptatrader-laya-resident/f47d7afaad46fe732138cc1d976c89cfca9a2167cbf96d85c7b72378416f4048.json",
+        "--output",
+        "/home/alex/.local/state/heptatrader/neuron-learning/source-readiness/61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f/status.json",
+        "--sandbox",
+        "--verified-sealed-cache",
+        "--original-proof-reverify-seconds",
+        "300",
+        "--refresh-seconds",
+        "15",
+        "--stale-hold-refresh-seconds",
+        "300"
+      ],
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-learning-source-health.service",
+      "cwd": "/home/alex/.local/share/heptatrader/laya-resident/releases/b6d69fd56b201431e9c34f186c1290b400a07feb99fa8aeb891d83e94675c021",
+      "pid": 3214,
+      "status": {
+        "Name": "python3",
+        "PPid": "2744",
+        "State": "R (running)",
+        "Threads": "1",
+        "VmRSS": "81788 kB"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+        "-B",
+        "-m",
+        "historical_training.resident_resource_guard",
+        "--config",
+        "/home/alex/.config/heptatrader-laya-resident/279493d0ea9c4b0a2244c20c85b8743daaf4a82c77284b93db3ee34716f1a9e0.json",
+        "--role",
+        "trainer"
+      ],
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-laya-trainer.service",
+      "cwd": "/home/alex/.local/share/heptatrader/laya-resident/releases/08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "pid": 3298,
+      "status": {
+        "Name": "python",
+        "PPid": "2744",
+        "State": "R (running)",
+        "Threads": "1",
+        "VmRSS": "517152 kB"
+      }
+    }
+  ],
+  "model_calls": 0,
+  "orders_sent_by_this_refresh": 0,
+  "process_matching_scope": "historical_training.* modules, source_readiness, and named resident Python entry files; one instantaneous same-UID /proc snapshot",
+  "readiness": {
+    "bytes": 59782,
+    "data": {
+      "assessment_kind": "STALE_HOLD_HEARTBEAT",
+      "at_ms": 1797836011104,
+      "counts": {
+        "INPUT_UNAVAILABLE": 24
+      },
+      "latest_source_quote_ms": 1793768352990,
+      "orders_sent": 0,
+      "ready": null,
+      "reasons": [
+        "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+        "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+        "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+      ],
+      "source_asof_ms": 1797835726102,
+      "status": null
+    },
+    "mtime_ns": 1797836011156083000,
+    "path": "/home/alex/.local/state/heptatrader/neuron-learning/source-readiness/61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f/status.json",
+    "sha256": "4d7915c0834f99d81371ec8583012dc77b34f029b3a14e67082cf74fa3eb0519"
+  },
+  "schema": "hepta.pocket4.read-only-status-refresh.v1",
+  "scope": "known service units, known readiness/admission files, process table and one known candidate directory",
+  "service_mutations": 0,
+  "services": {
+    "heptatrader-laya-evaluator.service": {
+      "properties": {
+        "ActiveEnterTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "ActiveState": "active",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-laya-evaluator.service",
+        "ExecMainStartTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "Id": "heptatrader-laya-evaluator.service",
+        "LoadState": "loaded",
+        "MainPID": "3209",
+        "SubState": "running"
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    "heptatrader-laya-trainer.service": {
+      "properties": {
+        "ActiveEnterTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "ActiveState": "active",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-laya-trainer.service",
+        "ExecMainStartTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "Id": "heptatrader-laya-trainer.service",
+        "LoadState": "loaded",
+        "MainPID": "3298",
+        "SubState": "running"
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    "heptatrader-learning-source-health.service": {
+      "properties": {
+        "ActiveEnterTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "ActiveState": "active",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/heptatrader-learning-source-health.service",
+        "ExecMainStartTimestamp": "Fri 2026-11-27 03:24:06 PST",
+        "Id": "heptatrader-learning-source-health.service",
+        "LoadState": "loaded",
+        "MainPID": "3214",
+        "SubState": "running"
+      },
+      "returncode": 0,
+      "stderr": ""
+    }
+  },
+  "started": {
+    "new_york": "2026-12-21T01:53:47.105944-05:00",
+    "utc": "2026-12-21T06:53:47.105944+00:00"
+  },
+  "training_calls": 0
+}

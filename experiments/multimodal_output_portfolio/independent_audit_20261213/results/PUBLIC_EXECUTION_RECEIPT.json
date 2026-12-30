@@ -1,0 +1,318 @@
+{
+  "schema": "hepta-v10-public-execution-receipt-v1",
+  "source_commit": "b06697dcd64f41ab740f00a82ea3be3b0047927a",
+  "scope": "Frozen real-model export, fixed-protocol coupling sensitivity and separately declared posthoc critic diagnostics. No new training or GPU execution.",
+  "source_files": [
+    {
+      "path": "export_v10_scenarios.py",
+      "bytes": 16733,
+      "sha256": "29a84b813f454d820e8836bfb2d3ce8c350f5e529f4d31f23a95b4904a297ae9"
+    },
+    {
+      "path": "run_v10_dependence.py",
+      "bytes": 13107,
+      "sha256": "90e7e73441673f58b7d7fd1485b88e0be86912096b7d71228bd04b9dc26c8c00"
+    },
+    {
+      "path": "joint_dependence.py",
+      "bytes": 10826,
+      "sha256": "66f4ce7c02d5cc6637fa430d62d00339d70587bcc4eaee742bc1b596d50e6140"
+    },
+    {
+      "path": "V10_EXPORT_EXPECTATIONS.json",
+      "bytes": 43465,
+      "sha256": "d7070d054d939e210976cd88b7c375c5a51d570c4fa9b69d8ebffc6af45980ea"
+    },
+    {
+      "path": "V10_DEPENDENCE_PROTOCOL.json",
+      "bytes": 4953,
+      "sha256": "25d37a3b722acb9e3a406228b4d42f962d32cee598b8dcfa0ac4f3c6dd52b1f2"
+    },
+    {
+      "path": "V10_DEPENDENCE_PROTOCOL.sha256",
+      "bytes": 95,
+      "sha256": "21591c961ef0cbe8c31f2b4aa855ddd8a1e66b201bbbe8dd54b5ff276ae8a6eb"
+    },
+    {
+      "path": "critic_posthoc.py",
+      "bytes": 9092,
+      "sha256": "7fc85a4e15fca526447ebc056c7b68b53c2444b49f760dc6715d8d339a591e36"
+    },
+    {
+      "path": "V10_CRITIC_POSTHOC_PROTOCOL.json",
+      "bytes": 3099,
+      "sha256": "b77e7a978e4b44d04a2ee86e7d21582c2fd8cc9576969ea693914bcdb539ad6d"
+    },
+    {
+      "path": "V10_CRITIC_POSTHOC_PROTOCOL.sha256",
+      "bytes": 99,
+      "sha256": "0a1e25c902dfc42b0ed9a5a7301ca5a0e747810c9634b9843aea6826b87d3a88"
+    }
+  ],
+  "model_manifest": {
+    "name": "v10_frozen_models_manifest.json",
+    "sha256": "927c5a77efd75b5a65c7469133f549541f186db0a45e492ebe00577cb5e27355"
+  },
+  "runs": [
+    {
+      "subset": "additional",
+      "stage": "export",
+      "job_id": "1a2724b65b7-10ced-15b54",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 19.864965019049123,
+      "cpu_seconds": 196.790805737,
+      "summary": {
+        "name": "v10_additional_export_summary.json",
+        "bytes": 56305,
+        "sha256": "3fcb7b0fc53ee2f295c3698252353b27752e1f4bf1bd820b0ff161e448f31ef7"
+      },
+      "thread_environment": "Inherited original environment; no thread override so original refit digests could be exactly reproduced.",
+      "cache": {
+        "name": "additional/scenarios.npz",
+        "bytes": 6515634,
+        "sha256": "121201c690226dfd11392e12cff953e18e16c72693db53e99a4f9d353870294e"
+      },
+      "all_archival_gates_passed": true
+    },
+    {
+      "subset": "additional",
+      "stage": "scoring",
+      "job_id": "1a27258440d-10ced-15c14",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 7.373268418945372,
+      "cpu_seconds": 7.481360042,
+      "summary": {
+        "name": "v10_additional_dependence_summary.json",
+        "bytes": 12175,
+        "sha256": "199c1199a1c9f9ab7f0f23bbe34170d4a4d748df0e52e64984578ac3bb4f6cba"
+      },
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "thread_control_scope": "Numerical-library thread environment requested one; no CPU-affinity or energy claim.",
+      "scipy_version": "1.16.3",
+      "source_cache_sha256": "121201c690226dfd11392e12cff953e18e16c72693db53e99a4f9d353870294e",
+      "runner_sha256": "90e7e73441673f58b7d7fd1485b88e0be86912096b7d71228bd04b9dc26c8c00",
+      "solver_sha256": "66f4ce7c02d5cc6637fa430d62d00339d70587bcc4eaee742bc1b596d50e6140",
+      "chooser_sha256": "29a84b813f454d820e8836bfb2d3ce8c350f5e529f4d31f23a95b4904a297ae9",
+      "protocol_sha256": "25d37a3b722acb9e3a406228b4d42f962d32cee598b8dcfa0ac4f3c6dd52b1f2",
+      "ledger": {
+        "name": "additional/dependence_ledger.npz",
+        "bytes": 448906,
+        "sha256": "00703843c8eb093b430a71159e53e4496350f0f7691f5d869ec700510c24d4b5"
+      },
+      "maximum_lp_certificates": {
+        "primal_residual": 2.220446049250313e-16,
+        "dual_residual": 5.551115123125783e-16,
+        "simplex_residual": 0.0,
+        "marginal_residual": 0.0,
+        "complementarity_residual": 2.220446049250313e-16,
+        "duality_gap": 3.3620158360102345e-16,
+        "saddle_gap": 2.42069420330512e-16,
+        "normalized_saddle_gap": 2.220446049250313e-16,
+        "weight_correction": 0.0
+      },
+      "generator_mac_per_method": [
+        487879400,
+        487879400,
+        487879400
+      ],
+      "planning_wall_ms_per_pair": 2.0832671776678366
+    },
+    {
+      "subset": "additional",
+      "stage": "posthoc",
+      "job_id": "1a2726f8227-10ced-15d92",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 0.13592859008349478,
+      "cpu_seconds": 0.110269794,
+      "summary": {
+        "name": "v10_additional_critic_posthoc_summary.json",
+        "bytes": 45843,
+        "sha256": "d8fadcbba665d7ff79d788f727e7281a8f41d70b59fda28edcdb50e27677364d"
+      },
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "thread_control_scope": "Numerical-library thread environment requested one; no CPU-affinity or energy claim.",
+      "designation": "posthoc_diagnostic",
+      "protocol_sha256": "b77e7a978e4b44d04a2ee86e7d21582c2fd8cc9576969ea693914bcdb539ad6d",
+      "script_sha256": "7fc85a4e15fca526447ebc056c7b68b53c2444b49f760dc6715d8d339a591e36",
+      "source_cache_sha256": "121201c690226dfd11392e12cff953e18e16c72693db53e99a4f9d353870294e",
+      "source_audit_receipt_sha256": "199c1199a1c9f9ab7f0f23bbe34170d4a4d748df0e52e64984578ac3bb4f6cba",
+      "actor_artifact": {
+        "name": "additional/actor_diagnostics.npz",
+        "bytes": 36550,
+        "sha256": "7aac8ecba5ee55a07215416c322cf8183b2990323ca0a10ccb26674971c807f0"
+      }
+    },
+    {
+      "subset": "reference",
+      "stage": "export",
+      "job_id": "1a27251646a-10ced-15bb3",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 41.21776682406198,
+      "cpu_seconds": 201.139803232,
+      "summary": {
+        "name": "v10_reference_export_summary.json",
+        "bytes": 56515,
+        "sha256": "c29c0f5e42279e9bac3367e67de5b62e2fa9066a08ed6061a508fb5fb9aaa045"
+      },
+      "thread_environment": "Inherited original environment; no thread override so original refit digests could be exactly reproduced.",
+      "cache": {
+        "name": "reference/scenarios.npz",
+        "bytes": 22271577,
+        "sha256": "049817dd26670291cc8208a04c4214bfe27e3d6ee1330ff8474270e6b2f2194e"
+      },
+      "all_archival_gates_passed": true
+    },
+    {
+      "subset": "reference",
+      "stage": "scoring",
+      "job_id": "1a272584d32-10ced-15c16",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 21.664725420996547,
+      "cpu_seconds": 21.736643431,
+      "summary": {
+        "name": "v10_reference_dependence_summary.json",
+        "bytes": 12247,
+        "sha256": "bf2dba053c6ab5bc823b0fa5bfdbadceea986aa8123ac532e368fc25a5d1c979"
+      },
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "thread_control_scope": "Numerical-library thread environment requested one; no CPU-affinity or energy claim.",
+      "scipy_version": "1.16.3",
+      "source_cache_sha256": "049817dd26670291cc8208a04c4214bfe27e3d6ee1330ff8474270e6b2f2194e",
+      "runner_sha256": "90e7e73441673f58b7d7fd1485b88e0be86912096b7d71228bd04b9dc26c8c00",
+      "solver_sha256": "66f4ce7c02d5cc6637fa430d62d00339d70587bcc4eaee742bc1b596d50e6140",
+      "chooser_sha256": "29a84b813f454d820e8836bfb2d3ce8c350f5e529f4d31f23a95b4904a297ae9",
+      "protocol_sha256": "25d37a3b722acb9e3a406228b4d42f962d32cee598b8dcfa0ac4f3c6dd52b1f2",
+      "ledger": {
+        "name": "reference/dependence_ledger.npz",
+        "bytes": 1339603,
+        "sha256": "ccb6aed20ec2b5ca92655270b322e78322c504453c7e67f239153b43099b2e55"
+      },
+      "maximum_lp_certificates": {
+        "primal_residual": 2.220446049250313e-16,
+        "dual_residual": 7.771561172376096e-16,
+        "simplex_residual": 0.0,
+        "marginal_residual": 1.3877787807814457e-17,
+        "complementarity_residual": 2.220446049250313e-16,
+        "duality_gap": 4.440892098500626e-16,
+        "saddle_gap": 2.2599425582412853e-16,
+        "normalized_saddle_gap": 2.220446049250313e-16,
+        "weight_correction": 0.0
+      },
+      "generator_mac_per_method": [
+        1456745168,
+        1456745168,
+        1456745168
+      ],
+      "planning_wall_ms_per_pair": 2.0442637135788906
+    },
+    {
+      "subset": "reference",
+      "stage": "posthoc",
+      "job_id": "1a2726f8d77-10ced-15d93",
+      "authoritative_process_state": "succeeded",
+      "exit_code": 0,
+      "logs_complete": true,
+      "execution_location": "configured research host",
+      "device": "CPU",
+      "numpy_version": "2.3.5",
+      "wall_seconds": 0.3813599980203435,
+      "cpu_seconds": 0.35114099800000004,
+      "summary": {
+        "name": "v10_reference_critic_posthoc_summary.json",
+        "bytes": 45842,
+        "sha256": "c2d66e10c1adea530e10b84b64bc124617c024932f2fe40d30f939bce79b4a15"
+      },
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "thread_control_scope": "Numerical-library thread environment requested one; no CPU-affinity or energy claim.",
+      "designation": "posthoc_diagnostic",
+      "protocol_sha256": "b77e7a978e4b44d04a2ee86e7d21582c2fd8cc9576969ea693914bcdb539ad6d",
+      "script_sha256": "7fc85a4e15fca526447ebc056c7b68b53c2444b49f760dc6715d8d339a591e36",
+      "source_cache_sha256": "049817dd26670291cc8208a04c4214bfe27e3d6ee1330ff8474270e6b2f2194e",
+      "source_audit_receipt_sha256": "bf2dba053c6ab5bc823b0fa5bfdbadceea986aa8123ac532e368fc25a5d1c979",
+      "actor_artifact": {
+        "name": "reference/actor_diagnostics.npz",
+        "bytes": 36564,
+        "sha256": "cb54907deddb71d7f0d6690782ece17c80359a918b2b54526a8c4a36e48a5c37"
+      }
+    }
+  ],
+  "cloud_attempt": {
+    "schema": "hepta-v10-kaggle-private-input-diagnostic-v1",
+    "request_id": "ndu-output-portfolio-46f2-coupling-additional-v1",
+    "provider_request_id": "hc-862a03045c98a667574001e3255e9fb3a470f088",
+    "requested_provider": "kaggle",
+    "requested_accelerator": "cpu",
+    "router_state": "RECONCILIATION_REQUIRED",
+    "diagnostic_route": "hepta-compute diagnose-inputs",
+    "provider_action": "input_get",
+    "error_code": "HTTP_ERROR",
+    "error_details": {
+      "api_error_code": 403,
+      "api_error_status": "PERMISSION_DENIED",
+      "denied_permission": "datasets.get",
+      "http_status": 403,
+      "remote_effect_unknown": false,
+      "rpc_action": "input_get"
+    },
+    "typed_absence": false,
+    "observation_is_new_not_reconstructed_historical_HTTP": true,
+    "upload_or_create_calls": 0,
+    "provider_ledger_unchanged": true,
+    "router_record_unchanged": true,
+    "router_business_ledger_writes": 0,
+    "compute_execute_called_by_diagnostic": false,
+    "reservation_released": false,
+    "kernel_submit_effect_observed": false,
+    "interpretation": "The diagnostic GetDataset read was denied datasets.get. This does not establish dataset absence or reconstruct the earlier discarded HTTP response. Stop retries on this permission-denied route; preserve the original record and reservation.",
+    "source_wrapper_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "diagnostic_source_sha256": "2db75fd120edeb0ebd3a41b0fa53bd9a08f96e4fdfd0eddb442bab440ed192c2"
+  },
+  "cloud_completed_at_this_receipt": false,
+  "privacy": "No account identifiers, credential material, raw media or private absolute paths. Artifact names are logical relative names; artifact hashes refer to exact bytes.",
+  "interpretation": "Both robust variants changed some first actions but did not demonstrate lower real loss CE; bootstrap intervals span zero. The common-coupling mixed policy equalled pure policies on both exported groups. Historical heldout actors were previously reused."
+}

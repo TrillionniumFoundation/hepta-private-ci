@@ -56,6 +56,29 @@ WORKFLOW_REFERENCE_SCRIPTS = (
 WORKFLOW_REFERENCE_RE = re.compile(
     r"(?<![A-Za-z0-9_.-])(?P<path>\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml)(?![A-Za-z0-9_.-])"
 )
+WORKFLOW_REPOSITORY_PREFIX_RE = re.compile(
+    r"""(?:\A|(?<=[\s"'`]))[(\[<]?"""
+    r"(?a:"
+    r"https://github\.com/(?P<url_repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/"
+    r"(?:blob/[A-Za-z0-9_][A-Za-z0-9_.-]*/)?"
+    r"|(?P<repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/"
+    r")\Z",
+    re.IGNORECASE,
+)
+
+# Preserve this historical process receipt as data, without making it a plan or
+# granting current qualification. Only its exact path and original bytes qualify.
+PRESERVED_EXECUTION_RECEIPTS = {
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json": (
+        732,
+        "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+    ),
+}
+
 FILES = {
     "current": "docs/CURRENT.json",
     "system": "docs/governance/DOCUMENT_SYSTEM.json",
@@ -172,6 +195,10 @@ def verify_exact_workflow_references() -> None:
     excluded. Test fixtures also use synthetic workflow names; production
     verifier scripts listed above are scanned explicitly so their identity
     bindings cannot silently drift.
+
+    Bare repository-qualified identities and complete GitHub URL prefixes
+    identify foreign workflows separately. Unknown prefixes and this
+    repository's references still require a local file.
     """
 
     roots = [ROOT / "docs", ROOT / "qualification"]
@@ -193,6 +220,21 @@ def verify_exact_workflow_references() -> None:
         except (OSError, UnicodeDecodeError):
             continue
         for match in WORKFLOW_REFERENCE_RE.finditer(text):
+            prefix_end = match.start()
+            ref_start = text.rfind("/", 0, prefix_end - 1) + 1
+            repository_end = (
+                ref_start - 5
+                if text[max(0, ref_start - 5) : ref_start].lower() == "blob/"
+                else prefix_end
+            )
+            # Bound the owner/repository prefix; a URL may carry one long ref.
+            qualified = WORKFLOW_REPOSITORY_PREFIX_RE.search(
+                text, max(0, repository_end - 163), prefix_end
+            )
+            if qualified is not None:
+                repository = qualified["repository"] or qualified["url_repository"]
+                if repository.casefold().removesuffix(".git") != REPO.casefold():
+                    continue
             workflow = match.group("path")
             if not (ROOT / workflow).is_file():
                 line = text.count("\n", 0, match.start()) + 1
@@ -365,7 +407,7 @@ def glob_path_matches(pattern, exact):
     )
 
 
-def canonical_exact_path(value, label):
+def canonical_exact_path(value, label, *, git_path=False):
     need(isinstance(value, str) and value, label + " missing")
     need(value == value.strip(), label + " surrounding whitespace")
     need(
@@ -373,7 +415,7 @@ def canonical_exact_path(value, label):
         and not value.endswith("/")
         and "\\" not in value
         and "//" not in value
-        and not any(char in value for char in "*?[]{}!%"),
+        and (git_path or not any(char in value for char in "*?[]{}!%")),
         label + " must be a canonical exact POSIX path",
     )
     parts = value.split("/")
@@ -596,7 +638,10 @@ def validate_path_leases(
 
     touched_leases = 0
     if changed_paths is not None:
-        changed = {canonical_exact_path(path, "changed path") for path in changed_paths}
+        changed = {
+            canonical_exact_path(path, "changed path", git_path=True)
+            for path in changed_paths
+        }
         for pair, paths in declared.items():
             path_set = set(paths)
             if changed & path_set:
@@ -606,7 +651,10 @@ def validate_path_leases(
             prefix_aliases = {
                 path
                 for path in changed
-                if any(overlaps(path, leased) and path != leased for leased in path_set)
+                if any(
+                    path.startswith(leased + "/") or leased.startswith(path + "/")
+                    for leased in path_set
+                )
             }
             need(not prefix_aliases, "changed path prefix aliases a lease")
             touched = changed & path_set
@@ -675,7 +723,7 @@ def pull_request_changed_paths():
     except UnicodeDecodeError as exc:
         die("pull-request changed path is not UTF-8: " + str(exc))
     return {
-        canonical_exact_path(path, "pull-request changed path")
+        canonical_exact_path(path, "pull-request changed path", git_path=True)
         for path in raw.split("\0")
         if path
     }
@@ -842,7 +890,12 @@ def verify_document_inventory(system, required):
 
 
 def verify_legacy(system, paths):
-    hits = [(hit["path"], hit["rule"]) for hit in legacy_path_hits(ROOT, system, paths)]
+    hits = [
+        (hit["path"], hit["rule"])
+        for hit in legacy_path_hits(
+            ROOT, system, paths, pinned_receipts=PRESERVED_EXECUTION_RECEIPTS
+        )
+    ]
     need(not hits, "legacy paths " + repr(hits[:20]))
     allowed = set(system["referenceScanPolicy"]["allowedReferenceFiles"])
     exts = set(system["referenceScanPolicy"]["scanExtensions"])
@@ -1524,7 +1577,9 @@ def generate():
 def inventory():
     s = load(FILES["system"])
     paths = tracked()
-    hits = legacy_path_hits(ROOT, s, paths)
+    hits = legacy_path_hits(
+        ROOT, s, paths, pinned_receipts=PRESERVED_EXECUTION_RECEIPTS
+    )
     print(
         json.dumps(
             {
@@ -1914,6 +1969,25 @@ def self_test():
         "ordinary development does not activate a historical external lease",
     )
     cases.append("ordinary_development_reports_touch_without_lease_activation")
+    literal_git_paths = {
+        "vendor/Symbol List%3A Methods.tmPreferences",
+        "vendor/Thread_start-{-__-}.sublime-snippet",
+        "vendor/array[0].txt",
+        "vendor/hash!.txt",
+        "vendor/literal*.txt",
+    }
+    need(
+        validate_path_leases(
+            fixture_registry,
+            fixture_packages,
+            fixture_reach,
+            fixture_reach,
+            literal_git_paths,
+        )["touchedLeaseCount"]
+        == 0,
+        "unrelated literal Git filenames do not activate a path lease",
+    )
+    cases.append("literal_git_filenames_preserve_lease_boundary")
 
     def cloned(value):
         return json.loads(json.dumps(value))

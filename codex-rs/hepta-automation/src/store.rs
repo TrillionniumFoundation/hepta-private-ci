@@ -28,6 +28,15 @@ const AUTOMATION_DB_FILENAME: &str = "automation_1.sqlite3";
 const MAX_TASK_PAGE: usize = 1_024;
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
+#[path = "store_open.rs"]
+mod store_open;
+
+#[path = "store_listing.rs"]
+mod store_listing;
+
+#[path = "store_listing_index.rs"]
+mod store_listing_index;
+
 #[derive(Clone)]
 pub struct AutomationStore {
     pool: SqlitePool,
@@ -49,6 +58,37 @@ impl AutomationStore {
         root: PathBuf,
         owner_agent_id: AgentId,
     ) -> Result<Self, AutomationError> {
+        Self::open_root_inner(
+            root,
+            owner_agent_id,
+            #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+            /*capability*/
+            None,
+        )
+        .await
+    }
+
+    #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+    pub(crate) async fn open_qualification_root(
+        capability: &crate::retrieval_choice_qualification::FixtureRootCapability,
+    ) -> Result<Self, AutomationError> {
+        Self::open_root_inner(
+            capability.root().to_path_buf(),
+            capability.owner().clone(),
+            Some(capability),
+        )
+        .await
+    }
+
+    async fn open_root_inner(
+        root: PathBuf,
+        owner_agent_id: AgentId,
+        #[cfg(all(test, feature = "qualification-retrieval-choice"))] capability: Option<
+            &crate::retrieval_choice_qualification::FixtureRootCapability,
+        >,
+    ) -> Result<Self, AutomationError> {
+        #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+        crate::retrieval_choice_qualification::check_root(&root, &owner_agent_id, capability)?;
         create_private_directory(&root)?;
         let path = root.join(AUTOMATION_DB_FILENAME);
         let sqlite_home = AbsolutePathBuf::try_from(root).map_err(|_| AutomationError::Invalid)?;
@@ -56,35 +96,34 @@ impl AutomationStore {
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        if let Err(error) = reconcile_legacy_migration_ids(&pool).await {
-            pool.close().await;
-            return Err(error);
+        let initialization: Result<i64, AutomationError> = async {
+            #[cfg(all(test, feature = "qualification-retrieval-choice"))]
+            crate::retrieval_choice_qualification::check_pool(&pool, &owner_agent_id, capability)
+                .await?;
+            store_open::migrate_owner(&pool, &owner_agent_id).await?;
+            protect_database_file(&path)?;
+            verify_store(&pool, &owner_agent_id).await?;
+            let timer_epoch: i64 = sqlx::query_scalar(
+                "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
+            )
+            .fetch_one(&pool)
+            .await
+            .map_err(unavailable)?;
+            if timer_epoch <= 0 {
+                return Err(AutomationError::Corrupt);
+            }
+            Ok(timer_epoch)
         }
-        if MIGRATOR.run(&pool).await.is_err() {
-            pool.close().await;
-            return Err(AutomationError::Unavailable);
-        }
-        protect_database_file(&path)?;
-        sqlx::query(
-            "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
-             VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
-        )
-        .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
-        .bind(owner_agent_id.as_str())
-        .execute(&pool)
-        .await
-        .map_err(unavailable)?;
-        verify_store(&pool, &owner_agent_id).await?;
-        let timer_epoch: i64 = sqlx::query_scalar(
-            "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
-        )
-        .fetch_one(&pool)
-        .await
-        .map_err(unavailable)?;
-        if timer_epoch <= 0 {
-            pool.close().await;
-            return Err(AutomationError::Corrupt);
-        }
+        .await;
+        let timer_epoch = match initialization {
+            Ok(timer_epoch) => timer_epoch,
+            Err(error) => {
+                // Await connection shutdown before returning a failed owner open.
+                // Dropping a pool alone can leave SQLite handles closing in the background.
+                pool.close().await;
+                return Err(error);
+            }
+        };
         Ok(Self {
             pool,
             owner_agent_id,
@@ -465,9 +504,14 @@ impl AutomationStore {
                             && value.generation.is_none()
                             && value.fencing_token.is_none()
                     }) {
-                        self.prepare_occurrence_taskflow(&occurrence, &lease, now_ms, 1)
-                            .await
-                            .map_err(map_taskflow_mutation_error)?;
+                        self.prepare_occurrence_taskflow(
+                            &occurrence,
+                            &lease,
+                            now_ms,
+                            /*lease_duration_ms*/ 1,
+                        )
+                        .await
+                        .map_err(map_taskflow_mutation_error)?;
                         run = self
                             .taskflow_run(&occurrence.taskflow_run_id)
                             .await
@@ -1218,6 +1262,7 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     if invalid_legacy_reconciliations != 0 {
         return Err(AutomationError::Corrupt);
     }
+    store_listing_index::verify_listing_index(pool).await?;
     crate::lifecycle::verify_occurrence_store(pool, owner_agent_id.as_str()).await?;
     verify_taskflow_store(pool, owner_agent_id)
         .await
@@ -1364,23 +1409,52 @@ fn protect_database_file(_path: &Path) -> Result<(), AutomationError> {
     Ok(())
 }
 
-/// Preserve the two independently applied v4/v5 histories after their source
-/// imports collided. Only exact original checksums can move to versions 17/18.
+/// Preserve independently applied v4/v5 and v20 histories after their source
+/// imports collided. Only exact original checksums can move to versions 17/18,
+/// 21 or 27.
 /// This transaction changes migration identities, never their SQL, checksums,
 /// timestamps or product data. Unknown/dirty/duplicate histories fail closed.
+#[cfg(test)]
 async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), AutomationError> {
     let mut transaction = pool
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
+    reconcile_legacy_migration_ids_tx(&mut transaction).await?;
+    transaction.commit().await.map_err(unavailable)
+}
+
+async fn reconcile_legacy_migration_ids_tx(
+    connection: &mut sqlx::SqliteConnection,
+) -> Result<(), AutomationError> {
+    // Some preserved legacy SQL assigns its historical schema unconditionally.
+    // Reject unknown owner metadata before any history remap or migration can
+    // relabel it; the original migration SQL and checksums remain unchanged.
+    let has_metadata: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'automation_meta'",
+    )
+    .fetch_one(&mut *connection)
+    .await
+    .map_err(unavailable)?;
+    if has_metadata != 0 {
+        let schema: Option<i64> =
+            sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+                .fetch_optional(&mut *connection)
+                .await
+                .map_err(unavailable)?;
+        if schema
+            .is_some_and(|version| version <= 0 || version > i64::from(AUTOMATION_SCHEMA_VERSION))
+        {
+            return Err(AutomationError::Corrupt);
+        }
+    }
     let exists: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
     )
-    .fetch_one(&mut *transaction)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if exists == 0 {
-        transaction.commit().await.map_err(unavailable)?;
         return Ok(());
     }
     let maximum = MIGRATOR.iter().count() + 2;
@@ -1388,7 +1462,7 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
     )
     .bind(i64::try_from(maximum + 1).map_err(|_| AutomationError::Corrupt)?)
-    .fetch_all(&mut *transaction)
+    .fetch_all(&mut *connection)
     .await
     .map_err(unavailable)?;
     if rows.len() > maximum {
@@ -1410,8 +1484,14 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         let relocated = match version {
             4 => 17,
             5 => 18,
-            // Only the exact earlier Circuit V2 checksum can occupy this slot.
+            // Independent Circuit V2 and native cursor histories used v20.
             // The canonical provider identity migration still runs at version 20.
+            20 if MIGRATOR.iter().any(|migration| {
+                migration.version == 27 && migration.checksum.as_ref() == checksum.as_slice()
+            }) =>
+            {
+                27
+            }
             20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };
@@ -1432,16 +1512,28 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         .bind(relocated)
         .bind(version)
         .bind(checksum)
-        .execute(&mut *transaction)
+        .execute(&mut *connection)
         .await
         .map_err(unavailable)?;
         if updated.rows_affected() != 1 {
             return Err(AutomationError::Corrupt);
         }
     }
-    transaction.commit().await.map_err(unavailable)
+    Ok(())
 }
 
 #[cfg(test)]
 #[path = "migration_convergence_tests.rs"]
 mod migration_convergence_tests;
+
+#[cfg(test)]
+#[path = "owner_preflight_tests.rs"]
+mod owner_preflight_tests;
+
+#[cfg(test)]
+#[path = "migration_process_recovery_tests.rs"]
+mod migration_process_recovery_tests;
+
+#[cfg(test)]
+#[path = "store_listing_migration_tests.rs"]
+mod store_listing_migration_tests;

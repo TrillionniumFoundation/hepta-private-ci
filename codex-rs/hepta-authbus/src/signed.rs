@@ -1,8 +1,9 @@
+use crate::AuthBusAlgorithm;
+use crate::AuthBusSignature;
+use crate::AuthBusVerifyingKey;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
-use ed25519_dalek::VerifyingKey;
 
 use crate::Error;
 use crate::PreverifiedAuthEnvelope;
@@ -13,10 +14,11 @@ use crate::push_id;
 
 /// Registration obtained from the host's trusted identity/policy store, never
 /// from the message being admitted. Revocation must be refreshed for each call.
+#[derive(Clone, Debug)]
 pub struct IssuerRegistration {
     pub issuer_id: StableId,
     pub key_epoch: Generation,
-    pub verifying_key: VerifyingKey,
+    pub verifying_key: AuthBusVerifyingKey,
     pub revoked: bool,
 }
 
@@ -36,8 +38,15 @@ impl SignedMessageClaims {
     /// Canonical, length-delimited signed preimage. The domain and every replay
     /// field are signed; signatures cannot be moved between issuers or epochs.
     pub fn signing_bytes(&self) -> Vec<u8> {
+        self.signing_bytes_for(AuthBusAlgorithm::Ed25519V1)
+    }
+
+    pub fn signing_bytes_for(&self, algorithm: AuthBusAlgorithm) -> Vec<u8> {
         let mut bytes = Vec::with_capacity(640);
-        bytes.extend_from_slice(b"hepta.authbus.signed-message.v1\0");
+        bytes.extend_from_slice(match algorithm {
+            AuthBusAlgorithm::Ed25519V1 => b"hepta.authbus.signed-message.v1\0",
+            AuthBusAlgorithm::MlDsa65V2 => b"hepta.authbus.signed-message.pq.v2\0".as_slice(),
+        });
         push_id(&mut bytes, &self.issuer_id);
         bytes.extend_from_slice(&self.key_epoch.get().to_be_bytes());
         push_id(&mut bytes, &self.message_id);
@@ -52,7 +61,7 @@ impl SignedMessageClaims {
 
 pub struct SignedMessage {
     pub claims: SignedMessageClaims,
-    pub signature: [u8; 64],
+    pub signature: AuthBusSignature,
 }
 
 /// Cryptographically admitted message. Construction is private; admission alone
@@ -63,6 +72,41 @@ pub struct AuthenticatedMessage {
 }
 
 impl SignedMessage {
+    /// Deterministic correlation with the original durable outbox. This is an
+    /// identity calculation only: it neither verifies the signature nor admits
+    /// a message. It lets a caller look up the same delivery after a lost reply
+    /// without minting a new signature, sequence, or Core user-message ID.
+    pub fn delivery_id(&self) -> Digest32 {
+        crate::envelope_digest(
+            &self.claims.issuer_id,
+            self.claims.key_epoch,
+            &PreverifiedAuthEnvelope {
+                message_id: self.claims.message_id.clone(),
+                subject_id: self.claims.subject_id.clone(),
+                scope_digest: self.claims.scope_digest,
+                payload_digest: self.claims.payload_digest,
+                signature_digest: Digest32::of_bytes(&self.signature),
+                sequence: self.claims.sequence,
+                expires_at_ms: self.claims.expires_at_ms,
+            },
+        )
+    }
+
+    /// Authenticate against an immutable snapshot from the retained owner or
+    /// private file registry. Callers refresh the snapshot at each admission.
+    pub fn authenticate_verified(
+        &self,
+        issuer: &crate::VerifiedIssuerHandle,
+        expected_scope: Digest32,
+        expected_payload: Digest32,
+        now_ms: u64,
+    ) -> Result<AuthenticatedMessage, Error> {
+        if issuer.purpose() != crate::IssuerPurpose::Message {
+            return Err(Error::IssuerMismatch);
+        }
+        self.authenticate(issuer, expected_scope, expected_payload, now_ms)
+    }
+
     pub fn authenticate(
         &self,
         issuer: &IssuerRegistration,
@@ -75,9 +119,11 @@ impl SignedMessage {
         }
         issuer
             .verifying_key
-            .verify_strict(
-                &self.claims.signing_bytes(),
-                &Signature::from_bytes(&self.signature),
+            .verify(
+                &self
+                    .claims
+                    .signing_bytes_for(issuer.verifying_key.algorithm()),
+                &self.signature,
             )
             .map_err(|_| Error::InvalidSignature)?;
         // Reuse the structural/expiry/scope checks, but do not represent this

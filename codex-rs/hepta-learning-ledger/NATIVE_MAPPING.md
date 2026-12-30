@@ -134,6 +134,15 @@ generation advances exactly one step, effective time is monotonic and authority
 epoch cannot roll back. The activated distribution has a content digest binding
 its generation and verifier context.
 
+The activated verifier retains the distribution effective time and expiry,
+bounded by the pinned root's validity window, plus a scheduled root revocation.
+Every later signature admission and cached-evidence revalidation checks those
+limits using the host-supplied current authority time. A live leaf credential
+cannot outlive its activated distribution. `require_current(now)` provides a
+cheap window check after expensive work; it does not replace signature or
+source validation. Cached verified evidence retains its original activation
+window even when checked against another verifier with the same signer digest.
+
 `LedgerWitnessStore` is a separately locked append-only HEPTLW01 file. A
 `LedgerWriter` does not acknowledge a newly appended ledger fact until the
 corresponding witness frontier is synced. A ledger may lead the witness by only

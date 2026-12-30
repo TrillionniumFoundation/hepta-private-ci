@@ -114,15 +114,15 @@ pub(super) fn parse(
         control,
         completed,
     };
-    reader.row("HEPTA_FINITE_NDU_DAG_V1", 1)?;
-    let bind = reader.row("BIND", 5)?;
+    reader.row("HEPTA_FINITE_NDU_DAG_V1", /*count*/ 1)?;
+    let bind = reader.row("BIND", /*count*/ 5)?;
     let mut bindings = [Digest32::ZERO; 4];
     for (out, value) in bindings.iter_mut().zip(&bind[1..]) {
         *out = value
             .parse()
             .map_err(|_| E::InvalidInput("binding digest"))?;
     }
-    let row = reader.row("PROFILE", 7)?;
+    let row = reader.row("PROFILE", /*count*/ 7)?;
     let mut words = [0_u64; 6];
     for (out, value) in words.iter_mut().zip(&row[1..]) {
         *out = word64(value)?;
@@ -140,7 +140,7 @@ pub(super) fn parse(
     if p[4] > 4.0 {
         return Err(E::InvalidInput("scalar enclosure domain"));
     }
-    let row = reader.row("GRAPH", 6)?;
+    let row = reader.row("GRAPH", /*count*/ 6)?;
     let (layers, n, edges, initial) = (
         index(row[1])?,
         index(row[2])?,
@@ -160,7 +160,7 @@ pub(super) fn parse(
     let mut previous_layer = 0;
     let mut seen_edges = 0;
     for id in 0..n {
-        let row = reader.row("NODE", 4)?;
+        let row = reader.row("NODE", /*count*/ 4)?;
         let (actual_id, layer, count) = (index(row[1])?, index(row[2])?, index(row[3])?);
         if actual_id != id || layer >= layers || layer < previous_layer || count > 16 {
             return Err(E::InvalidInput("node order or action bound"));
@@ -174,7 +174,7 @@ pub(super) fn parse(
             if count != 0 {
                 return Err(E::InvalidInput("terminal with actions"));
             }
-            let row = reader.row("TERMINAL", 3)?;
+            let row = reader.row("TERMINAL", /*count*/ 3)?;
             if index(row[1])? != id {
                 return Err(E::InvalidInput("terminal identity"));
             }
@@ -204,7 +204,7 @@ pub(super) fn parse(
             }
             let mut actions = Vec::with_capacity(count);
             for order in 0..count {
-                let row = reader.row("ACTION", 5)?;
+                let row = reader.row("ACTION", /*count*/ 5)?;
                 if index(row[1])? != id || index(row[2])? != order {
                     return Err(E::InvalidInput("action order"));
                 }

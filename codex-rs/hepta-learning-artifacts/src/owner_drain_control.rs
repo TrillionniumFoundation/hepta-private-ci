@@ -17,6 +17,10 @@ use crate::storage::resolve_beneath_trusted_root;
 const DRAIN_RECORD: &str = "writer/DRAIN.v1";
 const MAX_DRAIN_RECORD_BYTES: usize = 4096;
 
+#[cfg(test)]
+#[path = "owner_drain_control_tests.rs"]
+mod tests;
+
 impl LearningArtifactOwnerHost {
     fn durable_drain_record(&self, storage_binding: Digest32) -> String {
         let registry = &self.verifier.trust.registry_id;

@@ -1,6 +1,10 @@
 mod firewall;
 mod no_reparse_dir;
+mod read_acl;
 mod read_acl_mutex;
+
+#[path = "../../setup_mutex.rs"]
+mod setup_mutex;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -13,18 +17,15 @@ use codex_windows_sandbox::SetupErrorReport;
 use codex_windows_sandbox::SetupFailure;
 use codex_windows_sandbox::add_deny_write_ace;
 use codex_windows_sandbox::convert_string_sid_to_sid;
-use codex_windows_sandbox::ensure_allow_mask_aces_with_inheritance;
 use codex_windows_sandbox::ensure_allow_write_aces;
 use codex_windows_sandbox::extract_setup_failure;
 use codex_windows_sandbox::hide_newly_created_users;
 use codex_windows_sandbox::install_wfp_filters;
 use codex_windows_sandbox::log_note;
 use codex_windows_sandbox::log_writer;
-use codex_windows_sandbox::path_mask_allows;
 use codex_windows_sandbox::path_write_aces_need_refresh;
 use codex_windows_sandbox::sandbox_bin_dir;
 use codex_windows_sandbox::sandbox_dir;
-use codex_windows_sandbox::sandbox_secrets_dir;
 use codex_windows_sandbox::string_from_sid_bytes;
 use codex_windows_sandbox::sync_persistent_deny_read_acls;
 use codex_windows_sandbox::to_wide;
@@ -38,11 +39,8 @@ use std::ffi::OsStr;
 use std::ffi::c_void;
 use std::io::Write;
 use std::os::windows::io::AsRawHandle;
-use std::os::windows::process::CommandExt;
 use std::path::Path;
 use std::path::PathBuf;
-use std::process::Command;
-use std::process::Stdio;
 use std::sync::mpsc;
 use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Foundation::HLOCAL;
@@ -65,7 +63,6 @@ use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
 
-const DENY_ACCESS: i32 = 3;
 #[cfg(test)]
 const WRITE_ROOT_ALLOW_MASK: u32 =
     FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE | DELETE;
@@ -73,8 +70,7 @@ const WRITE_ROOT_ALLOW_MASK: u32 =
 mod sandbox_users;
 mod setup_runtime_bin;
 use no_reparse_dir::open_or_create_no_reparse;
-use read_acl_mutex::acquire_read_acl_mutex;
-use read_acl_mutex::read_acl_mutex_exists;
+use sandbox_users::ProvisioningOutcome;
 use sandbox_users::commit_setup_marker;
 use sandbox_users::prepare_setup_marker;
 use sandbox_users::provision_sandbox_users;
@@ -85,6 +81,7 @@ use sandbox_users::sid_bytes_to_psid;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 struct Payload {
     version: u32,
+    filesystem_roles: Option<codex_windows_sandbox::FilesystemCapabilityPlan>,
     offline_username: String,
     online_username: String,
     codex_home: PathBuf,
@@ -184,137 +181,6 @@ fn workspace_write_cap_sids_for_path(
         }
     }
     Ok(sid_strs)
-}
-
-fn spawn_read_acl_helper(payload: &Payload, _log: &mut dyn Write) -> Result<()> {
-    let mut read_payload = payload.clone();
-    read_payload.mode = SetupMode::ReadAclsOnly;
-    read_payload.refresh_only = true;
-    let payload_json = serde_json::to_vec(&read_payload)?;
-    let payload_b64 = BASE64.encode(payload_json);
-    let exe = std::env::current_exe().context("locate setup helper")?;
-    Command::new(&exe)
-        .arg(payload_b64)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .creation_flags(0x08000000) // CREATE_NO_WINDOW
-        .spawn()
-        .context("spawn read ACL helper")?;
-    Ok(())
-}
-
-struct ReadAclSubjects<'a> {
-    sandbox_group_psid: *mut c_void,
-    rx_psids: &'a [*mut c_void],
-}
-
-fn apply_read_acls(
-    read_roots: &[PathBuf],
-    subjects: &ReadAclSubjects<'_>,
-    log: &mut dyn Write,
-    refresh_errors: &mut Vec<String>,
-    access_mask: u32,
-    access_label: &str,
-    inheritance: u32,
-) -> Result<()> {
-    for root in read_roots {
-        if !root.exists() {
-            log_line(
-                log,
-                &format!("{access_label} root {} missing; skipping", root.display()),
-            )?;
-            continue;
-        }
-        let builtin_has = read_mask_allows_or_log(
-            root,
-            subjects.rx_psids,
-            /*label*/ None,
-            access_mask,
-            access_label,
-            refresh_errors,
-            log,
-        )?;
-        if builtin_has {
-            continue;
-        }
-        let sandbox_has = read_mask_allows_or_log(
-            root,
-            &[subjects.sandbox_group_psid],
-            Some("sandbox_group"),
-            access_mask,
-            access_label,
-            refresh_errors,
-            log,
-        )?;
-        if sandbox_has {
-            continue;
-        }
-        log_line(
-            log,
-            &format!(
-                "granting {access_label} ACE to {} for sandbox users",
-                root.display()
-            ),
-        )?;
-        let result = unsafe {
-            ensure_allow_mask_aces_with_inheritance(
-                root,
-                &[subjects.sandbox_group_psid],
-                access_mask,
-                inheritance,
-            )
-        };
-        if let Err(err) = result {
-            refresh_errors.push(format!(
-                "grant {access_label} ACE failed on {} for sandbox_group: {err}",
-                root.display()
-            ));
-            log_line(
-                log,
-                &format!(
-                    "grant {access_label} ACE failed on {} for sandbox_group: {err}",
-                    root.display()
-                ),
-            )?;
-        }
-    }
-    Ok(())
-}
-
-fn read_mask_allows_or_log(
-    root: &Path,
-    psids: &[*mut c_void],
-    label: Option<&str>,
-    read_mask: u32,
-    access_label: &str,
-    refresh_errors: &mut Vec<String>,
-    log: &mut dyn Write,
-) -> Result<bool> {
-    match path_mask_allows(root, psids, read_mask, /*require_all_bits*/ true) {
-        Ok(has) => Ok(has),
-        Err(e) => {
-            let label_suffix = label
-                .map(|value| format!(" for {value}"))
-                .unwrap_or_default();
-            refresh_errors.push(format!(
-                "{access_label} mask check failed on {}{}: {}",
-                root.display(),
-                label_suffix,
-                e
-            ));
-            log_line(
-                log,
-                &format!(
-                    "{access_label} mask check failed on {}{}: {}; continuing",
-                    root.display(),
-                    label_suffix,
-                    e
-                ),
-            )?;
-            Ok(false)
-        }
-    }
 }
 
 fn lock_sandbox_dir(
@@ -484,6 +350,15 @@ fn real_main() -> Result<()> {
             ),
         )));
     }
+    // This distinct writer lock lives in the process that actually mutates setup state.
+    // It also covers direct helper invocations and survives an orchestrator's exit.
+    // Background read grants keep their existing separate read-ACL coordination.
+    let _setup_writer = match payload.mode {
+        SetupMode::ReadAclsOnly => None,
+        SetupMode::ProvisionOnly | SetupMode::Full => Some(setup_mutex::acquire_named_mutex(
+            "Global\\CodexSandboxSetupWriter",
+        )?),
+    };
     let sbx_dir = sandbox_dir(&payload.codex_home);
     std::fs::create_dir_all(&sbx_dir).map_err(|err| {
         anyhow::Error::new(SetupFailure::new(
@@ -501,15 +376,7 @@ fn real_main() -> Result<()> {
     if let Err(err) = &result {
         let _ = log_line(&mut log, &format!("setup error: {err:?}"));
         log_note(&format!("setup error: {err:?}"), Some(sbx_dir.as_path()));
-        let failure = extract_setup_failure(err)
-            .map(|f| SetupFailure::new(f.code, f.message.clone()))
-            .unwrap_or_else(|| {
-                SetupFailure::new(SetupErrorCode::HelperUnknownError, err.to_string())
-            });
-        let report = SetupErrorReport {
-            code: failure.code,
-            message: failure.message,
-        };
+        let report = SetupErrorReport::from_error(err);
         if let Err(write_err) = write_setup_error_report(&payload.codex_home, &report) {
             let _ = log_line(
                 &mut log,
@@ -525,12 +392,31 @@ fn real_main() -> Result<()> {
 }
 
 fn run_setup(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Result<()> {
+    codex_windows_sandbox::verify_sandbox_credential_owner(&payload.real_user)?;
+    codex_windows_sandbox::require_fresh_filesystem_namespace(&payload.codex_home)?;
+    if payload.mode != SetupMode::ProvisionOnly {
+        let roles = payload
+            .filesystem_roles
+            .as_ref()
+            .context("missing versioned filesystem role plan")?;
+        codex_windows_sandbox::validate_filesystem_capability_plan_roots(
+            &payload.codex_home,
+            &payload.command_cwd,
+            &payload.read_roots,
+            &payload.write_roots,
+            roles,
+        )?;
+        if payload.refresh_only {
+            codex_windows_sandbox::validate_filesystem_plan_marker(&payload.codex_home, roles)?;
+        }
+    }
+
     let writes_setup_marker = !payload.refresh_only && payload.mode != SetupMode::ReadAclsOnly;
     if writes_setup_marker {
         prepare_setup_marker(&payload.codex_home, &payload.real_user)?;
     }
     match payload.mode {
-        SetupMode::ReadAclsOnly => run_read_acl_only(payload, log),
+        SetupMode::ReadAclsOnly => read_acl::prepare(payload, log).map(drop),
         SetupMode::ProvisionOnly => run_provision_only(payload, log, sbx_dir),
         SetupMode::Full => run_setup_full(payload, log, sbx_dir),
     }?;
@@ -541,71 +427,9 @@ fn run_setup(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Result<(
             &payload.online_username,
             &payload.proxy_ports,
             payload.allow_local_binding,
+            payload.filesystem_roles.as_ref(),
         )?;
     }
-    Ok(())
-}
-
-fn run_read_acl_only(payload: &Payload, log: &mut dyn Write) -> Result<()> {
-    let _read_acl_guard = match acquire_read_acl_mutex()? {
-        Some(guard) => guard,
-        None => {
-            log_line(log, "read ACL helper already running; skipping")?;
-            return Ok(());
-        }
-    };
-    log_line(log, "read-acl-only mode: applying read ACLs")?;
-    let sandbox_group_sid = resolve_sandbox_users_group_sid()?;
-    let sandbox_group_psid = sid_bytes_to_psid(&sandbox_group_sid)?;
-    let mut refresh_errors: Vec<String> = Vec::new();
-    if !payload.read_roots.is_empty() {
-        let users_sid = resolve_sid("Users")?;
-        let users_psid = sid_bytes_to_psid(&users_sid)?;
-        let auth_sid = resolve_sid("Authenticated Users")?;
-        let auth_psid = sid_bytes_to_psid(&auth_sid)?;
-        let everyone_sid = resolve_sid("Everyone")?;
-        let everyone_psid = sid_bytes_to_psid(&everyone_sid)?;
-        let rx_psids = vec![users_psid, auth_psid, everyone_psid];
-        let subjects = ReadAclSubjects {
-            sandbox_group_psid,
-            rx_psids: &rx_psids,
-        };
-        apply_read_acls(
-            &payload.read_roots,
-            &subjects,
-            log,
-            &mut refresh_errors,
-            FILE_GENERIC_READ | FILE_GENERIC_EXECUTE,
-            "read",
-            OBJECT_INHERIT_ACE | CONTAINER_INHERIT_ACE,
-        )?;
-        unsafe {
-            if !users_psid.is_null() {
-                LocalFree(users_psid as HLOCAL);
-            }
-            if !auth_psid.is_null() {
-                LocalFree(auth_psid as HLOCAL);
-            }
-            if !everyone_psid.is_null() {
-                LocalFree(everyone_psid as HLOCAL);
-            }
-        }
-    }
-    unsafe {
-        if !sandbox_group_psid.is_null() {
-            LocalFree(sandbox_group_psid as HLOCAL);
-        }
-    }
-    if !refresh_errors.is_empty() {
-        log_line(
-            log,
-            &format!("read ACL run completed with errors: {refresh_errors:?}"),
-        )?;
-        if payload.refresh_only {
-            anyhow::bail!("read ACL run had errors");
-        }
-    }
-    log_line(log, "read ACL run completed")?;
     Ok(())
 }
 
@@ -614,26 +438,30 @@ fn provision_and_hide_sandbox_users(
     log: &mut dyn Write,
     sbx_dir: &Path,
 ) -> Result<()> {
-    let provision_result = provision_sandbox_users(
+    let outcome = provision_sandbox_users(
         &payload.codex_home,
+        &payload.real_user,
         &payload.offline_username,
         &payload.online_username,
         log,
-    );
-    if let Err(err) = provision_result {
-        if extract_setup_failure(&err).is_some() {
-            return Err(err);
+    )
+    .map_err(|error| {
+        if extract_setup_failure(&error).is_some() {
+            error
+        } else {
+            anyhow::Error::new(SetupFailure::new(
+                SetupErrorCode::HelperUserProvisionFailed,
+                format!("provision sandbox users failed: {error:#}"),
+            ))
         }
-        return Err(anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperUserProvisionFailed,
-            format!("provision sandbox users failed: {err}"),
-        )));
+    })?;
+    if outcome == ProvisioningOutcome::Created {
+        let users = vec![
+            payload.offline_username.clone(),
+            payload.online_username.clone(),
+        ];
+        hide_newly_created_users(&users, sbx_dir);
     }
-    let users = vec![
-        payload.offline_username.clone(),
-        payload.online_username.clone(),
-    ];
-    hide_newly_created_users(&users, sbx_dir);
     Ok(())
 }
 
@@ -697,28 +525,12 @@ fn lock_persistent_sandbox_dirs(payload: &Payload, sandbox_group_sid: &[u8]) -> 
             ),
         ))
     })?;
-    lock_sandbox_dir(
-        &sandbox_secrets_dir(&payload.codex_home),
+    // Credentials were protected before their first byte was written. Existing
+    // DACLs are only verified; refresh does not repair or replace uncertain state.
+    codex_windows_sandbox::verify_protected_sandbox_credentials(
+        &payload.codex_home,
         &payload.real_user,
-        sandbox_group_sid,
-        DENY_ACCESS,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE | DELETE,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE,
-        payload.mode,
-    )
-    .map_err(|err| {
-        anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperSandboxLockFailed,
-            format!(
-                "lock sandbox secrets dir {} failed: {err}",
-                sandbox_secrets_dir(&payload.codex_home).display()
-            ),
-        ))
-    })?;
-    let legacy_users = sandbox_dir(&payload.codex_home).join("sandbox_users.json");
-    if legacy_users.exists() {
-        let _ = std::fs::remove_file(&legacy_users);
-    }
+    )?;
     Ok(())
 }
 
@@ -826,44 +638,18 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
         )?;
     }
 
-    if payload.read_roots.is_empty() {
-        log_line(log, "no read roots to grant; skipping read ACL helper")?;
-    } else {
-        match read_acl_mutex_exists() {
-            Ok(true) => {
-                log_line(log, "read ACL helper already running; skipping spawn")?;
-            }
-            Ok(false) => {
-                spawn_read_acl_helper(payload, log).map_err(|err| {
-                    anyhow::Error::new(SetupFailure::new(
-                        SetupErrorCode::HelperReadAclHelperSpawnFailed,
-                        format!("spawn read ACL helper failed: {err}"),
-                    ))
-                })?;
-            }
-            Err(err) => {
-                log_line(
-                    log,
-                    &format!("read ACL mutex check failed: {err}; spawning anyway"),
-                )?;
-                spawn_read_acl_helper(payload, log).map_err(|spawn_err| {
-                    anyhow::Error::new(SetupFailure::new(
-                        SetupErrorCode::HelperReadAclHelperSpawnFailed,
-                        format!(
-                            "spawn read ACL helper failed after mutex error {err}: {spawn_err}"
-                        ),
-                    ))
-                })?;
-            }
-        }
-    }
+    // Synchronous preparation/readback of this exact validated declaration.
+    let _read_acl_context = read_acl::prepare(payload, log)?;
 
     if refresh_only {
-        setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
-            sandbox_group_psid,
-            &mut refresh_errors,
-            log,
-        )?;
+        // SAFETY: the successful SID conversion remains live throughout this call.
+        unsafe {
+            setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
+                sandbox_group_psid,
+                &mut refresh_errors,
+                log,
+            )
+        }?;
     }
 
     let mut grant_tasks: Vec<(PathBuf, String)> = Vec::new();
@@ -887,26 +673,27 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
             convert_string_sid_to_sid(&root_cap_sid_str)
                 .ok_or_else(|| anyhow::anyhow!("convert write root capability SID failed"))?
         };
-        let need_grant =
-            match path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid]) {
-                Ok(needs_refresh) => needs_refresh,
-                Err(e) => {
-                    refresh_errors.push(format!(
-                        "write ACE check failed on {}: {}",
+        let need_grant = match unsafe {
+            path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid])
+        } {
+            Ok(needs_refresh) => needs_refresh,
+            Err(e) => {
+                refresh_errors.push(format!(
+                    "write ACE check failed on {}: {}",
+                    root.display(),
+                    e
+                ));
+                log_line(
+                    log,
+                    &format!(
+                        "write ACE check failed on {}: {}; continuing",
                         root.display(),
                         e
-                    ));
-                    log_line(
-                        log,
-                        &format!(
-                            "write ACE check failed on {}: {}; continuing",
-                            root.display(),
-                            e
-                        ),
-                    )?;
-                    true
-                }
-            };
+                    ),
+                )?;
+                true
+            }
+        };
         unsafe {
             LocalFree(root_cap_psid as HLOCAL);
         }
@@ -1027,7 +814,7 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
         log_line(
             log,
             &format!(
-                "setup refresh: processed {} write roots (read roots delegated); errors={:?}",
+                "setup refresh: processed {} write roots (read roots verified synchronously); errors={:?}",
                 payload.write_roots.len(),
                 refresh_errors
             ),
@@ -1077,6 +864,27 @@ mod tests {
     use windows_sys::Win32::Foundation::HLOCAL;
     use windows_sys::Win32::Foundation::LocalFree;
     use windows_sys::Win32::Storage::FileSystem::FILE_DELETE_CHILD;
+
+    #[test]
+    fn utc_timestamp_preserves_setup_marker_precision_and_offset() {
+        for (nanos, expected) in [
+            (0, "1970-01-01T00:00:00+00:00"),
+            (1_000_000, "1970-01-01T00:00:00.001+00:00"),
+            (123_400_000, "1970-01-01T00:00:00.123400+00:00"),
+            (123_456_789, "1970-01-01T00:00:00.123456789+00:00"),
+            (-1, "1969-12-31T23:59:59.999999999+00:00"),
+            (-1_000, "1969-12-31T23:59:59.999999+00:00"),
+            (-1_000_000, "1969-12-31T23:59:59.999+00:00"),
+            (-1_000_000_000, "1969-12-31T23:59:59+00:00"),
+        ] {
+            assert_eq!(
+                super::format_utc_timestamp(
+                    jiff::Timestamp::from_nanosecond(nanos).expect("fixed timestamp"),
+                ),
+                expected,
+            );
+        }
+    }
 
     fn payload_json() -> serde_json::Value {
         json!({
@@ -1138,12 +946,14 @@ mod tests {
         let stale_write_mask = WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD;
         let seeded = unsafe { ensure_allow_mask_aces(&workspace, &[psid], stale_write_mask) }
             .expect("seed stale write ACE");
-        let needs_refresh_before =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check stale write ACE");
+        // SAFETY: the converted SID remains allocated until LocalFree below.
+        let needs_refresh_before = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
+            .expect("check stale write ACE");
         let replaced = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("replace stale write ACE");
-        let needs_refresh_after =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check refreshed write ACE");
+        // SAFETY: the same native SID is still live after the ACL update.
+        let needs_refresh_after = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
+            .expect("check refreshed write ACE");
         unsafe {
             LocalFree(psid as HLOCAL);
         }
@@ -1175,14 +985,16 @@ mod tests {
 
         let seeded = unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid]) }
             .expect("seed workspace SID");
+        // SAFETY: both successful conversions remain live until LocalFree below.
         let needs_refresh_before =
-            path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
+            unsafe { path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid]) }
                 .expect("check both SIDs");
         let refreshed =
             unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid, other_psid]) }
                 .expect("refresh both SIDs");
+        // SAFETY: neither native SID is freed or modified by the ACL update.
         let needs_refresh_after =
-            path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
+            unsafe { path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid]) }
                 .expect("recheck both SIDs");
         unsafe {
             LocalFree(workspace_psid as HLOCAL);
@@ -1214,14 +1026,18 @@ mod tests {
             ensure_allow_mask_aces(&parent, &[psid], WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD)
         }
         .expect("seed inherited stale write ACE");
-        let has_inherited_delete_child = path_mask_allows(
-            &workspace,
-            &[psid],
-            FILE_DELETE_CHILD,
-            /*require_all_bits*/ false,
-        )
+        // SAFETY: the successfully converted native SID stays live through both queries.
+        let has_inherited_delete_child = unsafe {
+            path_mask_allows(
+                &workspace,
+                &[psid],
+                FILE_DELETE_CHILD,
+                /*require_all_bits*/ false,
+            )
+        }
         .expect("check inherited stale write ACE");
-        let needs_refresh = path_write_aces_need_refresh(&workspace, &[psid])
+        // SAFETY: psid is still owned here and is freed only after the queries below.
+        let needs_refresh = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
             .expect("check inherited stale write ACE");
         let first_refresh = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("first inherited write ACE refresh");

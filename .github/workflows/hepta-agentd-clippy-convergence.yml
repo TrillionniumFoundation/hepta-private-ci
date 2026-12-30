@@ -1,0 +1,82 @@
+name: Hepta Agentd Strict Clippy Convergence
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-agentd/**"
+      - "codex-rs/hepta-infer-worker-host/**"
+      - "scripts/hepta_ci_runtime_binaries.py"
+      - ".github/workflows/hepta-agentd-clippy-convergence.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native-agentd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Require exact workflow source head
+        env:
+          EXPECTED_SOURCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_HEAD"
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy
+      - name: Require canonical source formatting
+        run: cargo +1.96.0 fmt --all -- --check
+      - name: Build and register original Agentd runtime helpers
+        env:
+          RUSTUP_TOOLCHAIN: 1.96.0
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+
+          workspace = Path.cwd()
+          helper = runpy.run_path(str(workspace.parent / "scripts/hepta_ci_runtime_binaries.py"))
+          packages = ["codex-hepta-agentd"]
+          artifacts = helper["build_binaries"](workspace, helper["binary_plan"](packages))
+          environment = helper["test_environment"](artifacts, packages, {})
+          receipt = Path(os.environ["RUNNER_TEMP"]) / "agentd-runtime-artifacts.json"
+          receipt.write_text(json.dumps(artifacts, indent=2) + "\n", encoding="utf-8")
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as output:
+              for name, value in sorted(environment.items()):
+                  if "\n" in value or "\r" in value:
+                      raise ValueError("runtime helper path cannot be an environment record")
+                  output.write(f"{name}={value}\n")
+          PY
+      - name: Real Agentd native owner unit tests
+        run: cargo +1.96.0 test --locked -p codex-hepta-agentd --lib
+      - name: Full native Agentd Clippy without warning suppressions
+        run: cargo +1.96.0 clippy --locked -p codex-hepta-agentd --all-targets -- -D warnings
+
+  native-worker-transitive:
+    needs: native-agentd
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Require exact workflow source head
+        env:
+          EXPECTED_SOURCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_HEAD"
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.96.0 --profile minimal --component clippy
+      - name: Strict original Worker plus transitive Agentd lints
+        run: cargo +1.96.0 clippy --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D warnings

@@ -51,6 +51,13 @@ Every entry in `currentCapabilities` has exactly one stable capability ID in
 - exact-candidate receipt status.
 
 The verifier rejects missing, duplicate, mismatched or unsupported mappings.
+The five standalone `kernel.operations` capabilities in
+`kernel.operations/CAPABILITY_EVIDENCE_V2.json` are included once in the flat
+map. Their exact IDs and complete declarations are checked against that map,
+with `sqlite_wal_full_transactional`, `host_composition_required`, no production
+caller and `native_workflow_required` fixed explicitly. They do not inherit the
+integrated CognitiveStore owner's activation state. This is a closed set, not a
+general override for unregistered capability states.
 
 ## 5. Closure vocabulary
 

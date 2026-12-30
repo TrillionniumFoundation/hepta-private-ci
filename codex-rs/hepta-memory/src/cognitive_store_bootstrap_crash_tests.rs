@@ -187,7 +187,9 @@ async fn exercise_crash(generation: Generation, test_name: &str) {
         None => TempDir::new().expect("parent temp directory"),
     };
     let _layout = layout(&temp, &owner);
-    let root = temp.path().to_path_buf();
+    // The child opens the owner independently, so retain the canonical spelling
+    // even when the system temp directory is exposed through a symlink.
+    let root = std::fs::canonicalize(temp.path()).expect("canonical parent temp directory");
     // Opt-in qualification evidence survives both success and assertion failure.
     let _cleanup = if evidence_root.is_some() {
         let _ = temp.keep();

@@ -80,7 +80,7 @@ fn independent_dyadic_feedback_values_and_full_policy_are_enclosed() {
 
 #[test]
 fn zero_count_does_not_excuse_an_illegal_state_and_totals_are_bounded() {
-    let text = String::from_utf8(reversal(0.1)).unwrap_or_else(|e| panic!("{e:?}"));
+    let text = String::from_utf8(reversal(/*beta*/ 0.1)).unwrap_or_else(|e| panic!("{e:?}"));
     let valid = text
         .replace("GRAPH\t2\t4\t2\t3", "GRAPH\t2\t4\t2\t4")
         .replace("ACTION\t0\t0\t0\t1", "ACTION\t0\t0\t0\t2")
@@ -122,7 +122,7 @@ fn terminal_and_reward_tick_admission_use_the_exact_rational_value() {
 
 #[test]
 fn one_counter_covers_both_endpoints_and_the_independent_policy_pass() {
-    let bytes = reversal(0.1);
+    let bytes = reversal(/*beta*/ 0.1);
     let count = solve(&bytes).completed_operations;
     let (short, _) = WorkControlV1::new(
         /*max_duration_millis*/ 2_000,

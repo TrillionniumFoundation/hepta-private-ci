@@ -1,0 +1,61 @@
+{
+  "already_exited_pids": [],
+  "cleanup_confirmed_no_children": true,
+  "cleanup_deadline_seconds": 5,
+  "cleanup_echild_api": "waitpid",
+  "cleanup_wall_seconds": 0.04323534108698368,
+  "command_cleanup_exit_code": -9,
+  "command_exit_code": null,
+  "command_pid": 840249,
+  "complete": false,
+  "cost_scope": "Nested command/adopted-child usage; do not add again to enclosing CHILDREN totals",
+  "forced_child_pids": [
+    840249,
+    840276
+  ],
+  "interrupted": null,
+  "mapped_children": [
+    {
+      "nspid": [
+        840249
+      ],
+      "pid": 840249,
+      "proc_visible_pid": 840249
+    },
+    {
+      "nspid": [
+        840276
+      ],
+      "pid": 840276,
+      "proc_visible_pid": 840276
+    }
+  ],
+  "proc_view": {
+    "namespace_index": 0,
+    "nspid": [
+      840244
+    ],
+    "proc_visible_pid": 840244
+  },
+  "proc_view_verified": true,
+  "reaped": [
+    {
+      "exit_code": -9,
+      "pid": 840249
+    },
+    {
+      "exit_code": -9,
+      "pid": 840276
+    }
+  ],
+  "reaped_children_cpu_seconds": 0.047238999999999996,
+  "schema": "r18-weightcode-owned-command-supervisor-v3",
+  "scope": "Fresh single-thread supervisor's own direct/adopted descendants only",
+  "self_cpu_ns_through_cleanup": 36223544,
+  "spawn_attempted": true,
+  "subreaper_verified": true,
+  "supervisor_pid": 840244,
+  "timed_out": true,
+  "unexpected_live_descendants_after_command_exit": false,
+  "wall_ns_through_cleanup": 2043361786
+}

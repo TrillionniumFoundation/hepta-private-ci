@@ -4,7 +4,17 @@ on:
   # Automatic pull-request and main-branch fan-out is owned by the two
   # aggregate checks. Deep qualifications remain reusable and manually runnable.
   workflow_call:
+    inputs:
+      base_sha:
+        description: Exact base commit for calls without a pull-request target
+        required: false
+        type: string
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Exact 40-character base commit distinct from the selected source
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,8 +28,8 @@ jobs:
       matrix:
         lane: [source-head, synthetic-merge]
     env:
-      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha || github.event.before }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -30,6 +40,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export GIT_NO_REPLACE_OBJECTS=1
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse --verify "$SOURCE_SHA^{commit}")" = "$SOURCE_SHA"
+          test "$(git rev-parse --verify "$BASE_SHA^{commit}")" = "$BASE_SHA"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$SOURCE_SHA" != "$BASE_SHA"
           if [ '${{ matrix.lane }}' = synthetic-merge ]; then
@@ -42,6 +57,9 @@ jobs:
             git checkout --detach "$MERGE"
           fi
           git rev-parse HEAD HEAD^{tree}
+          python3 scripts/hepta_ci_candidate.py \
+            --source "$SOURCE_SHA" --base "$BASE_SHA" \
+            --tested "$(git rev-parse HEAD)" --lane '${{ matrix.lane }}'
       - name: Install repository test tools
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:

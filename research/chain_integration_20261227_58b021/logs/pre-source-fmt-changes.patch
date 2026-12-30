@@ -1,0 +1,13 @@
+--- before/codex-rs/hepta-learning-artifacts/src/owner_revocation.rs
++++ after/codex-rs/hepta-learning-artifacts/src/owner_revocation.rs
+@@ -352,7 +352,9 @@
+             head.witness.generation,
+             receipt.witness_digest,
+         ));
+-        if read_registry_head_witness(open_owner_file(&path)?, receipt, &requirement)? != head.witness {
++        if read_registry_head_witness(open_owner_file(&path)?, receipt, &requirement)?
++            != head.witness
++        {
+             return Err(ArtifactOwnerHostError::CheckpointMismatch);
+         }
+         Ok(())

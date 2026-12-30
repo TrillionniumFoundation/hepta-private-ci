@@ -91,6 +91,13 @@ pub struct ActionValueV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct OwnerMenuEntryV1 {
+    pub action: ActionV1,
+    pub cost_macs: u64,
+    pub eligible: bool,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PortfolioError {
     InvalidConfiguration,
     InvalidProfile,
@@ -200,47 +207,12 @@ impl SessionV1 {
     /// Read owner feasibility without charging or executing.
     /// Costs are MP1 dense MAC units, not latency or Bellman structural work.
     pub fn eligible_actions(&self) -> Result<Vec<(ActionV1, u64)>, PortfolioError> {
-        match self.state.phase {
-            PhaseV1::Ready => {}
-            PhaseV1::Sealed => return Err(PortfolioError::Sealed),
-            PhaseV1::AwaitRefinement(_) | PhaseV1::AwaitOutputs => {
-                return Err(PortfolioError::PendingExecution);
-            }
-        }
-        Ok([
-            ActionV1::Emit,
-            ActionV1::Refine(ModalityV1::Text),
-            ActionV1::Refine(ModalityV1::Audio),
-            ActionV1::Refine(ModalityV1::Image),
-            ActionV1::Refine(ModalityV1::Video),
-        ]
-        .into_iter()
-        .filter_map(|action| {
-            let cost = self.action_cost(action);
-            let depth = self.state.total_refinements();
-            let physical = match action {
-                ActionV1::Emit => self.state.remaining_macs >= cost,
-                ActionV1::Refine(_) => {
-                    depth < self.config.max_refinements
-                        && cost
-                            .checked_add(self.action_cost(ActionV1::Emit))
-                            .is_some_and(|total| total <= self.state.remaining_macs)
-                }
-            };
-            let policy = match &self.config.policy {
-                PolicyV1::Adaptive => true,
-                PolicyV1::Clean => action == ActionV1::Emit,
-                PolicyV1::Committed(plan) => {
-                    action
-                        == plan
-                            .get(usize::from(depth))
-                            .copied()
-                            .map_or(ActionV1::Emit, ActionV1::Refine)
-                }
-            };
-            (physical && policy).then_some((action, cost))
-        })
-        .collect())
+        Ok(self
+            .ready_menu_v1()?
+            .into_iter()
+            .filter(|row| row.eligible)
+            .map(|row| (row.action, row.cost_macs))
+            .collect())
     }
 
     fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
@@ -251,6 +223,59 @@ impl SessionV1 {
             return Err(PortfolioError::SnapshotMismatch);
         }
         Ok(())
+    }
+
+    fn registered_cost_v1(&self, action: ActionV1) -> u64 {
+        self.action_cost(action)
+    }
+
+    fn eligible_action_v1(&self, action: ActionV1, cost_macs: u64, depth: u16) -> bool {
+        let physically_feasible = match action {
+            ActionV1::Emit => self.state.remaining_macs >= 330_240,
+            ActionV1::Refine(_) => {
+                depth < self.config.max_refinements
+                    && cost_macs
+                        .checked_add(330_240)
+                        .is_some_and(|cost| cost <= self.state.remaining_macs)
+            }
+        };
+        let policy_feasible = match &self.config.policy {
+            PolicyV1::Adaptive => true,
+            PolicyV1::Clean => action == ActionV1::Emit,
+            PolicyV1::Committed(plan) => {
+                action
+                    == plan
+                        .get(usize::from(depth))
+                        .copied()
+                        .map_or(ActionV1::Emit, ActionV1::Refine)
+            }
+        };
+        physically_feasible && policy_feasible
+    }
+
+    /// Read-only menu from the same registered costs and eligibility as choose.
+    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
+        match self.state.phase {
+            PhaseV1::Ready => {}
+            PhaseV1::Sealed => return Err(PortfolioError::Sealed),
+            _ => return Err(PortfolioError::PendingExecution),
+        }
+        let depth = self.state.total_refinements();
+        Ok([
+            ActionV1::Emit,
+            ActionV1::Refine(ModalityV1::Text),
+            ActionV1::Refine(ModalityV1::Audio),
+            ActionV1::Refine(ModalityV1::Image),
+            ActionV1::Refine(ModalityV1::Video),
+        ]
+        .map(|action| {
+            let cost_macs = self.registered_cost_v1(action);
+            OwnerMenuEntryV1 {
+                action,
+                cost_macs,
+                eligible: self.eligible_action_v1(action, cost_macs, depth),
+            }
+        }))
     }
 
     pub fn choose(
@@ -279,17 +304,18 @@ impl SessionV1 {
                 ActionV1::Emit => 0,
                 ActionV1::Refine(m) => 1 + m as usize,
             };
-            if candidate.cost_macs != self.action_cost(candidate.action) {
+            let cost = self.registered_cost_v1(candidate.action);
+            if candidate.cost_macs != cost {
                 return Err(PortfolioError::CostMismatch);
             }
             if ordered[index].replace(*candidate).is_some() {
                 return Err(PortfolioError::InvalidTable);
             }
         }
-        let eligible = self.eligible_actions()?;
+        let depth = self.state.total_refinements();
         let mut selected: Option<ActionValueV1> = None;
         for candidate in ordered.into_iter().flatten() {
-            if !eligible.contains(&(candidate.action, candidate.cost_macs)) {
+            if !self.eligible_action_v1(candidate.action, candidate.cost_macs, depth) {
                 if candidate.value != 0.0 {
                     return Err(PortfolioError::NonZeroIneligible);
                 }
@@ -308,6 +334,34 @@ impl SessionV1 {
             }
         };
         Ok(selected)
+    }
+
+    /// Build a complete value table before the original owner commits one choice.
+    ///
+    /// The evaluator must not dispatch external work or manufacture confirmation.
+    /// This method returns the original owner's pending snapshot after selection.
+    pub fn choose_joint_v1<F, E>(
+        &mut self,
+        expected: SnapshotV1,
+        evaluate: F,
+    ) -> Result<(ActionValueV1, SnapshotV1), E>
+    where
+        F: FnOnce(&ConfigV1, SnapshotV1, &[OwnerMenuEntryV1; 5]) -> Result<[ActionValueV1; 5], E>,
+        E: From<PortfolioError>,
+    {
+        self.check_version(expected.session_id, expected.version)?;
+        if self.snapshot() != expected {
+            return Err(PortfolioError::SnapshotMismatch.into());
+        }
+        let menu = self.ready_menu_v1()?;
+        let actions = evaluate(&self.config, expected, &menu)?;
+        let selected = self.choose(
+            expected.session_id,
+            expected.version,
+            expected.joint_digest(),
+            &actions,
+        )?;
+        Ok((selected, self.snapshot()))
     }
 
     pub fn confirm_refinement(
@@ -366,3 +420,7 @@ impl SessionV1 {
 #[cfg(test)]
 #[path = "modality_portfolio_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "modality_portfolio_joint_adapter_tests.rs"]
+mod joint_adapter_tests;

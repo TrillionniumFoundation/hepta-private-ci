@@ -1,0 +1,428 @@
+{
+  "status": "passed",
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.16.3",
+  "schema": "frozen_v10_dependence_audit_v1",
+  "subset": "reference",
+  "protocol_sha256": "25d37a3b722acb9e3a406228b4d42f962d32cee598b8dcfa0ac4f3c6dd52b1f2",
+  "source_commit": "b06697dcd64f41ab740f00a82ea3be3b0047927a",
+  "source_cache_sha256": "049817dd26670291cc8208a04c4214bfe27e3d6ee1330ff8474270e6b2f2194e",
+  "source_receipt_sha256": "c29c0f5e42279e9bac3367e67de5b62e2fa9066a08ed6061a508fb5fb9aaa045",
+  "runner_sha256": "90e7e73441673f58b7d7fd1485b88e0be86912096b7d71228bd04b9dc26c8c00",
+  "solver_sha256": "66f4ce7c02d5cc6637fa430d62d00339d70587bcc4eaee742bc1b596d50e6140",
+  "chooser_sha256": "29a84b813f454d820e8836bfb2d3ce8c350f5e529f4d31f23a95b4904a297ae9",
+  "numerical_replay_passed": true,
+  "model_count": 10,
+  "pairing_count": 3,
+  "actor_count": 27,
+  "pair_count": 9690,
+  "request_evaluations": 19380,
+  "report": {
+    "primary": {
+      "robust_pure_fixed_marginals": {
+        "priced": {
+          "left": 0.46415606158121187,
+          "right": 0.46408690052486984,
+          "delta": 6.91610563420583e-05,
+          "ci": [
+            -2.8224265289471688e-05,
+            0.0001725922207262599
+          ],
+          "wins": 11
+        },
+        "unpriced": {
+          "left": 0.46214889434561207,
+          "right": 0.46207934975491355,
+          "delta": 6.954459069859068e-05,
+          "ci": [
+            -2.765493754402261e-05,
+            0.00017286260047805554
+          ],
+          "wins": 11
+        }
+      },
+      "robust_mixed_common_ex_ante_coupling": {
+        "priced": {
+          "left": 0.46415606158121187,
+          "right": 0.46408690052486984,
+          "delta": 6.91610563420583e-05,
+          "ci": [
+            -2.8224265289471688e-05,
+            0.0001725922207262599
+          ],
+          "wins": 11
+        },
+        "unpriced": {
+          "left": 0.46214889434561207,
+          "right": 0.46207934975491355,
+          "delta": 6.954459069859068e-05,
+          "ci": [
+            -2.765493754402261e-05,
+            0.00017286260047805554
+          ],
+          "wins": 11
+        }
+      }
+    },
+    "ce": [
+      [
+        0.46408690052486984,
+        0.4620793497549136
+      ],
+      [
+        0.464156061581212,
+        0.46214889434561207
+      ],
+      [
+        0.464156061581212,
+        0.46214889434561207
+      ]
+    ],
+    "method_order": [
+      "original_independent_bellman",
+      "robust_pure_fixed_marginals",
+      "robust_mixed_common_ex_ante_coupling"
+    ],
+    "objective_order": [
+      "priced",
+      "unpriced"
+    ],
+    "actor_count": 27,
+    "bootstrap_replicates": 9999,
+    "bootstrap_seed": 412513,
+    "owner": {
+      "feedback": {
+        "robust_pure_fixed_marginals": {
+          "priced": {
+            "left": 0.46863041289650353,
+            "right": 0.4685284755638914,
+            "delta": 0.00010193733261221892,
+            "ci": [
+              -6.466950142820615e-05,
+              0.0002846962551065972
+            ],
+            "wins": 11
+          },
+          "unpriced": {
+            "left": 0.46645924354213375,
+            "right": 0.4663568609574819,
+            "delta": 0.00010238258465191775,
+            "ci": [
+              -6.410187629015639e-05,
+              0.00028519734305962373
+            ],
+            "wins": 11
+          }
+        },
+        "robust_mixed_common_ex_ante_coupling": {
+          "priced": {
+            "left": 0.46863041289650353,
+            "right": 0.4685284755638914,
+            "delta": 0.00010193733261221892,
+            "ci": [
+              -6.466950142820615e-05,
+              0.0002846962551065972
+            ],
+            "wins": 11
+          },
+          "unpriced": {
+            "left": 0.46645924354213375,
+            "right": 0.4663568609574819,
+            "delta": 0.00010238258465191775,
+            "ci": [
+              -6.410187629015639e-05,
+              0.00028519734305962373
+            ],
+            "wins": 11
+          }
+        }
+      },
+      "committed": {
+        "robust_pure_fixed_marginals": {
+          "priced": {
+            "left": 0.45965147751420105,
+            "right": 0.45961553552012574,
+            "delta": 3.594199407536426e-05,
+            "ci": [
+              -4.8898490622757534e-05,
+              0.0001224028928410912
+            ],
+            "wins": 5
+          },
+          "unpriced": {
+            "left": 0.4578104950267126,
+            "right": 0.4577742155673936,
+            "delta": 3.627945931904581e-05,
+            "ci": [
+              -4.842272940008677e-05,
+              0.00012269103965949747
+            ],
+            "wins": 5
+          }
+        },
+        "robust_mixed_common_ex_ante_coupling": {
+          "priced": {
+            "left": 0.45965147751420105,
+            "right": 0.45961553552012574,
+            "delta": 3.594199407536426e-05,
+            "ci": [
+              -4.8898490622757534e-05,
+              0.0001224028928410912
+            ],
+            "wins": 5
+          },
+          "unpriced": {
+            "left": 0.4578104950267126,
+            "right": 0.4577742155673936,
+            "delta": 3.627945931904581e-05,
+            "ci": [
+              -4.842272940008677e-05,
+              0.00012269103965949747
+            ],
+            "wins": 5
+          }
+        }
+      }
+    },
+    "pairing": {
+      "412513": {
+        "robust_pure_fixed_marginals": {
+          "priced": {
+            "left": 0.4636729766469864,
+            "right": 0.46368677112379914,
+            "delta": -1.379447681272849e-05,
+            "ci": [
+              -0.00012680643366484083,
+              0.00010284826181785112
+            ],
+            "wins": 10
+          },
+          "unpriced": {
+            "left": 0.46165338150419205,
+            "right": 0.46166681337966015,
+            "delta": -1.3431875468067746e-05,
+            "ci": [
+              -0.00012659913197282457,
+              0.00010315913622513719
+            ],
+            "wins": 10
+          }
+        },
+        "robust_mixed_common_ex_ante_coupling": {
+          "priced": {
+            "left": 0.4636729766469864,
+            "right": 0.46368677112379914,
+            "delta": -1.379447681272849e-05,
+            "ci": [
+              -0.00012680643366484083,
+              0.00010284826181785112
+            ],
+            "wins": 10
+          },
+          "unpriced": {
+            "left": 0.46165338150419205,
+            "right": 0.46166681337966015,
+            "delta": -1.3431875468067746e-05,
+            "ci": [
+              -0.00012659913197282457,
+              0.00010315913622513719
+            ],
+            "wins": 10
+          }
+        }
+      },
+      "412514": {
+        "robust_pure_fixed_marginals": {
+          "priced": {
+            "left": 0.46390611850068725,
+            "right": 0.46387696378524407,
+            "delta": 2.9154715443193027e-05,
+            "ci": [
+              -8.572745894405663e-05,
+              0.00015745497905641346
+            ],
+            "wins": 8
+          },
+          "unpriced": {
+            "left": 0.46189825644911847,
+            "right": 0.461868634787411,
+            "delta": 2.962166170742649e-05,
+            "ci": [
+              -8.511415568200846e-05,
+              0.00015793088104510672
+            ],
+            "wins": 8
+          }
+        },
+        "robust_mixed_common_ex_ante_coupling": {
+          "priced": {
+            "left": 0.46390611850068725,
+            "right": 0.46387696378524407,
+            "delta": 2.9154715443193027e-05,
+            "ci": [
+              -8.572745894405663e-05,
+              0.00015745497905641346
+            ],
+            "wins": 8
+          },
+          "unpriced": {
+            "left": 0.46189825644911847,
+            "right": 0.461868634787411,
+            "delta": 2.962166170742649e-05,
+            "ci": [
+              -8.511415568200846e-05,
+              0.00015793088104510672
+            ],
+            "wins": 8
+          }
+        }
+      },
+      "412515": {
+        "robust_pure_fixed_marginals": {
+          "priced": {
+            "left": 0.4648884653033613,
+            "right": 0.4646965347349398,
+            "delta": 0.00019193056842144003,
+            "ci": [
+              2.2486371282306096e-05,
+              0.00039817621533100756
+            ],
+            "wins": 5
+          },
+          "unpriced": {
+            "left": 0.46289439688485295,
+            "right": 0.46270214918724784,
+            "delta": 0.00019224769760514627,
+            "ci": [
+              2.3047719801526476e-05,
+              0.00039818738098364
+            ],
+            "wins": 5
+          }
+        },
+        "robust_mixed_common_ex_ante_coupling": {
+          "priced": {
+            "left": 0.4648884653033613,
+            "right": 0.4646965347349398,
+            "delta": 0.00019193056842144003,
+            "ci": [
+              2.2486371282306096e-05,
+              0.00039817621533100756
+            ],
+            "wins": 5
+          },
+          "unpriced": {
+            "left": 0.46289439688485295,
+            "right": 0.46270214918724784,
+            "delta": 0.00019224769760514627,
+            "ci": [
+              2.3047719801526476e-05,
+              0.00039818738098364
+            ],
+            "wins": 5
+          }
+        }
+      }
+    }
+  },
+  "generator_mac_per_method": [
+    1456745168,
+    1456745168,
+    1456745168
+  ],
+  "mean_mac_per_request": 75167.44932920537,
+  "path_counts": [
+    [
+      86.0,
+      1.0,
+      4861.0,
+      942.0,
+      2948.0,
+      0.0,
+      0.0,
+      5057.0,
+      39.0,
+      35.0,
+      3802.0,
+      1569.0,
+      27.0,
+      0.0,
+      0.0,
+      0.0,
+      13.0
+    ],
+    [
+      86.0,
+      1.0,
+      4846.0,
+      923.0,
+      2918.0,
+      0.0,
+      0.0,
+      5090.0,
+      39.0,
+      35.0,
+      3848.0,
+      1555.0,
+      26.0,
+      0.0,
+      0.0,
+      0.0,
+      13.0
+    ],
+    [
+      86.0,
+      1.0,
+      4846.0,
+      923.0,
+      2918.0,
+      0.0,
+      0.0,
+      5090.0,
+      39.0,
+      35.0,
+      3848.0,
+      1555.0,
+      26.0,
+      0.0,
+      0.0,
+      0.0,
+      13.0
+    ]
+  ],
+  "pure_changed_pairs": 93,
+  "mixed_expected_changed_pairs": 93.0,
+  "mean_pure_proxy_lower_gain": 6.493995152352747e-05,
+  "mean_mixed_proxy_lower_gain": -5.7688059122679706e-18,
+  "maximum_lp_certificates": {
+    "primal_residual": 2.220446049250313e-16,
+    "dual_residual": 7.771561172376096e-16,
+    "simplex_residual": 0.0,
+    "marginal_residual": 1.3877787807814457e-17,
+    "complementarity_residual": 2.220446049250313e-16,
+    "duality_gap": 4.440892098500626e-16,
+    "saddle_gap": 2.2599425582412853e-16,
+    "normalized_saddle_gap": 2.220446049250313e-16,
+    "weight_correction": 0.0
+  },
+  "planning_wall_seconds": 19.80891538457945,
+  "planning_cpu_seconds": 19.938568194000077,
+  "planning_wall_ms_per_pair": 2.0442637135788906,
+  "ledger_sha256": "ccb6aed20ec2b5ca92655270b322e78322c504453c7e67f239153b43099b2e55",
+  "ledger_bytes": 1339603,
+  "scope": "Exploratory dependence sensitivity of the registered approximate V10 first-action planner using frozen real-model predictions.",
+  "mixed_strategy": "One common coupling precedes private randomization of the first group. Evaluate exact randomized-mixture expectation of exp(eta*terminal_loss), not a sampled actual deployment. Action-dependent nature is a different problem.",
+  "data_status": "All heldout actors were repeatedly used in prior research. The additional set is the predesignated primary audit subset, not untouched confirmation. Reference extension shares actors.",
+  "scenario_observability": "Scenario-wise continuation max presumes sampled future feedback identifies the scenario. This remains the registered approximate V10 planner, not a true-information Bellman theorem.",
+  "cost_scope": "Measure LP/runtime overhead separately; equal generator MAC does not imply equal wall time or energy.",
+  "not_claimed": [
+    "new training",
+    "fresh untouched confirmation",
+    "actual online robust deployment",
+    "calibrated conditional scenario marginals",
+    "zero controller overhead",
+    "optimality for true multimodal generation"
+  ],
+  "wall_seconds": 21.664725420996547,
+  "cpu_seconds": 21.736643431
+}

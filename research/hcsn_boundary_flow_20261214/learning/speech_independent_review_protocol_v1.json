@@ -1,0 +1,47 @@
+{
+  "schema": "hcsn-speech-independent-review-protocol-v1",
+  "frozen_utc": "2026-12-14T15:02:31.158251+00:00",
+  "frozen_before_observing_any_real_training_result": true,
+  "official_protocol_sha256": "16f199b830be46f711547a4a99de56e7853896fdc2e2f542ef5965dc64025c86",
+  "source_sha256": {
+    "learning/review_speech_results.py": "00dc262806bd3cdff7894dfa628143009a79e3562f64bfbaf6cd70c44f4db533",
+    "learning/speech_numpy_reference.py": "b6f840db1c5c28d112130cf5663b44130ad4c1f3cd341fb9dc1d805339e84d42"
+  },
+  "scope": "Independent completed-record integrity, exact declared optimizer-rule replay, metric reconstruction, all-split NumPy final forward, and paired-speaker aggregate. No model training, no independently recomputed training gradients, no selection or changed official artifacts.",
+  "model_identity": "N16/858-parameter actual-boundary-only HCSN and local-linear sibling; LIF16/858 and SDPA8/954. Earlier N8 all-state850 model is not this study.",
+  "models": [
+    "hcsn",
+    "linearized_hcsn",
+    "lif",
+    "sdpa"
+  ],
+  "seeds": [
+    1403,
+    1427,
+    1459
+  ],
+  "comparison_budgets": {
+    "raw_norm_abs": 2e-11,
+    "clip_component_abs": 2e-12,
+    "adam_parameter_abs": 5e-10,
+    "normalization_abs": 2e-14,
+    "metric_abs": 2e-12,
+    "forward_logit_abs": 2e-08,
+    "forward_probability_abs": 2e-09,
+    "prediction_mismatches": 0,
+    "event_count_mismatches": 0
+  },
+  "evaluation_batch_size": 64,
+  "case_inputs": "results/speech_v1/<model>_<seed>/results/ with parent completed.json, source/data identities, full parameter/update trace and all three original prediction NPZs.",
+  "case_policy": "Execute once after the complete official case originals have arrived. Preserve any review failure; a reviewed correction requires separate versioned source/result and never alters official originals.",
+  "aggregate_policy": "Require all12 complete matching case audits, then reconstruct the official PCG64/4096 paired twelve-speaker bootstrap from seed-by-speaker accuracies averaged over three seeds; no probability ensemble.",
+  "frozen_uncertainty": {
+    "speaker_bootstrap_replicates": 4096,
+    "seed": 418217,
+    "random_generator": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "percentile_method": "linear",
+    "policy": "First compute each seed-by-speaker accuracy; average those three accuracies for each speaker, without probability or prediction ensembling. Paired-resample the same 12 speaker indices for both models. Percentile 95% interval is conditional on these three seeds and this historical panel; do not treat 1440 utterances as independent speakers. The superiority gate requires a strictly positive lower interval endpoint."
+  },
+  "partial_policy": "Incomplete official records cannot pass completeness or support the complete comparative aggregate; partial history can be separately documented without replacing missing data.",
+  "execution_completed": false
+}

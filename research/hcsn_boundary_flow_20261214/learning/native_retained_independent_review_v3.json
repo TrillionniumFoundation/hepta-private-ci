@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn-independent-retained-native-review-v3",
+  "pass": true,
+  "checks": {
+    "decompressed_full_sha_matches_official_receipt": true,
+    "native_runs_equal_previously_audited_extract": true,
+    "extract_bytes_unchanged_since_independent_v2": true,
+    "terminal_receipt_unchanged_since_independent_v2": true,
+    "prior_artifact_identity_agrees": true,
+    "baseline_native_identity_agrees": true,
+    "candidate_native_identity_agrees": true,
+    "planned_workload_complete": true,
+    "no_universal_native_refinement_claim": true
+  },
+  "full_measurement_bytes_rehashed_here": true,
+  "raw_machine_bytes_rehashed_here": false,
+  "native_execution_rerun_here": false,
+  "retained_gzip_bytes": 24307,
+  "retained_gzip_sha256": "6e6c8c616e2560aeebe679ade4deeb1417cc7f2cef7442bdf206286be61492ba",
+  "full_measurement_bytes": 1129001,
+  "full_measurement_sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+  "expected_official_measurement_sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+  "source_sha256": {
+    "review_script": "7f14c68aeddca5dd76fb0c993d32eea182eec37e1eb93d8d40d2f5a72073c6d3",
+    "prior_independent_v2": "ade6adf49bf6e8c4578cea182f6275e7de934650aa773bea5184f18212218679",
+    "native_extract": "76d5958d5fe8dcd819164cfc9d343738978db1c14db246049a2a39e5bcbfb63b",
+    "official_terminal": "ad85a39f8936b9b66a2af34176726989ea5e8e25c9aea1965886c35888a711f4"
+  },
+  "scope": "Completes the prior missing full measurement byte identity. Retains the independent integer-oracle result via unchanged audited native-run bytes; it adds no new execution, Core-to-ISA refinement, native optimization benefit, or raw machine-byte check."
+}

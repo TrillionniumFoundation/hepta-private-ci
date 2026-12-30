@@ -21,7 +21,7 @@ struct DurableImage<K: CellKernelV1> {
 fn capture<K: CellKernelV1>(
     fixture: &Fixture,
     file_name: &str,
-    owner: &CellOwnerJournalV1<FileAnchorWitnessStore, K>,
+    owner: &mut CellOwnerJournalV1<FileAnchorWitnessStore, K>,
 ) -> DurableImage<K> {
     DurableImage {
         specs: owner.specs.clone(),
@@ -38,8 +38,16 @@ fn capture<K: CellKernelV1>(
         witness: checked(owner.witness.current()),
         length: owner.length,
         healthy: owner.healthy,
-        journal_bytes: checked(std::fs::read(fixture.0.join(file_name))),
-        witness_bytes: checked(std::fs::read(fixture.0.join("witness"))),
+        journal_bytes: if cfg!(windows) {
+            checked(crate::journal_lock::snapshot_bytes(&mut owner.file))
+        } else {
+            checked(std::fs::read(fixture.0.join(file_name)))
+        },
+        witness_bytes: if cfg!(windows) {
+            checked(owner.witness.snapshot_bytes())
+        } else {
+            checked(std::fs::read(fixture.0.join("witness")))
+        },
     }
 }
 
@@ -130,7 +138,7 @@ type CandidateCase = (&'static str, fn(&mut CellUpdateCandidateV1));
 fn exercise_proposals<K: CellKernelV1>(
     fixture: &Fixture,
     file_name: &str,
-    owner: &CellOwnerJournalV1<FileAnchorWitnessStore, K>,
+    owner: &mut CellOwnerJournalV1<FileAnchorWitnessStore, K>,
     spec: &CellJournalPartitionV1<K>,
 ) {
     let before = capture(fixture, file_name, owner);
@@ -318,15 +326,16 @@ where
             request(operation, time, observation),
         );
     }
-    let before = capture(&fixture, JOURNAL_FILE, &owner);
+    let before = capture(&fixture, JOURNAL_FILE, &mut owner);
     let state = checked(before.snapshots[0].checkpoint.as_ref().ok_or("state"));
     assert!(state.trace_q61()[0] > 0);
     assert_ne!(state.trace_q61()[0] % (1_i128 << 37), 0);
     assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0, 0]);
-    exercise_proposals(&fixture, JOURNAL_FILE, &owner, &owner.specs[0]);
+    let spec = owner.specs[0].clone();
+    exercise_proposals(&fixture, JOURNAL_FILE, &mut owner, &spec);
     drop(owner);
-    let reopened = checked(open_typed(&fixture, definition));
-    assert_eq!(capture(&fixture, JOURNAL_FILE, &reopened), before);
+    let mut reopened = checked(open_typed(&fixture, definition));
+    assert_eq!(capture(&fixture, JOURNAL_FILE, &mut reopened), before);
     assert_eq!((model.calls, model.reads), (2, 0));
 }
 
@@ -389,7 +398,7 @@ fn exercise_inference_only<K: CellKernelV1>(
             request(operation, time, observation),
         );
     }
-    let before = capture(&fixture, JOURNAL_FILE, &owner);
+    let before = capture(&fixture, JOURNAL_FILE, &mut owner);
     let request = update_request(&owner.specs[0]);
     // Reject before invoking any learner, including one that would answer NoUpdate.
     // Reopening the real journal must retain the same frozen update contract.
@@ -407,11 +416,11 @@ fn exercise_inference_only<K: CellKernelV1>(
                 Err(CellExecutionError::InvalidInput)
             );
             assert!(learner.requests.is_empty());
-            assert_eq!(capture(&fixture, JOURNAL_FILE, &owner), before);
+            assert_eq!(capture(&fixture, JOURNAL_FILE, &mut owner), before);
         }
         drop(owner);
         owner = checked(open_typed(&fixture, definition.clone()));
-        assert_eq!(capture(&fixture, JOURNAL_FILE, &owner), before);
+        assert_eq!(capture(&fixture, JOURNAL_FILE, &mut owner), before);
     }
     assert_eq!((model.calls, model.reads), (2, 0));
 }
@@ -457,14 +466,14 @@ fn mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption()
             );
         }
     }
-    let before = capture(&fixture, "mixed-versions", &owner);
+    let before = capture(&fixture, "mixed-versions", &mut owner);
     let Some(CellMixedCheckpointV1::TemporalV2(state)) = &before.snapshots[1].checkpoint else {
         panic!("missing V2 checkpoint");
     };
     assert_ne!(state.trace_q61()[0] % (1_i128 << 37), 0);
     assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0, 0]);
     for spec in &table {
-        exercise_proposals(&fixture, "mixed-versions", &owner, spec);
+        exercise_proposals(&fixture, "mixed-versions", &mut owner, spec);
     }
     // A real sibling partition exists, but cannot be paired with this definition.
     let mut crossed = update_request(&table[0]);
@@ -478,10 +487,10 @@ fn mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption()
         Err(CellExecutionError::ScopeMismatch)
     );
     assert!(learner.requests.is_empty());
-    assert_eq!(capture(&fixture, "mixed-versions", &owner), before);
+    assert_eq!(capture(&fixture, "mixed-versions", &mut owner), before);
     drop(owner);
-    let reopened = open_versions(&fixture, table);
-    assert_eq!(capture(&fixture, "mixed-versions", &reopened), before);
+    let mut reopened = open_versions(&fixture, table);
+    assert_eq!(capture(&fixture, "mixed-versions", &mut reopened), before);
     assert_eq!(
         (
             model.trace.calls,

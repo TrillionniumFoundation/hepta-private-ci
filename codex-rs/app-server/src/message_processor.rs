@@ -158,8 +158,10 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 }
 
 pub(crate) struct MessageProcessor {
+    borrowed_provider_auth_store: Option<crate::BorrowedProviderAuthStore>,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
+    effective_plugins_changed_owner: crate::effective_plugin_change::EffectivePluginsChangedOwner,
     turn_cost_worker: Option<TurnCostWorker>,
     skills_watcher: Arc<SkillsWatcher>,
     account_processor: AccountRequestProcessor,
@@ -199,6 +201,7 @@ pub(crate) struct ConnectionSessionState {
 #[derive(Debug)]
 pub(crate) struct InitializedConnectionSessionState {
     pub(crate) experimental_api_enabled: bool,
+    pub(crate) process_indeterminate_enabled: bool,
     pub(crate) opted_out_notification_methods: HashSet<String>,
     pub(crate) app_server_client_name: String,
     pub(crate) client_version: String,
@@ -229,6 +232,12 @@ impl ConnectionSessionState {
         self.initialized
             .get()
             .is_some_and(|session| session.experimental_api_enabled)
+    }
+
+    pub(crate) fn process_indeterminate_enabled(&self) -> bool {
+        self.initialized
+            .get()
+            .is_some_and(|session| session.process_indeterminate_enabled)
     }
 
     pub(crate) fn opted_out_notification_methods(&self) -> HashSet<String> {
@@ -268,6 +277,7 @@ impl ConnectionSessionState {
 }
 
 pub(crate) struct MessageProcessorArgs {
+    pub(crate) borrowed_provider_auth_store: Option<crate::BorrowedProviderAuthStore>,
     pub(crate) outgoing: Arc<OutgoingMessageSender>,
     pub(crate) analytics_events_client: AnalyticsEventsClient,
     pub(crate) arg0_paths: Arg0DispatchPaths,
@@ -295,6 +305,7 @@ impl MessageProcessor {
     /// `Sender` so handlers can enqueue messages to be written to stdout.
     pub(crate) fn new(args: MessageProcessorArgs) -> Self {
         let MessageProcessorArgs {
+            borrowed_provider_auth_store,
             outgoing,
             analytics_events_client,
             arg0_paths,
@@ -402,6 +413,9 @@ impl MessageProcessor {
                 None => manager,
             }
         });
+        if let Some(host) = &hepta.ordinary_memory_host {
+            host.bind_thread_manager(&thread_manager);
+        }
         let models_manager = thread_manager.get_models_manager();
         let models_refresh_worker =
             crate::models_refresh_worker::spawn(&models_manager, config.http_client_factory());
@@ -428,7 +442,7 @@ impl MessageProcessor {
             thread_manager.clone(),
             analytics_events_client.clone(),
         );
-        let on_effective_plugins_changed =
+        let (effective_plugins_changed_owner, on_effective_plugins_changed) =
             crate::effective_plugin_change::effective_plugins_changed_callback(
                 auth_manager.clone(),
                 Arc::clone(&thread_manager),
@@ -604,8 +618,10 @@ impl MessageProcessor {
         );
 
         Self {
+            borrowed_provider_auth_store,
             outgoing,
             models_refresh_worker,
+            effective_plugins_changed_owner,
             turn_cost_worker,
             skills_watcher,
             account_processor,
@@ -816,6 +832,7 @@ impl MessageProcessor {
     }
 
     pub(crate) async fn drain_background_tasks(&self) {
+        self.effective_plugins_changed_owner.shutdown().await;
         self.models_refresh_worker.shutdown();
         if let Some(worker) = &self.turn_cost_worker {
             worker.shutdown();
@@ -893,6 +910,11 @@ impl MessageProcessor {
         outbound_initialized: Option<&AtomicBool>,
         request_context: RequestContext,
     ) -> Result<(), JSONRPCErrorError> {
+        if let Some(store) = &self.borrowed_provider_auth_store {
+            store
+                .authorize_request(&codex_request)
+                .map_err(|error| invalid_request(error.to_string()))?;
+        }
         let connection_id = connection_request_id.connection_id;
         if let ClientRequest::Initialize { request_id, params } = codex_request {
             let connection_initialized = self
@@ -1740,11 +1762,18 @@ impl MessageProcessor {
                     .command_exec_terminate(request_id.clone(), params)
                     .await
             },
-            ClientRequest::ProcessSpawn { params, .. } => processor
-                .process_exec_processor
-                .process_spawn(request_id.clone(), params)
-                .await
-                .map(|()| None),
+            ClientRequest::ProcessSpawn { params, .. } => {
+                if !session.process_indeterminate_enabled() {
+                    return Err(invalid_request(
+                        "process/spawn requires negotiated processIndeterminate and both process/exited and process/indeterminate notifications",
+                    ));
+                }
+                processor
+                    .process_exec_processor
+                    .process_spawn(request_id.clone(), params)
+                    .await
+                    .map(|()| None)
+            },
             ClientRequest::ProcessWriteStdin { params, .. } => {
                 processor.process_exec_processor
                     .process_write_stdin(request_id.clone(), params)

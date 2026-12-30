@@ -15,10 +15,13 @@ use std::fs::File;
 use codex_hepta_intelligence_eval::IndependentEvaluationBundleV1;
 use codex_hepta_intelligence_eval::IndependentEvaluationDispositionV1;
 use codex_hepta_intelligence_eval::MetricRoleContractV2;
+use codex_hepta_intelligence_eval::ProductEvaluationError;
+use codex_hepta_intelligence_eval::ProductQualificationReceiptV1;
+use codex_hepta_intelligence_eval::ProductTimingEvidenceV1;
 use codex_hepta_intelligence_eval::SignedEvaluationError;
 use codex_hepta_intelligence_eval::SignedEvaluationEvidenceV1;
-use codex_hepta_intelligence_eval::decide_with_signed_evidence_v2;
 use codex_hepta_intelligence_eval::evaluation_signing_payload_v2;
+use codex_hepta_intelligence_eval::revalidate_product_qualification_v1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::SignedEvidenceError;
@@ -47,6 +50,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[path = "plasticity_product_replay.rs"]
+mod replay;
+pub use replay::replay_authenticated_parameter_plasticity_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityAdmissionEvidenceV1 {
     pub baseline_id: StableId,
@@ -72,6 +79,7 @@ pub struct PlasticityAdmissionEvidenceV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CandidateEvaluationAdmissionV1 {
+    pub qualification: ProductQualificationReceiptV1,
     pub bundle: IndependentEvaluationBundleV1,
     pub metric_roles: Vec<MetricRoleContractV2>,
     pub evidence: SignedEvaluationEvidenceV1,
@@ -127,6 +135,9 @@ pub struct ParameterPlasticityProductReceiptV1 {
     pub coverage_authentication_digest: Digest32,
     pub coverage_digest: Digest32,
     pub evaluation_digest: Digest32,
+    /// Exact sealed qualifications committed by the durable proposal's
+    /// evaluation digest. Empty for the independently signed no-update path.
+    pub qualifications: Vec<ProductQualificationReceiptV1>,
     pub disposition: ParameterPlasticityDispositionV1,
     pub committed_registry_anchor: DurableRegistryAnchorV1,
     pub composition_digest: Digest32,
@@ -140,6 +151,7 @@ pub enum ParameterPlasticityProductErrorV1 {
     AdmissionEvidence(SignedEvidenceError),
     CoverageEvidence(SignedEvidenceError),
     Evaluation(SignedEvaluationError),
+    Qualification(ProductEvaluationError),
     Ineligible(IndependentEvaluationDispositionV1),
     MissingEvaluation(String),
     DuplicateEvaluation(String),
@@ -346,6 +358,40 @@ pub fn plasticity_admission_signing_payload_v1(
     bytes
 }
 
+/// Complete admission bytes from the original v2-domain writer.
+pub fn plasticity_admission_signing_payload_v2(
+    evidence: &PlasticityAdmissionEvidenceV1,
+) -> Vec<u8> {
+    let mut bytes = b"hepta.intelligence.plasticity-admission.v2\0".to_vec();
+    push_id(&mut bytes, &evidence.baseline_id);
+    for digest in [
+        evidence.objective_digest,
+        evidence.selected_artifact_digest,
+        evidence.artifact_registry_binding,
+        evidence.artifact_registry_head_digest,
+        evidence.qualification_evidence_head_digest,
+        evidence.owner_evidence_set_digest,
+        evidence.generator_coverage_digest,
+    ] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    push_id(&mut bytes, &evidence.window.window_id);
+    bytes.extend_from_slice(evidence.window.window_digest.as_array());
+    bytes.extend_from_slice(&evidence.baseline_generation.get().to_be_bytes());
+    bytes.extend_from_slice(&evidence.candidate_generation.get().to_be_bytes());
+    for digest in [
+        evidence.dataset_digest,
+        evidence.update_rule_digest,
+        evidence.modulator_digest,
+        evidence.modulator_broadcast_digest,
+        evidence.eligibility_digest,
+        evidence.generator_digest,
+    ] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes
+}
+
 /// Canonical terminal payload used only when the deterministic V3 generator
 /// produces the explicit no-change candidate and no admissible update candidate.
 /// Signing this payload is an independent evaluation of the terminal disposition;
@@ -374,18 +420,58 @@ pub fn no_change_disposition_signing_payload_v1(
     Ok(bytes)
 }
 
-pub fn propose_authenticated_parameter_plasticity_v1(
+/// Pure, snapshot-bound validation of a complete parameter product request.
+///
+/// This value records validation at the supplied admission time. It is not a
+/// registry receipt, a durable acknowledgement, or authority to append, apply,
+/// activate, promote or release a proposal. Product writes still validate their
+/// own request while retaining the writer's health and persistence checks.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ParameterPlasticityProductBindingV1 {
+    proposal: ParameterProposalV2,
+    generator_authentication_digest: Digest32,
+    admission_authentication_digest: Digest32,
+    coverage_authentication_digest: Digest32,
+    coverage_digest: Digest32,
+    evaluation_digest: Digest32,
+    qualifications: Vec<ProductQualificationReceiptV1>,
+    disposition: ParameterPlasticityDispositionV1,
+}
+
+impl ParameterPlasticityProductBindingV1 {
+    #[must_use]
+    pub fn proposal(&self) -> &ParameterProposalV2 {
+        &self.proposal
+    }
+
+    /// Compare the complete pre-append result, including every authenticated
+    /// Evaluator input through the product's existing evaluation digest.
+    /// Registry and external-anchor correspondence remains the caller's check.
+    #[must_use]
+    pub fn matches_product(&self, product: &ParameterPlasticityProductReceiptV1) -> bool {
+        product.proposal == self.proposal
+            && product.generator_authentication_digest == self.generator_authentication_digest
+            && product.admission_authentication_digest == self.admission_authentication_digest
+            && product.coverage_authentication_digest == self.coverage_authentication_digest
+            && product.coverage_digest == self.coverage_digest
+            && product.evaluation_digest == self.evaluation_digest
+            && product.qualifications == self.qualifications
+            && product.disposition == self.disposition
+    }
+}
+
+/// Authenticate and construct the exact canonical proposal without performing I/O.
+///
+/// The verifier is the same host-owned trust snapshot used for admission and
+/// `now` is that admission's timestamp. Rechecking a historical request does not
+/// establish current authority or prove a registry/anchor write.
+pub fn validate_authenticated_parameter_plasticity_v1(
     request: ParameterPlasticityProductRequestV1,
     verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_committer: &mut impl PlasticityAnchorCommitterV1,
     now: u64,
-) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
+) -> Result<ParameterPlasticityProductBindingV1, ParameterPlasticityProductErrorV1> {
     use ParameterPlasticityProductErrorV1 as E;
 
-    if writer.state != PlasticityWriterStateV1::Healthy {
-        return Err(E::Registry(DurableProposalRegistryError::Poisoned));
-    }
     verify_generated_parameter_candidates_v3(
         request.generator_profile.clone(),
         &request.generated,
@@ -406,7 +492,16 @@ pub fn propose_authenticated_parameter_plasticity_v1(
             now,
         )
         .map_err(E::GeneratorEvidence)?;
-    let admission_payload = plasticity_admission_signing_payload_v1(&request.admission);
+    let original_v2_payload = plasticity_admission_signing_payload_v2(&request.admission);
+    // Select the complete signed grammar before verification. Signature
+    // failures never fall back or bypass the current trust checks.
+    let admission_payload = if request.admission_attestation.payload_digest
+        == Digest32::of_bytes(&original_v2_payload)
+    {
+        original_v2_payload
+    } else {
+        plasticity_admission_signing_payload_v1(&request.admission)
+    };
     let observer = verifier
         .verify(
             LearningEvidenceRoleV1::Observer,
@@ -469,7 +564,17 @@ pub fn propose_authenticated_parameter_plasticity_v1(
     }
 
     let mut evaluator_id: Option<StableId> = None;
-    let mut evaluation_binding = b"hepta.intelligence.plasticity-evaluations.v1\0".to_vec();
+    let mut qualifications = Vec::new();
+    let mut evaluation_binding = match disposition {
+        ParameterPlasticityDispositionV1::UpdateCandidates => {
+            b"hepta.intelligence.plasticity-evaluations.v2\0".to_vec()
+        }
+        ParameterPlasticityDispositionV1::NoAdmissibleUpdate
+        | ParameterPlasticityDispositionV1::ZeroEligibleSignals
+        | ParameterPlasticityDispositionV1::PolicyDisabledUpdates => {
+            b"hepta.intelligence.plasticity-evaluations.v1\0".to_vec()
+        }
+    };
 
     if disposition.requires_no_change_attestation() {
         if let Some(unexpected) = evaluations.keys().next() {
@@ -512,6 +617,7 @@ pub fn propose_authenticated_parameter_plasticity_v1(
     for candidate in update_candidates {
         let candidate_id = candidate.candidate_id.clone();
         let CandidateEvaluationAdmissionV1 {
+            qualification,
             bundle,
             metric_roles,
             evidence,
@@ -553,9 +659,19 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         verify_signed_independent_roles_v1(&coverage_observer, &evaluator, now)
             .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
 
-        let decision =
-            decide_with_signed_evidence_v2(bundle, metric_roles, &evidence, verifier, now)
-                .map_err(E::Evaluation)?;
+        let decision = revalidate_product_qualification_v1(
+            &qualification,
+            bundle,
+            metric_roles,
+            &evidence,
+            ProductTimingEvidenceV1::Qualification,
+            verifier,
+            now,
+        )
+        .map_err(|error| match error {
+            ProductEvaluationError::Signed(error) => E::Evaluation(error),
+            error => E::Qualification(error),
+        })?;
         if decision.decision.disposition
             != IndependentEvaluationDispositionV1::EligibleForIndependentSelection
         {
@@ -565,6 +681,9 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         evaluation_binding.extend_from_slice(decision.decision.evidence_digest.as_array());
         evaluation_binding.extend_from_slice(decision.authentication_digest.as_array());
         evaluation_binding.extend_from_slice(decision.trust_digest.as_array());
+        evaluation_binding.extend_from_slice(qualification.evidence_digest.as_array());
+        evaluation_binding.extend_from_slice(qualification.publication_digest.as_array());
+        qualifications.push(qualification);
     }
     if let Some(unexpected) = evaluations.keys().next() {
         return Err(E::UnexpectedEvaluation(unexpected.to_string()));
@@ -609,10 +728,47 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         candidates: request.generated.candidates.clone(),
     })?;
 
+    Ok(ParameterPlasticityProductBindingV1 {
+        proposal,
+        generator_authentication_digest,
+        admission_authentication_digest,
+        coverage_authentication_digest,
+        coverage_digest: request.coverage.coverage_digest,
+        evaluation_digest,
+        qualifications,
+        disposition,
+    })
+}
+
+pub fn propose_authenticated_parameter_plasticity_v1(
+    request: ParameterPlasticityProductRequestV1,
+    verifier: &LearningEvidenceVerifierV1,
+    writer: &mut AnchoredPlasticityWriterV1,
+    anchor_committer: &mut impl PlasticityAnchorCommitterV1,
+    now: u64,
+) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
+    use ParameterPlasticityProductErrorV1 as E;
+
+    if writer.state != PlasticityWriterStateV1::Healthy {
+        return Err(E::Registry(DurableProposalRegistryError::Poisoned));
+    }
+    let expected_registry_predecessor = request.expected_registry_predecessor;
+    let generated_generator_digest = request.generated.generator_digest;
+    let ParameterPlasticityProductBindingV1 {
+        proposal,
+        generator_authentication_digest,
+        admission_authentication_digest,
+        coverage_authentication_digest,
+        coverage_digest,
+        evaluation_digest,
+        qualifications,
+        disposition,
+    } = validate_authenticated_parameter_plasticity_v1(request, verifier, now)?;
+
     writer.state = PlasticityWriterStateV1::AppendPendingAnchor;
     let registry = match writer
         .registry
-        .append_v2(request.expected_registry_predecessor, proposal.clone())
+        .append_v2(expected_registry_predecessor, proposal.clone())
     {
         Ok(receipt) => receipt,
         Err(error) => {
@@ -656,11 +812,11 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         proposal.proposal_digest,
         registry.frame_digest,
         committed_registry_anchor.frame_digest,
-        request.generated.generator_digest,
+        generated_generator_digest,
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        request.coverage.coverage_digest,
+        coverage_digest,
         evaluation_digest,
     ] {
         composition.extend_from_slice(digest.as_array());
@@ -671,8 +827,9 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        coverage_digest: request.coverage.coverage_digest,
+        coverage_digest,
         evaluation_digest,
+        qualifications,
         disposition,
         committed_registry_anchor,
         composition_digest: Digest32::of_bytes(&composition),

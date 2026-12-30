@@ -26,6 +26,8 @@ EXPECTED = re.search(
 
 def schema_oracle(root: Path) -> str:
     with sqlite3.connect(":memory:") as database:
+        database.execute("PRAGMA foreign_keys = ON")
+        database.execute("PRAGMA recursive_triggers = ON")
         for migration in sorted((root / MIGRATIONS).glob("*.sql")):
             database.executescript(migration.read_bytes().decode("utf-8"))
         rows = []

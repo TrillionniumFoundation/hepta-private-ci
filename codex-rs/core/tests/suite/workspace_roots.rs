@@ -27,7 +27,6 @@ use wiremock::MockServer;
 
 #[cfg(windows)]
 use super::windows_sandbox::lock_elevated_sandbox_test_accounts;
-
 const PATCH_CALL_ID: &str = "workspace-root-patch";
 const COMMAND_CALL_ID: &str = "workspace-root-command";
 
@@ -41,6 +40,8 @@ fn workspace_roots_profile() -> PermissionProfile {
 }
 
 async fn workspace_roots_test(server: &MockServer) -> Result<TestCodex> {
+    #[cfg(windows)]
+    super::windows_sandbox::stage_windows_sandbox_helpers()?;
     let mut builder = test_codex().with_config(|config| {
         #[cfg(windows)]
         {
@@ -49,7 +50,7 @@ async fn workspace_roots_test(server: &MockServer) -> Result<TestCodex> {
                 .abs();
         }
         config.workspace_roots = vec![config.cwd.clone()];
-        config.set_windows_sandbox_enabled(/*value*/ true);
+        config.set_windows_elevated_sandbox_enabled(/*value*/ true);
     });
     builder.build_with_auto_env(server).await
 }
@@ -128,6 +129,61 @@ async fn read_file(test: &TestCodex, path: &PathUri) -> Result<String> {
     )?)
 }
 
+fn workspace_readback_context(path: &PathUri, call_id: &str, output: Option<&str>) -> String {
+    const OUTPUT_LIMIT: usize = 8 * 1024;
+    let mut escaped = format!("{output:?}");
+    let output_truncated = escaped.len() > OUTPUT_LIMIT;
+    if output_truncated {
+        let mut end = OUTPUT_LIMIT;
+        while !escaped.is_char_boundary(end) {
+            end -= 1;
+        }
+        escaped.truncate(end);
+    }
+    format!(
+        "workspace-root readback failed: path={:?}, call_id={call_id}, output_truncated={output_truncated}, tool_output={escaped}",
+        path.inferred_native_path_string()
+    )
+}
+
+// The public Windows backend currently refuses managed isolation. These
+// assertions exercise that refusal through the actual tool path and verify
+// that it did not perform the requested write. They do not qualify an OS
+// isolation backend; the positive path remains required for an admitted one.
+fn windows_filesystem_refusal() -> Option<String> {
+    #[cfg(windows)]
+    {
+        codex_windows_sandbox::require_qualified_windows_filesystem()
+            .err()
+            .map(|error| error.to_string())
+    }
+    #[cfg(not(windows))]
+    {
+        None
+    }
+}
+
+fn assert_windows_refusal(output: Option<&str>, success: Option<bool>, refusal: &str) {
+    assert_ne!(
+        success,
+        Some(true),
+        "a refused operation cannot report success"
+    );
+    assert!(
+        output.is_some_and(|output| output.contains(refusal)),
+        "the tool must report the exact unavailable isolation boundary: {output:?}"
+    );
+}
+
+async fn assert_missing_file(test: &TestCodex, path: &PathUri) {
+    let error = test
+        .fs()
+        .get_metadata(path, Default::default(), /*sandbox*/ None)
+        .await
+        .expect_err("a refused Windows operation must not create a file");
+    assert_eq!(error.kind(), std::io::ErrorKind::NotFound);
+}
+
 async fn remove_files(test: &TestCodex, paths: &[&PathUri]) -> Result<()> {
     for path in paths {
         test.fs()
@@ -158,7 +214,9 @@ async fn workspace_roots_allow_file_and_command_writes() -> Result<()> {
     #[cfg(windows)]
     let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let server = start_mock_server().await;
-    let test = workspace_roots_test(&server).await?;
+    let test = workspace_roots_test(&server)
+        .await
+        .context("initialize primary workspace-root fixture")?;
     let cwd = PathUri::from_abs_path(&test.config.cwd);
     let patch_path = cwd.join("workspace-root-patch.txt")?;
     let command_path = cwd.join("workspace-root-command.txt")?;
@@ -173,30 +231,51 @@ async fn workspace_roots_allow_file_and_command_writes() -> Result<()> {
         COMMAND_CONTENTS,
     )
     .await?;
-    submit_workspace_turn(&test, "write files inside the workspace roots").await?;
+    submit_workspace_turn(&test, "write files inside the workspace roots")
+        .await
+        .context("complete primary workspace-root turn")?;
 
     let request = response_mock
         .last_request()
         .context("model should receive both workspace-root tool results")?;
-    let (_, patch_success) = request
+    let (patch_output, patch_success) = request
         .custom_tool_call_output_content_and_success(PATCH_CALL_ID)
         .context("patch result should be present")?;
-    assert_ne!(patch_success, Some(false));
-
-    let (_, command_success) = request
+    let (command_output, command_success) = request
         .function_call_output_content_and_success(COMMAND_CALL_ID)
         .context("command result should be present")?;
-    assert_ne!(command_success, Some(false));
-    assert_eq!(
-        read_file(&test, &patch_path).await?,
-        format!("{PATCH_CONTENTS}\n")
-    );
-    assert_eq!(
-        read_file(&test, &command_path).await?.trim_end(),
-        COMMAND_CONTENTS
-    );
+    if let Some(refusal) = windows_filesystem_refusal() {
+        assert_windows_refusal(patch_output.as_deref(), patch_success, &refusal);
+        assert_windows_refusal(command_output.as_deref(), command_success, &refusal);
+        assert_missing_file(&test, &patch_path).await;
+        assert_missing_file(&test, &command_path).await;
+    } else {
+        assert_ne!(patch_success, Some(false));
+        assert_ne!(command_success, Some(false));
+        assert_eq!(
+            read_file(&test, &patch_path).await.with_context(|| {
+                workspace_readback_context(&patch_path, PATCH_CALL_ID, patch_output.as_deref())
+            })?,
+            format!("{PATCH_CONTENTS}\n")
+        );
+        assert_eq!(
+            read_file(&test, &command_path)
+                .await
+                .with_context(|| {
+                    workspace_readback_context(
+                        &command_path,
+                        COMMAND_CALL_ID,
+                        command_output.as_deref(),
+                    )
+                })?
+                .trim_end(),
+            COMMAND_CONTENTS
+        );
+    }
 
-    remove_files(&test, &[&patch_path, &command_path]).await
+    remove_files(&test, &[&patch_path, &command_path])
+        .await
+        .context("remove primary workspace-root fixture files")
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -210,6 +289,8 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
 
     #[cfg(windows)]
     let _account_lock = lock_elevated_sandbox_test_accounts()?;
+    #[cfg(windows)]
+    super::windows_sandbox::stage_windows_sandbox_helpers()?;
     let server = start_mock_server().await;
     let mut builder = test_codex()
         .with_config(|config| {
@@ -228,7 +309,7 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
                     SECONDARY_ROOT_NAME,
                 ));
             config.workspace_roots = vec![config.cwd.clone(), secondary_root];
-            config.set_windows_sandbox_enabled(/*value*/ true);
+            config.set_windows_elevated_sandbox_enabled(/*value*/ true);
         })
         .with_workspace_setup(|cwd, fs| async move {
             let secondary_root = cwd
@@ -243,10 +324,14 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
                 },
                 /*sandbox*/ None,
             )
-            .await?;
+            .await
+            .context("create secondary workspace-root fixture directory")?;
             Ok(())
         });
-    let test = builder.build_with_auto_env(&server).await?;
+    let test = builder
+        .build_with_auto_env(&server)
+        .await
+        .context("initialize secondary workspace-root fixture")?;
     let secondary_root_name = sibling_workspace_root_name(&test.config.cwd, SECONDARY_ROOT_NAME);
     let secondary_root = PathUri::from_abs_path(&test.config.cwd)
         .parent()
@@ -272,7 +357,9 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
     )
     .await;
 
-    submit_workspace_turn(&test, "write in the secondary workspace root").await?;
+    submit_workspace_turn(&test, "write in the secondary workspace root")
+        .await
+        .context("complete secondary workspace-root turn")?;
 
     let request = response_mock
         .last_request()
@@ -280,15 +367,25 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
     let (patch_output, patch_success) = request
         .custom_tool_call_output_content_and_success(PATCH_CALL_ID)
         .context("patch result should be present")?;
-    assert_ne!(patch_success, Some(false), "{patch_output:?}");
-    assert!(
-        !patch_output
-            .as_deref()
-            .is_some_and(|output| output.contains("patch rejected")),
-        "{patch_output:?}"
-    );
     let patched_file = secondary_root.join("secondary-root-patch.txt")?;
-    assert_eq!(read_file(&test, &patched_file).await?, "secondary root\n");
+    if let Some(refusal) = windows_filesystem_refusal() {
+        assert_windows_refusal(patch_output.as_deref(), patch_success, &refusal);
+        assert_missing_file(&test, &patched_file).await;
+    } else {
+        assert_ne!(patch_success, Some(false), "{patch_output:?}");
+        assert!(
+            !patch_output
+                .as_deref()
+                .is_some_and(|output| output.contains("patch rejected")),
+            "{patch_output:?}"
+        );
+        assert_eq!(
+            read_file(&test, &patched_file).await.with_context(|| {
+                workspace_readback_context(&patched_file, PATCH_CALL_ID, patch_output.as_deref())
+            })?,
+            "secondary root\n"
+        );
+    }
 
     test.fs()
         .remove(
@@ -300,7 +397,8 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
             },
             /*sandbox*/ None,
         )
-        .await?;
+        .await
+        .context("remove secondary workspace-root fixture directory")?;
     Ok(())
 }
 
@@ -366,14 +464,19 @@ async fn workspace_roots_allow_patches_but_protect_metadata_directories() -> Res
     let request = response_mock
         .last_request()
         .context("model should receive every workspace-root patch result")?;
-    let (_, patch_success) = request
+    let (allowed_output, patch_success) = request
         .custom_tool_call_output_content_and_success(PATCH_CALL_ID)
         .context("workspace patch result should be present")?;
-    assert_ne!(patch_success, Some(false));
-    assert_eq!(
-        read_file(&test, &allowed_path).await?,
-        format!("{PATCH_CONTENTS}\n")
-    );
+    if let Some(refusal) = windows_filesystem_refusal() {
+        assert_windows_refusal(allowed_output.as_deref(), patch_success, &refusal);
+        assert_missing_file(&test, &allowed_path).await;
+    } else {
+        assert_ne!(patch_success, Some(false));
+        assert_eq!(
+            read_file(&test, &allowed_path).await?,
+            format!("{PATCH_CONTENTS}\n")
+        );
+    }
 
     for directory in PROTECTED_METADATA_DIRECTORIES {
         let call_id = format!("workspace-root-protected-{directory}");
@@ -445,15 +548,19 @@ async fn workspace_roots_deny_file_and_command_writes_outside_roots() -> Result<
         "patch should be denied outside the workspace roots, got {patch_output:?}"
     );
 
-    let (command_output, _) = request
+    let (command_output, command_success) = request
         .function_call_output_content_and_success(COMMAND_CALL_ID)
         .context("denied command result should be present")?;
     let command_output = command_output.context("denied command output should be present")?;
-    assert!(
-        command_output.contains("Access is denied")
-            || command_output.contains(&command_path_display),
-        "outside command should be denied, got {command_output:?}"
-    );
+    if let Some(refusal) = windows_filesystem_refusal() {
+        assert_windows_refusal(Some(&command_output), command_success, &refusal);
+    } else {
+        assert!(
+            command_output.contains("Access is denied")
+                || command_output.contains(&command_path_display),
+            "outside command should be denied, got {command_output:?}"
+        );
+    }
     assert!(
         test.fs()
             .read_file(&patch_path, Default::default(), /*sandbox*/ None)

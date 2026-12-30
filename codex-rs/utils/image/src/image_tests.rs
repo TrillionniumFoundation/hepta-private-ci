@@ -372,3 +372,46 @@ async fn bounds_cache_by_encoded_byte_size() {
     assert!(cache.get(&key(2)).is_some());
     assert!(cache.get(&key(3)).is_none());
 }
+
+#[test]
+fn png_reencoding_preserves_rgba_pixels_and_metadata() {
+    let pixels = ImageBuffer::from_fn(/*width*/ 67, /*height*/ 41, |x, y| {
+        Rgba([
+            (x.wrapping_mul(/*rhs*/ 17) ^ y.wrapping_mul(/*rhs*/ 29)) as u8,
+            x.wrapping_add(y.wrapping_mul(/*rhs*/ 31)) as u8,
+            (255_u32.wrapping_sub(x.wrapping_mul(/*rhs*/ 7)) ^ y) as u8,
+            [0, 1, 127, 128, 254, 255][((x + y) % 6) as usize],
+        ])
+    });
+    let image = DynamicImage::ImageRgba8(pixels.clone());
+    let (bytes, format) = encode_image(
+        &image,
+        ImageFormat::Png,
+        ImageMetadata {
+            icc_profile: Some(TEST_RGB_ICC_PROFILE.to_vec()),
+            exif: Some(ROTATE_90_EXIF.to_vec()),
+        },
+    )
+    .expect("encode RGBA PNG");
+
+    assert_eq!(format, ImageFormat::Png);
+    let mut decoder = ImageReader::with_format(Cursor::new(&bytes), format)
+        .into_decoder()
+        .expect("create PNG decoder");
+    assert_eq!(
+        (
+            decoder.dimensions(),
+            decoder.orientation().expect("read orientation"),
+            decoder.icc_profile().expect("read ICC profile"),
+            decoder.exif_metadata().expect("read EXIF metadata"),
+        ),
+        (
+            pixels.dimensions(),
+            Orientation::Rotate90,
+            Some(TEST_RGB_ICC_PROFILE.to_vec()),
+            Some(ROTATE_90_EXIF.to_vec()),
+        )
+    );
+    let decoded = DynamicImage::from_decoder(decoder).expect("decode RGBA PNG");
+    assert_eq!(decoded.to_rgba8(), pixels);
+}

@@ -1,0 +1,69 @@
+{
+  "families": [
+    "constant_mode",
+    "observed_switch",
+    "hidden_goal",
+    "hidden_mode"
+  ],
+  "familywise_alpha": 0.05,
+  "files": {
+    "PROTOCOL.md": "fc8c0d4c5995c8181b7c3c5e7178ed5a0c2e1aa310cded64b6cb2f6e8b56ccb1",
+    "README.md": "9f16e6ba93e71c051a2ade21867fd03a0e656fcd6ccbf31b4832385a74cdff8a",
+    "UPSTREAM.json": "ec7be680a387fa77318d657820e7e371a8712adc528f2affe2ce29e15b20aaf7",
+    "models.py": "58542a49fd9f5e4a777f7e1b326377f84e1f351498cb211d3107eccf954e6aba",
+    "run.py": "f5043391325276e56099a20e679f69030be3b23866ac5e91d93d5644f2301e61",
+    "task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+    "test_complementarity.py": "33702bd57806d29e56d789535f4a9f84a9c0ca36cc1d436ea7a7878b920eb5a0"
+  },
+  "formatter": "just fmt: No changed files need formatting; no owning formatter for these new paths",
+  "integration_candidate": {
+    "family": "constant_mode",
+    "length": 8,
+    "seed": 27011
+  },
+  "official_confirmation_generated": false,
+  "practical_margin": 0.1,
+  "primary_contrasts": [
+    "joint - mem_erased",
+    "joint - pred_reset"
+  ],
+  "retained_development": {
+    "development/MANIFEST.json": "6787461b7e8922103d4d2bae53260b4dd6621ed5beb5f3dcd9369fededfb0796",
+    "development/TESTS.stderr": "86aa9017a4ede4f387f18052ab4ee1b8e2461cf3b787ccb49697a25858c782e4",
+    "development/TESTS.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/TEST_RECEIPT.json": "b77e0f328dc756f92af0cb26737d771440a28dd3b02d8e932a811df6645bea23",
+    "development/pilot_001.tar.gz": "4f559dfb3e7e40f8e643c0253b3a19a711325ea0d8f78bb683a620747faa9cc6",
+    "development/pilot_002.tar.gz": "013bc3634f878da5b05a6d6a32703dccc8c065568a3f3168b2d2c0e747b124b1"
+  },
+  "schema": "hepta.cell.complementarity-protocol.v1",
+  "seeds": [
+    27011,
+    27017,
+    27031,
+    27043,
+    27059,
+    27067,
+    27073,
+    27077,
+    27091,
+    27103,
+    27109,
+    27127
+  ],
+  "settings": {
+    "confirm_lengths": [
+      8,
+      16
+    ],
+    "confirm_rows": 4096,
+    "hidden_dim": 8,
+    "mem_lr": 0.2,
+    "mem_steps": 128,
+    "pred_clip": 5.0,
+    "pred_lr": 0.02,
+    "pred_updates": 256,
+    "train_length": 8,
+    "train_rows": 256
+  },
+  "upstream_commit": "b98332e42a15986c576b7adbdaf6bd53a10c4d65"
+}

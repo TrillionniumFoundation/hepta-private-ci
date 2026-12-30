@@ -1,0 +1,11 @@
+{
+  "scope": "Retrospective walk-forward audit, no orders or production changes. Historical archives and prior results have been seen.",
+  "source": "R13/control/sample.npz plus R14/interaction/weights.npz edit_* only",
+  "unit": "UTC day shared across all clocks. Feature rows never contain payouts. A decision may depend only on its current features, slot, rights remaining and fixed model for that date.",
+  "cut": "Start from T ending on 2026-11-19, whose latest possible settlement is earlier than the first query's history. For scoring UTC day d, train on T and complete dates through d-2 across every clock. Use no updates within a date. Enforce 311 s maximum settlement and 695 s historical separation.",
+  "arms": ["parent", "T_static", "full_joint", "fixed_gate", "one_per_day", "prefer_parent_sign", "recent_four", "prefix_choice", "positive_only", "wait"],
+  "primary": "full_joint. Single common head across all clocks, one positive training target per date per clock. No previously engineered oracle labels, archived post-T action tapes, or all-history calibration.",
+  "model": "Prefix-only gate shift within a single coordinate, then eight L1 continuation-head edits. Full residual and action-map readback.",
+  "selector": "Score previous prequential forecasts through d-2 only, T excluded. Equal-weight dates, equal-weight clocks within each date. Missing quotes reject that arm. At least three closed dates. Maximize minimum over cash and NDU at highest fee over three lags and up to two omitted dates. Prefix choice defaults to T_static, positive only defaults to wait.",
+  "scores": "Report N,D,Y,W,X,Z separately. No pooling as independent market observations. No method is promoted. Date omission stresses the executed stream, not an alternate history with those dates removed from training."
+}

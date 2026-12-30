@@ -388,11 +388,7 @@ impl CognitiveStore {
         request.validate()?;
         attempt.validate()?;
 
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let identity_sha256 = logical_identity_digest(
             self.owner_agent_id(),
             &request.logical_turn_id,
@@ -428,7 +424,9 @@ impl CognitiveStore {
             ));
         }
         let head = rows.last().cloned();
-        let now = now_unix_seconds()?;
+        let now = self
+            .local_lease_now_unix_seconds()
+            .map_err(LogicalTurnRegistryError::Clock)?;
 
         if let Some(head) = head.as_ref() {
             if head.matches_request(&request, &attempt) {
@@ -592,6 +590,19 @@ impl CognitiveStore {
                 )
                 .await;
             }
+            // A takeover appends both the Superseded witness and its new
+            // Active winner. Reject before either physical lease is changed.
+            if rows
+                .len()
+                .checked_add(/*rhs*/ 2)
+                .is_none_or(|count| count > MAX_REGISTRY_ROWS)
+            {
+                return Err(LocalLeaseOutboxError::CapacityExceeded {
+                    resource: "logical-turn registry",
+                    maximum: MAX_REGISTRY_ROWS,
+                }
+                .into());
+            }
             let _lease = ensure_requested_lease(&mut transaction, self, &attempt).await?;
             let superseded = append_attempt(
                 &mut transaction,
@@ -731,7 +742,9 @@ impl CognitiveStore {
         .fetch_optional(&mut *transaction)
         .await
         .map_err(crate::cognitive_store::unavailable)?;
-        let observed_at_unix_seconds = now_unix_seconds()?;
+        let observed_at_unix_seconds = self
+            .local_lease_now_unix_seconds()
+            .map_err(LogicalTurnRegistryError::Clock)?;
         let Some(identity) = identity else {
             transaction
                 .commit()
@@ -979,7 +992,9 @@ async fn ensure_requested_lease(
                 && previous.lease_expires_at_unix_seconds
                     == Some(request.lease_expires_at_unix_seconds)
             {
-                let now = now_unix_seconds()?;
+                let now = store
+                    .local_lease_now_unix_seconds()
+                    .map_err(LogicalTurnRegistryError::Clock)?;
                 if previous
                     .lease_expires_at_unix_seconds
                     .is_some_and(|expiry| expiry <= now)
@@ -1133,7 +1148,12 @@ async fn verify_or_load_requested_lease(
     {
         return Ok(None);
     }
-    if !allow_expired && lease.lease_expires_at_unix_seconds.unwrap_or(0) <= now_unix_seconds()? {
+    if !allow_expired
+        && lease.lease_expires_at_unix_seconds.unwrap_or(0)
+            <= store
+                .local_lease_now_unix_seconds()
+                .map_err(LogicalTurnRegistryError::Clock)?
+    {
         return Ok(None);
     }
     Ok(Some(lease))
@@ -1509,7 +1529,23 @@ async fn load_attempt_chain(
             attempt_sha256: attempt_sha256.clone(),
             recorded_at_unix_seconds,
         };
-        let historical_lease_state = verify_historical_lease_witness(transaction, &attempt).await?;
+        // The previous active row reached this vector only after its complete
+        // lease chain and exact historical witness passed in this transaction.
+        // This reader performs no intervening writes. Reuse only the adjacent
+        // superseded copy; current-head/CAS checks and later calls stay fresh.
+        let historical_lease_state = if attempts.last().is_some_and(|previous| {
+            previous.transition == LogicalTurnAttemptTransition::Active
+                && attempt.transition == LogicalTurnAttemptTransition::Superseded
+                && attempt.owner_agent_id == previous.owner_agent_id
+                && attempt.logical_turn_id == previous.logical_turn_id
+                && attempt.attempt_no == previous.attempt_no
+                && attempt.attempt_id == previous.attempt_id
+                && same_physical_attempt(&attempt, previous)
+        }) {
+            LocalLeaseState::Active
+        } else {
+            verify_historical_lease_witness(transaction, &attempt).await?
+        };
         if attempt.transition == LogicalTurnAttemptTransition::Active
             && historical_lease_state != LocalLeaseState::Active
         {
@@ -1921,3 +1957,7 @@ pub(crate) async fn verify_logical_turn_registry(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "logical_turn_capacity_tests.rs"]
+mod capacity_tests;

@@ -737,6 +737,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     assert_user_item_once(&b_during_failure.thread.turns, B_CLIENT_ID, B_TEXT)?;
     ensure!(model_b_state.request_count()? == 1);
 
+    fleet.checkpoint_stopped(&agent_a)?;
     fleet
         .supervisor
         .restart(&agent_a.agent_id, Instant::now())?;

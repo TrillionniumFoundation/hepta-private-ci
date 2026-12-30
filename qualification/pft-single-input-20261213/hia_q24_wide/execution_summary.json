@@ -1,0 +1,212 @@
+{
+  "all_passed": true,
+  "campaign_wall_seconds": 0.847783191000417,
+  "child_cpu_seconds": 0.7908029999999999,
+  "freeze_sha256": "15c59f80a41bee8fcb04f24a6d082e1427e1dd88732a3f890910b572826321df",
+  "groups": {
+    "boundary_grid": 2025,
+    "original_collected_q24": 300,
+    "seeded_bounded": 512
+  },
+  "machine": "x86_64",
+  "native_sha256": "cc63a4f5ce1bc1f3af5fe126d849c8387511c77b94971e323864b58d804644a1",
+  "positive_child_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "positive_child_stdout_sha256": "3187890f1bc189f03d3dca36d170673a4fd7c73eef6b4fa298504c624513bc49",
+  "positive_expected": 2837,
+  "positive_passed": 2837,
+  "python": "3.12.16",
+  "raw_core_sha256": "1e599cba07ae454216f64837e7b98a2949a84d13e461413ce1fb422e772c2ea0",
+  "records": {
+    "bytes": 48485,
+    "path": "execution_records.json.gz",
+    "sha256": "ece8c6860355e64add1878a3d1888885d8628e1eaeb47a438f1e32ab91481f10"
+  },
+  "schema": "pft-q24-wide-native-result-v1",
+  "scope": "One bounded scalar finalizer; finite execution is not whole-language refinement or training",
+  "system": "Linux",
+  "timing_scope": "includes process startup, Python/ctypes/oracle/record handling; not isolated native timing",
+  "trap_results": [
+    {
+      "arguments": [
+        "4611686018427387905",
+        "0",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 0,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "-4611686018427387905",
+        "0",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 1,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "9223372036854775807",
+        "0",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 2,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "-9223372036854775808",
+        "0",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 3,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "4611686018427387905",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 4,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "-4611686018427387905",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 5,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "9223372036854775807",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 6,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "-9223372036854775808",
+        "0"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 7,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "0",
+        "134217729"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 8,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "0",
+        "-134217729"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 9,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "0",
+        "9223372036854775807"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 10,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "0",
+        "0",
+        "-9223372036854775808"
+      ],
+      "expected_signal": "SIGABRT",
+      "index": 11,
+      "passed": true,
+      "returncode": -6,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "traps_expected": 12,
+  "traps_passed": 12
+}

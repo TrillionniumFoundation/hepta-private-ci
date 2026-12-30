@@ -1,0 +1,110 @@
+[
+  {
+    "arguments": [
+      "4611686018427387905",
+      "0",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "-4611686018427387905",
+      "0",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "9223372036854775807",
+      "0",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "-9223372036854775808",
+      "0",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "4611686018427387905",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "-4611686018427387905",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "9223372036854775807",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "-9223372036854775808",
+      "0"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "0",
+      "134217729"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "0",
+      "-134217729"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "0",
+      "9223372036854775807"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  },
+  {
+    "arguments": [
+      "0",
+      "0",
+      "-9223372036854775808"
+    ],
+    "core_trap": "bounds",
+    "expected_signal": "SIGABRT"
+  }
+]

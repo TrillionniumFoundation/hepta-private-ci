@@ -16,6 +16,7 @@ use sqlx::SqlitePool;
 use sqlx::Transaction;
 use sqlx::sqlite::SqliteRow;
 
+use crate::AuthBusAdmissionError;
 use crate::EvidenceError;
 use crate::HeptaEvidenceStore;
 use crate::authbus_store::advance_replay;
@@ -279,6 +280,10 @@ impl QualificationEvidenceEnvelopeV1 {
                 }
             }
         }
+        if self.payload.get("payload_type").and_then(Value::as_str) == Some("hepta.verify1.report")
+        {
+            crate::parse_verify1_payload(&self.payload)?;
+        }
         Ok(())
     }
 }
@@ -430,6 +435,25 @@ impl StoredQualificationEvidence {
     }
 }
 
+fn qualification_authbus_admission_error(error: AuthBusAdmissionError) -> EvidenceError {
+    match error {
+        AuthBusAdmissionError::Storage(error) => error,
+        error => {
+            EvidenceError::InvalidRecord(format!("qualification issuer admission failed: {error}"))
+        }
+    }
+}
+
+fn validate_qualification_authbus_deadline(
+    issuer: &IssuerRegistration,
+    expires_at_ms: u64,
+) -> Result<(), EvidenceError> {
+    let now = u64::try_from(now_millis()?)
+        .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+    crate::authbus_issuer_floor::require_bounded_deadline(issuer, expires_at_ms, now)
+        .map_err(qualification_authbus_admission_error)
+}
+
 #[derive(Clone, Copy)]
 pub struct QualificationEvidenceStore<'a> {
     store: &'a HeptaEvidenceStore,
@@ -467,8 +491,17 @@ impl QualificationEvidenceStore<'_> {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(&mut transaction, issuer)
+            .await
+            .map_err(qualification_authbus_admission_error)?;
         let now = u64::try_from(now_millis()?)
             .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            now,
+        )
+        .map_err(qualification_authbus_admission_error)?;
         let authenticated = message
             .authenticate(
                 issuer,
@@ -512,6 +545,7 @@ impl QualificationEvidenceStore<'_> {
                 && existing.payload_sha256 == payload_sha256
                 && existing.envelope_sha256 == envelope_sha256
             {
+                validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
                 transaction.commit().await.map_err(classify_sqlx_error)?;
                 return Ok(envelope.evidence_id.clone());
             }
@@ -603,6 +637,7 @@ impl QualificationEvidenceStore<'_> {
         .execute(&mut *transaction)
         .await
         .map_err(classify_sqlx_error)?;
+        validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
         Ok(envelope.evidence_id.clone())
     }
@@ -1068,9 +1103,9 @@ async fn load_evidence_by_id(
 }
 
 fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceError> {
-    let envelope_json: String = row.try_get("envelope_json").map_err(classify_sqlx_error)?;
+    let envelope_json: &str = row.try_get("envelope_json").map_err(classify_sqlx_error)?;
     let envelope: QualificationEvidenceEnvelopeV1 =
-        serde_json::from_str(&envelope_json).map_err(|error| {
+        serde_json::from_str(envelope_json).map_err(|error| {
             EvidenceError::Corrupt(format!(
                 "qualification evidence envelope cannot be decoded: {error}"
             ))
@@ -1079,23 +1114,20 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
         EvidenceError::Corrupt(format!("qualification envelope invalid: {error}"))
     })?;
     let canonical = canonical_json(&envelope)?;
-    if String::from_utf8(canonical.clone())
-        .map_err(|error| EvidenceError::Serialization(error.to_string()))?
-        != envelope_json
-    {
+    if canonical.as_slice() != envelope_json.as_bytes() {
         return Err(EvidenceError::Corrupt(
             "qualification evidence envelope is not canonical JSON".to_string(),
         ));
     }
     let payload_sha256 = Sha256Digest::for_bytes(&canonical_json(&envelope.payload)?);
-    let stored_payload: String = row.try_get("payload_sha256").map_err(classify_sqlx_error)?;
+    let stored_payload: &str = row.try_get("payload_sha256").map_err(classify_sqlx_error)?;
     if payload_sha256.as_str() != stored_payload {
         return Err(EvidenceError::Corrupt(
             "qualification evidence payload digest differs from canonical payload".to_string(),
         ));
     }
     let envelope_sha256 = Sha256Digest::for_bytes(&canonical);
-    let stored_envelope: String = row
+    let stored_envelope: &str = row
         .try_get("envelope_sha256")
         .map_err(classify_sqlx_error)?;
     if envelope_sha256.as_str() != stored_envelope {
@@ -1103,23 +1135,23 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
             "qualification evidence envelope digest differs from canonical envelope".to_string(),
         ));
     }
-    let row_evidence_id: String = row.try_get("evidence_id").map_err(classify_sqlx_error)?;
+    let row_evidence_id: &str = row.try_get("evidence_id").map_err(classify_sqlx_error)?;
     if row_evidence_id != envelope.evidence_id.as_str() {
         return Err(EvidenceError::Corrupt(
             "qualification evidence row identity differs from envelope".to_string(),
         ));
     }
     let row_schema: i64 = row.try_get("schema_version").map_err(classify_sqlx_error)?;
-    let row_candidate: String = row.try_get("candidate_id").map_err(classify_sqlx_error)?;
-    let row_commit: String = row.try_get("source_commit").map_err(classify_sqlx_error)?;
-    let row_tree: String = row.try_get("source_tree").map_err(classify_sqlx_error)?;
-    let row_claim: String = row.try_get("claim_class").map_err(classify_sqlx_error)?;
-    let row_kind: String = row.try_get("receipt_kind").map_err(classify_sqlx_error)?;
-    let row_role: String = row.try_get("issuer_role").map_err(classify_sqlx_error)?;
-    let row_predecessor: Option<String> = row
+    let row_candidate: &str = row.try_get("candidate_id").map_err(classify_sqlx_error)?;
+    let row_commit: &str = row.try_get("source_commit").map_err(classify_sqlx_error)?;
+    let row_tree: &str = row.try_get("source_tree").map_err(classify_sqlx_error)?;
+    let row_claim: &str = row.try_get("claim_class").map_err(classify_sqlx_error)?;
+    let row_kind: &str = row.try_get("receipt_kind").map_err(classify_sqlx_error)?;
+    let row_role: &str = row.try_get("issuer_role").map_err(classify_sqlx_error)?;
+    let row_predecessor: Option<&str> = row
         .try_get("predecessor_evidence_id")
         .map_err(classify_sqlx_error)?;
-    let row_target: Option<String> = row
+    let row_target: Option<&str> = row
         .try_get("target_evidence_id")
         .map_err(classify_sqlx_error)?;
     let row_observed = read_u64_blob(row, "observed_at_ms")?;
@@ -1132,12 +1164,12 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
         || row_claim != envelope.claim_class.as_str()
         || row_kind != envelope.receipt_kind.as_str()
         || row_role != envelope.issuer_role.as_str()
-        || row_predecessor.as_deref()
+        || row_predecessor
             != envelope
                 .predecessor_evidence_id
                 .as_ref()
                 .map(EvidenceId::as_str)
-        || row_target.as_deref() != envelope.target_evidence_id.as_ref().map(EvidenceId::as_str)
+        || row_target != envelope.target_evidence_id.as_ref().map(EvidenceId::as_str)
         || row_observed != envelope.observed_unix_ms
         || row_expires != envelope.expires_unix_ms
         || row_asset_count != i64::try_from(envelope.asset_digests.len()).unwrap_or(-1)
@@ -1250,9 +1282,12 @@ fn roles_have_distinct_authenticated_identities(
             return false;
         };
         for (principal, signing_identity) in candidates {
-            if used_principals.insert(principal.clone())
-                && used_signing_identities.insert(signing_identity.clone())
-            {
+            // A failed insertion belongs to an outer assignment. Only remove
+            // a principal that this level actually reserved.
+            if !used_principals.insert(principal.clone()) {
+                continue;
+            }
+            if used_signing_identities.insert(signing_identity.clone()) {
                 if assign(
                     index + 1,
                     roles,
@@ -1280,7 +1315,7 @@ fn roles_have_distinct_authenticated_identities(
             ));
     }
     assign(
-        0,
+        /*index*/ 0,
         required_roles,
         &identities,
         &mut BTreeSet::<String>::new(),
@@ -1325,3 +1360,7 @@ fn push_part(bytes: &mut Vec<u8>, part: &[u8]) {
     bytes.extend_from_slice(&u64::try_from(part.len()).unwrap_or(u64::MAX).to_be_bytes());
     bytes.extend_from_slice(part);
 }
+
+#[cfg(test)]
+#[path = "qualification_identity_assignment_tests.rs"]
+mod identity_assignment_tests;

@@ -306,10 +306,12 @@ async fn native_preserves_committed_but_unacknowledged_receipt_on_real_witness_f
         })
         .await
         .err()
-        .expect("read-only witness cannot acknowledge");
+        .expect("faulted witness cannot acknowledge");
     let Some(Recovery::LedgerCommittedUnacknowledged(receipt)) = error.recovery() else {
         panic!("must retain exact committed receipt without promoting it to ACK")
     };
+    #[cfg(windows)]
+    fixture.signing.remove_injected_witness_tail();
     let Reply::Snapshot(snapshot) = fixture
         .handle
         .call(Request::Snapshot)
@@ -357,14 +359,14 @@ async fn native_config_rejects_a_different_writer_with_identical_trust() {
     .expect("replay");
     let (bootstrap, _) = SharedTerminalRuntimeBootstrapV1::new(
         fixture.identity.agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
         replay,
         other,
         artifact_owner(
             &fixture.root.path().join("another-artifacts"),
             fixture.signing.now,
         ),
-        1,
+        /*capacity*/ 1,
     )
     .expect("separately valid owner");
     let error = fixture
@@ -380,6 +382,9 @@ mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
+
+#[path = "shared_terminal_runtime_credit_history_tests.rs"]
+mod credit_history;
 
 #[path = "native_terminal_capture_tests.rs"]
 mod capture;

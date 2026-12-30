@@ -143,6 +143,7 @@ fn retained_read_response(chunks: Vec<ProcessOutputChunk>, next_seq: u64) -> Rea
         exit_code: None,
         closed: false,
         failure: None,
+        indeterminate: None,
         sandbox_denied: false,
     }
 }
@@ -352,8 +353,6 @@ async fn recovers_contiguous_output_and_accounts_for_terminal_events() {
 #[tokio::test]
 async fn closes_on_an_unsequenced_process_failure_without_inventing_missing_output() {
     let mut response = retained_read_response(Vec::new(), /*next_seq*/ 5);
-    response.exited = true;
-    response.closed = true;
     response.failure = Some("executor disconnected".to_string());
     let process = Arc::new(RetainedReadProcess {
         process_id: ProcessId::from("mcp-stdio-failed-process"),
@@ -498,4 +497,87 @@ fn accepts_input_larger_than_limit_when_each_line_is_bounded() {
     assert_eq!(buffer.take_line(), Some(BytesMut::from(&b"abcde"[..])));
     assert_eq!(buffer.take_line(), None);
     assert_eq!(buffer.take_remaining(), Some(BytesMut::from(&b"tail"[..])));
+}
+
+#[tokio::test]
+async fn indeterminate_replay_accounts_for_only_its_exact_sequence_and_discards_partial_stdout() {
+    let mut response = retained_read_response(
+        vec![
+            recovered_output(
+                /*seq*/ 1,
+                ExecOutputStream::Stdout,
+                b"{\"jsonrpc\":\"2.0\",",
+            ),
+            recovered_output(/*seq*/ 3, ExecOutputStream::Stderr, b"diagnostic\n"),
+        ],
+        /*next_seq*/ 4,
+    );
+    response.indeterminate = Some(codex_exec_server::ExecIndeterminateStatus {
+        seq: 2,
+        reason: codex_exec_server::ExecIndeterminateReason::ExitObservationLost,
+    });
+    let process = Arc::new(RetainedReadProcess {
+        process_id: "mcp-unknown".into(),
+        response,
+    });
+    let retained = Arc::downgrade(&process);
+    let mut transport = ExecutorProcessTransport::new(process, "mcp-unknown".to_string());
+    transport
+        .recover_lagged_events()
+        .await
+        .expect("exact replay");
+    assert!(transport.closed);
+    assert_eq!(transport.last_seq, 3);
+    assert_eq!(transport.stdout.take_remaining(), None);
+    assert!(retained.upgrade().is_some());
+}
+
+#[tokio::test]
+async fn indeterminate_replay_does_not_hide_missing_output() {
+    let mut response = retained_read_response(Vec::new(), /*next_seq*/ 4);
+    response.indeterminate = Some(codex_exec_server::ExecIndeterminateStatus {
+        seq: 3,
+        reason: codex_exec_server::ExecIndeterminateReason::ExitObservationLost,
+    });
+    let process = Arc::new(RetainedReadProcess {
+        process_id: "mcp-missing".into(),
+        response,
+    });
+    let mut transport = ExecutorProcessTransport::new(process, "mcp-missing".to_string());
+    let error = transport
+        .recover_lagged_events()
+        .await
+        .expect_err("missing output before unknown");
+    assert_eq!(error.kind(), io::ErrorKind::InvalidData);
+    assert!(transport.closed);
+    assert_eq!(transport.last_seq, 0);
+}
+
+#[tokio::test]
+async fn transport_failure_preserves_complete_lines_but_cannot_complete_a_partial_response() {
+    let mut response = retained_read_response(
+        vec![recovered_output(
+            /*seq*/ 1,
+            ExecOutputStream::Stdout,
+            b"complete\n{\"jsonrpc\":\"2.0\"}",
+        )],
+        /*next_seq*/ 2,
+    );
+    response.failure = Some("transport lost before native EOF".to_string());
+    let process = Arc::new(RetainedReadProcess {
+        process_id: "failed-with-tail".into(),
+        response,
+    });
+    let mut transport = ExecutorProcessTransport::new(process, "failed-with-tail".to_string());
+    transport
+        .recover_lagged_events()
+        .await
+        .expect("failure snapshot");
+    assert!(transport.closed);
+    assert_eq!(transport.last_seq, 1);
+    assert_eq!(
+        transport.stdout.take_line(),
+        Some(BytesMut::from(&b"complete"[..]))
+    );
+    assert_eq!(transport.stdout.take_remaining(), None);
 }

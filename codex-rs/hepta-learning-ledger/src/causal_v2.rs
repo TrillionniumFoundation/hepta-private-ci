@@ -16,12 +16,12 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+const MAX_CANDIDATES: u32 = 128;
+const MAX_CREDIT_ALLOCATIONS: usize = 256;
+
 #[path = "credit_canonical.rs"]
 mod credit_canonical;
 pub(crate) use credit_canonical::historical_credit_digest;
-
-const MAX_CANDIDATES: u32 = 128;
-const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const MAX_DATASET_RECORDS: usize = 1_000_000;
 
 /// Legacy identity metadata. `validate` checks structure and time, not a signature.
@@ -274,7 +274,33 @@ pub fn finalize_credit_batch(
     now: u64,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     batch.allocator.validate(now)?;
+    canonical_credit_batch_receipt(batch)
+}
+
+/// Canonical structure and conserved values only; never current authority.
+///
+/// The write API checks the allocator's actual current time before this helper.
+/// Historical readback uses the same bytes without inventing a historical clock,
+/// and must still match the complete already-admitted event and signed evidence.
+pub(crate) fn canonical_credit_batch_receipt(
+    batch: CreditAllocationBatchV1,
+) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     credit_canonical::canonical_credit_batch(batch)
+}
+
+// Shared borrowed checks let history reject an oversized request before copying
+// it. Their order remains the original support/finalized/allocation-limit order.
+pub(crate) fn validate_credit_batch_shape(
+    batch: &CreditAllocationBatchV1,
+) -> Result<(), CausalV2Error> {
+    require_digest(batch.support_digest, "credit support")?;
+    if !batch.finalized {
+        return Err(CausalV2Error::CreditNotFinalized);
+    }
+    if batch.allocations.is_empty() || batch.allocations.len() > MAX_CREDIT_ALLOCATIONS {
+        return Err(CausalV2Error::CreditLimit);
+    }
+    Ok(())
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

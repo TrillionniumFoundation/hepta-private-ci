@@ -1,0 +1,62 @@
+{
+  "task": "hcsn37ba_moving_boundary_v1",
+  "artifact": "hcsn37ba_moving_boundary_v1.tar.gz",
+  "commit": "a08686e0fe104df0f1007c0802e4932c4e32eca1",
+  "files": {
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/DEVELOPMENT.md": "0709ec6498791823ec336fd08f1177531c9141406dbb5ef58cf90cb47c955e19",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/GEOMETRY.json": "5e05fc0982b0cf34d9c0a443c6b0e2e51262c95ce9aac01eedac009bee1aa9b1",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/PROTOCOL.md": "4fcd4a89e5d196f9e0e788f0b6e35179d9d0a20e12a08be9c83eb6008add52d8",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/common.py": "936556d7e0b98339b7a4517a830e8e7691cfce3afce30daae7ae2fb681573747",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/experiment.py": "14e71789112127f9541430a2974becf7cb32ad28b3c4991fea507654c433b925",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/geometry.npz": "ef269b1af65d381b9471a59d25712c07478d3bc70ab553ef46c34c8fbe0af1a7",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/model.py": "b647e64307c545197bc5ce32c0d48fce6e2df900aacb5b7f23e296a1a3b0c353",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/qualify.py": "db5fa386b4f03fe12bff2bfdb2f78f21571e2dc3e2c32e1f58c91bc879d82f78",
+    "qualification/hcsn_continuation_20261207/moving_boundary_task/verify.py": "9efc0e433af4d717e61e19dad11a432cbbf93e24dd65e8ae18ac655341e7b383"
+  },
+  "phases": [
+    {
+      "label": "moving_qualify",
+      "args": [
+        "source:qualification/hcsn_continuation_20261207/moving_boundary_task/experiment.py",
+        "--phase",
+        "qualify",
+        "--output",
+        "result:moving_boundary"
+      ]
+    },
+    {
+      "label": "moving_fit",
+      "args": [
+        "source:qualification/hcsn_continuation_20261207/moving_boundary_task/experiment.py",
+        "--phase",
+        "fit",
+        "--output",
+        "result:moving_boundary"
+      ],
+      "requires": "moving_qualify"
+    },
+    {
+      "label": "moving_evaluate",
+      "args": [
+        "source:qualification/hcsn_continuation_20261207/moving_boundary_task/experiment.py",
+        "--phase",
+        "evaluate",
+        "--output",
+        "result:moving_boundary"
+      ],
+      "requires": "moving_fit"
+    },
+    {
+      "label": "moving_verify",
+      "requires": "moving_evaluate",
+      "args": [
+        "source:qualification/hcsn_continuation_20261207/moving_boundary_task/verify.py",
+        "--output",
+        "result:moving_boundary",
+        "--report",
+        "result:moving_boundary/VERIFICATION.json"
+      ]
+    }
+  ],
+  "launcher_sha256": "7b350c3a34269be6671cdf8119b318477503a7424dcb6f56bed64f62e0b30410"
+}

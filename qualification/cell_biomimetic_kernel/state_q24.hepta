@@ -1,0 +1,99 @@
+hia-asm.v1 hepta.hia.program.v8 cell_state_q24
+exports(cell_eligibility,cell_homeostasis)
+fn within(x:i64,lo:i64,hi:i64) -> (bool) effects() entry(entry)
+block entry(x:i64,lo:i64,hi:i64)
+  ge:bool = compare.ge(x,lo)
+  le:bool = compare.le(x,hi)
+  valid:bool = bool.and(ge,le)
+  ret(valid)
+end
+fn qmul(a:i64,b:i64) -> (i64) effects(trap) entry(entry)
+block entry(a:i64,b:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  scale:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  product:i64 = int.mul.checked(a,b)
+  negative:bool = compare.lt(product,zero)
+  negated:i64 = int.neg.checked(product)
+  magnitude:i64 = select(negative,negated,product)
+  quotient:i64 = int.div.checked(magnitude,scale)
+  remainder:i64 = int.rem.checked(magnitude,scale)
+  above:bool = compare.gt(remainder,half)
+  tie:bool = compare.eq(remainder,half)
+  parity:i64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  increment:i64 = select(up,one,zero)
+  rounded:i64 = int.add.checked(quotient,increment)
+  negative_result:i64 = int.neg.checked(rounded)
+  result:i64 = select(negative,negative_result,rounded)
+  ret(result)
+end
+fn clip(x:i64,lo:i64,hi:i64) -> (i64) effects() entry(entry)
+block entry(x:i64,lo:i64,hi:i64)
+  below:bool = compare.lt(x,lo)
+  above:bool = compare.gt(x,hi)
+  lower:i64 = select(below,lo,x)
+  result:i64 = select(above,hi,lower)
+  ret(result)
+end
+fn cell_eligibility(old:i64,pre:i64,post:i64,decay:i64) -> (i64) effects(trap) entry(entry)
+block entry(old:i64,pre:i64,post:i64,decay:i64)
+  zero:i64 = const() {"value":0}
+  scale:i64 = const() {"value":16777216}
+  neg_h:i64 = const() {"value":-134217728}
+  h:i64 = const() {"value":134217728}
+  neg_e:i64 = const() {"value":-67108864}
+  e:i64 = const() {"value":67108864}
+  old_ok:bool = call(old,neg_e,e) {"function":"within"}
+  pre_ok:bool = call(pre,neg_h,h) {"function":"within"}
+  post_ok:bool = call(post,zero,h) {"function":"within"}
+  decay_ok:bool = call(decay,zero,scale) {"function":"within"}
+  left_ok:bool = bool.and(old_ok,pre_ok)
+  right_ok:bool = bool.and(post_ok,decay_ok)
+  valid:bool = bool.and(left_ok,right_ok)
+  branch valid apply(old,pre,post,decay) rejected()
+block apply(old2:i64,pre2:i64,post2:i64,decay2:i64)
+  retained:i64 = call(decay2,old2) {"function":"qmul"}
+  correlation:i64 = call(pre2,post2) {"function":"qmul"}
+  raw:i64 = int.add.checked(retained,correlation)
+  lo:i64 = const() {"value":-67108864}
+  hi:i64 = const() {"value":67108864}
+  next:i64 = call(raw,lo,hi) {"function":"clip"}
+  ret(next)
+block rejected()
+  invalid:i64 = const() {"value":-9223372036854775808}
+  ret(invalid)
+end
+fn cell_homeostasis(theta:i64,activity:i64,target:i64,rate:i64,lo:i64,hi:i64) -> (i64) effects(trap) entry(entry)
+block entry(theta:i64,activity:i64,target:i64,rate:i64,lo:i64,hi:i64)
+  zero:i64 = const() {"value":0}
+  scale:i64 = const() {"value":16777216}
+  neg_h:i64 = const() {"value":-134217728}
+  h:i64 = const() {"value":134217728}
+  theta_ok:bool = call(theta,lo,hi) {"function":"within"}
+  activity_ok:bool = call(activity,zero,scale) {"function":"within"}
+  target_ok:bool = call(target,zero,scale) {"function":"within"}
+  rate_ok:bool = call(rate,zero,scale) {"function":"within"}
+  lo_ok:bool = call(lo,neg_h,h) {"function":"within"}
+  hi_ok:bool = call(hi,neg_h,h) {"function":"within"}
+  ordered:bool = compare.le(lo,hi)
+  state_ok:bool = bool.and(theta_ok,activity_ok)
+  parameters_ok:bool = bool.and(target_ok,rate_ok)
+  bounds_ok:bool = bool.and(lo_ok,hi_ok)
+  ordered_bounds:bool = bool.and(bounds_ok,ordered)
+  inputs_ok:bool = bool.and(state_ok,parameters_ok)
+  valid:bool = bool.and(inputs_ok,ordered_bounds)
+  branch valid apply(theta,activity,target,rate,lo,hi) rejected()
+block apply(theta2:i64,activity2:i64,target2:i64,rate2:i64,lo2:i64,hi2:i64)
+  error:i64 = int.sub.checked(activity2,target2)
+  correction:i64 = call(rate2,error) {"function":"qmul"}
+  raw:i64 = int.add.checked(theta2,correction)
+  next:i64 = call(raw,lo2,hi2) {"function":"clip"}
+  ret(next)
+block rejected()
+  invalid:i64 = const() {"value":-9223372036854775808}
+  ret(invalid)
+end

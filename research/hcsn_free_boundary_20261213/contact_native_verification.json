@@ -1,0 +1,83 @@
+{
+  "status": "pass",
+  "value_rows": 1035,
+  "physical_box_corners": 256,
+  "jacobian_rows": 23,
+  "jacobian_entries": 828,
+  "max_abs_errors_B_alpha_A_R": [
+    3.681682824171841e-14,
+    8.10791685691018e-16,
+    2.5808826649546367e-16,
+    7.533085735875057e-16
+  ],
+  "max_near_equity_relative_error": 1.3502447138522641e-15,
+  "max_scaled_jacobian_error": 7.240121369855611e-15,
+  "independent_integral_errors_A_R": [
+    [
+      1.204627181621384e-66,
+      0.0
+    ],
+    [
+      1.7468042715893575e-66,
+      2.3738919364399497e-66
+    ],
+    [
+      1.372406275754346e-66,
+      0.0
+    ],
+    [
+      1.4836824602749686e-66,
+      1.1869459682199748e-66
+    ]
+  ],
+  "two_sided_gradient_errors_at_1e5_1e6_1e7": [
+    7.096492603099222e-05,
+    7.096619314522786e-06,
+    7.096631985788792e-07
+  ],
+  "baseline_boundary_alpha_A_R": [
+    57.825647061334,
+    0.9396171355663526,
+    0.0,
+    0.11423800336164991
+  ],
+  "boundary_risk_state_slope": -0.8857619966383501,
+  "domain": {
+    "lower": [
+      0.0795,
+      0.0198,
+      0.268,
+      6.36,
+      61.5,
+      0.228,
+      0.0345,
+      0.995
+    ],
+    "upper": [
+      0.0805,
+      0.0202,
+      0.272,
+      6.42,
+      61.86,
+      0.232,
+      0.0355,
+      1.005
+    ],
+    "log_margin": [
+      -0.1,
+      0.3
+    ]
+  },
+  "method": "native 16-point Green quadrature; 65-digit closed resolvent and independent Green/maturity integrals",
+  "limits": "sampled local box, not uniform error proof; C1 not generally C2; no oscillator, speed, GPU or HIA claim",
+  "binary_sha256": "eada4c711a5b8ec23b6bda7bb990d2be05cf1cc3065b709735ea5f0a40026846",
+  "sources": {
+    "native_contact_20261213/main.rs": "40beca84c2e90e6dce070dc91337d92ef5769d81ed4770bb9925cfdc41a64741",
+    "native_contact_20261213/kernel.rs": "5a67bbe71a67d19fec492aab6e3bdc0e3a6b36ab5c71e611d5f4528e5b62b3e0",
+    "native_contact_20261213/quadrature.rs": "eb63b6b003788fca03a350968f91929c99adeaf235c1f3bfebab72550b15de8e",
+    "native_contact_20261213/reference.py": "3cf5fec9a2a196a705867d004538b0c923f4cb29a33301b199f4bd2c5dd625fc",
+    "native_contact_20261213/verify.py": "c8c0930ffb063049389a9583107e2bce4188c08eb1259d846a4e917a7fd7dee7",
+    "native_value_channels_r22_20261102/dual.rs": "c7cbeeda8a05f4fe5245ae186554abecbb77fefcc008170d1edb9d4f17058b28"
+  },
+  "wall_seconds": 7.5651588160003485
+}

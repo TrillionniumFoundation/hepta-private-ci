@@ -1,0 +1,328 @@
+diff --git a/src/parking_lot.rs b/src/parking_lot.rs
+index c83c1aa400302071c411863b174c02d2a002e21f..373db1d069ad75f90ce7f5304abcc59383f6b95e 100644
+--- a/src/parking_lot.rs
++++ b/src/parking_lot.rs
+@@ -183,7 +183,7 @@
+     #[inline]
+     #[allow(clippy::mut_from_ref)]
+     unsafe fn state(&self) -> &mut ThreadDataState {
+-        unsafe { self.state.get().as_mut_unchecked() }
++        unsafe { &mut *self.state.get() }
+     }
+ }
+
+@@ -220,7 +220,7 @@
+         create_hashtable()
+     } else {
+         // SAFETY: when not null, `HASHTABLE` always points to a `HashTable` that is never freed.
+-        unsafe { table.as_ref_unchecked() }
++        unsafe { &*table }
+     }
+ }
+
+@@ -250,7 +250,7 @@
+     };
+     // SAFETY: The `HashTable` behind `table` is never freed. It is either the table pointer we
+     // created here, or it is one loaded from `HASHTABLE`.
+-    unsafe { table.as_ref_unchecked() }
++    unsafe { &*table }
+ }
+
+ // Grow the hash table so that it is big enough for the given number of threads.
+diff --git a/src/thread_parker/linux.rs b/src/thread_parker/linux.rs
+index 465224d6dd96747358cd84834c3929a5f498b42e..1e48c10381a5cabc8f2ec426ba79ba3bcae189a9 100644
+--- a/src/thread_parker/linux.rs
++++ b/src/thread_parker/linux.rs
+@@ -42,29 +42,78 @@
+ // The futex timeout uses the kernel syscall ABI, which may differ from libc's
+ // `timespec` ABI. Native 64-bit, x32 and futex_time64 syscalls use 64-bit
+ // storage slots. Legacy 32-bit futex syscalls use two 32-bit fields.
+-cfg_select! {
+-    target_arch = "m68k" => {
+-        const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex_time32);
+-        const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
+-    }
+-    any(target_arch = "mips", target_arch = "mips32r6") => {
+-        const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
+-        // MIPS syscall numbers include the o32 ABI base.
+-        const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(4000 + 422);
+-    }
+-    any(target_arch = "hexagon", target_arch = "riscv32") => {
+-        const SYS_FUTEX_TIME32: Option<libc::c_long> = None;
+-        const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(422);
+-    }
+-    all(target_pointer_width = "32", not(target_arch = "x86_64")) => {
+-        const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
+-        const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(422);
+-    }
+-    _ => {
+-        const SYS_FUTEX_TIME32: Option<libc::c_long> = None;
+-        const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
+-    }
+-}
++#[cfg(target_arch = "m68k")]
++const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex_time32);
++
++#[cfg(target_arch = "m68k")]
++const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
++
++#[cfg(all(
++    any(target_arch = "mips", target_arch = "mips32r6"),
++    not(any(target_arch = "m68k",))
++))]
++const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
++
++#[cfg(all(
++    any(target_arch = "mips", target_arch = "mips32r6"),
++    not(any(target_arch = "m68k",))
++))]
++// MIPS syscall numbers include the o32 ABI base.
++const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(4000 + 422);
++
++#[cfg(all(
++    any(target_arch = "hexagon", target_arch = "riscv32"),
++    not(any(
++        target_arch = "m68k",
++        any(target_arch = "mips", target_arch = "mips32r6"),
++    ))
++))]
++const SYS_FUTEX_TIME32: Option<libc::c_long> = None;
++
++#[cfg(all(
++    any(target_arch = "hexagon", target_arch = "riscv32"),
++    not(any(
++        target_arch = "m68k",
++        any(target_arch = "mips", target_arch = "mips32r6"),
++    ))
++))]
++const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(422);
++
++#[cfg(all(
++    all(target_pointer_width = "32", not(target_arch = "x86_64")),
++    not(any(
++        target_arch = "m68k",
++        any(target_arch = "mips", target_arch = "mips32r6"),
++        any(target_arch = "hexagon", target_arch = "riscv32"),
++    ))
++))]
++const SYS_FUTEX_TIME32: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
++
++#[cfg(all(
++    all(target_pointer_width = "32", not(target_arch = "x86_64")),
++    not(any(
++        target_arch = "m68k",
++        any(target_arch = "mips", target_arch = "mips32r6"),
++        any(target_arch = "hexagon", target_arch = "riscv32"),
++    ))
++))]
++const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(422);
++
++#[cfg(not(any(
++    target_arch = "m68k",
++    any(target_arch = "mips", target_arch = "mips32r6"),
++    any(target_arch = "hexagon", target_arch = "riscv32"),
++    all(target_pointer_width = "32", not(target_arch = "x86_64")),
++)))]
++const SYS_FUTEX_TIME32: Option<libc::c_long> = None;
++
++#[cfg(not(any(
++    target_arch = "m68k",
++    any(target_arch = "mips", target_arch = "mips32r6"),
++    any(target_arch = "hexagon", target_arch = "riscv32"),
++    all(target_pointer_width = "32", not(target_arch = "x86_64")),
++)))]
++const SYS_FUTEX_TIME64: Option<libc::c_long> = Some(libc::SYS_futex as libc::c_long);
+
+ const _: () = assert!(SYS_FUTEX_TIME32.is_some() || SYS_FUTEX_TIME64.is_some());
+
+diff --git a/src/thread_parker/mod.rs b/src/thread_parker/mod.rs
+index 372c2d3460df1dc17b8ce543e1a8e66032a51196..c64cbdcceacf061a6d855d9704106d3449bb1778 100644
+--- a/src/thread_parker/mod.rs
++++ b/src/thread_parker/mod.rs
+@@ -75,50 +75,112 @@
+     unsafe fn unpark(self);
+ }
+
+-cfg_select! {
+-    any(target_os = "linux", target_os = "android") => {
+-        #[path = "linux.rs"]
+-        mod imp;
+-    }
+-    unix => {
+-        #[path = "unix.rs"]
+-        mod imp;
+-    }
+-    windows => {
+-        #[path = "windows/mod.rs"]
+-        mod imp;
+-    }
+-    target_os = "redox" => {
+-        #[path = "redox.rs"]
+-        mod imp;
+-    }
+-    all(target_env = "sgx", target_vendor = "fortanix") => {
+-        #[path = "sgx.rs"]
+-        mod imp;
+-    }
++#[cfg(any(target_os = "linux", target_os = "android"))]
++#[path = "linux.rs"]
++mod imp;
++
++#[cfg(all(unix, not(any(any(target_os = "linux", target_os = "android"),))))]
++#[path = "unix.rs"]
++mod imp;
++
++#[cfg(all(
++    windows,
++    not(any(any(target_os = "linux", target_os = "android"), unix,))
++))]
++#[path = "windows/mod.rs"]
++mod imp;
++
++#[cfg(all(
++    target_os = "redox",
++    not(any(any(target_os = "linux", target_os = "android"), unix, windows,))
++))]
++#[path = "redox.rs"]
++mod imp;
++
++#[cfg(all(
++    all(target_env = "sgx", target_vendor = "fortanix"),
++    not(any(
++        any(target_os = "linux", target_os = "android"),
++        unix,
++        windows,
++        target_os = "redox",
++    ))
++))]
++#[path = "sgx.rs"]
++mod imp;
++
++#[cfg(all(
+     all(
+         feature = "nightly",
+         target_family = "wasm",
+         target_feature = "atomics"
+-    ) => {
+-        #[path = "wasm_atomic.rs"]
+-        mod imp;
+-    }
+-    target_os = "wasi" => {
+-        // WASI provides pthreads with or without the atomics extension. This
+-        // also works on stable, where target_feature = "atomics" is not set.
+-        // Keep the intrinsic backend above preferred when it is available.
+-        #[path = "unix.rs"]
+-        mod imp;
+-    }
+-    target_family = "wasm" => {
+-        #[path = "wasm.rs"]
+-        mod imp;
+-    }
+-    _ => {
+-        #[path = "generic.rs"]
+-        mod imp;
+-    }
+-}
++    ),
++    not(any(
++        any(target_os = "linux", target_os = "android"),
++        unix,
++        windows,
++        target_os = "redox",
++        all(target_env = "sgx", target_vendor = "fortanix"),
++    ))
++))]
++#[path = "wasm_atomic.rs"]
++mod imp;
++
++#[cfg(all(
++    target_os = "wasi",
++    not(any(
++        any(target_os = "linux", target_os = "android"),
++        unix,
++        windows,
++        target_os = "redox",
++        all(target_env = "sgx", target_vendor = "fortanix"),
++        all(
++            feature = "nightly",
++            target_family = "wasm",
++            target_feature = "atomics"
++        ),
++    ))
++))]
++// WASI provides pthreads with or without the atomics extension. This
++// also works on stable, where target_feature = "atomics" is not set.
++// Keep the intrinsic backend above preferred when it is available.
++#[path = "unix.rs"]
++mod imp;
++
++#[cfg(all(
++    target_family = "wasm",
++    not(any(
++        any(target_os = "linux", target_os = "android"),
++        unix,
++        windows,
++        target_os = "redox",
++        all(target_env = "sgx", target_vendor = "fortanix"),
++        all(
++            feature = "nightly",
++            target_family = "wasm",
++            target_feature = "atomics"
++        ),
++        target_os = "wasi",
++    ))
++))]
++#[path = "wasm.rs"]
++mod imp;
++
++#[cfg(not(any(
++    any(target_os = "linux", target_os = "android"),
++    unix,
++    windows,
++    target_os = "redox",
++    all(target_env = "sgx", target_vendor = "fortanix"),
++    all(
++        feature = "nightly",
++        target_family = "wasm",
++        target_feature = "atomics"
++    ),
++    target_os = "wasi",
++    target_family = "wasm",
++)))]
++#[path = "generic.rs"]
++mod imp;
+
+ pub use self::imp::{ThreadParker, thread_yield};
+diff --git a/src/thread_parker/unix.rs b/src/thread_parker/unix.rs
+index fa1c28135d2d10980f7696f766c240e08eb69927..929af803dcab9384bf1bbe0c69a244e14f10032e 100644
+--- a/src/thread_parker/unix.rs
++++ b/src/thread_parker/unix.rs
+@@ -88,11 +88,10 @@
+
+             let remaining = timeout - now;
+             if let Some(ts) = timeout_to_timespec(remaining) {
+-                let pthread_cond_timedwait =
+-                    cfg_select! {
+-                        target_vendor = "apple" => libc::pthread_cond_timedwait_relative_np,
+-                        _ => libc::pthread_cond_timedwait,
+-                    };
++                #[cfg(target_vendor = "apple")]
++                let pthread_cond_timedwait = libc::pthread_cond_timedwait_relative_np;
++                #[cfg(not(target_vendor = "apple"))]
++                let pthread_cond_timedwait = libc::pthread_cond_timedwait;
+                 let r =
+                     unsafe { pthread_cond_timedwait(self.condvar.get(), self.mutex.get(), &ts) };
+                 if ts.tv_sec < 0 {
+diff --git a/src/word_lock.rs b/src/word_lock.rs
+index c4d7675646801ec52944e4e647c3fdf866832edc..b579f30d41678cda9422e0f7ce7cbe7108d8723e 100644
+--- a/src/word_lock.rs
++++ b/src/word_lock.rs
+@@ -57,7 +57,7 @@
+         thread_data_ptr = thread_data_storage.get_or_insert_with(ThreadData::new);
+     }
+
+-    f(unsafe { thread_data_ptr.as_ref_unchecked() })
++    f(unsafe { &*thread_data_ptr })
+ }
+
+ const LOCKED_BIT: usize = 1;

@@ -69,6 +69,8 @@ pub enum CrossOwnerTerminalReuseErrorV1 {
     Manifest(#[from] codex_hepta_learning_artifacts::ArtifactClosureError),
     #[error("cross-owner terminal pin: {0}")]
     Pin(#[from] codex_hepta_learning_artifacts::PinnedCandidateLoadError),
+    #[error("cross-owner terminal final use: {0}")]
+    FinalUse(#[from] codex_hepta_contracts::FinalUseError),
     #[error("cross-owner terminal payload: {0}")]
     Payload(#[from] codex_hepta_bellman_operator::TabularPayloadError),
 }

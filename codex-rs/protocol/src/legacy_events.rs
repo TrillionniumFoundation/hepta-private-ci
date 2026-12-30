@@ -186,6 +186,10 @@ impl CommandExecutionItem {
             CommandExecutionStatus::Failed => ExecCommandStatus::Failed,
             CommandExecutionStatus::Declined => ExecCommandStatus::Declined,
         };
+        // The legacy end shape requires an actual exit code. Keep an
+        // unconfirmed failed operation in its canonical ItemCompleted form;
+        // inventing zero here would falsely certify successful native exit.
+        let exit_code = self.exit_code?;
         Some(EventMsg::ExecCommandEnd(ExecCommandEndEvent {
             call_id: self.id.clone(),
             plugin_id: self.plugin_id.clone(),
@@ -201,7 +205,7 @@ impl CommandExecutionItem {
             stdout: self.stdout.clone().unwrap_or_default(),
             stderr: self.stderr.clone().unwrap_or_default(),
             aggregated_output: self.aggregated_output.clone().unwrap_or_default(),
-            exit_code: self.exit_code.unwrap_or_default(),
+            exit_code,
             duration: self.duration.unwrap_or_default(),
             formatted_output: self.formatted_output.clone().unwrap_or_default(),
             status,
@@ -636,6 +640,100 @@ impl HasLegacyEvent for EventMsg {
                 event.as_legacy_events(show_raw_agent_reasoning)
             }
             _ => Vec::new(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod command_exit_observation_tests {
+    use super::*;
+    use crate::protocol::ExecCommandSource;
+    use codex_utils_path_uri::PathUri;
+    use pretty_assertions::assert_eq;
+    use std::time::Duration;
+
+    fn command(exit_code: Option<i32>) -> CommandExecutionItem {
+        CommandExecutionItem {
+            id: "same-command".to_string(),
+            plugin_id: None,
+            script_path: None,
+            process_id: Some("same-process".to_string()),
+            command: vec!["fixture".to_string()],
+            cwd: PathUri::parse("file:///tmp").expect("fixture cwd"),
+            parsed_cmd: Vec::new(),
+            source: ExecCommandSource::UnifiedExecStartup,
+            interaction_input: None,
+            status: CommandExecutionStatus::Failed,
+            stdout: Some(String::new()),
+            stderr: Some("exit observation lost".to_string()),
+            aggregated_output: Some("exit observation lost".to_string()),
+            exit_code,
+            duration: Some(Duration::from_millis(/*millis*/ 10)),
+            formatted_output: Some("exit observation lost".to_string()),
+        }
+    }
+
+    #[test]
+    fn unknown_completed_item_cannot_be_projected_as_a_legacy_zero_exit() {
+        let item = command(/*exit_code*/ None);
+        let encoded = serde_json::to_value(&item).expect("canonical item");
+        assert!(encoded.get("exit_code").is_none());
+        assert_eq!(
+            serde_json::from_value::<CommandExecutionItem>(encoded).expect("round trip"),
+            item
+        );
+        let event = ItemCompletedEvent {
+            thread_id: ThreadId::new(),
+            turn_id: "same-turn".to_string(),
+            item: TurnItem::CommandExecution(item),
+            started_at_ms: Some(0),
+            completed_at_ms: 10,
+        };
+        assert!(
+            event
+                .as_legacy_events(/*show_raw_agent_reasoning*/ false)
+                .is_empty()
+        );
+        let TurnItem::CommandExecution(item) = event.item else {
+            panic!("command item");
+        };
+        assert_eq!(item.status, CommandExecutionStatus::Failed);
+        assert_eq!(item.process_id.as_deref(), Some("same-process"));
+        assert_eq!(item.exit_code, None);
+    }
+
+    #[test]
+    fn actual_zero_and_negative_one_remain_exact_legacy_exit_codes() {
+        for code in [0, -1] {
+            let mut item = command(Some(code));
+            item.status = if code == 0 {
+                CommandExecutionStatus::Completed
+            } else {
+                CommandExecutionStatus::Failed
+            };
+            let Some(EventMsg::ExecCommandEnd(event)) =
+                item.as_legacy_end_event("same-turn".to_string(), /*completed_at_ms*/ 10)
+            else {
+                panic!("observed code must retain its original end event");
+            };
+            assert_eq!(event.exit_code, code);
+            assert_eq!(
+                event.status,
+                if code == 0 {
+                    ExecCommandStatus::Completed
+                } else {
+                    ExecCommandStatus::Failed
+                }
+            );
+            assert_eq!(event.call_id, item.id);
+            assert_eq!(event.process_id, item.process_id);
+            assert_eq!(event.stdout, item.stdout.expect("stdout"));
+            assert_eq!(event.stderr, item.stderr.expect("stderr"));
+            assert_eq!(
+                event.aggregated_output,
+                item.aggregated_output.expect("aggregate")
+            );
+            assert_eq!(event.duration, Duration::from_millis(/*millis*/ 10));
         }
     }
 }

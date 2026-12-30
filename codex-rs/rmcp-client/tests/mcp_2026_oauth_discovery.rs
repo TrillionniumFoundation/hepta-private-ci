@@ -118,6 +118,15 @@ fn assert_cross_origin_redirect_rejected(
         ),
         "expected the cross-origin redirect rejection for `{redirect_target}`: {error:#}",
     );
+    assert!(
+        error.chain().any(|cause| matches!(
+            cause.downcast_ref::<AuthError>(),
+            Some(AuthError::DiscoveryRequestFailed { source, .. })
+                if source.to_string().contains("OAuth discovery redirect to non-same-origin URL rejected")
+                    && source.to_string().contains(redirect_target)
+        )),
+        "expected the cross-origin redirect rejection for `{redirect_target}`: {error:#}",
+    );
     Ok(())
 }
 
@@ -243,6 +252,14 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
                         Some(AuthError::MetadataError(reason))
                             if reason.contains("issuer does not match authorization metadata origin")
                     ),
+                    "expected the original authorization-server issuer to remain bound: {error:#}",
+                );
+                assert!(
+                    error.chain().any(|cause| matches!(
+                        cause.downcast_ref::<AuthError>(),
+                        Some(AuthError::DiscoveryRequestFailed { source, .. })
+                            if source.to_string().contains("issuer does not match authorization metadata origin")
+                    )),
                     "expected the original authorization-server issuer to remain bound: {error:#}",
                 );
             }
@@ -406,6 +423,15 @@ async fn legacy_oauth_discovery_rejects_authorization_metadata_redirect_cycles()
             Some(AuthError::MetadataError(reason))
                 if reason.contains("OAuth discovery exceeded ") && reason.contains(" redirects")
         ),
+        "expected the SDK to report its bounded OAuth discovery redirect limit: {error:#}",
+    );
+    assert!(
+        error.chain().any(|cause| matches!(
+            cause.downcast_ref::<AuthError>(),
+            Some(AuthError::DiscoveryRequestFailed { source, .. })
+                if source.to_string().contains("OAuth request exceeded ")
+                    && source.to_string().contains(" redirects")
+        )),
         "expected the SDK to report its bounded OAuth discovery redirect limit: {error:#}",
     );
     authorization_server.verify().await;

@@ -1,0 +1,844 @@
+{
+  "schema": "hcsn-guarded-clock-finite-diagnostics-v1",
+  "passed": true,
+  "protocol_sha256": "a63e0f481ecc30a46ac276806aeba5be19e867ff88bb3ab06a7dbff4773b6e14",
+  "source_unchanged": true,
+  "source_sha256": {
+    "../bounded_clock.py": "e3a021a15716d88179da1687f0c0e9c0c4bfa04bc29ed40b08a696b055fed833",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "../bounded_clock_protocol_v1.json": "ab148cad7d430636e0af8f370c4e15c988bf796814b2831801d389780b9223b0",
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "../bounded_clock_invariance_v1.json": "4dc2ed2f9cd286aa3364870ba834eebcaeed15f90ef0f4b2882dd63680227e71",
+    "guarded_clock.py": "990ca8691de51dc651e76b7b7e204d9de896da8e23596ac06c1f95350187f946",
+    "proof.py": "51e7cf72808fb3227dd31729ddf324d684a164af20d64d90b9f62961294f426e",
+    "validate.py": "1146b4b714395f26654c4e63572a9eb19a7c3b1086d5e2f6e1ca3ce0da37c5ef",
+    "test_guarded_clock.py": "90261e14342dea9cec7c047399639cd386a49b60891821e525ad811d549ec03a"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "local CPU, no GPU or energy measurement",
+    "total_wall_seconds": 35.90511639599936
+  },
+  "theorem_status": "pass",
+  "runs": [
+    {
+      "model": "original",
+      "duration": 20.0,
+      "solver_success": true,
+      "solver_message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 2.444417175000126,
+        "process_seconds": 2.306281693,
+        "rhs_calls": 6176
+      },
+      "sample_count": 401,
+      "clock_min_per_cell": [
+        0.24640675719373892,
+        5.2920630840465745e-15
+      ],
+      "clock_max_per_cell": [
+        1.408329598619291,
+        1.4080737000285992
+      ],
+      "margin_min_per_cell": [
+        -0.7720573996687967,
+        -0.9999999999999988
+      ],
+      "margin_max_per_cell": [
+        0.24040492277917053,
+        0.005549147307862212
+      ],
+      "guard_active_sample_fraction": [
+        0.0,
+        0.0
+      ],
+      "guard_max_absolute": [
+        0.0,
+        0.0
+      ],
+      "sampled_intrinsic_time_trapezoid": [
+        20.290537363198325,
+        3.580224298437041
+      ],
+      "final_relative_velocity": [
+        0.01796779904908742,
+        7.48561776283233e-16
+      ],
+      "final_absolute_velocity": [
+        0.01817578847171781,
+        -0.0019990695095547205,
+        0.06135845652776613,
+        7.399838650926197e-16,
+        2.400644071440041e-16,
+        -5.589209901916201e-15
+      ],
+      "final_absolute_velocity_max_norm": 0.06135845652776613,
+      "final_state": [
+        3.035620182227354,
+        0.29138134014273537,
+        0.12507715829323696,
+        -34.19249048221456,
+        0.052529995499712746,
+        -0.962710289908019
+      ],
+      "final_margin": [
+        0.24040492277917053,
+        -0.9999999999999982
+      ],
+      "crossings": [
+        {
+          "cell": 0,
+          "section": 0.0,
+          "times": [
+            0.14078468078598982,
+            16.58712718667414
+          ],
+          "directions": [
+            -1,
+            1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 0,
+          "section": 0.05,
+          "times": [
+            16.893400924711678
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.0,
+          "times": [
+            0.23982536726992335,
+            0.7793244947519916
+          ],
+          "directions": [
+            1,
+            -1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.05,
+          "times": [],
+          "directions": [],
+          "upward": 0,
+          "downward": 0,
+          "zero_velocity": 0
+        }
+      ],
+      "sampled_inner_interval_and_clock_floor": null,
+      "extrema_scope": "Fixed output-grid samples; event roots come from DOP853 root detection. Neither is a rigorous numerical trajectory enclosure."
+    },
+    {
+      "model": "guarded",
+      "duration": 20.0,
+      "solver_success": true,
+      "solver_message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 3.121255358999406,
+        "process_seconds": 2.996876263,
+        "rhs_calls": 6875
+      },
+      "sample_count": 401,
+      "clock_min_per_cell": [
+        0.38754297572099994,
+        0.36861285778118275
+      ],
+      "clock_max_per_cell": [
+        1.4083295986192912,
+        1.4080737000285992
+      ],
+      "margin_min_per_cell": [
+        -0.7720573996687967,
+        -0.9084945323507162
+      ],
+      "margin_max_per_cell": [
+        0.20338694173579847,
+        0.005549147307862212
+      ],
+      "guard_active_sample_fraction": [
+        0.07231920199501247,
+        0.7206982543640897
+      ],
+      "guard_max_absolute": [
+        0.10515202530174868,
+        0.6142515635354485
+      ],
+      "sampled_intrinsic_time_trapezoid": [
+        20.398402378456744,
+        10.206977231264979
+      ],
+      "final_relative_velocity": [
+        -4.682513972996098e-05,
+        0.16189774159466705
+      ],
+      "final_absolute_velocity": [
+        0.0002015972981523845,
+        -0.0030238909407392964,
+        0.07349526488385086,
+        0.161970722646732,
+        0.019842434817096428,
+        0.16272187280300263
+      ],
+      "final_absolute_velocity_max_norm": 0.16272187280300263,
+      "final_state": [
+        2.5216360137835196,
+        0.2906063154489564,
+        0.13588183057760428,
+        -1.2858028727208572,
+        0.2284245749042474,
+        -1.6801496647669107
+      ],
+      "final_margin": [
+        0.20333815481797057,
+        -0.7184667150337908
+      ],
+      "crossings": [
+        {
+          "cell": 0,
+          "section": 0.0,
+          "times": [
+            0.14078468078598982,
+            16.587127186580727
+          ],
+          "directions": [
+            -1,
+            1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 0,
+          "section": 0.05,
+          "times": [
+            16.893400927447107
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.0,
+          "times": [
+            0.23982536726992335,
+            0.7793244947519916
+          ],
+          "directions": [
+            1,
+            -1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.05,
+          "times": [],
+          "directions": [],
+          "upward": 0,
+          "downward": 0,
+          "zero_velocity": 0
+        }
+      ],
+      "sampled_inner_interval_and_clock_floor": true,
+      "extrema_scope": "Fixed output-grid samples; event roots come from DOP853 root detection. Neither is a rigorous numerical trajectory enclosure."
+    },
+    {
+      "model": "guarded",
+      "duration": 100.0,
+      "solver_success": true,
+      "solver_message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 15.759180254000967,
+        "process_seconds": 13.437402564,
+        "rhs_calls": 31274
+      },
+      "sample_count": 2001,
+      "clock_min_per_cell": [
+        0.38754297572099994,
+        0.36861285778118275
+      ],
+      "clock_max_per_cell": [
+        1.4083295986192912,
+        1.4083288093840798
+      ],
+      "margin_min_per_cell": [
+        -0.7720573996687967,
+        -0.9084945323507162
+      ],
+      "margin_max_per_cell": [
+        0.20338694173579847,
+        0.2059390226510327
+      ],
+      "guard_active_sample_fraction": [
+        0.4622688655672164,
+        0.9075462268865567
+      ],
+      "guard_max_absolute": [
+        0.10515202530174868,
+        0.6142515635354485
+      ],
+      "sampled_intrinsic_time_trapezoid": [
+        57.28772309094852,
+        43.33495934585784
+      ],
+      "final_relative_velocity": [
+        -0.003451061796169301,
+        -0.00010148451388941903
+      ],
+      "final_absolute_velocity": [
+        -0.0034741232746086604,
+        -0.0010435837133029686,
+        -0.007024741254514433,
+        -0.00010202027248419236,
+        -0.0011293642448579927,
+        -0.00018300121426100495
+      ],
+      "final_absolute_velocity_max_norm": 0.007024741254514433,
+      "final_state": [
+        1.7180937017152615,
+        0.12724245663397196,
+        0.2183080396142779,
+        2.518918789154049,
+        0.12758632924033575,
+        0.4068622154844606
+      ],
+      "final_margin": [
+        0.10224806913491158,
+        0.20309475106243696
+      ],
+      "crossings": [
+        {
+          "cell": 0,
+          "section": 0.0,
+          "times": [
+            0.14078468078598982,
+            16.587127186580727
+          ],
+          "directions": [
+            -1,
+            1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 0,
+          "section": 0.05,
+          "times": [
+            16.893400927447107
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.0,
+          "times": [
+            0.23982536726992335,
+            0.7793244947519916,
+            22.70766681226899
+          ],
+          "directions": [
+            1,
+            -1,
+            1
+          ],
+          "upward": 2,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.05,
+          "times": [
+            22.871559381879873
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        }
+      ],
+      "sampled_inner_interval_and_clock_floor": true,
+      "extrema_scope": "Fixed output-grid samples; event roots come from DOP853 root detection. Neither is a rigorous numerical trajectory enclosure."
+    },
+    {
+      "model": "original",
+      "duration": 100.0,
+      "solver_success": true,
+      "solver_message": "The solver successfully reached the end of the integration interval.",
+      "timing": {
+        "wall_seconds": 13.964905429000282,
+        "process_seconds": 11.971257690999998,
+        "rhs_calls": 30251
+      },
+      "sample_count": 2001,
+      "clock_min_per_cell": [
+        0.005301387164108006,
+        5.2920630840465745e-15
+      ],
+      "clock_max_per_cell": [
+        1.408329598619291,
+        1.4083095333414415
+      ],
+      "margin_min_per_cell": [
+        -0.7720573996687967,
+        -0.9999999999999988
+      ],
+      "margin_max_per_cell": [
+        0.2987754494821514,
+        0.29999999999999466
+      ],
+      "guard_active_sample_fraction": [
+        0.0,
+        0.0
+      ],
+      "guard_max_absolute": [
+        0.0,
+        0.0
+      ],
+      "sampled_intrinsic_time_trapezoid": [
+        22.39974080845229,
+        9.459555133099565
+      ],
+      "final_relative_velocity": [
+        1.613249507983092e-05,
+        3.7560831374544606e-15
+      ],
+      "final_absolute_velocity": [
+        1.742503699612324e-05,
+        -4.1865201480153945e-05,
+        0.0004659948041052901,
+        3.7901548403499925e-15,
+        -8.499574116961066e-17,
+        9.892008083398633e-15
+      ],
+      "final_absolute_velocity_max_norm": 0.0004659948041052901,
+      "final_state": [
+        6.9666032851295965,
+        0.2743529027747078,
+        0.47197869636899076,
+        33.12896495936735,
+        0.1336501495253865,
+        -0.011945658218969406
+      ],
+      "final_margin": [
+        0.2987754494821514,
+        0.29999999999999466
+      ],
+      "crossings": [
+        {
+          "cell": 0,
+          "section": 0.0,
+          "times": [
+            0.14078468078598982,
+            16.58712718667414
+          ],
+          "directions": [
+            -1,
+            1
+          ],
+          "upward": 1,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 0,
+          "section": 0.05,
+          "times": [
+            16.893400924711678
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.0,
+          "times": [
+            0.23982536726992335,
+            0.7793244947519916,
+            53.883070308787296
+          ],
+          "directions": [
+            1,
+            -1,
+            1
+          ],
+          "upward": 2,
+          "downward": 1,
+          "zero_velocity": 0
+        },
+        {
+          "cell": 1,
+          "section": 0.05,
+          "times": [
+            54.067645974557315
+          ],
+          "directions": [
+            1
+          ],
+          "upward": 1,
+          "downward": 0,
+          "zero_velocity": 0
+        }
+      ],
+      "sampled_inner_interval_and_clock_floor": null,
+      "extrema_scope": "Fixed output-grid samples; event roots come from DOP853 root detection. Neither is a rigorous numerical trajectory enclosure."
+    }
+  ],
+  "failures": [],
+  "short_rk4_checks": [
+    {
+      "model": "original",
+      "duration": 0.24,
+      "steps": 12,
+      "absolute_state_error_vs_DOP853": 3.784267482709325e-10,
+      "tangent_gradient": [
+        -0.0011359242284275997,
+        -0.004358267839432709,
+        -0.5942596949110946
+      ],
+      "whole_trajectory_complex_gradient": [
+        -0.0011359242284275986,
+        -0.004358267839432711,
+        -0.594259694911094
+      ],
+      "central_difference_gradient": [
+        -0.0011359242298517036,
+        -0.0043582678395034935,
+        -0.5942597149002221
+      ],
+      "finite_error": [
+        1.4241038903684e-12,
+        7.078452407549563e-14,
+        1.9989127464370426e-08
+      ],
+      "complex_error": [
+        1.0842021724855044e-18,
+        1.734723475976807e-18,
+        6.661338147750939e-16
+      ],
+      "wall_seconds_including_reference": 0.2570812689991726,
+      "reference_timing": {
+        "wall_seconds": 0.04855741700157523,
+        "process_seconds": 0.04855928199999937,
+        "rhs_calls": 122
+      },
+      "passed": true,
+      "scope": "Short discrete-RK4 terminal-loss gradient only; no trained task or long-horizon gradient guarantee."
+    },
+    {
+      "model": "guarded",
+      "duration": 0.24,
+      "steps": 12,
+      "absolute_state_error_vs_DOP853": 3.784267482709325e-10,
+      "tangent_gradient": [
+        -0.0011359242284275997,
+        -0.004358267839432709,
+        -0.5942596949110946
+      ],
+      "whole_trajectory_complex_gradient": [
+        -0.0011359242284275986,
+        -0.004358267839432711,
+        -0.594259694911094
+      ],
+      "central_difference_gradient": [
+        -0.0011359242298517036,
+        -0.0043582678395034935,
+        -0.5942597149002221
+      ],
+      "finite_error": [
+        1.4241038903684e-12,
+        7.078452407549563e-14,
+        1.9989127464370426e-08
+      ],
+      "complex_error": [
+        1.0842021724855044e-18,
+        1.734723475976807e-18,
+        6.661338147750939e-16
+      ],
+      "wall_seconds_including_reference": 0.2605496589985705,
+      "reference_timing": {
+        "wall_seconds": 0.045300771000256645,
+        "process_seconds": 0.045302813999995806,
+        "rhs_calls": 122
+      },
+      "passed": true,
+      "scope": "Short discrete-RK4 terminal-loss gradient only; no trained task or long-horizon gradient guarantee."
+    }
+  ],
+  "active_guard_derivative": {
+    "state": [
+      -2.793208009442518,
+      0.3,
+      -0.2,
+      2.7932080094425173,
+      0.5,
+      0.2
+    ],
+    "guard": [
+      4.000000000000005,
+      -3.9999999999999982
+    ],
+    "complex_step_jacobian": [
+      [
+        -73.63341385510427,
+        4.333333333333334,
+        0.016437424195661722,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.02368810419711734,
+        41.53515218810902
+      ],
+      [
+        0.005734213414230989,
+        -0.009187499999999996,
+        2.0421145013598838e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00010485041012365367
+      ],
+      [
+        -0.28260396634615365,
+        0.0,
+        -0.2143749999999999,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5053124999999997,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.871285357226345,
+        -73.75013464148803,
+        4.333333333333334,
+        0.010988397897564155,
+        -2.947347560903742,
+        -0.0035836571324167083,
+        -1480.5238571738375
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0036995934152055108,
+        -0.009187499999999989,
+        1.7194785274561115e-07,
+        0.0,
+        0.0,
+        8.828497554007442e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -0.017108774038461595,
+        0.0,
+        -0.21437499999999973,
+        0.0,
+        0.07656249999999996,
+        0.0
+      ]
+    ],
+    "central_difference_jacobian": [
+      [
+        -73.63341393684664,
+        4.333333333050859,
+        0.01643742386647773,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.023688104278107854,
+        41.53515218874304
+      ],
+      [
+        0.005734213420066636,
+        -0.009187499999934595,
+        2.0421208127285873e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0001048504035330855
+      ],
+      [
+        -0.2826039667003233,
+        0.0,
+        -0.2143750000294098,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5053124999959691,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.87128535347847,
+        -73.75013472277203,
+        4.333333333050859,
+        0.010988399523625958,
+        -2.9473475610330975,
+        -0.003583657104400117,
+        -1480.5238571469204
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0036995934193755076,
+        -0.009187499999934595,
+        1.719479593431661e-07,
+        0.0,
+        0.0,
+        8.828498695989673e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -0.017108774064134025,
+        0.0,
+        -0.21437499999818477,
+        0.0,
+        0.07656249999959952,
+        0.0
+      ]
+    ],
+    "absolute_errors": [
+      [
+        8.174237109415117e-08,
+        2.8247448824458843e-10,
+        3.2918399256454123e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.099051290733073e-11,
+        6.340172831187374e-10
+      ],
+      [
+        5.8356470697407126e-12,
+        6.54008097678016e-14,
+        6.311368703459586e-13,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.590568165537082e-12
+      ],
+      [
+        3.541696380615633e-10,
+        0.0,
+        2.9409891189047244e-11,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.030664690901631e-12,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        3.747874899318049e-09,
+        8.128399997531233e-08,
+        2.8247448824458843e-10,
+        1.6260618025676354e-09,
+        1.293556373127558e-10,
+        2.8016591217122633e-11,
+        2.691717781999614e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        4.16999681313035e-12,
+        6.53938708738977e-14,
+        1.0659755494433859e-13,
+        0.0,
+        0.0,
+        1.1419822308926172e-11
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        2.5672429460055213e-11,
+        0.0,
+        1.8149648450815903e-12,
+        0.0,
+        4.0044356719448615e-13,
+        0.0
+      ]
+    ],
+    "maximum_absolute_error": 8.174237109415117e-08,
+    "passed": true,
+    "scope": "Both smooth guard collars active; real-branch complex-step derivative versus real finite differences."
+  },
+  "claims": {
+    "conditional_real_arithmetic_clock_floor": true,
+    "finite_sample_floor_observed": true,
+    "universal_spiking": false,
+    "nonvanishing_long_horizon_gradients": false,
+    "trained_task_advantage": false,
+    "hardware_speed_advantage": false,
+    "energy_advantage": false
+  },
+  "limits": [
+    "The parent certificate bounds the fixed approximate field; upstream Chebyshev proof is inherited and not rederived here.",
+    "The invariant interval and clock floor are real-arithmetic statements under the parent parameter and initial-state assumptions.",
+    "A C1 guard changes the dynamics and can create or shift equilibria and cycles.",
+    "A positive clock does not imply nonzero physical velocity, recurring spikes, a useful learned representation, or nonvanishing long-horizon gradients.",
+    "Finite-grid extrema and DOP853 event counts are numerical observations, not validated continuous-trajectory enclosures.",
+    "Short gradients concern the discrete RK4 terminal loss and the active collar local field; no trained task or long-horizon gradient test is performed.",
+    "No task, baseline-training speed, Transformer/SNN superiority, GPU, or energy advantage is measured."
+  ]
+}

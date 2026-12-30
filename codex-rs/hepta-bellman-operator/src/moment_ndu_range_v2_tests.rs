@@ -33,7 +33,7 @@ fn monotone_boundary_accepts_a_rate_excluded_by_the_old_variance_envelope() {
             count: 1,
             value: -2.0,
         }],
-        -0.55,
+        /*reward*/ -0.55,
         &control,
     )
     .unwrap_or_else(|error| panic!("{error:?}"));
@@ -60,13 +60,17 @@ fn exact_product_rejects_an_above_one_product_rounded_to_one() {
 
 #[test]
 fn exact_product_preserves_true_equality_zero_and_small_dyadics() {
-    assert!(exact_product_at_most_one(0.5, 2.0));
-    assert!(exact_product_at_most_one(0.0, f64::MAX));
+    assert!(exact_product_at_most_one(
+        /*left*/ 0.5, /*right*/ 2.0
+    ));
+    assert!(exact_product_at_most_one(/*left*/ 0.0, f64::MAX));
     assert!(exact_product_at_most_one(
         f64::from_bits(1),
         f64::from_bits(1)
     ));
-    assert!(!exact_product_at_most_one(2.0, 1.0));
+    assert!(!exact_product_at_most_one(
+        /*left*/ 2.0, /*right*/ 1.0
+    ));
     let mut p = parameters();
     p.beta = 0.5;
     assert!(MomentNduProfileV1::new_monotone_range_v2(p).is_ok());

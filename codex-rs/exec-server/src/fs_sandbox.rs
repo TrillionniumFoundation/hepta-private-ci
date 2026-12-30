@@ -1,6 +1,9 @@
 use std::collections::HashMap;
+use std::io;
 
 use codex_exec_server_protocol::JSONRPCErrorError;
+use codex_protocol::error::CodexErr;
+use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::models::PermissionProfile;
 use codex_protocol::permissions::FileSystemAccessMode;
 use codex_protocol::permissions::FileSystemPath;
@@ -27,6 +30,7 @@ use crate::fs_helper::CODEX_FS_HELPER_ARG1;
 use crate::fs_helper::FsHelperPayload;
 use crate::fs_helper::FsHelperRequest;
 use crate::fs_helper::FsHelperResponse;
+use crate::fs_helper::map_fs_error;
 use crate::local_file_system::current_sandbox_cwd;
 use crate::rpc::internal_error;
 use crate::rpc::invalid_request;
@@ -128,9 +132,10 @@ impl FileSystemSandboxRunner {
             /*has_managed_network_requirements*/ false,
         );
         if sandbox == SandboxType::None {
-            return Err(invalid_request(
-                "filesystem sandbox cannot be enforced on this executor".to_string(),
-            ));
+            return Err(map_fs_error(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "filesystem sandbox cannot be enforced on this executor",
+            )));
         }
         let command = SandboxCommand {
             program: self.helper_exe.as_path().as_os_str().to_owned(),
@@ -161,7 +166,16 @@ impl FileSystemSandboxRunner {
                         .windows_sandbox_private_desktop,
                 },
             })
-            .map_err(|err| invalid_request(format!("failed to prepare fs sandbox: {err}")))
+            .map_err(|err| {
+                let message = format!("failed to prepare fs sandbox: {err}");
+                match CodexErr::from(err).details() {
+                    CodexErrorDetails::UnsupportedOperation(_)
+                    | CodexErrorDetails::LandlockSandboxExecutableNotProvided => {
+                        map_fs_error(io::Error::new(io::ErrorKind::Unsupported, message))
+                    }
+                    _ => invalid_request(message),
+                }
+            })
     }
 }
 
@@ -332,11 +346,17 @@ async fn run_command(
         .stdin
         .take()
         .ok_or_else(|| internal_error("failed to open fs sandbox helper stdin".to_string()))?;
-    stdin.write_all(&request_json).await.map_err(io_error)?;
-    stdin.shutdown().await.map_err(io_error)?;
+    let write_result = async {
+        stdin.write_all(&request_json).await?;
+        stdin.shutdown().await
+    }
+    .await;
     drop(stdin);
 
+    // A sandbox wrapper can refuse the request before reading stdin. Preserve
+    // its exit status and stderr instead of replacing them with a broken pipe.
     let output = wait_for_helper_output(child).await?;
+    write_result.map_err(io_error)?;
     let response: FsHelperResponse = serde_json::from_slice(&output.stdout).map_err(json_error)?;
     match response {
         FsHelperResponse::Ok(payload) => Ok(payload),
@@ -798,3 +818,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "fs_sandbox_io_tests.rs"]
+mod io_tests;

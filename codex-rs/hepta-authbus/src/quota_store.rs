@@ -59,9 +59,9 @@ impl AuthBusAuthorityStore {
         .bind(spec.period_id.as_str())
         .bind(u64_bytes(spec.limit).as_slice())
         .bind(u64_bytes(spec.limit).as_slice())
-        .bind(u64_bytes(0).as_slice())
-        .bind(u64_bytes(0).as_slice())
-        .bind(u64_bytes(1).as_slice())
+        .bind(u64_bytes(/*value*/ 0).as_slice())
+        .bind(u64_bytes(/*value*/ 0).as_slice())
+        .bind(u64_bytes(/*value*/ 1).as_slice())
         .execute(&mut *tx)
         .await;
         if let Err(error) = result {
@@ -73,7 +73,7 @@ impl AuthBusAuthorityStore {
             }
             return Err(storage(error));
         }
-        tx.commit().await.map_err(storage)?;
+        crate::authority_store::commit_with_time(tx, &time).await?;
         Ok(QuotaSnapshot {
             quota_key: spec.quota_key,
             principal: spec.principal,
@@ -141,7 +141,7 @@ impl AuthBusAuthorityStore {
         .execute(&mut *tx)
         .await
         .map_err(storage)?;
-        tx.commit().await.map_err(storage)?;
+        crate::authority_store::commit_with_time(tx, &time).await?;
         Ok(quota)
     }
 
@@ -168,9 +168,19 @@ impl AuthBusAuthorityStore {
             load_reservation_by_operation(&mut tx, &request.operation_id).await?
         {
             if reservation_matches(&existing, decision, &request) {
-                tx.commit().await.map_err(storage)?;
+                crate::authority_store::commit_with_time(tx, &time).await?;
                 return Ok(existing);
             }
+            return Err(AuthBusAuthorityError::IdempotencyConflict);
+        }
+        let sealed: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM authbus_operation_closure WHERE operation_id = ?)",
+        )
+        .bind(request.operation_id.as_str())
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(storage)?;
+        if sealed {
             return Err(AuthBusAuthorityError::IdempotencyConflict);
         }
         let policy = load_policy_by_id(&mut tx, decision.policy_id()).await?;
@@ -258,7 +268,7 @@ impl AuthBusAuthorityStore {
         .bind(decision.policy_id().as_str())
         .bind(u64_bytes(decision.policy_revision()).as_slice())
         .bind(decision.decision_digest().as_array().as_slice())
-        .bind(u64_bytes(1).as_slice())
+        .bind(u64_bytes(/*value*/ 1).as_slice())
         .bind(u64_bytes(request.expires_at_ms).as_slice())
         .bind(u64_bytes(time.wall_time_ms).as_slice())
         .bind(u64_bytes(time.wall_time_ms).as_slice())
@@ -266,7 +276,7 @@ impl AuthBusAuthorityStore {
         .await
         .map_err(storage)?;
         let reservation = load_reservation(&mut tx, &reservation_id).await?;
-        tx.commit().await.map_err(storage)?;
+        crate::authority_store::commit_with_time(tx, &time).await?;
         Ok(reservation)
     }
 
@@ -286,6 +296,18 @@ impl AuthBusAuthorityStore {
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
         let mut tx = begin(&self.pool).await?;
         let reservation = load_reservation(&mut tx, reservation_id).await?;
+        tx.commit().await.map_err(storage)?;
+        Ok(reservation)
+    }
+
+    /// Read the operation's live or archived reservation without renewing it.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        // Hold a single read snapshot while compaction may move a terminal row.
+        let mut tx = self.pool.begin().await.map_err(storage)?;
+        let reservation = load_reservation_by_operation(&mut tx, operation_id).await?;
         tx.commit().await.map_err(storage)?;
         Ok(reservation)
     }
@@ -384,25 +406,39 @@ pub(crate) async fn load_reservation(
     reservation_from_row(&row)
 }
 
-async fn load_reservation_by_operation(
+pub(crate) async fn load_reservation_by_operation(
     tx: &mut Transaction<'_, Sqlite>,
     operation_id: &StableId,
 ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
-    if let Some(row) = sqlx::query("SELECT * FROM authbus_quota_reservation WHERE operation_id = ?")
-        .bind(operation_id.as_str())
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(storage)?
-    {
-        return reservation_from_row(&row).map(Some);
+    let identities: Vec<String> = sqlx::query_scalar(
+        "SELECT reservation_id FROM authbus_quota_reservation WHERE operation_id = ?
+         UNION ALL
+         SELECT reservation_id FROM authbus_quota_reservation_archive WHERE operation_id = ?
+         LIMIT 2",
+    )
+    .bind(operation_id.as_str())
+    .bind(operation_id.as_str())
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(storage)?;
+    match identities.as_slice() {
+        [] => Ok(None),
+        [reservation_id] => {
+            let reservation_id = StableId::new(reservation_id.clone()).map_err(|_| {
+                AuthBusAuthorityError::CorruptState("invalid operation reservation identity")
+            })?;
+            let reservation = load_reservation(tx, &reservation_id).await?;
+            if reservation.operation_id != *operation_id {
+                return Err(AuthBusAuthorityError::CorruptState(
+                    "operation lookup resolved a different operation",
+                ));
+            }
+            Ok(Some(reservation))
+        }
+        _ => Err(AuthBusAuthorityError::CorruptState(
+            "operation identity duplicated across hot and archived reservations",
+        )),
     }
-    sqlx::query("SELECT * FROM authbus_quota_reservation_archive WHERE operation_id = ?")
-        .bind(operation_id.as_str())
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(storage)?
-        .map(|row| reservation_from_row(&row))
-        .transpose()
 }
 
 fn quota_from_row(row: &SqliteRow) -> Result<QuotaSnapshot, AuthBusAuthorityError> {

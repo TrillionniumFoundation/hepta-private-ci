@@ -202,6 +202,23 @@ impl McpConnectionSet {
         input: McpRuntimeInput,
         elicitation_router: ElicitationRequestRouter,
     ) -> Self {
+        Self::new_with_event_sender(
+            previous,
+            publication_gate,
+            input,
+            elicitation_router,
+            /*event_sender*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn new_with_event_sender(
+        previous: Option<&Self>,
+        publication_gate: McpPublicationGate,
+        input: McpRuntimeInput,
+        elicitation_router: ElicitationRequestRouter,
+        event_sender: Option<crate::McpEventSender>,
+    ) -> Self {
         let McpRuntimeInput {
             startup_policy,
             config,
@@ -222,6 +239,7 @@ impl McpConnectionSet {
             elicitation_reviewer,
             elicitation_lifecycle,
         } = input;
+        let tx_event = event_sender.or_else(|| tx_event.map(crate::McpEventSender::from));
         let store_mode = config.mcp_oauth_credentials_store_mode;
         let keyring_backend_kind = config.auth_keyring_backend_kind;
         let approval_policy = &config.approval_policy;

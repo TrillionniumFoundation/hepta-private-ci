@@ -49,7 +49,7 @@ fn map_api_error_maps_cloudflare_blocked_response_to_user_message() {
     let err = map_api_error(ApiError::Transport(TransportError::Http {
         status: http::StatusCode::FORBIDDEN,
         url: Some("http://example.com/blocked".to_string()),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(
             "<html><body>Cloudflare error: Sorry, you have been blocked</body></html>".to_string(),
         ),
@@ -222,7 +222,7 @@ fn map_api_error_maps_usage_limit_limit_name_header() {
     let err = map_api_error(ApiError::Transport(TransportError::Http {
         status: http::StatusCode::TOO_MANY_REQUESTS,
         url: Some("http://example.com/v1/responses".to_string()),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(body),
     }));
 
@@ -255,7 +255,7 @@ fn map_api_error_does_not_fallback_limit_name_to_limit_id() {
     let err = map_api_error(ApiError::Transport(TransportError::Http {
         status: http::StatusCode::TOO_MANY_REQUESTS,
         url: Some("http://example.com/v1/responses".to_string()),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(body),
     }));
 
@@ -304,7 +304,7 @@ fn map_api_error_copies_rate_limit_reached_type_to_usage_limit_snapshot() {
         let err = map_api_error(ApiError::Transport(TransportError::Http {
             status: http::StatusCode::TOO_MANY_REQUESTS,
             url: Some("http://example.com/v1/responses".to_string()),
-            headers: Some(headers),
+            headers: Some(Box::new(headers)),
             body: Some(body),
         }));
 
@@ -355,7 +355,7 @@ fn map_api_error_ignores_unparseable_rate_limit_reached_type_headers() {
         let err = map_api_error(ApiError::Transport(TransportError::Http {
             status: http::StatusCode::TOO_MANY_REQUESTS,
             url: Some("http://example.com/v1/responses".to_string()),
-            headers: Some(headers),
+            headers: Some(Box::new(headers)),
             body: Some(body),
         }));
 
@@ -385,7 +385,7 @@ fn map_api_error_extracts_identity_auth_details_from_headers() {
     let err = map_api_error(ApiError::Transport(TransportError::Http {
         status: http::StatusCode::UNAUTHORIZED,
         url: Some("https://chatgpt.com/backend-api/codex/models".to_string()),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(r#"{"detail":"Unauthorized"}"#.to_string()),
     }));
 

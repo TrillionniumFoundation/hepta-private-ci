@@ -83,6 +83,7 @@ pub(crate) struct ExecServerHandler {
     http_client: RouteAwareHttpClient,
     initialize_requested: AtomicBool,
     initialized: AtomicBool,
+    process_exit_observation_v1: AtomicBool,
 }
 
 impl ExecServerHandler {
@@ -104,6 +105,7 @@ impl ExecServerHandler {
             http_client: RouteAwareHttpClient::new(http_client_factory),
             initialize_requested: AtomicBool::new(false),
             initialized: AtomicBool::new(false),
+            process_exit_observation_v1: AtomicBool::new(/*v*/ false),
         }
     }
 
@@ -126,6 +128,13 @@ impl ExecServerHandler {
         &self,
         params: InitializeParams,
     ) -> Result<InitializeResponse, JSONRPCErrorError> {
+        // Refuse a downgrade before attach can redirect the retained process
+        // owner's notifications or change the original attachment lifecycle.
+        if params.resume_session_id.is_some() && !params.process_exit_observation_v1 {
+            return Err(invalid_request(
+                "session resume requires processExitObservationV1".to_string(),
+            ));
+        }
         if self.initialize_requested.swap(true, Ordering::SeqCst) {
             return Err(invalid_request(
                 "initialize may only be sent once per connection".to_string(),
@@ -157,9 +166,12 @@ impl ExecServerHandler {
             .session
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(session);
+        self.process_exit_observation_v1
+            .store(params.process_exit_observation_v1, Ordering::SeqCst);
         Ok(InitializeResponse {
             session_id,
             environment_info: Some(crate::local_environment_info()),
+            process_exit_observation_v1: params.process_exit_observation_v1,
         })
     }
 
@@ -174,7 +186,7 @@ impl ExecServerHandler {
     }
 
     pub(crate) async fn exec(&self, params: ExecParams) -> Result<ExecResponse, JSONRPCErrorError> {
-        let session = self.require_initialized_for("exec")?;
+        let session = self.require_process_exit_observation()?;
         session.process().exec(params).await
     }
 
@@ -207,7 +219,7 @@ impl ExecServerHandler {
         &self,
         params: ReadParams,
     ) -> Result<ReadResponse, JSONRPCErrorError> {
-        let session = self.require_initialized_for("exec")?;
+        let session = self.require_process_exit_observation()?;
         let response = session.process().exec_read(params).await?;
         self.require_session_attached()?;
         Ok(response)
@@ -217,7 +229,7 @@ impl ExecServerHandler {
         &self,
         params: WriteParams,
     ) -> Result<WriteResponse, JSONRPCErrorError> {
-        let session = self.require_initialized_for("exec")?;
+        let session = self.require_process_exit_observation()?;
         session.process().exec_write(params).await
     }
 
@@ -225,7 +237,7 @@ impl ExecServerHandler {
         &self,
         params: SignalParams,
     ) -> Result<SignalResponse, JSONRPCErrorError> {
-        let session = self.require_initialized_for("exec")?;
+        let session = self.require_process_exit_observation()?;
         session.process().signal(params).await
     }
 
@@ -233,7 +245,7 @@ impl ExecServerHandler {
         &self,
         params: TerminateParams,
     ) -> Result<TerminateResponse, JSONRPCErrorError> {
-        let session = self.require_initialized_for("exec")?;
+        let session = self.require_process_exit_observation()?;
         session.process().terminate(params).await
     }
 
@@ -390,6 +402,16 @@ impl ExecServerHandler {
     ) -> Result<FsCopyResponse, JSONRPCErrorError> {
         self.require_initialized_for("filesystem")?;
         self.file_system.copy(params).await
+    }
+
+    fn require_process_exit_observation(&self) -> Result<SessionHandle, JSONRPCErrorError> {
+        let session = self.require_initialized_for("exec")?;
+        if !self.process_exit_observation_v1.load(Ordering::SeqCst) {
+            return Err(invalid_request(
+                "process methods require processExitObservationV1".to_string(),
+            ));
+        }
+        Ok(session)
     }
 
     fn require_initialized_for(

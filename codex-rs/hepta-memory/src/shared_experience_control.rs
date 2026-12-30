@@ -30,11 +30,7 @@ impl CognitiveStore {
                 "invalid Replay policy revision".into(),
             ));
         }
-        let mut tx = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut tx = self.begin_write_transaction().await?;
         let row = sqlx::query("SELECT * FROM shared_experience_use_events WHERE policy_id = ? ORDER BY revision DESC LIMIT 1")
             .bind(key.as_str()).fetch_optional(&mut *tx).await.map_err(unavailable)?
             .ok_or_else(|| CognitiveStoreError::Invalid("Replay policy does not exist".into()))?;

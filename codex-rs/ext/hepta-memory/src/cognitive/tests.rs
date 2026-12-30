@@ -164,9 +164,11 @@ fn text_input(text: &str) -> Vec<UserInput> {
 async fn cognitive_fixture() -> CognitiveFixture {
     let temp = tempfile::tempdir().expect("tempdir");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&fleet_root).expect("private fleet root"));
     std::fs::create_dir_all(&fleet_root).expect("fleet root");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000311").expect("agent id");
-    let layout = HeptaFleetRoot::parse(fleet_root)
+    let layout = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
         .expect("fleet")
         .layout()
         .agent(&agent_id);

@@ -1,0 +1,1081 @@
+{
+  "schema": "hcsn.runtime.live.audit.v1",
+  "base_main": "03ee8cbce7ad673a81c8c8cb616d5b96b19f75fa",
+  "observed_utc": "2026-12-14T11:15:55.236414+00:00",
+  "host_health": {
+    "ai395": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "ai395",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 4976.721583,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "desktop": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "desktop",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 5352.186458,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "pocket4": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "pocket4",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 5246.450708,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "rog": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "rog",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 5608.695084,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "x230": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "x230",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 6013.012125,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    }
+  },
+  "hia_manifest": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "cold_start": [
+      "read assembly_grammar/core_language and an exact opcode catalog",
+      "retain workload, objective and cost-policy JSON as artifacts",
+      "freeze context using discovered profiles",
+      "import or patch an explicit Core candidate",
+      "verify requested claims for the exact subject",
+      "emit using canonical lowering or a checked explicit machine plan",
+      "verify actual encoding and, when admitted, independent native refinement",
+      "evaluate baseline and candidate on the entire frozen workload",
+      "adopt only with qualifying receipts and expected generation/epoch"
+    ],
+    "cold_start_learning_or_net_benefit_proved": false,
+    "consumer_api": "HIAAgentService.acquire_slot/invoke_lease/release_slot",
+    "execution_authority": "administrator-installed runtime provider, never supplied context",
+    "initial_slot": "expected 0/0 retains the evaluation baseline at generation 0; candidate starts generation 1",
+    "installation": {
+      "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+      "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+      "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+    },
+    "profile_manifests": {
+      "artifact": {
+        "id": "a-7f3dcd5c8a4445459669778bf1395a9b",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a",
+        "uri": "hia://artifacts/c28057fef18d43b9af3b5147ba143392"
+      },
+      "backend": {
+        "id": "a-b6653ec8d54e4cc5a50cb5fe379c91aa",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+        "uri": "hia://artifacts/2dcefa4235bf49f29a06f7202e44f860"
+      },
+      "compiler": {
+        "id": "a-6a9f7920baf24338a5425ee584a11013",
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06",
+        "uri": "hia://artifacts/96759a24611642789504a19c5cf0b1d5"
+      },
+      "lowering": {
+        "id": "a-21dca1485f54409fa5c081759e3980bf",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+        "uri": "hia://artifacts/3956254046c64c429d673ae31e623562"
+      },
+      "plan": {
+        "id": "a-f61709e4b8c24d068cacd3003b934478",
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162",
+        "uri": "hia://artifacts/e69e373aca2245e1abc102f763eb2f0a"
+      },
+      "target": {
+        "id": "a-205c74422d4a4dfc860692226304ef03",
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+        "uri": "hia://artifacts/27acaae4460446c7a0531e4ce638195d"
+      },
+      "validation": {
+        "id": "a-c44f5abd37ed48889be24b108428ee19",
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32",
+        "uri": "hia://artifacts/f3d446bccb3a4030b15744a695ea3b38"
+      }
+    },
+    "profiles": {
+      "artifact": {
+        "id": "hia-artifact-v1",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+      },
+      "backend": {
+        "id": "hia-backend-v1",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      },
+      "compiler": {
+        "id": "hia-compiler-v1",
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+      },
+      "lowering": {
+        "id": "hia-lowering-v1",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      },
+      "plan": {
+        "id": "hia-plan-v1",
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+      },
+      "target": {
+        "id": "hia-target-v1",
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+      },
+      "validation": {
+        "id": "hia-validation-v1",
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+      }
+    },
+    "resources": {
+      "assembly_grammar": {
+        "id": "a-fc137d0364eb42dc89ae748b1c66a4db",
+        "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732",
+        "uri": "hia://artifacts/603d997a9bdf41efa4387b193d1dbf4b"
+      },
+      "byte_bootstrap_guide": {
+        "id": "a-1a7448772fd34271abb8cf8d3249d64a",
+        "sha256": "0a0fbf2ef511ced354e93a042aa1e241038a91b81471c287dbaabc9f6445d353",
+        "uri": "hia://artifacts/0f7ea21bf55f47a28568bb74345dab09"
+      },
+      "core_language": {
+        "id": "a-42d313f951b743199c47536700624854",
+        "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65",
+        "uri": "hia://artifacts/c1f69430989a4e86b28297c8b315a2ba"
+      },
+      "cost_policy_schema": {
+        "id": "a-04fa045a94a54e5c93ad9e1014bfe7e3",
+        "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972",
+        "uri": "hia://artifacts/2466c496416e420097a8b0cd8b120c7c"
+      },
+      "diagnostics": {
+        "id": "a-737f8f7fb52f424d963287f17e1ea6d7",
+        "sha256": "8b20629e36cd0548d2a8940e032e96573ae0ec64304ae193d0a2bad2032552b2",
+        "uri": "hia://artifacts/bcda166307a349089c763311ec360ced"
+      },
+      "examples": {
+        "id": "a-d179d9e73d0d45e8a3ab77ea6fa4690b",
+        "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9",
+        "uri": "hia://artifacts/9e18692a384344b8a63af482abb05904"
+      },
+      "machine_plan_guide": {
+        "id": "a-345a16a6d5414083928e4b75b593bafb",
+        "sha256": "3e3a3c5d6d222e5f80fcf4c49ce3a0e6852d03dad08c4311a5eab764d7693ee4",
+        "uri": "hia://artifacts/8e36f7a2070c4ade9fa61a8ac598fb87"
+      },
+      "machine_validation_guide": {
+        "id": "a-26ced1c759374450b54d5fdf375e9e69",
+        "sha256": "4c679d0e198c3b0b3b8f81c02b03626d4179405955f3f474aa7f67e2b1f9381e",
+        "uri": "hia://artifacts/7a451bf39157431aa22c1374255e7f78"
+      },
+      "macro_policy": {
+        "id": "a-0a1f829a4d744eb083bb22062ea50de0",
+        "sha256": "ffd360aa4e0500ba136bca5105348cd96c40951c653b41f36ab267701c93c7c9",
+        "uri": "hia://artifacts/ac09ba15056e4c309a8634f52ba4e6a7"
+      },
+      "macro_policy_guide": {
+        "id": "a-20d3effb60304830bbfd821365b12f25",
+        "sha256": "18ae4193ef82c47ae8f657e23ec0170b8062c4ed9aa7b1f9456bd2d5f04de89c",
+        "uri": "hia://artifacts/c4b10645d2324ba2aa1fae95b7c091f6"
+      },
+      "objective_schema": {
+        "id": "a-c36842f87f6b4e39bae4e4ae696f4d99",
+        "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+        "uri": "hia://artifacts/8ceeb2b22b3c4dfa9d822f1eed5c3702"
+      },
+      "plan_schema": {
+        "id": "a-44c0ef6d143f424dbc4a5bbcb88210aa",
+        "sha256": "712240f254dfbf621ccd2b23f9997753b0e3e2b1aa7b8da8ae41078030ab67e5",
+        "uri": "hia://artifacts/4e84f0f8e40444aeb48f9d6dc6706993"
+      },
+      "proof_contract": {
+        "id": "a-4105684e25034a9e9d85b5135550a2cd",
+        "sha256": "ac47613dcc4700dbef3ad1fd42a5e4c42efe953ff0c38f73891b52189376883c",
+        "uri": "hia://artifacts/110868f88ada4fe5bd1603ade79f7d86"
+      },
+      "proof_contract_guide": {
+        "id": "a-b554da0beefd47339385ff55091201b7",
+        "sha256": "94b994d8cec3abe8fda89852ca2c9ad6b67d519f48f86f328303a3e0eb480601",
+        "uri": "hia://artifacts/b67fbad26c174a158fc8da425acafea0"
+      },
+      "schema_registry": {
+        "id": "a-e1c92bdeb5654b6eb7bcc58a9c76529d",
+        "sha256": "7786dd8b4f789cd85ecb2002e8f43ce77f5396aebf1075e402699f7599ecb835",
+        "uri": "hia://artifacts/23ceda2072b54947b55bc6c180356274"
+      },
+      "self_hosting_core_guide": {
+        "id": "a-44686542ef7344daa9007a17ed1d784b",
+        "sha256": "dfd8a17190f3c134050030f5f90a425373d94ecd454894c77f88025fdaa174ae",
+        "uri": "hia://artifacts/9062f5c7491240cbae1115f29955d321"
+      },
+      "self_hosting_core_support": {
+        "id": "a-3aaa29307a22435990cc21ef7b77c082",
+        "sha256": "69202c3ecc52b0783cd3a73335c91d13adb50f1880390193e5278322c0e472ea",
+        "uri": "hia://artifacts/2818f70014044be5955552338cb41040"
+      },
+      "workload_schema": {
+        "id": "a-887aa5b3975d45e58d602c8e6018693e",
+        "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+        "uri": "hia://artifacts/675145b2ee364650a5d28a3684318f24"
+      }
+    },
+    "schema": "hepta.hia.agent.manifest.v1",
+    "status": "implemented_bounded_profiles",
+    "unknown_external_costs": "null and incomplete, never inferred as zero"
+  },
+  "hia_profiles": {
+    "backend": {
+      "artifact_sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+      "content": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "external_abi": "integer/bool scalar inputs, at most one scalar/unit result",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "max_exports": 128,
+        "max_stack_frame_bytes": 65536,
+        "native_resource_limits": "disposable child wall/CPU/address-space limits; no VM tick guarantee",
+        "object_emission_external_tool": false,
+        "opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+        "runtime_imports": [
+          "abort",
+          "calloc",
+          "free",
+          "malloc",
+          "memcpy",
+          "memmove",
+          "memset"
+        ],
+        "schema": "hepta.hia.agent.backend-profile.v1",
+        "self_hosted": false,
+        "shared_linker": "GNU ld only",
+        "target": "x86_64-unknown-linux-gnu",
+        "universal_backend_refinement_proved": false
+      }
+    },
+    "target": {
+      "artifact_sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+      "content": {
+        "abi": "SysV AMD64 LP64 scalar entries",
+        "features": [
+          "baseline-x86-64"
+        ],
+        "isa": "x86-64",
+        "max_memory_bytes": "4294967296",
+        "min_memory_bytes": "67108864",
+        "operating_system": "Linux",
+        "schema": "hepta.hia.agent.target-profile.v1",
+        "triple": "x86_64-unknown-linux-gnu"
+      }
+    },
+    "lowering": {
+      "artifact_sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+      "content": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "profitability_passes": [],
+        "rules": "fixed stack slots; fixed scratch registers; source block order; explicit control transfers",
+        "schema": "hepta.hia.agent.lowering-profile.v1",
+        "selection_authority": "semantic implementation only"
+      }
+    }
+  },
+  "cloud_readiness": {
+    "observed_utc": "2026-12-14T11:15:38.258817+00:00",
+    "launcher_exists": true,
+    "operations": [
+      {
+        "argv": [
+          "evaluate",
+          "--accelerator",
+          "T4",
+          "--timeout",
+          "120",
+          "--json"
+        ],
+        "exit_code": 0,
+        "stdout_bytes": 2127,
+        "stdout_sha256": "2b3e37bd55e5ec8f6ecfd17358936a1380809150202c98b62c9d227f647aefc2",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "ok": true,
+          "result": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "qiqian",
+                "authenticated": false,
+                "blockers": [
+                  "ACCOUNT_OR_REQUEST_BUSY"
+                ],
+                "completed_at": "2026-12-14T11:15:38.333779+00:00",
+                "observed_at": "2026-12-14T11:15:38.331234+00:00",
+                "provider": "kaggle",
+                "ready": false,
+                "resource": {
+                  "accelerator": "T4"
+                }
+              },
+              {
+                "account": "sunfo",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:15:55.235370+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:15:38.331418+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              },
+              {
+                "account": "tomas",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:15:54.697311+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:15:38.331526+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              },
+              {
+                "account": "qiqian",
+                "authenticated": false,
+                "blockers": [
+                  "AUTH_KEYRING_LOCKED"
+                ],
+                "completed_at": "2026-12-14T11:15:39.124454+00:00",
+                "observed_at": "2026-12-14T11:15:38.331878+00:00",
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "T4"
+                }
+              },
+              {
+                "account": "sunfo",
+                "authenticated": false,
+                "blockers": [
+                  "AUTH_KEYRING_LOCKED"
+                ],
+                "completed_at": "2026-12-14T11:15:39.124553+00:00",
+                "observed_at": "2026-12-14T11:15:38.332079+00:00",
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "T4"
+                }
+              },
+              {
+                "account": "tomas",
+                "authenticated": false,
+                "blockers": [
+                  "AUTH_KEYRING_LOCKED"
+                ],
+                "completed_at": "2026-12-14T11:15:39.137339+00:00",
+                "observed_at": "2026-12-14T11:15:38.332810+00:00",
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "T4"
+                }
+              }
+            ],
+            "elapsed_seconds": 16.905,
+            "observed_at": "2026-12-14T11:15:55.236414+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          }
+        }
+      },
+      {
+        "argv": [
+          "inspect",
+          "--request-id",
+          "hcsn-colab-gpu-smoke-20261213-v1"
+        ],
+        "exit_code": 0,
+        "stdout_bytes": 8531,
+        "stdout_sha256": "f755d79244e8824ec29452bf3da242cc29d49d7365a56c58fc399c35611f8905",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "ok": true,
+          "result": {
+            "account": "qiqian",
+            "adapter_job_id": "f02a6cb5-f5d4-4496-9923-231285d0aa9a",
+            "effects": {
+              "release": {
+                "at": "2026-12-14T01:48:55.573372+00:00",
+                "error_code": "AUTH_KEYRING_LOCKED",
+                "status": "unknown"
+              }
+            },
+            "evaluation": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "qiqian",
+                  "active_runtime_count": 0,
+                  "allocation_blockers": [],
+                  "authenticated": true,
+                  "blockers": [],
+                  "completed_at": "2026-12-14T01:33:18.002747+00:00",
+                  "observed_at": "2026-12-14T01:33:05.698754+00:00",
+                  "profile_binding_ready": true,
+                  "provider": "colab",
+                  "ready": true,
+                  "resource": {
+                    "accelerator": "T4",
+                    "eligible": true
+                  }
+                }
+              ],
+              "elapsed_seconds": 12.305,
+              "observed_at": "2026-12-14T01:33:18.002986+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            },
+            "outcome": {
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "provider": "colab",
+            "provider_request_id": "hc-1ec36174d74ec23ff77f9d0494dcc5c3db91bf2b",
+            "provision_key": "hc-1ec36174d74ec23ff77f9d0494dcc5c3db91bf2b",
+            "request_id": "hcsn-colab-gpu-smoke-20261213-v1",
+            "schema": "hepta-compute-job-v1",
+            "state": "RETIRED_REMOTE_ABSENT"
+          }
+        }
+      }
+    ]
+  },
+  "cloud_readiness_controller_status": {
+    "at_unix_ms": 1797246955374,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a27443e600-10ced-1880f",
+    "launch_nonce": "1b8049bb63e3c804dc5b62dc75f5e851",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3948,
+        "stored": 3948
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "canonical_profile_hash_checks": {
+    "backend": {
+      "computed_sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+      "declared_sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+      "matched": true
+    },
+    "target": {
+      "computed_sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+      "declared_sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+      "matched": true
+    },
+    "lowering": {
+      "computed_sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+      "declared_sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+      "matched": true
+    }
+  },
+  "current_router_cli_help": {
+    "schema": "hcsn.compute.cli.help.v1",
+    "observed_utc": "2026-12-14T11:20:20.407173+00:00",
+    "actions": [
+      {
+        "action": "plan",
+        "exit_code": 0,
+        "stdout": "usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]\n                               [--account ACCOUNT] [--accelerator {T4,cpu}]\n                               [--timeout TIMEOUT] [--json]\n                               --request-id REQUEST_ID --source SOURCE\n                               [--artifact ARTIFACT] [--internet]\n                               [--dataset-source DATASET_SOURCE]\n                               [--kernel-source KERNEL_SOURCE]\n                               [--model-source MODEL_SOURCE]\n                               [--competition-source COMPETITION_SOURCE]\n                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n  --request-id REQUEST_ID\n  --source SOURCE\n  --artifact ARTIFACT\n  --internet            Explicitly allow network access for this frozen Kaggle\n                        task\n  --dataset-source DATASET_SOURCE\n  --kernel-source KERNEL_SOURCE\n  --model-source MODEL_SOURCE\n  --competition-source COMPETITION_SOURCE\n  --private-input-manifest PRIVATE_INPUT_MANIFEST\n                        Complete task-owned private dataset declaration\n",
+        "stderr": "",
+        "stdout_sha256": "dc1bf33fde8beaf52c66080bf7d4de02fa756bc67ac832181054196930bd9867"
+      },
+      {
+        "action": "execute",
+        "exit_code": 0,
+        "stdout": "usage: bootstrap_fixed.py execute [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+        "stderr": "",
+        "stdout_sha256": "ab75f45db4542da6b09f9fdd9b5356d2333d3f764606b3bb7802df6f8510d085"
+      },
+      {
+        "action": "evaluate",
+        "exit_code": 0,
+        "stdout": "usage: bootstrap_fixed.py evaluate [-h] [--provider {kaggle,colab}]\n                                   [--account ACCOUNT]\n                                   [--accelerator {T4,cpu}]\n                                   [--timeout TIMEOUT] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n",
+        "stderr": "",
+        "stdout_sha256": "bab105ccd9837a3c67f295f896f07ec236b3e283286f343b7152aac6eff5c6f0"
+      },
+      {
+        "action": "inspect",
+        "exit_code": 0,
+        "stdout": "usage: bootstrap_fixed.py inspect [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+        "stderr": "",
+        "stdout_sha256": "c23d72d615f58a64e83c4ae161c7a297024b5999fa29111d21fdf37ba0dd8691"
+      },
+      {
+        "action": "collect",
+        "exit_code": 0,
+        "stdout": "usage: bootstrap_fixed.py collect [-h] --request-id REQUEST_ID\n                                  [--max-bytes MAX_BYTES]\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n  --max-bytes MAX_BYTES\n",
+        "stderr": "",
+        "stdout_sha256": "d9bf1b3e7b0fa2d2f9a8446222151b3acdf880a54c442be8130d6c038355432b"
+      }
+    ]
+  },
+  "deployed_router_source_contract": {
+    "schema": "hcsn.compute.deployed-source-contract.v1",
+    "checked_at_utc": "2026-12-14T11:29:31.581354+00:00",
+    "official_launcher_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "release": "v12-colab-live-capacity-6660",
+    "bootstrap_sha256": "ae5ea9b7292b89d06993d4e3d587d276255a3feb308b41be4b37bd88355a5aff",
+    "deployed_source_files": [
+      {
+        "name": "hepta_compute_adoption.py",
+        "size": 24507,
+        "sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3"
+      },
+      {
+        "name": "hepta_compute_base.py",
+        "size": 114926,
+        "sha256": "c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b"
+      },
+      {
+        "name": "kaggle_jobs.py",
+        "size": 70039,
+        "sha256": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931"
+      },
+      {
+        "name": "kaggle_adoption_target.py",
+        "size": 20435,
+        "sha256": "0e9463facb2ec917bf862876a21d4a3f6bc12fb9e1708f600c643750a359773a"
+      }
+    ],
+    "source": {
+      "absolute_regular_file": true,
+      "symlink_allowed": false,
+      "encoding": "UTF-8",
+      "maximum_bytes": 2097152,
+      "wrapped_source_maximum_bytes": 2097152,
+      "nonempty": true,
+      "references": [
+        "hepta_compute_adoption.py:79-104",
+        "hepta_compute_base.py:675-712",
+        "kaggle_jobs.py:116-138"
+      ]
+    },
+    "request_id": {
+      "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}",
+      "reference": "hepta_compute_base.py:30"
+    },
+    "timeout_seconds": {
+      "minimum": 1,
+      "maximum": 43200,
+      "reference": "hepta_compute_adoption.py:93-94"
+    },
+    "artifacts": {
+      "safe_relative_posix": true,
+      "max_name_utf8_bytes": 512,
+      "repeatable_flag": "--artifact",
+      "reserved_manifest": "hepta-execution-manifest.json",
+      "current_working_directory_must_be_unchanged": true,
+      "all_expected_outputs_required": true,
+      "regular_files_only": true,
+      "references": [
+        "hepta_compute_base.py:130-135",
+        "hepta_compute_base.py:615-673"
+      ]
+    },
+    "collection": {
+      "default_maximum_bytes": 67108864,
+      "completed_target_adoption_limit_bytes": 65536,
+      "adoption_limit_not_applied_to_targetless_route": true,
+      "references": [
+        "hepta_compute_adoption.py:159-164",
+        "hepta_compute_adoption.py:288-316",
+        "hepta_compute_adoption.py:341-346"
+      ]
+    },
+    "frozen_intent_fields": [
+      "source_sha256",
+      "timeout",
+      "accelerator",
+      "requested_provider",
+      "requested_account",
+      "artifacts",
+      "kaggle_internet",
+      "kaggle_private"
+    ],
+    "output_integrity": "Official wrapper creates a manifest with each output relative path, byte size and SHA256 after the source completes, verifies expected artifacts and unchanged cwd.",
+    "source_inspection_controller": {
+      "job_id": "1a27450035a-10ced-18955",
+      "request_digest": "4db6ddcf75f59f9804a4d14ecd8a6a0fda8e31f827510552bbdaf99c49d36a52",
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true
+    },
+    "new_task_readiness": {
+      "command": [
+        "hepta-compute",
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--account",
+        "sunfo",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "300",
+        "--json"
+      ],
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:29:31.581354+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+              "authenticated": true,
+              "blockers": [],
+              "completed_at": "2026-12-14T11:29:31.568127+00:00",
+              "notebook_scope_ready": false,
+              "observed_at": "2026-12-14T11:29:24.107883+00:00",
+              "provider": "kaggle",
+              "ready": true,
+              "resource": {
+                "accelerator": "T4",
+                "eligible": true,
+                "remaining_seconds": 108000
+              },
+              "submission_ready": true,
+              "submission_route": "SaveKernel.targetless-new-title.v1"
+            }
+          ],
+          "elapsed_seconds": 7.461,
+          "observed_at": "2026-12-14T11:29:31.568516+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stderr_bytes": 0
+    },
+    "readiness_controller": {
+      "job_id": "1a274507f5a-10ced-1896d",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "request_digest": "ccf1310460ce1e0cedc8702867f355dbeb4859fcfbfeac4cdf6a14b58a5c1fa5"
+    }
+  },
+  "subsequent_scientific_evidence": {
+    "confined_flow_crosscheck.cpu.v1.json": {
+      "sha256": "bbd648c28d433626f917b2b94ed2a11826ca750ababb55dd4b92b3404e9b6876",
+      "bytes": 23852,
+      "status": "pass",
+      "pass": null,
+      "passed_cases": 10,
+      "total_cases": 10
+    },
+    "confined_flow_crosscheck.cuda.v2.json": {
+      "sha256": "8683bae155ebf70c006025f247cc6e292439e0beaa439142b1d59ff6451dcca6",
+      "bytes": 1665,
+      "status": "error",
+      "pass": null,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "confined_flow_crosscheck.rocm.v1.json": {
+      "sha256": "f7712933de28f081b781c6895df1dbb91082f6e80b4201b4a7e848428b40194f",
+      "bytes": 158,
+      "status": "running",
+      "pass": null,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "confined_flow_crosscheck.rocm.v2.json": {
+      "sha256": "c3285f074d8f1408a4c4d1c600d651f70e13a9a9cb245a9ed398ea62e4c191f2",
+      "bytes": 24573,
+      "status": "pass",
+      "pass": null,
+      "passed_cases": 10,
+      "total_cases": 10
+    },
+    "system_identification.cpu.v1.json": {
+      "sha256": "fa649e5a5bd1ea11cf0d77f0428fa27aa663ff171aed7d19353548fd418ce984",
+      "bytes": 8505,
+      "status": "pass",
+      "pass": true,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "lm_identification.cpu.v2.json": {
+      "sha256": "46773319aee8ce3bc91d87a9dbd86952951b360d8da8650e40a6dbda593db092",
+      "bytes": 31430,
+      "status": "quality_fail",
+      "pass": false,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "box_gn_identification.cpu.v1.json": {
+      "sha256": "49724912ac348bcf4d27a448b5779b8df0be4f9fc6c5d40ac33615e35090c9eb",
+      "bytes": 38877,
+      "status": "pass",
+      "pass": true,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "kaggle_accelerator_audit.json": {
+      "sha256": "4a8979ad23b1d9066edf917eedc556da180d85f87f54bdc6112cfebdd1814a1c",
+      "bytes": 11465,
+      "status": null,
+      "pass": null,
+      "passed_cases": null,
+      "total_cases": null
+    },
+    "prospective_confirmation.cpu.v1.json": {
+      "sha256": "7d4ec2e53c15898773e7302bad055bbab5354511c2b655a93cb138582432bba7",
+      "bytes": 179116,
+      "status": "pass",
+      "pass": true,
+      "runs": 12,
+      "new_learning_cases": 2,
+      "timing_repetitions_per_case": 3
+    }
+  },
+  "subsequent_evidence_note": "Initial read-only snapshot is retained above. Later independent executions are authoritative only through their own source hashes, terminal receipts and scientific artifacts.",
+  "hia_native_qualification": "../hia/native_qualification.json",
+  "hia_full_measurement_integrity": "../hia/artifact_integrity.json",
+  "smooth_receiver_qualification": {
+    "receipt": "smooth_receiver.cpu.v1.receipt.json",
+    "bounds": "smooth_receiver_bounds_v1.json",
+    "probe": "smooth_receiver_probe_v1.json",
+    "progress": "smooth_receiver_probe_v1.progress.jsonl",
+    "manifest": "smooth_receiver_payload_manifest_v1.json",
+    "completed": "smooth_receiver_payload_completed_v1.json",
+    "static_review": "../theory/SMOOTH_RECEIVER_STATIC_REVIEW_ZH.md",
+    "rational_checks_passed": 24,
+    "numerical_checks_passed": 11,
+    "rational_status": "pass",
+    "numerical_status": "pass",
+    "payload_seconds": 26.280382451950572,
+    "probe_seconds": 26.125487561919726,
+    "domain_stage_state_vectors": 98304,
+    "domain_inverse_evaluations": 196608,
+    "execution_count": 1,
+    "scope": "Qualification only, not training or speed comparison. Exact-real Newton truncation and floating-point observations are separate; unique static equilibrium/displacement apply to zero noise only."
+  },
+  "causal_spiking_artifact_lifecycle": {
+    "startup_manifest": {
+      "path": "../theory/causal_spiking_v1/execution_manifest.json",
+      "sha256": "4bfd49a73a12e660c4ea383227668a051ab1b156a9dab105ac6c082c0b985827",
+      "role": "Create-only launch-time source/environment snapshot, not the final state",
+      "completed_field_at_launch": false
+    },
+    "terminal_summary": {
+      "path": "../theory/causal_spiking_v1/summary.json",
+      "sha256": "f986dac19053ff7d39babbc880f5546adf84374d9380212e6ca5c117eff7af45",
+      "role": "Final numerical result and complete output hash inventory",
+      "numerical_case_count": 30,
+      "numerical_verification_pass": true,
+      "failures": []
+    },
+    "retained_case_and_comparison_files": 33,
+    "all_summary_file_sha256_match": true,
+    "historical_files_modified": false,
+    "execution_repeated": false
+  },
+  "stage_operator_qualification": {
+    "result_directory": "stage_operator_v1",
+    "runtime_receipt": "stage_operator_v1/runtime_receipt.json",
+    "summary": "stage_operator_v1/summary.json",
+    "summary_sha256": "365b92f42335fcbadc373480d02db43f9a7032d5b12c8bf94d2613fe74ac115a",
+    "all_pass": true,
+    "cases": 3,
+    "raw_npz_count": 3,
+    "full_archive_sha256": "dff70f7975be266b054cfa323dc979c6a76dad9d5cb0063f7f3e83ab475ef11e",
+    "full_archive_bytes": 4029536,
+    "archive_stored_in_repository": false,
+    "all_eight_archive_member_sha256_verified": true,
+    "independent_review": "../learning/stage_operator_euler_review_v1.json",
+    "scope": "Conditional full-matrix/rate identification from all actual SSPRK3 RHS stage states; known field/amplitude/noise. No BP speed comparison."
+  },
+  "smooth_four_state_learning": {
+    "result": "smooth_identification.cpu.v1.json",
+    "result_sha256": "a9fac02ff8aa8cbc41f0123072e95b8b51367bc0b64274341b7195fff751b83e",
+    "progress": "smooth_identification.cpu.v1.progress.jsonl",
+    "receipt": "smooth_identification.cpu.v1.receipt.json",
+    "payload_manifest": "smooth_identification_payload_manifest_v1.json",
+    "payload_completed": "smooth_identification_payload_completed_v1.json",
+    "source_manifest_sha256": "ce61a3d042416ea9c2a0ab8b64e0b645ed6d1ce6386c75cfc29cfff475af153b",
+    "runtime_manifest_sha256": "4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36",
+    "manifest_objects_equal": true,
+    "scientific_status": "quality_fail",
+    "method_status": {
+      "adjoint_adam": "quality_fail",
+      "box_gn": "pass"
+    },
+    "failed_quality_check": "Adam heldout_absolute: 5.9071760641281885e-5 > 2.5e-5",
+    "qualified_single_cost_comparison": false,
+    "execution_count": 1,
+    "retuned_or_repeated_after_result": false,
+    "scope": "Same-model four-state trajectory labels only; four shared parameters and one ordered method pair. No matched-quality cost ratio or semantic/foundation-model claim."
+  },
+  "smooth_four_state_fixed128_repair": {
+    "result": "smooth_adam_repair.cpu.v1.json",
+    "result_sha256": "962064ce88cce9aae7d36229f4269e3e8ad04df522a7f80365d872ac2a4a41b6",
+    "progress": "smooth_adam_repair.cpu.v1.progress.jsonl",
+    "progress_sha256": "5363a529e794b0134efd0016ff6304c0462f371ab9cbf24f7ab1499addda562f",
+    "receipt": "smooth_adam_repair.cpu.v1.receipt.json",
+    "receipt_sha256": "cf394cd6e0c72d8d4a9ae8794d835945596451f100b8444a3c1fcf38ce2eb862",
+    "payload_manifest": "smooth_adam_repair_payload_manifest_v1.json",
+    "runtime_manifest_sha256": "4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1",
+    "payload_completed": "smooth_adam_repair_payload_completed_v1.json",
+    "source_manifest_sha256": "0d45ffca4c46ec12815a5f05429fa2afe3cde50a98d2b4668f664670194d1e85",
+    "source_sha256": "4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb",
+    "protocol_sha256": "740305cceaf4a489ae34eae932293f612f8ca33001fd4c8acdc4eca2386d1c24",
+    "scientific_status": "pass",
+    "pass": true,
+    "checks": {
+      "actual_program_gradient_preflight": true,
+      "all_128_fixed_updates_completed": true,
+      "only_final_update_selected": true,
+      "initial_forward_adjoint": true,
+      "final_forward_adjoint": true,
+      "train_absolute": true,
+      "train_relative": true,
+      "new_heldout_absolute": true,
+      "new_heldout_relative": true,
+      "unchanged_train_teacher_byte_identity": true,
+      "derivative_step_accounting": true,
+      "primal_step_accounting": true,
+      "method_complete_budget": true,
+      "whole_payload_budget": true
+    },
+    "iterations_completed": 128,
+    "selected_update": 128,
+    "training_teacher_same_bytes": true,
+    "new_heldout_trajectory_count": 12,
+    "training_final_normalized_mse": 7.37751026486109e-08,
+    "new_heldout_final_normalized_mse": 3.7795409111894554e-07,
+    "post_failure_protocol_change": true,
+    "original_failure_replaced": false,
+    "original_failure_result_sha256": "a9fac02ff8aa8cbc41f0123072e95b8b51367bc0b64274341b7195fff751b83e",
+    "same_quality_optimizer_speed_comparison_performed": false,
+    "execution_count": 1,
+    "independent_review": "../learning/smooth_adam_repair_independent_review_v1.json",
+    "independent_review_sha256": "436f0f902d945a7e6352b85450efe6da2a6176ab79f4e0952f83e4d86823d231",
+    "independent_review_pass": true,
+    "scope": "Post-failure fixed-128 final-only repair of the actual four-state same-model trajectory task. Old six-update heldout failure remains. Four shared parameters, full physical state labels, twelve new heldout trajectories; no semantic/pretraining or matched-quality speed claim."
+  },
+  "first_event_discrete_adjoint_learning": {
+    "result_directory": "event_time_v1",
+    "summary": "event_time_v1/summary.json",
+    "summary_sha256": "e912f03d21a2e0bc723ccab85abbeaf2a8bf9d1d6bc028527f1854bfcd932a72",
+    "progress": "event_time_v1/progress.jsonl",
+    "progress_sha256": "ddf9f2ab0a7211b3a59c40e4ee24c1d5fb89e8463aa6d25dc4622a9022ea6ff6",
+    "progress_records": 83,
+    "runtime_receipt": "event_time_v1/runtime_receipt.json",
+    "runtime_receipt_sha256": "dc84bbdc045180375b276ba36a269aa7e065ccfeacdd017ef111c2a53fc45bd3",
+    "payload_manifest": "event_time_v1/payload_manifest.json",
+    "manifest_sha256": "ec823ce1f3b03fe33ecac0ea24c6c292b40489a3a6b48cbafb86e705ad1d2bf6",
+    "payload_completed": "event_time_v1/payload_completed.json",
+    "payload_sha256": "446a83f6f793560d6c3789d7439b74618d956ec8421c6b65c77dedd6a720331d",
+    "protocol_sha256": "1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c",
+    "complete": true,
+    "all_pass": true,
+    "checks": {
+      "training_event_gradients": true,
+      "heldout_event_gradients_after_training": true,
+      "all_visited_event_adjoint_forward_agreement": true,
+      "initial_loss_gradient": true,
+      "all_fixed_outer_iterations_completed": true,
+      "armijo_not_exhausted": true,
+      "accepted_training_losses_monotone": true,
+      "final_training_events_qualified": true,
+      "final_heldout_events_qualified": true,
+      "training_event_rmse": true,
+      "heldout_event_rmse": true,
+      "training_loss_fraction": true,
+      "gain_recovery": true,
+      "separate_continuous_reference_checks": true
+    },
+    "fixed_iterations_completed": 16,
+    "armijo_trials": 32,
+    "final_gain": 0.18000002664171302,
+    "gain_absolute_error": 2.6641713030128855e-08,
+    "final_training_event_rmse": 4.6487640035254064e-08,
+    "final_heldout_event_rmse": 3.552707343254834e-08,
+    "maximum_adjoint_forward_error": 4.884981308350689e-15,
+    "maximum_fourth_order_event_fd_error": 3.0873841261325197e-09,
+    "maximum_reference_refinement_error": 2.8004931706959724e-11,
+    "maximum_discrete_continuous_error": 2.3655890726281825e-06,
+    "runtime": {
+      "schema": "hcsn-first-event-start-v1",
+      "protocol_sha256": "1e50152c2311cc4bd47c8ea68156142d95acfdcd8a7f0375a0cf03451e56af5c",
+      "source_sha256": {
+        "smooth_receiver.py": "86d9ec6035fac70c15b773a1a5b4718af96306f6bc63d1c040bbce05e08f4152",
+        "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+        "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+        "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+        "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+        "learning/event_time_learning.py": "ecf218a5ac84832961346b02ccc4655a9b99a7c6f7c247965f93f17659da32fa",
+        "learning/event_time_probe.py": "393bb301844918d661e5aa5d9cbaf0c0f276c78757710991185eb0b28eed1dc8",
+        "learning/make_event_time_payload.py": "79637922acea05e24b07a04d2568b65db40555b72b55feddbd97718154635524"
+      },
+      "python": "3.14.4",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3"
+    },
+    "execution_count": 1,
+    "packages_installed": false,
+    "full_archive_bytes": 149798,
+    "full_archive_sha256": "4af719a5482715a9be6226aebc536cc02c259b21dd021159e4e6a424b991fd3c",
+    "archive_stored_in_repository": false,
+    "all_25_archive_member_sha256_verified": true,
+    "all_24_summary_output_sha256_verified": true,
+    "speed_comparison_performed": false,
+    "heldout_used_for_optimization": false,
+    "continuous_event_gradient_used_for_training": false,
+    "scope": "One-cell first downward discrete-interpolated event, one gain, two train and two heldout drives; actual finite-N6 SSPRK3 endpoint-injection adjoint. Separate post-training DOP853/Brent reference. Fixed-segment local derivatives, not arbitrary event sequences, reset/refractory networks, natural-data or foundation-model efficiency."
+  }
+}

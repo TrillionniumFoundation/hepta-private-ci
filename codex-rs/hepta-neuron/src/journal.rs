@@ -110,12 +110,41 @@ pub struct SparseJournal {
 }
 
 impl SparseJournal {
+    /// Read-only scope recorded by the actual sparse journal, not caller metadata.
+    /// This exposes no writable state or authority, and permits the signed
+    /// Neuron runtime to fence NDU admission against the journal itself.
+    pub fn scope(&self) -> JournalScope {
+        self.scope
+    }
+
     /// Maximum number of already existing segments in a single chain recovery.
     pub const MAX_CHAIN_SEGMENTS: usize = 16;
 
     #[cfg(test)]
     pub(crate) fn snapshot_bytes(&mut self) -> io::Result<Vec<u8>> {
         crate::journal_lock::snapshot_bytes(&mut self.file)
+    }
+
+    /// Read through the original locked owner with the existing bounded reader.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<Vec<u8>, JournalError> {
+        if self.poisoned {
+            return Err(JournalError::Poisoned);
+        }
+        crate::journal_lock::qualification_file_bytes(&mut self.file, max_bytes).map_err(|error| {
+            match error {
+                crate::journal_lock::QualificationFileReadError::InvalidLimit => {
+                    JournalError::InvalidLimit
+                }
+                crate::journal_lock::QualificationFileReadError::Capacity => JournalError::Capacity,
+                crate::journal_lock::QualificationFileReadError::Io(error) => {
+                    JournalError::from(error)
+                }
+            }
+        })
     }
 
     /// Bootstrap or recover the first segment without an external acknowledgement

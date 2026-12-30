@@ -1,0 +1,242 @@
+{
+  "schema": "hia-build-public-excerpt-v1",
+  "raw_artifact_sha256": "9a0b84316434bd890b3f33d111d09a2e6fa6b0f3baf5bf24c56983605e43c946",
+  "raw_artifact_bytes": 8385,
+  "omitted_fields": [
+    "native_build.commands"
+  ],
+  "omission_reason": "linker and process argv include host-specific paths; no numerical or code-generation fields omitted",
+  "excerpt": {
+    "backend_profile": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "candidate": {
+      "id": "a-d51601942ac84473b490b56a07a235c2",
+      "sha256": "8ad5fa17a6e35f9d7bcf784ac054f395f4ba43874affbcc927ea4071f472f34f",
+      "uri": "hia://artifacts/c3d6d65d29544a4d8e2864741df9cd59"
+    },
+    "codegen": {
+      "kind": "canonical",
+      "lowering_profile": {
+        "id": "hia-lowering-v1",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      }
+    },
+    "context": {
+      "id": "ctx-15ffefd1bf74403aa5b4dca7a1b56976",
+      "sha256": "a7d3b3f2ef6edb7f7d167dbd17922a706e0a53c7fa4f0e5ec43a9b9c88c90c1c"
+    },
+    "core_sha256": "8ad5fa17a6e35f9d7bcf784ac054f395f4ba43874affbcc927ea4071f472f34f",
+    "installation": {
+      "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+      "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+      "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+    },
+    "machine_plan": null,
+    "native_artifact": {
+      "id": "a-443785d0d2a74903a1d379f7c9db0490",
+      "sha256": "cc63a4f5ce1bc1f3af5fe126d849c8387511c77b94971e323864b58d804644a1",
+      "uri": "hia://artifacts/3784805163304092a6d0bfbba3e112b0"
+    },
+    "native_build": {
+      "artifact_bytes": 13728,
+      "artifact_sha256": "cc63a4f5ce1bc1f3af5fe126d849c8387511c77b94971e323864b58d804644a1",
+      "binary_inventory": {
+        "claims": {
+          "backend_refinement_proven": false,
+          "binary_abi_observed": true,
+          "native_execution_proven": false,
+          "whole_language_memory_safety_proven": false
+        },
+        "dynamic_exports": [
+          "finalize_bounded_wide"
+        ],
+        "format": "ELF64",
+        "kind": "ET_DYN",
+        "machine": 62,
+        "schema": "hepta.elf-shared-abi.v1",
+        "source_exports_rechecked": true,
+        "unresolved_imports": [
+          "abort"
+        ]
+      },
+      "build_host": {
+        "byteorder": "little",
+        "long_bits": 64,
+        "machine": "x86_64",
+        "pointer_bits": 64,
+        "size_t_bits": 64,
+        "system": "Linux"
+      },
+      "claims": {
+        "assembler_used": false,
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": false,
+        "llvm_codegen_used": false,
+        "llvm_ir_used": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "self_hosted": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "core_sha256": "8ad5fa17a6e35f9d7bcf784ac054f395f4ba43874affbcc927ea4071f472f34f",
+      "exports": [
+        "finalize_bounded_wide"
+      ],
+      "external_abi": "SysV AMD64 scalar C functions; resources and multiple results are internal",
+      "flags": [
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "--build-id=none"
+      ],
+      "foreign_buffer_exports": [],
+      "function_frames": {
+        "finalize_bounded_wide": 432
+      },
+      "implementation_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+      "implicit_profitability_optimizer_used": false,
+      "input_sha256": "8ad5fa17a6e35f9d7bcf784ac054f395f4ba43874affbcc927ea4071f472f34f",
+      "kind": "shared",
+      "machine_plan_sha256": null,
+      "machine_text_bytes": 1674,
+      "machine_text_sha256": "cd51aeb8327072ba30e47b7049108fbc95ca4404f6ce657abc52641d17c7191a",
+      "object_artifact": {
+        "id": "a-03803fc45ead41be88bbe031bcad0b9a",
+        "sha256": "8e1abd85c7208c8f259b979b6356f5ae444756f483fb90de2dbc436843bbc854",
+        "uri": "hia://artifacts/894d92fdc94945eba585a2ffce24296c"
+      },
+      "object_sha256": "8e1abd85c7208c8f259b979b6356f5ae444756f483fb90de2dbc436843bbc854",
+      "ok": true,
+      "parent_death_guarded_linker": true,
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "runtime_assumptions": [
+        "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+        "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+        "free releases a live allocation; libc memory functions implement their standard byte semantics",
+        "abort terminates execution; traps do not promise cleanup",
+        "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas"
+      ],
+      "schema": "hepta.hia.program.direct-native.v1",
+      "status": "native_emitted_not_executed",
+      "supported_core_schemas": [
+        "hepta.hia.program.v1",
+        "hepta.hia.program.v2",
+        "hepta.hia.program.v3",
+        "hepta.hia.program.v4",
+        "hepta.hia.program.v5",
+        "hepta.hia.program.v6",
+        "hepta.hia.program.v7",
+        "hepta.hia.program.v8"
+      ],
+      "supported_opcodes": [
+        "bit.and",
+        "bit.not",
+        "bit.or",
+        "bit.xor",
+        "bool.and",
+        "bool.not",
+        "bool.or",
+        "borrow.mut",
+        "borrow.read",
+        "buffer.copy",
+        "buffer.copy_range",
+        "buffer.fill",
+        "buffer.fill_range",
+        "buffer.len",
+        "buffer.load",
+        "buffer.move_within",
+        "buffer.new",
+        "buffer.store",
+        "buffer.swap",
+        "buffer.try_new",
+        "call",
+        "chain.empty",
+        "chain.head_mut",
+        "chain.head_read",
+        "chain.is_empty",
+        "chain.pop",
+        "chain.try_push",
+        "compare.eq",
+        "compare.ge",
+        "compare.gt",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.add.wrap",
+        "int.cast",
+        "int.div.checked",
+        "int.mul.checked",
+        "int.mul.wrap",
+        "int.neg.checked",
+        "int.rem.checked",
+        "int.shl.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "int.sub.wrap",
+        "loan.end",
+        "owner.drop",
+        "owner.move",
+        "select"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": {
+        "default_target": "elf_x86_64 (explicit emulation)",
+        "mode": "gnu-ld",
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "role": "link_generated_object_only",
+        "sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb",
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+      }
+    },
+    "object_artifact": {
+      "id": "a-03803fc45ead41be88bbe031bcad0b9a",
+      "sha256": "8e1abd85c7208c8f259b979b6356f5ae444756f483fb90de2dbc436843bbc854",
+      "uri": "hia://artifacts/894d92fdc94945eba585a2ffce24296c"
+    },
+    "object_sha256": "8e1abd85c7208c8f259b979b6356f5ae444756f483fb90de2dbc436843bbc854",
+    "output_kind": "shared",
+    "schema": "hepta.hia.agent.build.v1",
+    "signatures": {
+      "finalize_bounded_wide": {
+        "params": [
+          "i64",
+          "i64",
+          "i64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      }
+    },
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "verification_receipts": [
+      {
+        "id": "a-471f929e03684ac59a48991e50db13e7",
+        "sha256": "94e53f7305d4e8ae9457ec636be5aa863e8d019cbfd34a1a750112f5b5027725",
+        "uri": "hia://artifacts/6ed109afc96049e7bc697461676e83e8"
+      }
+    ]
+  }
+}

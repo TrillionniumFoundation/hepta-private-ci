@@ -19,8 +19,14 @@ import re
 import subprocess
 from pathlib import Path
 
-from hepta_module_source_roots import _path as checked_source_path
-from hepta_module_source_roots import resolve_source_roots
+try:
+    from scripts.hepta_module_source_roots import _path as checked_source_path
+    from scripts.hepta_module_source_roots import resolve_source_roots
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_module_source_roots import _path as checked_source_path
+    from hepta_module_source_roots import resolve_source_roots
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -656,6 +662,15 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         verify_source_identity(
             row, resolve_source_roots(ROOT, module), current_source_base()
         )
+        manifest = row.get("exactSourceEvidence")
+        if (
+            isinstance(manifest, dict)
+            and manifest.get("kind") == "path_blob_manifest_v1"
+        ):
+            manifest_failures = []
+            validate_path_blob_manifest(row, module["id"], manifest_failures)
+            if manifest_failures:
+                raise SourceDrift("; ".join(manifest_failures))
     roots = [x["path"] for x in module["rootBindings"]]
     declared = row.get("declaredRoots", row.get("sourceRoot", roots))
     if isinstance(declared, str):
@@ -800,10 +815,14 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         migrated["sourceObjects"] = current_source_objects(migrated)
     evidence = migrated.get("exactSourceEvidence")
     if isinstance(evidence, dict) and evidence.get("kind") == "path_blob_manifest_v1":
-        evidence["entries"] = [
-            {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
-            for entry in evidence.get("entries", [])
-        ]
+        # Keep the loaded row unchanged so a manifest-only update is written.
+        migrated["exactSourceEvidence"] = {
+            **evidence,
+            "entries": [
+                {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
+                for entry in evidence.get("entries", [])
+            ],
+        }
     return migrated
 
 
@@ -1208,11 +1227,12 @@ def top_level_rust_source(text: str) -> str:
     return "".join(output)
 
 
-def public_rust_functions(root: str) -> set[str]:
-    """Root free functions, following explicit local single-name re-exports.
+def public_rust_functions(root: str, namespace: str | None = None) -> set[str]:
+    """Free functions at the root or an explicitly mapped public namespace.
 
     Resolve file modules transitively, including literal path attributes.
     A source split must not hide an existing public function.
+    Namespace selection must identify a literal public module in the crate root.
     Associated methods, private helpers and type re-exports remain excluded.
     This bounded source inventory does not replace compiler qualification.
     """
@@ -1223,7 +1243,7 @@ def public_rust_functions(root: str) -> set[str]:
     declaration = r"\bpub\s+(?:(?:async|const|unsafe)\s+)*(?:extern\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\b"
     module_declaration = re.compile(
         r"(?P<attributes>(?:#\s*\[[^\]]*\]\s*)*)"
-        r"(?:pub(?:\s*\([^)]*\))?\s+)?mod\s+"
+        r"(?P<visibility>pub(?:\s*\([^)]*\))?\s+)?mod\s+"
         r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*;"
     )
     reexport = re.compile(
@@ -1232,6 +1252,42 @@ def public_rust_functions(root: str) -> set[str]:
     )
     cache: dict[Path, set[str]] = {}
     visiting: set[Path] = set()
+
+    def module_source(source: Path, original: str, binding) -> Path:
+        relative = source.resolve().relative_to(ROOT.resolve())
+        module = binding.group("name")
+        path_attributes = []
+        attribute_offset = binding.start("attributes")
+        for attribute in re.finditer(
+            r"#\s*\[\s*path\s*=[^\]]*\]", binding.group("attributes")
+        ):
+            # Select active attribute spans before recovering their literal text.
+            # Comments and documentation may contain unrelated path examples.
+            literal = original[
+                attribute_offset + attribute.start() : attribute_offset
+                + attribute.end()
+            ]
+            path_attribute = re.fullmatch(
+                r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', literal
+            )
+            if path_attribute is None:
+                raise ValueError(f"unsupported Rust module path: {relative}::{module}")
+            path_attributes.append(path_attribute.group(1))
+        if len(path_attributes) > 1:
+            raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
+        if path_attributes:
+            candidates = [source.parent / path_attributes[0]]
+        else:
+            directory = (
+                source.parent
+                if source.name in {"lib.rs", "main.rs", "mod.rs"}
+                else source.with_suffix("")
+            )
+            candidates = [directory / f"{module}.rs", directory / module / "mod.rs"]
+        found = [path for path in candidates if path.is_file()]
+        if len(found) != 1:
+            raise ValueError(f"missing or ambiguous Rust module: {relative}::{module}")
+        return found[0]
 
     def exported(source: Path) -> set[str]:
         relative = source.resolve().relative_to(ROOT.resolve())
@@ -1252,55 +1308,35 @@ def public_rust_functions(root: str) -> set[str]:
             if binding is None:
                 # External crate exports are outside this local source inventory.
                 continue
-            path_attributes = []
-            attribute_offset = binding.start("attributes")
-            for attribute in re.finditer(
-                r"#\s*\[\s*path\s*=[^\]]*\]", binding.group("attributes")
-            ):
-                # Select active attribute spans before recovering their literal text.
-                # Comments and documentation may contain unrelated path examples.
-                literal = original[
-                    attribute_offset + attribute.start() : attribute_offset
-                    + attribute.end()
-                ]
-                path_attribute = re.fullmatch(
-                    r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', literal
-                )
-                if path_attribute is None:
-                    raise ValueError(
-                        f"unsupported Rust module path: {relative}::{module}"
-                    )
-                path_attributes.append(path_attribute.group(1))
-            if len(path_attributes) > 1:
-                raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
-            if path_attributes:
-                candidates = [source.parent / path_attributes[0]]
-            else:
-                directory = (
-                    source.parent
-                    if source.name in {"lib.rs", "main.rs", "mod.rs"}
-                    else source.with_suffix("")
-                )
-                candidates = [
-                    directory / f"{module}.rs",
-                    directory / module / "mod.rs",
-                ]
-            found = [path for path in candidates if path.is_file()]
-            if len(found) != 1:
-                raise ValueError(
-                    f"missing or ambiguous Rust module: {relative}::{module}"
-                )
-            if name in exported(found[0]):
+            if name in exported(module_source(source, original, binding)):
                 functions.add(alias or name)
         visiting.remove(source)
         cache[source] = functions
         return functions
 
-    return exported(lib)
+    if namespace is None:
+        return exported(lib)
+    if not isinstance(namespace, str) or not re.fullmatch(
+        r"[A-Za-z_][A-Za-z0-9_]*", namespace
+    ):
+        raise ValueError("invalid public function namespace")
+    lib = checked_source_path(ROOT, str(lib.relative_to(ROOT)))
+    original = lib.read_text(encoding="utf-8")
+    bindings = [
+        binding
+        for binding in module_declaration.finditer(top_level_rust_source(original))
+        if binding.group("name") == namespace
+    ]
+    if not bindings:
+        return set()
+    if len(bindings) != 1 or (bindings[0].group("visibility") or "").strip() != "pub":
+        raise ValueError(f"namespace is not a unique public Rust module: {namespace}")
+    return exported(module_source(lib, original, bindings[0]))
 
 
 def verify(
     *,
+    selected_modules: list[str] | None = None,
     require_current_source: bool = True,
     expected_sha: str | None = None,
     expected_tree: str | None = None,
@@ -1340,6 +1376,21 @@ def verify(
         ids = [module["id"] for module in modules]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate module identity")
+        if selected_modules is not None:
+            if (
+                not isinstance(selected_modules, list)
+                or not selected_modules
+                or any(not isinstance(mid, str) or not mid for mid in selected_modules)
+                or len(set(selected_modules)) != len(selected_modules)
+            ):
+                raise ValueError(
+                    "module selection must contain distinct nonempty identities"
+                )
+            unknown = set(selected_modules) - set(ids)
+            if unknown:
+                raise ValueError("unknown modules: " + ", ".join(sorted(unknown)))
+            selected = set(selected_modules)
+            modules = [module for module in modules if module["id"] in selected]
         lanes = lane_by_module()
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"FAIL_HEPTA_IMPLEMENTATION_MAPS: {exc}") from exc
@@ -1385,19 +1436,31 @@ def verify(
                 profile == "qualification"
                 and row.get("closedWorldPublicFunctions") is True
             ):
-                exported = set()
-                for root in resolved:
-                    if (checked_source_path(ROOT, root) / "Cargo.toml").is_file():
-                        exported.update(public_rust_functions(root))
-                mapped = {
-                    op.get("nativeSymbol")
-                    for op in ops
-                    if isinstance(op.get("nativeSymbol"), str)
-                }
-                if exported != mapped:
-                    raise ValueError(
-                        f"public function inventory differs: missing={sorted(exported - mapped)}, extra={sorted(mapped - exported)}"
-                    )
+                namespaces = {None}
+                for op in ops:
+                    if "nativeNamespace" in op:
+                        namespace = op["nativeNamespace"]
+                        if not isinstance(namespace, str) or not re.fullmatch(
+                            r"[A-Za-z_][A-Za-z0-9_]*", namespace
+                        ):
+                            raise ValueError("invalid public function namespace")
+                        namespaces.add(namespace)
+                for namespace in sorted(namespaces, key=lambda value: value or ""):
+                    exported = set()
+                    for root in resolved:
+                        if (checked_source_path(ROOT, root) / "Cargo.toml").is_file():
+                            exported.update(public_rust_functions(root, namespace))
+                    mapped = {
+                        op.get("nativeSymbol")
+                        for op in ops
+                        if isinstance(op.get("nativeSymbol"), str)
+                        and op.get("nativeNamespace") == namespace
+                    }
+                    if exported != mapped:
+                        label = "" if namespace is None else f" in {namespace}"
+                        raise ValueError(
+                            f"public function inventory differs{label}: missing={sorted(exported - mapped)}, extra={sorted(mapped - exported)}"
+                        )
 
             if mid == "learning.plasticity":
                 verify_plasticity_test_references(row, failures)
@@ -1543,6 +1606,17 @@ def verify(
                     local = checked_source_path(ROOT, source)
                     if not local.is_file():
                         raise ValueError(f"missing product caller source {source}")
+                    if "blobSha" in caller:
+                        blob = caller["blobSha"]
+                        if (
+                            not isinstance(blob, str)
+                            or re.fullmatch(r"[0-9a-f]{40}", blob) is None
+                        ):
+                            raise ValueError(f"invalid product caller blob: {source}")
+                        if profile == "qualification" and (
+                            git("rev-parse", f"{candidate['commit']}:{source}") != blob
+                        ):
+                            raise ValueError(f"product caller blob drift: {source}")
                     if isinstance(symbol, str) and symbol:
                         if symbol.rsplit("::", 1)[-1] not in local.read_text(
                             encoding="utf-8"
@@ -1584,6 +1658,8 @@ def verify(
                 "productionImplementationProved": False,
                 "candidateSource": candidate,
                 "verificationProfile": profile,
+                "moduleSelection": "all" if selected_modules is None else "explicit",
+                "selectedModules": [module["id"] for module in modules],
                 "currentSourceIdentityRequired": profile == "qualification",
                 "historicalEvidenceRevalidated": profile == "qualification",
                 "candidateBoundMaps": candidate_bound_maps,
@@ -1608,7 +1684,7 @@ def main():
         "--module",
         action="append",
         dest="modules",
-        help="rebind only this module (repeatable; migrate only)",
+        help="select only this module (repeatable; migrate or verify)",
     )
     parser.add_argument(
         "--require-current-source",
@@ -1634,8 +1710,8 @@ def main():
         parser.error("--require-current-source requires the qualification profile")
     if args.require_current_source and args.command != "verify":
         parser.error("--require-current-source applies only to verify")
-    if args.modules is not None and args.command != "migrate":
-        parser.error("--module applies only to migrate")
+    if args.modules is not None and args.command not in {"migrate", "verify"}:
+        parser.error("--module applies only to migrate or verify")
     if (
         args.expected_sha is not None or args.expected_tree is not None
     ) and args.command != "verify":
@@ -1646,6 +1722,7 @@ def main():
         {
             "generate": generate,
             "verify": lambda: verify(
+                selected_modules=args.modules,
                 expected_sha=args.expected_sha,
                 expected_tree=args.expected_tree,
                 profile=args.profile,

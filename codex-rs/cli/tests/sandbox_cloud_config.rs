@@ -34,6 +34,9 @@ enabled = true
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sandbox_fetches_and_enforces_cloud_managed_permission_profile() -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = app_test_support::lock_elevated_sandbox_test_accounts()?;
+
     let server = MockServer::start().await;
     let chatgpt_base_url = format!("{}/backend-api", server.uri());
     let expected_requirements = json!([{
@@ -43,10 +46,15 @@ async fn sandbox_fetches_and_enforces_cloud_managed_permission_profile() -> Resu
     }]);
 
     let codex_home = TempDir::new()?;
+    let windows_config = if cfg!(windows) {
+        "[windows]\nsandbox = \"elevated\"\n"
+    } else {
+        ""
+    };
     std::fs::write(
         codex_home.path().join("config.toml"),
         format!(
-            "cli_auth_credentials_store = \"file\"\nchatgpt_base_url = \"{chatgpt_base_url}\"\n",
+            "cli_auth_credentials_store = \"file\"\nchatgpt_base_url = \"{chatgpt_base_url}\"\n{windows_config}",
         ),
     )?;
     let bootstrap_config = load_config_toml_with_layer_stack(
@@ -98,21 +106,13 @@ async fn sandbox_fetches_and_enforces_cloud_managed_permission_profile() -> Resu
         .mount(&server)
         .await;
 
+    #[cfg(not(windows))]
     let codex = codex_utils_cargo_bin::cargo_bin("codex")?;
     #[cfg(windows)]
-    let runtime = TempDir::new()?;
-    #[cfg(windows)]
-    let codex = {
-        // The real CLI discovers native helpers beside its executable. Bazel
-        // places these binaries in separate runfiles directories.
-        let staged = runtime.path().join("codex.exe");
-        std::fs::copy(&codex, &staged)?;
-        for helper in ["codex-command-runner", "codex-windows-sandbox-setup"] {
-            let source = codex_utils_cargo_bin::cargo_bin(helper)?;
-            std::fs::copy(&source, runtime.path().join(format!("{helper}.exe")))?;
-        }
-        staged
-    };
+    let (_runtime, codex) = app_test_support::stage_windows_sandbox_test_binary(
+        /*binary_name*/ "codex",
+        /*helper_names*/ &["codex-command-runner", "codex-windows-sandbox-setup"],
+    )?;
     let chatgpt_base_url_override = format!("chatgpt_base_url=\"{chatgpt_base_url}\"");
     let output = Command::new(&codex)
         .current_dir(codex_home.path())
@@ -145,18 +145,30 @@ async fn sandbox_fetches_and_enforces_cloud_managed_permission_profile() -> Resu
         && output.status.code() == Some(71)
         && stderr.contains("sandbox-exec: sandbox_apply: Operation not permitted");
 
-    assert!(
-        output.status.success() || nested_macos_sandbox_unavailable,
-        "cloud-managed sandbox profile was not enforced: status={:?}; stdout={}; stderr={}; cloud bundle requests={cloud_bundle_request_paths:?}",
-        output.status.code(),
-        String::from_utf8_lossy(&output.stdout),
-        stderr,
-    );
-    if !nested_macos_sandbox_unavailable {
+    if cfg!(windows) {
+        assert_eq!(output.status.code(), Some(1));
         assert!(
-            String::from_utf8(output.stdout)?.starts_with("codex"),
-            "expected the sandboxed Codex version command to run",
+            output.stdout.is_empty(),
+            "refused child must not emit output"
         );
+        assert!(
+            stderr.contains("windows sandbox failed: Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"),
+            "expected the managed Windows isolation refusal: {stderr}",
+        );
+    } else {
+        assert!(
+            output.status.success() || nested_macos_sandbox_unavailable,
+            "cloud-managed sandbox profile was not enforced: status={:?}; stdout={}; stderr={}; cloud bundle requests={cloud_bundle_request_paths:?}",
+            output.status.code(),
+            String::from_utf8_lossy(&output.stdout),
+            stderr,
+        );
+        if !nested_macos_sandbox_unavailable {
+            assert!(
+                String::from_utf8(output.stdout)?.starts_with("codex"),
+                "expected the sandboxed Codex version command to run",
+            );
+        }
     }
 
     let cache: Value = serde_json::from_slice(&std::fs::read(

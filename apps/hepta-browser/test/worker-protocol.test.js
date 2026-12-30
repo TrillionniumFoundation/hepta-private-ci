@@ -85,3 +85,31 @@ test("decoder fails closed on partial channel termination", () => {
   decoder.push(encoded.subarray(0, encoded.length - 1));
   assert.throws(() => decoder.end(), /partial frame/);
 });
+
+test("worker admission uses the same canonical request binding as the Rust worker", () => {
+  const acknowledgement = frame({
+    sessionId: "session.admission",
+    generation: 3,
+    sequence: 13,
+    kind: "dispatch_boundary",
+    requestId: "request.admission",
+    payload: {
+      localDispatchCrossed: true,
+      requestKind: "dispatch",
+      requestPayloadDigest: "59eb257aa7a19a90baede0255686c7f258f0fb2d8cb5bc943225210f3373c411",
+      requestSequence: 11,
+    },
+  });
+  assert.equal(
+    acknowledgement.payloadDigest,
+    "090455e9d55dd6a94275f4f6ada5becefe812d74bc26655e27fc625f04bc4c5d",
+  );
+  const decoder = new WorkerFrameDecoder();
+  const [received] = decoder.push(encodeWorkerFrame(acknowledgement));
+  assert.equal(received.kind, "dispatch_boundary");
+  assert.equal(received.sequence, 13);
+  assert.equal(received.payload.requestSequence, 11);
+  assert.equal(received.payload.localDispatchCrossed, true);
+  assert.equal(received.payload.terminalObserved, undefined);
+  decoder.end();
+});

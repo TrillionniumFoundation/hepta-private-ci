@@ -18,7 +18,7 @@ fn http_error(status: StatusCode, body: &str) -> ApiError {
     ApiError::Transport(TransportError::Http {
         status,
         url: Some(BEDROCK_RESPONSES_URL.to_string()),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(body.to_string()),
     })
 }

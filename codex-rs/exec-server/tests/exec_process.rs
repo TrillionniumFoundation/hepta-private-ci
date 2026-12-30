@@ -15,6 +15,7 @@ use codex_exec_server::ExecOutputStream;
 use codex_exec_server::ExecParams;
 use codex_exec_server::ExecProcess;
 use codex_exec_server::ExecProcessEvent;
+use codex_exec_server::ExecServerError;
 #[cfg(any(unix, windows))]
 use codex_exec_server::FileSystemSandboxContext;
 use codex_exec_server::ProcessId;
@@ -167,10 +168,15 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
     } else {
         "unset() { exit 41; }\nbuiltin() { :; }\n"
     };
+    let capture_count_script = if use_sandbox {
+        ""
+    } else {
+        "printf x >> \"$HOME/captures\"\n"
+    };
     std::fs::write(
         &profile_path,
         format!(
-            "printf x >> \"$HOME/captures\"\nexport PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
+            "{capture_count_script}export PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
         ),
     )?;
     if shell_name == "zsh" && automatic_startup {
@@ -242,7 +248,7 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
                 tty,
                 pipe_stdin: false,
                 arg0: None,
-                sandbox: (use_sandbox && attempt == 0).then(|| {
+                sandbox: use_sandbox.then(|| {
                     FileSystemSandboxContext::from_permission_profile_with_cwd(
                         PermissionProfile::read_only(),
                         cwd.clone(),
@@ -259,9 +265,19 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
             (stdout, stderr, status, closed),
             (expected_stdout.clone(), String::new(), Some(0), true,)
         );
+        if use_sandbox && attempt == 0 {
+            // A second capture would source this profile and fall back. Reusing
+            // the same read-only cache key must preserve the full result above.
+            std::fs::write(&profile_path, "exit 42\n")?;
+            eprintln!("shell_snapshot_readonly_phase: first_result_verified_profile_poisoned");
+        }
     }
 
-    assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    if use_sandbox {
+        assert!(!home.path().join("captures").try_exists()?);
+    } else {
+        assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    }
     if let Some(server) = context._server {
         assert!(!server.codex_home().join("shell_snapshots").exists());
     }
@@ -729,30 +745,57 @@ async fn remote_tty_process_uses_configured_sandbox_helper_with_hostile_path() -
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[serial_test::serial(remote_exec_server)]
 async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     if let Some(warning) = codex_sandboxing::system_bwrap_warning(&PermissionProfile::read_only()) {
         eprintln!("skipping bwrap test: {warning}");
         return Ok(());
     }
 
+    let started = std::time::Instant::now();
+    let phase = |label| {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case=empty-workspace phase={label} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    };
+    phase("context-begin");
     let context = create_process_context(/*use_remote*/ true).await?;
+    phase("context-ready");
     let tmp = TempDir::new()?;
+    let sandbox_tmp = TempDir::new()?;
     let file = tmp.path().join("withheld.txt");
     std::fs::write(&file, b"excluded")?;
-    let cwd = PathUri::from_host_native_path(tmp.path())?;
-    let policy = FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
-        path: FileSystemPath::Special {
-            value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+    // Keep the command and its working directory runnable independently
+    // of project roots. An accidental fallback to this cwd would expose the
+    // file; a failure to launch cat must not count as a successful denial.
+    let cwd = PathUri::from_host_native_path(std::path::Path::new("/"))?;
+    let policy = FileSystemSandboxPolicy::restricted(vec![
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::Minimal,
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
         },
-        access: FileSystemAccessMode::Read,
-        missing_path_behavior: None,
-    }]);
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
+        },
+    ]);
     let mut sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Restricted),
         cwd.clone(),
     );
     sandbox.workspace_roots.clear();
 
+    phase("process-start-begin");
     let session = context
         .backend
         .start(ExecParams {
@@ -761,7 +804,13 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             cwd,
             shell_snapshot: None,
             env_policy: None,
-            env: HashMap::new(),
+            env: HashMap::from([
+                ("PATH".to_string(), "/usr/bin:/bin".to_string()),
+                (
+                    "TMPDIR".to_string(),
+                    sandbox_tmp.path().to_string_lossy().into_owned(),
+                ),
+            ]),
             tty: false,
             pipe_stdin: false,
             arg0: None,
@@ -771,14 +820,26 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             network_proxy: None,
         })
         .await?;
+    phase("process-start-returned");
     // A denied command can exit before the event receiver attaches. Read
     // the retained process state rather than relying on live notifications.
     let wake_rx = session.process.subscribe_wake();
-    let (output, exit_code, closed) =
-        collect_process_output_from_reads(session.process, wake_rx).await?;
+    phase("read-loop-begin");
+    let result = collect_process_output_from_reads(session.process, wake_rx).await;
+    phase(if result.is_ok() {
+        "read-loop-ok"
+    } else {
+        "read-loop-error"
+    });
+    let (output, exit_code, closed) = result?;
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
     assert_ne!(exit_code, Some(0));
+    assert!(
+        output.contains("withheld.txt"),
+        "expected cat error: {output}"
+    );
+    assert_eq!(exit_code, Some(1));
     assert!(closed);
     Ok(())
 }
@@ -795,7 +856,27 @@ async fn read_process_until_change(
         return Ok(response);
     }
 
-    timeout(Duration::from_secs(2), wake_rx.changed()).await??;
+    let wait_result = timeout(Duration::from_secs(2), wake_rx.changed()).await;
+    if !matches!(&wait_result, Ok(Ok(()))) {
+        // Record only state/counts, never process output, failure text, or paths.
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_wait phase={} pid={} after_seq={after_seq:?} next_seq={} exited={} closed={} chunks={} failure_present={}",
+            if wait_result.is_err() {
+                "wake-timeout"
+            } else {
+                "wake-channel-closed"
+            },
+            std::process::id(),
+            response.next_seq,
+            response.exited,
+            response.closed,
+            response.chunks.len(),
+            response.failure.is_some(),
+        );
+    }
+    wait_result??;
     session
         .read(after_seq, /*max_bytes*/ None, /*wait_ms*/ Some(0))
         .await
@@ -859,6 +940,9 @@ async fn collect_process_output_from_events(
                 drop(session);
                 return Ok((stdout, stderr, exit_code, true));
             }
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
+            }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process failed before closed state: {message}");
             }
@@ -882,6 +966,9 @@ async fn collect_process_event_snapshots(
                 ProcessEventSnapshot::Exited { seq, exit_code }
             }
             ExecProcessEvent::Closed { seq } => ProcessEventSnapshot::Closed { seq },
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
+            }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process failed before closed state: {message}");
             }
@@ -1194,7 +1281,22 @@ async fn assert_exec_process_write_then_read_without_tty(use_remote: bool) -> Re
     Ok(())
 }
 
-async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
+async fn assert_remote_windows_sandbox_refuses_before_process_write() -> Result<()> {
+    // Share the account lock with the Windows filesystem, core, and sandbox tests.
+    #[cfg(windows)]
+    let _account_lock = {
+        let app_data = dirs::data_local_dir().context("resolve Windows local application data")?;
+        let file = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(app_data.join("codex-elevated-sandbox-test-accounts.lock"))
+            .context("open the elevated sandbox test accounts lock")?;
+        file.lock()
+            .context("lock the elevated sandbox test accounts")?;
+        file
+    };
     let context = create_process_context(/*use_remote*/ true).await?;
     let workspace = TempDir::new()?;
     let blocked_file = workspace.path().join("blocked.txt");
@@ -1203,11 +1305,10 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         SandboxPolicy::new_read_only_policy(),
         cwd.clone(),
     )?;
-    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
-    // Capability-only tokens must opt into the isolated desktop.
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
     sandbox.windows_sandbox_private_desktop = true;
 
-    let session = match context
+    match context
         .backend
         .start(ExecParams {
             process_id: ProcessId::from("proc-windows-sandbox-stdin"),
@@ -1236,22 +1337,19 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         })
         .await
     {
-        Ok(session) => session,
+        Ok(session) => {
+            session.process.terminate().await?;
+            anyhow::bail!("unqualified Windows sandbox unexpectedly started a process");
+        }
+        Err(ExecServerError::Server { code, message }) => {
+            assert_eq!(code, -32603);
+            assert_eq!(
+                message,
+                "Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"
+            );
+        }
         Err(err) => return Err(err.into()),
     };
-
-    let write_response = session.process.write(b"hello\n".to_vec()).await?;
-    assert_eq!(write_response.status, WriteStatus::Accepted);
-    let StartedExecProcess { process, .. } = session;
-    let wake_rx = process.subscribe_wake();
-    let (output, exit_code, closed) = collect_process_output_from_reads(process, wake_rx).await?;
-
-    assert!(
-        output.contains("from-stdin:hello"),
-        "unexpected output: {output:?}"
-    );
-    assert_eq!(exit_code, Some(0));
-    assert!(closed);
     assert!(!blocked_file.exists());
     Ok(())
 }
@@ -1567,6 +1665,9 @@ async fn remote_exec_process_recovers_after_transport_disconnect() -> Result<()>
                 assert_eq!(seq, last_seq + 1);
                 break;
             }
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
+            }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process recovery failed: {message}");
             }
@@ -1655,8 +1756,8 @@ async fn exec_process_write_then_read_without_tty(use_remote: bool) -> Result<()
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[cfg_attr(not(windows), ignore = "Windows-only exec-server sandbox process test")]
 #[serial_test::serial(remote_exec_server)]
-async fn remote_windows_sandbox_process_accepts_process_write() -> Result<()> {
-    assert_remote_windows_sandbox_process_write().await
+async fn remote_windows_sandbox_refuses_before_process_write() -> Result<()> {
+    assert_remote_windows_sandbox_refuses_before_process_write().await
 }
 
 #[test_case(false ; "local")]

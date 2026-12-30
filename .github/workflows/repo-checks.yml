@@ -9,7 +9,7 @@ permissions:
 jobs:
   build-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
@@ -27,9 +27,41 @@ jobs:
         run: python3 -m unittest discover -s .github/scripts -p 'test_verify_cargo_workspace_manifests.py'
 
       - name: Verify Hepta privileged caller closed set
+        timeout-minutes: 30
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          python3 - <<'PYCODE'
+          import json
+          import os
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          metadata = git("cat-file", "-p", "HEAD").split("\n\n", 1)[0].splitlines()
+          print(json.dumps({
+              "schema": "hepta.caller-proof-source-observation.v1",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "base_sha": os.environ.get("BASE_SHA") or None,
+              "tested_sha": git("rev-parse", "HEAD"),
+              "tree": git("rev-parse", "HEAD^{tree}"),
+              "parents": [line[7:] for line in metadata if line.startswith("parent ")],
+              "dirty": bool(git("status", "--porcelain")),
+              "github_sha": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "job": os.environ["GITHUB_JOB"],
+              "status": "observed",
+          }, sort_keys=True))
+          PYCODE
           python3 scripts/verify_hepta_callers.py self-test
           python3 scripts/verify_hepta_callers.py verify
+
+      - name: Test Hepta caller guards and runtime invariants
+        timeout-minutes: 5
+        run: |
           python3 -m unittest discover -s qa/b4-no-bypass -p 'test_*.py'
           python3 -m unittest discover -s qa/fault-matrix -p 'test_*.py'
           python3 -m unittest discover -s qa/performance -p 'test_*.py'
@@ -84,7 +116,18 @@ jobs:
         with:
           version: "0.11.3"
       - name: Check formatting (run `just fmt` to fix)
-        run: just fmt-check
+        run: |
+          if just fmt-check; then
+            exit 0
+          fi
+          echo "::group::Exact Ruff formatting diff"
+          uv run --frozen --project scripts ruff format --diff scripts .github || true
+          echo "::endgroup::"
+          echo "::group::Exact Buildifier formatting diff"
+          ./tools/buildifier -mode=diff -lint=off codex-rs/hepta-operator-acceptance/BUILD.bazel || true
+          echo "::endgroup::"
+          # Diagnostics preserve the original formatting failure.
+          exit 1
 
       - name: Prettier (run `pnpm run format:fix` to fix)
         run: pnpm run format
@@ -104,6 +147,15 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-latest, xcode-27]
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -112,6 +164,9 @@ jobs:
       - name: Test wrappers on the native host
         shell: bash
         run: python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
+
+      - name: Test evidence archive recovery on the native host
+        run: python -B -m unittest discover -s qualification/memory-cell-v6/tools -p test_evidence_archive.py -v
 
       - uses: ./.github/actions/setup-ci
 

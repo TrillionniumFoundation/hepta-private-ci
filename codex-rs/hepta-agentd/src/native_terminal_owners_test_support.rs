@@ -31,11 +31,6 @@ pub(crate) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(crate) enum WitnessMode {
-    Writable,
-    ReadOnly,
-}
-
 pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
@@ -101,7 +96,19 @@ pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
 
 pub(crate) fn learning(
     path: &Path,
-    mode: WitnessMode,
+    configure_witness: impl FnOnce(LedgerWitnessStore, Digest32) -> TestResult<LedgerWitnessStore>,
+    now: u64,
+) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_witness_file(
+        path,
+        |file, binding| configure_witness(LedgerWitnessStore::create(file, binding)?, binding),
+        now,
+    )
+}
+
+pub(crate) fn learning_with_witness_file(
+    path: &Path,
+    configure_witness: impl FnOnce(File, Digest32) -> TestResult<LedgerWitnessStore>,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
@@ -172,7 +179,7 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution, /*previous*/ None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -182,15 +189,8 @@ pub(crate) fn learning(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-        }
-    };
+    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
+    let witness = configure_witness(create("witness")?, binding)?;
     let parent = open_directory(path)?;
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((
@@ -205,6 +205,14 @@ pub(crate) fn learning(
 }
 
 pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    let config = new_artifact_config(path, now)?;
+    Ok(LearningArtifactOwnerService::open(config)?)
+}
+
+pub(crate) fn new_artifact_config(
+    path: &Path,
+    now: u64,
+) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
     std::fs::create_dir(path)?;
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
@@ -225,7 +233,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
     let trust = ArtifactOwnerTrustV1 {
         registry_id: id("native-artifacts")?,
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1)?,
+        minimum_registry_generation: Generation::new(/*value*/ 1)?,
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],
@@ -245,17 +253,15 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         signature: [0; 64],
     };
     writer_lease.signature = key.sign(&writer_lease.signing_bytes()).to_bytes();
-    Ok(LearningArtifactOwnerService::open(
-        LearningArtifactOwnerServiceConfigV1 {
-            root: path.to_path_buf(),
-            trust,
-            writer_lease,
-            required_current_head: None,
-            withdrawal_registry: withdrawals,
-            storage_binding: digest("native-artifact-binding"),
-            now,
-        },
-    )?)
+    Ok(LearningArtifactOwnerServiceConfigV1 {
+        root: path.to_path_buf(),
+        trust,
+        writer_lease,
+        required_current_head: None,
+        withdrawal_registry: withdrawals,
+        storage_binding: digest("native-artifact-binding"),
+        now,
+    })
 }
 
 pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {

@@ -31,21 +31,42 @@ fn main() -> std::io::Result<()> {
     use std::os::unix::fs::PermissionsExt;
     use std::os::unix::net::UnixListener;
 
-    let socket = std::env::args_os().nth(1).ok_or_else(|| {
+    let mut arguments = std::env::args_os().skip(1);
+    let socket = arguments.next().ok_or_else(|| {
         std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
             "missing fixture socket path",
         )
     })?;
+    let exchanges = match arguments.next() {
+        Some(value) => value
+            .to_str()
+            .and_then(|value| value.parse::<usize>().ok())
+            .ok_or_else(|| {
+                std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    "invalid fixture exchange count",
+                )
+            })?,
+        None => 1,
+    };
+    if !(1..=3).contains(&exchanges) || arguments.next().is_some() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "fixture exchange count must be 1..=3",
+        ));
+    }
     let listener = UnixListener::bind(&socket)?;
     std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o660))?;
     let mut input = std::io::stdin().lock();
     let mut output = std::io::stdout().lock();
     output.write_all(b"ready\n")?;
     output.flush()?;
-    let (mut stream, _) = listener.accept()?;
-    copy_frame(&mut stream, &mut output)?;
-    copy_frame(&mut input, &mut stream)?;
+    for _ in 0..exchanges {
+        let (mut stream, _) = listener.accept()?;
+        copy_frame(&mut stream, &mut output)?;
+        copy_frame(&mut input, &mut stream)?;
+    }
     // Remain alive until the test has completed the client's post-exchange pin check.
     let mut trailing = [0_u8; 1];
     if input.read(&mut trailing)? != 0 {

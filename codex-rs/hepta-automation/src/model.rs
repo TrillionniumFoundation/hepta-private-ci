@@ -153,6 +153,34 @@ pub struct AutomationTask {
     pub updated_at_ms: u64,
 }
 
+/// Position in the current owner's live task order.
+///
+/// A cursor carries no authority, ownership proof or snapshot guarantee. Rows
+/// inserted before this position after a page was read are not replayed.
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationTaskCursorV1 {
+    pub created_at_ms: u64,
+    pub task_id: AutomationTaskId,
+}
+
+impl AutomationTaskCursorV1 {
+    pub fn from_task(task: &AutomationTask) -> Self {
+        Self {
+            created_at_ms: task.created_at_ms,
+            task_id: task.task_id,
+        }
+    }
+}
+
+/// One bounded live read from the existing automation owner.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationTaskPageV1 {
+    pub tasks: Vec<AutomationTask>,
+    pub next_cursor: Option<AutomationTaskCursorV1>,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AutomationLease {
     pub task: AutomationTask,
@@ -243,6 +271,8 @@ pub(crate) fn client_message_id(
 pub enum AutomationError {
     #[error("invalid automation request")]
     Invalid,
+    #[error("one automation task exceeds the requested encoded page budget")]
+    PageItemTooLarge,
     #[error("automation owner denied the request")]
     AccessDenied,
     #[error("timer owner is retired or its writer epoch is fenced")]

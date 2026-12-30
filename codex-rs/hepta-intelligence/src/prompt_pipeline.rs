@@ -158,6 +158,51 @@ pub struct PreparedPromptDeliveryV1 {
     pub serialized_payload: Vec<u8>,
 }
 
+impl PreparedPromptDeliveryV1 {
+    /// Validate the complete retained context and delivery before another owner
+    /// consumes it. This checks existing receipts; it neither refreshes registry
+    /// authority nor constructs provider observation evidence.
+    pub fn validate_for(
+        &self,
+        prepared: &PreparedPromptContextV1,
+    ) -> Result<(), PromptPipelineErrorV1> {
+        ensure_exercisable(self.exercise.decision)?;
+        ensure_exercisable(prepared.exercise.decision)?;
+        let portfolio = prepared.compiled.receipt().prompt_portfolio_digest();
+        if !self.exercise.is_bound_to_portfolio_receipt(portfolio)
+            || !prepared.exercise.is_bound_to_portfolio_receipt(portfolio)
+            || self.materialization != prepared.materialization
+        {
+            return Err(PromptPipelineErrorV1::PayloadMaterializationDrift);
+        }
+        self.materialization.validate()?;
+        self.serialized_context
+            .validate_for(&prepared.compiled, &prepared.model_profile)
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        if self.serialized_context.receipt() != &self.serialization
+            || self.serialized_context.payload() != self.serialized_payload.as_slice()
+        {
+            return Err(PromptPipelineErrorV1::SerializationProofDrift);
+        }
+        self.attachment
+            .validate_for(
+                &prepared.compiled,
+                &self.serialized_context,
+                &prepared.model_profile,
+            )
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        let actual = prove_prompt_serialization(
+            &prepared.compiled,
+            &self.materialization,
+            &self.serialized_payload,
+        )?;
+        if actual != self.serialization_proof {
+            return Err(PromptPipelineErrorV1::SerializationProofDrift);
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Eq, PartialEq)]
 pub enum PromptPipelineErrorV1 {
     ModelTupleMismatch,
@@ -172,6 +217,11 @@ pub enum PromptPipelineErrorV1 {
     SerializedPayloadMissing(String),
     SerializationProofDrift,
     ProviderEvidenceRequired,
+    SelectedTokenCountMismatch {
+        realization_id: String,
+        registered: u64,
+        observed: u64,
+    },
     TokenCostMismatch(String),
     Arithmetic,
 }
@@ -198,6 +248,7 @@ impl fmt::Display for PromptPipelineErrorV1 {
             Self::SerializedPayloadMissing(_) => "SerializedPayloadMissing",
             Self::SerializationProofDrift => "SerializationProofDrift",
             Self::ProviderEvidenceRequired => "ProviderEvidenceRequired",
+            Self::SelectedTokenCountMismatch { .. } => "SelectedTokenCountMismatch",
             Self::TokenCostMismatch(_) => "TokenCostMismatch",
             Self::Arithmetic => "Arithmetic",
         })
@@ -465,6 +516,13 @@ pub fn prepare_prompt_delivery_v1(
     let serialization_proof =
         prove_prompt_serialization(&prepared.compiled, &materialization, &serialized_payload)?;
 
+    if tokenizer.tokenizer_digest() != prepared.model_profile.tokenizer_digest {
+        return Err(PromptPipelineErrorV1::ContextCompiler(format!(
+            "{:?}",
+            ContextCompilerV2Error::TokenizerProfileMismatch
+        )));
+    }
+
     let by_id = materialization
         .payloads
         .iter()
@@ -481,6 +539,17 @@ pub fn prepare_prompt_delivery_v1(
             | PromptRoleV2::DeveloperInstruction
             | PromptRoleV2::UserTemplate => ContextRoleV2::TrustedInstruction,
         };
+        let registered = u64::from(payload.binding.token_cost);
+        let observed = tokenizer
+            .count_tokens(&payload.payload)
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        if observed != registered {
+            return Err(PromptPipelineErrorV1::SelectedTokenCountMismatch {
+                realization_id: item_id.to_string(),
+                registered,
+                observed,
+            });
+        }
         realizations.push(ContextRealizedItemV2 {
             item_id: item_id.clone(),
             role,

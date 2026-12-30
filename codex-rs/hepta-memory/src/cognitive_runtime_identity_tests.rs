@@ -87,6 +87,15 @@ async fn federated_identity_includes_consumer_enrollment_and_omission_coverage()
                 constrained,
             )
     );
+    let mut owner_budget_changed = installed.clone();
+    let CognitiveRuntime::AvailableFederatedV2 { host_profile, .. } = &mut owner_budget_changed
+    else {
+        panic!("federated runtime");
+    };
+    *host_profile = host_profile
+        .with_per_owner_budget(std::time::Duration::from_millis(100))
+        .expect("owner limit");
+    assert_ne!(installed, owner_budget_changed);
 }
 
 #[test]

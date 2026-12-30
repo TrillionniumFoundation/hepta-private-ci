@@ -69,11 +69,10 @@ fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
     use rustix::fs::Mode;
     use rustix::fs::OFlags;
 
-    if !path.is_absolute() {
-        return Err(invalid_chain_file());
-    }
-    let descriptor = rustix::fs::open(
-        path,
+    let (directory, name) = super::process_files::open_parent(path)?;
+    let descriptor = rustix::fs::openat(
+        &directory,
+        name.as_os_str(),
         OFlags::RDWR | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
         Mode::empty(),
     )
@@ -138,10 +137,31 @@ mod tests {
             max_records: 4,
         };
         let chain = vec![segment; SparseJournal::MAX_CHAIN_SEGMENTS + 1];
-        assert!(select_neuron_segments_v1(Some(legacy), Some(4), None).is_ok());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain[..2])).is_ok());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain[..1])).is_err());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain)).is_err());
+        assert!(select_neuron_segments_v1(Some(legacy), Some(4), /*segment_chain*/ None).is_ok());
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain[..2])
+            )
+            .is_ok()
+        );
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain[..1])
+            )
+            .is_err()
+        );
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain)
+            )
+            .is_err()
+        );
         assert!(select_neuron_segments_v1(Some(legacy), Some(4), Some(&[])).is_err());
     }
 

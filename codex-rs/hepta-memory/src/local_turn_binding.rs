@@ -307,6 +307,7 @@ fn hash_part(hasher: &mut Sha256, value: &[u8]) {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(not(windows))]
     use std::fs;
     use std::time::SystemTime;
     use std::time::UNIX_EPOCH;
@@ -322,7 +323,10 @@ mod tests {
 
     async fn prepared(temp: &TempDir, bound: bool) -> (LocalLeaseOutbox, LocalCompactExecutor) {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(not(windows))]
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).expect("fleet root");
         let fleet_root = fleet_root.canonicalize().expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet root");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000931").expect("owner");

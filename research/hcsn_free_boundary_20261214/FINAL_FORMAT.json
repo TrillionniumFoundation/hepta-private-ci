@@ -1,0 +1,921 @@
+{
+  "schema": "hcsn-final-format-evidence-v1",
+  "scope": "Actual unchanged just fmt execution for all Python files in six new research directories. Empty formatter selection is recorded; no Python-formatting or full-CI claim.",
+  "result": {
+    "just_fmt_invocations": 2,
+    "changed_python_paths": 24,
+    "current_python_sources": 19,
+    "archived_failure_sources": 5,
+    "input_bytes": 134927,
+    "selected_formatter_groups": [],
+    "selected_formatter_commands": [],
+    "command_exit_codes": [
+      0,
+      0
+    ],
+    "python_formatter_ran": false,
+    "all_input_bytes_unchanged": true,
+    "all_recipe_bytes_unchanged": true,
+    "all_owned_temporary_roots_removed": true,
+    "scientific_experiments_rerun": 0,
+    "full_repository_ci_run": false,
+    "cloud_authentication_scan_performed": false
+  },
+  "coverage": {
+    "guarded_clock": 5,
+    "observability": 1,
+    "oscillator": 11,
+    "event_sensitivity": 1,
+    "integral_identification": 3,
+    "contact_oscillator": 3
+  },
+  "recipe_reference": {
+    "commit": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9",
+    "files": [
+      "justfile",
+      "scripts/format.py",
+      "scripts/just-shell.py"
+    ],
+    "checkout_base": "96d83e44e3336090e0fd050609bc7080cecb50c0",
+    "reference_is_not_checkout_base": true,
+    "network_fetch_performed": false,
+    "existing_local_object_store_used": true,
+    "previous_evidence": "renewal/cloud_and_format_evidence.json"
+  },
+  "redaction_policy": "Complete command/stdout/stderr and file-identity records are retained. Private worker-home, source-repository, temporary-root and SSH-route paths/aliases are replaced by labelled placeholders. Raw-controller stdout SHA256 is computed before substitution.",
+  "admission_rejections": [
+    {
+      "executable": "python3",
+      "idempotency_key": "free-boundary-final21-just-fmt-20261214-a1",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "executable `python3` must be an absolute path without parent traversal"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "log_read_observations": [
+    {
+      "job_id": "1a27835485e-10ced-1c93b",
+      "event": "One non-JSON remote-helper log-read response; subsequent read of the same succeeded job recovered its complete stdout.",
+      "initial_error_body_retained": false,
+      "job_restarted": false
+    }
+  ],
+  "runs": [
+    {
+      "label": "initial_five_directories",
+      "input_snapshot_at_utc": "2026-12-15T05:30:16.189949+00:00",
+      "driver_sha256": "4939dd9f287667cbc35f7048b7c168ed1db05b72140695b46037eb9ca6ac8791",
+      "input_payload_sha256": "8bcee2b06853ad80e9da248cddb50f78f15af3e6406fcd59e968f56999aa42eb",
+      "controller": {
+        "host_alias": "desktop",
+        "job_id": "1a2782f050a-10ced-1c8f2",
+        "idempotency_key": "free-boundary-final21-just-fmt-20261214-a2",
+        "terminal": {
+          "at_unix_ms": 1797312680820,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2782f050a-10ced-1c8f2",
+          "launch_nonce": "1f04700a076fa7e69203cbf5c2b7d35b",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 18730,
+              "stored": 18730
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        },
+        "launch_receipt_text_redacted": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import base64,datetime,hashlib,importlib.util,json,pathlib,shutil,subprocess,sys,tempfile,traceback,zlib\\nsys.dont_write_bytecode=True\\npayload_bytes=zlib.decompress(base64.b64decode(sys.stdin.read(),validate=True))\\nassert len(payload_bytes)<=1048576\\npayload=json.loads(payload_bytes)\\nsource=pathlib.Path('<existing-local-repository>')\\nbase='96d83e44e3336090e0fd050609bc7080cecb50c0'\\ntarget_prefix='research/hcsn_free_boundary_20261214'\\nallowed=('guarded_clock','observability','oscillator','event_sensitivity','integral_identification')\\nrecord={'schema':'hcsn-isolated-final-just-fmt-v1','started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checkout_base':base,'recipe_reference':'b2c9d384a75dda5609b3a30f698412ed85ebc8f9','commands':[],'input_files':[],'source_worktree_mutated':False,'cloud_submission':False}\\nrecord['input_payload_sha256']=hashlib.sha256(payload_bytes).hexdigest()\\nrecord['payload_transport']='base64(zlib(canonical UTF-8 JSON))'\\ntemporary=None\\ndef run(args,cwd=None,stdin=None,required=True):\\n    result=subprocess.run(args,cwd=cwd,input=stdin,capture_output=True,text=True,timeout=60)\\n    row={'argv':args,'cwd':str(cwd) if cwd else None,'stdin':stdin,'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}\\n    record['commands'].append(row)\\n    if required and result.returncode:raise RuntimeError('Command failed: '+args[0])\\n    return result\\ndef sha(data):return hashlib.sha256(data).hexdigest()\\ndef blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\\\0'+data).hexdigest()\\ntry:\\n    assert payload['schema']=='hcsn-final-format-input-v1'\\n    assert payload['files'] and len({x['name'] for x in payload['files']})==len(payload['files'])\\n    temporary=pathlib.Path(tempfile.mkdtemp(prefix='hcsn-final-fmt-20261214-'))\\n    checkout=temporary/'checkout'\\n    record['owned_temporary_root']=str(temporary)\\n    record['source_repository']=str(source)\\n    run(['git','clone','--shared','--no-checkout','--local',str(source),str(checkout)])\\n    patterns=''.join('/'+name+'\\\\n' for name in ('AGENTS.md','justfile','scripts/format.py','scripts/just-shell.py','codex-rs/rust-toolchain.toml','codex-rs/rustfmt.toml'))+''.join('/'+target_prefix+'/'+name+'/\\\\n' for name in allowed)\\n    record['sparse_patterns']=patterns.splitlines()\\n    run(['git','-C',str(checkout),'sparse-checkout','set','--no-cone','--stdin'],stdin=patterns)\\n    run(['git','-C',str(checkout),'checkout','--detach',base])\\n    assert run(['git','-C',str(checkout),'rev-parse','HEAD']).stdout.strip()==base\\n    identities={'justfile':'a215a76cf407ace9715bca39c20497014e7dd4dc','scripts/format.py':'4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb','scripts/just-shell.py':'bb2db6ebc4312a301ee39d2793fde16289d046d8'}\\n    record['recipe_identities']={}\\n    for name,want in identities.items():\\n        data=(checkout/name).read_bytes()\\n        observed=blob(data)\\n        assert observed==want,(name,observed,want)\\n        record['recipe_identities'][name]={'git_blob_sha1':observed,'sha256':sha(data),'bytes':len(data)}\\n    for entry in payload['files']:\\n        name=entry['name']\\n        relative=pathlib.PurePosixPath(name)\\n        assert not relative.is_absolute() and len(relative.parts)>=2\\n        assert all(part not in ['.','..'] for part in relative.parts) and relative.parts[0] in allowed and relative.suffix=='.py'\\n        data=base64.b64decode(entry['data_b64'],validate=True)\\n        assert len(data)==entry['bytes'] and sha(data)==entry['sha256']\\n        path=checkout/target_prefix/name\\n        path.parent.mkdir(parents=True,exist_ok=True)\\n        assert not path.is_symlink()\\n        path.write_bytes(data)\\n        record['input_files'].append({'path':target_prefix+'/'+name,'sha256':entry['sha256'],'bytes':len(data)})\\n    staged=[x['path'] for x in record['input_files']]\\n    run(['git','-C',str(checkout),'add','--',*staged])\\n    spec=importlib.util.spec_from_file_location('hepta_isolated_formatter_audit',checkout/'scripts/format.py')\\n    module=importlib.util.module_from_spec(spec)\\n    sys.modules[spec.name]=module\\n    spec.loader.exec_module(module)\\n    paths=module.changed_paths()\\n    assert paths and set(paths)==set(staged),(paths,staged)\\n    groups=module.scoped_formatter_groups(paths,check=False)\\n    record['changed_paths']=paths\\n    record['selected_formatter_groups']=[g.name for g in groups]\\n    record['selected_formatter_commands']=[{'group':g.name,'argv':list(c.args),'cwd':str(c.cwd)} for g in groups for c in g.commands]\\n    record['just_executable']=shutil.which('just')\\n    assert record['just_executable']\\n    record['just_version']=run(['just','--version'],cwd=checkout/'codex-rs').stdout.strip()\\n    result=run(['just','fmt'],cwd=checkout/'codex-rs',required=False)\\n    record['just_fmt']={'argv':['just','fmt'],'cwd':str(checkout/'codex-rs'),'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}\\n    record['post_files']=[{'path':x['path'],'sha256':sha((checkout/x['path']).read_bytes()),'bytes':(checkout/x['path']).stat().st_size} for x in record['input_files']]\\n    record['input_bytes_unchanged']=record['post_files']==record['input_files']\\n    record['post_diff_names']=run(['git','-C',str(checkout),'diff','--name-only','HEAD','--']).stdout.splitlines()\\n    record['post_recipe_identities']={name:{'git_blob_sha1':blob((checkout/name).read_bytes()),'sha256':sha((checkout/name).read_bytes()),'bytes':(checkout/name).stat().st_size} for name in identities}\\n    record['recipe_bytes_unchanged']=record['post_recipe_identities']==record['recipe_identities']\\n    record['format_command_succeeded']=result.returncode==0\\n    record['research_python_selected']=any(x['group'].startswith('Python') for x in record['selected_formatter_commands'])\\nexcept Exception as exc:\\n    record['error']={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}\\nfinally:\\n    if temporary is not None:\\n        assert temporary.parent==pathlib.Path(tempfile.gettempdir()) and temporary.name.startswith('hcsn-final-fmt-20261214-') and not temporary.is_symlink()\\n        try:\\n            shutil.rmtree(temporary)\\n            record['owned_temporary_root_removed']=not temporary.exists()\\n        except Exception as exc:\\n            record['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}\\n    record['finished_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()\\n    print(json.dumps(record,ensure_ascii=False,sort_keys=True))\\nsys.exit(0 if record.get('format_command_succeeded') and record.get('input_bytes_unchanged') and record.get('owned_temporary_root_removed') and record.get('recipe_bytes_unchanged') else 1)\\n\"\n    ],\n    \"created_unix_ms\": 1797312677130,\n    \"cwd\": \"/tmp\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2782f050a-10ced-1c8f2\",\n    \"idempotency_key\": \"free-boundary-final21-just-fmt-20261214-a2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"<worker-home>/.local/state/hepta-runtime-mac-worker/jobs/1a2782f050a-10ced-1c8f2\",\n    \"request_digest\": \"52e0995801b19561771e51a87c0368f34480699321e0843bf0b9c0a6904f4c66\",\n    \"request_fingerprint\": 5971941709157864801,\n    \"ssh_target\": \"<configured-ssh-target>\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2782f050a-10ced-1c8f2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2782f050a-10ced-1c8f2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      },
+      "receipt": {
+        "changed_paths": [
+          "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/plot.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/proof.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/validate.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/analyze.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/identify.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py",
+          "research/hcsn_free_boundary_20261214/observability/verify_observability.py",
+          "research/hcsn_free_boundary_20261214/oscillator/build_cache.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py",
+          "research/hcsn_free_boundary_20261214/oscillator/model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/plot.py",
+          "research/hcsn_free_boundary_20261214/oscillator/proof.py",
+          "research/hcsn_free_boundary_20261214/oscillator/test_model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/validate.py"
+        ],
+        "checkout_base": "96d83e44e3336090e0fd050609bc7080cecb50c0",
+        "cloud_submission": false,
+        "commands": [
+          {
+            "argv": [
+              "git",
+              "clone",
+              "--shared",
+              "--no-checkout",
+              "--local",
+              "<existing-local-repository>",
+              "<owned-temporary-root>/checkout"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "正克隆到 '<owned-temporary-root>/checkout'...\n完成。\n",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "sparse-checkout",
+              "set",
+              "--no-cone",
+              "--stdin"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": "/AGENTS.md\n/justfile\n/scripts/format.py\n/scripts/just-shell.py\n/codex-rs/rust-toolchain.toml\n/codex-rs/rustfmt.toml\n/research/hcsn_free_boundary_20261214/guarded_clock/\n/research/hcsn_free_boundary_20261214/observability/\n/research/hcsn_free_boundary_20261214/oscillator/\n/research/hcsn_free_boundary_20261214/event_sensitivity/\n/research/hcsn_free_boundary_20261214/integral_identification/\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "checkout",
+              "--detach",
+              "96d83e44e3336090e0fd050609bc7080cecb50c0"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "HEAD 目前位于 96d83e4 Pinned f36a857 source closure before consumer integration\n",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "rev-parse",
+              "HEAD"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "96d83e44e3336090e0fd050609bc7080cecb50c0\n"
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "add",
+              "--",
+              "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py",
+              "research/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py",
+              "research/hcsn_free_boundary_20261214/guarded_clock/plot.py",
+              "research/hcsn_free_boundary_20261214/guarded_clock/proof.py",
+              "research/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py",
+              "research/hcsn_free_boundary_20261214/guarded_clock/validate.py",
+              "research/hcsn_free_boundary_20261214/integral_identification/analyze.py",
+              "research/hcsn_free_boundary_20261214/integral_identification/identify.py",
+              "research/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py",
+              "research/hcsn_free_boundary_20261214/observability/verify_observability.py",
+              "research/hcsn_free_boundary_20261214/oscillator/build_cache.py",
+              "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py",
+              "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py",
+              "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py",
+              "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py",
+              "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py",
+              "research/hcsn_free_boundary_20261214/oscillator/model.py",
+              "research/hcsn_free_boundary_20261214/oscillator/plot.py",
+              "research/hcsn_free_boundary_20261214/oscillator/proof.py",
+              "research/hcsn_free_boundary_20261214/oscillator/test_model.py",
+              "research/hcsn_free_boundary_20261214/oscillator/validate.py"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "just",
+              "--version"
+            ],
+            "cwd": "<owned-temporary-root>/checkout/codex-rs",
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "just 1.51.0\n"
+          },
+          {
+            "argv": [
+              "just",
+              "fmt"
+            ],
+            "cwd": "<owned-temporary-root>/checkout/codex-rs",
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "diff",
+              "--name-only",
+              "HEAD",
+              "--"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py\nresearch/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py\nresearch/hcsn_free_boundary_20261214/guarded_clock/plot.py\nresearch/hcsn_free_boundary_20261214/guarded_clock/proof.py\nresearch/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py\nresearch/hcsn_free_boundary_20261214/guarded_clock/validate.py\nresearch/hcsn_free_boundary_20261214/integral_identification/analyze.py\nresearch/hcsn_free_boundary_20261214/integral_identification/identify.py\nresearch/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py\nresearch/hcsn_free_boundary_20261214/observability/verify_observability.py\nresearch/hcsn_free_boundary_20261214/oscillator/build_cache.py\nresearch/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py\nresearch/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py\nresearch/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py\nresearch/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py\nresearch/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py\nresearch/hcsn_free_boundary_20261214/oscillator/model.py\nresearch/hcsn_free_boundary_20261214/oscillator/plot.py\nresearch/hcsn_free_boundary_20261214/oscillator/proof.py\nresearch/hcsn_free_boundary_20261214/oscillator/test_model.py\nresearch/hcsn_free_boundary_20261214/oscillator/validate.py\n"
+          }
+        ],
+        "finished_at_utc": "2026-12-15T05:31:20.752813+00:00",
+        "format_command_succeeded": true,
+        "input_bytes_unchanged": true,
+        "input_files": [
+          {
+            "bytes": 9560,
+            "path": "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py",
+            "sha256": "13ddba20cd8fa05795420bc03bb68b232dd755b9a23211c2c720ee34b1b0df98"
+          },
+          {
+            "bytes": 2890,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py",
+            "sha256": "990ca8691de51dc651e76b7b7e204d9de896da8e23596ac06c1f95350187f946"
+          },
+          {
+            "bytes": 2074,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/plot.py",
+            "sha256": "77232c4348e6d80879e8ce72923459822d431e1b6187bb291168c15422a76807"
+          },
+          {
+            "bytes": 4939,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/proof.py",
+            "sha256": "51e7cf72808fb3227dd31729ddf324d684a164af20d64d90b9f62961294f426e"
+          },
+          {
+            "bytes": 2457,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py",
+            "sha256": "90261e14342dea9cec7c047399639cd386a49b60891821e525ad811d549ec03a"
+          },
+          {
+            "bytes": 12435,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/validate.py",
+            "sha256": "1146b4b714395f26654c4e63572a9eb19a7c3b1086d5e2f6e1ca3ce0da37c5ef"
+          },
+          {
+            "bytes": 3108,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/analyze.py",
+            "sha256": "cb081f4e922aa5aad4ea0a50d191bdbe8b2a67144de0a1f5e36eea2145512acb"
+          },
+          {
+            "bytes": 10072,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/identify.py",
+            "sha256": "c3740a896fea92181b5f07c02b3b5c2893f8564b2ed25ad067e093412fc7608e"
+          },
+          {
+            "bytes": 8431,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py",
+            "sha256": "39a76605f616aad6cf6f7c20ed52494a8aaf3c6abf40ebdad1817fc669d42f42"
+          },
+          {
+            "bytes": 7200,
+            "path": "research/hcsn_free_boundary_20261214/observability/verify_observability.py",
+            "sha256": "67624a652db14536cc283a624a570dbf9a27ed00620710ddc492a82ec26b22a4"
+          },
+          {
+            "bytes": 1963,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/build_cache.py",
+            "sha256": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf"
+          },
+          {
+            "bytes": 1963,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py",
+            "sha256": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf"
+          },
+          {
+            "bytes": 5074,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py",
+            "sha256": "e4cca5479fd1cc85611e5b343bca8de95b88966a7acc934b6e9ccf5aa3a73e37"
+          },
+          {
+            "bytes": 6202,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py",
+            "sha256": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f"
+          },
+          {
+            "bytes": 3009,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py",
+            "sha256": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+          },
+          {
+            "bytes": 11419,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py",
+            "sha256": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba"
+          },
+          {
+            "bytes": 5093,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/model.py",
+            "sha256": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb"
+          },
+          {
+            "bytes": 1790,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/plot.py",
+            "sha256": "de54a77543082c7bdfb2f8b07887fceb5d83cde0cd6fad780dceac4515130ed4"
+          },
+          {
+            "bytes": 6202,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/proof.py",
+            "sha256": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f"
+          },
+          {
+            "bytes": 3009,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/test_model.py",
+            "sha256": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+          },
+          {
+            "bytes": 11419,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/validate.py",
+            "sha256": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba"
+          }
+        ],
+        "input_payload_sha256": "8bcee2b06853ad80e9da248cddb50f78f15af3e6406fcd59e968f56999aa42eb",
+        "just_executable": "<worker-home>/.cargo/bin/just",
+        "just_fmt": {
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "<owned-temporary-root>/checkout/codex-rs",
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+        },
+        "just_version": "just 1.51.0",
+        "owned_temporary_root": "<owned-temporary-root>",
+        "owned_temporary_root_removed": true,
+        "payload_transport": "base64(zlib(canonical UTF-8 JSON))",
+        "post_diff_names": [
+          "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/plot.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/proof.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py",
+          "research/hcsn_free_boundary_20261214/guarded_clock/validate.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/analyze.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/identify.py",
+          "research/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py",
+          "research/hcsn_free_boundary_20261214/observability/verify_observability.py",
+          "research/hcsn_free_boundary_20261214/oscillator/build_cache.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py",
+          "research/hcsn_free_boundary_20261214/oscillator/model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/plot.py",
+          "research/hcsn_free_boundary_20261214/oscillator/proof.py",
+          "research/hcsn_free_boundary_20261214/oscillator/test_model.py",
+          "research/hcsn_free_boundary_20261214/oscillator/validate.py"
+        ],
+        "post_files": [
+          {
+            "bytes": 9560,
+            "path": "research/hcsn_free_boundary_20261214/event_sensitivity/run_event_sensitivity.py",
+            "sha256": "13ddba20cd8fa05795420bc03bb68b232dd755b9a23211c2c720ee34b1b0df98"
+          },
+          {
+            "bytes": 2890,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/guarded_clock.py",
+            "sha256": "990ca8691de51dc651e76b7b7e204d9de896da8e23596ac06c1f95350187f946"
+          },
+          {
+            "bytes": 2074,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/plot.py",
+            "sha256": "77232c4348e6d80879e8ce72923459822d431e1b6187bb291168c15422a76807"
+          },
+          {
+            "bytes": 4939,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/proof.py",
+            "sha256": "51e7cf72808fb3227dd31729ddf324d684a164af20d64d90b9f62961294f426e"
+          },
+          {
+            "bytes": 2457,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/test_guarded_clock.py",
+            "sha256": "90261e14342dea9cec7c047399639cd386a49b60891821e525ad811d549ec03a"
+          },
+          {
+            "bytes": 12435,
+            "path": "research/hcsn_free_boundary_20261214/guarded_clock/validate.py",
+            "sha256": "1146b4b714395f26654c4e63572a9eb19a7c3b1086d5e2f6e1ca3ce0da37c5ef"
+          },
+          {
+            "bytes": 3108,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/analyze.py",
+            "sha256": "cb081f4e922aa5aad4ea0a50d191bdbe8b2a67144de0a1f5e36eea2145512acb"
+          },
+          {
+            "bytes": 10072,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/identify.py",
+            "sha256": "c3740a896fea92181b5f07c02b3b5c2893f8564b2ed25ad067e093412fc7608e"
+          },
+          {
+            "bytes": 8431,
+            "path": "research/hcsn_free_boundary_20261214/integral_identification/independent_recompute.py",
+            "sha256": "39a76605f616aad6cf6f7c20ed52494a8aaf3c6abf40ebdad1817fc669d42f42"
+          },
+          {
+            "bytes": 7200,
+            "path": "research/hcsn_free_boundary_20261214/observability/verify_observability.py",
+            "sha256": "67624a652db14536cc283a624a570dbf9a27ed00620710ddc492a82ec26b22a4"
+          },
+          {
+            "bytes": 1963,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/build_cache.py",
+            "sha256": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf"
+          },
+          {
+            "bytes": 1963,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/build_cache.py",
+            "sha256": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf"
+          },
+          {
+            "bytes": 5074,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/model.py",
+            "sha256": "e4cca5479fd1cc85611e5b343bca8de95b88966a7acc934b6e9ccf5aa3a73e37"
+          },
+          {
+            "bytes": 6202,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/proof.py",
+            "sha256": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f"
+          },
+          {
+            "bytes": 3009,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/test_model.py",
+            "sha256": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+          },
+          {
+            "bytes": 11419,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/history/initial_unit_failure/validate.py",
+            "sha256": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba"
+          },
+          {
+            "bytes": 5093,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/model.py",
+            "sha256": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb"
+          },
+          {
+            "bytes": 1790,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/plot.py",
+            "sha256": "de54a77543082c7bdfb2f8b07887fceb5d83cde0cd6fad780dceac4515130ed4"
+          },
+          {
+            "bytes": 6202,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/proof.py",
+            "sha256": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f"
+          },
+          {
+            "bytes": 3009,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/test_model.py",
+            "sha256": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001"
+          },
+          {
+            "bytes": 11419,
+            "path": "research/hcsn_free_boundary_20261214/oscillator/validate.py",
+            "sha256": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba"
+          }
+        ],
+        "post_recipe_identities": {
+          "justfile": {
+            "bytes": 7838,
+            "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+          },
+          "scripts/format.py": {
+            "bytes": 18117,
+            "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+            "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+          },
+          "scripts/just-shell.py": {
+            "bytes": 2030,
+            "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+            "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+          }
+        },
+        "recipe_bytes_unchanged": true,
+        "recipe_identities": {
+          "justfile": {
+            "bytes": 7838,
+            "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+          },
+          "scripts/format.py": {
+            "bytes": 18117,
+            "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+            "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+          },
+          "scripts/just-shell.py": {
+            "bytes": 2030,
+            "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+            "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+          }
+        },
+        "recipe_reference": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9",
+        "research_python_selected": false,
+        "schema": "hcsn-isolated-final-just-fmt-v1",
+        "selected_formatter_commands": [],
+        "selected_formatter_groups": [],
+        "source_repository": "<existing-local-repository>",
+        "source_worktree_mutated": false,
+        "sparse_patterns": [
+          "/AGENTS.md",
+          "/justfile",
+          "/scripts/format.py",
+          "/scripts/just-shell.py",
+          "/codex-rs/rust-toolchain.toml",
+          "/codex-rs/rustfmt.toml",
+          "/research/hcsn_free_boundary_20261214/guarded_clock/",
+          "/research/hcsn_free_boundary_20261214/observability/",
+          "/research/hcsn_free_boundary_20261214/oscillator/",
+          "/research/hcsn_free_boundary_20261214/event_sensitivity/",
+          "/research/hcsn_free_boundary_20261214/integral_identification/"
+        ],
+        "started_at_utc": "2026-12-15T05:31:20.390951+00:00"
+      },
+      "validation": {
+        "raw_controller_stdout_sha256": "f28bade6e91b4b16036315edf6360af16d7660fe1480f7e76df35128412b83b5",
+        "raw_stdout_bytes": 18730,
+        "prior_driver_sha256": "c1137b50a31f2de569759bf6252ea655dff1ef80e071870a0ab5440523015875",
+        "input_count": 21,
+        "current_source_count": 16,
+        "archived_source_count": 5,
+        "post_capture_local_comparison": {
+          "checked_at_utc": "2026-12-15T05:34:13.147251+00:00",
+          "matching_python_files": 21,
+          "changed_files": [],
+          "new_or_missing_python_paths": []
+        }
+      }
+    },
+    {
+      "label": "contact_oscillator_increment",
+      "input_snapshot_at_utc": "2026-12-15T05:37:46.804343+00:00",
+      "driver_sha256": "9c28d61fe789c5adc75e317232aa95f23b46d4359086bbcb2e67b79a437e7f5d",
+      "input_payload_sha256": "39fe42c9880fc110a160070817b7734e2c9dc73b46a662c14669d2f125b9e5ff",
+      "controller": {
+        "host_alias": "desktop",
+        "job_id": "1a27835485e-10ced-1c93b",
+        "idempotency_key": "free-boundary-contact-final-just-fmt-20261214-a1",
+        "terminal": {
+          "at_unix_ms": 1797313090197,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a27835485e-10ced-1c93b",
+          "launch_nonce": "476499fcfbb42fff6251b320aeb9e054",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 6502,
+              "stored": 6502
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        },
+        "launch_receipt_text_redacted": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import base64,datetime,hashlib,importlib.util,json,pathlib,shutil,subprocess,sys,tempfile,traceback,zlib\\nsys.dont_write_bytecode=True\\npayload_bytes=zlib.decompress(base64.b64decode(sys.stdin.read(),validate=True))\\nassert len(payload_bytes)<=1048576\\npayload=json.loads(payload_bytes)\\nsource=pathlib.Path('<existing-local-repository>')\\nbase='96d83e44e3336090e0fd050609bc7080cecb50c0'\\ntarget_prefix='research/hcsn_free_boundary_20261214'\\nallowed=('contact_oscillator',)\\nrecord={'schema':'hcsn-isolated-final-just-fmt-v1','started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checkout_base':base,'recipe_reference':'b2c9d384a75dda5609b3a30f698412ed85ebc8f9','commands':[],'input_files':[],'source_worktree_mutated':False,'cloud_submission':False}\\nrecord['input_payload_sha256']=hashlib.sha256(payload_bytes).hexdigest()\\nrecord['payload_transport']='base64(zlib(canonical UTF-8 JSON))'\\ntemporary=None\\ndef run(args,cwd=None,stdin=None,required=True):\\n    result=subprocess.run(args,cwd=cwd,input=stdin,capture_output=True,text=True,timeout=60)\\n    row={'argv':args,'cwd':str(cwd) if cwd else None,'stdin':stdin,'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}\\n    record['commands'].append(row)\\n    if required and result.returncode:raise RuntimeError('Command failed: '+args[0])\\n    return result\\ndef sha(data):return hashlib.sha256(data).hexdigest()\\ndef blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\\\0'+data).hexdigest()\\ntry:\\n    assert payload['schema']=='hcsn-final-format-input-v1'\\n    assert payload['files'] and len({x['name'] for x in payload['files']})==len(payload['files'])\\n    temporary=pathlib.Path(tempfile.mkdtemp(prefix='hcsn-contact-final-fmt-20261214-'))\\n    checkout=temporary/'checkout'\\n    record['owned_temporary_root']=str(temporary)\\n    record['source_repository']=str(source)\\n    run(['git','clone','--shared','--no-checkout','--local',str(source),str(checkout)])\\n    patterns=''.join('/'+name+'\\\\n' for name in ('AGENTS.md','justfile','scripts/format.py','scripts/just-shell.py','codex-rs/rust-toolchain.toml','codex-rs/rustfmt.toml'))+''.join('/'+target_prefix+'/'+name+'/\\\\n' for name in allowed)\\n    record['sparse_patterns']=patterns.splitlines()\\n    run(['git','-C',str(checkout),'sparse-checkout','set','--no-cone','--stdin'],stdin=patterns)\\n    run(['git','-C',str(checkout),'checkout','--detach',base])\\n    assert run(['git','-C',str(checkout),'rev-parse','HEAD']).stdout.strip()==base\\n    identities={'justfile':'a215a76cf407ace9715bca39c20497014e7dd4dc','scripts/format.py':'4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb','scripts/just-shell.py':'bb2db6ebc4312a301ee39d2793fde16289d046d8'}\\n    record['recipe_identities']={}\\n    for name,want in identities.items():\\n        data=(checkout/name).read_bytes()\\n        observed=blob(data)\\n        assert observed==want,(name,observed,want)\\n        record['recipe_identities'][name]={'git_blob_sha1':observed,'sha256':sha(data),'bytes':len(data)}\\n    for entry in payload['files']:\\n        name=entry['name']\\n        relative=pathlib.PurePosixPath(name)\\n        assert not relative.is_absolute() and len(relative.parts)>=2\\n        assert all(part not in ['.','..'] for part in relative.parts) and relative.parts[0] in allowed and relative.suffix=='.py'\\n        data=base64.b64decode(entry['data_b64'],validate=True)\\n        assert len(data)==entry['bytes'] and sha(data)==entry['sha256']\\n        path=checkout/target_prefix/name\\n        path.parent.mkdir(parents=True,exist_ok=True)\\n        assert not path.is_symlink()\\n        path.write_bytes(data)\\n        record['input_files'].append({'path':target_prefix+'/'+name,'sha256':entry['sha256'],'bytes':len(data)})\\n    staged=[x['path'] for x in record['input_files']]\\n    run(['git','-C',str(checkout),'add','--',*staged])\\n    spec=importlib.util.spec_from_file_location('hepta_isolated_formatter_audit',checkout/'scripts/format.py')\\n    module=importlib.util.module_from_spec(spec)\\n    sys.modules[spec.name]=module\\n    spec.loader.exec_module(module)\\n    paths=module.changed_paths()\\n    assert paths and set(paths)==set(staged),(paths,staged)\\n    groups=module.scoped_formatter_groups(paths,check=False)\\n    record['changed_paths']=paths\\n    record['selected_formatter_groups']=[g.name for g in groups]\\n    record['selected_formatter_commands']=[{'group':g.name,'argv':list(c.args),'cwd':str(c.cwd)} for g in groups for c in g.commands]\\n    record['just_executable']=shutil.which('just')\\n    assert record['just_executable']\\n    record['just_version']=run(['just','--version'],cwd=checkout/'codex-rs').stdout.strip()\\n    result=run(['just','fmt'],cwd=checkout/'codex-rs',required=False)\\n    record['just_fmt']={'argv':['just','fmt'],'cwd':str(checkout/'codex-rs'),'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}\\n    record['post_files']=[{'path':x['path'],'sha256':sha((checkout/x['path']).read_bytes()),'bytes':(checkout/x['path']).stat().st_size} for x in record['input_files']]\\n    record['input_bytes_unchanged']=record['post_files']==record['input_files']\\n    record['post_diff_names']=run(['git','-C',str(checkout),'diff','--name-only','HEAD','--']).stdout.splitlines()\\n    record['post_recipe_identities']={name:{'git_blob_sha1':blob((checkout/name).read_bytes()),'sha256':sha((checkout/name).read_bytes()),'bytes':(checkout/name).stat().st_size} for name in identities}\\n    record['recipe_bytes_unchanged']=record['post_recipe_identities']==record['recipe_identities']\\n    record['format_command_succeeded']=result.returncode==0\\n    record['research_python_selected']=any(x['group'].startswith('Python') for x in record['selected_formatter_commands'])\\nexcept Exception as exc:\\n    record['error']={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}\\nfinally:\\n    if temporary is not None:\\n        assert temporary.parent==pathlib.Path(tempfile.gettempdir()) and temporary.name.startswith('hcsn-contact-final-fmt-20261214-') and not temporary.is_symlink()\\n        try:\\n            shutil.rmtree(temporary)\\n            record['owned_temporary_root_removed']=not temporary.exists()\\n        except Exception as exc:\\n            record['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}\\n    record['finished_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()\\n    print(json.dumps(record,ensure_ascii=False,sort_keys=True))\\nsys.exit(0 if record.get('format_command_succeeded') and record.get('input_bytes_unchanged') and record.get('owned_temporary_root_removed') and record.get('recipe_bytes_unchanged') else 1)\\n\"\n    ],\n    \"created_unix_ms\": 1797313087582,\n    \"cwd\": \"/tmp\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a27835485e-10ced-1c93b\",\n    \"idempotency_key\": \"free-boundary-contact-final-just-fmt-20261214-a1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"<worker-home>/.local/state/hepta-runtime-mac-worker/jobs/1a27835485e-10ced-1c93b\",\n    \"request_digest\": \"24eb443e9b9d437713ee4f18557f9a5f45e724868e5c6efbb0f51289cadcbb5b\",\n    \"request_fingerprint\": 2660295040581845879,\n    \"ssh_target\": \"<configured-ssh-target>\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a27835485e-10ced-1c93b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a27835485e-10ced-1c93b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      },
+      "receipt": {
+        "changed_paths": [
+          "research/hcsn_free_boundary_20261214/contact_oscillator/model.py",
+          "research/hcsn_free_boundary_20261214/contact_oscillator/proof.py",
+          "research/hcsn_free_boundary_20261214/contact_oscillator/validate.py"
+        ],
+        "checkout_base": "96d83e44e3336090e0fd050609bc7080cecb50c0",
+        "cloud_submission": false,
+        "commands": [
+          {
+            "argv": [
+              "git",
+              "clone",
+              "--shared",
+              "--no-checkout",
+              "--local",
+              "<existing-local-repository>",
+              "<owned-temporary-root>/checkout"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "正克隆到 '<owned-temporary-root>/checkout'...\n完成。\n",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "sparse-checkout",
+              "set",
+              "--no-cone",
+              "--stdin"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": "/AGENTS.md\n/justfile\n/scripts/format.py\n/scripts/just-shell.py\n/codex-rs/rust-toolchain.toml\n/codex-rs/rustfmt.toml\n/research/hcsn_free_boundary_20261214/contact_oscillator/\n",
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "checkout",
+              "--detach",
+              "96d83e44e3336090e0fd050609bc7080cecb50c0"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "HEAD 目前位于 96d83e4 Pinned f36a857 source closure before consumer integration\n",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "rev-parse",
+              "HEAD"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "96d83e44e3336090e0fd050609bc7080cecb50c0\n"
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "add",
+              "--",
+              "research/hcsn_free_boundary_20261214/contact_oscillator/model.py",
+              "research/hcsn_free_boundary_20261214/contact_oscillator/proof.py",
+              "research/hcsn_free_boundary_20261214/contact_oscillator/validate.py"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": ""
+          },
+          {
+            "argv": [
+              "just",
+              "--version"
+            ],
+            "cwd": "<owned-temporary-root>/checkout/codex-rs",
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "just 1.51.0\n"
+          },
+          {
+            "argv": [
+              "just",
+              "fmt"
+            ],
+            "cwd": "<owned-temporary-root>/checkout/codex-rs",
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+          },
+          {
+            "argv": [
+              "git",
+              "-C",
+              "<owned-temporary-root>/checkout",
+              "diff",
+              "--name-only",
+              "HEAD",
+              "--"
+            ],
+            "cwd": null,
+            "exit_code": 0,
+            "stderr": "",
+            "stdin": null,
+            "stdout": "research/hcsn_free_boundary_20261214/contact_oscillator/model.py\nresearch/hcsn_free_boundary_20261214/contact_oscillator/proof.py\nresearch/hcsn_free_boundary_20261214/contact_oscillator/validate.py\n"
+          }
+        ],
+        "finished_at_utc": "2026-12-15T05:38:10.157913+00:00",
+        "format_command_succeeded": true,
+        "input_bytes_unchanged": true,
+        "input_files": [
+          {
+            "bytes": 1425,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/model.py",
+            "sha256": "db80f5c1d2b515589883f6fe004b47b8f324df7f354b12989de97c845fc71ec0"
+          },
+          {
+            "bytes": 5389,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/proof.py",
+            "sha256": "214c11039e69fb7a869be60303a6dbe0ec4304bba98c79a5377160700dc03cec"
+          },
+          {
+            "bytes": 7804,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/validate.py",
+            "sha256": "f8a9a5c1a639f3b5cd90901fba782438110aad003217582a9dbfbf4b256deb4f"
+          }
+        ],
+        "input_payload_sha256": "39fe42c9880fc110a160070817b7734e2c9dc73b46a662c14669d2f125b9e5ff",
+        "just_executable": "<worker-home>/.cargo/bin/just",
+        "just_fmt": {
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "cwd": "<owned-temporary-root>/checkout/codex-rs",
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+        },
+        "just_version": "just 1.51.0",
+        "owned_temporary_root": "<owned-temporary-root>",
+        "owned_temporary_root_removed": true,
+        "payload_transport": "base64(zlib(canonical UTF-8 JSON))",
+        "post_diff_names": [
+          "research/hcsn_free_boundary_20261214/contact_oscillator/model.py",
+          "research/hcsn_free_boundary_20261214/contact_oscillator/proof.py",
+          "research/hcsn_free_boundary_20261214/contact_oscillator/validate.py"
+        ],
+        "post_files": [
+          {
+            "bytes": 1425,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/model.py",
+            "sha256": "db80f5c1d2b515589883f6fe004b47b8f324df7f354b12989de97c845fc71ec0"
+          },
+          {
+            "bytes": 5389,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/proof.py",
+            "sha256": "214c11039e69fb7a869be60303a6dbe0ec4304bba98c79a5377160700dc03cec"
+          },
+          {
+            "bytes": 7804,
+            "path": "research/hcsn_free_boundary_20261214/contact_oscillator/validate.py",
+            "sha256": "f8a9a5c1a639f3b5cd90901fba782438110aad003217582a9dbfbf4b256deb4f"
+          }
+        ],
+        "post_recipe_identities": {
+          "justfile": {
+            "bytes": 7838,
+            "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+          },
+          "scripts/format.py": {
+            "bytes": 18117,
+            "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+            "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+          },
+          "scripts/just-shell.py": {
+            "bytes": 2030,
+            "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+            "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+          }
+        },
+        "recipe_bytes_unchanged": true,
+        "recipe_identities": {
+          "justfile": {
+            "bytes": 7838,
+            "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+          },
+          "scripts/format.py": {
+            "bytes": 18117,
+            "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+            "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+          },
+          "scripts/just-shell.py": {
+            "bytes": 2030,
+            "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+            "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+          }
+        },
+        "recipe_reference": "b2c9d384a75dda5609b3a30f698412ed85ebc8f9",
+        "research_python_selected": false,
+        "schema": "hcsn-isolated-final-just-fmt-v1",
+        "selected_formatter_commands": [],
+        "selected_formatter_groups": [],
+        "source_repository": "<existing-local-repository>",
+        "source_worktree_mutated": false,
+        "sparse_patterns": [
+          "/AGENTS.md",
+          "/justfile",
+          "/scripts/format.py",
+          "/scripts/just-shell.py",
+          "/codex-rs/rust-toolchain.toml",
+          "/codex-rs/rustfmt.toml",
+          "/research/hcsn_free_boundary_20261214/contact_oscillator/"
+        ],
+        "started_at_utc": "2026-12-15T05:38:09.821036+00:00"
+      },
+      "validation": {
+        "raw_controller_stdout_sha256": "a797092f8fd272c67cbca8c206206a0c060dcd3e67911a31029736b6c4076e75",
+        "raw_stdout_bytes": 6502,
+        "input_count": 3,
+        "current_source_count": 3,
+        "archived_source_count": 0,
+        "post_capture_local_comparison": {
+          "checked_at_utc": "2026-12-15T05:39:42.004880+00:00",
+          "matching_python_files": 3,
+          "changed_files": [],
+          "new_or_missing_python_paths": []
+        },
+        "final_delivery_comparison": {
+          "matching_python_files": 24,
+          "inventory_unchanged": true,
+          "changed_files": []
+        }
+      }
+    }
+  ],
+  "final_delivery_comparison": {
+    "matching_python_files": 24,
+    "inventory_unchanged": true,
+    "changed_files": []
+  }
+}

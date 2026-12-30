@@ -1,0 +1,56 @@
+{
+  "schema": "hcsn-independent-native-causal-review-v1",
+  "pass": true,
+  "hia": {
+    "source_sha256": {
+      "restoring_q24.core.json": "d7cc7266a5cabd8e564fa2a2d060c10607cdb3df5f3258cbc1345ee133cadc06",
+      "workload.json": "7d0884d897cc23fe7a6b474f9a7af5597a1da622cad5cf02317aa1e06aa3af67",
+      "native_measurements.json": "76d5958d5fe8dcd819164cfc9d343738978db1c14db246049a2a39e5bcbfb63b"
+    },
+    "cases": 300,
+    "actual_native_runs": 2,
+    "mismatches": [],
+    "core_integer_semantics_and_independent_oracle_agree": true,
+    "oracle_uses_no_candidate_native_returns": true,
+    "native_execution_rerun_by_this_script": false,
+    "source_to_machine_tool_identity_review": "Separate runtime receipts must bind the source and emitted native artifact; this arithmetic check alone does not prove that link.",
+    "same_artifact_timing_is_not_an_optimization_comparison": true
+  },
+  "causal": {
+    "clean_cases": [
+      {
+        "alpha": 0.7,
+        "clean_rms_independent_order512": 0.018625885779878216,
+        "reported_clean_rms": 0.01862588577987609,
+        "absolute_difference": 2.1267709815475655e-15
+      },
+      {
+        "alpha": 2.0,
+        "clean_rms_independent_order512": 0.01061714227894455,
+        "reported_clean_rms": 0.010617142278940438,
+        "absolute_difference": 4.111294638065033e-15
+      },
+      {
+        "alpha": 8.0,
+        "clean_rms_independent_order512": 0.005197167394465434,
+        "reported_clean_rms": 0.005197167394459312,
+        "absolute_difference": 6.121839146722152e-15
+      }
+    ],
+    "reported_noise_inequalities_rechecked": 24,
+    "exact_rational_wire_corners_agree": true,
+    "network_ratio_upper": 3,
+    "alpha8_is_outside_network_connection_contract": true,
+    "same_receiver_initial_state_required": true,
+    "probe_uses_analytic_ideal_inverse_feedback": true,
+    "saturation_not_globally_C1": true,
+    "source_sha256": {
+      "causal_decode_protocol.json": "6382f28971fb8bee334e9c8872c92c8b522766f486750628ee22659bed718f06",
+      "causal_decode_probe.py": "41f7b29c099ca800c0687730a32c4a315878df82419383ea2888a8c7ae7e5538",
+      "causal_decode_v1.json": "829fb294b369a1356d6fb6152d2d5bcdc02a4238a9087caf14db044976314f56",
+      "causal_wire_bounds.py": "4be64208d20e15676c94246f4241eb0a336cada77a00491dbcdec25e34e56ac2",
+      "causal_wire_bounds_v1.json": "f2c188e8e81e89f2acd68bd374dcc01d0f8ebb8fbc77788dfe1139c2977cae67"
+    }
+  },
+  "reviewer_sha256": "fe57580c596a83a2a84992cd78edf8b00893748abc80d4d4db95bd0a0968854d"
+}

@@ -6,6 +6,54 @@ import run_bazel_with_buildbuddy
 
 
 class NativeWindowsMsvcToolchainTest(unittest.TestCase):
+    def test_authenticated_native_msvc_uses_local_abi_with_remote_cache(self) -> None:
+        for remote_name, repository in (
+            ("buildbuddy-generic-native", "TrillionniumFoundation/hepta-private-ci"),
+            ("buildbuddy-openai", "openai/codex"),
+        ):
+            for command in (
+                "build",
+                "test",
+                "run",
+                "coverage",
+                "cquery",
+                "aquery",
+                "info",
+            ):
+                with self.subTest(remote_name=remote_name, command=command):
+                    args = [
+                        command,
+                        "--config=ci-windows",
+                        "--host_platform=//:local_windows_msvc",
+                        "--platforms=//:windows_x86_64_msvc",
+                        "--",
+                        "//fake:target",
+                    ]
+                    original_args = args.copy()
+                    result = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        args,
+                        {
+                            "RUNNER_OS": "Windows",
+                            "GITHUB_ACTIONS": "true",
+                            "GITHUB_REPOSITORY": repository,
+                            "GITHUB_EVENT_NAME": "push",
+                            "BUILDBUDDY_API_KEY": "test-token",
+                        },
+                    )
+                    self.assertEqual(
+                        result,
+                        [
+                            command,
+                            f"--config={remote_name}",
+                            "--remote_header=x-buildbuddy-api-key=test-token",
+                            "--extra_execution_platforms=//:windows_x86_64_msvc",
+                            "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
+                            "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
+                            *original_args[1:],
+                        ],
+                    )
+                    self.assertEqual(args, original_args)
+
     def test_cache_only_native_msvc_registers_matching_cc_for_both_hosts(self) -> None:
         original = [
             "test",
@@ -35,6 +83,7 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                         "test",
                         f"--config=buildbuddy-{host}",
                         "--remote_header=x-buildbuddy-api-key=test-token",
+                        "--extra_execution_platforms=//:windows_x86_64_msvc",
                         "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
                         "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
                         *original[1:],
@@ -78,6 +127,8 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                 "--config=buildbuddy-generic",
                 "--remote_header=x-buildbuddy-api-key=test-token",
                 "--config=ci-windows",
+                "--host_platform=//:windows_x86_64_msvc",
+                "--extra_execution_platforms=//:windows_x86_64_msvc",
                 *matching[1:],
             ],
         )
@@ -166,6 +217,7 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                 "test",
                 "--config=buildbuddy-generic",
                 "--remote_header=x-buildbuddy-api-key=test-placeholder",
+                "--extra_execution_platforms=//:windows_x86_64_msvc",
                 "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
                 "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
                 *requested[2:],
@@ -251,6 +303,58 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                         *requested[1:],
                     ],
                 )
+
+    def test_native_windows_msvc_registers_abi_qualified_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:windows_x86_64_msvc", result)
+        self.assertIn("--extra_execution_platforms=//:windows_x86_64_msvc", result)
+        self.assertIn("--extra_toolchains=//:local_windows_msvc_cc_toolchain", result)
+
+    def test_native_windows_msvc_preserves_explicit_host_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:caller_host",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:caller_host", result)
+        self.assertNotIn("--host_platform=//:windows_x86_64_msvc", result)
+
+    def test_native_windows_gnullvm_does_not_force_msvc_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:local_windows",
+            "--platforms=//:windows_x86_64_gnullvm",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertNotIn("--extra_execution_platforms=//:windows_x86_64_msvc", result)
+        self.assertNotIn("--host_platform=//:windows_x86_64_msvc", result)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
 
 
 if __name__ == "__main__":

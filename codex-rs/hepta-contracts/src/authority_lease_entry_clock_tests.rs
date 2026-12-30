@@ -24,6 +24,7 @@ impl AuthorityClock for EntryClock {
 
 #[derive(Clone, Copy)]
 enum Boundary {
+    Verification,
     Consumer,
     Dispatch,
 }
@@ -37,7 +38,7 @@ fn expires_while_waiting(boundary: Boundary) -> Result<(), Box<dyn std::error::E
     let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
         &directory.path().join("original-owner"),
         "entry-clock-owner".into(),
-        AuthorityLeaseFrontier::for_empty_epoch(1)?,
+        AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1)?,
         clock.clone(),
     )?;
     let lease = AuthorityLease {
@@ -72,6 +73,9 @@ fn expires_while_waiting(boundary: Boundary) -> Result<(), Box<dyn std::error::E
         started_tx.send(())?;
         let entry = || attempted.store(true, Ordering::SeqCst);
         let result = match boundary {
+            Boundary::Verification => worker_verifier
+                .verify_use(&lease.lease_id, lease.revision, &lease.binding)
+                .map(|_| entry()),
             Boundary::Consumer => worker_verifier.with_verified_use(token, &lease.binding, entry),
             Boundary::Dispatch => {
                 worker_verifier.with_dispatch_boundary(token, &lease.binding, entry)
@@ -107,4 +111,10 @@ fn consumer_entry_rechecks_time_after_waiting_for_owner_fence()
 fn dispatch_entry_rechecks_time_after_waiting_for_owner_fence()
 -> Result<(), Box<dyn std::error::Error>> {
     expires_while_waiting(Boundary::Dispatch)
+}
+
+#[test]
+fn verification_rechecks_time_after_waiting_for_owner_fence()
+-> Result<(), Box<dyn std::error::Error>> {
+    expires_while_waiting(Boundary::Verification)
 }

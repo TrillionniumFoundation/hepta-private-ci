@@ -16,8 +16,10 @@ use serde::Serialize;
 use crate::ProcessIdentity;
 use crate::SupervisorError;
 
+#[cfg(any(not(unix), test))]
 #[path = "lease_removal.rs"]
 mod removal;
+#[cfg(not(unix))]
 pub(crate) use removal::ProcessLeaseRemoval;
 
 pub(crate) const PROCESS_LEASE_SCHEMA_VERSION: u32 = 2;

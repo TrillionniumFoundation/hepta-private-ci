@@ -1,0 +1,61 @@
+{
+  "child_cpu_seconds": 54.520452,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-u",
+    "/workspace/scratch/f14e5a18275d/r18_gate/qualify.py",
+    "--fast",
+    "/workspace/scratch/f14e5a18275d/r17_fast",
+    "--direct",
+    "/workspace/scratch/f14e5a18275d/r17_direct",
+    "--output",
+    "/workspace/scratch/f14e5a18275d/r18_gate/qualification_results/artifacts"
+  ],
+  "exit_code": 0,
+  "files": {
+    "artifacts/DIRECT256.npz": {
+      "bytes": 18675,
+      "sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7"
+    },
+    "artifacts/DIRECT8.npz": {
+      "bytes": 18846,
+      "sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99"
+    },
+    "artifacts/RLS256.npz": {
+      "bytes": 18675,
+      "sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7"
+    },
+    "artifacts/RLS8.npz": {
+      "bytes": 18846,
+      "sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99"
+    },
+    "artifacts/fraction_results.json": {
+      "bytes": 493,
+      "sha256": "94285938821a514e892e43fe01c1778753a6c53f2a80ed6666cd7725e71cf704"
+    },
+    "artifacts/results.json": {
+      "bytes": 25317,
+      "sha256": "318975c03ca1825c5a390fcf0ab4f7a78966e2c0ecd123c1e546709e586af915"
+    },
+    "artifacts/synthetic_results.json": {
+      "bytes": 1690,
+      "sha256": "c7f6a72dfcc8decf0748ea922103c639b2c5c1964eb6e7e2928fcdad6fdece8d"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1219,
+      "sha256": "a289977fe917c788d6108312fa1533c88c6355de868c86a1c73303a1373e9695"
+    }
+  },
+  "no_performance_claim": true,
+  "parent_observed_cpu_ns": 127028627,
+  "schema": "r18-gate-qualification-execution-v1",
+  "scope": "Complete qualification child CPU/wall including validation, shadow original decisions, rebuild checks and output writes; parent manifest finalization is outside the reported child.",
+  "source_manifest_sha256": "8f1237c32404e76726b672715e160d778829e38e5f3a88384ff12bd0026649c3",
+  "timed_out": false,
+  "timeout_seconds": 550,
+  "wall_ns": 55978157372
+}

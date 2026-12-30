@@ -7,9 +7,19 @@ print_failed_bazel_action_summary=0
 remote_download_toplevel=0
 windows_msvc_host_platform=0
 windows_cross_compile=0
+configured_query=0
+local_default_config=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --configured-query)
+      configured_query=1
+      shift
+      ;;
+    --local-default-config)
+      local_default_config=1
+      shift
+      ;;
     --print-failed-test-logs)
       print_failed_bazel_test_logs=1
       shift
@@ -104,9 +114,47 @@ if [[ "${GITHUB_REPOSITORY:-}" == TrillionniumFoundation/hepta-private-ci &&
   ci_config="${ci_config}-native"
 fi
 
+if [[ $local_default_config -eq 1 ]]; then
+  if [[ $configured_query -ne 1 || -n "${RUNNER_OS:-}" || $windows_cross_compile -eq 1 || $windows_msvc_host_platform -eq 1 ]]; then
+    echo "Local default config requires a configured query outside CI." >&2
+    exit 1
+  fi
+  ci_config=""
+fi
+
 print_bazel_test_log_tails() {
   local console_log="$1"
   local testlogs_dir
+
+  local retained_targets=""
+  if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" && "${bazel_args[0]}" == "test" ]]; then
+    if ! retained_targets="$(
+      collector_script="$(dirname "${BASH_SOURCE[0]}")/collect_bazel_failed_test_logs.py"
+      collector_console="$console_log"
+      if [[ "${RUNNER_OS:-}" == "Windows" ]] && command -v cygpath >/dev/null 2>&1; then
+        collector_script="$(cygpath -w "$collector_script")" || exit 1
+        collector_console="$(cygpath -w "$collector_console")" || exit 1
+      fi
+      MSYS2_ARG_CONV_EXCL='*' python3 "$collector_script" \
+        --retention-console "$collector_console" --list-retention-targets
+    )"; then
+      echo "::warning::Selected-target-log selection failed; preserving Bazel exit status." >&2
+    fi
+  fi
+
+  local failed_targets=()
+  while IFS= read -r target; do
+    failed_targets+=("$target")
+  done < <(
+    sed -nE 's#^(FAIL|TIMEOUT): (//[^[:space:]]+).*#\2#p;
+        s#^ERROR: .* Testing (//[^[:space:]]+) failed:.*#\1#p;
+        s#^[[:space:]]*(//[^[:space:]]+)[[:space:]]+(\(cached\)[[:space:]]+)?(FAILED|TIMEOUT)([[:space:]].*)?$#\1#p' "$console_log" | sort -u
+  )
+
+  if [[ ${#failed_targets[@]} -eq 0 && -z "$retained_targets" ]]; then
+    echo "No failed Bazel test targets were found in console output."
+    return
+  fi
 
   local -a bazel_info_args=(info)
   # The shared Python wrapper resolves authenticated and keyless configs.
@@ -116,8 +164,12 @@ print_bazel_test_log_tails() {
   # Only pass flags that affect Bazel's output-root selection or repository
   # lookup. Test/build-only flags such as execution logs or remote download
   # mode can make `bazel info` fail, which would hide the real test log path.
+  local -a bazel_log_lookup_args=("${bazel_args[@]}")
+  if (( ${#post_config_bazel_args[@]} > 0 )); then
+    bazel_log_lookup_args+=("${post_config_bazel_args[@]}")
+  fi
   local copy_next=0
-  for arg in "${bazel_args[@]}" "${post_config_bazel_args[@]}"; do
+  for arg in "${bazel_log_lookup_args[@]}"; do
     if [[ $copy_next -eq 1 ]]; then
       bazel_info_args+=("$arg")
       copy_next=0
@@ -139,58 +191,92 @@ print_bazel_test_log_tails() {
     "${bazel_info_args[@]}" \
     bazel-testlogs 2>/dev/null || echo bazel-testlogs)"
 
-  local failed_targets=()
-  while IFS= read -r target; do
-    failed_targets+=("$target")
-  done < <(
-    sed -nE 's#^(FAIL|TIMEOUT): (//[^[:space:]]+).*#\2#p;
-        s#^ERROR: .* Testing (//[^[:space:]]+) failed:.*#\1#p;
-        s#^[[:space:]]*(//[^[:space:]]+)[[:space:]]+(\(cached\)[[:space:]]+)?(FAILED|TIMEOUT)([[:space:]].*)?$#\1#p' "$console_log" | sort -u
-  )
+  if (( ${#failed_targets[@]} > 0 )); then
+    for target in "${failed_targets[@]}"; do
+      local rel_path="${target#//}"
+      rel_path="${rel_path/://}"
+      local test_log="${testlogs_dir}/${rel_path}/test.log"
+      local reported_test_log
+      reported_test_log="$(awk -v target="$target" '
+        {
+          path_line = $0
+          gsub(/\\/, "/", path_line)
+        }
+        ($1 == "FAIL:" || $1 == "TIMEOUT:") && $2 == target &&
+          match(path_line, / [(]see .*\/test[.]log[)]/) {
+            print substr($0, RSTART + 6, RLENGTH - 7)
+            exit
+        }
+        summary && path_line ~ /^[[:space:]]+[^[:space:]].*\/test[.]log[[:space:]]*$/ {
+          sub(/^[[:space:]]+/, "")
+          sub(/[[:space:]]+$/, "")
+          print
+          exit
+        }
+        { summary = $1 == target && ($2 == "FAILED" || $2 == "TIMEOUT" ||
+                      ($2 == "(cached)" && ($3 == "FAILED" || $3 == "TIMEOUT"))) }
+      ' "$console_log")"
+      reported_test_log="${reported_test_log//\\//}"
+      case "$reported_test_log" in
+        *"/../"* | *"/./"*) ;;
+        *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
+      esac
 
-  if [[ ${#failed_targets[@]} -eq 0 ]]; then
-    echo "No failed Bazel test targets were found in console output."
-    return
+      echo "::group::Bazel test log tail for ${target}"
+      if [[ -f "$test_log" ]]; then
+        tail -n 200 "$test_log"
+      else
+        echo "Missing test log: $test_log"
+      fi
+      echo "::endgroup::"
+    done
   fi
 
-  for target in "${failed_targets[@]}"; do
-    local rel_path="${target#//}"
-    rel_path="${rel_path/://}"
-    local test_log="${testlogs_dir}/${rel_path}/test.log"
-    local reported_test_log
-    reported_test_log="$(awk -v target="$target" '
-      {
-        path_line = $0
-        gsub(/\\/, "/", path_line)
-      }
-      ($1 == "FAIL:" || $1 == "TIMEOUT:") && $2 == target &&
-        match(path_line, / [(]see .*\/test[.]log[)]/) {
-          print substr($0, RSTART + 6, RLENGTH - 7)
-          exit
-      }
-      summary && path_line ~ /^[[:space:]]+[^[:space:]].*\/test[.]log[[:space:]]*$/ {
-        sub(/^[[:space:]]+/, "")
-        sub(/[[:space:]]+$/, "")
-        print
-        exit
-      }
-      { summary = $1 == target && ($2 == "FAILED" || $2 == "TIMEOUT" ||
-                    ($2 == "(cached)" && ($3 == "FAILED" || $3 == "TIMEOUT"))) }
-    ' "$console_log")"
-    reported_test_log="${reported_test_log//\\//}"
-    case "$reported_test_log" in
-      *"/../"* | *"/./"*) ;;
-      *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
-    esac
-
-    echo "::group::Bazel test log tail for ${target}"
-    if [[ -f "$test_log" ]]; then
-      tail -n 200 "$test_log"
-    else
-      echo "Missing test log: $test_log"
+  # Preserve complete existing shard/attempt logs in the already-uploaded
+  # compact-log directory. Collection must never replace Bazel's exit status.
+  if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" && ${#failed_targets[@]} -gt 0 ]]; then
+    if ! (
+      collector_script="$(dirname "${BASH_SOURCE[0]}")/collect_bazel_failed_test_logs.py"
+      collector_testlogs="$testlogs_dir"
+      collector_output="$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+      if [[ "${RUNNER_OS:-}" == "Windows" ]] && command -v cygpath >/dev/null 2>&1; then
+        collector_script="$(cygpath -w "$collector_script")" || exit 1
+        collector_testlogs="$(cygpath -w "$collector_testlogs")" || exit 1
+        collector_output="$(cygpath -w "$collector_output")" || exit 1
+      fi
+      printf '%s\n' "${failed_targets[@]}" \
+        | MSYS2_ARG_CONV_EXCL='*' python3 "$collector_script" \
+          --testlogs-dir "$collector_testlogs" --output-dir "$collector_output"
+    ); then
+      echo "::warning::Failed-test-log collection was incomplete; preserving Bazel exit status." >&2
     fi
-    echo "::endgroup::"
-  done
+  fi
+  # The same original invocation may pass while its acceptance evidence is
+  # missing. Retain only console-reported allowlisted targets, without rerunning.
+  if [[ -n "$retained_targets" ]]; then
+    if ! (
+      collector_script="$(dirname "${BASH_SOURCE[0]}")/collect_bazel_failed_test_logs.py"
+      collector_testlogs="$testlogs_dir"
+      collector_output="$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+      collector_console="$console_log"
+      collector_arguments="$(mktemp)"
+      trap 'rm -f "$collector_arguments"' EXIT
+      printf '%s\0' "${bazel_run_args[@]}" -- "${bazel_targets[@]}" > "$collector_arguments"
+      collector_native_arguments="$collector_arguments"
+      if [[ "${RUNNER_OS:-}" == "Windows" ]] && command -v cygpath >/dev/null 2>&1; then
+        collector_script="$(cygpath -w "$collector_script")" || exit 1
+        collector_testlogs="$(cygpath -w "$collector_testlogs")" || exit 1
+        collector_output="$(cygpath -w "$collector_output")" || exit 1
+        collector_console="$(cygpath -w "$collector_console")" || exit 1
+        collector_native_arguments="$(cygpath -w "$collector_arguments")" || exit 1
+      fi
+      MSYS2_ARG_CONV_EXCL='*' python3 "$collector_script" \
+        --testlogs-dir "$collector_testlogs" --output-dir "$collector_output" \
+        --retention-console "$collector_console" --invocation-args-file "$collector_native_arguments"
+    ); then
+      echo "::warning::Selected-target-log collection was incomplete; preserving Bazel exit status." >&2
+    fi
+  fi
 }
 
 print_bazel_action_failure_summary() {
@@ -297,16 +383,56 @@ for arg in "$@"; do
   fi
 done
 
-if [[ ${#bazel_args[@]} -eq 0 || ${#bazel_targets[@]} -eq 0 ]]; then
+if [[ ${#bazel_args[@]} -eq 0 ]]; then
+  echo "Expected Bazel args and targets separated by --" >&2
+  exit 1
+fi
+
+if [[ $configured_query -eq 1 && "${bazel_args[0]}" != "cquery" ]]; then
+  echo "Configured query output mode requires cquery." >&2
+  exit 1
+fi
+
+configured_query_file=0
+if [[ $configured_query -eq 1 ]]; then
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --query_file=?*) configured_query_file=1 ;;
+    esac
+  done
+fi
+if [[ ${#bazel_targets[@]} -eq 0 && $configured_query_file -eq 0 ]]; then
   echo "Expected Bazel args and targets separated by --" >&2
   exit 1
 fi
 
 post_config_bazel_args=()
+if [[ "${RUNNER_OS:-}" == "Linux" ]]; then
+  # ci-linux supplies a GNU default target. Repeat the caller's explicit
+  # platform after that config so keyed and keyless Linux builds agree.
+  # Leave host/exec platforms and all other caller/config ordering unchanged.
+  copy_next_platform=0
+  for arg in "${bazel_args[@]}"; do
+    if [[ $copy_next_platform -eq 1 ]]; then
+      post_config_bazel_args+=("$arg")
+      copy_next_platform=0
+      continue
+    fi
+    case "$arg" in
+      --platforms)
+        post_config_bazel_args+=("$arg")
+        copy_next_platform=1
+        ;;
+      --platforms=*)
+        post_config_bazel_args+=("$arg")
+        ;;
+    esac
+  done
+fi
 if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; then
   has_host_platform_override=0
   for arg in "${bazel_args[@]}"; do
-    if [[ "$arg" == --host_platform=* ]]; then
+    if [[ "$arg" == --host_platform || "$arg" == --host_platform=* ]]; then
       has_host_platform_override=1
       break
     fi
@@ -469,17 +595,44 @@ bazel_run_args=(
   "${bazel_args[@]}"
 )
 if [[ "$ci_config" == *-native && -n "${BUILDBUDDY_API_KEY:-}" ]]; then
-  echo "Using native Bazel execution with BuildBuddy caching."
+  configuration_message="Using native Bazel execution with BuildBuddy caching."
 elif [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
-  echo "BuildBuddy API key is available; using remote Bazel configuration."
+  configuration_message="BuildBuddy API key is available; using remote Bazel configuration."
 else
-  echo "BuildBuddy API key is not available; using local Bazel configuration."
+  configuration_message="BuildBuddy API key is not available; using local Bazel configuration."
+fi
+# Keep machine query output separate from wrapper and Bazel diagnostics.
+if [[ $configured_query -eq 1 ]]; then
+  printf '%s\n' "$configuration_message" >&2
+else
+  printf '%s\n' "$configuration_message"
 fi
 # Preserve cross intent until the shared wrapper can choose a coherent local
 # GNU LLVM fallback. Do not replace it with an MSVC host in this shell layer.
-bazel_run_args+=("--config=${ci_config}")
+if [[ -n "$ci_config" ]]; then
+  bazel_run_args+=("--config=${ci_config}")
+fi
 if (( ${#post_config_bazel_args[@]} > 0 )); then
   bazel_run_args+=("${post_config_bazel_args[@]}")
+fi
+# cquery must finish successfully before its label records are observable. Do
+# not merge stderr into these records or emit a prefix from a failed query.
+if [[ $configured_query -eq 1 ]]; then
+  configured_query_args=("${bazel_run_args[@]}")
+  if (( ${#bazel_targets[@]} > 0 )); then
+    configured_query_args+=(-- "${bazel_targets[@]}")
+  fi
+  set +e
+  run_bazel_with_startup_args \
+    --noexperimental_remote_repo_contents_cache \
+    "${configured_query_args[@]}" > "$bazel_console_log"
+  bazel_status=$?
+  set -e
+  if [[ $bazel_status -ne 0 ]]; then
+    exit "$bazel_status"
+  fi
+  cat "$bazel_console_log"
+  exit 0
 fi
 set +e
 # Work around Bazel 9 remote repo contents cache / overlay materialization
@@ -492,15 +645,36 @@ run_bazel_with_startup_args \
   -- \
   "${bazel_targets[@]}" \
   2>&1 | tee "$bazel_console_log"
-bazel_status=${PIPESTATUS[0]}
+bazel_pipeline_status=("${PIPESTATUS[@]}")
+bazel_status=${bazel_pipeline_status[0]}
+bazel_console_status=${bazel_pipeline_status[1]}
 set -e
 
-if [[ ${bazel_status:-0} -ne 0 ]]; then
-  if [[ $print_failed_bazel_action_summary -eq 1 ]]; then
-    print_bazel_action_failure_summary "$bazel_console_log"
-  fi
-  if [[ $print_failed_bazel_test_logs -eq 1 ]]; then
-    print_bazel_test_log_tails "$bazel_console_log"
-  fi
-  exit "$bazel_status"
+# The Bazel result is primary. A failed capture must not turn a successful
+# command into complete evidence, or replace an already failed Bazel result.
+if [[ $bazel_status -eq 0 && $bazel_console_status -ne 0 ]]; then
+  bazel_status=$bazel_console_status
 fi
+
+if [[ ${bazel_status:-0} -ne 0 && $print_failed_bazel_action_summary -eq 1 ]]; then
+  set +e
+  (set -e; print_bazel_action_failure_summary "$bazel_console_log")
+  bazel_diagnostic_status=$?
+  set -e
+  if [[ $bazel_diagnostic_status -ne 0 ]]; then
+    echo "Bazel action diagnostics failed; preserving exit $bazel_status." >&2
+  fi
+fi
+if [[ $print_failed_bazel_test_logs -eq 1 ]] && {
+  [[ ${bazel_status:-0} -ne 0 ]] ||
+    [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" && "${bazel_args[0]}" == "test" ]]
+}; then
+  set +e
+  (set -e; print_bazel_test_log_tails "$bazel_console_log")
+  bazel_diagnostic_status=$?
+  set -e
+  if [[ $bazel_diagnostic_status -ne 0 ]]; then
+    echo "Bazel test diagnostics failed; preserving exit $bazel_status." >&2
+  fi
+fi
+exit "$bazel_status"

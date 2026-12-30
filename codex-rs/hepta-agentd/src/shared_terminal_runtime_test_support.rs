@@ -1,4 +1,6 @@
 //! Synthetic test credentials, actual durable owners and Fleet/Memory stores.
+#[cfg(not(windows))]
+use std::fs::File;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -8,6 +10,7 @@ use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
+use codex_hepta_learning_ledger::LedgerWitnessStore;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_paths::HeptaFleetRoot;
@@ -25,14 +28,26 @@ use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
-#[path = "native_terminal_owners_test_support.rs"]
-mod owners;
-pub(crate) use owners::WitnessMode;
+use crate::native_terminal_owners_test_support as owners;
 pub(crate) use owners::digest;
+
+#[cfg(windows)]
+#[path = "witness_failure_test_support.rs"]
+mod witness_failure;
+
+pub(crate) enum WitnessMode {
+    Writable,
+    // Preserve the existing fixture selector. Unix recovers a read-only handle;
+    // Windows injects the post-initialization witness length fault below.
+    ReadOnly,
+}
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(super) struct Signing(
+    owners::Signing,
+    #[cfg(windows)] Option<witness_failure::WitnessTailFault>,
+);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -42,6 +57,15 @@ impl std::ops::Deref for Signing {
 }
 
 impl Signing {
+    #[cfg(windows)]
+    pub(super) fn remove_injected_witness_tail(&self) {
+        self.1
+            .as_ref()
+            .expect("witness fault was armed")
+            .remove_injected_tail()
+            .expect("remove only the injected witness byte");
+    }
+
     pub fn sign(
         &self,
         role: codex_hepta_learning_ledger::LearningEvidenceRoleV1,
@@ -82,11 +106,44 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(path, mode, now).expect("fixture learning owner");
-    (
-        Arc::new(IntuitionPolicyLearningSink::new(writer)),
-        Signing(signing),
-    )
+    #[cfg(windows)]
+    let mut witness_fault = None;
+    let (writer, signing) = match mode {
+        WitnessMode::Writable => owners::learning(path, |witness, _binding| Ok(witness), now),
+        WitnessMode::ReadOnly => owners::learning_with_witness_file(
+            path,
+            |witness_file, binding| {
+                #[cfg(windows)]
+                {
+                    let writable = LedgerWitnessStore::create(witness_file.try_clone()?, binding)?;
+                    witness_fault = Some(witness_failure::WitnessTailFault::capture(witness_file)?);
+                    Ok(writable)
+                }
+                #[cfg(not(windows))]
+                {
+                    let writable = LedgerWitnessStore::create(witness_file, binding)?;
+                    drop(writable);
+                    Ok(LedgerWitnessStore::recover(
+                        File::open(path.join("witness"))?,
+                        binding,
+                    )?)
+                }
+            },
+            now,
+        ),
+    }
+    .expect("fixture learning owner");
+    #[cfg(windows)]
+    if let Some(fault) = &witness_fault {
+        fault
+            .arm()
+            .expect("arm witness tail fault after owner initialization");
+    }
+    #[cfg(windows)]
+    let signing = Signing(signing, witness_fault);
+    #[cfg(not(windows))]
+    let signing = Signing(signing);
+    (Arc::new(IntuitionPolicyLearningSink::new(writer)), signing)
 }
 
 pub(crate) struct Fixture {
@@ -94,9 +151,10 @@ pub(crate) struct Fixture {
     pub registry: FleetRegistry,
     pub identity: AgentdIdentity,
     pub config: AgentdConfig,
+    pub artifact_config: codex_hepta_learning_artifacts::LearningArtifactOwnerServiceConfigV1,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
-    pub signing: Signing,
+    pub(super) signing: Signing,
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub cancellation: CancellationToken,
@@ -109,6 +167,17 @@ impl Fixture {
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
+        #[cfg(windows)]
+        {
+            // The unregistered source owner starts below this host-owned parent.
+            // Create the fixture parents privately before Fleet initializes them;
+            // existing ownership or ACLs are never repaired.
+            let _fleet = codex_utils_path::create_private_state_directory(&fleet_path)
+                .expect("private fixture fleet");
+            let _agents =
+                codex_utils_path::create_private_state_directory(fleet.layout().agents_root())
+                    .expect("private fixture agent parent");
+        }
         let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
@@ -124,12 +193,16 @@ impl Fixture {
             )
             .expect("register");
         registry
-            .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 0,
+                AgentLifecycle::Starting,
+            )
             .expect("starting");
         let config = AgentdConfig::load(
             fleet_path,
             agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -137,12 +210,12 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
-        let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
+        let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = learning(&canonical.join("learning"), mode, now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
-            policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)
+            policy_generation: codex_hepta_intuition::PolicyGeneration::new(/*value*/ 1)
                 .expect("policy generation"),
             objective_class_digest: digest("native-objective-class"),
             model_artifact_digest: digest("native-model"),
@@ -155,7 +228,7 @@ impl Fixture {
         let host = Arc::new(
             AgentdIntuitionPolicyHostV1::new_product(
                 agent_id.clone(),
-                1,
+                /*spawn_generation*/ 1,
                 Arc::clone(&signing.verifier),
                 pins,
                 Arc::clone(&learning),
@@ -184,13 +257,19 @@ impl Fixture {
             agent_id,
         )
         .expect("Replay host");
+        let artifact_config = owners::new_artifact_config(&canonical.join("artifacts"), now)
+            .expect("artifact config");
+        let artifacts = codex_hepta_learning_artifacts::LearningArtifactOwnerService::open(
+            artifact_config.clone(),
+        )
+        .expect("fixture artifact owner");
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             replay,
             Arc::clone(&learning),
-            artifact_owner(&canonical.join("artifacts"), now),
-            1,
+            artifacts,
+            /*capacity*/ 1,
         )
         .expect("native bootstrap");
         let mut config = config
@@ -203,7 +282,12 @@ impl Fixture {
             .expect("one owner transfer");
         assert!(config.take_shared_terminal_runtime().is_none());
         let state = Arc::new(
-            AgentdState::new(identity.clone(), registry.clone(), 16).expect("actual Agentd state"),
+            AgentdState::new(
+                identity.clone(),
+                registry.clone(),
+                /*event_capacity*/ 16,
+            )
+            .expect("actual Agentd state"),
         );
         state
             .intuition_policy
@@ -217,7 +301,11 @@ impl Fixture {
             .mark_runtime_prerequisites_ready()
             .expect("runtime stores and revocation baseline");
         registry
-            .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
+            .compare_and_transition(
+                &identity.agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Running,
+            )
             .expect("running");
         state.refresh_generation().expect("current generation");
         Self {
@@ -225,6 +313,7 @@ impl Fixture {
             registry,
             identity,
             config,
+            artifact_config,
             state,
             learning,
             signing,

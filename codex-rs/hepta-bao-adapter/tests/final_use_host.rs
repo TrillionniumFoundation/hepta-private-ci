@@ -254,13 +254,14 @@ mod unix {
     #[tokio::test]
     async fn feed_expiry_during_provider_io_denies_final_consumer_entry() {
         const SECRET: &str = "registered-secret";
-        let clock = Arc::new(ManualClock::new(10_000));
+        let clock = Arc::new(ManualClock::new(/*now_unix_ms*/ 10_000));
         let advance_clock = Arc::clone(&clock);
         let body = serde_json::json!({"data":{"data":{"value":SECRET},"metadata":{"version":1}}})
             .to_string();
-        let (endpoint, ca, task) = delayed_server(body, move || advance_clock.set(11_000))
-            .await
-            .unwrap();
+        let (endpoint, ca, task) =
+            delayed_server(body, move || advance_clock.set(/*now_unix_ms*/ 11_000))
+                .await
+                .unwrap();
         let client = BaoClient::new(
             &endpoint,
             ca.as_bytes(),
@@ -351,8 +352,8 @@ mod unix {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            9_500,
-            10_500,
+            /*issued_at_unix_ms*/ 9_500,
+            /*expires_at_unix_ms*/ 10_500,
         );
         let update = SignedFinalUseRevocationUpdate {
             signature: distributor

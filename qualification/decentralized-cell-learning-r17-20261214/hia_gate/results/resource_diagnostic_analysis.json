@@ -1,0 +1,103 @@
+{
+  "all_input_machine_refinement_established": false,
+  "artifact_identities": [
+    {
+      "artifact_sha256": "7f91924c4d4b069a7017c8aa0e0b85147e48b0f6d0532e9f1c3a2b9f6929ac91",
+      "bytes": 20049,
+      "mirror_sha256": "7f91924c4d4b069a7017c8aa0e0b85147e48b0f6d0532e9f1c3a2b9f6929ac91",
+      "path": "results/workload.json",
+      "removed_exactly_one_mirror_lf": false
+    },
+    {
+      "artifact_sha256": "e609fa3367c91f190e0722b718fd33b0bf098f544d6c07ed68486d7c3db2c51e",
+      "bytes": 1921,
+      "mirror_sha256": "5afcd5502a08a69cdccd1610d0a3bc0c45156bf78e113ac0b9bfa9ecfc549fe8",
+      "path": "results/native_measurements.json",
+      "removed_exactly_one_mirror_lf": true
+    },
+    {
+      "artifact_sha256": "4baf71f8a87adeabd5d971216ee323268c5f59f0f68a88aec4b9e56f64a3a31e",
+      "bytes": 424435,
+      "mirror_sha256": "4baf71f8a87adeabd5d971216ee323268c5f59f0f68a88aec4b9e56f64a3a31e",
+      "path": "results/native_measurements_memory256.json",
+      "removed_exactly_one_mirror_lf": false
+    },
+    {
+      "artifact_sha256": "4fb072d41ef6c106acc406de53c2785ca51dc0558a094ba42e9fce62dcc39f87",
+      "bytes": 135702,
+      "mirror_sha256": "4fb072d41ef6c106acc406de53c2785ca51dc0558a094ba42e9fce62dcc39f87",
+      "path": "execution_receipts.json",
+      "removed_exactly_one_mirror_lf": false
+    },
+    {
+      "artifact_sha256": "b72968f9501e197545791589e2a3470f3b725f511560238eec97bc53e283c552",
+      "bytes": 41168,
+      "mirror_sha256": "b72968f9501e197545791589e2a3470f3b725f511560238eec97bc53e283c552",
+      "path": "resource_diagnostic_receipts.json",
+      "removed_exactly_one_mirror_lf": false
+    }
+  ],
+  "context_memory_bytes": {
+    "diagnostic": 268435456,
+    "original": 67108864
+  },
+  "cost_scope": "Native call and child wall measurements are recorded, not a complete financial or optimization comparison; immutable full-ledger references are retained.",
+  "diagnostic": {
+    "accepted": 21,
+    "adopted": false,
+    "case_track_checks": 512,
+    "child_aggregate_mismatches": 0,
+    "claimed_speedup": null,
+    "distinct_cases": 128,
+    "observed_native_calls": 256,
+    "outcome": "unchanged",
+    "output_mismatches": 0,
+    "reference_wall_ns": 2166226736,
+    "refused": 107,
+    "totals": {
+      "baseline": {
+        "ctypes_calls_ns": 728589,
+        "measured_calls": 128,
+        "native_child_wall_ns": 144075727,
+        "reference_child_wall_ns": 1054231586
+      },
+      "candidate": {
+        "ctypes_calls_ns": 752954,
+        "measured_calls": 128,
+        "native_child_wall_ns": 134086321,
+        "reference_child_wall_ns": 1110328401
+      }
+    },
+    "tracks_checked": 4
+  },
+  "full_cost_ledger_refs": {
+    "diagnostic": {
+      "id": "a-1bbcb93e48944598be52f08774360027",
+      "sha256": "6ec93daba085390313a1a0c8d89ef91a33f1eab9e0feb6f7c7d607d36c520d87",
+      "uri": "hia://artifacts/e68559b73ea44b6f91110d3ca381569d"
+    },
+    "original": {
+      "id": "a-3210b597ae0a4d27a5cbdc72cbfe7d09",
+      "sha256": "538030c75a1a3b0ff9a5f546319659935c8a4761cc045adce215ade82ada5c7e",
+      "uri": "hia://artifacts/6092c126bdf144f6ad9a7e96d831356e"
+    }
+  },
+  "original": {
+    "completed_cases": 0,
+    "exact_failure_cause_proved": false,
+    "native_execution_observed": false,
+    "outcome": "incorrect",
+    "reference_returncode": 1,
+    "reference_status": "faulted",
+    "stderr_bytes_available": false,
+    "stderr_sha256": "1efa2021ec7f25abf51aa3d26af908d147a9090dfbc48f0be36cb2b197448702"
+  },
+  "proof_statuses": {
+    "core_admission": "proved",
+    "encoding_check": "proved",
+    "independent_lowering_refinement": "unsupported"
+  },
+  "same_binary_and_workload": true,
+  "schema": "r17-hia-resource-diagnostic-independent-analysis-v1",
+  "scope": "Independent exact-integer comparison of all frozen finite observations; no new experiment, proof-profile expansion, hardware-safety theorem or cross-cell data authentication."
+}

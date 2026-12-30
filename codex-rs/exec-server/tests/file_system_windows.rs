@@ -28,8 +28,8 @@ use tokio::time::timeout;
 use uuid::Uuid;
 
 use crate::support::FileSystemImplementation;
+use crate::support::assert_windows_isolation_refusal;
 use crate::support::create_file_system_context;
-use crate::support::is_unsupported_restricted_token_host;
 use crate::support::lock_elevated_sandbox_test_accounts;
 use crate::support::workspace_write_sandbox;
 
@@ -224,10 +224,11 @@ async fn file_system_operations_can_reject_junctions_in_any_path_component(
         .file_system
         .read_file(&uri(&existing)?, no_follow_read, Some(&sandbox))
         .await;
-    if is_unsupported_restricted_token_host(&read_result) {
-        return Ok(());
+    if assert_windows_isolation_refusal(&read_result, true) {
+        assert_eq!(std::fs::read(&existing)?, b"unchanged");
+    } else {
+        assert_eq!(read_result?, b"unchanged");
     }
-    assert_eq!(read_result?, b"unchanged");
     assert!(
         context
             .file_system
@@ -345,6 +346,7 @@ async fn file_system_no_follow_operations_reject_named_pipes(
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn file_system_remote_fs_helper_respects_windows_sandbox_write_policy() -> Result<()> {
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(FileSystemImplementation::Remote).await?;
     let file_system = context.file_system;
     let tmp = tempfile::TempDir::new()?;
@@ -352,7 +354,7 @@ async fn file_system_remote_fs_helper_respects_windows_sandbox_write_policy() ->
     std::fs::create_dir_all(&readonly_dir)?;
 
     let mut sandbox = read_only_sandbox_for_cwd(readonly_dir.clone())?;
-    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
     sandbox.windows_sandbox_private_desktop = true;
 
     let readable_file = readonly_dir.join("readable.txt");
@@ -364,24 +366,23 @@ async fn file_system_remote_fs_helper_respects_windows_sandbox_write_policy() ->
             Some(&sandbox),
         )
         .await;
-    // Some local Windows hosts cannot create restricted tokens. Reaching that
-    // error still proves the remote fs helper went through the Windows sandbox
-    // launcher; before the wrapper fix this read would have run unsandboxed.
-    if is_unsupported_restricted_token_host(&read_result) {
-        return Ok(());
+    if assert_windows_isolation_refusal(&read_result, true) {
+        assert_eq!(std::fs::read(&readable_file)?, b"readable");
+    } else {
+        assert_eq!(read_result?, b"readable");
     }
-    assert_eq!(read_result?, b"readable");
 
     let blocked_file = readonly_dir.join("blocked.txt");
-    let error = file_system
+    let write_result = file_system
         .write_file(
             &PathUri::from_host_native_path(&blocked_file)?,
             b"blocked".to_vec(),
             WriteFileOptions::default(),
             Some(&sandbox),
         )
-        .await
-        .expect_err("write outside the sandbox should fail");
+        .await;
+    assert_windows_isolation_refusal(&write_result, true);
+    let error = write_result.expect_err("write outside the sandbox should fail");
     assert!(
         !blocked_file.exists(),
         "sandboxed fs helper must not create blocked file after error: {error}"

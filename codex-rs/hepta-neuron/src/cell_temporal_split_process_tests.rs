@@ -101,8 +101,13 @@ fn observe_owner(
             .into_iter()
             .map(|checkpoint| format!("{checkpoint:?}"))
             .collect(),
-        journal_digest: *Digest32::of_bytes(&checked(fs::read(root.join("children")))).as_array(),
-        witness_digest: *Digest32::of_bytes(&checked(fs::read(root.join("witness")))).as_array(),
+        journal_digest: *Digest32::of_bytes(&held_journal_bytes(owner, &root.join("children")))
+            .as_array(),
+        witness_digest: *Digest32::of_bytes(&held_witness_bytes(
+            &mut owner.witness,
+            &root.join("witness"),
+        ))
+        .as_array(),
     }
 }
 
@@ -133,8 +138,16 @@ fn producer(root: &Path) {
             .collect(),
         complete_history: None,
         historical_checkpoints: Vec::new(),
-        journal_digest: *Digest32::of_bytes(&checked(fs::read(root.join("children")))).as_array(),
-        witness_digest: *Digest32::of_bytes(&checked(fs::read(root.join("witness")))).as_array(),
+        journal_digest: *Digest32::of_bytes(&held_journal_bytes(
+            run.journal_for_split_tests(),
+            &root.join("children"),
+        ))
+        .as_array(),
+        witness_digest: *Digest32::of_bytes(&held_witness_bytes(
+            &mut run.journal_for_split_tests().witness,
+            &root.join("witness"),
+        ))
+        .as_array(),
     };
     let encoder = RawEncoder::default();
     let mut model = Echo::default();

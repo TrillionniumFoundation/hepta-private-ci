@@ -1,0 +1,100 @@
+{
+  "schema": "hcsn-adaptive-field-kaggle-readiness-v1",
+  "readiness": {
+    "argv": [
+      "hepta-compute",
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "300",
+      "--json"
+    ],
+    "at": "2026-12-14T08:31:28.937129+00:00",
+    "exit_code": 0,
+    "result": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T08:31:27.281689+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T08:31:21.489111+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligible": true,
+              "remaining_seconds": 103795.57
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          },
+          {
+            "account": "sunfo",
+            "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T08:31:26.907170+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T08:31:21.489400+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          },
+          {
+            "account": "tomas",
+            "account_identity_sha256": "4c5172e4338ee225a4a654f1a6b60f49f9390be37e04680826f9017b727a7682",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T08:31:28.923633+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T08:31:21.489661+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 7.436,
+        "observed_at": "2026-12-14T08:31:28.924256+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    "stderr": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5a21cf001b69a065bc615c276e2f6be596f2610d3b600cf29bf7aa476629a029",
+    "step": "configured-colab-pool-evaluation"
+  },
+  "original_controller_log": {
+    "stdout_utf8": "{\"argv\": [\"hepta-compute\", \"evaluate\", \"--provider\", \"kaggle\", \"--accelerator\", \"T4\", \"--timeout\", \"300\", \"--json\"], \"at\": \"2026-12-14T08:31:28.937129+00:00\", \"exit_code\": 0, \"result\": {\"ok\": true, \"result\": {\"automatic_account_rotation\": false, \"candidates\": [{\"account\": \"qiqian\", \"account_identity_sha256\": \"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\", \"authenticated\": true, \"blockers\": [], \"completed_at\": \"2026-12-14T08:31:27.281689+00:00\", \"notebook_scope_ready\": false, \"observed_at\": \"2026-12-14T08:31:21.489111+00:00\", \"provider\": \"kaggle\", \"ready\": true, \"resource\": {\"accelerator\": \"T4\", \"eligible\": true, \"remaining_seconds\": 103795.57}, \"submission_ready\": true, \"submission_route\": \"SaveKernel.targetless-new-title.v1\"}, {\"account\": \"sunfo\", \"account_identity_sha256\": \"29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686\", \"authenticated\": true, \"blockers\": [], \"completed_at\": \"2026-12-14T08:31:26.907170+00:00\", \"notebook_scope_ready\": false, \"observed_at\": \"2026-12-14T08:31:21.489400+00:00\", \"provider\": \"kaggle\", \"ready\": true, \"resource\": {\"accelerator\": \"T4\", \"eligible\": true, \"remaining_seconds\": 108000.0}, \"submission_ready\": true, \"submission_route\": \"SaveKernel.targetless-new-title.v1\"}, {\"account\": \"tomas\", \"account_identity_sha256\": \"4c5172e4338ee225a4a654f1a6b60f49f9390be37e04680826f9017b727a7682\", \"authenticated\": true, \"blockers\": [], \"completed_at\": \"2026-12-14T08:31:28.923633+00:00\", \"notebook_scope_ready\": false, \"observed_at\": \"2026-12-14T08:31:21.489661+00:00\", \"provider\": \"kaggle\", \"ready\": true, \"resource\": {\"accelerator\": \"T4\", \"eligible\": true, \"remaining_seconds\": 108000.0}, \"submission_ready\": true, \"submission_route\": \"SaveKernel.targetless-new-title.v1\"}], \"elapsed_seconds\": 7.436, \"observed_at\": \"2026-12-14T08:31:28.924256+00:00\", \"quota_is_allocation_guarantee\": false, \"schema\": \"hepta-compute-evaluation-v1\"}}, \"stderr\": \"\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_sha256\": \"5a21cf001b69a065bc615c276e2f6be596f2610d3b600cf29bf7aa476629a029\", \"step\": \"configured-colab-pool-evaluation\"}\n",
+    "stdout_bytes": 2137,
+    "stdout_eof": true,
+    "stderr_utf8": "",
+    "stderr_eof": true
+  },
+  "source_file": "adaptive_field_kaggle_readiness.py",
+  "inherited_log_step_label": "configured-colab-pool-evaluation is an unchanged diagnostic label; argv and official result bind actual provider kaggle.",
+  "selected_account_alias": "qiqian",
+  "selection": "first explicitly eligible configured account, frozen in subsequent plan",
+  "no_scientific_acceptance_from_ready": true
+}

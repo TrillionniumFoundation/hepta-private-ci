@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.source-commit-publication-review.v1",
+  "status": "FIXED_WORKFLOW_TRIGGERS_REVIEWED",
+  "base_commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+  "source_commit": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "source_tree": "24f2908e10437d609917c2acd806db929e0f84f7",
+  "github_tree": "4d4a4726254d20a06394141a778913aa7e927bd3",
+  "workflow_files_fully_fetched_and_blob_verified": 73,
+  "push_events": [
+    {
+      "path": ".github/workflows/automation-taskflow-focused.yml",
+      "push": {
+        "branches": [
+          "work/automation-taskflow-durable-causal-chain"
+        ],
+        "paths": [
+          "codex-rs/hepta-automation/**",
+          "codex-rs/hepta-agentd/**",
+          "codex-rs/hepta-contracts/**",
+          "codex-rs/hepta-operations/**",
+          "codex-rs/hepta-types/**",
+          "codex-rs/Cargo.lock",
+          ".github/workflows/automation-taskflow-focused.yml"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "push": {
+        "branches": [
+          "main"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/postmerge-ci.yml",
+      "push": {
+        "branches": [
+          "main"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/python-sdk-release.yml",
+      "push": {
+        "tags": [
+          "python-v*"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/rust-ci-full.yml",
+      "push": {
+        "branches": [
+          "**full-ci**"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/rust-release-zsh.yml",
+      "push": {
+        "tags": [
+          "codex-zsh-v*.*.*"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/rust-release.yml",
+      "push": {
+        "tags": [
+          "rust-v*.*.*"
+        ]
+      },
+      "matches_named_branch": false
+    },
+    {
+      "path": ".github/workflows/rusty-v8-release.yml",
+      "push": {
+        "tags": [
+          "rusty-v8-v*.*.*"
+        ]
+      },
+      "matches_named_branch": false
+    }
+  ],
+  "create_event_workflows": 0,
+  "source_message_amended": false,
+  "source_commit_ref_published_separately": false,
+  "only_final_metadata_ref_created": true,
+  "metadata_message_requires_skip_ci": true,
+  "original_draft_sha256": "64706cf6c128a9d1d4da5bebf767841e399ba466da86fcfcf2e748d5b56dc623",
+  "revised_draft_sha256": "f493479e9e16bfc06f4115fe673e60de73b00913a23a46af586434c02d2d4ae2",
+  "external_ci_or_repository_webhooks_audited": false,
+  "github_actions_run_skipped_as_success_claimed": false,
+  "full_ci_qualified": false,
+  "reason": "The both-commits skip-ci requirement was local draft policy, not a repository instruction. Preserve the already tested raw source commit. Fixed-source push workflows do not select this new branch; no create-event workflow exists in the fixed Git tree. Only the final metadata ref is created, and its message retains skip-ci. External hooks and future default-branch changes are not ruled out."
+}

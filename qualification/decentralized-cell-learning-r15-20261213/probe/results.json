@@ -1,0 +1,150 @@
+{
+  "accepted": 1,
+  "all_slots": 720,
+  "boundaries": 28,
+  "edits": [
+    {
+      "changes": [
+        [
+          29,
+          65535,
+          30
+        ],
+        [
+          31,
+          65535,
+          30
+        ]
+      ],
+      "key": "ferry/sail",
+      "removed": [
+        [
+          "not-eq",
+          1,
+          0
+        ]
+      ],
+      "slots": [
+        [
+          "at-ferry",
+          0
+        ],
+        [
+          "at-ferry",
+          1
+        ],
+        [
+          "location",
+          0
+        ],
+        [
+          "location",
+          1
+        ],
+        [
+          "not-eq",
+          0,
+          1
+        ],
+        [
+          "not-eq",
+          1,
+          0
+        ]
+      ],
+      "source": [
+        "hia-asm.v1 hepta.hia.program.v6 learned_op",
+        "exports(propose)",
+        "fn propose(x:u32) -> (u32) effects() entry(entry)",
+        "block entry(x:u32)",
+        "  v0:u32 = const() {\"value\":29}",
+        "  v1:u32 = bit.and(x,v0)",
+        "  v2:bool = compare.eq(v1,v0)",
+        "  v3:u32 = const() {\"value\":62}",
+        "  v4:u32 = bit.and(x,v3)",
+        "  v5:u32 = const() {\"value\":2}",
+        "  v6:u32 = bit.or(v4,v5)",
+        "  v7:u32 = const() {\"value\":65535}",
+        "  v8:u32 = select(v2,v6,v7)",
+        "  v9:u32 = const() {\"value\":63}",
+        "  v10:bool = compare.le(x,v9)",
+        "  v11:u32 = select(v10,v8,v7)",
+        "  ret(v11)",
+        "end"
+      ]
+    }
+  ],
+  "probes": 54,
+  "summary": {
+    "blocks/pick-up": {
+      "count": 16,
+      "machine": "cbea370029480b68b35371469e5ce14fb32a1798a53f958ac8fffed103d6873e",
+      "q24": "62e7b778a5f22b76957632760fa50698d18d4c26d9fb907b07031d5f7684e79a"
+    },
+    "blocks/put-down": {
+      "count": 16,
+      "machine": "5427d1273b0e089ac654efa1d6a1de3277f229daa13119a9493780909c3a2d50",
+      "q24": "65ea23e4ec375c24ada33151a56faea8fd7050c69609db504667016e92255360"
+    },
+    "blocks/stack": {
+      "count": 32,
+      "machine": "efe41eb4428430e2f847b2e3aa4b9e71bddcba6ca1664b8b9a83e53431e37908",
+      "q24": "a01ea11b64a86ba8d8c9b5defdcb5cd19bc52a6033ef8f7be5ec8ba79a31d1bc"
+    },
+    "blocks/unstack": {
+      "count": 32,
+      "machine": "5e64ad8cb305be396742df4ed9ad6652940fb1f8fcea8c6ee625e92b11c55d96",
+      "q24": "d673777842f6fa1de57d8846a0235a0b7b8342765fe6f47599a090587c7a0463"
+    },
+    "ferry/board": {
+      "count": 64,
+      "machine": "2592b8b46bd56194f5c6cee6fc041e81c2c01a4db9369dffc286cb2ab232f8f9",
+      "q24": "f8744639712d7724dc854dd87aa0922878b0dc1a61bd42d5831b143afd584aaa"
+    },
+    "ferry/debark": {
+      "count": 64,
+      "machine": "928771056348523bd9bd7f462c1901f9b2f0b6d93f4a5ac3c6921bb11b666e62",
+      "q24": "73fa92a50ca65e10c4cfb07172366d6fa9a18c1030c472a351b5fe9dfc2a9325"
+    },
+    "ferry/sail": {
+      "count": 64,
+      "machine": "24b64ed1b89b16121fdb1c834621b85a607b52346613c162bb3bf14cb59d8486",
+      "q24": "59510eb17643070b315feb7b7cddba20a28225f48944ccdb7812201821b52c2c"
+    },
+    "gripper/drop": {
+      "count": 128,
+      "machine": "8dd1ea77565804c740f2b545395f4dd49f9ba38be9de4357a8577876f8be2408",
+      "q24": "ef91c57ee8eafe00c8d1788bd719862be35e6fa26563e8327b327bd33211eb94"
+    },
+    "gripper/move": {
+      "count": 16,
+      "machine": "4488e8a530460bd11a8b1fb239e48d7d7a56c204eedcb00f15c727e663afa53e",
+      "q24": "f9787cea483a14126b5456b8845acc33baa334c6bfb4000617e94dcaafce6e0d"
+    },
+    "gripper/pick": {
+      "count": 128,
+      "machine": "70352aaf2ffa2fdc3926905eef9c7d5f3bb0d68dcc20dbd9e6751f429bf0ecdd",
+      "q24": "0f1b7b56ab3c942caf6a73a8b908b9bdf2b92fc06bf9f3ee4d9c3a311eae9194"
+    },
+    "miconic/board": {
+      "count": 32,
+      "machine": "d95532a454f7bceb542f4cac5a517aff943a83837b49c7ee675e324283abf361",
+      "q24": "55a1fd53856d9b73a58491722ff9925277b326695c2596862a9ba5c140dfc5e2"
+    },
+    "miconic/depart": {
+      "count": 64,
+      "machine": "d60122df8c26ab34fa997a5948da32c4837a51c9eec65de6fd2a30e0fd31958c",
+      "q24": "d839bfec37d7abacbfd74bb3762e817c710325f0f11f850357179d641e29cdd4"
+    },
+    "miconic/down": {
+      "count": 32,
+      "machine": "686d45e4151aef8435f534866fa296d3cba15a1aec06ba2b772e2f01f1dcfcc0",
+      "q24": "f7d5854a9ff92fa12b33c35a1c8e5aef967671bd23ba121af78fa975d151900a"
+    },
+    "miconic/up": {
+      "count": 32,
+      "machine": "686d45e4151aef8435f534866fa296d3cba15a1aec06ba2b772e2f01f1dcfcc0",
+      "q24": "f7d5854a9ff92fa12b33c35a1c8e5aef967671bd23ba121af78fa975d151900a"
+    }
+  }
+}

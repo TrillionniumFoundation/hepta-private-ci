@@ -1,0 +1,195 @@
+{
+  "HFXR1_checksum_and_selected_context_consistent": true,
+  "acceptance_predicates": {
+    "accepted_time_not_after_submission": true,
+    "account_matches_context": true,
+    "broker_source_matches": true,
+    "conditional_correlation_matches_or_acceptance_empty": true,
+    "conditional_request_id_matches_or_one_empty": true,
+    "connection_epoch_nonzero": true,
+    "execution_domain_matches_submission": true,
+    "instrument_matches_submission": true,
+    "no_previously_accepted_epoch_conflict": true,
+    "qty_finite": true,
+    "qty_matches_submission": true,
+    "service_epoch_nonempty": true,
+    "side_matches_submission": true,
+    "strategy_agent_native": true,
+    "submission_minus_acceptance_at_most_5000ms": true,
+    "submitted_order_found": true,
+    "trace_matches_submission": true
+  },
+  "acceptance_venue_correlation_empty_but_allowed": true,
+  "baseline_structural_numeric_checks": {
+    "all_balances_finite": true,
+    "balance_equation_within_1e_minus6": true,
+    "balance_sum_finite": true,
+    "baseline_account_matches_context": true,
+    "baseline_currency_nonempty_and_cash_symbol_matches": true,
+    "baseline_instrument_nonempty_and_cash_key_matches": true,
+    "broker_source_nonempty": true,
+    "context_account_nonempty": true,
+    "execution_domain_nonempty": true,
+    "max_gross_finite_positive": true,
+    "nonempty_baseline_map": true,
+    "observed_at_positive": true,
+    "proof_shape": true,
+    "tool_source_nonempty": true
+  },
+  "captured_at_new_york": "2026-12-21T04:32:25.116816-05:00",
+  "captured_at_utc": "2026-12-21T09:32:25.116816+00:00",
+  "checked_input_pins": [
+    {
+      "bytes": 5210,
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_restart_diagnosis_preparation/captured/POST_CHECKPOINT_CASH.private.jsonl",
+      "sha256": "ca822ba792c26979e8bd04f008b9caae751328a54decc77bcd3648e27449a8a7"
+    },
+    {
+      "bytes": 1612,
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_restart_diagnosis_preparation/captured/SELECTED_CONTEXT.private.json",
+      "sha256": "66c0d35a87802164bc678b76c473ee727aa1a169729f39b3a0f4e6049c2c53de"
+    },
+    {
+      "bytes": 192,
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_restart_diagnosis_preparation/captured/ib-fx-cash-restart-attestation.private",
+      "sha256": "d8cd76d6474bd318bbc30b7be80399fbb017f58cd8ec755bb9f942b17e57b447"
+    },
+    {
+      "bytes": 1404,
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_restart_diagnosis_preparation/captured/SELECTION_INDEX.json",
+      "sha256": "3dc16b3773f470184f0783809d63e0591fecee0b215d36d35c9daa0f7f1c664f"
+    },
+    {
+      "bytes": 1306,
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_restart_diagnosis_preparation/captured/RESULT_PRIVATE.json",
+      "sha256": "c82a0f2c032a69bbdee31cbc954700d061b46dd22e7a0792b8d4a690f79a2c13"
+    }
+  ],
+  "checkpoint_time": {
+    "new_york": "2026-11-03T17:11:23.318000-05:00",
+    "utc": "2026-11-03T22:11:23.318000+00:00"
+  },
+  "collected_counts": {
+    "acceptances": 1,
+    "executions": 0,
+    "statuses": 1,
+    "submitted": 1
+  },
+  "event_timeline_without_account_or_command_identifiers": [
+    {
+      "event": "order_intent",
+      "journal_line": 47509,
+      "status": "intent_recorded",
+      "time": {
+        "new_york": "2026-11-03T17:32:00.568000-05:00",
+        "utc": "2026-11-03T22:32:00.568000+00:00"
+      }
+    },
+    {
+      "event": "place_send_attempt",
+      "journal_line": 47510,
+      "status": "attempt_recorded",
+      "time": {
+        "new_york": "2026-11-03T17:32:00.568000-05:00",
+        "utc": "2026-11-03T22:32:00.568000+00:00"
+      }
+    },
+    {
+      "event": "broker_order_accepted",
+      "journal_line": 47511,
+      "status": "Accepted",
+      "time": {
+        "new_york": "2026-11-03T17:32:00.569000-05:00",
+        "utc": "2026-11-03T22:32:00.569000+00:00"
+      }
+    },
+    {
+      "event": "place_sent",
+      "journal_line": 47512,
+      "status": "submitted",
+      "time": {
+        "new_york": "2026-11-03T17:32:00.570000-05:00",
+        "utc": "2026-11-03T22:32:00.570000+00:00"
+      }
+    },
+    {
+      "event": "broker_order_status",
+      "journal_line": 47513,
+      "status": "PreSubmitted",
+      "time": {
+        "new_york": "2026-11-03T17:32:02.709000-05:00",
+        "utc": "2026-11-03T22:32:02.709000+00:00"
+      }
+    }
+  ],
+  "final_unresolved_branch": {
+    "accepted": true,
+    "baseline_swap_reached": false,
+    "completedOrders_contains_order": false,
+    "reason": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "zeroFillCancellations_contains_order": false
+  },
+  "full_journal_reparses_or_rehashes": 0,
+  "independent_clean_build_proved": false,
+  "manifest_binary_matches_actual_as_recorded": true,
+  "new_broker_socket_model_ledger_mutation_or_production_calls": 0,
+  "new_full_application_replay_or_compile_calls": 0,
+  "original_HFX1_root_operator_anchor_credential_read": false,
+  "release_identity_receipt": {
+    "bytes": 759,
+    "path": "/workspace/scratch/4f65de059a71/owner_inputs/pocket4_release_identity_20261221/RESULT_PUBLIC.json",
+    "sha256": "fdde6de4e7ef600c0b1a63763e16baa4337b65823c2cf42bece82d2e4f0c1936"
+  },
+  "review_cpu_seconds_to_report": 0.0028548889999999993,
+  "review_wall_seconds_to_report": 0.002853105997928651,
+  "reviewed_at_utc": "2026-12-21T09:51:24.977103+00:00",
+  "schema": "hepta.pocket4.five-event-static-predicate-review.v1",
+  "scope_limits": [
+    "Static independent evaluation of saved predicates; no replay or execution of the production application.",
+    "Only the saved five CASH rows were re-read. Full-journal selection completeness is inherited from the pinned capture receipt/index; the 53,092,563-byte journal was not re-read.",
+    "Root separately observed seven other post-checkpoint rows, all instrument-empty broker_error (2107,2103,2103,2103,2157,2158,2104). This review did not independently re-read them; broker_error cannot enter execution or cancellation collections in the inspected evaluator.",
+    "HFXR1 integrity and the selected balance equation are verified; the original HFX1 credential anchor was not read or reauthenticated.",
+    "Installed binary matches its release manifest as recorded; no independent clean build or complete binary-to-source provenance proof.",
+    "Historical journal lacks economic terminal evidence for this accepted order. No conclusion about its actual current broker state and no authorization to invent financial records."
+  ],
+  "source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+  "source_identity": [
+    {
+      "bytes": 13983,
+      "git_blob_sha": "2c25816274a91aa33021b3b5a4d39cbd92aaa503",
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/supply_chain_20261221/github_source_copies/ib_paper_fx_cash_restart_catchup.cpp",
+      "sha256": "ec1a2a010af230b3b166ac4c8c1926c53647eb92244a940267cdfca2f8f0e916",
+      "source_url": "https://github.com/TrillionniumFoundation/heptatrader/blob/9682ccade08f936c1ffe48952e3036d06244a684/HeptaTrade/execution/ib_paper_fx_cash_restart_catchup.cpp"
+    },
+    {
+      "bytes": 25240,
+      "git_blob_sha": "44ce2580409cb00cd8040b8f4285793c29c83950",
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/supply_chain_20261221/github_source_copies/ib_paper_execution_runtime_state.cpp",
+      "sha256": "1f9801d0acac0b654cff244d9e58cf9569f60198145e9735032e522a834361ff",
+      "source_url": "https://github.com/TrillionniumFoundation/heptatrader/blob/9682ccade08f936c1ffe48952e3036d06244a684/HeptaTrade/execution/ib_paper_execution_runtime_state.cpp"
+    }
+  ],
+  "status": "PASS_SOURCE_LEVEL_UNRESOLVED_ACCEPTED_ORDER_EXPLANATION",
+  "status_branch": {
+    "accepted_submission_found": true,
+    "later_cancel_identity_checks_reached": false,
+    "remaining_equals_full_submitted_quantity": true,
+    "status": "PreSubmitted",
+    "terminal_cancel_status": false,
+    "zero_qty_price_is_not_terminal_evidence": true
+  },
+  "submission_after_acceptance_ms": 1,
+  "submission_predicates": {
+    "account_matches_context": true,
+    "execution_domain_matches_context": true,
+    "instrument_nonempty": true,
+    "no_duplicate_submission_conflict": true,
+    "order_id_nonnegative": true,
+    "qty_finite": true,
+    "qty_positive": true,
+    "source_matches_tool_source": true,
+    "strategy_agent_native": true,
+    "trace_id_nonempty": true,
+    "venue_correlation_nonempty": true
+  }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "codex-hepta-cell-meta-worker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+codex-hepta-neuron = { path = "../../../codex-rs/hepta-neuron" }
+codex-hepta-types = { path = "../../../codex-rs/hepta-types" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+
+[profile.release]
+debug = 0
+
+# Standalone workspace: retain the maintained patches required by current path dependencies.
+[patch.crates-io]
+native-tls = { path = "../../../codex-rs/third_party/native-tls-0.2.14-source-chain" }
+rama-crypto = { path = "../../../codex-rs/third_party/rama-crypto-0.3.0-time-backport" }
+sqlx-sqlite = { path = "../../../codex-rs/third_party/sqlx-sqlite-0.9.0" }
+starlark = { path = "../../../codex-rs/third_party/starlark-0.14.2-blake3-backport" }
+getrandom = { path = "../../../codex-rs/third_party/getrandom-0.2.17" }
+pagable = { path = "../../../codex-rs/third_party/pagable-0.4.2-postcard-std" }

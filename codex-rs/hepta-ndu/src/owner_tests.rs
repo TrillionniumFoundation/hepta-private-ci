@@ -1,18 +1,20 @@
 use std::collections::BTreeSet;
 use std::fmt::Debug;
 use std::os::unix::fs::PermissionsExt;
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
+use std::sync::Arc;
 
+use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::FinalUseGrant;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_contracts::SystemAuthorityClock;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use super::NduAuthenticatedOwnerV1;
 use super::NduOwnerContextV1;
@@ -163,6 +165,10 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
+    fixture_with_clock(Arc::new(SystemAuthorityClock))
+}
+
+fn fixture_with_clock(clock: Arc<dyn AuthorityClock>) -> Fixture {
     let store_dir = must(tempfile::tempdir());
     let authority_dir = must(tempfile::tempdir());
     must(std::fs::set_permissions(
@@ -180,12 +186,15 @@ fn fixture() -> Fixture {
         revision: 1,
         revoked_grant_ids: BTreeSet::new(),
     };
-    let authority = must(codex_hepta_contracts::FinalUseAuthority::open_state_dir(
-        authority_dir.path(),
-        "ndu-issuer".to_string(),
-        signing.verifying_key().to_bytes(),
-        head,
-    ));
+    let authority = must(
+        codex_hepta_contracts::FinalUseAuthority::open_state_dir_with_clock(
+            authority_dir.path(),
+            "ndu-issuer".to_string(),
+            signing.verifying_key().to_bytes(),
+            head,
+            clock,
+        ),
+    );
 
     let owner = must(NduAuthenticatedOwnerV1::open(
         store_dir.path(),
@@ -214,7 +223,7 @@ fn fixture() -> Fixture {
 impl Fixture {
     fn sign(&mut self, mutation: &NduOwnerMutationV1, grant_id: &str) -> SignedFinalUseGrant {
         let binding = must(self.owner.final_use_binding(mutation));
-        let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
+        let now = must(self.authority.observe_now_unix_ms());
         let mut nonce = [0_u8; 32];
         nonce[0] = self.next_nonce;
         let Some(next_nonce) = self.next_nonce.checked_add(1) else {
@@ -296,3 +305,6 @@ fn live_revocation_frontier_blocks_previously_signed_write() {
         ))
     ));
 }
+
+#[path = "owner_current_tests.rs"]
+mod current_tests;

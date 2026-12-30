@@ -1,0 +1,23 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling codex-hepta-neuron v0.0.0 (/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
+────────────
+ Nextest run ID b3b47714-d600-495b-809c-c3b9f8552808 with nextest profile: local
+    Starting 7 tests across 1 binary
+        PASS [   0.019s] (1/7) codex-hepta-neuron::example/head_sdd_compile tests::mixed_declared_sources_compile_and_match_central_rows
+        PASS [   0.019s] (2/7) codex-hepta-neuron::example/head_sdd_compile tests::bad_transform_noncanonical_moment_and_prior_tampering_are_rejected
+        PASS [   0.019s] (3/7) codex-hepta-neuron::example/head_sdd_compile tests::every_shard_requires_the_same_contract_and_base
+        PASS [   0.020s] (4/7) codex-hepta-neuron::example/head_sdd_compile tests::row_oracle_rejects_a_valid_but_different_rhs_or_coverage
+        PASS [   0.020s] (5/7) codex-hepta-neuron::example/head_sdd_compile tests::overlapping_shards_and_duplicate_packet_claims_are_rejected
+        PASS [   0.021s] (6/7) codex-hepta-neuron::example/head_sdd_compile tests::version_and_authority_fields_cannot_be_silently_ignored
+        PASS [   0.021s] (7/7) codex-hepta-neuron::example/head_sdd_compile tests::legacy_sdd_profile_remains_available_without_psd_fields
+────────────
+     Summary [   0.022s] 7 tests run: 7 passed, 0 skipped

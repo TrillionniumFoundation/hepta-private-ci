@@ -30,6 +30,10 @@ const SIGNING_DOMAIN: &[u8] = b"hepta-supervisor:production-authority:v1";
 pub const PRODUCTION_RECOVERY_SCHEMA_VERSION: u32 = 1;
 pub const PRODUCTION_RECOVERY_NAMESPACE: &str = "hepta:production:recovery:v1";
 const RECOVERY_SIGNING_DOMAIN: &[u8] = b"hepta-supervisor:production-recovery:v1";
+#[path = "unknown_recovery_authority.rs"]
+mod unknown_recovery;
+pub use unknown_recovery::UnknownRecoveryObservation;
+pub use unknown_recovery::absent_release_transaction_digest;
 
 /// Derives the numeric CAS epoch that external grant issuers bind to the
 /// daemon's UUID epoch.  A fresh supervisord process gets a fresh UUID, so a
@@ -64,6 +68,9 @@ impl H7H89ProductionTransition {
 pub enum ProductionRecoveryOutcome {
     Committed,
     RolledBack,
+    /// Abandon the grant while retaining its unknown effects. No success or
+    /// rollback is certified; a separate signature reauthorizes the source.
+    AbandonUnknown,
 }
 
 impl ProductionRecoveryOutcome {
@@ -71,6 +78,7 @@ impl ProductionRecoveryOutcome {
         match self {
             Self::Committed => "committed",
             Self::RolledBack => "rolled_back",
+            Self::AbandonUnknown => "abandon_unknown",
         }
     }
 }
@@ -92,6 +100,8 @@ pub struct ProductionRecoveryDecision {
     pub observed_agentd_sha256: Sha256Digest,
     pub observed_matrixd_sha256: Option<Sha256Digest>,
     pub outcome: ProductionRecoveryOutcome,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unknown_observation: Option<UnknownRecoveryObservation>,
     pub expected_lifecycle_generation: u64,
     pub authority_epoch: u64,
     pub signer_id: String,
@@ -108,8 +118,8 @@ impl ProductionRecoveryDecision {
     }
 
     pub fn validate_shape(&self) -> Result<(), ProductionAuthorityError> {
-        if self.schema_version != PRODUCTION_RECOVERY_SCHEMA_VERSION
-            || self.namespace != PRODUCTION_RECOVERY_NAMESPACE
+        let unknown = self.outcome == ProductionRecoveryOutcome::AbandonUnknown;
+        if !unknown_recovery::valid_namespace(self, unknown)
             || self.expected_lifecycle_generation == 0
             || self.authority_epoch == 0
             || self.signer_epoch == 0
@@ -150,7 +160,11 @@ impl ProductionRecoveryDecision {
     fn signing_bytes(&self) -> Vec<u8> {
         let mut hasher = Sha256::new();
         for value in [
-            RECOVERY_SIGNING_DOMAIN,
+            if self.outcome == ProductionRecoveryOutcome::AbandonUnknown {
+                b"hepta-supervisor:production-recovery:abandon-unknown:v2".as_slice()
+            } else {
+                RECOVERY_SIGNING_DOMAIN
+            },
             self.namespace.as_bytes(),
             self.agent_id.as_bytes(),
             self.grant_sha256.as_str().as_bytes(),
@@ -170,6 +184,16 @@ impl ProductionRecoveryDecision {
                 frame(&mut hasher, digest.as_str().as_bytes());
             }
             None => frame(&mut hasher, &[0]),
+        }
+        if let Some(observed) = &self.unknown_observation {
+            frame(
+                &mut hasher,
+                &observed.release_state_generation.to_be_bytes(),
+            );
+            frame(
+                &mut hasher,
+                observed.admission_frontier_sha256.as_str().as_bytes(),
+            );
         }
         for value in [
             self.expected_lifecycle_generation,
@@ -365,6 +389,7 @@ impl H7H89ProductionGrantSigner {
             observed_agentd_sha256,
             observed_matrixd_sha256,
             outcome,
+            unknown_observation: None,
             expected_lifecycle_generation,
             authority_epoch,
             signer_id: self.signer_id.clone(),
@@ -718,6 +743,8 @@ pub struct ProductionMutationState {
     pub receipt: ProductionMutationReceipt,
     pub intent_sha256: Sha256Digest,
     pub release_transaction_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unknown_effects: Vec<crate::signed_intent::UnknownEffectDisposition>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -857,13 +884,13 @@ mod tests {
         let fence = Sha256Digest::for_bytes(b"fence");
         let event = codex_hepta_memory::H7TrajectoryEvent::new(
             "production-trajectory",
-            1,
+            /*event_seq*/ 1,
             "reload",
-            100,
-            true,
-            1,
-            1,
-            1,
+            /*reward_bps*/ 100,
+            /*safety_ok*/ true,
+            /*authority_epoch*/ 1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             fence,
         )
         .expect("event");
@@ -872,24 +899,29 @@ mod tests {
             .evaluate_trajectory("production-trajectory")
             .expect("evaluate");
         let artifact = runtime
-            .propose_artifact("artifact-production", "production-trajectory", 1)
+            .propose_artifact(
+                "artifact-production",
+                "production-trajectory",
+                /*generation*/ 1,
+            )
             .expect("artifact");
-        let signer = H7ArtifactSigner::from_seed("h7-signer", 1, [7; 32]).expect("h7 signer");
+        let signer = H7ArtifactSigner::from_seed("h7-signer", /*signer_epoch*/ 1, [7; 32])
+            .expect("h7 signer");
         signer
             .sign(
                 &artifact,
-                None,
+                /*ope*/ None,
                 H7SignedArtifactTransition::Reload,
-                0,
-                None,
-                100,
-                200,
+                /*expected_runtime_generation*/ 0,
+                /*predecessor_artifact_sha256*/ None,
+                /*issued_at_unix_seconds*/ 100,
+                /*expires_at_unix_seconds*/ 200,
             )
             .expect("h7 envelope")
     }
 
     fn h7_verifier() -> H7ArtifactVerifier {
-        H7ArtifactSigner::from_seed("h7-signer", 1, [7; 32])
+        H7ArtifactSigner::from_seed("h7-signer", /*signer_epoch*/ 1, [7; 32])
             .expect("h7 signer")
             .verifier()
     }
@@ -899,7 +931,8 @@ mod tests {
         let envelope = h7();
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent");
         let signer =
-            H7H89ProductionGrantSigner::from_seed("operator", 4, [9; 32]).expect("grant signer");
+            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32])
+                .expect("grant signer");
         let grant = signer
             .sign(
                 &agent,
@@ -907,16 +940,16 @@ mod tests {
                 "release-v3",
                 H7H89ProductionTransition::Upgrade,
                 &envelope,
-                8,
-                11,
-                3,
-                100,
-                200,
+                /*expected_control_revision*/ 8,
+                /*expected_lifecycle_generation*/ 11,
+                /*authority_epoch*/ 3,
+                /*issued_at_unix_seconds*/ 100,
+                /*expires_at_unix_seconds*/ 200,
             )
             .expect("grant");
         let verifier = H7H89ProductionGrantVerifier::new_with_h7_verifier(
             "operator",
-            4,
+            /*signer_epoch*/ 4,
             signer.verifying_key(),
             h7_verifier(),
         )
@@ -928,10 +961,10 @@ mod tests {
                 &agent,
                 "release-v2",
                 "release-v3",
-                8,
-                11,
-                3,
-                150,
+                /*expected_control_revision*/ 8,
+                /*expected_lifecycle_generation*/ 11,
+                /*expected_authority_epoch*/ 3,
+                /*now_unix_seconds*/ 150,
             )
             .expect("verify");
         assert_eq!(grant.h7_envelope_sha256, *envelope.digest());
@@ -947,7 +980,8 @@ mod tests {
         let envelope = h7();
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent");
         let signer =
-            H7H89ProductionGrantSigner::from_seed("operator", 4, [9; 32]).expect("grant signer");
+            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32])
+                .expect("grant signer");
         let grant = signer
             .sign(
                 &agent,
@@ -955,16 +989,16 @@ mod tests {
                 "release-v3",
                 H7H89ProductionTransition::Upgrade,
                 &envelope,
-                8,
-                11,
-                3,
-                100,
-                200,
+                /*expected_control_revision*/ 8,
+                /*expected_lifecycle_generation*/ 11,
+                /*authority_epoch*/ 3,
+                /*issued_at_unix_seconds*/ 100,
+                /*expires_at_unix_seconds*/ 200,
             )
             .expect("grant");
         let verifier = H7H89ProductionGrantVerifier::new_with_h7_verifier(
             "operator",
-            4,
+            /*signer_epoch*/ 4,
             signer.verifying_key(),
             h7_verifier(),
         )
@@ -976,10 +1010,10 @@ mod tests {
                 &agent,
                 "release-v2",
                 "release-v3",
-                9,
-                11,
-                3,
-                150
+                /*expected_control_revision*/ 9,
+                /*expected_lifecycle_generation*/ 11,
+                /*expected_authority_epoch*/ 3,
+                /*now_unix_seconds*/ 150
             ),
             Err(ProductionAuthorityError::ControlRevisionFence {
                 expected: 9,
@@ -995,10 +1029,10 @@ mod tests {
                 &agent,
                 "release-v2",
                 "release-v4",
-                8,
-                11,
-                3,
-                150
+                /*expected_control_revision*/ 8,
+                /*expected_lifecycle_generation*/ 11,
+                /*expected_authority_epoch*/ 3,
+                /*now_unix_seconds*/ 150
             ),
             Err(ProductionAuthorityError::DigestMismatch)
         );
@@ -1029,11 +1063,11 @@ mod tests {
                     "release-v3",
                     H7H89ProductionTransition::Upgrade,
                     &self.envelope,
-                    8,
-                    11,
+                    /*expected_control_revision*/ 8,
+                    /*expected_lifecycle_generation*/ 11,
                     authority_epoch,
-                    100,
-                    180,
+                    /*issued_at_unix_seconds*/ 100,
+                    /*expires_at_unix_seconds*/ 180,
                 )
                 .expect("grant")
         }
@@ -1051,8 +1085,8 @@ mod tests {
                 &self.agent,
                 "release-v2",
                 "release-v3",
-                8,
-                11,
+                /*expected_control_revision*/ 8,
+                /*expected_lifecycle_generation*/ 11,
                 authority_epoch,
                 now,
             )
@@ -1076,37 +1110,64 @@ mod tests {
     #[test]
     fn authority_distribution_rotation_requires_current_signer_epoch() {
         let f = DistributionFixture::new();
-        let old = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [9; 32]).expect("old");
-        let new =
-            H7H89ProductionGrantSigner::from_seed("release-policy", 5, [10; 32]).expect("new");
-        let verifier = distribution_verifier("release-policy", 5, &new);
+        let old = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 4,
+            [9; 32],
+        )
+        .expect("old");
+        let new = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 5,
+            [10; 32],
+        )
+        .expect("new");
+        let verifier = distribution_verifier("release-policy", /*epoch*/ 5, &new);
 
         assert_eq!(
-            f.verify(&verifier, &f.grant(&old, 3), 3, 150),
+            f.verify(
+                &verifier,
+                &f.grant(&old, /*authority_epoch*/ 3),
+                /*authority_epoch*/ 3,
+                /*now*/ 150
+            ),
             Err(ProductionAuthorityError::SignerEpochMismatch)
         );
-        f.verify(&verifier, &f.grant(&new, 3), 3, 150)
-            .expect("fresh grant");
+        f.verify(
+            &verifier,
+            &f.grant(&new, /*authority_epoch*/ 3),
+            /*authority_epoch*/ 3,
+            /*now*/ 150,
+        )
+        .expect("fresh grant");
     }
 
     #[test]
     fn authority_distribution_checks_identity_and_independent_grant_expiry() {
         let f = DistributionFixture::new();
-        let signer =
-            H7H89ProductionGrantSigner::from_seed("release-policy", 7, [11; 32]).expect("signer");
-        let grant = f.grant(&signer, 8);
-        let wrong = distribution_verifier("other-policy", 7, &signer);
-        let correct = distribution_verifier("release-policy", 7, &signer);
+        let signer = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 7,
+            [11; 32],
+        )
+        .expect("signer");
+        let grant = f.grant(&signer, /*authority_epoch*/ 8);
+        let wrong = distribution_verifier("other-policy", /*epoch*/ 7, &signer);
+        let correct = distribution_verifier("release-policy", /*epoch*/ 7, &signer);
 
         assert_eq!(
-            f.verify(&wrong, &grant, 8, 150),
+            f.verify(&wrong, &grant, /*authority_epoch*/ 8, /*now*/ 150),
             Err(ProductionAuthorityError::SignerMismatch)
         );
-        f.verify(&correct, &grant, 8, 179)
-            .expect("grant before expiry");
+        f.verify(
+            &correct, &grant, /*authority_epoch*/ 8, /*now*/ 179,
+        )
+        .expect("grant before expiry");
         // The H7 envelope expires at 200; this probes the grant's own boundary.
         assert_eq!(
-            f.verify(&correct, &grant, 8, 180),
+            f.verify(
+                &correct, &grant, /*authority_epoch*/ 8, /*now*/ 180
+            ),
             Err(ProductionAuthorityError::Expired)
         );
     }
@@ -1114,18 +1175,32 @@ mod tests {
     #[test]
     fn authority_distribution_rollover_requires_fresh_authority_epoch() {
         let f = DistributionFixture::new();
-        let signer =
-            H7H89ProductionGrantSigner::from_seed("release-policy", 9, [12; 32]).expect("signer");
-        let verifier = distribution_verifier("release-policy", 9, &signer);
+        let signer = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 9,
+            [12; 32],
+        )
+        .expect("signer");
+        let verifier = distribution_verifier("release-policy", /*epoch*/ 9, &signer);
 
         assert_eq!(
-            f.verify(&verifier, &f.grant(&signer, 12), 13, 150),
+            f.verify(
+                &verifier,
+                &f.grant(&signer, /*authority_epoch*/ 12),
+                /*authority_epoch*/ 13,
+                /*now*/ 150
+            ),
             Err(ProductionAuthorityError::AuthorityEpochFence {
                 expected: 13,
                 actual: 12,
             })
         );
-        f.verify(&verifier, &f.grant(&signer, 13), 13, 150)
-            .expect("fresh epoch grant");
+        f.verify(
+            &verifier,
+            &f.grant(&signer, /*authority_epoch*/ 13),
+            /*authority_epoch*/ 13,
+            /*now*/ 150,
+        )
+        .expect("fresh epoch grant");
     }
 }

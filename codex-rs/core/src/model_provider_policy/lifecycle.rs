@@ -84,7 +84,7 @@ pub(crate) async fn begin_active_model_provider_policy(
     active: ActiveModelProviderPolicies,
     input: ModelProviderInvocationInput<'_>,
 ) -> Result<ModelProviderPolicyBegin, ModelProviderPolicyError> {
-    let supervisor = LeaseSupervisor::new();
+    let mut supervisor = LeaseSupervisor::new();
     let mut lease_count = 0usize;
 
     for contributor in active.contributors {
@@ -161,6 +161,14 @@ struct CompositeModelProviderAttemptLease {
 }
 
 impl ModelProviderAttemptLease for CompositeModelProviderAttemptLease {
+    fn requires_final_request_observation(&self) -> bool {
+        self.supervisor.requires_final_request_observation
+    }
+
+    fn observe_final_request<'a>(&'a self, body: &'a [u8]) -> ModelProviderPolicyFuture<'a, ()> {
+        Box::pin(self.supervisor.observe_final_request(body))
+    }
+
     fn finish(
         self: Box<Self>,
         terminal: ModelProviderTerminal,
@@ -174,25 +182,51 @@ impl ModelProviderAttemptLease for CompositeModelProviderAttemptLease {
 
 struct LeaseSupervisor {
     commands: mpsc::UnboundedSender<LeaseCommand>,
+    requires_final_request_observation: bool,
 }
 
 impl LeaseSupervisor {
     fn new() -> Self {
         let (commands, receiver) = mpsc::unbounded_channel();
         tokio::spawn(run_lease_supervisor(receiver));
-        Self { commands }
+        Self {
+            commands,
+            requires_final_request_observation: false,
+        }
     }
 
     fn add(
-        &self,
+        &mut self,
         lease: Box<dyn ModelProviderAttemptLease>,
     ) -> Result<(), ModelProviderPolicyError> {
+        self.requires_final_request_observation |= lease.requires_final_request_observation();
         self.commands.send(LeaseCommand::Add(lease)).map_err(|_| {
             ModelProviderPolicyError::new(
                 "model_provider_policy_lease_supervisor_stopped",
                 "provider policy lease supervisor stopped during contributor aggregation",
             )
         })
+    }
+
+    async fn observe_final_request(&self, body: &[u8]) -> Result<(), ModelProviderPolicyError> {
+        let (acknowledge, acknowledged) = oneshot::channel();
+        self.commands
+            .send(LeaseCommand::Observe {
+                body: body.to_vec(),
+                acknowledge,
+            })
+            .map_err(|_| {
+                ModelProviderPolicyError::new(
+                    "model_provider_policy_lease_supervisor_stopped",
+                    "provider policy lease supervisor stopped before final request observation",
+                )
+            })?;
+        acknowledged.await.map_err(|_| {
+            ModelProviderPolicyError::new(
+                "model_provider_policy_lease_supervisor_stopped",
+                "provider policy lease supervisor stopped before acknowledging final request observation",
+            )
+        })?
     }
 
     async fn finish(
@@ -224,6 +258,10 @@ impl LeaseSupervisor {
 
 enum LeaseCommand {
     Add(Box<dyn ModelProviderAttemptLease>),
+    Observe {
+        body: Vec<u8>,
+        acknowledge: oneshot::Sender<Result<(), ModelProviderPolicyError>>,
+    },
     Finish {
         terminal: ModelProviderTerminal,
         aggregate_reason_code: &'static str,
@@ -236,6 +274,36 @@ async fn run_lease_supervisor(mut commands: mpsc::UnboundedReceiver<LeaseCommand
     while let Some(command) = commands.recv().await {
         match command {
             LeaseCommand::Add(lease) => leases.push(lease),
+            LeaseCommand::Observe {
+                body,
+                mut acknowledge,
+            } => {
+                let mut result = Ok(());
+                for lease in &mut leases {
+                    if acknowledge.is_closed() {
+                        break;
+                    }
+                    // Keep the Send-only leases with their supervisor. Only
+                    // opted-in contributors receive the encoded request body.
+                    let observation = {
+                        if !lease.requires_final_request_observation() {
+                            continue;
+                        }
+                        lease.observe_final_request(&body)
+                    };
+                    result = tokio::select! {
+                        biased;
+                        _ = acknowledge.closed() => break,
+                        result = observation => result,
+                    };
+                    if result.is_err() {
+                        break;
+                    }
+                }
+                // Release the supervisor's body copy before the caller resumes.
+                drop(body);
+                let _ = acknowledge.send(result);
+            }
             LeaseCommand::Finish {
                 terminal,
                 aggregate_reason_code,

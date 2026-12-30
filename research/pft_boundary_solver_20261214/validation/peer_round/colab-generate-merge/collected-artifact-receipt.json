@@ -1,0 +1,180 @@
+{
+  "request_id": "pft-peer-colab-own-shard-merge-cpu-20261214-27970-v1",
+  "state": "COLLECTED",
+  "adapter_job_id": "7753106a-0277-4987-9e65-6143bc14a5e8",
+  "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+  "artifact_manifest": {
+    "peer_round_manifest.json": {
+      "sha256": "4a7b5c1cf6822757068930293fc4e609c60b67196a449b4af65f1838cf5d0b8f",
+      "size": 2713
+    },
+    "peer_round_package.zip": {
+      "sha256": "1159a9b9ffd73043b1a13f5ce674c634c86e7ef6e350353a157ede1be221acc9",
+      "size": 44966
+    },
+    "peer_round_summary.json": {
+      "sha256": "cb6d2125a59362725ead7f9ec1756c7c7d649f0da67c7768c2510230b604b204",
+      "size": 10663
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "f02bad9287efd69b255b43c0ef37ac814c35ae106b29432c1dcfefeec60e4d17",
+      "size": 94
+    }
+  },
+  "outputs": {
+    "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs",
+    "files": [
+      {
+        "bytes": 2713,
+        "name": "peer_round_manifest.json",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs/artifacts/peer_round_manifest.json",
+        "sha256": "4a7b5c1cf6822757068930293fc4e609c60b67196a449b4af65f1838cf5d0b8f"
+      },
+      {
+        "bytes": 44966,
+        "name": "peer_round_package.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs/artifacts/peer_round_package.zip",
+        "sha256": "1159a9b9ffd73043b1a13f5ce674c634c86e7ef6e350353a157ede1be221acc9"
+      },
+      {
+        "bytes": 10663,
+        "name": "peer_round_summary.json",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs/artifacts/peer_round_summary.json",
+        "sha256": "cb6d2125a59362725ead7f9ec1756c7c7d649f0da67c7768c2510230b604b204"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "complete": true,
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs/logs/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 94,
+        "complete": true,
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/c8b3134d2176f9dedc6a62e180e0596d3b42139663ce99f69cb83ddb929c80c2/outputs/logs/stdout.log",
+        "sha256": "f02bad9287efd69b255b43c0ef37ac814c35ae106b29432c1dcfefeec60e4d17"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-14T14:52:27.895058+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-14T14:52:52.075229+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-14T14:54:19.196648+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-14T14:53:15.101671+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-14T14:53:13.618577+00:00",
+      "status": "confirmed"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-14T14:51:14.849300+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-14T14:52:17.709646+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-14T14:52:27.895082+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-14T14:52:52.062835+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-14T14:52:52.075247+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-14T14:53:13.612692+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-14T14:53:13.618586+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-14T14:53:15.090102+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-14T14:53:15.095927+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-14T14:53:15.101695+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-14T14:53:49.280434+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-14T14:53:57.861434+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T14:54:06.677892+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T14:54:15.393555+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T14:54:19.190831+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-14T14:54:19.196655+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-14T14:54:30.124000+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-14T14:54:30.130683+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "raw_stdout_bytes": 10030,
+  "raw_stdout_sha256": "8436442d30e65e2aa446b0023dd2724370d87da24ffff57b28c40ef61d707c45"
+}

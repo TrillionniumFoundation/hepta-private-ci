@@ -1,0 +1,1410 @@
+{
+  "cargo_bindings": 51,
+  "commit": "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+  "coverage": "complete tree and every module map; focused implementation review is separate",
+  "distinct_operation_source_paths": 205,
+  "execution_efficacy_or_production_qualification": false,
+  "extensions": {
+    ".age": 3,
+    ".b64": 3,
+    ".bazel": 233,
+    ".bin": 5,
+    ".bpf": 1,
+    ".build": 6,
+    ".bzl": 11,
+    ".c": 7,
+    ".cfg": 1,
+    ".cjs": 2,
+    ".codexpolicy": 1,
+    ".cpp": 1,
+    ".css": 1,
+    ".csv": 2,
+    ".diff": 3,
+    ".el": 1,
+    ".exit": 6,
+    ".ftl": 7,
+    ".golden": 157,
+    ".gz": 51,
+    ".h": 5,
+    ".hcsnq": 4,
+    ".html": 5,
+    ".in": 1,
+    ".ipynb": 1,
+    ".jpeg": 1,
+    ".jpg": 1,
+    ".js": 43,
+    ".json": 859,
+    ".jsonl": 2,
+    ".lark": 1,
+    ".lock": 35,
+    ".log": 26,
+    ".manifest": 1,
+    ".marker": 1,
+    ".md": 621,
+    ".mjs": 4,
+    ".model": 1,
+    ".nix": 2,
+    ".orig": 16,
+    ".part": 13,
+    ".part000": 1,
+    ".part001": 1,
+    ".part002": 1,
+    ".part003": 1,
+    ".part004": 1,
+    ".part005": 1,
+    ".part006": 1,
+    ".part007": 1,
+    ".part008": 1,
+    ".part009": 1,
+    ".part010": 1,
+    ".part011": 1,
+    ".part012": 1,
+    ".part013": 1,
+    ".part014": 1,
+    ".part015": 1,
+    ".part016": 1,
+    ".part017": 1,
+    ".part018": 1,
+    ".part019": 1,
+    ".part020": 1,
+    ".part021": 1,
+    ".part022": 1,
+    ".part023": 1,
+    ".part024": 1,
+    ".part025": 1,
+    ".part026": 1,
+    ".part027": 1,
+    ".part028": 1,
+    ".part029": 1,
+    ".part030": 1,
+    ".part031": 1,
+    ".part032": 1,
+    ".part033": 1,
+    ".part034": 1,
+    ".part035": 1,
+    ".part036": 1,
+    ".part037": 1,
+    ".part038": 1,
+    ".part039": 1,
+    ".part040": 1,
+    ".part041": 1,
+    ".part042": 1,
+    ".part043": 1,
+    ".part044": 1,
+    ".part045": 1,
+    ".part046": 1,
+    ".part047": 1,
+    ".part1": 1,
+    ".part2": 1,
+    ".patch": 44,
+    ".pem": 3,
+    ".plist": 4,
+    ".png": 7,
+    ".proto": 3,
+    ".ps1": 8,
+    ".py": 532,
+    ".rs": 6864,
+    ".sbpl": 4,
+    ".secure": 1,
+    ".sh": 43,
+    ".sha256": 1,
+    ".snap": 751,
+    ".source": 4,
+    ".spec": 1,
+    ".sql": 241,
+    ".sqlite": 2,
+    ".star": 11,
+    ".stderr": 30,
+    ".stdout": 20,
+    ".svg": 6,
+    ".toml": 272,
+    ".tpl": 2,
+    ".ts": 714,
+    ".txt": 468,
+    ".typed": 2,
+    ".xml": 3,
+    ".xz": 7,
+    ".yaml": 17,
+    ".yml": 99,
+    ".zip": 2,
+    ".zsh": 1,
+    ".zst": 2,
+    "<none>": 214
+  },
+  "file_types": {
+    "blob": 12578
+  },
+  "hepta_crates": [
+    "hepta-agent-protocol",
+    "hepta-agentd",
+    "hepta-authbus",
+    "hepta-authbus-p1-3-qualification",
+    "hepta-automation",
+    "hepta-bao-adapter",
+    "hepta-bellman-operator",
+    "hepta-codex-adapter",
+    "hepta-cognitive-read",
+    "hepta-cognitive-store",
+    "hepta-cognitive-types",
+    "hepta-compact-engine",
+    "hepta-compiled-use",
+    "hepta-context-compiler",
+    "hepta-contracts",
+    "hepta-control-plane",
+    "hepta-evidence",
+    "hepta-fleet",
+    "hepta-infer-core",
+    "hepta-infer-worker-host",
+    "hepta-inferd",
+    "hepta-intelligence",
+    "hepta-intelligence-eval",
+    "hepta-intuition",
+    "hepta-kg",
+    "hepta-learning-artifacts",
+    "hepta-learning-ledger",
+    "hepta-matrix-protocol",
+    "hepta-matrix-sdk",
+    "hepta-matrix-store",
+    "hepta-matrixd",
+    "hepta-memory",
+    "hepta-memory-federation",
+    "hepta-memory-retrieval",
+    "hepta-native-gateway",
+    "hepta-ndu",
+    "hepta-neuron",
+    "hepta-objective",
+    "hepta-operations",
+    "hepta-operator-acceptance",
+    "hepta-paths",
+    "hepta-plasticity",
+    "hepta-prompt-optimizer",
+    "hepta-prompt-registry",
+    "hepta-runtime",
+    "hepta-shadow-qualification",
+    "hepta-supervisor",
+    "hepta-types",
+    "hepta-wire"
+  ],
+  "hepta_rust_paths": 1481,
+  "missing_cargo_manifests": [],
+  "module_count": 40,
+  "modules": [
+    {
+      "mapping_blob": "de1fac5a5ae3827c339001a821de852f37dd33d8",
+      "mapping_path": "docs/modules/platform.types/IMPLEMENTATION_MAP.json",
+      "module": "platform.types",
+      "operations": 11,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-types"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-types/bindings/generate_bindings.py",
+        "codex-rs/hepta-types/src/bounded.rs",
+        "codex-rs/hepta-types/src/canonical_digest.rs",
+        "codex-rs/hepta-types/src/fixed.rs",
+        "codex-rs/hepta-types/src/identity.rs",
+        "codex-rs/hepta-types/src/numeric_conversion.rs",
+        "codex-rs/hepta-types/src/numeric_profile.rs",
+        "codex-rs/hepta-types/src/registry.rs"
+      ],
+      "technical_document": "docs/modules/platform.types/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "b188b3e01d93cd780f111d4be60441ead48a6daa",
+      "mapping_path": "docs/modules/platform.wire/IMPLEMENTATION_MAP.json",
+      "module": "platform.wire",
+      "operations": 5,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-wire/src/envelope.rs",
+        "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "codex-rs/hepta-wire/src/schema.rs",
+        "codex-rs/hepta-wire/src/stream.rs",
+        "codex-rs/hepta-wire/src/version.rs"
+      ],
+      "technical_document": "docs/modules/platform.wire/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "bd0ab28d73a2e5a53d07fb458347bcd5fd504fe2",
+      "mapping_path": "docs/modules/kernel.authority/IMPLEMENTATION_MAP.json",
+      "module": "kernel.authority",
+      "operations": 9,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-contracts/src/authority_lease.rs",
+        "codex-rs/hepta-contracts/src/authority_trust.rs",
+        "codex-rs/hepta-contracts/src/final_use.rs",
+        "codex-rs/hepta-contracts/src/final_use_control.rs",
+        "codex-rs/hepta-contracts/src/final_use_store.rs",
+        "codex-rs/hepta-contracts/src/verified_use_witness.rs"
+      ],
+      "technical_document": "docs/modules/kernel.authority/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "06e0a1888403a4e621dad6a1bd2a42ab33e42af3",
+      "mapping_path": "docs/modules/kernel.operations/IMPLEMENTATION_MAP.json",
+      "module": "kernel.operations",
+      "operations": 10,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-agentd/src/production_writer_host.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-memory/src/operation_claims.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+        "codex-rs/hepta-memory/src/production_writer.rs",
+        "codex-rs/hepta-operations/src/ledger.rs",
+        "codex-rs/hepta-operations/src/model.rs",
+        "codex-rs/hepta-operations/src/outbox.rs"
+      ],
+      "technical_document": "docs/modules/kernel.operations/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "6f0babc25174b49ffa51f610d66a8860ab5155f8",
+      "mapping_path": "docs/modules/kernel.evidence/IMPLEMENTATION_MAP.json",
+      "module": "kernel.evidence",
+      "operations": 6,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-evidence/src/provider_effect_store.rs",
+        "codex-rs/hepta-evidence/src/qualification.rs",
+        "codex-rs/hepta-evidence/src/recovery_frontier.rs"
+      ],
+      "technical_document": "docs/modules/kernel.evidence/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "9418030ad0f87042aba3269f80ea4a60f15e0cb6",
+      "mapping_path": "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+      "module": "runtime.supervisor",
+      "operations": 11,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-supervisor/src/supervisor.rs"
+      ],
+      "technical_document": "docs/modules/runtime.supervisor/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "93daf8d9bf1c0d640c2a3db13856245ba0499aa4",
+      "mapping_path": "docs/modules/runtime.fleet/IMPLEMENTATION_MAP.json",
+      "module": "runtime.fleet",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-fleet/src/lease_ledger.rs"
+      ],
+      "technical_document": "docs/modules/runtime.fleet/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "601dcbe24504a29587e7f9ced2be289d3b1d2e14",
+      "mapping_path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+      "module": "runtime.agentd",
+      "operations": 10,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+        "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "codex-rs/hepta-agentd/src/state_control.rs"
+      ],
+      "technical_document": "docs/modules/runtime.agentd/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "bccda048703fc1b25638cd98e0515bc413be16a7",
+      "mapping_path": "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+      "module": "runtime.codex",
+      "operations": 4,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "source_paths": [
+        "codex-rs/app-server/src/request_processors/thread_processor.rs",
+        "codex-rs/app-server/src/request_processors/turn_processor.rs"
+      ],
+      "technical_document": "docs/modules/runtime.codex/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "9cbcdbd6873658884d7340210f2eccb979a497a4",
+      "mapping_path": "docs/modules/auth.authbus/IMPLEMENTATION_MAP.json",
+      "module": "auth.authbus",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-authbus/src/signed.rs",
+        "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+        "codex-rs/hepta-evidence/src/authbus_store.rs"
+      ],
+      "technical_document": "docs/modules/auth.authbus/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "99889b2dc2d90a2c942631e6b4612453704c0366",
+      "mapping_path": "docs/modules/secrets.heptabao/IMPLEMENTATION_MAP.json",
+      "module": "secrets.heptabao",
+      "operations": 4,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+        "codex-rs/hepta-bao-adapter/src/lease_lifecycle.rs"
+      ],
+      "technical_document": "docs/modules/secrets.heptabao/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "51b6be8c0001faeffdbe29bd4de4357cdabd640d",
+      "mapping_path": "docs/modules/inference.control/IMPLEMENTATION_MAP.json",
+      "module": "inference.control",
+      "operations": 4,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-infer-core/src/native_control.rs"
+      ],
+      "technical_document": "docs/modules/inference.control/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "12bdae32e33b79a3a3ba84f5261aedba7865334e",
+      "mapping_path": "docs/modules/inference.worker/IMPLEMENTATION_MAP.json",
+      "module": "inference.worker",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_run_control.rs"
+      ],
+      "technical_document": "docs/modules/inference.worker/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "7c91c8555cdcf9d9a86d724aa20a1f779fa09b97",
+      "mapping_path": "docs/modules/objective.compiler/IMPLEMENTATION_MAP.json",
+      "module": "objective.compiler",
+      "operations": 10,
+      "production_flags": {
+        "bindings": true,
+        "claim_boundary": false,
+        "documents": true,
+        "implementation_map": false,
+        "modules": true
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-objective/src/compiler.rs",
+        "codex-rs/hepta-objective/src/feasibility.rs",
+        "codex-rs/hepta-objective/src/objective_admission.rs",
+        "codex-rs/hepta-objective/src/objective_function_v1.rs",
+        "codex-rs/hepta-objective/src/source_envelope_json.rs",
+        "codex-rs/hepta-objective/src/source_envelope_validation.rs"
+      ],
+      "technical_document": "docs/modules/objective.compiler/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "2d71332833870dc00537f9f67f3ae525fb9acf65",
+      "mapping_path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+      "module": "utility.ndu",
+      "operations": 12,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "codex-rs/hepta-ndu/src/covariance.rs",
+        "codex-rs/hepta-ndu/src/evaluator.rs",
+        "codex-rs/hepta-ndu/src/owner.rs",
+        "codex-rs/hepta-ndu/src/preference.rs",
+        "codex-rs/hepta-ndu/src/projection_journal.rs",
+        "codex-rs/hepta-ndu/src/projection_store.rs",
+        "codex-rs/hepta-ndu/src/protocol.rs",
+        "codex-rs/hepta-ndu/src/z_conversion.rs"
+      ],
+      "technical_document": "docs/modules/utility.ndu/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "b16127b40caa2fc687c85c5822f7b5d5703c94f0",
+      "mapping_path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+      "module": "neuron.runtime",
+      "operations": 9,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-neuron/src/deletion.rs",
+        "codex-rs/hepta-neuron/src/inference_control.rs",
+        "codex-rs/hepta-neuron/src/journal.rs",
+        "codex-rs/hepta-neuron/src/plasticity.rs",
+        "codex-rs/hepta-neuron/src/population_v2.rs",
+        "codex-rs/hepta-neuron/src/protocol.rs",
+        "codex-rs/hepta-neuron/src/qualification.rs",
+        "codex-rs/hepta-neuron/src/runtime.rs",
+        "codex-rs/hepta-neuron/src/witness.rs"
+      ],
+      "technical_document": "docs/modules/neuron.runtime/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "332a1e2a4b6ebae2bb40dd36c3c16b9b1ac0bebf",
+      "mapping_path": "docs/modules/intuition.policy/IMPLEMENTATION_MAP.json",
+      "module": "intuition.policy",
+      "operations": 2,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-intuition/src/calibrated.rs",
+        "codex-rs/hepta-intuition/src/calibrated_binding.rs"
+      ],
+      "technical_document": "docs/modules/intuition.policy/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "3b11a2da6c0909e56490a4b64b04fd1dbbc184fa",
+      "mapping_path": "docs/modules/prompt.registry/IMPLEMENTATION_MAP.json",
+      "module": "prompt.registry",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/v2.rs"
+      ],
+      "technical_document": "docs/modules/prompt.registry/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "81e4169a4e24d17864e556079e64aa2e8332ed39",
+      "mapping_path": "docs/modules/prompt.optimizer/IMPLEMENTATION_MAP.json",
+      "module": "prompt.optimizer",
+      "operations": 2,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs"
+      ],
+      "technical_document": "docs/modules/prompt.optimizer/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "e476dbe83ea642718170d94b95e537451ae16c61",
+      "mapping_path": "docs/modules/context.compiler/IMPLEMENTATION_MAP.json",
+      "module": "context.compiler",
+      "operations": 12,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
+        "codex-rs/hepta-context-compiler/src/lib.rs",
+        "codex-rs/hepta-context-compiler/src/requirements.rs",
+        "codex-rs/hepta-context-compiler/src/v2.rs",
+        "codex-rs/hepta-context-compiler/src/wire.rs"
+      ],
+      "technical_document": "docs/modules/context.compiler/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "3150d8b367552e69b9988cff9548f8c2840c8dd1",
+      "mapping_path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+      "module": "intelligence.control",
+      "operations": 40,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-intelligence/src/canonical.rs",
+        "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+        "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+        "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+        "codex-rs/hepta-intelligence/src/lib.rs",
+        "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+        "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+        "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+        "codex-rs/hepta-intelligence/src/objective_run.rs",
+        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+        "codex-rs/hepta-intelligence/src/pipeline.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+        "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+        "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+        "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+        "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+        "codex-rs/hepta-intelligence/src/topology_product.rs",
+        "codex-rs/hepta-intelligence/src/vertical.rs"
+      ],
+      "technical_document": "docs/modules/intelligence.control/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "2c285cfe73b0b2673d20053ac3a984d7c593a9b4",
+      "mapping_path": "docs/modules/cognitive.types/IMPLEMENTATION_MAP.json",
+      "module": "cognitive.types",
+      "operations": 15,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+        "codex-rs/hepta-cognitive-types/src/lib.rs",
+        "codex-rs/hepta-cognitive-types/src/wire.rs"
+      ],
+      "technical_document": "docs/modules/cognitive.types/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "ae0406f05113d2bbad5738d49dd6d6bd166abd5b",
+      "mapping_path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+      "module": "cognitive.store",
+      "operations": 12,
+      "production_flags": {
+        "bindings": true,
+        "claim_boundary": false,
+        "documents": true,
+        "implementation_map": false,
+        "modules": true
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-cognitive-store"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-agentd/src/production_writer_host.rs",
+        "codex-rs/hepta-cognitive-store/src/durable.rs",
+        "codex-rs/hepta-cognitive-store/src/v2.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+        "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+        "codex-rs/hepta-memory/src/production_writer.rs",
+        "codex-rs/hepta-memory/src/shared_experience.rs"
+      ],
+      "technical_document": "docs/modules/cognitive.store/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "8f0ce31b245276899de05fe77f80514f14807680",
+      "mapping_path": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+      "module": "cognitive.read",
+      "operations": 6,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+        "codex-rs/hepta-cognitive-read/src/ids.rs",
+        "codex-rs/hepta-cognitive-read/src/v2.rs",
+        "codex-rs/hepta-memory/src/lane_c_snapshot.rs"
+      ],
+      "technical_document": "docs/modules/cognitive.read/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "15e5f16f6802308f4b94017a892cdd4b52b2aaba",
+      "mapping_path": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+      "module": "memory.retrieval",
+      "operations": 9,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-memory-retrieval/src/decision.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+        "codex-rs/hepta-memory-retrieval/src/generator.rs",
+        "codex-rs/hepta-memory-retrieval/src/v2.rs"
+      ],
+      "technical_document": "docs/modules/memory.retrieval/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "f096ac24065a224338c88a2280666c4565e3e9f2",
+      "mapping_path": "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+      "module": "memory.federation",
+      "operations": 2,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-memory-federation/src/v2.rs"
+      ],
+      "technical_document": "docs/modules/memory.federation/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "bb4c5eecc09da4343ffbe013bd85b763d13092fa",
+      "mapping_path": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+      "module": "knowledge.graph",
+      "operations": 5,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-kg/src/generation.rs",
+        "codex-rs/hepta-kg/src/prompt_factor.rs"
+      ],
+      "technical_document": "docs/modules/knowledge.graph/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "53ed351397811cea9abec9cbd84920eec2b998ea",
+      "mapping_path": "docs/modules/compact.engine/IMPLEMENTATION_MAP.json",
+      "module": "compact.engine",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-compact-engine/src/lib.rs",
+        "codex-rs/hepta-compact-engine/src/qualified.rs"
+      ],
+      "technical_document": "docs/modules/compact.engine/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "851739f1101d2cdea49bd9d13fa4dd32e895bf24",
+      "mapping_path": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+      "module": "learning.ledger",
+      "operations": 17,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+        "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+        "codex-rs/hepta-learning-ledger/src/production.rs",
+        "codex-rs/hepta-learning-ledger/src/protocol.rs",
+        "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
+        "codex-rs/hepta-learning-ledger/src/run_start.rs",
+        "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
+        "codex-rs/hepta-learning-ledger/src/witness.rs"
+      ],
+      "technical_document": "docs/modules/learning.ledger/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "186e9c7429cf0ab5512121f0de78352a400c290b",
+      "mapping_path": "docs/modules/learning.operator/IMPLEMENTATION_MAP.json",
+      "module": "learning.operator",
+      "operations": 20,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-bellman-operator/src/authenticated.rs",
+        "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+        "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+        "codex-rs/hepta-bellman-operator/src/reference.rs",
+        "codex-rs/hepta-bellman-operator/src/world_model.rs"
+      ],
+      "technical_document": "docs/modules/learning.operator/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "cfe44111bcb5a3621e65ab799c6c557810baa045",
+      "mapping_path": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+      "module": "learning.eval",
+      "operations": 12,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+        "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+        "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+        "codex-rs/hepta-intelligence-eval/src/ope.rs",
+        "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+        "codex-rs/hepta-intelligence-eval/src/sequential.rs",
+        "codex-rs/hepta-intelligence-eval/src/signed_evaluation.rs",
+        "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow.rs"
+      ],
+      "technical_document": "docs/modules/learning.eval/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "b45d8adb35673ac878024e82a7ea73246ba2688a",
+      "mapping_path": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+      "module": "learning.artifacts",
+      "operations": 25,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
+        "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+        "codex-rs/hepta-learning-artifacts/src/durable_snapshots.rs",
+        "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
+        "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+        "codex-rs/hepta-learning-artifacts/src/publication.rs",
+        "codex-rs/hepta-learning-artifacts/src/registry.rs",
+        "codex-rs/hepta-learning-artifacts/src/selection.rs",
+        "codex-rs/hepta-learning-artifacts/src/sensor_core_registry.rs",
+        "codex-rs/hepta-learning-artifacts/src/storage.rs"
+      ],
+      "technical_document": "docs/modules/learning.artifacts/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "c23b47d07acfc698e64d50621074d837746fc1a3",
+      "mapping_path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+      "module": "learning.plasticity",
+      "operations": 29,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+        "codex-rs/hepta-agentd/src/plasticity_host.rs",
+        "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+        "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+        "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+        "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+        "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
+        "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+        "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+        "codex-rs/hepta-intelligence/src/topology_product.rs",
+        "codex-rs/hepta-plasticity/src/cell_split.rs",
+        "codex-rs/hepta-plasticity/src/durable_registry.rs",
+        "codex-rs/hepta-plasticity/src/generator_v3.rs",
+        "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+        "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+        "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "codex-rs/hepta-plasticity/src/topology_governance.rs",
+        "codex-rs/hepta-plasticity/src/topology_registry.rs",
+        "codex-rs/hepta-plasticity/src/topology_v2.rs",
+        "codex-rs/hepta-runtime/src/lib.rs"
+      ],
+      "technical_document": "docs/modules/learning.plasticity/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "30269211752fac6a7698458d9ff14d2032a31f9c",
+      "mapping_path": "docs/modules/automation.taskflow/IMPLEMENTATION_MAP.json",
+      "module": "automation.taskflow",
+      "operations": 4,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-automation/src/lifecycle.rs",
+        "codex-rs/hepta-automation/src/schedule_v2.rs",
+        "codex-rs/hepta-automation/src/scheduler.rs"
+      ],
+      "technical_document": "docs/modules/automation.taskflow/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "031072b780825c67acea6a0c1c00a15bce39bbdb",
+      "mapping_path": "docs/modules/channel.matrix/IMPLEMENTATION_MAP.json",
+      "module": "channel.matrix",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+        "codex-rs/hepta-matrix-sdk/src/sync.rs",
+        "codex-rs/hepta-matrixd/src/runtime.rs"
+      ],
+      "technical_document": "docs/modules/channel.matrix/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "98bdf4b7da28147e0b6e2212aeea0b7c8f0d732d",
+      "mapping_path": "docs/modules/browser.servo/IMPLEMENTATION_MAP.json",
+      "module": "browser.servo",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "source_paths": [
+        "apps/hepta-browser/src/runtime.js"
+      ],
+      "technical_document": "docs/modules/browser.servo/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "bacf6ee6609b45a14052299936aeba4ae55a80c3",
+      "mapping_path": "docs/modules/ui.control/IMPLEMENTATION_MAP.json",
+      "module": "ui.control",
+      "operations": 3,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "apps/hepta-control-ui"
+      ],
+      "source_paths": [
+        "apps/hepta-control-ui/src/runtime-client.js"
+      ],
+      "technical_document": "docs/modules/ui.control/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "bbf970571167030fb7434e632b0ecfd3aba24df0",
+      "mapping_path": "docs/modules/ui.native/IMPLEMENTATION_MAP.json",
+      "module": "ui.native",
+      "operations": 4,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "apps/hepta-native"
+      ],
+      "source_paths": [
+        "apps/hepta-native/src/shell-runtime.js"
+      ],
+      "technical_document": "docs/modules/ui.native/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "f3b2d15c80457ff585a1d056567e1449060682a2",
+      "mapping_path": "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
+      "module": "control.runtime",
+      "operations": 6,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "source_paths": [
+        "codex-rs/hepta-control-plane/src/planner.rs",
+        "codex-rs/hepta-control-plane/src/planner_journal.rs"
+      ],
+      "technical_document": "docs/modules/control.runtime/TECHNICAL.md"
+    },
+    {
+      "mapping_blob": "4dd8c5a5f55f44d50e6f407528f14bc92f77d1c4",
+      "mapping_path": "docs/modules/control.engineering/IMPLEMENTATION_MAP.json",
+      "module": "control.engineering",
+      "operations": 25,
+      "production_flags": {
+        "bindings": false,
+        "claim_boundary": false,
+        "documents": false,
+        "implementation_map": false,
+        "modules": false
+      },
+      "production_status_checks": {
+        "cross_chain_scope_and_provenance_equivalence": "not_established",
+        "implementation_map_projection_consistent": true,
+        "registry_projection_consistent": true
+      },
+      "roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "source_paths": [
+        "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+        "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+        "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+        "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+        "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+        "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+        "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+        "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+        "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py"
+      ],
+      "technical_document": "docs/modules/control.engineering/TECHNICAL.md"
+    }
+  ],
+  "operation_count": 376,
+  "path_failures": [],
+  "production_flag_comparison": {
+    "cross_chain_scope_and_provenance_equivalence": "not_established",
+    "map_claim_class": "EXECUTION_CLAIMS",
+    "map_claim_generator": "scripts/hepta-implementation-maps.py",
+    "raw_flags_and_differences": "observations_only_not_readiness_equivalence",
+    "registry_definition": "docs/readiness/STATUS_MODEL.json#/moduleFacts/production_implementation",
+    "registry_projection_generator": "scripts/hepta_module_views.py",
+    "registry_source": "docs/modules/MODULES.json"
+  },
+  "production_flag_differences": [
+    {
+      "flags": {
+        "bindings": true,
+        "claim_boundary": false,
+        "documents": true,
+        "implementation_map": false,
+        "modules": true
+      },
+      "module": "objective.compiler"
+    },
+    {
+      "flags": {
+        "bindings": true,
+        "claim_boundary": false,
+        "documents": true,
+        "implementation_map": false,
+        "modules": true
+      },
+      "module": "cognitive.store"
+    }
+  ],
+  "production_status_projection_failures": [],
+  "schema": "hepta.cell-system-source-inventory.v1",
+  "tracked_paths": 12578,
+  "tree": "c1a92fcea5de36ea6e9cfb6a424f285c4981d42f",
+  "tree_listing_sha256": "c33f84b55c5f34c7f30dce2e7cb9db6e374e1f37bf69ff19ce56c26b66709fc3"
+}

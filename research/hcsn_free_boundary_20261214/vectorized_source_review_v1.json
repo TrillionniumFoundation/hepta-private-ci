@@ -1,0 +1,171 @@
+{
+  "schema": "hcsn-vectorized-source-review-v1",
+  "reviewed_utc": "2026-12-14T07:01:46.306812+00:00",
+  "status": "no_blocking_mathematical_error_found_in_pinned_source",
+  "review_method": "Read source, derive finite-sum identities and inspect verifier control flow; no Torch import or numerical execution.",
+  "executed_tests_in_this_review": [],
+  "cpu_candidate_execution_status": "not_established_by_this_review",
+  "gpu_qualification_status": "unknown_not_inferred_from_source_review",
+  "source_identities": {
+    "research/hcsn_free_boundary_20261214/vectorized_contact.py": {
+      "bytes": 4126,
+      "sha256": "c8b41ad4c42366e898b40e7bab86765a6d7c9a8a7d1288d4053502d0da0f31b8"
+    },
+    "research/hcsn_free_boundary_20261214/verify_vectorized_contact.py": {
+      "bytes": 862,
+      "sha256": "b826e01730b2cab53aaa2dddd054fcd433d16abbc69d6a39f31662eac5480c6a"
+    },
+    "research/hcsn_free_boundary_20261214/verify_polynomial_contact.py": {
+      "bytes": 5426,
+      "sha256": "38d716e64bff40f37a43a794b7967c67afac53e51d1a6cbc326d80b73317a361"
+    },
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": {
+      "bytes": 5945,
+      "sha256": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693"
+    },
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": {
+      "bytes": 12966,
+      "sha256": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c"
+    },
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": {
+      "bytes": 2245,
+      "sha256": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc"
+    },
+    "research/hcsn_free_boundary_20261214/vectorized_gpu_qualification.py": {
+      "bytes": 74536,
+      "sha256": "f0356135185e516cdb8b77821d58c4265f74d06d2061003a1a6f7821bcbe2baa"
+    },
+    "research/hcsn_free_boundary_20261214/vectorized_gpu_protocol_v1.json": {
+      "bytes": 3368,
+      "sha256": "cad07282210f785dbcaca8416e17dedb4ea3ef16f6cc391e32fea5f680b6e7bd"
+    },
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": {
+      "bytes": 6472,
+      "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+    }
+  },
+  "mathematical_checks": [
+    {
+      "subject": "Gaussian coefficient expansion",
+      "lines": [
+        18,
+        30
+      ],
+      "conclusion": "For exp(-a*x-x^2/(2*S^2)), coefficient n is sum_j (-a)^(n-2*j)*(-1/(2*S^2))^j/((n-2*j)!*j!) over 2*j<=n. The density prefactor is negative: -exp(-c^2/2)/(S*sqrt(2*pi)); its sign is retained."
+    },
+    {
+      "subject": "CDF-times-exponential convolution",
+      "lines": [
+        31,
+        39
+      ],
+      "conclusion": "For g'=k*g+v, g_n=g0*k^n/n!+sum_{j=0}^{n-1} v_j*k^(n-j-1)*j!/n!. The mask and factorial ratios implement this identity without mixing batch rows."
+    },
+    {
+      "subject": "Finite Green coefficient sum",
+      "lines": [
+        44,
+        56
+      ],
+      "conclusion": "For u=-a+root,v=-a-root, zero-initial forced coefficient n is (-2/sigma^2)*sum_{j<=n-2} source_j*(u^(n-j-1)-v^(n-j-1))/(u-v)*j!/n!. Sign, mask and factorial ratio are correct. Positive admitted r/q and variance keep root and u-v nonzero."
+    },
+    {
+      "subject": "Contact initial coefficients",
+      "lines": [
+        39,
+        58
+      ],
+      "conclusion": "bonds[0]=s/m enforces the exact contact identity. Equity coefficients 0 and 1 vanish; debt coefficients 0 and 1 are set to s, matching M(0)=M'(0)=s. These substitutions change rounding paths, not the exact model."
+    },
+    {
+      "subject": "C1 boundary semantics",
+      "lines": [
+        68,
+        75
+      ],
+      "conclusion": "Call is factored by x_positive^2. Debt uses s*exp(x) at x<=0 and m0=m1=s at x>0. Value, first state derivative and smooth physical-parameter contact chains agree at zero; a two-sided Hessian is not generally implied."
+    },
+    {
+      "subject": "Broadcasting",
+      "lines": [
+        9,
+        10,
+        23,
+        58,
+        69,
+        75
+      ],
+      "conclusion": "Coefficient/power axes are last and sums reduce only those axes. Standard broadcasting supports paired rows, scalar physics, and per-unit physics shared across a batch. Cartesian combinations need explicitly compatible singleton axes."
+    }
+  ],
+  "precision_and_domain": {
+    "dtype": "float64 only; inherited tensor contract rejects float32",
+    "physical_profile": "unchanged LOWER/UPPER and sufficient inequalities from polynomial_contact.closed_model",
+    "degree16_margin": [
+      -0.08,
+      0.08
+    ],
+    "degree32_margin": [
+      -0.1,
+      0.3
+    ],
+    "not_certified": [
+      "uniform floating coefficient or CDF error",
+      "finite-sum/cumprod rounding",
+      "physical-parameter Jacobian remainder",
+      "CUDA arithmetic without an actual device receipt",
+      "higher-order derivatives at contact",
+      "general recurrent stability or training quality"
+    ],
+    "exact_taylor_relation": "Finite sums reproduce the same exact analytic coefficients as the recursive candidate. Analytic truncation bounds alone do not certify floating evaluation."
+  },
+  "verifier_scope": {
+    "cpu_matrix_points": 7040,
+    "cpu_matrix_jacobian_entries": 253440,
+    "cpu_full_point_profiles": [
+      16,
+      32
+    ],
+    "cpu_recurrent_profiles": [
+      16
+    ],
+    "cpu_recurrent_head": "exact ridge solve differentiated through; same parameters before/after candidate swap",
+    "cpu_recurrent_independent_parameters_from_pinned_8unit_layout": 200,
+    "cpu_recurrent_derived_head_entries": 18,
+    "gpu_harness_recurrent_head": "ordinary BP head: 218 independent gradient entries, separate from the CPU ridge fixture",
+    "no_optimizer_updates": true,
+    "gpu_accuracy_variants": [
+      "original versus vectorized16",
+      "original versus vectorized32"
+    ],
+    "old_polynomial_variants_in_new_gpu_harness": "timing baselines, not a repeat of their full accuracy matrices",
+    "cpu_gpu_results_not_interchangeable": true
+  },
+  "nonblocking_engineering_findings": [
+    {
+      "path": "verify_vectorized_contact.py",
+      "lines": [
+        12,
+        19
+      ],
+      "finding": "If qualification.main writes a failure receipt then raises SystemExit, wrapper-added verifier/closed_model hashes and candidate_kind are not appended. Failure still identifies vectorized candidate, shared verifier, original kernel, recall source and protocol. The separate GPU harness embeds all required source bytes."
+    },
+    {
+      "path": "verify_vectorized_contact.py",
+      "lines": [
+        14,
+        14
+      ],
+      "finding": "Postprocessing recognizes the documented --output PATH spelling, not argparse's alternative --output=PATH. This does not affect the specified command."
+    },
+    {
+      "path": "vectorized_gpu_qualification.py",
+      "lines": [
+        166,
+        174
+      ],
+      "finding": "CPU shared/scalar preflight asserts output shapes; it does not alone establish broadcast numerical Jacobians. The separate recurrent comparison exercises the actual per-unit sharing chain."
+    }
+  ],
+  "overall_scope": "Static mathematical/interface review only; no runtime adoption authorization, unknown GPU-to-success promotion, speed or quality claim."
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "r18-supervisor-v3-prior-self-observation-v1",
+  "observation": {
+    "/proc/self/status": {
+      "NSpid": "5",
+      "NStgid": "5",
+      "Name": "python",
+      "PPid": "2",
+      "Pid": "5",
+      "Tgid": "5",
+      "Threads": "1"
+    },
+    "/proc/self/task/5/children": {
+      "error": "[Errno 2] No such file or directory: '/proc/self/task/5/children'"
+    },
+    "/proc/self_symlink": "5",
+    "/proc/thread-self/children": {
+      "error": "[Errno 2] No such file or directory: '/proc/thread-self/children'"
+    },
+    "/proc/thread-self/status": {
+      "NSpid": "5",
+      "NStgid": "5",
+      "Name": "python",
+      "PPid": "2",
+      "Pid": "5",
+      "Tgid": "5",
+      "Threads": "1"
+    },
+    "/proc/thread-self_symlink": "5/task/5",
+    "getpid": 5,
+    "getppid": 2
+  },
+  "observed_pid_namespace_mismatch": false,
+  "children_interfaces_absent": true,
+  "scope": "One prior CaaS self-only read; not an assertion about ROG or Kaggle"
+}

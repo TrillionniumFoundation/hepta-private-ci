@@ -97,8 +97,15 @@ fn encode_powershell_base64(script: &str) -> String {
 }
 
 fn encoded_parser_script() -> &'static str {
-    static ENCODED: LazyLock<String> =
-        LazyLock::new(|| encode_powershell_base64(POWERSHELL_PARSER_SCRIPT));
+    static ENCODED: LazyLock<String> = LazyLock::new(|| {
+        #[cfg(all(test, windows))]
+        let script_with_diagnostics = tests::parser_script_with_diagnostics();
+        #[cfg(all(test, windows))]
+        let script = script_with_diagnostics.as_str();
+        #[cfg(not(all(test, windows)))]
+        let script = POWERSHELL_PARSER_SCRIPT;
+        encode_powershell_base64(script)
+    });
     &ENCODED
 }
 
@@ -126,7 +133,19 @@ impl PowershellParserProcess {
             .stdout(Stdio::piped())
             .stderr(Stdio::null());
         codex_protocol::shell_environment::scrub_non_inheritable_env_vars(&mut command);
+        #[cfg(all(test, windows))]
+        command.stderr(Stdio::inherit());
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_spawn_begin");
         let mut child = command.spawn()?;
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_spawn_returned");
+        #[cfg(all(test, windows))]
+        eprintln!(
+            "POWERSHELL_TEST_PROCESS executable={executable:?} architecture={} pid={}",
+            std::env::consts::ARCH,
+            child.id()
+        );
         let stdin = match take_child_stdin(&mut child) {
             Ok(stdin) => stdin,
             Err(error) => {
@@ -157,9 +176,15 @@ impl PowershellParserProcess {
         self.next_request_id = self.next_request_id.wrapping_add(1);
         let mut request_json = serialize_request(&request)?;
         request_json.push('\n');
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE request_write_begin");
         self.stdin.write_all(request_json.as_bytes())?;
         self.stdin.flush()?;
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE request_flush_returned");
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_read_begin");
         let mut response_line = String::new();
         if self.stdout.read_line(&mut response_line)? == 0 {
             return Err(std::io::Error::new(
@@ -168,6 +193,8 @@ impl PowershellParserProcess {
             ));
         }
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_read_returned");
         let response = deserialize_response(&response_line)?;
         // Requests are serialized today; the id still catches protocol desyncs if stdout is
         // contaminated or the child process is unexpectedly replaced mid-request. That turns an
@@ -182,13 +209,19 @@ impl PowershellParserProcess {
             ));
         }
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_id_validated");
         Ok(response.into_outcome())
     }
 }
 
 impl Drop for PowershellParserProcess {
     fn drop(&mut self) {
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_drop_begin");
         kill_child(&mut self.child);
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_drop_returned");
     }
 }
 
@@ -269,16 +302,84 @@ fn kill_child(child: &mut Child) {
 #[cfg(all(test, windows))]
 mod tests {
     use super::*;
-    use crate::powershell::try_find_powershell_executable_blocking;
+    use codex_utils_absolute_path::AbsolutePathBuf;
     use pretty_assertions::assert_eq;
+    use std::time::Instant;
+
+    // Use the same Windows PowerShell name and PATH resolution as the normal finder.
+    // The real parser spawn and round trip check availability without a second
+    // full PowerShell startup. A missing or unusable executable fails this test.
+    fn parser_process_for_test() -> PowershellParserProcess {
+        let started = Instant::now();
+        eprintln!("POWERSHELL_TEST_PHASE executable_lookup_begin elapsed_ms=0");
+        let executable = which::which("powershell.exe").expect("Windows PowerShell executable");
+        let executable = AbsolutePathBuf::from_absolute_path(executable)
+            .expect("absolute Windows PowerShell executable path");
+        let executable = executable
+            .as_path()
+            .to_str()
+            .expect("PowerShell executable path");
+        eprintln!(
+            "POWERSHELL_TEST_PHASE executable_lookup_returned elapsed_ms={}",
+            started.elapsed().as_millis()
+        );
+        let parser = PowershellParserProcess::spawn(executable).expect("PowerShell parser process");
+        eprintln!(
+            "POWERSHELL_TEST_PHASE parser_fixture_started elapsed_ms={}",
+            started.elapsed().as_millis()
+        );
+        parser
+    }
+
+    pub(super) fn parser_script_with_diagnostics() -> String {
+        let mut script = format!(
+            "$codexParserDiagnosticClock = [System.Diagnostics.Stopwatch]::StartNew()\n\
+             [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE script_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n\
+             [Console]::Error.WriteLine('POWERSHELL_CHILD_VERSION ' + $PSVersionTable.PSVersion)\n\
+             {POWERSHELL_PARSER_SCRIPT}"
+        );
+        // Keep the original script bytes, including either checkout line ending.
+        // Anchors omit terminators so both LF and CRLF inputs remain observable.
+        for (anchor, before, after) in [
+            (
+                "$stdout.AutoFlush = $true",
+                "",
+                "\n[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE streams_ready elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
+            ),
+            (
+                "while (($requestLine = $stdin.ReadLine()) -ne $null) {",
+                "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
+            ),
+            (
+                "        $request = $requestLine | ConvertFrom-Json",
+                "        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
+            ),
+            (
+                "    Write-Response (Invoke-ParseRequest -RequestId $requestId -Source $source)",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
+            ),
+            (
+                "    $stdout.WriteLine(($Response | ConvertTo-Json -Compress -Depth 3))",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
+            ),
+        ] {
+            assert_eq!(
+                script.matches(anchor).count(),
+                1,
+                "diagnostic anchor: {anchor}"
+            );
+            script = script.replacen(anchor, &format!("{before}{anchor}{after}"), 1);
+        }
+        script
+    }
 
     #[test]
     fn parser_process_handles_multiple_requests() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let first = parser.parse("Get-Content 'foo bar'").unwrap();
         assert_eq!(
@@ -301,11 +402,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_stop_parsing_forms() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("git log --% HEAD --output=codex_poc.txt")
@@ -315,11 +412,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_param_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("param([string]$path = (Get-Location)) Write-Output test")
@@ -329,11 +422,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_named_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("begin { Set-Content codex_poc.txt pwned } end { Get-Content Cargo.toml }")
@@ -343,11 +432,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_using_statements() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("using module ./codex_poc.psm1\nGet-Content Cargo.toml")
@@ -357,11 +442,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_trap_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse(

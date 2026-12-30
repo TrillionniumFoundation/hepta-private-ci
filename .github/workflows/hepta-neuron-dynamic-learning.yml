@@ -1,0 +1,143 @@
+name: Neuron dynamic learning shadow qualification
+"on":
+  pull_request:
+    paths:
+      - qualification/neuron-dynamic-learning/**
+      - codex-rs/hepta-infer-core/src/shared_feature*.rs
+      - codex-rs/hepta-infer-worker-host/src/model_worker*.rs
+      - codex-rs/hepta-infer-worker-host/src/batched_neuron*.rs
+      - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain.toml
+      - scripts/hepta_ci_runtime_binaries.py
+      - scripts/hepta_ci_exec.py
+      - scripts/run-nextest.py
+      - .github/workflows/hepta-neuron-dynamic-learning.yml
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: neuron-dynamic-learning-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline-learning:
+    name: Frozen Cell and Organ offline tests (L1; no pretrained weight)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout immutable tested head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Source attestation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git diff --check
+      - name: Install bounded numerical dependency (no model downloads)
+        run: "python3 -m pip install --only-binary=:all: 'numpy==2.2.6'"
+      - name: Compile the Python modules
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/neuron-dynamic-pycache
+        run: python3 -m compileall -q qualification/neuron-dynamic-learning
+      - name: Run actual NumPy training and no-authority adversarial tests
+        run: |
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/neuron-dynamic-offline.json" --minimum-tests 1 --timeout-seconds 1200 -- python3 -m unittest discover -v -s qualification/neuron-dynamic-learning -p 'test_*.py'
+      - name: Source remains untouched
+        if: always()
+        run: |
+          git diff --check
+          git diff --exit-code
+      - name: Keep the actual offline result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: neuron-dynamic-offline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/neuron-dynamic-offline.json*
+          if-no-files-found: error
+  native-q24:
+    name: Native Q24 dynamic Cell kernel and scope fencing (L1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout immutable tested head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Source attestation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git diff --check
+      - name: Resolve runner-owned target directory
+        run: |
+          set -euo pipefail
+          printf '%s\n' "CARGO_TARGET_DIR=$RUNNER_TEMP/neuron-dynamic-target" >> "$GITHUB_ENV"
+      - name: Prepare native prerequisites
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Expose DotSlash for existing integration tests
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Install the locked Rust compiler and check components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt,clippy
+      - name: Install the original project test harness
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Compiler identity
+        run: |
+          rustc --version
+          cargo --version
+      - name: Resolve verified V8 artifacts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Build actual runtime helpers and run native qualification
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          from hepta_ci_exec import run
+          inner = 'import hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport time\nimport xml.etree.ElementTree as ET\n\nfrom hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment\n\nroot = Path.cwd()\nworkspace = root / "codex-rs"\nrecords = Path(os.environ["RUNNER_TEMP"]) / "neuron-dynamic-records"\nrecords.mkdir(exist_ok=True)\ntarget = Path(os.environ["CARGO_TARGET_DIR"]).resolve()\npackages = ["codex-hepta-infer-core", "codex-hepta-infer-worker-host"]\njunit = workspace / "target" / "nextest" / "local" / "junit.xml"\nartifacts = []\n\ndef digest(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\ndef write_record(name, value):\n    with (records / name).open("x", encoding="utf-8") as stream:\n        json.dump(value, stream, indent=2, sort_keys=True)\n        stream.write("\\n")\n\ndef phase(name, command, is_test=False):\n    if is_test and junit.exists():\n        junit.rename(records / (name + ".prior-junit.xml"))\n    environment = test_environment(artifacts, packages, os.environ)\n    started = time.time()\n    log_path = records / (name + ".log")\n    result = {"command": command, "started": started}\n    status = 1\n    try:\n        with log_path.open("xb") as log:\n            child = subprocess.Popen(command, cwd=root, env=environment,\n                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\n            with child.stdout:\n                while chunk := child.stdout.read(65536):\n                    log.write(chunk)\n                    sys.stdout.buffer.write(chunk)\n                    sys.stdout.buffer.flush()\n            status = child.wait()\n    finally:\n        result["returncode"] = status\n        result["finished"] = time.time()\n        result["log_sha256"] = digest(log_path) if log_path.is_file() else None\n        if is_test:\n            try:\n                if not junit.is_file() or junit.is_symlink():\n                    raise ValueError("native command did not produce fresh JUnit")\n                destination = records / (name + ".junit.xml")\n                with destination.open("xb") as output:\n                    output.write(junit.read_bytes())\n                cases = list(ET.parse(destination).iter("testcase"))\n                executed = sum(case.find("skipped") is None for case in cases)\n                result["junit"] = {"path": str(destination),\n                                   "sha256": digest(destination),\n                                   "cases": len(cases), "executed": executed}\n                if not executed:\n                    raise ValueError("native command executed no JUnit cases")\n            except Exception as error:\n                result["junit_error"] = repr(error)\n        write_record(name + ".json", result)\n    if status:\n        raise SystemExit(status if status > 0 else 128 - status)\n    if "junit_error" in result:\n        raise SystemExit(1)\n    test_environment(artifacts, packages, os.environ)\n\nphase("all-targets", ["cargo", "check", "--locked", "--manifest-path",\n                     "codex-rs/Cargo.toml", "-p", packages[0], "-p",\n                     packages[1], "--all-targets"])\ncompiler_artifacts = build_binaries(workspace, binary_plan(packages),\n                                   profile="dev-small")\nqualified = target / "qualified-runtime-helpers"\nqualified.mkdir(exist_ok=False)\nfor artifact in compiler_artifacts:\n    original = Path(artifact["path"])\n    destination = qualified / original.name\n    with original.open("rb") as source, destination.open("xb") as output:\n        shutil.copyfileobj(source, output)\n    destination.chmod(original.stat().st_mode & 0o777)\n    if digest(original) != artifact["sha256"] or digest(destination) != artifact["sha256"]:\n        raise ValueError("runtime helper bytes changed while staging")\n    artifacts.append({**artifact, "path": str(destination)})\nwrite_record("runtime-helpers.json",\n             {"source_commit": os.environ["SOURCE_SHA"],\n              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"],\n                                                      text=True).strip(),\n              "compiler_artifacts": compiler_artifacts, "staged_artifacts": artifacts})\ntest_environment(artifacts, packages, os.environ)\nphase("core", ["just", "test", "--locked", "-p", packages[0], "--lib"], True)\nphase("worker", ["just", "test", "--locked", "-p", packages[1],\n                 "--lib", "-E", "test(model_worker::)"], True)\nphase("preserve-order", ["just", "test", "--locked", "-p", packages[1],\n                         "--lib", "--features", "serde_json/preserve_order", "-E",\n                         "test(model_worker::stem_shadow::tests::rust_joint_question_options_state_digest_matches_python_golden)"], True)\nphase("safety-clippy", ["cargo", "clippy", "--locked", "--manifest-path",\n                        "codex-rs/Cargo.toml", "-p", packages[0], "-p", packages[1],\n                        "--all-targets", "--", "-D", "clippy::correctness",\n                        "-D", "clippy::await_holding_lock",\n                        "-D", "clippy::await_holding_invalid_type"])\n'
+          raise SystemExit(run(Path(os.environ["RUNNER_TEMP"]) / "neuron-dynamic-native.json", [sys.executable, "-c", inner], minimum_tests=1, timeout_seconds=3300))
+          PY
+      - name: Strict native format
+        if: always()
+        run: cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-infer-core --package codex-hepta-infer-worker-host -- --check
+      - name: Source remains untouched
+        if: always()
+        run: |
+          git diff --check
+          git diff --exit-code
+      - name: Keep actual native logs and each original JUnit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: neuron-dynamic-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/neuron-dynamic-native.json*
+            ${{ runner.temp }}/neuron-dynamic-records/
+          if-no-files-found: error
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CODEX_REPO_ROOT: ${{ github.workspace }}
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  HEPTA_CI_LANE: source-head
+  PYTHONPATH: scripts
+  PYTHONDONTWRITEBYTECODE: "1"
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"

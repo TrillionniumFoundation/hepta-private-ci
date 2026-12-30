@@ -1,0 +1,59 @@
+{
+  "schema": "hcsn-fixed-cycle-posteriori-bounds-protocol-v1",
+  "model": "same clean exact-inverse four-state real field; q=z-w/2 is a linear coordinate change, not a new wire",
+  "fixed_return_protocol": "theory/causal_return_preparation_protocol.json",
+  "fixed_return_result": "theory/causal_return_preparation_v1.json",
+  "parameters": {
+    "gain": 0.1,
+    "eta": 0.7,
+    "amplitude": 0.0004,
+    "kappa": 2.0,
+    "constant_drive": -0.005000000000000001
+  },
+  "coordinate_weights_rational": [
+    "1",
+    "7/100",
+    "2",
+    "1"
+  ],
+  "coordinates": [
+    "x",
+    "h",
+    "z",
+    "q=z-w/2"
+  ],
+  "proof_box": {
+    "x": [
+      -1.0,
+      0.3
+    ],
+    "h": [
+      0.0,
+      1.62
+    ],
+    "z": [
+      -2.0,
+      0.6
+    ],
+    "q": [
+      -1.0,
+      0.3
+    ]
+  },
+  "maximum_return_time_rational": "61",
+  "conditional_minimum_downward_speed_rational": "3/200",
+  "conditional_point_return_derivative_norm_max_rational": "1/4",
+  "conditional_approximate_variational_path_norm_max_rational": "128",
+  "return_ball_curvature_budget_rational": "1/4",
+  "exponential_taylor_degree": 256,
+  "new_ode_execution": false,
+  "execution_goal": "derive exact global weighted logarithmic norm and Jacobian Lipschitz bounds, then quantify sufficient conditional a posteriori tolerances; never assert an interval return enclosure not computed",
+  "source_sha256": {
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "theory/inward_bounds.py": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1",
+    "theory/causal_return_preparation_protocol.json": "0c9d3e4b27c7c58d5af7137c29c3506d5cb838c8c01316dc23de203b354a3632",
+    "theory/causal_return_preparation_v1.json": "a2f62a99edce37864fabdafb64be8f244c980a60f5f9c9ad8096319694064a12"
+  }
+}

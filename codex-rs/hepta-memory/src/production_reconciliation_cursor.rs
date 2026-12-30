@@ -104,7 +104,7 @@ impl ReconciliationCursor {
                 )
                 .bind(writer.lease_id())
                 .bind(destination)
-                .fetch_optional(&writer.store.pool)
+                .fetch_optional(writer.store.observation_pool())
                 .await
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
                 let Some(upper) = upper else {
@@ -145,7 +145,7 @@ impl ReconciliationCursor {
             .bind(after_id)
             .bind(cycle.upper.0)
             .bind(&cycle.upper.1)
-            .fetch_optional(&writer.store.pool)
+            .fetch_optional(writer.store.observation_pool())
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
             let Some(first) = row else {
@@ -189,6 +189,7 @@ mod tests {
         Ok(Arc::new(DurableWriterLock {
             _file: tempfile::tempfile()?,
             _path: PathBuf::from("cursor-identity-fixture"),
+            hos2_uses: super::super::Hos2OwnerGate::default(),
         }))
     }
 

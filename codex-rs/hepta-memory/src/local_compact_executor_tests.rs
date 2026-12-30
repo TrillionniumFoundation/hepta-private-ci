@@ -41,6 +41,9 @@ use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::compact_persistence::checkpoint_digest;
 
+#[path = "local_compact_capacity_tests.rs"]
+mod capacity;
+
 // These environment variables are intentionally test-only.  The process
 // soak is an ignored qualification harness and never participates in the
 // runtime/production path.
@@ -1539,7 +1542,11 @@ fn host_restart_reopen_replay_process_soak() {
     let temp = TempDir::new().expect("process soak temp dir");
     let fleet_root = temp.path().join("fleet");
     let marker_dir = temp.path().join("markers");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("process soak fleet root");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root)
+        .expect("process soak fleet root");
     fs::create_dir_all(&marker_dir).expect("process soak marker root");
     let executable = env::current_exe().expect("process soak test executable");
     let mut choices = SeededChoices(PROCESS_SOAK_SEED);
@@ -2112,4 +2119,101 @@ fn local_executor_keeps_production_boundaries_closed() {
         assert!(!LOCAL_COMPACT_EXECUTOR_EXTERNAL_EFFECTS);
         assert!(!LOCAL_COMPACT_EXECUTOR_KG_WRITE_AUTHORITY);
     }
+}
+
+#[tokio::test]
+async fn bound_compact_load_checks_later_row_bindings_after_a_verified_head()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (_temp, store, _lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 212, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
+    let current = snapshot(current_fence);
+    let operation = "op:later-bound-row";
+    executor
+        .append_intent(operation, &checkpoint, &current)
+        .await?;
+    executor
+        .commit_checkpoint(operation, &checkpoint_digest(&checkpoint)?)
+        .await?;
+    let before = executor.snapshot().await?;
+    assert_eq!(before.entries.len(), 2);
+
+    let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await?;
+    assert_eq!(
+        executor.load_journal(&mut transaction).await?.snapshot(),
+        before
+    );
+    // Keep the first row and historical lease valid. Only the later row's
+    // binding is damaged, so reusing the lease query cannot hide this error.
+    sqlx::query("DROP TRIGGER cognitive_compact_events_no_update")
+        .execute(&mut *transaction)
+        .await?;
+    let changed = sqlx::query(
+        "UPDATE cognitive_compact_events
+         SET compact_event_binding_sha256 = ?
+         WHERE journal_id = ? AND sequence = 2",
+    )
+    .bind(Sha256Digest::for_bytes(b"wrong-later-binding").as_str())
+    .bind(executor.journal_id())
+    .execute(&mut *transaction)
+    .await?;
+    assert_eq!(changed.rows_affected(), 1);
+    let corrupt = executor.load_journal(&mut transaction).await;
+    assert!(matches!(
+        corrupt,
+        Err(LocalCompactExecutorError::Corrupt(message))
+            if message.contains("compact event binding digest mismatch")
+    ));
+    transaction.rollback().await?;
+    assert_eq!(executor.snapshot().await?, before);
+    store.pool.close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn bound_compact_load_rechecks_history_after_an_earlier_success()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (_temp, store, _lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 213, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
+    let current = snapshot(current_fence);
+    executor
+        .append_intent("op:recheck-historical-head", &checkpoint, &current)
+        .await?;
+    let before = executor.snapshot().await?;
+    assert_eq!(before.entries.len(), 1);
+    let binding = executor.lease_binding().ok_or("missing lease binding")?;
+
+    let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await?;
+    assert_eq!(
+        executor.load_journal(&mut transaction).await?.snapshot(),
+        before
+    );
+    // The caller may change state between two loads of its transaction.
+    // A successful prior load must not suppress a fresh historical lookup.
+    sqlx::query("DROP TRIGGER cognitive_local_leases_no_update")
+        .execute(&mut *transaction)
+        .await?;
+    let changed = sqlx::query(
+        "UPDATE cognitive_local_leases
+         SET lease_expires_at_unix_seconds = NULL
+         WHERE lease_id = ? AND lease_sha256 = ?",
+    )
+    .bind(&binding.lease_id)
+    .bind(binding.lease_head_sha256.as_str())
+    .execute(&mut *transaction)
+    .await?;
+    assert_eq!(changed.rows_affected(), 1);
+    let corrupt = executor.load_journal(&mut transaction).await;
+    assert!(matches!(
+        corrupt,
+        Err(LocalCompactExecutorError::Corrupt(message))
+            if message.contains("compact event lease head has no valid persisted expiry")
+    ));
+    transaction.rollback().await?;
+    assert_eq!(executor.snapshot().await?, before);
+    store.pool.close().await;
+    Ok(())
 }

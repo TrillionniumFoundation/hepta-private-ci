@@ -70,7 +70,7 @@ mod tests {
 
     #[test]
     fn bounded_buffer_reports_cursor_gap_and_resumes() {
-        let mut buffer = EventBuffer::new(2).expect("valid event buffer");
+        let mut buffer = EventBuffer::new(/*capacity*/ 2).expect("valid event buffer");
         for generation in 1..=3 {
             buffer.push(AgentdEventKind::Lifecycle {
                 lifecycle: AgentLifecycle::Running,
@@ -78,14 +78,14 @@ mod tests {
             });
         }
 
-        let first = buffer.batch(0, 1);
+        let first = buffer.batch(/*after_cursor*/ 0, /*limit*/ 1);
         assert!(first.gap);
         assert_eq!(first.events.len(), 1);
         assert_eq!(first.events[0].cursor, 2);
         assert_eq!(first.next_cursor, 2);
         assert_eq!(first.latest_cursor, 3);
 
-        let resumed = buffer.batch(first.next_cursor, 2);
+        let resumed = buffer.batch(first.next_cursor, /*limit*/ 2);
         assert!(!resumed.gap);
         assert_eq!(resumed.events.len(), 1);
         assert_eq!(resumed.events[0].cursor, 3);

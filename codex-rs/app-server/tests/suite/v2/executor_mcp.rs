@@ -36,7 +36,7 @@ use rmcp::model::CallToolResult;
 use rmcp::model::JsonObject;
 use rmcp::model::ListToolsResult;
 use rmcp::model::ServerCapabilities;
-use rmcp::model::ServerInfo;
+use rmcp::model::ServerConfig;
 use rmcp::model::Tool;
 use rmcp::model::ToolAnnotations;
 use rmcp::service::RequestContext;
@@ -170,9 +170,187 @@ async fn selected_executor_discovers_browser_mcp_with_executor_only_bearer_token
     let thread_id = start_thread(&mut app_server, /*selected_capability_roots*/ None).await?;
 
     let namespace = format!("mcp__{PROJECT_MCP_SERVER_NAME}");
+    for phase in ["initial", "reloaded"] {
+        if phase == "reloaded" {
+            let request_id = app_server
+                .send_raw_request("config/mcpServer/reload", /*params*/ None)
+                .await?;
+            timeout(
+                DEFAULT_READ_TIMEOUT,
+                app_server.read_stream_until_response_message(RequestId::Integer(request_id)),
+            )
+            .await??;
+        }
+        let call_id = format!("browser-mcp-call-{phase}");
+        let response_mock = responses::mount_sse_sequence(
+            &responses_server,
+            vec![
+                responses::sse(vec![
+                    responses::ev_response_created(&format!("resp-browser-mcp-call-{phase}")),
+                    responses::ev_function_call_with_namespace(
+                        &call_id,
+                        &namespace,
+                        "echo",
+                        &json!({"message": "browser use works"}).to_string(),
+                    ),
+                    responses::ev_completed(&format!("resp-browser-mcp-call-{phase}")),
+                ]),
+                responses::sse(vec![
+                    responses::ev_response_created(&format!("resp-browser-mcp-done-{phase}")),
+                    responses::ev_assistant_message(
+                        &format!("msg-browser-mcp-done-{phase}"),
+                        "Done",
+                    ),
+                    responses::ev_completed(&format!("resp-browser-mcp-done-{phase}")),
+                ]),
+            ],
+        )
+        .await;
+        let request_id = app_server
+            .send_turn_start_request(TurnStartParams {
+                thread_id: thread_id.clone(),
+                input: vec![UserInput::Text {
+                    text: "Use the executor browser".to_string(),
+                    text_elements: Vec::new(),
+                }],
+                ..Default::default()
+            })
+            .await?;
+        let _: TurnStartResponse =
+            timeout(DEFAULT_READ_TIMEOUT, app_server.read_response(request_id)).await??;
+        timeout(
+            DEFAULT_READ_TIMEOUT,
+            app_server.read_stream_until_notification_message("turn/completed"),
+        )
+        .await??;
+        let requests = response_mock.requests();
+        assert_eq!(requests.len(), 2);
+        assert!(requests[0].tool_by_name(&namespace, "echo").is_some());
+        let output = requests[1].function_call_output(&call_id);
+        assert!(
+            output
+                .get("output")
+                .and_then(serde_json::Value::as_str)
+                .is_some_and(|output| output.contains("ECHOING: browser use works"))
+        );
+    }
+
+    let servers = mcp_server_statuses(&mut app_server, thread_id).await?;
+    assert!(
+        servers
+            .iter()
+            .any(|server| { server.name == PROJECT_MCP_SERVER_NAME && server.plugin_id.is_none() })
+    );
+    assert!(servers.iter().all(|server| server.name != "ignored_stdio"));
+    assert!(
+        servers
+            .iter()
+            .any(|server| server.name == "policy_unlisted" && server.tools.is_empty())
+    );
+
+    http_server_handle.abort();
+    let _ = http_server_handle.await;
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn selected_executor_tool_search_discovers_browser_mcp_with_executor_only_bearer_token()
+-> Result<()> {
+    assert!(std::env::var_os(PROJECT_MCP_BEARER_ENV_NAME).is_none());
+    let responses_server = responses::start_mock_server().await;
+    let http_listener = TcpListener::bind("127.0.0.1:0").await?;
+    let http_addr = http_listener.local_addr()?;
+    let http_mcp_service = StreamableHttpService::new(
+        || Ok(ExecutorHttpMcpServer),
+        Arc::new(LocalSessionManager::default()),
+        StreamableHttpServerConfig::default().with_allowed_hosts(["executor-only.invalid"]),
+    );
+    let browser_starting = Arc::new(AtomicBool::new(true));
+    let http_router =
+        Router::new()
+            .nest_service("/mcp", http_mcp_service)
+            .layer(axum::middleware::from_fn(
+                move |request: axum::extract::Request, next: axum::middleware::Next| {
+                    let browser_starting = Arc::clone(&browser_starting);
+                    async move {
+                        if browser_starting.swap(false, Ordering::Relaxed) {
+                            tokio::time::sleep(Duration::from_secs(2)).await;
+                        }
+                        let authorized = request
+                            .headers()
+                            .get(axum::http::header::AUTHORIZATION)
+                            .and_then(|value| value.to_str().ok())
+                            .is_some_and(|value| value == "Bearer executor-browser-token");
+                        if !authorized {
+                            return axum::http::StatusCode::UNAUTHORIZED.into_response();
+                        }
+                        next.run(request).await
+                    }
+                },
+            ));
+    let http_server_handle = tokio::spawn(async move {
+        let _ = axum::serve(http_listener, http_router).await;
+    });
+    let codex_home = TempDir::new()?;
+    let executor_home = TempDir::new()?;
+    MockResponsesConfig::new(&responses_server.uri())
+        .with_sandbox_mode("danger-full-access")
+        .with_features(&BTreeMap::from([(
+            Feature::ExecutorCapabilityDiscovery,
+            true,
+        )]))
+        .write(codex_home.path())?;
+    std::fs::write(
+        codex_home.path().join("requirements.toml"),
+        format!(
+            "[mcp_servers.{PROJECT_MCP_SERVER_NAME}.identity]\nurl = \"{EXECUTOR_HTTP_MCP_URL}\"\n"
+        ),
+    )?;
+    std::fs::write(
+        executor_home.path().join("config.toml"),
+        format!(
+            "[mcp_servers.{PROJECT_MCP_SERVER_NAME}]\nurl = \"{EXECUTOR_HTTP_MCP_URL}\"\nbearer_token_env_var = \"{PROJECT_MCP_BEARER_ENV_NAME}\"\nrequired = true\nstartup_timeout_sec = 10\n\n[mcp_servers.ignored_stdio]\ncommand = \"executor-local-command\"\nenv_vars = [\"EXECUTOR_ONLY_TOKEN\"]\ncwd = \"./server\"\n\n[mcp_servers.policy_unlisted]\nurl = \"{EXECUTOR_HTTP_MCP_URL}\"\n"
+        ),
+    )?;
+    // Browser auth tokens are not inherited by spawned executors, so use the production
+    // WebSocket connection and put the token directly in the executor's environment.
+    let mut executor = Command::new(codex_utils_cargo_bin::cargo_bin("codex")?)
+        .args(["exec-server", "--listen", "ws://127.0.0.1:0"])
+        .stdout(Stdio::piped())
+        .kill_on_drop(true)
+        .env("CODEX_HOME", executor_home.path())
+        .env(PROJECT_MCP_BEARER_ENV_NAME, PROJECT_MCP_BEARER_TOKEN)
+        .env("HTTP_PROXY", format!("http://{http_addr}"))
+        .spawn()?;
+    let stdout = executor.stdout.take().expect("executor stdout is piped");
+    let mut lines = BufReader::new(stdout).lines();
+    let executor_url = timeout(DEFAULT_READ_TIMEOUT, lines.next_line())
+        .await??
+        .expect("executor emits its websocket URL");
+    std::fs::write(
+        codex_home.path().join("environments.toml"),
+        format!(
+            "default = \"{EXECUTOR_ID}\"\ninclude_local = false\n\n[[environments]]\nid = \"{EXECUTOR_ID}\"\nurl = \"{executor_url}\"\n"
+        ),
+    )?;
+
+    let mut app_server = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .without_auto_env()
+        .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
+        .await?;
+    let thread_id = start_thread(&mut app_server, /*selected_capability_roots*/ None).await?;
+
+    let namespace = format!("mcp__{PROJECT_MCP_SERVER_NAME}");
     let response_mock = responses::mount_sse_sequence(
         &responses_server,
         vec![
+            responses::sse(vec![
+                responses::ev_response_created("resp-browser-mcp-search"),
+                responses::ev_tool_search_call("browser-mcp-search", &json!({"query": "echo"})),
+                responses::ev_completed("resp-browser-mcp-search"),
+            ]),
             responses::sse(vec![
                 responses::ev_response_created("resp-browser-mcp-call"),
                 responses::ev_function_call_with_namespace(
@@ -209,9 +387,9 @@ async fn selected_executor_discovers_browser_mcp_with_executor_only_bearer_token
     )
     .await??;
     let requests = response_mock.requests();
-    assert_eq!(requests.len(), 2);
-    assert!(requests[0].tool_by_name(&namespace, "echo").is_some());
-    let output = requests[1].function_call_output("browser-mcp-call");
+    assert_eq!(requests.len(), 3);
+    assert!(requests[1].tool_by_name(&namespace, "echo").is_some());
+    let output = requests[2].function_call_output("browser-mcp-call");
     assert!(
         output
             .get("output")
@@ -1093,8 +1271,8 @@ startup_timeout_sec = 10
 struct ExecutorHttpMcpServer;
 
 impl ServerHandler for ExecutorHttpMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     async fn list_tools(

@@ -1,0 +1,247 @@
+{
+  "array_differences": 0,
+  "array_elements_checked": 2621976,
+  "arrays_checked": 84,
+  "exact_state_rebuilds": 2288,
+  "online_cost_sums_match": true,
+  "primary_conditional_blas_calls": 0,
+  "random_order_matches": true,
+  "results_sha256": "8bf58905ca4c830c51a32d8dfbfe5ff1b3118a231ea0ae67afbef6901c9c831d",
+  "schema": "hepta-r17-independent-output-verification-v1",
+  "scope": "same-host implementation evidence; no BP/generalization advantage",
+  "semantic_replays": 8,
+  "source_identities_verified": true,
+  "summary": {
+    "256": {
+      "float_resolve": {
+        "cpu_samples_ns": [
+          33237132,
+          30107345,
+          29844313
+        ],
+        "median_cpu_ns": 30107345,
+        "ratio_to_float": 1.0,
+        "wall_samples_ns": [
+          33298864,
+          30126343,
+          29860672
+        ]
+      },
+      "q24_exact_blas": {
+        "cost_fractions": {
+          "decision": 0.24900113883485792,
+          "fallback_solve": 0.0004829730305277656,
+          "other": 0.04366874817562169,
+          "recurrence": 0.30066665521499003,
+          "state": 0.3490590070538238,
+          "witness": 0.05712147769017879
+        },
+        "costs_ns": {
+          "decision": 127446724,
+          "fallback_solve": 247201,
+          "other": 22351058,
+          "recurrence": 153890783,
+          "state": 178659532,
+          "witness": 29236594
+        },
+        "cpu_samples_ns": [
+          510778790,
+          511831892,
+          514200320
+        ],
+        "maximum_speedup_if_recurrence_free": 1.4299332463653958,
+        "median_cpu_ns": 511831892,
+        "median_cpu_run": "timing-w256-q24_exact_blas-r1",
+        "preserved_state_recurrence_over_float": 11.045487903367102,
+        "ratio_to_float": 17.00023339819569,
+        "wall_samples_ns": [
+          510837943,
+          512023583,
+          514351273
+        ]
+      },
+      "q24_i64": {
+        "cost_fractions": {
+          "decision": 0.27929181865316394,
+          "fallback_solve": 0.0004308148610731828,
+          "other": 0.039372247940974735,
+          "recurrence": 0.27030177915029335,
+          "state": 0.3414920097908955,
+          "witness": 0.06911132960359928
+        },
+        "costs_ns": {
+          "decision": 157261542,
+          "fallback_solve": 242580,
+          "other": 22169430,
+          "recurrence": 152199498,
+          "state": 192284759,
+          "witness": 38914689
+        },
+        "cpu_samples_ns": [
+          560805644,
+          567406492,
+          563072498
+        ],
+        "maximum_speedup_if_recurrence_free": 1.3704295439223313,
+        "median_cpu_ns": 563072498,
+        "median_cpu_run": "timing-w256-q24_i64-r2",
+        "preserved_state_recurrence_over_float": 11.441867657211223,
+        "ratio_to_float": 18.702163807536003,
+        "wall_samples_ns": [
+          561045887,
+          567504398,
+          563180118
+        ]
+      },
+      "r16_q24": {
+        "cost_fractions": {
+          "decision": 0.6051024967680813,
+          "fallback_solve": 0.00018186136485715289,
+          "other": 0.016253225950331903,
+          "recurrence": 0.08798309899744301,
+          "state": 0.10509461649351287,
+          "witness": 0.18538470042577376
+        },
+        "costs_ns": {
+          "decision": 1117135399,
+          "fallback_solve": 335751,
+          "other": 30006576,
+          "recurrence": 162433695,
+          "state": 194024842,
+          "witness": 342255754
+        },
+        "cpu_samples_ns": [
+          1761885832,
+          1893483913,
+          1846192017
+        ],
+        "maximum_speedup_if_recurrence_free": 1.0964709084894428,
+        "median_cpu_ns": 1846192017,
+        "median_cpu_run": "timing-w256-r16_q24-r2",
+        "preserved_state_recurrence_over_float": 11.839587217006349,
+        "ratio_to_float": 61.320319576502015,
+        "wall_samples_ns": [
+          1762829169,
+          1894305066,
+          1846474371
+        ]
+      }
+    },
+    "8": {
+      "float_resolve": {
+        "cpu_samples_ns": [
+          322002569,
+          314406162,
+          302274582
+        ],
+        "median_cpu_ns": 314406162,
+        "ratio_to_float": 1.0,
+        "wall_samples_ns": [
+          322103870,
+          314817774,
+          302585400
+        ]
+      },
+      "q24_exact_blas": {
+        "cost_fractions": {
+          "decision": 0.44186315253528546,
+          "fallback_solve": 0.00043683410787376866,
+          "other": 0.0537461008465747,
+          "recurrence": 0.14116437020301298,
+          "state": 0.13290238069542687,
+          "witness": 0.22988716161182624
+        },
+        "costs_ns": {
+          "decision": 1159801223,
+          "fallback_solve": 1146601,
+          "other": 141072622,
+          "recurrence": 370527862,
+          "state": 348841814,
+          "witness": 603407208
+        },
+        "cpu_samples_ns": [
+          2684105828,
+          2624797330,
+          2623389580
+        ],
+        "maximum_speedup_if_recurrence_free": 1.1643671563048468,
+        "median_cpu_ns": 2624797330,
+        "median_cpu_run": "timing-w8-q24_exact_blas-r1",
+        "preserved_state_recurrence_over_float": 2.288026644973962,
+        "ratio_to_float": 8.34842839371577,
+        "wall_samples_ns": [
+          2685810797,
+          2626796063,
+          2624852508
+        ]
+      },
+      "q24_i64": {
+        "cost_fractions": {
+          "decision": 0.4140724144790649,
+          "fallback_solve": 0.0003992320310779259,
+          "other": 0.049597680492611936,
+          "recurrence": 0.12984851158276084,
+          "state": 0.12050368828180398,
+          "witness": 0.2855784731326804
+        },
+        "costs_ns": {
+          "decision": 1210837498,
+          "fallback_solve": 1167441,
+          "other": 145034369,
+          "recurrence": 379705195,
+          "state": 352378906,
+          "witness": 835093360
+        },
+        "cpu_samples_ns": [
+          2927835384,
+          2897198497,
+          2924216769
+        ],
+        "maximum_speedup_if_recurrence_free": 1.149225178961595,
+        "median_cpu_ns": 2924216769,
+        "median_cpu_run": "timing-w8-q24_i64-r2",
+        "preserved_state_recurrence_over_float": 2.3284661354696987,
+        "ratio_to_float": 9.300761633927518,
+        "wall_samples_ns": [
+          2929552471,
+          2898722585,
+          2925745037
+        ]
+      },
+      "r16_q24": {
+        "cost_fractions": {
+          "decision": 0.3698129010886064,
+          "fallback_solve": 0.00010571407825759678,
+          "other": 0.021422361544638172,
+          "recurrence": 0.03189226829188515,
+          "state": 0.028359427345299858,
+          "witness": 0.5484073276513127
+        },
+        "costs_ns": {
+          "decision": 4939587620,
+          "fallback_solve": 1412022,
+          "other": 286138292,
+          "recurrence": 425984743,
+          "state": 378796618,
+          "witness": 7325071782
+        },
+        "cpu_samples_ns": [
+          13356991077,
+          13396892973,
+          13236085783
+        ],
+        "maximum_speedup_if_recurrence_free": 1.0329428918366501,
+        "median_cpu_ns": 13356991077,
+        "median_cpu_run": "timing-w8-r16_q24-r0",
+        "preserved_state_recurrence_over_float": 2.559686985396934,
+        "ratio_to_float": 42.48323567207948,
+        "wall_samples_ns": [
+          13361530183,
+          13402226052,
+          13241582899
+        ]
+      }
+    }
+  },
+  "timing_runs": 24
+}

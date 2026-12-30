@@ -23,7 +23,7 @@ impl WindowsSandboxRequestProcessor {
     pub(crate) async fn windows_sandbox_readiness(
         &self,
     ) -> Result<WindowsSandboxReadinessResponse, JSONRPCErrorError> {
-        Ok(determine_windows_sandbox_readiness(&self.config))
+        determine_windows_sandbox_readiness(&self.config)
     }
 
     pub(crate) async fn windows_sandbox_setup_start(
@@ -126,11 +126,13 @@ fn resolve_allowed_windows_sandbox_setup_mode(
     Ok(setup_mode)
 }
 
-fn determine_windows_sandbox_readiness(config: &Config) -> WindowsSandboxReadinessResponse {
+fn determine_windows_sandbox_readiness(
+    config: &Config,
+) -> Result<WindowsSandboxReadinessResponse, JSONRPCErrorError> {
     if !cfg!(windows) {
-        return WindowsSandboxReadinessResponse {
+        return Ok(WindowsSandboxReadinessResponse {
             status: WindowsSandboxReadiness::NotConfigured,
-        };
+        });
     }
 
     determine_windows_sandbox_readiness_from_state(
@@ -142,10 +144,15 @@ fn determine_windows_sandbox_readiness(config: &Config) -> WindowsSandboxReadine
 fn determine_windows_sandbox_readiness_from_state(
     windows_sandbox_level: WindowsSandboxLevel,
     sandbox_setup_is_complete: bool,
-) -> WindowsSandboxReadinessResponse {
+) -> Result<WindowsSandboxReadinessResponse, JSONRPCErrorError> {
     let status = match windows_sandbox_level {
         WindowsSandboxLevel::Disabled => WindowsSandboxReadiness::NotConfigured,
-        WindowsSandboxLevel::RestrictedToken => WindowsSandboxReadiness::Ready,
+        WindowsSandboxLevel::RestrictedToken => {
+            return Err(invalid_request(
+                "The non-admin Windows sandbox is unavailable because it cannot enforce filesystem isolation. Elevated setup requires an explicit request."
+                    .to_string(),
+            ));
+        }
         WindowsSandboxLevel::Elevated => {
             if sandbox_setup_is_complete {
                 WindowsSandboxReadiness::Ready
@@ -155,7 +162,7 @@ fn determine_windows_sandbox_readiness_from_state(
         }
     };
 
-    WindowsSandboxReadinessResponse { status }
+    Ok(WindowsSandboxReadinessResponse { status })
 }
 
 #[cfg(test)]
@@ -166,6 +173,7 @@ mod tests {
     use codex_config::Constrained;
     use codex_config::ConstrainedWithSource;
     use codex_config::types::WindowsSandboxModeToml;
+    use pretty_assertions::assert_eq;
 
     #[test]
     fn resolve_allowed_windows_sandbox_setup_mode_rejects_disallowed_mode() {
@@ -191,42 +199,58 @@ mod tests {
     }
 
     #[test]
-    fn determine_windows_sandbox_readiness_reports_not_configured_when_disabled() {
+    fn determine_windows_sandbox_readiness_reports_not_configured_when_disabled()
+    -> Result<(), JSONRPCErrorError> {
         let response = determine_windows_sandbox_readiness_from_state(
             WindowsSandboxLevel::Disabled,
             /*sandbox_setup_is_complete*/ false,
-        );
+        )?;
 
         assert_eq!(response.status, WindowsSandboxReadiness::NotConfigured);
+        Ok(())
     }
 
     #[test]
-    fn determine_windows_sandbox_readiness_reports_ready_for_unelevated_mode() {
-        let response = determine_windows_sandbox_readiness_from_state(
-            WindowsSandboxLevel::RestrictedToken,
-            /*sandbox_setup_is_complete*/ false,
-        );
+    fn determine_windows_sandbox_readiness_rejects_unavailable_unelevated_mode() {
+        for sandbox_setup_is_complete in [false, true] {
+            let result = determine_windows_sandbox_readiness_from_state(
+                WindowsSandboxLevel::RestrictedToken,
+                sandbox_setup_is_complete,
+            );
 
-        assert_eq!(response.status, WindowsSandboxReadiness::Ready);
+            assert!(result.is_err());
+            if let Err(err) = result {
+                assert_eq!(err.code, INVALID_REQUEST_ERROR_CODE);
+                assert!(
+                    err.message
+                        .contains("non-admin Windows sandbox is unavailable")
+                );
+                assert!(err.message.contains("explicit request"));
+            }
+        }
     }
 
     #[test]
-    fn determine_windows_sandbox_readiness_reports_ready_for_complete_elevated_mode() {
+    fn determine_windows_sandbox_readiness_reports_ready_for_complete_elevated_mode()
+    -> Result<(), JSONRPCErrorError> {
         let response = determine_windows_sandbox_readiness_from_state(
             WindowsSandboxLevel::Elevated,
             /*sandbox_setup_is_complete*/ true,
-        );
+        )?;
 
         assert_eq!(response.status, WindowsSandboxReadiness::Ready);
+        Ok(())
     }
 
     #[test]
-    fn determine_windows_sandbox_readiness_reports_update_required_when_elevated_setup_is_stale() {
+    fn determine_windows_sandbox_readiness_reports_update_required_when_elevated_setup_is_stale()
+    -> Result<(), JSONRPCErrorError> {
         let response = determine_windows_sandbox_readiness_from_state(
             WindowsSandboxLevel::Elevated,
             /*sandbox_setup_is_complete*/ false,
-        );
+        )?;
 
         assert_eq!(response.status, WindowsSandboxReadiness::UpdateRequired);
+        Ok(())
     }
 }

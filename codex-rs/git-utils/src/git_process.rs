@@ -15,7 +15,7 @@ struct KillGitProcessTreeOnDrop {
     #[cfg(unix)]
     process_id: u32,
     #[cfg(windows)]
-    job: Option<JobObject>,
+    job: JobObject,
     #[cfg(unix)]
     armed: bool,
 }
@@ -41,16 +41,7 @@ fn spawn_git_command(command: &mut Command) -> Option<(Child, KillGitProcessTree
         .stderr(Stdio::piped());
 
     #[cfg(windows)]
-    let (child, job) = match JobObject::create()
-        .and_then(|job| job.spawn_contained(command).map(|child| (child, job)))
-    {
-        Ok((child, job)) => (child, Some(job)),
-        Err(_) => {
-            // A failed contained spawn leaves CREATE_SUSPENDED on the command.
-            command.creation_flags(0);
-            (command.spawn().ok()?, None)
-        }
-    };
+    let (child, job) = spawn_git_command_with_job(command, JobObject::create())?;
     #[cfg(not(windows))]
     let child = command.spawn().ok()?;
 
@@ -66,6 +57,18 @@ fn spawn_git_command(command: &mut Command) -> Option<(Child, KillGitProcessTree
     Some((child, process_tree))
 }
 
+#[cfg(windows)]
+fn spawn_git_command_with_job(
+    command: &mut Command,
+    job: std::io::Result<JobObject>,
+) -> Option<(Child, JobObject)> {
+    // Containment failure must not launch an unowned replacement process.
+    // spawn_contained keeps a failed suspended child armed for kill-on-drop.
+    let job = job.ok()?;
+    let child = job.spawn_contained(command).ok()?;
+    Some((child, job))
+}
+
 async fn wait_for_git_command_with_timeout_output(
     child: Child,
     process_tree: KillGitProcessTreeOnDrop,
@@ -79,9 +82,7 @@ async fn wait_for_git_command_with_timeout_output(
     match result {
         Ok(Ok(output)) => {
             #[cfg(windows)]
-            if let Some(job) = &process_tree.job {
-                job.preserve_descendants().ok()?;
-            }
+            process_tree.job.preserve_descendants().ok()?;
 
             #[cfg(unix)]
             {

@@ -540,7 +540,8 @@ pub(super) fn qualify(
     let selected_request = SelfEvolutionSelectionRequestV1 {
         selection_id: id("recipient-independent-selection"),
         predecessor_id: id("baseline"),
-        predecessor_generation: codex_hepta_types::Generation::new(1).expect("generation"),
+        predecessor_generation: codex_hepta_types::Generation::new(/*value*/ 1)
+            .expect("generation"),
         predecessor_artifact_digest: digest("baseline-model"),
         candidate_id: candidate.artifact().artifact_id.clone(),
         candidate_generation: candidate.artifact().generation,
@@ -549,6 +550,7 @@ pub(super) fn qualify(
     let prepared = prepare_self_evolution_selection_v1(
         &policy,
         selected_request,
+        &qualification,
         bundle,
         fixture.roles,
         &evidence,
@@ -563,7 +565,7 @@ pub(super) fn qualify(
     .expect("actual ledger-backed selection preparation");
     let selector = signing.sign(
         LearningEvidenceRoleV1::Selector,
-        &selection_signing_payload_v1(prepared.receipt()).expect("selection payload"),
+        &selection_signing_payload_v2(prepared.receipt()).expect("selection payload"),
     );
     let selected = admit_self_evolution_selection_v1(
         prepared,

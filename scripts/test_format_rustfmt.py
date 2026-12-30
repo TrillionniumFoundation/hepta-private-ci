@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 import os
+import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,6 +18,8 @@ SPEC = importlib.util.spec_from_file_location(
 FMT = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = FMT
 SPEC.loader.exec_module(FMT)
+SOURCE_ROOT = FMT.REPO_ROOT
+RAW_EVIDENCE = runpy.run_path(str(SOURCE_ROOT / FMT.RAW_EVIDENCE_RESTORER))
 
 
 class RealRustfmtTests(unittest.TestCase):
@@ -31,6 +35,23 @@ class RealRustfmtTests(unittest.TestCase):
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
+        # Reproduce the immutable test-input inventory in this real Git fixture.
+        for relative in dict.fromkeys(
+            (
+                *FMT.VERBATIM_FIXTURES,
+                *FMT.ORIGINAL_EVIDENCE_FILES,
+            )
+        ):
+            destination = self.root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            original = SOURCE_ROOT / relative
+            if relative == FMT.SEALED_READER_RUST and not original.exists():
+                sha256, size = FMT.ORIGINAL_EVIDENCE_FILES[relative]
+                destination.write_bytes(
+                    RAW_EVIDENCE["read_verified"](SOURCE_ROOT, relative, size, sha256)
+                )
+            else:
+                shutil.copy2(original, destination)
         self.directory = self.root / "codex-rs" / "owner space'"
         self.directory.mkdir(parents=True)
 

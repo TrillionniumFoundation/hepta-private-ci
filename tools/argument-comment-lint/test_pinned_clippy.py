@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -103,6 +104,39 @@ class PinnedClippyTests(unittest.TestCase):
         ):
             self.assertEqual(main(["--", *command]), 37)
         self.assertEqual(run.call_args.args[0], command)
+
+    def test_driver_resolution_is_scoped_and_respects_the_caller(self):
+        key = "CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS"
+        output = self.root / "child setting"
+        # The driver is a separate package. Observe what a nested child sees.
+        probe = [
+            sys.executable, "-c",
+            "import os, pathlib, sys; "
+            "pathlib.Path(sys.argv[1]).write_text(os.environ.get(sys.argv[2], ''), encoding='utf-8')",
+            str(output), key,
+        ]
+        forward = [
+            sys.executable, "-c",
+            "import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:]))",
+            *probe,
+        ]
+        for setting, expected in ((None, "fallback"), ("allow", "allow")):
+            with (
+                self.subTest(setting=setting),
+                patch.dict(os.environ),
+                patch(
+                    "with_pinned_clippy.pinned_inputs",
+                    return_value=("a" * 40, "nightly-2025-09-18"),
+                ),
+                patch("with_pinned_clippy.prepare_mirror"),
+            ):
+                if setting is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = setting
+                self.assertEqual(main(["--", *forward]), 0)
+                self.assertEqual(os.environ.get(key), setting)
+                self.assertEqual(output.read_text(encoding="utf-8"), expected)
 
 
 if __name__ == "__main__":

@@ -74,6 +74,14 @@ impl TestCodexHome {
     }
 }
 
+fn optional_file_bytes(path: &Path) -> anyhow::Result<Option<Vec<u8>>> {
+    match std::fs::read(path) {
+        Ok(bytes) => Ok(Some(bytes)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error.into()),
+    }
+}
+
 fn codex_home_for_windows_sandbox_test(name: &str) -> anyhow::Result<TestCodexHome> {
     if let Some(test_tmpdir) = std::env::var_os("TEST_TMPDIR") {
         // The elevated backend provisions machine-local sandbox users. Bazel
@@ -105,7 +113,10 @@ pub(super) fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
     Ok(file)
 }
 
-fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
+#[path = "windows_sandbox_helpers.rs"]
+mod helper_staging;
+
+pub(super) fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
     let test_exe = std::env::current_exe().context("resolve current Windows test executable")?;
     let test_exe_dir = test_exe
         .parent()
@@ -124,21 +135,13 @@ fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
         let helper = codex_utils_cargo_bin::cargo_bin(helper_name)?;
         let file_name = Path::new(helper_name).with_extension("exe");
         let destination = resources_dir.join(file_name);
-        if let Err(err) = std::fs::copy(&helper, &destination) {
-            // A sandbox helper can briefly remain alive after the sandboxed
-            // command exits. Bazel may retry the test while that process still
-            // has the staged executable open, so keep the already-staged copy.
-            if err.kind() == std::io::ErrorKind::PermissionDenied && destination.exists() {
-                continue;
-            }
-            return Err(err).with_context(|| {
-                format!(
-                    "stage Windows sandbox helper {} at {}",
-                    helper.display(),
-                    destination.display()
-                )
-            });
-        }
+        helper_staging::stage_helper(&helper, &destination).with_context(|| {
+            format!(
+                "stage Windows sandbox helper {} at {}",
+                helper.display(),
+                destination.display()
+            )
+        })?;
     }
     Ok(())
 }
@@ -240,6 +243,8 @@ async fn windows_elevated_does_not_create_missing_workspace_metadata() -> anyhow
     stage_windows_sandbox_helpers()?;
     let workspace = TempDir::new()?;
     let cwd = dunce::canonicalize(workspace.path())?.abs();
+    let child_marker = cwd.join("refusal-child-started.txt");
+    assert!(!child_marker.exists());
     let permission_profile = PermissionProfile::workspace_write()
         .materialize_project_roots_with_workspace_roots(std::slice::from_ref(&cwd));
 
@@ -249,7 +254,7 @@ async fn windows_elevated_does_not_create_missing_workspace_metadata() -> anyhow
                 "cmd.exe".to_string(),
                 "/D".to_string(),
                 "/C".to_string(),
-                "echo sandbox-ok".to_string(),
+                "echo sandbox-ok & echo child-started>refusal-child-started.txt".to_string(),
             ],
             cwd: cwd.clone(),
             expiration: 10_000.into(),
@@ -270,8 +275,25 @@ async fn windows_elevated_does_not_create_missing_workspace_metadata() -> anyhow
         /*use_legacy_landlock*/ false,
         /*stdout_stream*/ None,
     )
-    .await?;
+    .await;
 
+    if let Err(refusal) = codex_windows_sandbox::require_qualified_windows_filesystem() {
+        let error = output.expect_err("an unqualified backend must refuse the actual launch");
+        assert_eq!(error.to_string(), format!("windows sandbox: {refusal}"));
+        assert!(!child_marker.exists(), "the refused child must not execute");
+        for name in codex_protocol::permissions::PROTECTED_METADATA_PATH_NAMES {
+            assert!(
+                !cwd.join(name).exists(),
+                "refusal created workspace metadata: {name}"
+            );
+        }
+        return Ok(());
+    }
+    let output = output?;
+    assert_eq!(
+        std::fs::read_to_string(&child_marker)?.trim(),
+        "child-started"
+    );
     assert_eq!(output.exit_code, 0, "sandboxed command should complete");
     for name in codex_protocol::permissions::PROTECTED_METADATA_PATH_NAMES {
         let path = cwd.join(name);
@@ -302,7 +324,10 @@ async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyh
     let bundled_skill_dir = user_profile.path().join(".codex/plugins/cache");
     std::fs::create_dir_all(&bundled_skill_dir)?;
     let bundled_skill = bundled_skill_dir.join("SKILL.md");
-    let setup_marker = codex_home.path().join(".sandbox").join("setup_marker.json");
+    let setup_marker = codex_windows_sandbox::setup_marker_path(codex_home.path());
+    let setup_marker_before = optional_file_bytes(&setup_marker)?;
+    let child_marker = cwd.join("refusal-child-started.txt");
+    assert!(!child_marker.exists());
     std::fs::write(&glob_secret, "glob secret\n")?;
     std::fs::write(&public, "public ok\n")?;
     std::fs::write(&bundled_skill, "bundled skill ok\n")?;
@@ -340,17 +365,13 @@ async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyh
         NetworkSandboxPolicy::Restricted,
     );
 
-    let ExecToolCallOutput {
-        exit_code,
-        stdout,
-        ..
-    } = process_exec_tool_call(
+    let outcome = process_exec_tool_call(
         ExecParams {
             command: vec![
                 "cmd.exe".to_string(),
                 "/D".to_string(),
                 "/C".to_string(),
-                "(type secret.env 1>NUL 2>NUL && echo GLOB-READ || echo GLOB-DENIED) & (type %SETUP_MARKER% 1>NUL 2>NUL && echo MARKER-READ-ALLOWED || echo MARKER-READ-DENIED) & (echo tampered > %SETUP_MARKER% 2>NUL && echo MARKER-WRITE-ALLOWED || echo MARKER-WRITE-DENIED) & type public.txt & type %BUNDLED_SKILL% & (type %EXACT_SECRET% 1>NUL 2>NUL && echo EXACT-READ || echo EXACT-DENIED)".to_string(),
+                "echo child-started>refusal-child-started.txt & (type secret.env 1>NUL 2>NUL && echo GLOB-READ || echo GLOB-DENIED) & (type %SETUP_MARKER% 1>NUL 2>NUL && echo MARKER-READ-ALLOWED || echo MARKER-READ-DENIED) & (echo tampered > %SETUP_MARKER% 2>NUL && echo MARKER-WRITE-ALLOWED || echo MARKER-WRITE-DENIED) & type public.txt & type %BUNDLED_SKILL% & (type %EXACT_SECRET% 1>NUL 2>NUL && echo EXACT-READ || echo EXACT-DENIED)".to_string(),
             ],
             cwd: cwd.clone(),
             expiration: 10_000.into(),
@@ -378,8 +399,29 @@ async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyh
         /*use_legacy_landlock*/ false,
         /*stdout_stream*/ None,
     )
-    .await?;
+    .await;
 
+    if let Err(refusal) = codex_windows_sandbox::require_qualified_windows_filesystem() {
+        let error = outcome.expect_err("unqualified isolation cannot launch the read/write probe");
+        assert_eq!(error.to_string(), format!("windows sandbox: {refusal}"));
+        assert!(!child_marker.exists(), "the refused child must not execute");
+        assert_eq!(optional_file_bytes(&setup_marker)?, setup_marker_before);
+        assert_eq!(std::fs::read_to_string(&glob_secret)?, "glob secret\n");
+        assert_eq!(std::fs::read_to_string(&exact_secret)?, "exact secret\n");
+        assert_eq!(std::fs::read_to_string(&public)?, "public ok\n");
+        assert_eq!(
+            std::fs::read_to_string(&bundled_skill)?,
+            "bundled skill ok\n"
+        );
+        return Ok(());
+    }
+    let ExecToolCallOutput {
+        exit_code, stdout, ..
+    } = outcome?;
+    assert_eq!(
+        std::fs::read_to_string(&child_marker)?.trim(),
+        "child-started"
+    );
     assert_eq!(exit_code, 0, "sandboxed command should complete");
     assert!(
         stdout.text.contains("GLOB-DENIED"),
@@ -435,10 +477,19 @@ async fn windows_elevated_unified_exec_enforces_managed_deny_reads() -> anyhow::
     stage_windows_sandbox_helpers()?;
 
     let configured_codex_home = dunce::canonicalize(codex_home.path())?.abs();
+    let workspace = TempDir::new()?;
+    let configured_workspace = dunce::canonicalize(workspace.path())?.abs();
+    let setup_marker = codex_windows_sandbox::setup_marker_path(codex_home.path());
+    let setup_marker_before = optional_file_bytes(&setup_marker)?;
     let builder = test_codex()
         .with_windows_cmd_shell()
         .with_config(move |config| {
             config.codex_home = configured_codex_home;
+            config.cwd = configured_workspace;
+            config.workspace_roots = vec![config.cwd.clone()];
+            config
+                .permissions
+                .set_workspace_roots(config.workspace_roots.clone());
             config.set_windows_elevated_sandbox_enabled(true);
             config
                 .features
@@ -495,7 +546,35 @@ async fn windows_elevated_unified_exec_enforces_managed_deny_reads() -> anyhow::
             std::fs::write(cwd.join("public.txt"), "public ok\n")?;
             Ok(())
         });
-    let harness = TestCodexHarness::with_builder(builder).await?;
+    let outcome = TestCodexHarness::with_builder(builder).await;
+    if let Err(refusal) = codex_windows_sandbox::require_qualified_windows_filesystem() {
+        let error = match outcome {
+            Ok(_) => panic!("managed session initialization must refuse unqualified isolation"),
+            Err(error) => error,
+        };
+        let message = format!("{error:#}");
+        assert!(
+            message.contains(&refusal.to_string()),
+            "unexpected failure: {message}"
+        );
+        assert!(!message.contains("glob secret should remain private"));
+        assert!(!message.contains("exact secret should remain private"));
+        assert_eq!(
+            std::fs::read_to_string(workspace.path().join("secret.env"))?,
+            "glob secret should remain private\n"
+        );
+        assert_eq!(
+            std::fs::read_to_string(workspace.path().join("exact-secret.txt"))?,
+            "exact secret should remain private\n"
+        );
+        assert_eq!(
+            std::fs::read_to_string(workspace.path().join("public.txt"))?,
+            "public ok\n"
+        );
+        assert_eq!(optional_file_bytes(&setup_marker)?, setup_marker_before);
+        return Ok(());
+    }
+    let harness = outcome?;
 
     let command = concat!(
         "(type secret.env 1>NUL 2>NUL && echo GLOB-READ || echo GLOB-DENIED) & ",

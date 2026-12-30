@@ -1,0 +1,38 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index d0fae133e02e705b1bdcf400d08163c8bc129a54..370ec022d126515ea7b5c9b775ad8b844bcf8c94 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -305,9 +305,9 @@
+ #[cold]
+ fn vectorization_support_no_cache_x86() -> Vectorization {
+     #[cfg(target_arch = "x86")]
+-    use core::arch::x86::__cpuid_count;
++    use core::arch::x86::{__cpuid_count, CpuidResult};
+     #[cfg(target_arch = "x86_64")]
+-    use core::arch::x86_64::__cpuid_count;
++    use core::arch::x86_64::{__cpuid_count, CpuidResult};
+
+     // SGX doesn't support CPUID,
+     // If there's no SSE there might not be CPUID and there's no SSE4.1/AVX2
+@@ -315,13 +315,19 @@
+         return Vectorization::None;
+     }
+
++    // The intrinsic is unsafe on the pinned lint nightly and safe on newer
++    // compilers. A safe function also coerces to this unsafe function pointer.
++    let cpuid_count: unsafe fn(u32, u32) -> CpuidResult = __cpuid_count;
++
+     // Query only supported basic leaves: out-of-range CPUID results may describe
+     // a different leaf, whose bits must not be interpreted as AVX2 support.
+-    let max_leaf = __cpuid_count(0, 0).eax;
++    // SAFETY: The SGX/no-SSE case returned above; CPUID leaf 0 is supported.
++    let max_leaf = unsafe { cpuid_count(0, 0) }.eax;
+     if max_leaf < 1 {
+         return Vectorization::None;
+     }
+-    let proc_info = __cpuid_count(1, 0);
++    // SAFETY: CPUID is available and max_leaf is at least 1.
++    let proc_info = unsafe { cpuid_count(1, 0) };
+     let proc_info_ecx = proc_info.ecx;
+     // The SSE4.1 kernels also use SSE2 and SSSE3 (`pshufb`, `pmaddubsw`). Check
+     // all three explicitly to guard against unusual virtualized CPUID masks.

@@ -221,6 +221,7 @@ impl ToolRouter {
             source,
             attempt_id,
             /*terminal_outcome_reached*/ None,
+            /*provider_tool_origin*/ None,
         )
         .await
     }
@@ -237,6 +238,7 @@ impl ToolRouter {
         source: ToolCallSource,
         attempt_id: ToolDispatchAttemptId,
         terminal_outcome_reached: Arc<AtomicBool>,
+        provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
     ) -> Result<AnyToolResult, FunctionCallError> {
         self.dispatch_tool_call_with_code_mode_result_inner(
             session,
@@ -247,6 +249,7 @@ impl ToolRouter {
             source,
             attempt_id,
             Some(terminal_outcome_reached),
+            provider_tool_origin,
         )
         .await
     }
@@ -262,7 +265,31 @@ impl ToolRouter {
         source: ToolCallSource,
         attempt_id: ToolDispatchAttemptId,
         terminal_outcome_reached: Option<Arc<AtomicBool>>,
+        provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
     ) -> Result<AnyToolResult, FunctionCallError> {
+        let tool_capture = terminal_outcome_reached.as_ref().and_then(|_| {
+            provider_tool_origin
+                .and_then(|origin| {
+                    origin.attach(
+                        session.as_ref(),
+                        step_context.turn.as_ref(),
+                        &call,
+                        &source,
+                        &attempt_id,
+                        &cancellation_token,
+                    )
+                })
+                .or_else(|| {
+                    crate::tool_attempt_capture::ToolAttemptCaptureV1::admit(
+                        session.as_ref(),
+                        step_context.turn.as_ref(),
+                        &call,
+                        &source,
+                        &attempt_id,
+                        &cancellation_token,
+                    )
+                })
+        });
         let ToolCall {
             tool_name,
             call_id,
@@ -284,13 +311,27 @@ impl ToolRouter {
             payload,
         };
 
-        self.registry
-            .dispatch_any_with_terminal_outcome_for_attempt(
-                invocation,
-                &attempt_id,
-                terminal_outcome_reached,
-            )
-            .await
+        match tool_capture {
+            Some(capture) => {
+                self.registry
+                    .dispatch_any_with_terminal_outcome_for_attempt_and_capture(
+                        invocation,
+                        &attempt_id,
+                        terminal_outcome_reached,
+                        Some(capture),
+                    )
+                    .await
+            }
+            None => {
+                self.registry
+                    .dispatch_any_with_terminal_outcome_for_attempt(
+                        invocation,
+                        &attempt_id,
+                        terminal_outcome_reached,
+                    )
+                    .await
+            }
+        }
     }
 }
 

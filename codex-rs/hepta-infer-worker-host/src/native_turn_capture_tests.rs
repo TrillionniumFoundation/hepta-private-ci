@@ -1,5 +1,10 @@
 use super::*;
 
+#[path = "native_passive_output_tests.rs"]
+mod passive_tests;
+#[path = "native_teacher_capture_tests.rs"]
+mod teacher_tests;
+
 fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
         agentd_socket: std::env::temp_dir().join("native-capture-control.sock"),
@@ -25,11 +30,15 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
 }
 
 fn pending() -> (PendingNativeTurn, NativeRunOutput) {
+    pending_with_text("bounded fixture input", "fixture observed output")
+}
+
+fn pending_with_text(input_text: &str, output_text: &str) -> (PendingNativeTurn, NativeRunOutput) {
     let params = TurnStartParams {
         thread_id: "thread-a".into(),
         client_user_message_id: Some("message-a".into()),
         input: vec![UserInput::Text {
-            text: "bounded fixture input".into(),
+            text: input_text.into(),
             text_elements: vec![],
         }],
         ..Default::default()
@@ -46,14 +55,19 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         .user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&params.input).unwrap());
     let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
     let mut output = output();
-    assert!(observe_event(&mut output, &event, &binding).unwrap());
+    let mut agent_output = AgentOutput::default();
+    assert!(observe_event(&mut output, &mut agent_output, &event, &binding).unwrap());
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
-    output.output = "fixture observed output".into();
+    output.output = output_text.into();
     (
         PendingNativeTurn {
             payload,
             binding,
             event,
+            teacher_answer: None,
+            passive_answer: None,
+            messages: None,
+            plain_without_cognitive_context: false,
         },
         output,
     )
@@ -148,4 +162,42 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
         .publish(&config(), "message-a", pending, &output)
         .unwrap();
     assert!(available.get("message-a").unwrap().is_some());
+}
+
+#[test]
+fn final_capture_is_opt_in_and_absence_preserves_the_original_settled_output() {
+    for enabled in [false, true] {
+        let owner = owner(1024 * 1024);
+        let owner = if enabled {
+            owner.with_final_answer_capture()
+        } else {
+            owner
+        };
+        let (pending, output) = pending();
+        owner
+            .publish(&config(), "message-a", pending, &output)
+            .unwrap();
+        let captured = owner.take("message-a").unwrap().unwrap();
+        pretty_assertions::assert_eq!(
+            captured.final_answer().err(),
+            Some(NativeFinalAnswerRejectionV1::StreamUnavailable)
+        );
+        pretty_assertions::assert_eq!(owner.final_answer_refusals().unwrap(), u64::from(enabled));
+        pretty_assertions::assert_eq!(owner.capacity_refusals().unwrap(), 0);
+        pretty_assertions::assert_eq!(
+            serde_json::from_slice::<NativeRunOutput>(captured.output_payload()).unwrap(),
+            output
+        );
+    }
+}
+
+// Shared authored transport fixture; the existing real Agentd/App Server test
+// separately supplies the ordinary physical observation for the same round trip.
+pub(super) fn captured_turn(input_text: &str, output_text: &str) -> NativeObservedTurnV1 {
+    let available = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    let (pending, output) = pending_with_text(input_text, output_text);
+    available
+        .publish(&config(), "message-a", pending, &output)
+        .unwrap();
+    available.take("message-a").unwrap().unwrap()
 }

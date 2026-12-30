@@ -25,10 +25,20 @@ the registered callback runs. That recheck is the consumer-entry linearization
 point: revocation completed before it denies delivery; revocation completed
 after it is ordered after entry.
 
+A separate API, `BaoClient::consume_kv_v2_with_authbus`, composes a caller-supplied
+operation identity with the AuthBus owner effect port. It reserves quota, obtains
+fresh signed time, durably records dispatch admission, enters the existing
+final-use HTTPS path and settles from independently signed terminal evidence.
+Ambiguous completion leaves quota held as indeterminate. This API does not
+implicitly add the registered host's independent approval/consumer-registry
+contract, or select a durable operation owner for the caller.
+
 ## Public symbols and source bindings
 
 - `BaoToken`, `BaoReadRequest`, `BaoSecretReceipt`, `BaoClient`,
   `BaoClientError`: `codex-rs/hepta-bao-adapter/src/https_consumer.rs`;
+- `BaoAuthBusAdmission`, `BaoAuthBusEvidenceProvider`,
+  `BaoClient::consume_kv_v2_with_authbus`: `codex-rs/hepta-bao-adapter/src/https_consumer.rs`;
 - `BaoFinalUseHost`, `RegisteredBaoConsumer`, `BaoFinalUseHostError`:
   `codex-rs/hepta-bao-adapter/src/final_use_host.rs`;
 - final-use grant and durable nonce/revocation state:
@@ -58,11 +68,13 @@ Source composition alone does not satisfy those gates.
 ## Target-only design
 
 Provider-native secret mutation and network dispatch for generic lease issue,
-renew and revoke, durable operations/evidence composition, quota settlement and
-automatic product enrollment remain target-only. The local lifecycle/registry
-semantics do not invent unqualified provider endpoints. Fleet revocation transport,
-external anti-rollback, trusted time and HSM/KMS/operator ceremony are deployment
-or separately owned authority concerns.
+renew and revoke, selection of a durable operation owner and evidence sink, and
+automatic product enrollment remain target-only. AuthBus quota settlement is
+implemented by the separate source-composed API described above. The local lifecycle/registry
+semantics do not invent unqualified provider endpoints. Fleet revocation wire
+distribution and measured freshness SLA, external anti-rollback, trusted time
+and HSM/KMS/operator ceremony are deployment or separately owned authority
+concerns; signed-feed freshness checks already exist in the registered host.
 
 
 ## Known limits and non-claims

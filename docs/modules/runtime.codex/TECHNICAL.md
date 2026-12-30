@@ -71,6 +71,13 @@ Non-goals include becoming a general state store, bypassing the Codex execution 
 
 ## 4. Internal architecture and component decomposition
 
+An execution-port seam may normalize bounded requests, observations and original-
+operation reconciliation inside the existing contracts and adapter owners. The
+current App Server remains the execution spine. A neutral contract does not
+authorize dispatch, equate model-only turns with process/tool execution, or install
+another executor. Any later backend change must preserve final-use binding,
+terminal uncertainty and persisted-history compatibility at equal measured work.
+
 The bounded components are:
 
 - `contract translator`
@@ -81,6 +88,31 @@ The bounded components are:
 Ingress validates identity, version, size, scope and revision before domain logic. The deterministic core receives typed values and is testable without network, filesystem or process-global state unless the module owns that boundary. State-bearing components use one transaction boundary per logical mutation. Publication occurs only after invariants and lineage checks pass.
 
 Adapters translate one registered contract, verify final payload and grant immediately before the boundary, invoke one downstream capability, and map the observed terminal outcome. Queue acceptance or handler completion is never inferred as external success. Component interfaces support deterministic fixtures and fault injection.
+
+A terminal notification can precede completion of the same owner's durable
+recovery and idle side effects. `CodexThread::pending_admission_fence_completion`
+observes the registered completion signals without retiring their owners or
+granting admission. An observer of normal `TurnComplete` may use
+`pending_normal_turn_finish_completion` for that turn's finish owner; it must not
+use this turn-specific path for `TurnAborted`, whose turn ID can be reused during
+recovery. Normal atomic admission checks still apply afterward.
+
+Queue and Goal idle contributors move the wait into independently scheduled
+work so their lifecycle callback can return. Core bounds deferred work to 32
+pending contributions per thread, with
+at most 31 automatic continuations. Each priority retains registration order.
+After its fence completes, automatic work also waits for the queued-input tail
+it observes then. Both paths retain their current thread/generation and normal
+admission checks. Waiting for a signal neither consumes queued input nor
+authorizes effect replay. A timed-out or cancelled observer does not complete
+the owner's fence; a terminalizer watchdog failure retains that fence.
+
+These source contracts are implemented by the
+[completion registry](../../../codex-rs/core/src/tasks/mod.rs),
+[bounded idle scheduler](../../../codex-rs/core/src/tasks/idle_work.rs),
+[Queue contributor](../../../codex-rs/ext/queue/src/idle_dispatch.rs), and
+[Goal contributor](../../../codex-rs/ext/goal/src/runtime/idle_continuation.rs).
+They do not establish target-host qualification or external effect authority.
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 

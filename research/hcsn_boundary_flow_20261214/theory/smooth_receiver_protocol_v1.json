@@ -1,0 +1,230 @@
+{
+  "schema": "hcsn-c1-saturating-receiver-protocol-v1",
+  "frozen_before_execution": true,
+  "model_identity": "Separate four-state receiver with globally C1 quadratic saturation and six fixed unclipped Newton stages; same financial table, neural field, and SSPRK3. Exact inverse and finite-Newton static statements are separated.",
+  "source_sha256": {
+    "smooth_receiver.py": "86d9ec6035fac70c15b773a1a5b4718af96306f6bc63d1c040bbce05e08f4152",
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "learning/independent_review.py": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "theory/smooth_receiver_bounds.py": "1fe9a1fadf5a42b472262c9af9933fccfda7d627c3b5c31d48475267fa0f36c6",
+    "theory/smooth_receiver_probe.py": "24ee1f1103f6a5e2897f92bc0b69edebc7023310d4bbe8b6bd0a4778101d468c",
+    "theory/boundary_channel_bounds.py": "64b0f635e24491a08bc66a67ad6a0b46420a9a5ebcedd85d8752129fb9fda7ba",
+    "theory/inward_bounds.py": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1"
+  },
+  "amplitudes": [
+    0.0003,
+    0.0004,
+    0.00049
+  ],
+  "width_fraction": 0.001,
+  "core_points": 33,
+  "graphs": [
+    {
+      "name": "two_layer",
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.65,
+          0.35,
+          0,
+          0
+        ],
+        [
+          -0.4,
+          0.6,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "recurrent_cycle",
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0.8
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -0.6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "drive": [
+    0.03,
+    -0.02,
+    0.01,
+    -0.04
+  ],
+  "domain_thetas": [
+    [
+      0.5,
+      1.2,
+      0.00049,
+      3.0
+    ],
+    [
+      -0.5,
+      0.3,
+      0.0003,
+      0.5
+    ]
+  ],
+  "domain_noise_amplitudes": [
+    0.0,
+    0.02,
+    10.0,
+    1e+300
+  ],
+  "domain_steps": 64,
+  "domain_cases": "All16 corners cyclically shifted among4 cells; each visited Euler/convex SSPRK3 stage checked, not only endpoints.",
+  "gradient_initial_state": [
+    [
+      -0.9,
+      0.05,
+      -0.4,
+      0.5
+    ],
+    [
+      0.25,
+      1.5,
+      -1.6,
+      -1.8
+    ],
+    [
+      0.05,
+      0.15,
+      0.4,
+      -0.1
+    ],
+    [
+      0.15,
+      0.1,
+      -1.2,
+      0.5
+    ]
+  ],
+  "core_initial_state": [
+    [
+      -0.1,
+      0.05,
+      -0.2,
+      0.35
+    ],
+    [
+      0.18,
+      0.3,
+      0.0,
+      -0.2
+    ],
+    [
+      0.05,
+      0.15,
+      0.2,
+      -0.1
+    ],
+    [
+      0.15,
+      0.1,
+      0.35,
+      0.1
+    ]
+  ],
+  "gradient_theta": [
+    0.3,
+    0.7,
+    0.0004,
+    2.0
+  ],
+  "gradient_branch_patterns": [
+    [
+      "lower_plateau",
+      "lower_transition",
+      "core",
+      "upper_transition"
+    ],
+    [
+      "upper_plateau",
+      "core",
+      "lower_transition",
+      "upper_transition"
+    ]
+  ],
+  "parameter_scales": [
+    0.5,
+    0.9,
+    0.00049,
+    3.0
+  ],
+  "local_state_step": 2e-06,
+  "local_parameter_steps": [
+    2e-06,
+    2e-06,
+    2e-10,
+    2e-06
+  ],
+  "local_noise_step": 1e-06,
+  "trajectory_steps": 32,
+  "trajectory_noises": [
+    [
+      0.03,
+      -0.02,
+      0.01,
+      -0.04
+    ],
+    [
+      5.0,
+      -5.0,
+      5.0,
+      -5.0
+    ]
+  ],
+  "trajectory_state_step": 1e-05,
+  "trajectory_parameter_steps": [
+    1e-05,
+    1e-05,
+    1e-08,
+    1e-05
+  ],
+  "derivative_contract": "Differentiate all6 unclipped Newton stages and all3 SSPRK3 stages. Additive noise arrays remain fixed in state/parameter finite differences; all initial margins remain fixed. All16 initial coordinates and4 parameters checked with fourth-order central differences.",
+  "budgets": {
+    "roundoff_slack": 2e-14,
+    "inverse_error": 5e-12,
+    "local_derivative": 2e-05,
+    "trajectory_derivative": 2e-05,
+    "core_equivalence": 2e-10
+  },
+  "arithmetic_scope": "The rational proof is exact real arithmetic on frozen binary64 coefficients. Newton truncation envelopes are not bounds on floating-point execution roundoff; finite numerical probes are reported separately.",
+  "scope": "Mathematical/implementation qualification only; no task learning, optimizer timing, unbounded-gradient or full closed-loop noise error claim."
+}

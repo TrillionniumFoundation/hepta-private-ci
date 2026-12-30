@@ -218,18 +218,23 @@ struct BlockingTerminateExecProcess {
     process_id: ProcessId,
     terminate_started: watch::Sender<bool>,
     allow_terminate: Arc<Notify>,
+    observed_exit: std::sync::atomic::AtomicBool,
     wake_tx: watch::Sender<u64>,
 }
 
 impl BlockingTerminateExecProcess {
     async fn read(&self) -> Result<ReadResponse, codex_exec_server::ExecServerError> {
+        let observed = self
+            .observed_exit
+            .load(std::sync::atomic::Ordering::Acquire);
         Ok(ReadResponse {
             chunks: Vec::new(),
             next_seq: 1,
-            exited: false,
-            exit_code: None,
+            exited: observed,
+            exit_code: observed.then_some(/*t*/ 0),
             closed: false,
             failure: None,
+            indeterminate: None,
             sandbox_denied: false,
         })
     }
@@ -243,6 +248,8 @@ impl BlockingTerminateExecProcess {
     async fn terminate(&self) -> Result<(), codex_exec_server::ExecServerError> {
         let _ = self.terminate_started.send(true);
         self.allow_terminate.notified().await;
+        self.observed_exit
+            .store(/*val*/ true, std::sync::atomic::Ordering::Release);
         Ok(())
     }
 }
@@ -294,6 +301,7 @@ async fn blocking_terminate_unified_process(
                 process_id: process_id.to_string().into(),
                 terminate_started,
                 allow_terminate,
+                observed_exit: std::sync::atomic::AtomicBool::new(/*v*/ false),
                 wake_tx,
             }),
             sandbox_type: Some(codex_sandboxing::SandboxType::None),

@@ -118,7 +118,7 @@ mod tests {
         let context = extract_response_debug_context(&TransportError::Http {
             status: StatusCode::UNAUTHORIZED,
             url: Some("https://chatgpt.com/backend-api/codex/models".to_string()),
-            headers: Some(headers),
+            headers: Some(Box::new(headers)),
             body: Some(r#"{"error":{"message":"plain text error"},"status":401}"#.to_string()),
         });
 

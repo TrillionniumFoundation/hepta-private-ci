@@ -32,8 +32,29 @@ use crate::common::exec_server::test_codex_helper_paths;
 
 pub(crate) struct FileSystemContext {
     pub(crate) file_system: Arc<dyn ExecutorFileSystem>,
+    _remote_environment: Option<Environment>,
     _helper_paths: Option<TestCodexHelperPaths>,
     _server: Option<ExecServerHarness>,
+}
+
+impl FileSystemContext {
+    #[cfg(unix)]
+    pub(crate) async fn bounded_authorized_read_supported(&self) -> Result<bool> {
+        match &self._remote_environment {
+            Some(environment) => Ok(environment
+                .info()
+                .await?
+                .capabilities
+                .stable_handle_authorized_read),
+            // Local Linux and macOS reads use their probed stable-handle
+            // implementations. Other local Unix targets retain the bounded
+            // sandbox-stream trait contract.
+            None => Ok(!cfg!(any(target_os = "linux", target_os = "macos"))
+                || codex_exec_server::local_environment_info()
+                    .capabilities
+                    .stable_handle_authorized_read),
+        }
+    }
 }
 
 // Share the account lock with core and windows-sandbox tests across Bazel targets.
@@ -79,6 +100,7 @@ pub(crate) async fn create_file_system_context(
             )?;
             Ok(FileSystemContext {
                 file_system: Arc::new(LocalFileSystem::with_runtime_paths(runtime_paths)),
+                _remote_environment: None,
                 _helper_paths: Some(helper_paths),
                 _server: None,
             })
@@ -89,19 +111,12 @@ pub(crate) async fn create_file_system_context(
                 Environment::create_for_tests(Some(server.websocket_url().to_string()))?;
             Ok(FileSystemContext {
                 file_system: environment.get_filesystem(),
+                _remote_environment: Some(environment),
                 _helper_paths: None,
                 _server: Some(server),
             })
         }
     }
-}
-
-#[cfg(windows)]
-pub(crate) fn is_unsupported_restricted_token_host<T>(result: &std::io::Result<T>) -> bool {
-    result.as_ref().err().is_some_and(|err| {
-        err.to_string()
-            .contains("windows sandbox failed: CreateRestrictedToken failed: 87")
-    })
 }
 
 pub(crate) fn absolute_path(path: std::path::PathBuf) -> AbsolutePathBuf {
@@ -143,8 +158,7 @@ pub(crate) fn workspace_write_sandbox(
     writable_root: std::path::PathBuf,
 ) -> FileSystemSandboxContext {
     let writable_root = absolute_path(writable_root);
-    // Keep the runtime policy aligned with the legacy workspace-write projection used by the
-    // unelevated restricted-token preflight.
+    // Exercise the workspace-write projection with the explicitly selected elevated backend.
     let policy = FileSystemSandboxPolicy::restricted(vec![
         FileSystemSandboxEntry::new(
             FileSystemPath::Special {
@@ -163,15 +177,15 @@ pub(crate) fn workspace_write_sandbox(
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Restricted),
         PathUri::from_abs_path(&writable_root),
     );
-    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
     sandbox.windows_sandbox_private_desktop = true;
     sandbox
 }
 
 fn sandbox_context(mut entries: Vec<FileSystemSandboxEntry>) -> FileSystemSandboxContext {
     if cfg!(windows) {
-        // Restricted-token sandboxing cannot enforce read restrictions, so leave the root
-        // readable while exercising the requested write restrictions.
+        // Retain the Windows root-read grant while these shared fixtures exercise
+        // the requested write restrictions.
         entries.push(FileSystemSandboxEntry::new(
             FileSystemPath::Special {
                 value: FileSystemSpecialPath::Root,
@@ -186,8 +200,32 @@ fn sandbox_context(mut entries: Vec<FileSystemSandboxEntry>) -> FileSystemSandbo
         ),
     );
     if cfg!(windows) {
-        sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
+        sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
         sandbox.windows_sandbox_private_desktop = true;
     }
     sandbox
+}
+
+/// Verify the current public Windows isolation refusal through the real helper.
+/// This is a refusal contract, not successful Windows filesystem isolation.
+/// Other platforms and explicitly unsandboxed operations retain their positive
+/// assertions. A newly admitted Windows backend must update this contract with
+/// its native qualification rather than silently passing an unavailable lane.
+pub(crate) fn assert_windows_isolation_refusal<T>(
+    result: &std::io::Result<T>,
+    sandboxed: bool,
+) -> bool {
+    if !cfg!(windows) || !sandboxed {
+        return false;
+    }
+    let Err(error) = result else {
+        panic!("the unqualified Windows filesystem backend admitted an operation");
+    };
+    assert!(
+        error.to_string().contains(
+            "Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"
+        ),
+        "an unrelated transport or filesystem error cannot satisfy isolation refusal: {error}"
+    );
+    true
 }

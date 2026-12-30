@@ -39,12 +39,13 @@ use crate::LocalLeaseOutboxError;
 use crate::RehydrationPlan;
 use crate::RehydrationStatus;
 use crate::checkpoint_digest;
+use crate::compact_capacity::CompactAppendBudget;
 
 pub const LOCAL_COMPACT_EXECUTOR_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_COMPACT_EXECUTOR_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_COMPACT_EXECUTOR_EXTERNAL_EFFECTS: bool = false;
 pub const LOCAL_COMPACT_EXECUTOR_KG_WRITE_AUTHORITY: bool = false;
-const MAX_JOURNAL_EVENTS: usize = 4_096;
+pub(crate) const MAX_JOURNAL_EVENTS: usize = 4_096;
 
 #[derive(Debug, Error)]
 pub enum LocalCompactExecutorError {
@@ -441,12 +442,7 @@ impl LocalCompactExecutor {
         F: FnOnce(&mut CompactPersistenceJournal) -> Result<R, E>,
         E: Into<LocalCompactExecutorError>,
     {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         if let Some(lease) = self.bound_lease.as_ref() {
             let current = lease
                 .verify_current_in_transaction(&mut transaction)
@@ -470,8 +466,15 @@ impl LocalCompactExecutor {
             }
         }
         let mut journal = self.load_journal(&mut transaction).await?;
+        let budget = CompactAppendBudget::capture(&journal)?;
         let before = journal.entries().len();
         let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;
+        budget.validate_after(&journal)?;
+        if journal.entries().len() > MAX_JOURNAL_EVENTS {
+            return Err(LocalCompactExecutorError::Invalid(format!(
+                "journal exceeds {MAX_JOURNAL_EVENTS} event append limit"
+            )));
+        }
         for entry in &journal.entries()[before..] {
             self.insert_event(&mut transaction, entry).await?;
         }
@@ -506,6 +509,10 @@ impl LocalCompactExecutor {
             )));
         }
         let mut entries = Vec::with_capacity(rows.len());
+        // Each bound row below must match this executor's owner, fence and lease
+        // head. This read-only pass stays on one SQLite transaction, so that
+        // identical historical lookup needs to succeed only once per load.
+        let mut historical_lease_verified = false;
         for row in rows {
             let sequence: i64 = row
                 .try_get("sequence")
@@ -638,17 +645,20 @@ impl LocalCompactExecutor {
                             "compact event binding digest mismatch".to_string(),
                         ));
                     }
-                    verify_historical_compact_lease_binding(
-                        transaction,
-                        self.store.owner_agent_id(),
-                        &lease_id,
-                        &lease_head_sha256,
-                        authority_epoch,
-                        owner_epoch,
-                        fencing_token,
-                        self.fence.generation,
-                    )
-                    .await?;
+                    if !historical_lease_verified {
+                        verify_historical_compact_lease_binding(
+                            transaction,
+                            self.store.owner_agent_id(),
+                            &lease_id,
+                            &lease_head_sha256,
+                            authority_epoch,
+                            owner_epoch,
+                            fencing_token,
+                            self.fence.generation,
+                        )
+                        .await?;
+                        historical_lease_verified = true;
+                    }
                 }
                 _ => {
                     return Err(LocalCompactExecutorError::Corrupt(

@@ -2395,10 +2395,11 @@ mod tests {
     #[cfg(target_os = "windows")]
     #[test]
     fn reserve_windows_managed_listeners_preserves_http_when_socks_port_is_busy() {
+        // Keep SOCKS bound while the OS assigns a distinct HTTP port.
+        let occupied_socks = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
         let http_listener = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
         let http_addr = http_listener.local_addr().unwrap();
         drop(http_listener);
-        let occupied_socks = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
 
         let reserved = reserve_windows_managed_listeners(
             http_addr,

@@ -1,0 +1,33 @@
+{
+  "scope": "Separate research qualification of exact liquidation-side formula on [-1,0]; old public tensor/native guard remains unchanged.",
+  "seed": 2026121461,
+  "physical_points": "all 256 original box corners, center, and 31 uniform points",
+  "margins": [
+    -1.0,
+    -0.8,
+    -0.5,
+    -0.35,
+    -0.2,
+    -0.100001,
+    -0.1,
+    0.0
+  ],
+  "exact_formula": "A=0, R=1-(s/M_inf)*exp(x); B and alpha independent of x",
+  "reference": "Exact Fraction s and M_inf are the stored FP64 model intermediates, not exact financial solutions. For each exact binary64 x<=0, alternating exponential series through degree32 brackets exp(x) between S32-|x|^33/33! and S32.",
+  "derivative_method": "Complex-step 1e-28 for all 9 coordinates; state derivative compared with exact rational exp enclosure; physical Jacobians checked against their analytic negative-side semigroup from x=-.1, not an independent financial derivative oracle.",
+  "budgets": {
+    "risk_value_atol": 2e-15,
+    "risk_state_derivative_atol": 2e-15,
+    "semigroup_value_atol": 2e-15,
+    "semigroup_jacobian_scaled": 1e-10
+  },
+  "excluded": [
+    "uniform floating-point error proof",
+    "new financial parameter domain",
+    "positive-side extension",
+    "full pricing model or physical-gradient proof",
+    "integrator error certificate",
+    "production API change"
+  ],
+  "amendment": "The previously qualified [-.2,0] remained too narrow for the original write transient. The same exact negative formula is valid on [-1,0]; new finite checks precede all cycle executions. Error thresholds and physical box remain fixed."
+}

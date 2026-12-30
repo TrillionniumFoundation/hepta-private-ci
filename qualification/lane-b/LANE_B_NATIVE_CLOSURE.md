@@ -29,6 +29,9 @@ The exact process driver, Agentd readiness/drain acknowledgements and current-ge
 | `signed_upgrade` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn apply_production_grant(` |
 | `signed_rollback` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn apply_production_grant(` |
 | `reconcile_signed_intent` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn resolve_production_recovery(` |
+| `forward_signed_request` | `owner_native` | `codex-rs/hepta-supervisor/src/production_caller.rs` — `pub async fn execute_production_caller(` |
+| `observe_daemon_lock_latency` | `owner_native` | `codex-rs/hepta-supervisor/src/daemon.rs` — `pub async fn run_supervisord_qualification(` |
+| `read_bounded_roster` | `owner_native` | `codex-rs/hepta-supervisor/src/daemon_client.rs` — `pub async fn roster(` |
 
 External evidence gates:
 
@@ -77,11 +80,15 @@ Agentd preserves dispatch-boundary uncertainty and accepts terminal state only f
 | `shared_terminal_cell_train` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn train(` |
 | `shared_terminal_cell_load` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn load(` |
 | `shared_terminal_cell_predict` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn predict(` |
+| `record_configured_policy_decision` | `owner_native` | `codex-rs/hepta-agentd/src/intelligence_policy_recording.rs` — `pub(crate) fn record_policy_decision(` |
+| `advertise_configured_canonical_capability` | `owner_native` | `codex-rs/hepta-agentd/src/state.rs` — `canonical_intelligence_enabled` |
+| `retrieval_context_provider` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs` — `pub struct ProductMemoryRetrievalContextV1` |
+| `cognitive_retrieval_profile_selection` | `owner_native` | `codex-rs/hepta-agentd/src/config.rs` — `pub enum CognitiveRetrievalMode` |
 
 Remaining repository implementation gaps:
 
 - Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.
-- Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.
+- The configured State path binds full original durable RunStart provenance and current trust before admission; selected-host activation and end-to-end qualification remain separate. Raw journal records are not current authority, and post-dispatch recovery remains non-redispatchable.
 - Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton.
 
 External evidence gates:
@@ -124,10 +131,10 @@ The actual Agent-fenced App Server client supplies matching turn observations th
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
-| `reserve_request` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn reserve_native(` |
-| `schedule` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn dispatch_native(` |
-| `cancel` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn cancel_native(` |
-| `settle` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn settle_native(` |
+| `reserve_request` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn reserve_native(` |
+| `schedule` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn dispatch_native(` |
+| `cancel` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn cancel_native(` |
+| `settle` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs` — `pub fn settle_native(` |
 
 Remaining repository implementation gaps:
 
@@ -152,11 +159,29 @@ The hosted native-app-server profile observes real matching turn events; the loc
 | `load_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn load_model(` |
 | `run` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_run_control.rs` — `pub async fn run(` |
 | `unload` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn unload_model(` |
+| `verify_local_resource_grant` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub fn verify(` |
+| `load_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn load_model(` |
+| `run_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn run(` |
+| `reconcile_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_recovery.rs` — `pub async fn resolve_indeterminate(` |
+| `unload_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn unload_model(` |
+| `resolve_hosted_history` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_recovery.rs` — `pub async fn resolve_indeterminate(` |
+| `apply_provider_terminal_receipt` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_recovery.rs` — `pub fn resolve_with_provider_receipt(` |
+| `native_metrics_snapshot` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_observability.rs` — `pub fn native_metrics_snapshot(` |
+| `verify_measured_local_grant` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs` — `pub fn verify(` |
+| `load_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn load_model(` |
+| `run_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn run(` |
+| `inspect_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn resolve_indeterminate(` |
+| `unload_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn unload_model(` |
+| `archive_and_reconcile_signed_recovery` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs` — `pub async fn reconcile(` |
+| `archive_and_retire_signed_unknown_execution` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs` — `pub async fn retire(` |
+| `reference_load_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn load_model(` |
+| `reference_run` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn run(` |
+| `reference_unload` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn unload_model(` |
 
 Remaining repository implementation gaps:
 
 - Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.
-- Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss.
+- Qualify exact-history and independently governed signed recovery on the deployed target, including the explicit trusted-host compatibility port and feature-gated local inspection recovery. Transport loss never proves zero usage or safe replay.
 
 External evidence gates:
 
@@ -226,9 +251,9 @@ External evidence gates:
 
 ## 11. `ui.control`
 
-Owns presentation/session state and pending request identities only; backend modules retain authority and durable facts.
+Maps the historical JavaScript compatibility reference and its sequential presentation/session examples only. It is not the active Rust Robrix client or a composed production owner.
 
-The authenticated backend observation establishes terminal state; local acknowledgement or disconnect never does.
+Within the injected reference, backend observations supply terminal state. This map does not prove epoch fencing, pre-await reservation, or durable retention of ambiguous asynchronous failures.
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
@@ -244,9 +269,9 @@ External evidence gates:
 
 ## 12. `ui.native`
 
-Owns shell/window/session state and opaque platform references; domain facts and secrets remain with their owners.
+Maps the historical JavaScript native-shell compatibility reference and injected window/session/platform examples only; it is not an installed native product or the active Rust client.
 
-The backend, platform permission adapter, and updater each supply their own observations; the shell cannot self-issue success.
+The injected backend, permission and updater adapters provide the reference observations. Sequential fixture behavior does not establish concurrent/epoch fencing or retained uncertain-update state.
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
@@ -263,6 +288,6 @@ External evidence gates:
 
 ## 13. Cross-module acceptance boundary
 
-All 52 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
+All 77 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
 
 Repository source closure does not self-issue real model/provider execution, Servo or Matrix effects, deployed Web/native artifacts, target-host measurements, hardware evidence, external-owner consent, independent acceptance, selection, promotion or release.

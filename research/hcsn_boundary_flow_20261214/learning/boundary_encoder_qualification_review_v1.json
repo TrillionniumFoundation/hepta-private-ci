@@ -1,0 +1,425 @@
+{
+  "schema": "hcsn-boundary-encoder-qualification-review-v1",
+  "result_sha256": "c84f1463c6e27ebe0c801ef030af0cc5f901c8d921f2a52fbba5f8e4fe173dee",
+  "protocol_sha256": "d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e",
+  "review_source_sha256": "01dfd26a1250f809757bb9aa7b9215fdbee109b317f8d6811c43c4b50b697df9",
+  "guard_helper_sha256": "2669e94df05a103ab24a51050caa83778b06785ded1bc0b65815261b42a2eadb",
+  "checks": {
+    "protocol_identity": true,
+    "official_protocol_identity": true,
+    "source_identity": true,
+    "official_source_identity": true,
+    "original_complete": true,
+    "original_pass": true,
+    "no_optimizer": true,
+    "no_real_data": true,
+    "cpu_fp64_one_thread": true,
+    "independent_sender_scalar": true,
+    "initialization_record": true,
+    "hcsn_directions": true,
+    "hcsn_benchmark": true,
+    "linearized_hcsn_directions": true,
+    "linearized_hcsn_benchmark": true
+  },
+  "torch_or_rollout_executed": false,
+  "scope": "Independent NumPy Chebyshev scalar boundary and first-derivative evaluation plus recomputation of retained directional products, finite-difference arithmetic, guards, operation counts and costs. No rerun of Torch, encoder optimization or retained full primal candidate trajectories.",
+  "independent_sender": {
+    "comparisons": {
+      "torch_value": {
+        "pass": true,
+        "max_absolute_error": 1.3322676295501878e-15,
+        "maximum_budget_fraction": 0.00026645352591003757
+      },
+      "torch_complete_state_gradient": {
+        "pass": true,
+        "max_absolute_error": 1.3322676295501878e-15,
+        "maximum_budget_fraction": 6.661338147750939e-06
+      },
+      "retained_numpy_value": {
+        "pass": true,
+        "max_absolute_error": 8.881784197001252e-16,
+        "maximum_budget_fraction": 0.00017763568394002505
+      },
+      "retained_numpy_z_gradient": {
+        "pass": true,
+        "max_absolute_error": 1.7763568394002505e-15,
+        "maximum_budget_fraction": 8.881784197001252e-06
+      }
+    },
+    "own_message": [
+      -3.326961544044943,
+      -3.3000273873098815,
+      -3.1234077892136685,
+      -2.6273158586609178,
+      -1.5932722923929308,
+      -0.41148577965481203,
+      -4.3622196783596467e-16,
+      0.1720750592069546,
+      0.3432604781248035,
+      0.6796405708495193,
+      1.002922266926106,
+      1.307853904549687,
+      1.5904406488452834,
+      1.7224829771334056,
+      1.8234720974931256,
+      1.8480648336758823
+    ],
+    "own_z_derivative": [
+      0.2442771793295015,
+      0.2959897715589013,
+      0.6246561491005415,
+      1.450938463207688,
+      2.713903473584177,
+      3.3971301262336304,
+      3.444699800275109,
+      3.435441723932791,
+      3.4091731900481372,
+      3.307991199153882,
+      3.148840945933627,
+      2.943114005599272,
+      2.704265472594344,
+      2.5767669053727107,
+      2.4724211562342417,
+      2.446114456567903
+    ]
+  },
+  "directions": {
+    "hcsn": {
+      "checks": {
+        "baseline_guards": true,
+        "parameter_count": true,
+        "input_identity": true,
+        "no_optimizer": true,
+        "original_pass": true,
+        "all_directions_exactly_once": true,
+        "all_comparisons": true
+      },
+      "comparisons": [
+        {
+          "direction": 0,
+          "axis": "parameters",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 3.044464268360525e-11,
+            "maximum_budget_fraction": 0.0014095273996640935
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 0,
+          "axis": "inputs",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 8.381917843179945e-11,
+            "maximum_budget_fraction": 0.004170381784024014
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 1,
+          "axis": "parameters",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 4.3197111252585296e-11,
+            "maximum_budget_fraction": 0.0016620316128390829
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 1,
+          "axis": "inputs",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 3.2410905556612413e-12,
+            "maximum_budget_fraction": 0.0001403183210761522
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        }
+      ]
+    },
+    "linearized_hcsn": {
+      "checks": {
+        "baseline_guards": true,
+        "parameter_count": true,
+        "input_identity": true,
+        "no_optimizer": true,
+        "original_pass": true,
+        "all_directions_exactly_once": true,
+        "all_comparisons": true
+      },
+      "comparisons": [
+        {
+          "direction": 0,
+          "axis": "parameters",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 3.501885554538925e-11,
+            "maximum_budget_fraction": 0.0016191165294598456
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 0,
+          "axis": "inputs",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 3.866550661460813e-11,
+            "maximum_budget_fraction": 0.0019267524960813937
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 1,
+          "axis": "parameters",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 7.462519057560568e-11,
+            "maximum_budget_fraction": 0.0028543293990804875
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        },
+        {
+          "direction": 1,
+          "axis": "inputs",
+          "comparison": {
+            "pass": true,
+            "max_absolute_error": 4.27154769888638e-11,
+            "maximum_budget_fraction": 0.0018465654065915724
+          },
+          "checks": {
+            "unit_direction": true,
+            "direction_identity": true,
+            "dot_product_exact": true,
+            "finite_difference_arithmetic_exact": true,
+            "original_comparison_exact": true,
+            "signs_match": true,
+            "positive_guard": true,
+            "negative_guard": true,
+            "derivative_within_budget": true
+          },
+          "pass": true
+        }
+      ]
+    }
+  },
+  "benchmarks": {
+    "hcsn": {
+      "retained_seconds": [
+        0.7509444260504097,
+        0.752378999022767
+      ],
+      "median_seconds": 0.7516617125365883,
+      "all_run_guards": [
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        }
+      ],
+      "cumulative_peak_rss_bytes": 1094959104,
+      "synthetic_downcrossings": [
+        0,
+        0,
+        0
+      ]
+    },
+    "linearized_hcsn": {
+      "retained_seconds": [
+        0.5951898558996618,
+        0.6100895199924707
+      ],
+      "median_seconds": 0.6026396879460663,
+      "all_run_guards": [
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        }
+      ],
+      "cumulative_peak_rss_bytes": 1094959104,
+      "synthetic_downcrossings": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "audited_inverse_evaluations": 1050624,
+  "audited_newton_iterations": 6303744,
+  "pass": true
+}

@@ -92,9 +92,9 @@ pub(super) fn log_cosh_enclosure(
         ));
     }
     if x == 0.0 {
-        return Ok(Interval::point(0.0));
+        return Ok(Interval::point(/*x*/ 0.0));
     }
-    let one = Interval::point(1.0);
+    let one = Interval::point(/*x*/ 1.0);
     let square = Interval::point(x).square();
     let (mut term, mut sum) = (one, one);
     for k in 1_u32..=32 {
@@ -128,18 +128,20 @@ pub(super) fn log_cosh_enclosure(
     }
     let squared = t.square();
     let mut power = t;
-    let mut logarithm = Interval::point(0.0);
+    let mut logarithm = Interval::point(/*x*/ 0.0);
     for k in 0_u32..256 {
         tick(control, completed)?;
         logarithm = logarithm.add(power.div(Interval::point(f64::from(2 * k + 1))));
         power = power.mul(squared);
     }
     // ln(cosh x)=2 sum t^(2k+1)/(2k+1). Tail <=2*t^513/[513*(1-t^2)].
-    let denominator = Interval::point(513.0).mul(one.sub(squared)).checked()?;
+    let denominator = Interval::point(/*x*/ 513.0)
+        .mul(one.sub(squared))
+        .checked()?;
     if denominator.lo <= 0.0 {
         return Err(MomentNduError::NumericalFailure("log tail denominator"));
     }
-    let two = Interval::point(2.0);
+    let two = Interval::point(/*x*/ 2.0);
     Interval {
         lo: logarithm.mul(two).lo.max(0.0),
         hi: logarithm.add(power.div(denominator)).mul(two).hi,

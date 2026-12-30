@@ -1,0 +1,140 @@
+{
+  "schema": "hcsn-boundary-graph-static-review-v1",
+  "reviewed_utc": "2026-12-14T07:09:35.402111+00:00",
+  "status": "no_blocking_math_or_interface_error_found_in_pinned_source",
+  "method": "Read-only source, frozen protocol and retained result review; no new numerical run, training, Torch or cloud operation.",
+  "new_scientific_execution": false,
+  "source_identities_verified": {
+    "boundary_graph_reference.py": {
+      "sha256": "ea46ff056b77fcf08ead03b2c1bb146503d2cc785be551f34e4394ae1689c845",
+      "bytes": 13351
+    },
+    "boundary_graph_protocol_v1.json": {
+      "sha256": "795ec54e64468ba1dc76a8cfd18350825c97296c48ccc5c175af223ba0b3fd82",
+      "bytes": 2191
+    },
+    "THEORY_BOUNDARY_GRAPH_ZH.md": {
+      "sha256": "4e5a4f249dc4c70cac48d48f8614ef5eda2d9533109088ab5aaffdcd2f34c89c",
+      "bytes": 7760
+    },
+    "fixed_point_contact_v1.json": {
+      "sha256": "c629acf9ab89fe659cb934ffeadacb8441a049b83a69ea4b68bd035005983ca2",
+      "bytes": 6656
+    }
+  },
+  "receipt_identity": {
+    "path": "research/hcsn_free_boundary_20261214/boundary_graph_reference_v1.json",
+    "sha256": "f5a60e9c23d14937d9697c4ba52041d9a3549d71f82f5f6924d461a3fea0173d",
+    "bytes": 38489,
+    "reported_status": "pass"
+  },
+  "embedded_protocol_exactly_matches_file": true,
+  "mathematical_checks": [
+    {
+      "source_lines": [
+        5,
+        57
+      ],
+      "subject": "State-dependent currency scale and contact",
+      "finding": "The theory correctly distinguishes a pointwise frozen homogeneous copy from an unchanged stationary pricing PDE. At zero, k-prime terms cancel in E and M contact differences under V-prime=k*B0*(1+b-prime). The true fixed-beta threshold remains B0*exp(beta).",
+      "file": "THEORY_BOUNDARY_GRAPH_ZH.md"
+    },
+    {
+      "source_lines": [
+        61,
+        81
+      ],
+      "subject": "Currency slack and finite-time differentiation",
+      "finding": "The endpoint inequalities for beta+kappa*tanh(x) and the conservative global slack condition preserve C/P bounds. C1 finite-time sensitivity requires the stated legal compact tube for an initial/parameter neighborhood; it is not an unconditional stability or conditioning result.",
+      "file": "THEORY_BOUNDARY_GRAPH_ZH.md"
+    },
+    {
+      "source_lines": [
+        64,
+        85
+      ],
+      "subject": "Own-cell denominator and cross-cell derivatives",
+      "finding": "D=1+kappa*sech(x)^2, D_x=-2*kappa*tanh(x)*sech(x)^2. The code includes -F*D_x/D^2 and -F*sech(x)^2/D^2. The second-cell w and kappa1 message derivatives and cross state term w*kappa1*sech(x1)^2/(kappa_ref*D2) are correct and do not overwrite the kappa2 denominator term.",
+      "file": "boundary_graph_reference.py"
+    },
+    {
+      "source_lines": [
+        95,
+        118
+      ],
+      "subject": "Initial-coordinate and RK4 stage chains",
+      "finding": "Fixed-a initial sensitivity is -tanh(x)/D in the matching kappa column. Each RK4 stage Jacobian/parameter Jacobian uses the prior total stage chain; Python tuple assignment evaluates the right-hand sides before rebinding, preserving the intended stage-local Jacobian in both products.",
+      "file": "boundary_graph_reference.py"
+    },
+    {
+      "source_lines": [
+        120,
+        138
+      ],
+      "subject": "Discrete reverse adjoint",
+      "finding": "The forward sensitivity recursion is S_next=J*S+P. Reverse accumulation adds P-transpose times the current adjoint, then applies J-transpose, and includes the fixed-a initial-partial term at the end. The loss is exactly the frozen weighted terminal half-squared sum.",
+      "file": "boundary_graph_reference.py"
+    },
+    {
+      "source_lines": [
+        141,
+        185,
+        207,
+        224
+      ],
+      "subject": "Finite differences and coordinate reference",
+      "finding": "Each central finite difference reintegrates values without using the analytic Jacobian to evolve the state. The absolute-a DOP853 reference solves F/G, not F/D, and independently inverts a=x+kappa*tanh(x) with brentq before comparison. It shares the specified feature functions and is not an independently certified exact flow.",
+      "file": "boundary_graph_reference.py"
+    }
+  ],
+  "retained_metrics": {
+    "one_step_state_jacobian_max_abs_error": 2.524647157997606e-12,
+    "one_step_parameter_jacobian_max_abs_error": 3.943507412978997e-12,
+    "policies": [
+      {
+        "policy": "fixed_x",
+        "reported_status": "pass",
+        "max_gradient_fd_abs_error": 6.100092653227307e-12,
+        "forward_adjoint_max_abs": 2.42861286636753e-17,
+        "observed_margin_range": [
+          -0.04845149452241625,
+          0.018
+        ],
+        "node_sign_changes": [
+          1,
+          0
+        ]
+      },
+      {
+        "policy": "fixed_a",
+        "reported_status": "pass",
+        "max_gradient_fd_abs_error": 1.121780619783852e-12,
+        "forward_adjoint_max_abs": 5.204170427930421e-18,
+        "observed_margin_range": [
+          -0.04845149452241625,
+          0.018000000000000002
+        ],
+        "node_sign_changes": [
+          1,
+          0
+        ]
+      }
+    ],
+    "initial_policy_gradient_difference_norm": 0.0013114034898458911,
+    "coordinate_comparison_max_abs": 1.6624965293310368e-11,
+    "stored_coefficient_contact_roundoff": {
+      "value_jump": 0.0,
+      "derivative_jump": 1.1102230246251565e-16,
+      "scope": "Stored FP64 coefficients; do not infer exact C1 from rounded constants."
+    }
+  },
+  "necessary_limits": [
+    "Only three parameters (w,kappa1,kappa2) are differentiated in this finite fixture; beta and baseline financial coefficients are fixed.",
+    "Stored FP64 coefficients are used in FP64; this is not Q31 arithmetic or a certified exact C1 machine function.",
+    "All evaluated RHS stages use the guards; this is not a whole-domain or continuous-trajectory enclosure.",
+    "Node sign changes are not a certified event count or event-time estimate.",
+    "The inverse-coordinate reference and finite differences are numerical checks, not global analytic proofs.",
+    "Discrete adjoint derivatives are derivatives of the RK4 program, not automatically exact continuous-flow derivatives.",
+    "No training quality, autonomous spike/reset, stable cycle, GPU or speed advantage is established."
+  ]
+}

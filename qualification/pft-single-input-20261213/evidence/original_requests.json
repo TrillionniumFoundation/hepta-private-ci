@@ -1,0 +1,228 @@
+{
+  "schema": "pft.original-request-reconciliation.v1",
+  "scope": "One read-only inspection per original runtime identity through current ROG hepta-compute. Five open execution/resource items and one previously closed-current-lifecycle item. Original account identifiers omitted.",
+  "local_observer_job": "1a272dec432-10ced-164ad",
+  "local_observer_exit_code": 0,
+  "original_ids_preserved": true,
+  "inspect_attempts": 6,
+  "attempts_per_id": 1,
+  "execute_calls": 0,
+  "replan_calls": 0,
+  "account_switches": 0,
+  "repeat_after_missing_record": false,
+  "summary": {
+    "request_not_found_on_current_route": 3,
+    "reconciliation_required": 1,
+    "local_inspect_timeout": 2,
+    "new_results": 0,
+    "changed_closures": 0
+  },
+  "results": [
+    {
+      "blocker_id": "S_H4_EXECUTION",
+      "request_id": "pfth4native14m20261204v1",
+      "source_provider": [
+        "kaggle"
+      ],
+      "observed_at_utc": "2026-12-14T04:46:13.400Z",
+      "current_route_observation": "LOCAL_INSPECT_TIMEOUT",
+      "observation_detail": "No stdout before the 40-second local observer timeout. No provider outcome inferred.",
+      "status_fields": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 40,
+      "exit_code": null,
+      "original_register_status": "open",
+      "retained_register_status": "open",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/original_h4_inspect_071514.json",
+        "git_blob_sha1": "03479245438d41b4d0e530067c910a286051b0f7"
+      }
+    },
+    {
+      "blocker_id": "C_ORIGINAL_FULL70M",
+      "request_id": "pft70mfulla20261203d163",
+      "source_provider": [
+        "kaggle"
+      ],
+      "observed_at_utc": "2026-12-14T04:45:33.455Z",
+      "current_route_observation": "REQUEST_NOT_FOUND",
+      "observation_detail": "No entry on this current ROG route. This does not establish original-account absence, original execution outcome, or release.",
+      "status_fields": [
+        {
+          "path": "error.code",
+          "value": "REQUEST_NOT_FOUND"
+        }
+      ],
+      "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+      "timeout_seconds": null,
+      "exit_code": 2,
+      "original_register_status": "open",
+      "retained_register_status": "open",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/original_full70m_current_route_status_20261211.json",
+        "git_blob_sha1": "24e302020e89ac853bc25d05ab0f68a8021f4a87"
+      }
+    },
+    {
+      "blocker_id": "C_BOUNDED70M_RELEASE",
+      "request_id": "pft70mtree20261204d98dv1-attempt03",
+      "source_provider": [
+        "colab"
+      ],
+      "observed_at_utc": "2026-12-14T04:45:33.452Z",
+      "current_route_observation": "REQUEST_NOT_FOUND",
+      "observation_detail": "No entry on this current ROG route. This does not establish original-account absence, original execution outcome, or release.",
+      "status_fields": [
+        {
+          "path": "error.code",
+          "value": "REQUEST_NOT_FOUND"
+        }
+      ],
+      "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+      "timeout_seconds": null,
+      "exit_code": 2,
+      "original_register_status": "open",
+      "retained_register_status": "open",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/original_bounded70m_reconcile_20261211.json",
+        "git_blob_sha1": "57f670da5a35d598c4a012ad1b6b99b0e5992acd"
+      }
+    },
+    {
+      "blocker_id": "S_CONFIRMATION_1024_EXECUTION",
+      "request_id": "pftcf14m1024s0transport_20261209_4d779485v1",
+      "source_provider": [
+        "kaggle"
+      ],
+      "observed_at_utc": "2026-12-14T04:45:40.469Z",
+      "current_route_observation": "RECONCILIATION_REQUIRED",
+      "observation_detail": "Original submission remains unknown, observation HTTP_ERROR, receipts empty.",
+      "status_fields": [
+        {
+          "path": "result.effects.submit.error_code",
+          "value": "TRANSPORT_ERROR"
+        },
+        {
+          "path": "result.effects.submit.status",
+          "value": "unknown"
+        },
+        {
+          "path": "result.events[3].error_code",
+          "value": "TRANSPORT_ERROR"
+        },
+        {
+          "path": "result.events[4].error_code",
+          "value": "TRANSPORT_ERROR"
+        },
+        {
+          "path": "result.observation_error",
+          "value": "HTTP_ERROR"
+        },
+        {
+          "path": "result.receipts",
+          "count": 0
+        },
+        {
+          "path": "result.state",
+          "value": "RECONCILIATION_REQUIRED"
+        }
+      ],
+      "stdout_sha256": "5ef9a340d744146d9d88f30e6612a2e3d1056a42d8f5b5893403aff6a0f3fe91",
+      "timeout_seconds": null,
+      "exit_code": 0,
+      "original_register_status": "open",
+      "retained_register_status": "open",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/original_confirmation_inspect_064533.json",
+        "git_blob_sha1": "e30f3b4b6ed137f4dc5cca2465a0381d5c8f26aa"
+      }
+    },
+    {
+      "blocker_id": "S_NATIVE_MEMORY_20261209",
+      "request_id": "pftmem14mh3science_20261209v2",
+      "source_provider": [
+        "kaggle"
+      ],
+      "observed_at_utc": "2026-12-14T04:46:13.401Z",
+      "current_route_observation": "LOCAL_INSPECT_TIMEOUT",
+      "observation_detail": "No stdout before the 40-second local observer timeout. No provider outcome inferred.",
+      "status_fields": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 40,
+      "exit_code": null,
+      "original_register_status": "open",
+      "retained_register_status": "open",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/original_memory_inspect_063933.json",
+        "git_blob_sha1": "a90e9fc14b7cabc1eb4426940c3016110461d3d2"
+      }
+    },
+    {
+      "blocker_id": "C_NEW_COLAB_ALLOCATION_20261209",
+      "request_id": "pftmem14mh3prov_20261209r1",
+      "source_provider": [
+        "colab"
+      ],
+      "observed_at_utc": "2026-12-14T04:45:33.453Z",
+      "current_route_observation": "REQUEST_NOT_FOUND",
+      "observation_detail": "No entry on this current ROG route. This does not establish original-account absence, original execution outcome, or release.",
+      "status_fields": [
+        {
+          "path": "error.code",
+          "value": "REQUEST_NOT_FOUND"
+        }
+      ],
+      "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+      "timeout_seconds": null,
+      "exit_code": 2,
+      "original_register_status": "closed_current_lifecycle",
+      "retained_register_status": "closed_current_lifecycle",
+      "new_scientific_result_recovered": false,
+      "closure_changed": false,
+      "historical_evidence": {
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+        "path": "papers/LLM_theory/experiments/adamw_memory_20261211/operations/original_requests/C_NEW_COLAB_ALLOCATION_20261209_ID_MAP.json",
+        "git_blob_sha1": "bb5d23e911bcb9191e970c83c0e8d6936817f345"
+      }
+    }
+  ],
+  "not_runtime_queries": [
+    {
+      "blocker_id": "S_NATIVE32_NUMERICAL_POPULATION",
+      "retained_status": "open",
+      "reason": "Scientific numerical/population proof obligation; not an original request ID to inspect."
+    },
+    {
+      "blocker_id": "W_CONTINUOUS_20_HOURS",
+      "retained_status": "open",
+      "reason": "Continuous substantive work obligation; not a runtime query."
+    }
+  ],
+  "preserved_constraints": [
+    "REQUEST_NOT_FOUND is route-local, not proof of historical non-execution or provider allocation release.",
+    "No unknown original request was replayed, replaced or replanned.",
+    "The 1024 confirmation threshold remains 539/1024.",
+    "C_NEW_COLAB_ALLOCATION_20261209 remains closed only for its previously established current lifecycle; historical allocation outcome stays unknown and the original request must not be replayed."
+  ]
+}

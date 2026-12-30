@@ -35,6 +35,15 @@ use crate::RevalidatingCandidate;
 use crate::VerifiedCurrentRegistryViewV1;
 use crate::load_pinned_candidate;
 
+#[path = "initial_smollm_genesis.rs"]
+mod initial_smollm_genesis;
+#[path = "selected_initial_smollm.rs"]
+mod selected_initial_smollm;
+pub use selected_initial_smollm::SMOLLM_PUBLIC_INITIAL_CONTRACT_V2;
+pub use selected_initial_smollm::SMOLLM_PUBLIC_INITIAL_PROFILE_V2;
+pub use selected_initial_smollm::SelectedInitialSmolLmMaterialV1;
+pub use selected_initial_smollm::SelectedPublicInitialSmolLmMaterialV2;
+
 const MAX_TRUSTED_SELECTORS: usize = 32;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -132,9 +141,14 @@ pub struct VerifiedArtifactSelectionV1 {
     expires_at: u64,
     trust_digest: Digest32,
     authority: AuthorityPosture,
+    initial_window: selected_initial_smollm::InitialSelectionWindowV1,
 }
 
 impl VerifiedArtifactSelectionV1 {
+    pub(crate) fn pin(&self) -> &PinnedCandidateSpec {
+        &self.pin
+    }
+
     #[must_use]
     pub fn artifact_id(&self) -> &StableId {
         &self.pin.manifest.artifact_id
@@ -263,6 +277,10 @@ impl ArtifactSelectionVerifierV1 {
         current: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<VerifiedArtifactSelectionV1, ArtifactSelectionError> {
+        current
+            .validity()
+            .validate_at(now)
+            .map_err(ArtifactSelectionError::Load)?;
         if current.trust_digest() != self.artifact_owner_trust_digest
             || signed.current_trust_digest != self.artifact_owner_trust_digest
         {
@@ -340,9 +358,21 @@ impl ArtifactSelectionVerifierV1 {
             selector_credential_digest: signed.selector_credential_digest,
             authority_epoch: signed.authority_epoch,
             issued_at: signed.issued_at,
-            expires_at: signed.expires_at,
+            // Later lifecycle writes must still respect the enrolled key window.
+            // Expiry is inclusive; scheduled revocation is exclusive.
+            expires_at: signed.expires_at.min(selector.expires_at).min(
+                selector
+                    .revoked_at
+                    .map_or(u64::MAX, |at| at.saturating_sub(1)),
+            ),
             trust_digest: self.trust_digest,
             authority: AuthorityPosture::DENY_ALL,
+            initial_window: selected_initial_smollm::InitialSelectionWindowV1 {
+                verified_at: now,
+                expires_at: signed.expires_at.min(selector.expires_at),
+                revoked_at: selector.revoked_at,
+                owner_trust_digest: self.artifact_owner_trust_digest,
+            },
         })
     }
 }
@@ -391,8 +421,10 @@ pub fn load_selected_candidate(
     payload_file: File,
     selection: VerifiedArtifactSelectionV1,
 ) -> Result<RevalidatingCandidate, ArtifactSelectionError> {
+    initial_smollm_genesis::validate_manifest(&selection.pin.manifest)?;
     let loaded = load_pinned_candidate(snapshot_file, payload_file, selection.pin)
         .map_err(ArtifactSelectionError::Load)?;
+    initial_smollm_genesis::validate_payload(&loaded)?;
     Ok(RevalidatingCandidate::new(loaded))
 }
 
@@ -434,6 +466,7 @@ pub enum ArtifactSelectionError {
     CurrentHeadMismatch,
     ArtifactUnavailable,
     ManifestMismatch,
+    InitialGenesisMaterial,
     RoleCollision,
     Lifecycle(ArtifactLifecycleJournalError),
     Load(PinnedCandidateLoadError),
@@ -463,6 +496,7 @@ impl StdError for ArtifactSelectionError {
             | Self::CurrentHeadMismatch
             | Self::ArtifactUnavailable
             | Self::ManifestMismatch
+            | Self::InitialGenesisMaterial
             | Self::RoleCollision => None,
         }
     }
@@ -709,6 +743,29 @@ mod tests {
     }
 
     #[test]
+    fn art_12_verified_selection_carries_the_intersection_of_the_trust_windows() {
+        let key = SigningKey::from_bytes(&[44; 32]);
+        let selector = id("selector");
+        let manifest = manifest(id("producer"));
+        let owner_key = SigningKey::from_bytes(&[13; 32]);
+        let owner_trust = owner_trust(&owner_key);
+        let current = current_view(&manifest, &owner_trust, &owner_key);
+        let signed = signed_selection(&key, selector.clone(), &manifest, &current);
+
+        for (key_expiry, revocation, expected_expiry) in
+            [(100, None, 80), (40, None, 40), (100, Some(40), 39)]
+        {
+            let mut enrolled = trust(&key, selector.clone());
+            enrolled.selectors[0].expires_at = key_expiry;
+            enrolled.selectors[0].revoked_at = revocation;
+            let verifier = must(ArtifactSelectionVerifierV1::new(enrolled, &owner_trust));
+            let verified = must(verifier.verify(&signed, &current, expected_expiry));
+            assert_eq!(verified.expires_at, expected_expiry);
+            assert_eq!(verified.authority(), AuthorityPosture::DENY_ALL);
+        }
+    }
+
+    #[test]
     fn art_12_verified_selection_records_only_selected_transition() {
         let key = SigningKey::from_bytes(&[43; 32]);
         let producer = id("producer");
@@ -803,3 +860,6 @@ mod tests {
         assert_eq!(last.actor.role, LifecycleActorRoleV2::Selector);
     }
 }
+
+#[path = "selection_guard.rs"]
+mod guard;

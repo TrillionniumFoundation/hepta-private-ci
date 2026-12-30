@@ -1,0 +1,62 @@
+{
+  "account": "qiqian",
+  "do_not_infer_dataset_absence_from_403": true,
+  "effects": {
+    "input_upload": {
+      "at": "2026-12-14T16:26:10.489316+00:00",
+      "status": "unknown"
+    }
+  },
+  "lease_until": 0,
+  "limitations": [
+    "Fresh diagnostic is not a reconstruction of the first failed HTTP exchange.",
+    "No successful private upload, cloud ABI result or cloud native result is claimed.",
+    "lease_until=0 is not proof that the original input reservation is released.",
+    "Public capabilities reported authorization not_checked; they do not establish private-input permission."
+  ],
+  "native_binary_executed_on_cloud": false,
+  "no_account_or_dataset_switch_to_bypass": true,
+  "provider": "kaggle",
+  "provider_diagnostic": {
+    "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+    "dataset_ref": "alexqipku/hepta-input-b950d5adea4dc7e46a30c55e",
+    "error_code": "HTTP_ERROR",
+    "error_details": {
+      "api_error_code": 403,
+      "api_error_status": "PERMISSION_DENIED",
+      "denied_permission": "datasets.get",
+      "http_status": 403,
+      "remote_effect_unknown": false,
+      "rpc_action": "input_get"
+    },
+    "input_digest": "78d440965fb7fe990e5633c38335bec73d80d1b5c4995795f7a5a046f11aa927",
+    "ledger_record_sha256_after": "71c5ca44c3cd63e8819c76ff9de836476181c053df899375561913245c724ec3",
+    "ledger_record_sha256_before": "71c5ca44c3cd63e8819c76ff9de836476181c053df899375561913245c724ec3",
+    "ledger_record_unchanged": true,
+    "ledger_writes": 0,
+    "logical_provider_mutation": false,
+    "no_state_transition": true,
+    "observation_is_new_not_reconstructed_historical_HTTP": true,
+    "original_identity_preserved": true,
+    "original_reservation_released": false,
+    "outcome": "READ_ERROR",
+    "provider_action": "input_get",
+    "request_id": "hc-b2eacc6ab186eeff339c70fb3ae0708097ef6be0-inputs",
+    "schema": "hepta-private-input-provider-diagnostic-v1",
+    "task_id": "pft-native-sdd-same-binary-kaggle-cpu-20261214-27970-v1",
+    "task_intent_sha256": "0cdeea0b274e37fee9d069f681fe670cc912bb08ca471e0bb40b5b07f5d1da14",
+    "typed_absence": false,
+    "upload_or_create_calls": 0,
+    "wire_transport": "existing authenticated Kaggle GetDataset RPC over POST"
+  },
+  "raw_readback_manifest": "remote/readback-manifest.json",
+  "reservation_released": false,
+  "router_state": "RECONCILIATION_REQUIRED",
+  "schema": "hepta.native-sdd.second-platform-state.v1",
+  "scientific_request_id": "pft-native-sdd-same-binary-kaggle-cpu-20261214-27970-v1",
+  "scientific_submit_effect_exists": false,
+  "source_v1_preserved": true,
+  "state": "blocked_by_private_input_permission",
+  "subsequent_work": "Independent finite-control source-only scientific task; no rejected asset used.",
+  "v2_wrapper_is_unexecuted_draft": true
+}

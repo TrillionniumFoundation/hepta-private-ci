@@ -1,0 +1,182 @@
+{
+  "base": "9f59e0e4c8f5c122941a1bfcbca45eb2bf713dca",
+  "final_head": "46cee129dad3a693f8bb63b331ff8e0c507a6867",
+  "final_tree": "543c2ff9ab58482da6ba802bc951ec1e0c4c8c09",
+  "toolchain": "Rust 1.96.0 x86_64-unknown-linux-gnu",
+  "host": "desktop",
+  "records": [
+    {
+      "phase": "behavior-red",
+      "host": "desktop",
+      "job_id": "1a25aa86082-e37d-22bfe",
+      "idempotency_key": "60d150e3-desktop-planner-freshness-red-v1",
+      "head": "41043d99828cc3c57d07ee443ac259ca0da9c9a3",
+      "metadata": {
+        "head": "41043d99828cc3c57d07ee443ac259ca0da9c9a3",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-control-plane",
+          "--lib",
+          "freshness_tests"
+        ],
+        "exit_code": 100,
+        "elapsed_seconds": 124.27,
+        "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-red.log"
+      },
+      "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-red.log",
+      "log_sha256": "cac9ca9499955d08a6a7b07bb36ccf2b1c5ffb34c4a0a18c30ef0c8ec04bfa2e",
+      "summary": [
+        "     Summary [   0.105s] 3 tests run: 0 passed, 3 failed, 201 skipped"
+      ]
+    },
+    {
+      "phase": "targeted-production-green",
+      "host": "desktop",
+      "job_id": "1a25aacc506-e37d-22c5c",
+      "idempotency_key": "60d150e3-desktop-planner-freshness-green-v1",
+      "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+      "metadata": [
+        {
+          "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-control-plane",
+            "--lib",
+            "freshness_tests"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 17.66,
+          "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-green.log",
+          "summary": [
+            "     Summary [   0.025s] 3 tests run: 3 passed, 201 skipped"
+          ]
+        },
+        {
+          "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-control-plane",
+            "--lib"
+          ],
+          "exit_code": 100,
+          "elapsed_seconds": 7.47,
+          "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-full-lib-green.log",
+          "summary": [
+            "     Summary [   5.447s] 204 tests run: 194 passed, 10 failed, 0 skipped"
+          ]
+        }
+      ],
+      "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-green.log",
+      "log_sha256": "bbc5d926298183636055aff1d592f4ea9c40ddd4613f5b80796d40f5a866b98a",
+      "summary": [
+        "     Summary [   0.025s] 3 tests run: 3 passed, 201 skipped"
+      ]
+    },
+    {
+      "phase": "full-before-fixture-correction",
+      "host": "desktop",
+      "job_id": "1a25aacc506-e37d-22c5c",
+      "idempotency_key": "60d150e3-desktop-planner-freshness-green-v1",
+      "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+      "metadata": [
+        {
+          "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-control-plane",
+            "--lib",
+            "freshness_tests"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 17.66,
+          "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-green.log",
+          "summary": [
+            "     Summary [   0.025s] 3 tests run: 3 passed, 201 skipped"
+          ]
+        },
+        {
+          "head": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-control-plane",
+            "--lib"
+          ],
+          "exit_code": 100,
+          "elapsed_seconds": 7.47,
+          "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-full-lib-green.log",
+          "summary": [
+            "     Summary [   5.447s] 204 tests run: 194 passed, 10 failed, 0 skipped"
+          ]
+        }
+      ],
+      "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-full-lib-green.log",
+      "log_sha256": "af68f9d5ed31c1918d6540bbe97255868bed99044d3c80127badac3b92fa0d65",
+      "summary": [
+        "     Summary [   5.447s] 204 tests run: 194 passed, 10 failed, 0 skipped"
+      ]
+    },
+    {
+      "phase": "full-after-fixture-correction",
+      "host": "desktop",
+      "job_id": "1a25ab75941-e37d-22d3c",
+      "idempotency_key": "60d150e3-desktop-planner-freshness-fixture-green-v2",
+      "head": "bb79809b213b36991dfb3288675c3484296604e6",
+      "metadata": {
+        "head": "bb79809b213b36991dfb3288675c3484296604e6",
+        "tree": "1f288b77039e00e7a88f0e34ba79ec620745a69d",
+        "parent": "f9e6668c91f12b4ce6be7d808a932dc524724652",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-control-plane",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 33.17,
+        "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-full-lib-fixture-green.log",
+        "clean_after": true
+      },
+      "log": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-full-lib-fixture-green.log",
+      "log_sha256": "53a21923090b54a9cc43565d63be082cbe25597dae7042213be67c7520ea1c0e",
+      "summary": [
+        "     Summary [  10.482s] 204 tests run: 204 passed, 0 skipped"
+      ]
+    }
+  ],
+  "post_test_style_commit": {
+    "head": "46cee129dad3a693f8bb63b331ff8e0c507a6867",
+    "parent": "bb79809b213b36991dfb3288675c3484296604e6",
+    "scope": "now_micros positional comments and rustfmt only; no test rerun"
+  },
+  "fixture_rationale": "Keep observed=950, collected=1000, maximum_age=100: finalize at1025 and grants at1050. NDU observed=collection=100 makes stage110 exactly age10. No maximum-age, deadline, expiry or negative-case changes.",
+  "pack": {
+    "path": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-audited-full-history.pack",
+    "size": 27261,
+    "sha256": "919f2197babb450850c26ed7b48c6c521804bbfba2dbf1cc320e7edba9e79278"
+  },
+  "final_blobs": {
+    "codex-rs/hepta-control-plane/src/planner.rs": "07ee8204ef1d12e38f545f9d505483dfc66e6f1f",
+    "codex-rs/hepta-control-plane/src/planner_freshness_tests.rs": "802e05935b816357dc4e67c9dbff222fda54b02a",
+    "codex-rs/hepta-control-plane/src/planner_ingress.rs": "363741cdff68f712b67cd8b00405171d5cb3ddec",
+    "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs": "9e0ff31b17a817a7744ecc86f64e53fe1a77479a",
+    "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs": "a5e36e0d974c77d63f99dbc35f6c3dcf7819bc4c",
+    "codex-rs/hepta-control-plane/src/planner_tests.rs": "52e0a04d43de43a788a3f38c94972a2f21204b7c"
+  }
+}

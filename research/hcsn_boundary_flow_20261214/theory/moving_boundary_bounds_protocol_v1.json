@@ -1,0 +1,79 @@
+{
+  "schema": "hcsn-moving-boundary-comparison-protocol-v1",
+  "source_sha256": {
+    "theory/moving_boundary_bounds.py": "3ccfebab804c790f15f3dd9a0c0715f663a4594180862658bf9d5def4518b393",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "maximum_amplitude_binary64": 0.00049,
+  "maximum_eta_binary64": 1.2,
+  "fixed_encoder_amplitude_eta_binary64": [
+    0.0004,
+    0.7
+  ],
+  "illustrations": [
+    {
+      "x": 0.01,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.01,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.01,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.05,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.05,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.05,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.2,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.2,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    },
+    {
+      "x": 0.2,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06
+    }
+  ],
+  "scope": "Exact rational Chebyshev derivative and ODE-domain boundary-speed bounds. The stochastic comparison requires a pathwise finite-variation boundary-speed bound on the whole horizon, or an explicit exit probability allowance. Gaussian endpoints are binary64 illustrations, not interval endpoint enclosures. These are first-passage and debt-price comparison theorems, not a change of the frozen neuronal debt-loss channel semantics."
+}

@@ -1,6 +1,6 @@
-//! Research-only batch-admission seam for the existing loaded Neuron model.
-//! External crates cannot invoke this new batch path until an independent,
-//! exact-binding signed Final-use owner is part of the execution API.
+//! Managed batch admission for the existing owned, loaded Neuron model.
+//! External execution is mediated by the exact-binding signed Final-use owner;
+//! the raw managed execution methods remain crate-private.
 //!
 //! This module NEVER fakes backend batching by repeatedly calling the V1
 //! single-request driver. A backend must implement one batch invocation; absent
@@ -34,11 +34,11 @@ pub struct NeuronFeatureBatchItemObservationV2 {
     pub feature: DriverNeuronFeatureObservation,
 }
 
-/// A research-only, crate-private backend seam. It is intentionally not
-/// a public execution capability until an independently signed final-use
-/// admission API is present. Never implement by looping over V1 requests.
-/// A physical backend implements one batch forward over compatible requests.
-pub(crate) trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
+/// Implementation interface for one physical backend batch. The managed
+/// worker execution API is crate-private; the signed owner controls admission.
+/// Never implement by looping over V1 requests. A physical backend implements
+/// one batch forward over compatible requests.
+pub trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
     fn run_neuron_features_batch(
         &mut self,
         handle: &DriverModelHandle,
@@ -228,9 +228,16 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
             }
-            let status = if !observed.terminal_observed {
-                ExecutionStatus::Indeterminate
-            } else if observed.succeeded {
+            if !observed.terminal_observed {
+                // A missing terminal seals the entire physical batch. Earlier
+                // successful rows must not escape while another row is unknown.
+                self.poisoned = true;
+                if !observed.drive_q24.is_empty() || !observed.prediction_q24.is_empty() {
+                    return Err(Error::FeatureOutputMismatch);
+                }
+                return Err(Error::IndeterminateLifecycle);
+            }
+            let status = if observed.succeeded {
                 if let Err(error) = validate_neuron_feature_output(request, &observed) {
                     self.poisoned = true;
                     return Err(error);
@@ -245,9 +252,6 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             {
                 self.poisoned = true;
                 return Err(Error::FeatureOutputMismatch);
-            }
-            if status == ExecutionStatus::Indeterminate {
-                self.poisoned = true;
             }
             result.push(NeuronFeatureExecutionObservation {
                 request_id: request.authorization.request_id.clone(),
@@ -493,7 +497,7 @@ mod tests {
         });
         let results = worker
             .run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )

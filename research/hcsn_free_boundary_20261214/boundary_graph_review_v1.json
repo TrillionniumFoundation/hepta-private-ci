@@ -1,0 +1,19 @@
+{
+  "status": "accepted_read_only_review",
+  "reviewer": "/root/repo_audit",
+  "mode": "Mathematical/source/receipt review; no rerun or source edits.",
+  "source_sha256": "ea46ff056b77fcf08ead03b2c1bb146503d2cc785be551f34e4394ae1689c845",
+  "protocol_sha256": "795ec54e64468ba1dc76a8cfd18350825c97296c48ccc5c175af223ba0b3fd82",
+  "theory_sha256": "4e5a4f249dc4c70cac48d48f8614ef5eda2d9533109088ab5aaffdcd2f34c89c",
+  "receipt_sha256": "f5a60e9c23d14937d9697c4ba52041d9a3549d71f82f5f6924d461a3fea0173d",
+  "findings": [
+    "Gauge contact derivatives, coordinate invertibility and parameter-box slack are correct.",
+    "Own-kappa denominator derivatives and cross-cell boundary-message derivatives are correct.",
+    "RK4 Jacobian chains use each original stage Jacobian before tuple reassignment.",
+    "Reverse adjoint includes the fixed-a initial-state Jacobian.",
+    "Finite differences reintegrate primal states without hand-written Jacobians driving them.",
+    "Absolute-coordinate reference uses F/G directly and independently inverts the coordinate.",
+    "Stored-coefficient contact roundoff and finite diagnostic scope are accurately disclosed."
+  ],
+  "scope": "Finite CPU reference and discrete BP evidence; no global cycle, task, performance or floating-flow theorem."
+}

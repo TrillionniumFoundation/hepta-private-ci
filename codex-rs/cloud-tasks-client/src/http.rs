@@ -12,6 +12,8 @@ use crate::TaskStatus;
 use crate::TaskSummary;
 use crate::TurnAttempt;
 use crate::api::TaskText;
+use crate::http_log::summarize_patch_for_logging;
+use crate::http_log::tail;
 use codex_utils_time::Timestamp;
 
 use codex_api::SharedAuthProvider;
@@ -868,42 +870,6 @@ mod api {
         let has_dash_headers = diff.contains("\n--- ") && diff.contains("\n+++ ");
         let has_hunk = diff.contains("\n@@ ") || diff.starts_with("@@ ");
         has_dash_headers && has_hunk
-    }
-
-    fn tail(s: &str, max: usize) -> String {
-        if s.len() <= max {
-            s.to_string()
-        } else {
-            s[s.len() - max..].to_string()
-        }
-    }
-
-    fn summarize_patch_for_logging(patch: &str) -> String {
-        let trimmed = patch.trim_start();
-        let kind = if trimmed.starts_with("*** Begin Patch") {
-            "codex-patch"
-        } else if trimmed.starts_with("diff --git ") || trimmed.contains("\n*** End Patch\n") {
-            "git-diff"
-        } else if trimmed.starts_with("@@ ") || trimmed.contains("\n@@ ") {
-            "unified-diff"
-        } else {
-            "unknown"
-        };
-        let lines = patch.lines().count();
-        let chars = patch.len();
-        let cwd = std::env::current_dir()
-            .ok()
-            .map(|p| p.display().to_string())
-            .unwrap_or_else(|| "<unknown>".to_string());
-        let head: String = patch.lines().take(20).collect::<Vec<&str>>().join("\n");
-        let head_trunc = if head.len() > 800 {
-            format!("{}…", &head[..800])
-        } else {
-            head
-        };
-        format!(
-            "patch_summary: kind={kind} lines={lines} chars={chars} cwd={cwd} ; head=\n{head_trunc}"
-        )
     }
 }
 

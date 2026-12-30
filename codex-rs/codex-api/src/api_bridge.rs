@@ -116,12 +116,12 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
                 } else if status == http::StatusCode::TOO_MANY_REQUESTS {
                     if let Ok(err) = serde_json::from_str::<UsageErrorResponse>(&body_text) {
                         if err.error.error_type.as_deref() == Some("usage_limit_reached") {
-                            let limit_id = extract_header(headers.as_ref(), ACTIVE_LIMIT_HEADER);
-                            let promo_message = headers.as_ref().and_then(parse_promo_message);
+                            let limit_id = extract_header(headers.as_deref(), ACTIVE_LIMIT_HEADER);
+                            let promo_message = headers.as_deref().and_then(parse_promo_message);
                             let rate_limit_reached_type =
-                                headers.as_ref().and_then(parse_rate_limit_reached_type);
+                                headers.as_deref().and_then(parse_rate_limit_reached_type);
                             let rate_limits = headers
-                                .as_ref()
+                                .as_deref()
                                 .and_then(|map| {
                                     parse_rate_limit_for_limit(map, limit_id.as_deref())
                                 })
@@ -130,7 +130,9 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
                                     snapshot
                                 });
                             let resets_at = err.error.resets_at.and_then(|seconds| {
-                                codex_utils_time::Timestamp::from_timestamp(seconds, 0)
+                                codex_utils_time::Timestamp::from_timestamp(
+                                    seconds, /*nanoseconds*/ 0,
+                                )
                             });
                             return CodexErr::UsageLimitReached(UsageLimitReachedError {
                                 plan_type: err.error.plan_type,
@@ -146,7 +148,7 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
 
                     CodexErr::RetryLimit(RetryLimitReachedError {
                         status,
-                        request_id: extract_request_tracking_id(headers.as_ref()),
+                        request_id: extract_request_tracking_id(headers.as_deref()),
                     })
                 } else {
                     CodexErr::UnexpectedStatus(UnexpectedResponseError {
@@ -154,13 +156,13 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
                         user_message: api_error_user_message(status, &body_text),
                         body: body_text,
                         url,
-                        cf_ray: extract_header(headers.as_ref(), CF_RAY_HEADER),
-                        request_id: extract_request_id(headers.as_ref()),
+                        cf_ray: extract_header(headers.as_deref(), CF_RAY_HEADER),
+                        request_id: extract_request_id(headers.as_deref()),
                         identity_authorization_error: extract_header(
-                            headers.as_ref(),
+                            headers.as_deref(),
                             X_OPENAI_AUTHORIZATION_ERROR_HEADER,
                         ),
-                        identity_error_code: extract_x_error_json_code(headers.as_ref()),
+                        identity_error_code: extract_x_error_json_code(headers.as_deref()),
                     })
                 }
             }

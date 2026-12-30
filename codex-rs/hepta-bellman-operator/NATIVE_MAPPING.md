@@ -16,6 +16,13 @@ The complete regularity gate uses `OperatorRegularityAssessmentV1`; the legacy
 `RegularityProfile` contains only target-builder diagnostics and must not be
 interpreted as the Hölder/operator qualification profile.
 
+The `compatibility-api` Cargo feature is accepted as an empty compatibility flag
+for existing build commands. The current default public API is the same with or
+without that flag, including the dataset-bound and paired-model integrations.
+Historical branch-local export gating is superseded by this current public-API
+contract. Owner-final-use validation remains an explicit operation; a Cargo
+feature does not authenticate evidence or authorize publication.
+
 ## Design operation to Rust symbol
 
 | Design operation | Native symbol | Source | Status |
@@ -234,3 +241,27 @@ holds expected payload/manifest/registry pins outside the files being inspected;
 no extra artifact store or production selection is introduced. This is executable
 cross-owner engineering qualification, not an authenticated external operator
 acceptance, future-window efficacy result or live C1 deployment.
+
+## Bounded performance qualification
+
+`examples/qualification_performance.rs` runs the retained controlled sensor and
+tabular workloads against the current implementation. Sensor cases contain
+1,024/4,096/8,192/16,384 candidates and select 64/128/192/256 points, each with
+three iterations. Tabular cases contain 100,000/500,000/1,000,000 samples with
+five/three/two iterations. Each case includes input construction in its elapsed
+time. The existing per-case time limits and 6 GiB peak-RSS limit are runaway
+guards, separate from production service objectives. A zero RSS value records
+unavailable `/proc/self/status` data and does not qualify a memory limit.
+
+Run the original workloads from `codex-rs`, supplying an output file:
+
+```sh
+cargo run --release --locked -p codex-hepta-bellman-operator --example qualification_performance -- /absolute/output/learning-operator-performance.json
+```
+
+The program returns a nonzero status on a failed operation or threshold. Its JSON
+records actual durations and the measured peak RSS; restoring the source does
+not itself establish a successful run. Sensor selection uses the current seeded,
+conservatively rounded geometry profile. The tabular fit uses current checked
+evidence uniqueness and work controls. Neither workload publishes an artifact or
+activates a policy.

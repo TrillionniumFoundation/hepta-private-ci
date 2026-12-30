@@ -102,6 +102,17 @@ pub fn claim_restart(
     })
 }
 
+/// Cancel only the pending main restart, preserving its consumed attempt,
+/// window and eligibility, and the shared journal's companion domain.
+pub(crate) fn cancel_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
+    let Some(mut state) = read_restart_budget(run_root)? else {
+        return Ok(());
+    };
+    state.pending = false;
+    // An unchanged record still needs the current publisher's durable ACK.
+    write_restart_budget(run_root, &state)
+}
+
 pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
     let Some(mut state) = read_restart_budget(run_root)? else {
         return Ok(());
@@ -111,6 +122,7 @@ pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
     write_restart_budget(run_root, &state)
 }
 
+#[cfg(unix)]
 pub fn restart_available(
     run_root: &Path,
     maximum_attempts: u32,
@@ -212,7 +224,7 @@ mod tests {
         let dir = tempfile::tempdir().expect("temp");
         let first = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -220,7 +232,7 @@ mod tests {
         assert_eq!(first.attempt, 1);
         let replay = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -230,7 +242,7 @@ mod tests {
         assert_eq!(
             claim_restart(
                 dir.path(),
-                3,
+                /*maximum_attempts*/ 3,
                 Duration::from_secs(60),
                 Duration::from_millis(10),
             )

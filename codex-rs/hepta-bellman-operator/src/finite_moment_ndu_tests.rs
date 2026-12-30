@@ -10,9 +10,11 @@ fn linear() -> [f64; 6] {
     [1.0, 1.0, 0.0, 0.0, 4.0, 0.5]
 }
 fn control() -> WorkControlV1 {
-    WorkControlV1::new(2_000, 2_000_000)
-        .unwrap_or_else(|e| panic!("{e:?}"))
-        .0
+    WorkControlV1::new(
+        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
+    )
+    .unwrap_or_else(|e| panic!("{e:?}"))
+    .0
 }
 fn small() -> Vec<u8> {
     graph(
@@ -132,15 +134,18 @@ fn malformed_or_noncausal_graphs_return_no_plan() {
 fn the_single_counter_covers_parse_and_all_endpoint_calls() {
     let bytes = small();
     let count = solve(&bytes).completed_operations;
-    let (short, _) = WorkControlV1::new(2_000, count - 1).unwrap_or_else(|e| panic!("{e:?}"));
+    let (short, _) = WorkControlV1::new(/*max_duration_millis*/ 2_000, count - 1)
+        .unwrap_or_else(|e| panic!("{e:?}"));
     assert_eq!(
         solve_finite_moment_ndu_tsv_controlled_v1(&bytes, &short),
         Err(FiniteMomentNduErrorV1::Backup(MomentNduError::WorkControl(
             WorkControlError::OperationBudgetExceeded
         )))
     );
-    let (cancelled, token) =
-        WorkControlV1::new(2_000, 2_000_000).unwrap_or_else(|e| panic!("{e:?}"));
+    let (cancelled, token) = WorkControlV1::new(
+        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
+    )
+    .unwrap_or_else(|e| panic!("{e:?}"));
     token.cancel();
     assert_eq!(
         solve_finite_moment_ndu_tsv_controlled_v1(&bytes, &cancelled),

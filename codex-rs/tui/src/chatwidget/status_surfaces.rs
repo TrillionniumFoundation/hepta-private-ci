@@ -246,7 +246,11 @@ impl ChatWidget {
     /// the last successfully written title so redundant OSC writes are avoided.
     /// When the `activity` item is present in an animated running state, this also
     /// schedules the next frame so the title animation keeps advancing.
-    fn refresh_terminal_title_from_selections(&mut self, selections: &StatusSurfaceSelections) {
+    fn refresh_terminal_title_from_selections(
+        &mut self,
+        selections: &StatusSurfaceSelections,
+        now: impl FnOnce() -> Instant,
+    ) {
         self.last_terminal_title_requires_action =
             self.terminal_title_shows_action_required_with_selections(selections);
         if selections.terminal_title_items.is_empty() {
@@ -256,7 +260,7 @@ impl ChatWidget {
             return;
         }
 
-        let now = Instant::now();
+        let now = now();
         let title = self.terminal_title_text_for_selections(selections, now);
         let animation_interval = self.terminal_title_animation_interval_with_selections(selections);
         if self.last_terminal_title == title {
@@ -303,15 +307,19 @@ impl ChatWidget {
         self.warn_invalid_terminal_title_items_once(&selections.invalid_terminal_title_items);
         self.sync_status_surface_shared_state(&selections);
         self.refresh_status_line_from_selections(&selections);
-        self.refresh_terminal_title_from_selections(&selections);
+        self.refresh_terminal_title_from_selections(&selections, Instant::now);
     }
 
     /// Recomputes and emits the terminal title from config and runtime state.
     pub(crate) fn refresh_terminal_title(&mut self) {
+        self.refresh_terminal_title_with_clock(Instant::now);
+    }
+
+    pub(super) fn refresh_terminal_title_with_clock(&mut self, now: impl FnOnce() -> Instant) {
         let selections = self.status_surface_selections();
         self.warn_invalid_terminal_title_items_once(&selections.invalid_terminal_title_items);
         self.sync_status_surface_shared_state(&selections);
-        self.refresh_terminal_title_from_selections(&selections);
+        self.refresh_terminal_title_from_selections(&selections, now);
     }
 
     fn terminal_title_requires_action(&self) -> bool {

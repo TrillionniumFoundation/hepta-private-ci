@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.hcsn.wsp_r17_recheck.v1",
+  "status": "pass",
+  "source": {
+    "commit": "179744d7162a99509504be3cf490b7bb064a10fb",
+    "path": "qualification/wsp_conditional_20261213/results/matched_native.json",
+    "sha256": "a8537b7fabfe3687662c561476ee6620e92a622f088062ca719c1b08db21570b",
+    "bytes": 8520
+  },
+  "checks": {
+    "fifteen_paired_blocks": true,
+    "reported_medians_reproduce": true,
+    "same_selected_float32_weights": true,
+    "same_objective_and_validation": true,
+    "both_reject_and_restore": true
+  },
+  "direct_median_ns": 63063926,
+  "iterative_median_ns": 92600873,
+  "median_paired_iterative_over_direct": 1.4548467734633184,
+  "ratio_of_medians_iterative_over_direct": 1.468365179167564,
+  "blocks_direct_faster": 15,
+  "selected_float32_sha256": "a9aee60f62c4e3cd2121d552af19418bd79027f4cbcacaf6695b951e25f5e6ba",
+  "validation": {
+    "brier": 0.8141473152615484,
+    "day_nll": 1.8380138794157626,
+    "hits": 148,
+    "known": 426,
+    "nll": 1.8095946257137063
+  },
+  "scope": {
+    "historical_measurements_recomputed_not_rerun": true,
+    "timing": "warm full subprocess, frozen stdin to receipt",
+    "frozen_features": true,
+    "full_network_training": false,
+    "task_utility_accepted": false,
+    "feature_acquisition_and_compilation_included": false,
+    "failed_candidates_restored": true
+  }
+}

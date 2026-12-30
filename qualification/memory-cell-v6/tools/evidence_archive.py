@@ -1,11 +1,13 @@
-"""Package or recover all retained evidence with bounded, verified transport parts."""
+"""Recover retained evidence from a verified archive or bounded transport parts."""
 
 import argparse
+import ctypes
 import hashlib
 import json
 import lzma
+import os
 from pathlib import Path
-import shutil
+import sys
 import tarfile
 import tempfile
 
@@ -92,34 +94,101 @@ def pack(specification, index):
     )
 
 
-def unpack(index, output):
+def copy_verified(source, target, expected, label):
+    checksum, length = hashlib.sha256(), 0
+    for block in iter(lambda: source.read(1024 * 1024), b""):
+        length += len(block)
+        if length > expected["bytes"]:
+            raise ValueError(f"{label} integrity failure")
+        checksum.update(block)
+        target.write(block)
+    if {"bytes": length, "sha256": checksum.hexdigest()} != expected:
+        raise ValueError(f"{label} integrity failure")
+
+
+def publish_directory(staged, output):
+    """Publish once without replacing even an empty concurrent destination."""
+    if os.name == "nt":
+        staged.rename(output)  # Windows rename refuses an existing destination.
+        return
+    library = ctypes.CDLL(None, use_errno=True)
+    source, destination = os.fsencode(staged), os.fsencode(output)
+    if b"\0" in source or b"\0" in destination:
+        raise ValueError("invalid publication path")
+    if sys.platform.startswith("linux") and hasattr(library, "renameat2"):
+        rename = library.renameat2
+        rename.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
+        rename.restype = ctypes.c_int
+        result = rename(
+            -100, source, -100, destination, 1
+        )  # AT_FDCWD, RENAME_NOREPLACE
+    elif sys.platform == "darwin" and hasattr(library, "renamex_np"):
+        rename = library.renamex_np
+        rename.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        rename.restype = ctypes.c_int
+        result = rename(source, destination, 4)  # RENAME_EXCL
+    else:
+        raise OSError("exclusive atomic directory publication is unavailable")
+    if result:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(output))
+
+
+def unpack(index, output, archive=None):
     index, output = Path(index), Path(output).absolute()
     manifest = json.loads(index.read_bytes())
-    if manifest["schema"] != "hepta.memory.v6.evidence-archive.v1" or output.exists():
+    if (
+        manifest["schema"] != "hepta.memory.v6.evidence-archive.v1"
+        or output.exists()
+        or output.is_symlink()
+    ):
         raise ValueError("invalid archive schema or output already exists")
-    output.mkdir(parents=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
-        archive = Path(temporary) / "evidence.tar.xz"
-        with archive.open("xb") as assembled:
-            for part in manifest["parts"]:
-                if Path(part["path"]).name != part["path"]:
-                    raise ValueError("invalid transport part path")
-                path = index.parent / part["path"]
-                if path.is_symlink() or identity(path) != {
-                    key: part[key] for key in ("bytes", "sha256")
-                }:
-                    raise ValueError("transport part integrity failure")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        dir=output.parent, prefix=f".{output.name}.restore-"
+    ) as temporary:
+        assembled_archive = Path(temporary) / "evidence.tar.xz"
+        with assembled_archive.open("xb") as assembled:
+            if archive is not None:
+                path = Path(archive)
+                if path.is_symlink():
+                    raise ValueError("symlinked archive input")
                 with path.open("rb") as source:
-                    shutil.copyfileobj(source, assembled)
-        if identity(archive) != manifest["archive"]:
+                    copy_verified(
+                        source, assembled, manifest["archive"], "complete archive"
+                    )
+            else:
+                for part in manifest["parts"]:
+                    if Path(part["path"]).name != part["path"]:
+                        raise ValueError("invalid transport part path")
+                    path = index.parent / part["path"]
+                    if path.is_symlink():
+                        raise ValueError("symlinked transport part")
+                    with path.open("rb") as source:
+                        copy_verified(
+                            source,
+                            assembled,
+                            {key: part[key] for key in ("bytes", "sha256")},
+                            "transport part",
+                        )
+        if identity(assembled_archive) != manifest["archive"]:
             raise ValueError("complete archive integrity failure")
+        staged_output = Path(temporary) / "verified"
+        staged_output.mkdir()
         observed = set()
-        with tarfile.open(archive, "r|xz") as source:
+        with tarfile.open(assembled_archive, "r|xz") as source:
             for member in source:
                 name = Path(member.name)
                 if (
                     not member.isfile()
                     or name.is_absolute()
+                    or name.drive
                     or ".." in name.parts
                     or member.name not in manifest["files"]
                     or member.name in observed
@@ -127,15 +196,21 @@ def unpack(index, output):
                     raise ValueError("unexpected or unsafe archive member")
                 if member.size != manifest["files"][member.name]["bytes"]:
                     raise ValueError("archive member length differs")
-                path = output / name
+                path = staged_output / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 with source.extractfile(member) as payload, path.open("xb") as target:
-                    shutil.copyfileobj(payload, target)
+                    copy_verified(
+                        payload,
+                        target,
+                        manifest["files"][member.name],
+                        "archive member",
+                    )
                 if identity(path) != manifest["files"][member.name]:
                     raise ValueError("extracted file identity differs")
                 observed.add(member.name)
         if observed != set(manifest["files"]):
             raise ValueError("archive omitted evidence")
+        publish_directory(staged_output, output)
     print(
         json.dumps(
             {
@@ -156,8 +231,13 @@ if __name__ == "__main__":
     extracting = subparsers.add_parser("unpack")
     extracting.add_argument("--index", required=True, type=Path)
     extracting.add_argument("--output", required=True, type=Path)
+    extracting.add_argument(
+        "--archive",
+        type=Path,
+        help="Complete local tar.xz file; if supplied, transport parts are not read.",
+    )
     arguments = parser.parse_args()
     if arguments.command == "pack":
         pack(arguments.specification, arguments.index)
     else:
-        unpack(arguments.index, arguments.output)
+        unpack(arguments.index, arguments.output, arguments.archive)

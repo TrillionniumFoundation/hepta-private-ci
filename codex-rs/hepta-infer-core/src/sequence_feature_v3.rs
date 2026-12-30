@@ -386,6 +386,12 @@ impl SequenceFeatureCacheV3 {
         self.snapshots.len()
     }
 
+    /// Returns whether the cache retains no snapshots.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.snapshots.is_empty()
+    }
+
     #[must_use]
     pub fn resident_payload_bytes(&self) -> usize {
         self.resident_payload_bytes
@@ -608,9 +614,11 @@ mod tests {
     #[test]
     fn epoch_fence_and_capacity_cannot_evict_live_foreign_scope() {
         let mut cache = SequenceFeatureCacheV3::new(1, 100).expect("cache");
+        assert!(cache.is_empty());
         let a = identity("a", FeatureModalityV3::Text);
         let b = identity("b", FeatureModalityV3::Text);
         cache.insert(1, make(a)).expect("a");
+        assert!(!cache.is_empty());
         assert_eq!(
             cache.insert(1, make(b)),
             Err(SequenceFeatureErrorV3::CapacityExceeded)
@@ -618,6 +626,26 @@ mod tests {
         let p = StableId::new("a".to_owned()).expect("p");
         let purpose = StableId::new("reasoning".to_owned()).expect("purpose");
         assert_eq!(cache.revoke_before_epoch(&p, &purpose, 3), 1);
+        assert_eq!(cache.len(), 0);
+        assert!(cache.is_empty());
+        assert_eq!(cache.resident_payload_bytes(), 0);
+    }
+
+    #[test]
+    fn cache_is_empty_matches_insert_and_expiry() {
+        let mut cache = SequenceFeatureCacheV3::new(2, 100).expect("cache");
+        assert!(cache.is_empty());
+        assert_eq!(cache.len(), 0);
+        assert_eq!(cache.resident_payload_bytes(), 0);
+
+        let id = identity("principal-a", FeatureModalityV3::Text);
+        let item = cache.insert(10, make(id)).expect("insert");
+        assert!(!cache.is_empty());
+        assert_eq!(cache.len(), 1);
+        assert_eq!(cache.resident_payload_bytes(), item.payload_bytes());
+
+        assert_eq!(cache.purge_expired(100), 1);
+        assert!(cache.is_empty());
         assert_eq!(cache.len(), 0);
         assert_eq!(cache.resident_payload_bytes(), 0);
     }

@@ -1,0 +1,510 @@
+{
+  "status": "fail",
+  "checks": {
+    "state_values": true,
+    "state_jacobian": true,
+    "small_positive_equity": true,
+    "fixed_asset_values": true,
+    "fixed_asset_jacobian": true,
+    "original_api_still_rejects_float32": true,
+    "private_outputs_and_gradients_are_float32": true,
+    "original_source_unchanged": true,
+    "asset_encoding_preserves_margin_1e8": false
+  },
+  "arithmetic_budget_status": "pass",
+  "scope": "one private CPU FP32 diagnostic; not production support, CUDA qualification or a speed benchmark",
+  "device": "cpu",
+  "torch": "2.13.0+cpu",
+  "cuda_tested": false,
+  "production_float32_supported": false,
+  "budgets_fixed_before_run": {
+    "boundary_absolute": 0.0001,
+    "alpha_A_R_absolute": 2e-06,
+    "jacobian_scaled": 0.0001,
+    "small_positive_A_relative": 0.0001,
+    "encoded_margin_1e8_absolute": 1e-09
+  },
+  "identity": {
+    "source_path": "tools/hcsn/native_contact_20261213/tensor_kernel.py",
+    "source_sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "private_source_sha256": "9579eb1e2976ac94808dd75ce8bdeecef68b05ae72677a72c70b4e3313ef3a22",
+    "unique_mechanical_diff": {
+      "old": "value.dtype != torch.float64",
+      "new": "value.dtype not in (torch.float32, torch.float64)",
+      "replacement_count": 1
+    },
+    "source_written_or_production_monkeypatched": false
+  },
+  "diagnostic_source_sha256": "6d65d28f9df7cdb64ff564cee82b27ab49fd05ba9028033fbfded8581eca5d23",
+  "diagnostic_execution_path": "/dev/shm/hcsn-fp32-34a59fc4ba50/fp32_feasibility.py",
+  "physical_sampling": "midpoint plus 8 seed-2026121403 bounded samples at 0.8 halfwidth",
+  "intended_physical_profiles": [
+    [
+      0.08,
+      0.02,
+      0.27,
+      6.390000000000001,
+      61.68,
+      0.23,
+      0.035,
+      1.0
+    ],
+    [
+      0.080165280965986,
+      0.01985500955956848,
+      0.2689901762167257,
+      6.402763740930997,
+      61.63481287306652,
+      0.2288116380579072,
+      0.034664316555082245,
+      1.0008745440857283
+    ],
+    [
+      0.07967304326702317,
+      0.019973041465782847,
+      0.27040056423640196,
+      6.375500220944,
+      61.63660703469124,
+      0.2293711536748006,
+      0.0353610074940324,
+      0.9967076427972997
+    ],
+    [
+      0.08000458443214328,
+      0.020040469191136612,
+      0.2707815027656716,
+      6.399792765951835,
+      61.646351698024766,
+      0.23010325024571268,
+      0.03522897571187947,
+      1.0009294314249932
+    ],
+    [
+      0.08021101702525638,
+      0.019960168262693652,
+      0.27029956738945793,
+      6.4107669376999645,
+      61.742531183845514,
+      0.23068120958786215,
+      0.03517113684732705,
+      0.9980532173809036
+    ],
+    [
+      0.07985522777502072,
+      0.019858764751667698,
+      0.2703912682452109,
+      6.384150832218489,
+      61.63428008385932,
+      0.23146395927187968,
+      0.034630172489062264,
+      1.0032561300137528
+    ],
+    [
+      0.07966386737580895,
+      0.02005990655106064,
+      0.269417110263713,
+      6.409899893947072,
+      61.741246310050535,
+      0.23103695336721378,
+      0.03504720893618296,
+      1.0008300151531329
+    ],
+    [
+      0.08037564663675355,
+      0.020022323611240657,
+      0.2696270470453015,
+      6.401534162854214,
+      61.70854168032271,
+      0.22925009186244044,
+      0.0351843594621041,
+      1.0006636030577274
+    ],
+    [
+      0.07961524487368193,
+      0.019841986234943706,
+      0.26981438518170753,
+      6.401223328581414,
+      61.65240098296942,
+      0.23038286937207686,
+      0.034742721280635665,
+      1.0000572654302198
+    ]
+  ],
+  "intended_state_margins": [
+    -0.09999999403953552,
+    -0.05,
+    -1e-08,
+    0.0,
+    1e-12,
+    1e-08,
+    1e-06,
+    0.01,
+    0.1,
+    0.29999998211860657
+  ],
+  "state_rows": 90,
+  "state_jacobian_entries": 3240,
+  "same_input_reference": "FP32-representable input cast exactly to FP64, evaluated by unchanged original kernel",
+  "state_arithmetic": {
+    "output_dtype": "torch.float32",
+    "jacobian_dtype": "torch.float32",
+    "max_value_absolute_by_output": [
+      1.1091512845951002e-05,
+      2.1768643276853794e-07,
+      1.4379659368790598e-07,
+      3.5301850798141743e-07
+    ],
+    "worst_values_by_output": [
+      {
+        "output": "B",
+        "row": 40,
+        "inputs": [
+          0.08021101355552673,
+          0.01996016874909401,
+          0.2702995538711548,
+          6.410767078399658,
+          61.742530822753906,
+          0.23068121075630188,
+          0.035171136260032654,
+          0.9980531930923462,
+          -0.09999999403953552
+        ],
+        "actual": 57.89491271972656,
+        "reference": 57.89492381123941,
+        "absolute_error": 1.1091512845951002e-05
+      },
+      {
+        "output": "alpha",
+        "row": 50,
+        "inputs": [
+          0.07985522598028183,
+          0.019858764484524727,
+          0.2703912556171417,
+          6.384150981903076,
+          61.634281158447266,
+          0.2314639538526535,
+          0.034630171954631805,
+          1.00325608253479,
+          -0.09999999403953552
+        ],
+        "actual": 0.9432358741760254,
+        "reference": 0.9432360918624582,
+        "absolute_error": 2.1768643276853794e-07
+      },
+      {
+        "output": "A",
+        "row": 69,
+        "inputs": [
+          0.07966386526823044,
+          0.02005990594625473,
+          0.2694171071052551,
+          6.409899711608887,
+          61.74124526977539,
+          0.2310369461774826,
+          0.03504721075296402,
+          1.000830054283142,
+          0.29999998211860657
+        ],
+        "actual": 0.21994061768054962,
+        "reference": 0.2199407614771433,
+        "absolute_error": 1.4379659368790598e-07
+      },
+      {
+        "output": "R",
+        "row": 19,
+        "inputs": [
+          0.08016528189182281,
+          0.019855009391903877,
+          0.2689901888370514,
+          6.402763843536377,
+          61.63481140136719,
+          0.22881163656711578,
+          0.03466431796550751,
+          1.0008745193481445,
+          0.29999998211860657
+        ],
+        "actual": 0.006581485271453857,
+        "reference": 0.006581132252945876,
+        "absolute_error": 3.5301850798141743e-07
+      }
+    ],
+    "max_scaled_jacobian_by_output": [
+      3.645543052819976e-06,
+      2.5024391722766915e-06,
+      2.6840893074920416e-06,
+      3.6086506914600484e-06
+    ],
+    "max_scaled_jacobian": 3.645543052819976e-06,
+    "values_within_budget": true,
+    "jacobian_within_budget": true,
+    "worst_jacobian": {
+      "row": 70,
+      "output": "B",
+      "coordinate": "delta",
+      "inputs": [
+        0.08037564903497696,
+        0.020022323355078697,
+        0.26962703466415405,
+        6.401534080505371,
+        61.70854187011719,
+        0.22925008833408356,
+        0.035184361040592194,
+        1.0006636381149292,
+        -0.09999999403953552
+      ],
+      "actual": -30.019359588623047,
+      "reference": -30.01924650662444,
+      "scaled_error": 3.645543052819976e-06
+    },
+    "small_positive_A_relative_error": 7.300536001286773e-07,
+    "small_positive_A_rows": 27,
+    "small_positive_A_within_budget": true,
+    "worst_small_positive_A": {
+      "inputs": [
+        0.08037564903497696,
+        0.020022323355078697,
+        0.26962703466415405,
+        6.401534080505371,
+        61.70854187011719,
+        0.22925008833408356,
+        0.035184361040592194,
+        1.0006636381149292,
+        9.999999960041972e-13
+      ],
+      "actual": 3.560029474357916e-24,
+      "reference": 3.560032073372148e-24
+    }
+  },
+  "state_input_quantization": {
+    "max_value_absolute_by_output": [
+      2.378865183061407e-06,
+      2.779376240269471e-08,
+      3.837891449087749e-09,
+      4.8945475450423714e-09
+    ],
+    "max_scaled_jacobian": 2.810395352488673e-07,
+    "scope": "both evaluations use original FP64 kernel; only supplied inputs differ"
+  },
+  "fixed_asset_rows": 6,
+  "fixed_asset_arithmetic": {
+    "output_dtype": "torch.float32",
+    "jacobian_dtype": "torch.float32",
+    "max_value_absolute_by_output": [
+      6.05664865105382e-06,
+      9.97281416337259e-08,
+      2.499473325187629e-08,
+      1.1276330214027297e-07
+    ],
+    "worst_values_by_output": [
+      {
+        "output": "B",
+        "row": 0,
+        "inputs": [
+          0.07999999821186066,
+          0.019999999552965164,
+          0.27000001072883606,
+          6.389999866485596,
+          61.68000030517578,
+          0.23000000417232513,
+          0.03500000014901161,
+          1.0,
+          57.82558822631836
+        ],
+        "actual": 57.825653076171875,
+        "reference": 57.825647019523224,
+        "absolute_error": 6.05664865105382e-06
+      },
+      {
+        "output": "alpha",
+        "row": 0,
+        "inputs": [
+          0.07999999821186066,
+          0.019999999552965164,
+          0.27000001072883606,
+          6.389999866485596,
+          61.68000030517578,
+          0.23000000417232513,
+          0.03500000014901161,
+          1.0,
+          57.82558822631836
+        ],
+        "actual": 0.9396170377731323,
+        "reference": 0.939617137501274,
+        "absolute_error": 9.97281416337259e-08
+      },
+      {
+        "output": "A",
+        "row": 5,
+        "inputs": [
+          0.07999999821186066,
+          0.019999999552965164,
+          0.27000001072883606,
+          6.389999866485596,
+          61.68000030517578,
+          0.23000000417232513,
+          0.03500000014901161,
+          1.0,
+          63.907222747802734
+        ],
+        "actual": 0.031139222905039787,
+        "reference": 0.03113924789977304,
+        "absolute_error": 2.499473325187629e-08
+      },
+      {
+        "output": "R",
+        "row": 1,
+        "inputs": [
+          0.07999999821186066,
+          0.019999999552965164,
+          0.27000001072883606,
+          6.389999866485596,
+          61.68000030517578,
+          0.23000000417232513,
+          0.03500000014901161,
+          1.0,
+          57.825645446777344
+        ],
+        "actual": 0.11423814296722412,
+        "reference": 0.11423803020392198,
+        "absolute_error": 1.1276330214027297e-07
+      }
+    ],
+    "max_scaled_jacobian_by_output": [
+      2.9216917011849088e-06,
+      5.97821438090913e-07,
+      4.560745976881087e-06,
+      2.3586146048896605e-06
+    ],
+    "max_scaled_jacobian": 4.560745976881087e-06,
+    "values_within_budget": true,
+    "jacobian_within_budget": true,
+    "worst_jacobian": {
+      "row": 3,
+      "output": "A",
+      "coordinate": "liquidity",
+      "inputs": [
+        0.07999999821186066,
+        0.019999999552965164,
+        0.27000001072883606,
+        6.389999866485596,
+        61.68000030517578,
+        0.23000000417232513,
+        0.03500000014901161,
+        1.0,
+        57.825706481933594
+      ],
+      "actual": -5.828311259392649e-05,
+      "reference": -6.284414518698991e-05,
+      "scaled_error": 4.560745976881087e-06
+    },
+    "intended_log_margins": [
+      -1e-06,
+      0.0,
+      1e-08,
+      1e-06,
+      0.01,
+      0.1
+    ],
+    "same_input_reference_log_margins": [
+      -1.0167328475335742e-06,
+      -2.7198068389852047e-08,
+      3.877088197493364e-08,
+      1.028304616773096e-06,
+      0.009999977695816993,
+      0.09999998971818749
+    ],
+    "private_fp32_log_margins": [
+      -1.1324889328534482e-06,
+      -1.1920930376163597e-07,
+      -5.960464477539063e-08,
+      9.536738616588991e-07,
+      0.009999892674386501,
+      0.09999993443489075
+    ]
+  },
+  "fixed_asset_input_quantization": {
+    "max_value_absolute_by_output": [
+      4.181077883913531e-08,
+      1.9349213342678695e-09,
+      6.644056266963405e-09,
+      2.6842272071725404e-08
+    ],
+    "max_scaled_jacobian": 1.7583147843931173e-06,
+    "scope": "both evaluations use original FP64 kernel; only supplied inputs differ"
+  },
+  "asset_encoding_resolution": {
+    "anchor_semantics": "encode V about an already stored FP32 boundary, isolating representation loss from pricing error",
+    "boundary_reference_float64": 57.825647061334,
+    "stored_boundary_float32": 57.825645446777344,
+    "asset_ulp": 3.814697265625e-06,
+    "ulp_over_boundary": 6.596895474331177e-08,
+    "rows": [
+      {
+        "intended_margin": -1e-06,
+        "direct_float32_margin": -9.999999974752427e-07,
+        "stored_asset": 57.82558822631836,
+        "asset_equals_stored_boundary": false,
+        "log_ratio_float32": -1.0132795296158292e-06,
+        "log1p_float32": -9.895347830024548e-07,
+        "exact_margin_of_stored_pair_float64": -9.895347790976983e-07
+      },
+      {
+        "intended_margin": -1e-08,
+        "direct_float32_margin": -9.99999993922529e-09,
+        "stored_asset": 57.825645446777344,
+        "asset_equals_stored_boundary": true,
+        "log_ratio_float32": 0.0,
+        "log1p_float32": 0.0,
+        "exact_margin_of_stored_pair_float64": 0.0
+      },
+      {
+        "intended_margin": 0.0,
+        "direct_float32_margin": 0.0,
+        "stored_asset": 57.825645446777344,
+        "asset_equals_stored_boundary": true,
+        "log_ratio_float32": 0.0,
+        "log1p_float32": 0.0,
+        "exact_margin_of_stored_pair_float64": 0.0
+      },
+      {
+        "intended_margin": 1e-12,
+        "direct_float32_margin": 9.999999960041972e-13,
+        "stored_asset": 57.825645446777344,
+        "asset_equals_stored_boundary": true,
+        "log_ratio_float32": 0.0,
+        "log1p_float32": 0.0,
+        "exact_margin_of_stored_pair_float64": 0.0
+      },
+      {
+        "intended_margin": 1e-08,
+        "direct_float32_margin": 9.99999993922529e-09,
+        "stored_asset": 57.825645446777344,
+        "asset_equals_stored_boundary": true,
+        "log_ratio_float32": 0.0,
+        "log1p_float32": 0.0,
+        "exact_margin_of_stored_pair_float64": 0.0
+      },
+      {
+        "intended_margin": 1e-06,
+        "direct_float32_margin": 9.999999974752427e-07,
+        "stored_asset": 57.82570266723633,
+        "asset_equals_stored_boundary": false,
+        "log_ratio_float32": 9.536738616588991e-07,
+        "log1p_float32": 9.89533873507753e-07,
+        "exact_margin_of_stored_pair_float64": 9.895338000306105e-07
+      },
+      {
+        "intended_margin": 0.01,
+        "direct_float32_margin": 0.009999999776482582,
+        "stored_asset": 58.406803131103516,
+        "asset_equals_stored_boundary": false,
+        "log_ratio_float32": 0.010000010021030903,
+        "log1p_float32": 0.010000004433095455,
+        "exact_margin_of_stored_pair_float64": 0.010000004893885247
+      }
+    ],
+    "margin_1e8_absolute_error": 1e-08,
+    "margin_1e8_budget_pass": false
+  },
+  "endpoint_contract": "nominal -0.1 and 0.3 moved one float32 step inward before sampling; original FP64 guards also execute"
+}

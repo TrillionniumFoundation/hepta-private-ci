@@ -382,7 +382,7 @@ impl CircuitDefinitionV2 {
             source.route_policy_digest.clone(),
             source.parameter_bundle_digest.clone(),
             source.resource_profile_digest.clone(),
-            1,
+            /*max_rounds*/ 1,
             u32::try_from(source.nodes.len())
                 .unwrap_or(u32::MAX)
                 .saturating_mul(32)
@@ -1819,10 +1819,12 @@ mod tests {
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
+            crate::CircuitExecutionRequirementsV1 {
+                capability_set: vec![],
+                route_policy_digest: digest("route"),
+                parameter_bundle_digest: digest("parameters"),
+                resource_profile_digest: digest("resources"),
+            },
         )
         .expect("V1")
     }

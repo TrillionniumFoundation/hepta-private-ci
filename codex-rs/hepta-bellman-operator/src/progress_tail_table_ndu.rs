@@ -1,11 +1,13 @@
 //! Separate cold-table solver; the qualified original API remains unchanged.
-use crate::MomentNduProfileV1;
 use crate::ProgressTailNduChoiceV1 as Choice;
 use crate::ProgressTailNduErrorKindV1 as ErrorKind;
 use crate::ProgressTailNduNumericStatsV1 as NumericStats;
 use crate::ProgressTailNduPlanV1 as BasePlan;
 use crate::WorkControlV1;
 use crate::moment_ndu;
+use crate::progress_tail_ndu::Node;
+use crate::progress_tail_ndu::input;
+use crate::progress_tail_ndu::numeric as original_numeric;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use std::error::Error;
@@ -48,38 +50,6 @@ impl Error for ProgressTailTableErrorV1 {}
 pub struct ProgressTailTablePlanV1 {
     pub plan: BasePlan,
     pub table_stats: TableStats,
-}
-struct Action {
-    reward: [f64; 2],
-    next: usize,
-}
-enum Node {
-    Terminal {
-        layer: usize,
-        value: [f64; 2],
-    },
-    Decision {
-        layer: usize,
-        actions: Vec<Action>,
-        terminal: [f64; 2],
-        wait_reward: [f64; 2],
-    },
-}
-impl Node {
-    fn layer(&self) -> usize {
-        match self {
-            Self::Terminal { layer, .. } | Self::Decision { layer, .. } => *layer,
-        }
-    }
-}
-struct Graph {
-    profile: MomentNduProfileV1,
-    words: [u64; 6],
-    bindings: [Digest32; 4],
-    nodes: Vec<Node>,
-    layers: usize,
-    edges: usize,
-    initial: usize,
 }
 fn tick(control: &WorkControlV1, completed: &mut u64) -> Result<(), ErrorKind> {
     moment_ndu::tick(control, completed).map_err(ErrorKind::Backup)
@@ -280,11 +250,6 @@ fn solve(
     })
 }
 
-#[path = "progress_tail_input.rs"]
-mod input;
-#[allow(dead_code)] // The unchanged module also contains the unused old tail recursion.
-#[path = "progress_tail_numeric.rs"]
-mod original_numeric;
 #[path = "progress_tail_table_numeric.rs"]
 mod table_numeric;
 

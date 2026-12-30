@@ -1,0 +1,68 @@
+{
+  "schema": "hepta-pft-r2-colab-preflight-v1",
+  "runtime_job_id": "1a272eea6c5-10ced-16627",
+  "observed_at": "2026-12-14T05:03:15.592138+00:00",
+  "requested_accelerator": "T4",
+  "requested_timeout_seconds": 600,
+  "ready_candidate_count": 3,
+  "authenticated_candidate_count": 3,
+  "candidates": [
+    {
+      "candidate_index": 1,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-14T05:02:54.712523+00:00",
+      "completed_at": "2026-12-14T05:03:12.269349+00:00"
+    },
+    {
+      "candidate_index": 2,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-14T05:02:54.712809+00:00",
+      "completed_at": "2026-12-14T05:03:13.709620+00:00"
+    },
+    {
+      "candidate_index": 3,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-14T05:02:54.713065+00:00",
+      "completed_at": "2026-12-14T05:03:15.591706+00:00"
+    }
+  ],
+  "quota_is_allocation_guarantee": false,
+  "huggingface_download_on_colab_observed": false,
+  "installed_source_contract": {
+    "source": "hepta_compute_base.py",
+    "lines": "348-358",
+    "source_max_bytes": 262144,
+    "timeout_max_seconds": 600,
+    "explicit_network_or_input_references_supported": false,
+    "private_input_manifest_supported": false
+  },
+  "r2_required_training_npz": {
+    "bytes": 862163,
+    "sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82"
+  },
+  "decision": "Ready runtime capacity does not satisfy the current self-contained R2 input size. Use authorized Kaggle fallback after final source and run instruction; no Colab plan or execution submitted."
+}

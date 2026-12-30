@@ -1,0 +1,205 @@
+{
+  "added_paths": [],
+  "ambient_configs": {
+    "/.cargo/config": null,
+    "/.cargo/config.toml": null,
+    "/home/.cargo/config": null,
+    "/home/.cargo/config.toml": null,
+    "/home/qian-qi/.cargo/config": null,
+    "/home/qian-qi/.cargo/config.toml": null,
+    "/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home/config": null,
+    "/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home/config.toml": null,
+    "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2/.cargo/config": null,
+    "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2/.cargo/config.toml": null,
+    "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2/codex-rs/.cargo/config": null,
+    "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2/codex-rs/.cargo/config.toml": {
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "size": 634
+    }
+  },
+  "automatic_retry": false,
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 9603524\nuser_usec 6969633\nsystem_usec 2633891\nnice_usec 6739000\ncore_sched.force_idle_usec 0\nnr_periods 620\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "322084864",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "480677888"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 7764634\nuser_usec 5671819\nsystem_usec 2092815\nnice_usec 5501000\ncore_sched.force_idle_usec 0\nnr_periods 541\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "235843584",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "236281856"
+  },
+  "changed_paths": [],
+  "command": [
+    "cargo",
+    "tree",
+    "-p",
+    "codex-hepta-neuron",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--prefix",
+    "none",
+    "--format",
+    "{p} features={f}",
+    "--edges",
+    "normal,build,dev"
+  ],
+  "command_seconds": 7.674417932983488,
+  "command_terminal": {
+    "path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/01-graph/COMMAND_TERMINAL.json",
+    "sha256": "cfc347dac06b179cff49b7c49fef88fafbb35e32b8fc532b75af89f925447d69",
+    "size": 1080
+  },
+  "complete_selected_roots": [
+    "codex-rs/hepta-neuron",
+    "codex-rs/hepta-infer-core",
+    "codex-rs/hepta-types"
+  ],
+  "configured_junit_artifact": null,
+  "controller_sha256": "00382d9ba6d42a8b9715eea260b2a464464369ef10084c4f6c64ec710ecde1a4",
+  "cwd": "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2/codex-rs",
+  "environment": {
+    "CARGO_BUILD_BUILD_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_HOME": "/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_TERM_COLOR": "never",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0"
+  },
+  "exact_selected_parent": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "exit_code": 0,
+  "fresh_graph_receipt_sha256": null,
+  "grace_seconds": 10,
+  "graph": {
+    "actual_local_packages": {
+      "codex-rs/hepta-infer-core": {
+        "name": "codex-hepta-infer-core",
+        "root": "codex-rs/hepta-infer-core",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-neuron": {
+        "name": "codex-hepta-neuron",
+        "root": "codex-rs/hepta-neuron",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-types": {
+        "name": "codex-hepta-types",
+        "root": "codex-rs/hepta-types",
+        "version": "0.0.0"
+      }
+    },
+    "actual_local_roots": [
+      "codex-rs/hepta-infer-core",
+      "codex-rs/hepta-neuron",
+      "codex-rs/hepta-types"
+    ],
+    "edges": [
+      "normal",
+      "build",
+      "dev"
+    ],
+    "exact_selected_local_graph_passed": true,
+    "full_workspace_graph_claimed": false,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "input_count_after": 10320,
+  "input_count_before": 10320,
+  "input_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+  "input_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+  "input_manifest_after": {
+    "path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/01-graph/inputs.after.json.gz",
+    "sha256": "c822026e70d78c0e7f4349489e4bef50de9908fcd897e47229e468236dd99a4f",
+    "size": 811051
+  },
+  "input_manifest_before": {
+    "path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/01-graph/inputs.before.json.gz",
+    "sha256": "c822026e70d78c0e7f4349489e4bef50de9908fcd897e47229e468236dd99a4f",
+    "size": 811051
+  },
+  "io_stop": null,
+  "limit_seconds": 30,
+  "logs": {
+    "stderr": {
+      "sha256": "3dc607050511243b4eab5e8f266027a30d0012b14cfbb1c3ba4be4db1e9f8fba",
+      "size": 484
+    },
+    "stdout": {
+      "sha256": "996eba164c42e0fdf0bb98dedc8d9a8ac4783b1352ae60bf06e35382d32c75e1",
+      "size": 1752
+    }
+  },
+  "missing_paths": [],
+  "no_tests_after_fix_or_final_format": true,
+  "normal_cargo_home_used": false,
+  "old_neuron_or_A_results_inherited": false,
+  "old_worker_failure_reclassified": false,
+  "only_observed_tests_counted": true,
+  "original_format_selection": null,
+  "outer_timeout_seconds": 150,
+  "owned_remaining": [],
+  "phase": "graph",
+  "postcheck_errors": [],
+  "previous_D_failed_result_reclassified": false,
+  "previous_receipt_sha256": null,
+  "qualification_passed": true,
+  "ready_sha256": "5b2599456832b9ad6a3ad9d561bdb9befaf65375ccb7b5c3b0d537918a1598eb",
+  "required_count": 14,
+  "required_exact_names": [
+    "cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits",
+    "cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission",
+    "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+    "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame",
+    "cell_head_ridge::dual::tests::dual_nonzero_prior_bias_and_frozen_tail_match_exact_quarters_after_cold_load",
+    "cell_head_ridge::dual::tests::dual_kernel_condition_and_exact_gap_are_a_distinct_acceptance_domain",
+    "cell_head_ridge::dual::tests::dual_real_maximum_rows_and_all_five_exact_budget_boundaries_are_enforced",
+    "cell_head_ridge::dual::tests::dual_exact_lambda_and_profile_binding_refuse_implicit_reinterpretation",
+    "cell_head_update::tests::dual::dual_learner_retains_original_fit_and_full_retention_without_a_second_attempt",
+    "cell_head_update::tests::dual::dual_update_budget_profile_and_failed_retention_keep_the_original_gates",
+    "cell_head_training::tests::dual::dual_durable_candidate_binds_exact_intent_certificate_and_original_cold_result",
+    "cell_head_training::tests::dual::dual_durable_no_update_and_failure_distinguish_real_proposal_from_success",
+    "cell_head_training::tests::dual::dual_cold_reader_recomputes_evidence_even_when_original_frames_are_witnessed",
+    "cell_head_training::tests::dual::dual_lost_ack_and_current_revoke_never_restore_a_live_permit_or_refit"
+  ],
+  "schema": "hepta.training-stage-d-original-phase.v2",
+  "source": "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2",
+  "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_gate_passed": true,
+  "source_input_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+  "source_input_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+  "source_single_link_rule_unchanged": true,
+  "standalone_crash_children_not_used_as_parent_coverage": true,
+  "target_cache_copied": false,
+  "target_glob_excluded": false,
+  "tests": null,
+  "timed_out": false,
+  "tools": {
+    "cargo --version": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+    "cargo nextest --version": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+    "just --version": "just 1.51.0\n",
+    "rustc --version --verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "unselected_source_provenance": {
+    "input_digest": "84b87c054b2f1cd5c60f19247cce944d73e202ca8eb008b3024835bccef6a5e8",
+    "manifest_sha256": "2b5931b2857b75bfa26334dbde19c77f3f180211b9d950d78fa1ba1162ffc9a0",
+    "physical_source": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1",
+    "qualification_inherited": false,
+    "scope": "Only the three selected prefixes are rebuilt from exact113391. Every other frozen source path is copied independently from A final; exact A JUnit is retained only in A."
+  },
+  "wait_control_sha256": "f877f5467911ccc2dc593f6f533ab0b2835b005065fa4025803487a6ae86b68e",
+  "whole_workspace_113391_or_qualification_claimed": false,
+  "wrapper_child_rusage_delta": {
+    "system_seconds": 0.533577,
+    "user_seconds": 1.1774399999999998
+  }
+}

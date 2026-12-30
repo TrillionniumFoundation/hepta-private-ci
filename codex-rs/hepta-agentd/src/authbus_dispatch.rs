@@ -173,7 +173,7 @@ async fn deliver<Q: TextQueueTransport>(
     require_ready(state)?;
     delivery
         .message
-        .authenticate(
+        .authenticate_verified(
             &issuer,
             host.scope,
             Digest32::of_bytes(&delivery.payload),
@@ -199,7 +199,7 @@ async fn deliver<Q: TextQueueTransport>(
     }
     delivery
         .message
-        .authenticate(
+        .authenticate_verified(
             &fresh_issuer,
             host.scope,
             Digest32::of_bytes(&delivery.payload),

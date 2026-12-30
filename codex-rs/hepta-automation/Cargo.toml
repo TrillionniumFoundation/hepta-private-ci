@@ -17,6 +17,8 @@ default = []
 # taskflow_kernel helpers. The durable production step outbox is default code
 # and remains authority-free by itself.
 taskflow-structural-qualification = []
+# Private prepare/claim fixture; this does not enable a production authority.
+qualification-retrieval-choice = ["taskflow-structural-qualification"]
 
 [lints]
 workspace = true
@@ -35,6 +37,9 @@ sqlx = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync", "time"] }
 uuid = { workspace = true, features = ["serde", "v7"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { workspace = true, features = ["event", "process"] }
 
 [dev-dependencies]
 ed25519-dalek = { workspace = true }

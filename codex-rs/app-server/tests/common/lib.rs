@@ -11,6 +11,8 @@ mod responses;
 mod rollout;
 mod rpc_delay;
 mod test_app_server;
+#[cfg(windows)]
+mod windows_sandbox;
 
 pub use analytics_server::start_analytics_events_server;
 pub use auth_fixtures::ChatGptAuthFixture;
@@ -56,6 +58,10 @@ pub use test_app_server::DEFAULT_CLIENT_NAME;
 pub use test_app_server::DISABLE_PLUGIN_STARTUP_TASKS_ARG;
 pub use test_app_server::TestAppServer;
 pub use test_app_server::TestAppServerBuilder;
+#[cfg(windows)]
+pub use windows_sandbox::lock_elevated_sandbox_test_accounts;
+#[cfg(windows)]
+pub use windows_sandbox::stage_windows_sandbox_test_binary;
 
 pub fn to_response<T: DeserializeOwned>(response: JSONRPCResponse) -> anyhow::Result<T> {
     let value = serde_json::to_value(response.result)?;

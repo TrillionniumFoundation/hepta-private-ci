@@ -25,8 +25,11 @@ fn model() -> FrozenMomentNduModelV1 {
     FrozenMomentNduModelV1::new(
         p,
         vec![
-            vec![action(-0.25, 0), action(-0.03125, 1)],
-            vec![action(-0.0625, 1)],
+            vec![
+                action(/*reward*/ -0.25, /*next_state*/ 0),
+                action(/*reward*/ -0.03125, /*next_state*/ 1),
+            ],
+            vec![action(/*reward*/ -0.0625, /*next_state*/ 1)],
         ],
     )
     .unwrap_or_else(|error| panic!("{error:?}"))
@@ -39,9 +42,11 @@ fn options() -> StationaryPolicyIntervalOptionsV1 {
     }
 }
 fn control() -> WorkControlV1 {
-    WorkControlV1::new(2_000, 2_000_000)
-        .unwrap_or_else(|error| panic!("{error:?}"))
-        .0
+    WorkControlV1::new(
+        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
+    )
+    .unwrap_or_else(|error| panic!("{error:?}"))
+    .0
 }
 
 #[test]
@@ -120,8 +125,11 @@ fn one_counter_covers_repeated_endpoint_and_candidate_backups() {
     o.target_width = 0.0;
     let first = improve_stationary_policy_interval_controlled_v1(&model(), &[0, 0], o, &control())
         .unwrap_or_else(|error| panic!("{error:?}"));
-    let (limited, _) = WorkControlV1::new(2_000, first.completed_operations + 1)
-        .unwrap_or_else(|error| panic!("{error:?}"));
+    let (limited, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 2_000,
+        first.completed_operations + 1,
+    )
+    .unwrap_or_else(|error| panic!("{error:?}"));
     o.maximum_sweeps = 2;
     assert_eq!(
         improve_stationary_policy_interval_controlled_v1(&model(), &[0, 0], o, &limited),
@@ -129,8 +137,10 @@ fn one_counter_covers_repeated_endpoint_and_candidate_backups() {
             WorkControlError::OperationBudgetExceeded
         )))
     );
-    let (cancelled, token) =
-        WorkControlV1::new(2_000, 2_000_000).unwrap_or_else(|error| panic!("{error:?}"));
+    let (cancelled, token) = WorkControlV1::new(
+        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
+    )
+    .unwrap_or_else(|error| panic!("{error:?}"));
     token.cancel();
     assert_eq!(
         improve_stationary_policy_interval_controlled_v1(&model(), &[0, 0], o, &cancelled),

@@ -1,0 +1,13 @@
+{
+  "schema": "r18-gate-preset9-preflight-failure-v1",
+  "benchmark_executed": false,
+  "provider_plan_or_execute_issued": false,
+  "original_frozen_files_changed": false,
+  "actual_process_result": {
+    "chunk_id": "3c9fe6",
+    "wall_time_seconds": 0.492383991,
+    "exit_code": 1,
+    "original_token_count": 144,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/f14e5a18275d/r18_gate_performance/build_cloud_preset9.py\", line 143, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/workspace/scratch/f14e5a18275d/r18_gate_performance/build_cloud_preset9.py\", line 135, in main\n    if len(task.encode())>262144:raise ValueError(\"source limit exceeded before any plan/execute\")\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: source limit exceeded before any plan/execute\n"
+  }
+}

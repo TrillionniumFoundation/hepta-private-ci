@@ -300,9 +300,15 @@
           ]
         },
         "durability": {
-          "state": "owner_local_reference_implemented_not_production_writer",
+          "state": "signed_planner_store_source_implemented_explicit_legacy_import_target_host_qualification_pending",
           "evidence": [
-            "PlannerJournalV1"
+            "codex-rs/hepta-control-plane/src/planner_store.rs::PlannerStoreV1",
+            "codex-rs/hepta-control-plane/src/planner_store_plan.rs::PlannerStoreV1::commit_plan_operation",
+            "codex-rs/hepta-control-plane/src/planner_store_legacy.rs::PlannerStoreV1::migrate_legacy_state",
+            "lost_ack_after_anchor_recovers_idempotently",
+            "unanchored_operation_cannot_partially_replace_the_committed_selection",
+            "old_backup_cannot_resurrect_revoked_selection",
+            "legacy_lock_spans_signed_commit_and_uncertain_ack_requires_reopen"
           ]
         },
         "effectAuthority": {
@@ -313,7 +319,10 @@
         },
         "exactHeadSourceQualification": {
           "state": "pending_current_candidate_workflows",
-          "evidence": []
+          "evidence": [
+            ".github/workflows/control-runtime-qualification.yml",
+            "Source-head and deterministic synthetic-merge commands must pass on matching identities; workflow definition is not a pass receipt."
+          ]
         },
         "productCaller": {
           "state": "not_established",
@@ -344,7 +353,11 @@
           "state": "candidate_implemented",
           "evidence": [
             "tampered_candidate_payload_is_rejected_before_grant_request",
-            "grant_request_revalidates_snapshot_masks_and_digest"
+            "grant_request_revalidates_snapshot_masks_and_digest",
+            "exact_resource_reservations_change_prepared_identity_even_when_feasibility_is_equal",
+            "time_before_snapshot_collection_is_rejected",
+            "isolated_selection_cannot_be_appended",
+            "hash_valid_isolated_selection_cannot_be_reopened"
           ]
         },
         "policyPrebinding": {
@@ -352,8 +365,19 @@
           "evidence": [
             "snapshotPolicyDigest",
             "evaluationPolicyDigest",
-            "resourceProfileDigest"
+            "resourceProfileDigest",
+            "resourceReservationDigest"
           ]
+        },
+        "qualificationComposition": {
+          "state": "typed_qualification_host_source_implemented_not_product_composed",
+          "evidence": [
+            "codex-rs/hepta-supervisor/src/global_control.rs::GlobalControlHostV1",
+            "codex-rs/hepta-control-plane/src/global_plane.rs::compose_global_plan_with_fleet_v1",
+            "codex-rs/hepta-control-plane/src/authority_bridge.rs::with_authorized_grant_request_v1"
+          ],
+          "productionActivated": false,
+          "authorityGranted": false
         }
       }
     }

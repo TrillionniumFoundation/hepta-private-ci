@@ -10,7 +10,7 @@
       "publicSymbols": [
         "DurableOperationStore::open",
         "DurableOperationStore::prepare_intent",
-        "OperationIntentV1"
+        "DurableOperationIntentV1"
       ],
       "sourceEvidence": [
         {
@@ -27,6 +27,13 @@
             "CREATE TABLE operation_ledger",
             "CREATE TABLE cross_owner_outbox",
             "FOREIGN KEY (scope_id, operation_id) REFERENCES operation_ledger"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub use durable_model::OperationIntentV1 as DurableOperationIntentV1;",
+            "pub use model::OperationIntentV1;"
           ]
         }
       ],
@@ -113,7 +120,7 @@
           "path": "codex-rs/hepta-operations/src/durable_store.rs",
           "mustContain": [
             "authority.claim(signed, &binding)?",
-            ".with_verified_use(token, &self.binding",
+            ".with_verified_effect(token, &self.binding",
             "pub async fn observe_terminal("
           ]
         }

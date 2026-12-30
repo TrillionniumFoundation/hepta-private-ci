@@ -1,0 +1,133 @@
+{
+  "schema": "hepta-original-workflow-native-execution-v1",
+  "operation": "chain-test",
+  "run_id": "source-s-chain-test-01",
+  "started_at_utc": "2026-12-27T19:58:09.576910+00:00",
+  "hepta_expected_head": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "chain_source_commit": "4951454836c9330acec7e2984802baefb2d41f34",
+  "tested_commit": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "pre_source_mutation_workflow": false,
+  "hepta_input_inventory_sha256": "24cdd4f091195f835b63e0890fae36bedcafa8362298687b9614112f9e1f3d21",
+  "chain_input_inventory_sha256": "5ec12197b8e0052d3ca9f4f02ac7e359daacd252ee2461597e7a531be490f27a",
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+    "--test",
+    "source_root_current",
+    "--test",
+    "current_source",
+    "--test",
+    "durable_revocation",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/trillionnium-chain",
+  "environment_overrides": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-target",
+    "TMPDIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/runtime-tmp",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "scoped_path_prefix": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/tools/cargo-nextest-0.9.154/bin",
+  "inherited_build_controls": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_INCREMENTAL": null,
+    "NEXTEST_PROFILE": null,
+    "NEXTEST_USER_CONFIG_FILE": null
+  },
+  "requested_outer_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "timeout_seconds": 600
+  },
+  "inner_limits": {
+    "task_directory_bytes": 2147483648,
+    "filesystem_minimum_free_bytes": 134217728,
+    "initial_task_headroom_bytes": 134217728,
+    "command_output_bytes": 8388608,
+    "wall_seconds": 570
+  },
+  "cgroup_before": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b914f889-49c7-ea8.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "40656896",
+    "memory.peak": "40656896",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 73128\nuser_usec 56770\nsystem_usec 16357\nnice_usec 57000\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "runner_sha256": "c2c103d00a90581f78be4f91480d3458fb293a9de610ad0f1813d1d6eb58f042",
+  "wrapper_self_tests_run": 0,
+  "child_test_command_requested": true,
+  "resource_monitoring_semantics": "Periodic logical task-file-size sampling, not a filesystem hard quota. Supervisor CPU, memory and 600-second wall controls are separate; closing evidence bytes are accounted below.",
+  "hepta_observed_head": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "hepta_observed_tree": "24f2908e10437d609917c2acd806db929e0f84f7",
+  "before_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "hepta_git_status_before": "",
+  "project_preflight_exit_code": 0,
+  "initial_task_bytes": 1103509605,
+  "peak_observed_task_bytes": 2171221973,
+  "initial_filesystem_free_bytes": 346629304320,
+  "child_launch_wall_ns": 1798401490176043384,
+  "child_exit_code": -15,
+  "stop_reason": "CLOSING_EVIDENCE_RESOURCE_LIMIT",
+  "final_task_bytes": 2171221973,
+  "stdout": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/source-s-chain-test-01/stdout.log",
+    "bytes": 293,
+    "sha256": "129de05d3e0ab2560a3e7bc0f3356a536884f2ddcde2bf0e14e7d37557892b82"
+  },
+  "stderr": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/source-s-chain-test-01/stderr.log",
+    "bytes": 3385,
+    "sha256": "51a37581996014456fbace60864d4f315c86c4402b7a7f507877f9ecda06f0d7"
+  },
+  "chain_git_status_after": "",
+  "hepta_git_status_after": "",
+  "source_changes": [],
+  "source_after_verified": true,
+  "after_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "post_source_inventory": {
+    "name": "source-s-chain-test-01.post-source-inventory.json",
+    "bytes": 2964845,
+    "sha256": "b5a459a4f39c0385af84146b41dc2cc40a16046c895ff0da0732bce0e3df64f7"
+  },
+  "status": "COMMAND_FAILED",
+  "monitor_observations": {
+    "vanished_mutable_entries": 0,
+    "observed_mutable_symlinks": 0,
+    "observed_allowed_source_symlinks": 77,
+    "observed_mutable_special_files": 0
+  },
+  "cgroup_after": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b914f889-49c7-ea8.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "1078407168",
+    "memory.peak": "1342459904",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 50703061\nuser_usec 42645416\nsystem_usec 8057645\nnice_usec 42640000\ncore_sched.force_idle_usec 0\nnr_periods 517\nnr_throttled 324\nthrottled_usec 23506795\nnr_bursts 0\nburst_usec 0"
+  },
+  "completed_children_maxrss_kib": 978524,
+  "elapsed_seconds": 51.541517,
+  "completed_at_utc": "2026-12-27T19:59:01.118433+00:00",
+  "task_bytes_after_post_inventory_junit_before_result": 2174186818,
+  "result_write_reserve_bytes": 1048576,
+  "task_bytes_with_reserved_result_upper_bound": 2175235394,
+  "final_wall_check_seconds": 51.635475
+}

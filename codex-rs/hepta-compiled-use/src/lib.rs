@@ -25,6 +25,7 @@ use std::fmt;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 
 const MAX_QUEUE_CAPACITY: usize = 1024;
 const MAX_PROPOSAL_ACTIONS: usize = 64;
@@ -44,30 +45,12 @@ pub fn propose_compiled_use_v1(
     verifier: ActionVerifierV1,
     actions: Vec<ActionFrameV1>,
 ) -> Result<CompiledUseProposalV1, ActionErrorV1> {
-    if actions.is_empty() || actions.len() > MAX_PROPOSAL_ACTIONS {
-        return Err(ActionErrorV1::ProposalLimit);
-    }
-    for (index, action) in actions.iter().enumerate() {
-        verifier.verify(action)?;
-        let expected = u64::try_from(index)
-            .ok()
-            .and_then(|value| value.checked_add(1))
-            .ok_or(ActionErrorV1::SequenceMismatch)?;
-        if action.sequence != expected {
-            return Err(ActionErrorV1::SequenceMismatch);
-        }
-    }
-    let mut bytes = b"hepta.compiled-use.proposal.v1\0".to_vec();
-    bytes.extend_from_slice(&verifier.generation.to_be_bytes());
-    bytes.extend_from_slice(verifier.grant.digest.as_array());
-    for action in &actions {
-        bytes.extend_from_slice(&action.encode()?);
-    }
+    let proposal_digest = compiled_use_proposal_digest(verifier, &actions)?;
     Ok(CompiledUseProposalV1 {
         generation: verifier.generation,
         capability_digest: verifier.grant.digest,
         actions,
-        proposal_digest: Digest32::of_bytes(&bytes),
+        proposal_digest,
         authority: AuthorityPosture::DENY_ALL,
     })
 }
@@ -82,11 +65,38 @@ pub fn verify_compiled_use_proposal_v1(
     {
         return Err(ActionErrorV1::CapabilityDenied);
     }
-    let rebuilt = propose_compiled_use_v1(verifier, proposal.actions.clone())?;
-    if rebuilt.proposal_digest != proposal.proposal_digest {
+    let rebuilt = compiled_use_proposal_digest(verifier, &proposal.actions)?;
+    if rebuilt != proposal.proposal_digest {
         return Err(ActionErrorV1::DigestMismatch);
     }
     Ok(())
+}
+
+// Validate borrowed actions before retaining any payload copy. The fixed frame
+// and incremental digest preserve the proposal wire format with bounded scratch.
+fn compiled_use_proposal_digest(
+    verifier: ActionVerifierV1,
+    actions: &[ActionFrameV1],
+) -> Result<Digest32, ActionErrorV1> {
+    if actions.is_empty() || actions.len() > MAX_PROPOSAL_ACTIONS {
+        return Err(ActionErrorV1::ProposalLimit);
+    }
+    let mut digest = Digest32Builder::default();
+    digest.update(b"hepta.compiled-use.proposal.v1\0");
+    digest.update(&verifier.generation.to_be_bytes());
+    digest.update(verifier.grant.digest.as_array());
+    for (index, action) in actions.iter().enumerate() {
+        let frame = verifier.validate_and_encode(action)?;
+        let expected = u64::try_from(index)
+            .ok()
+            .and_then(|value| value.checked_add(1))
+            .ok_or(ActionErrorV1::SequenceMismatch)?;
+        if action.sequence != expected {
+            return Err(ActionErrorV1::SequenceMismatch);
+        }
+        digest.update(&frame);
+    }
+    Ok(digest.finish())
 }
 
 /// Validates frames before they enter the local queue.  This is a verifier,

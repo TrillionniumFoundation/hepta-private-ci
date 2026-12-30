@@ -1,0 +1,945 @@
+{
+  "schema": "hcsn-lm-identification-result-v1",
+  "uses_backpropagation": false,
+  "uses_forward_derivatives": true,
+  "trainable_shared_parameters": 3,
+  "runtime": {
+    "python": "3.14.4",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+rocm10.0.0",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch_threads": 1,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "source_sha256": {
+    "lm_script": "441f7999c81af618d9643509ecadbb6ad1f8fef9a0c2c2dc115cf43cfa1ab9f9",
+    "lm_protocol": "634e414eb96bf530cfae42a6752833e9da9ca59bb55e3fb8f99c9f640ab00be3",
+    "base_protocol": "d283cf7eb81f863dee588a674aff779ac66fa037db76f94c7a417625e41d47c0",
+    "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "teacher_theta": [
+    0.3,
+    0.9,
+    0.0004
+  ],
+  "student_initial_theta": [
+    0.12,
+    0.5,
+    0.00020000000000000004
+  ],
+  "timings_seconds": {
+    "teacher_generation": 0.16141043603420258,
+    "baseline_and_gradient_checks": 2.2567207789979875,
+    "lm_optimizer_including_all_candidates": 6.774935994995758,
+    "final_training_and_heldout_evaluation": 0.44510049698874354,
+    "payload_entry_to_completed_result": 12.065730161964893
+  },
+  "scope": "Three-shared-parameter, full-state, noise-free teacher-generated system identification. This is forward-derivative LM/Gauss-Newton optimization, not derivative-free editing or general full-network training.",
+  "comparison_policy": "Two implementation stacks and fixed budgets (16 LM outer iterations vs128 Adam updates). Kernel, guard and backend costs contribute. A single common-quality pass may support only observed end-to-end frozen-budget timing, not optimal time-to-quality, matched-statistical speedup or attributing all differences to differentiation direction.",
+  "teacher_observation_sha256": {
+    "train": "7493e179ba870783157657880da2ed16f8bfb83ea483b310ebdc1236a468aebc",
+    "heldout": "dde850e58d2eaeb8981bf018897c932beb89f2e2c0323c6b3279661588342184"
+  },
+  "baseline": {
+    "train": {
+      "normalized_mse": 0.001929278719898429,
+      "normalized_rmse": 0.0439235554104905,
+      "physical_channel_rmse": [
+        0.09544155283852783,
+        0.0007084611029855823,
+        0.05184707855788918
+      ],
+      "physical_channel_max_abs": [
+        0.3130689491793017,
+        0.0028075031292813524,
+        0.19804946502045662
+      ]
+    },
+    "heldout": {
+      "normalized_mse": 0.000815959409489858,
+      "normalized_rmse": 0.028565003229298926,
+      "physical_channel_rmse": [
+        0.05477172587790656,
+        0.0003803698722697402,
+        0.06743527510178451
+      ],
+      "physical_channel_max_abs": [
+        0.17475004586958215,
+        0.001448542088289595,
+        0.2521514534443855
+      ]
+    }
+  },
+  "gradient_check": {
+    "pass": true,
+    "records": [
+      {
+        "coordinate": "raw_parameter_0",
+        "analytic_forward": -0.0031478723968674763,
+        "central_difference": -0.0031478724108521122,
+        "absolute_difference": 1.3984635931912903e-11,
+        "budget": 6.495744821704225e-07,
+        "pass": true
+      },
+      {
+        "coordinate": "raw_parameter_1",
+        "analytic_forward": -9.242931528855952e-05,
+        "central_difference": -9.242931511312114e-05,
+        "absolute_difference": 1.754383856071573e-13,
+        "budget": 3.848586302262423e-08,
+        "pass": true
+      },
+      {
+        "coordinate": "raw_parameter_2",
+        "analytic_forward": -0.0004797677241804605,
+        "central_difference": -0.00047976772383877264,
+        "absolute_difference": 3.416878325418482e-13,
+        "budget": 1.1595354476775452e-07,
+        "pass": true
+      },
+      {
+        "coordinate": "fixed_physical_initial_a_0_0",
+        "analytic_forward": 0.0003988351769265093,
+        "central_difference": 0.00039883518320642583,
+        "absolute_difference": 6.279916528201951e-12,
+        "budget": 9.976703664128517e-08,
+        "pass": true
+      }
+    ],
+    "fixed_physical_initial_and_all_observation_chains_included": true
+  },
+  "history": [
+    {
+      "outer_iteration": 1,
+      "pre_update_train_mse": 0.0019292787198984295,
+      "post_update_train_mse": 0.001615625233959227,
+      "post_update_theta": [
+        0.10413219117445613,
+        0.5366862311271429,
+        0.00031669131839186856
+      ],
+      "half_gradient_infinity": 0.0015739361984337381,
+      "damping_before": 0.001,
+      "damping_after": 0.0003333333333333333,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 0.001,
+          "line_scale": 1.0,
+          "theta": [
+            0.10413219117445613,
+            0.5366862311271429,
+            0.00031669131839186856
+          ],
+          "train_mse": 0.001615625233959227,
+          "acceptance_threshold": 0.001929240435768113,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22134227200876921
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 1,
+      "iteration_seconds": 0.22307235898915678,
+      "elapsed_seconds": 5.06870871305
+    },
+    {
+      "outer_iteration": 2,
+      "pre_update_train_mse": 0.001615625233959227,
+      "post_update_train_mse": 0.0015758779079544784,
+      "post_update_theta": [
+        0.08318139109896594,
+        0.5533249680515606,
+        0.0004075203698077104
+      ],
+      "half_gradient_infinity": 0.002331540327532646,
+      "damping_before": 0.0003333333333333333,
+      "damping_after": 0.0001111111111111111,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 0.0003333333333333333,
+          "line_scale": 1.0,
+          "theta": [
+            0.08318139109896594,
+            0.5533249680515606,
+            0.0004075203698077104
+          ],
+          "train_mse": 0.0015758779079544784,
+          "acceptance_threshold": 0.0016156085076735826,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22386393905617297
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 1,
+      "iteration_seconds": 0.22401791892480105,
+      "elapsed_seconds": 5.295558101031929
+    },
+    {
+      "outer_iteration": 3,
+      "pre_update_train_mse": 0.0015758779079544784,
+      "post_update_train_mse": 0.0015640032473395048,
+      "post_update_theta": [
+        0.07838768985370528,
+        0.5561087611763104,
+        0.0004364095466632828
+      ],
+      "half_gradient_infinity": 0.003018921497224932,
+      "damping_before": 0.0001111111111111111,
+      "damping_after": 3.703703703703703e-05,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 0.0001111111111111111,
+          "line_scale": 1.0,
+          "theta": [
+            0.07357916929859476,
+            0.5589108976008217,
+            0.00045602367634717597
+          ],
+          "train_mse": 0.00158195100499581,
+          "acceptance_threshold": 0.0015758718899929337,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22370115900412202
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 0.0001111111111111111,
+          "line_scale": 0.5,
+          "theta": [
+            0.07838768985370528,
+            0.5561087611763104,
+            0.0004364095466632828
+          ],
+          "train_mse": 0.0015640032473395048,
+          "acceptance_threshold": 0.001575874898973706,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22435878694523126
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.44820156297646463,
+      "elapsed_seconds": 5.746413158020005
+    },
+    {
+      "outer_iteration": 4,
+      "pre_update_train_mse": 0.0015640032473395048,
+      "post_update_train_mse": 0.0015583287294634964,
+      "post_update_theta": [
+        0.07531614034364237,
+        0.5577325873388134,
+        0.0004560303645245911
+      ],
+      "half_gradient_infinity": 0.003232223896088955,
+      "damping_before": 3.703703703703703e-05,
+      "damping_after": 1.2345679012345677e-05,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 3.703703703703703e-05,
+          "line_scale": 1.0,
+          "theta": [
+            0.07223876331098497,
+            0.5593625620250089,
+            0.0004688162090691874
+          ],
+          "train_mse": 0.001571686720947811,
+          "acceptance_threshold": 0.0015639996846294904,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22459956107195467
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 3.703703703703703e-05,
+          "line_scale": 0.5,
+          "theta": [
+            0.07531614034364237,
+            0.5577325873388134,
+            0.0004560303645245911
+          ],
+          "train_mse": 0.0015583287294634964,
+          "acceptance_threshold": 0.0015640014659844975,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22543784801382571
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4501889030216262,
+      "elapsed_seconds": 6.199654555995949
+    },
+    {
+      "outer_iteration": 5,
+      "pre_update_train_mse": 0.0015583287294634964,
+      "post_update_train_mse": 0.0015548939334986715,
+      "post_update_theta": [
+        0.07343612905369579,
+        0.5587461867827523,
+        0.00046881768363991037
+      ],
+      "half_gradient_infinity": 0.0033788325642476525,
+      "damping_before": 1.2345679012345677e-05,
+      "damping_after": 4.115226337448558e-06,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 1.2345679012345677e-05,
+          "line_scale": 1.0,
+          "theta": [
+            0.07155399313971353,
+            0.5597621602496217,
+            0.00047692938899344977
+          ],
+          "train_mse": 0.0015632890521253217,
+          "acceptance_threshold": 0.0015583264898944244,
+          "accepted": false,
+          "seconds_including_derivatives": 0.2246053690323606
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 1.2345679012345677e-05,
+          "line_scale": 0.5,
+          "theta": [
+            0.07343612905369579,
+            0.5587461867827523,
+            0.00046881768363991037
+          ],
+          "train_mse": 0.0015548939334986715,
+          "acceptance_threshold": 0.0015583276096789605,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22478578693699092
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4495086270617321,
+      "elapsed_seconds": 6.650432173046283
+    },
+    {
+      "outer_iteration": 6,
+      "pre_update_train_mse": 0.0015548939334986715,
+      "post_update_train_mse": 0.0015526908471734202,
+      "post_update_theta": [
+        0.07229778369609528,
+        0.5593839053115135,
+        0.0004769297417273636
+      ],
+      "half_gradient_infinity": 0.0034743131352701125,
+      "damping_before": 4.115226337448558e-06,
+      "damping_after": 1.3717421124828526e-06,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 4.115226337448558e-06,
+          "line_scale": 1.0,
+          "theta": [
+            0.07115867233343255,
+            0.5600225582614053,
+            0.0004819882659094398
+          ],
+          "train_mse": 0.0015577671117056899,
+          "acceptance_threshold": 0.0015548925200245516,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22298146097455174
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 4.115226337448558e-06,
+          "line_scale": 0.5,
+          "theta": [
+            0.07229778369609528,
+            0.5593839053115135,
+            0.0004769297417273636
+          ],
+          "train_mse": 0.0015526908471734202,
+          "acceptance_threshold": 0.0015548932267616116,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22392448596656322
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4470381860155612,
+      "elapsed_seconds": 7.100424087955616
+    },
+    {
+      "outer_iteration": 7,
+      "pre_update_train_mse": 0.0015526908471734202,
+      "post_update_train_mse": 0.0015512848519354052,
+      "post_update_theta": [
+        0.07160959844485097,
+        0.5597818689575427,
+        0.00048198835056230096
+      ],
+      "half_gradient_infinity": 0.0035347031240165945,
+      "damping_before": 1.3717421124828526e-06,
+      "damping_after": 4.572473708276175e-07,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 1.3717421124828526e-06,
+          "line_scale": 1.0,
+          "theta": [
+            0.07092113608657213,
+            0.5601801952032578,
+            0.0004851091929034571
+          ],
+          "train_mse": 0.0015543338570494381,
+          "acceptance_threshold": 0.0015526899637964922,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22275349195115268
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 1.3717421124828526e-06,
+          "line_scale": 0.5,
+          "theta": [
+            0.07160959844485097,
+            0.5597818689575427,
+            0.00048198835056230096
+          ],
+          "train_mse": 0.0015512848519354052,
+          "acceptance_threshold": 0.0015526904054849562,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22473114100284874
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.44763509603217244,
+      "elapsed_seconds": 7.550964473048225
+    },
+    {
+      "outer_iteration": 8,
+      "pre_update_train_mse": 0.0015512848519354052,
+      "post_update_train_mse": 0.001550401058992813,
+      "post_update_theta": [
+        0.07119331943247054,
+        0.5600279432902853,
+        0.0004851092128660985
+      ],
+      "half_gradient_infinity": 0.003572262100266377,
+      "damping_before": 4.572473708276175e-07,
+      "damping_after": 1.524157902758725e-07,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 4.572473708276175e-07,
+          "line_scale": 1.0,
+          "theta": [
+            0.07077693965764034,
+            0.5602741559527129,
+            0.00048702188435840186
+          ],
+          "train_mse": 0.0015522345956360249,
+          "acceptance_threshold": 0.0015512843052989677,
+          "accepted": false,
+          "seconds_including_derivatives": 0.224140117992647
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 4.572473708276175e-07,
+          "line_scale": 0.5,
+          "theta": [
+            0.07119331943247054,
+            0.5600279432902853,
+            0.0004851092128660985
+          ],
+          "train_mse": 0.001550401058992813,
+          "acceptance_threshold": 0.0015512845786171865,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22509197110775858
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.44939758093096316,
+      "elapsed_seconds": 8.01271810894832
+    },
+    {
+      "outer_iteration": 9,
+      "pre_update_train_mse": 0.001550401058992813,
+      "post_update_train_mse": 0.0015498524869609826,
+      "post_update_theta": [
+        0.07094130599123089,
+        0.5601790488621771,
+        0.00048702188898256397
+      ],
+      "half_gradient_infinity": 0.0035953902400855824,
+      "damping_before": 1.524157902758725e-07,
+      "damping_after": 5.0805263425290834e-08,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 1.524157902758725e-07,
+          "line_scale": 1.0,
+          "theta": [
+            0.07068925575981996,
+            0.5603302065240268,
+            0.00048818935266548426
+          ],
+          "train_mse": 0.0015509578211225794,
+          "acceptance_threshold": 0.0015504007231836692,
+          "accepted": false,
+          "seconds_including_derivatives": 0.2243984550004825
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 1.524157902758725e-07,
+          "line_scale": 0.5,
+          "theta": [
+            0.07094130599123089,
+            0.5601790488621771,
+            0.00048702188898256397
+          ],
+          "train_mse": 0.0015498524869609826,
+          "acceptance_threshold": 0.0015504008910882411,
+          "accepted": true,
+          "seconds_including_derivatives": 0.2245353099424392
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4490794000448659,
+      "elapsed_seconds": 8.464629668975249
+    },
+    {
+      "outer_iteration": 10,
+      "pre_update_train_mse": 0.0015498524869609826,
+      "post_update_train_mse": 0.0015495149209061457,
+      "post_update_theta": [
+        0.07078863752533765,
+        0.5602714078892443,
+        0.00048818935372238855
+      ],
+      "half_gradient_infinity": 0.003609547282415227,
+      "damping_before": 5.0805263425290834e-08,
+      "damping_after": 1.6935087808430278e-08,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 5.0805263425290834e-08,
+          "line_scale": 1.0,
+          "theta": [
+            0.07063595558893497,
+            0.5603637863605382,
+            0.0004889001880714659
+          ],
+          "train_mse": 0.0015501826585029646,
+          "acceptance_threshold": 0.0015498522816587146,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22314322891179472
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 5.0805263425290834e-08,
+          "line_scale": 0.5,
+          "theta": [
+            0.07078863752533765,
+            0.5602714078892443,
+            0.00048818935372238855
+          ],
+          "train_mse": 0.0015495149209061457,
+          "acceptance_threshold": 0.0015498523843098487,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22507312102243304
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4483686879975721,
+      "elapsed_seconds": 8.916104272007942
+    },
+    {
+      "outer_iteration": 11,
+      "pre_update_train_mse": 0.0015495149209061457,
+      "post_update_train_mse": 0.0015493083474111624,
+      "post_update_theta": [
+        0.07069610995606694,
+        0.5603276929570755,
+        0.0004889001883108693
+      ],
+      "half_gradient_infinity": 0.003618181778385756,
+      "damping_before": 1.6935087808430278e-08,
+      "damping_after": 5.645029269476759e-09,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 1.6935087808430278e-08,
+          "line_scale": 1.0,
+          "theta": [
+            0.0706035774457232,
+            0.5603839852425944,
+            0.0004893323407637694
+          ],
+          "train_mse": 0.0015497123247567137,
+          "acceptance_threshold": 0.0015495147957744163,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22626188897993416
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 1.6935087808430278e-08,
+          "line_scale": 0.5,
+          "theta": [
+            0.07069610995606694,
+            0.5603276929570755,
+            0.0004889001883108693
+          ],
+          "train_mse": 0.0015493083474111624,
+          "acceptance_threshold": 0.001549514858340281,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22513524803798646
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.45151644095312804,
+      "elapsed_seconds": 9.370510351029225
+    },
+    {
+      "outer_iteration": 12,
+      "pre_update_train_mse": 0.0015493083474111624,
+      "post_update_train_mse": 0.0015491823710759287,
+      "post_update_theta": [
+        0.07064001556786012,
+        0.560361930825695,
+        0.0004893323408176861
+      ],
+      "half_gradient_infinity": 0.003623436531329956,
+      "damping_before": 5.645029269476759e-09,
+      "damping_after": 1.8816764231589195e-09,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 5.645029269476759e-09,
+          "line_scale": 1.0,
+          "theta": [
+            0.07058391936518293,
+            0.5603961713641902,
+            0.0004895948269913601
+          ],
+          "train_mse": 0.0015494270101864371,
+          "acceptance_threshold": 0.001549308271288051,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22319718706421554
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 5.645029269476759e-09,
+          "line_scale": 0.5,
+          "theta": [
+            0.07064001556786012,
+            0.560361930825695,
+            0.0004893323408176861
+          ],
+          "train_mse": 0.0015491823710759287,
+          "acceptance_threshold": 0.0015493083093496066,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22539669694378972
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.44871088408399373,
+      "elapsed_seconds": 9.822027627960779
+    },
+    {
+      "outer_iteration": 13,
+      "pre_update_train_mse": 0.0015491823710759287,
+      "post_update_train_mse": 0.0015491057090968444,
+      "post_update_theta": [
+        0.07060600241636374,
+        0.5603827339130609,
+        0.0004895948270034593
+      ],
+      "half_gradient_infinity": 0.0036266302171799893,
+      "damping_before": 1.8816764231589195e-09,
+      "damping_after": 6.272254743863065e-10,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 1.8816764231589195e-09,
+          "line_scale": 1.0,
+          "theta": [
+            0.07057198859808887,
+            0.5604035379859154,
+            0.0004897541701692586
+          ],
+          "train_mse": 0.0015492539467220222,
+          "acceptance_threshold": 0.0015491823248209038,
+          "accepted": false,
+          "seconds_including_derivatives": 0.2249885790515691
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 1.8816764231589195e-09,
+          "line_scale": 0.5,
+          "theta": [
+            0.07060600241636374,
+            0.5603827339130609,
+            0.0004895948270034593
+          ],
+          "train_mse": 0.0015491057090968444,
+          "acceptance_threshold": 0.0015491823479484162,
+          "accepted": true,
+          "seconds_including_derivatives": 0.2239917330443859
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4490929329767823,
+      "elapsed_seconds": 10.274497237056494
+    },
+    {
+      "outer_iteration": 14,
+      "pre_update_train_mse": 0.0015491057090968444,
+      "post_update_train_mse": 0.00154905911755904,
+      "post_update_theta": [
+        0.07058537602729403,
+        0.5603953652055289,
+        0.0004897541701719677
+      ],
+      "half_gradient_infinity": 0.0036285696872723635,
+      "damping_before": 6.272254743863065e-10,
+      "damping_after": 2.090751581287688e-10,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 6.272254743863065e-10,
+          "line_scale": 1.0,
+          "theta": [
+            0.070564749393093,
+            0.5604079968612773,
+            0.0004898508672323074
+          ],
+          "train_mse": 0.0015491489750910068,
+          "acceptance_threshold": 0.0015491056810107236,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22204248094931245
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 6.272254743863065e-10,
+          "line_scale": 0.5,
+          "theta": [
+            0.07058537602729403,
+            0.5603953652055289,
+            0.0004897541701719677
+          ],
+          "train_mse": 0.00154905911755904,
+          "acceptance_threshold": 0.001549105695053784,
+          "accepted": true,
+          "seconds_including_derivatives": 0.2219923270167783
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4441835379693657,
+      "elapsed_seconds": 10.72158704395406
+    },
+    {
+      "outer_iteration": 15,
+      "pre_update_train_mse": 0.00154905911755904,
+      "post_update_train_mse": 0.0015490308237985613,
+      "post_update_theta": [
+        0.07057286682936045,
+        0.5604030314800517,
+        0.0004898508672329131
+      ],
+      "half_gradient_infinity": 0.0036297469198627677,
+      "damping_before": 2.090751581287688e-10,
+      "damping_after": 6.969171937625627e-11,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 2.090751581287688e-10,
+          "line_scale": 1.0,
+          "theta": [
+            0.07056035754128445,
+            0.5604106978883833,
+            0.0004899095355707558
+          ],
+          "train_mse": 0.0015490853055293132,
+          "acceptance_threshold": 0.0015490591005125056,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22117110097315162
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 2.090751581287688e-10,
+          "line_scale": 0.5,
+          "theta": [
+            0.07057286682936045,
+            0.5604030314800517,
+            0.0004898508672329131
+          ],
+          "train_mse": 0.0015490308237985613,
+          "acceptance_threshold": 0.0015490591090357728,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22328947798814625
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4446061529451981,
+      "elapsed_seconds": 11.16906259697862
+    },
+    {
+      "outer_iteration": 16,
+      "pre_update_train_mse": 0.0015490308237985613,
+      "post_update_train_mse": 0.0015490136500297502,
+      "post_update_theta": [
+        0.07056528011085082,
+        0.56040768315559,
+        0.0004899095355708912
+      ],
+      "half_gradient_infinity": 0.003630461273143276,
+      "damping_before": 6.969171937625627e-11,
+      "damping_after": 2.3230573125418754e-11,
+      "accepted_update": true,
+      "finite_stationary_noop": false,
+      "retained_original_parameters": false,
+      "trials": [
+        {
+          "damping_attempt": 1,
+          "damping": 6.969171937625627e-11,
+          "line_scale": 1.0,
+          "theta": [
+            0.07055769335918777,
+            0.5604123348803909,
+            0.0004899451265639235
+          ],
+          "train_mse": 0.0015490466876383014,
+          "acceptance_threshold": 0.0015490308134551013,
+          "accepted": false,
+          "seconds_including_derivatives": 0.22241862793453038
+        },
+        {
+          "damping_attempt": 1,
+          "damping": 6.969171937625627e-11,
+          "line_scale": 0.5,
+          "theta": [
+            0.07056528011085082,
+            0.56040768315559,
+            0.0004899095355708912
+          ],
+          "train_mse": 0.0015490136500297502,
+          "acceptance_threshold": 0.0015490308186268313,
+          "accepted": true,
+          "seconds_including_derivatives": 0.22309845499694347
+        }
+      ],
+      "candidate_evaluations_including_derivatives": 2,
+      "iteration_seconds": 0.4456631370121613,
+      "elapsed_seconds": 11.617573112947866
+    }
+  ],
+  "final": {
+    "train": {
+      "normalized_mse": 0.0015490136500297498,
+      "normalized_rmse": 0.03935751071942622,
+      "physical_channel_rmse": [
+        0.08589320049611535,
+        0.0006467407927040955,
+        0.04361595873337608
+      ],
+      "physical_channel_max_abs": [
+        0.2798398091877425,
+        0.0026312972038817772,
+        0.1665052394753893
+      ],
+      "mse_fraction_of_initial": 0.8028978053058611
+    },
+    "heldout": {
+      "normalized_mse": 0.0006343543362227005,
+      "normalized_rmse": 0.025186391885752522,
+      "physical_channel_rmse": [
+        0.049082907364972776,
+        0.000337266507130084,
+        0.0568144854773347
+      ],
+      "physical_channel_max_abs": [
+        0.1729037485318996,
+        0.0012500801835916842,
+        0.2107424968365189
+      ],
+      "mse_fraction_of_initial": 0.7774336919765433
+    }
+  },
+  "student_final_theta": [
+    0.07056528011085082,
+    0.56040768315559,
+    0.0004899095355708912
+  ],
+  "parameter_absolute_errors": [
+    0.22943471988914915,
+    0.33959231684441005,
+    8.990953557089118e-05
+  ],
+  "outer_iterations_completed": 16,
+  "accepted_updates": 16,
+  "candidate_evaluations": 30,
+  "rejected_candidates": 14,
+  "total_numpy_objective_and_derivative_evaluations": 42,
+  "numpy_single_trajectory_evaluations": 504,
+  "numpy_rhs_evaluations_with_derivatives": 96768,
+  "numpy_strict_stage_state_checks": 129528,
+  "teacher_torch_rhs_evaluations": 384,
+  "all_completed_stages_inside_domain": true,
+  "checks": {
+    "fixed_outer_iterations_completed": true,
+    "initial_gradient_check": true,
+    "train_relative_quality": false,
+    "train_absolute_quality": false,
+    "heldout_relative_quality": false,
+    "heldout_absolute_quality": false
+  },
+  "pass": false,
+  "status": "quality_fail",
+  "peak_process_resident_bytes": 781832192,
+  "timing_scope": "Payload imports, source/input loading, exactly common teacher generation, baseline plus initial gradient verification, all accepted/rejected candidates and their analytic derivative work, final train/heldout evaluation; external queue and source preparation excluded.",
+  "comparison_claims": {
+    "optimal_time_to_quality": false,
+    "statistical_speedup": false,
+    "derivative_free_training": false,
+    "natural_data_quality": false
+  },
+  "progress_file_sha256": "b7781481e67098c2e24022860afb5cf9ae526423f8c51ef6187463157e8261cc"
+}

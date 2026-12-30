@@ -1,0 +1,8 @@
+{
+  "design": "One fitted policy-improvement step on the actual T payoff tape. Subsequent realized decisions supplied by leave-one-UTC-day-out backward Q teachers. A fold cannot use any held-day model target or label while fitting the teacher. T is used for final training. Archive previously explored, no new prospective claims.",
+  "panels": "Fit T only with all available decision features, including partial or missing settlement observations. N,D,Y,W,X,Z are evaluated only after all prediction tapes are frozen. No hyperparameter selection from later data.",
+  "teacher": "Re-estimate feature normalization in each T fold. No pretrained R14 readouts used for teachers. Two rights, four slots. A complete hour discounted by gamma=15/16 and recursively clipped to [-4,4]. Missing execution values use -4 only in the failed lag. Unavailable inputs force WAIT. Nominal training fee 0.1bp, equal weight over 1,250,1000ms. Backward fitted advantages with even and odd readout and L2=0.5.",
+  "student": "Frozen R14 T gate and current head. Edit precisely 4*2*(129+1+60)=1520 continuation coefficients. Same features, folded NDU targets, lambda=0.5, initial zero residual, stored words and policy for direct, gradient descent and Adam. Compare new same-input nonlinear residuals (3 seeds, tanh16, lambda=.02) separately.",
+  "sensitivity": "F32 serialization, one 250 ms target only, higher fee, missed-value upper bound, no continuation, in-sample suffix, no gate, reverse side, one side, allowing no action, parent and a teacher fitted on T.",
+  "acceptance": "No holes with strict positive known cash and clipped NDU at all lags and fees even after omitting up to two calendar dates, in each of six panels independently. A model is not deployed by this experiment."
+}

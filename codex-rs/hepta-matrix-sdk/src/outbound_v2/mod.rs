@@ -31,6 +31,7 @@ mod retry;
 mod settlement;
 mod telemetry;
 use admission::Admission;
+use admission::AdmissionRequest;
 use admission::admit_claim;
 use clock::DispatchClock;
 use gate::FinalSendGate;
@@ -283,8 +284,24 @@ async fn dispatch_pass<
             break;
         };
         stats.claimed += 1;
-        match admit_claim(store, transport, authorizer, claim, &clock, cancel, stats).await {
+        match admit_claim(
+            store,
+            transport,
+            authorizer,
+            AdmissionRequest {
+                claim,
+                max_attempts: config.max_attempts,
+            },
+            &clock,
+            cancel,
+            stats,
+        )
+        .await
+        {
             Ok(Admission::AlreadyTerminal) => {}
+            Ok(Admission::ParkedForReconciliation) => {
+                stats.indeterminate += 1;
+            }
             Ok(Admission::Entered(entered)) => {
                 // No pre-entry cleanup is reachable from this arm. In
                 // particular, a failed timestamp or outcome write leaves the

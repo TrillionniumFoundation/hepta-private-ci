@@ -18,22 +18,37 @@ import {
   stableId,
 } from "./runtime-contract.js";
 import { callWithDeadline, exclusive } from "./runtime-boundary.js";
+import { normalizePageObservation } from "./semantic-observation.js";
+import { FilePersistedEffectReconciler } from "./persisted-reconciler.js";
+
+const SIGNED_PERSISTED_RECOVERY = "signed_observer_receipt_v2";
 
 export class BrowserProfileHost {
   #driver;
   #authority;
   #journal;
+  #persistedReconciler;
   #clock;
+  #setTimer;
+  #clearTimer;
   #driverCallTimeoutMs;
   #profiles = new Map();
   #openingProfiles = new Set();
   #locks = new Map();
+  #executionFenced = false;
 
   constructor({
     driver,
     authority,
     journal,
+    persistedReconciler = null,
     clock = () => Date.now(),
+    setTimer = (callback, delayMs) => {
+      const handle = setTimeout(callback, delayMs);
+      handle.unref?.();
+      return handle;
+    },
+    clearTimer = (handle) => clearTimeout(handle),
     driverCallTimeoutMs = DEFAULT_DRIVER_CALL_TIMEOUT_MS,
   }) {
     requireRecord(driver, "driver");
@@ -63,20 +78,46 @@ export class BrowserProfileHost {
         throw new TypeError(`journal.${method} must be a function`);
       }
     }
+    if (persistedReconciler !== null &&
+        !(persistedReconciler instanceof FilePersistedEffectReconciler)) {
+      throw new TypeError("persistedReconciler must be a configured file observer");
+    }
     if (typeof clock !== "function")
       throw new TypeError("clock must be a function");
+    if (typeof setTimer !== "function" || typeof clearTimer !== "function") {
+      throw new TypeError(
+        "profile lease scheduler must provide setTimer and clearTimer",
+      );
+    }
     positiveInteger(driverCallTimeoutMs, "driverCallTimeoutMs");
     this.#driver = driver;
     this.#authority = authority;
     this.#journal = journal;
+    this.#persistedReconciler = persistedReconciler;
     this.#clock = clock;
+    this.#setTimer = setTimer;
+    this.#clearTimer = clearTimer;
     this.#driverCallTimeoutMs = driverCallTimeoutMs;
+  }
+
+  fenceExecution() {
+    this.#executionFenced = true;
+    for (const state of this.#profiles.values()) {
+      state.fenced = true;
+      state.stopReason ??= "service_shutdown";
+      if (state.leaseTimer !== null) {
+        this.#clearTimer(state.leaseTimer);
+        state.leaseTimer = null;
+      }
+    }
   }
 
   async openProfile(input) {
     requireRecord(input, "input");
     const profileId = stableId(input.profileId, "profileId");
     return exclusive(this.#locks, profileId, async () => {
+      if (this.#executionFenced)
+        throw new TypeError("Browser service execution is fenced");
       if (
         this.#profiles.has(profileId) ||
         this.#openingProfiles.has(profileId)
@@ -152,11 +193,27 @@ export class BrowserProfileHost {
           processId,
           pageGeneration: 0,
           documentDigest: null,
+          observationRevision: 0,
+          physicalDocumentDigest: null,
           allowedOrigins,
           effectGrants,
           operations: new Map(),
+          fenced: false,
+          stopped: false,
+          stopReason: null,
+          stopError: null,
+          stopPromise: null,
+          leaseTimer: null,
         };
         this.#profiles.set(profileId, state);
+        if (this.#executionFenced) {
+          state.fenced = true;
+          state.stopReason = "service_shutdown";
+          throw new TypeError(
+            "Browser service execution was fenced during start",
+          );
+        }
+        this.#scheduleLease(state);
         return freezeResult({
           kind: "BrowserSessionV1",
           profileId,
@@ -229,18 +286,23 @@ export class BrowserProfileHost {
         ),
         "driver page observation",
       );
-      const pageGeneration = positiveInteger(
-        observed.pageGeneration,
-        "pageGeneration",
-      );
-      if (pageGeneration <= state.pageGeneration) {
-        throw new TypeError("page generation did not advance");
-      }
-      const documentDigest = digest(observed.documentDigest, "documentDigest");
-      const origin = canonicalOrigin(observed.origin);
+      const snapshot = normalizePageObservation(observed, state, observationBudget);
+      const { pageGeneration, documentDigest, origin } = snapshot;
+      const semanticFields = snapshot.observationRevision === undefined
+        ? {}
+        : {
+            physicalDocumentDigest: snapshot.physicalDocumentDigest,
+            observationRevision: snapshot.observationRevision,
+            semanticDigest: snapshot.semanticDigest,
+            semanticObservation: snapshot.semanticObservation,
+          };
       const originAllowed = state.allowedOrigins.has(origin);
       state.pageGeneration = pageGeneration;
       state.documentDigest = originAllowed ? documentDigest : null;
+      if (snapshot.observationRevision !== undefined) {
+        state.observationRevision = snapshot.observationRevision;
+        state.physicalDocumentDigest = snapshot.physicalDocumentDigest;
+      }
       return freezeResult({
         kind: "PageObservationV1",
         profileId: state.profileId,
@@ -248,6 +310,7 @@ export class BrowserProfileHost {
         profileGeneration: state.generation,
         pageGeneration,
         documentDigest,
+        ...semanticFields,
         origin,
         originAllowed,
         quarantined: !originAllowed,
@@ -256,13 +319,18 @@ export class BrowserProfileHost {
     });
   }
 
-  async navigateOrAct(input) {
+  async navigateOrAct(input, { onRetainedObservation } = {}) {
+    if (
+      onRetainedObservation !== undefined &&
+      typeof onRetainedObservation !== "function"
+    ) {
+      throw new TypeError("retained-operation observer must be a function");
+    }
     requireRecord(input, "input");
     const profileId = stableId(input.profileId, "profileId");
     return exclusive(this.#locks, profileId, async () => {
-      const state = this.#profile(input, true);
-      const { operationId, requestSemantics, requestDigest } =
-        admitNewOperation(state, input, this.#clock());
+      const state = this.#profile(input, false);
+      const operationId = stableId(input.operationId, "operationId");
       let prior = state.operations.get(operationId);
       if (!prior) {
         const durable = await this.#journal.getOperation(
@@ -270,10 +338,18 @@ export class BrowserProfileHost {
           state.generation,
           operationId,
         );
-        if (durable) prior = this.#entryFromDurable(durable, requestSemantics);
+        if (durable) {
+          prior = this.#entryFromDurable(
+            durable,
+            this.#requestSemanticsFromDurableInput(state, input, durable),
+          );
+        }
       }
       if (prior) {
-        if (prior.requestDigest !== requestDigest) {
+        if (
+          prior.requestDigest !==
+          reconciliationRequestDigest(state, input, prior.semantics)
+        ) {
           throw new TypeError(
             "operation identity was reused with changed semantics",
           );
@@ -284,8 +360,32 @@ export class BrowserProfileHost {
         ) {
           state.operations.set(operationId, prior);
         }
+        // Only this existing, fully matched entry can produce replay evidence.
+        // It is observation of the original dispatch, not a new authority use.
+        onRetainedObservation?.(
+          Object.freeze({
+            kind: "BrowserStoredOperationV1",
+            profileId: state.profileId,
+            principalId: state.principalId,
+            profileGeneration: state.generation,
+            operationId,
+            requestDigest: prior.requestDigest,
+            finalPayloadDigest: prior.semantics.finalPayloadDigest,
+            semanticDigest: prior.semanticDigest,
+            authorityEpoch: prior.semantics.authorityEpoch,
+            verifiedUseTokenWitnessDigest:
+              prior.semantics.verifiedUseTokenWitnessDigest,
+            receipt: prior.receipt,
+          }),
+        );
         return prior.receipt;
       }
+      this.#assertNewEffectAllowed(state);
+      const { requestSemantics, requestDigest } = admitNewOperation(
+        state,
+        input,
+        this.#clock(),
+      );
       if (this.#activeOperationCount(state) >= MAX_OUTSTANDING_OPERATIONS) {
         throw new TypeError("profile operation capacity is exhausted");
       }
@@ -297,6 +397,8 @@ export class BrowserProfileHost {
             Object.freeze({ ...requestSemantics, requestDigest }),
             requestSemantics.deadlineMs,
             async (verified) => {
+              this.#assertNewEffectAllowed(state);
+              futureDeadline(requestSemantics.deadlineMs, this.#clock());
               requireRecord(verified, "verified-use witness");
               if (verified.authorized !== true) {
                 throw new TypeError("final-use authority was denied");
@@ -347,6 +449,11 @@ export class BrowserProfileHost {
                 this.#durableRecord(state, entry),
               );
               state.operations.set(operationId, entry);
+              // Lease expiry may stop the worker while the durable write is
+              // pending. Preserve that intent, but never dispatch its late
+              // continuation into a fenced or expired profile.
+              this.#assertNewEffectAllowed(state);
+              futureDeadline(requestSemantics.deadlineMs, this.#clock());
               return this.#callDriver(
                 "dispatch",
                 semantics,
@@ -454,6 +561,12 @@ export class BrowserProfileHost {
 
   async reconcilePersistedOperation(input) {
     requireRecord(input, "input");
+    if (input.recoveryMode !== undefined) {
+      if (input.recoveryMode !== SIGNED_PERSISTED_RECOVERY) {
+        throw new TypeError("persisted recovery mode is not registered");
+      }
+      return this.#reconcileSignedPersistedOperation(input);
+    }
     const profileId = stableId(input.profileId, "profileId");
     const generation = positiveInteger(input.generation, "generation");
     const operationId = stableId(input.operationId, "operationId");
@@ -520,14 +633,154 @@ export class BrowserProfileHost {
             : "reconcile_error",
         );
       }
+      // Retain every immutable extension while keeping receipt metadata out
+      // of new lines. Standard fields come from the canonical constructor.
+      const durableOperation = Object.fromEntries(
+        Object.entries(durable).filter(
+          ([name]) =>
+            ![
+              "kind",
+              "networkAuthority",
+              "filesystemAuthority",
+              "credentialExportAuthority",
+            ].includes(name),
+        ),
+      );
       await this.#journal.recordObservation({
-        ...durable,
-        status: receipt.status,
-        outcomeDigest: receipt.outcomeDigest,
-        terminalObserved: receipt.terminalObserved,
-        observationReason: receipt.observationReason,
+        ...durableOperation,
+        ...this.#durableRecord(pseudoState, {
+          semantics: effectSemantics,
+          requestDigest: durable.requestDigest,
+          semanticDigest: durable.semanticDigest,
+          receipt,
+        }),
       });
       return receipt;
+    });
+  }
+
+  async #reconcileSignedPersistedOperation(input) {
+    const allowed = new Set([
+      "recoveryMode", "profileId", "principalId", "generation", "operationId",
+      "requestDigest", "semanticDigest", "expectedDocumentDigest",
+    ]);
+    if (Object.keys(input).some((name) => !allowed.has(name))) {
+      throw new TypeError("signed persisted recovery contains unknown fields");
+    }
+    const recovery = {
+      profileId: stableId(input.profileId, "profileId"),
+      principalId: stableId(input.principalId, "principalId"),
+      generation: positiveInteger(input.generation, "generation"),
+      operationId: stableId(input.operationId, "operationId"),
+    };
+    for (const name of ["requestDigest", "semanticDigest", "expectedDocumentDigest"]) {
+      if (input[name] !== undefined) recovery[name] = digest(input[name], name);
+    }
+    Object.freeze(recovery);
+    return exclusive(this.#locks, recovery.profileId, async () => {
+      // This is an explicit post-host-loss observation path. A retained live
+      // profile must continue through its original owner and reply route.
+      if (this.#profiles.has(recovery.profileId) ||
+          this.#openingProfiles.has(recovery.profileId)) {
+        throw new TypeError("signed persisted recovery cannot replace a retained profile");
+      }
+      const durable = await this.#journal.getOperation(
+        recovery.profileId, recovery.generation, recovery.operationId,
+      );
+      if (!durable) throw new TypeError("persisted operation does not exist");
+      if (durable.profileId !== recovery.profileId ||
+          durable.generation !== recovery.generation ||
+          durable.operationId !== recovery.operationId ||
+          durable.principalId !== recovery.principalId) {
+        throw new TypeError("principal or operation does not match persisted identity");
+      }
+      const identity = Object.freeze({
+        profileId: recovery.profileId,
+        profileGeneration: recovery.generation,
+        operationId: recovery.operationId,
+        requestDigest: digest(durable.requestDigest, "durable requestDigest"),
+        semanticDigest: digest(durable.semanticDigest, "durable semanticDigest"),
+        finalPayloadDigest: digest(durable.finalPayloadDigest, "durable finalPayloadDigest"),
+      });
+      for (const [name, value] of [
+        ["requestDigest", identity.requestDigest],
+        ["semanticDigest", identity.semanticDigest],
+        ["expectedDocumentDigest", durable.documentDigest],
+      ]) {
+        if (recovery[name] !== undefined && recovery[name] !== value) {
+          throw new TypeError("signed persisted recovery changed immutable identity");
+        }
+      }
+      const unavailable = (reason) => indeterminateReceipt(
+        recovery.profileId, recovery.operationId, identity.semanticDigest, reason,
+      );
+      if (this.#persistedReconciler === null) {
+        return unavailable("authenticated_persisted_receipt_unavailable");
+      }
+      let observed;
+      try {
+        observed = await callWithDeadline({
+          call: (value, context) =>
+            FilePersistedEffectReconciler.prototype.observe.call(
+              this.#persistedReconciler, value, context,
+            ),
+          payload: identity,
+          now: this.#clock,
+          deadlineMs: this.#clock() + this.#driverCallTimeoutMs,
+          timeoutCapMs: this.#driverCallTimeoutMs,
+          abortable: true,
+          timeoutName: "persisted observer",
+        });
+      } catch (error) {
+        // Invalid or unavailable external proof never rewrites durable state.
+        return unavailable(
+          (error?.name === "BrowserDriverTimeoutError" ||
+           error?.name === "BrowserAuthorityTimeoutError")
+            ? "persisted_reconcile_timeout"
+            : "persisted_reconcile_error",
+        );
+      }
+      if (observed.terminalObserved !== true) {
+        return unavailable("authenticated_persisted_receipt_unavailable");
+      }
+      if (observed.operationId !== identity.operationId ||
+          observed.requestDigest !== identity.requestDigest ||
+          observed.semanticDigest !== identity.semanticDigest) {
+        throw new TypeError("signed observer returned a different operation");
+      }
+      if (durable.terminalObserved === true &&
+          (durable.status !== observed.status ||
+           durable.outcomeDigest !== observed.outcomeDigest)) {
+        throw new TypeError("signed observer conflicts with the retained terminal result");
+      }
+      const receipt = this.#effectReceipt(
+        recovery.profileId, recovery.operationId, identity.semanticDigest, observed,
+      );
+      // Preserve all V1 immutable extensions. The signed proof stays in its
+      // original receipt file; it is not a new mutable journal field.
+      const record = Object.fromEntries(
+        Object.entries(durable).filter(([name]) => ![
+          "kind", "networkAuthority", "filesystemAuthority", "credentialExportAuthority",
+        ].includes(name)),
+      );
+      if (durable.terminalObserved !== true) {
+        record.status = receipt.status;
+        record.outcomeDigest = receipt.outcomeDigest;
+        record.terminalObserved = receipt.terminalObserved;
+        record.observationReason = receipt.observationReason;
+      }
+      // For an existing terminal this is an exact idempotent observation.
+      // The journal rechecks the complete identity and terminal monotonicity.
+      await this.#journal.recordObservation(record);
+      return freezeResult({
+        ...this.#receiptFromDurable(record),
+        recoveryMode: SIGNED_PERSISTED_RECOVERY,
+        terminalEvidenceDigest: observed.evidenceDigest,
+        observerId: observed.observerId,
+        observerGeneration: observed.observerGeneration,
+        observedAtUnixMs: observed.observedAtUnixMs,
+        frontierDigest: observed.frontierDigest,
+      });
     });
   }
 
@@ -550,20 +803,7 @@ export class BrowserProfileHost {
           "profile has indeterminate browser effects requiring reconciliation",
         );
       }
-      const observed = requireRecord(
-        await this.#callDriver(
-          "stop",
-          {
-            profileId: state.profileId,
-            processId: state.processId,
-            generation: state.generation,
-          },
-          this.#clock() + this.#driverCallTimeoutMs,
-        ),
-        "driver stop observation",
-      );
-      if (observed.stopped !== true)
-        throw new TypeError("driver did not observe profile stop");
+      await this.#stopState(state, "explicit_close");
       this.#profiles.delete(state.profileId);
       return freezeResult({
         kind: "BrowserProfileClosedV1",
@@ -571,6 +811,10 @@ export class BrowserProfileHost {
         processId: state.processId,
         generation: state.generation,
         terminalObserved: true,
+        executionStopped: true,
+        retired: true,
+        unresolvedOperationCount: 0,
+        stopReason: state.stopReason,
       });
     });
   }
@@ -585,10 +829,75 @@ export class BrowserProfileHost {
     if (input.generation !== state.generation) {
       throw new TypeError("profile generation mismatch");
     }
-    if (requireLiveGrant && this.#clock() >= state.expiresAtMs) {
-      throw new TypeError("profile grant has expired");
-    }
+    if (requireLiveGrant) this.#assertNewEffectAllowed(state);
     return state;
+  }
+
+  #assertNewEffectAllowed(state) {
+    if (
+      this.#executionFenced ||
+      this.#clock() >= state.expiresAtMs ||
+      state.fenced ||
+      state.stopped
+    ) {
+      throw new TypeError("profile grant has expired or execution is fenced");
+    }
+  }
+
+  #scheduleLease(state) {
+    if (state.leaseTimer !== null || state.fenced || state.stopped) return;
+    const remaining = Math.max(0, state.expiresAtMs - this.#clock());
+    const delayMs = Math.min(remaining, 2_147_483_647);
+    state.leaseTimer = this.#setTimer(() => {
+      state.leaseTimer = null;
+      if (this.#profiles.get(state.profileId) !== state || state.stopped)
+        return;
+      if (this.#clock() < state.expiresAtMs) {
+        this.#scheduleLease(state);
+        return;
+      }
+      // Stop is owner cleanup, not a new effect. Do not queue it behind a
+      // blocked journal/authority await. Only fencing/stop state changes here;
+      // all operation identities stay in their existing serialization domain.
+      void this.#stopState(state, "profile_expired").catch(() => {});
+    }, delayMs);
+  }
+
+  async #stopState(state, reason) {
+    state.fenced = true;
+    state.stopReason ??= reason;
+    if (state.leaseTimer !== null) {
+      this.#clearTimer(state.leaseTimer);
+      state.leaseTimer = null;
+    }
+    if (state.stopped) return;
+    if (state.stopPromise !== null) return state.stopPromise;
+    const stopping = this.#callDriver(
+      "stop",
+      {
+        profileId: state.profileId,
+        processId: state.processId,
+        generation: state.generation,
+      },
+      this.#clock() + this.#driverCallTimeoutMs,
+    ).then((value) => {
+      const observed = requireRecord(value, "driver stop observation");
+      if (observed.stopped !== true)
+        throw new TypeError("driver did not observe profile stop");
+      state.stopped = true;
+      state.stopError = null;
+    });
+    state.stopPromise = stopping;
+    try {
+      await stopping;
+    } catch (error) {
+      // Unknown exit retains the profile and the driver's exact child owner.
+      // A later explicit close may observe that owner again; no timer retries.
+      state.stopError = String(error?.message ?? error).slice(0, 512);
+      throw error;
+    } finally {
+      if (state.stopPromise === stopping) state.stopPromise = null;
+    }
   }
 
   #activeOperationCount(state) {
@@ -709,6 +1018,8 @@ export class BrowserProfileHost {
       ...state,
       pageGeneration: durable.pageGeneration,
       documentDigest: durable.documentDigest,
+      // Recovery validates the retained identity, not a new observation admission.
+      observationRevision: 0,
       allowedOrigins: new Set([durable.destinationOrigin]),
       effectGrants: new Map([
         [

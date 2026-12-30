@@ -5,12 +5,29 @@ use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
 use std::cell::RefCell;
 use std::fs;
+use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 type TraceSpec = CellJournalPartitionV1<TemporalTraceConfigV2>;
 type TraceJournal = CellOwnerJournalV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
 type TraceRun = CellPopulationRunV1<FileAnchorWitnessStore, TemporalTraceConfigV2>;
+
+fn held_journal_bytes(owner: &mut TraceJournal, path: &Path) -> Vec<u8> {
+    if cfg!(windows) {
+        checked(crate::journal_lock::snapshot_bytes(&mut owner.file))
+    } else {
+        checked(fs::read(path))
+    }
+}
+
+fn held_witness_bytes(witness: &mut FileAnchorWitnessStore, path: &Path) -> Vec<u8> {
+    if cfg!(windows) {
+        checked(witness.snapshot_bytes())
+    } else {
+        checked(fs::read(path))
+    }
+}
 
 #[derive(Default)]
 struct RawEncoder(RefCell<Vec<Option<Vec<i128>>>>);
@@ -212,7 +229,7 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
             time,
         ));
         source.last = input;
-        let before = checked(std::fs::read(source.fixture.0.join("source")));
+        let before = held_journal_bytes(&mut source.journal, &source.fixture.0.join("source"));
         if time == u64::MAX - 1 {
             assert!(matches!(
                 source.prepare(children()),
@@ -233,14 +250,15 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
             next.deadline_micros = u64::MAX;
             let encoder = RawEncoder::default();
             let mut model = Echo::default();
-            let journal_before = checked(std::fs::read(fixture.0.join("children")));
+            let journal_before =
+                held_journal_bytes(run.journal_for_split_tests(), &fixture.0.join("children"));
             assert!(matches!(
                 run.step(&encoder, &mut model, next.clone(), || time),
                 Err(CellExecutionError::StateTransitionRejected)
             ));
             assert_eq!((encoder.0.borrow().len(), model.0), (0, 0));
             assert_eq!(
-                checked(std::fs::read(fixture.0.join("children"))),
+                held_journal_bytes(run.journal_for_split_tests(), &fixture.0.join("children")),
                 journal_before
             );
             next.monotonic_micros = time + 1;
@@ -248,7 +266,7 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
             assert_eq!(model.0, 1);
         }
         assert_eq!(
-            checked(std::fs::read(source.fixture.0.join("source"))),
+            held_journal_bytes(&mut source.journal, &source.fixture.0.join("source")),
             before
         );
     }
@@ -261,7 +279,7 @@ fn actual_source_clock_must_leave_room_for_a_tick_and_its_deadline() {
 
 #[test]
 fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
-    let source = Source::new();
+    let mut source = Source::new();
     let original = checked(source.journal.snapshot(&source.spec.scope));
     let parent = original
         .checkpoint
@@ -274,8 +292,11 @@ fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
         .collect();
     assert_eq!(q24_roundtrip, vec![0; 4]);
     assert_ne!(q24_roundtrip, parent.trace_q61());
-    let source_bytes = checked(std::fs::read(source.fixture.0.join("source")));
-    let source_witness = checked(std::fs::read(source.fixture.0.join("witness")));
+    let source_bytes = held_journal_bytes(&mut source.journal, &source.fixture.0.join("source"));
+    let source_witness = held_witness_bytes(
+        &mut source.journal.witness,
+        &source.fixture.0.join("witness"),
+    );
     let children = children();
     let specs: Vec<_> = children.iter().map(|c| c.partition.clone()).collect();
     let genesis = checked(source.prepare(children.clone()));
@@ -418,11 +439,14 @@ fn exact_genesis_preserves_reachable_low_bits_and_population_cold_successors() {
         original
     );
     assert_eq!(
-        checked(std::fs::read(source.fixture.0.join("source"))),
+        held_journal_bytes(&mut source.journal, &source.fixture.0.join("source")),
         source_bytes
     );
     assert_eq!(
-        checked(std::fs::read(source.fixture.0.join("witness"))),
+        held_witness_bytes(
+            &mut source.journal.witness,
+            &source.fixture.0.join("witness")
+        ),
         source_witness
     );
 }

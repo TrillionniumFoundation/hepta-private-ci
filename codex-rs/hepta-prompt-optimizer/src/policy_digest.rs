@@ -279,9 +279,9 @@ fn digest_portfolio_audit(
         digest.id(&decision.factor_id);
         digest.u8(portfolio_disposition_code(decision.disposition));
     }
-    digest.u8(0); // GreedyPrerequisiteClosureV1.
-    digest.u8(0); // HeuristicNoCertificate.
-    digest.bool(true);
+    digest.u8(/*value*/ 0); // GreedyPrerequisiteClosureV1.
+    digest.u8(/*value*/ 0); // HeuristicNoCertificate.
+    digest.bool(/*value*/ true);
     digest.finish()
 }
 
@@ -313,10 +313,10 @@ fn digest_exercise_audit(
     digest.digest(state.model_profile_digest);
     digest.u64(state.observed_at_unix_ms);
     digest.fixed(state.wait_value_q32);
-    digest.bool(true);
-    digest.bool(true);
-    digest.bool(true);
-    digest.bool(true);
+    digest.bool(/*value*/ true);
+    digest.bool(/*value*/ true);
+    digest.bool(/*value*/ true);
+    digest.bool(/*value*/ true);
     digest.finish()
 }
 

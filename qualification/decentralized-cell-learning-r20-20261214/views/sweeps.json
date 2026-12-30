@@ -1,0 +1,527 @@
+{
+  "audit": {
+    "archives": 8,
+    "calls": 19699,
+    "distinct_nonempty_keys": [
+      11647,
+      10830,
+      11646,
+      10828
+    ],
+    "episodes": 2624,
+    "excluded_no_reply": 2624,
+    "owners": 87,
+    "rows": 15607,
+    "tasks": 164,
+    "unique_61": 7519
+  },
+  "messages": {
+    "dense": 15630336,
+    "steps": {
+      "1": {
+        "downlink": 412128,
+        "total": 1739232,
+        "uplink": 1327104
+      },
+      "2": {
+        "downlink": 2151360,
+        "total": 5217696,
+        "uplink": 3066336
+      },
+      "4": {
+        "downlink": 5629824,
+        "total": 12174624,
+        "uplink": 6544800
+      },
+      "5": {
+        "downlink": 7369056,
+        "total": 15653088,
+        "uplink": 8284032
+      },
+      "8": {
+        "downlink": 12586752,
+        "total": 26088480,
+        "uplink": 13501728
+      }
+    }
+  },
+  "penalty_gap": {
+    "1": 2373.45763,
+    "2": 855.938073,
+    "4": 338.347891,
+    "5": 248.433975,
+    "8": 124.14334
+  },
+  "pins": {
+    "design.md": "32483a9621d69c8058a320e8b79e3845b66b675ab85e45d15852f37ce3e029bd",
+    "evaluate.py": "2f9ced808f0d16a863753e9ff1ef5417c8a6bf0f5b5d33338f5564114471692a",
+    "prefix.py": "c62da33255916fe43cc3aed6ce9ca14986099a1cd193df85485d9b9703f5cb02",
+    "solve.py": "acecebd5d02cc50da58e86fc89f5e82e169966357cfdf051b2a557be37274a99",
+    "sweeps.md": "1a90b023a3f8e0799046033f757d6011786473a5d4e8a3f78511a6b7092c7c5a",
+    "sweeps.py": "15854065100db2a6d39528944bc7a314d69f9ae60fcd1afcfe329a4f2b4e7cfd"
+  },
+  "summaries": {
+    "central": {
+      "changed": 0,
+      "max_abs_score": 0.0,
+      "metrics": {
+        "airline": {
+          "false_fire": 386,
+          "hit": 2827,
+          "n": 4358,
+          "net": 2441,
+          "nonempty_hit": 1176
+        },
+        "all": {
+          "false_fire": 1081,
+          "hit": 11097,
+          "n": 15607,
+          "net": 10016,
+          "nonempty_hit": 5178
+        },
+        "retail": {
+          "false_fire": 695,
+          "hit": 8270,
+          "n": 11249,
+          "net": 7575,
+          "nonempty_hit": 4002
+        }
+      },
+      "vs_central": {
+        "gained": 0,
+        "hit_delta": 0,
+        "hit_pp": [
+          0.0,
+          0.0
+        ],
+        "lost": 0,
+        "net_delta": 0,
+        "net_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_wsp": {
+        "gained": 1043,
+        "hit_delta": 499,
+        "hit_pp": [
+          2.4228,
+          3.94876
+        ],
+        "lost": 544,
+        "net_delta": 585,
+        "net_pp": [
+          2.56632,
+          4.96554
+        ]
+      }
+    },
+    "language": {
+      "changed": 2916,
+      "max_abs_score": 1.21112551,
+      "metrics": {
+        "airline": {
+          "false_fire": 291,
+          "hit": 2544,
+          "n": 4358,
+          "net": 2253,
+          "nonempty_hit": 798
+        },
+        "all": {
+          "false_fire": 847,
+          "hit": 10675,
+          "n": 15607,
+          "net": 9828,
+          "nonempty_hit": 4522
+        },
+        "retail": {
+          "false_fire": 556,
+          "hit": 8131,
+          "n": 11249,
+          "net": 7575,
+          "nonempty_hit": 3724
+        }
+      },
+      "vs_central": {
+        "gained": 773,
+        "hit_delta": -422,
+        "hit_pp": [
+          -3.70908,
+          -1.73763
+        ],
+        "lost": 1195,
+        "net_delta": -188,
+        "net_pp": [
+          -2.54395,
+          0.16076
+        ]
+      },
+      "vs_wsp": {
+        "gained": 1479,
+        "hit_delta": 77,
+        "hit_pp": [
+          -0.83731,
+          1.72053
+        ],
+        "lost": 1402,
+        "net_delta": 397,
+        "net_pp": [
+          0.79315,
+          4.21807
+        ]
+      }
+    },
+    "s1": {
+      "changed": 1202,
+      "max_abs_score": 0.39831649,
+      "metrics": {
+        "airline": {
+          "false_fire": 419,
+          "hit": 2794,
+          "n": 4358,
+          "net": 2375,
+          "nonempty_hit": 1176
+        },
+        "all": {
+          "false_fire": 1147,
+          "hit": 11003,
+          "n": 15607,
+          "net": 9856,
+          "nonempty_hit": 5150
+        },
+        "retail": {
+          "false_fire": 728,
+          "hit": 8209,
+          "n": 11249,
+          "net": 7481,
+          "nonempty_hit": 3974
+        }
+      },
+      "vs_central": {
+        "gained": 338,
+        "hit_delta": -94,
+        "hit_pp": [
+          -1.00995,
+          -0.16068
+        ],
+        "lost": 432,
+        "net_delta": -160,
+        "net_pp": [
+          -1.6325,
+          -0.37625
+        ]
+      },
+      "vs_wsp": {
+        "gained": 779,
+        "hit_delta": 405,
+        "hit_pp": [
+          1.96997,
+          3.20769
+        ],
+        "lost": 374,
+        "net_delta": 425,
+        "net_pp": [
+          1.7113,
+          3.76352
+        ]
+      }
+    },
+    "s2": {
+      "changed": 753,
+      "max_abs_score": 0.28063115,
+      "metrics": {
+        "airline": {
+          "false_fire": 389,
+          "hit": 2836,
+          "n": 4358,
+          "net": 2447,
+          "nonempty_hit": 1188
+        },
+        "all": {
+          "false_fire": 1102,
+          "hit": 11084,
+          "n": 15607,
+          "net": 9982,
+          "nonempty_hit": 5186
+        },
+        "retail": {
+          "false_fire": 713,
+          "hit": 8248,
+          "n": 11249,
+          "net": 7535,
+          "nonempty_hit": 3998
+        }
+      },
+      "vs_central": {
+        "gained": 233,
+        "hit_delta": -13,
+        "hit_pp": [
+          -0.3875,
+          0.23612
+        ],
+        "lost": 246,
+        "net_delta": -34,
+        "net_pp": [
+          -0.6662,
+          0.23779
+        ]
+      },
+      "vs_wsp": {
+        "gained": 910,
+        "hit_delta": 486,
+        "hit_pp": [
+          2.46473,
+          3.77311
+        ],
+        "lost": 424,
+        "net_delta": 551,
+        "net_pp": [
+          2.44696,
+          4.65745
+        ]
+      }
+    },
+    "s4": {
+      "changed": 459,
+      "max_abs_score": 0.24273801,
+      "metrics": {
+        "airline": {
+          "false_fire": 380,
+          "hit": 2835,
+          "n": 4358,
+          "net": 2455,
+          "nonempty_hit": 1178
+        },
+        "all": {
+          "false_fire": 1086,
+          "hit": 11086,
+          "n": 15607,
+          "net": 10000,
+          "nonempty_hit": 5172
+        },
+        "retail": {
+          "false_fire": 706,
+          "hit": 8251,
+          "n": 11249,
+          "net": 7545,
+          "nonempty_hit": 3994
+        }
+      },
+      "vs_central": {
+        "gained": 138,
+        "hit_delta": -11,
+        "hit_pp": [
+          -0.30553,
+          0.1496
+        ],
+        "lost": 149,
+        "net_delta": -16,
+        "net_pp": [
+          -0.43847,
+          0.21487
+        ]
+      },
+      "vs_wsp": {
+        "gained": 967,
+        "hit_delta": 488,
+        "hit_pp": [
+          2.3788,
+          3.86854
+        ],
+        "lost": 479,
+        "net_delta": 569,
+        "net_pp": [
+          2.48753,
+          4.86432
+        ]
+      }
+    },
+    "s5": {
+      "changed": 396,
+      "max_abs_score": 0.22256165,
+      "metrics": {
+        "airline": {
+          "false_fire": 384,
+          "hit": 2830,
+          "n": 4358,
+          "net": 2446,
+          "nonempty_hit": 1177
+        },
+        "all": {
+          "false_fire": 1091,
+          "hit": 11088,
+          "n": 15607,
+          "net": 9997,
+          "nonempty_hit": 5179
+        },
+        "retail": {
+          "false_fire": 707,
+          "hit": 8258,
+          "n": 11249,
+          "net": 7551,
+          "nonempty_hit": 4002
+        }
+      },
+      "vs_central": {
+        "gained": 116,
+        "hit_delta": -9,
+        "hit_pp": [
+          -0.30431,
+          0.17345
+        ],
+        "lost": 125,
+        "net_delta": -19,
+        "net_pp": [
+          -0.46694,
+          0.2003
+        ]
+      },
+      "vs_wsp": {
+        "gained": 983,
+        "hit_delta": 490,
+        "hit_pp": [
+          2.35904,
+          3.91659
+        ],
+        "lost": 493,
+        "net_delta": 566,
+        "net_pp": [
+          2.41771,
+          4.88714
+        ]
+      }
+    },
+    "s8": {
+      "changed": 277,
+      "max_abs_score": 0.16648925,
+      "metrics": {
+        "airline": {
+          "false_fire": 386,
+          "hit": 2826,
+          "n": 4358,
+          "net": 2440,
+          "nonempty_hit": 1175
+        },
+        "all": {
+          "false_fire": 1091,
+          "hit": 11078,
+          "n": 15607,
+          "net": 9987,
+          "nonempty_hit": 5169
+        },
+        "retail": {
+          "false_fire": 705,
+          "hit": 8252,
+          "n": 11249,
+          "net": 7547,
+          "nonempty_hit": 3994
+        }
+      },
+      "vs_central": {
+        "gained": 74,
+        "hit_delta": -19,
+        "hit_pp": [
+          -0.35199,
+          0.07276
+        ],
+        "lost": 93,
+        "net_delta": -29,
+        "net_pp": [
+          -0.49295,
+          0.08387
+        ]
+      },
+      "vs_wsp": {
+        "gained": 995,
+        "hit_delta": 480,
+        "hit_pp": [
+          2.26455,
+          3.89386
+        ],
+        "lost": 515,
+        "net_delta": 556,
+        "net_pp": [
+          2.29856,
+          4.86698
+        ]
+      }
+    },
+    "wsp": {
+      "changed": 2327,
+      "max_abs_score": 0.84225351,
+      "metrics": {
+        "airline": {
+          "false_fire": 409,
+          "hit": 2719,
+          "n": 4358,
+          "net": 2310,
+          "nonempty_hit": 1091
+        },
+        "all": {
+          "false_fire": 1167,
+          "hit": 10598,
+          "n": 15607,
+          "net": 9431,
+          "nonempty_hit": 4765
+        },
+        "retail": {
+          "false_fire": 758,
+          "hit": 7879,
+          "n": 11249,
+          "net": 7121,
+          "nonempty_hit": 3674
+        }
+      },
+      "vs_central": {
+        "gained": 544,
+        "hit_delta": -499,
+        "hit_pp": [
+          -3.94876,
+          -2.4228
+        ],
+        "lost": 1043,
+        "net_delta": -585,
+        "net_pp": [
+          -4.96554,
+          -2.56632
+        ]
+      },
+      "vs_wsp": {
+        "gained": 0,
+        "hit_delta": 0,
+        "hit_pp": [
+          0.0,
+          0.0
+        ],
+        "lost": 0,
+        "net_delta": 0,
+        "net_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "train": [
+    8522,
+    8043,
+    7992,
+    7280,
+    7799,
+    8485,
+    7522,
+    7717,
+    7154,
+    7819,
+    8229,
+    7694,
+    7980,
+    7148,
+    7651,
+    8511,
+    7928,
+    8119,
+    7139,
+    7449
+  ]
+}

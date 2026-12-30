@@ -1,8 +1,50 @@
 name: Hepta Lane B source closure
 
 on:
-  # Automatic pull-request and main-branch fan-out is owned by the two
-  # aggregate checks. Deep qualifications remain reusable and manually runnable.
+  pull_request:
+    paths:
+      - "codex-rs/hepta-agentd/**"
+      - "codex-rs/hepta-infer-core/**"
+      - "codex-rs/hepta-infer-worker-host/**"
+      - "codex-rs/hepta-automation/**"
+      - "codex-rs/hepta-contracts/**"
+      - "codex-rs/hepta-memory/**"
+      - "codex-rs/hepta-retrieval/**"
+      - "docs/memory/**"
+      - "docs/modules/**/IMPLEMENTATION_MAP.json"
+      - "docs/readiness/LANE_B_RUNTIME_COMPOSITION.md"
+      - "qualification/**"
+      - "scripts/hepta-lane-b-*.py"
+      - "scripts/test_hepta_lane_b_*.py"
+      - "scripts/hepta_ci_runtime_binaries.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/codex_package/**"
+      - ".github/workflows/hepta-lane-b-truth.yml"
+      - ".github/workflows/automation-taskflow-focused.yml"
+      - ".github/actions/hepta-synthetic-merge/action.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "codex-rs/hepta-agentd/**"
+      - "codex-rs/hepta-infer-core/**"
+      - "codex-rs/hepta-infer-worker-host/**"
+      - "codex-rs/hepta-automation/**"
+      - "codex-rs/hepta-contracts/**"
+      - "codex-rs/hepta-memory/**"
+      - "codex-rs/hepta-retrieval/**"
+      - "docs/memory/**"
+      - "docs/modules/**/IMPLEMENTATION_MAP.json"
+      - "docs/readiness/LANE_B_RUNTIME_COMPOSITION.md"
+      - "qualification/**"
+      - "scripts/hepta-lane-b-*.py"
+      - "scripts/test_hepta_lane_b_*.py"
+      - "scripts/hepta_ci_runtime_binaries.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/codex_package/**"
+      - ".github/workflows/hepta-lane-b-truth.yml"
+      - ".github/workflows/automation-taskflow-focused.yml"
+      - ".github/actions/hepta-synthetic-merge/action.yml"
   workflow_call:
   workflow_dispatch:
 
@@ -70,6 +112,39 @@ jobs:
       - name: Verify Rust formatting
         working-directory: codex-rs
         run: cargo fmt --all -- --check
+
+      - name: Resolve the original checksum-verified V8 archive and binding
+        env:
+          PYTHONPATH: scripts
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          V8_FROM_SOURCE: "0"
+          RUSTY_V8_ARCHIVE: ""
+          RUSTY_V8_SRC_BINDING_PATH: ""
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Build and bind native test runtime executables
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          workspace = Path.cwd().resolve()
+          sys.path.insert(0, str(workspace.parent / "scripts"))
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+
+          packages = ['codex-hepta-agentd', 'codex-app-server', 'codex-core']
+          artifacts = build_binaries(workspace, binary_plan(packages))
+          environment = test_environment(artifacts, packages, {})
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              for key, value in sorted(environment.items()):
+                  if any(character in key + value for character in "\r\n"):
+                      raise ValueError("runtime executable binding cannot contain a line break")
+                  output.write(f"{key}={value}\n")
+          PY
 
       - name: Verify Rust Lane B owners
         working-directory: codex-rs
@@ -140,6 +215,15 @@ jobs:
           author-name: Hepta Lane B CI
           author-email: hepta-lane-b-ci@users.noreply.github.com
           message: Synthetic Lane B merge
+
+      - name: Resolve the original checksum-verified V8 archive and binding
+        env:
+          PYTHONPATH: scripts
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          V8_FROM_SOURCE: "0"
+          RUSTY_V8_ARCHIVE: ""
+          RUSTY_V8_SRC_BINDING_PATH: ""
+        run: python3 scripts/hepta_ci_v8.py
 
       - name: Verify synthetic merge truth and tests
         env:

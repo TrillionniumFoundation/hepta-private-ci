@@ -1,0 +1,1469 @@
+{
+  "alpha_family": "1/20",
+  "alpha_per_pair": "1/200",
+  "exact_checks": 8194,
+  "future_population_claim": false,
+  "input_sha256": {
+    "acct0.npz": "261f3851a02e46d6373d493763f9c29e7a06cd02d4a5ac91685b5e68df5522f8",
+    "acct1.npz": "e06651cdb4a5fd6ef92ce66ca7434e4c6e1d1c0e97b5151bea20ab6a0526bf58",
+    "acct2.npz": "90f2b017cbea0ddcab01347e8ebc71692537f1595452a17e7d7ffff928b6cf99",
+    "acct3.npz": "526d4c0a266c086cc20c21e811e9a622981a52628b6d1d811fdff4f54ebf8bbb",
+    "acct4.npz": "44c134518995b99e681b27315b0cb4a6fcd708450a58a3651b9bd5d7505ca724",
+    "corrected.npz": "b676bfe7d1b4ffd453c733161073ab2e23aca0d116b4a41f5b175270a1926af8",
+    "data.py": "98dc857939167106ec02fcf26830eb05393506663f3fbe48a175e89768634f0e",
+    "features.json": "397b3cf88d852a4085aa3098ca0022a33ca08b637dd43bf27782a7e6f5a60529",
+    "gate.npz": "85c4dfe3cacfe9eaaf00d36f01f93fd8265c1fd26abb79d047287d7272bcc7d8",
+    "gold.json.gz": "02319e95ceb75323a9723b1cc15cab3cbaa33883255fd4d4f7f647c337e79828",
+    "obs.json.gz": "b1924f708334bc7a0e6b5a80ee807a1eead17bf35a71d5510e603f782c8a25a8",
+    "projection.json": "2577abcf714ef41c6dc68d2a55862d95020b8512236df971a0b4ad9a7d16a8df",
+    "routes.npz": "238a43f3a737fd8a94220bea2141b02e1a3dc7f52e736f091657380327e2c80b",
+    "split.json.gz": "f5b262b35052ff4433d4b75863e1a54d0d67acb1b6743a77ed305ece504d9283",
+    "summary.json": "f8b5f17cc7ad21825ced4bb6f24f312df1f164ce72733b89a8f3ecd413a205af",
+    "terminal.json": "deb881a15b13c0856b454e8f8f8f44648c8a5f85c66a74a5e3c4dd63d8c539c5",
+    "terminal.npz": "0a3fa6dc2b619e8a62e0396935edef399411a6072abeb56a4653d418250e171c"
+  },
+  "matched_query_budget": 200,
+  "measured_business_gain": null,
+  "outcomes": [
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 208.5964,
+            "p50": 221,
+            "p95_correct": 270,
+            "wrong_probability": "1253993346223058199321148280143303857604724330740427581050009026344633523889570048624479815760639/19635432944066853350750581183380927822094599778804650743609460517977829317520370888597898494959390656"
+          },
+          "cut": 199,
+          "economics": {
+            "acceptance_probability": 6.3864e-05,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": -316.191755235,
+              "1/16": -19.763460929,
+              "1/64": -4.942046214
+            },
+            "paid_correct_at_budget": 0.040053759,
+            "paid_sample_capacity": 92,
+            "screen_affordable": true,
+            "screen_units": "3443/32",
+            "total_units": 316.190180593
+          },
+          "gain": false,
+          "h": 0,
+          "margin": "-789/32",
+          "max_name_query_cost_vs_all_disagreements": 0.81425073,
+          "max_type_I": 0.001645312,
+          "max_type_II": 0.001980896,
+          "mean_by_pool": {
+            "length": 357.505976916,
+            "naive": 9604.050409126,
+            "names": 208.596430593,
+            "outputs": 691.629463087
+          },
+          "pointwise_lower_p95_correct": 238,
+          "prior_net_bounds": [
+            "-6389/32",
+            "4427/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.0666862,
+            "naive": 4.0054e-05,
+            "names": 0.346418699,
+            "outputs": 0.019689714
+          },
+          "zero_error_min_cert": 139,
+          "zero_error_random_mean": 287.323170732
+        },
+        {
+          "anytime": {
+            "mean": 102.3572,
+            "p50": 104,
+            "p95_correct": 169,
+            "wrong_probability": "2942441628953020981096818632735273231987200981132682232743305641554141851069704083871996917083/892519679275766061397753690153678537367936353582029579254975478089901332614562313118086295225426848"
+          },
+          "cut": 126,
+          "economics": {
+            "acceptance_probability": 0.999996703,
+            "break_even_full_check_fee": 0.23026135,
+            "expected_net_by_check_fee": {
+              "1": -161.607365851,
+              "1/16": 35.221655842,
+              "1/64": 45.063106926
+            },
+            "paid_correct_at_budget": 0.408582111,
+            "paid_sample_capacity": 92,
+            "screen_affordable": true,
+            "screen_units": "3443/32",
+            "total_units": 209.950956473
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "1547/32",
+          "max_name_query_cost_vs_all_disagreements": 0.908853779,
+          "max_type_I": 0.002172019,
+          "max_type_II": 0.001557539,
+          "mean_by_pool": {
+            "length": 175.426362716,
+            "naive": 4712.658639008,
+            "names": 102.357206473,
+            "outputs": 339.379056269
+          },
+          "pointwise_lower_p95_correct": 129,
+          "prior_net_bounds": [
+            "-4053/32",
+            "6763/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.617966761,
+            "naive": 0.000354909,
+            "names": 0.996387246,
+            "outputs": 0.175479471
+          },
+          "zero_error_min_cert": 127,
+          "zero_error_random_mean": 244.619318182
+        }
+      ],
+      "delta": {
+        "break_even_h": "789/2336",
+        "calls": 481,
+        "edges": 6118,
+        "false": -73,
+        "fixed_cost_64": 8042,
+        "hit": 101,
+        "hit_less_fixed_cost_64": -1578
+      },
+      "pair": [
+        "gate_uncertain",
+        "single"
+      ],
+      "pools": {
+        "length": 580,
+        "naive": 15607,
+        "names": 338,
+        "outputs": 1123
+      },
+      "score_offset": -74,
+      "successes": 175
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 28.2631,
+            "p50": 26,
+            "p95_correct": 60,
+            "wrong_probability": "318592162616719795558872930561932603960545608939096157017444737936029960329871531676716327563600914210700976620263961473932562137353507253852962130564165733754013702534575262232591847720295080724606559316061088202071570579/3164721635130885287264964863175161073047122271892789272094000034183195508035736163364371971842859444726819061632047979798010225312729000655141861579769275212810830024719241060665756096355641155217416673867736983245885667613995176792000"
+          },
+          "cut": 648,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": -235.825551624,
+              "1/16": -14.739096977,
+              "1/64": -3.684774244
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "3321/16",
+            "total_units": 235.825551624
+          },
+          "gain": false,
+          "h": 0,
+          "margin": "-7235/32",
+          "max_name_query_cost_vs_all_disagreements": 0.987505282,
+          "max_type_I": 0.000780004,
+          "max_type_II": 0.002971614,
+          "mean_by_pool": {
+            "length": 39.260208593,
+            "naive": 559.099758872,
+            "names": 28.263051624,
+            "outputs": 81.063733619
+          },
+          "pointwise_lower_p95_correct": 42,
+          "prior_net_bounds": [
+            "-20739/32",
+            "4477/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.999997981,
+            "naive": 0.144765125,
+            "names": 1.0,
+            "outputs": 0.976818673
+          },
+          "zero_error_min_cert": 140,
+          "zero_error_random_mean": 300.980926431
+        },
+        {
+          "anytime": {
+            "mean": 46.2025,
+            "p50": 41,
+            "p95_correct": 93,
+            "wrong_probability": "67205107103588791286354520030458461658411701478571798805486166454735943023512534761602624961580820018844399541096161534307747653995174595840596156220816494908496343946540450595477830472713336163726760747625118355972557179501/204175589363282921759029991172591036970782082057599307877032260269883581163595881507378836893087706111407681395615998696645820987918000042267216876114146787923279356433499423268758457829396203562413978959208837628766817265419043664000"
+          },
+          "cut": 607,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": -253.765043371,
+              "1/16": -15.860315268,
+              "1/64": -3.965078863
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "3321/16",
+            "total_units": 253.76504331
+          },
+          "gain": false,
+          "h": 1,
+          "margin": "-5923/32",
+          "max_name_query_cost_vs_all_disagreements": 0.979574472,
+          "max_type_I": 0.000981838,
+          "max_type_II": 0.002445615,
+          "mean_by_pool": {
+            "length": 64.179958768,
+            "naive": 913.978828883,
+            "names": 46.20254331,
+            "outputs": 132.517560851
+          },
+          "pointwise_lower_p95_correct": 64,
+          "prior_net_bounds": [
+            "-19427/32",
+            "5789/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.998623837,
+            "naive": 0.049432078,
+            "names": 0.999996505,
+            "outputs": 0.817209758
+          },
+          "zero_error_min_cert": 181,
+          "zero_error_random_mean": 389.125340599
+        }
+      ],
+      "delta": {
+        "break_even_h": "7235/1312",
+        "calls": 2717,
+        "edges": 12306,
+        "false": -41,
+        "fixed_cost_64": 23174,
+        "hit": 136,
+        "hit_less_fixed_cost_64": -14470
+      },
+      "pair": [
+        "gate_union",
+        "single"
+      ],
+      "pools": {
+        "length": 1095,
+        "naive": 15607,
+        "names": 788,
+        "outputs": 2262
+      },
+      "score_offset": -286,
+      "successes": 422
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 250.7665,
+            "p50": 255,
+            "p95_correct": 399,
+            "wrong_probability": "2041460838383153710007469599931108068964608866041757131003575406148577247589029049843265192765208716171504369217021539649689875432818087031100611509314576441668908291486346852576923564632093864193340948331/30484257917008006923613708674688494979756812338256509310233944824313793557071021290879560040558166084192749072960617301981930346830821664745859985514067548572099892572966887955053424022493676211771571145736753"
+          },
+          "cut": 443,
+          "economics": {
+            "acceptance_probability": 0.999933032,
+            "break_even_full_check_fee": 0.15587859,
+            "expected_net_by_check_fee": {
+              "1": -394.271425993,
+              "1/16": 43.615183295,
+              "1/64": 65.509513759
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "3461/16",
+            "total_units": 467.079049907
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "1165/16",
+          "max_name_query_cost_vs_all_disagreements": 0.898310401,
+          "max_type_I": 0.001669687,
+          "max_type_II": 0.002228669,
+          "mean_by_pool": {
+            "length": 361.246386493,
+            "naive": 5056.801435326,
+            "names": 250.766549907,
+            "outputs": 799.277879353
+          },
+          "pointwise_lower_p95_correct": 294,
+          "prior_net_bounds": [
+            "-7091/16",
+            "5277/16"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.134045258,
+            "naive": 0.000161609,
+            "names": 0.293514042,
+            "outputs": 0.029215985
+          },
+          "zero_error_min_cert": 444,
+          "zero_error_random_mean": 664.711798839
+        },
+        {
+          "anytime": {
+            "mean": 700.0544,
+            "p50": 718,
+            "p95_correct": 744,
+            "wrong_probability": "22776996168885068326092414502780406231701210508220169068588047240186076252794192807692535353802756900532602244274513010289143512529204843747982763306418769947955720559759098483647249185530762306000453808650546/30839907592706433671055868609226527421187308482202835252186674180597454481903516539273154907698011355174997812145157837171719534210514584167895018678398336638774391319651501647862380636089435767575572809103681785"
+          },
+          "cut": 500,
+          "economics": {
+            "acceptance_probability": 0.999261444,
+            "break_even_full_check_fee": 0.017242899,
+            "expected_net_by_check_fee": {
+              "1": -900.56606922,
+              "1/16": -41.472109091,
+              "1/64": 1.482588916
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "3461/16",
+            "total_units": 916.366890804
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "253/16",
+          "max_name_query_cost_vs_all_disagreements": 0.716117441,
+          "max_type_I": 0.001497197,
+          "max_type_II": 0.002208477,
+          "mean_by_pool": {
+            "length": 1008.476286495,
+            "naive": 14116.85908485,
+            "names": 700.054390804,
+            "outputs": 2231.310312809
+          },
+          "pointwise_lower_p95_correct": 716,
+          "prior_net_bounds": [
+            "-8003/16",
+            "4365/16"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.003037848,
+            "naive": 2.065e-06,
+            "names": 0.004073966,
+            "outputs": 0.001619156
+          },
+          "zero_error_min_cert": 501,
+          "zero_error_random_mean": 750.046421663
+        }
+      ],
+      "delta": {
+        "break_even_h": "1165/912",
+        "calls": 3299,
+        "edges": 0,
+        "false": 57,
+        "fixed_cost_64": 13196,
+        "hit": 279,
+        "hit_less_fixed_cost_64": 4660
+      },
+      "pair": [
+        "viable1.0",
+        "equal"
+      ],
+      "pools": {
+        "length": 1114,
+        "naive": 15607,
+        "names": 773,
+        "outputs": 2466
+      },
+      "score_offset": -237,
+      "successes": 516
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 34.7064,
+            "p50": 32,
+            "p95_correct": 69,
+            "wrong_probability": "13312078846095074981070945427007472517889953009308386285372304344295642966214548349406057978349297332764479506113333418415577764984757551983967592571/40837629392064729952646455330458653397366660588988168689482707782044684973885878157010056392504623987365159242999099245527286097640047766663692985209704006560"
+          },
+          "cut": 154,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 0.680347134,
+            "expected_net_by_check_fee": {
+              "1": -71.018934566,
+              "1/16": 137.270300918,
+              "1/64": 147.684762693
+            },
+            "paid_correct_at_budget": 0.099419264,
+            "paid_sample_capacity": 12,
+            "screen_affordable": true,
+            "screen_units": "5999/32",
+            "total_units": 222.175184516
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "4837/32",
+          "max_name_query_cost_vs_all_disagreements": 0.98398411,
+          "max_type_I": 0.002545469,
+          "max_type_II": 0.001198375,
+          "mean_by_pool": {
+            "length": 61.865187177,
+            "naive": 1006.873661582,
+            "names": 34.706434516,
+            "outputs": 139.857899687
+          },
+          "pointwise_lower_p95_correct": 47,
+          "prior_net_bounds": [
+            "-4955/32",
+            "12229/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.999333456,
+            "naive": 0.034348814,
+            "names": 1.0,
+            "outputs": 0.791418451
+          },
+          "zero_error_min_cert": 155,
+          "zero_error_random_mean": 271.628664495
+        },
+        {
+          "anytime": {
+            "mean": 10.6946,
+            "p50": 10,
+            "p95_correct": 23,
+            "wrong_probability": "1596476391993306733114238066381158016418098375232379400345741900237793020461844667472825661278820048848707692876643866626516401/648216339556583015121372306832677038053439056968066169674328694953090237680728224714445339563565460116907289571414273738528350756191234391487190241423873120"
+          },
+          "cut": 62,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 1.227049453,
+            "expected_net_by_check_fee": {
+              "1": 44.992883936,
+              "1/16": 230.771039621,
+              "1/64": 240.059947405
+            },
+            "paid_correct_at_budget": 0.654481132,
+            "paid_sample_capacity": 12,
+            "screen_affordable": true,
+            "screen_units": "5999/32",
+            "total_units": 198.163366064
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "7781/32",
+          "max_name_query_cost_vs_all_disagreements": 0.995064783,
+          "max_type_I": 0.002274436,
+          "max_type_II": 0.000490353,
+          "mean_by_pool": {
+            "length": 19.063451311,
+            "naive": 310.263136669,
+            "names": 10.694616064,
+            "outputs": 43.096519753
+          },
+          "pointwise_lower_p95_correct": 16,
+          "prior_net_bounds": [
+            "-2011/32",
+            "15173/32"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.347707997,
+            "names": 1.0,
+            "outputs": 0.999908096
+          },
+          "zero_error_min_cert": 63,
+          "zero_error_random_mean": 110.403908795
+        }
+      ],
+      "delta": {
+        "break_even_h": "-4837/2944",
+        "calls": -1980,
+        "edges": 6118,
+        "false": -92,
+        "fixed_cost_64": -1802,
+        "hit": 123,
+        "hit_less_fixed_cost_64": 9674
+      },
+      "pair": [
+        "gate_uncertain",
+        "pooled"
+      ],
+      "pools": {
+        "length": 958,
+        "naive": 15607,
+        "names": 537,
+        "outputs": 2167
+      },
+      "score_offset": -183,
+      "successes": 306
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 4.9709,
+            "p50": 4,
+            "p95_correct": 12,
+            "wrong_probability": "0"
+          },
+          "cut": 4,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 1.864045936,
+            "expected_net_by_check_fee": {
+              "1": 93.3728348,
+              "1/16": 194.683458425,
+              "1/64": 199.748989606
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 96,
+            "screen_affordable": true,
+            "screen_units": "3299/32",
+            "total_units": 108.0646652
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "3223/16",
+          "max_name_query_cost_vs_all_disagreements": 0.995798043,
+          "max_type_I": 0.000856924,
+          "max_type_II": 2.7579e-05,
+          "mean_by_pool": {
+            "length": 5.764956359,
+            "naive": 169.772526146,
+            "names": 4.9709152,
+            "outputs": 12.878694961
+          },
+          "pointwise_lower_p95_correct": 9,
+          "prior_net_bounds": [
+            "-73/16",
+            "7223/16"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.695982227,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 5,
+          "zero_error_random_mean": 11.038647343
+        },
+        {
+          "anytime": {
+            "mean": 0.0,
+            "p50": 0,
+            "p95_correct": 0,
+            "wrong_probability": "0"
+          },
+          "cut": -28,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 2.264322522,
+            "expected_net_by_check_fee": {
+              "1": 130.34375,
+              "1/16": 226.994140625,
+              "1/64": 231.826660156
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 96,
+            "screen_affordable": true,
+            "screen_units": "3299/32",
+            "total_units": 103.09375
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "3735/16",
+          "max_name_query_cost_vs_all_disagreements": 1.0,
+          "max_type_I": 0.0,
+          "max_type_II": 0.0,
+          "mean_by_pool": {
+            "length": 0.0,
+            "naive": 0.0,
+            "names": 0.0,
+            "outputs": 0.0
+          },
+          "pointwise_lower_p95_correct": 0,
+          "prior_net_bounds": [
+            "439/16",
+            "7735/16"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 1.0,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 0,
+          "zero_error_random_mean": 0.0
+        }
+      ],
+      "delta": {
+        "break_even_h": "-3223/512",
+        "calls": -2236,
+        "edges": -6188,
+        "false": -32,
+        "fixed_cost_64": -15132,
+        "hit": -35,
+        "hit_less_fixed_cost_64": 12892
+      },
+      "pair": [
+        "gate_uncertain",
+        "gate_union"
+      ],
+      "pools": {
+        "length": 529,
+        "naive": 15607,
+        "names": 456,
+        "outputs": 1183
+      },
+      "score_offset": -241,
+      "successes": 206
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 49.3499,
+            "p50": 44,
+            "p95_correct": 76,
+            "wrong_probability": "1946074929114165046666337505863674879846545529857923364004391597083/42729062078097457277806151627067530875732545344568839347150006915729737945"
+          },
+          "cut": 882,
+          "economics": {
+            "acceptance_probability": 0.999999954,
+            "break_even_full_check_fee": 0.679793252,
+            "expected_net_by_check_fee": {
+              "1": -106.240578231,
+              "1/16": 204.810149543,
+              "1/64": 220.362685931
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "4519/16",
+            "total_units": 331.787442959
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "14435/64",
+          "max_name_query_cost_vs_all_disagreements": 0.987087927,
+          "max_type_I": 0.00103509,
+          "max_type_II": 0.002502071,
+          "mean_by_pool": {
+            "length": 56.00145701,
+            "naive": 669.786008437,
+            "names": 49.349942959,
+            "outputs": 164.056375593
+          },
+          "pointwise_lower_p95_correct": 47,
+          "prior_net_bounds": [
+            "-56477/64",
+            "17059/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.999999947,
+            "naive": 2.877e-06,
+            "names": 0.999999954,
+            "outputs": 0.769680571
+          },
+          "zero_error_min_cert": 883,
+          "zero_error_random_mean": 915.644724977
+        },
+        {
+          "anytime": {
+            "mean": 546.5339,
+            "p50": 557,
+            "p95_correct": 743,
+            "wrong_probability": "146593189548196020044516833698226254920249149145354721460943575447228846/1438545089962614395019473771444606872816329026600484258020716899496234510815"
+          },
+          "cut": 1073,
+          "economics": {
+            "acceptance_probability": 0.999898096,
+            "break_even_full_check_fee": 0.041670143,
+            "expected_net_by_check_fee": {
+              "1": -794.427996395,
+              "1/16": -17.267354891,
+              "1/64": 21.590677184
+            },
+            "paid_correct_at_budget": 0.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": false,
+            "screen_units": "4519/16",
+            "total_units": 828.971350938
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "2211/64",
+          "max_name_query_cost_vs_all_disagreements": 0.857003179,
+          "max_type_I": 0.000294793,
+          "max_type_II": 0.001915942,
+          "mean_by_pool": {
+            "length": 620.197109108,
+            "naive": 7417.652474295,
+            "names": 546.533850938,
+            "outputs": 1816.868619248
+          },
+          "pointwise_lower_p95_correct": 525,
+          "prior_net_bounds": [
+            "-68701/64",
+            "4835/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.006960316,
+            "naive": 0.0,
+            "names": 0.009909729,
+            "outputs": 0.0
+          },
+          "zero_error_min_cert": 1074,
+          "zero_error_random_mean": 1113.706041479
+        }
+      ],
+      "delta": {
+        "break_even_h": "14435/12224",
+        "calls": 5632,
+        "edges": 21725,
+        "false": 191,
+        "fixed_cost_64": 44253,
+        "hit": 917,
+        "hit_less_fixed_cost_64": 14435
+      },
+      "pair": [
+        "gate_uncertain",
+        "idle"
+      ],
+      "pools": {
+        "length": 1304,
+        "naive": 15607,
+        "names": 1149,
+        "outputs": 3822
+      },
+      "score_offset": -191,
+      "successes": 1108
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 19.0882,
+            "p50": 18,
+            "p95_correct": 36,
+            "wrong_probability": "57157380510106972459475467839361697653/333891056713550530508425379884172657111097011395470"
+          },
+          "cut": 134,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": -70.931931911,
+              "1/16": -4.433245744,
+              "1/64": -1.108311436
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 148,
+            "screen_affordable": true,
+            "screen_units": "1659/32",
+            "total_units": 70.931931911
+          },
+          "gain": false,
+          "h": 0,
+          "margin": "-4277/64",
+          "max_name_query_cost_vs_all_disagreements": 0.96484681,
+          "max_type_I": 0.000956223,
+          "max_type_II": 0.002166645,
+          "mean_by_pool": {
+            "length": 29.047233342,
+            "naive": 1619.175778605,
+            "names": 19.088181911,
+            "outputs": 56.43462478
+          },
+          "pointwise_lower_p95_correct": 26,
+          "prior_net_bounds": [
+            "-8629/64",
+            "3083/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.002015928,
+            "names": 1.0,
+            "outputs": 0.999959425
+          },
+          "zero_error_min_cert": 49,
+          "zero_error_random_mean": 77.724137931
+        },
+        {
+          "anytime": {
+            "mean": 19.0882,
+            "p50": 18,
+            "p95_correct": 36,
+            "wrong_probability": "57157380510106972459475467839361697653/333891056713550530508425379884172657111097011395470"
+          },
+          "cut": 134,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": -70.931931911,
+              "1/16": -4.433245744,
+              "1/64": -1.108311436
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 148,
+            "screen_affordable": true,
+            "screen_units": "1659/32",
+            "total_units": 70.931931911
+          },
+          "gain": false,
+          "h": 1,
+          "margin": "-4277/64",
+          "max_name_query_cost_vs_all_disagreements": 0.96484681,
+          "max_type_I": 0.000956223,
+          "max_type_II": 0.002166645,
+          "mean_by_pool": {
+            "length": 29.047233342,
+            "naive": 1619.175778605,
+            "names": 19.088181911,
+            "outputs": 56.43462478
+          },
+          "pointwise_lower_p95_correct": 26,
+          "prior_net_bounds": [
+            "-8629/64",
+            "3083/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.002015928,
+            "names": 1.0,
+            "outputs": 0.999959425
+          },
+          "zero_error_min_cert": 49,
+          "zero_error_random_mean": 77.724137931
+        }
+      ],
+      "delta": {
+        "break_even_h": null,
+        "calls": 216,
+        "edges": 533,
+        "false": 0,
+        "fixed_cost_64": 1397,
+        "hit": -45,
+        "hit_less_fixed_cost_64": -4277
+      },
+      "pair": [
+        "tree",
+        "single"
+      ],
+      "pools": {
+        "length": 279,
+        "naive": 15607,
+        "names": 183,
+        "outputs": 543
+      },
+      "score_offset": -113,
+      "successes": 68
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 1.0,
+            "p50": 1,
+            "p95_correct": 1,
+            "wrong_probability": "0"
+          },
+          "cut": 0,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 0.5,
+            "expected_net_by_check_fee": {
+              "1": -0.75,
+              "1/16": 0.65625,
+              "1/64": 0.7265625
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 1,
+            "screen_affordable": true,
+            "screen_units": "1/2",
+            "total_units": 1.5
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "3/4",
+          "max_name_query_cost_vs_all_disagreements": 0.75,
+          "max_type_I": 0.0,
+          "max_type_II": 0.0,
+          "mean_by_pool": {
+            "length": 2.0,
+            "naive": 7804.0,
+            "names": 1.0,
+            "outputs": 2.5
+          },
+          "pointwise_lower_p95_correct": 1,
+          "prior_net_bounds": [
+            "-1/4",
+            "3/4"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.012814763,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 1,
+          "zero_error_random_mean": 1.0
+        },
+        {
+          "anytime": {
+            "mean": 1.0,
+            "p50": 1,
+            "p95_correct": 1,
+            "wrong_probability": "0"
+          },
+          "cut": 0,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 0.5,
+            "expected_net_by_check_fee": {
+              "1": -0.75,
+              "1/16": 0.65625,
+              "1/64": 0.7265625
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 1,
+            "screen_affordable": true,
+            "screen_units": "1/2",
+            "total_units": 1.5
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "3/4",
+          "max_name_query_cost_vs_all_disagreements": 0.75,
+          "max_type_I": 0.0,
+          "max_type_II": 0.0,
+          "mean_by_pool": {
+            "length": 2.0,
+            "naive": 7804.0,
+            "names": 1.0,
+            "outputs": 2.5
+          },
+          "pointwise_lower_p95_correct": 1,
+          "prior_net_bounds": [
+            "-1/4",
+            "3/4"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 0.012814763,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 1,
+          "zero_error_random_mean": 1.0
+        }
+      ],
+      "delta": {
+        "break_even_h": null,
+        "calls": 4,
+        "edges": 0,
+        "false": 0,
+        "fixed_cost_64": 16,
+        "hit": 1,
+        "hit_less_fixed_cost_64": 48
+      },
+      "pair": [
+        "extension1",
+        "viable1.0"
+      ],
+      "pools": {
+        "length": 3,
+        "naive": 15607,
+        "names": 1,
+        "outputs": 4
+      },
+      "score_offset": 0,
+      "successes": 1
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 0.0,
+            "p50": 0,
+            "p95_correct": 0,
+            "wrong_probability": "0"
+          },
+          "cut": 82,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": 0.0,
+              "1/16": 0.0,
+              "1/64": 0.0
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": true,
+            "screen_units": "0",
+            "total_units": 0.0
+          },
+          "gain": false,
+          "h": 0,
+          "margin": "-82",
+          "max_name_query_cost_vs_all_disagreements": null,
+          "max_type_I": 0.0,
+          "max_type_II": 0.0,
+          "mean_by_pool": {
+            "length": 0.0,
+            "naive": 0.0,
+            "names": 0.0,
+            "outputs": 0.0
+          },
+          "pointwise_lower_p95_correct": 0,
+          "prior_net_bounds": [
+            "-82",
+            "-82"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 1.0,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 0,
+          "zero_error_random_mean": 0.0
+        },
+        {
+          "anytime": {
+            "mean": 0.0,
+            "p50": 0,
+            "p95_correct": 0,
+            "wrong_probability": "0"
+          },
+          "cut": 82,
+          "economics": {
+            "acceptance_probability": 0.0,
+            "break_even_full_check_fee": null,
+            "expected_net_by_check_fee": {
+              "1": 0.0,
+              "1/16": 0.0,
+              "1/64": 0.0
+            },
+            "paid_correct_at_budget": 1.0,
+            "paid_sample_capacity": 0,
+            "screen_affordable": true,
+            "screen_units": "0",
+            "total_units": 0.0
+          },
+          "gain": false,
+          "h": 1,
+          "margin": "-82",
+          "max_name_query_cost_vs_all_disagreements": null,
+          "max_type_I": 0.0,
+          "max_type_II": 0.0,
+          "mean_by_pool": {
+            "length": 0.0,
+            "naive": 0.0,
+            "names": 0.0,
+            "outputs": 0.0
+          },
+          "pointwise_lower_p95_correct": 0,
+          "prior_net_bounds": [
+            "-82",
+            "-82"
+          ],
+          "prob_correct_by_budget": {
+            "length": 1.0,
+            "naive": 1.0,
+            "names": 1.0,
+            "outputs": 1.0
+          },
+          "zero_error_min_cert": 0,
+          "zero_error_random_mean": 0.0
+        }
+      ],
+      "delta": {
+        "break_even_h": null,
+        "calls": 0,
+        "edges": 5248,
+        "false": 0,
+        "fixed_cost_64": 5248,
+        "hit": 0,
+        "hit_less_fixed_cost_64": -5248
+      },
+      "pair": [
+        "gate_initial",
+        "single"
+      ],
+      "pools": {
+        "length": 0,
+        "naive": 15607,
+        "names": 0,
+        "outputs": 0
+      },
+      "score_offset": 0,
+      "successes": 0
+    },
+    {
+      "cases": [
+        {
+          "anytime": {
+            "mean": 29.49,
+            "p50": 27,
+            "p95_correct": 58,
+            "wrong_probability": "11042683668160447164675468839257268891392699325436089715940849960054601559207777888432762261694804549/94184448574932773836112706735439818016345610902676553595908330183769258702533992929170911743997599848935020992"
+          },
+          "cut": 112,
+          "economics": {
+            "acceptance_probability": 1.0,
+            "break_even_full_check_fee": 0.78916669,
+            "expected_net_by_check_fee": {
+              "1": -31.286871922,
+              "1/16": 107.834609554,
+              "1/64": 114.790683628
+            },
+            "paid_correct_at_budget": 0.99768853,
+            "paid_sample_capacity": 81,
+            "screen_affordable": true,
+            "screen_units": "3805/32",
+            "total_units": 148.396246909
+          },
+          "gain": true,
+          "h": 0,
+          "margin": "7495/64",
+          "max_name_query_cost_vs_all_disagreements": 0.976906815,
+          "max_type_I": 0.002484841,
+          "max_type_II": 0.001182279,
+          "mean_by_pool": {
+            "length": 48.235576339,
+            "naive": 1189.353673776,
+            "names": 29.489996909,
+            "outputs": 97.385571187
+          },
+          "pointwise_lower_p95_correct": 41,
+          "prior_net_bounds": [
+            "-7225/64",
+            "17479/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.999997376,
+            "naive": 0.019238816,
+            "names": 1.0,
+            "outputs": 0.957923404
+          },
+          "zero_error_min_cert": 113,
+          "zero_error_random_mean": 189.311688312
+        },
+        {
+          "anytime": {
+            "mean": 107.9134,
+            "p50": 110,
+            "p95_correct": 179,
+            "wrong_probability": "18453481079772178391162462769658518081979393528815495544250286564521853689719480368603841456199744258802679/2590072335810651280493099435224594995449504299823605223887479080053654614319684805552200072959933995845713077280"
+          },
+          "cut": 173,
+          "economics": {
+            "acceptance_probability": 0.999992875,
+            "break_even_full_check_fee": 0.247372667,
+            "expected_net_by_check_fee": {
+              "1": -170.710648853,
+              "1/16": 41.932748732,
+              "1/64": 52.564918611
+            },
+            "paid_correct_at_budget": 0.285282403,
+            "paid_sample_capacity": 81,
+            "screen_affordable": true,
+            "screen_units": "3805/32",
+            "total_units": 226.81962409
+          },
+          "gain": true,
+          "h": 1,
+          "margin": "3591/64",
+          "max_name_query_cost_vs_all_disagreements": 0.915494617,
+          "max_type_I": 0.001892134,
+          "max_type_II": 0.001868376,
+          "mean_by_pool": {
+            "length": 176.509472349,
+            "naive": 4352.227242378,
+            "names": 107.91337409,
+            "outputs": 356.365095833
+          },
+          "pointwise_lower_p95_correct": 133,
+          "prior_net_bounds": [
+            "-11129/64",
+            "13575/64"
+          ],
+          "prob_correct_by_budget": {
+            "length": 0.610651064,
+            "naive": 0.0001442,
+            "names": 0.987623403,
+            "outputs": 0.161023963
+          },
+          "zero_error_min_cert": 174,
+          "zero_error_random_mean": 291.506493506
+        }
+      ],
+      "delta": {
+        "break_even_h": "7495/3904",
+        "calls": 534,
+        "edges": -8351,
+        "false": 61,
+        "fixed_cost_64": -6215,
+        "hit": 20,
+        "hit_less_fixed_cost_64": 7495
+      },
+      "pair": [
+        "rewire1",
+        "drop1"
+      ],
+      "pools": {
+        "length": 632,
+        "naive": 15607,
+        "names": 386,
+        "outputs": 1277
+      },
+      "score_offset": -210,
+      "successes": 230
+    }
+  ],
+  "payment_authority": false,
+  "portfolio": {
+    "aggregate_counts": {
+      "length": 6494,
+      "names": 4611,
+      "outputs": 14847
+    },
+    "exact_checked_first_run": [
+      {
+        "count_interval": [
+          150,
+          199
+        ],
+        "observed": 119,
+        "stops": [
+          230,
+          16
+        ]
+      },
+      {
+        "count_interval": [
+          305,
+          606
+        ],
+        "observed": 47,
+        "stops": [
+          46,
+          80
+        ]
+      },
+      {
+        "count_interval": [
+          501,
+          535
+        ],
+        "observed": 472,
+        "stops": [
+          117,
+          703
+        ]
+      },
+      {
+        "count_interval": [
+          155,
+          436
+        ],
+        "observed": 22,
+        "stops": [
+          39,
+          7
+        ]
+      },
+      {
+        "count_interval": [
+          12,
+          405
+        ],
+        "observed": 3,
+        "stops": [
+          8,
+          0
+        ]
+      },
+      {
+        "count_interval": [
+          1074,
+          1134
+        ],
+        "observed": 456,
+        "stops": [
+          53,
+          470
+        ]
+      },
+      {
+        "count_interval": [
+          22,
+          133
+        ],
+        "observed": 9,
+        "stops": [
+          23,
+          23
+        ]
+      },
+      {
+        "count_interval": [
+          1,
+          1
+        ],
+        "observed": 1,
+        "stops": [
+          1,
+          1
+        ]
+      },
+      {
+        "count_interval": [
+          0,
+          0
+        ],
+        "observed": 0,
+        "stops": [
+          0,
+          0
+        ]
+      },
+      {
+        "count_interval": [
+          176,
+          335
+        ],
+        "observed": 38,
+        "stops": [
+          38,
+          55
+        ]
+      }
+    ],
+    "exact_no_sampling_hybrid_cost_at_1_32_and_1_8": "76041/32",
+    "mean_separate_reusing_prices": 1681.5126953125,
+    "mean_shared": 1207.43359375,
+    "replications": 1024,
+    "seed": 20655173,
+    "shared_p05_p50_p95": [
+      1036,
+      1221,
+      1344
+    ],
+    "shared_simulated_cost_at_1_32_and_1_8": "435383/256",
+    "simulated_any_sign_error": 1,
+    "simulated_errors": [
+      {
+        "false_gain": false,
+        "h": 1,
+        "n": 35,
+        "observed": 12,
+        "pair": [
+          "viable1.0",
+          "equal"
+        ],
+        "rep": 398,
+        "sequence_count_interval": [
+          87,
+          499
+        ],
+        "true_count": 516
+      }
+    ],
+    "unique_counts": {
+      "length": 2614,
+      "names": 1883,
+      "outputs": 5329
+    }
+  },
+  "scope": "fixed-public-symbolic-imitation-only",
+  "scores": {
+    "drop1": {
+      "calls": 5625,
+      "edges": 23996,
+      "false": 260,
+      "hit": 7920
+    },
+    "equal": {
+      "calls": 4786,
+      "edges": 46821,
+      "false": 174,
+      "hit": 7697
+    },
+    "extension1": {
+      "calls": 8089,
+      "edges": 46821,
+      "false": 231,
+      "hit": 7977
+    },
+    "gate_initial": {
+      "calls": 5151,
+      "edges": 20855,
+      "false": 264,
+      "hit": 7816
+    },
+    "gate_uncertain": {
+      "calls": 5632,
+      "edges": 21725,
+      "false": 191,
+      "hit": 7917
+    },
+    "gate_union": {
+      "calls": 7868,
+      "edges": 27913,
+      "false": 223,
+      "hit": 7952
+    },
+    "idle": {
+      "calls": 0,
+      "edges": 0,
+      "false": 0,
+      "hit": 7000
+    },
+    "pooled": {
+      "calls": 7612,
+      "edges": 15607,
+      "false": 283,
+      "hit": 7794
+    },
+    "rewire1": {
+      "calls": 6159,
+      "edges": 15645,
+      "false": 321,
+      "hit": 7940
+    },
+    "single": {
+      "calls": 5151,
+      "edges": 15607,
+      "false": 264,
+      "hit": 7816
+    },
+    "tree": {
+      "calls": 5367,
+      "edges": 16140,
+      "false": 264,
+      "hit": 7771
+    },
+    "viable1.0": {
+      "calls": 8085,
+      "edges": 46821,
+      "false": 231,
+      "hit": 7976
+    }
+  }
+}

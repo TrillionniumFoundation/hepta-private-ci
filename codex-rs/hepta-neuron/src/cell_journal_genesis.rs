@@ -33,7 +33,7 @@ impl JournalGenesis<TemporalTraceConfigV2> {
         let decoded = genesis.validate()?;
         let genesis_digest = genesis.identity();
         let header = header(&genesis.targets, genesis_digest)?;
-        let genesis_frame_anchor = next_anchor(&header, None, &genesis.payload)?;
+        let genesis_frame_anchor = next_anchor(&header, /*previous*/ None, &genesis.payload)?;
         let receipt = CellTemporalSplitReceiptV1 {
             genesis_digest,
             operation_id: decoded.operation_id,
@@ -100,6 +100,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
             genesis.targets,
             max_records,
             Some(bootstrap),
+            /*current*/ None,
         )
     }
 
@@ -171,7 +172,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         file.read_exact(&mut retained_anchor)
             .map_err(|_| CellExecutionError::OwnerUnavailable)?;
         if Digest32::of_bytes(&payload) != identity
-            || next_anchor(&expected_header, None, &payload)?
+            || next_anchor(&expected_header, /*previous*/ None, &payload)?
                 .checkpoint_digest
                 .as_array()
                 != &retained_anchor
@@ -190,6 +191,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
             genesis.targets,
             max_records,
             Some(bootstrap),
+            /*current*/ None,
         )
     }
 

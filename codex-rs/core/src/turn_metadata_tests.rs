@@ -1144,3 +1144,6 @@ async fn turn_metadata_state_git_enrichment_cancellation_is_retryable_and_errors
     .expect("failed git enrichment should complete");
     assert!(invalid_state.current_workspaces().is_empty());
 }
+
+#[path = "turn_metadata_websocket_tests.rs"]
+mod websocket_metadata;

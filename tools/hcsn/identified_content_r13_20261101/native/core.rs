@@ -38,7 +38,7 @@ pub fn probability_mass(p: &[f64]) -> Result<f64, Failure> {
         return Err(Failure::Domain);
     }
     let mass = compensated_sum(p.iter().copied());
-    if (mass - 1.0).abs() > MASS_TOLERANCE {
+    if !mass.is_finite() || (mass - 1.0).abs() > MASS_TOLERANCE {
         return Err(Failure::Normalization);
     }
     Ok(mass)
@@ -62,13 +62,11 @@ pub fn prepare(n: usize, q: &[f64]) -> Result<Uniformized, Failure> {
         {
             return Err(Failure::Generator);
         }
-        let outgoing = compensated_sum(row.iter().enumerate().filter_map(|(j, x)| {
-            if i == j {
-                None
-            } else {
-                Some(*x)
-            }
-        }));
+        let outgoing = compensated_sum(
+            row.iter()
+                .enumerate()
+                .filter_map(|(j, x)| if i == j { None } else { Some(*x) }),
+        );
         let scale = outgoing.max(-row[i]).max(f64::MIN_POSITIVE);
         if !outgoing.is_finite() || (outgoing + row[i]).abs() > 64.0 * f64::EPSILON * scale {
             return Err(Failure::Generator);
@@ -192,3 +190,7 @@ pub fn observe_row(prior: &[f64], likelihood: &[f64]) -> Result<Vec<f64>, Failur
     probability_mass(&posterior)?;
     Ok(posterior)
 }
+
+#[cfg(test)]
+#[path = "core_tests.rs"]
+mod tests;

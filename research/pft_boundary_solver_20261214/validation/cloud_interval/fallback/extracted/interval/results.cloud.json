@@ -1,0 +1,2086 @@
+{
+  "schema": "hepta-outward-interval-reward-jvp-v1",
+  "target": "Exact exponential action and JVP for fixed binary64 matrix inputs; total output error bounds include truncation and all observed kernel arithmetic discrepancy.",
+  "proof_scope": "Requires IEEE binary64 basic arithmetic within adjacent representable rounding neighbors and correct math.nextafter; no libm exp/log is used by the oracle.",
+  "source_sha256": {
+    "interval_oracle.py": "6195df84cf06af40431a90616939a5c5e3985603ccea0269e513b8cea355465c",
+    "qualify_interval.py": "2e5a11c0b58985df54bccce3a807210454251a957db59aba1750f7a154153f8f",
+    "reward_uniformization.py": "bead835830ee22a4ec34f69315d0027ae3058ab1fae31616f0a8eec02373bcaa",
+    "fixed_inputs.json": "148fca80940dce1140c8ce1e2672d41567d7bb961adbad6f71d7bce60dabb465"
+  },
+  "execution": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "mpmath": "1.3.0",
+    "float_radix": 2,
+    "float_mantissa_bits": 53,
+    "gradual_underflow_guard_passed": true,
+    "normal_min_half_hex": "0x0.8000000000000p-1022",
+    "smallest_subnormal_twice_hex": "0x0.0000000000002p-1022",
+    "total_seconds": 1.808317570999975
+  },
+  "criteria": {
+    "basic_interval_operations_exact_fraction_check": true,
+    "rational_exp_independent_refinement_contained": true,
+    "zero_denominator_rejected": true,
+    "seven_independent_fraction_polynomials_contained": true,
+    "all_reported_upper_conversions_are_outward": true,
+    "zero_time_total_bounds_are_zero": true,
+    "six_accurate_cases_total_bound_below_1e_8": true,
+    "nonrepresentable_scalar_truncation_only_gap_demonstrated": true,
+    "independent_high_precision_diagnostic_inside_enclosures": true
+  },
+  "passed": true,
+  "case_count": 7,
+  "primitive_checks": {
+    "basic_operations": [
+      {
+        "operation": "add",
+        "a": "0x1.999999999999ap-4",
+        "b": "0x1.999999999999ap-3",
+        "enclosure": [
+          "0x1.3333333333333p-2",
+          "0x1.3333333333335p-2"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.999999999999ap-4",
+        "b": "0x1.999999999999ap-3",
+        "enclosure": [
+          "-0x1.999999999999bp-4",
+          "-0x1.9999999999999p-4"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.999999999999ap-4",
+        "b": "0x1.999999999999ap-3",
+        "enclosure": [
+          "0x1.47ae147ae147bp-6",
+          "0x1.47ae147ae147dp-6"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.999999999999ap-4",
+        "b": "0x1.999999999999ap-3",
+        "enclosure": [
+          "0x1.fffffffffffffp-2",
+          "0x1.0000000000001p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x1.0000000000000p+0",
+        "b": "0x1.0000000000000p-53",
+        "enclosure": [
+          "0x1.fffffffffffffp-1",
+          "0x1.0000000000001p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.0000000000000p+0",
+        "b": "0x1.0000000000000p-53",
+        "enclosure": [
+          "0x1.ffffffffffffep-1",
+          "0x1.0000000000000p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.0000000000000p+0",
+        "b": "0x1.0000000000000p-53",
+        "enclosure": [
+          "0x1.0000000000000p-53",
+          "0x1.0000000000000p-53"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.0000000000000p+0",
+        "b": "0x1.0000000000000p-53",
+        "enclosure": [
+          "0x1.fffffffffffffp+52",
+          "0x1.0000000000001p+53"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x1.0000000000000p+0",
+        "b": "-0x1.0000000000001p+0",
+        "enclosure": [
+          "-0x1.0000000000001p-52",
+          "-0x1.fffffffffffffp-53"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.0000000000000p+0",
+        "b": "-0x1.0000000000001p+0",
+        "enclosure": [
+          "0x1.fffffffffffffp+0",
+          "0x1.0000000000001p+1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.0000000000000p+0",
+        "b": "-0x1.0000000000001p+0",
+        "enclosure": [
+          "-0x1.0000000000001p+0",
+          "-0x1.0000000000001p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.0000000000000p+0",
+        "b": "-0x1.0000000000001p+0",
+        "enclosure": [
+          "-0x1.fffffffffffffp-1",
+          "-0x1.ffffffffffffdp-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x0.0000000000001p-1022",
+        "b": "0x0.0000000000001p-1022",
+        "enclosure": [
+          "0x0.0000000000001p-1022",
+          "0x0.0000000000003p-1022"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x0.0000000000001p-1022",
+        "b": "0x0.0000000000001p-1022",
+        "enclosure": [
+          "-0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x0.0000000000001p-1022",
+        "b": "0x0.0000000000001p-1022",
+        "enclosure": [
+          "-0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x0.0000000000001p-1022",
+        "b": "0x0.0000000000001p-1022",
+        "enclosure": [
+          "0x1.fffffffffffffp-1",
+          "0x1.0000000000001p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x1.0000000000000p-1022",
+        "b": "0x1.0000000000000p-1",
+        "enclosure": [
+          "0x1.fffffffffffffp-2",
+          "0x1.0000000000001p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.0000000000000p-1022",
+        "b": "0x1.0000000000000p-1",
+        "enclosure": [
+          "-0x1.0000000000001p-1",
+          "-0x1.fffffffffffffp-2"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.0000000000000p-1022",
+        "b": "0x1.0000000000000p-1",
+        "enclosure": [
+          "0x0.7ffffffffffffp-1022",
+          "0x0.8000000000001p-1022"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.0000000000000p-1022",
+        "b": "0x1.0000000000000p-1",
+        "enclosure": [
+          "0x1.fffffffffffffp-1022",
+          "0x1.0000000000001p-1021"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x1.a2fe76a3f9475p-499",
+        "b": "0x1.a2fe76a3f9475p-499",
+        "enclosure": [
+          "0x1.a2fe76a3f9474p-498",
+          "0x1.a2fe76a3f9476p-498"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.a2fe76a3f9475p-499",
+        "b": "0x1.a2fe76a3f9475p-499",
+        "enclosure": [
+          "-0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.a2fe76a3f9475p-499",
+        "b": "0x1.a2fe76a3f9475p-499",
+        "enclosure": [
+          "0x1.56e1fc2f8f358p-997",
+          "0x1.56e1fc2f8f35ap-997"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.a2fe76a3f9475p-499",
+        "b": "0x1.a2fe76a3f9475p-499",
+        "enclosure": [
+          "0x1.fffffffffffffp-1",
+          "0x1.0000000000001p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "-0x1.4000000000000p+1",
+        "b": "0x1.a000000000000p+1",
+        "enclosure": [
+          "0x1.7ffffffffffffp-1",
+          "0x1.8000000000001p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "-0x1.4000000000000p+1",
+        "b": "0x1.a000000000000p+1",
+        "enclosure": [
+          "-0x1.7000000000001p+2",
+          "-0x1.6ffffffffffffp+2"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "-0x1.4000000000000p+1",
+        "b": "0x1.a000000000000p+1",
+        "enclosure": [
+          "-0x1.0400000000001p+3",
+          "-0x1.03fffffffffffp+3"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "-0x1.4000000000000p+1",
+        "b": "0x1.a000000000000p+1",
+        "enclosure": [
+          "-0x1.89d89d89d89dap-1",
+          "-0x1.89d89d89d89d8p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "a": "0x1.0000000000000p+52",
+        "b": "0x1.0000000000000p+0",
+        "enclosure": [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000002p+52"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "a": "0x1.0000000000000p+52",
+        "b": "0x1.0000000000000p+0",
+        "enclosure": [
+          "0x1.ffffffffffffdp+51",
+          "0x1.fffffffffffffp+51"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "a": "0x1.0000000000000p+52",
+        "b": "0x1.0000000000000p+0",
+        "enclosure": [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000000p+52"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "a": "0x1.0000000000000p+52",
+        "b": "0x1.0000000000000p+0",
+        "enclosure": [
+          "0x1.fffffffffffffp+51",
+          "0x1.0000000000001p+52"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "interval_inputs": [
+          [
+            "-0x1.999999999999ap-3",
+            "0x1.3333333333333p-2"
+          ],
+          [
+            "0x1.999999999999ap-2",
+            "0x1.3333333333333p+0"
+          ]
+        ],
+        "enclosure": [
+          "0x1.9999999999999p-3",
+          "0x1.8000000000001p+0"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "interval_inputs": [
+          [
+            "-0x1.999999999999ap-3",
+            "0x1.3333333333333p-2"
+          ],
+          [
+            "0x1.999999999999ap-2",
+            "0x1.3333333333333p+0"
+          ]
+        ],
+        "enclosure": [
+          "-0x1.6666666666667p+0",
+          "-0x1.999999999999bp-4"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "interval_inputs": [
+          [
+            "-0x1.999999999999ap-3",
+            "0x1.3333333333333p-2"
+          ],
+          [
+            "0x1.999999999999ap-2",
+            "0x1.3333333333333p+0"
+          ]
+        ],
+        "enclosure": [
+          "-0x1.eb851eb851eb9p-3",
+          "0x1.70a3d70a3d70bp-2"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "interval_inputs": [
+          [
+            "-0x1.999999999999ap-3",
+            "0x1.3333333333333p-2"
+          ],
+          [
+            "0x1.999999999999ap-2",
+            "0x1.3333333333333p+0"
+          ]
+        ],
+        "enclosure": [
+          "-0x1.0000000000001p-1",
+          "0x1.8000000000000p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "add",
+        "interval_inputs": [
+          [
+            "-0x1.0000000000000p+1",
+            "-0x1.0000000000000p-1"
+          ],
+          [
+            "-0x1.3333333333333p-2",
+            "-0x1.999999999999ap-4"
+          ]
+        ],
+        "enclosure": [
+          "-0x1.2666666666667p+1",
+          "-0x1.3333333333332p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "subtract",
+        "interval_inputs": [
+          [
+            "-0x1.0000000000000p+1",
+            "-0x1.0000000000000p-1"
+          ],
+          [
+            "-0x1.3333333333333p-2",
+            "-0x1.999999999999ap-4"
+          ]
+        ],
+        "enclosure": [
+          "-0x1.e666666666667p+0",
+          "-0x1.9999999999999p-3"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "multiply",
+        "interval_inputs": [
+          [
+            "-0x1.0000000000000p+1",
+            "-0x1.0000000000000p-1"
+          ],
+          [
+            "-0x1.3333333333333p-2",
+            "-0x1.999999999999ap-4"
+          ]
+        ],
+        "enclosure": [
+          "0x1.9999999999999p-5",
+          "0x1.3333333333334p-1"
+        ],
+        "contains_exact_fraction": true
+      },
+      {
+        "operation": "divide",
+        "interval_inputs": [
+          [
+            "-0x1.0000000000000p+1",
+            "-0x1.0000000000000p-1"
+          ],
+          [
+            "-0x1.3333333333333p-2",
+            "-0x1.999999999999ap-4"
+          ]
+        ],
+        "enclosure": [
+          "0x1.aaaaaaaaaaaaap+0",
+          "0x1.4000000000001p+4"
+        ],
+        "contains_exact_fraction": true
+      }
+    ],
+    "operation_count": 40,
+    "all_basic_operations_contain_exact_fraction": true,
+    "rational_exponential_checks": [
+      {
+        "argument": "0",
+        "independent_rational_interval_is_contained": true
+      },
+      {
+        "argument": "1",
+        "independent_rational_interval_is_contained": true
+      },
+      {
+        "argument": "15/4",
+        "independent_rational_interval_is_contained": true
+      },
+      {
+        "argument": "16",
+        "independent_rational_interval_is_contained": true
+      },
+      {
+        "argument": "32",
+        "independent_rational_interval_is_contained": true
+      },
+      {
+        "argument": "128",
+        "independent_rational_interval_is_contained": true
+      }
+    ],
+    "all_rational_exponential_checks_pass": true,
+    "zero_crossing_denominator_rejected": true
+  },
+  "cases": [
+    {
+      "name": "hcsn_signed_10_state",
+      "category": "source-formula operator, signed mark, event and active reward",
+      "plan": {
+        "rate": 15.0,
+        "duration": 0.25,
+        "order": 32,
+        "substeps": 1
+      },
+      "dimension": 10,
+      "reward_channels": 2,
+      "source_input_sha256": "21e3beacfecb6195f0514b648ab0614dc9046106e7071ccfff216ca77f1d97cf",
+      "kernel_value_hex": [
+        "-0x1.428e98df258aap-6",
+        "-0x1.90d235fd50728p-4",
+        "-0x1.fb1f8b168c345p-3",
+        "-0x1.9e238f09a0856p-3",
+        "-0x1.c3832a37995c8p-5",
+        "-0x1.37230adf8b400p-7",
+        "-0x1.84bd797ef02c5p-9",
+        "-0x1.dcc728fd915c7p-10",
+        "-0x1.06da4f676e55fp-10",
+        "0x0.0p+0",
+        "-0x1.b3cc483571735p-8",
+        "-0x1.45aab649b90f2p-3"
+      ],
+      "kernel_direction_hex": [
+        "0x1.e72ef1aba8479p-8",
+        "0x1.9dfa20b6ca867p-6",
+        "0x1.e1ee2d6add9e5p-6",
+        "-0x1.a5a3c84384486p-6",
+        "-0x1.528e72b0c7f21p-7",
+        "-0x1.0d67f9916771dp-9",
+        "0x1.618e25febf156p-10",
+        "0x1.bc81c0194531ep-11",
+        "0x1.f3c84bd3a4c7cp-12",
+        "0x0.0p+0",
+        "0x1.955a932296057p-9",
+        "0x1.a78a386916a20p-8"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "-0x1.428e98df258d9p-6",
+          "-0x1.428e98df25875p-6"
+        ],
+        [
+          "-0x1.90d235fd5075bp-4",
+          "-0x1.90d235fd506eep-4"
+        ],
+        [
+          "-0x1.fb1f8b168c37bp-3",
+          "-0x1.fb1f8b168c30ap-3"
+        ],
+        [
+          "-0x1.9e238f09a088bp-3",
+          "-0x1.9e238f09a0823p-3"
+        ],
+        [
+          "-0x1.c3832a37995ffp-5",
+          "-0x1.c3832a379958dp-5"
+        ],
+        [
+          "-0x1.37230adf8b430p-7",
+          "-0x1.37230adf8b3ccp-7"
+        ],
+        [
+          "-0x1.84bd797ef02fap-9",
+          "-0x1.84bd797ef0289p-9"
+        ],
+        [
+          "-0x1.dcc728fd91600p-10",
+          "-0x1.dcc728fd91586p-10"
+        ],
+        [
+          "-0x1.06da4f676e58bp-10",
+          "-0x1.06da4f676e532p-10"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "-0x1.b3cc48357176fp-8",
+          "-0x1.b3cc4835716f3p-8"
+        ],
+        [
+          "-0x1.45aab649b9124p-3",
+          "-0x1.45aab649b90c1p-3"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x1.e72ef1aba8431p-8",
+          "0x1.e72ef1aba84bdp-8"
+        ],
+        [
+          "0x1.9dfa20b6ca826p-6",
+          "0x1.9dfa20b6ca8a2p-6"
+        ],
+        [
+          "0x1.e1ee2d6add99cp-6",
+          "0x1.e1ee2d6adda2cp-6"
+        ],
+        [
+          "-0x1.a5a3c843844c3p-6",
+          "-0x1.a5a3c84384445p-6"
+        ],
+        [
+          "-0x1.528e72b0c7f57p-7",
+          "-0x1.528e72b0c7ee4p-7"
+        ],
+        [
+          "-0x1.0d67f9916774dp-9",
+          "-0x1.0d67f991676e9p-9"
+        ],
+        [
+          "0x1.618e25febf11ap-10",
+          "0x1.618e25febf18cp-10"
+        ],
+        [
+          "0x1.bc81c019452dcp-11",
+          "0x1.bc81c0194535dp-11"
+        ],
+        [
+          "0x1.f3c84bd3a4c36p-12",
+          "0x1.f3c84bd3a4cbep-12"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.955a932296013p-9",
+          "0x1.955a932296093p-9"
+        ],
+        [
+          "0x1.a78a3869169b3p-8",
+          "0x1.a78a386916a87p-8"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "-0x1.428e98df258dap-6",
+          "-0x1.428e98df25874p-6"
+        ],
+        [
+          "-0x1.90d235fd5075cp-4",
+          "-0x1.90d235fd506edp-4"
+        ],
+        [
+          "-0x1.fb1f8b168c37cp-3",
+          "-0x1.fb1f8b168c309p-3"
+        ],
+        [
+          "-0x1.9e238f09a088cp-3",
+          "-0x1.9e238f09a0822p-3"
+        ],
+        [
+          "-0x1.c3832a3799600p-5",
+          "-0x1.c3832a379958cp-5"
+        ],
+        [
+          "-0x1.37230adf8b431p-7",
+          "-0x1.37230adf8b3cbp-7"
+        ],
+        [
+          "-0x1.84bd797ef02fbp-9",
+          "-0x1.84bd797ef0288p-9"
+        ],
+        [
+          "-0x1.dcc728fd91601p-10",
+          "-0x1.dcc728fd91585p-10"
+        ],
+        [
+          "-0x1.06da4f676e58cp-10",
+          "-0x1.06da4f676e531p-10"
+        ],
+        [
+          "-0x1.4182f1b66a077p-66",
+          "0x1.4182f1b66a077p-66"
+        ],
+        [
+          "-0x1.b3cc483571770p-8",
+          "-0x1.b3cc4835716f2p-8"
+        ],
+        [
+          "-0x1.45aab649b9125p-3",
+          "-0x1.45aab649b90c0p-3"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x1.e72ef1aba8430p-8",
+          "0x1.e72ef1aba84bep-8"
+        ],
+        [
+          "0x1.9dfa20b6ca825p-6",
+          "0x1.9dfa20b6ca8a3p-6"
+        ],
+        [
+          "0x1.e1ee2d6add99bp-6",
+          "0x1.e1ee2d6adda2dp-6"
+        ],
+        [
+          "-0x1.a5a3c843844c4p-6",
+          "-0x1.a5a3c84384444p-6"
+        ],
+        [
+          "-0x1.528e72b0c7f58p-7",
+          "-0x1.528e72b0c7ee3p-7"
+        ],
+        [
+          "-0x1.0d67f9916774ep-9",
+          "-0x1.0d67f991676e8p-9"
+        ],
+        [
+          "0x1.618e25febf119p-10",
+          "0x1.618e25febf18dp-10"
+        ],
+        [
+          "0x1.bc81c019452dap-11",
+          "0x1.bc81c0194535fp-11"
+        ],
+        [
+          "0x1.f3c84bd3a4c33p-12",
+          "0x1.f3c84bd3a4cc1p-12"
+        ],
+        [
+          "-0x1.493a9c43cacd9p-63",
+          "0x1.493a9c43cacd9p-63"
+        ],
+        [
+          "0x1.955a932296011p-9",
+          "0x1.955a932296095p-9"
+        ],
+        [
+          "0x1.a78a3869169b2p-8",
+          "0x1.a78a386916a88p-8"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 1.7020677128044656e-20,
+          "binary64_upper_hex": "0x1.4182f1b66a077p-66",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10695,
+          "rational_denominator_bits": 10761
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.394338826120758e-19,
+          "binary64_upper_hex": "0x1.493a9c43cacd9p-63",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10757,
+          "rational_denominator_bits": 10819
+        },
+        "reward_linf": {
+          "binary64_upper": 1.2487636567529296e-19,
+          "binary64_upper_hex": "0x1.26db21a0f4d70p-63",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10739,
+          "rational_denominator_bits": 10802
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 5.196069262706534e-19,
+          "binary64_upper_hex": "0x1.32b8c755c37a7p-61",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10811,
+          "rational_denominator_bits": 10872
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 4.646890511272872e-15,
+          "binary64_upper_hex": "0x1.4ed8000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 14,
+          "rational_denominator_bits": 62
+        },
+        "state_direction_l1": {
+          "binary64_upper": 9.190781816159621e-16,
+          "binary64_upper_hex": "0x1.08e8000000000p-50",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 14,
+          "rational_denominator_bits": 64
+        },
+        "reward_linf": {
+          "binary64_upper": 1.3877787807814457e-15,
+          "binary64_upper_hex": "0x1.9000000000000p-50",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 55
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 9.454242944073599e-17,
+          "binary64_upper_hex": "0x1.b400000000000p-54",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 7,
+          "rational_denominator_bits": 61
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 4.64690753195e-15,
+          "binary64_upper_hex": "0x1.4ed85060bc6dap-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10713,
+          "rational_denominator_bits": 10761
+        },
+        "state_direction_l1": {
+          "binary64_upper": 9.192176154985743e-16,
+          "binary64_upper_hex": "0x1.08f249d4e21e6p-50",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10769,
+          "rational_denominator_bits": 10819
+        },
+        "reward_linf": {
+          "binary64_upper": 1.387903657147121e-15,
+          "binary64_upper_hex": "0x1.900936d90d07bp-50",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10752,
+          "rational_denominator_bits": 10802
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 9.506203636700665e-17,
+          "binary64_upper_hex": "0x1.b665718eab870p-54",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 10818,
+          "rational_denominator_bits": 10872
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "1.340054662283376399831686710795346093406e-16",
+        "state_direction_l1": "1.443767019746292384629501828016140296689e-17",
+        "reward_linf": "3.267563951291581801566263402347508254608e-17",
+        "reward_direction_linf": "1.864528545399449575310043308904390153867e-18"
+      },
+      "exact_scalar_check": {},
+      "seconds": {
+        "outward_oracle": 0.07556379099997912,
+        "one_kernel_call": 0.0033293569999841566,
+        "independent_fraction_polynomial": 0.0708142530000373,
+        "mpmath_diagnostic": 0.9093516529999874
+      }
+    },
+    {
+      "name": "sharp_scalar_roundoff",
+      "category": "sharp scalar with negligible series truncation",
+      "plan": {
+        "rate": 1.0,
+        "duration": 1.0,
+        "order": 32,
+        "substeps": 1
+      },
+      "dimension": 1,
+      "reward_channels": 1,
+      "source_input_sha256": "60222f5bb0db06881a4118cdc9b583e851a32da1d3ea0fbca88fa4c859e9502a",
+      "kernel_value_hex": [
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "kernel_direction_hex": [
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p-1"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffdcp-1",
+          "0x1.0000000000019p+0"
+        ],
+        [
+          "0x1.fffffffffffdbp-1",
+          "0x1.0000000000019p+0"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x1.fffffffffffdbp-1",
+          "0x1.0000000000019p+0"
+        ],
+        [
+          "0x1.fffffffffffdbp-2",
+          "0x1.000000000001ap-1"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffdbp-1",
+          "0x1.000000000001ap+0"
+        ],
+        [
+          "0x1.fffffffffffdap-1",
+          "0x1.000000000001ap+0"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x1.fffffffffffdap-1",
+          "0x1.000000000001ap+0"
+        ],
+        [
+          "0x1.fffffffffffdap-2",
+          "0x1.000000000001bp-1"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 4.3648915012318725e-38,
+          "binary64_upper_hex": "0x1.db4b6a9ec7147p-125",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 388,
+          "rational_denominator_bits": 512
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.4417345421413977e-36,
+          "binary64_upper_hex": "0x1.ea98caab102c2p-120",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 393,
+          "rational_denominator_bits": 512
+        },
+        "reward_linf": {
+          "binary64_upper": 1.4417345421413977e-36,
+          "binary64_upper_hex": "0x1.ea98caab102c2p-120",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 393,
+          "rational_denominator_bits": 512
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 2.3090237305135963e-35,
+          "binary64_upper_hex": "0x1.eb1335ab7274ep-116",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 398,
+          "rational_denominator_bits": 513
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 5.551115123125783e-15,
+          "binary64_upper_hex": "0x1.9000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "state_direction_l1": {
+          "binary64_upper": 5.551115123125783e-15,
+          "binary64_upper_hex": "0x1.9000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "reward_linf": {
+          "binary64_upper": 5.551115123125783e-15,
+          "binary64_upper_hex": "0x1.9000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 2.886579864025407e-15,
+          "binary64_upper_hex": "0x1.a000000000000p-49",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 4,
+          "rational_denominator_bits": 53
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 5.5511151231257835e-15,
+          "binary64_upper_hex": "0x1.9000000000001p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        },
+        "state_direction_l1": {
+          "binary64_upper": 5.5511151231257835e-15,
+          "binary64_upper_hex": "0x1.9000000000001p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        },
+        "reward_linf": {
+          "binary64_upper": 5.5511151231257835e-15,
+          "binary64_upper_hex": "0x1.9000000000001p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 2.8865798640254074e-15,
+          "binary64_upper_hex": "0x1.a000000000001p-49",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "0.0",
+        "state_direction_l1": "0.0",
+        "reward_linf": "0.0",
+        "reward_direction_linf": "0.0"
+      },
+      "exact_scalar_check": {
+        "actual_errors_exact": {
+          "state_l1": "0",
+          "state_direction_l1": "0",
+          "reward_linf": "0",
+          "reward_direction_linf": "0"
+        },
+        "exact_reward_direction_target": "1/2",
+        "reward_direction_target_not_binary64": false,
+        "truncation_only_bound_misses_observed_error": false,
+        "total_bounds_cover_exact_errors": true
+      },
+      "seconds": {
+        "outward_oracle": 0.005704987999990863,
+        "one_kernel_call": 0.0010391370000206734,
+        "independent_fraction_polynomial": 0.003521791000025587,
+        "mpmath_diagnostic": 0.0022655109999618617
+      }
+    },
+    {
+      "name": "sharp_scalar_raw_substeps",
+      "category": "raw repeated augmentation",
+      "plan": {
+        "rate": 1.0,
+        "duration": 2.0,
+        "order": 20,
+        "substeps": 2
+      },
+      "dimension": 1,
+      "reward_channels": 1,
+      "source_input_sha256": "b07e4572766016b6ca02be6330d4be8ddbc703488fb0490402f97c9ca431fb91",
+      "kernel_value_hex": [
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+1"
+      ],
+      "kernel_direction_hex": [
+        "0x1.0000000000000p+1",
+        "0x1.0000000000000p+1"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffd1p-1",
+          "0x1.000000000001bp+0"
+        ],
+        [
+          "0x1.fffffffffffcep+0",
+          "0x1.000000000001bp+1"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x1.fffffffffffcep+0",
+          "0x1.000000000001bp+1"
+        ],
+        [
+          "0x1.fffffffffffccp+0",
+          "0x1.000000000001bp+1"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffd0p-1",
+          "0x1.000000000001cp+0"
+        ],
+        [
+          "0x1.fffffffffffcdp+0",
+          "0x1.000000000001cp+1"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x1.fffffffffffcdp+0",
+          "0x1.000000000001cp+1"
+        ],
+        [
+          "0x1.fffffffffffcbp+0",
+          "0x1.000000000001cp+1"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 1.508525015441056e-20,
+          "binary64_upper_hex": "0x1.1cf3cb2b3537ep-66",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 957,
+          "rational_denominator_bits": 1023
+        },
+        "state_direction_l1": {
+          "binary64_upper": 3.325907703690632e-19,
+          "binary64_upper_hex": "0x1.88a7647562d94p-62",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 962,
+          "rational_denominator_bits": 1023
+        },
+        "reward_linf": {
+          "binary64_upper": 3.325907703690632e-19,
+          "binary64_upper_hex": "0x1.88a7647562d94p-62",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 962,
+          "rational_denominator_bits": 1023
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 3.508003606001605e-18,
+          "binary64_upper_hex": "0x1.02d85089d3ae9p-58",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 965,
+          "rational_denominator_bits": 1023
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 5.995204332975845e-15,
+          "binary64_upper_hex": "0x1.b000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.199040866595169e-14,
+          "binary64_upper_hex": "0x1.b000000000000p-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 52
+        },
+        "reward_linf": {
+          "binary64_upper": 1.199040866595169e-14,
+          "binary64_upper_hex": "0x1.b000000000000p-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 52
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 1.199040866595169e-14,
+          "binary64_upper_hex": "0x1.b000000000000p-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 52
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 5.995219418226e-15,
+          "binary64_upper_hex": "0x1.b000473cf2cadp-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1028,
+          "rational_denominator_bits": 1075
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.199074125672206e-14,
+          "binary64_upper_hex": "0x1.b003114ec8eadp-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1028,
+          "rational_denominator_bits": 1074
+        },
+        "reward_linf": {
+          "binary64_upper": 1.199074125672206e-14,
+          "binary64_upper_hex": "0x1.b003114ec8eadp-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1028,
+          "rational_denominator_bits": 1074
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 1.1993916669557693e-14,
+          "binary64_upper_hex": "0x1.b0205b0a113a8p-47",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1028,
+          "rational_denominator_bits": 1074
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "0.0",
+        "state_direction_l1": "0.0",
+        "reward_linf": "0.0",
+        "reward_direction_linf": "0.0"
+      },
+      "exact_scalar_check": {},
+      "seconds": {
+        "outward_oracle": 0.006563460999984727,
+        "one_kernel_call": 0.0011961580000274807,
+        "independent_fraction_polynomial": 0.0037935720000064066,
+        "mpmath_diagnostic": 0.0023317749999591797
+      }
+    },
+    {
+      "name": "zero_time_hcsn",
+      "category": "zero-time exact identity",
+      "plan": {
+        "rate": 15.0,
+        "duration": 0.0,
+        "order": 0,
+        "substeps": 1
+      },
+      "dimension": 10,
+      "reward_channels": 2,
+      "source_input_sha256": "b4235409b8928f04b6fd819986caf32afea297492bb5099c426e616b273c9135",
+      "kernel_value_hex": [
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "-0x1.6ba23f42ac7c8p-2",
+        "-0x1.21735ee402bb5p-2",
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "kernel_direction_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.735ee402bb0d0p-4",
+        "-0x1.0624dd2f1a9fcp-4",
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "-0x1.6ba23f42ac7c8p-2",
+          "-0x1.6ba23f42ac7c8p-2"
+        ],
+        [
+          "-0x1.21735ee402bb5p-2",
+          "-0x1.21735ee402bb5p-2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.735ee402bb0d0p-4",
+          "0x1.735ee402bb0d0p-4"
+        ],
+        [
+          "-0x1.0624dd2f1a9fcp-4",
+          "-0x1.0624dd2f1a9fcp-4"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "-0x1.6ba23f42ac7c8p-2",
+          "-0x1.6ba23f42ac7c8p-2"
+        ],
+        [
+          "-0x1.21735ee402bb5p-2",
+          "-0x1.21735ee402bb5p-2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.735ee402bb0d0p-4",
+          "0x1.735ee402bb0d0p-4"
+        ],
+        [
+          "-0x1.0624dd2f1a9fcp-4",
+          "-0x1.0624dd2f1a9fcp-4"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "0.0",
+        "state_direction_l1": "0.0",
+        "reward_linf": "0.0",
+        "reward_direction_linf": "0.0"
+      },
+      "exact_scalar_check": {},
+      "seconds": {
+        "outward_oracle": 0.0035754890000134765,
+        "one_kernel_call": 0.00029620200001545527,
+        "independent_fraction_polynomial": 0.000817421999954604,
+        "mpmath_diagnostic": 0.15442615599999954
+      }
+    },
+    {
+      "name": "zero_order_scalar",
+      "category": "N=0 deliberately inaccurate finite action",
+      "plan": {
+        "rate": 1.0,
+        "duration": 1.0,
+        "order": 0,
+        "substeps": 1
+      },
+      "dimension": 1,
+      "reward_channels": 1,
+      "source_input_sha256": "d0aa442b885b805a3b893eb333677d06d453899e7ec640429a92a5cc5203f1ad",
+      "kernel_value_hex": [
+        "0x1.78b56362cef38p-2",
+        "0x0.0p+0"
+      ],
+      "kernel_direction_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x1.78b56362cef37p-2",
+          "0x1.78b56362cef38p-2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "-0x1.0e95393a62192p-2",
+          "0x1.0000000000001p+0"
+        ],
+        [
+          "-0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "-0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "-0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 0.6321205588285578,
+          "binary64_upper_hex": "0x1.43a54e4e98865p-1",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 511,
+          "rational_denominator_bits": 512
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.0,
+          "binary64_upper_hex": "0x1.0000000000000p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 1.0,
+          "binary64_upper_hex": "0x1.0000000000000p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.5,
+          "binary64_upper_hex": "0x1.0000000000000p-1",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 2
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 5.551115123125783e-17,
+          "binary64_upper_hex": "0x1.0000000000000p-54",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 55
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 0.6321205588285578,
+          "binary64_upper_hex": "0x1.43a54e4e98865p-1",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 565,
+          "rational_denominator_bits": 566
+        },
+        "state_direction_l1": {
+          "binary64_upper": 1.0,
+          "binary64_upper_hex": "0x1.0000000000000p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 1.0,
+          "binary64_upper_hex": "0x1.0000000000000p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 0.5,
+          "binary64_upper_hex": "0x1.0000000000000p-1",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 1,
+          "rational_denominator_bits": 2
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "0.6321205588285576659757225570501759648323",
+        "state_direction_l1": "1.0",
+        "reward_linf": "1.0",
+        "reward_direction_linf": "0.5"
+      },
+      "exact_scalar_check": {},
+      "seconds": {
+        "outward_oracle": 0.0019950340000036704,
+        "one_kernel_call": 0.00036288199999034987,
+        "independent_fraction_polynomial": 0.002173282000001109,
+        "mpmath_diagnostic": 0.002261480000015581
+      }
+    },
+    {
+      "name": "zero_reward_nonzero_direction",
+      "category": "R=0 does not imply dR=0",
+      "plan": {
+        "rate": 1.0,
+        "duration": 1.0,
+        "order": 24,
+        "substeps": 1
+      },
+      "dimension": 1,
+      "reward_channels": 1,
+      "source_input_sha256": "e09281f97e07a779a553c58148f1edbb7f1dabe919a83770930e279bc5226471",
+      "kernel_value_hex": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0"
+      ],
+      "kernel_direction_hex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffe4p-1",
+          "0x1.0000000000011p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.fffffffffffe3p-1",
+          "0x1.0000000000011p+0"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffe3p-1",
+          "0x1.0000000000012p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.fffffffffffe2p-1",
+          "0x1.0000000000012p+0"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 2.4664231717319416e-26,
+          "binary64_upper_hex": "0x1.e88683374bfbcp-86",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 427,
+          "rational_denominator_bits": 512
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 6.175893486871773e-25,
+          "binary64_upper_hex": "0x1.7e44f0461b22fp-81",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 431,
+          "rational_denominator_bits": 512
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 3.774758283725532e-15,
+          "binary64_upper_hex": "0x1.1000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 3.774758283725532e-15,
+          "binary64_upper_hex": "0x1.1000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 3.774758283750197e-15,
+          "binary64_upper_hex": "0x1.1000000007a22p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        },
+        "state_direction_l1": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_linf": {
+          "binary64_upper": 0.0,
+          "binary64_upper_hex": "0x0.0p+0",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 0,
+          "rational_denominator_bits": 1
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 3.774758284343122e-15,
+          "binary64_upper_hex": "0x1.10000000bf228p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 516,
+          "rational_denominator_bits": 564
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "0.0",
+        "state_direction_l1": "0.0",
+        "reward_linf": "0.0",
+        "reward_direction_linf": "0.0"
+      },
+      "exact_scalar_check": {},
+      "seconds": {
+        "outward_oracle": 0.0049860520000493125,
+        "one_kernel_call": 0.0009995230000185984,
+        "independent_fraction_polynomial": 0.0028255349999994905,
+        "mpmath_diagnostic": 0.0018624500000328226
+      }
+    },
+    {
+      "name": "sharp_scalar_nonrepresentable_target",
+      "category": "t=0.1 binary64 gives an exactly rational t^2/2 not representable in binary64",
+      "plan": {
+        "rate": 1.0,
+        "duration": 0.1,
+        "order": 32,
+        "substeps": 1
+      },
+      "dimension": 1,
+      "reward_channels": 1,
+      "source_input_sha256": "09446b567bd67ef72011081e5dc47cebe77107791cb29861cff345eeca052ad0",
+      "kernel_value_hex": [
+        "0x1.ffffffffffffep-1",
+        "0x1.999999999999ap-4"
+      ],
+      "kernel_direction_hex": [
+        "0x1.999999999999ap-4",
+        "0x1.47ae147ae147cp-8"
+      ],
+      "finite_polynomial_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffdep-1",
+          "0x1.000000000001cp+0"
+        ],
+        [
+          "0x1.9999999999978p-4",
+          "0x1.99999999999bdp-4"
+        ]
+      ],
+      "finite_polynomial_direction_enclosures_hex": [
+        [
+          "0x1.9999999999978p-4",
+          "0x1.99999999999bdp-4"
+        ],
+        [
+          "0x1.47ae147ae1459p-8",
+          "0x1.47ae147ae149ep-8"
+        ]
+      ],
+      "exact_action_value_enclosures_hex": [
+        [
+          "0x1.fffffffffffddp-1",
+          "0x1.000000000001dp+0"
+        ],
+        [
+          "0x1.9999999999977p-4",
+          "0x1.99999999999bep-4"
+        ]
+      ],
+      "exact_action_direction_enclosures_hex": [
+        [
+          "0x1.9999999999977p-4",
+          "0x1.99999999999bep-4"
+        ],
+        [
+          "0x1.47ae147ae1458p-8",
+          "0x1.47ae147ae149fp-8"
+        ]
+      ],
+      "truncation_bounds": {
+        "state_l1": {
+          "binary64_upper": 1.0451147467505704e-70,
+          "binary64_upper_hex": "0x1.714fc400f8bcdp-233",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5574,
+          "rational_denominator_bits": 5807
+        },
+        "state_direction_l1": {
+          "binary64_upper": 3.4491869056180096e-69,
+          "binary64_upper_hex": "0x1.7ce2f8df8b46dp-228",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5634,
+          "rational_denominator_bits": 5862
+        },
+        "reward_linf": {
+          "binary64_upper": 3.4491869056180096e-69,
+          "binary64_upper_hex": "0x1.7ce2f8df8b46dp-228",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5634,
+          "rational_denominator_bits": 5862
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 5.519223147568897e-68,
+          "binary64_upper_hex": "0x1.7cec3b703d55bp-224",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5694,
+          "rational_denominator_bits": 5918
+        }
+      },
+      "polynomial_discrepancy_bounds": {
+        "state_l1": {
+          "binary64_upper": 6.439293542825908e-15,
+          "binary64_upper_hex": "0x1.d000000000000p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5,
+          "rational_denominator_bits": 53
+        },
+        "state_direction_l1": {
+          "binary64_upper": 4.85722573273506e-16,
+          "binary64_upper_hex": "0x1.1800000000000p-51",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 6,
+          "rational_denominator_bits": 57
+        },
+        "reward_linf": {
+          "binary64_upper": 4.85722573273506e-16,
+          "binary64_upper_hex": "0x1.1800000000000p-51",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 6,
+          "rational_denominator_bits": 57
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 3.0357660829594124e-17,
+          "binary64_upper_hex": "0x1.1800000000000p-55",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 6,
+          "rational_denominator_bits": 61
+        }
+      },
+      "actual_total_error_bounds": {
+        "state_l1": {
+          "binary64_upper": 6.439293542825909e-15,
+          "binary64_upper_hex": "0x1.d000000000001p-48",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5811,
+          "rational_denominator_bits": 5859
+        },
+        "state_direction_l1": {
+          "binary64_upper": 4.857225732735061e-16,
+          "binary64_upper_hex": "0x1.1800000000001p-51",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5812,
+          "rational_denominator_bits": 5863
+        },
+        "reward_linf": {
+          "binary64_upper": 4.857225732735061e-16,
+          "binary64_upper_hex": "0x1.1800000000001p-51",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5812,
+          "rational_denominator_bits": 5863
+        },
+        "reward_direction_linf": {
+          "binary64_upper": 3.035766082959413e-17,
+          "binary64_upper_hex": "0x1.1800000000001p-55",
+          "rounded_outward_checked_exactly": true,
+          "rational_numerator_bits": 5863,
+          "rational_denominator_bits": 5918
+        }
+      },
+      "independent_fraction_polynomial_contained": true,
+      "mpmath_140_digit_diagnostic_contained": true,
+      "mpmath_diagnostic_errors": {
+        "state_l1": "2.220446049250313080847263336181640625e-16",
+        "state_direction_l1": "0.0",
+        "reward_linf": "0.0",
+        "reward_direction_linf": "4.163336342344336872514223204361707927397e-19"
+      },
+      "exact_scalar_check": {
+        "actual_errors_exact": {
+          "state_l1": "1/4503599627370496",
+          "state_direction_l1": "0",
+          "reward_linf": "0",
+          "reward_direction_linf": "1080863910568919/2596148429267413814265248164610048"
+        },
+        "exact_reward_direction_target": "12980742146337070512478121581609/2596148429267413814265248164610048",
+        "reward_direction_target_not_binary64": true,
+        "truncation_only_bound_misses_observed_error": true,
+        "total_bounds_cover_exact_errors": true
+      },
+      "seconds": {
+        "outward_oracle": 0.036059963000013795,
+        "one_kernel_call": 0.0010807440000348834,
+        "independent_fraction_polynomial": 0.03329551000001629,
+        "mpmath_diagnostic": 0.0023234849999766993
+      }
+    }
+  ],
+  "limitations": [
+    "The input hex numbers are the exact target inputs; upstream model discretization, input uncertainty and parameter inference are not covered.",
+    "Small-domain reference oracle; no production throughput claim.",
+    "Native HCSN and full-network derivative chains are not executed.",
+    "mpmath comparison is diagnostic only; the enclosures rely on rational bounds and outward interval operations."
+  ]
+}

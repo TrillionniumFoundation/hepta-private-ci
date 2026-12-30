@@ -1,0 +1,69 @@
+{
+  "request": {
+    "baseline_program": {
+      "id": "a-90fb23b2248b43f28026ab7a4f468db8",
+      "sha256": "94b0fec94fced31fb29f9f81fa8d129d99c7a4eb1c82b83c33b73fb3485643fd",
+      "uri": "hia://artifacts/6aa488f3c8e74cd2a4d1d4f6c12431a2"
+    },
+    "budget": {
+      "cost_policy": {
+        "id": "a-692ca0f1e305408181862721cdfc8cec",
+        "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+        "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+      },
+      "max_candidates": 1,
+      "max_memory_bytes": "67108864",
+      "max_model_tokens": 50000,
+      "max_native_wall_ms": 120000,
+      "max_total_wall_ms": 600000
+    },
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "compiler_profile": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "objective": {
+      "id": "a-b59f9f9fa22241f3b84126fbd17c2e91",
+      "sha256": "a14d4c3ab956c8ffbdf137d7c1efd9dee91c70f789f51ecc271771817c1cfac2",
+      "uri": "hia://artifacts/289dcb4143864811922961f15b465e9c"
+    },
+    "request_key": "r17-conservative-context-f14e-20261214-v1",
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "workload": {
+      "id": "a-cb473439869c44b5adbde907189ec20c",
+      "sha256": "4cbb26e0a8ec028290677a254b59b69515bc6cb534166de8eb78139d73e8b3ea",
+      "uri": "hia://artifacts/6a4b3f2e713843d0b41102fbbb22b642"
+    }
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a273831972-10ced-173fa\",\"report_artifact\":null,\"request_sha256\":\"bbe5e7598bbf079a27d685353e160cadd4fe086c97792ebb4722ece210bcfadc\"},\"request_id\":\"hia_bbe5e7598bbf079a27d685353e160cadd4fe086c97792ebb4722ece210bcfadc\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a273831972-10ced-173fa",
+        "report_artifact": null,
+        "request_sha256": "bbe5e7598bbf079a27d685353e160cadd4fe086c97792ebb4722ece210bcfadc"
+      },
+      "request_id": "hia_bbe5e7598bbf079a27d685353e160cadd4fe086c97792ebb4722ece210bcfadc",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}

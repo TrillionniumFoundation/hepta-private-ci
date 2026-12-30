@@ -1,5 +1,6 @@
 use codex_protocol::config_types::ApprovalsReviewer;
 use codex_protocol::models::ActivePermissionProfile;
+use codex_protocol::models::PermissionProfile;
 use codex_protocol::protocol::AskForApproval;
 use codex_protocol::protocol::EventMsg;
 use codex_rollout::RolloutItem;
@@ -11,6 +12,7 @@ pub(super) struct PersistedResumeSettings {
     pub(super) approvals_reviewer: Option<ApprovalsReviewer>,
     pub(super) active_permission_profile: Option<ActivePermissionProfile>,
     pub(super) runtime_permission_profile: Option<ActivePermissionProfile>,
+    pub(super) runtime_effective_permission_profile: Option<PermissionProfile>,
     pub(super) runtime_cwd: Option<AbsolutePathBuf>,
     pub(super) runtime_workspace_roots: Option<Vec<AbsolutePathBuf>>,
 }
@@ -26,6 +28,7 @@ pub(super) fn latest_persisted_resume_settings(
     let runtime_environment = history.iter().rev().find_map(|item| match item {
         RolloutItem::TurnContext(turn_context) => Some((
             turn_context.active_permission_profile.clone(),
+            turn_context.permission_profile(),
             turn_context.cwd.clone(),
             turn_context.workspace_roots.clone().unwrap_or_default(),
         )),
@@ -33,9 +36,14 @@ pub(super) fn latest_persisted_resume_settings(
     });
     let runtime_permission_profile = runtime_environment
         .as_ref()
-        .and_then(|(profile, _, _)| profile.clone());
-    let runtime_cwd = runtime_environment.as_ref().map(|(_, cwd, _)| cwd.clone());
-    let runtime_workspace_roots = runtime_environment.map(|(_, _, roots)| roots);
+        .and_then(|(profile, _, _, _)| profile.clone());
+    let runtime_effective_permission_profile = runtime_environment
+        .as_ref()
+        .map(|(_, profile, _, _)| profile.clone());
+    let runtime_cwd = runtime_environment
+        .as_ref()
+        .map(|(_, _, cwd, _)| cwd.clone());
+    let runtime_workspace_roots = runtime_environment.map(|(_, _, _, roots)| roots);
 
     history
         .iter()
@@ -55,6 +63,7 @@ pub(super) fn latest_persisted_resume_settings(
                 }),
                 active_permission_profile: turn_context.active_permission_profile.clone(),
                 runtime_permission_profile: runtime_permission_profile.clone(),
+                runtime_effective_permission_profile: runtime_effective_permission_profile.clone(),
                 runtime_cwd: runtime_cwd.clone(),
                 runtime_workspace_roots: runtime_workspace_roots.clone(),
             }),
@@ -67,6 +76,8 @@ pub(super) fn latest_persisted_resume_settings(
                         .active_permission_profile
                         .clone(),
                     runtime_permission_profile: runtime_permission_profile.clone(),
+                    runtime_effective_permission_profile: runtime_effective_permission_profile
+                        .clone(),
                     runtime_cwd: runtime_cwd.clone(),
                     runtime_workspace_roots: runtime_workspace_roots.clone(),
                 })

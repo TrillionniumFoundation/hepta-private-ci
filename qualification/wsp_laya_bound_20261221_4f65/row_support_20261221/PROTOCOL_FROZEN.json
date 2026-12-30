@@ -1,0 +1,86 @@
+{
+  "automatic_retry": false,
+  "cpu_hard_seconds": 30,
+  "fixed_supports": [
+    "checkpoint_only_top4_by_exact_abs_then_index",
+    "all768_outer_domain"
+  ],
+  "global_interval_cells": 256,
+  "incomplete_missing_result_preserves_unknown_consumption": true,
+  "inputs": {
+    "A3": {
+      "bytes": 3072,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/actual_laya/parent-scorer-3.A.bin",
+      "sha256": "d5a373621c69d9c9b67cf52507fa77889c57041da9749289f8ac6a26dd1158ee"
+    },
+    "B3": {
+      "bytes": 4,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/actual_laya/parent-scorer-3.B.bin",
+      "sha256": "bf42cd08f7a28335523b91c682499031f3d63f4675ae164fc72894404bbe934d"
+    },
+    "base3": {
+      "bytes": 3072,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/actual_laya/parent-scorer-3.base.weight.bin",
+      "sha256": "d2379f15c1115b3c3b61def259e4f643982805204a08e215868ba7bc002a54da"
+    },
+    "cpu_inputs": {
+      "bytes": 44516,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/actual_laya/CPU_INPUTS.json",
+      "sha256": "b7ef0f463da2d21df42fa0a89a97872f18949afa93450029d8aeb34a9714e5ff"
+    },
+    "previous_method": {
+      "bytes": 5053,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/JOINT_SCORER_BOUND_METHOD_ZH.md",
+      "sha256": "d3e27a14388e8582a102917f555b68b31f6836832527a6a52037223201a69fc5"
+    },
+    "previous_result": {
+      "bytes": 53864,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/joint_scorer_necessary_bound.json",
+      "sha256": "8b50b859915f0706af7926d103b5cc75519754ff1984a7b6006087b7b2847a71"
+    },
+    "previous_review": {
+      "bytes": 1166,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/independent_review/review_joint_bound.json",
+      "sha256": "5f290bea5643fea83fe658ebeda4166ac86712e4a5a9760cb10b9fb71048aeb8"
+    },
+    "previous_script": {
+      "bytes": 13166,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/joint_scorer_necessary_bound.py",
+      "sha256": "304426c0de111ec0f59558d9cd460790498818903b939360d35c93f14991700e"
+    },
+    "readout_manifest": {
+      "bytes": 34127,
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/actual_laya/SOURCE_MANIFEST.json",
+      "sha256": "87dcc6edbffe17c9bffd14f53beed89f157b5527121f9acea201c247256d8690"
+    }
+  },
+  "key": "wsp4f65-laya-row-support-localization-20261221-v1",
+  "maximum_BA_products": 768,
+  "maximum_F32_words": 1537,
+  "maximum_coefficient_squares": 768,
+  "maximum_global_support_expressions": 16384,
+  "maximum_per_layer_expressions": 64,
+  "maximum_sqrt_envelopes": 324,
+  "memory_AS_bytes": 536870912,
+  "method": {
+    "bytes": 3335,
+    "path": "/workspace/scratch/4f65de059a71/owner_inputs/laya_row_support_preparation/METHOD_FOR_REVIEW_ZH.md",
+    "sha256": "5e2c53eaf7a17d009dc8c959ba5aa28ea0203e102fd98c741963c04fc30a9c7b"
+  },
+  "new_data_or_labels": 0,
+  "new_model_training_solver_candidates": 0,
+  "original_first4_result_reused": true,
+  "original_profile_changed": false,
+  "outer_timeout_seconds": 45,
+  "output": "/workspace/scratch/4f65de059a71/owner_inputs/laya_row_support_preparation/execution_v1",
+  "required_interpreter_flags": {
+    "isolated": 1,
+    "no_site": 1,
+    "optimize": 0
+  },
+  "review_complete": true,
+  "schema": "hepta.laya.row-support-diagnostic-protocol.v1",
+  "scope": "Conditional real effective-weight outer bounds with nominal epsilon=tau=0 only; error upper bounds remain unqualified. Changed row domains have no existing native profile or factor feasibility admission.",
+  "source_sha256": "d349ad6badad3f1c6e165df66b75162c74611ad7bd718253fd0557006aad2e0f",
+  "support_expression_products": 65792
+}

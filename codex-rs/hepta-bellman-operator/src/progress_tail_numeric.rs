@@ -31,7 +31,7 @@ impl Interval {
     }
 }
 
-pub(super) struct Numeric<'a> {
+pub(crate) struct Numeric<'a> {
     pub control: &'a WorkControlV1,
     pub completed: &'a mut u64,
     pub stats: &'a mut NumericStats,
@@ -112,11 +112,11 @@ impl Numeric<'_> {
             return Err(ErrorKind::InvalidInput("log cosh domain"));
         }
         if value == 0.0 {
-            return Ok(Interval::point(0.0));
+            return Ok(Interval::point(/*value*/ 0.0));
         }
-        let one = Interval::point(1.0);
+        let one = Interval::point(/*value*/ 1.0);
         let raw_square = self.mul(Interval::point(value), Interval::point(value))?;
-        let square = self.clip(raw_square, 0.0, f64::MAX)?;
+        let square = self.clip(raw_square, /*lower*/ 0.0, f64::MAX)?;
         let (mut term, mut sum, mut cosh) = (one, one, one);
         for k in 1_u32..=32 {
             self.tick()?;
@@ -148,17 +148,17 @@ impl Numeric<'_> {
         let numerator = self.sub(cosh, one)?;
         let denominator = self.add(cosh, one)?;
         let raw_t = self.div(numerator, denominator)?;
-        let t = self.clip(raw_t, 0.0, f64::MAX)?;
+        let t = self.clip(raw_t, /*lower*/ 0.0, f64::MAX)?;
         if t.hi >= 1.0 {
             return Err(ErrorKind::InvalidInput("log series domain"));
         }
         let raw_t_squared = self.mul(t, t)?;
-        let t_squared = self.clip(raw_t_squared, 0.0, f64::MAX)?;
+        let t_squared = self.clip(raw_t_squared, /*lower*/ 0.0, f64::MAX)?;
         let denominator_base = self.sub(one, t_squared)?;
-        let two = Interval::point(2.0);
+        let two = Interval::point(/*value*/ 2.0);
         let mut power = t;
-        let mut logarithm = Interval::point(0.0);
-        let mut answer = Interval::point(0.0);
+        let mut logarithm = Interval::point(/*value*/ 0.0);
+        let mut answer = Interval::point(/*value*/ 0.0);
         for k in 0_u32..256 {
             self.tick()?;
             self.stats.log_terms += 1;
@@ -204,12 +204,12 @@ impl Numeric<'_> {
                 "deterministic macro requires delta one",
             ));
         }
-        let a = self.add(Interval::point(1.0), Interval::point(p.rho))?;
+        let a = self.add(Interval::point(/*value*/ 1.0), Interval::point(p.rho))?;
         if p.lambda == 0.0 {
             self.stats.linear_backups += 1;
             let rhs = self.add(next, reward)?;
             let answer = self.div(rhs, a)?;
-            return Ok(self.clip(answer, -p.bound, 0.0)?.array());
+            return Ok(self.clip(answer, -p.bound, /*upper*/ 0.0)?.array());
         }
         let center = (next.lo + (next.hi - next.lo) * 0.5).clamp(next.lo, next.hi);
         let rate = (reward.lo + (reward.hi - reward.lo) * 0.5).clamp(reward.lo, reward.hi);
@@ -248,17 +248,20 @@ impl Numeric<'_> {
             hi: (point + total).next_up(),
         }
         .checked()?;
-        Ok(self.clip(answer, -p.bound, 0.0)?.array())
+        Ok(self.clip(answer, -p.bound, /*upper*/ 0.0)?.array())
     }
     fn geometric(&mut self, q: Interval, n: u32) -> Result<(Interval, Interval), ErrorKind> {
         self.tick()?;
         self.stats.geometric_nodes += 1;
         if n == 0 {
-            return Ok((Interval::point(1.0), Interval::point(0.0)));
+            return Ok((
+                Interval::point(/*value*/ 1.0),
+                Interval::point(/*value*/ 0.0),
+            ));
         }
         let (power, sum) = self.geometric(q, n / 2)?;
         let squared = self.mul(power, power)?;
-        let one_plus = self.add(Interval::point(1.0), power)?;
+        let one_plus = self.add(Interval::point(/*value*/ 1.0), power)?;
         let doubled = self.mul(sum, one_plus)?;
         if n.is_multiple_of(2) {
             return Ok((squared, doubled));
@@ -273,7 +276,7 @@ impl Numeric<'_> {
         slope: Interval,
         n: u32,
     ) -> Result<Interval, ErrorKind> {
-        let q = self.div(Interval::point(1.0), slope)?;
+        let q = self.div(Interval::point(/*value*/ 1.0), slope)?;
         let (power, sum) = self.geometric(q, n)?;
         let end = self.mul(terminal, power)?;
         let fees = self.mul(reward, sum)?;
@@ -296,7 +299,7 @@ impl Numeric<'_> {
         if n == 0 {
             return Ok(terminal.array());
         }
-        let a = self.add(Interval::point(1.0), Interval::point(p.rho))?;
+        let a = self.add(Interval::point(/*value*/ 1.0), Interval::point(p.rho))?;
         let upper = self.linear_tail(terminal, reward, a, n)?;
         let answer = if p.lambda == 0.0 {
             upper
@@ -309,6 +312,6 @@ impl Numeric<'_> {
             }
             .checked()?
         };
-        Ok(self.clip(answer, -p.bound, 0.0)?.array())
+        Ok(self.clip(answer, -p.bound, /*upper*/ 0.0)?.array())
     }
 }
