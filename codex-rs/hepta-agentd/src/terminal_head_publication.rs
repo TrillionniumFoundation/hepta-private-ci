@@ -1,6 +1,17 @@
 //! Durable publication and current-owner readback of an owner-fenced Cell head.
 //! A published parameter payload remains separate from a runtime bundle or adoption.
 
+#[path = "terminal_head_cold.rs"]
+mod cold;
+pub use cold::ColdTerminalHeadConsumerV1;
+pub use cold::PreparedTerminalHeadProvenancePublicationV1;
+pub use cold::RetainedTerminalHeadColdPinV1;
+pub use cold::TerminalHeadColdErrorV1;
+pub use cold::TerminalHeadColdFilesV1;
+pub use cold::TerminalHeadProvenanceDraftV1;
+pub use cold::load_terminal_head_cold_v1;
+pub use cold::terminal_head_provenance_schema_digest_v1;
+
 use std::fs::File;
 
 use codex_hepta_learning_artifacts::ArtifactClosureError;
