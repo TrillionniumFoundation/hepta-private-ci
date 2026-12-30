@@ -1,0 +1,49 @@
+{
+  "aggregate_memory_evidence": "pending actual route and runtime receipt",
+  "argv": [
+    "<qualified_python>",
+    "-B",
+    "<repo>/tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/qualify.py",
+    "--mode",
+    "full",
+    "--repo",
+    "<repo>",
+    "--output",
+    "<new_output>",
+    "--source-freeze",
+    "<source_freeze>",
+    "--freeze-sha",
+    "eec5ce215c850dac9bc107fc0cb8df99f0f2923f86792bdb36a663fffd2d701f"
+  ],
+  "deadlines": {
+    "child_seconds_max": 60,
+    "internal_seconds": 120,
+    "outer_seconds": 300,
+    "scientific_tree_seconds": 180
+  },
+  "entry": "tools/hcsn/direct_stem_20261227/compatibility_qualification_v1/qualify.py",
+  "environment": {
+    "affinity_cpus": 1,
+    "device": "cpu",
+    "dtype": "float32",
+    "interop_threads": 1,
+    "per_process_as_bytes": 17179869184,
+    "python": "3.12.3",
+    "torch": "2.9.1+cpu",
+    "torch_threads": 1
+  },
+  "external_H_memory_request_bytes": 2147483648,
+  "legacy_input_optional_and_unbound": true,
+  "model_forward_calls": 6,
+  "native_numerical_calls": 0,
+  "no_raw_or_checkpoint_input_required_for_current_smoke": true,
+  "rejection_cases": 25,
+  "requires_root_and_runtime_final_run_binding": true,
+  "schema": "hepta.direct-stem.smoke-invocation-template.v1",
+  "source_freeze": {
+    "bytes": 6264,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/direct_stem_compatibility_qualification_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "eec5ce215c850dac9bc107fc0cb8df99f0f2923f86792bdb36a663fffd2d701f"
+  },
+  "status": "SOURCE_ONLY_NOT_RUN"
+}

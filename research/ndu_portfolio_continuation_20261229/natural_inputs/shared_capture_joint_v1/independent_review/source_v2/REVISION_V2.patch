@@ -1,0 +1,33 @@
+--- v1/audit_support.py
++++ v2/audit_support.py
+@@ -11,7 +11,7 @@
+ A = C / "execution/shared_capture_joint_actual_rog_v1"
+ P = A / "public_review"
+ W = A / "shared_capture_joint_work"
+-OUT = C / "natural_inputs/shared_capture_actual_review_v1"
++OUT = C / "natural_inputs/shared_capture_actual_review_v2"
+ AXES = ("dense_macs", "neural_calls", "events", "output_bytes")
+ KINDS = ("image", "video")
+ COST = {
+--- v1/audit_public.py
++++ v2/audit_public.py
+@@ -98,7 +98,7 @@
+         for j,r in enumerate(record["physical_records"]):
+             action=ROUNDS[i][j];kind,step=action.split(".");op="capture-round-"+str(i).zfill(2)+":"+kind
+             a.check(stem+op+":physical-costs",[r["quoted_cost"],r["observed_cost"]],[dict(zip(AXES,COST[action]))]*2)
+-            a.check(stem+op+":physical-identity",[r["process_id"],r["action"],r["operation_id"],r["outcome"]],[kind,step,op,"succeeded"])
++            a.check(stem+op+":physical-identity",[r["process_id"],r["action"],r["operation_id"],r["outcome"]],[kind,step,op,expected[op][3]])
+             a.check(stem+op+":state-digest",r["state_digest"],operations[op]["result_digest"])
+ 
+ def observations(a, q, mode, begin, end, epoch):
+--- v1/audit_archive.py
++++ v2/audit_archive.py
+@@ -88,7 +88,7 @@
+     for name,row in freeze["files"].items():
+         a.check("source-packet-binding:"+name,run["source_before"]["science_repo/"+name],row)
+     a.check("input-before-after",run["input_before"],run["input_after"])
+-    a.check("provider-input-before-after",run["provided_input_before"],run["provided_input_after"])
++    a.check("provider-input-before-after",run["input_before"],run["provided_input_after"])
+     a.check("original-input-count",len(run["input_before"]),11)
+     a.check("input-manifest-original-sha",run["input_before"]["INPUT_MANIFEST.json"]["sha256"],INPUT_SHA)
+     for name,row in run["input_before"].items():a.track(W/"private_inputs"/name,row)

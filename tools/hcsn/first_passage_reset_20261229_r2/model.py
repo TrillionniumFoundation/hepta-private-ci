@@ -6,7 +6,7 @@ restartable scalar state or a solution for arbitrary moving boundaries.
 import math
 
 import numpy as np
-from scipy.special import log_ndtr, logsumexp
+from scipy.special import erfcx, log_ndtr, logsumexp
 
 COLUMNS = ("initial_distance", "reset_distance", "drift", "sigma",
            "refractory", "duration", "tilt")
@@ -14,6 +14,13 @@ LOWER = np.array([.125, .125, -1., .2, .05, 0., 0.])
 UPPER = np.array([2., 2., 1., 1., 1., 32., 2.])
 LOG_TWO_PI = math.log(2*math.pi)
 TINY_REMAINING = 1e-12
+
+
+def _inverse_mills(value):
+    """phi(value)/Phi(value), avoiding subtraction of two large negative logs."""
+    if value <= 0:
+        return math.sqrt(2/math.pi)/float(erfcx(-value/math.sqrt(2)))
+    return math.exp(-.5*value*value-.5*LOG_TWO_PI-float(log_ndtr(value)))
 
 
 def _hit(x, mu, sigma, duration):
@@ -33,8 +40,13 @@ def _hit(x, mu, sigma, duration):
     if log_f > 2e-12:
         raise ArithmeticError("First-passage probability exceeds one beyond roundoff")
     log_f = min(0., log_f)
-    b_over_f = math.exp(log_b-log_f)
-    phi_over_f = math.exp(-.5*a*a-.5*LOG_TWO_PI-log_f)
+    # exp(b)*phi(c)=phi(a), hence F=phi(a)*(1/M(a)+1/M(c)).
+    # Work with Mills ratios directly: even log-CDF mixture weights can lose
+    # log(2) when both log probabilities have magnitude around 1e20.
+    ma, mc = _inverse_mills(a), _inverse_mills(c)
+    smaller, larger = min(ma, mc), max(ma, mc)
+    phi_over_f = smaller/(1+smaller/larger)
+    b_over_f = ma/(ma+mc)
     derivative = np.array([
         -2*phi_over_f/(sigma*root)-2*mu*b_over_f/(sigma*sigma),
         -2*x*b_over_f/(sigma*sigma),

@@ -1,0 +1,13 @@
+--- before/qualification_score.py
++++ after/qualification_score.py
+@@ -128,7 +128,9 @@
+                     ex_post_advantage_decimal=str(Decimal(n["ex_post_full_setup_decimal"])-
+                                                   Decimal(best["ex_post_full_setup_decimal"])),
+                     positive_advantage_required=False,development_observation=True))
+-        report.update(passed=True,actual_paths=len(rows),terminal_reads=terminal.read_log,
++        if len(roots)!=18*len(rows): raise ValueError("fixed post-seal scorer root count")
++        report.update(passed=True,actual_paths=len(rows),decimal_root_evaluations=len(roots),
++            expected_roots_per_actual_path=18,terminal_reads=terminal.read_log,
+             terminal_inputs_after=terminal.verify_unchanged(),
+             current_future_never_returned_to_policy=True,reference_precision=100,
+             elapsed_seconds=time.perf_counter()-started,

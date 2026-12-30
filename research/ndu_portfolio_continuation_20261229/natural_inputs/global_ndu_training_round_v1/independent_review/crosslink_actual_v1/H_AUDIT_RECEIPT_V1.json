@@ -1,0 +1,77 @@
+{
+  "aggregate_memory_observation": null,
+  "auditor_seconds": 0.13902739400509745,
+  "authoritative_status": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c558c644-49c7-1d5b0",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 292,
+        "stored": 292
+      }
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "checks": 3593,
+  "failed_checks": 0,
+  "full_prior_audit_reexecuted": false,
+  "invocation": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_crosslink_source_v1/crosslink.py",
+      "--source-freeze-sha256",
+      "931f23bb020bc6a0e770b38472c8e1e53e5c04ef06873a2fa9e06a3c076bcb6c",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_crosslink_v1/results"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_crosslink_source_v1",
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "ndu-training-crosslink-actual-ca8ebade3ce1-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 60
+  },
+  "job_id": "1a2c558c644-49c7-1d5b0",
+  "metadata_created_after_actual": true,
+  "passed": true,
+  "public_input_files": 8,
+  "report": {
+    "bytes": 8510,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_crosslink_v1/results/REVIEW.json",
+    "sha256": "9ffc51918b69835e58fca03bb26de007c74f49d61002237484823aec0d304f2c"
+  },
+  "schema": "hepta.training-crosslink-authoritative-receipt.v1",
+  "scientific_retries": 0,
+  "source_enforces_one_available_cpu_and_as_bytes": 536870912,
+  "source_freeze": {
+    "bytes": 728,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/global_ndu_training_actual_crosslink_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "931f23bb020bc6a0e770b38472c8e1e53e5c04ef06873a2fa9e06a3c076bcb6c"
+  },
+  "stderr": "",
+  "stdout": "{\"bytes\": 8510, \"checks\": 3593, \"failed\": 0, \"passed\": true, \"report\": \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/global_ndu_training_readonly_crosslink_v1/results/REVIEW.json\", \"sha256\": \"9ffc51918b69835e58fca03bb26de007c74f49d61002237484823aec0d304f2c\"}\n",
+  "task": "three public evidence links after the preserved V1 audit",
+  "tensor_loads": 0
+}

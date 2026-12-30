@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.continuous-ndu-model-error-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "scope": "Exact mathematical and source review only. No numerical root, solver, model, Tensor or training execution.",
+  "status": "V1_CRITIC_DOMAIN_DEFECT_CLOSED_BY_REVIEWED_V2",
+  "original_source": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuous_ndu_portfolio_source_v1/MODEL_ERROR_AND_POLICY_REGRET_V1_ZH.md",
+    "bytes": 4545,
+    "sha256": "0a62d006e8450340a585f86a939937c7b39a6f100f06663668882db043b518ac",
+    "original_exact": true
+  },
+  "revised_source": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuous_ndu_portfolio_source_v2/MODEL_ERROR_AND_POLICY_REGRET_V1_ZH.md",
+    "bytes": 4897,
+    "sha256": "cf0fb7d1a17e85809af5fb2a200a4eb8ae630f06e874104ca2bf6fc54e53610f"
+  },
+  "revision_patch": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuous_ndu_portfolio_source_v2/MODEL_ERROR_AND_POLICY_REGRET_V1_ZH.md.patch",
+    "bytes": 1683,
+    "sha256": "ddf6f9e63ab44720fd1284475272f7e38d0e5f568a7da80e45ded7fbca71f7d7",
+    "independently_regenerated_diff_exact": true
+  },
+  "preserved_history": {
+    "path": "/workspace/scratch/ca8ebade3ce1/root_persistent/continuous_ndu_portfolio_source_v2/source_history/v1/MODEL_ERROR_AND_POLICY_REGRET_V1_ZH.md",
+    "bytes": 4545,
+    "sha256": "0a62d006e8450340a585f86a939937c7b39a6f100f06663668882db043b518ac",
+    "exact": true
+  },
+  "checks": [
+    {
+      "id": "M01",
+      "original_lines": "7-15",
+      "status": "PASS",
+      "finding": "The TV convention is sup_E |P(E)-Q(E)|. The common bounded value has oscillation M, giving |mu_P-mu_Q|<=M tau, without another factor two."
+    },
+    {
+      "id": "M02",
+      "original_lines": "17-20",
+      "status": "PASS",
+      "finding": "q_P=min_(a in [-M,0]) E_P[(v-a)^2]. Compare at mu_Q, then reverse P,Q. The square-loss oscillation is at most M^2, yielding |q_P-q_Q|<=M^2 tau; raw-moment error addition is unnecessary."
+    },
+    {
+      "id": "M03",
+      "original_lines": "22-28",
+      "status": "PASS",
+      "finding": "Rationalization cancels delta exactly: risk difference is beta |q_P-q_Q| divided by the sum of the two square roots, at most beta M^2 tau/2."
+    },
+    {
+      "id": "M04",
+      "original_lines": "29-37",
+      "status": "PASS",
+      "finding": "h'_delta>=1+delta(rho-lambda) on the entire real line. Its inverse is c_delta-Lipschitz. Adding delta epsilon_r proves the stated zeta. This term does not silently include parameter-profile, feasible-set or coordinate-map errors."
+    },
+    {
+      "id": "M05",
+      "original_lines": "41-49",
+      "status": "PASS",
+      "finding": "On common state/action/profile and invariant value domains, optimal values and the same fixed Markov policy obey e_k<=c_delta e_(k+1)+zeta_k. Terminal and stage exponents in E_k are correct. Finite action sets supply attainment. A data-selected policy is covered on any simultaneous uniform error event, without claiming that event has been obtained."
+    },
+    {
+      "id": "M06",
+      "original_lines": "49-51",
+      "status": "PASS_WITH_STATED_STOPPING_OBLIGATION",
+      "finding": "A fixed stopping branch preserves c_delta-Lipschitz dependence on continuation values. Different stopping payoffs must contribute their error at the actual stopping stage; the text explicitly requires this. The geometric sum is for a common fixed positive delta."
+    },
+    {
+      "id": "M07",
+      "original_lines": "55-70",
+      "status": "PASS",
+      "finding": "eta is defined against the exact approximate-model Bellman solution. Monotonicity and contraction give loss<=sum c_delta^k eta_k within that model. The optimal-value and fixed-policy cross-model errors each contribute E_0, producing true regret<=2E_0+sum c_delta^k eta_k."
+    },
+    {
+      "id": "M08",
+      "original_lines": "72-76",
+      "status": "V1_DEFECT_PRESERVED",
+      "finding": "Uniform critic error d alone does not place the critic in the interval where the stated c_delta contraction holds. The exact counterexample below falsifies eta<=2c_delta d+xi under the V1 wording. V1 is not reclassified as passed."
+    },
+    {
+      "id": "M09",
+      "revised_section": "3, critic paragraph",
+      "status": "V2_REPAIR_PASS",
+      "finding": "V2 now projects the critic to [-M,0], or proves a common box with beta times width<=1. Projection is nonexpansive relative to the exact box-valued solution. Search is explicitly over exact backups of the projected critic. The three-term comparison proves eta<=2c_delta d+xi."
+    },
+    {
+      "id": "M10",
+      "revised_section": "3, final paragraph",
+      "status": "V2_REPAIR_PASS",
+      "finding": "If every numerical action evaluation differs uniformly by epsilon_eval and xi-near-optimal search is relative to those evaluations, add 2 epsilon_eval. This is a separate uniform premise, not an observed floating residual or sampled MSE guarantee."
+    }
+  ],
+  "counterexample": {
+    "horizon": 1,
+    "models": "Identical true and approximate models, E_0=0.",
+    "profile": {
+      "M": "1",
+      "beta": "1",
+      "rho": "1",
+      "lambda": "0",
+      "delta": "4",
+      "c_delta": "1/5",
+      "rate_bound": "3/5"
+    },
+    "terminal_value": [
+      "0",
+      "-1",
+      "-1/2"
+    ],
+    "critic": [
+      "1",
+      "-2",
+      "1/2"
+    ],
+    "uniform_error": "1",
+    "actions": [
+      {
+        "name": "A",
+        "probabilities": [
+          "1/4",
+          "3/4",
+          "0"
+        ],
+        "rate": "0",
+        "true_backup": "(13-2 sqrt(67))/20",
+        "critic_backup": "(11-2 sqrt(91))/20"
+      },
+      {
+        "name": "B",
+        "probabilities": [
+          "0",
+          "0",
+          "1"
+        ],
+        "rate": "-3/5",
+        "true_backup": "-29/50",
+        "critic_backup": "-19/50"
+      }
+    ],
+    "proof": [
+      "critic_B-critic_A=(10 sqrt(91)-93)/100>0 since 91>(93/10)^2. Exact critic-greedy selects B; xi=0.",
+      "eta=true_A-true_B=(123-10 sqrt(67))/100>2/5 since 67<(83/10)^2.",
+      "2 c_delta d+xi=2/5, so the V1 critic implication fails.",
+      "beta M=1 and R=3/5<=(rho-lambda)M=1: the exact model's domain gates hold."
+    ],
+    "verification": "Exact algebra only; no floating evaluation or root/solver calls."
+  },
+  "source_modified_by_reviewer": false,
+  "scientific_runs": 0,
+  "model_calls": 0,
+  "solver_calls": 0,
+  "new_root_evaluations": 0
+}

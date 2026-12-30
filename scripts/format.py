@@ -2,6 +2,7 @@
 """Format repository sources or check that they are already formatted."""
 
 import argparse
+import hashlib
 import os
 import shlex
 import subprocess
@@ -73,6 +74,26 @@ def validate_build_json_receipt(path: Path) -> None:
         raise ValueError(f"BUILD.json receipt must be a JSON object: {path.as_posix()}")
 
 
+# Frozen stdout receipts are historical data, not Starlark source.
+FROZEN_BUILD_STDOUT_RECEIPTS = {
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v1/BUILD.stdout.log": (
+        "531cec836f1f57647296af388e03dc8a07df349acf565fced339ad12e71daa73"
+    ),
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/persistent_context_qualification_v1/history/persistent_context_transport_source_v2/BUILD.stdout.log": (
+        "9012adb996c2b289bc1134c92137b72956eb095700a4dca200795235236d879e"
+    ),
+}
+
+
+def validate_frozen_build_stdout_receipt(path: Path) -> None:
+    target = (REPO_ROOT / path).resolve()
+    if path.is_absolute() or not target.is_relative_to(REPO_ROOT.resolve()):
+        raise ValueError(f"BUILD stdout receipt escapes repository: {path.as_posix()}")
+    expected = FROZEN_BUILD_STDOUT_RECEIPTS[path.as_posix()]
+    if hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"frozen BUILD stdout receipt changed: {path.as_posix()}")
+
+
 def buildifier_formatter_group(
     *, check: bool, paths: list[str] | None = None
 ) -> FormatterGroup:
@@ -91,6 +112,10 @@ def buildifier_formatter_group(
             continue
         path = Path(os.fsdecode(encoded_path))
         name = path.name
+        if path.as_posix() in FROZEN_BUILD_STDOUT_RECEIPTS:
+            validate_frozen_build_stdout_receipt(path)
+            validated_receipt = True
+            continue
         if name == "BUILD.json":
             validate_build_json_receipt(path)
             validated_receipt = True

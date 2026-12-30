@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.wsp.fresh-process-recovery-readonly.v1",
+  "analysis_only": true,
+  "new_fault_experiments": 0,
+  "new_process_terminations": 0,
+  "new_mcp_calls": 0,
+  "new_artifact_mutations": 0,
+  "new_hia_calls": 0,
+  "new_model_executions": 0,
+  "new_ci_runs": 0,
+  "old_v2_files_modified": 0,
+  "existing_v2_success_scope": "same native process, historical quality replay, conditional immutable restore artifact",
+  "artifact_restore_uses_persistent_manifest_not_old_process_memory": true,
+  "fresh_process_restore_executed": false,
+  "power_failure_recovery_qualified": false,
+  "v2_harness_has_resume_entry": false,
+  "v2_output_exclusive_create_blocks_same_directory_rerun": true,
+  "v2_pending_mutation_is_volatile": true,
+  "v2_rpc_envelope_receipt_is_not_authenticated_effect_completion": true,
+  "v2_output_parent_directory_fsync_seen_in_source": false,
+  "v2_process_scan_is_atomic_exclusive_owner_lock": false,
+  "current_native_effect_owner_fence_is_optional": true,
+  "deployed_effect_owner_fence_configuration_observed_by_this_audit": false,
+  "proposed_resume_semantics": [
+    "conservative interrupted rejection plus native restoration with no fabricated HIA decision",
+    "separately declared historical HIA replay then actual status branch"
+  ],
+  "recommendation_is_executed_qualification": false
+}

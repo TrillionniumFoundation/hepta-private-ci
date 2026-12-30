@@ -1,0 +1,3835 @@
+{
+  "backwards": 0,
+  "candidate_imports": 0,
+  "checks": 614,
+  "failed_consistency_checks": [],
+  "identities": {
+    "FORWARD_METER.json": {
+      "bytes": 24562,
+      "sha256": "8c937a156e9083bcc1b0c02834e87a6f7491cb42e0585aaa4ca3325d4a9486e7"
+    },
+    "IMPLICIT_TRACE.json": {
+      "bytes": 692,
+      "sha256": "dfe287eb82d8459bf2053d49bff9a7b185ace9e97abeed1b7bea6f9b53f64dc2"
+    },
+    "PRIOR_BEFORE.json": {
+      "bytes": 1362,
+      "sha256": "35a5be16c09098ab3d29022cf39651bf316362cdf696c20c3436fb755adfb978"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 177713,
+      "sha256": "a43e90d7ea60ccb04b583d1d7051e33e68a47c33026c1d21d9ee5080eb12fe88"
+    },
+    "SOURCE_BEFORE.json": {
+      "bytes": 4638,
+      "sha256": "60c619898b7afc0824879c422b77fdf374c4356038e75c833ae798cdfd34c474"
+    },
+    "image.QUALIFICATION.json": {
+      "bytes": 36364,
+      "sha256": "154d11a147ea5837bffdec256eb8a4237c6bd62daddf7e4c25d96c4ac9922b30"
+    },
+    "speech.QUALIFICATION.json": {
+      "bytes": 22161,
+      "sha256": "6e66c909c4f0f23c86d59ab260e46bb9dfe81afe1c3ae009011a7bb97eebbf7b"
+    }
+  },
+  "model_calls": 0,
+  "native_calls": 0,
+  "observed_original_contract_failures": [],
+  "passed": true,
+  "private_tensors_loaded": 0,
+  "public_summary_scope": "Checks exact public identities, hooks, numerical summaries and declared aggregate gates. It does not independently recompute private Tensor allclose results, autograd, a scalar root or a training/generalization result.",
+  "readout": {
+    "complete_public_gate_review": true,
+    "observed_per_modality": {
+      "image": {
+        "completed_block_events": 448,
+        "completed_dense_macs": 2502656,
+        "completed_output_tensor_bytes": 50176,
+        "decoder_entries": 4,
+        "full_forward_completed": 4,
+        "full_forward_entries": 4,
+        "stem_entries": 4
+      },
+      "speech": {
+        "completed_block_events": 1024,
+        "completed_dense_macs": 7405568,
+        "completed_output_tensor_bytes": 262144,
+        "decoder_entries": 4,
+        "full_forward_completed": 4,
+        "full_forward_entries": 4,
+        "stem_entries": 4
+      }
+    },
+    "observed_total": {
+      "completed_block_events": 1472,
+      "completed_dense_macs": 9908224,
+      "completed_output_tensor_bytes": 312320,
+      "decoder_entries": 8,
+      "full_forward_completed": 8,
+      "full_forward_entries": 8,
+      "stem_entries": 8
+    },
+    "private_tensor_value_audit_performed": false,
+    "reported_qualification_passed": true,
+    "scalar_backward_records": [
+      {
+        "atoms": 4,
+        "continuation_mass": 0.9817674302353131,
+        "logit_gradient_sum": 0.0,
+        "phase": "backward",
+        "scalar_iterations": 0,
+        "status": "SUCCEEDED"
+      },
+      {
+        "atoms": 4,
+        "continuation_mass": 0.9815619123835664,
+        "logit_gradient_sum": 0.0,
+        "phase": "backward",
+        "scalar_iterations": 0,
+        "status": "SUCCEEDED"
+      }
+    ],
+    "scalar_forward_records": [
+      {
+        "atoms": 4,
+        "phase": "forward",
+        "residual": 0.0,
+        "scalar_iterations": 80,
+        "status": "SUCCEEDED"
+      },
+      {
+        "atoms": 4,
+        "phase": "forward",
+        "residual": 0.0,
+        "scalar_iterations": 80,
+        "status": "SUCCEEDED"
+      }
+    ]
+  },
+  "reported_scientific_passed": true,
+  "rows": [
+    {
+      "category": "consistency",
+      "name": "frozen_source_sha",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "executed_fixed_schedule",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "hook_totals",
+      "observed": {
+        "completed_block_events": 1472,
+        "completed_dense_macs": 9908224,
+        "completed_output_tensor_bytes": 312320,
+        "decoder_entries": 8,
+        "full_forward_completed": 8,
+        "full_forward_entries": 8,
+        "stem_entries": 8
+      },
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "frozen_count_declaration",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "frozen_count_actual",
+      "observed": {
+        "completed_block_events": 1472,
+        "completed_dense_macs": 9908224,
+        "completed_output_tensor_bytes": 312320,
+        "decoder_entries": 8,
+        "full_forward_completed": 8,
+        "full_forward_entries": 8,
+        "stem_entries": 8
+      },
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "per_modality_hook_totals",
+      "observed": {
+        "image": {
+          "completed_block_events": 448,
+          "completed_dense_macs": 2502656,
+          "completed_output_tensor_bytes": 50176,
+          "decoder_entries": 4,
+          "full_forward_completed": 4,
+          "full_forward_entries": 4,
+          "stem_entries": 4
+        },
+        "speech": {
+          "completed_block_events": 1024,
+          "completed_dense_macs": 7405568,
+          "completed_output_tensor_bytes": 262144,
+          "decoder_entries": 4,
+          "full_forward_completed": 4,
+          "full_forward_entries": 4,
+          "stem_entries": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "same_snapshot_hook_rows",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "same_snapshot_scalar_trace",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "actual_scalar_counts",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "scalar_success",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "scalar_iterations",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "fixed_scalar_iterations",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "scalar_declared_counts",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "two_independent_modalities",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "source_inventory",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "original_input_identity",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.standalone_record",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.frozen_chunks",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.reconstruction.finite_error",
+      "observed": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.0.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.reconstruction.finite_error",
+      "observed": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first.1.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.first_y.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.reconstruction.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.0.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.gradient_present.0",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.reconstruction.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.replay.1.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.gradient_present.1",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.utility.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.utility.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.utility.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.utility.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.utility.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.public_utility_difference",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.input_gradient.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.input_gradient.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.input_gradient.finite_error",
+      "observed": 4.336808689942018e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.input_gradient.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.input_gradient.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.active_gradient_count",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.bias.finite_error",
+      "observed": 2.439454888092385e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.weight.finite_error",
+      "observed": 3.2526065174565133e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.0.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.bias.finite_error",
+      "observed": 6.776263578034403e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.weight.finite_error",
+      "observed": 9.486769009248164e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.decoder.2.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.bias.finite_error",
+      "observed": 4.336808689942018e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.weight.finite_error",
+      "observed": 2.6020852139652106e-18,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.drive.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.bias.finite_error",
+      "observed": 1.0842021724855044e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.weight.finite_error",
+      "observed": 2.574980159653073e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.gate.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.bias.finite_error",
+      "observed": 6.505213034913027e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.weight.finite_error",
+      "observed": 1.0842021724855044e-18,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.out.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.bias.finite_error",
+      "observed": 8.131516293641283e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.weight.finite_error",
+      "observed": 2.168404344971009e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.0.time.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.bias.finite_error",
+      "observed": 1.0842021724855044e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.weight.finite_error",
+      "observed": 6.505213034913027e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.drive.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.bias.finite_error",
+      "observed": 4.0657581468206416e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.weight.finite_error",
+      "observed": 8.131516293641283e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.blocks.1.time.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.bias.finite_error",
+      "observed": 1.734723475976807e-18,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.weight.finite_error",
+      "observed": 3.469446951953614e-18,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.parameter.stem.input_projection.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.all_gradient_summary",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.positive_finite_group_norms",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.actual_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.no_updates",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.generation_and_data_unchanged",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "image.partition_coverage",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "image.modality_gate_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.standalone_record",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.frozen_chunks",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.reconstruction.finite_error",
+      "observed": 1.8474805019152996e-16,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.0.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.reconstruction.finite_error",
+      "observed": 1.8019440106709084e-16,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first.1.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.first_y.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.reconstruction.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.0.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.gradient_present.0",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.mode",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.seven_tensors",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.encoded.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.encoded.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.encoded.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.encoded.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.encoded.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.latent.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.latent.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.latent.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.latent.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.latent.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.reconstruction.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.reconstruction.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.reconstruction.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.reconstruction.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.reconstruction.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.0.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.0.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.0.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.0.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.0.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.1.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.1.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.1.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.1.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.1.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.2.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.2.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.2.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.2.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.2.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.3.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.3.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.3.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.3.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.state.3.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.replay.1.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.gradient_present.1",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.utility.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.utility.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.utility.finite_error",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.utility.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.utility.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.public_utility_difference",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.input_gradient.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.input_gradient.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.input_gradient.finite_error",
+      "observed": 1.3891340334970526e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.input_gradient.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.input_gradient.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.active_gradient_count",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.bias.finite_error",
+      "observed": 4.2012834183813297e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.weight.finite_error",
+      "observed": 3.3203691532368573e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.0.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.bias.finite_error",
+      "observed": 2.371692252312041e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.weight.finite_error",
+      "observed": 9.740878893424454e-21,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.decoder.2.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.bias.finite_error",
+      "observed": 1.9651164376299768e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.weight.finite_error",
+      "observed": 3.6591823321385775e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.drive.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.bias.finite_error",
+      "observed": 2.244637310223896e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.weight.finite_error",
+      "observed": 4.044582323139284e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.gate.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.bias.finite_error",
+      "observed": 1.8295911660692887e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.weight.finite_error",
+      "observed": 1.8973538018496328e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.out.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.bias.finite_error",
+      "observed": 3.3616620094155045e-21,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.weight.finite_error",
+      "observed": 5.770411953169921e-21,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.0.time.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.bias.finite_error",
+      "observed": 1.9100592960584473e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.weight.finite_error",
+      "observed": 5.090668012998345e-19,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.drive.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.bias.finite_error",
+      "observed": 2.0778776987332055e-21,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.weight.finite_error",
+      "observed": 5.4263048183478615e-21,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.blocks.1.time.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.bias.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.bias.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.bias.finite_error",
+      "observed": 1.5178830414797062e-18,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.bias.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.bias.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.weight.declared_boolean",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.weight.fixed_tolerances",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.weight.finite_error",
+      "observed": 1.4823076576950256e-20,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.weight.bitwise_consistent",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.parameter.stem.input_projection.weight.absolute_sufficient_condition",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.all_gradient_summary",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.positive_finite_group_norms",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.actual_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.no_updates",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.generation_and_data_unchanged",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.padding_gradient_zero",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "speech.partition_coverage",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "speech.modality_gate_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "six_ordered_rejections",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.0.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.0.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.0.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.0.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.0.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.0.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.1.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.1.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.1.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.1.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.1.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.1.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.2.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.2.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.2.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.2.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.2.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.2.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.3.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.3.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.3.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.3.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.3.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.3.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.4.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.4.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.4.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.4.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.4.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.4.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.5.observed_work_unchanged_field",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.5.observed_no_work",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "reject.5.pass_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.5.actual_image_meter",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.5.actual_two_model_backwards",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "reject.5.actual_scalar_prefix",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "rejection_aggregate",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "rejection_outer_snapshot",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "all_private_identity_count",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "private_identity_snapshot",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "declared_private_size_gate",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "zero_training_and_native",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "scope",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "original_scientific_contract",
+      "name": "actual_model_backward_count",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "counts_gate_recomputed",
+      "observed": null,
+      "passed": true
+    },
+    {
+      "category": "consistency",
+      "name": "final_pass_recomputed",
+      "observed": null,
+      "passed": true
+    }
+  ],
+  "scalar_solves": 0,
+  "schema": "hepta.global-law-public-readonly-review.v1",
+  "source_only_auditor": false
+}

@@ -28,9 +28,9 @@ Agent 应输出可重放的定位与编辑程序：说明哪个输入差异、�
 |---|---|---|
 | Inspect | Runtime REA/session、快照及 worker 干预；本次实际文件与激活身份核对 | 通用因果电路定位、从真实市场轨迹到六模块的映射 |
 | Plan | 本次真零空间、完整父球、可达性界；有限风险/状态数学接口 | 通用非线性编辑域、完整全局 NDU 的可计算充分条件 |
-| Edit | Runtime 工件 patch/restore、现有 F32 路径；本次隔离 Python adapter 写回与精确逆恢复 | 真正调用原生工件路由的同 checkpoint 实验，跨张量事务及目标 dtype 资格 |
+| Edit | 本次真实9988 B adapter已在既有Linux Rust MCP执行768元素patch，完整SHA与冻结候选一致；旧字节错误控制准确拒绝 | 跨张量事务、其他目标dtype与HIA原生编辑组合资格 |
 | Validate | Rust guard/journal；FirstPassageMass HIA 核；1–4 细胞 HCSN 加权列余量 HIA 核；实际 Torch 缓存 PRICE 与前瞻元数据检查 | HIA 组合 guard 路由、真实上下游/Reset/Q/策略执行与新收益数据 |
-| Rollback | 精确原字节逆工件与持久恢复结构 | 所有路由上的中断、进程消失与不确定执行恢复资格 |
+| Rollback | 同一真实候选已通过Rust原生restore，全部9988字节与原child相同；保留持久恢复结构 | 模型质量拒绝、所有路由上的中断、进程消失与不确定执行恢复资格 |
 
 当前源码的 ridge 特征上限为 64、Neuron 仿射编译宽度为 256，而真实 Laya 维数为 768。可选择经过验证的低维编辑基，或扩展求解器并资格验证；将上限常量改为 768 不能自动保证索引、对齐、数值条件与运行成本正确。
 
@@ -46,7 +46,13 @@ HCSN 核要求调用方先给出真实 hazard 的全域下界和影响上界，�
 
 失败恢复写回原字节并验证完整父摘要，不使用浮点减去 delta 作为“逆操作”。新 guard 源码进入 journal 身份后，旧未完事务继续依靠原执行器身份恢复，不能用新版本覆盖旧历史。
 
-本次真实 checkpoint 的逐字逆恢复在隔离 Python 文件实现中完成；HIA mass 内核和 Runtime guard CI 是另外两项证据。只有同一实际候选通过完整原生路由、故障注入与恢复后，才可把这些证据合并为原生闭环资格。
+本次真实checkpoint除早先隔离Python恢复外，现已完成 [Linux Rust原生patch/restore](native_linux_checkpoint_artifact_chain/README_ZH.md)：使用原24臂冻结候选、原配置和真实artifact ID，旧字节负控拒绝、candidate全SHA相等、restore全字节相等。该工件链没有执行新的模型质量判断或生产崩溃恢复；HIA mass内核和新Runtime guard CI仍分别保留证据。实际Linuxbinary为旧2d6源码，其artifact/tensor组件与新0d1相同，不能继承新版本全部资格。完整闭环仍须绑定目标执行器、完整策略验证、真实质量拒绝与故障恢复。
+
+### 实际安装的质量路由边界
+
+[已安装接口的只读核对](native_quality_route_audit/)确认：Linux现有`weight_guarded_linear_patch`在Rust中真实评分并自动恢复，但仅支持单tensor线性图，严格schema没有外部模型logits/metrics/evaluation receipt入口。真实A3 [1,768]单独给该门不能代表七候选PRICE图。研究记录中的模型/结果SHA关联尚未成为该正式门的原生输入。
+
+实际接入需要受控执行来源与完整模型、base、图、数据、标签、mask、dtype和原始输出绑定，再由原生门计算指标并连接同一候选的durable restore。不能把调用者自报accuracy或一个无执行来源的摘要当作模型评估，也不能把外部Python决策后调用restore计为既有Rust质量门已集成。该实现属于用户已授权的目标；当前事实是接口和可信执行关联仍需补齐。
 
 ## 5. 严格比较直接编辑与训练
 
@@ -58,10 +64,10 @@ HCSN 核要求调用方先给出真实 hazard 的全域下界和影响上界，�
 
 ## 6. 现阶段优先顺序
 
-1. 已完成固定 LayerNorm 输出后 PRICE 路径的实际 Torch 复核，并给出原支持/预算下的两层联合实数可达性排除。对相同历史分类修复目标停止重复优化；新编辑族必须先重算可达性与实际数值门。
+1. 已完成固定 LayerNorm 输出后 PRICE 路径的实际 Torch 复核。原四行、按parent耦合选择的top4，以及放宽为全768行任意秩W1与head联合扰动，分别有声明实数模型中的31/31排除依据；全层v2保留原parent、预算、固定bias/LN/encoder与ACT费用。对相同固定表示和预算的历史分类修复目标停止重复优化；改变这些条件后须重算可达性与实际数值门。经验固定选项均值也已分解，但其混合来源不能直接解释为纯文本偏置。
 2. 恢复同源新输入所需的 E5 权威终态记录；冻结未来数据与父子模型，取得成熟的新标签。
-3. 捕获同批输入的 pooled 与 ACT 状态，验证 PRICE 改动后的完整策略依赖。
+3. 已在三条原样本、两种固定顺序完成同次pooled与ACT捕获、6encoder/36PRICE/36ACT原源码回放；PRICE统计变化24/24、ACT logit变化8/24而选择不变。下一步需在真实新输入、ACT真值及完整策略约束下验证，不能把模型ACT输出当作最终业务执行。
 4. 在真实 HCSN/Neuron 模型上绑定事件、Reset、Q 和 NDU，使用经过审查的有限理论接口限制候选。
 5. 将已经验证的编辑/检查操作逐项迁入 HIA 原生组合路由，完成同 checkpoint、目标执行器和精确恢复资格。
 
-这些步骤有明确输入与结果边界。当前 E5 的权威终态缺失、未见数据缺失和 ACT 缓存缺失属于不同问题；优化一份静态权重文件不能替代其中任何一项。
+这些步骤有明确输入与结果边界。当前 E5 的权威终态缺失、未见数据缺失，以及模型输出尚未接到全局业务价值属于不同问题；优化一份静态权重文件不能替代其中任何一项。已得到的小型完整模型回放也不会自动解决外部事实缺口。

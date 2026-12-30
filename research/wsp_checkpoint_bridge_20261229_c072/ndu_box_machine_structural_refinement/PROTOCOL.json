@@ -1,0 +1,328 @@
+{
+  "execution_command": "python -I -S /workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/run_proof.py --protocol-sha256 <THIS_PROTOCOL_SHA256>",
+  "failure_policy": "Preserve original terminal/error/partial progress, all prior v1/v2 receipts and unknown. No solver import/query, fallback, new variable ordering, larger cap, partition, new source, retry or source/model/ELF mutation within this attempt. Any unsupported expression, resource limit, failed control or nonzero original violation is incomplete.",
+  "input_files": {
+    "design": {
+      "bytes": 10598,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/DESIGN_AND_RULES_ZH.md",
+      "sha256": "ad5481ae140554a97cb0a30f30a28e1c8c06e41056b0d9b98befc85aa761ff98"
+    },
+    "original_hia_safe_core": {
+      "bytes": 57903,
+      "path": "/workspace/scratch/131612d1dcfb/language/hepta/hia_safe_core.py",
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+    },
+    "original_hia_safe_core_elf": {
+      "bytes": 23510,
+      "path": "/workspace/scratch/131612d1dcfb/language/hepta/hia_safe_core_elf.py",
+      "sha256": "f3388eb091a0d8bc15caac3eed450d4aa57dc787c04dae6d0119662124b5f257"
+    },
+    "original_hia_safe_core_partitions": {
+      "bytes": 4490,
+      "path": "/workspace/scratch/131612d1dcfb/language/hepta/hia_safe_core_partitions.py",
+      "sha256": "402e96f818070b4851875636a0c2282047e333bfea474c00051ad7ecb9e12f8a"
+    },
+    "original_hia_safe_core_x64": {
+      "bytes": 27292,
+      "path": "/workspace/scratch/131612d1dcfb/language/hepta/hia_safe_core_x64.py",
+      "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9"
+    },
+    "original_native_protocol": {
+      "bytes": 6434,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_monotonicity_native/PROTOCOL.json",
+      "sha256": "09f0bb6614034f83e9a00c1be4c02f1a9725d86f5463a043fa36cc3536bc61b7"
+    },
+    "own_finite_bdd": {
+      "bytes": 8008,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/finite_bdd.py",
+      "sha256": "2c103b4d1e07194737d121c06bc3f0604a4a30071c57dea1127f183e953cb329"
+    },
+    "own_finite_rewrite": {
+      "bytes": 8269,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/finite_rewrite.py",
+      "sha256": "cf820d25763325900750d3d345cef232504a4905b5d0a62c2bd01af86baf1e69"
+    },
+    "own_prove_recorded": {
+      "bytes": 11697,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/prove_recorded.py",
+      "sha256": "769d43e51c3fda3710b881807169673dc29d6b334423da3c46c408226022c9b3"
+    },
+    "own_runner": {
+      "bytes": 12096,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/run_proof.py",
+      "sha256": "f3959da621efb9228b1865946f05b8b4c3ebaaee239f7e38c8a85ecad21020e2"
+    },
+    "own_smt_ast": {
+      "bytes": 8370,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/smt_ast.py",
+      "sha256": "6cea11e12bf0d42a4ac18a7371c4c351109b44fae086c4c52699f06ed0b1604b"
+    },
+    "prior_independent_result_review": {
+      "bytes": 5354,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/INDEPENDENT_RESULT_REVIEW_ZH.md",
+      "sha256": "5d8b6337d6dcd6e232383cbe760072e98be92890cf3f46033fcdc5a3c9c06751"
+    },
+    "prior_initial": {
+      "bytes": 131,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/EXECUTION_INITIAL.json",
+      "sha256": "fd7bec30a0cbb22dad55924206857fc6987023884370d0af46151427467b7e1f"
+    },
+    "prior_invocation": {
+      "bytes": 949,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/EXECUTION_INVOCATION.json",
+      "sha256": "f6fe2385bbe10d1133b3da8e0b07f80e4b2aa6077bc3b94585e5e4110a2bbcb6"
+    },
+    "prior_manifest": {
+      "bytes": 6145,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/MANIFEST_PUBLIC.json",
+      "sha256": "be0769b0d902c64d621e4af3b87838ff2e8a07f1ef09a8ac1c800f71987aeaed"
+    },
+    "prior_progress": {
+      "bytes": 2579,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/PROGRESS.jsonl",
+      "sha256": "66e8c6a7320b5d5a9fb243ab28d31d6a464b46cecc669ba61f84ce9e5e1f57d0"
+    },
+    "prior_protocol": {
+      "bytes": 37822,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/PROTOCOL.json",
+      "sha256": "54456033b10d6ed56f0767fe736a3b174aa11dd8606fac44912bebb8d63bf723"
+    },
+    "prior_query_0": {
+      "bytes": 237,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/00-caller_contract_nonvacuous.smt2",
+      "sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f"
+    },
+    "prior_query_1": {
+      "bytes": 243,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/01-machine_memory_access_bounds.smt2",
+      "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+    },
+    "prior_query_2": {
+      "bytes": 17099,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/02-sysv_stack_alignment_and_preservation.smt2",
+      "sha256": "fb6ab197c9a1119d1ca4d7237185fa09c2a27d930bfa9ee044c4728d42eef243"
+    },
+    "prior_query_3": {
+      "bytes": 22916,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "sha256": "a1300e6b82acc3e7ee1fbb61aa1a9080beb73cecd3012e64cce86da0b9499f80"
+    },
+    "prior_query_4": {
+      "bytes": 27766,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "sha256": "c94e24bbe4dfe5f17bebb93be6a4a4b930a88451caf14210b7d022a2cb02243a"
+    },
+    "prior_query_result_0": {
+      "bytes": 345,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/00-caller_contract_nonvacuous.smt2.result.json",
+      "sha256": "1b82f2d5c61947122519917a50764780921a33a5b9ef9acf9ac1fa955e318654"
+    },
+    "prior_query_result_1": {
+      "bytes": 353,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/01-machine_memory_access_bounds.smt2.result.json",
+      "sha256": "3302c83f151f9ba0c6c08bf6de6d6c8f3b62a34e929b952b140529cd413ec827"
+    },
+    "prior_query_result_2": {
+      "bytes": 372,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/02-sysv_stack_alignment_and_preservation.smt2.result.json",
+      "sha256": "2d2f5290a869978377c1ef024e1e69c878d13fb7dcb6a276a374ca96ec65733d"
+    },
+    "prior_query_result_3": {
+      "bytes": 380,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/03-all_inputs_reach_a_terminal_model_outcome.smt2.result.json",
+      "sha256": "5734638a27e81ffc48a939a5503c3e830fb0b94e04ad673a6f22249a5d355cbc"
+    },
+    "prior_query_result_4": {
+      "bytes": 406,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/queries/04-core_to_final_image_return_abort_and_caller_bytes.smt2.result.json",
+      "sha256": "c28ef5f06b96eddb30321fe6b19861a5bed7eda280ed467ab08fd00ead0ed67c"
+    },
+    "prior_result": {
+      "bytes": 49796,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/RESULT.json",
+      "sha256": "43ee3326597576cf2ae0ff2c7d5aee3a9bb30f3034a3f4e2dc57eeb1d8978839"
+    },
+    "prior_semantic_diff": {
+      "bytes": 3130,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/SEMANTIC_EXTENSION.diff",
+      "sha256": "01e19133ed3792df1fd040c0a64e1b01055ac224b4e339ead042fb2030285bc7"
+    },
+    "prior_source_checked_mul_core": {
+      "bytes": 9719,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/checked_mul_core.py",
+      "sha256": "fdc163beea42ac90091278d6e4dc4acd739f459faf3be03cee8f5fa8767e3d13"
+    },
+    "prior_source_checked_mul_x64": {
+      "bytes": 22719,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/checked_mul_x64.py",
+      "sha256": "43699f64e39a67fc112ad6b5c0d1eba61b03e17b7bd2421185a4b9401df9c56c"
+    },
+    "prior_source_proof_custody": {
+      "bytes": 4555,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/proof_custody.py",
+      "sha256": "1bfd6bdc76d26a3cddf41c33388bcf5583d2e701cd579e3627b88abb22890f5c"
+    },
+    "prior_source_run_proof": {
+      "bytes": 9147,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/run_proof.py",
+      "sha256": "386cbb20b25e4469c65351ea94f9fe1ca705b7d4e0261a1cd1ea0b518447d362"
+    },
+    "prior_source_validate_ndu": {
+      "bytes": 10028,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/validate_ndu.py",
+      "sha256": "8434fbac2fa3d08b2860d2b9feec27fb0456582fb0ef46e9476e556bf071fc9c"
+    },
+    "prior_terminal": {
+      "bytes": 239,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/EXECUTION_TERMINAL.json",
+      "sha256": "e19d1d0c018c07ea91566c91c11123eeddc959d5e286e3684e36e706c5617fa6"
+    },
+    "prior_validation": {
+      "bytes": 13384,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_proof_resource_v2/qualification/VALIDATION.json",
+      "sha256": "e7ea1d6877f1a26fd2f3b9eaf268096f490a3cadcb69e24061c178d29dc2e8ed"
+    },
+    "static_inventory_result": {
+      "bytes": 6029,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/STRUCTURE_READBACK.public.json",
+      "sha256": "970ccc5050c48c0dd07c228845f9c6d2ac4d72c87f7f18bcdd6beaf4fc6093bc"
+    },
+    "static_inventory_source": {
+      "bytes": 6750,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_machine_structural_design/inspect_smt_structure.py",
+      "sha256": "e6f7aed3ac54938a89c974f4adf9696c7551f4bf09cbe877db17fce9c4583d39"
+    },
+    "subject_ELF": {
+      "bytes": 13728,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_monotonicity_native/qualification/ndu_box_monotonicity.so",
+      "sha256": "8e1e89768c968ba059f74ba1a28a82ddb440da7820cc6673c07376d5aeb6929f"
+    },
+    "subject_HIA": {
+      "bytes": 2003,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_monotonicity_native/ndu_box_monotonicity.hepta",
+      "sha256": "27fafb7ca2ec3f7286d51aaf27c2d97e8071d94425ff3b84784a3b69f24aa121"
+    },
+    "subject_core": {
+      "bytes": 15002,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_monotonicity_native/qualification/core.json",
+      "sha256": "fea99d354f9c46a94c1dbb68c55ec58dcf86e65c82fe1801dee147d656f971ea"
+    },
+    "subject_object": {
+      "bytes": 2344,
+      "path": "/workspace/scratch/c072924da547/research/runtime_wsp_delivery/ndu_box_monotonicity_native/qualification/ndu_box_monotonicity.o",
+      "sha256": "7980636ffc14726efc0be157e217e121ca1c497aa1facd3945c6d77ffaa345ce"
+    }
+  },
+  "limits": {
+    "CPU_affinity_count": 1,
+    "CPU_hard_seconds": 95,
+    "CPU_soft_seconds": 90,
+    "ROBDD_apply_cache": 500000,
+    "ROBDD_nodes_including_terminals": 100000,
+    "address_space_bytes": 536870912,
+    "aggregate_output_bytes": 33554432,
+    "each_logic_cache": 500000,
+    "minimum_nice": 10,
+    "minimum_output_free_bytes": 134217728,
+    "node_arity": 64,
+    "outer_wall_seconds": 180,
+    "query_input_bytes": 65536,
+    "query_tokens": 10000,
+    "rewrite_trace_steps": 32768,
+    "shared_normalization_seconds": 60,
+    "single_input_and_output_bytes": 16777216,
+    "syntax_nesting": 64,
+    "typed_DAG_nodes": 8192
+  },
+  "method": {
+    "all_320_argument_bits_preserved": true,
+    "both_17_terminal_coverages_and_136_pair_disjointness_required": true,
+    "cross_pair_order_consistency": "not imposed; inconsistent assignments enlarge the abstraction",
+    "existing_256_cross_product_cap": "unchanged; no terminal-cross-product solver queries",
+    "full_17_terminal_multiset_correspondence_required": true,
+    "models_regenerated": false,
+    "multiply_add_terms": "opaque, structurally shared; never evaluated or bit-blasted",
+    "new_fifth_method": "typed universally valid finite rewrites and bounded unsigned-order ROBDD over-approximation",
+    "new_solver_queries": 0,
+    "nonzero_BDD": "UNPROVED, never a concrete bitvector counterexample",
+    "numeric_domain_assumed": false,
+    "reused_original_solver_obligations": 4,
+    "same_caller_assumptions_verified_but_not_needed_to_prove_fifth": true,
+    "whole_return_abort_caller_array_violation_required_false": true
+  },
+  "new_consumer_executions_at_freeze": 0,
+  "new_solver_queries": 0,
+  "obligation_names": [
+    "caller_contract_nonvacuous",
+    "machine_memory_access_bounds",
+    "sysv_stack_alignment_and_preservation",
+    "all_inputs_reach_a_terminal_model_outcome",
+    "core_to_final_image_return_abort_and_caller_bytes"
+  ],
+  "outputs": [
+    "qualification/RESULT.json",
+    "qualification/PROGRESS.jsonl",
+    "qualification/DERIVATION.json (only after consumer completion)",
+    "qualification/OUTPUT_MANIFEST.json"
+  ],
+  "own_modules": {
+    "finite_bdd": "own_finite_bdd",
+    "finite_rewrite": "own_finite_rewrite",
+    "prove_recorded": "own_prove_recorded",
+    "smt_ast": "own_smt_ast"
+  },
+  "prior_protocol_schema": "hepta.ndu-box-machine-proof.protocol.v1",
+  "prior_protocol_sha256": "54456033b10d6ed56f0767fe736a3b174aa11dd8606fac44912bebb8d63bf723",
+  "python_version": "3.12.16",
+  "schema": "hepta.ndu.recorded-query-finite-rules.protocol.v1",
+  "scope": {
+    "HIA_language_wide_proof": false,
+    "Python_standard_library_runtime_trusted": true,
+    "model_or_training_calls": 0,
+    "models_and_serialization_trusted_from_frozen_prior_execution": true,
+    "native_hardware_or_OS_verified": false,
+    "no_Z3_dependencies_copied": true,
+    "no_cgroup_OOM_counter_claim": true,
+    "old_solver_queries_rerun": 0,
+    "original_v2_UNKNOWN_reclassified": false,
+    "probability_law_or_model_quality_or_NDU_gain_proved": false,
+    "subject_native_calls": 0,
+    "subject_recompiled_or_relinked": false
+  },
+  "six_checks": [
+    {
+      "expected_BDD": 0,
+      "name": "simultaneous_let_outer_binding"
+    },
+    {
+      "expected_BDD": 1,
+      "name": "reject_sequential_let_claim"
+    },
+    {
+      "expected_BDD": 0,
+      "name": "entire_original_fifth_violation"
+    },
+    {
+      "expected": "nonzero BDD; exactly one machine value leaf changed",
+      "name": "negative_invalid_status_two_changed_to_zero"
+    },
+    {
+      "expected": "nonzero BDD; exactly two complementary machine return guards changed",
+      "name": "negative_machine_final_unsigned_comparison_reversed"
+    },
+    {
+      "expected": "typed parser/DAG refusal before Boolean abstraction",
+      "name": "unsupported_signed_order_rejected"
+    }
+  ],
+  "state_at_freeze": "PREPARED_NOT_EXECUTED",
+  "static_text_inventory_already_performed": true,
+  "subject": {
+    "core_file_sha256": "fea99d354f9c46a94c1dbb68c55ec58dcf86e65c82fe1801dee147d656f971ea",
+    "core_sha256": "a15cd2d2fe1d4b1fa14ba081d813b76e1d987eff89ac3ed725e0d10381c6dbb9",
+    "entry_symbol": "ndu_box_monotonicity",
+    "final_image_sha256": "8e1e89768c968ba059f74ba1a28a82ddb440da7820cc6673c07376d5aeb6929f",
+    "foreign_buffer_exports": [],
+    "object_sha256": "7980636ffc14726efc0be157e217e121ca1c497aa1facd3945c6d77ffaa345ce"
+  }
+}
