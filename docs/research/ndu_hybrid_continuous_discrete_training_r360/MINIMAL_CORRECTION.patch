@@ -1,0 +1,11 @@
+--- a/THEORY_ZH.md
++++ b/THEORY_ZH.md
+@@ -205,6 +205,8 @@
+ \]
+ 这里E[ω]=E[ωhat]=1且next-state kernel相同。若估计权重不再归一化，不能沿用近似算子界。
+ 
++这里明确把近似参数credit定义为反向递推：terminal行\(\widehat G_N=\partial_\theta g_N\)，STOP行\(\widehat G_k=\partial_\theta g_k\)，继续行\(\widehat G_k=\widehat C_k+\widehat Q_k\widehat G_{k+1}\)。它不是任意近似critic的自动微分\(\partial_\theta\widehat v_k\)。若实际递推有残差 \(r_k^G=\widehat G_k-\widehat C_k-\widehat Q_k\widehat G_{k+1}\)，且统一范数不超过 \(r_*\)，则H8右侧另加 \(r_*(1-\alpha^N)/(1-\alpha)\)；未核该残差时不能把H8转用于另一梯度对象。
++
+ 若真实后续参数导数范数≤G*，terminal导数一致，逐阶段eC≤c*、eQ≤q*，从
+ \[
+  G-\widehat G=(C-\widehat C)+\widehat Q(G_{\rm next}-\widehat G_{\rm next})
