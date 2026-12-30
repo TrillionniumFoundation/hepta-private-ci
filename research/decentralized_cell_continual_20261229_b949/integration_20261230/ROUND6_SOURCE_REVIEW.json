@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.continuation.round6.review.v1",
+  "base": "7c24b6b15c7a09366a53b0f63389acadf8411dd3",
+  "fixture_commit": "e3dafde781729d69ec51bbd2d8bb35a10170a134",
+  "replay_commit": "361392342ffec3f221857e5d54c74725493d1ba5",
+  "moment_independent_review": "b5abbba278323e9893b8b0d1c59ed0322f41dbeb",
+  "root_review": {
+    "replay_production_lines": 377,
+    "replay_source_and_fixture_files_read": 4,
+    "memory_dependencies_read": "shared_experience.rs whole policy identity, read transaction, final time recheck and full receipt revalidation",
+    "policy_identity_binds": [
+      "owner",
+      "Memory id and revision",
+      "consumer",
+      "workspace",
+      "purpose",
+      "parameter_scope",
+      "artifact_consumer"
+    ],
+    "bounded_serialization_before_writes": true,
+    "source_acknowledged_partial_failure_retained": true,
+    "opaque_original_capture_preserved": true,
+    "training_or_adoption_authority_added": false,
+    "fixture_changes": "canonicalize actual Mac root; original microsecond deadline floor and real expiration; explicit existing assertion macro"
+  },
+  "native_status": "pending new fixed-source execution",
+  "dependency_gate": {
+    "only_internal_edge": "worker -> codex-hepta-memory",
+    "cargo_lock_changes": "one existing package dependency entry",
+    "bazel_lock_update": "pending actual generator",
+    "bazel_lock_check": "pending"
+  },
+  "production_installation": false
+}

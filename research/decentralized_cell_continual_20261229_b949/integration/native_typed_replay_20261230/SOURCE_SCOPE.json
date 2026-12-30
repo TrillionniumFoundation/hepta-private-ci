@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.native-typed-replay.implementation-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": "faf4a2c7230e7c7a120e1cff7d92eff14751792d",
+  "branch": "feature/native-typed-replay-20261230-b949",
+  "source_semantics_audit": "fd77f0093f9d2bd8d1254b4f389ed12202940e85",
+  "stages": {
+    "production": "2271668bc7bfaf88bceb4248b433375357fb01d0",
+    "integration_tests": "9f70d58d7be6f73cbb51f3a2e49f808f44f8b187"
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay.rs",
+      "blob": "ab7fe3085da3bb1ebccf02ff6d891a940b097e5f"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blob": "75b57bd998b8dc5508ae26c4d2108fca38ec688e"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "blob": "d2a27c5b69dbb20e22fbcd266a2f4ca750a3b77b"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "blob": "4f6811961617b3aae4add73e3d1ac53d844937e7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_turn_replay_document_support.rs",
+      "blob": "c946ca73660fd7bd93be6d6a22dd8d51b4496a92"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_turn_replay_support.rs",
+      "blob": "10f4c00d2c5486c8f5a0e7472342c68d30eb1d7e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_turn_replay.rs",
+      "blob": "f9828fa17b60598c40ebcba7bd3042183a61db7c"
+    }
+  ],
+  "reviewed_source_pins": [
+    {
+      "path": "AGENTS.md",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay.rs",
+      "blob": "32dc0fa79b03d891b1a00e8e345f294eef48503b",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/shared_experience.rs",
+      "blob": "8d30cdf47f2b6ba3da4c707705f01526221e8521",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+      "blob": "38f87484a8e07da934ceb429ff73f9104d9241a0",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "blob": "c37247fd02ca80a048bc735d1e92709f26b5c836",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+      "blob": "3232f892002d51b80a2dd18b080129bc68ad7e0d",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_effect.rs",
+      "blob": "db2cfc4854120f07e1b1f3c4fbd614a02c7f622b",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "blob": "66d53382d2bcc5dc52cc64aa0b2ed86d67d22d3e",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "defs.bzl",
+      "blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "MODULE.bazel",
+      "blob": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "justfile",
+      "blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "blob": "30c74cd64174248c651d6497126c5354bcfac201",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "ref": "faf4a2c7230e7c7a120e1cff7d92eff14751792d"
+    }
+  ],
+  "dependency_delta": {
+    "package": "codex-hepta-infer-worker-host",
+    "direct_internal_dependency": "codex-hepta-memory",
+    "third_party_added": [],
+    "versions_changed": [],
+    "cargo_lock_package_count_changed": false,
+    "reverse_agentd_worker_normal_edge_added": false
+  },
+  "bazel": {
+    "rule": "defs.bzl::codex_rust_crate",
+    "module_lock_base_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+    "generator_run": false,
+    "lock_check_run": false,
+    "manual_generated_lock_edit": false,
+    "required_commands": [
+      "just bazel-lock-update",
+      "just bazel-lock-check"
+    ],
+    "queue": "root/provider unique Mac queue after its current frozen source task"
+  },
+  "tests": {
+    "new_integration_target": "native_turn_replay",
+    "new_integration_test_count": 1,
+    "native_run": false,
+    "rustfmt_run": false,
+    "source_complete_not_execution_evidence": true,
+    "independent_final_use_fixture": true,
+    "commercial_model_called": false,
+    "model_quality_experiment": false,
+    "planned_fixture_physical_requests": 3,
+    "uses_real_database_apis_in_test_source": true
+  },
+  "limits": {
+    "memory_document_bytes": 65536,
+    "default_cli_capture_installed": false,
+    "auto_source_save": false,
+    "auto_grant": false,
+    "model_update_authorized": false,
+    "deserializable_observation_constructor": false
+  },
+  "previous_cloud_fit": {
+    "resubmitted": false,
+    "replaced": false
+  }
+}

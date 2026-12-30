@@ -75,12 +75,17 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_turn_replay.rs"]
+mod turn_replay;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use turn_replay::NativeReplayTurnV1;
+pub use turn_replay::NativeStoredTurnV1;
+pub use turn_replay::NativeTurnReplayErrorV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;

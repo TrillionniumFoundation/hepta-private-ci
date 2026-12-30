@@ -9,6 +9,7 @@ use crate::SharedEncoderOwnerV1;
 use crate::SharedEncoderRequestV1;
 use crate::canonical_shared_encoder_feature_digest_v1;
 use crate::canonical_shared_encoder_input_digest_v1;
+use pretty_assertions::assert_eq;
 
 struct IdentityDriver;
 
