@@ -10,7 +10,7 @@ H='afd89d0c8fe5e304f771bad88cc0ced611278fe0'
 def validation(b):
     assert len(b)==L and hashlib.sha1(b'blob '+str(L).encode()+b'\0'+b).hexdigest()==H
     x=json.loads(b)
-    assert len(x)==1825
+    assert len(x)==1868
     return x
 def detached(rows):
     edges,q=inputs(rows)
