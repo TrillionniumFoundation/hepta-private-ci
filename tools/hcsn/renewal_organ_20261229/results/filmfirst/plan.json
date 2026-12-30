@@ -1,0 +1,7 @@
+{
+  "order": "sort by sha256(domain + private 32 random bytes + internal hop/line identity). Fresh projection seed, independent from other tasks. Source hashes pinned.",
+  "order_commitment": "79908590cf7ac4dca54b1aa1c78fef8aa2bd73dc3f4f82b9977438d6b799925c",
+  "parse": "split each byte line at the first TAB before decoding the question. No use of suffix or labels. Compare exactly one marked entity for byte-for-byte equality. Mask only the bracketed span as []. Drop any malformed or mismatched pair; retain and count all valid duplicates. JSONL [vanilla,ntm] without index, hop, subject or labels.",
+  "source": "Vanilla and NTM train only, positional zip, no ask or answer output to logs",
+  "source_sha256": "0f4ac5f04510490a8c580782154ada4ba36d7431092ca0aee3c34757fdc7735c"
+}
