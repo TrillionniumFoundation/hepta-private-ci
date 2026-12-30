@@ -1,0 +1,64 @@
+{
+  "arithmetic": {
+    "q24": {
+      "integer_oracle_cases": 4825,
+      "mismatches": 0,
+      "native_calls": 4825,
+      "ties": 72
+    },
+    "q48": {
+      "integer_oracle_cases": 5824,
+      "mismatches": 0,
+      "native_calls": 5824,
+      "ties": 110
+    }
+  },
+  "controls": {
+    "native_calls": 81,
+    "pre_native_rejections": 8,
+    "reset_ok": true
+  },
+  "elf_sha256": "1e2641a032a2dab4b0ddd262bcbce80ff1c9c512a15b4213c423792538a12536",
+  "stability": {
+    "constant_drive_host_profiles": {
+      "q24": {
+        "asymptotic_unit_step_deficit_at_least": 0.0002899721410582344,
+        "finite_abs_error": 7.50879696109763e-06,
+        "finite_quantization_bound": 1.4551929630714461e-05,
+        "zero_gain_modes": 38
+      },
+      "q48": {
+        "asymptotic_unit_step_deficit_at_least": 0.0,
+        "finite_abs_error": 8.43769498715119e-15,
+        "finite_quantization_bound": 5.449493898271209e-13,
+        "zero_gain_modes": 0
+      }
+    },
+    "duration_per_step": 0.125,
+    "f64_survival_sampled_max": 1.1951138667587458e-07,
+    "q48_smaller_duration": 1e-05,
+    "q48_smaller_duration_frozen": 21,
+    "rho": 1,
+    "survival_real_bound": 9.780465120291815e-07,
+    "unit_steps": 4096
+  },
+  "stream": {
+    "channels": 4,
+    "host_native_state_mismatches": 0,
+    "max_abs_vs_binary64": {
+      "hia": 9.103841206448138e-07,
+      "hia48": 3.885780586188048e-15
+    },
+    "max_analytic_quantization_bound": {
+      "hia": 2.1621752225989314e-06,
+      "hia48": 7.945086544008399e-14
+    },
+    "modes": 151,
+    "native_calls": {
+      "hia": 157040,
+      "hia48": 157040
+    },
+    "numeric_comparison_slack": 8e-15,
+    "steps": 260
+  }
+}
