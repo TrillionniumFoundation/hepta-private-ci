@@ -30,6 +30,10 @@ def link(s:readbuf, o:mutbuf, w:mutbuf) -> u32:
         return 4294967294
     if control(w, 48) != 0 or control(w, 56) != 0:
         return 4294967295
+    put(w, 208, 0)
+    put(w, 216, full)
+    if uint(s, w, 0, 8) == 3544416762860751176:
+        return fd_link(s, o, w)
     if admit(s, w) == 0 or admit_sections(s, w) == 0 or admit_symbols(s, w) == 0:
         return 4294967295
     return emit(s, o, w)
@@ -92,9 +96,10 @@ def scratch_put(w:mutbuf, at:u64, value:u64) -> u64:
     return put(w, 64 + at, value)
 
 def source_length(s:readbuf, w:mutbuf) -> u64:
-    return control(w, 8)
+    return control(w, 216)
 
 def source_byte(s:readbuf, w:mutbuf, at:u64) -> u64:
+    at = control(w, 208) + at
     if at < length(s):
         return byte(s, at)
     return byte(w, 256 + at - length(s))
@@ -215,6 +220,8 @@ def source_program():
         else:
             transformed.append(Windowed().visit(node))
     transformed.extend(ast.parse(HELPERS).body)
+    from fd_profile import source_program as fd_source_program
+    transformed.extend(ast.parse(fd_source_program()).body)
     document = ast.fix_missing_locations(ast.Module(body=transformed, type_ignores=[]))
     return ast.unparse(document) + "\n"
 

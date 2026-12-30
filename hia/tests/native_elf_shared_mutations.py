@@ -8,6 +8,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import struct
 
 from native_elf_shared_admission import decode, require, selected
 
@@ -25,7 +26,13 @@ def rejected_cases(directory, module, check):
     build_path = directory / "build.json"
     original_build = decode(build_path.read_bytes())
     require(selected(original_build), "shared semantic controls require the selected real build")
-    require(module in original_build["toolchain"]["modules"], "shared mutation module is not pure")
+    platforms = original_build["toolchain"].get("platform_components", [])
+    platform = module in platforms
+    require((platform and module in ("fd_transfer", "fd_sync")) or
+            (not platform and module in original_build["toolchain"]["modules"]),
+            "shared mutation module is not in the selected pure/FD inventory")
+    group = "platform_components" if platform else "modules"
+    abi = "fd_link_abi" if platform else "codex_link_abi"
     parent = directory / "native-elf-shared"
 
     def mutation(label, layer, change, kind="namespaced"):
@@ -57,8 +64,20 @@ def rejected_cases(directory, module, check):
                     request = decode(request_path.read_bytes())
                     invocation = decode(invocation_path.read_bytes())
                     driver = decode(driver_path.read_bytes())
-                    if layer == "request":
-                        change(request)
+                    if layer == "packet":
+                        require(platform, "packet controls require an actual FD emission")
+                        packet_path = calls / "input.o"
+                        packet = change(packet_path.read_bytes())
+                        write(packet_path, packet)
+                        recipe.update(source_packet_sha256=sha(packet), source_packet_bytes=len(packet),
+                                      source_prefix_bytes=min(1 << 20, len(packet)),
+                                      source_tail_bytes=max(0, len(packet) - (1 << 20)))
+                        request["source_sha256"] = sha(packet)
+                        invocation.update(source_sha256=sha(packet), source_bytes=len(packet))
+                        driver["source_sha256"] = sha(packet)
+                    if layer in ("request", "packet"):
+                        if layer == "request":
+                            change(request)
                         recipe["request_sha256"] = record(request_path, request)
                         invocation["request_sha256"] = recipe["request_sha256"]
                         driver["request_sha256"] = recipe["request_sha256"]
@@ -92,9 +111,9 @@ def rejected_cases(directory, module, check):
                 recipe_hash = record(recipe_path, recipe)
                 backend["recipe_" + module + "_" + kind + "_sha256"] = recipe_hash
                 key = "shared_raw_recipe_sha256" if kind == "raw" else "shared_named_recipe_sha256"
-                build["modules"][module][key] = recipe_hash
+                build[group][module][key] = recipe_hash
                 if kind == "namespaced":
-                    build["modules"][module]["codex_link_abi"]["shared_recipe_sha256"] = recipe_hash
+                    build[group][module][abi]["shared_recipe_sha256"] = recipe_hash
             backend_hash = record(backend_path, backend)
             build["native_elf_shared_receipt_sha256"] = backend_hash
             build_hash = record(build_path, build)
@@ -102,10 +121,9 @@ def rejected_cases(directory, module, check):
                 link_path = directory / (name + ".link")
                 lines = link_path.read_text().splitlines()
                 replacements = {"build_report_sha256": build_hash, "shared_backend_receipt_sha256": backend_hash}
-                if name in build["modules"]:
-                    row = build["modules"][name]
-                    replacements.update({key: row[key] for key in
-                                         ("shared_raw_recipe_sha256", "shared_named_recipe_sha256")})
+                row = build["platform_components" if name in platforms else "modules"][name]
+                replacements.update({key: row[key] for key in
+                                     ("shared_raw_recipe_sha256", "shared_named_recipe_sha256")})
                 for key, value in replacements.items():
                     found = [index for index, line in enumerate(lines) if line.startswith(key + "=")]
                     require(len(found) == 1, "shared static mutation field inventory")
@@ -134,9 +152,51 @@ def rejected_cases(directory, module, check):
     for key, value in (
         ("ld_invoked", True), ("complete_output_only", False),
         ("per_segment_limit_reset", True), ("source_tail_bytes", 1025),
-        ("archive_member_sha256", "0" * 64),
     ):
         mutation("recipe-" + key, "recipe", field(key, value))
+    if platform:
+        for key, value in (
+            ("schema", "codex.hia.native-elf-shared-emission.v1"),
+            ("profile", "borrowed-buffers-u32-v1"),
+            ("packet_profile", 2 if module == "fd_transfer" else 1),
+            ("symbol", "unrelated_export"), ("policy_symbol", "unrelated_policy"),
+            ("policy_object", "../policy.o"), ("adapter_object", "../adapter.o"),
+            ("policy_member", "adapter.o"), ("adapter_member", "policy.o"),
+            ("policy_object_sha256", "0" * 64), ("adapter_object_sha256", "0" * 64),
+            ("archive_sha256", "0" * 64), ("source_packet_sha256", "0" * 64),
+            ("source_packet_bytes", 0), ("policy_object_bytes", 0),
+            ("adapter_object_bytes", 0), ("input_kind", "object"),
+        ):
+            mutation("fd-recipe-" + key, "recipe", field(key, value))
+
+        def changed_packet_word(offset, value):
+            def change(packet):
+                altered = bytearray(packet)
+                struct.pack_into("<Q", altered, offset, value)
+                return bytes(altered)
+            return change
+
+        mutation("fd-packet-magic", "packet", lambda packet: b"X" + packet[1:])
+        mutation("fd-packet-profile", "packet",
+                 changed_packet_word(8, 2 if module == "fd_transfer" else 1))
+        mutation("fd-packet-adapter-extent", "packet", changed_packet_word(16, 0))
+        mutation("fd-packet-policy-extent", "packet", changed_packet_word(24, 0))
+        mutation("fd-packet-adapter-bytes", "packet",
+                 lambda packet: packet[:32] + bytes([packet[32] ^ 1]) + packet[33:])
+        mutation("fd-packet-policy-bytes", "packet",
+                 lambda packet: packet[:-1] + bytes([packet[-1] ^ 1]))
+
+        def swapped_packet_members(packet):
+            adapter_bytes = struct.unpack_from("<Q", packet, 16)[0]
+            require(adapter_bytes > 0, "named FD mutation needs both actual members")
+            return packet[:32] + packet[32 + adapter_bytes:] + packet[32:32 + adapter_bytes]
+
+        mutation("fd-packet-member-order", "packet", swapped_packet_members)
+        mutation("fd-raw-packet-profile", "packet", changed_packet_word(8, 0), kind="raw")
+        mutation("fd-raw-claims-adapter", "recipe", field("adapter_object", "unexecuted.o"), kind="raw")
+        mutation("fd-raw-claims-policy-member", "recipe", field("policy_member", "policy.o"), kind="raw")
+    else:
+        mutation("recipe-archive_member_sha256", "recipe", field("archive_member_sha256", "0" * 64))
     mutation("raw-claims-archive", "recipe", field("archive", "unexecuted.a"), kind="raw")
     if original_build["archive_backend"] == "native-hia-ar-v1":
         mutation("native-archive-causality", "recipe", field("input_kind", "object"))

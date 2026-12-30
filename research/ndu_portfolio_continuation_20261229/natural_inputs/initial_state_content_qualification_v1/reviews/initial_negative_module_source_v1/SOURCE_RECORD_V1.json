@@ -1,0 +1,75 @@
+{
+  "candidate_imports": 0,
+  "cases": {
+    "image": [
+      "constructor_kind",
+      "constructor_mode",
+      "adapter_input_float32",
+      "adapter_shape",
+      "adapter_empty_batch",
+      "adapter_nine_batch",
+      "adapter_nonfinite",
+      "adapter_lengths",
+      "helper_mask_dtype",
+      "helper_mask_shape",
+      "helper_mask_empty",
+      "helper_mode",
+      "helper_nonfinite",
+      "conditioner_embedding_float32",
+      "helper_conditioner_float32",
+      "adapter_model_float32"
+    ],
+    "speech": [
+      "constructor_kind",
+      "constructor_mode",
+      "adapter_input_float32",
+      "adapter_shape",
+      "adapter_empty_batch",
+      "adapter_nine_batch",
+      "adapter_nonfinite",
+      "adapter_lengths",
+      "helper_mask_dtype",
+      "helper_mask_shape",
+      "helper_mask_empty",
+      "helper_mode",
+      "helper_nonfinite",
+      "conditioner_embedding_float32",
+      "helper_conditioner_float32",
+      "adapter_model_float32",
+      "speech_zero_length",
+      "speech_over_length",
+      "speech_length_shape"
+    ]
+  },
+  "expected_counts": {
+    "full_wrapper_entries_image": 7,
+    "full_wrapper_entries_speech": 10,
+    "head_entries_added": 0,
+    "image": 16,
+    "learned_calls_added": 0,
+    "speech": 19
+  },
+  "model_calls": 0,
+  "qualification_runs": 0,
+  "schema": "hepta.initial-state-negative-module-source.v1",
+  "scope": "AST and static literal counts only; no function invocation.",
+  "source": {
+    "bytes": 11548,
+    "lines": 202,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_content_qualification_source_v1/initial_negative_cases.py",
+    "sha256": "eee3cc70d1301c4e7f6ae76aa8b51556fac94935b2672eba0d358958081af736"
+  },
+  "source_only": true,
+  "unchanged_dependencies": [
+    {
+      "bytes": 4943,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_modal_adapter_source_v1/initial_state_modal_adapter.py",
+      "sha256": "d0a3a26b0b3e54759f9ae72d67fa1c484f54d096d60a4ecfdb1b0670e28a9f8c"
+    },
+    {
+      "bytes": 6912,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_encoder_source_v2/initial_state_conditioner.py",
+      "sha256": "f2364067c57d806326a9888c8ce4f90132c8659c2d8cec668d65653bd9c513a9"
+    }
+  ]
+}

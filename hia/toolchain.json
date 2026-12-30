@@ -173,7 +173,10 @@
     "control_journal_anchor",
     "neuron_temporal_trace",
     "model_cache_freshness",
-    "example_validation"
+    "example_validation",
+    "timestamp_deadline",
+    "model_metadata_lookup",
+    "timestamp_validation"
   ],
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -187,6 +190,7 @@
   "fd_transfer_profile": "inherited-fd-transfer-v1",
   "fd_sync_profile": "inherited-fd-sync-v1",
   "memory_profiles": {
-    "control_candidate_digest": "candidate-owned-slice-extents-v1"
+    "control_candidate_digest": "candidate-owned-slice-extents-v1",
+    "model_metadata_lookup": "model-metadata-owned-slice-extents-v1"
   }
 }

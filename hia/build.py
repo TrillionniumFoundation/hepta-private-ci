@@ -2,8 +2,8 @@
 
 The default builds a Python-created B0 seed, then three native HIA compiler
 generations. B3 compiles each component to ELF. The explicit shared-link option
-selects the repository HIA linker for pure products; legacy/FD/bootstrap GNU ld
-boundaries remain separate.
+selects the repository HIA linker for pure products and both closed FD profiles;
+legacy unselected linking and the compiler B0 GNU ld boundary remain separate.
 --seed-only is an explicitly labelled development path, never a selfhost claim.
 Build outputs belong outside the source tree and are not committed.
 """
@@ -64,9 +64,13 @@ def admitted_memory_profiles(lock, *, seed_only):
     profiles = lock.get("memory_profiles", {})
     expected = ({"control_candidate_digest": "candidate-owned-slice-extents-v1"}
                 if "control_candidate_digest" in lock["modules"] else {})
+    if "model_metadata_lookup" in lock["modules"]:
+        expected["model_metadata_lookup"] = "model-metadata-owned-slice-extents-v1"
     if not isinstance(profiles, dict) or profiles != expected:
+        if "model_metadata_lookup" in lock["modules"]:
+            raise ValueError("memory profiles must exactly bind the admitted Candidate and model metadata modules")
         raise ValueError("memory profiles must exactly bind the admitted Candidate module")
-    if expected:
+    if "control_candidate_digest" in expected:
         entries = lock.get("entry_profiles", {})
         if (not isinstance(entries, dict)
                 or entries.get("control_candidate_digest", "borrowed-buffers-u32-v1")
@@ -74,6 +78,14 @@ def admitted_memory_profiles(lock, *, seed_only):
             raise ValueError("Candidate memory profile requires its borrowed-buffer entry")
         if seed_only:
             raise ValueError("seed-only does not support candidate-owned-slice-extents-v1; use the complete B3 build")
+    if "model_metadata_lookup" in expected:
+        entries = lock.get("entry_profiles", {})
+        if (not isinstance(entries, dict)
+                or entries.get("model_metadata_lookup", "borrowed-buffers-u32-v1")
+                != "borrowed-buffers-u32-v1"):
+            raise ValueError("Model metadata extent profile requires its borrowed-buffer entry")
+        if seed_only:
+            raise ValueError("seed-only does not support model-metadata-owned-slice-extents-v1; use the complete B3 build")
     return dict(profiles)
 
 
@@ -269,7 +281,9 @@ def main():
     naming_inputs = {p: p.read_bytes() for p in (naming_driver, naming_helper, remainder_helper)}
     shared_driver = ROOT / "native_elf_shared_backend.py"
     shared_helper = ROOT / "cargo_native_elf_shared.rs"
-    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper)}
+    shared_fd_driver = ROOT / "native_elf_shared_fd.py"
+    shared_fd_helper = ROOT / "cargo_native_elf_shared_fd.rs"
+    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper, shared_fd_driver, shared_fd_helper)}
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
     if (not isinstance(expected_bootstrap, str) or len(expected_bootstrap) != 64
@@ -308,6 +322,8 @@ def main():
         "shared_linking": shared_backend.MODE if args.native_elf_shared else shared_backend.LEGACY,
         "shared_driver_sha256": hashlib.sha256(shared_inputs[shared_driver]).hexdigest(),
         "shared_cargo_helper_sha256": hashlib.sha256(shared_inputs[shared_helper]).hexdigest(),
+        "shared_fd_driver_sha256": hashlib.sha256(shared_inputs[shared_fd_driver]).hexdigest(),
+        "shared_fd_cargo_helper_sha256": hashlib.sha256(shared_inputs[shared_fd_helper]).hexdigest(),
         "naming_driver_sha256": hashlib.sha256(naming_inputs[naming_driver]).hexdigest(),
         "naming_cargo_helper_sha256": hashlib.sha256(naming_inputs[naming_helper]).hexdigest(),
         "remainder_cargo_helper_sha256": hashlib.sha256(naming_inputs[remainder_helper]).hexdigest(),
@@ -433,6 +449,8 @@ def main():
                    "entry_profile": profile}
             if name in memory_profiles:
                 if compiler is None or profile != "borrowed-buffers-u32-v1":
+                    if name == "model_metadata_lookup":
+                        raise ValueError("Model metadata dynamic extents require the complete B3 borrowed-buffer path")
                     raise ValueError("Candidate dynamic extents require the complete B3 borrowed-buffer path")
                 row["memory_profile"] = memory_profiles[name]
             if compiler is None:
@@ -545,7 +563,7 @@ def main():
             record["platform_components"][name] = fd_build.build(
                 ROOT, output, compiler, source, checked, component_compile, inspect_selfhost_object,
                 inspect_object_symbols, selfhost_object_source, text_section, archive_builder=archive_engine,
-                naming_builder=naming_engine, module=name)
+                naming_builder=naming_engine, shared_builder=shared_engine, module=name)
         if archive_engine is not None:
             record["native_archive_receipt_sha256"] = archive_engine.finish(
                 [*lock["modules"], *lock.get("platform_components", [])])
@@ -556,7 +574,7 @@ def main():
             record["native_elf_naming_module_count"] = len(naming_engine.rows)
             source_inputs.update(naming_engine.inputs)
         if shared_engine is not None:
-            record["native_elf_shared_receipt_sha256"] = shared_engine.finish(lock["modules"])
+            record["native_elf_shared_receipt_sha256"] = shared_engine.finish([*lock["modules"], *lock.get("platform_components", [])])
             record["native_elf_shared_module_count"] = len(shared_engine.rows)
             source_inputs.update(shared_engine.inputs)
         if layout_engine is not None:

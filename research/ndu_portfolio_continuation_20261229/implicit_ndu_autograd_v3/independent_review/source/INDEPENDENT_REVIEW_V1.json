@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.ndu-implicit-autograd-independent-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "REVISION_REQUIRED",
+  "reviewed_files": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v1/implicit_ndu.py",
+      "bytes": 6112,
+      "sha256": "f51bd3755437249531c636ee4866a73e938d6ef798a222b0acaba5f21744f482"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v1/SOURCE_PROTOCOL_V1_ZH.md",
+      "bytes": 3122,
+      "sha256": "bd2e3de233386b96576973ba2af16b2661e8383656d43c0f2bf5659750ecb35f"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v1/SOURCE_CANDIDATE_V1.json",
+      "bytes": 849,
+      "sha256": "d3d59d7340402ed88e28a3868bc7ac612942d205d654e5fd9bbaca8ee61e33fa"
+    }
+  ],
+  "scope": "Complete static review. No candidate import, forward/backward, root solve, sampling or training.",
+  "checks": [
+    {
+      "id": "implicit_root",
+      "status": "PASS_CONDITIONAL_ON_EXACT_PROFILE",
+      "conclusion": "H'(u)=1+delta*rho+delta*lambda*tanh(u)>0. With beta*M<=1 the moment numerator is coordinatewise monotone on [-M,0]^n, and R<=(rho-lambda)M gives the stated invariant bracket. Current acceptance arithmetic needs F1."
+    },
+    {
+      "id": "continuation_derivative",
+      "status": "PASS",
+      "conclusion": "At fixed normalized p, dv/dy_i=2p_i(y_i-m), hence dU/dy_i=p_i[1-beta(y_i-m)/s]/D. Its exact sum is 1/D and its sign is nonnegative on the stated real domain."
+    },
+    {
+      "id": "probability_tangent",
+      "status": "PASS",
+      "conclusion": "On sum dp=0, dv=sum (y_i-m)^2 dp_i. Composing B_i with softmax gives p_i(B_i-sum p_j B_j). Constant normal components of unrestricted probability derivatives disappear. The logit gradient sums to zero."
+    },
+    {
+      "id": "rate_and_profile",
+      "status": "PASS",
+      "conclusion": "dU/drate=delta/D; Profile is fixed and intentionally has no gradient."
+    },
+    {
+      "id": "shared_parameter_chain",
+      "status": "PASS",
+      "conclusion": "All three y(theta), logits(theta), rate(theta) partials are returned, allowing ordinary reverse accumulation through shared parameters and repeated backups. Holding p fixed would omit a legitimate term. Hard argmax, changed support and parameter-dependent sampling are outside this implementation."
+    },
+    {
+      "id": "forward_numerics",
+      "status": "PASS",
+      "conclusion": "log1p(2*sinh(u/2)^2)=logcosh(u), safely bounded for |u|<=4. Eighty fixed bisections may reach representable stagnation; the 2e-12 residual is correctly described as a diagnostic, not an outward root or gradient bound."
+    },
+    {
+      "id": "autograd_api",
+      "status": "PASS",
+      "conclusion": "Combined forward(ctx,...), save_for_backward for tensors, ordinary ctx fields for non-tensors, five backward outputs with two None, and once_differentiable follow the official PyTorch 2.9 interface. Returning unneeded input gradients is permitted. Higher-order/forward-mode/vmap support is not claimed."
+    },
+    {
+      "id": "support_and_qualification",
+      "status": "PASS_EXECUTION_PENDING",
+      "conclusion": "CPU float64, 1..64 atoms and bounded logits are explicit. Central FD/gradcheck cases must be interior to guarded domains. Boundary derivatives refer to the smooth extension/admissible directions, not a feasibility-preserving optimizer. Independent Decimal complete-objective, shared-parameter, missing-dp and zero-content cases are appropriate but not yet executed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1_EXACT_PROFILE_GUARDS",
+      "severity": "BLOCKING_REAL_DOMAIN_CLAIM",
+      "location": "Profile.__post_init__",
+      "description": "Rounded products/differences do not establish the declared inequalities for the exact real values represented by binary64 parameters.",
+      "examples": [
+        {
+          "parameters": {
+            "bound": "1+2^-52",
+            "beta": "1-2^-53",
+            "delta": "1",
+            "rho": "0.1",
+            "lam": "0",
+            "rate_bound": "0"
+          },
+          "exact_product": "1+2^-53-2^-105 > 1",
+          "rounded_product": "1",
+          "consequence": "This profile passes. For y=(-M,0), logits=(32,-32), the high-valued atom has p<2^-64. Its real continuation-derivative numerator 1-beta*M*(1-p)/sqrt(1+p*(1-p)*M^2) is negative: beta*M-1>2^-54 whereas the probability/scale corrections are below 4p<2^-62."
+        },
+        {
+          "parameters": {
+            "bound": "3.0",
+            "rho": "binary64 0.1",
+            "lam": "0.0",
+            "rate_bound": "binary64 0.30000000000000004",
+            "beta": "0.0",
+            "delta": "1.0"
+          },
+          "exact_difference": "R-3*rho=2^-55 > 0",
+          "rounded_product": "float(3*rho)=R",
+          "consequence": "Constant continuation -3 with rate -R gives rhs<H(-3), so the true root is below -M. A floating bracket tolerance does not establish the invariant-domain premise."
+        }
+      ],
+      "requested_revision": "Preserve V1; compare beta*M<=1 and R<=(rho-lambda)*M exactly using binary64-to-rational values, and likewise any exact kappa bound based on compound arithmetic. Keep formulas/tolerances unchanged. Preregister both invalid-profile cases."
+    },
+    {
+      "id": "F2_FINITE_UPSTREAM_OVERFLOW",
+      "severity": "NUMERICAL_FAILURE_REPORTING",
+      "location": "_ImplicitNDU.backward",
+      "description": "The finite upstream check does not ensure the three multiplied gradients are finite; the trace is marked SUCCEEDED before unchecked products are returned.",
+      "example": {
+        "parameters": {
+          "delta": "4.0",
+          "rho": "1e-6",
+          "lam": "0.0",
+          "bound": "1.0",
+          "beta": "0.0",
+          "rate_bound": "0.0"
+        },
+        "inputs": "legal constant continuation, finite logits, rate=0, upstream=1e308",
+        "consequence": "delta/D is close to four, so upstream*delta/D overflows binary64."
+      },
+      "requested_revision": "Explicitly narrow the contract, or reject non-finite returned products before marking SUCCEEDED and preregister this finite-upstream overflow negative case. The real derivative formula remains correct."
+    }
+  ],
+  "official_api_sources": [
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/notes/extending.html",
+      "retrieval_ref": "turn790059956view0",
+      "used_for": "Function, ctx, save_for_backward, backward arity and once_differentiable"
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/generated/torch.autograd.gradcheck.gradcheck.html",
+      "retrieval_ref": "turn790059956view1",
+      "used_for": "double-precision numerical finite differences"
+    }
+  ],
+  "execution_counts": {
+    "candidate_imports": 0,
+    "forward_calls": 0,
+    "backward_calls": 0,
+    "solver_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "training_updates": 0,
+    "source_mutations": 0
+  },
+  "counterexamples": "Algebraic/source deductions, not executed numerical examples."
+}

@@ -1,0 +1,78 @@
+{
+  "original_start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-c",
+        "import hashlib,json,os,signal,subprocess,time\nfrom pathlib import Path\nC=Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229');B=C/'execution/implicit_autograd_environment_bundle_v1'\nD=C/'execution/implicit_autograd_environment_rog_prepare_v1';D.mkdir(mode=0o700,exist_ok=False);os.umask(0o077)\ndef ident(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())\ndef put(name,b):\n with (D/name).open('xb') as f:f.write(b)\ndef js(name,o):put(name,(json.dumps(o,sort_keys=True,indent=2)+'\\n').encode())\nargs=['/home/qian-qi/.local/bin/hepta-compute','evaluate','--provider','kaggle','--accelerator','cpu','--timeout','600','--json']\njs('kaggle.invocation.json',dict(argv=args));t=time.monotonic()\nwith (D/'kaggle.stdout').open('xb') as out,(D/'kaggle.stderr').open('xb') as err:\n child=subprocess.Popen(args,stdout=out,stderr=err,start_new_session=True)\n try:code=child.wait(timeout=80);timed_out=False\n except subprocess.TimeoutExpired:\n  os.killpg(child.pid,signal.SIGTERM)\n  try:code=child.wait(timeout=5)\n  except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);code=child.wait(timeout=2)\n  timed_out=True\nraw=(D/'kaggle.stdout').read_bytes();err=(D/'kaggle.stderr').read_bytes()\nobj=json.loads(raw) if raw else {};evaluation=obj.get('evaluation',obj)\nif not isinstance(evaluation,dict):raise RuntimeError('unrecognized observation')\nrows=evaluation.get('candidates',[])\nsafe=[{k:r[k] for k in ['provider','account','ready','authenticated','blockers','active_runtime_count'] if k in r} for r in rows]\njs('KAGGLE_OBSERVATION.json',dict(argv=args,returncode=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-t,raw_stdout=ident(raw),raw_stderr=ident(err),candidates=safe,raw_top_level_keys=list(obj)))\nassert rows,'candidate payload missing; inspect original before route decision'\nassert not any(r.get('ready') is True for r in rows),'A ready Kaggle route requires normal plan before ROG observation'\nfor p,identity in [(B/'source.py',dict(bytes=15558,sha256='b8b1f13375afa534bd74bd2512a110ac536442f973b380f688ca3936089512e7')),(B/'SOURCE_FREEZE_V1.json',dict(bytes=2225,sha256='fa7e19dfab00ec5f04788b593010807ce4b761685cf973a2aa3e4bc494a8be50'))]:assert ident(p.read_bytes())==identity\nA=C/'execution/implicit_autograd_environment_actual_rog_v1';assert not A.exists();A.mkdir(mode=0o700)\ninv=dict(host='rog',executable='/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python',args=['-B',str(B/'source.py')],cwd=str(A),env=dict(PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'),idempotency_key='ndu-implicit-env-observe-rog-ca8ebade3ce1-v1',cpu_quota_percent=100,memory_max_bytes=2147483648,timeout_seconds=120,nice=10)\njs('ROG_INVOCATION.json',inv)\njs('ROUTE_REVIEW.json',dict(schema='hepta.implicit-autograd-environment-route.v1',colab_request_v1='ndu-implicit-env-ca8ebade3ce1-v1',colab_error_v1='NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY',colab_request_v2='ndu-implicit-env-ca8ebade3ce1-v2',colab_error_v2='NO_READY_ACCOUNT / EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING',kaggle_observation=ident((D/'KAGGLE_OBSERVATION.json').read_bytes()),own_external_runtime_adoption=False,provider_allocated=False,scientific_qualification_executed=False,source_unchanged=True,scope='Prior version/resource observation only; AS16GiB child and requested separate H2GiB outer cap reported separately.'))\nprint(json.dumps(dict(prepared=True,kaggle_returncode=code,kaggle_candidates=safe,actual_root=str(A),invocation=inv,source=ident((B/'source.py').read_bytes()),route_review=ident((D/'ROUTE_REVIEW.json').read_bytes())),sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1798580787858,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c3c4da92-49c7-1a5d4",
+      "idempotency_key": "ndu-implicit-env-rog-route-prepare-ca8ebade3ce1-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c3c4da92-49c7-1a5d4",
+      "request_digest": "457f44c433a0f74b653b4862976481a731634a9a0449237a7eda89a7f22657d7",
+      "request_fingerprint": 5007796920129747000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2c3c4da92-49c7-1a5d4"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2c3c4da92-49c7-1a5d4"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "original_status": {
+    "at_unix_ms": 1798580791322,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2c3c4da92-49c7-1a5d4",
+    "launch_nonce": "e0fd4feaf8e3d3ee0619189d396a3d97",
+    "log_bytes": {
+      "stderr": {
+        "seen": 257,
+        "stored": 257
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\n    assert rows,'candidate payload missing; inspect original before route decision'\n           ^^^^\nAssertionError: candidate payload missing; inspect original before route decision\n",
+  "original_stdout": "",
+  "reason": "Read original evaluate payload from top-level result rather than evaluation; original preparation assertion failure preserved. No repeated provider observation or scientific task.",
+  "science_executed": false
+}

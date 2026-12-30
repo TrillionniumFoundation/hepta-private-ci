@@ -70,13 +70,17 @@ def admit(directory, build, source_root=HIA):
         require(expected is None or digest == expected, "shared input changed: " + str(path))
         inputs[path] = digest
         return raw
-    for key in ("shared_driver_sha256", "shared_cargo_helper_sha256"):
+    for key in ("shared_driver_sha256", "shared_cargo_helper_sha256",
+                "shared_fd_driver_sha256", "shared_fd_cargo_helper_sha256"):
         bind(source_root / INPUTS[key], build[key])
     if not selected(build):
         return inputs
     lock = build["toolchain"]
-    names = lock["modules"]
-    require(isinstance(names, list) and len(names) == len(set(names)) and names and AUXILIARY not in names,
+    pure_names = lock["modules"]
+    platforms = lock.get("platform_components", [])
+    require(platforms == ["fd_transfer", "fd_sync"], "shared FD inventory differs")
+    names = [*pure_names, *platforms]
+    require(isinstance(pure_names, list) and len(names) == len(set(names)) and names and AUXILIARY not in names,
             "shared pure-module inventory differs")
     fixed(build, {"status": "built", "compiler_fixed_point": True, "compiler_sha256": lock["bootstrap_sha256"]},
           "shared backend requires actual locked fixed point")
@@ -84,13 +88,13 @@ def admit(directory, build, source_root=HIA):
     backend = decode(bind(parent / "backend.json", build["native_elf_shared_receipt_sha256"]))
     expected = {
         "schema": "codex.hia.native-elf-shared-backend.v1", "status": "built", "backend": MODE,
-        "source_repository": "hepta-private-ci", "source_origin_commit": "0509ea45e8a1f13edf43ec715aa3d671ddea5204",
+        "source_repository": "hepta-private-ci", "source_origin_commit": "0856c86d470a65c2d9fbff7b8f2900f0fd134978",
         "revision": lock["revision"], "compiler_sha256": build["compiler_sha256"],
         "module_count": len(names), "recipe_count": 2 * len(names), "modules": names,
         "inputs_unchanged": True, "runtime_python": True, "runtime_ld": False,
         "whole_native_delivery_qualified": False,
         "operation_budget_scope": "one child CPU limit and one cumulative invocation wall deadline for all windows",
-        "remaining_ld_boundaries": ["B0 seed", "FD platform libraries"],
+        "remaining_ld_boundaries": ["B0 seed"],
     }
     expected.update({"budget_" + key: value for key, value in LIMITS.items()})
     fixed(backend, expected, "shared backend provenance, inventory or original limits differ")
@@ -164,7 +168,7 @@ def admit(directory, build, source_root=HIA):
     fixed(compilation, common, "shared auxiliary compilation differs")
 
 
-    for name in names:
+    for name in pure_names:
         row = build["modules"][name]
         abi = row["codex_link_abi"]
         for kind, row_key in (("raw", "shared_raw_recipe_sha256"), ("namespaced", "shared_named_recipe_sha256")):
@@ -222,105 +226,24 @@ def admit(directory, build, source_root=HIA):
                 require(recipe["input_kind"] == "object" and not any(k.startswith("archive") for k in recipe),
                         "raw shared link claims archive")
                 require("link_command" not in row, "shared raw build claims unexecuted ld command")
-            calls = parent / "calls" / call_name
-            require(bind(calls / "input.o", sha(original)) == original, "shared captured input differs")
-            require(bind(calls / "output.partial.bin", sha(library)) == library,
-                    "shared published bytes differ from the complete native stream")
-            require(bind(calls / "observer.py", selection["observer_sha256"]) ==
-                    bind(source_root / INPUTS["shared_observer_sha256"], selection["observer_sha256"]),
-                    "shared actual observer source differs")
-            request_raw = bind(calls / "request.json", recipe["request_sha256"])
-            request = decode(request_raw)
-            require(set(request) == {"schema", "image", "image_sha256", "source", "source_sha256", "output"},
-                    "shared request inventory differs")
-            fixed(request, {"schema": "codex.hia.shared-stream-request.v1", "image_sha256": sha(image),
-                            "source_sha256": sha(original)}, "shared actual request identity differs")
-            for key, suffix in [("image", "/native-elf-shared/kernel.image.bin"),
-                                ("source", "/native-elf-shared/calls/" + call_name + "/input.o"),
-                                ("output", "/native-elf-shared/calls/" + call_name + "/output.partial.bin")]:
-                require(type(request[key]) is str and Path(request[key]).is_absolute() and request[key].endswith(suffix),
-                        "shared request path differs")
-            invocation_raw = bind(calls / "invocation.json", recipe["invocation_sha256"])
-            invocation = decode(invocation_raw)
-            fixed(invocation, {
-                "schema": "codex.hia.shared-stream-invocation.v1", "status": "returned",
-                "request_sha256": sha(request_raw), "image_sha256": sha(image), "source_sha256": sha(original),
-                "source_bytes": len(original), "output_sha256": sha(library), "output_bytes": len(library),
-                "input_unchanged": True, "dumpable": 0, "per_buffer_capacity": CAPACITY,
-                "maximum_workspace_bytes": 256 + max(0, len(original) - CAPACITY),
-                "one_process_for_complete_operation": True, "per_segment_limit_reset": False,
-                "forbidden_compiler_modules_loaded": [], "runtime_python": True, "runtime_linker": False,
-                "limits": {"0": [10, 10], "1": [16 << 20, 16 << 20], "3": [8 << 20, 8 << 20],
-                           "4": [0, 0], "7": [32, 32], "9": [256 << 20, 256 << 20]},
-            }, "shared actual process custody or original limits differ")
-            require(type(invocation["pid"]) is int and invocation["pid"] > 0 and
-                    type(invocation["process_start_ticks"]) is int and invocation["process_start_ticks"] > 0,
-                    "shared process identity differs")
-            fixed(recipe, {key: invocation[key] for key in ("pid", "process_start_ticks")},
-                  "shared recipe process differs")
-            number(invocation["elapsed_ns"], 20_000_000_000, "shared child wall limit differs")
-            number(invocation["cpu_user_seconds"], 10, "shared user CPU limit differs")
-            number(invocation["cpu_system_seconds"], 10, "shared system CPU limit differs")
-            require(invocation["cpu_user_seconds"] + invocation["cpu_system_seconds"] <= 10,
-                    "shared total CPU limit differs")
-            chunks = invocation["chunks"]
-            count = (len(library) + CAPACITY - 1) // CAPACITY
-            require(type(chunks) is list and len(chunks) == count and type(recipe["chunk_count"]) is int and
-                    recipe["chunk_count"] == count and 1 <= count <= 2, "shared chunk count differs")
-            require({key for key in recipe if key.startswith("chunk") and key.endswith("_sha256")} ==
-                    {"chunk" + str(index) + "_sha256" for index in range(count)}, "shared chunk inventory differs")
-            offset = 0
-            for index, chunk in enumerate(chunks):
-                captured = decode(bind(calls / ("chunk" + str(index) + ".json"), recipe["chunk" + str(index) + "_sha256"]))
-                require(exact(captured, chunk), "shared chunk differs from actual child output")
-                length = min(CAPACITY, len(library) - offset)
-                expected_chunk = {"offset": offset, "written": length, "total": len(library),
-                                  "sha256": sha(library[offset:offset + length]), "pid": invocation["pid"],
-                                  "process_start_ticks": invocation["process_start_ticks"],
-                                  "input_unchanged": True, "request_tail_guards_unchanged": True}
-                require(set(chunk) == {*expected_chunk, "native_elapsed_ns"}, "shared chunk fields differ")
-                fixed(chunk, expected_chunk, "shared window bytes/offset/process differs")
-                number(chunk["native_elapsed_ns"], 20_000_000_000, "shared native window duration differs")
-                offset += length
-            require(offset == len(library), "shared windows are truncated")
+            admit_stream(directory, parent, source_root, selection, image, call_name, recipe, original, library, bind)
 
-
-            driver = decode(bind(calls / "driver.json", recipe["driver_receipt_sha256"]))
-            fixed(driver, {
-                "schema": "codex.hia.shared-stream-driver.v1", "status": "returned", "returncode": 0,
-                "request_sha256": sha(request_raw), "observer_sha256": selection["observer_sha256"],
-                "image_sha256": sha(image), "source_sha256": sha(original), "output_sha256": sha(library),
-                "output_bytes": len(library), "invocation_sha256": sha(invocation_raw), "chunks": count,
-                "budget_wall_seconds": 20, "budget_cpu_seconds": 10, "segments_share_one_process": True,
-                "runtime_python": True, "runtime_linker": False, "bounded_host_reads": True,
-                "budget_scope": "one child CPU limit for all windows; cumulative invoke wall deadline includes host custody",
-            }, "shared driver complete output, provenance or cumulative limits differ")
-            number(driver["elapsed_seconds"], 20, "shared complete invocation wall limit differs")
-            command = driver["command"]
-            require(type(command) is list and len(command) == 4 and all(type(value) is str for value in command),
-                    "shared exact command inventory differs")
-            executable = Path(command[0])
-            require(executable.is_absolute() and executable.name.startswith("python3") and
-                    all(char.isdigit() or char == "." for char in executable.name[7:]) and command[1] == "-B" and
-                    Path(command[2]).is_absolute() and command[2].endswith("/native-elf-shared/calls/" + call_name + "/observer.py") and
-                    Path(command[3]).is_absolute() and command[3].endswith("/native-elf-shared/calls/" + call_name + "/request.json"),
-                    "shared actual launcher provenance differs")
-            stdout = bind(calls / "stdout", driver["stdout_sha256"])
-            require(exact(decode(stdout), invocation), "shared invocation differs from actual child output")
-            require(bind(calls / "stderr", driver["stderr_sha256"]) == b"", "shared native child stderr")
+    from native_elf_shared_fd_admission import admit_fd
+    for name in lock.get("platform_components", []):
+        admit_fd(directory, parent, source_root, build, backend, selection, image, name, bind)
     captured_build = bind(directory / "build.json")
     require(exact(decode(captured_build), build), "shared admitted build snapshot differs")
     from native_archive_backend import link_fields
     from build import LINK_FIELDS
-    for name in [*names, *lock.get("platform_components", [])]:
-        platform = name not in names
+    for name in names:
+        platform = name not in pure_names
         row = build["platform_components" if platform else "modules"][name]
         extensions = link_fields(build, row)
         if platform:
             from fd_build import FIELDS
             fields, prefix = FIELDS, "codex.hia.fd-static-link.v6"
-            require(name in ("fd_transfer", "fd_sync") and extensions["shared_backend"] == FD_BOUNDARY,
-                    "non-pure linker boundary differs")
+            require(name in ("fd_transfer", "fd_sync") and extensions["shared_backend"] == MODE,
+                    "FD selected HIA shared backend differs")
         else:
             fields, prefix = LINK_FIELDS, "codex.hia.static-link.v6"
         raw = bind(directory / (name + ".link"))
@@ -351,3 +274,92 @@ def fixture_inputs(artifacts, source, native):
             target = native / path.relative_to(artifacts)
         result[target] = raw
     return result
+
+
+def admit_stream(directory, parent, source_root, selection, image, call_name, recipe, original, library, bind):
+    calls = parent / "calls" / call_name
+    require(bind(calls / "input.o", sha(original)) == original, "shared captured input differs")
+    require(bind(calls / "output.partial.bin", sha(library)) == library,
+            "shared published bytes differ from the complete native stream")
+    require(bind(calls / "observer.py", selection["observer_sha256"]) ==
+            bind(source_root / INPUTS["shared_observer_sha256"], selection["observer_sha256"]),
+            "shared actual observer source differs")
+    request_raw = bind(calls / "request.json", recipe["request_sha256"])
+    request = decode(request_raw)
+    require(set(request) == {"schema", "image", "image_sha256", "source", "source_sha256", "output"},
+            "shared request inventory differs")
+    fixed(request, {"schema": "codex.hia.shared-stream-request.v1", "image_sha256": sha(image),
+                    "source_sha256": sha(original)}, "shared actual request identity differs")
+    for key, suffix in [("image", "/native-elf-shared/kernel.image.bin"),
+                        ("source", "/native-elf-shared/calls/" + call_name + "/input.o"),
+                        ("output", "/native-elf-shared/calls/" + call_name + "/output.partial.bin")]:
+        require(type(request[key]) is str and Path(request[key]).is_absolute() and request[key].endswith(suffix),
+                "shared request path differs")
+    invocation_raw = bind(calls / "invocation.json", recipe["invocation_sha256"])
+    invocation = decode(invocation_raw)
+    fixed(invocation, {
+        "schema": "codex.hia.shared-stream-invocation.v1", "status": "returned",
+        "request_sha256": sha(request_raw), "image_sha256": sha(image), "source_sha256": sha(original),
+        "source_bytes": len(original), "output_sha256": sha(library), "output_bytes": len(library),
+        "input_unchanged": True, "dumpable": 0, "per_buffer_capacity": CAPACITY,
+        "maximum_workspace_bytes": 256 + max(0, len(original) - CAPACITY),
+        "one_process_for_complete_operation": True, "per_segment_limit_reset": False,
+        "forbidden_compiler_modules_loaded": [], "runtime_python": True, "runtime_linker": False,
+        "limits": {"0": [10, 10], "1": [16 << 20, 16 << 20], "3": [8 << 20, 8 << 20],
+                   "4": [0, 0], "7": [32, 32], "9": [256 << 20, 256 << 20]},
+    }, "shared actual process custody or original limits differ")
+    require(type(invocation["pid"]) is int and invocation["pid"] > 0 and
+            type(invocation["process_start_ticks"]) is int and invocation["process_start_ticks"] > 0,
+            "shared process identity differs")
+    fixed(recipe, {key: invocation[key] for key in ("pid", "process_start_ticks")},
+          "shared recipe process differs")
+    number(invocation["elapsed_ns"], 20_000_000_000, "shared child wall limit differs")
+    number(invocation["cpu_user_seconds"], 10, "shared user CPU limit differs")
+    number(invocation["cpu_system_seconds"], 10, "shared system CPU limit differs")
+    require(invocation["cpu_user_seconds"] + invocation["cpu_system_seconds"] <= 10,
+            "shared total CPU limit differs")
+    chunks = invocation["chunks"]
+    count = (len(library) + CAPACITY - 1) // CAPACITY
+    require(type(chunks) is list and len(chunks) == count and type(recipe["chunk_count"]) is int and
+            recipe["chunk_count"] == count and 1 <= count <= 2, "shared chunk count differs")
+    require({key for key in recipe if key.startswith("chunk") and key.endswith("_sha256")} ==
+            {"chunk" + str(index) + "_sha256" for index in range(count)}, "shared chunk inventory differs")
+    offset = 0
+    for index, chunk in enumerate(chunks):
+        captured = decode(bind(calls / ("chunk" + str(index) + ".json"), recipe["chunk" + str(index) + "_sha256"]))
+        require(exact(captured, chunk), "shared chunk differs from actual child output")
+        length = min(CAPACITY, len(library) - offset)
+        expected_chunk = {"offset": offset, "written": length, "total": len(library),
+                          "sha256": sha(library[offset:offset + length]), "pid": invocation["pid"],
+                          "process_start_ticks": invocation["process_start_ticks"],
+                          "input_unchanged": True, "request_tail_guards_unchanged": True}
+        require(set(chunk) == {*expected_chunk, "native_elapsed_ns"}, "shared chunk fields differ")
+        fixed(chunk, expected_chunk, "shared window bytes/offset/process differs")
+        number(chunk["native_elapsed_ns"], 20_000_000_000, "shared native window duration differs")
+        offset += length
+    require(offset == len(library), "shared windows are truncated")
+
+
+    driver = decode(bind(calls / "driver.json", recipe["driver_receipt_sha256"]))
+    fixed(driver, {
+        "schema": "codex.hia.shared-stream-driver.v1", "status": "returned", "returncode": 0,
+        "request_sha256": sha(request_raw), "observer_sha256": selection["observer_sha256"],
+        "image_sha256": sha(image), "source_sha256": sha(original), "output_sha256": sha(library),
+        "output_bytes": len(library), "invocation_sha256": sha(invocation_raw), "chunks": count,
+        "budget_wall_seconds": 20, "budget_cpu_seconds": 10, "segments_share_one_process": True,
+        "runtime_python": True, "runtime_linker": False, "bounded_host_reads": True,
+        "budget_scope": "one child CPU limit for all windows; cumulative invoke wall deadline includes host custody",
+    }, "shared driver complete output, provenance or cumulative limits differ")
+    number(driver["elapsed_seconds"], 20, "shared complete invocation wall limit differs")
+    command = driver["command"]
+    require(type(command) is list and len(command) == 4 and all(type(value) is str for value in command),
+            "shared exact command inventory differs")
+    executable = Path(command[0])
+    require(executable.is_absolute() and executable.name.startswith("python3") and
+            all(char.isdigit() or char == "." for char in executable.name[7:]) and command[1] == "-B" and
+            Path(command[2]).is_absolute() and command[2].endswith("/native-elf-shared/calls/" + call_name + "/observer.py") and
+            Path(command[3]).is_absolute() and command[3].endswith("/native-elf-shared/calls/" + call_name + "/request.json"),
+            "shared actual launcher provenance differs")
+    stdout = bind(calls / "stdout", driver["stdout_sha256"])
+    require(exact(decode(stdout), invocation), "shared invocation differs from actual child output")
+    require(bind(calls / "stderr", driver["stderr_sha256"]) == b"", "shared native child stderr")

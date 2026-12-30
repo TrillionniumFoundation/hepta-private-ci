@@ -26,8 +26,8 @@ def snapshot(hepta, receipt, expected):
     value = json.loads(raw, object_pairs_hook=unique)
     wanted = {
         "schema": "codex.hia.experimental-native-elf-shared-stream-kernel.v1",
-        "status": "built", "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
-        "compiler_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+        "status": "built", "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+        "compiler_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
         "source_sha256": sha((HERE / "link_shared_stream.hepta").read_bytes()),
         "contract_sha256": sha((HERE / "contract.json").read_bytes()),
         "build_driver_sha256": sha((HERE / "build_kernel.py").read_bytes()),

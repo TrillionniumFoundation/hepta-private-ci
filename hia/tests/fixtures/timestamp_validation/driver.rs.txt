@@ -1,0 +1,124 @@
+
+use std::io::BufRead as ValidationBufRead;
+use std::io::Write as ValidationWrite;
+
+#[cfg(feature = "hia-native")]
+static VALIDATION_NATIVE_CALLS: std::sync::atomic::AtomicU64 =
+    std::sync::atomic::AtomicU64::new(0);
+
+#[cfg(feature = "hia-native")]
+unsafe extern "C" {
+    fn __real_codex_hia_timestamp_validation(
+        source: *const u8,
+        source_len: u64,
+        output: *mut u8,
+        output_len: u64,
+        workspace: *mut u8,
+        workspace_len: u64,
+    ) -> u64;
+}
+
+#[cfg(feature = "hia-native")]
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __wrap_codex_hia_timestamp_validation(
+    source: *const u8,
+    source_len: u64,
+    output: *mut u8,
+    output_len: u64,
+    workspace: *mut u8,
+    workspace_len: u64,
+) -> u64 {
+    VALIDATION_NATIVE_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    // SAFETY: The linker wrapper forwards the unchanged six arguments to the
+    // actual symbol after the production safe bridge has validated its slices.
+    unsafe {
+        __real_codex_hia_timestamp_validation(
+            source, source_len, output, output_len, workspace, workspace_len,
+        )
+    }
+}
+
+fn validation_native_calls() -> u64 {
+    #[cfg(feature = "hia-native")]
+    {
+        VALIDATION_NATIVE_CALLS.load(std::sync::atomic::Ordering::SeqCst)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        0
+    }
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<_> = std::env::args_os().collect();
+    assert_eq!(args.len(), 4, "input, complete numeric output and text observation");
+    assert_eq!(usize::BITS, 64);
+    let input = std::io::BufReader::new(std::fs::File::open(&args[1])?);
+    let binary = std::fs::File::options().write(true).create_new(true).open(&args[2])?;
+    let text = std::fs::File::options().write(true).create_new(true).open(&args[3])?;
+    let mut binary = std::io::BufWriter::new(binary);
+    let mut text = std::io::BufWriter::new(text);
+    let mut records = 0_u64;
+    let mut present = 0_u64;
+    let mut absent = 0_u64;
+    let mut leap_fractions = 0_u64;
+    let mut out_of_range_seconds = 0_u64;
+    let mut oversized_nanoseconds = 0_u64;
+    for line in input.lines() {
+        let line = line?;
+        let fields: Vec<_> = line.split('\t').collect();
+        assert_eq!(fields.len(), 3);
+        let id = fields[0];
+        assert!(!id.is_empty() && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-'));
+        let seconds: i64 = fields[1].parse()?;
+        let nanos: u32 = fields[2].parse()?;
+        let original_seconds = seconds;
+        let original_nanos = nanos;
+        let calls_before = validation_native_calls();
+        let result = Timestamp::from_timestamp(seconds, nanos);
+        assert_eq!(
+            validation_native_calls() - calls_before,
+            u64::from(cfg!(feature = "hia-native")),
+            "each real from_timestamp call must invoke the unchanged symbol once",
+        );
+        assert_eq!(seconds, original_seconds, "input seconds changed");
+        assert_eq!(nanos, original_nanos, "input nanoseconds changed");
+        leap_fractions += u64::from((1_000_000_000..2_000_000_000).contains(&nanos));
+        out_of_range_seconds += u64::from(!(-8_334_601_228_800..=8_210_266_876_799).contains(&seconds));
+        oversized_nanoseconds += u64::from(nanos >= 2_000_000_000);
+        let (decision, result_seconds, result_nanos) = match result {
+            Some(value) => {
+                present += 1;
+                (1_u64, value.seconds as u64, u64::from(value.nanoseconds))
+            }
+            None => {
+                absent += 1;
+                (0_u64, 0_u64, 0_u64)
+            }
+        };
+        let words = [
+            1_u64, decision, result_seconds, result_nanos, seconds as u64, u64::from(nanos),
+        ];
+        for word in words {
+            binary.write_all(&word.to_le_bytes())?;
+        }
+        let result_text = result.map(|value| value.to_rfc3339_opts(SecondsFormat::AutoSi, true));
+        writeln!(text, "{id}\t{seconds}\t{nanos}\t{result:?}\t{result_text:?}")?;
+        records += 1;
+    }
+    binary.flush()?;
+    text.flush()?;
+    assert!(records > 0 && present > 0 && absent > 0);
+    assert!(leap_fractions > 0 && out_of_range_seconds > 0 && oversized_nanoseconds > 0);
+    assert_eq!(present + absent, records);
+    assert_eq!(
+        validation_native_calls(),
+        if cfg!(feature = "hia-native") { records } else { 0 },
+    );
+    println!(
+        "timestamp_validation_whole={{\"passed\":true,\"cases\":{},\"present\":{},\"absent\":{},\"leap_fraction_inputs\":{},\"out_of_range_seconds_inputs\":{},\"oversized_nanosecond_inputs\":{},\"native_calls\":{},\"native_counter_installed\":{}}}",
+        records, present, absent, leap_fractions, out_of_range_seconds, oversized_nanoseconds,
+        validation_native_calls(), cfg!(feature = "hia-native"),
+    );
+    Ok(())
+}

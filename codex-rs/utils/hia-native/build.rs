@@ -4,6 +4,15 @@ include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_MODEL_METADATA_LOOKUP").is_some() {
+        link_native("model_metadata_lookup");
+    }
+    if std::env::var_os("CARGO_FEATURE_TIMESTAMP_DEADLINE").is_some() {
+        link_native("timestamp_deadline");
+    }
+    if std::env::var_os("CARGO_FEATURE_TIMESTAMP_VALIDATION").is_some() {
+        link_native("timestamp_validation");
+    }
     if std::env::var_os("CARGO_FEATURE_MODEL_CACHE_FRESHNESS").is_some() {
         link_native("model_cache_freshness");
     }

@@ -94,8 +94,9 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
     }
     if selected_shared {
         let expected = match prefix {
-            "codex.hia.static-link" => "shared_backend=native-hia-elf-shared-stream-v1",
-            "codex.hia.fd-static-link" => "shared_backend=gnu-ld-fd-boundary",
+            "codex.hia.static-link" | "codex.hia.fd-static-link" => {
+                "shared_backend=native-hia-elf-shared-stream-v1"
+            }
             _ => panic!("shared link profile"),
         };
         assert_eq!(
@@ -103,10 +104,12 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
             Some(expected),
             "shared backend/profile"
         );
-        keys.extend(["shared_backend", "shared_backend_receipt_sha256"]);
-        if prefix == "codex.hia.static-link" {
-            keys.extend(["shared_raw_recipe_sha256", "shared_named_recipe_sha256"]);
-        }
+        keys.extend([
+            "shared_backend",
+            "shared_backend_receipt_sha256",
+            "shared_raw_recipe_sha256",
+            "shared_named_recipe_sha256",
+        ]);
     }
     let schema = if selected_shared {
         "codex.hia.native-build.v6"

@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.run-cpu-failure.source-candidate.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "pinned_commit": "0b3bc11bfca8ee32417a7e07a99586440f526db2",
+  "target_path": "tools/hcsn/qualification_20261229/run_cpu.py",
+  "original_git_blob": "3059b6d04504cf6063a60d76027182a98408ce32",
+  "files": [
+    {
+      "relative_path": "original/run_cpu.py",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/original/run_cpu.py",
+      "bytes": 7641,
+      "sha256": "166b2feebc6f53c9d1f50c02b245d372bfb594ba1a33d7ac8d0a521ca8ca6ffc"
+    },
+    {
+      "relative_path": "original/renewal_inputs.py",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/original/renewal_inputs.py",
+      "bytes": 4990,
+      "sha256": "db87235898fa718a6c40a228f8c4d0d819182b5f22fd784e81229c8a7521844c"
+    },
+    {
+      "relative_path": "original/AGENTS.md",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/original/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "relative_path": "candidate/run_cpu.py",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/candidate/run_cpu.py",
+      "bytes": 9176,
+      "sha256": "0432f6a12e070219bf42f56504ed99c9d5855d3d00b93d0212a259ff3c041dae"
+    },
+    {
+      "relative_path": "test_run_cpu_failures.py",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/test_run_cpu_failures.py",
+      "bytes": 13554,
+      "sha256": "694d976b5672cbb7b3f402845feb3563012fe7bdff583364c2f24caa350f4df0"
+    },
+    {
+      "relative_path": "PROTOCOL_V1_ZH.md",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/PROTOCOL_V1_ZH.md",
+      "bytes": 5596,
+      "sha256": "97faa4774fa505a61bec000dbe5b1066dd3a4bd4a719650e28cbd955ab953bfb"
+    },
+    {
+      "relative_path": "REVISION_V1.patch",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/REVISION_V1.patch",
+      "bytes": 12559,
+      "sha256": "c4c8bbe3eea88fc32e06317fe4fe7486754d9d56eedaa1083d79a7421a8d8bbe"
+    },
+    {
+      "relative_path": "STATIC_IDENTITY_CHECKS_V1.json",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/STATIC_IDENTITY_CHECKS_V1.json",
+      "bytes": 1477,
+      "sha256": "1db076490d7faf4393b2c1c58f1e25fa799906bb7e1e28e5e80d82c48c736bca"
+    }
+  ],
+  "mechanical_identity_checks": {
+    "schema": "hepta.run-cpu-failure.static-identity.v1",
+    "status": "SOURCE_ONLY",
+    "pinned_commit": "0b3bc11bfca8ee32417a7e07a99586440f526db2",
+    "source_path_set_unchanged": true,
+    "seven_subprocess_entries_unchanged": true,
+    "original_numerical_and_receipt_assignments_unchanged": true,
+    "unittest_four_test_gate_unchanged": true,
+    "two_cli_declarations_unchanged": true,
+    "subprocess_timeout_seconds": 180,
+    "fixture_test_method_count": 17,
+    "fixture_test_methods": [
+      "test_success_preserves_binary_streams",
+      "test_real_timeout_retains_partial_streams",
+      "test_malformed_json_retained",
+      "test_nonobject_json_rejected",
+      "test_nonfinite_json_cannot_break_summary",
+      "test_missing_result_fails",
+      "test_nonzero_exit_retains_result_and_streams",
+      "test_hash_failure_keeps_completed_identities",
+      "test_preflight_denial_prevents_execution",
+      "test_preflight_exception_still_saves_summary",
+      "test_receipt_exception_is_section_failure",
+      "test_spawn_failure_is_recorded",
+      "test_summary_io_failure_does_not_mask_original",
+      "test_full_toy_run_continues_after_malformed_child",
+      "test_torch_runner_exception_preserves_partial_log",
+      "test_original_renewal_count_gate_remains",
+      "test_original_binding_gate_remains"
+    ],
+    "candidate_imported": false,
+    "fixtures_executed": false,
+    "scientific_entrypoints_executed": 0,
+    "model_or_native_calls": 0,
+    "run_diff_added_lines": 111,
+    "run_diff_deleted_lines": 72
+  },
+  "fixture_command": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/test_run_cpu_failures.py",
+    "--candidate",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/hcsn_run_cpu_failure_evidence_source_v1/candidate/run_cpu.py"
+  ],
+  "fixture_resource_proposal": {
+    "cpu_count": 1,
+    "memory_bytes": 134217728,
+    "outer_timeout_seconds": 30
+  },
+  "no_qualification_execution_authorized_by_this_candidate": true
+}

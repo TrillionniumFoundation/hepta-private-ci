@@ -1,0 +1,361 @@
+{
+  "actual_policy": {
+    "actions": [
+      "text.initialize",
+      "speech.initialize",
+      "speech.readout",
+      "image.initialize",
+      "image.readout",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout",
+      "text.advance",
+      "text.readout"
+    ],
+    "completed_modalities": [
+      "text",
+      "image",
+      "speech"
+    ],
+    "coverage_complete": false,
+    "horizon": 36,
+    "owner_limit": 80,
+    "owner_operations": 76,
+    "physical_cost": {
+      "dense_macs": 2532864,
+      "events": 171,
+      "neural_calls": 20,
+      "output_bytes": 19536
+    },
+    "progress": [
+      32,
+      2,
+      2,
+      0
+    ],
+    "raw_input_calls": {
+      "image": 1,
+      "speech": 1,
+      "text": 1,
+      "video": 0
+    },
+    "remaining_budget": {
+      "dense_macs": 2193408,
+      "events": 448,
+      "neural_calls": 8,
+      "output_bytes": 49152
+    },
+    "required_capabilities": 4,
+    "required_completions": [],
+    "selected_modalities": [
+      "text",
+      "image",
+      "speech"
+    ],
+    "tail_recovery_observed": false,
+    "tail_selected": false,
+    "unserved_modalities": [
+      "video"
+    ],
+    "video_model_calls": 0
+  },
+  "artifacts": {
+    "audit_source": {
+      "bytes": 19855,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_joint_actual_review_v1/audit_actual.py",
+      "sha256": "0b852636af6db458da844be29f9e4520a8cb18499b9688c92372eb36dfe9f724"
+    },
+    "independent_readonly_audit": {
+      "bytes": 118388,
+      "check_count": 727,
+      "error": null,
+      "passed": true,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_joint_actual_review_v1/ACTUAL_PUBLIC_AUDIT_V1.json",
+      "sha256": "de42a385ee668dc0fac05f9a9eaa0e1d1b88a16e0dabf5c7336c3b05048f8e05"
+    },
+    "operator_artifact_review": {
+      "bytes": 23130,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/public_review/ARTIFACT_REVIEW.json",
+      "sha256": "f6a8ef1d50b55ff9f161c200942efbc44de6d0d3dfec882a80ddf7be4e50f6a6"
+    },
+    "qualification": {
+      "bytes": 723851,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/public_review/results/QUALIFICATION.json",
+      "sha256": "863286b12741248769ab81accc9f4e8866d1fb003e91712760e4fa6fd1ffab88"
+    },
+    "resource_receipt": {
+      "bytes": 3105,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/public_review/ROG_RUN_RECEIPT.json",
+      "sha256": "7706dc9aa3a6f808b84609443072c4db2bffaca5899b365ab8a711f8f9494b30"
+    },
+    "transport_receipt": {
+      "bytes": 26412,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/public_review/RUN_RECEIPT.json",
+      "sha256": "db094395e15d59a4db8e0b3c3ad7801fcdf5e77d205ad19e6fe1f78b2a527d88"
+    }
+  },
+  "conclusion": "The frozen real four-capability controller actually completed its normal/crash/fresh-resume/admitted-failure qualification, with exact source/input identities and resource enforcement. The selected initial-state policy served text/image/speech and did not initialize or generate video. It never entered TAIL; TAIL recovery remains unobserved. These are preserved outcomes, not changed gates.",
+  "crash_and_restore": {
+    "actual_four_payloads_bitwise_equal_as_reported": true,
+    "all_five_bindings_revisions_and_state_digests_preserved_at_fence": true,
+    "all_five_epoch_transitions": [
+      0,
+      1
+    ],
+    "bridge_returned": false,
+    "combined_two_path_model_cost": {
+      "dense_macs": 5065728,
+      "events": 342,
+      "neural_calls": 40,
+      "output_bytes": 39072
+    },
+    "committed_progress": [
+      1,
+      1,
+      2,
+      0
+    ],
+    "crash_after_slot": 3,
+    "crash_tensor_snapshot_written": false,
+    "database_committed_slot": 4,
+    "emissions_bitwise_equal": true,
+    "final_owner_operations": 76,
+    "five_original_raw_files_absent": true,
+    "fresh_pid_differs": true,
+    "independent_public_evidence_checked_not_private_tensor_comparison_rerun": true,
+    "intentional_exit": 74,
+    "local_pending": true,
+    "local_unreturned_slot": 3,
+    "owner_operations_before_crash": 9,
+    "prefix_cost": {
+      "dense_macs": 2228736,
+      "events": 156,
+      "neural_calls": 4,
+      "output_bytes": 16384
+    },
+    "resume_model_raw_input_reads": 0,
+    "resume_native_launches": 0,
+    "rule": "last_initialize",
+    "semantic_controller_equal": true,
+    "suffix_cost": {
+      "dense_macs": 304128,
+      "events": 15,
+      "neural_calls": 16,
+      "output_bytes": 3152
+    },
+    "video_payload_equality_does_not_mean_video_was_generated": true
+  },
+  "negative_paths": {
+    "actual_stale_frontier": 1,
+    "decoder_mutants": 16,
+    "failed_native_postcall_recheck_flag": false,
+    "failed_owner_retry_or_restore": 2,
+    "failed_setup_consumed_owner_operations": 1,
+    "failed_setup_model_work": 0,
+    "failed_setup_numerical_work": null,
+    "failed_setup_process_really_started": true,
+    "failed_setup_raw_input_calls": 0,
+    "failed_setup_returncode": 1,
+    "failed_setup_successful_utility": null,
+    "no_extra_model_or_native_calls_on_rejections": true,
+    "total": 19,
+    "unknown_cost_is_not_reported_as_zero_or_refunded": true,
+    "whole_transport_original_and_staged_prerequisite_hashes_after_run_verified": true
+  },
+  "prices_and_numerics": {
+    "certified_generation_policy_gap": 1.9539925233402758e-14,
+    "cleanup_video_ticks": 1000000,
+    "close_ticks": 1000000,
+    "complete_graph": {
+      "edges": 10259,
+      "layers": 37,
+      "services": 7844,
+      "states": 2478,
+      "tails": 2415
+    },
+    "crash_native_seconds": 0.3883933999968576,
+    "failed_native_seconds": 0.015006294001068454,
+    "full_setup_value_audit_performed": false,
+    "gap_f64_hex": "0x1.6000000000001p-46",
+    "generation_interval": [
+      -0.29946342817202226,
+      -0.2994634281720027
+    ],
+    "native_authority": "DENY_ALL",
+    "native_full_input_and_output_bytes_equal_across_successes": true,
+    "native_work_price_ticks": 1,
+    "native_work_units": 2313211,
+    "normal_native_seconds": 0.44580995599972084,
+    "policy_interval_f64_hex": [
+      "-0x1.32a68a796334bp-2",
+      "-0x1.32a68a79631ebp-2"
+    ],
+    "root_precision_gate_passed": true,
+    "scale_ticks_per_CU": 10000000000,
+    "setup_base_ticks": 10000000,
+    "setup_fee_ticks": 12313211,
+    "slot_fee_ticks": 555315754,
+    "terminal_debit_ticks": 5002000000,
+    "terminal_unfinished_video_penalty_ticks": 5000000000,
+    "variance_in_this_deterministic_quotient": 0
+  },
+  "privacy_and_evidence": {
+    "all_archive_hashes_and_central_directories_independently_checked": true,
+    "all_extracted_public_crc_and_sizes_independently_checked": true,
+    "archives": [
+      {
+        "archive": {
+          "bytes": 1115493,
+          "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/four_modal_ndu_joint_work/private_archives/four_modal_ndu_joint_public.zip",
+          "sha256": "672939deca9ef6a4d49bfd62f78facfd4cb3b3830a3c2ac218ce91c620d6a66d"
+        },
+        "group": "four_modal_ndu_joint_public",
+        "members": 119,
+        "visibility": "public"
+      },
+      {
+        "archive": {
+          "bytes": 1963347,
+          "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/four_modal_ndu_joint_work/private_archives/four_modal_ndu_joint_private_tensors.zip",
+          "sha256": "582996dbf37478a995661cf9faa64459151998f9d806efd9df8ec4e33962e4e1"
+        },
+        "group": "four_modal_ndu_joint_private_tensors",
+        "members": 6,
+        "visibility": "private"
+      },
+      {
+        "archive": {
+          "bytes": 4418089,
+          "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_joint_actual_rog_v1/four_modal_ndu_joint_work/private_archives/four_modal_ndu_joint_private_state.zip",
+          "sha256": "cd43471c912fe4341c56cccfb4d664df8082798f4ab091efba4981b0269433fc"
+        },
+        "group": "four_modal_ndu_joint_private_state",
+        "members": 62,
+        "visibility": "private"
+      }
+    ],
+    "corrected_read_only_extractor_no_scientific_rerun": true,
+    "operator_summary_aliases": "The two optional failed_setup_* summary aliases are null; the original full qualification has explicit added_model_work=0, added_raw_reads=0 and unknown work/value=null, independently verified here.",
+    "original_oversize_archive_retained_privately": true,
+    "original_public_zip_members": 119,
+    "private_state_oversize_split_is_output_only": true,
+    "private_state_zip_bytes": 4418089,
+    "private_state_zip_members": 62,
+    "private_tensor_zip_members": 6,
+    "private_zip_crc_scope": "operator's original CRC attestation; independent auditor did not decompress private payload",
+    "public_review_files": 121,
+    "read_only_inventory_query_v1_type_error_preserved": "INVENTORY_QUERY_FAILURE_V1.json",
+    "safe_sidecars": 2
+  },
+  "remaining_scope": [
+    "Actual TAIL entry/resume coverage is absent in this original H36/full-budget profile. A separate new resource profile must be frozen if that runtime branch is qualified next.",
+    "Video capability was previously qualified, but the optimal deployed path here did not execute video. This run cannot be reported as four generated outputs.",
+    "The profile prices declared completion/holding and quoted resources. It does not optimize measured semantic quality, latency, or a shared multimodal context.",
+    "The interval/gap concern the generation graph; setup fees are recorded but full setup-adjusted baseline comparison has not run in this stage.",
+    "No training, natural joint-law calibration, encoder sufficiency or global nonconvex model-weight optimum is established.",
+    "The owner is a single-host durable research implementation. External delivery acknowledgement or multi-host exactly-once is not established."
+  ],
+  "run": {
+    "affinity": [
+      0,
+      1
+    ],
+    "authoritative_state": "succeeded",
+    "charged_failed_native_launches": 1,
+    "cloud_allocation": false,
+    "complete_model_paths": 2,
+    "exit_code": 0,
+    "job_id": "1a2c350a1c0-49c7-196bc",
+    "native_launches": 3,
+    "per_process_as_bytes": [
+      2147483648,
+      2147483648
+    ],
+    "process_tree_quiescent_before_artifact_io": true,
+    "route": "ROG after fresh formal-profile incompatibility evidence",
+    "science_seconds": 13.712519341002917,
+    "successful_native_launches": 2,
+    "training_updates": 0,
+    "transport_seconds": 14.4565718859958,
+    "whole_tree_cgroup_bytes": 2147483648
+  },
+  "schema": "hepta.four-modal-ndu-joint-independent-actual-review.v1",
+  "scope": {
+    "complete_read_only_audit": true,
+    "consistency_checks_are_not_new_scientific_cases": true,
+    "independent_consistency_checks": 727,
+    "model_calls": 0,
+    "native_calls": 0,
+    "original_qualification_read": true,
+    "private_bytes_exported": 0,
+    "private_tensors_or_states_deserialized": 0,
+    "scientific_reexecution": false,
+    "source_imports": 0,
+    "training_updates": 0
+  },
+  "source_integrity": {
+    "actual_prerequisite_files": 7,
+    "actual_prerequisites_execution_paths": "3744535e10d3bc4a49c514fe11bfa8697d41ee1d38d989fe15f1d8cf69ab02ee",
+    "actual_prerequisites_original": "01eb8452da59f16fc3c5a34564f5a20795406c6098eaa798da5e464871865965",
+    "all_public_source_bytes_independently_hashed": true,
+    "model_input_bytes": 1605515,
+    "native_binary": {
+      "binary_bytes": 23773000,
+      "binary_sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4",
+      "native_seal_sha256": "49326d6edfd23be9915b2754c20758fb11ddad8140af41446f75a1167168fbea",
+      "qualification_sha256": "0fbf97580dee967cf070f3ee1c27850df2e3333be8ef8f115c470638d7fa16cb",
+      "source_freeze_sha256": "c83f28b583e166c15c06148aa7141050a07e82b9ff9772068b3ca66c985acddf"
+    },
+    "original_and_staged_inputs_independently_hashed": true,
+    "packet_sources": 72,
+    "private_model_inputs": 15,
+    "run_freeze": "0579dd4527238b2027023adb504ff701af7511f312fb0bfb0cc63130f4f18ebc",
+    "science_freeze": "bd237009b1c0d552080c0d95e118901d81063a76a41a9c0e1b876017c9e1bada",
+    "scientific_files": 57,
+    "total_isolated_inputs": 22
+  },
+  "status": "CORE_ACTUAL_REVIEW_PASSED_WITH_TAIL_COVERAGE_OPEN",
+  "storage": {
+    "external_delivery_acknowledged": false,
+    "logical_output_bytes": 19536,
+    "maximum_bytes": 67108864,
+    "physical_database_size_is_not_retained_payload_bytes": true,
+    "retained_bytes": 1023495,
+    "serialized_snapshot_bytes": {
+      "controller": 940141,
+      "image": 6233,
+      "speech": 19481,
+      "text": 8217,
+      "video": 1517
+    },
+    "serialized_unacknowledged_emission_bytes": 47906,
+    "snapshot_bytes": 975589,
+    "unacknowledged_emission_bytes": 47906
+  }
+}

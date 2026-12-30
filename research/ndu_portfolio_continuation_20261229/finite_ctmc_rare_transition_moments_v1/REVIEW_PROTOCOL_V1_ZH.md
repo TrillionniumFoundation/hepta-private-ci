@@ -1,0 +1,1 @@
+只读数学审阅：核 k!>=2*3^(k-2) 与矩母函数常数、theta代入所得sqrt(2v ell/n)+b ell/(3n)、两个矩稀有跳转方差界、future-conditioned 8J尾并集、5/8矩常数、完整策略2E_stat+2E_time与n Delta/log充分缩放。检查qbar=0、未知qbar、失败选择、固定alpha和H36不适用边界。此候选没有可执行科学代码，不导入/构图/采样/求解/NN/native；审查结论与后继执行授权分开。

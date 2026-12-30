@@ -13,8 +13,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 HIA = HERE.parents[1]
-REVISION = "ef784f65c50bcc3c72ffffbb715caadcf0f96b44"
-COMPILER_SHA256 = "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"
+REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
+COMPILER_SHA256 = "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
 
 
 def sha(raw):

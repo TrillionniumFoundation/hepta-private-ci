@@ -21,6 +21,7 @@ KERNELS = {
     "producer_entry_packing": ("codex_native_producer_entry_packing", None, None),
     "fd_object": ("codex_native_fd_adapter_object", 16, 1168),
     "budget_object": ("codex_native_budget_adapter_object", 16, 960),
+    "fd_sync_object": ("codex_native_fd_sync_adapter_object", 16, 944),
 }
 INPUTS = {
     "remainder_driver_sha256": "native_elf_remainders_backend.py",
@@ -35,6 +36,9 @@ INPUTS["producer_entry_packing_contract_sha256"] = "experimental/native_producer
 INPUTS["fd_object_source_sha256"] = "experimental/native_fd_adapter/emit_adapter.hepta"
 INPUTS["fd_object_contract_sha256"] = "experimental/native_fd_adapter/adapter.contract.json"
 INPUTS["fd_adapter_assembly_sha256"] = "fd_transfer_syscalls.S"
+INPUTS["fd_sync_object_source_sha256"] = "experimental/native_fd_adapter/emit_sync_adapter.hepta"
+INPUTS["fd_sync_object_contract_sha256"] = "experimental/native_fd_adapter/sync_adapter.contract.json"
+INPUTS["fd_sync_adapter_assembly_sha256"] = "fd_sync_syscalls.S"
 INPUTS["budget_object_source_sha256"] = "experimental/native_budget_adapter/emit_adapter.hepta"
 INPUTS["budget_object_contract_sha256"] = "experimental/native_budget_adapter/adapter.contract.json"
 INPUTS["budget_adapter_assembly_sha256"] = "native_producer_budget.S"
@@ -73,7 +77,7 @@ class NativeElfRemainders:
                   "packing_observer_sha256", "packing_observer_driver_sha256"}
         fields.update(name + "_" + kind + "_sha256" for name in KERNELS
                       for kind in ("source", "contract", "object", "image"))
-        if (set(self.selection) != fields or self.selection["schema"] != "codex.hia.native-elf-remainders-selection.v5"
+        if (set(self.selection) != fields or self.selection["schema"] != "codex.hia.native-elf-remainders-selection.v6"
                 or self.selection["image_format"] != IMAGE_FORMAT
                 or self.selection["backend"] != MODE or self.selection["revision"] != lock["revision"]
                 or self.selection["compiler_sha256"] != lock["bootstrap_sha256"]
@@ -115,6 +119,13 @@ class NativeElfRemainders:
                 or sha(self.inputs[self.root / INPUTS["fd_adapter_assembly_sha256"]])
                 != self.fd_object_contract["adapter_source_sha256"]):
             raise ValueError("fixed FD adapter source or object contract differs")
+        self.fd_sync_object_contract = json.loads(
+            self.inputs[self.root / INPUTS["fd_sync_object_contract_sha256"]])
+        if (self.fd_sync_object_contract["input_bytes"] != 16
+                or self.fd_sync_object_contract["output_bytes"] != 944
+                or sha(self.inputs[self.root / INPUTS["fd_sync_adapter_assembly_sha256"]])
+                != self.fd_sync_object_contract["adapter_source_sha256"]):
+            raise ValueError("fixed FD sync adapter source or object contract differs")
         self.budget_object_contract = json.loads(
             self.inputs[self.root / INPUTS["budget_object_contract_sha256"]])
         if (self.budget_object_contract["input_bytes"] != 16
@@ -169,7 +180,7 @@ class NativeElfRemainders:
             if len(buffer) != CAPACITY or buffer[:len(raw)] != raw or buffer[len(raw):] != b"\xa5" * (CAPACITY - len(raw)):
                 raise ValueError("actual auxiliary compiler output or tail differs")
             kernel = {
-                "schema": "codex.hia.native-elf-remainder-kernel.v5", "status": "built", "backend": MODE,
+                "schema": "codex.hia.native-elf-remainder-kernel.v6", "status": "built", "backend": MODE,
                 "kernel": name, "auxiliary": label, "phase": PHASE, "compile_mode": "native-selfhost",
                 "compiler_sha256": sha(compiler_bytes), "source_sha256": self.selection[name + "_source_sha256"],
                 "prepared_source_sha256": sha(self.prepared[name]), "core_sha256": self.core_hashes[name],
@@ -194,6 +205,8 @@ class NativeElfRemainders:
 
     def _emit(self, operation, kernel_name, original_path, output_path, relative_input, relative_output):
         expected = ["budget_object", "launcher_text", "producer_entry_packing", "fd_object", "fd_adapter"] if self.source_cli_selected else ["fd_object", "fd_adapter"]
+        if "fd_sync" in self.lock["platform_components"]:
+            expected.append("fd_sync_object")
         if (self.directory is None or len(self.rows) >= len(expected)
                 or operation != expected[len(self.rows)] or set(self.kernels) != set(KERNELS)):
             raise ValueError("ELF remainder invocation phase/inventory differs")
@@ -234,12 +247,15 @@ class NativeElfRemainders:
         if operation == "fd_object" and (original != b"\x01" + bytes(15)
                 or sha(product) != self.fd_object_contract["original_object_sha256"]):
             raise ValueError("native FD adapter object differs from the fixed original")
+        if operation == "fd_sync_object" and (original != b"\x01" + bytes(15)
+                or sha(product) != self.fd_sync_object_contract["original_object_sha256"]):
+            raise ValueError("native FD sync adapter object differs from the fixed original")
         with output_path.open("xb") as stream:
             stream.write(product)
         self.inputs[original_path], self.inputs[output_path] = original, product
         calls = directory / "calls"
         recipe = {
-            "schema": "codex.hia.native-elf-remainder-emission.v5", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-emission.v6", "status": "built", "backend": MODE,
             "operation": operation, "kernel": kernel_name, "kernel_receipt_sha256": self.kernels[kernel_name],
             "image_sha256": image_sha, "relative_input": relative_input, "relative_output": relative_output,
             "input_object_sha256": sha(original), "input_object_bytes": len(original),
@@ -249,21 +265,24 @@ class NativeElfRemainders:
             "request_sha256": sha((calls / (operation + ".request.json")).read_bytes()),
             "source_unchanged": True, "objcopy_invoked": False,
         }
-        if operation in ("fd_object", "budget_object"):
+        if operation in ("fd_object", "fd_sync_object", "budget_object"):
             recipe["assembler_invoked"] = False
         raw = render(recipe)
         (self.directory / (operation + ".json")).write_bytes(raw)
         self.rows[operation] = sha(raw)
         return sha(raw)
 
-    def emit_fd_object(self, output_path):
+    def emit_fd_object(self, output_path, module="fd_transfer"):
         if self.directory is None:
             raise ValueError("FD object emitter requires its actual auxiliary bootstrap")
-        request = self.output / "fd_transfer.adapter.request.bin"
+        if module not in ("fd_transfer", "fd_sync") or module not in self.lock["platform_components"]:
+            raise ValueError("FD object emitter requires a locked platform component")
+        operation = "fd_object" if module == "fd_transfer" else "fd_sync_object"
+        request = self.output / (module + ".adapter.request.bin")
         with request.open("xb") as stream:
             stream.write(b"\x01" + bytes(15))
-        return self._emit("fd_object", "fd_object", request, output_path,
-                          "fd_transfer.adapter.request.bin", "fd_transfer.adapter.raw.o")
+        return self._emit(operation, operation, request, output_path,
+                          module + ".adapter.request.bin", module + ".adapter.raw.o")
 
     def emit_fd_adapter(self, original_path, output_path):
         return self._emit("fd_adapter", "fd_rename", original_path, output_path,
@@ -320,7 +339,7 @@ class NativeElfRemainders:
         if time.monotonic() >= deadline:
             raise TimeoutError("complete producer entry packing exceeded 20 seconds")
         recipe = {
-            "schema": "codex.hia.native-elf-remainder-emission.v5", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-emission.v6", "status": "built", "backend": MODE,
             "operation": operation, "kernel": kernel_name,
             "kernel_receipt_sha256": self.kernels[kernel_name], "image_sha256": image_sha,
             "relative_input": "native-producer/producer.elf", "relative_stub": "native-producer/budget.bin",
@@ -362,6 +381,8 @@ class NativeElfRemainders:
 
     def finish(self):
         operations = ["budget_object", "launcher_text", "producer_entry_packing", "fd_object", "fd_adapter"] if self.source_cli_selected else ["fd_object", "fd_adapter"]
+        if "fd_sync" in self.lock["platform_components"]:
+            operations.append("fd_sync_object")
         for path, product in self.pending_products.items():
             if path.read_bytes() != product:
                 raise ValueError("published packing product differs")
@@ -371,7 +392,7 @@ class NativeElfRemainders:
         if any(path.read_bytes() != raw for path, raw in self.inputs.items()):
             raise ValueError("ELF remainder captured input changed before admission")
         record = {
-            "schema": "codex.hia.native-elf-remainders-backend.v5", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainders-backend.v6", "status": "built", "backend": MODE,
             "revision": self.lock["revision"], "compiler_sha256": self.selection["compiler_sha256"],
             "phase": PHASE, "compile_mode": "native-selfhost",
             "source_cli_selected": self.source_cli_selected, "kernels": list(self.kernels),

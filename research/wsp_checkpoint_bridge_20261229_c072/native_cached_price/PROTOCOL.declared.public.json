@@ -1,0 +1,101 @@
+{
+  "ACT_forwards": 0,
+  "GPU_calls": 0,
+  "NDU_or_return_evaluated": false,
+  "all_rows_historical_TRAIN_measurement_calibration_selection_exposed": true,
+  "base_header_and_ACT_norm_tensor_only_no_encoder": true,
+  "baseline_argmax_matches_required": 32,
+  "baseline_h3_absolute_tolerance": 5e-05,
+  "baseline_logit_absolute_tolerance": 2e-05,
+  "both_budget_checks_required": true,
+  "budget_references": [
+    "original historical captured merged F32 parent",
+    "Torch CPU reconstructed same historical parent"
+  ],
+  "cpu_threads": 1,
+  "execution": "CPU float32; original row-wise shape; pinned deployed RowLoRALinear AST; native Torch exact GELU and mask; no laya module import",
+  "expected_torch_version": "2.13.0+rocm7.14.0",
+  "failure_handling": "Retain failed gates and original bytes; no numerical tolerance tuning, re-fit, or best-seed selection; dependency failures remain failed receipts",
+  "floating_tolerances_are_uniform_roundoff_proofs": false,
+  "full_encoder_forwards": 0,
+  "global_relative_l2_limit": 0.0025,
+  "in_memory_rollback_replays": 4,
+  "installed_laya_common_git_blob": "45b5e2a43d437cb50e4ac41320c4c18181749cda",
+  "memory_limit_bytes": 1073741824,
+  "metrics": "Uncalibrated PRICE CE and multiclass Brier, torch float64 probability/loss computed from actual CPU float32 logits",
+  "native_full_cached_PRICE_configurations": [
+    "historical_parent",
+    "current_child",
+    "unprotected_direct_guarded_ball",
+    "unprotected_normalized_sgd_centered_logit_square_0",
+    "protected_direct_guarded_ball",
+    "protected_normalized_sgd_centered_logit_square_0"
+  ],
+  "new_candidates_created": 0,
+  "new_fitting_steps": 0,
+  "new_observations": 0,
+  "old_result_metric_absolute_tolerance": 5e-05,
+  "original_GPU_bit_identity_claimed": false,
+  "per_layer_relative_l2_limit": 0.005,
+  "pins": {
+    "base_manifest": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+    "binding_audit": "688753e95cc142c765ec938c3de264e3a4fcbba3d410a6421332a31ec15420ab",
+    "child_adapter": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "child_manifest": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "cpu_inputs": "b7ef0f463da2d21df42fa0a89a97872f18949afa93450029d8aeb34a9714e5ff",
+    "deployed_model_source": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "feature_manifest": "a05a2d95e7f34f256c503294752fb96dfd943d5974cdb6d84b6452730dc50a1e",
+    "original_24_result": "8add76801ad51ce2dae34e3a9ad231a2c6da242b9abbbde0b7a6304ddc783294",
+    "original_job": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+    "parent_adapter": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+  },
+  "post_layernorm_h1_is_cached": true,
+  "preselected_candidates": [
+    {
+      "filename": "unprotected_direct_guarded_ball.safetensors",
+      "id": "unprotected_direct_guarded_ball",
+      "method": "direct_guarded_ball",
+      "protection": "unprotected",
+      "seed": null,
+      "sha256": "39f85685dbdbcc33a4468b330828cdf8a3be81d2176863bc9c752111f4698a68"
+    },
+    {
+      "filename": "unprotected_normalized_sgd_centered_logit_square_0.safetensors",
+      "id": "unprotected_normalized_sgd_centered_logit_square_0",
+      "method": "normalized_sgd_centered_logit_square",
+      "protection": "unprotected",
+      "seed": 0,
+      "sha256": "2f4d9b79347a29536d0cb6d75c70456ce7de9a1c149cf7addd808ad06f937159"
+    },
+    {
+      "filename": "protected_direct_guarded_ball.safetensors",
+      "id": "protected_direct_guarded_ball",
+      "method": "direct_guarded_ball",
+      "protection": "protected",
+      "seed": null,
+      "sha256": "72e2b6b2eb5c1cef3127c9ca8d70089aa5b8ac1c9a14f61ba41edc1e871ff78c"
+    },
+    {
+      "filename": "protected_normalized_sgd_centered_logit_square_0.safetensors",
+      "id": "protected_normalized_sgd_centered_logit_square_0",
+      "method": "normalized_sgd_centered_logit_square",
+      "protection": "protected",
+      "seed": 0,
+      "sha256": "299b9bc6f4dc3a4427dd1842de0f66ef17b2a9cd9d1ae10502dcaab52dd0d0d7"
+    }
+  ],
+  "production_writes": 0,
+  "protected_absolute_centered_logit_tolerance": 2e-06,
+  "protection_baseline": "Torch CPU current child full cached PRICE",
+  "protection_rows": "first four chronological seen rows, identical original protocol",
+  "row_count": 32,
+  "row_shape": [
+    1,
+    7,
+    768
+  ],
+  "schema": "hepta.native-cached-price.predeclared.v1",
+  "selected_by": "Parent task before any Torch replay; direct and normalized-SGD square seed 0 in each original protection setting",
+  "source_sha256": "63e959349ea243f4816dd03e7ccb27945f55b97aa191531a25a5d3af7d06381b",
+  "timeout_seconds": 120
+}

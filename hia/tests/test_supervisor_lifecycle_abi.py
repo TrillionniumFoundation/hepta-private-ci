@@ -13,6 +13,7 @@ from automation_interval_math_oracle import command, identity
 from supervisor_lifecycle_oracle import MANIFEST, compile_originals
 from test_automation_interval_math_abi import Probe
 from test_network_host_abi import native_inputs, recheck_inputs
+from test_supervisor_lifecycle_recovery import qualify as qualify_recovery
 
 HERE = Path(__file__).resolve().parent
 U64 = (1 << 64) - 1
@@ -73,6 +74,11 @@ def run(args, report):
              HERE / "supervisor_lifecycle_oracle_driver.rs", MANIFEST, contract_path,
              HERE / "automation_interval_math_oracle.py", HERE / "test_automation_interval_math_abi.py",
              HERE / "test_network_host_abi.py",
+             HERE / "test_supervisor_lifecycle_recovery.py",
+             HERE / "supervisor_lifecycle_recovery_driver.rs",
+             hia.parent / "codex-rs/hepta-supervisor/src/supervisor.rs",
+             hia.parent / "codex-rs/hepta-supervisor/src/runtime.rs",
+             hia.parent / "codex-rs/hepta-supervisor/src/control_admission.rs",
              hia.parent / "codex-rs/hepta-supervisor/src/tick.rs",
              hia.parent / "codex-rs/hepta-supervisor/src/tick_native.rs",
              hia.parent / "codex-rs/hepta-supervisor/src/lifecycle_transition.rs",
@@ -160,6 +166,21 @@ def run(args, report):
                 entry.update(attempted=dict(probe.counts), verified=dict(probe.verified),
                              transcript=identity(transcript))
         assert entry["attempted"] == entry["verified"]
+    recovery_path = args.report.with_suffix(".recovery.json")
+    try:
+        qualify_recovery(args.rustc, recovery_path)
+    finally:
+        if recovery_path.is_file():
+            recovery = json.loads(recovery_path.read_bytes())
+            report["failure_recovery"] = {
+                "report": track(report, recovery_path),
+                **{key: recovery[key] for key in ("passed", "recovery_cases", "counters",
+                                                "actual_hia_executed", "scripted_abi", "counting_io")},
+            }
+            for path, expected_sha in recovery["inputs"].items():
+                if path in report["inputs"]:
+                    assert report["inputs"][path] == expected_sha, f"recovery input changed: {path}"
+                assert track(report, path)["sha256"] == expected_sha
     report.update(passed=True, native_buffer_guards_unchanged=True)
 
 def main():
@@ -170,6 +191,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     assert not args.report.exists() and not args.report.with_suffix(".originals").exists()
+    assert not args.report.with_suffix(".recovery.json").exists()
+    assert not args.report.with_suffix(".recovery.sources").exists()
     report = dict(schema="codex.hia.supervisor-lifecycle-abi.v1", passed=False, inputs={},
                   original_cases=0, native_calls=0, skipped=0, retries=0,
                   original_rust_oracle_executed=False, whole_product_qualified=False,

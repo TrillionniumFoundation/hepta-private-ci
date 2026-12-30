@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 
 import native_archive_backend as archive_backend
+from native_elf_shared_fd import emit as emit_shared_fd
 
 from fd_archive import PROFILES, adapter_text, members
 
@@ -59,7 +60,7 @@ def capture(root, lock):
 
 
 def build(root, output, compiler, source, checked, compile_stage, inspect_object,
-          inspect_symbols, object_source, text_section, *, archive_builder=None, naming_builder=None,
+          inspect_symbols, object_source, text_section, *, archive_builder=None, naming_builder=None, shared_builder=None,
           module="fd_transfer"):
     profile, entry_symbol, policy_symbol, _, _ = PROFILES[module]
     if compiler is None:
@@ -91,7 +92,9 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
         ["ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
          "-z", "relro", "-z", "now", "--build-id=none", str(obj), "-o", str(raw_library)],
     ]
-    if archive_builder is not None:
+    if shared_builder is not None:
+        del commands[3:]  # HIA emits both complete FD shared libraries after object/archive custody.
+    elif archive_builder is not None:
         del commands[3]  # Link the named library from the completed HIA archive below.
     if naming_builder is not None:
         extra["naming_recipe_sha256"] = naming_builder.emit(
@@ -99,8 +102,8 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
         del commands[0]
     executed = []
     for command in commands:
-        if naming_builder is not None and module == "fd_transfer" and command[0] == "as":
-            extra["adapter_object_recipe_sha256"] = naming_builder.remainders.emit_fd_object(raw_adapter)
+        if naming_builder is not None and command[0] == "as":
+            extra["adapter_object_recipe_sha256"] = naming_builder.remainders.emit_fd_object(raw_adapter, module)
         elif module == "fd_sync" and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + entry_symbol]:
             # This first-party adapter declares its final symbols in the bound source.
             adapter.write_bytes(raw_adapter.read_bytes())
@@ -133,14 +136,22 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
     else:
         extra["archive_recipe_sha256"] = archive_builder.emit(
             module, archive, [adapter_raw, policy_raw], "fd")
-        command = ["ld", "-m", "elf_x86_64", "-shared", "-Bsymbolic", "-z", "defs",
-                   "-z", "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
-                   "--undefined=" + entry_symbol, str(archive), "-o", str(library)]
-        subprocess.run(command, check=True, capture_output=True, timeout=60)
-        commands.append(command)
+        if shared_builder is None:
+            command = ["ld", "-m", "elf_x86_64", "-shared", "-Bsymbolic", "-z", "defs",
+                       "-z", "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
+                       "--undefined=" + entry_symbol, str(archive), "-o", str(library)]
+            subprocess.run(command, check=True, capture_output=True, timeout=60)
+            commands.append(command)
     archive_raw = archive.read_bytes()
     if members(archive_raw) != {"adapter.o/": adapter_raw, "policy.o/": policy_raw}:
         raise ValueError("FD archive members differ")
+    if shared_builder is not None:
+        extra["shared_raw_recipe_sha256"] = emit_shared_fd(
+            shared_builder, module, "raw", raw_library, obj)
+        extra["shared_named_recipe_sha256"] = emit_shared_fd(
+            shared_builder, module, "namespaced", library, policy, adapter=adapter,
+            archive=archive, archive_backend=archive_backend.MODE if archive_builder else archive_backend.LEGACY,
+            archive_recipe=extra.get("archive_recipe_sha256"))
     return {
         **extra,
         "source_sha256": sha(source), "core_sha256": checked.sha256,
@@ -156,6 +167,7 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
             "adapter_object_sha256": sha(adapter_raw), "adapter_text_sha256": sha(adapter_code),
             "archive_sha256": sha(archive_raw), "library_sha256": sha(library.read_bytes()),
             "platform_commands": commands,
+            **({"shared_recipe_sha256": extra["shared_named_recipe_sha256"]} if shared_builder else {}),
             **({"maximum_syscalls_per_step": 1} if module == "fd_transfer" else
                {"eintr_retry_owner": "HIA", "adapter_naming": "source-symbols-v1"}),
         },

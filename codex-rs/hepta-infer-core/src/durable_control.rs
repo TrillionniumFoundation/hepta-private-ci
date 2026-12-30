@@ -16,6 +16,10 @@ use std::path::PathBuf;
 #[path = "journal_budget.rs"]
 mod journal_budget;
 
+#[cfg(feature = "hia-native")]
+#[path = "native_journal_reader.rs"]
+mod native_reader;
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
 #[path = "native_control.rs"]
@@ -236,7 +240,10 @@ impl DurableInferenceControl {
         let mut retrieval_selectors = retrieval_selector::NativeRetrievalSelectorJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
-        let mut reader = BufReader::new(file.try_clone()?);
+        let input = file.try_clone()?;
+        #[cfg(feature = "hia-native")]
+        let input = native_reader::NativeJournalReader(input);
+        let mut reader = BufReader::new(input);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
         loop {
@@ -299,7 +306,11 @@ impl DurableInferenceControl {
                 .parent()
                 .filter(|parent| !parent.as_os_str().is_empty())
                 .unwrap_or_else(|| Path::new("."));
-            File::open(parent)?.sync_all()?;
+            let parent = File::open(parent)?;
+            #[cfg(feature = "hia-native")]
+            codex_utils_hia_native::fd_sync::sync_all(&parent)?;
+            #[cfg(not(feature = "hia-native"))]
+            parent.sync_all()?;
         }
         Ok(Self {
             path,
@@ -546,11 +557,17 @@ impl DurableInferenceControl {
             maximum_journal_bytes: MAX_JOURNAL_BYTES,
         }
         .validate()?;
-        let persisted = self
-            .file
-            .write_all(encoded.as_bytes())
-            .and_then(|()| self.file.flush())
-            .and_then(|()| self.file.sync_all());
+        #[cfg(feature = "hia-native")]
+        let persisted =
+            codex_utils_hia_native::fd_transfer::write_all(&mut self.file, encoded.as_bytes());
+        #[cfg(not(feature = "hia-native"))]
+        let persisted = self.file.write_all(encoded.as_bytes());
+        let persisted = persisted.and_then(|()| self.file.flush());
+        #[cfg(feature = "hia-native")]
+        let persisted =
+            persisted.and_then(|()| codex_utils_hia_native::fd_sync::sync_all(&self.file));
+        #[cfg(not(feature = "hia-native"))]
+        let persisted = persisted.and_then(|()| self.file.sync_all());
         if let Err(error) = persisted {
             // A partial write or failed sync has an unknown durable outcome.
             // Keep this owner fenced until explicit inspection and reopen.

@@ -26,7 +26,7 @@ class TargetProvenanceTests(unittest.TestCase):
         (self.repo / "hia").mkdir()
         for name in ("cargo_build.rs", "cargo_native_producer.rs", "cargo_native_source_batches.rs", "cargo_native_archive.rs",
                      "cargo_native_elf_naming.rs", "cargo_native_elf_remainders.rs",
-                     "cargo_native_elf_shared.rs"):
+                     "cargo_native_elf_shared.rs", "cargo_native_elf_shared_fd.rs"):
             shutil.copyfile(REPO / "hia" / name, self.repo / "hia" / name)
         shutil.copyfile(REPO / "codex-rs/execpolicy/build.rs", self.repo / "codex-rs/execpolicy/build.rs")
         (self.repo / "codex-rs/Cargo.lock").write_text("unit lock fixture\n")
@@ -277,10 +277,11 @@ class TargetProvenanceTests(unittest.TestCase):
         observed = provenance.products(self.repo, self.target)
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
-        self.assertEqual(len(entry["inputs"]), 8)
+        self.assertEqual(len(entry["inputs"]), 9)
         self.assertIn("hia/cargo_native_source_batches.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
+        self.assertIn("hia/cargo_native_elf_shared_fd.rs", entry["inputs"])
         self.assertEqual(subprocess.run([str(binary)], env=self.env, stdout=subprocess.PIPE,
                                         stderr=subprocess.PIPE).returncode, 0)
         depinfo = binary.with_suffix(".d")
@@ -323,7 +324,7 @@ class TargetProvenanceTests(unittest.TestCase):
         # This synthetic fixture substitutes source/target root prefixes and
         # the artifact directory/name; its binary bytes are an explicit fixture.
         # Dependency ordering and the two Clippy env-dep records are preserved.
-        # The current nested batch helper is added at its actual include point.
+        # Current nested batch and FD shared helpers are added at their actual include points.
         binary = self.target / "debug/build/codex-utils-hia-native-fixture/build_script_build-current"
         binary.parent.mkdir(parents=True, exist_ok=True)
         binary.write_bytes(b"explicit build-script artifact fixture")
@@ -335,6 +336,7 @@ class TargetProvenanceTests(unittest.TestCase):
                         "utils/hia-native/../../../hia/cargo_native_elf_naming.rs",
                         "utils/hia-native/../../../hia/cargo_native_elf_remainders.rs",
                         "utils/hia-native/../../../hia/cargo_native_elf_shared.rs",
+                        "utils/hia-native/../../../hia/cargo_native_elf_shared_fd.rs",
                         "utils/hia-native/../../../hia/cargo_fd_build.rs",
                         "utils/hia-native/../../../hia/cargo_fd_elf.rs", "Cargo.toml"]
         text = str(binary.with_suffix(".d")) + ": " + " ".join(dependencies) + "\n\n"
@@ -352,10 +354,11 @@ class TargetProvenanceTests(unittest.TestCase):
         self.clippy_products()
         lease.finish(True)
         entry = next(iter(lease.record["products"]["hia_build_scripts"].values()))
-        self.assertEqual(len(entry["inputs"]), 12)
+        self.assertEqual(len(entry["inputs"]), 13)
         self.assertIn("hia/cargo_native_source_batches.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
+        self.assertIn("hia/cargo_native_elf_shared_fd.rs", entry["inputs"])
         self.assertEqual(set(entry["clippy"]["configuration"]),
                          {"codex-rs/Cargo.toml", "codex-rs/clippy.toml"})
         self.assertEqual(entry["clippy"]["configuration"]["codex-rs/clippy.toml"]["git_blob"],
@@ -396,6 +399,7 @@ class TargetProvenanceTests(unittest.TestCase):
             ("missing current source batch helper", original.replace(" utils/hia-native/../../../hia/cargo_native_source_batches.rs", "")),
             ("missing real remainder helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_remainders.rs", "")),
             ("missing real shared helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_shared.rs", "")),
+            ("missing FD shared helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_shared_fd.rs", "")),
             ("unknown additional dependency", original.replace(" Cargo.toml\n", " Cargo.toml Cargo.lock\n")),
             ("incomplete configuration pair", original.replace(" Cargo.toml\n", "\n")),
             ("external same-name configuration", original.replace(str(self.repo / "codex-rs/clippy.toml"),

@@ -36,11 +36,28 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
         // A failed registry/driver/cleanup attempt cannot leave stale readiness.
         runtime.healthy = false;
+        if let Some(request) = slot.pending_exit_admission {
+            let exit = slot.observed_exit.ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "pending HIA exit admission has no retained terminal observation".to_owned(),
+                )
+            })?;
+            let plan = lifecycle_transition::transition(request)?;
+            slot.pending_exit_admission = None;
+            return self.finish_terminal_observation(
+                agent_id,
+                slot,
+                runtime,
+                exit,
+                plan.action,
+                now,
+            );
+        }
         let entry = lifecycle_transition::transition(Request {
             stage: Stage::Entry,
             observed_exit: slot.observed_exit.is_some(),
             ..Request::default()
-        });
+        })?;
         if entry.action == Action::FinalizeObservedExit {
             let exit = slot.observed_exit.ok_or_else(|| {
                 SupervisorError::Invalid(
@@ -61,7 +78,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             registry_generation,
             fenced: runtime.fenced,
             ..Request::default()
-        });
+        })?;
         if generation.action == Action::FenceGeneration {
             self.kill_matrix_now(agent_id, slot)?;
             runtime
@@ -96,7 +113,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             | RuntimePhase::Stopping { deadline } => now >= deadline,
             RuntimePhase::Running | RuntimePhase::Killing => false,
         };
-        let plan = lifecycle_transition::transition(Request {
+        let request = Request {
             stage: Stage::Observation,
             phase: Phase::from(&runtime.phase),
             observation: observation_kind,
@@ -108,7 +125,20 @@ impl<D: ProcessDriver> Supervisor<D> {
             restart_pending: slot.restart_pending,
             restart_not_before_present: slot.restart_not_before.is_some(),
             ..Request::default()
-        });
+        };
+        let plan = match lifecycle_transition::transition(request) {
+            Ok(plan) => plan,
+            Err(error) => {
+                if let ProcessState::Exited(exit) = observation.state {
+                    // poll may consume a terminal observation. Preserve it before
+                    // returning the fault, and let the existing command gate fence
+                    // signals while the exact HIA request awaits readmission.
+                    slot.observed_exit = Some(exit);
+                    slot.pending_exit_admission = Some(request);
+                }
+                return Err(error);
+            }
+        };
         runtime.healthy = plan.healthy;
         if matches!(
             plan.action,
@@ -117,21 +147,14 @@ impl<D: ProcessDriver> Supervisor<D> {
             let ProcessState::Exited(exit) = observation.state else {
                 unreachable!("HIA selected exit finalization without a terminal observation")
             };
-            // Persist the automatic-restart claim before the lifecycle/lease
-            // exit finalization. If supervisord crashes between these durable
-            // boundaries, recovery reuses the same pending attempt rather than
-            // losing the restart intent after publishing Failed.
-            let restart_fault = if plan.action == Action::QueueRestartAndFinalizeExit {
-                self.queue_automatic_restart_before_exit(agent_id, slot, now)
-            } else {
-                None
-            };
-            slot.observed_exit = Some(exit);
-            slot.observed_exit_restart_fault = restart_fault;
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
-            return Ok(RuntimeTickOutcome::Exited {
-                restart_fault: slot.observed_exit_restart_fault.take(),
-            });
+            return self.finish_terminal_observation(
+                agent_id,
+                slot,
+                runtime,
+                exit,
+                plan.action,
+                now,
+            );
         }
         match plan.action {
             Action::BecameHealthy => {
@@ -216,6 +239,36 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(RuntimeTickOutcome::Keep)
     }
 
+    fn finish_terminal_observation(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        runtime: &AgentRuntime<D::Process>,
+        exit: crate::ProcessExit,
+        action: Action,
+        now: Instant,
+    ) -> Result<RuntimeTickOutcome, SupervisorError> {
+        // Claim a restart before lease/lifecycle finalization, including when
+        // the terminal observation resumed after an HIA admission failure.
+        let restart_fault = match action {
+            Action::QueueRestartAndFinalizeExit => {
+                self.queue_automatic_restart_before_exit(agent_id, slot, now)
+            }
+            Action::FinalizePolledExit => None,
+            _ => {
+                return Err(SupervisorError::Invalid(
+                    "HIA terminal observation selected a nonterminal action".to_owned(),
+                ));
+            }
+        };
+        slot.observed_exit = Some(exit);
+        slot.observed_exit_restart_fault = restart_fault;
+        self.finalize_exit(agent_id, slot, runtime, exit)?;
+        Ok(RuntimeTickOutcome::Exited {
+            restart_fault: slot.observed_exit_restart_fault.take(),
+        })
+    }
+
     fn finalize_exit(
         &mut self,
         agent_id: &AgentId,
@@ -243,7 +296,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             fenced: runtime.fenced,
             registry_lifecycle: Lifecycle::from(record.lifecycle.lifecycle),
             ..Request::default()
-        });
+        })?;
         if let Some(target) = plan.exit_lifecycle {
             let next =
                 self.registry

@@ -116,6 +116,13 @@ def main():
         report["oracle_commands"].append(command)
         require(fd_input.read_bytes() == fd_oracle.read_bytes(),
                 "actual native FD object differs from the fresh GNU oracle")
+        fd_sync_oracle = oracle / "fd-sync-original.o"
+        command = ["/usr/bin/as", "--64", str(HIA / "fd_sync_syscalls.S"), "-o", str(fd_sync_oracle)]
+        subprocess.run(command, check=True, capture_output=True, timeout=20)
+        report["oracle_commands"].append(command)
+        require((directory / "fd_sync.adapter.raw.o").read_bytes() == fd_sync_oracle.read_bytes()
+                and (directory / "fd_sync.adapter.o").read_bytes() == fd_sync_oracle.read_bytes(),
+                "actual native FD sync objects differ from the fresh GNU oracle")
         fd_request = oracle / "fd-profile.bin"
         fd_request.write_bytes(b"\x01" + bytes(15))
         budget_request = oracle / "budget-profile.bin"
@@ -123,11 +130,13 @@ def main():
         for kernel, source_path, options, expected_size in (
             ("budget_object", budget_request, None, 960),
             ("fd_object", fd_request, None, 1168),
+            ("fd_sync_object", fd_request, None, 944),
             ("fd_rename", fd_input, ["--redefine-sym=hia_fd_transfer_v1=codex_hia_fd_transfer",
              "--redefine-sym=hia_fd_transfer_policy_v1=codex_hia_fd_transfer_policy_v1"], 1176),
             ("launcher_text", launcher_input, ["-O", "binary", "--only-section=.text"], 244),
         ):
-            target = ((launcher_input if kernel == "budget_object" else fd_oracle)
+            target = ({"budget_object": launcher_input, "fd_object": fd_oracle,
+                       "fd_sync_object": fd_sync_oracle}[kernel]
                       if options is None else oracle / (kernel + ".expected"))
             if options is not None:
                 command = ["/usr/bin/objcopy", *options, str(source_path), str(target)]
@@ -159,6 +168,7 @@ def main():
                 report["checks"] += 1
 
         report["oracle_sha256"] = sha(Path("/usr/bin/objcopy").read_bytes())
+        report["assembler_sha256"] = sha(Path("/usr/bin/as").read_bytes())
         if build["build_mode"] == "native-selfhost-source-bundle-v1":
             producer = directory / "native-producer"
             require((producer / "budget.o").read_bytes() == launcher_input.read_bytes(),

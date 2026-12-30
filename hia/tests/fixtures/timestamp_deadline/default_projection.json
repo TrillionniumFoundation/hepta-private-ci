@@ -1,0 +1,367 @@
+{
+  "schema": "codex.hia.timestamp-deadline-default-projection.v1",
+  "reference_manifest_sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+  "files": {
+    "codex-rs/Cargo.lock": {
+      "original_sha256": "4bee035226aa9c654d4fca2640698cb32f8f549bf5d89205e8936ac34c77a5fc",
+      "current_sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "changes": [
+        {
+          "current_start": 5793,
+          "current_end": 5794,
+          "current_lines": [
+            " \"codex-utils-hia-native\",\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/Cargo.toml": {
+      "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
+      "current_sha256": "c4edd235784db4b02180297615fad9d11d31e294ad9de82d7d15945ea86be3c2",
+      "changes": [
+        {
+          "current_start": 15,
+          "current_end": 17,
+          "current_lines": [
+            "timestamp-deadline = [\"hia-native\"]\n",
+            "timestamp-validation = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 18,
+          "current_end": 19,
+          "current_lines": [
+            "model-metadata-lookup = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/build.rs": {
+      "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
+      "current_sha256": "2883da746b41e691479d7e8b29b0b855e6c7e7109ef53c1329a02f2dab58a12f",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 15,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_MODEL_METADATA_LOOKUP\").is_some() {\n",
+            "        link_native(\"model_metadata_lookup\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_DEADLINE\").is_some() {\n",
+            "        link_native(\"timestamp_deadline\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
+            "        link_native(\"timestamp_validation\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/src/lib.rs": {
+      "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
+      "current_sha256": "ca8e12433ba7fa995fc8a998b1e130f25b8a9537e03117524503090cb6098f4c",
+      "changes": [
+        {
+          "current_start": 154,
+          "current_end": 155,
+          "current_lines": [
+            "    feature = \"timestamp-deadline\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 806,
+          "current_end": 823,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"timestamp-deadline\")]\n",
+            "mod timestamp_deadline;\n",
+            "#[cfg(feature = \"timestamp-deadline\")]\n",
+            "pub use timestamp_deadline::timestamp_deadline;\n",
+            "\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "mod model_metadata_lookup;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::ModelMetadataLookupAbiError;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::model_metadata_lookup;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "mod timestamp_validation;\n",
+            "#[cfg(feature = \"timestamp-validation\")]\n",
+            "pub use timestamp_validation::timestamp_validation;\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/Cargo.toml": {
+      "original_sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
+      "current_sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 9,
+          "current_lines": [
+            "[features]\n",
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\"]\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 13,
+          "current_end": 14,
+          "current_lines": [
+            "codex-utils-hia-native = { workspace = true, optional = true }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/src/lib.rs": {
+      "original_sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
+      "current_sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
+      "changes": [
+        {
+          "current_start": 18,
+          "current_end": 23,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_deadline;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_validation;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 93,
+          "current_end": 94,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n"
+          ],
+          "original_lines": [
+            "        let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "        if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "            || nanoseconds >= 2_000_000_000\n",
+            "            || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n"
+          ]
+        },
+        {
+          "current_start": 95,
+          "current_end": 96,
+          "current_lines": [
+            "            hia_native_timestamp_validation::from_timestamp(seconds, nanoseconds)\n"
+          ],
+          "original_lines": [
+            "            return None;\n"
+          ]
+        },
+        {
+          "current_start": 97,
+          "current_end": 111,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let datetime = OffsetDateTime::from_unix_timestamp(seconds).ok()?;\n",
+            "            if !(MIN_YEAR..=MAX_YEAR).contains(&datetime.year())\n",
+            "                || nanoseconds >= 2_000_000_000\n",
+            "                || (nanoseconds >= 1_000_000_000 && seconds.rem_euclid(60) != 59)\n",
+            "            {\n",
+            "                return None;\n",
+            "            }\n",
+            "            Some(Self {\n",
+            "                seconds,\n",
+            "                nanoseconds,\n",
+            "            })\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        Some(Self {\n",
+            "            seconds,\n",
+            "            nanoseconds,\n",
+            "        })\n"
+          ]
+        },
+        {
+          "current_start": 222,
+          "current_end": 230,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_deadline::expires_after(self, duration)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            self.checked_add(duration_from_std(duration)?)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        self.checked_add(duration_from_std(duration)?)\n"
+          ]
+        }
+      ]
+    },
+    "hia/build.py": {
+      "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "current_sha256": "b30fe97a12990e1a93f1232c785d987c80b2a0a250ba14f5dd27982b64044534",
+      "changes": [
+        {
+          "current_start": 4,
+          "current_end": 6,
+          "current_lines": [
+            "selects the repository HIA linker for pure products and both closed FD profiles;\n",
+            "legacy unselected linking and the compiler B0 GNU ld boundary remain separate.\n"
+          ],
+          "original_lines": [
+            "selects the repository HIA linker for pure products; legacy/FD/bootstrap GNU ld\n",
+            "boundaries remain separate.\n"
+          ]
+        },
+        {
+          "current_start": 66,
+          "current_end": 68,
+          "current_lines": [
+            "    if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
+            "        expected[\"model_metadata_lookup\"] = \"model-metadata-owned-slice-extents-v1\"\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 69,
+          "current_end": 71,
+          "current_lines": [
+            "        if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
+            "            raise ValueError(\"memory profiles must exactly bind the admitted Candidate and model metadata modules\")\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 72,
+          "current_end": 73,
+          "current_lines": [
+            "    if \"control_candidate_digest\" in expected:\n"
+          ],
+          "original_lines": [
+            "    if expected:\n"
+          ]
+        },
+        {
+          "current_start": 80,
+          "current_end": 88,
+          "current_lines": [
+            "    if \"model_metadata_lookup\" in expected:\n",
+            "        entries = lock.get(\"entry_profiles\", {})\n",
+            "        if (not isinstance(entries, dict)\n",
+            "                or entries.get(\"model_metadata_lookup\", \"borrowed-buffers-u32-v1\")\n",
+            "                != \"borrowed-buffers-u32-v1\"):\n",
+            "            raise ValueError(\"Model metadata extent profile requires its borrowed-buffer entry\")\n",
+            "        if seed_only:\n",
+            "            raise ValueError(\"seed-only does not support model-metadata-owned-slice-extents-v1; use the complete B3 build\")\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 283,
+          "current_end": 286,
+          "current_lines": [
+            "    shared_fd_driver = ROOT / \"native_elf_shared_fd.py\"\n",
+            "    shared_fd_helper = ROOT / \"cargo_native_elf_shared_fd.rs\"\n",
+            "    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper, shared_fd_driver, shared_fd_helper)}\n"
+          ],
+          "original_lines": [
+            "    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper)}\n"
+          ]
+        },
+        {
+          "current_start": 324,
+          "current_end": 326,
+          "current_lines": [
+            "        \"shared_fd_driver_sha256\": hashlib.sha256(shared_inputs[shared_fd_driver]).hexdigest(),\n",
+            "        \"shared_fd_cargo_helper_sha256\": hashlib.sha256(shared_inputs[shared_fd_helper]).hexdigest(),\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 451,
+          "current_end": 453,
+          "current_lines": [
+            "                    if name == \"model_metadata_lookup\":\n",
+            "                        raise ValueError(\"Model metadata dynamic extents require the complete B3 borrowed-buffer path\")\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 565,
+          "current_end": 566,
+          "current_lines": [
+            "                naming_builder=naming_engine, shared_builder=shared_engine, module=name)\n"
+          ],
+          "original_lines": [
+            "                naming_builder=naming_engine, module=name)\n"
+          ]
+        },
+        {
+          "current_start": 576,
+          "current_end": 577,
+          "current_lines": [
+            "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish([*lock[\"modules\"], *lock.get(\"platform_components\", [])])\n"
+          ],
+          "original_lines": [
+            "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish(lock[\"modules\"])\n"
+          ]
+        }
+      ]
+    },
+    "hia/cargo_build.rs": {
+      "original_sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "current_sha256": "9b1f8aa7c22a12d892328d2a8fa78ba6a6605ace2fa7f73ac94ba7c221d277c6",
+      "changes": [
+        {
+          "current_start": 8,
+          "current_end": 9,
+          "current_lines": [
+            "include!(\"cargo_native_elf_shared_fd.rs\");\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "hia/toolchain.json": {
+      "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
+      "current_sha256": "e86dc872f61dc557080ceb3a27cfd82c61de4da6d5461aa69b7fcafd8132217b",
+      "changes": [
+        {
+          "current_start": 174,
+          "current_end": 179,
+          "current_lines": [
+            "    \"model_cache_freshness\",\n",
+            "    \"example_validation\",\n",
+            "    \"timestamp_deadline\",\n",
+            "    \"model_metadata_lookup\",\n",
+            "    \"timestamp_validation\"\n"
+          ],
+          "original_lines": [
+            "    \"model_cache_freshness\"\n"
+          ]
+        },
+        {
+          "current_start": 192,
+          "current_end": 194,
+          "current_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
+            "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"
+          ],
+          "original_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n"
+          ]
+        }
+      ]
+    }
+  }
+}

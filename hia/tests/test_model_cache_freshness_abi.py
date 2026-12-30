@@ -16,6 +16,16 @@ from test_network_host_abi import native_inputs
 
 HERE = Path(__file__).resolve().parent
 EXTRA_SOURCE_PATHS = (
+    "hia/timestamp_validation.hepta",
+    "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
+    "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
+    "codex-rs/utils/hia-native/src/timestamp_validation.rs",
+    "codex-rs/app-server/Cargo.toml",
+    "codex-rs/cli/Cargo.toml",
+    "codex-rs/core/Cargo.toml",
+    "codex-rs/exec/Cargo.toml",
+    "codex-rs/tui/Cargo.toml",
+    "hia/tests/fixtures/timestamp_deadline/default_projection.json",
     "hia/model_cache_freshness.hepta", "hia/toolchain.json", "hia/joint_module_roles.json",
     "hia/validate.py", "hia/BUILD.bazel", "hia/build.py", "hia/cargo_build.rs",
     "codex-rs/models-manager/src/hia_native_model_cache_freshness.rs",
@@ -38,6 +48,7 @@ EXTRA_SOURCE_PATHS = (
     "hia/tests/fixtures/model_cache_freshness/cases.py",
     "hia/tests/fixtures/model_cache_freshness/originals.json",
     "hia/tests/fixtures/model_cache_freshness/original-commit.raw",
+    "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
 )
 INPUT_SHA256 = "bdba1264582b6973be1b4ac11fa2e80280a3c85acae39dbc1e7920b91cbf37c9"
 

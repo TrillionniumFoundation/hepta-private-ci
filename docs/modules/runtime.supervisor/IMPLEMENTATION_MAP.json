@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "c75c85c8f804df4ba6caeb7d9b759ae5da10f19a",
-    "tree": "ebe2ee2c68bd5751d63a7ce8c36f1770ae72a373"
+    "commit": "0f10dc24ff9d5f18a6b06ce7c95a1214bd7f87c0",
+    "tree": "e8848ec0bd2c610a522476509a020d6dee9874c3"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.supervisor",
@@ -154,9 +154,17 @@
         {
           "path": "hia/tests/test_supervisor_lifecycle_abi.py",
           "kind": "frozen_complete_original_tick_effect_oracle_full_u64_and_native_buffer_differential"
+        },
+        {
+          "path": "hia/tests/test_supervisor_lifecycle_recovery.py",
+          "kind": "current_owner_methods_scripted_abi_failure_recovery"
+        },
+        {
+          "path": "hia/tests/supervisor_lifecycle_recovery_driver.rs",
+          "kind": "single_consumption_terminal_driver_and_counting_effect_seams"
         }
       ],
-      "sourceSemantics": "Consumes exact Agentd/process observations under the active generation, requires critical-store/revocation-baseline/required-port/admission readiness before Running, fences stale processes, and advances bounded durable restart/recovery state without inferring task success. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state. With hia-native, the main Agent tick also delegates owned-exit continuation, generation fencing, observed lifecycle actions, exit lifecycle/fence results and pending-restart eligibility to the registered supervisor_lifecycle HIA entry. The typed adapter rejects a state-inconsistent returned action before that action can perform effects, without choosing an alternative action or falling back to Rust selection. The existing Rust owner retains exact process handles, single-writer slots, clock comparisons, fleet CAS, Matrix companion state, lease cleanup and restart/release journals, and executes the original ordered effects and errors. This is a production decision slice and does not establish full Supervisor ownership migration.",
+      "sourceSemantics": "Consumes exact Agentd/process observations under the active generation, requires critical-store/revocation-baseline/required-port/admission readiness before Running, fences stale processes, and advances bounded durable restart/recovery state without inferring task success. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state. With hia-native, the main Agent tick also delegates owned-exit continuation, generation fencing, observed lifecycle actions, exit lifecycle/fence results and pending-restart eligibility to the registered supervisor_lifecycle HIA entry. The typed adapter rejects a state-inconsistent returned action before that action can perform effects, without choosing an alternative action or falling back to Rust selection. The existing Rust owner retains exact process handles, single-writer slots, clock comparisons, fleet CAS, Matrix companion state, lease cleanup and restart/release journals, and executes the original ordered effects and errors. This is a production decision slice and does not establish full Supervisor ownership migration. Lifecycle ABI refusals and malformed replies return typed errors through the existing slot-restoration path. The native-feature slot retains a consumed terminal observation and its exact pending admission request, retries that admission before polling again, and uses the successful retry tick for restart backoff while preserving the original cleanup and restart-fault ordering.",
       "operation": "observe_health",
       "nativeSymbol": "pub fn tick(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
@@ -523,17 +531,19 @@
     "hia/tests/fixtures/supervisor_restart_original.rs",
     "hia/tests/supervisor_lifecycle_oracle.py",
     "hia/tests/supervisor_lifecycle_oracle_driver.rs",
+    "hia/tests/supervisor_lifecycle_recovery_driver.rs",
     "hia/tests/supervisor_restart_oracle.py",
     "hia/tests/test_supervisor_lifecycle_abi.py",
+    "hia/tests/test_supervisor_lifecycle_recovery.py",
     "hia/tests/test_supervisor_restart_abi.py",
     "hia/tests/test_supervisor_test_support.py",
     "hia/toolchain.json",
     "hia/validate.py"
   ],
   "observedAtHead": {
-    "commit": "c75c85c8f804df4ba6caeb7d9b759ae5da10f19a",
-    "tree": "ebe2ee2c68bd5751d63a7ce8c36f1770ae72a373",
-    "interpretation": "final exact repository-controlled source observation for runtime.supervisor convergence: typed Agentd drain and admitted-handler barrier, durable automation classification, production unsigned-release denial when a verifier is configured, unified release transaction/re-admission, transition-aware signed terminal recovery, durable bounded explicit and automatic restart semantics, expanded readiness gates, and recovery hydration that preserves durable authority state across process faults. Product activation, deployed trust roots, target-host qualification and independent acceptance remain external."
+    "commit": "0f10dc24ff9d5f18a6b06ce7c95a1214bd7f87c0",
+    "tree": "e8848ec0bd2c610a522476509a020d6dee9874c3",
+    "interpretation": "Current repository source observation for runtime.supervisor: typed Agentd drain, admitted-handler barriers, durable automation classification, release and restart journals, generation fencing, lifecycle admission errors and retained terminal-observation recovery. Source navigation and the scripted-ABI recovery regression remain separate from actual native execution, target-host durability, deployment and independent acceptance."
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1"
 }

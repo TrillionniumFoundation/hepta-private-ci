@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.output-allocation-semantics-independent-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "PASS_WITH_NONBLOCKING_TERMINOLOGY_NOTE",
+  "scope": "Full source-only mathematical review of the two declared allocation semantics. No optimization, numerical qualification, model, native, sampling, or training execution.",
+  "sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/output_allocation_semantics_source_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 13930,
+      "sha256": "ef396a26cff597ac5aa9b2856c9ccb7fd891ba37294f4d8dc05b548bfe26cdfd"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/output_allocation_semantics_source_v1/REVIEW_PROTOCOL_V1_ZH.md",
+      "bytes": 444,
+      "sha256": "2a039bab342aa5bad1b0cd532deab433dec5b49546b4ae6886bf8f2bb5e472cc"
+    }
+  ],
+  "checks": [
+    {
+      "id": "action_randomization_law",
+      "status": "PASS",
+      "finding": "The law is an action lottery followed by the selected action's correct conditional transition, with the lottery itself included in current risk and rate averaged as declared. Total variance includes the between-action mean term."
+    },
+    {
+      "id": "pure_action_dominance",
+      "status": "PASS",
+      "finding": "sqrt(sum w_a s_a^2+Var_w(mu_a)/Delta)>=sum w_a s_a yields the displayed bound on Phi plus the affine averaged rate. Strictly increasing g preserves the bound. Feasibility of each pure action and the common profile are required and stated; no Jensen inequality for g is assumed."
+    },
+    {
+      "id": "random_history_induction",
+      "status": "PASS",
+      "finding": "In the finite model, common terminal/profile, pathwise hard feasibility, and a sufficient Markov state allow the continuation of each nonanticipating history policy to be bounded pointwise by V* of the successor state. Monotonicity applies before the action-lottery bound. This proves the stated deterministic Markov dominance for the declared risk nesting, not for an unspecified alternative aggregation contract."
+    },
+    {
+      "id": "simultaneous_joint_covariance",
+      "status": "PASS",
+      "finding": "For an actually implementable Y_w=w dot Y on one joint probability space, the variance is w^T Sigma w, including all cross-covariances. This identity is different from the random-action mixture law and does not justify mixing raw modality tensors."
+    },
+    {
+      "id": "lottery_vs_combination_identity",
+      "status": "PASS",
+      "finding": "With simplex weights and an independent index A, the means agree and Var(Y_A)-Var(Y_w)=E sum_i w_i(Y_i-Y_w)^2. The equal-cost comparison follows from the increasing risk penalty. Different actual simultaneous-generation costs must still be included and are explicitly excluded from the free-benefit claim."
+    },
+    {
+      "id": "negative_correlation_example",
+      "status": "PASS",
+      "finding": "For equal-probability (0,-a) and (-a,0), the half-weight combination is constant -a/2 while either component has variance a^2/4 and the same mean. The strict improvement needs beta>0, a>0, common rate and the stated domain; it is an algebraic example, not empirical decoder evidence."
+    },
+    {
+      "id": "concavity_and_attainment",
+      "status": "PASS",
+      "finding": "sqrt(1+w^T Sigma w/Delta) is the norm of (1,Sigma^(1/2)w/sqrt(Delta)) and is convex for PSD Sigma. The fixed affine mean/rate therefore makes q concave. Compact nonempty W gives attainment. The global variational inequality is necessary by feasible directional derivatives and sufficient by the concave tangent upper bound."
+    },
+    {
+      "id": "gradient_and_hessian",
+      "status": "PASS",
+      "finding": "The displayed gradient and Hessian have the correct Delta factors. PSD Cauchy-Schwarz gives -h^T Hess(q) h>=beta h^T Sigma h/s^3. Positive covariance on every nonzero feasible difference direction with beta>0 implies strict concavity along every nontrivial feasible segment and unique maximization."
+    },
+    {
+      "id": "polyhedral_kkt",
+      "status": "PASS",
+      "finding": "For w>=0, 1^T w=1 and Bw<=b, the multiplier signs are correct: grad q-eta*1-B^T nu+xi=0 with nu,xi>=0 and the displayed complementary slackness. The polyhedral normal-cone representation provides necessity without a separate strict-interior assumption, and concavity gives sufficiency."
+    },
+    {
+      "id": "support_multiplier_formula",
+      "status": "PASS",
+      "finding": "On positive support I, xi_I=0 and invertible PSD Sigma_II is positive definite. Substitution gives w_I=(s/beta)Sigma_II^-1 a_I and s^2(1-chi/(beta^2 Delta))=1. Thus chi<beta^2 Delta is required for a finite stationary point. The text correctly retains the unknown multipliers, all budget/simplex equations, positive support and nonsupport inequalities; the inverse direction alone is not an optimizer."
+    },
+    {
+      "id": "degenerate_cases",
+      "status": "PASS",
+      "finding": "Zero beta, singular covariance, boundary optima and nonunique directions are not silently assigned the positive-definite interior formula. The variational inequality/normal-cone formulation remains the appropriate statement."
+    },
+    {
+      "id": "dynamic_and_learning_scope",
+      "status": "PASS",
+      "finding": "The fixed joint Y, affine implementability, and affine rate assumptions are stated and are not extended to arbitrary V(S'(w)). The dynamic maximum and neural-parameter training objective are not called globally concave. Shared semantic utility, actual resource costs, legal simultaneous actions, frozen generation and restoration identities remain separate required interfaces."
+    },
+    {
+      "id": "existing_evidence_scope",
+      "status": "PASS",
+      "finding": "The source retains the limits of the existing completion-only four-model run, including absent video execution and absent TAIL coverage. It does not relabel that execution as a calibrated cross-modal semantic portfolio or a natural-quality improvement."
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_notes": [
+    {
+      "id": "beta_zero_terminology",
+      "section": 4,
+      "text": "For general compact convex W, beta=0 yields linear-objective optimization over W. It is literally a linear program when W is polyhedral, as in the following budget-simplex subsection. Replacing the broad phrase with this distinction would improve terminology without changing the theorem."
+    }
+  ],
+  "execution_counts": {
+    "optimization_runs": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "sampling_runs": 0,
+    "training_steps": 0
+  },
+  "limits": "Mathematical validity is conditional on a fixed correctly identified joint utility law, actual implementable weights, common semantic scale, and the declared costs/domains. The review supplies no new data, numeric solver, quality, or deployment-optimality evidence."
+}

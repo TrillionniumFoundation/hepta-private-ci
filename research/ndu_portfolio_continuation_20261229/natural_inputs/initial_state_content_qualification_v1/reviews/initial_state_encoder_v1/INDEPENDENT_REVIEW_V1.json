@@ -1,0 +1,115 @@
+{
+  "candidate": {
+    "bytes": 1749,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_encoder_source_v1/SOURCE_CANDIDATE_V1.json",
+    "sha256": "0bddca42c4646094dfd014341f87167ae7a0470397a697d758f3a02df9c56459"
+  },
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "finding": "The pinned HCSNStem.forward state argument passes each layer's actual initial tuple to flow_from_preact/renewal_scan. Existing .to conversions preserve differentiation; there is no state detach.",
+      "id": "I01"
+    },
+    {
+      "finding": "The stated frozen-input ODE and exact triangular map match r=.75, lambda=.5+hit, equilibrium=.5/lambda and the actual g/rb/ra coefficients.",
+      "id": "I02"
+    },
+    {
+      "finding": "The four vector-field face inequalities prove the real [0,1]^2 invariant set. Nonnegative coefficients, g<=h(1-db)/4 and rb's rewrite independently verify the positive affine map and the image of (1,1).",
+      "id": "I03"
+    },
+    {
+      "finding": "Ordered masked flattening is a norm<=1 linear map for a fixed external mask; sigmoid derivative gives ||D_z q||2 <= 7||W||2/32. The true open margin interval and allowed FP64 rounded endpoints are correctly distinguished; finite-dimensional compression is not claimed injective.",
+      "id": "I04"
+    },
+    {
+      "finding": "For fixed same-layer coefficients the upper-triangular Jacobian product and off-diagonal summation are correct. The stated infinity norm bound q(tau)<1 and q(delta)^T follow from lambda>=.5 and h<=1. This is conditional initial-state forgetting, not a whole-network memory theorem.",
+      "id": "I05"
+    },
+    {
+      "finding": "Multi-layer D_x recurrence explicitly includes both lower-layer input and every initial-state injection. Initial-only fixes the generation input but shared projection/body parameters still affect dynamics; the simple initializer-parameter formula is limited to fixed coefficients/readout.",
+      "id": "I06"
+    },
+    {
+      "finding": "Zero new head yields exactly .5 initial states; its context-input Jacobian is zero, while new head parameter gradients may be nonzero. Initial-only plus zero head does not reproduce the original nonzero context stream. Nonzero default initialization remains untrained.",
+      "id": "I07"
+    },
+    {
+      "finding": "Head parameter counts (T*32+1)*128 give114816/262272; duplicate context projection plus head costs139776/393216 additional dense MAC per example. Shared projection weights are not duplicated, but both actual projections execute. Old model-budget fairness cannot be inherited.",
+      "id": "I08"
+    },
+    {
+      "finding": "near-gap F3 is the integral of the cubic exponential Taylor polynomial. Its real approximation remainder exp(|z|)|z|^4/120, integral factor tau*exp(-r*tau), and local boundary delta_g*(a0-a*) are correct. These are not full FP64 state or derivative bounds.",
+      "id": "I09"
+    },
+    {
+      "finding": "Frozen-probability/rate/profile implicit NDU alpha and -c1*sum(alpha*dL/dtheta) correctly include actual initial-state, shared-parameter and decoder paths. The same loss domain and original monotonic profile remain prerequisites; no global neural optimum or learned model claim.",
+      "id": "I10"
+    },
+    {
+      "finding": "Input mode/shape/dtype/mask/finite checks precede the first shared projection; embedding and initializer output checks precede/after the appropriate subsequent operations. The conditioner parameter dtype/device guard is currently later than the first projection, as detailed in R01.",
+      "id": "I11"
+    },
+    {
+      "finding": "The module contains no optimizer, file loading/saving or original-checkpoint mutations. New Linear construction consumes RNG even before legacy zeroing; caller must freeze seed/fork and actual resource accounting. Source pin enforcement remains the caller's responsibility.",
+      "id": "I12"
+    }
+  ],
+  "exact_source_identities": [
+    {
+      "bytes": 6728,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_encoder_source_v1/initial_state_conditioner.py",
+      "sha256": "10388c6ebe8c394dc992c337ceb012d338caa71c6ef93f31070bce9df39d3aec"
+    },
+    {
+      "bytes": 10904,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_encoder_source_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "sha256": "04831b9d1aa333a309ea83c3ca7cc22d2e22a90736edf6b9c2600a3c252d1d4c"
+    },
+    {
+      "bytes": 2293,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/initial_state_encoder_source_v1/REVIEW_PROTOCOL_V1_ZH.md",
+      "sha256": "f7efbf3adb226405ff77c1fe21c8381fa2706186bbb5884fa7e59f374f3d8089"
+    },
+    {
+      "bytes": 13012,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/public_review/sources/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  ],
+  "future_execution_requirements": [
+    "New independently frozen functional/gradient cases and resource protocol",
+    "Actual head and source/checkpoint identities",
+    "Preserve original fixed-initial-state 28-forward content qualification unchanged",
+    "No inference that real-flow invariant proof already verifies every floating state"
+  ],
+  "mathematical_review_passed": true,
+  "model_calls": 0,
+  "native_calls": 0,
+  "new_scientific_runs": 0,
+  "required_resolution": [
+    {
+      "finding": "conditioned_stem_forward validates stem parameters, invokes stem.input_projection, then conditioner.forward validates conditioner parameters. A valid conditioner instance changed to FP32/another device is therefore rejected after one actual projection, contradicting an unqualified protocol9 promise that invalid dtype is rejected before any learned projection.",
+      "id": "R01",
+      "resolution": "Preserve V1 and move the identical conditioner CPU/FP64 parameter guard ahead of the first projection, or explicitly exclude module dtype from the preprojection guarantee and retain the consumed work. Root chose the versioned early guard.",
+      "severity": "execution-contract"
+    },
+    {
+      "finding": "Forward infinity-norm contraction directly gives the backward covector one-norm bound through ||J^T||1=||J||infinity. A same-norm backward infinity statement is not implied by that calculation.",
+      "id": "R02",
+      "resolution": "Name the paired forward-infinity/covector-one norms.",
+      "severity": "norm-scope"
+    },
+    {
+      "finding": "The general adapter accepts other stem configurations and forces sequential scan; legacy restoration is a claim for the pinned original .5/.5 sequential profile with the same inputs/readout, not every dimension-compatible stem.",
+      "id": "R03",
+      "resolution": "Make the pinned-profile condition explicit in the legacy claim.",
+      "severity": "legacy-scope"
+    }
+  ],
+  "reviewer": "general_ndu_solver",
+  "schema": "hepta.independent-initial-state-encoder-source-review.v1",
+  "source_gate_passed": false,
+  "torch_imports": 0,
+  "verdict": "MATHEMATICS_PASS_WITH_PREPROJECTION_GUARD_AND_SCOPE_CLARIFICATIONS_PENDING"
+}

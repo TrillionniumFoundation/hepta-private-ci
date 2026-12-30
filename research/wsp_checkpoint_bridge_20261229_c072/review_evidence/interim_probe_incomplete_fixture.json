@@ -1,0 +1,443 @@
+{
+  "reviewed_source_sha256": "3db973acea3c4cecab4779368c11e1ba3f00a574fcf4af86acc3c8ae595ff48d",
+  "qualification_source_sha256": "d61b749f2ee51e5f842ad81655d625e8c619cc15ddefd251118e9fba631455e4",
+  "actual_market_rows": 0,
+  "case_count": 51,
+  "cases": [
+    {
+      "case": "valid_metadata_baseline",
+      "expected_accepted": 1,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "missing_prediction_times",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "parent_prediction_after_label",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "NONCAUSAL_PREDICTION:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "candidate_prediction_after_label",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent",
+        "NONCAUSAL_PREDICTION:candidate"
+      ]
+    },
+    {
+      "case": "historical_input",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "INPUT_PRECEDES_FROZEN_TRIAL",
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "previous_training",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "PREVIOUS_EXPOSURE",
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "changed_candidate",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MODEL_BINDING:candidate",
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "future_input",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "NONCAUSAL_TIME_ORDER",
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "oldest_input_event_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ]
+    },
+    {
+      "case": "oldest_input_event_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ]
+    },
+    {
+      "case": "oldest_input_event_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ]
+    },
+    {
+      "case": "oldest_input_event_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ]
+    },
+    {
+      "case": "oldest_input_event_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:oldest_input_event_ms"
+      ]
+    },
+    {
+      "case": "newest_input_event_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ]
+    },
+    {
+      "case": "newest_input_event_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ]
+    },
+    {
+      "case": "newest_input_event_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ]
+    },
+    {
+      "case": "newest_input_event_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ]
+    },
+    {
+      "case": "newest_input_event_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:newest_input_event_ms"
+      ]
+    },
+    {
+      "case": "input_available_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ]
+    },
+    {
+      "case": "input_available_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ]
+    },
+    {
+      "case": "input_available_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ]
+    },
+    {
+      "case": "input_available_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ]
+    },
+    {
+      "case": "input_available_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:input_available_ms"
+      ]
+    },
+    {
+      "case": "decision_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ]
+    },
+    {
+      "case": "decision_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ]
+    },
+    {
+      "case": "decision_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ]
+    },
+    {
+      "case": "decision_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ]
+    },
+    {
+      "case": "decision_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:decision_ms"
+      ]
+    },
+    {
+      "case": "outcome_end_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ]
+    },
+    {
+      "case": "outcome_end_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ]
+    },
+    {
+      "case": "outcome_end_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ]
+    },
+    {
+      "case": "outcome_end_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ]
+    },
+    {
+      "case": "outcome_end_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:outcome_end_ms"
+      ]
+    },
+    {
+      "case": "label_available_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ]
+    },
+    {
+      "case": "label_available_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ]
+    },
+    {
+      "case": "label_available_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ]
+    },
+    {
+      "case": "label_available_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ]
+    },
+    {
+      "case": "label_available_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:label_available_ms"
+      ]
+    },
+    {
+      "case": "evaluated_ms_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ]
+    },
+    {
+      "case": "evaluated_ms_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ]
+    },
+    {
+      "case": "evaluated_ms_string",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ]
+    },
+    {
+      "case": "evaluated_ms_negative",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ]
+    },
+    {
+      "case": "evaluated_ms_large",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_OR_INVALID_TIME:evaluated_ms"
+      ]
+    },
+    {
+      "case": "row_model_fit_time_float",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "row_model_fit_time_bool",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "reasons": [
+        "MISSING_PREDICTION_TIME:parent",
+        "MISSING_PREDICTION_TIME:candidate"
+      ]
+    },
+    {
+      "case": "price_edit_scorer.3_input",
+      "expected_compatible": true,
+      "compatible": true,
+      "reasons": [],
+      "scope": "supplied_identity_consistency_only"
+    },
+    {
+      "case": "price_edit_act_head.2_input",
+      "expected_compatible": false,
+      "compatible": false,
+      "reasons": [
+        "CHANGED_UPSTREAM:model.scorer.3.A"
+      ],
+      "scope": "supplied_identity_consistency_only"
+    },
+    {
+      "case": "stage_disagreement",
+      "expected_compatible": false,
+      "compatible": true,
+      "reasons": [],
+      "scope": "supplied_identity_consistency_only"
+    },
+    {
+      "case": "feature_digest_disagreement",
+      "expected_compatible": false,
+      "compatible": true,
+      "reasons": [],
+      "scope": "supplied_identity_consistency_only"
+    },
+    {
+      "case": "invalid_duplicate_preempts_valid",
+      "expected_accepted": 1,
+      "accepted": 0,
+      "reasons": [
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "MISSING_PAIRED_PREDICTION:candidate",
+            "MISSING_PREDICTION_TIME:parent",
+            "MISSING_PREDICTION_TIME:candidate"
+          ]
+        },
+        {
+          "input_sha256": "48aed2374cea5f3bbbee1c8742439be758dcc1e999e0e3f0e03c1ee80e3565a0",
+          "accepted": false,
+          "reasons": [
+            "DUPLICATE_INPUT",
+            "MISSING_PREDICTION_TIME:parent",
+            "MISSING_PREDICTION_TIME:candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "json_overflow",
+      "expected_rejection": true,
+      "rejected": false,
+      "value": "inf"
+    }
+  ]
+}

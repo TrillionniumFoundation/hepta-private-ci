@@ -109,6 +109,45 @@ pub fn write_all(file: &mut File, contents: &[u8]) -> io::Result<()> {
     }
 }
 
+/// Read the first available prefix from the file's existing offset.
+///
+/// This uses the existing HIA exact-transfer state machine but returns after
+/// its first positive transfer, rather than driving a short read to completion.
+/// HIA owns EINTR and errno decisions. EOF returns zero, WouldBlock returns to
+/// the caller, and an empty slice returns zero without a descriptor syscall.
+/// The file and exclusive buffer remain borrowed until the native call ends.
+pub fn read(file: &mut File, contents: &mut [u8]) -> io::Result<usize> {
+    let fd = file.as_raw_fd();
+    let mut state = [0u64; 10];
+    let mut action = INIT;
+    loop {
+        // SAFETY: state is exclusive, aligned and disjoint from the exclusive
+        // buffer. The borrowed file stays open at the same descriptor. The
+        // admitted FD entry performs at most one syscall per ADVANCE; a return
+        // with positive progress has no pending operation before state is dropped.
+        let status = unsafe {
+            codex_hia_fd_transfer(
+                state.as_mut_ptr(),
+                action,
+                READ,
+                fd,
+                contents.as_mut_ptr().cast_const(),
+                contents.len() as u64,
+            )
+        };
+        check_state(&state, status, READ, fd, contents)?;
+        match status {
+            COMPLETE | EOF => return Ok(state[6] as usize),
+            ACTIVE if state[6] > 0 => return Ok(state[6] as usize),
+            ACTIVE => action = ADVANCE,
+            ERROR | AGAIN if state[6] == 0 => {
+                return Err(io::Error::from_raw_os_error(state[8] as i32));
+            }
+            _ => return Err(invalid_state()),
+        }
+    }
+}
+
 /// Fill the mutable slice from the borrowed file's existing offset.
 ///
 /// HIA owns progress, short reads and EINTR. EOF returns UnexpectedEof and

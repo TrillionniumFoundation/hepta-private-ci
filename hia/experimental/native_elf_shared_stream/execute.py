@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import resource
 import stat
+import struct
 import subprocess
 import sys
 import time
@@ -43,14 +44,26 @@ def bounded(path, maximum):
     return data
 
 
-def invoke(image, expected_image_sha256, source, directory):
+def invoke(image, expected_image_sha256, source, directory, *, fd_profile=None, fd_adapter=None):
     started = time.monotonic()
     deadline = started + 20
     def check_deadline():
         if time.monotonic() >= deadline:
             raise TimeoutError("complete shared invocation exceeded 20 seconds")
     image, source, directory = Path(image), Path(source), Path(directory)
-    image_bytes, source_bytes = bounded(image, 4 * CAPACITY), bounded(source, MAX_OBJECT)
+    image_bytes, policy_bytes = bounded(image, 4 * CAPACITY), bounded(source, MAX_OBJECT)
+    adapter_bytes = b""
+    if fd_profile is None:
+        if fd_adapter is not None:
+            raise ValueError("FD adapter requires its closed packet profile")
+        source_bytes = policy_bytes
+    else:
+        if type(fd_profile) is not int or fd_profile not in (1, 2):
+            raise ValueError("unknown FD packet profile")
+        if fd_adapter is not None:
+            adapter_bytes = bounded(fd_adapter, 1176)
+        source_bytes = struct.pack("<8sQQQ", b"HIAFDL01", fd_profile,
+                                   len(adapter_bytes), len(policy_bytes)) + adapter_bytes + policy_bytes
     check_deadline()
     if sha(image_bytes) != expected_image_sha256:
         raise ValueError("selected flat image differs")
@@ -124,7 +137,8 @@ def invoke(image, expected_image_sha256, source, directory):
             offset += written
         if offset != size:
             raise RuntimeError("native shared segment stream is truncated")
-        if bounded(image, 4 * CAPACITY) != image_bytes or bounded(source, MAX_OBJECT) != source_bytes:
+        if (bounded(image, 4 * CAPACITY) != image_bytes or bounded(source, MAX_OBJECT) != policy_bytes
+                or fd_adapter is not None and bounded(fd_adapter, 1176) != adapter_bytes):
             raise RuntimeError("selected image or source changed")
         if bounded(HERE / "child.py", CAPACITY) != observer or bounded(directory / "observer.py", CAPACITY) != observer:
             raise RuntimeError("stream observer changed")
