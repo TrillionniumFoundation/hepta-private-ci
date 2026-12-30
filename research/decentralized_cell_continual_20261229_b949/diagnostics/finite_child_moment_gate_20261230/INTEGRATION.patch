@@ -1,0 +1,84 @@
+--- a/continuation_moment_ndu_v1/finite_child_support.py
++++ b/continuation_moment_ndu_v1/finite_child_support.py
+@@ -0,0 +1,47 @@
++"""Private exact finite-support gate after original child and moment validation.
++
++This tests existence of some probabilities, never the unknown true probabilities.
++It does not replace the supplied MomentBox or the original outward enclosure.
++"""
++from .types import EmptyMomentSet, MAX_CHILDREN
++
++
++def require_child_moment_compatibility(domain, child_critics, attempt):
++    """Accept only a nonempty moment-box intersection with the finite critic hull.
++
++    domain and the critic values must come from prepare_moments and skeleton.
++    The return is a mathematical feasible point, not calibration or authority.
++    """
++    attempt.tick("finite_support_actions")
++    if type(child_critics) is not tuple or not 1 <= len(child_critics) <= MAX_CHILDREN:
++        raise ValueError("one to eight validated child critics required")
++    points = []
++    for value in child_critics:
++        attempt.tick("finite_support_points")
++        points.append(value)
++    points = sorted(set(points))
++    first, last = points[0], points[-1]
++    witness = None
++    if len(points) == 1:
++        second = first * first
++        if domain.a <= first <= domain.b and domain.c2 <= second <= domain.d2:
++            witness = first, second
++    else:
++        slope = first + last
++        if slope >= 0:
++            raise ArithmeticError("validated distinct critics in [-4,0] required")
++        mean = min(domain.b, last, (domain.c2 + first * last) / slope)
++        if mean >= max(domain.a, first):
++            for left, right in zip(points, points[1:]):
++                attempt.tick("finite_support_segments")
++                if left <= mean <= right:
++                    lower = (left + right) * mean - left * right
++                    if lower <= domain.d2:
++                        witness = mean, max(domain.c2, lower)
++                    break
++            else:
++                raise ArithmeticError("feasible mean escaped the finite support intervals")
++    attempt.checkpoint()
++    if witness is None:
++        raise EmptyMomentSet("moment rectangle misses the finite child critic hull")
++    return witness
+--- a/continuation_moment_ndu_v1/residual_solver.py
++++ b/continuation_moment_ndu_v1/residual_solver.py
+@@ -5,6 +5,7 @@
+ from .residual_contract import skeleton, policy_input
+ from .bindings import identities
+ from .work import invoke
++from .finite_child_support import require_child_moment_compatibility
+ 
+ 
+ def _prepare(problem, policy, attempt):
+@@ -30,7 +31,11 @@
+             hex_digest(target.context_sha256, "target context")
+             if target.critic_sha256 != critic or target.context_sha256 != contexts[index][ordinal]:
+                 raise ValueError("moments refer to another critic, node, or action")
+-            row.append((prepare_moments(target.box, attempt), prepare_fee(action.fee, attempt)))
++            domain = prepare_moments(target.box, attempt)
++            fee = prepare_fee(action.fee, attempt)
++            require_child_moment_compatibility(
++                domain, tuple(data.critics[child] for child in action.children), attempt)
++            row.append((domain, fee))
+         prepared.append(tuple(row))
+     return data, tuple(prepared), policy, critic
+ 
+--- a/continuation_moment_ndu_v1/work.py
++++ b/continuation_moment_ndu_v1/work.py
+@@ -12,6 +12,8 @@
+     "risk_values": 128, "square_root_entries": 128, "inverse_entries": 64,
+     "residual_edges": 1024, "residual_nodes": 127,
+     "completed_actions": 64, "completed_nodes": 127,
++    "finite_support_actions": 64, "finite_support_points": 512,
++    "finite_support_segments": 448,
+ }
+ TOTAL_LIMIT = 8192
+ MAX_SECONDS = 120.0
