@@ -18,7 +18,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "c4edd235784db4b02180297615fad9d11d31e294ad9de82d7d15945ea86be3c2",
+      "current_sha256": "b74fef45a0dcac4ab8c02c1e874cd7f41acab1ad7d7da844a91c02681045b55d",
       "changes": [
         {
           "current_start": 15,
@@ -36,12 +36,21 @@
             "model-metadata-lookup = [\"hia-native\"]\n"
           ],
           "original_lines": []
+        },
+        {
+          "current_start": 117,
+          "current_end": 119,
+          "current_lines": [
+            "neuron-f32-q24 = [\"hia-native\"]\n",
+            "neuron-f32le-q24 = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
         }
       ]
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "2883da746b41e691479d7e8b29b0b855e6c7e7109ef53c1329a02f2dab58a12f",
+      "current_sha256": "10e7d691b6206aea8a15e65330f76e5fcdc04e0ac3dac51fa5070598297de287",
       "changes": [
         {
           "current_start": 6,
@@ -58,24 +67,64 @@
             "    }\n"
           ],
           "original_lines": []
+        },
+        {
+          "current_start": 162,
+          "current_end": 168,
+          "current_lines": [
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32_q24\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32LE_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32le_q24\");\n"
+          ],
+          "original_lines": []
         }
       ]
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "ca8e12433ba7fa995fc8a998b1e130f25b8a9537e03117524503090cb6098f4c",
+      "current_sha256": "3f3fa409313ef7ebd4ab2ee997c4fc502adb39be901120881787ac6280de93d1",
       "changes": [
         {
           "current_start": 154,
-          "current_end": 155,
+          "current_end": 156,
           "current_lines": [
-            "    feature = \"timestamp-deadline\",\n"
+            "    feature = \"timestamp-deadline\",\n",
+            "    feature = \"timestamp-validation\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 806,
-          "current_end": 823,
+          "current_start": 161,
+          "current_end": 163,
+          "current_lines": [
+            "    feature = \"neuron-f32-q24\",\n",
+            "    feature = \"neuron-f32le-q24\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 469,
+          "current_end": 479,
+          "current_lines": [
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "mod neuron_f32_q24;\n",
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "pub use neuron_f32_q24::neuron_f32_q24;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "mod neuron_f32le_q24;\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "pub use neuron_f32le_q24::neuron_f32le_q24;\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 819,
+          "current_end": 836,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -334,25 +383,27 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "e86dc872f61dc557080ceb3a27cfd82c61de4da6d5461aa69b7fcafd8132217b",
+      "current_sha256": "e9f93d85223e63a0ac1214faea8b55ca75d31ec9a09f0e5339f20ec3753e9ec1",
       "changes": [
         {
           "current_start": 174,
-          "current_end": 179,
+          "current_end": 181,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
             "    \"timestamp_deadline\",\n",
             "    \"model_metadata_lookup\",\n",
-            "    \"timestamp_validation\"\n"
+            "    \"timestamp_validation\",\n",
+            "    \"neuron_f32_q24\",\n",
+            "    \"neuron_f32le_q24\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 192,
-          "current_end": 194,
+          "current_start": 194,
+          "current_end": 196,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"

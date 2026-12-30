@@ -9,7 +9,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8",
-      "current_sha256": "c4edd235784db4b02180297615fad9d11d31e294ad9de82d7d15945ea86be3c2",
+      "current_sha256": "b74fef45a0dcac4ab8c02c1e874cd7f41acab1ad7d7da844a91c02681045b55d",
       "changes": [
         {
           "current_start": 16,
@@ -26,12 +26,21 @@
             "model-metadata-lookup = [\"hia-native\"]\n"
           ],
           "original_lines": []
+        },
+        {
+          "current_start": 117,
+          "current_end": 119,
+          "current_lines": [
+            "neuron-f32-q24 = [\"hia-native\"]\n",
+            "neuron-f32le-q24 = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
         }
       ]
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a",
-      "current_sha256": "2883da746b41e691479d7e8b29b0b855e6c7e7109ef53c1329a02f2dab58a12f",
+      "current_sha256": "10e7d691b6206aea8a15e65330f76e5fcdc04e0ac3dac51fa5070598297de287",
       "changes": [
         {
           "current_start": 6,
@@ -44,12 +53,25 @@
           "original_lines": []
         },
         {
-          "current_start": 11,
-          "current_end": 14,
+          "current_start": 12,
+          "current_end": 15,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
+            "        link_native(\"timestamp_validation\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 162,
+          "current_end": 168,
           "current_lines": [
             "    }\n",
-            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
-            "        link_native(\"timestamp_validation\");\n"
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32_q24\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32LE_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32le_q24\");\n"
           ],
           "original_lines": []
         }
@@ -57,11 +79,45 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3",
-      "current_sha256": "ca8e12433ba7fa995fc8a998b1e130f25b8a9537e03117524503090cb6098f4c",
+      "current_sha256": "3f3fa409313ef7ebd4ab2ee997c4fc502adb39be901120881787ac6280de93d1",
       "changes": [
         {
-          "current_start": 811,
-          "current_end": 823,
+          "current_start": 155,
+          "current_end": 156,
+          "current_lines": [
+            "    feature = \"timestamp-validation\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 161,
+          "current_end": 163,
+          "current_lines": [
+            "    feature = \"neuron-f32-q24\",\n",
+            "    feature = \"neuron-f32le-q24\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 469,
+          "current_end": 479,
+          "current_lines": [
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "mod neuron_f32_q24;\n",
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "pub use neuron_f32_q24::neuron_f32_q24;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "mod neuron_f32le_q24;\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "pub use neuron_f32le_q24::neuron_f32le_q24;\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 824,
+          "current_end": 836,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
@@ -287,24 +343,26 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "44a5ddd1aad278ff39cac1109178b6bbb593b03791759573d0178b89a6d075a4",
-      "current_sha256": "e86dc872f61dc557080ceb3a27cfd82c61de4da6d5461aa69b7fcafd8132217b",
+      "current_sha256": "e9f93d85223e63a0ac1214faea8b55ca75d31ec9a09f0e5339f20ec3753e9ec1",
       "changes": [
         {
           "current_start": 175,
-          "current_end": 179,
+          "current_end": 181,
           "current_lines": [
             "    \"example_validation\",\n",
             "    \"timestamp_deadline\",\n",
             "    \"model_metadata_lookup\",\n",
-            "    \"timestamp_validation\"\n"
+            "    \"timestamp_validation\",\n",
+            "    \"neuron_f32_q24\",\n",
+            "    \"neuron_f32le_q24\"\n"
           ],
           "original_lines": [
             "    \"timestamp_deadline\"\n"
           ]
         },
         {
-          "current_start": 192,
-          "current_end": 194,
+          "current_start": 194,
+          "current_end": 196,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"
