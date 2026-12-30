@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.ndu.runtime.v24-r2.actual-qualification.v1",
+  "status": "OFFLINE_261_AND_STAGE_HELP_PASSED_ACTIVATION_PENDING",
+  "source_bundle": {
+    "blob": "24ca9b6762e86482547c8831d48ac6d3562ac073",
+    "bytes": 3958608,
+    "sha256": "948d625983e4b65d2a944343bb4185a8cc1efd2609c1c9ed09fcdd54bdc8a6e1",
+    "members": 222,
+    "status_preserved": "SOURCE_ONLY"
+  },
+  "actual": {
+    "job_id": "1a2c7d1568f-49c7-24c32",
+    "host": "rog",
+    "idempotency_key": "ndu-v24-r2-offline-261-282018-v1",
+    "request_digest": "cc83373f79c45a2eb81d247d25e375c347e6ac3c9f1ec23755a6a082e6cbd2d0",
+    "request_fingerprint_decimal": "14736683151451773486",
+    "single_actual_invocation": true,
+    "reused": false,
+    "exit_code": 0,
+    "methods": 261,
+    "groups": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "resource_warnings": 35,
+    "full_test_streams": 16,
+    "materialization_streams": 2,
+    "elapsed_owner_seconds": 12.642782192,
+    "scientific_entries": 0,
+    "provider_operations": 0,
+    "live_key_operations": 0,
+    "installation": false
+  },
+  "group_results": [
+    {
+      "id": "current-router",
+      "methods": 63,
+      "process_seconds": 1.448183931002859,
+      "reported_seconds": "1.308",
+      "resource_warnings": 0,
+      "stderr_bytes": 10814,
+      "stderr_sha256": "b013fc53cbce870ea8cd3d7b056a3e0b2aad8ffdaad644b3c5dead1fe296a42c",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "current-colab",
+      "methods": 93,
+      "process_seconds": 6.077010552980937,
+      "reported_seconds": "5.897",
+      "resource_warnings": 1,
+      "stderr_bytes": 16191,
+      "stderr_sha256": "00b3f55de72904b423721f4d1e9798b1751b32dbc71550c6d23d8677cb625749",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "cpu600-original41",
+      "methods": 41,
+      "process_seconds": 0.2109672859951388,
+      "reported_seconds": "0.133",
+      "resource_warnings": 0,
+      "stderr_bytes": 5678,
+      "stderr_sha256": "9cc815d1fc05c9c00771d067ec3d7fd233a3a652b96fa8c8008c4391b883123f",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "bootstrap-original7",
+      "methods": 7,
+      "process_seconds": 0.0848943080054596,
+      "reported_seconds": "0.049",
+      "resource_warnings": 0,
+      "stderr_bytes": 1242,
+      "stderr_sha256": "da9bcb193ece4406fe25a77cc5496debf8b693a285d6a288ee60954760f7dbbb",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "upgrade-retained20",
+      "methods": 20,
+      "process_seconds": 0.4899681709939614,
+      "reported_seconds": "0.385",
+      "resource_warnings": 16,
+      "stderr_bytes": 7003,
+      "stderr_sha256": "d758c4645c147c539173ba2a03f8dca51035a266f6de7da16f3fcf25237444bc",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "upgrade-readonly8",
+      "methods": 8,
+      "process_seconds": 0.558642621996114,
+      "reported_seconds": "0.440",
+      "resource_warnings": 7,
+      "stderr_bytes": 2953,
+      "stderr_sha256": "7f5580fbc5466d473c8fba4171f49c8bad180a82dd0411258ce0e7e82b1476a3",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "upgrade-helper12",
+      "methods": 12,
+      "process_seconds": 0.33441467001102865,
+      "reported_seconds": "0.245",
+      "resource_warnings": 11,
+      "stderr_bytes": 6250,
+      "stderr_sha256": "6a4f6dbdfba73e85d28f180784f861c7daa687f6c1e1018dceda11da5a2b3fbd",
+      "stdout_bytes": 0
+    },
+    {
+      "id": "upgrade-reconcile17",
+      "methods": 17,
+      "process_seconds": 0.17007550501148216,
+      "reported_seconds": "0.014",
+      "resource_warnings": 0,
+      "stderr_bytes": 3526,
+      "stderr_sha256": "3f8c0d2bb7c2b259884551d3e37569c0bdc033bf1b13099091d4b7867e6db74a",
+      "stdout_bytes": 0
+    }
+  ],
+  "saved_byte_review": {
+    "peer_blob": "a362c2a65e07ce839b933238d1250de55620fe0e",
+    "bytes": 1623964,
+    "sha256": "b61cd7aecd70c261507b5f32277e79c07ecad17825fb04311ee7fd9bad500e07",
+    "checks": 7612,
+    "passed": 7612,
+    "method_name_and_ok_join": 261,
+    "source_members_before_after": 222,
+    "production_before_after": 56,
+    "offline_before_after": 82,
+    "root_full_reviewed_script": {
+      "bytes": 15818,
+      "sha256": "2cd6b4f0799af170c6752f871192fd9c4a0c0b3d2358f542346a65f6b3ffd92b"
+    },
+    "candidate_or_test_replay": false
+  },
+  "archive": {
+    "bytes": 1496464,
+    "sha256": "714c74fe796cc8005dfb2e9ae3397e67fde5f12f01ce24da3f802f92821f9455",
+    "members": 345,
+    "member_body_bytes": 11119371,
+    "transport_blob": "e7fa41fc26fb4b90a0376361a3a51bb6f424e8cb",
+    "transport_bytes": 2013966,
+    "transport_sha256": "e73f009bbf369dc6c53124aaf91de9529f37743b02c93dc8a3a5315e9431e80d",
+    "private_control_originals_separately_retained": true
+  },
+  "separate_final_receipt": {
+    "bytes": 1331,
+    "sha256": "6dafc76f90bfd7a331caf5f27821602e506268124d591cbcafa6dd5cbe52a3bd",
+    "outside_archive": true,
+    "complete_readback": true
+  },
+  "fresh_readonly_before": {
+    "job_id": "1a2c7e3d940-49c7-24f79",
+    "exit_code": 0,
+    "receipt": {
+      "bytes": 79952,
+      "sha256": "0d8979e6805f3133cb7d2938bbd1f3bc1c19eec3fe30ad26934d9b74d933a201"
+    },
+    "verified": true,
+    "old_releases": 15,
+    "ledgers": 3,
+    "provider_operations": 0,
+    "production_writes": 0,
+    "quiescence_proven": false,
+    "full_stdout_bytes": 185,
+    "full_stderr_bytes": 0
+  },
+  "remaining": [
+    "Fresh staged identity",
+    "Actual pending-control ownership and Root dispatch quiescence",
+    "Two independent CAS operations with fresh versions",
+    "Active identity and original-key diagnosis under normal routing"
+  ],
+  "preserved_history": [
+    "Original source bundle is unchanged.",
+    "Parent 156 actual and earlier 224 plan are not this 261 actual.",
+    "35 SQLite ResourceWarning lines remain in original stderr.",
+    "Prior v1 helper and original failed attempts remain evidence.",
+    "Native model, encoder gradient and original cloud execution remain separate open items."
+  ],
+  "stage": {
+    "job_id": "1a2c7eb0085-49c7-25104",
+    "exit_code": 0,
+    "files": 88,
+    "body_bytes": 2129593,
+    "directories": 3,
+    "complete_source_and_target_readback": true,
+    "source_identities_preserved": true,
+    "receipt": {
+      "bytes": 44910,
+      "sha256": "d27b75b77e854bd2491f12acb226ae0fc2303c9ca6afcf8764b9a57d7716c576"
+    },
+    "active_paths_written": 0,
+    "provider_operations": 0,
+    "first_attempt": {
+      "exit_code": 1,
+      "files_created": 0,
+      "reason": "stage-owner compared boolean metadata to an empty list; corrected without changing qualified production sources",
+      "receipt": {
+        "bytes": 380,
+        "sha256": "5bf0637251c7425e182a70f8ccc7ee09d50403cc1243646284faa418b2363f0a"
+      }
+    }
+  },
+  "bootstrap_help": {
+    "job_id": "1a2c7eb7370-49c7-2512b",
+    "exit_code": 0,
+    "full_stdout": {
+      "bytes": 1972,
+      "sha256": "e36ef892b6d2e86c1c301c001ba62aed2640778acafe74bb474b70bd70962c18"
+    },
+    "full_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixed_source_count": 26,
+    "entry": "bootstrap_fixed.py compute --help",
+    "scientific_execution": 0
+  }
+}
