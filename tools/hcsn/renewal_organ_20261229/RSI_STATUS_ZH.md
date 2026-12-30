@@ -5,9 +5,9 @@
 ## 优先核对的新增证据
 
 - **分裂与部署。** [子代分化](JOINT_SPLIT_ZH.md)与[三档实际补丁](JOINT_CHECKPOINT_ZH.md)可复核。[裁剪依赖](COMPACT_SENSOR_ZH.md)保留 1,023,492 字节数组，在 ROG 与 Pocket4 的 120 组人工配对上重现三档输出。[实机回读](COMPACT_PANEL_ZH.md)在桌机与手机的 Linux 私有窗口各完成 480 条双字段草稿重开。单代语义最好 43/120，尚缺手机前台应用和授权服务的独立消费。
-- **时间、事实与英语。** [反事实 2400 个世界](MQUAKE_RESULT_ZH.md)在 7200 个问题答对 4586 个，[补充原知识](MQUAKE_EXPAND_ZH.md)后 5011 个。[0.1B 时序寻址](MQUAKE_CLOCK_ZH.md)更慢且无法拒绝完整重放。[局部保持核查](results/mqlocal/MQ_LOCAL_ZH.md)与[时间更新](MQUAKE_T_RESULT_ZH.md)区分事实与请求。后者 4966/5604，逐跳多出的 3 问全属同一更新键。共享版本多改对 77 问也改坏 3 问。模型读写外给的旧图，尚无脱离题设的开放生成。
+- **时间、事实与英语。** [反事实 2400 个世界](MQUAKE_RESULT_ZH.md)在 7200 个问题答对 4586 个，[补充原知识](MQUAKE_EXPAND_ZH.md)后 5011 个。[0.1B 时序寻址](MQUAKE_CLOCK_ZH.md)更慢且无法拒绝完整重放。[局部保持核查](results/mqlocal/MQ_LOCAL_ZH.md)与[时间更新](MQUAKE_T_RESULT_ZH.md)区分事实与请求。后者 4966/5604，逐跳多出的 3 问全属同一更新键。共享版本多改对 77 问也改坏 3 问。[同页双列](MQUAKE_DUPLEX_ZH.md)已复现隔离输出。[最坏查询数](results/mqbound/MQ_IDENTIFIABILITY_ZH.md)以实体编号为准，扩大图 5010 个编号正确，另有 1 个仅别名匹配。模型读写外给的旧图，尚无脱离题设的开放生成。
 - **跨语音库。** [原尺度留出](COMMAND_RESULT_ZH.md)中首代 2417/4107。见反馈后的[按有序对路由](COMMAND_ROUTE_ZH.md)在同一测试集达到 2529/4107，仍有 41 问退化。[精确容量](COMMAND_REAL_CAPACITY_ZH.md)只适用于限定的偏置和保护集。[回测](COMMAND_ROUTE_BACK_ZH.md)中 AudioMNIST 为 23229/30000，低于无序对的 23297。FSDD B 总数提高 4，组效用没有严格为正。[漂移反例](results/speechguard/SPEECH_DRIFT_ZH.md)保留在案。
-- **视听输出。** [英语手写波形](results/voicepatch/AV_PATCH_ZH.md)的一个风格整句从 341 改到 361/400。[普通话](results/mandarin/AV_DIGITS_ZH.md)依赖外部合成与识别，近音误放未解决。[原生曲线](results/glyph/AV_GLYPH_ZH.md)的旧模板兼容从 0 到 100/100，独立形状规则却从 56 降到 48。没有开放词表或人听结论。
+- **视听输出。** [英语手写波形](results/voicepatch/AV_PATCH_ZH.md)的一个风格整句从 341 改到 361/400。[普通话](results/mandarin/AV_DIGITS_ZH.md)使用手写发音，另以外部合成作对照，外部识别与频带联合判定仍有 30/40 近音误放。[原生曲线](results/glyph/AV_GLYPH_ZH.md)的旧模板兼容从 0 到 100/100，独立形状规则却从 56 降到 48。[两代私有草稿](results/avjoint/AV_JOINT_ZH.md)中达到全部产物要求的 139 份里有 88 份忠实表达了错误的上游预测。没有开放词表或人听结论。
 - **数学与费用。** [状态包络](HISTORY_BAYES_ZH.md)在同一控制与观测序列、四个正事件矩阵的前提下给出任意长数值误差界。[价格冲突](HISTORY_PRICE_ZH.md)和[主线计算选择](MAIN_DELTA_AGGREGATION_ZH.md)保留精度、历史回报及未知实际成本。编辑后换策略不能直接使用同轨迹界。
 
 ## 其余已核对范围
