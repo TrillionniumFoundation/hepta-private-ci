@@ -17,6 +17,25 @@ python -B intent_field/field.py 'Find a movie theater for a show tonight' base
 
 [三路数字入口](standalone/README_ZH.md)接收轨迹、8×8 栅格和 8 kHz PCM16 的任意非空组合。权重能输出候选或拒绝，离线 HCU1 帧无执行权。英文入口区分七类，无法处理任意语言与请求。通过 base 与 both 选择父权重或局部修订，不能据此执行设备动作。
 
+## 统一入口与后续验证
+
+从本目录运行 `python3 -B seed/run.py --demo`。完整环境检查、逐字节打包、单请求接口与撤销顺序见[离线基座](seed/README_ZH.md)。该包有自己固定的依赖清单。后来的实验各自保留冻结点，表中的新能力需要按对应目录运行，未全部并入这个包。
+
+| 研究问题 | 代码、证明和对照 | 检验结果 |
+|---|---|---|
+| 不同采样时钟 | [轨迹驱动](event_clock/README_ZH.md) · [推导](event_clock/THEORY_ZH.md) | 沿同一折线重分段时，标记处的保留和连续积分有不同条件。丢失的几何细节无法由时钟还原 |
+| 会话状态 | [历史补参](dialogue_cell/README_ZH.md) · [主动追问](dialogue_ask/README_ZH.md) | 20,018 个旧前缀中，保护历史比只取当前轮增加 2 个严格正确和 4 个未经证实的完整草稿。合作模拟中直接规则加确认同样达到 304 正确、0 错误齐备，少问 160 次 |
+| 事实与组合 | [可撤销地址](fact_cell/README_ZH.md) · [关系查询](fact_return/README_ZH.md) · [新关系](fact_unseen/README_ZH.md) | 六项新任务直接迁移 285/6,000，加人工关系规则 5,918/6,000。字典和图搜索同分 |
+| 空间事实 | [位置与路径](fact_spatial/README_ZH.md) · [过期与修正](fact_online/README_ZH.md) | 仅用位置不能恢复路径次序。有限网格 624 个唯一路径问题中，保留所有位置和起终点的上限为 400。局部修正和全图重算另对照 593,582 次查询 |
+| 冲突与拒答 | [StepGame](step_field/README_ZH.md) · [压缩](step_compact/README_ZH.md) · [所有极大修复](step_repair/README_ZH.md) | 7,000 个新干扰问题中增加 671 个正确、43 个错误，未通过无新增误答条件 |
+| 改一行如何影响答案 | [写入](table_writer/README_ZH.md) · [筛选](table_where/README_ZH.md) · [答案影响](table_impact/README_ZH.md) | 新增正确结构不保证执行值同步正确，曾出现旧错误条件恰好给出正确计数 |
+| 跨表泛化 | [跨来源](table_transfer/README_ZH.md) · [跨列运算](table_reason/README_ZH.md) · [共同误差](table_joint/README_ZH.md) | WTQ 新面板 14,152 题中，程序及答案一致的 12,080 题仍有 8,817 个严格错答。合并检查漏过 7,558 个，另拒掉 260 个正确答案 |
+| 从提议到客户端 | [整数候选帧](table_bridge/README_ZH.md) · [独立读出](bridge_client/README_ZH.md) | 16 道合成题中 11 题返回数值，5 题拒答。C、JVM 和 Android ART 的固定输出字节一致。独立 Calc 临时工作簿经过四种状态、八次读回。没有向个人应用提交操作 |
+
+### 与主干的关系
+
+主干的增量核对按提交固定。最近一次记录见 [MAIN_DELTA_7.json](MAIN_DELTA_7.json)，其 41 个文件与 GitHub 提交比较逐项一致。新增证据是 30 个固定视频序列共 240 个压缩图像成员的采集记录，未计入模型测评。研究分支不继承主干以后的代码变化。
+
 ## 新增的整体验证
 
 | 要验证的能力 | 实现和复验 | 当前边界 |
