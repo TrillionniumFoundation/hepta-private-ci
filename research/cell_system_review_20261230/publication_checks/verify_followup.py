@@ -42,7 +42,12 @@ def main():
                 value = local.read_bytes()
                 assert len(value) == item["stored_bytes"] and sha(value) == item["stored_sha256"], local
                 encoding = item.get("compression", item.get("encoding"))
-                raw = gzip.decompress(value) if encoding == "gzip" else value
+                if encoding in {"gzip", "gzip-mtime-0"}:
+                    raw = gzip.decompress(value)
+                elif encoding in {"none", "identity"}:
+                    raw = value
+                else:
+                    raise ValueError(f"Unknown retained encoding: {encoding}")
                 assert len(raw) == item["raw_bytes"] and sha(raw) == item["raw_sha256"], local
             else:
                 base = AUDIT if name.startswith("flow_gain_validation/") else path.parent
