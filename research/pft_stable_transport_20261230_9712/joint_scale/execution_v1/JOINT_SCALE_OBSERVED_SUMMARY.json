@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.joint_scale.observed_public_summary.v1",
+  "provenance": "New public observation summary; complete original bytes are retained in the private Library bundle.",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "source_manifest_sha256": "ee21f45ea84ede19bf63448487365e7158e3fdf54a838f6bbae4f562c1cd483d",
+  "protocol_sha256": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239",
+  "complete_construction_result_sha256": "ed0b71c82ee5249d91d657635b47e115231dc4f4898a98314e453224a3b369ee",
+  "construction_seal_sha256": "1b0b2b811e6233bab1b5ab0abba6c6554f945c7be254edb66c1805087d3164f3",
+  "candidate_archive_sha256": "45c1ea6c5aaa838b2c709e85dbbaab25ccd04129b92a3d514248bf82ea48e80c",
+  "analytic_archive_sha256": "e698ea5a5e3697c9ce0dadb83aef0fe3c3d763f79706df6661b82b50fc728b19",
+  "execution": {
+    "location": "authorized local CPU fallback after HeptaRuntime connection failure",
+    "actual_constructions": 1,
+    "cloud_scientific_submissions": 0,
+    "native_replay_attempts": 0,
+    "operator_exit": 0,
+    "operator_timeout": false,
+    "threads": 1,
+    "affinity_cpus": 1,
+    "nice": 15,
+    "AS_limit_bytes": 536870912,
+    "wall_limit_seconds": 120,
+    "source_unchanged": true
+  },
+  "operator_cost": {
+    "wall_seconds": 3.6664947810058948,
+    "child_cpu_user_seconds": 2.897437,
+    "child_cpu_system_seconds": 0.612846,
+    "child_peak_rss_kib": 144992
+  },
+  "science_cost": {
+    "wall_seconds_after_import": 1.8469371969986241,
+    "peak_rss_kib": 144992,
+    "relationship": "Nested within operator cost; do not add these wall times."
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch_locally_available": false
+  },
+  "result": {
+    "structural_gates": true,
+    "scale": 65.88099360602811,
+    "design_floor": 6,
+    "design_floor_passed": false,
+    "prospective_admission_floor": 5.5,
+    "admission_floor_passed": true,
+    "minimum_Y": 5.9999999999999964,
+    "stored_body_update_norm": 41.204039722425314,
+    "stored_head_update_norm": 27.01967350596522,
+    "stored_joint_update_norm": 49.27307221816153,
+    "stored_body_update_squared": 1697.772889447203,
+    "stored_head_update_squared": 730.0627563689587,
+    "stored_joint_update_squared": 2427.8356458161616,
+    "relative_body": 2.1045511748264087,
+    "relative_head": 64.8741053180584,
+    "stored_reference_correct": 6,
+    "groups": 6,
+    "stored_reference_probabilities": [
+      0.9009998757241359,
+      0.9009999101596474,
+      0.9010000027815549,
+      0.9009999863180542,
+      0.9009998302094905,
+      0.9009997392721001
+    ],
+    "native_status": "not_started",
+    "strict_stored_real_interval_audit_status": "not_completed_at_this_snapshot",
+    "native_probability_status": "not_verified"
+  },
+  "scope": "Same six exposed groups and target 0.901 as the prior column study, but head is additionally editable. Ordinary binary64 reference results are not rigorous native probability bounds. No unseen quality, global field optimum, BP or multi-host speedup claim.",
+  "private_evidence": {
+    "filename": "PFT_Joint_Scale_Private_Evidence_20261230.zip",
+    "sha256": "1d4d8f194af56a60155cbe4e60200aba7bf5c78a480cb0a213d66e9d688d5ece"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.endpoint_merge.public_api_metadata_review.v1",
+  "scope": "Observed available tool metadata only; no service call, execution, availability or parity claim.",
+  "service_calls": 0,
+  "tools": [
+    {
+      "tool": "mcp__codex_apps__h_weight_artifact_patch",
+      "max_edits": 1024,
+      "min_edits": 1,
+      "tensors_per_call": 1,
+      "storage_types": [
+        "F32",
+        "F16",
+        "BF16"
+      ],
+      "edit_semantics": "Exact element-byte replacement with exact expected prior bytes; no numerical rounding.",
+      "source_identity": "Complete source-file SHA256 and configured-workspace path",
+      "source_max_bytes": 2147483648,
+      "creates_separate_candidate": true,
+      "reverse_manifest": true,
+      "production_activation": false,
+      "low_rank_factor_input": false,
+      "artifact_id_input_branch": false
+    },
+    {
+      "tool": "mcp__codex_apps__h_weight_artifact_restore",
+      "input": "Verified private artifact ID",
+      "operation": "Create new reverse-patched artifact; verify complete original parent SHA256",
+      "source_or_candidate_overwrite": false,
+      "live_model_rollback_claim": false
+    },
+    {
+      "tool": "mcp__codex_apps__h_weight_linear_forward",
+      "backend": "Native Rust CPU",
+      "dtype": "F32",
+      "accumulation": "Finite F32 sequential accumulation",
+      "max_rows": 64,
+      "max_dimension": 4096,
+      "max_weights": 1048576,
+      "max_multiply_add_pairs": 16777216,
+      "inputs": "Rows and optional explicit per-output bias",
+      "source_variants": [
+        "Complete-SHA-pinned safetensors workspace path",
+        "Verified private artifact ID"
+      ],
+      "single_linear_only": true,
+      "full_model_graph": false,
+      "training": false,
+      "hia_backend_claim": false
+    }
+  ],
+  "derived_capacity_examples": {
+    "dense_768_by_768_weights": 589824,
+    "rank2_factor_scalars": 3072,
+    "all_entries_changed_1024_edit_partitions_lower_bound": 576,
+    "patch_chaining_verified": false,
+    "rows42_pairs": 24772608,
+    "max_rows_for_768_by_768_at_pair_cap": 28,
+    "rows7_pairs": 4128768,
+    "derived_numbers_are_not_runtime_measurements": true
+  }
+}
