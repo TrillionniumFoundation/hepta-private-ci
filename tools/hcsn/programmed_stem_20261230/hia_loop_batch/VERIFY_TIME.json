@@ -1,0 +1,39 @@
+{
+ "batch": 16,
+ "batches": 63,
+ "csr_group_ticks": 54808,
+ "dispatch_seconds_ratio_to_scalar": 0.0069108405069185,
+ "length_order": "2*n+m",
+ "orders": [
+  "dp",
+  "csr_row",
+  "csr_group",
+  "dispatch",
+  "scalar"
+ ],
+ "rows": 996,
+ "scope": "candidate lists to selected hits, no trace",
+ "ticks": 52980,
+ "timing": {
+  "csr_group": {
+   "cpu_ns": 6492610814,
+   "wall_ns": 6499034273
+  },
+  "csr_row": {
+   "cpu_ns": 12240031552,
+   "wall_ns": 12263222283
+  },
+  "dispatch": {
+   "cpu_ns": 536647455,
+   "wall_ns": 536554649
+  },
+  "dp": {
+   "cpu_ns": 6859391,
+   "wall_ns": 6884688
+  },
+  "scalar": {
+   "cpu_ns": 77783505801,
+   "wall_ns": 77639564748
+  }
+ }
+}
