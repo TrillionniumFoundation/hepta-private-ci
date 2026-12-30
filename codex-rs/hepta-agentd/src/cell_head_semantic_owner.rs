@@ -1,6 +1,7 @@
 //! Concrete publication and selected readback; no authority is manufactured.
 use std::fs::File;
 
+use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
 use codex_hepta_learning_artifacts::CellParameterBundleOwnerV1;
@@ -20,6 +21,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use super::CellHeadSemanticErrorV1 as E;
+use super::MAX_BYTES;
+use super::cell_head_semantic_record_schema_v1;
 use super::record::Record;
 use super::record::Wire;
 use crate::LoadedPublishedCellHeadV1;
@@ -114,6 +117,13 @@ impl LoadedCellHeadSemanticRecordV1 {
     ) -> Result<Self, E> {
         let current = selected_current(artifacts, selection, now)?;
         let manifest = current.manifest().clone();
+        if manifest.manifest.kind != ArtifactKind::Parameters
+            || manifest.manifest.schema_profile_digest != cell_head_semantic_record_schema_v1()
+            || manifest.manifest.encoded_size_bytes == 0
+            || manifest.manifest.encoded_size_bytes > MAX_BYTES as u64
+        {
+            return Err(E::Binding("record load envelope"));
+        }
         let candidate = load_pinned_candidate_v2(files.0, files.1, &current)?;
         let wire = Wire::decode(candidate.bytes())?;
         let record = wire.capture_current(artifacts, bundles, head, now)?;
