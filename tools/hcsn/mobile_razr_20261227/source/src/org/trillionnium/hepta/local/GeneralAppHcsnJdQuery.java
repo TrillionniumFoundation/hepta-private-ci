@@ -58,6 +58,18 @@ final class GeneralAppHcsnJdQuery {
         private Selected pending;private JSONObject returned,querySource,queryReturn,submitSource,submitReturn,result;
         private boolean dispatchInFlight,executed,terminalWritten,gpuReady;private int forwards,decisions,verifiedInputs;
         private long returnedAt;
+        private long dispatchPreparationStarted,dispatchPreparationDeadline;
+        private boolean initialReadRecoveryUsed;private JSONObject initialReadRecovery;
+        private boolean homeFrameRecoveryUsed;
+        private long homeRecoveryDecisionDeadline;
+        private HomeReadAttempt originalHomeRead;
+        private static final class HomeReadAttempt {
+            final Selected selected;final GeneralAppSession.DispatchGate.UnclaimedBoundary boundary;
+            final long started,deadline;boolean claimStamped;JSONObject stampedAttempt;String claimSha256;
+            HomeReadAttempt(Selected s,GeneralAppSession.DispatchGate.UnclaimedBoundary b,long start,long end){
+                selected=s;boundary=b;started=start;deadline=end;}
+        }
+
         private Request(GeneralAppSession.Run r,GeneralAppObservation view)throws Exception{
             need(supports(r)&&view!=null&&view.run==r&&r.inference instanceof HcsnLocalInferenceAdapter
                     &&r.hcsnJdRequest==null&&r.hcsnNoteRequest==null&&r.hcsnSearchRequest==null
@@ -88,39 +100,318 @@ final class GeneralAppHcsnJdQuery {
         }
         void cancel(){cancelled=true;}
         JSONObject execute(GeneralAppObservation initial)throws Exception{
-            requireScope();need(!executed,"ONE_WORKFLOW");executed=true;requireObservation(initial);
-            run.hcsnOpen(originalTask,Math.min(originalTask.taskDeadlineElapsedMillis,SystemClock.elapsedRealtime()+20000));
-            need(CHECKPOINT.equals(adapter.modelSha256())&&adapter.editEpoch()==1,"EDITED_GPU_IDENTITY");gpuReady=true;
-            GeneralAppObservation current=initial;
+            requireScope();need(!executed,"ONE_WORKFLOW");executed=true;
+            GeneralAppObservation entry=initial,current=null;
             try{
+                entry=admitInitialRead(initial);
+                run.hcsnOpen(originalTask,Math.min(originalTask.taskDeadlineElapsedMillis,SystemClock.elapsedRealtime()+20000));
+                need(CHECKPOINT.equals(adapter.modelSha256())&&adapter.editEpoch()==1,"EDITED_GPU_IDENTITY");gpuReady=true;
+                current=entry;
                 List<Choice> edit=queries(current);
                 if(edit.isEmpty()){
                     need(current.jdHomeProjection!=null&&current.jdHomeProjection.search!=null
                             &&current.jdHomeProjection.search.contractSha256.equals(owner.contractSha256)
                             &&!current.jdHomeProjection.diagnostic,"ORIGINAL_HOME_SEARCH_ROLE_REQUIRED");
-                    List<Choice> open=new ArrayList<>();open.add(choice(current,Kind.OPEN_SEARCH,current.jdHomeProjection.textId));
-                    dispatch(choose(current,Kind.OPEN_SEARCH,open));
-                    current=awaitEffect(initial,current,Kind.OPEN_SEARCH);commit(current);
+                    GeneralAppObservation previous=current;
+                    current=dispatchHome(current);
+                    if(previous!=entry&&previous!=current)previous.close();
+                    current=awaitEffect(entry,current,Kind.OPEN_SEARCH);commit(current);
                 }
                 edit=queries(current);need(!edit.isEmpty(),"QUERY_EDITOR_REQUIRED");
                 Selected type=choose(current,Kind.TYPE_QUERY,edit);querySource=new JSONObject(current.evidence.toString());
                 dispatch(type);queryReturn=new JSONObject(returned.toString());
-                current=awaitEffect(initial,current,Kind.TYPE_QUERY);commit(current);
+                current=awaitEffect(entry,current,Kind.TYPE_QUERY);commit(current);
                 JSONObject progress=current.readResult.getJSONObject("jd_query_progress");
                 need(Boolean.TRUE.equals(progress.opt("literal_query_readback_verified"))
                         &&Boolean.TRUE.equals(progress.opt("query_chain_current")),"REAL_LITERAL_READBACK_BEFORE_SEARCH");
                 List<Choice> submits=searchButtons(current);need(!submits.isEmpty(),"CURRENT_ORDINARY_SEARCH_BUTTON_REQUIRED");
                 Selected search=choose(current,Kind.SEARCH,submits);submitSource=new JSONObject(current.evidence.toString());
                 dispatch(search);submitReturn=new JSONObject(returned.toString());
-                current=awaitEffect(initial,current,Kind.SEARCH);
+                current=awaitEffect(entry,current,Kind.SEARCH);
                 // Retain the pending branch: a returned query is not a verified result.
                 result=GeneralAppHcsnJdResult.collect(run,current,querySource,queryReturn,submitSource,submitReturn);
                 events.put(new JSONObject().put("kind","accepted_search_and_fresh_read_result_unverified")
                         .put("observation_id",current.id).put("graph_sha256",current.graph.sha256)
                         .put("numeric_state_committed",false).put("result_candidate",result));
                 return evidence(null);
-            }finally{if(current!=initial)current.close();}
+            }finally{
+                if(current!=null&&current!=entry)current.close();
+                if(entry!=initial)entry.close();
+            }
         }
+        private GeneralAppObservation dispatchHome(GeneralAppObservation source)throws Exception{
+            need(originalHomeRead==null&&!homeFrameRecoveryUsed,"ONE_ORIGINAL_HOME_READ");
+            List<Choice> open=new ArrayList<>();open.add(choice(source,Kind.OPEN_SEARCH,source.jdHomeProjection.textId));
+            Selected selected=choose(source,Kind.OPEN_SEARCH,open);
+            long now=SystemClock.elapsedRealtime();
+            long deadline=GeneralAppObservation.actionPreparationDeadline(now,source.started,
+                    originalTask.taskDeadlineElapsedMillis,resource.expires);
+            originalHomeRead=new HomeReadAttempt(selected,run.dispatchGate.unclaimedBoundary(),now,deadline);
+            try{dispatch(selected);return source;}
+            catch(Exception failure){
+                GeneralAppObservation fresh=recoverHomeBeforeClaim(source,selected,failure);
+                if(fresh==null)throw failure;
+                return fresh;
+            }
+        }
+        private boolean homeRecoveryEligible(GeneralAppObservation source,Selected selected,Exception failure){
+            HomeReadAttempt original=originalHomeRead;
+            if(!GeneralAppObservation.stale(failure)||GeneralAppObservation.initialRootRefreshStale(failure))return false;
+            boolean node="GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage());
+            boolean frame="GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION".equals(failure.getMessage());
+            return (node||frame)&&!homeFrameRecoveryUsed&&original!=null&&original.selected==selected
+                    &&original.claimStamped==node&&(node?original.stampedAttempt!=null&&original.claimSha256!=null:
+                    original.stampedAttempt==null&&original.claimSha256==null)
+                    &&selected.source==source&&selected.choice.kind==Kind.OPEN_SEARCH&&pending==selected
+                    &&returned==null&&!dispatchInFlight&&decisions==1&&forwards==2&&verifiedInputs==0
+                    &&run.actions==0&&run.modelRounds==1&&run.consumedAttempts.isEmpty()
+                    &&original.boundary.unchanged();
+        }
+        private void retainOriginalHomeStamp(JSONObject record)throws Exception{
+            HomeReadAttempt original=originalHomeRead;
+            if(original==null||original.selected!=pending)return;
+            need(!original.claimStamped&&original.stampedAttempt==null&&original.claimSha256==null
+                    &&original.boundary.unchanged()&&dispatchInFlight&&returned==null&&record!=null
+                    &&pending.modelRunId.equals(record.optString("model_run_id"))
+                    &&pending.receiptSha.equals(record.optString("model_receipt_sha256"))
+                    &&Boolean.FALSE.equals(record.opt("dispatch_attempted"))&&record.opt("accepted")==JSONObject.NULL,
+                    "HOME_ONE_ORIGINAL_UNCLAIMED_STAMP");
+            // This is the original mutable dispatch record. The stamp precedes
+            // finalInputRead and is not a DispatchGate claim or input receipt.
+            original.claimStamped=true;original.stampedAttempt=record;original.claimSha256=hash(record.toString());
+        }
+        private long homeNodeReadDeadline(GeneralAppObservation source,Selected selected,
+                JSONObject failedRead)throws Exception{
+            HomeReadAttempt original=originalHomeRead;
+            need(original!=null&&original.selected==selected&&original.claimStamped
+                    &&original.stampedAttempt!=null&&original.claimSha256!=null
+                    &&original.boundary.unchanged(),"HOME_ORIGINAL_NODE_RECORD_CUSTODY");
+            JSONObject record=original.stampedAttempt,read=record.getJSONObject("final_input_read");
+            need("hepta.general-app-action-attempt.v1".equals(record.optString("schema"))
+                    &&"hepta.general-app-final-input-read.v1".equals(read.optString("schema"))
+                    &&Boolean.FALSE.equals(record.opt("dispatch_attempted"))&&record.opt("accepted")==JSONObject.NULL
+                    &&Boolean.FALSE.equals(record.opt("physical_input"))&&Boolean.FALSE.equals(record.opt("replay_allowed"))
+                    &&Boolean.FALSE.equals(record.opt("requires_human_confirmation"))
+                    &&"GENERAL_APP_NODE_REFRESH_STALE".equals(record.optString("error"))
+                    &&Boolean.FALSE.equals(read.opt("complete"))&&read.opt("graph_sha256")==JSONObject.NULL
+                    &&read.opt("window_set_sha256")==JSONObject.NULL&&Boolean.FALSE.equals(read.opt("proof_renewed"))
+                    &&Boolean.FALSE.equals(read.opt("input_or_model_replayed"))&&read.optInt("graph_reads",-1)==1
+                    &&Boolean.FALSE.equals(read.opt("complete_graph_equality_required"))
+                    &&"same_live_ax_identity_and_subtree".equals(read.optString("target_continuity"))
+                    &&"same_live_ax_identity_and_subtree".equals(record.optString("target_continuity")),
+                    "HOME_ORIGINAL_NODE_READ_UNCLAIMED");
+            need(run.task.equals(record.getString("task_id"))&&resource.generation.equals(record.getString("generation"))
+                    &&owner.ownerSha256.equals(record.getString("owner_sha256"))
+                    &&authorizationSha.equals(record.getString("authorization_sha256"))&&targetSha.equals(record.getString("target_sha256"))
+                    &&selected.modelRunId.equals(record.getString("model_run_id"))
+                    &&selected.receiptSha.equals(record.getString("model_receipt_sha256"))
+                    &&source.id.equals(record.getString("observation_id"))
+                    &&source.graph.sha256.equals(record.getString("source_graph_sha256"))
+                    &&source.graph.window.set.sha256.equals(record.getString("source_window_set_sha256"))
+                    &&failedRead.getString("observation_id").equals(record.getString("fresh_observation_id"))
+                    &&source.graph.sha256.equals(failedRead.getString("graph_sha256"))
+                    &&source.graph.sha256.equals(record.getString("graph_sha256"))
+                    &&source.graph.window.set.sha256.equals(failedRead.getString("window_set_sha256"))
+                    &&source.graph.window.id==failedRead.getInt("window_id")
+                    &&resource.display==record.getInt("display_id")&&source.graph.window.id==record.getInt("window_id")
+                    &&source.graph.window.task==record.getInt("task_id_android")
+                    &&selected.choice.node.id.equals(record.getString("proposed_node_id"))
+                    &&selected.choice.node.id.equals(record.getString("node_id"))
+                    &&selected.choice.node.path.equals(record.getString("node_path"))
+                    &&"click".equals(record.getString("action"))
+                    &&GeneralAppConfirmation.actionHash(selected.action).equals(record.getString("action_sha256")),
+                    "HOME_ORIGINAL_NODE_RECORD_JOIN");
+            String attempt=record.getString("attempt_id");
+            need(UUID.fromString(attempt).toString().equals(attempt),"HOME_ORIGINAL_NODE_ATTEMPT_ID");
+            JSONObject owned=record.getJSONObject("window_ownership");
+            need(owned.toString().equals(failedRead.getJSONObject("window_after").toString())
+                    &&owned.toString().equals(read.getJSONObject("original_window_ownership").toString())
+                    &&source.graph.sha256.equals(read.getString("expected_graph_sha256"))
+                    &&source.graph.window.set.sha256.equals(read.getString("expected_window_set_sha256"))
+                    &&selected.choice.node.id.equals(read.getString("prepared_node_id"))
+                    &&read.getLong("original_observation_finished_elapsed_ms")==failedRead.getLong("finished_elapsed_ms"),
+                    "HOME_ORIGINAL_NODE_FINAL_READ_JOIN");
+            long deadline=Math.min(original.deadline,Math.min(read.getLong("original_preparation_deadline_elapsed_ms"),
+                    read.getLong("read_deadline_elapsed_ms")));
+            long readStarted=read.getLong("started_elapsed_ms"),readFinished=read.getLong("finished_elapsed_ms");
+            long finished=record.getLong("finished_elapsed_ms"),now=SystemClock.elapsedRealtime();
+            need(failedRead.getLong("finished_elapsed_ms")<=readStarted&&readStarted<=readFinished
+                    &&readFinished<=finished&&finished<=now&&now<deadline
+                    &&deadline<=owned.getLong("expires_elapsed_ms")&&deadline<=resource.expires
+                    &&deadline<=originalTask.taskDeadlineElapsedMillis,"HOME_ORIGINAL_NODE_READ_CLOCK");
+            return deadline;
+        }
+        private GeneralAppObservation recoverHomeBeforeClaim(GeneralAppObservation source,
+                Selected selected,Exception failure)throws Exception{
+            if(!homeRecoveryEligible(source,selected,failure))return null;
+            HomeReadAttempt original=originalHomeRead;
+            boolean nodeFailure="GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage());
+            requireScope();
+            GeneralAppSession.LastObservation.Snapshot failed=run.lastObservation.snapshot();
+            need(failed!=null&&!failed.id.equals(source.id)&&failed.finished>=original.started,
+                    "HOME_FAILED_COMPLETE_RECHECK_REQUIRED");
+            JSONObject failedRead=failed.copy();sameHomeTask(source,failedRead);
+            need(failedRead.getLong("started_elapsed_ms")>=original.started
+                    &&failed.finished<original.deadline,"HOME_ORIGINAL_COMPLETE_RECHECK_CLOCK");
+            long recoveryDeadline=original.deadline;
+            if(nodeFailure)recoveryDeadline=homeNodeReadDeadline(source,selected,failedRead);
+            else need(!source.graph.sha256.equals(failedRead.getString("graph_sha256"))
+                    ||source.graph.window.id!=failedRead.getInt("window_id"),"HOME_RECHECK_DID_NOT_CHANGE");
+            need(SystemClock.elapsedRealtime()<recoveryDeadline,"HOME_ORIGINAL_READ_DEADLINE");
+            homeFrameRecoveryUsed=true;need(original.boundary.consume(),"HOME_ORIGINAL_GATE_CHANGED");
+            JSONObject discard=new JSONObject().put("kind",nodeFailure?
+                    "unclaimed_home_node_rejection_discarded":"unclaimed_home_frame_rejection_discarded")
+                    .put("model_run_id",selected.modelRunId).put("numeric_proposal_sha256",selected.receiptSha)
+                    .put("observation_id",source.id).put("graph_sha256",source.graph.sha256)
+                    .put("failed_observation_id",failed.id).put("failed_observation_sha256",failed.sha256)
+                    .put("first_dispatch_started_elapsed_ms",original.started)
+                    .put("original_read_deadline_elapsed_ms",recoveryDeadline)
+                    .put("typed_failure",failure.getMessage())
+                    .put("maximum_recoveries",1).put("claim_stamp_seen",original.claimStamped)
+                    .put("live_gate_unchanged",true).put("action_attempts",0).put("consumed_attempts",0)
+                    .put("numeric_state_sha256",HcsnModel.floatHash(state))
+                    .put("numeric_state_committed",false).put("input_replayed",false)
+                    .put("serialized_evidence_grants_authority",false);
+            if(nodeFailure){
+                JSONObject record=original.stampedAttempt,read=record.getJSONObject("final_input_read");
+                discard.put("attempt_id",record.getString("attempt_id")).put("claim_sha256",original.claimSha256)
+                        .put("result_sha256",hash(record.toString())).put("dispatch_gate_unclaimed",true)
+                        .put("original_preparation_deadline_elapsed_ms",read.getLong("original_preparation_deadline_elapsed_ms"))
+                        .put("original_final_read_deadline_elapsed_ms",read.getLong("read_deadline_elapsed_ms"));
+            }
+            events.put(discard);
+            // The discarded proposal remains in the original files and counters.
+            // Only a new complete read may supply a new model proposal.
+            pending=null;
+            try(GeneralAppSession.Run.HcsnReadLimit limit=run.boundHcsnRead(this,recoveryDeadline,original.boundary)){
+                for(int sample=1;sample<=8&&SystemClock.elapsedRealtime()<recoveryDeadline;sample++){
+                    requireScope();need(original.boundary.unchanged()&&original.claimStamped==nodeFailure
+                            &&run.actions==0&&run.consumedAttempts.isEmpty(),"HOME_REOBSERVATION_GATE_CHANGED");
+                    GeneralAppObservation fresh=GeneralAppObservation.capture(run);boolean keep=false;
+                    try{
+                        requireObservation(fresh);sameHomeTask(source,fresh.evidence);
+                        need(fresh.started>=failed.finished&&!fresh.id.equals(source.id)&&!fresh.id.equals(failed.id)
+                                &&SystemClock.elapsedRealtime()<recoveryDeadline,"HOME_NEW_FULL_READ_REQUIRED");
+                        boolean ready=fresh.jdHomeProjection!=null&&fresh.jdHomeProjection.search!=null
+                                &&!fresh.jdHomeProjection.diagnostic
+                                &&fresh.jdHomeProjection.search.contractSha256.equals(owner.contractSha256)
+                                &&queries(fresh).isEmpty();
+                        boolean loading=!ready&&homeLoadingOnly(fresh);
+                        events.put(new JSONObject().put("kind","fresh_home_frame_read")
+                                .put("observation_id",fresh.id).put("graph_sha256",fresh.graph.sha256)
+                                .put("sample",sample).put("home_ready",ready).put("loading_only",loading)
+                                .put("original_read_deadline_elapsed_ms",recoveryDeadline)
+                                .put("numeric_state_committed",false).put("input_replayed",false));
+                        need(ready||loading,"HOME_REOBSERVATION_UNEXPECTED_SURFACE");
+                        if(ready){
+                            need(source.graph.window.same(fresh.graph.window)
+                                    &&source.graph.window.set.sha256.equals(fresh.graph.window.set.sha256)
+                                    &&original.boundary.unchanged()&&original.claimStamped==nodeFailure
+                                    &&run.actions==0&&run.consumedAttempts.isEmpty()
+                                    &&run.modelRounds<run.intent.budget.maxRounds,"HOME_ORIGINAL_WINDOW_AND_GATE");
+                            List<Choice> choices=new ArrayList<>();
+                            choices.add(choice(fresh,Kind.OPEN_SEARCH,fresh.jdHomeProjection.textId));
+                            if(nodeFailure){
+                                String current=GeneralAppAxTargetContinuity.currentTarget(source.graph.continuityEntries(),
+                                        fresh.graph.continuityEntries(),selected.choice.node.id);
+                                need(fresh.jdHomeProjection.textId.equals(current),"HOME_NODE_TARGET_CONTINUITY_CHANGED");
+                            }
+                            homeRecoveryDecisionDeadline=recoveryDeadline;
+                            try{dispatch(choose(fresh,Kind.OPEN_SEARCH,choices));}
+                            finally{homeRecoveryDecisionDeadline=0;}
+                            keep=true;return fresh;
+                        }
+                    }finally{if(!keep)fresh.close();}
+                    long remaining=recoveryDeadline-SystemClock.elapsedRealtime();
+                    if(remaining>0)Thread.sleep(Math.min(125,remaining));
+                }
+            }
+            throw new IllegalStateException("HCSN_JD_HOME_ORIGINAL_READ_DID_NOT_SETTLE");
+        }
+        private void sameHomeTask(GeneralAppObservation source,JSONObject now)throws Exception{
+            need(Boolean.TRUE.equals(now.opt("complete"))&&run.task.equals(now.optString("task_id"))
+                    &&owner.ownerSha256.equals(now.optString("owner_sha256"))
+                    &&authorizationSha.equals(now.optString("authorization_sha256"))
+                    &&targetSha.equals(now.optString("target_sha256"))&&resource.generation.equals(now.optString("generation"))
+                    &&PACKAGE.equals(now.optString("package"))&&now.optInt("display_id",-1)==resource.display
+                    &&now.optInt("task_id_android",-1)==source.graph.window.task
+                    &&now.optInt("physical_input_count",-1)==0,"HOME_SAME_ORIGINAL_TASK");
+            JSONObject auth=now.getJSONObject("ordinary_authentication_surface_restriction");
+            JSONObject readAuth=now.getJSONObject("read_only_authentication_restriction");
+            need(Boolean.FALSE.equals(auth.opt("authentication_page"))
+                    &&Boolean.FALSE.equals(readAuth.opt("authentication_page")),"HOME_AUTHENTICATION_SURFACE");
+            JSONObject prior=source.evidence.getJSONObject("window_after");
+            for(String side:new String[]{"window_before","window_after"}){
+                JSONObject current=now.getJSONObject(side);
+                for(String key:new String[]{"display_id","task_id","parent_task_id","user_id","user_serial","full_uid"})
+                    need(prior.getInt(key)==current.getInt(key),"HOME_OWNER_CHANGED_"+key);
+                need(prior.getString("task_token_id").equals(current.getString("task_token_id"))
+                        &&resource.generation.equals(current.getString("generation"))
+                        &&targetSha.equals(current.getString("target_identity_sha256"))
+                        &&now.getInt("window_id")==current.getInt("window_id")
+                        &&now.getLong("finished_elapsed_ms")<current.getLong("expires_elapsed_ms"),
+                        "HOME_ORIGINAL_TASK_TOKEN_AND_CURRENT_WINDOW");
+            }
+        }
+        private boolean homeLoadingOnly(GeneralAppObservation view)throws Exception{
+            if(view.jdHomeProjection!=null||!view.clicks.isEmpty()||!view.edits.isEmpty())return false;
+            boolean progress=false;
+            for(GeneralAppObservation.Node n:view.graph.nodes.values()){
+                if(!n.visible)continue;
+                if(n.password||n.editable||!n.text.isEmpty()||!n.description.isEmpty())return false;
+                if("android.widget.ProgressBar".equals(n.clazz)&&n.enabled)progress=true;
+            }
+            return progress;
+        }
+
+        private GeneralAppObservation admitInitialRead(GeneralAppObservation initial)throws Exception{
+            GeneralAppSession.DispatchGate.UnclaimedBoundary boundary=run.dispatchGate.unclaimedBoundary();
+            try{requireObservation(initial);return initial;}
+            catch(Exception stale){
+                if(!GeneralAppObservation.initialRootRefreshStale(stale)||initialReadRecoveryUsed||gpuReady
+                        ||forwards!=0||decisions!=0||verifiedInputs!=0||pending!=null||returned!=null||dispatchInFlight
+                        ||run.actions!=0||run.modelRounds!=0||!run.consumedAttempts.isEmpty()
+                        ||!boundary.unchanged())throw stale;
+                requireScope();
+                need(initial!=null&&initial.run==run&&initial.started>=0&&initial.started<=Long.MAX_VALUE-16000,
+                        "ORIGINAL_INITIAL_CAPTURE_CLOCK");
+                long deadline=Math.min(originalTask.taskDeadlineElapsedMillis,initial.started+16000);
+                need(SystemClock.elapsedRealtime()<deadline,"ORIGINAL_INITIAL_CAPTURE_EXPIRED");
+                initialReadRecoveryUsed=true;need(boundary.consume(),"INITIAL_READ_GATE_CHANGED");
+                JSONObject prior=initial.evidence.getJSONObject("window_after");
+                initialReadRecovery=new JSONObject().put("schema","hepta.hcsn-jd-initial-read-recovery.v1")
+                        .put("task_id",run.task).put("owner_sha256",owner.ownerSha256).put("generation",resource.generation)
+                        .put("target_sha256",targetSha).put("display_id",resource.display)
+                        .put("typed_failure","GENERAL_APP_ROOT_REFRESH_STALE")
+                        .put("original_observation_id",initial.id).put("original_graph_sha256",initial.graph.sha256)
+                        .put("original_window_set_sha256",initial.graph.window.set.sha256)
+                        .put("original_window_ownership",new JSONObject(prior.toString()))
+                        .put("original_capture_deadline_elapsed_ms",deadline).put("maximum_recoveries",1)
+                        .put("started_elapsed_ms",SystemClock.elapsedRealtime()).put("complete",false)
+                        .put("fresh_observation_id",JSONObject.NULL).put("fresh_graph_sha256",JSONObject.NULL)
+                        .put("live_gate_unchanged",true).put("gpu_open_before_recovery",false)
+                        .put("actual_gpu_forward_calls_before_recovery",0).put("numeric_decisions_before_recovery",0)
+                        .put("numeric_state_committed",false).put("input_replayed",false)
+                        .put("serialized_evidence_grants_authority",false);
+                initial.close();GeneralAppObservation fresh=null;boolean keep=false;
+                try(GeneralAppSession.Run.HcsnReadLimit limit=run.boundHcsnRead(this,deadline,boundary)){
+                    fresh=GeneralAppObservation.capture(run);requireObservation(fresh);
+                    JSONObject now=fresh.evidence.getJSONObject("window_after");
+                    for(String key:new String[]{"display_id","window_id","task_id","parent_task_id","user_id","user_serial","full_uid"})
+                        need(prior.getInt(key)==now.getInt(key),"INITIAL_READ_OWNERSHIP_CHANGED");
+                    need(prior.getString("task_token_id").equals(now.getString("task_token_id"))
+                            &&initial.graph.window.same(fresh.graph.window)
+                            &&initial.graph.window.set.sha256.equals(fresh.graph.window.set.sha256)
+                            &&fresh.started>=initialReadRecovery.getLong("started_elapsed_ms")&&!fresh.id.equals(initial.id)
+                            &&boundary.unchanged()&&!gpuReady&&forwards==0&&decisions==0&&pending==null&&returned==null
+                            &&run.actions==0&&run.modelRounds==0&&run.consumedAttempts.isEmpty(),"INITIAL_READ_SCOPE_OR_GATE_CHANGED");
+                    initialReadRecovery.put("fresh_observation_id",fresh.id).put("fresh_graph_sha256",fresh.graph.sha256)
+                            .put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("complete",true);
+                    keep=true;return fresh;
+                }finally{if(!keep&&fresh!=null)fresh.close();}
+            }
+        }
+
         private GeneralAppObservation awaitEffect(GeneralAppObservation initial,GeneralAppObservation old,Kind effect)throws Exception{
             need(pending!=null&&returned!=null,"ACCEPTED_INPUT_REQUIRED");
             long limit=Math.min(originalTask.taskDeadlineElapsedMillis,SystemClock.elapsedRealtime()+8000);
@@ -160,6 +451,7 @@ final class GeneralAppHcsnJdQuery {
             requireObservation(view);need(pending==null&&returned==null&&actual!=null&&!actual.isEmpty()
                     &&actual.size()<=16&&run.modelRounds<run.intent.budget.maxRounds,"BOUNDED_NEW_DECISION");
             long now=SystemClock.elapsedRealtime(),deadline=Math.min(originalTask.taskDeadlineElapsedMillis,view.completed+AGE_MS);
+            if(homeRecoveryDecisionDeadline>0)deadline=Math.min(deadline,homeRecoveryDecisionDeadline);
             need(now>=view.completed&&now<deadline,"OBSERVATION_EXPIRED");
             String modelRun=UUID.randomUUID().toString().replace("-","");
             float[] parent=state.clone();List<Choice> options=new ArrayList<>(actual);options.add(new Choice(Kind.OBSERVE,null));
@@ -179,7 +471,7 @@ final class GeneralAppHcsnJdQuery {
                         .put("role",c.kind.name()).put("node_id",c.node==null?JSONObject.NULL:c.node.id)
                         .put("checkpoint_sha256",CHECKPOINT).put("edit_epoch",1).put("features",array(x))
                         .put("parent_state",array(parent)).put("next_state",array(value.state)).put("heads",array(value.heads))
-                        .put("selected_head_index",c.kind.head).put("abstain_head_index",27).put("score",score)
+                        .put("selected_head_index",c.kind.head).put("abstain_head_index",27).put("score",(double)score)
                         .put("elapsed_nanos",value.elapsedNanos).put("original_deadline_elapsed_ms",deadline)
                         .put("same_parent_state_for_all_candidates",true).put("grants_input_authority",false);
                 candidates.put(event);events.put(event);
@@ -188,7 +480,7 @@ final class GeneralAppHcsnJdQuery {
             }
             need(winner!=null&&best>=SCORE&&best-second>=MARGIN,"ABSTAIN_LOW_SCORE_OR_ROLE_AMBIGUITY");
             need(winner.kind==role,"MODEL_SELECTED_OBSERVE_NO_INPUT");
-            winnerEvent.put("selected",true).put("margin",best-second).put("minimum_score",SCORE).put("minimum_margin",MARGIN);
+            winnerEvent.put("selected",true).put("margin",(double)(best-second)).put("minimum_score",(double)SCORE).put("minimum_margin",(double)MARGIN);
             JSONObject typed=new JSONObject().put("action",role==Kind.TYPE_QUERY?"type":"click")
                     .put("observation_id",view.id).put("package",PACKAGE).put("node_id",winner.node.id)
                     .put("node_label",view.labels.labels.get(winner.node.id));
@@ -222,12 +514,29 @@ final class GeneralAppHcsnJdQuery {
             x[27]=c.kind==Kind.OBSERVE?0:1f/budget;x[28]=0;x[29]=1;x[30]=0;x[31]=1;
             HcsnModel.validateInput(x);return x;
         }
+        private void admitDispatch(Selected selected,long now){
+            need(Thread.currentThread()==thread&&selected!=null&&selected.source!=null
+                    &&pending==selected&&returned==null&&!dispatchInFlight
+                    &&dispatchPreparationStarted==0&&dispatchPreparationDeadline==0
+                    &&now>=selected.source.completed&&now<selected.deadline,"ONE_CURRENT_TYPED_DISPATCH");
+            // The 1500 ms window admits this exact model selection once. The
+            // original dispatcher then performs a new complete frame and final
+            // target read under its existing preparation/freshness deadlines.
+            long deadline=GeneralAppObservation.actionPreparationDeadline(now,selected.source.started,
+                    originalTask.taskDeadlineElapsedMillis,resource.expires);
+            HomeReadAttempt home=originalHomeRead;
+            if(home!=null&&home.selected==selected)deadline=Math.min(deadline,home.deadline);
+            if(homeRecoveryDecisionDeadline>0)deadline=Math.min(deadline,homeRecoveryDecisionDeadline);
+            need(now<deadline,"DISPATCH_PREPARATION_EXPIRED");
+            dispatchPreparationStarted=now;dispatchPreparationDeadline=deadline;dispatchInFlight=true;
+        }
+        private void retireDispatch(){
+            dispatchInFlight=false;dispatchPreparationStarted=0;dispatchPreparationDeadline=0;
+        }
         private void dispatch(Selected selected)throws Exception{
-            requireScope();need(pending==selected&&returned==null&&!dispatchInFlight
-                    &&SystemClock.elapsedRealtime()<selected.deadline,"ONE_CURRENT_TYPED_DISPATCH");
-            dispatchInFlight=true;JSONObject receipt;
+            requireScope();admitDispatch(selected,SystemClock.elapsedRealtime());JSONObject receipt;
             try{receipt=selected.source.dispatch(selected.action,selected.modelRunId);}
-            finally{dispatchInFlight=false;}
+            finally{retireDispatch();}
             requireScope();requireReturned(selected,receipt);
             returned=new JSONObject(receipt.toString());returnedAt=receipt.getLong("finished_elapsed_ms");
             run.actionHistory.record(decisions,selected.source.evidence,selected.action,selected.modelRunId,receipt);
@@ -254,11 +563,18 @@ final class GeneralAppHcsnJdQuery {
                     &&Boolean.FALSE.equals(receipt.opt("requires_human_confirmation")),"ORIGINAL_ACCEPTED_DISPATCH_JOIN");
             need(receipt.getLong("finished_elapsed_ms")<=SystemClock.elapsedRealtime(),"RETURN_TIME");
         }
+        private void requireOriginState(GeneralAppObservation source,ActionDecision action,String modelRun,boolean starting){
+            need(Thread.currentThread()==thread&&dispatchInFlight&&pending!=null&&returned==null
+                    &&pending.source==source&&pending.action==action&&pending.modelRunId.equals(modelRun)
+                    &&source.run==run&&action.toolChildOrigin==null&&!action.visualPoint()
+                    &&dispatchPreparationStarted>0&&dispatchPreparationDeadline>dispatchPreparationStarted,
+                    "LIVE_TYPED_PROPOSAL_ORIGIN");
+            long now=SystemClock.elapsedRealtime();
+            need(now>=dispatchPreparationStarted&&(!starting||now<dispatchPreparationDeadline),
+                    "DISPATCH_PREPARATION_EXPIRED");
+        }
         private void requireOrigin(GeneralAppObservation source,ActionDecision action,String modelRun,boolean starting)throws Exception{
-            requireScope();need(dispatchInFlight&&pending!=null&&returned==null&&pending.source==source
-                    &&pending.action==action&&pending.modelRunId.equals(modelRun)&&source.run==run
-                    &&action.toolChildOrigin==null&&!action.visualPoint()
-                    &&(!starting||SystemClock.elapsedRealtime()<pending.deadline),"LIVE_TYPED_PROPOSAL_ORIGIN");
+            requireScope();requireOriginState(source,action,modelRun,starting);
         }
         private void requireObservation(GeneralAppObservation view)throws Exception{
             requireScope();need(view!=null&&view.run==run&&view.graph.run==run&&!view.graph.closed
@@ -334,6 +650,7 @@ final class GeneralAppHcsnJdQuery {
                     .put("actual_gpu_forward_calls",forwards).put("typed_numeric_decisions",decisions)
                     .put("verified_input_effects",verifiedInputs).put("state_sha256",HcsnModel.floatHash(state))
                     .put("numeric_branch_pending",pending!=null).put("pending_branch_committed",false)
+                    .put("initial_read_recovery",initialReadRecovery==null?JSONObject.NULL:initialReadRecovery)
                     .put("events",events).put("result_candidate",result==null?JSONObject.NULL:result)
                     .put("status",error==null?"partial":"failed").put("goal_verified",false)
                     .put("business_success_claimed",false).put("requires_result_surface_qualification",true)
@@ -361,6 +678,7 @@ final class GeneralAppHcsnJdQuery {
                 .put("model_receipt_sha256",r.pending.receiptSha).put("hcsn_checkpoint_sha256",CHECKPOINT)
                 .put("hcsn_edit_epoch",1).put("typed_literal_parameters",true)
                 .put("language_model_generated_text",false).put("hcsn_numeric_proposal_only",true);
+        if(r.originalHomeRead!=null&&r.originalHomeRead.selected==r.pending)r.retainOriginalHomeStamp(receipt);
     }
     private static String hash(String value){return MobiMindContract.sha(value.getBytes(StandardCharsets.UTF_8));}
     private static JSONArray array(float[] values)throws Exception{JSONArray out=new JSONArray();for(float v:values)out.put((double)v);return out;}

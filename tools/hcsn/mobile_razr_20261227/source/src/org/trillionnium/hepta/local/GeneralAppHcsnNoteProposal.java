@@ -208,7 +208,7 @@ final class GeneralAppHcsnNoteProposal {
                         .put("observation_id",view.id).put("graph_sha256",view.graph.sha256).put("candidate_role",option.kind.name())
                         .put("node_id",option.node==null?JSONObject.NULL:option.node).put("checkpoint_sha256",CHECKPOINT).put("edit_epoch",EDIT_EPOCH)
                         .put("features",array(feature)).put("parent_state",array(parent)).put("next_state",array(numeric.state)).put("heads",array(numeric.heads))
-                        .put("score",score).put("selected_head_index",option.kind.head).put("abstain_head_index",27)
+                        .put("score",(double)score).put("selected_head_index",option.kind.head).put("abstain_head_index",27)
                         .put("elapsed_nanos",numeric.elapsedNanos).put("original_deadline_elapsed_ms",deadline)
                         .put("grants_input_authority",false).put("same_parent_state_for_all_candidates",true);
                 events.put(ev);
@@ -216,7 +216,7 @@ final class GeneralAppHcsnNoteProposal {
             }
             need(winner!=null&&best>=MINIMUM_SCORE&&best-second>=MINIMUM_MARGIN,"LOW_SCORE_OR_AMBIGUOUS_MARGIN");
             need(winner.kind==expected,"MODEL_SELECTED_OBSERVE_NO_TOOL_INPUT");phaseDecisions++;
-            winnerEvidence.put("selected",true).put("margin",best-second).put("minimum_score",MINIMUM_SCORE).put("minimum_margin",MINIMUM_MARGIN);
+            winnerEvidence.put("selected",true).put("margin",(double)(best-second)).put("minimum_score",(double)MINIMUM_SCORE).put("minimum_margin",(double)MINIMUM_MARGIN);
             return new Selection(winner,view,winnerStep,winnerEvidence);
         }
         private float[] features(GeneralAppObservation view,Option option,Kind current,boolean goal,int roleCount,long now)throws Exception{

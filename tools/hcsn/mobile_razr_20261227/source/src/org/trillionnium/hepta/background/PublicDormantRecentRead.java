@@ -243,11 +243,19 @@ final class PublicDormantRecentRead implements AutoCloseable {
             boolean leafLive=leaf!=null&&live.allIds.contains(leaf.id);
             if(leafLive){
                 need(root!=null&&display>1,"DORMANT_RECENT_UNBOUND_LEAF");
-                pair=physicalInitialization?PublicOwnGroupPhysicalFence.ownedInitializationPair(
-                        target,scoped,root,leaf,display,permission,clock.getAsLong())
-                        :initializationProbe?PublicOwnGroupPhysicalFence.ownedInitializationHistoryPair(
-                        target,scoped,root,leaf,display,permission,clock.getAsLong())
-                        :PublicOwnGroupPhysicalFence.ownedPair(target,scoped,root,leaf,display,permission,clock.getAsLong());
+                try{
+                    pair=physicalInitialization?PublicOwnGroupPhysicalFence.ownedInitializationPair(
+                            target,scoped,root,leaf,display,permission,clock.getAsLong())
+                            :initializationProbe?PublicOwnGroupPhysicalFence.ownedInitializationHistoryPair(
+                            target,scoped,root,leaf,display,permission,clock.getAsLong())
+                            :PublicOwnGroupPhysicalFence.ownedPair(target,scoped,root,leaf,display,permission,clock.getAsLong());
+                }catch(PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged rejected){
+                    // Preserve the same refusal object and every original guard.
+                    // The marker has no message, stack, Binder call or capability.
+                    bindGlobalReadStage(rejected,root,leaf,display,started,deadline,target.sha256,
+                            scopeOnly,initializationProbe,physicalInitialization,discoveryOnly);
+                    throw rejected;
+                }
             }else{
                 need(permission==null,"DORMANT_RECENT_UNBOUND_PERMISSION");
                 scoped.requireDedicatedEmpty(target);
@@ -363,6 +371,9 @@ final class PublicDormantRecentRead implements AutoCloseable {
                 catch(IllegalArgumentException refused){
                     try{OwnedRecentRejectionDiagnostic.bindCensus(refused,census,started,deadline,clock.getAsLong());}
                     catch(Throwable diagnosticUnavailable){/* Preserve the original guard failure. */}
+                    if(physicalInitialization&&initializationProbe&&!scopeOnly&&!discoveryOnly&&!closed
+                            &&thread==Thread.currentThread())
+                        throw OwnedPermissionReadRetry.rejected(refused,pair,census,row,started,deadline,clock.getAsLong());
                     throw refused;
                 }
             }else requireSelectedHistory(row);
@@ -393,7 +404,10 @@ final class PublicDormantRecentRead implements AutoCloseable {
         requireFresh();
         need(!scopeOnly&&!discoveryOnly&&!claimed&&census!=null&&raw==currentRaw&&target.same(currentTarget)&&live==currentLive,
                 "DORMANT_RECENT_READ_REPLAY_OR_REBOUND");
-        claimed=true;return census;
+        claimed=true;
+        if(physicalInitialization&&initializationProbe&&!scopeOnly&&!discoveryOnly)
+            OwnedPermissionReadRetry.observed(pair,census,started,deadline,clock.getAsLong());
+        return census;
     }
     Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormantRecords(){
         requireFresh();need(claimed&&!scopeOnly,"DORMANT_RECENT_READ_NOT_CLAIMED");
@@ -433,6 +447,95 @@ final class PublicDormantRecentRead implements AutoCloseable {
         return Collections.unmodifiableMap(out);
     }
     @Override public void close(){closed=true;initialParsed=null;lastParsed=null;lastParsedRaw=null;}
+    /** A private marker on the original exception. It is never a read permit. */
+    static final class OwnedGlobalReadStage extends Exception {
+        private static final long serialVersionUID=1L;
+        final Map<String,Object> data;
+        OwnedGlobalReadStage(Map<String,Object> data){
+            super(null,null,false,false);this.data=Collections.unmodifiableMap(new LinkedHashMap<String,Object>(data));
+        }
+    }
+    static void bindGlobalReadStage(PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged rejected,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display,
+            long started,long deadline,String targetSha,boolean scopeOnly,boolean initializationProbe,
+            boolean physicalInitialization,boolean discoveryOnly){
+        try{
+            if(rejected==null||root==null||leaf==null||rejected.root!=root||rejected.leaf!=leaf
+                    ||display<=1||root.display!=display||leaf.display!=display)return;
+            for(Throwable item:rejected.getSuppressed())if(item instanceof OwnedGlobalReadStage)return;
+            Map<String,Object> data=new LinkedHashMap<String,Object>();
+            data.put("schema","hepta.owned-global-pair-read-stage.v1");
+            data.put("phase","DORMANT_FINISH_OWNED_PAIR");
+            data.put("factory",physicalInitialization?"OWNED_INITIALIZATION_PAIR":
+                    initializationProbe?"OWNED_INITIALIZATION_HISTORY_PAIR":"OWNED_PAIR");
+            data.put("scope_only",scopeOnly);data.put("initialization_probe",initializationProbe);
+            data.put("physical_initialization",physicalInitialization);data.put("discovery_only",discoveryOnly);
+            data.put("read_started_elapsed_ms",started);data.put("original_deadline_elapsed_ms",deadline);
+            data.put("target_sha256",targetSha!=null&&targetSha.matches("[0-9a-f]{64}")?targetSha:null);
+            data.put("same_exception_root_and_leaf_objects",true);
+            data.put("diagnostic_only",true);data.put("grants_authority",false);
+            rejected.addSuppressed(new OwnedGlobalReadStage(data));
+        }catch(Throwable unavailable){/* Diagnostic failure cannot replace the original refusal. */}
+    }
+    /** Copy only this private typed exception's owned task facts. No screen,
+     * message, path, raw Binder token or foreign task snapshot is serialized. */
+    static Map<String,Object> ownedGlobalFailureDiagnostic(Throwable error){
+        try{
+            java.util.IdentityHashMap<Throwable,Boolean> seen=new java.util.IdentityHashMap<Throwable,Boolean>();
+            Throwable cause=error;
+            for(int depth=0;cause!=null&&depth<8;depth++){
+                if(seen.put(cause,Boolean.TRUE)!=null)return null;
+                if(cause instanceof PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged){
+                    PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged rejected=
+                            (PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged)cause;
+                    BackgroundOwnedSingleTask.Task root=rejected.root,leaf=rejected.leaf;
+                    if(root==null||leaf==null||root.display<=1||leaf.display!=root.display
+                            ||root.id<=0||leaf.id<=0||root.id==leaf.id||root.user!=0
+                            ||root.parent!=-1||leaf.parent!=root.id||leaf.user!=10
+                            ||root.uid<0||root.uid>=100000||leaf.uid/100000!=10)return null;
+                    if(!"hepta.initialization-owned-global-pair-rejected-sample.v1".equals(rejected.facts.get("schema"))
+                            ||!Integer.valueOf(root.id).equals(rejected.facts.get("root_task_id"))
+                            ||!Integer.valueOf(leaf.id).equals(rejected.facts.get("leaf_task_id"))
+                            ||!Integer.valueOf(root.display).equals(rejected.facts.get("display_id")))return null;
+                    Map<String,Object> facts=new LinkedHashMap<String,Object>();boolean complete=true;
+                    String[] names={"schema","root_task_id","leaf_task_id","display_id","root_user_id",
+                            "global_activity_count","task_info_activity_count","global_base","task_info_base",
+                            "global_top","task_info_top","count_matches","base_matches","top_matches",
+                            "presentation_retry_eligible","same_root_display_and_user","global_ownership_checked",
+                            "discarded_sample_accepted","allows_input_or_cleanup"};
+                    for(String name:names){
+                        Object value=rejected.facts.get(name);boolean present=rejected.facts.containsKey(name);
+                        boolean safe=value==null||value instanceof Integer||value instanceof Long||value instanceof Boolean
+                                ||value instanceof String&&((String)value).length()<=512
+                                &&("schema".equals(name)||((String)value).matches("[A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+"));
+                        if(!present||!safe)complete=false;
+                        facts.put(name,present&&safe?value:null);
+                    }
+                    complete&=rejected.facts.size()==names.length;
+                    Map<String,Object> data=new LinkedHashMap<String,Object>();
+                    data.put("schema","hepta.owned-global-pair-rejection-diagnostic.v1");
+                    data.put("typed_facts",Collections.unmodifiableMap(facts));
+                    data.put("typed_facts_complete",complete);data.put("typed_fact_count",rejected.facts.size());
+                    data.put("owned_display_id",root.display);data.put("root_task_id",root.id);data.put("leaf_task_id",leaf.id);
+                    data.put("root_full_uid",root.uid);data.put("leaf_full_uid",leaf.uid);
+                    data.put("root_token_present",root.token!=null);data.put("leaf_token_present",leaf.token!=null);
+                    data.put("distinct_task_tokens",root.token!=null&&leaf.token!=null&&!Objects.equals(root.token,leaf.token));
+                    Map<String,Object> stage=null;
+                    for(Throwable item:rejected.getSuppressed())if(item instanceof OwnedGlobalReadStage){
+                        stage=((OwnedGlobalReadStage)item).data;break;
+                    }
+                    data.put("read_stage",stage);data.put("read_stage_observed",stage!=null);
+                    data.put("diagnostic_only",true);data.put("owned_task_data_only",true);
+                    data.put("changes_admission_retry_deadline_or_cleanup",false);
+                    data.put("grants_authority",false);data.put("business_resumption_allowed",false);
+                    return Collections.unmodifiableMap(data);
+                }
+                cause=cause instanceof java.lang.reflect.InvocationTargetException?
+                        ((java.lang.reflect.InvocationTargetException)cause).getTargetException():cause.getCause();
+            }
+        }catch(Throwable unavailable){/* The original operation failure remains decisive. */}
+        return null;
+    }
     private static String one(String regex,String value){
         Matcher scan=Pattern.compile(regex,Pattern.MULTILINE).matcher(value);
         need(scan.find(),"DORMANT_RECENT_FIELD_MISSING");String out=scan.group(1);

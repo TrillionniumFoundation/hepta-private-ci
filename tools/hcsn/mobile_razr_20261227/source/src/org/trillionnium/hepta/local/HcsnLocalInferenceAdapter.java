@@ -11,6 +11,9 @@ import org.json.JSONObject;
 import org.trillionnium.hepta.hcsn.HcsnGpuForward;
 import org.trillionnium.hepta.hcsn.HcsnModel;
 import org.trillionnium.hepta.hcsn.HcsnStep;
+import org.trillionnium.hepta.hcsn.hia.HiaCheckedHcsnProvider;
+import org.trillionnium.hepta.hcsn.hia.HiaTensorGate;
+import org.trillionnium.hepta.hcsn.hia.HiaCheckedNpuProvider;
 
 /** Actual GLES HCSN under the original task slot and runtime generation.
  * Numeric inference creates no Android input, window, display or network request. */
@@ -26,6 +29,9 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         volatile boolean cancelled,ending;
         CurrentTask original;
         HcsnGpuForward gpu;
+        HiaCheckedHcsnProvider.Bound hia;
+        volatile HcsnQnnAppDiagnostic npu;
+        boolean hiaInitializationAttempted,hiaLoaded;
         File directory;
         boolean initializationAttempted,closeAttempted,glCleanupKnown=true,ready;
         int forwards;
@@ -117,14 +123,68 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
                 .put("features",array(input)).put("state_before",array(before))
                 .put("state_after",array(after.state)).put("heads",array(after.heads));
     }
+    /** Keep a native linker failure inside the original Exception cleanup boundary. */
+    static void loadNativeHia(File library)throws Exception {
+        try {
+            HiaTensorGate.load(library,HiaTensorGate.LIBRARY_SHA256,HiaTensorGate.CODE_SHA256);
+        } catch(LinkageError linkage) {
+            throw new IllegalStateException("native HIA linkage failed before GPU initialization",linkage);
+        }
+    }
+    private HiaCheckedHcsnProvider.Bound bindHia(final Binding value,final CurrentTask exact) {
+        return new HiaCheckedHcsnProvider.Bound(new HiaCheckedHcsnProvider.CurrentProvider() {
+            public HiaCheckedHcsnProvider.RuntimeIdentity identity() {
+                return new HiaCheckedHcsnProvider.RuntimeIdentity(configuration().profile.id,
+                        ModelProfile.HCSN_RAZR_EDIT1.architecture,modelSha256(),editEpoch());
+            }
+            public String boundTaskId(){return value.taskId;}
+            public void requireCurrent(long deadline)throws Exception {current(value,exact,deadline);}
+            public HcsnStep forward(float[] input,float[] state,long deadline)throws Exception {
+                current(value,exact,deadline);
+                HcsnStep result=value.gpu.step(input,state,nanoDeadline(deadline));
+                current(value,exact,deadline);return result;
+            }
+        },SystemClock::elapsedRealtime);
+    }
+    private HiaCheckedNpuProvider.CurrentTask bindNpuTask(final Binding value,final CurrentTask exact) {
+        return new HiaCheckedNpuProvider.CurrentTask() {
+            public HiaCheckedHcsnProvider.RuntimeIdentity parentIdentity() {
+                return new HiaCheckedHcsnProvider.RuntimeIdentity(configuration().profile.id,
+                        ModelProfile.HCSN_RAZR_EDIT1.architecture,modelSha256(),editEpoch());
+            }
+            public String boundTaskId(){return value.taskId;}
+            public void requireCurrent(long deadline)throws Exception {current(value,exact,deadline);}
+        };
+    }
+    private static JSONObject hiaEvidence(Binding value)throws Exception {
+        HiaCheckedHcsnProvider.Bound gate=value.hia;
+        return new JSONObject().put("schema","hepta.native-hia-tensor-provider.v1")
+                .put("core_sha256",value.hiaLoaded?HiaTensorGate.CORE_SHA256:JSONObject.NULL)
+                .put("library_sha256",value.hiaLoaded?HiaTensorGate.LIBRARY_SHA256:JSONObject.NULL)
+                .put("loaded_code_sha256",value.hiaLoaded?HiaTensorGate.CODE_SHA256:JSONObject.NULL)
+                .put("initialization_attempted",value.hiaInitializationAttempted)
+                .put("loaded_code_verified",value.hiaLoaded)
+                .put("attempted_gpu_forwards",gate==null?0L:gate.attemptedForwards())
+                .put("input_guard_calls",gate==null?0L:gate.inputGuardCalls())
+                .put("output_guard_calls",gate==null?0L:gate.outputGuardCalls())
+                .put("guard_present",gate!=null).put("model_rewritten_in_hia",false)
+                .put("numeric_state_committed",false).put("grants_action_authority",false);
+    }
     /** Actual GPU probe state is separate from the policy transaction. */
     public void openHcsn(CurrentTask exact,long absoluteDeadlineElapsedMillis)throws Exception{
         Binding value=ownerBinding();current(value,exact,absoluteDeadlineElapsedMillis);
         if(value.ready)return;
-        if(value.initializationAttempted)throw new IllegalStateException("failed HCSN initialization cannot be retried in this task");
+        if(value.initializationAttempted||value.hiaInitializationAttempted)throw new IllegalStateException("failed HCSN initialization cannot be retried in this task");
         value.original=exact;
         HcsnModel model=engine.requireHcsnModel(runtime);
         current(value,exact,absoluteDeadlineElapsedMillis);evidenceDirectory(value);
+        value.hiaInitializationAttempted=true;
+        loadNativeHia(new File(context.getApplicationInfo().nativeLibraryDir,"libhepta_hia_tensor.so"));
+        value.hiaLoaded=true;
+        current(value,exact,absoluteDeadlineElapsedMillis);
+        value.npu=HcsnQnnAppDiagnostic.admitted(context,exact,bindNpuTask(value,exact),model,
+                value.directory,identity(value),absoluteDeadlineElapsedMillis);
+        current(value,exact,absoluteDeadlineElapsedMillis);
         value.initializationAttempted=true;value.glCleanupKnown=false;
         long began=SystemClock.elapsedRealtime();
         try{value.gpu=new HcsnGpuForward(model);}
@@ -133,9 +193,15 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
             value.glCleanupKnown=failure.getSuppressed().length==0;throw failure;
         }
         current(value,exact,absoluteDeadlineElapsedMillis);
+        value.hia=bindHia(value,exact);
         float[] input=new float[32];input[31]=1.0f;float[] state=HcsnModel.initialState();
-        HcsnStep probe=value.gpu.step(input,state,nanoDeadline(absoluteDeadlineElapsedMillis));
+        HcsnStep probe=value.hia.step(input,state,absoluteDeadlineElapsedMillis);
         current(value,exact,absoluteDeadlineElapsedMillis);
+        if(value.npu!=null){
+            value.npu.open(absoluteDeadlineElapsedMillis);
+            value.npu.compare(input,state,probe,absoluteDeadlineElapsedMillis,true);
+            current(value,exact,absoluteDeadlineElapsedMillis);
+        }
         JSONObject record=identity(value).put("stage","ready_after_actual_gpu_probe")
                 .put("gl_vendor",value.gpu.vendor).put("gl_renderer",value.gpu.renderer)
                 .put("gl_version",value.gpu.version).put("glsl_version",value.gpu.shadingLanguage)
@@ -144,7 +210,8 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
                 .put("head_shader_sha256",value.gpu.headShaderSha256)
                 .put("began_elapsed_ms",began).put("ready_elapsed_ms",SystemClock.elapsedRealtime())
                 .put("request_deadline_elapsed_ms",absoluteDeadlineElapsedMillis)
-                .put("probe_state_committed",false).put("probe",numeric(input,state,probe));
+                .put("probe_state_committed",false).put("probe",numeric(input,state,probe))
+                .put("native_hia_tensor_guard",hiaEvidence(value));
         MobiMindPrivateFiles.writeNew(new File(value.directory,"READY.json"),record.toString().getBytes(StandardCharsets.UTF_8));
         current(value,exact,absoluteDeadlineElapsedMillis);value.ready=true;
     }
@@ -152,20 +219,30 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
     public HcsnStep forwardHcsn(CurrentTask exact,float[] features32,float[] parentState64,
                                long absoluteDeadlineElapsedMillis)throws Exception{
         Binding value=ownerBinding();current(value,exact,absoluteDeadlineElapsedMillis);
-        if(!value.ready||value.gpu==null)throw new IllegalStateException("HCSN GPU readiness has not completed");
+        if(!value.ready||value.gpu==null||value.hia==null)throw new IllegalStateException("HCSN GPU readiness has not completed");
         float[] input=features32==null?null:features32.clone(),parent=parentState64==null?null:parentState64.clone();
         HcsnModel.validateInput(input);HcsnModel.validateState(parent);long began=SystemClock.elapsedRealtime();
-        HcsnStep next=value.gpu.step(input,parent,nanoDeadline(absoluteDeadlineElapsedMillis));
+        HcsnStep next=value.hia.step(input,parent,absoluteDeadlineElapsedMillis);
+        current(value,exact,absoluteDeadlineElapsedMillis);
+        if(value.npu!=null)value.npu.compare(input,parent,next,absoluteDeadlineElapsedMillis,false);
         current(value,exact,absoluteDeadlineElapsedMillis);int sequence=++value.forwards;
         JSONObject record=identity(value).put("stage","gpu_forward_completed").put("sequence",sequence)
                 .put("began_elapsed_ms",began).put("completed_elapsed_ms",SystemClock.elapsedRealtime())
                 .put("request_deadline_elapsed_ms",absoluteDeadlineElapsedMillis)
-                .put("state_committed_by_this_provider",false).put("numeric",numeric(input,parent,next));
+                .put("state_committed_by_this_provider",false).put("numeric",numeric(input,parent,next))
+                .put("native_hia_tensor_guard",hiaEvidence(value));
         MobiMindPrivateFiles.writeNew(new File(value.directory,String.format(Locale.ROOT,"FORWARD-%06d.json",sequence)),
                 record.toString().getBytes(StandardCharsets.UTF_8));
         current(value,exact,absoluteDeadlineElapsedMillis);return new HcsnStep(next.state,next.heads,next.elapsedNanos);
     }
-    @Override public void cancelTask(){Binding value=binding;if(value!=null){value.cancelled=true;value.lease.cancel();}}
+    @Override public void cancelTask(){
+        Binding value=binding;if(value!=null){
+            value.cancelled=true;value.lease.cancel();
+            HcsnQnnAppDiagnostic npu=value.npu;
+            if(npu!=null)try{npu.cancel();}
+            catch(Exception failure){throw new IllegalStateException("original App NPU cancellation did not drain",failure);}
+        }
+    }
     @Override public TaskCleanup endTask(){Binding value=binding;return value==null?TaskCleanup.noWorker():endTask(value.taskId);}
     @Override public TaskCleanup endTask(String expectedTaskId){
         TaskCleanup.requireTaskId(expectedTaskId);Binding value=binding;
@@ -174,14 +251,21 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         ownerBinding();if(value.finished!=null)return value.finished;value.cancelled=true;value.ending=true;
         try{
             value.lease.endRequests();
+            Exception npuCleanupFailure=null;
+            if(value.npu!=null)try{value.npu.close();}catch(Exception failure){npuCleanupFailure=failure;}
             if(value.gpu!=null&&!value.closeAttempted){value.closeAttempted=true;value.gpu.close();value.glCleanupKnown=true;}
+            if(npuCleanupFailure!=null)throw npuCleanupFailure;
             if(!value.glCleanupKnown)throw new IllegalStateException("HCSN EGL/GL cleanup remains unknown");
-            if(value.cleanupReceipt==null)value.cleanupReceipt=identity(value).put("stage","gpu_cleanup_completed")
+            if(value.cleanupReceipt==null){JSONObject completed=identity(value).put("stage","gpu_cleanup_completed")
                     .put("gl_initialization_attempted",value.initializationAttempted)
                     .put("gl_ready_observed",value.ready).put("gl_cleanup_known",true)
                     .put("forward_count",value.forwards).put("process_exit_observed",false)
                     .put("model_slot_release_permitted_by_cleanup",true)
-                    .put("ended_elapsed_ms",SystemClock.elapsedRealtime()).toString().getBytes(StandardCharsets.UTF_8);
+                    .put("native_hia_tensor_guard",hiaEvidence(value))
+                    .put("ended_elapsed_ms",SystemClock.elapsedRealtime());
+                if(value.npu!=null)completed.put("npu_diagnostic_cleanup",value.npu.cleanupEvidence());
+                value.cleanupReceipt=completed.toString().getBytes(StandardCharsets.UTF_8);
+            }
             File receipt=new File(evidenceDirectory(value),"GPU-CLEANUP.json");
             if(MobiMindPrivateFiles.exists(receipt)){
                 byte[] existing=MobiMindPrivateFiles.read(receipt,65536,true).bytes;

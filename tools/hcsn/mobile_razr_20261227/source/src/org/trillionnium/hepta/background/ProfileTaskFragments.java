@@ -329,7 +329,10 @@ final class ProfileTaskFragments {
     }
     private static boolean selectedText(String value,ProfileInstallation target){
         return Pattern.compile("(?<![A-Za-z0-9_.])"+Pattern.quote(target.packageName)+"(?=$|[^A-Za-z0-9_.])").matcher(value).find()
-                ||Pattern.compile("(?<![0-9])"+target.fullUid+"(?=$|[^0-9])").matcher(value).find()
+                ||selectedUidText(value,target);
+    }
+    private static boolean selectedUidText(String value,ProfileInstallation target){
+        return Pattern.compile("(?<![0-9])"+target.fullUid+"(?=$|[^0-9])").matcher(value).find()
                 ||Pattern.compile("(?<![A-Za-z0-9])u"+target.profile.userId+"a"+(target.fullUid%100000-10000)+"(?=$|[^A-Za-z0-9])").matcher(value).find();
     }
     private static String taskOwner(Task task){return task.id+"|"+task.token+"|"+task.user+"|"+task.display+"|"+task.affinity;}
@@ -363,10 +366,19 @@ final class ProfileTaskFragments {
                 ||(row.user!=0&&row.user!=target.profile.userId)||row.uid/100000!=row.user
                 ||row.uid%100000<10000||row.uid%100000>=90000||row.base==null||row.activity==null
                 ||"null".equals(row.base)||"null".equals(row.activity)||row.affinity==null
-                ||row.activityRecords==null||!row.activityRecords.contains("TaskFragment")
-                ||selectedText(row.label+"\n"+row.rawBody,target))return false;
+                ||row.activityRecords==null||!row.activityRecords.contains("TaskFragment"))return false;
         String pkg=ProfileTargetForeground.component(row.base).split("/",2)[0];
-        if(pkg.equals(target.packageName)||pkg.equals("org.trillionnium.hepta.local"))return false;
+        if(pkg.equals("org.trillionnium.hepta.local"))return false;
+        // The same installed package has a distinct full UID in user 0 and
+        // user 10. Only that exact personal-user peer may share the package
+        // name here. It still needs every live/Binder/Recents/token join below;
+        // this location-only result never grants input or cleanup authority.
+        boolean personalSamePackage=pkg.equals(target.packageName)&&row.user==0
+                &&target.profile.userId==10&&target.profile.parentUserId==0
+                &&target.fullUid/100000==target.profile.userId&&row.uid==target.fullUid%100000;
+        String selectedIdentityText=row.label+"\n"+row.rawBody;
+        if(personalSamePackage?selectedUidText(selectedIdentityText,target):
+                pkg.equals(target.packageName)||selectedText(selectedIdentityText,target))return false;
         need(ProfileTargetForeground.component(row.activity).split("/",2)[0].equals(pkg)
                 &&row.affinity.equals(row.uid+":"+pkg),"TASK_LOCATION_PHYSICAL_RECENT_IDENTITY");
         Task task=tree.tasks.get(row.task);

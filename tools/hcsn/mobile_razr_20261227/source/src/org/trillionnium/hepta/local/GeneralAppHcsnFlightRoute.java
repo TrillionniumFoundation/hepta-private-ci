@@ -30,6 +30,8 @@ final class GeneralAppHcsnFlightRoute {
         if(spec==null||!"search_flights".equals(spec.tool)||!CtripFlightFields.PACKAGE.equals(pkg)||user!=10
                 ||version!=GeneralAppCalendarDateTool.CTRIP_VERSION||!GeneralAppCalendarDateTool.CTRIP_APK.equals(apk))return null;
         source(spec,current);JSONArray rows=current.getJSONArray("nodes");int window=current.getInt("window_id");
+        Plan dismiss=adDismiss(current,rows,clicks,edits,labels,risks);
+        if(dismiss!=null)return dismiss;
         CtripFlightFields.Page page=CtripFlightFields.inspect(rows,window);
         if(CtripFlightFields.FORM.equals(page.phase)){
             FlightArrivalCityWorkflow.requireSource(current);passengers(page.form);
@@ -62,6 +64,37 @@ final class GeneralAppHcsnFlightRoute {
         if(choice==null){choice=picker.optJSONObject("current_offered_search");role=Role.TYPE_CITY;
             if(choice==null||!literal.equals(choice.optString("text"))||!"type".equals(choice.optString("action")))return null;}
         return candidate(role,"city_picker",field,literal,row(rows,choice.getString("node_id")),choice.getString("node_label"),
+                current,clicks,edits,labels,risks);
+    }
+    /** Data-only projection of the ordinary observation's existing, exact ad
+     * close match. The role cannot manufacture or add an offered AX action. */
+    private static Plan adDismiss(JSONObject current,JSONArray rows,Set<String> clicks,Set<String> edits,
+            Map<String,String> labels,Map<String,String> risks)throws Exception{
+        JSONObject ad=current.optJSONObject("ctrip_ad_dismiss");if(ad==null)return null;
+        need("hepta.general-ctrip-ad-dismiss.v1".equals(ad.getString("schema"))
+                &&"dismiss_ad".equals(ad.getString("role"))
+                &&GeneralAppCtripAdDismiss.RESOURCE.equals(ad.getString("resource"))
+                &&GeneralAppCtripAdDismiss.LABEL.equals(ad.getString("derived_label"))
+                &&"exact_pinned_sdk_ad_parent_and_sibling_layout".equals(ad.getString("source"))
+                &&ad.getLong("version_code")==GeneralAppCtripAdDismiss.VERSION,
+                "ORIGINAL_AD_CLOSE_ROLE");
+        for(String key:new String[]{"target_sha256","generation","display_id","window_id","task_id_android","graph_sha256"})
+            need(current.get(key).equals(ad.get(key)),"ORIGINAL_AD_CLOSE_SCOPE");
+        need(ad.getInt("target_uid")==current.getJSONObject("window_after").getInt("full_uid")
+                &&ad.getInt("target_uid")/100000==10
+                &&Boolean.TRUE.equals(ad.opt("complete_graph_equality_required"))
+                &&Boolean.TRUE.equals(ad.opt("model_selection_required"))
+                &&Boolean.FALSE.equals(ad.opt("automatic_dispatch"))
+                &&Boolean.FALSE.equals(ad.opt("grants_action_authority"))
+                &&Boolean.FALSE.equals(ad.opt("business_success_claimed")),"AD_CLOSE_IS_NOT_AUTHORITY");
+        JSONObject close=row(rows,ad.getString("node_id"));
+        need(ad.getString("node_path").equals(close.getString("path"))
+                &&GeneralAppCtripAdDismiss.RESOURCE.equals(close.getString("resource"))
+                &&"android.widget.ImageView".equals(close.getString("class"))
+                &&close.getString("text").isEmpty()&&close.getString("description").isEmpty()
+                &&close.getString("hint").isEmpty()&&close.getInt("children")==0,
+                "ORIGINAL_AD_CLOSE_NODE");
+        return candidate(Role.PRE_FORM,"dismiss_ad","","",close,GeneralAppCtripAdDismiss.LABEL,
                 current,clicks,edits,labels,risks);
     }
     private static Plan candidate(Role role,String phase,String field,String literal,JSONObject n,String label,JSONObject current,

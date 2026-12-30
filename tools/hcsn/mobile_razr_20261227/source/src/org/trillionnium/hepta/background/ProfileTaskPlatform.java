@@ -17,6 +17,8 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsRea
     private final LongSupplier deadline;
     private final boolean publicForeground;
     private final String detachedOriginalBoot;
+    private final EarlyLaunchCookieCustody earlyLaunchCookie;
+    private final OwnedTargetLeafRemoval ownedTargetLeafRemoval;
     interface DetachedPhysicalAudit {void read(ProfileOwnedTask.RetainedPhysicalRead read,long deadline)throws Exception;}
     private DetachedPhysicalAudit detachedPhysicalAudit;
     void bindDetachedPhysicalAudit(DetachedPhysicalAudit value)throws Exception{
@@ -38,6 +40,13 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsRea
         organizer=new BackgroundTaskOrganizer(activityTasks,options,display,active,()->recheck(false),deadline,
                 expected,()->last==null?null:last.activity);
         detachedOriginalBoot=publicForeground?OwnedDetachedRecentScopeReader.boot(deadline.getAsLong()):null;
+        ownedTargetLeafRemoval=publicForeground?new OwnedTargetLeafRemoval(display,expected.profile.userId,expected.fullUid,
+                root->new OwnedTargetLeafRemoval.Frame(organizer.roots(),organizer.children(root)),
+                ()->recents().rows,()->recheck(false),SystemClock::elapsedRealtime,deadline):null;
+        earlyLaunchCookie=publicForeground&&"ctrip.android.view".equals(expected.packageName)
+                ?new EarlyLaunchCookieCustody(display,expected.profile.userId,expected.fullUid,expected.packageName,
+                        root->new EarlyLaunchCookieCustody.Frame(organizer.roots(),organizer.children(root)),
+                        SystemClock::elapsedRealtime,deadline):null;
     }
     static ProfilePackages.Readback preflight(Object activityTasks,ProfilePackages packages,
             ProfileInstallation expected,long deadline)throws Exception {
@@ -243,13 +252,28 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsRea
         ProfilePermissionTransient.requireSameRead(expected,root,leaf,currentRoot,currentLeaf);
     }
     @Override public void createRoot(Object cookie)throws Exception{organizer.createRoot(cookie);}
-    @Override public void bindRoot(Object token,Object cookie)throws Exception{organizer.bindProfileRoot(token,cookie);}
+    @Override public void bindRoot(Object token,Object cookie)throws Exception{
+        organizer.bindProfileRoot(token,cookie);
+        if(earlyLaunchCookie!=null)earlyLaunchCookie.bind(token,cookie);
+        if(ownedTargetLeafRemoval!=null)ownedTargetLeafRemoval.bind(token,cookie);
+    }
+    void observeEarlyLaunchCookie(){if(earlyLaunchCookie!=null)earlyLaunchCookie.observe();}
+    boolean earlyLaunchCookieMatches(Object cookie,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf){
+        return earlyLaunchCookie!=null&&earlyLaunchCookie.matches(cookie,root,leaf);
+    }
+    java.util.Map<String,Object> earlyLaunchCookieEvidence(Object cookie,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf){
+        return earlyLaunchCookie==null?java.util.Collections.emptyMap():earlyLaunchCookie.evidence(cookie,root,leaf);
+    }
     void bindNotesLeaf(ActivityOptions options,Object root,Object cookie,int leafId)throws Exception{
         organizer.bindProfileNotesLeaf(options,root,cookie,leafId);
     }
     @Override public void removeLeaf(Object token)throws Exception{organizer.removeOwnedLeaf(token);}
     @Override public boolean deleteRoot(Object token)throws Exception{return organizer.deleteOwnedContainer(token);}
     @Override public void removeLeaf(Object token,ProfileOwnedTask.CleanupEffectCheck check)throws Exception{
+        if(ownedTargetLeafRemoval!=null){
+            ProfileTaskPolicy.need(android.os.Process.myUid()==0,"OWNED_LEAF_NATIVE_PRIVILEGED_OWNER");
+            if(ownedTargetLeafRemoval.removeIfTarget(token,check,OwnedTargetLeafRemoval.nativeEffect(activityTasks)))return;
+        }
         organizer.removeOwnedLeaf(token,()->check.check());
     }
     @Override public boolean deleteRoot(Object token,ProfileOwnedTask.CleanupEffectCheck check)throws Exception{

@@ -68,6 +68,13 @@ final class GeneralAppHcsnSearchProposal {
         private boolean routingStarted,routingComplete,routingWritten,routedDispatchInFlight;
         private long routingDeadline;private int routedInputs,routingReads;
         private Routed routedPending;private JSONObject routedReceipt,routingFinalForm;
+        private GeneralAppSession.DispatchGate.UnclaimedBoundary routedUnclaimedBoundary;
+        private JSONObject routedOriginalAttempt;private String routedOriginalClaimSha;
+        private boolean routedHomeReadRecoveryUsed;
+        private static final class RecoveredRoute {
+            final GeneralAppObservation view;final GeneralAppHcsnFlightRoute.Plan plan;
+            RecoveredRoute(GeneralAppObservation v,GeneralAppHcsnFlightRoute.Plan p){view=v;plan=p;}
+        }
         private Request(GeneralAppSession.Run run,GeneralAppObservation view)throws Exception{
             need(run!=null&&view!=null&&view.run==run&&supports(run)&&run.inference instanceof HcsnLocalInferenceAdapter
                     &&run.hcsnSearchRequest==null&&run.hcsnSearchProposal==null&&run.hcsnNoteRequest==null
@@ -347,7 +354,7 @@ final class GeneralAppHcsnSearchProposal {
                         .put("observation_id",view.id).put("graph_sha256",view.graph.sha256).put("role",candidate.kind.name())
                         .put("node_id",candidate.node==null?JSONObject.NULL:candidate.node).put("checkpoint_sha256",CHECKPOINT)
                         .put("edit_epoch",EDIT_EPOCH).put("features",array(feature)).put("parent_state",array(parent))
-                        .put("next_state",array(value.state)).put("heads",array(value.heads)).put("score",score)
+                        .put("next_state",array(value.state)).put("heads",array(value.heads)).put("score",(double)score)
                         .put("selected_head_index",candidate.kind.head).put("abstain_head_index",27)
                         .put("elapsed_nanos",value.elapsedNanos).put("original_deadline_elapsed_ms",deadline)
                         .put("same_parent_state_for_all_candidates",true).put("grants_input_authority",false);
@@ -357,7 +364,7 @@ final class GeneralAppHcsnSearchProposal {
             }
             need(winner!=null&&best>=MINIMUM_SCORE&&best-second>=MINIMUM_MARGIN,"LOW_SCORE_OR_AMBIGUOUS_MARGIN");
             need(winner.kind==expected,"MODEL_SELECTED_OBSERVE_NO_INPUT");phaseDecisions++;
-            winnerEvidence.put("selected",true).put("margin",best-second).put("minimum_score",MINIMUM_SCORE).put("minimum_margin",MINIMUM_MARGIN);
+            winnerEvidence.put("selected",true).put("margin",(double)(best-second)).put("minimum_score",(double)MINIMUM_SCORE).put("minimum_margin",(double)MINIMUM_MARGIN);
             return new Selection(winner,view,winnerValue,winnerEvidence,deadline);
         }
         private float[] features(GeneralAppObservation view,Option c,Kind phase,boolean goal,int roleCount,long now)throws Exception{
@@ -461,7 +468,12 @@ final class GeneralAppHcsnSearchProposal {
                     need(routedInputs<9&&run.actions+4<=run.intent.budget.maxRounds
                             &&run.modelRounds<run.intent.budget.maxRounds-1,"RESERVE_ORIGINAL_CALENDAR_AND_QUERY_SLOTS");
                     need(!routedOneUseKeys.contains(plan.oneUseKey()),"ROUTED_ACTION_CANNOT_REPLAY");
-                    dispatchRoute(current,plan);
+                    try{dispatchRoute(current,plan);}
+                    catch(Exception stale){
+                        RecoveredRoute recovered=recoverUnclaimedHomeRead(current,plan,stale);
+                        if(recovered==null)throw stale;
+                        current.close();current=recovered.view;plan=recovered.plan;
+                    }
                     GeneralAppObservation next=awaitRouteEffect(current,plan);current.close();current=next;
                     if(plan.role==GeneralAppHcsnFlightRoute.Role.TYPE_CITY)awaitingSearch=plan;
                 }
@@ -553,7 +565,10 @@ final class GeneralAppHcsnSearchProposal {
             MobiMindPrivateFiles.writeNew(new File(resource.directory,"hcsn-flight-route-proposal-"+id+".json"),wire.getBytes(StandardCharsets.UTF_8));
             routedPending=new Routed(selected,plan,view,action,id,sha);routedOneUseKeys.add(plan.oneUseKey());
             run.modelRounds++;int ordinal=run.actions+1;routedInputs++;routedDispatchInFlight=true;JSONObject receipt;
-            try{receipt=view.dispatch(action,id);}finally{routedDispatchInFlight=false;}
+            routedOriginalAttempt=null;routedOriginalClaimSha=null;
+            routedUnclaimedBoundary=null;
+            try{routedUnclaimedBoundary=run.dispatchGate.unclaimedBoundary();receipt=view.dispatch(action,id);}
+            finally{routedDispatchInFlight=false;}
             requireScope();requireRoutedReturned(receipt);
             routedReceipt=new JSONObject(receipt.toString());
             run.actionHistory.record(ordinal,view.evidence,action,id,receipt);
@@ -563,6 +578,95 @@ final class GeneralAppHcsnSearchProposal {
                     .put("numeric_proposal_sha256",sha).put("receipt",new JSONObject(receipt.toString()))
                     .put("numeric_state_committed",false));
         }
+        /** The original dispatch stamp hook retains this live record. Serialized
+         * copies never authorize recovery; the private CAS witness must match. */
+        private void retainRoutedAttempt(JSONObject record)throws Exception{
+            need(routedOriginalAttempt==null&&routedUnclaimedBoundary!=null&&routedUnclaimedBoundary.unchanged()
+                    &&routedDispatchInFlight&&routedPending!=null&&routedReceipt==null
+                    &&record!=null&&routedPending.modelRun.equals(record.optString("model_run_id"))
+                    &&routedPending.receiptSha.equals(record.optString("model_receipt_sha256"))
+                    &&Boolean.FALSE.equals(record.opt("dispatch_attempted"))&&record.opt("accepted")==JSONObject.NULL,
+                    "ORIGINAL_UNCLAIMED_ROUTING_RECORD");
+            routedOriginalAttempt=record;routedOriginalClaimSha=hash(record.toString());
+        }
+        private RecoveredRoute recoverUnclaimedHomeRead(GeneralAppObservation source,
+                GeneralAppHcsnFlightRoute.Plan plan,Exception stale)throws Exception{
+            if(!GeneralAppObservation.stale(stale)||routedHomeReadRecoveryUsed||product()||plan.role!=GeneralAppHcsnFlightRoute.Role.PRE_FORM
+                    ||!"flight_home".equals(plan.phase)||routedInputs!=1||verifiedInputs!=0||run.actions!=0
+                    ||!run.consumedAttempts.isEmpty()||routedDispatchInFlight||routedReceipt!=null
+                    ||routedPending==null||routedPending.source!=source||routedPending.plan!=plan
+                    ||routedOriginalAttempt==null||routedUnclaimedBoundary==null
+                    ||!routedUnclaimedBoundary.unchanged()||GeneralAppObservation.initialRootRefreshStale(stale)
+                    ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(stale.getMessage()))return null;
+            requireScope();run.searchOrigin.requireCurrent();
+            JSONObject record=routedOriginalAttempt,read=record.optJSONObject("final_input_read");
+            if(read==null||!Boolean.FALSE.equals(record.opt("dispatch_attempted"))||record.opt("accepted")!=JSONObject.NULL
+                    ||!Boolean.FALSE.equals(record.opt("replay_allowed"))||!Boolean.FALSE.equals(record.opt("physical_input"))
+                    ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(record.optString("error"))
+                    ||!Boolean.FALSE.equals(read.opt("complete"))||read.opt("graph_sha256")!=JSONObject.NULL
+                    ||!Boolean.FALSE.equals(read.opt("proof_renewed"))||read.optInt("graph_reads",-1)!=1
+                    ||!"same_live_ax_identity_and_subtree".equals(read.optString("target_continuity")))return null;
+            Routed rejected=routedPending;
+            need(run.task.equals(record.getString("task_id"))&&resource.generation.equals(record.getString("generation"))
+                    &&run.intent.ownerSha256.equals(record.getString("owner_sha256"))
+                    &&authorizationSha.equals(record.getString("authorization_sha256"))&&targetSha.equals(record.getString("target_sha256"))
+                    &&rejected.modelRun.equals(record.getString("model_run_id"))&&rejected.receiptSha.equals(record.getString("model_receipt_sha256"))
+                    &&source.id.equals(record.getString("observation_id"))&&source.graph.sha256.equals(record.getString("source_graph_sha256"))
+                    &&plan.node.equals(record.getString("proposed_node_id"))&&"click".equals(record.getString("action"))
+                    &&resource.display==record.getInt("display_id")&&source.graph.window.id==record.getInt("window_id")
+                    &&source.graph.window.task==record.getInt("task_id_android")
+                    &&routedOneUseKeys.size()==1&&routedOneUseKeys.contains(plan.oneUseKey()),"UNCLAIMED_HOME_ORIGINAL_JOIN");
+            JSONObject owned=record.getJSONObject("window_ownership"),prior=source.evidence.getJSONObject("window_after");
+            for(String key:new String[]{"display_id","window_id","task_id","parent_task_id","user_id","user_serial","full_uid"})
+                need(prior.getInt(key)==owned.getInt(key),"UNCLAIMED_HOME_OWNER_CHANGED");
+            need(prior.getString("task_token_id").equals(owned.getString("task_token_id")),"UNCLAIMED_HOME_TOKEN_CHANGED");
+            need(owned.toString().equals(read.getJSONObject("original_window_ownership").toString())
+                    &&record.getString("graph_sha256").equals(read.getString("expected_graph_sha256"))
+                    &&source.graph.window.set.sha256.equals(read.getString("expected_window_set_sha256"))
+                    &&plan.node.equals(read.getString("prepared_node_id")),"UNCLAIMED_HOME_FINAL_READ_JOIN");
+            long failedAt=record.getLong("finished_elapsed_ms");
+            long deadline=Math.min(Math.min(routingDeadline,originalTask.taskDeadlineElapsedMillis),
+                    Math.min(read.getLong("original_preparation_deadline_elapsed_ms"),read.getLong("read_deadline_elapsed_ms")));
+            need(read.getLong("started_elapsed_ms")>=source.completed
+                    &&read.getLong("finished_elapsed_ms")>=read.getLong("started_elapsed_ms")
+                    &&read.getLong("finished_elapsed_ms")<=failedAt
+                    &&failedAt<=SystemClock.elapsedRealtime()&&SystemClock.elapsedRealtime()<deadline
+                    &&deadline<=owned.getLong("expires_elapsed_ms"),"UNCLAIMED_HOME_ORIGINAL_READ_CLOCK");
+            routedHomeReadRecoveryUsed=true;
+            need(routedUnclaimedBoundary.consume(),"UNCLAIMED_HOME_CAS_WITNESS_CHANGED");
+            String resultSha=hash(record.toString());
+            events.put(new JSONObject().put("kind","original_routing_preclaim_rejection_discarded")
+                    .put("model_run_id",rejected.modelRun).put("observation_id",source.id)
+                    .put("graph_sha256",source.graph.sha256).put("numeric_proposal_sha256",rejected.receiptSha)
+                    .put("attempt_id",record.getString("attempt_id")).put("claim_sha256",routedOriginalClaimSha)
+                    .put("result_sha256",resultSha).put("original_read_deadline_elapsed_ms",deadline)
+                    .put("typed_failure","GENERAL_APP_NODE_REFRESH_STALE").put("live_gate_unchanged",true)
+                    .put("numeric_state_committed",false).put("input_replayed",false)
+                    .put("serialized_evidence_grants_authority",false).put("maximum_recoveries",1));
+            // The logical key stays spent. This private once-only path retires
+            // the old proposal and creates a new proposal from a new full read.
+            routedPending=null;routedOriginalAttempt=null;routedOriginalClaimSha=null;
+            GeneralAppObservation fresh=null;boolean keep=false;
+            try(GeneralAppSession.Run.HcsnReadLimit limit=run.boundHcsnRead(this,deadline,routedUnclaimedBoundary)){
+                fresh=GeneralAppObservation.capture(run);routingReads++;
+                sameRoutedEffectScope(source,fresh,failedAt);
+                need(source.graph.window.same(fresh.graph.window)
+                        &&source.graph.window.set.sha256.equals(fresh.graph.window.set.sha256)
+                        &&run.actions==0&&run.consumedAttempts.isEmpty()&&routedUnclaimedBoundary.unchanged(),
+                        "UNCLAIMED_HOME_FRESH_WINDOW_OR_GATE_CHANGED");
+                GeneralAppHcsnFlightRoute.Plan next=routePlan(fresh);
+                need(next!=null&&next.role==plan.role&&next.phase.equals(plan.phase)&&next.field.equals(plan.field)
+                        &&next.literal.equals(plan.literal)&&next.label.equals(plan.label),"UNCLAIMED_HOME_ROLE_CHANGED");
+                String current=GeneralAppAxTargetContinuity.currentTarget(source.graph.continuityEntries(),
+                        fresh.graph.continuityEntries(),plan.node);
+                need(next.node.equals(current),"UNCLAIMED_HOME_AX_TARGET_CHANGED");
+                need(routedInputs<9&&run.actions+4<=run.intent.budget.maxRounds
+                        &&run.modelRounds<run.intent.budget.maxRounds-1,"RESERVE_ORIGINAL_CALENDAR_AND_QUERY_SLOTS");
+                dispatchRoute(fresh,next);
+                keep=true;return new RecoveredRoute(fresh,next);
+            }finally{if(!keep&&fresh!=null)fresh.close();}
+        }
+
         private void requireRoutedReturned(JSONObject receipt)throws Exception{
             Routed p=routedPending;need(p!=null&&receipt!=null&&"hepta.general-app-action-attempt.v1".equals(receipt.optString("schema"))
                     &&run.task.equals(receipt.optString("task_id"))&&run.intent.ownerSha256.equals(receipt.optString("owner_sha256"))
@@ -614,6 +718,7 @@ final class GeneralAppHcsnSearchProposal {
                 .put("model_receipt_sha256",r.routedPending.receiptSha).put("hcsn_checkpoint_sha256",CHECKPOINT)
                 .put("hcsn_edit_epoch",EDIT_EPOCH).put("parent_model_run_id",r.modelRunId)
                 .put("typed_literal_parameters",true).put("language_model_generated_text",false).put("hcsn_flight_routing",true);
+        r.retainRoutedAttempt(receipt);
     }
     static final class Proposal {
         final GeneralAppSearchProposal.Spec spec;final String tool,rawText,modelRunId,modelReceiptSha256;

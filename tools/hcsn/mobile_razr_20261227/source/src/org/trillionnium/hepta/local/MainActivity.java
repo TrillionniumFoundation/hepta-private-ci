@@ -1079,7 +1079,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 &&!profileCatalogueLoading&&!generalCatalogueReads.busy()&&!automaticStartPending()&&((LocalProbeApplication)getApplication()).canUseGeneralApp(recovery);
     }
     /** Read-only controller metadata; unavailable observations are never authority. */
-    final org.json.JSONObject generalStartControllerObservation(){
+    final org.json.JSONObject generalStartControllerObservation()throws org.json.JSONException{
         org.json.JSONObject value=new org.json.JSONObject();
         try{
             android.view.Display display=getDisplay();

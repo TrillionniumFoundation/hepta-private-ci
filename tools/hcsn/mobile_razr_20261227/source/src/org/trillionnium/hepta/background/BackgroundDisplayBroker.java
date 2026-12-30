@@ -58,6 +58,7 @@ public final class BackgroundDisplayBroker {
     private final PublicPersonalNotesReader.FailureAudit publicNotesReadFailures=new PublicPersonalNotesReader.FailureAudit();
     private volatile Throwable publicNotesCleanupFailure;
     private final PublicPolicyFailureAudit publicPolicyFailures=new PublicPolicyFailureAudit();
+    private volatile java.util.Map<String,Object> ownedPermissionRecentReread=java.util.Collections.emptyMap();
     private final Object dispatchGate = new Object();
     private volatile WebHelperOwnedTask ownedWebTask;
     private final WebHelperOwnedTask.DisplayCustody webDisplayCustody=new WebHelperOwnedTask.DisplayCustody();
@@ -1066,11 +1067,26 @@ public final class BackgroundDisplayBroker {
                 &&!profileRequestDispatched&&!effectInFlight))
             throw new IOException("PROFILE_INITIALIZATION_TASKINFO_SCOPE_INVALID");
         guard(r,true);if(permissionControllerUi!=null)permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
-        PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
-                publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
-                permissionExitRetryAllowed,taskInfoRetryAllowed,permissionPairReadRetryAllowed,
-                profileReadback.activity,()->Math.min(r.deadline,expires));
-        guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value;
+        // The already authenticated no-effect prepare scope is the only entry.
+        // The original owner, not this broker wrapper, consumes its shared one-read budget.
+        OwnedPermissionReadRetry.Scope recentRetry=permissionPairReadRetryAllowed?
+                OwnedPermissionReadRetry.open(profileOwnedTask,config.profileTarget,displayId,
+                        config.publicOwnGroupScope.taskId,config.generation,config.publicOwnGroupScope.sha256,
+                        r.requestId,Math.min(r.deadline,expires),SystemClock::elapsedRealtime):null;
+        try{
+            PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
+                    publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
+                    permissionExitRetryAllowed,taskInfoRetryAllowed,permissionPairReadRetryAllowed,
+                    profileReadback.activity,()->Math.min(r.deadline,expires));
+            guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value;
+        }finally{
+            if(recentRetry!=null){
+                try{
+                    java.util.Map<String,Object> evidence=recentRetry.evidence();
+                    if(!evidence.isEmpty())ownedPermissionRecentReread=evidence;
+                }finally{recentRetry.close();}
+            }
+        }
     }
     /** This call is after the original General Sequence authentication in perform.
      * A historical permission_window request is a read, not input authority.
@@ -4335,9 +4351,22 @@ public final class BackgroundDisplayBroker {
                     config.publicOwnGroupScope.sha256,displayId);
             if(config.publicOwnGroupScope!=null)appendOwnedRecentRejectionDiagnostic(terminal,publicPolicyFailures,
                     config.publicOwnGroupScope.taskId,config.generation,config.publicOwnGroupScope.sha256,displayId);
+        appendOwnedPermissionRecentReread(terminal);
         appendGeneralStartupDiagnostics(terminal);
         appendGeneralWindowRpcTiming(terminal);
         return terminal;
+    }
+    /** Read diagnostics only. The original admission and terminal budget remain decisive. */
+    private void appendOwnedPermissionRecentReread(JSONObject terminal){
+        try{
+            java.util.Map<String,Object> detail=ownedPermissionRecentReread;
+            if(detail.isEmpty())return;
+            JSONObject value=new JSONObject(detail);
+            JSONObject candidate=new JSONObject(terminal.toString()).put("owned_permission_recent_reread",value);
+            if(value.toString().getBytes(StandardCharsets.UTF_8).length<=4096
+                    &&candidate.toString().getBytes(StandardCharsets.UTF_8).length<=BrokerProtocol.MAX_RESPONSE/2-1024)
+                terminal.put("owned_permission_recent_reread",value);
+        }catch(Throwable diagnosticUnavailable){/* Never substitutes for an action or cleanup receipt. */}
     }
     /** Completed samples only, through the existing terminal channel and its original bound. */
     private void appendGeneralWindowRpcTiming(JSONObject terminal){
@@ -4585,6 +4614,7 @@ public final class BackgroundDisplayBroker {
         private java.util.Map<String,Object> firstOperation;
         private java.util.Map<String,Object> firstOperationSourceLocations;
         private java.util.Map<String,Object> firstOperationOwnedRecent;
+        private java.util.Map<String,Object> firstOperationOwnedGlobal;
         static OperationPhase entryPhase(String operation){
             if("prepare_state".equals(operation))return OperationPhase.PREPARE_STATE_ENTRY_GUARD;
             if("permission_window".equals(operation))return OperationPhase.PERMISSION_WINDOW_ENTRY_GUARD;
@@ -4621,7 +4651,9 @@ public final class BackgroundDisplayBroker {
             String bootCode=bootReadFailureCode(error);
             if(bootCode==null)bootCode=bootReadFailureCode(last);
             if(bootCode!=null)row.put("boot_read_failure_code",bootCode);
-            firstOperationSourceLocations=sourceLocations(error,last);
+            if(operationPhase==OperationPhase.PREPARE_STATE_PHYSICAL_FENCE&&"prepare_state".equals(operation))
+                firstOperationOwnedGlobal=PublicDormantRecentRead.ownedGlobalFailureDiagnostic(error);
+            firstOperationSourceLocations=sourceLocations(error,last,firstOperationOwnedGlobal==null?4:32);
             firstOperation=java.util.Collections.unmodifiableMap(row);
             if(operationPhase==OperationPhase.PREPARE_STATE_PHYSICAL_FENCE&&"prepare_state".equals(operation)
                     &&"FRAMEWORK_OPERATION_FAILED".equals(code))
@@ -4631,6 +4663,7 @@ public final class BackgroundDisplayBroker {
             java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
             out.put("schema","hepta.broker-operation-first-failure.v1");out.put("first_failure",firstOperation);
             out.put("first_failure_source_locations",firstOperationSourceLocations);
+            if(firstOperationOwnedGlobal!=null)out.put("first_owned_global_pair_read",firstOperationOwnedGlobal);
             out.put("diagnostics_grant_authority",false);out.put("provides_cleanup_proof",false);
             out.put("allows_input_or_model_resumption",false);out.put("exception_messages_recorded",false);
             return java.util.Collections.unmodifiableMap(out);
@@ -4647,6 +4680,11 @@ public final class BackgroundDisplayBroker {
         // A fixed allow-list taken from the already compiled production classes.
         // A source location is diagnostic data, never a task, permission or input capability.
         private static final String[] SOURCE_METHODS = {
+            "org.trillionnium.hepta.background.PublicDormantRecentRead|readSelected|readSelectedIfPresent|readPhysicalSelectedIfPresent|detectSelectedForRead|parseRetainedBracket|",
+            "org.trillionnium.hepta.background.ProfileOwnedTask|readPublicInitializationWithChainRetry|readCurrentRecents|currentRecentsOnce|requireInitializationChainPair|",
+            "org.trillionnium.hepta.background.PublicOwnGroupPhysicalReader|readInitializationOnce|lambda$readInitializationOnce$2|lambda$readInitialization$1|",
+            "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence|ownedInitializationPair|ownedInitializationHistoryPair|captureCurrentInitializationPresentation|requireCurrentOwnedRecent|",
+            "org.trillionnium.hepta.background.BackgroundDisplayBroker|publicPermissionPhysicalFence|acceptPermissionPreparationRead|generalPermissionPairResampleAllowed|",
             "org.trillionnium.hepta.background.ProfileRecoveryBootCount|remaining|start|abortForDeadline|read|retire|parse|",
             "org.trillionnium.hepta.background.ProfileRecoveryBootCount$Capture|run|",
             "org.trillionnium.hepta.background.PublicOwnGroupBootIdentity|requireCurrent|",
@@ -4763,17 +4801,21 @@ public final class BackgroundDisplayBroker {
             return false;
         }
         private static java.util.Map<String,Object> sourceLocations(Throwable error,Throwable last){
+            return sourceLocations(error,last,4);
+        }
+        private static java.util.Map<String,Object> sourceLocations(Throwable error,Throwable last,int frameLimit){
+            final int scanLimit=frameLimit==32?64:32;
             java.util.List<java.util.Map<String,Object>> frames=new java.util.ArrayList<java.util.Map<String,Object>>();
             java.util.Set<String> seen=new java.util.LinkedHashSet<String>();
             boolean readFailed=false,scanTruncated=false;
             Throwable[] originals=last==error?new Throwable[]{error}:new Throwable[]{last,error};
-            for(int which=0;which<originals.length&&frames.size()<4;which++){
+            for(int which=0;which<originals.length&&frames.size()<frameLimit;which++){
                 Throwable original=originals[which];if(original==null)continue;
                 StackTraceElement[] stack;
                 try{stack=original.getStackTrace();}catch(Throwable unavailable){readFailed=true;continue;}
                 if(stack==null){readFailed=true;continue;}
-                scanTruncated|=stack.length>32;
-                for(int i=0;i<stack.length&&i<32&&frames.size()<4;i++){
+                scanTruncated|=stack.length>scanLimit;
+                for(int i=0;i<stack.length&&i<scanLimit&&frames.size()<frameLimit;i++){
                     StackTraceElement frame=stack[i];if(frame==null)continue;
                     String type=frame.getClassName(),method=frame.getMethodName();int line=frame.getLineNumber();
                     if(!compiledSourceMethod(type,method)||line<=0||line>100000)continue;
@@ -4787,8 +4829,8 @@ public final class BackgroundDisplayBroker {
             java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
             out.put("schema","hepta.broker-operation-source-locations.v1");
             out.put("frames",java.util.Collections.unmodifiableList(frames));
-            out.put("frame_limit",4);out.put("scan_limit_per_exception",32);
-            out.put("frame_limit_reached",frames.size()==4);out.put("scan_truncated",scanTruncated);
+            out.put("frame_limit",frameLimit);out.put("scan_limit_per_exception",scanLimit);
+            out.put("frame_limit_reached",frames.size()==frameLimit);out.put("scan_truncated",scanTruncated);
             out.put("source_frame_read_failed",readFailed);out.put("compiled_source_methods_only",true);
             out.put("raw_stack_recorded",false);out.put("exception_messages_recorded",false);
             out.put("file_paths_recorded",false);out.put("grants_authority",false);

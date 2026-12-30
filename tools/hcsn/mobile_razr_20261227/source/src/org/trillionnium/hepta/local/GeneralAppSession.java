@@ -450,8 +450,51 @@ final class GeneralAppSession {
             State(boolean stopped,DispatchClaim claim){this.stopped=stopped;this.claim=claim;}
         }
         private final AtomicReference<State> state=new AtomicReference<>(new State(false,null));
+        /** Recovery holds the original idle State through the final claim CAS. */
+        static final class UnclaimedBoundary {
+            private final DispatchGate gate;private final State original;
+            private final Thread thread=Thread.currentThread();
+            private final AtomicBoolean consumed=new AtomicBoolean();
+            private DispatchClaim issued;
+            private UnclaimedBoundary(DispatchGate g,State s){gate=g;original=s;}
+            boolean unchanged(){return Thread.currentThread()==thread&&!original.stopped
+                    &&original.claim==null&&gate.state.get()==original;}
+            boolean consume(){return consumed.compareAndSet(false,true)&&unchanged();}
+            private boolean currentCustody(){
+                State now=gate.state.get();
+                return Thread.currentThread()==thread&&!now.stopped
+                        &&(issued==null?now==original:now.claim==issued
+                            ||now.claim==null&&now==issued.completedState);
+            }
+            /** State-only read for the fixed main-executor idle callback.
+             * Claim, consume and ordinary custody retain their worker thread. */
+            private boolean currentObservationIdleCustody(){
+                State now=gate.state.get();
+                return !now.stopped
+                        &&(issued==null?now==original:now.claim==issued
+                            ||now.claim==null&&now==issued.completedState);
+            }
+            private DispatchClaim claim(String attempt){
+                if(attempt==null||!attempt.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))
+                    throw new IllegalArgumentException("original action attempt required");
+                if(issued!=null||!consumed.get()||!unchanged())return null;
+                DispatchClaim value=new DispatchClaim(gate,attempt);
+                if(!gate.state.compareAndSet(original,new State(false,value)))return null;
+                issued=value;return value;
+            }
+        }
+        UnclaimedBoundary unclaimedBoundary(){State original=state.get();
+            if(original.stopped||original.claim!=null)throw new IllegalStateException("GENERAL_HCSN_READ_BOUNDARY_NOT_IDLE");
+            return new UnclaimedBoundary(this,original);
+        }
         boolean stopped(){return state.get().stopped;}
         boolean retiredAndDrained(){State value=state.get();return value.stopped&&value.claim==null;}
+        /** Called only by the original operation returner after its dispatch
+         * frame has unwound. UI Stop never closes an uninvoked claim. */
+        void retireUninvokedOnOwnerThread(){
+            State current=state.get();
+            if(current.stopped&&current.claim!=null)current.claim.retireBeforeInvoke();
+        }
         void stop(){for(;;){State old=state.get();if(old.stopped)return;
             if(state.compareAndSet(old,new State(true,old.claim)))return;}}
         DispatchClaim claim(String attempt){
@@ -465,7 +508,8 @@ final class GeneralAppSession {
             throw new IllegalStateException("action claim is not current");}
         private void complete(DispatchClaim claim){for(;;){State old=state.get();
             if(old.claim!=claim)throw new IllegalStateException("action completion belongs to another claim");
-            if(state.compareAndSet(old,new State(old.stopped,null)))return;}}
+            State completed=new State(old.stopped,null);
+            if(state.compareAndSet(old,completed)){claim.completedState=completed;return;}}}
     }
     interface PlatformAction {boolean perform()throws Exception;}
     /** A claim that linearized before Stop may already be in flight. Stop never
@@ -473,8 +517,19 @@ final class GeneralAppSession {
     static final class DispatchClaim {
         private final DispatchGate gate;final String attempt;
         private final AtomicBoolean invoked=new AtomicBoolean();
+        private final Thread ownerThread=Thread.currentThread();
+        private volatile DispatchGate.State completedState;
         volatile boolean dispatchAttempted;volatile Boolean accepted;
         private DispatchClaim(DispatchGate gate,String attempt){this.gate=gate;this.attempt=attempt;}
+        void retireBeforeInvoke(){
+            if(Thread.currentThread()!=ownerThread||!gate.stopped())return;
+            // Winning this same CAS makes every later invoke refuse. A platform
+            // call that already won it retains custody until its own finally.
+            // Check CAS first: that finally may already have cleared this claim.
+            if(!invoked.compareAndSet(false,true))return;
+            gate.requireHeld(this);
+            gate.complete(this);
+        }
         boolean invoke(PlatformAction action)throws Exception{
             if(action==null||!invoked.compareAndSet(false,true))throw new IllegalStateException("action claim already consumed");
             gate.requireHeld(this);
@@ -488,7 +543,8 @@ final class GeneralAppSession {
         private final AtomicBoolean cancelWorkerQueued=new AtomicBoolean();
         private final Object cancellationLock=new Object();private boolean terminalizing;
         boolean cancelWorkerDrained(){return !cancelWorkerQueued.get()||cancelWorkerFinished;}
-        void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();}}
+        void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();
+            dispatchGate.retireUninvokedOnOwnerThread();}}
         boolean awaitCancellationDrain(long deadline){
             while(!cancelWorkerDrained()&&SystemClock.elapsedRealtime()<deadline){
                 try{Thread.sleep(25);}catch(InterruptedException interrupted){Thread.currentThread().interrupt();return false;}
@@ -533,15 +589,15 @@ final class GeneralAppSession {
             original=failure;initial=evidence.toString();latest=initial;this.clock=clock;this.settler=settler;
             retired=evidence.optBoolean("catalogue_cleanup_known",false);
         }
-        JSONObject originalEvidence(){return new JSONObject(initial);}
-        JSONObject latestEvidence(){return new JSONObject(latest);}
+        JSONObject originalEvidence()throws org.json.JSONException{return new JSONObject(initial);}
+        JSONObject latestEvidence()throws org.json.JSONException{return new JSONObject(latest);}
         boolean pending(){return !retired;}
         boolean claimManual(){
             if(!initialFinished||!pending()||!manualInFlight.compareAndSet(false,true))return false;
             if(!pending()){manualInFlight.set(false);return false;}return true;
         }
         void finishManual(){if(!manualInFlight.compareAndSet(true,false))throw new IllegalStateException("catalogue cleanup claim missing");}
-        JSONObject settleInitial(long deadline){
+        JSONObject settleInitial(long deadline)throws org.json.JSONException{
             if(!initialClaimed.compareAndSet(false,true))throw new IllegalStateException("initial catalogue settle already consumed");
             try{
                 JSONObject result=settle(deadline);
@@ -549,11 +605,11 @@ final class GeneralAppSession {
                 return result;
             }finally{initialFinished=true;}
         }
-        JSONObject settleManual(long deadline){
+        JSONObject settleManual(long deadline)throws org.json.JSONException{
             if(!manualInFlight.get()||retired)throw new IllegalStateException("exact pending catalogue cleanup claim required");
             return settle(deadline);
         }
-        private JSONObject settle(long deadline){
+        private JSONObject settle(long deadline)throws org.json.JSONException{
             long now=clock.now();deadline=Math.min(deadline,now+5000);
             JSONObject value=settler.settle(original,deadline),before=originalEvidence();
             if(value==null||!"hepta.profile-catalogue-failure.v1".equals(value.optString("schema"))
@@ -565,10 +621,26 @@ final class GeneralAppSession {
                 throw new IllegalStateException("catalogue settle belongs to another original failure");
             latest=value.toString();return new JSONObject(latest);
         }
-        void publishedKnown(){
+        void publishedKnown()throws org.json.JSONException{
             if(!manualInFlight.get()||!latestEvidence().optBoolean("catalogue_cleanup_known",false))
                 throw new IllegalStateException("known catalogue proof publication required");
             retired=true;
+        }
+    }
+
+    /** A terminal runtime failure record. It carries no retry or action authority. */
+    static final class RuntimeLinkageFailure {
+        final String exceptionClass,exceptionMessage,summary;
+        RuntimeLinkageFailure(LinkageError error){
+            if(error==null)throw new IllegalArgumentException("runtime linkage failure required");
+            exceptionClass=error.getClass().getName();exceptionMessage=error.getMessage();
+            summary="RUNTIME_LINKAGE_FAILURE: "+exceptionClass+(exceptionMessage==null?"":": "+exceptionMessage);
+        }
+        JSONObject evidence()throws org.json.JSONException{
+            return new JSONObject().put("schema","hepta.runtime-linkage-failure.v1")
+                    .put("exception_class",exceptionClass).put("exception_message",exceptionMessage==null?JSONObject.NULL:exceptionMessage)
+                    .put("retry_attempted",false).put("business_resumption_allowed",false)
+                    .put("grants_input_authority",false);
         }
     }
 
@@ -744,6 +816,48 @@ final class GeneralAppSession {
         volatile GeneralAppHcsnSearchProposal.Request hcsnSearchRequest;
         GeneralAppHcsnSearchProposal.Proposal hcsnSearchProposal;
         volatile GeneralAppHcsnJdQuery.Request hcsnJdRequest;
+        private volatile HcsnReadLimit hcsnReadLimit;
+        /** Earlier read deadline plus exact live claim custody. Original task
+         * deadline and original dispatch result semantics remain unchanged. */
+        final class HcsnReadLimit implements AutoCloseable {
+            final Object owner;final GeneralAppResource originalResource;
+            final Thread thread=Thread.currentThread();final long deadline;
+            final DispatchGate.UnclaimedBoundary boundary;private boolean closed;
+            private HcsnReadLimit(Object value,long until,DispatchGate.UnclaimedBoundary witness){
+                owner=value;originalResource=resource;deadline=until;boundary=witness;
+            }
+            void requireCurrent(){
+                if(closed||hcsnReadLimit!=this||Thread.currentThread()!=thread||resource!=originalResource
+                        ||owner!=hcsnSearchRequest&&owner!=hcsnJdRequest||SystemClock.elapsedRealtime()>=deadline
+                        ||!boundary.currentCustody())
+                    throw new IllegalStateException("GENERAL_HCSN_ORIGINAL_READ_DEADLINE_OR_OWNER");
+            }
+            /** Only GeneralAppObservation's original idle carrier uses this
+             * read check. It grants no model, claim, dispatch or close authority. */
+            void requireObservationIdleCurrent(){
+                if(Thread.currentThread()==thread){requireCurrent();return;}
+                Looper main=Looper.getMainLooper();
+                if(main==null||Thread.currentThread()!=main.getThread()
+                        ||closed||hcsnReadLimit!=this||resource!=originalResource
+                        ||owner!=hcsnSearchRequest&&owner!=hcsnJdRequest
+                        ||SystemClock.elapsedRealtime()>=deadline
+                        ||!boundary.currentObservationIdleCustody())
+                    throw new IllegalStateException("GENERAL_HCSN_ORIGINAL_READ_DEADLINE_OR_OWNER");
+            }
+            public void close(){
+                if(Thread.currentThread()!=thread||hcsnReadLimit!=this||closed)
+                    throw new IllegalStateException("GENERAL_HCSN_READ_LIMIT_CUSTODY");
+                closed=true;hcsnReadLimit=null;
+            }
+        }
+        HcsnReadLimit boundHcsnRead(Object owner,long deadline,DispatchGate.UnclaimedBoundary boundary){
+            requireCurrent();
+            if(hcsnReadLimit!=null||owner==null||owner!=hcsnSearchRequest&&owner!=hcsnJdRequest
+                    ||deadline<=SystemClock.elapsedRealtime()||deadline>workDeadline()
+                    ||boundary==null||boundary.gate!=dispatchGate||!boundary.consumed.get()||!boundary.unchanged())
+                throw new IllegalStateException("GENERAL_HCSN_ORIGINAL_READ_LIMIT_REQUIRED");
+            HcsnReadLimit value=new HcsnReadLimit(owner,deadline,boundary);hcsnReadLimit=value;return value;
+        }
         JSONObject hcsnFlightPreparation;
         GeneralAppSearchOrigin searchOrigin;
         final Set<String> consumedAttempts=new HashSet<>();
@@ -840,6 +954,19 @@ final class GeneralAppSession {
                     taskMessage("任务",task,choice.target.packageName,choice.choice.label,value);}
         public void requireCurrent(){
             super.requireCurrent();
+            HcsnReadLimit readLimit=hcsnReadLimit;if(readLimit!=null)readLimit.requireCurrent();
+            requireRuntimeAndOwnerCurrent();
+        }
+        /** The pinned GeneralAppObservation$4.requireLive call is the only
+         * production caller. All original task/service/owner checks still run;
+         * the main executor is admitted only for its existing idle-state read. */
+        void requireObservationIdleCurrent(){
+            super.requireCurrent();
+            HcsnReadLimit readLimit=hcsnReadLimit;
+            if(readLimit!=null)readLimit.requireObservationIdleCurrent();
+            requireRuntimeAndOwnerCurrent();
+        }
+        private void requireRuntimeAndOwnerCurrent(){
             if(service==null||service!=HeptaAccessibilityService.connected()||session.app.modelEngine().runtimeGeneration()!=runtime)
                 throw new IllegalStateException("所选应用任务的服务或模型配置已变化");
             if(manualLogin!=null&&!manualLogin.open())throw new IllegalStateException("MANUAL_LOGIN_OWNER_CLOSED");
@@ -1041,8 +1168,9 @@ final class GeneralAppSession {
             if(hcsnJdRequest!=null)hcsnJdRequest.cancel();
             if(manualLogin!=null)manualLogin.close();else inference.cancelTask();}
         DispatchClaim claimAction(String attempt){
+            HcsnReadLimit readLimit=hcsnReadLimit;if(readLimit!=null)readLimit.requireCurrent();
             if(stopped()||consumedAttempts.contains(attempt))return null;
-            DispatchClaim claim=dispatchGate.claim(attempt);
+            DispatchClaim claim=readLimit==null?dispatchGate.claim(attempt):readLimit.boundary.claim(attempt);
             if(claim!=null){consumedAttempts.add(attempt);actions++;}return claim;
         }
         void actionReturned(ActionDecision action,boolean accepted,String beforeGraphSha){if(accepted){rejectedActionFeedback.clear();effectAccepted=true;lastEffectGraphSha=beforeGraphSha;if("type".equals(action.action))queryTyped=true;}}
@@ -1109,7 +1237,7 @@ final class GeneralAppSession {
                     .put("root_query_reissued",false).put("business_result_changed",false)
                     .put("business_success_claimed",false).put("grants_action_authority",false);
         }
-        private static JSONObject compactCatalogueProof(JSONObject proof,JSONObject archive){
+        private static JSONObject compactCatalogueProof(JSONObject proof,JSONObject archive)throws org.json.JSONException{
             JSONObject compact=new JSONObject(proof.toString());
             compact.remove("captured_base64");compact.remove("stderr_base64");compact.remove("raw_output_encoding");
             compact.put("raw_output_recorded",false).put("raw_output_archive",archive==null?JSONObject.NULL:archive);
@@ -1154,7 +1282,7 @@ final class GeneralAppSession {
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
             JSONObject notallyWorkflowResult=null,motoNotesWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,flightCityWorkflowResult=null,calendarDateWorkflowResult=null,flightQueryWorkflowResult=null,hcsnJdWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
-            Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
+            Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;RuntimeLinkageFailure runtimeLinkageFailure=null;
             try{
                 if(automatic)publishPreparationRequest();
                 requireCurrent();if(!automatic&&manualLogin==null)GeneralAppPreferences.requireSaved(session.app,selected);
@@ -1500,6 +1628,9 @@ final class GeneralAppSession {
                 if(!reportedComplete&&!toolWorkflowComplete&&!pageRead.accepted()&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
             }catch(Exception error){failure=HeptaAccessibilityService.message(error);preparationFailure=error;catalogueFailure=ProfileCatalogueClient.failureEvidence(error);
                 if(catalogueFailure!=null)catalogueRetirement=new CatalogueRetirement(error);}
+            catch(LinkageError error){
+                runtimeLinkageFailure=new RuntimeLinkageFailure(error);failure=runtimeLinkageFailure.summary;preparationFailure=error;
+            }
             finally{
                 pageRead.close();
                 sealCancellation();
@@ -1508,8 +1639,11 @@ final class GeneralAppSession {
                     catalogueCleanup=saveCatalogueInitialCleanup(catalogueRetirement.settleInitial(SystemClock.elapsedRealtime()+5000));
                     writeCatalogueInitial();
                 }catch(Exception unsettled){
-                    catalogueCleanup=compactCatalogueProof(catalogueRetirement.latestEvidence(),null);
                     failure="原目录进程退出核验尚未完成："+HeptaAccessibilityService.message(unsettled);
+                    try{catalogueCleanup=compactCatalogueProof(catalogueRetirement.latestEvidence(),null);}
+                    catch(org.json.JSONException evidenceUnavailable){
+                        catalogueCleanup=null;failure+="；原退出诊断无法编码："+HeptaAccessibilityService.message(evidenceUnavailable);
+                    }
                 }
                 if(permissionPreparation!=null)permissionPreparation.retire();
                 if(calendarReadGrant!=null)calendarReadGrant.retire();
@@ -1587,6 +1721,7 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(runtimeLinkageFailure!=null)terminal.put("runtime_linkage_failure",runtimeLinkageFailure.evidence());
                         if(manualLogin!=null)terminal.put("human_manual_session",true).put("model_started",false)
                                 .put("human_action_attempts",actions).put("credentials_persisted",false).put("images_persisted",false);
                         if(pageRead.requested){
@@ -1927,15 +2062,21 @@ final class GeneralAppSession {
             return GeneralAppMotoNotesTool.execute(this,original,request,proposal,context);
         }
 
+        private long currentHcsnReadDeadline(long deadline){
+            HcsnReadLimit value=hcsnReadLimit;if(value==null)return deadline;
+            value.requireCurrent();return Math.min(deadline,value.deadline);
+        }
         void hcsnOpen(LocalInference.CurrentTask exact,long deadline)throws Exception{
             if(!(inference instanceof HcsnLocalInferenceAdapter)||(hcsnNoteRequest==null&&hcsnSearchRequest==null&&hcsnJdRequest==null)||exact!=originalBoundModelTask)
                 throw new IllegalStateException("HCSN_ORIGINAL_TASK_REQUIRED");
-            modelCall(()->{((HcsnLocalInferenceAdapter)inference).openHcsn(exact,deadline);return null;});
+            final long bounded=currentHcsnReadDeadline(deadline);
+            modelCall(()->{((HcsnLocalInferenceAdapter)inference).openHcsn(exact,bounded);return null;});
         }
         org.trillionnium.hepta.hcsn.HcsnStep hcsnForward(LocalInference.CurrentTask exact,float[] feature,float[] parent,long deadline)throws Exception{
             if(!(inference instanceof HcsnLocalInferenceAdapter)||(hcsnNoteRequest==null&&hcsnSearchRequest==null&&hcsnJdRequest==null)||exact!=originalBoundModelTask)
                 throw new IllegalStateException("HCSN_ORIGINAL_TASK_REQUIRED");
-            return modelCall(()->((HcsnLocalInferenceAdapter)inference).forwardHcsn(exact,feature,parent,deadline));
+            final long bounded=currentHcsnReadDeadline(deadline);
+            return modelCall(()->((HcsnLocalInferenceAdapter)inference).forwardHcsn(exact,feature,parent,bounded));
         }
         private JSONObject executeHcsnNotallyWrite(GeneralAppObservation context)throws Exception{
             requireCurrent();context.requireNotallyWorkflowSource();

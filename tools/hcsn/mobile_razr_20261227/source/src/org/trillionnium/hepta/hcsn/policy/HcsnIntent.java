@@ -15,11 +15,6 @@ public final class HcsnIntent {
     public final Kind kind;
     public final String rawOwnerText, packageName, rejection;
     public final Map<String,String> fields;
-    private static final String APP = "(?:NotallyX|Notally|com\\.philkes\\.notallyx)";
-    private static final Pattern NOTE = Pattern.compile("\\A在[ ]{0,8}"+APP+
-        "[ ]{0,8}新建笔记，标题(?:为)?“([^“”]*)”，正文(?:为)?“([^“”]*)”。保存后重开核对。\\z", Pattern.DOTALL);
-    private static final Pattern NOTE_OLD = Pattern.compile("\\A在[ ]{0,8}"+APP+
-        "[ ]{0,8}新建笔记，名称用“([^“”]*)”，正文逐字填写“([^“”]*)”。完成后从列表重开确认。\\z", Pattern.DOTALL);
     private static final Pattern FLIGHT = Pattern.compile("\\A在携程查询([0-9]{4})年([0-9]{1,2})月([0-9]{1,2})日([^，。\\r\\n]{1,24})到([^，。\\r\\n]{1,24})的单程机票，([1-9])位成人，经济舱，读取真实航班和价格。只查询，不预订、不提交订单、不支付。\\z");
     private static final Pattern PRODUCT = Pattern.compile("\\A在京东搜索“([^“”]{1,160})”，读取前(?:三|3)件商品名称和显示价格。只查询，不购买、不下单、不支付。\\z", Pattern.DOTALL);
     /** Exact subset accepted by the current installation's independent JD parser.
@@ -36,17 +31,13 @@ public final class HcsnIntent {
     public static HcsnIntent parse(String raw) {
         if (raw==null || !textValid(raw) || raw.getBytes(StandardCharsets.UTF_8).length>1600)
             return unknown(raw,"invalid_or_oversize_owner_text");
-        Matcher m=NOTE.matcher(raw);
-        if (!m.matches()) m=NOTE_OLD.matcher(raw);
-        if (m.matches()) {
-            String title=m.group(1), body=m.group(2);
-            if (title.trim().isEmpty() || title.codePointCount(0,title.length())>120 ||
-                body.isEmpty() || body.codePointCount(0,body.length())>2048)
-                return unknown(raw,"invalid_note_literals");
-            Map<String,String> f=new LinkedHashMap<String,String>(); f.put("title",title);f.put("body",body);
-            return new HcsnIntent(Kind.NOTE,raw,"com.philkes.notallyx","",f);
+        NotallyOwnerGrammar.Literal note = NotallyOwnerGrammar.parse(raw);
+        if (note != null) {
+            Map<String,String> f=new LinkedHashMap<String,String>();
+            f.put("title",note.title);f.put("body",note.body);
+            return new HcsnIntent(Kind.NOTE,raw,NotallyOwnerGrammar.PACKAGE,"",f);
         }
-        m=FLIGHT.matcher(raw);
+        Matcher m=FLIGHT.matcher(raw);
         if (m.matches()) {
             String origin=m.group(4), dest=m.group(5);
             if (!city(origin) || !city(dest) || origin.equals(dest)) return unknown(raw,"ambiguous_route");

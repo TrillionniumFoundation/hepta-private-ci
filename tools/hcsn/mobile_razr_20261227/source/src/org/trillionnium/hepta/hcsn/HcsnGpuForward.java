@@ -27,6 +27,10 @@ public final class HcsnGpuForward implements AutoCloseable {
         }
     }
     private static final int EGL_OPENGL_ES3_BIT = 0x40;
+    // EGL's general contract does not reference-count repeated eglInitialize
+    // calls. All live instances in this class share one initialization lease.
+    private static EGLDisplay sharedDisplay = EGL14.EGL_NO_DISPLAY;
+    private static int displayUsers;
     private EGLDisplay display = EGL14.EGL_NO_DISPLAY;
     private EGLContext context = EGL14.EGL_NO_CONTEXT;
     private EGLSurface surface = EGL14.EGL_NO_SURFACE;
@@ -79,10 +83,7 @@ public final class HcsnGpuForward implements AutoCloseable {
     public HcsnGpuForward(HcsnModel model) {
         modelSha256 = model.sha256;
         try {
-            display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
-            requireEgl(display != EGL14.EGL_NO_DISPLAY, "eglGetDisplay");
-            int[] versions = new int[2];
-            requireEgl(EGL14.eglInitialize(display, versions, 0, versions, 1), "eglInitialize");
+            display = acquireDisplay();
             initialized = true;
             requireEgl(EGL14.eglBindAPI(EGL14.EGL_OPENGL_ES_API), "eglBindAPI");
             int[] attrs = {EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT,
@@ -129,6 +130,29 @@ public final class HcsnGpuForward implements AutoCloseable {
             InitializationFailure failure = new InitializationFailure(this, error);
             try { close(); } catch (RuntimeException cleanup) { failure.addSuppressed(cleanup); }
             throw failure;
+        }
+    }
+
+    private static synchronized EGLDisplay acquireDisplay() {
+        if (displayUsers == 0) {
+            EGLDisplay candidate = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
+            requireEgl(candidate != EGL14.EGL_NO_DISPLAY, "eglGetDisplay");
+            int[] versions = new int[2];
+            requireEgl(EGL14.eglInitialize(candidate, versions, 0, versions, 1), "eglInitialize");
+            sharedDisplay = candidate;
+        }
+        displayUsers++;
+        return sharedDisplay;
+    }
+
+    private static synchronized void releaseDisplay(EGLDisplay ownedDisplay) {
+        if (displayUsers < 1 || !ownedDisplay.equals(sharedDisplay)) {
+            throw new IllegalStateException("GPU display lease ownership mismatch");
+        }
+        if (--displayUsers == 0) {
+            EGLDisplay last = sharedDisplay;
+            sharedDisplay = EGL14.EGL_NO_DISPLAY;
+            requireEgl(EGL14.eglTerminate(last), "eglTerminate final GPU display lease");
         }
     }
 
@@ -214,6 +238,11 @@ public final class HcsnGpuForward implements AutoCloseable {
         HcsnModel.validateInput(input);
         HcsnModel.validateState(state);
         remaining(deadlineNanos);
+        // Another checkpoint or GLES client may have changed this thread's
+        // current context since construction. GL object names are context-local:
+        // never issue this model's commands against whichever context is current.
+        requireEgl(EGL14.eglMakeCurrent(display, surface, surface, context),
+                "eglMakeCurrent for HCSN forward");
         long started = System.nanoTime();
         upload(buffers[1], input, GLES31.GL_DYNAMIC_DRAW);
         upload(buffers[2], state, GLES31.GL_DYNAMIC_DRAW);
@@ -261,11 +290,18 @@ public final class HcsnGpuForward implements AutoCloseable {
         ok &= EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
         if (surface != EGL14.EGL_NO_SURFACE) ok &= EGL14.eglDestroySurface(display, surface);
         if (context != EGL14.EGL_NO_CONTEXT) ok &= EGL14.eglDestroyContext(display, context);
-        ok &= EGL14.eglTerminate(display);
+        RuntimeException releaseFailure = null;
+        try { releaseDisplay(display); }
+        catch (RuntimeException failure) { releaseFailure = failure; ok = false; }
+        initialized = false;
         ok &= EGL14.eglReleaseThread();
         display = EGL14.EGL_NO_DISPLAY;
         context = EGL14.EGL_NO_CONTEXT;
         surface = EGL14.EGL_NO_SURFACE;
-        if (!ok) throw new IllegalStateException("GPU cleanup returned an unsuccessful EGL or GL result");
+        if (!ok) {
+            IllegalStateException failure = new IllegalStateException("GPU cleanup returned an unsuccessful EGL or GL result");
+            if (releaseFailure != null) failure.addSuppressed(releaseFailure);
+            throw failure;
+        }
     }
 }
