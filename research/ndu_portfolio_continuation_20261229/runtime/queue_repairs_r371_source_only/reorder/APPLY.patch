@@ -1,0 +1,150 @@
+diff --git a/codex-rs/state/src/runtime/queued_items.rs b/codex-rs/state/src/runtime/queued_items.rs
+--- a/codex-rs/state/src/runtime/queued_items.rs
++++ b/codex-rs/state/src/runtime/queued_items.rs
+@@ -1312,6 +1312,14 @@
+         .bind(&thread_id_string)
+         .fetch_all(transaction.as_mut())
+         .await?;
++        if ordered_ids.len() != rows.len() {
++            transaction.rollback().await?;
++            return Err(std::io::Error::new(
++                std::io::ErrorKind::InvalidInput,
++                "queue reorder must include every queued submission exactly once",
++            )
++            .into());
++        }
+         let mut expected_ids = rows.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>();
+         let mut requested_ids = ordered_ids.to_vec();
+         expected_ids.sort();
+diff --git a/codex-rs/state/tests/queue_reorder_cardinality.rs b/codex-rs/state/tests/queue_reorder_cardinality.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/state/tests/queue_reorder_cardinality.rs
+@@ -0,0 +1,127 @@
++use std::alloc::GlobalAlloc;
++use std::alloc::Layout;
++use std::alloc::System;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++
++use codex_protocol::ThreadId;
++use codex_state::SqliteConfig;
++use codex_state::StateRuntime;
++use codex_utils_absolute_path::test_support::PathExt;
++use pretty_assertions::assert_eq;
++
++// This integration test has its own allocator; production and other test
++// binaries are unchanged. Count only the synthetic input buffer's size.
++const PROBE_SIZE: usize = 65_537;
++static OBSERVE_COPIES: AtomicBool = AtomicBool::new(/*v*/ false);
++static INPUT_COPIES: AtomicUsize = AtomicUsize::new(/*v*/ 0);
++
++struct InputCopyObserver;
++
++#[global_allocator]
++static ALLOCATOR: InputCopyObserver = InputCopyObserver;
++
++// SAFETY: Every allocation operation is forwarded unchanged to System.
++// Observation only uses atomics and never allocates or dereferences a pointer.
++unsafe impl GlobalAlloc for InputCopyObserver {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        if layout.size() == PROBE_SIZE && OBSERVE_COPIES.load(Ordering::SeqCst) {
++            INPUT_COPIES.fetch_add(/*val*/ 1, Ordering::SeqCst);
++        }
++        // SAFETY: GlobalAlloc's caller supplies the valid layout.
++        unsafe { System.alloc(layout) }
++    }
++
++    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
++        // SAFETY: The caller returns the same System pointer and layout.
++        unsafe { System.dealloc(ptr, layout) }
++    }
++
++    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
++        if new_size == PROBE_SIZE && OBSERVE_COPIES.load(Ordering::SeqCst) {
++            INPUT_COPIES.fetch_add(/*val*/ 1, Ordering::SeqCst);
++        }
++        // SAFETY: GlobalAlloc's caller supplies the original pointer/layout.
++        unsafe { System.realloc(ptr, layout, new_size) }
++    }
++}
++
++#[tokio::test]
++async fn reorder_cardinality_is_checked_before_copying_requested_ids() -> anyhow::Result<()> {
++    let thread_id = ThreadId::new();
++    let home = std::env::temp_dir().join(format!("queue-reorder-cardinality-{thread_id}"));
++    std::fs::create_dir(&home)?;
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::PermissionsExt;
++        std::fs::set_permissions(&home, std::fs::Permissions::from_mode(/*mode*/ 0o700))?;
++    }
++    let _home_cleanup = scopeguard::guard(home.clone(), |path| {
++        let _ = std::fs::remove_dir_all(path);
++    });
++    let runtime = StateRuntime::init(
++        SqliteConfig::new_for_testing(home.as_path().abs()),
++        "test-provider".to_string(),
++    )
++    .await?;
++    let queue = runtime.thread_queue();
++    let first = queue.enqueue(thread_id, r#"{"n":1}"#).await?;
++    let second = queue.enqueue(thread_id, r#"{"n":2}"#).await?;
++    let third = queue.enqueue(thread_id, r#"{"n":3}"#).await?;
++    let before = vec![first.clone(), second.clone(), third.clone()];
++    let revision = queue.change_version().await?;
++    let requested = vec!["x".repeat(PROBE_SIZE); before.len() + 1];
++
++    // Prove that this observer sees the exact clone that the old path made.
++    INPUT_COPIES.store(/*val*/ 0, Ordering::SeqCst);
++    OBSERVE_COPIES.store(/*val*/ true, Ordering::SeqCst);
++    let observing = scopeguard::guard((), |()| {
++        OBSERVE_COPIES.store(/*val*/ false, Ordering::SeqCst);
++    });
++    drop(std::hint::black_box(requested[0].clone()));
++    drop(observing);
++    assert!(INPUT_COPIES.load(Ordering::SeqCst) > 0);
++
++    INPUT_COPIES.store(/*val*/ 0, Ordering::SeqCst);
++    OBSERVE_COPIES.store(/*val*/ true, Ordering::SeqCst);
++    let observing = scopeguard::guard((), |()| {
++        OBSERVE_COPIES.store(/*val*/ false, Ordering::SeqCst);
++    });
++    let result = queue.reorder(thread_id, &requested).await;
++    drop(observing);
++    assert_eq!(0, INPUT_COPIES.load(Ordering::SeqCst));
++    let error = result.expect_err("an extra id must be rejected before cloning");
++    assert_eq!(
++        std::io::ErrorKind::InvalidInput,
++        error.downcast_ref::<std::io::Error>().unwrap().kind()
++    );
++    assert_eq!(
++        before,
++        queue.list_page(thread_id, /*offset*/ 0, /*limit*/ 4).await?
++    );
++    assert_eq!(revision, queue.change_version().await?);
++
++    // Equal cardinality is not sufficient: duplicate membership still fails.
++    let duplicate = [first.id.clone(), first.id.clone(), third.id.clone()];
++    let error = queue.reorder(thread_id, &duplicate).await.unwrap_err();
++    assert_eq!(
++        std::io::ErrorKind::InvalidInput,
++        error.downcast_ref::<std::io::Error>().unwrap().kind()
++    );
++    assert_eq!(
++        before,
++        queue.list_page(thread_id, /*offset*/ 0, /*limit*/ 4).await?
++    );
++    assert_eq!(revision, queue.change_version().await?);
++
++    // A legitimate permutation retains all ids, thread ids, and payload bytes.
++    let permutation = [third.id.clone(), first.id.clone(), second.id.clone()];
++    queue.reorder(thread_id, &permutation).await?;
++    assert_eq!(
++        vec![third, first, second],
++        queue.list_page(thread_id, /*offset*/ 0, /*limit*/ 4).await?
++    );
++    queue.reorder(ThreadId::new(), &[]).await?;
++    Ok(())
++}

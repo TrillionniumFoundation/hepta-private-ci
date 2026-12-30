@@ -1,0 +1,230 @@
+diff --git a/codex-rs/ext/queue/src/service.rs b/codex-rs/ext/queue/src/service.rs
+--- a/codex-rs/ext/queue/src/service.rs
++++ b/codex-rs/ext/queue/src/service.rs
+@@ -90,6 +90,12 @@
+ pub enum QueueServiceError {
+     #[error("queue storage failed: {0}")]
+     Storage(#[from] ThreadStoreError),
++    #[error("{primary}; releasing the exact queue dispatch also failed: {cleanup}")]
++    DispatchReleaseFailed {
++        #[source]
++        primary: Box<QueueServiceError>,
++        cleanup: ThreadStoreError,
++    },
+     #[error("queued submission payload is invalid: {0}")]
+     InvalidPayload(#[from] serde_json::Error),
+     #[error("local queued attachment is invalid: {0}")]
+@@ -716,10 +722,17 @@
+                     }
+                     Ok(None) => lease,
+                     Err(error) => {
+-                        self.queue
++                        return Err(match self
++                            .queue
+                             .release_client_binding_dispatch(&process_lock, lease)
+-                            .await?;
+-                        return Err(error);
++                            .await
++                        {
++                            Ok(()) => error,
++                            Err(cleanup) => QueueServiceError::DispatchReleaseFailed {
++                                primary: Box::new(error),
++                                cleanup,
++                            },
++                        });
+                     }
+                 }
+             }
+diff --git a/codex-rs/ext/queue/tests/queue_service.rs b/codex-rs/ext/queue/tests/queue_service.rs
+--- a/codex-rs/ext/queue/tests/queue_service.rs
++++ b/codex-rs/ext/queue/tests/queue_service.rs
+@@ -388,6 +388,7 @@
+     complete_attempts: AtomicUsize,
+     short_dispatch_lease: bool,
+     release_count: AtomicUsize,
++    release_error: Mutex<Option<ThreadStoreError>>,
+ }
+ 
+ impl FailDeleteOnceQueueStore {
+@@ -402,6 +403,7 @@
+             complete_attempts: AtomicUsize::new(0),
+             short_dispatch_lease: false,
+             release_count: AtomicUsize::new(0),
++            release_error: Mutex::default(),
+         }
+     }
+ 
+@@ -416,6 +418,7 @@
+             complete_attempts: AtomicUsize::new(0),
+             short_dispatch_lease: true,
+             release_count: AtomicUsize::new(0),
++            release_error: Mutex::default(),
+         }
+     }
+ 
+@@ -430,6 +433,7 @@
+             complete_attempts: AtomicUsize::new(0),
+             short_dispatch_lease: true,
+             release_count: AtomicUsize::new(0),
++            release_error: Mutex::default(),
+         }
+     }
+ 
+@@ -444,6 +448,7 @@
+             complete_attempts: AtomicUsize::new(0),
+             short_dispatch_lease: true,
+             release_count: AtomicUsize::new(0),
++            release_error: Mutex::default(),
+         }
+     }
+ }
+@@ -635,6 +640,14 @@
+         lease: QueuedClientDispatchLease,
+     ) -> ThreadStoreFuture<'a, ()> {
+         self.release_count.fetch_add(1, Ordering::SeqCst);
++        let error = self
++            .release_error
++            .lock()
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
++            .take();
++        if let Some(error) = error {
++            return Box::pin(async move { Err(error) });
++        }
+         self.inner
+             .release_client_binding_dispatch(process_lock, lease)
+     }
+@@ -2072,7 +2085,134 @@
+     Ok(())
+ }
+ 
++async fn start_exact_item_with_corrupt_rollout(
++    release_error: Option<ThreadStoreError>,
++) -> anyhow::Result<QueueServiceError> {
++    let release_should_fail = release_error.is_some();
++    let server = start_mock_server().await;
++    let response = responses::mount_sse_once(&server, responses::sse_completed("seed-turn")).await;
++    let test = test_codex()
++        .with_config(|config| config.include_environment_context = false)
++        .build_with_auto_env(&server)
++        .await?;
++    test.submit_text_turn("seed").await?;
++
++    let runtime = test.codex.state_db().context("state runtime unavailable")?;
++    let queue = Arc::new(FailDeleteOnceQueueStore::with_short_dispatch_lease(
++        LocalQueueStore::new(runtime),
++    ));
++    *queue
++        .release_error
++        .lock()
++        .unwrap_or_else(std::sync::PoisonError::into_inner) = release_error;
++    let queue_store: Arc<dyn QueueStore> = queue.clone();
++    let staging = QueuedItemService::new(
++        Arc::clone(&queue_store),
++        Weak::new(),
++        Arc::new(NoopExtensionEventSink),
++    );
++    let thread_id = test.session_configured.thread_id;
++    let input = structured_user_input("exact dispatch must retain the rollout failure");
++    let TurnInput::UserInput { content, .. } = &input else {
++        anyhow::bail!("test input is not a user message");
++    };
++    let digest = user_input_payload_sha256(content)?;
++    let admitted = staging
++        .reconcile(
++            thread_id,
++            test.codex.rollout_path(),
++            input,
++            digest.clone(),
++            QueueReconcileMode::AllowIfAbsent,
++        )
++        .await?;
++    let QueueReconcileOutcome::Queued {
++        item,
++        created: true,
++    } = admitted.outcome
++    else {
++        anyhow::bail!("test did not reserve an exact queued binding");
++    };
++    let before = queue
++        .list_page(thread_id, /*offset*/ 0, /*limit*/ 1)
++        .await?;
++    assert_eq!(1, before.len());
++
++    let rollout_path = test.codex.rollout_path().context("rollout path unavailable")?;
++    let mut rollout = fs::read(&rollout_path)?;
++    rollout.extend_from_slice(b"not-json\n");
++    fs::write(&rollout_path, rollout)?;
++    let service = QueuedItemService::new(
++        queue_store,
++        Arc::downgrade(&test.thread_manager),
++        Arc::new(NoopExtensionEventSink),
++    );
++    let error = service
++        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
++        .await
++        .expect_err("corrupt exact rollout must fail before Core admission");
++
++    assert_eq!(1, queue.release_count.load(Ordering::SeqCst));
++    assert_eq!(vec![item], service.list(thread_id).await?);
++    assert_eq!(1, response.requests().len());
++    let observed = queue
++        .reserve_client_binding(
++            thread_id,
++            "stable-client-message".to_string(),
++            digest,
++            before[0].payload.clone(),
++        )
++        .await?;
++    let expected = if release_should_fail {
++        QueuedClientBindingReserveOutcome::Dispatching(before[0].clone())
++    } else {
++        QueuedClientBindingReserveOutcome::Queued(before[0].clone())
++    };
++    assert_eq!(expected, observed);
++    Ok(error)
++}
++
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn exact_dispatch_retains_rollout_and_release_failures() -> anyhow::Result<()> {
++    let error = start_exact_item_with_corrupt_rollout(Some(ThreadStoreError::Unsupported {
++        operation: "injected_exact_dispatch_release",
++    }))
++    .await?;
++    let QueueServiceError::DispatchReleaseFailed { primary, cleanup } = &error else {
++        anyhow::bail!("both failures must be retained: {error:?}");
++    };
++    assert!(matches!(
++        primary.as_ref(),
++        QueueServiceError::Storage(ThreadStoreError::Internal { message })
++            if message.contains("failed to decode rollout")
++    ));
++    assert!(matches!(
++        cleanup,
++        ThreadStoreError::Unsupported {
++            operation: "injected_exact_dispatch_release"
++        }
++    ));
++    assert_eq!(
++        primary.to_string(),
++        std::error::Error::source(&error)
++            .context("rollout failure must remain the error source")?
++            .to_string()
++    );
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn exact_dispatch_keeps_original_rollout_error_when_release_succeeds() -> anyhow::Result<()> {
++    let error = start_exact_item_with_corrupt_rollout(/*release_error*/ None).await?;
++    assert!(matches!(
++        error,
++        QueueServiceError::Storage(ThreadStoreError::Internal { ref message })
++            if message.contains("failed to decode rollout")
++    ));
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn duplicate_queued_client_ids_dispatch_to_core_once() -> anyhow::Result<()> {
+     let server = start_mock_server().await;
+     let response =
