@@ -1,0 +1,102 @@
+{
+ "barrier": {
+  "archived_drives": 75,
+  "euler": [
+   {
+    "exact_margin": 0.007629326980617959,
+    "overshoot": 3.4631472427846597,
+    "step": 75.21472511121799
+   },
+   {
+    "exact_margin": 0.00540318465865431,
+    "overshoot": 2.4526441323608617,
+    "step": 43.582915442005344
+   },
+   {
+    "exact_margin": 0.006557357939663883,
+    "overshoot": 2.976552994306149,
+    "step": 48.484932826381446
+   }
+  ],
+  "minimum_recorded_gap_slack": 5.665557304879008e-09
+ },
+ "bytes": 46853246,
+ "check_mode": "receipt_only",
+ "full_archive_decompression": false,
+ "group": {
+  "audit": {
+   "bytes": 11705953,
+   "count": 12
+  },
+  "boundary": {
+   "bytes": 35147293,
+   "count": 42
+  }
+ },
+ "identities": 54,
+ "manifest_sha256": "dac305bafe59ea1ae339b806907a098e7d3be54dbffcbb47d4926f5af4b2bfb4",
+ "payload_sha256_unique": 54,
+ "project": {
+  "exact_decimal_solution": [
+   "101/300",
+   "-11/150"
+  ],
+  "first_rejected_l1": [
+   0.42000000000000004,
+   0.42000000000000004
+  ],
+  "integer_enumerations": 28431,
+  "q24": {
+   "budget_slack": 1,
+   "cap": 6878658,
+   "infeasible_at_029": true,
+   "original": [
+    5033165,
+    -1677722
+   ],
+   "rhs": 10066330,
+   "selected": [
+    5648329,
+    -1230328
+   ],
+   "target_conversion_error": 2.384185791015625e-08
+  },
+  "version2_max_coordinate_errors": [
+   6.666805996147218e-12,
+   6.666805996147218e-12
+  ]
+ },
+ "sensitivity": {
+  "event_prefix": [
+   {
+    "abs_delta": 1.8703544242271164e-06,
+    "archived_step": 1e-08,
+    "induced_linf": [
+     42069.09289957776,
+     42069.52317226332
+    ],
+    "linear_q24_halfstep_bound": 0.0012537694922764098
+   },
+   {
+    "abs_delta": 6.12427647865843e-05,
+    "archived_step": 1e-08,
+    "induced_linf": [
+     42067.891657959575,
+     42070.725202037014
+    ],
+    "linear_q24_halfstep_bound": 0.0012538053155552451
+   },
+   {
+    "abs_delta": 2.110827153956052e-05,
+    "archived_step": 1e-08,
+    "induced_linf": [
+     42068.27084390185,
+     42070.34561140317
+    ],
+    "linear_q24_halfstep_bound": 0.0012537940028728
+   }
+  ],
+  "forward_adjoint_difference": 0.0,
+  "reverse_vs_archived_fd": 3.464376616912901e-06
+ }
+}

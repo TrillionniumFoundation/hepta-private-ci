@@ -1,0 +1,93 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_l1_edit
+fn project_pair(batch:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(batch:readbuf,output:mutbuf)
+  start:usize = const() {"value":0}
+  jump writepair(batch,output,start,start)
+block writepair(cases:readbuf,answers:mutbuf,src:usize,dst:usize)
+  step:usize = const() {"value":8}
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  three:i64 = const() {"value":3}
+  five:i64 = const() {"value":5}
+  offset:i64 = const() {"value":268435456}
+  shift3:i64 = const() {"value":805306368}
+  shift5:i64 = const() {"value":1342177280}
+  aa:u64 = buffer.load.u64.le(cases,src)
+  a:i64 = int.cast(aa) {"mode":"wrap"}
+  posb:usize = int.add.checked(src,step)
+  bb:u64 = buffer.load.u64.le(cases,posb)
+  b:i64 = int.cast(bb) {"mode":"wrap"}
+  posr:usize = int.add.checked(posb,step)
+  rr:u64 = buffer.load.u64.le(cases,posr)
+  r:i64 = int.cast(rr) {"mode":"wrap"}
+  posm:usize = int.add.checked(posr,step)
+  mm:u64 = buffer.load.u64.le(cases,posm)
+  m:i64 = int.cast(mm) {"mode":"wrap"}
+  poss:usize = int.add.checked(posm,step)
+  ss:u64 = buffer.load.u64.le(cases,poss)
+  s:i64 = int.cast(ss) {"mode":"wrap"}
+  posk:usize = int.add.checked(poss,step)
+  kk:u64 = buffer.load.u64.le(cases,posk)
+  k:i64 = int.cast(kk) {"mode":"wrap"}
+  joint:bool = compare.eq(k,one)
+  lo1:i64 = int.sub.checked(r,m)
+  lo2:i64 = int.add.checked(lo1,shift3)
+  lo3:i64 = int.add.checked(lo2,two)
+  lo4:i64 = int.div.checked(lo3,three)
+  lo5:i64 = int.sub.checked(lo4,offset)
+  uselo1:bool = compare.ge(lo1,lo5)
+  lo:i64 = select(uselo1,lo1,lo5)
+  hi1:i64 = int.add.checked(r,m)
+  hi2:i64 = int.add.checked(hi1,shift3)
+  hi3:i64 = int.div.checked(hi2,three)
+  hi4:i64 = int.sub.checked(hi3,offset)
+  usehi1:bool = compare.ge(hi4,hi1)
+  hi:i64 = select(usehi1,hi1,hi4)
+  ok:bool = compare.ge(hi,lo)
+  rb:i64 = int.sub.checked(r,b)
+  rb2:i64 = int.add.checked(rb,rb)
+  v1:i64 = int.add.checked(rb2,a)
+  v2:i64 = int.add.checked(v1,shift5)
+  v3:i64 = int.add.checked(v2,two)
+  v4:i64 = int.div.checked(v3,five)
+  opt:i64 = int.sub.checked(v4,offset)
+  r2:i64 = int.add.checked(r,r)
+  v5:i64 = int.sub.checked(r2,s)
+  v6:i64 = int.add.checked(v5,shift3)
+  v7:i64 = int.add.checked(v6,one)
+  v8:i64 = int.div.checked(v7,three)
+  opt2:i64 = int.sub.checked(v8,offset)
+  u:i64 = select(joint,opt2,opt)
+  below:bool = compare.ge(lo,u)
+  lifted:i64 = select(below,lo,u)
+  above:bool = compare.ge(lifted,hi)
+  x:i64 = select(above,hi,lifted)
+  x2:i64 = int.add.checked(x,x)
+  y:i64 = int.sub.checked(r,x2)
+  y2:i64 = int.add.checked(y,y)
+  achieved:i64 = int.add.checked(x,y2)
+  target:i64 = select(joint,s,achieved)
+  exact:bool = compare.eq(achieved,target)
+  can:bool = bool.and(ok,exact)
+  finalx:i64 = select(can,x,a)
+  finaly:i64 = select(can,y,b)
+  proposed:i64 = select(exact,one,two)
+  marker:i64 = select(ok,proposed,zero)
+  ix:u64 = int.cast(finalx) {"mode":"wrap"}
+  iy:u64 = int.cast(finaly) {"mode":"wrap"}
+  im:u64 = int.cast(marker) {"mode":"wrap"}
+  _ = buffer.store.u64.le(answers,dst,ix)
+  ydst:usize = int.add.checked(dst,step)
+  _ = buffer.store.u64.le(answers,ydst,iy)
+  mdst:usize = int.add.checked(ydst,step)
+  _ = buffer.store.u64.le(answers,mdst,im)
+  nextdst:usize = int.add.checked(mdst,step)
+  nextsrc:usize = int.add.checked(posk,step)
+  size:usize = buffer.len(cases)
+  last:bool = compare.eq(size,nextsrc)
+  branch last done() writepair(cases,answers,nextsrc,nextdst)
+block done()
+  status:u32 = const() {"value":0}
+  ret(status)
+end

@@ -1,0 +1,99 @@
+{
+ "bytes": 94360361,
+ "check_mode": "receipt_only",
+ "checkpoint": {
+  "body_bytes": 580164,
+  "distinct_digests": 24,
+  "new_call_entries": 288,
+  "old_call_entries": 432,
+  "pairs": 144,
+  "perturbations": {
+   "restored_operation_counter_digest_True": 4,
+   "returned_checkpoint_checksum_digest_True": 4
+  },
+  "rows": 24,
+  "upstream_rejections": 8,
+  "wire_bytes": 591108
+ },
+ "controls": {
+  "outcomes": {
+   "KeyError": 7,
+   "TypeError": 4,
+   "ValueError": 304,
+   "accepted": 319
+  },
+  "total": 634
+ },
+ "full_archive_decompression": false,
+ "group": {
+  "early": {
+   "bytes": 8005237,
+   "count": 71
+  },
+  "planner": {
+   "bytes": 86355124,
+   "count": 155
+  }
+ },
+ "identities": 226,
+ "manifest_sha256": "81696c9a1bb6cbd87d14a7d1fb3dd1a985e624b4ae67e93f177200b3d5c8936a",
+ "numeric": {
+  "coarse_keys_with_different_values": 2304,
+  "incompatible_lower": 0,
+  "incompatible_upper": 0,
+  "raw_coarse_keys": 2304,
+  "representation_argmax_disagreements": 96,
+  "representation_pairs": 2304,
+  "representation_peak_abs": 0.013681373570481159,
+  "shared_argmax_disagreements": 0,
+  "shared_hypothesis_pairs": 144,
+  "shared_peak_abs": 0.0
+ },
+ "payload_sha256_unique": 226,
+ "recurrence": {
+  "gradient_difference": 8.03460115106347e-08,
+  "steps": 16,
+  "transition": [
+   [
+    0.6669201643477446,
+    0.27442654377484044
+   ],
+   [
+    0.0,
+    0.1180670870212488
+   ]
+  ]
+ },
+ "utility_ceiling": {
+  "decision_count": 19927,
+  "domains": {
+   "iid": {
+    "base": 0.6688658532785731,
+    "floor": 0.01,
+    "headroom": 0.0006248515736797522,
+    "higher_count": 66,
+    "lower_count": 8,
+    "measured_delta": 0.0006152841759387018,
+    "other": 0.6694811374545118,
+    "pairs": 216,
+    "public_history_oracle": 0.6694907048522528,
+    "remaining": 9.56739774105042e-06,
+    "shortfall_even_at_oracle": 0.009375148426320248
+   },
+   "ood": {
+    "base": 0.6483441440730472,
+    "floor": 0.01,
+    "headroom": 0.0008245126875102704,
+    "higher_count": 48,
+    "lower_count": 2,
+    "measured_delta": 0.0008240611532445152,
+    "other": 0.6491682052262917,
+    "pairs": 216,
+    "public_history_oracle": 0.6491686567605575,
+    "remaining": 4.515342657551713e-07,
+    "shortfall_even_at_oracle": 0.00917548731248973
+   }
+  },
+  "guarded_fallbacks": 1815
+ }
+}
