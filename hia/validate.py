@@ -455,7 +455,7 @@ def git_oracles(repo):
         require(sha(model_lookup) == "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884",
                 "original model-metadata-lookup source manifest differs")
         manifest = json.loads(model_lookup.read_text())
-        require(manifest.get("schema") == "codex.hia.model-metadata-lookup-freshness-originals.v1"
+        require(manifest.get("schema") == "codex.hia.model-metadata-lookup-originals.v1"
                 and manifest.get("source_revision") == "550ceb4bb925a9704f2d26bfef1199dcf87460ab"
                 and manifest.get("source_tree") == "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0",
                 "original model-metadata-lookup commit/tree differs")
