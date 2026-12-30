@@ -1,0 +1,41 @@
+{
+  "schema": "speech.future-normal-template.v1",
+  "ready_for_dispatch": false,
+  "normal": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/data/HeptaRuntimeTasks/ndu-speech-terminal-saved-diagnostic-29c21622-v1/source/RUN_SAVED_DIAGNOSTIC.py",
+      "--input-directory",
+      "/data/HeptaRuntimeTasks/ndu-speech-terminal-saved-diagnostic-29c21622-v1/inputs",
+      "--root-review",
+      "/data/HeptaRuntimeTasks/ndu-speech-terminal-saved-diagnostic-29c21622-v1/root_review.json",
+      "--review-sha256",
+      "<REVIEW_SHA256>",
+      "--cpu",
+      "<CPU>",
+      "--output",
+      "/data/HeptaRuntimeTasks/ndu-speech-terminal-saved-diagnostic-29c21622-v1/run_saved_pairs_v1"
+    ],
+    "cwd": "/data/HeptaRuntimeTasks/ndu-speech-terminal-saved-diagnostic-29c21622-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-speech-terminal-saved-diagnostic-29c21622-v1-first",
+    "stdin": "",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "unresolved": {
+    "source_installation": null,
+    "input_copy": null,
+    "selected_available_cpu": null,
+    "root_review_sha256": null,
+    "root_authorization": null
+  },
+  "no_H_call_made": true,
+  "placeholders_must_not_be_dispatched": true
+}

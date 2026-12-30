@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.publication.local-metadata-attempt.v1",
+  "command": "python root_publication_v54_checkpoint36/prepare_publication.py",
+  "exit_code": 1,
+  "stage": "after complete ZIP and byte verification, before final plan output",
+  "error": "AssertionError in HIA actual-directory exclusion",
+  "exact_boundary": "The fixed publication prefix itself contains continuation_actual_29c216, so a substring test on the entire published path was not a valid test for an included actual directory.",
+  "correction": "Check every selected HIA local path against the five explicit frozen source/peer/preparation roots. Preserve previous byte-identical metadata outputs; reject any conflicting existing output.",
+  "prior_scientific_sources_or_results_modified": false,
+  "scientific_or_project_execution": 0,
+  "H_calls": 0,
+  "Git_ref_writes": 0
+}

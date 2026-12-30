@@ -1,0 +1,81 @@
+{
+  "schema": "speech.new-source-static-only.v1",
+  "new_source": [
+    {
+      "path": "source/RUN_SAVED_DIAGNOSTIC.py",
+      "bytes": 11141,
+      "sha256": "0dab1b35e8123ce3b92fce93f5064632d9453e2db876181e292adb41944fde73",
+      "git_blob_sha": "8700855a448e501085f30e409d6bfdce02100fac",
+      "nodes": 2040,
+      "imports": [
+        "import argparse",
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import resource",
+        "import shutil",
+        "import signal",
+        "import time",
+        "import traceback",
+        "from saved_difference_bounds import bound_pair",
+        "from verify_difference_bounds import verify"
+      ]
+    },
+    {
+      "path": "source/renewal_partial.py",
+      "bytes": 3298,
+      "sha256": "ca87c7affc2c7ed888bcfde0f61e2173d3301bce1588061796215981f8fe8c8c",
+      "git_blob_sha": "922b092574f9db59a6b2541e1e0d1eb3493fcd7e",
+      "nodes": 621,
+      "imports": [
+        "from fractions import Fraction as F",
+        "from math import isfinite"
+      ]
+    },
+    {
+      "path": "source/saved_difference_bounds.py",
+      "bytes": 6037,
+      "sha256": "553e04a95397ee1dc1dc6f1ef7aabf7f3016f721e7726d487b1727b99606e21d",
+      "git_blob_sha": "4d4f52b811ad737b7dee2b3eb5d22ad832f9b523",
+      "nodes": 1344,
+      "imports": [
+        "from fractions import Fraction as F",
+        "from math import isfinite, isqrt"
+      ]
+    },
+    {
+      "path": "source/verify_difference_bounds.py",
+      "bytes": 6063,
+      "sha256": "4a9d5bb524bc8c3f9f7039cf5081f63e4825d55611bf9aad46299e96bc183fd6",
+      "git_blob_sha": "aba545f5a9e4d713ca249b37d233f9e52822bae1",
+      "nodes": 1651,
+      "imports": [
+        "from fractions import Fraction as F",
+        "from math import isfinite"
+      ]
+    }
+  ],
+  "function_calls_executed": 0,
+  "bound_constructor_executed": false,
+  "verifier_executed": false,
+  "renewal_executed": false,
+  "runner_executed": false,
+  "checks": [
+    "Four new modules fully read and AST parsed",
+    "No Torch/NumPy/project/native import in new modules",
+    "Independent verifier does not import constructor or isqrt",
+    "Source joins use actual head.weight/head.bias labels",
+    "Repeated fd_pair_retained stages retained; only exact complete endpoint is unique",
+    "Original two modes and two steps checked in original order",
+    "All 16 source complete endpoints independently bound in SAVED_ENDPOINT_BINDINGS",
+    "A is exact original pre-rounded binary64 1.02",
+    "Original8weak and no gradient qualification retained",
+    "Hard exit preserves prior committed prefix, finalRESULT not promised",
+    "ExplicitCPU/source/input/output root-review bindings and64MiB available space",
+    "Raw constructor return retained before independent validation",
+    "Counters distinguish completed pairs and unknown partial failed-pair work"
+  ],
+  "root_review_flags_all_false": true,
+  "current_environment_admitted": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "speech.initial-terminal-independent-audit-handoff.v1",
+  "directory": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/speech_initial_terminal_signal_v1",
+  "source_manifest": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/speech_initial_terminal_signal_v1/SOURCE_MANIFEST.json",
+    "bytes": 86032,
+    "sha256": "4b250d19f20d6439950998849a3705998006dcd03f608e8cd6151583f6a00ba9",
+    "git_blob_sha": "6481b20184b6a047205e972ae0ea90b3d9cd740e"
+  },
+  "archive": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/speech_initial_terminal_signal_v1_delivery/SOURCE_ORIGINALS.zip",
+    "bytes": 1179683,
+    "sha256": "384b177709b25c47724fc2214e75bf9065a4bdf4c466b63ce2da4f86150320cd",
+    "git_blob_sha": "7aacd8f19f32927e3b2bbdd6fdffdd7fb926fce2"
+  },
+  "payload_count": 271,
+  "zip_members": 272,
+  "new_active_python": 4,
+  "new_active_ast": 4,
+  "saved_scalar_existing_records_checks": 299,
+  "selected_original_endpoint_joins": 16,
+  "public_original_files": 136,
+  "public_original_bytes": 6115670,
+  "missing_private_speech_tensor_count": 53,
+  "missing_private_speech_tensor_bytes": 65648546,
+  "minimum_private_tensor_count": 14,
+  "minimum_private_tensor_bytes": 18313412,
+  "reports": {
+    "REVIEW_ZH.md": {
+      "bytes": 12465,
+      "sha256": "02b62de410b87200fe933b5c5ebc3470bdeb7a73f784512d3516658010ccfddd",
+      "git_blob_sha": "6a8a09eb544eea32aa18eafb38a0a80189cd6cfb"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8256,
+      "sha256": "be6b77b7d8e43cd8142d11285449792c1ce5238e897bb6eac9f466c665c6fc88",
+      "git_blob_sha": "d56bfc81e77c8cb89bad0e48cfff93bcf42099d3"
+    },
+    "QUALIFICATION_DESIGN_ZH.md": {
+      "bytes": 6606,
+      "sha256": "4a6723148b758ccf6f0f4cc3da9b1d9ca2d3338ea59d3142badf8f9798665400",
+      "git_blob_sha": "7cac26c0bdd6900d6781749f01006d92c882a84f"
+    },
+    "READSET.json": {
+      "bytes": 17896,
+      "sha256": "aa5e4ec512ecafb3cada514ad80d9b3f74570655d4bdf1d4e46d23b4f314cb31",
+      "git_blob_sha": "440c2bfea5e3bde8669bc7c4201011dcd6854448"
+    },
+    "PRIVATE_DATA_READBACK_REQUEST.json": {
+      "bytes": 27252,
+      "sha256": "802ecd172993416f16954a3a4f51e4c6a3681c98978521d3b4e790a7e2ab5c0f",
+      "git_blob_sha": "8831f27011a0037315d7e5e8bd7eb64e8edd6f7a"
+    }
+  },
+  "conclusion": "Original eight speech terminal weak gates retained; nonzero initialization path and positive NDU adjoints, saved norm attenuation and small directional projections; no confirmed original wiring bug. Complete private tensors/rate-seed evidence not locally available. New bounded saved-scalar source and independent verifier only, not run.",
+  "actual": {
+    "new_saved_scalar_diagnostic": null,
+    "new_model_qualification": null
+  },
+  "permissions": {
+    "H_calls": 0,
+    "model_calls": 0,
+    "Tensor_loads": 0,
+    "training_calls": 0,
+    "git_ref_changes": 0,
+    "root_review_flags_modified": false
+  },
+  "normal": "controls/NORMAL_REQUEST.template.json is explicitly not dispatch-ready until CPU/review/source/input preparation is reviewed by root."
+}

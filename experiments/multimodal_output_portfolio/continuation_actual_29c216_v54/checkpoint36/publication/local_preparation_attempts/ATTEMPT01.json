@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.publication.local-metadata-attempt.v1",
+  "command": "python root_publication_v54_checkpoint36/prepare_publication.py",
+  "exit_code": 1,
+  "stage": "register immutable receipt map, before archive or plan output",
+  "error": "KeyError: 'structuredContent'",
+  "source_before_sha256": "ee3bb86deacd40747fdcda4c97401e0b31161f1046cc238c1ab34ebd25ab166d",
+  "exact_boundary": "HIA raw immutable receipts use the preserved {request_metadata,response} envelope; structuredContent is inside response.",
+  "correction": "Recognize that exact envelope, check its repository, then verify the original nested response SHA. No original receipt or source package changed.",
+  "scientific_or_project_execution": 0,
+  "H_calls": 0,
+  "Git_ref_writes": 0
+}

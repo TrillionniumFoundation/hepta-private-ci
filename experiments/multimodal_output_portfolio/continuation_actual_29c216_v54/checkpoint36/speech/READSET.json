@@ -1,0 +1,413 @@
+{
+  "schema": "speech.source-and-evidence-readset.v1",
+  "cutoff": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "readset": [
+    {
+      "citation": "S1",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_state_conditioner.py",
+      "bytes": 6912,
+      "sha256": "f2364067c57d806326a9888c8ce4f90132c8659c2d8cec668d65653bd9c513a9",
+      "git_blob_sha": "a51e6b2a74a54d16843866b9c46423e22a6479eb",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "BoundedInitialConditioner",
+        "conditioned_stem_forward",
+        "__init__",
+        "forward"
+      ]
+    },
+    {
+      "citation": "S2",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_state_modal_adapter.py",
+      "bytes": 4943,
+      "sha256": "d0a3a26b0b3e54759f9ae72d67fa1c484f54d096d60a4ecfdb1b0670e28a9f8c",
+      "git_blob_sha": "e5734f1c6f2057496014c1492d7a6469403c6780",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "InitialStateModalAdapter",
+        "__init__",
+        "_inputs",
+        "forward"
+      ]
+    },
+    {
+      "citation": "S3",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_common.py",
+      "bytes": 11755,
+      "sha256": "d25550f5fd67475b07ecf62ae737889d053818d4368c1dfd35adc4edd7081c4e",
+      "git_blob_sha": "7edd5b83544248069720e88e7f4d829b3295e7ce",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "snapshot",
+        "flags",
+        "restore",
+        "same_tensor",
+        "exact_state",
+        "construct_adapters",
+        "fixed_directions",
+        "model_stream",
+        "private_output",
+        "readout_copy",
+        "equal_readout",
+        "forward_value",
+        "difference_check"
+      ]
+    },
+    {
+      "citation": "S4",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "git_blob_sha": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "_constants",
+        "_state_dtype",
+        "channels",
+        "affine_coefficients",
+        "_compose",
+        "renewal_scan",
+        "HCSNBlock",
+        "_Backbone",
+        "HCSNStem",
+        "HCSNLanguageModel",
+        "audit_module_parameters",
+        "__init__",
+        "normalize",
+        "one_step_from_preact",
+        "flow_from_preact",
+        "forward",
+        "_make_blocks",
+        "_forward_blocks",
+        "_block_editable_sites",
+        "__init__",
+        "editable_sites",
+        "forward",
+        "__init__",
+        "editable_sites",
+        "forward"
+      ]
+    },
+    {
+      "citation": "S5",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "bytes": 4981,
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344",
+      "git_blob_sha": "f0593b8691ac9f19da48be929e42623066272914",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "valid_mask",
+        "HCSNSpeech",
+        "MLPSpeech",
+        "make_model",
+        "parameter_manifest",
+        "masked_mse",
+        "__init__",
+        "decode",
+        "forward",
+        "__init__",
+        "decode",
+        "forward"
+      ]
+    },
+    {
+      "citation": "S6",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/qualified_implicit_ndu.py",
+      "bytes": 6398,
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535",
+      "git_blob_sha": "1dbd1e2f1a2c53b5c91ac08be323028d7bf48dd8",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "Profile",
+        "Trace",
+        "_tensor",
+        "_inputs",
+        "_h",
+        "_ImplicitNDU",
+        "ndu_backup",
+        "__post_init__",
+        "begin",
+        "forward",
+        "backward"
+      ]
+    },
+    {
+      "citation": "S7",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_gradients.py",
+      "bytes": 16279,
+      "sha256": "03c0a2fd0c9c00cbc86fac448633fbdb6d3e3b2988ab30e7e75a4ddf201d2c18",
+      "git_blob_sha": "cf781d8659cc92e3bbb6e671edaafe0eebe71525",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "norm_summary",
+        "parameter_group",
+        "active_parameters",
+        "parameter_report",
+        "save_parameter_parts",
+        "compare_chain",
+        "graph_paths",
+        "base_gradients",
+        "run_mode"
+      ]
+    },
+    {
+      "citation": "S8",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/qualify_initial_state.py",
+      "bytes": 20407,
+      "sha256": "50423ae569fd4e5ec1afd328c528050ed741f1b1012190da23b28ec4e5339e0d",
+      "git_blob_sha": "24d8ee2325dc423ea7a92c9909335242262da7d1",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "run_modality",
+        "execute"
+      ]
+    },
+    {
+      "citation": "S9",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/initial_meter.py",
+      "bytes": 5167,
+      "sha256": "6207bff7c171617fb4aba0ccde4d251db75e99fc16910ff1aa8e9495335bcbd8",
+      "git_blob_sha": "ff1538ee05c46607a335ce1af8a7552a8d31811f",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "InitialMeter",
+        "__init__",
+        "add",
+        "start_capture",
+        "attach",
+        "totals",
+        "snapshot",
+        "detach",
+        "model_enter",
+        "model_done",
+        "stem_enter",
+        "decoder_enter",
+        "projection_enter",
+        "projection_done",
+        "head_enter",
+        "block_done",
+        "linear_done",
+        "hook",
+        "hook"
+      ]
+    },
+    {
+      "citation": "S10",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "bytes": 10447,
+      "sha256": "6079aa11cfa00825da0299b2fdc1c42c28973720ad58d6cec66f7a0bee4642f7",
+      "git_blob_sha": "94a7752c5b20e686c37d1622b9d4d900701a7e41",
+      "coverage": "full_text_source_or_protocol",
+      "functions": []
+    },
+    {
+      "citation": "S11",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py",
+      "bytes": 9525,
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd",
+      "git_blob_sha": "8b200ca29dfe449b33fcfa866d75323426c48e60",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "inputs",
+        "unchanged_inputs",
+        "batch",
+        "module_types",
+        "group",
+        "construct"
+      ]
+    },
+    {
+      "citation": "S12",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py",
+      "bytes": 10526,
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d",
+      "git_blob_sha": "07529ffed8af4f03e7ef52626ff6f04f95eaaee0",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "identity",
+        "require_identity",
+        "exact_file",
+        "exact_member",
+        "manifest_member",
+        "canonical",
+        "write_private",
+        "image_payload",
+        "speech_payload",
+        "prepare"
+      ]
+    },
+    {
+      "citation": "S13",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/qualification_io.py",
+      "bytes": 9723,
+      "sha256": "9a0b9609cba6a8ce93cade0d6c2b6e1e6734038a6eb1110ecffe0b40e9e80369",
+      "git_blob_sha": "133311e841304197452b721c96f802b26ae7dffe",
+      "coverage": "full_text_source_or_protocol",
+      "functions": [
+        "identity",
+        "json_bytes",
+        "source_snapshot",
+        "tensor_summary",
+        "Evidence",
+        "ForwardMeter",
+        "__init__",
+        "check",
+        "write_json",
+        "snapshot",
+        "emit",
+        "save_tensors",
+        "preserve_failure",
+        "__init__",
+        "add",
+        "attach",
+        "totals",
+        "snapshot",
+        "detach",
+        "copy",
+        "enter",
+        "done",
+        "root",
+        "block",
+        "linear",
+        "hook",
+        "hook"
+      ]
+    },
+    {
+      "citation": "S14",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/README_ZH.md",
+      "bytes": 7728,
+      "sha256": "34c3a5d7ddbef230a5779260fd4ea61958e7f29bc7021696475a345ffdafa3fa",
+      "git_blob_sha": "9d4eb113ff2115fa8bd259554caa120213217246",
+      "coverage": "full_text_source_or_protocol",
+      "functions": []
+    },
+    {
+      "citation": "S15",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/metadata/INPUT_BINDINGS_V1.json",
+      "bytes": 2476,
+      "sha256": "0c1c93c378337ca0e916e5164a2663bde7f1e82168dd92718b15208f68a76209",
+      "git_blob_sha": "f63877673d8c2113a6a9472c11d95da80b928f6e",
+      "coverage": "full_text_source_or_protocol",
+      "functions": []
+    },
+    {
+      "citation": "S16",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/metadata/PRIVATE_INPUT_MANIFEST.json",
+      "bytes": 4050,
+      "sha256": "ba77f434c22b234108ddc7b6520352ae27d6c8b142e9230295ad19922a89c1fa",
+      "git_blob_sha": "ffbc544c2d193c9d8b615a935d2d7ca186ec1a88",
+      "coverage": "full_text_source_or_protocol",
+      "functions": []
+    },
+    {
+      "citation": "E1",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/RUN_RECEIPT.json",
+      "bytes": 34056,
+      "sha256": "dfa57aebc8ebc8a0bef9772a9862ba15d7e2b1f6030479593578ac2a08e63fc9",
+      "git_blob_sha": "927db9f4d39e73824800459d43015f0345c7591a",
+      "coverage": "complete_json_parsed; command, inputs, statuses, counts and resources semantically inspected; not all repetitive source descriptor text"
+    },
+    {
+      "citation": "E2",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/QUALIFICATION.json",
+      "bytes": 1484160,
+      "sha256": "bbdfe9d56f70330d1ca3e42940f95f2aef4c32aad6a13325b6fc30723e1b4e0f",
+      "git_blob_sha": "4efd9d01ea1ad5f14692e7dbeca6cbe55bfeed0a",
+      "coverage": "complete_json_parsed; all four reports linked to standalone, all32 directions checked; speech paths/parameters/interventions inspected"
+    },
+    {
+      "citation": "E3",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/PARTIAL.jsonl",
+      "bytes": 849044,
+      "sha256": "2922fc0bf1b144a4bca2b851606ff796b88f533d29ccd3d3994671477e21e3f0",
+      "git_blob_sha": "f404232d093662003e1d7ddb7332a98495637edb",
+      "coverage": "all226 records structurally parsed; 16 selected speech complete endpoints fully linked, remaining events not all semantically audited"
+    },
+    {
+      "citation": "E4",
+      "path": "analysis/SAVED_SCALAR_REVIEW.json",
+      "bytes": 83425,
+      "sha256": "92441385ab9f1b3d930a22aae6e1dda102f474d9750525325ae34151d98b2778",
+      "git_blob_sha": "f769a76cf3af8a7f2bbe2a3c59ef022fed76d9ae",
+      "coverage": "complete generated metadata arithmetic report;299checks executed without project imports"
+    },
+    {
+      "citation": "E5",
+      "path": "analysis/SAVED_ENDPOINT_BINDINGS.json",
+      "bytes": 21837,
+      "sha256": "01f045434fa232333f659bf25b7b0c90fe96b6b160bb0b3248511383393d5812",
+      "git_blob_sha": "e4e0842391b803b83afa0cb3439597b07d8a48cc",
+      "coverage": "all16endpoint/8pair identity joins executed as metadata only"
+    },
+    {
+      "citation": "NEW:RUN_SAVED_DIAGNOSTIC.py",
+      "path": "source/RUN_SAVED_DIAGNOSTIC.py",
+      "bytes": 11141,
+      "sha256": "0dab1b35e8123ce3b92fce93f5064632d9453e2db876181e292adb41944fde73",
+      "git_blob_sha": "8700855a448e501085f30e409d6bfdce02100fac",
+      "coverage": "full_text_static_self_review_and_AST_only; no function import or call"
+    },
+    {
+      "citation": "NEW:renewal_partial.py",
+      "path": "source/renewal_partial.py",
+      "bytes": 3298,
+      "sha256": "ca87c7affc2c7ed888bcfde0f61e2173d3301bce1588061796215981f8fe8c8c",
+      "git_blob_sha": "922b092574f9db59a6b2541e1e0d1eb3493fcd7e",
+      "coverage": "full_text_static_self_review_and_AST_only; no function import or call"
+    },
+    {
+      "citation": "NEW:saved_difference_bounds.py",
+      "path": "source/saved_difference_bounds.py",
+      "bytes": 6037,
+      "sha256": "553e04a95397ee1dc1dc6f1ef7aabf7f3016f721e7726d487b1727b99606e21d",
+      "git_blob_sha": "4d4f52b811ad737b7dee2b3eb5d22ad832f9b523",
+      "coverage": "full_text_static_self_review_and_AST_only; no function import or call"
+    },
+    {
+      "citation": "NEW:verify_difference_bounds.py",
+      "path": "source/verify_difference_bounds.py",
+      "bytes": 6063,
+      "sha256": "4a9d5bb524bc8c3f9f7039cf5081f63e4825d55611bf9aad46299e96bc183fd6",
+      "git_blob_sha": "aba545f5a9e4d713ca249b37d233f9e52822bae1",
+      "coverage": "full_text_static_self_review_and_AST_only; no function import or call"
+    },
+    {
+      "citation": "MODE:speech.initial_only.QUALIFICATION.json",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/speech.initial_only.QUALIFICATION.json",
+      "bytes": 41955,
+      "sha256": "84206710c918d6aa2b1fbe12d4c72b833be4bb8d7a95e646fa26f2229268c053",
+      "git_blob_sha": "2fba5ff6989a921f92bfa526774895b1ff74a2a2",
+      "coverage": "complete_json_identity; full directional/gradient/gate fields used in299saved checks; no tensor decode"
+    },
+    {
+      "citation": "MODE:speech.initial_and_stream.QUALIFICATION.json",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/speech.initial_and_stream.QUALIFICATION.json",
+      "bytes": 41970,
+      "sha256": "3a5ab63420dfd1edec70d1bb5bb21d29e18fc5a367b68e6f132a9967dfe028ca",
+      "git_blob_sha": "aa1a9e2e6e503cef7d3186489e9f98064162ee3c",
+      "coverage": "complete_json_identity; full directional/gradient/gate fields used in299saved checks; no tensor decode"
+    },
+    {
+      "citation": "MODE:image.initial_only.QUALIFICATION.json",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/image.initial_only.QUALIFICATION.json",
+      "bytes": 40948,
+      "sha256": "7cfe19b116134db2a20c8b986482c40b98d4213dd78f08e88a340093b39ca507",
+      "git_blob_sha": "be6ffffa2fb114328178c6f5e0740f6a3e89d510",
+      "coverage": "complete_json_identity; full directional/gradient/gate fields used in299saved checks; no tensor decode"
+    },
+    {
+      "citation": "MODE:image.initial_and_stream.QUALIFICATION.json",
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/image.initial_and_stream.QUALIFICATION.json",
+      "bytes": 40924,
+      "sha256": "42a8a1c5285b5ffcc1762c99dbf23e9453fa910cec122174032a85c4b359587c",
+      "git_blob_sha": "8f110db5d5bb85b0718c68e19fbbdd2577acc506",
+      "coverage": "complete_json_identity; full directional/gradient/gate fields used in299saved checks; no tensor decode"
+    }
+  ],
+  "full_public_bytes_file_count": 136,
+  "full_public_bytes_total": 6115670,
+  "private_raw_readback_done": false,
+  "whole_repository_semantic_audit": false,
+  "new_model_calls": 0
+}

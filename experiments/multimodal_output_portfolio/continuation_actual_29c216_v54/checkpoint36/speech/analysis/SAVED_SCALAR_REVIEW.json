@@ -1,0 +1,2325 @@
+{
+  "schema": "speech.saved-scalar-independent-audit.v1",
+  "cutoff": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "checks": 299,
+  "saved_record_checks_passed": true,
+  "original_scientific_passed": false,
+  "original_weak_terminal_count": 8,
+  "model_or_project_imports": 0,
+  "new_forward_or_ad_or_root_calls": 0,
+  "new_private_tensor_decodes": 0,
+  "original_flags_modified": false,
+  "arithmetic_scope": "Existing binary64 scalar words, exact rational differences and ratios only",
+  "inputs": {
+    "image.initial_only.QUALIFICATION.json": {
+      "bytes": 40948,
+      "sha256": "7cfe19b116134db2a20c8b986482c40b98d4213dd78f08e88a340093b39ca507",
+      "git_blob_sha": "be6ffffa2fb114328178c6f5e0740f6a3e89d510"
+    },
+    "image.initial_and_stream.QUALIFICATION.json": {
+      "bytes": 40924,
+      "sha256": "42a8a1c5285b5ffcc1762c99dbf23e9453fa910cec122174032a85c4b359587c",
+      "git_blob_sha": "8f110db5d5bb85b0718c68e19fbbdd2577acc506"
+    },
+    "speech.initial_only.QUALIFICATION.json": {
+      "bytes": 41955,
+      "sha256": "84206710c918d6aa2b1fbe12d4c72b833be4bb8d7a95e646fa26f2229268c053",
+      "git_blob_sha": "2fba5ff6989a921f92bfa526774895b1ff74a2a2"
+    },
+    "speech.initial_and_stream.QUALIFICATION.json": {
+      "bytes": 41970,
+      "sha256": "3a5ab63420dfd1edec70d1bb5bb21d29e18fc5a367b68e6f132a9967dfe028ca",
+      "git_blob_sha": "aa1a9e2e6e503cef7d3186489e9f98064162ee3c"
+    }
+  },
+  "cases": {
+    "image.initial_only": {
+      "passed": true,
+      "terminal_resolution_passed": true,
+      "local_initializer_passed": true,
+      "chain_passed": true,
+      "interface_and_graph_passed": true
+    },
+    "image.initial_and_stream": {
+      "passed": true,
+      "terminal_resolution_passed": true,
+      "local_initializer_passed": true,
+      "chain_passed": true,
+      "interface_and_graph_passed": true
+    },
+    "speech.initial_only": {
+      "passed": false,
+      "terminal_resolution_passed": false,
+      "local_initializer_passed": true,
+      "chain_passed": true,
+      "interface_and_graph_passed": true
+    },
+    "speech.initial_and_stream": {
+      "passed": false,
+      "terminal_resolution_passed": false,
+      "local_initializer_passed": true,
+      "chain_passed": true,
+      "interface_and_graph_passed": true
+    }
+  },
+  "directions": [
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 6.357997782237943e-14,
+        "absolute_tolerance": 2.0012500221584002e-08,
+        "actual_pair_difference": 1.2207235222660984e-10,
+        "autodiff": -6.250110792000206e-08,
+        "finite_difference": -6.250104434002424e-08,
+        "minus": -0.34832399512573553,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.3483239952478079,
+        "relative_error": 1.0172616124462668e-06,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-549765",
+        "denominator": "4503599627370496",
+        "display": -1.2207235222660984e-10
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "75559126255534080",
+        "denominator": "4951760157141521",
+        "display": 15.25904402832623
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "5192388900927566807490887680",
+        "denominator": "7697457723879319308103963608199",
+        "display": 0.0006745589371435661
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021942484527821962,
+        "latent": 2.2107151998316818e-06,
+        "reconstruction": 2.9354453357180637e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.4408396351028863e-14,
+        "absolute_tolerance": 8.697432891375542e-08,
+        "actual_pair_difference": 6.540461807702513e-07,
+        "autodiff": 0.0003348716445687771,
+        "finite_difference": 0.0003348716445543687,
+        "minus": 0.5009334472201141,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009341012662949,
+        "relative_error": 4.302662403555526e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "368195267",
+        "denominator": "562949953421312",
+        "display": 6.540461807702513e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "368195267",
+        "denominator": "8",
+        "display": 46024408.375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "5192388900927566807490887680",
+        "denominator": "7697457723879319308103963608199",
+        "display": 0.0006745589371435661
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021942484527821962,
+        "latent": 2.2107151998316818e-06,
+        "reconstruction": 2.9354453357180637e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 5.01068598992366e-14,
+        "absolute_tolerance": 2.001250023160537e-08,
+        "actual_pair_difference": 3.051814356780369e-11,
+        "autodiff": -6.250110792000206e-08,
+        "finite_difference": -6.250115802686196e-08,
+        "minus": -0.34832399517151236,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.3483239952020305,
+        "relative_error": 8.016949042400383e-07,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-274883",
+        "denominator": "9007199254740992",
+        "display": -3.051814356780369e-11
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "18889815923621888",
+        "denominator": "4951760157141521",
+        "display": 3.8147679459754613
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "5192388900927566807490887680",
+        "denominator": "7697457723879319308103963608199",
+        "display": 0.0006745589371435661
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 5.4856211326739e-05,
+        "latent": 5.526787999886295e-07,
+        "reconstruction": 7.338613346657371e-08
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 2.417820717942609e-13,
+        "absolute_tolerance": 8.697432891375542e-08,
+        "actual_pair_difference": 1.6351154508154053e-07,
+        "autodiff": 0.0003348716445687771,
+        "finite_difference": 0.000334871644326995,
+        "minus": 0.5009336924876322,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009338559991773,
+        "relative_error": 7.220141678630628e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "1472781067",
+        "denominator": "9007199254740992",
+        "display": 1.6351154508154053e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "1472781067",
+        "denominator": "128",
+        "display": 11506102.0859375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "5192388900927566807490887680",
+        "denominator": "7697457723879319308103963608199",
+        "display": 0.0006745589371435661
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 5.4856211326739e-05,
+        "latent": 5.526787999886295e-07,
+        "reconstruction": 7.338613346657371e-08
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 4.0585159939457937e-14,
+        "absolute_tolerance": 2.0212435869729935e-08,
+        "actual_pair_difference": 2.0745689610635054e-09,
+        "autodiff": -1.0621793486496747e-06,
+        "finite_difference": -1.0621793080645148e-06,
+        "minus": -0.348323994149499,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.34832399622406796,
+        "relative_error": 3.82093287645377e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-2335757",
+        "denominator": "1125899906842624",
+        "display": -2.0745689610635054e-09
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "1284095990579593216",
+        "denominator": "4951760157141521",
+        "display": 259.3211201329382
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "2823757053539469007096035409920",
+        "denominator": "33116378499000202056966793278641",
+        "display": 0.08526768872462065
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008482768471014609,
+        "latent": 9.469387026279694e-06,
+        "reconstruction": 5.873619995710782e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.1722463277852313e-11,
+        "absolute_tolerance": 3.858673357077184e-06,
+        "actual_pair_difference": 3.748704447981144e-05,
+        "autodiff": 0.01919336678538592,
+        "finite_difference": 0.019193366773663456,
+        "minus": 0.5009150307195336,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009525177640134,
+        "relative_error": 6.107559663152975e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "337653279101",
+        "denominator": "9007199254740992",
+        "display": 3.748704447981144e-05
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "337653279101",
+        "denominator": "128",
+        "display": 2637916242.9765625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "2823757053539469007096035409920",
+        "denominator": "33116378499000202056966793278641",
+        "display": 0.08526768872462065
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008482768471014609,
+        "latent": 9.469387026279694e-06,
+        "reconstruction": 5.873619995710782e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 4.0585159939457937e-14,
+        "absolute_tolerance": 2.0212435869729935e-08,
+        "actual_pair_difference": 5.186422402658764e-10,
+        "autodiff": -1.0621793486496747e-06,
+        "finite_difference": -1.0621793080645148e-06,
+        "minus": -0.34832399492745103,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.34832399544609327,
+        "relative_error": 3.82093287645377e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-2335757",
+        "denominator": "4503599627370496",
+        "display": -5.186422402658764e-10
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "321023997644898304",
+        "denominator": "4951760157141521",
+        "display": 64.83028003323454
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "2823757053539469007096035409920",
+        "denominator": "33116378499000202056966793278641",
+        "display": 0.08526768872462065
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021206921189610104,
+        "latent": 2.3673467584106286e-06,
+        "reconstruction": 1.4684050011926843e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 8.653702754379822e-13,
+        "absolute_tolerance": 3.858673357077184e-06,
+        "actual_pair_difference": 9.371761125254174e-06,
+        "autodiff": 0.01919336678538592,
+        "finite_difference": 0.01919336678452055,
+        "minus": 0.5009290883627527,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.500938460123878,
+        "relative_error": 4.508694514694975e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "84413319823",
+        "denominator": "9007199254740992",
+        "display": 9.371761125254174e-06
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "84413319823",
+        "denominator": "128",
+        "display": 659479061.1171875
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "2823757053539469007096035409920",
+        "denominator": "33116378499000202056966793278641",
+        "display": 0.08526768872462065
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021206921189610104,
+        "latent": 2.3673467584106286e-06,
+        "reconstruction": 1.4684050011926843e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 3.773629718202434e-14,
+        "absolute_tolerance": 2.0210396406872224e-08,
+        "actual_pair_difference": 2.0546523371578473e-09,
+        "autodiff": 1.051982034361115e-06,
+        "finite_difference": 1.0519819966248178e-06,
+        "minus": -0.2939702097244028,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.29397020766975046,
+        "relative_error": 3.5871617527139783e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "18506663",
+        "denominator": "9007199254740992",
+        "display": 2.0546523371578473e-09
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "1271768197489491968",
+        "denominator": "4951760157141521",
+        "display": 256.8315421447309
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1365550753062073654294085632",
+        "denominator": "574013555010359964143315399257",
+        "display": 0.002378952101640575
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021942484527821962,
+        "latent": 2.44134976732571e-06,
+        "reconstruction": 1.8396046669975767e-06
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.4408396351028863e-14,
+        "absolute_tolerance": 8.697432891375542e-08,
+        "actual_pair_difference": 6.540461807702513e-07,
+        "autodiff": 0.0003348716445687771,
+        "finite_difference": 0.0003348716445543687,
+        "minus": 0.5009334472201141,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009341012662949,
+        "relative_error": 4.302662403555526e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "368195267",
+        "denominator": "562949953421312",
+        "display": 6.540461807702513e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "368195267",
+        "denominator": "8",
+        "display": 46024408.375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1365550753062073654294085632",
+        "denominator": "574013555010359964143315399257",
+        "display": 0.002378952101640575
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021942484527821962,
+        "latent": 2.44134976732571e-06,
+        "reconstruction": 1.8396046669975767e-06
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 1.9107121678783672e-14,
+        "absolute_tolerance": 2.0210396410693646e-08,
+        "actual_pair_difference": 5.136631120450375e-10,
+        "autodiff": 1.051982034361115e-06,
+        "finite_difference": 1.0519820534682367e-06,
+        "minus": -0.2939702089539119,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.2939702084402488,
+        "relative_error": 1.816297304292424e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "2313333",
+        "denominator": "4503599627370496",
+        "display": 5.136631120450375e-10
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "317942066552242176",
+        "denominator": "4951760157141521",
+        "display": 64.20788900562968
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1365550753062073654294085632",
+        "denominator": "574013555010359964143315399257",
+        "display": 0.002378952101640575
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 5.4856211326739e-05,
+        "latent": 6.103374422124951e-07,
+        "reconstruction": 4.5990116663413437e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 2.417820717942609e-13,
+        "absolute_tolerance": 8.697432891375542e-08,
+        "actual_pair_difference": 1.6351154508154053e-07,
+        "autodiff": 0.0003348716445687771,
+        "finite_difference": 0.000334871644326995,
+        "minus": 0.5009336924876322,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009338559991773,
+        "relative_error": 7.220141678630628e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "1472781067",
+        "denominator": "9007199254740992",
+        "display": 1.6351154508154053e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "1472781067",
+        "denominator": "128",
+        "display": 11506102.0859375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1365550753062073654294085632",
+        "denominator": "574013555010359964143315399257",
+        "display": 0.002378952101640575
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 5.4856211326739e-05,
+        "latent": 6.103374422124951e-07,
+        "reconstruction": 4.5990116663413437e-07
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 3.1099622304356844e-14,
+        "absolute_tolerance": 2.056953821285788e-08,
+        "actual_pair_difference": 5.56189660994022e-09,
+        "autodiff": -2.8476910331897704e-06,
+        "finite_difference": -2.8476910642893927e-06,
+        "minus": -0.293970205916133,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.2939702114780296,
+        "relative_error": 1.0920995853220259e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-50097111",
+        "denominator": "9007199254740992",
+        "display": -5.56189660994022e-09
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "3442647253905309696",
+        "denominator": "4951760157141521",
+        "display": 695.2370762425276
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1892615322330757405765120557056",
+        "denominator": "43726147833130073246368098527031",
+        "display": 0.04328337656345698
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008482768471014609,
+        "latent": 1.348018150234416e-05,
+        "reconstruction": 1.6192511915919895e-05
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.1722463277852313e-11,
+        "absolute_tolerance": 3.858673357077184e-06,
+        "actual_pair_difference": 3.748704447981144e-05,
+        "autodiff": 0.01919336678538592,
+        "finite_difference": 0.019193366773663456,
+        "minus": 0.5009150307195336,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.5009525177640134,
+        "relative_error": 6.107559663152975e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "337653279101",
+        "denominator": "9007199254740992",
+        "display": 3.748704447981144e-05
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "337653279101",
+        "denominator": "128",
+        "display": 2637916242.9765625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1892615322330757405765120557056",
+        "denominator": "43726147833130073246368098527031",
+        "display": 0.04328337656345698
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008482768471014609,
+        "latent": 1.348018150234416e-05,
+        "reconstruction": 1.6192511915919895e-05
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 1.394306342780672e-13,
+        "absolute_tolerance": 2.0569538206637956e-08,
+        "actual_pair_difference": 1.3904740692183282e-09,
+        "autodiff": -2.8476910331897704e-06,
+        "finite_difference": -2.847690893759136e-06,
+        "minus": -0.2939702080018436,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": true,
+        "plus": -0.29397020939231766,
+        "relative_error": 4.896269737587629e-08,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-12524277",
+        "denominator": "9007199254740992",
+        "display": -1.3904740692183282e-09
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "860661761936719872",
+        "denominator": "4951760157141521",
+        "display": 173.80925865229102
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1892615322330757405765120557056",
+        "denominator": "43726147833130073246368098527031",
+        "display": 0.04328337656345698
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021206921189610104,
+        "latent": 3.3700453791221035e-06,
+        "reconstruction": 4.048127982762666e-06
+      }
+    },
+    {
+      "kind": "image",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 8.653702754379822e-13,
+        "absolute_tolerance": 3.858673357077184e-06,
+        "actual_pair_difference": 9.371761125254174e-06,
+        "autodiff": 0.01919336678538592,
+        "finite_difference": 0.01919336678452055,
+        "minus": 0.5009290883627527,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.500938460123878,
+        "relative_error": 4.508694514694975e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "84413319823",
+        "denominator": "9007199254740992",
+        "display": 9.371761125254174e-06
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "84413319823",
+        "denominator": "128",
+        "display": 659479061.1171875
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1892615322330757405765120557056",
+        "denominator": "43726147833130073246368098527031",
+        "display": 0.04328337656345698
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021206921189610104,
+        "latent": 3.3700453791221035e-06,
+        "reconstruction": 4.048127982762666e-06
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 6.75141569763645e-14,
+        "absolute_tolerance": 2.000000659952093e-08,
+        "actual_pair_difference": 6.444844657949034e-14,
+        "autodiff": -3.293009049172269e-11,
+        "finite_difference": -3.299760464869905e-11,
+        "minus": -0.24808122240161556,
+        "numerical_agreement": false,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.24808122240168,
+        "relative_error": 0.0020460320588460133,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-1161",
+        "denominator": "18014398509481984",
+        "display": -6.444844657949034e-14
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "39891656245248",
+        "denominator": "4951760157141521",
+        "display": 0.008056055822436292
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "44822116541776346690053210112",
+        "denominator": "23932253968426552653796134883893",
+        "display": 0.0018728748491850982
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 6.0494817980802206e-05,
+        "latent": 1.6754577065330107e-09,
+        "reconstruction": 6.441988924066103e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.8637936788530596e-14,
+        "absolute_tolerance": 4.413533520470858e-08,
+        "actual_pair_difference": 2.3569663282207998e-07,
+        "autodiff": 0.00012067667602354288,
+        "finite_difference": 0.00012067667600490495,
+        "minus": 0.49990408719257684,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990432288920966,
+        "relative_error": 1.544452283794634e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "4245933071",
+        "denominator": "18014398509481984",
+        "display": 2.3569663282207998e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "4245933071",
+        "denominator": "256",
+        "display": 16585676.05859375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "44822116541776346690053210112",
+        "denominator": "23932253968426552653796134883893",
+        "display": 0.0018728748491850982
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 6.0494817980802206e-05,
+        "latent": 1.6754577065330107e-09,
+        "reconstruction": 6.441988924066103e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 7.459439017565554e-14,
+        "absolute_tolerance": 2.00000065860181e-08,
+        "actual_pair_difference": 1.6042722705833512e-14,
+        "autodiff": -3.293009049172269e-11,
+        "finite_difference": -3.285549610154703e-11,
+        "minus": -0.2480812224016397,
+        "numerical_agreement": false,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.24808122240165575,
+        "relative_error": 0.002265234897985039,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-289",
+        "denominator": "18014398509481984",
+        "display": -1.6042722705833512e-14
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "9929964388352",
+        "denominator": "4951760157141521",
+        "display": 0.002005340338229189
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "44822116541776346690053210112",
+        "denominator": "23932253968426552653796134883893",
+        "display": 0.0018728748491850982
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 1.5123704495372254e-05,
+        "latent": 4.1886422811880777e-10,
+        "reconstruction": 1.6104962216669301e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 9.783772641873412e-15,
+        "absolute_tolerance": 4.4135335206665334e-08,
+        "actual_pair_difference": 5.892415821939778e-08,
+        "autodiff": 0.00012067667602354288,
+        "finite_difference": 0.00012067667603332666,
+        "minus": 0.49990417557881195,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990423450297017,
+        "relative_error": 8.107426358985458e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "265370817",
+        "denominator": "4503599627370496",
+        "display": 5.892415821939778e-08
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "265370817",
+        "denominator": "64",
+        "display": 4146419.015625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "44822116541776346690053210112",
+        "denominator": "23932253968426552653796134883893",
+        "display": 0.0018728748491850982
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 1.5123704495372254e-05,
+        "latent": 4.1886422811880777e-10,
+        "reconstruction": 1.6104962216669301e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.2797178849955541e-14,
+        "absolute_tolerance": 2.0000018232243864e-08,
+        "actual_pair_difference": 1.7802426199864385e-13,
+        "autodiff": -9.116121932215561e-11,
+        "finite_difference": -9.114842214330565e-11,
+        "minus": -0.24808122240155878,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.2480812224017368,
+        "relative_error": 0.00014037963670419386,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-3207",
+        "denominator": "18014398509481984",
+        "display": -1.7802426199864385e-13
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "110191680946176",
+        "denominator": "4951760157141521",
+        "display": 0.02225303274983048
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "496328887717470392815630417920",
+        "denominator": "31411530881765303898773609965009",
+        "display": 0.01580084999950111
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008542201578643736,
+        "latent": 5.9356464887962586e-08,
+        "reconstruction": 2.263326982422267e-07
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.2038377239509401e-11,
+        "absolute_tolerance": 3.885758786989561e-06,
+        "actual_pair_difference": 3.775155063068247e-05,
+        "autodiff": 0.019328793934947804,
+        "finite_difference": 0.019328793922909426,
+        "minus": 0.4998853292657539,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.4999230808163846,
+        "relative_error": 6.228209209547823e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "170017869353",
+        "denominator": "4503599627370496",
+        "display": 3.775155063068247e-05
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "170017869353",
+        "denominator": "64",
+        "display": 2656529208.640625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "496328887717470392815630417920",
+        "denominator": "31411530881765303898773609965009",
+        "display": 0.01580084999950111
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008542201578643736,
+        "latent": 5.9356464887962586e-08,
+        "reconstruction": 2.263326982422267e-07
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 1.5624530580448466e-14,
+        "absolute_tolerance": 2.000001823536877e-08,
+        "actual_pair_difference": 4.451994328746878e-14,
+        "autodiff": -9.116121932215561e-11,
+        "finite_difference": -9.117684385273606e-11,
+        "minus": -0.24808122240162556,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.24808122240167008,
+        "relative_error": 0.00017136511772313998,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-401",
+        "denominator": "9007199254740992",
+        "display": -4.451994328746878e-14
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "27556510171136",
+        "denominator": "4951760157141521",
+        "display": 0.005564992910933597
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "496328887717470392815630417920",
+        "denominator": "31411530881765303898773609965009",
+        "display": 0.01580084999950111
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021355503959027798,
+        "latent": 1.4839116243436614e-08,
+        "reconstruction": 5.6583174189077474e-08
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_only",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 7.833803050694144e-13,
+        "absolute_tolerance": 3.885758786989561e-06,
+        "actual_pair_difference": 9.437887663166222e-06,
+        "autodiff": 0.019328793934947804,
+        "finite_difference": 0.019328793934164423,
+        "minus": 0.49989948609707047,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990892398473363,
+        "relative_error": 4.052918706184809e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "42504467363",
+        "denominator": "4503599627370496",
+        "display": 9.437887663166222e-06
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "42504467363",
+        "denominator": "64",
+        "display": 664132302.546875
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "496328887717470392815630417920",
+        "denominator": "31411530881765303898773609965009",
+        "display": 0.01580084999950111
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021355503959027798,
+        "latent": 1.4839116243436614e-08,
+        "reconstruction": 5.6583174189077474e-08
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 2.276955115792811e-14,
+        "absolute_tolerance": 2.0000001392663762e-08,
+        "actual_pair_difference": 1.3600232051658168e-14,
+        "autodiff": -6.940549259291054e-12,
+        "finite_difference": -6.963318810448982e-12,
+        "minus": -0.2480796511482105,
+        "numerical_agreement": false,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.2480796511482241,
+        "relative_error": 0.0032699280009642374,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "-245",
+        "denominator": "18014398509481984",
+        "display": -1.3600232051658168e-14
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "8418135900160",
+        "denominator": "4951760157141521",
+        "display": 0.001700029006457271
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1049665124303522671179595776",
+        "denominator": "631617534357203959055961742595",
+        "display": 0.0016618682465358802
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 6.0494817980802206e-05,
+        "latent": 8.440089743277455e-10,
+        "reconstruction": 3.0560144105928772e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.8637936788530596e-14,
+        "absolute_tolerance": 4.413533520470858e-08,
+        "actual_pair_difference": 2.3569663282207998e-07,
+        "autodiff": 0.00012067667602354288,
+        "finite_difference": 0.00012067667600490495,
+        "minus": 0.49990408719257684,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990432288920966,
+        "relative_error": 1.544452283794634e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "4245933071",
+        "denominator": "18014398509481984",
+        "display": 2.3569663282207998e-07
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "4245933071",
+        "denominator": "256",
+        "display": 16585676.05859375
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1049665124303522671179595776",
+        "denominator": "631617534357203959055961742595",
+        "display": 0.0016618682465358802
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 6.0494817980802206e-05,
+        "latent": 8.440089743277455e-10,
+        "reconstruction": 3.0560144105928772e-09
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 1.0803467944914013e-13,
+        "absolute_tolerance": 2.000000140971679e-08,
+        "actual_pair_difference": 3.4416913763379853e-15,
+        "autodiff": -6.940549259291054e-12,
+        "finite_difference": -7.048583938740194e-12,
+        "minus": -0.24807965114821562,
+        "numerical_agreement": false,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.24807965114821906,
+        "relative_error": 0.0153271466138558,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "-31",
+        "denominator": "9007199254740992",
+        "display": -3.4416913763379853e-15
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "2130303778816",
+        "denominator": "4951760157141521",
+        "display": 0.00043021142204224816
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1049665124303522671179595776",
+        "denominator": "631617534357203959055961742595",
+        "display": 0.0016618682465358802
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 1.5123704495372254e-05,
+        "latent": 2.110021921407107e-10,
+        "reconstruction": 7.640030110157606e-10
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.weight",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 9.783772641873412e-15,
+        "absolute_tolerance": 4.4135335206665334e-08,
+        "actual_pair_difference": 5.892415821939778e-08,
+        "autodiff": 0.00012067667602354288,
+        "finite_difference": 0.00012067667603332666,
+        "minus": 0.49990417557881195,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990423450297017,
+        "relative_error": 8.107426358985458e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "265370817",
+        "denominator": "4503599627370496",
+        "display": 5.892415821939778e-08
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "265370817",
+        "denominator": "64",
+        "display": 4146419.015625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "1049665124303522671179595776",
+        "denominator": "631617534357203959055961742595",
+        "display": 0.0016618682465358802
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 1.5123704495372254e-05,
+        "latent": 2.110021921407107e-10,
+        "reconstruction": 7.640030110157606e-10
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.342096865240007e-16,
+        "absolute_tolerance": 2.000001057856025e-08,
+        "actual_pair_difference": 1.0330625244137082e-13,
+        "autodiff": 5.2892667040295334e-11,
+        "finite_difference": 5.289280124998186e-11,
+        "minus": -0.24807965114826902,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.24807965114816571,
+        "relative_error": 2.5373904076227527e-06,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "1861",
+        "denominator": "18014398509481984",
+        "display": 1.0330625244137082e-13
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "1208925819614629174706176",
+        "display": 4.096e-09
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "63943473102848",
+        "denominator": "4951760157141521",
+        "display": 0.012913281555171352
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "575950141863449761564434890752",
+        "denominator": "15918072496597315122660203901689",
+        "display": 0.036182153460261365
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008542201578643736,
+        "latent": 2.939163478385355e-08,
+        "reconstruction": 1.1138001468912502e-07
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/1024",
+      "saved": {
+        "absolute_error": 1.2038377239509401e-11,
+        "absolute_tolerance": 3.885758786989561e-06,
+        "actual_pair_difference": 3.775155063068247e-05,
+        "autodiff": 0.019328793934947804,
+        "finite_difference": 0.019328793922909426,
+        "minus": 0.4998853292657539,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.4999230808163846,
+        "relative_error": 6.228209209547823e-10,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.0009765625,
+        "step_hex": "0x1.0000000000000p-10"
+      },
+      "exact_pair_difference": {
+        "numerator": "170017869353",
+        "denominator": "4503599627370496",
+        "display": 3.775155063068247e-05
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "137438953472",
+        "display": 7.275957614183426e-12
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "170017869353",
+        "denominator": "64",
+        "display": 2656529208.640625
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "575950141863449761564434890752",
+        "denominator": "15918072496597315122660203901689",
+        "display": 0.036182153460261365
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.0008542201578643736,
+        "latent": 2.939163478385355e-08,
+        "reconstruction": 1.1138001468912502e-07
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "terminal",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 2.8287499743880007e-14,
+        "absolute_tolerance": 2.000001057853341e-08,
+        "actual_pair_difference": 2.581268532253489e-14,
+        "autodiff": 5.2892667040295334e-11,
+        "finite_difference": 5.2864379540551454e-11,
+        "minus": -0.24807965114823022,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 8e-12,
+        "passed": false,
+        "plus": -0.2480796511482044,
+        "relative_error": 0.0005348094797777862,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": false,
+        "status": "WEAK_SIGNAL_UNRESOLVED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "465",
+        "denominator": "18014398509481984",
+        "display": 2.581268532253489e-14
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "4951760157141521",
+        "denominator": "302231454903657293676544",
+        "display": 1.6384e-08
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "15977278341120",
+        "denominator": "4951760157141521",
+        "display": 0.003226585665316861
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "575950141863449761564434890752",
+        "denominator": "15918072496597315122660203901689",
+        "display": 0.036182153460261365
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021355503959027798,
+        "latent": 7.347908590015194e-09,
+        "reconstruction": 2.784500328075524e-08
+      }
+    },
+    {
+      "kind": "speech",
+      "mode": "initial_and_stream",
+      "parameter": "head.bias",
+      "role": "initial",
+      "step": "1/4096",
+      "saved": {
+        "absolute_error": 7.833803050694144e-13,
+        "absolute_tolerance": 3.885758786989561e-06,
+        "actual_pair_difference": 9.437887663166222e-06,
+        "autodiff": 0.019328793934947804,
+        "finite_difference": 0.019328793934164423,
+        "minus": 0.49989948609707047,
+        "numerical_agreement": true,
+        "pair_resolution_floor": 1.4210854715202004e-14,
+        "passed": true,
+        "plus": 0.49990892398473363,
+        "relative_error": 4.052918706184809e-11,
+        "relative_limit": 0.002,
+        "resolution_is_declared_diagnostic_not_rigorous_forward_error_bound": true,
+        "resolved_signal": true,
+        "status": "RESOLVED_AND_AGREED",
+        "step": 0.000244140625,
+        "step_hex": "0x1.0000000000000p-12"
+      },
+      "exact_pair_difference": {
+        "numerator": "42504467363",
+        "denominator": "4503599627370496",
+        "display": 9.437887663166222e-06
+      },
+      "derivative_equivalent_floor": {
+        "numerator": "1",
+        "denominator": "34359738368",
+        "display": 2.9103830456733704e-11
+      },
+      "pair_signal_fraction_of_floor": {
+        "numerator": "42504467363",
+        "denominator": "64",
+        "display": 664132302.546875
+      },
+      "saved_direction_projection_ratio": {
+        "numerator": "575950141863449761564434890752",
+        "denominator": "15918072496597315122660203901689",
+        "display": 0.036182153460261365
+      },
+      "norm_summary_not_rigorous_angle_bound": true,
+      "private_tensor_perturbation_l2_report": {
+        "initial_flat": 0.00021355503959027798,
+        "latent": 7.347908590015194e-09,
+        "reconstruction": 2.784500328075524e-08
+      }
+    }
+  ],
+  "path_summaries": {
+    "image.initial_only": {
+      "base": {
+        "continuation": [
+          -0.30124655987628235,
+          -0.3969802076902803,
+          -0.31026357557900097,
+          -0.4109929164217283
+        ],
+        "local_initial_readout": 0.5009337742434181,
+        "utility": -0.3483239951867714
+      },
+      "terminal_path_l2": {
+        "continuation": 0.4910081050353032,
+        "final_state_0": 0.002115078973988113,
+        "final_state_1": 0.0018768711536347028,
+        "final_state_2": 0.0018261601748944774,
+        "final_state_3": 0.0019301147698829672,
+        "generation_encoded": 0.0026752829601617485,
+        "initial_embedding": 4.682937466116153e-06,
+        "initial_flat_state": 3.89615031851945e-05,
+        "initial_logits": 8.48466732765169e-06,
+        "initial_ordered_context": 4.682937466116153e-06,
+        "initial_state_0_0": 3.595115811155372e-05,
+        "initial_state_0_1": 1.4886762438453358e-05,
+        "initial_state_1_0": 4.3759082123605215e-07,
+        "initial_state_1_1": 1.9250400676895606e-06,
+        "input": 2.724671337989512e-06,
+        "latent": 0.0038802588061679186,
+        "reconstruction": 0.011384075382690088
+      },
+      "terminal_parameter_l2": {
+        "head.bias": 1.245699707048557e-05,
+        "head.weight": 9.265477703796277e-05,
+        "model.decoder.0.bias": 0.0020225294119815187,
+        "model.decoder.0.weight": 0.01493372802000248,
+        "model.decoder.2.bias": 0.0027423601978276016,
+        "model.decoder.2.weight": 0.020499092868165467,
+        "model.stem.blocks.0.drive.bias": 0.0013086783325318737,
+        "model.stem.blocks.0.drive.weight": 0.00740278801689694,
+        "model.stem.blocks.0.gate.bias": 0.0002774444893787137,
+        "model.stem.blocks.0.gate.weight": 0.0015694175491950458,
+        "model.stem.blocks.0.out.bias": 0.0015403415102296667,
+        "model.stem.blocks.0.out.weight": 0.005846323763240453,
+        "model.stem.blocks.0.time.bias": 5.6539194787862965e-05,
+        "model.stem.blocks.0.time.weight": 0.0003198247141838424,
+        "model.stem.blocks.1.drive.bias": 0.0008434472906154773,
+        "model.stem.blocks.1.drive.weight": 0.0047704571643372,
+        "model.stem.blocks.1.time.bias": 6.265015780432743e-06,
+        "model.stem.blocks.1.time.weight": 3.447861313536735e-05,
+        "model.stem.input_projection.bias": 0.010276108719697677,
+        "model.stem.input_projection.weight": 1.6599111119693198e-05
+      },
+      "local_path_l2": {
+        "embedding": 0.005525048720239417,
+        "flat_state": 0.04419417382415922,
+        "head.bias": 0.01919388467745226,
+        "head.weight": 0.13858315000334898,
+        "input": 0.00321225349651012,
+        "logits": 0.009597156980375223,
+        "ordered_context": 0.005525048720239417
+      },
+      "initial_to_latent_ad_norm_ratio": {
+        "numerator": "1437425755968605",
+        "denominator": "143156282274274704",
+        "display": 0.010040954774269879
+      },
+      "initializer_rms_sigmoid_derivative_ratio_to_7_over_32": {
+        "numerator": "4023552242095384",
+        "denominator": "4053032882516401",
+        "display": 0.9927262765253675
+      },
+      "saved_alpha": [
+        0.24418618276699128,
+        0.24653358356550872,
+        0.24440728109912555,
+        0.24687717690407554
+      ],
+      "interventions": [
+        {
+          "criterion": "initializer responds; terminal response may be weak or zero",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.4850346975265967,
+            "max_abs": 0.10188654731074187,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.004610364708892779,
+            "max_abs": 0.0017251724880762431,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "row_reverse",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.00037502105310998946,
+            "max_abs": 3.6001264387963694e-05,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              28,
+              28
+            ]
+          },
+          "utility_difference": -3.011902405258837e-07
+        }
+      ],
+      "these_ratios_are_not_jacobian_operator_norms": true
+    },
+    "image.initial_and_stream": {
+      "base": {
+        "continuation": [
+          -0.2875481370651449,
+          -0.2994960379551506,
+          -0.29695803365892925,
+          -0.3145254756167429
+        ],
+        "local_initial_readout": 0.5009337742434181,
+        "utility": -0.29397020869708057
+      },
+      "terminal_path_l2": {
+        "continuation": 0.49088399066572946,
+        "final_state_0": 0.0036865057550696167,
+        "final_state_1": 0.003510797671575013,
+        "final_state_2": 0.0031847558575604216,
+        "final_state_3": 0.0036806830982981605,
+        "generation_encoded": 0.008798174270231867,
+        "initial_embedding": 3.6804031984984054e-05,
+        "initial_flat_state": 0.0002832464514461865,
+        "initial_logits": 6.157318564596869e-05,
+        "initial_ordered_context": 3.6804031984984054e-05,
+        "initial_state_0_0": 0.00027681268318750205,
+        "initial_state_0_1": 5.468663648953228e-05,
+        "initial_state_1_0": 1.6396460937130255e-05,
+        "initial_state_1_1": 1.8542344554867503e-05,
+        "input": 0.007038236136798968,
+        "latent": 0.007043161429021849,
+        "reconstruction": 0.007812920547425446
+      },
+      "terminal_parameter_l2": {
+        "head.bias": 6.579179489416271e-05,
+        "head.weight": 0.0004422039576314502,
+        "model.decoder.0.bias": 0.0021001152884215055,
+        "model.decoder.0.weight": 0.010534043502094149,
+        "model.decoder.2.bias": 0.0018787696134706237,
+        "model.decoder.2.weight": 0.011201648857043235,
+        "model.stem.blocks.0.drive.bias": 0.004524066445234525,
+        "model.stem.blocks.0.drive.weight": 0.022230790533085663,
+        "model.stem.blocks.0.gate.bias": 0.000717444800044453,
+        "model.stem.blocks.0.gate.weight": 0.0033549931068313408,
+        "model.stem.blocks.0.out.bias": 0.004862086827546173,
+        "model.stem.blocks.0.out.weight": 0.010232536062183922,
+        "model.stem.blocks.0.time.bias": 0.00023609856988442417,
+        "model.stem.blocks.0.time.weight": 0.0022320572890304207,
+        "model.stem.blocks.1.drive.bias": 0.0016734063628630357,
+        "model.stem.blocks.1.drive.weight": 0.007499314554079963,
+        "model.stem.blocks.1.time.bias": 0.00013968009746570452,
+        "model.stem.blocks.1.time.weight": 0.0009876450742769725,
+        "model.stem.input_projection.bias": 0.0283222615967208,
+        "model.stem.input_projection.weight": 0.048708518183476573
+      },
+      "local_path_l2": {
+        "embedding": 0.005525048720239417,
+        "flat_state": 0.04419417382415922,
+        "head.bias": 0.01919388467745226,
+        "head.weight": 0.13858315000334898,
+        "input": 0.00321225349651012,
+        "logits": 0.009597156980375223,
+        "ordered_context": 0.005525048720239417
+      },
+      "initial_to_latent_ad_norm_ratio": {
+        "numerator": "1741658266538067",
+        "denominator": "43307798783662832",
+        "display": 0.04021581136548273
+      },
+      "initializer_rms_sigmoid_derivative_ratio_to_7_over_32": {
+        "numerator": "4023552242095384",
+        "denominator": "4053032882516401",
+        "display": 0.9927262765253675
+      },
+      "saved_alpha": [
+        0.24514530752643818,
+        0.24543854530709297,
+        0.24537625497224938,
+        0.2458074133605651
+      ],
+      "interventions": [
+        {
+          "criterion": "initializer responds; terminal response may be weak or zero",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.4850346975265967,
+            "max_abs": 0.10188654731074187,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 2.649288074389358,
+            "max_abs": 0.3604078924979066,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "row_reverse",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 5.36402225311857,
+            "max_abs": 0.37925278582324506,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              28,
+              28
+            ]
+          },
+          "utility_difference": -0.004186922431269613
+        }
+      ],
+      "these_ratios_are_not_jacobian_operator_norms": true
+    },
+    "speech.initial_only": {
+      "base": {
+        "continuation": [
+          -0.25250822906648207,
+          -0.2559384750587919,
+          -0.25163352702279607,
+          -0.25148127433916273
+        ],
+        "local_initial_readout": 0.4999042050408909,
+        "utility": -0.24808122240164776
+      },
+      "terminal_path_l2": {
+        "continuation": 0.4907809677292658,
+        "final_state_0": 0.00020364196170635256,
+        "final_state_1": 0.0002229708176074455,
+        "final_state_2": 0.0002044258764174196,
+        "final_state_3": 0.00023627098816058432,
+        "generation_encoded": 0.0004526528142443149,
+        "initial_embedding": 2.615518781830925e-09,
+        "initial_flat_state": 2.335346209648478e-08,
+        "initial_logits": 5.108084760629489e-09,
+        "initial_ordered_context": 2.935913430708854e-09,
+        "initial_state_0_0": 7.669696610379065e-09,
+        "initial_state_0_1": 2.1878608980582138e-08,
+        "initial_state_1_0": 1.1392710891413835e-09,
+        "initial_state_1_1": 2.5668027304272043e-09,
+        "input": 1.400108869693411e-09,
+        "latent": 0.00043451116541183766,
+        "reconstruction": 0.0006402958915757636
+      },
+      "terminal_parameter_l2": {
+        "head.bias": 5.76938704721796e-09,
+        "head.weight": 1.7582643338956127e-08,
+        "model.decoder.0.bias": 0.0003965498794998352,
+        "model.decoder.0.weight": 0.0016947066037316183,
+        "model.decoder.2.bias": 0.0006387411393897945,
+        "model.decoder.2.weight": 0.00038013034004462127,
+        "model.stem.blocks.0.drive.bias": 0.00013367607754814637,
+        "model.stem.blocks.0.drive.weight": 0.000756091539943056,
+        "model.stem.blocks.0.gate.bias": 1.5241593439651202e-05,
+        "model.stem.blocks.0.gate.weight": 8.620869243280436e-05,
+        "model.stem.blocks.0.out.bias": 0.0001598922251417693,
+        "model.stem.blocks.0.out.weight": 0.0004302592849886632,
+        "model.stem.blocks.0.time.bias": 5.854402524859223e-08,
+        "model.stem.blocks.0.time.weight": 3.3113361056491475e-07,
+        "model.stem.blocks.1.drive.bias": 0.00011081916253875722,
+        "model.stem.blocks.1.drive.weight": 0.0006268845107795897,
+        "model.stem.blocks.1.time.bias": 4.172761694657559e-09,
+        "model.stem.blocks.1.time.weight": 2.345116706641167e-08,
+        "model.stem.input_projection.bias": 0.001212876462955199,
+        "model.stem.input_projection.weight": 2.1523144625913567e-09
+      },
+      "local_path_l2": {
+        "embedding": 0.005119279830237387,
+        "flat_state": 0.04419417382415922,
+        "head.bias": 0.01932879504378947,
+        "head.weight": 0.05100124114829637,
+        "input": 0.002761208259881494,
+        "logits": 0.009664397866027815,
+        "ordered_context": 0.005549152660088295
+      },
+      "initial_to_latent_ad_norm_ratio": {
+        "numerator": "1176358471076335",
+        "denominator": "21887156949050564608",
+        "display": 5.374651782388593e-05
+      },
+      "initializer_rms_sigmoid_derivative_ratio_to_7_over_32": {
+        "numerator": "44569168515279960",
+        "denominator": "44583361707680411",
+        "display": 0.9996816482235343
+      },
+      "saved_alpha": [
+        0.24538110236055888,
+        0.24546527719476666,
+        0.24535963804001934,
+        0.24535590191018164
+      ],
+      "interventions": [
+        {
+          "criterion": "initializer responds; terminal response may be weak or zero",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.1739031114697703,
+            "max_abs": 0.031149066952281257,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 1.001367607721349e-05,
+            "max_abs": 7.5532520279475435e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "valid_sign_flip",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 3.7896327502174364e-05,
+            "max_abs": 1.7028039483776153e-06,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              4096
+            ]
+          },
+          "utility_difference": 4.022066013575909e-11
+        },
+        {
+          "criterion": "all readout/initial/scalar bytes identical",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "padding_only",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              4096
+            ]
+          },
+          "utility_difference": 0.0
+        }
+      ],
+      "these_ratios_are_not_jacobian_operator_norms": true
+    },
+    "speech.initial_and_stream": {
+      "base": {
+        "continuation": [
+          -0.2525078270942091,
+          -0.2559349756336546,
+          -0.2516334237370442,
+          -0.2514788766482442
+        ],
+        "local_initial_readout": 0.4999042050408909,
+        "utility": -0.24807965114821734
+      },
+      "terminal_path_l2": {
+        "continuation": 0.49078096415974826,
+        "final_state_0": 0.00020138561776368726,
+        "final_state_1": 0.00022100660373722337,
+        "final_state_2": 0.00019415492040519042,
+        "final_state_3": 0.00023995434806767886,
+        "generation_encoded": 0.00043150671190315287,
+        "initial_embedding": 6.986473381839216e-10,
+        "initial_flat_state": 6.2859610405402525e-09,
+        "initial_logits": 1.3747721867210594e-09,
+        "initial_ordered_context": 7.84642710908077e-10,
+        "initial_state_0_0": 3.3104163220189617e-09,
+        "initial_state_0_1": 4.750612368731782e-09,
+        "initial_state_1_0": 1.2787578972987662e-09,
+        "initial_state_1_1": 2.085883587415413e-09,
+        "input": 0.0002040375501138121,
+        "latent": 0.00042973748755682767,
+        "reconstruction": 0.0006401077458945481
+      },
+      "terminal_parameter_l2": {
+        "head.bias": 1.4618440856038885e-09,
+        "head.weight": 4.1763534947842414e-09,
+        "model.decoder.0.bias": 0.0003898146902147104,
+        "model.decoder.0.weight": 0.0016640064755283814,
+        "model.decoder.2.bias": 0.0006385103782531164,
+        "model.decoder.2.weight": 0.00038177050012294346,
+        "model.stem.blocks.0.drive.bias": 0.00011934358399231676,
+        "model.stem.blocks.0.drive.weight": 0.0006726530202580887,
+        "model.stem.blocks.0.gate.bias": 1.4880453690725704e-05,
+        "model.stem.blocks.0.gate.weight": 8.400641395715798e-05,
+        "model.stem.blocks.0.out.bias": 0.0001485119198602929,
+        "model.stem.blocks.0.out.weight": 0.00039842531281020205,
+        "model.stem.blocks.0.time.bias": 5.885607711391862e-07,
+        "model.stem.blocks.0.time.weight": 3.3296123295003436e-06,
+        "model.stem.blocks.1.drive.bias": 0.00010552138019230901,
+        "model.stem.blocks.1.drive.weight": 0.0005967445168258387,
+        "model.stem.blocks.1.time.bias": 2.2617663839746797e-07,
+        "model.stem.blocks.1.time.weight": 1.2825287139362224e-06,
+        "model.stem.input_projection.bias": 0.0010449557721304997,
+        "model.stem.input_projection.weight": 1.8225617574924802e-05
+      },
+      "local_path_l2": {
+        "embedding": 0.005119279830237387,
+        "flat_state": 0.04419417382415922,
+        "head.bias": 0.01932879504378947,
+        "head.weight": 0.05100124114829637,
+        "input": 0.002761208259881494,
+        "logits": 0.009664397866027815,
+        "ordered_context": 0.005549152660088295
+      },
+      "initial_to_latent_ad_norm_ratio": {
+        "numerator": "474953787687547",
+        "denominator": "32470046522735587328",
+        "display": 1.4627444015363004e-05
+      },
+      "initializer_rms_sigmoid_derivative_ratio_to_7_over_32": {
+        "numerator": "44569168515279960",
+        "denominator": "44583361707680411",
+        "display": 0.9996816482235343
+      },
+      "saved_alpha": [
+        0.2453811299931228,
+        0.24546522881844657,
+        0.24535967300217235,
+        0.24535588056992852
+      ],
+      "interventions": [
+        {
+          "criterion": "initializer responds; terminal response may be weak or zero",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.1739031114697703,
+            "max_abs": 0.031149066952281257,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.1279508424870977,
+            "max_abs": 0.032440414516171856,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "valid_sign_flip",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.41834599609018325,
+            "max_abs": 0.021059583553134788,
+            "nonzero": true,
+            "present": true,
+            "shape": [
+              4,
+              4096
+            ]
+          },
+          "utility_difference": -5.880556495474476e-06
+        },
+        {
+          "criterion": "all readout/initial/scalar bytes identical",
+          "initial_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "latent_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              128
+            ]
+          },
+          "name": "padding_only",
+          "passed": true,
+          "reconstruction_difference": {
+            "dtype": "torch.float64",
+            "finite": true,
+            "l2": 0.0,
+            "max_abs": 0.0,
+            "nonzero": false,
+            "present": true,
+            "shape": [
+              4,
+              4096
+            ]
+          },
+          "utility_difference": 0.0
+        }
+      ],
+      "these_ratios_are_not_jacobian_operator_norms": true
+    }
+  },
+  "ideal_fixed_law_alpha_box_using_exact_profile_words": {
+    "lower": {
+      "numerator": "61248954932238745",
+      "denominator": "293994983674745979",
+      "display": 0.20833333333333334
+    },
+    "upper": {
+      "numerator": "331464932574468508",
+      "denominator": "1170215327175949681",
+      "display": 0.2832512315270936
+    },
+    "assumptions": "speech y in [-9/4,-1/4], p_i=1/4, U<=0; real interpretation of frozen binary64 constants",
+    "not_a_complete_floating_point_error_bound": true
+  }
+}

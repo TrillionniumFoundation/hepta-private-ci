@@ -1,0 +1,456 @@
+{
+  "schema": "speech.original-private-data-request.v1",
+  "execution_authorized": false,
+  "current_remote_presence_observed": false,
+  "target_reader_current": null,
+  "raw_input_files": [
+    {
+      "bytes": 4665,
+      "name": "INPUT_MANIFEST.json",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1/INPUT_MANIFEST.json",
+      "sha256": "3e555ab3b57b123e918a5c1f2b06b1c407fbe97aec383adddc525f208dc08b6b",
+      "actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/private_inputs/INPUT_MANIFEST.json",
+      "local_raw_available": false
+    },
+    {
+      "bytes": 32768,
+      "name": "speech.batch.s16le",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1/speech.batch.s16le",
+      "sha256": "a19f284632e02a8626a27e651ee28578e6554252958882acde147a8c09b15362",
+      "actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/private_inputs/speech.batch.s16le",
+      "local_raw_available": false
+    },
+    {
+      "bytes": 1388,
+      "name": "speech.config.json",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1/speech.config.json",
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1",
+      "actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/private_inputs/speech.config.json",
+      "local_raw_available": false
+    },
+    {
+      "bytes": 1148085,
+      "name": "speech.pt",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1/speech.pt",
+      "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018",
+      "actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/private_inputs/speech.pt",
+      "local_raw_available": false
+    },
+    {
+      "bytes": 16,
+      "name": "speech.valid.u32le",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/content-ndu-batch4-20261229-v1/speech.valid.u32le",
+      "sha256": "6f6194fecb2841ca17bea965e572143c93ec4339675c4fd3841bd697a1e4cdad",
+      "actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/private_inputs/speech.valid.u32le",
+      "local_raw_available": false
+    }
+  ],
+  "complete_speech_saved_tensor_files": [
+    {
+      "name": "speech.DIRECTIONS.pt",
+      "bytes": 2099941,
+      "sha256": "a45e5ce10569267ce221bd0faf84644ee1dd92670da7e07a76201980040c923a",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.DIRECTIONS.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.ORIGINAL_MODEL.pt",
+      "bytes": 2286881,
+      "sha256": "6aefdd0753279d45023ad8e33d9360459e5d2e57a2e3dfb3bc5eba444994e0a3",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.ORIGINAL_MODEL.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.RESTORED_MODEL.pt",
+      "bytes": 2286881,
+      "sha256": "6aefdd0753279d45023ad8e33d9360459e5d2e57a2e3dfb3bc5eba444994e0a3",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.RESTORED_MODEL.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.TRAIN_BATCH.pt",
+      "bytes": 264161,
+      "sha256": "96ecf51da0cbf7b7b28f8e52e183b3d0434a935d066344e5c58c7780d41a2ce4",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.TRAIN_BATCH.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.AD.head.pt",
+      "bytes": 2100005,
+      "sha256": "3a0f0b9535c7a4742e15118f72f029566a6d6fa4ba4fb93cec50edd5a56888a1",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.AD.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.AD.model.pt",
+      "bytes": 2269037,
+      "sha256": "61821705bec7d415642d95c6d03d1fd426e2b8bf55e8c63734a0cf1b067a9d12",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.AD.model.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.AD.paths.pt",
+      "bytes": 484528,
+      "sha256": "6292eb6321326305931e5e762d3dc19ee611b14a41dac551ab9e3e83fcade977",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.AD.paths.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.CHAIN.head.pt",
+      "bytes": 2100005,
+      "sha256": "3a0f0b9535c7a4742e15118f72f029566a6d6fa4ba4fb93cec50edd5a56888a1",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.CHAIN.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.CHAIN.model.pt",
+      "bytes": 2269037,
+      "sha256": "61821705bec7d415642d95c6d03d1fd426e2b8bf55e8c63734a0cf1b067a9d12",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.CHAIN.model.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.LOCAL.head.pt",
+      "bytes": 2100005,
+      "sha256": "be8e6bdd7148044bc8eda529fd7f5f20f5eafae28b70e50dd3ee4716e3e13dcf",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.LOCAL.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.LOCAL.paths.pt",
+      "bytes": 272729,
+      "sha256": "6d8bdb6e7d1410a6d5721a3c0cbad2b543499ff482a4e02e485c8ebf058b22f8",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.LOCAL.paths.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.RESTORED_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "fa0dace597e73bb5664a097389e4a293eb175734f78130048573e2fed8eb9740",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.RESTORED_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.base.pt",
+      "bytes": 823945,
+      "sha256": "b31ae87e962da83e04814d66168d4d3d8e541244c191b92686ba6abdb34c4273",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.base.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_0_0_minus.pt",
+      "bytes": 823945,
+      "sha256": "5dc9027cf7809c20523f735c9beb8e5bad9ba2788640fd40a2c2766addb6fd37",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_0_0_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_0_0_plus.pt",
+      "bytes": 823945,
+      "sha256": "57631b5fb11d88315e8392c5dc96e3b649a624155d4e0d6df4e4f7278768cb6f",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_0_0_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_0_1_minus.pt",
+      "bytes": 823945,
+      "sha256": "1f2a1463a1f30891ea286fb0ab8ab05d8dd5b718351cb454d23564a5445de28e",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_0_1_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_0_1_plus.pt",
+      "bytes": 823945,
+      "sha256": "a6bc632cf62100c2687cd9424e6bcc70c6d47d9905ce8ee0b4e01b9bd72a4f30",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_0_1_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_1_0_minus.pt",
+      "bytes": 823945,
+      "sha256": "73eceaf3a3592afda7573c901486a745889faa4fd8ae124eb5aba4105dd9bae8",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_1_0_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_1_0_plus.pt",
+      "bytes": 823945,
+      "sha256": "694cfbe29406b7156e9afce10ef909eab7a9f16663ef214593f63e72fabc287b",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_1_0_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_1_1_minus.pt",
+      "bytes": 823945,
+      "sha256": "bb75ec79c93f826a4cd75da5d65f200e2cbc77ba16b18ae104be7446bc694620",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_1_1_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.fd_1_1_plus.pt",
+      "bytes": 823945,
+      "sha256": "9a75ed04fb1cc5a54bde5bb78ac24fb8cfc68aa02f89fff56d4378245b8aa795",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.fd_1_1_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.padding_only.pt",
+      "bytes": 823945,
+      "sha256": "b31ae87e962da83e04814d66168d4d3d8e541244c191b92686ba6abdb34c4273",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.padding_only.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.restored.pt",
+      "bytes": 823945,
+      "sha256": "b31ae87e962da83e04814d66168d4d3d8e541244c191b92686ba6abdb34c4273",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.restored.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_and_stream.valid_sign_flip.pt",
+      "bytes": 823945,
+      "sha256": "9fbff7be542d5164df456a04d3395fc6c7078558e33a5ebf23092ab7dd136ef5",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_and_stream.valid_sign_flip.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.AD.head.pt",
+      "bytes": 2100005,
+      "sha256": "08e0a4965c1637fc3a424d4978c65b58edebfeb73c0d91cfd71bee33dff29fe7",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.AD.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.AD.model.pt",
+      "bytes": 2269037,
+      "sha256": "fee7307bfa06bdff04be7b80461385b5f129519565271dbdd202b090fffc2582",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.AD.model.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.AD.paths.pt",
+      "bytes": 484528,
+      "sha256": "1545ffb5ef25ae245ac98acda6547f5e2cc25d2d1d24b169a2e46c45160e1229",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.AD.paths.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.CHAIN.head.pt",
+      "bytes": 2100005,
+      "sha256": "08e0a4965c1637fc3a424d4978c65b58edebfeb73c0d91cfd71bee33dff29fe7",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.CHAIN.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.CHAIN.model.pt",
+      "bytes": 2269037,
+      "sha256": "fee7307bfa06bdff04be7b80461385b5f129519565271dbdd202b090fffc2582",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.CHAIN.model.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.LOCAL.head.pt",
+      "bytes": 2100005,
+      "sha256": "be8e6bdd7148044bc8eda529fd7f5f20f5eafae28b70e50dd3ee4716e3e13dcf",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.LOCAL.head.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.LOCAL.paths.pt",
+      "bytes": 272729,
+      "sha256": "6d8bdb6e7d1410a6d5721a3c0cbad2b543499ff482a4e02e485c8ebf058b22f8",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.LOCAL.paths.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.RESTORED_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "fa0dace597e73bb5664a097389e4a293eb175734f78130048573e2fed8eb9740",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.RESTORED_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.base.pt",
+      "bytes": 823945,
+      "sha256": "24bbbb895bf9a9db7680d03095aa406145f4831ddded8795e70c376770128209",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.base.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_0_0_minus.pt",
+      "bytes": 823945,
+      "sha256": "be5b2341ef2b6dc3048a21d2adc8f719e7f2388f579c19f8c8b370cdb433a79b",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_0_0_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_0_0_plus.pt",
+      "bytes": 823945,
+      "sha256": "4451acacd063aeca83b18d2c358ec4742d195df93958be307dc751ea21239751",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_0_0_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_0_1_minus.pt",
+      "bytes": 823945,
+      "sha256": "43dce2e814fea3402549253471945cea17f189eb14826d1ea1271b189aabf022",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_0_1_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_0_1_plus.pt",
+      "bytes": 823945,
+      "sha256": "72de35e019da0e1c4fba33ddeafb6343f4c69388d5f71d28ea39d8d99906eb72",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_0_1_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_1_0_minus.pt",
+      "bytes": 823945,
+      "sha256": "2a3f13f56f990d9cb220bf7059d3a61a71836f506baf5e30ff9bca62555ee0da",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_1_0_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_1_0_plus.pt",
+      "bytes": 823945,
+      "sha256": "48ef8dc12cd49be7cf7342f5a1b7bb9789c63684392ab24f1a4c9a0d1f7fcdba",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_1_0_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_1_1_minus.pt",
+      "bytes": 823945,
+      "sha256": "25ccd29d8adfcdf4b49e54ee94b735e7af62a0c5ff95169bb9b5bdd8c80f167e",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_1_1_minus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.fd_1_1_plus.pt",
+      "bytes": 823945,
+      "sha256": "44d5dc781c6093c5d5cc20e7ad6f0142d02a8df2362b7de39e2b7121477fa7da",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.fd_1_1_plus.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.padding_only.pt",
+      "bytes": 823945,
+      "sha256": "24bbbb895bf9a9db7680d03095aa406145f4831ddded8795e70c376770128209",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.padding_only.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.restored.pt",
+      "bytes": 823945,
+      "sha256": "24bbbb895bf9a9db7680d03095aa406145f4831ddded8795e70c376770128209",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.restored.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.initial_only.valid_sign_flip.pt",
+      "bytes": 823945,
+      "sha256": "f2e6d091aa33f2403eee9e5d52cb408d6772ee2c86d720988a0de60abd53547a",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.initial_only.valid_sign_flip.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.learned.FINAL_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "fa0dace597e73bb5664a097389e4a293eb175734f78130048573e2fed8eb9740",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.learned.FINAL_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.learned.ORIGINAL_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "fa0dace597e73bb5664a097389e4a293eb175734f78130048573e2fed8eb9740",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.learned.ORIGINAL_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy.FINAL_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "0be748b5fa9dd579b1335441898d9f5cd898805f7f23dbaaeb5f131d536d9157",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy.FINAL_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy.ORIGINAL_HEAD.pt",
+      "bytes": 2100005,
+      "sha256": "0be748b5fa9dd579b1335441898d9f5cd898805f7f23dbaaeb5f131d536d9157",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy.ORIGINAL_HEAD.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy_only.INPUT_LOCAL_GRADIENT.pt",
+      "bytes": 132649,
+      "sha256": "7f9f3873128b9cb6cb7ed379a43b89ffc7b676488559b85e35d86b8242610eff",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy_only.INPUT_LOCAL_GRADIENT.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy_only_base.pt",
+      "bytes": 823945,
+      "sha256": "8a31f41de51a8ef07fcd4f6e76a909a3dd0f9c0e02db1157ef306dfcf2a64ae3",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy_only_base.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy_only_changed.pt",
+      "bytes": 823945,
+      "sha256": "4c19ed1a9961525e01c633ccc4c43b51e3a3b41c1c2abf548c473ba759b93e7a",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy_only_changed.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.legacy_stream.pt",
+      "bytes": 823945,
+      "sha256": "9f522252e6c67d1a6c89341b7da39522c7a8f9857e05f32e543e52280cf30316",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.legacy_stream.pt",
+      "local_raw_available": false
+    },
+    {
+      "name": "speech.original.pt",
+      "bytes": 540796,
+      "sha256": "7f534abcf7cd90e83b5380a52f213e65dcde7d6365f11aa29dd79505d5ea9e20",
+      "historical_actual_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/initial_state_gradient_actual_rog_v1/initial_gradient_work/results/private/speech.original.pt",
+      "local_raw_available": false
+    }
+  ],
+  "minimum_initial_investigation_tensor_names": [
+    "speech.DIRECTIONS.pt",
+    "speech.ORIGINAL_MODEL.pt",
+    "speech.TRAIN_BATCH.pt",
+    "speech.initial_and_stream.AD.head.pt",
+    "speech.initial_and_stream.AD.paths.pt",
+    "speech.initial_and_stream.LOCAL.head.pt",
+    "speech.initial_and_stream.LOCAL.paths.pt",
+    "speech.initial_and_stream.base.pt",
+    "speech.initial_only.AD.head.pt",
+    "speech.initial_only.AD.paths.pt",
+    "speech.initial_only.LOCAL.head.pt",
+    "speech.initial_only.LOCAL.paths.pt",
+    "speech.initial_only.base.pt",
+    "speech.learned.ORIGINAL_HEAD.pt"
+  ],
+  "minimum_initial_investigation_tensor_bytes": 18313412,
+  "complete_speech_tensor_count": 53,
+  "complete_speech_tensor_bytes": 65648546,
+  "per_frame_rates_and_external_stack_seeds_in_old_archive": false,
+  "source_of_pins": [
+    {
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/actual_rog_v1/results/QUALIFICATION.json",
+      "bytes": 1484160,
+      "sha256": "bbdfe9d56f70330d1ca3e42940f95f2aef4c32aad6a13325b6fc30723e1b4e0f",
+      "git_blob_sha": "4efd9d01ea1ad5f14692e7dbeca6cbe55bfeed0a"
+    },
+    {
+      "path": "originals/research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/sources/metadata/INPUT_BINDINGS_V1.json",
+      "bytes": 2476,
+      "sha256": "0c1c93c378337ca0e916e5164a2663bde7f1e82168dd92718b15208f68a76209",
+      "git_blob_sha": "f63877673d8c2113a6a9472c11d95da80b928f6e"
+    }
+  ],
+  "handling": "Exact-byte bounded readback only after root authorizes; no pickle loading or model execution in this package."
+}

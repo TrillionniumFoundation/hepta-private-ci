@@ -1,0 +1,564 @@
+# FILE RUN_SAVED_DIAGNOSTIC.py
+# bytes 11141 sha256 0dab1b35e8123ce3b92fce93f5064632d9453e2db876181e292adb41944fde73
+"""Unexecuted, create-only bounded runner for eight saved scalar pairs.
+
+This task evaluates new rational scalar bounds and therefore requires its own
+explicit root approval. It never imports old scientific code or any Tensor lib.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import signal
+import time
+import traceback
+
+EXPECTED = {
+    "PARTIAL.jsonl": (849044, "2922fc0bf1b144a4bca2b851606ff796b88f533d29ccd3d3994671477e21e3f0"),
+    "QUALIFICATION.json": (1484160, "bbdfe9d56f70330d1ca3e42940f95f2aef4c32aad6a13325b6fc30723e1b4e0f"),
+}
+FLAGS = ("source_and_proofs_reviewed", "original_words_and_failure_reviewed",
+         "new_scalar_scope_and_resources_reviewed", "no_new_model_execution_authorized")
+
+
+def raw_file(path, expected):
+    p = Path(path)
+    if p.is_symlink() or not p.is_file() or p.stat().st_size != expected[0]:
+        raise ValueError("exact regular input")
+    with p.open("rb") as stream:
+        b = stream.read(expected[0]+1)
+        if stream.read(1):
+            raise ValueError("complete input EOF")
+    if (len(b), hashlib.sha256(b).hexdigest()) != expected:
+        raise ValueError("fixed original whole bytes")
+    return b
+
+
+def write_once(root, name, value):
+    b = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
+    if len(b) > 4 << 20 or Path(name).name != name:
+        raise ValueError("bounded complete evidence")
+    with (root/name).open("xb") as stream:
+        stream.write(b); stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    if (root/name).read_bytes() != b:
+        raise ValueError("full output readback")
+    return {"bytes":len(b), "sha256":hashlib.sha256(b).hexdigest()}
+
+
+def work_timeout(_signum, _frame):
+    raise TimeoutError("30-second scalar work deadline")
+
+
+def close_timeout(_signum, _frame):
+    os._exit(124)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-directory", required=True)
+    parser.add_argument("--root-review", required=True)
+    parser.add_argument("--review-sha256", required=True)
+    parser.add_argument("--cpu", required=True, type=int)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    started = time.monotonic()
+    signal.signal(signal.SIGALRM, work_timeout)
+    signal.setitimer(signal.ITIMER_REAL, 30)
+    resource.setrlimit(resource.RLIMIT_CPU, (20,25))
+    resource.setrlimit(resource.RLIMIT_AS, (256<<20,256<<20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4<<20,4<<20))
+    if args.cpu not in os.sched_getaffinity(0):
+        raise ValueError("explicit reviewed CPU must be available")
+    os.sched_setaffinity(0, {args.cpu})
+    if os.sched_getaffinity(0) != {args.cpu}:
+        raise ValueError("one actual CPU affinity required")
+    output = Path(args.output)
+    if (not output.is_absolute() or output.exists()
+            or output.parent.resolve() == Path(__file__).resolve().parent):
+        raise ValueError("new absolute output outside source")
+    if shutil.disk_usage(output.parent).free < 64 << 20:
+        raise ValueError("64 MiB available for complete bounded evidence")
+    output.mkdir(mode=0o700, parents=False)
+    parent_fd = os.open(output.parent, os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        os.fsync(parent_fd)
+    finally:
+        os.close(parent_fd)
+    result = {"schema":"speech.saved-difference-diagnostic-run.v1", "status":"STARTED",
+              "cases":[], "model_calls":0, "training_updates":0, "new_root_solver_calls":0,
+              "pair_attempts":0,"completed_pair_verifications":0,
+              "new_sqrt_enclosures_completed":0,"bound_refinements_completed":0,
+              "failed_pair_partial_scalar_work_unknown":False,"old_scientific_passed":False}
+    failure = None
+    inputs = None
+    sources = {}
+    try:
+        write_once(output, "REQUEST.json", {"arguments":vars(args), "input_pins":EXPECTED,
+                   "cpu_affinity":sorted(os.sched_getaffinity(0)),
+                   "resources":{"work_seconds":30,"absolute_close_seconds":45,
+                                "cpu_seconds":[20,25],"address_space_bytes":256<<20,
+                                "single_file_bytes":4<<20},
+                   "producer_or_tensor_execution":False})
+        review_path = Path(args.root_review)
+        if review_path.stat().st_size > 32768:
+            raise ValueError("bounded root review")
+        review_raw = raw_file(review_path, (review_path.stat().st_size,args.review_sha256))
+        review = json.loads(review_raw)
+        if review.get("schema") != "speech.saved-diagnostic-root-review.v1" or any(
+                review.get(k) is not True for k in FLAGS):
+            raise ValueError("explicit new-scope root review")
+        if review.get("cpu") != args.cpu or type(review.get("cpu")) is not int:
+            raise ValueError("explicit reviewed CPU identity")
+        if review.get("output") != str(output):
+            raise ValueError("explicit create-only output identity")
+        if review.get("input_directory") != args.input_directory:
+            raise ValueError("explicit original-input location")
+        for name in ("RUN_SAVED_DIAGNOSTIC.py", "saved_difference_bounds.py", "verify_difference_bounds.py", "renewal_partial.py"):
+            p = Path(__file__).resolve().parent/name
+            b = p.read_bytes(); sources[name] = {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+        if review.get("source_files") != sources:
+            raise ValueError("exact complete active source identity")
+        source_dir = Path(args.input_directory)
+        inputs = {name:raw_file(source_dir/name,pin) for name,pin in EXPECTED.items()}
+        total = json.loads(inputs["QUALIFICATION.json"])
+        if total["passed"] is not False or total["weak_terminal_checks"] != 8:
+            raise ValueError("original failure retained")
+        records = [json.loads(line) for line in inputs["PARTIAL.jsonl"].splitlines()]
+        if len(records) != 226 or [x["index"] for x in records] != list(range(226)):
+            raise ValueError("complete original phase record order")
+        by_stage = {}
+        for record in records:
+            by_stage.setdefault(record["stage"], []).append(record)
+        speech = [x for x in total["reports"] if x["kind"] == "speech"]
+        if len(speech) != 1:
+            raise ValueError("one complete speech report")
+        if [x["mode"] for x in speech[0]["modes"]] != ["initial_only", "initial_and_stream"]:
+            raise ValueError("both original modes in original order")
+        from saved_difference_bounds import bound_pair
+        from verify_difference_bounds import verify
+        for mode in speech[0]["modes"]:
+            if mode["mode"] not in ("initial_only", "initial_and_stream"):
+                raise ValueError("fixed two original modes")
+            if [x["parameter"] for x in mode["directions"]] != ["head.weight", "head.bias"]:
+                raise ValueError("both original parameter groups")
+            for group, direction in enumerate(mode["directions"]):
+                if [x["step"] for x in direction["steps"]] != [2.0**-10, 2.0**-12]:
+                    raise ValueError("both original finite-difference steps")
+                for step_index, pair in enumerate(direction["steps"]):
+                    ends = []
+                    for suffix in ("plus", "minus"):
+                        stage = "speech."+mode["mode"]+f".fd_{group}_{step_index}_{suffix}.complete"
+                        if len(by_stage.get(stage, [])) != 1:
+                            raise ValueError("exactly one requested original complete endpoint")
+                        detail = by_stage[stage][0]["detail"]
+                        if detail["utility"] != pair["terminal"][suffix]:
+                            raise ValueError("original scalar endpoint identity")
+                        artifact_name = stage.removesuffix(".complete")+".pt"
+                        if detail["artifact"] != total["private_tensor_files"][artifact_name]:
+                            raise ValueError("original private payload identity")
+                        ends.append(detail["continuation"])
+                    result["pair_attempts"] += 1
+                    value = bound_pair(*ends, step=pair["step"], original_ad=direction["autodiff_terminal"])
+                    item = {"mode":mode["mode"],"parameter":direction["parameter"],
+                            "step_index":step_index,"original_terminal_gate":pair["terminal"],
+                            "bounds":value,"independent_relations":None}
+                    result["cases"].append(item)
+                    item["raw_pair_file"] = write_once(output,f"PAIR_{len(result['cases']):02d}.json",item)
+                    item["independent_relations"] = verify(value,*ends,pair["step"],direction["autodiff_terminal"])
+                    result["completed_pair_verifications"] += 1
+                    result["new_sqrt_enclosures_completed"] += 2
+                    result["bound_refinements_completed"] += 16
+        if len(result["cases"]) != 8:
+            raise ValueError("complete fixed eight pairs")
+        result["status"] = "COMPLETED_SAVED_SCALAR_DIAGNOSTIC"
+    except BaseException as error:
+        failure = error
+        result["failed_pair_partial_scalar_work_unknown"] = (
+            result["pair_attempts"] != result["completed_pair_verifications"])
+        result.update(status="FAILED", error_type=type(error).__name__, error=str(error)[:1000],
+                      traceback=traceback.format_exc()[-8000:])
+    finally:
+        signal.signal(signal.SIGALRM, close_timeout)
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, started+45-time.monotonic()))
+        result["closing_errors"] = []
+        if inputs is not None:
+            try:
+                for name,b in inputs.items():
+                    if raw_file(Path(args.input_directory)/name,EXPECTED[name]) != b:
+                        raise ValueError("input changed")
+            except BaseException as error:
+                result["closing_errors"].append(str(error)[:1000])
+        try:
+            for name,pin in sources.items():
+                raw_file(Path(__file__).resolve().parent/name,(pin["bytes"],pin["sha256"]))
+            result["source_before_after"] = sources
+        except BaseException as error:
+            result["closing_errors"].append(str(error)[:1000])
+        if result["closing_errors"]:
+            result["status"] = "FAILED"
+        result["elapsed_seconds"] = time.monotonic()-started
+        result["review_sha256"] = args.review_sha256
+        result["input_pins"] = EXPECTED
+        write_once(output,"RESULT.json",result)
+        signal.setitimer(signal.ITIMER_REAL,0)
+    if failure is not None:
+        raise failure
+    if result["status"] == "FAILED":
+        raise RuntimeError("closing failure retained")
+    print(json.dumps({"status":result["status"],"original_passed":False,"output":str(output)}))
+
+
+if __name__ == "__main__":
+    main()
+
+
+# FILE renewal_partial.py
+# bytes 3298 sha256 ca87c7affc2c7ed888bcfde0f61e2173d3301bce1588061796215981f8fe8c8c
+"""Unexecuted exact-rational diagnostic for a fixed-input renewal block.
+
+Coefficients and downstream local seeds must come from a future fully retained
+real baseline. Old public records do not contain these per-frame coefficients.
+No exp, model, root, autodiff or Torch is imported here. This is not a full
+two-layer parameter VJP: inter-layer seeds must include actual downstream paths.
+"""
+from fractions import Fraction as F
+from math import isfinite
+
+MAX_EVENTS = 64
+MAX_CHANNELS = 32
+MAX_BATCH = 4
+MAX_BITS = 16384
+
+
+def word(value):
+    if type(value) is not float or not isfinite(value):
+        raise ValueError("finite exact saved binary64 coefficient or seed")
+    return F.from_float(value)
+
+
+def bounded(value):
+    if max(value.numerator.bit_length(), value.denominator.bit_length()) > MAX_BITS:
+        raise ValueError("exact diagnostic rational bit budget")
+    return value
+
+
+def one_channel(coefficients, external_seeds, initial_ad):
+    """Return the exact fixed-coefficient pullback and its saved-word residual.
+
+    Each coefficient item is [db,g,da], each external seed is [bbar,abar].
+    The supplied seeds are gradients with respect to the stacked per-frame
+    states, before this block's recurrence pullback. They must not be already
+    propagated state adjoints; the future exporter records this distinction.
+    """
+    if (type(coefficients) is not list or not 1 <= len(coefficients) <= MAX_EVENTS
+            or type(external_seeds) is not list
+            or len(external_seeds) != len(coefficients)
+            or type(initial_ad) is not list or len(initial_ad) != 2):
+        raise ValueError("fixed bounded recurrence and complete local seeds")
+    cs, seeds = [], []
+    for c, v in zip(coefficients, external_seeds):
+        if type(c) is not list or len(c) != 3 or type(v) is not list or len(v) != 2:
+            raise ValueError("coefficient/seed tuple shape")
+        db, g, da = map(word, c)
+        if not (0 < db <= 1 and 0 <= g <= 1 and 0 < da <= 1):
+            raise ValueError("observed positive bounded recurrence coefficients")
+        cs.append((db, g, da)); seeds.append(tuple(map(word, v)))
+    # Product M_{T-1}...M_0. This records actual saved coefficient words,
+    # rather than assuming the ideal matrix-exponential formula was exact.
+    d0, coupling, d1 = F(1), F(0), F(1)
+    for db, g, da in cs:
+        d0, coupling, d1 = (bounded(db*d0), bounded(db*coupling + g*d1), bounded(da*d1))
+    bbar, abar = F(0), F(0)
+    for (db, g, da), (bseed, aseed) in zip(reversed(cs), reversed(seeds)):
+        total_b, total_a = bbar + bseed, abar + aseed
+        bbar, abar = bounded(db*total_b), bounded(g*total_b + da*total_a)
+    expected = tuple(map(word, initial_ad))
+    return {
+        "events": len(cs),
+        "exact_initial_pullback": (bbar, abar),
+        "residual_to_recorded_autograd_words": (bbar - expected[0], abar - expected[1]),
+        "exact_saved_word_prefix_matrix": ((d0, coupling), (F(0), d1)),
+        "prefix_infinity_norm": max(d0 + coupling, d1),
+        "all_saved_one_step_row_sums_le_one": all(db + g <= 1 and da <= 1 for db, g, da in cs),
+        "declared_rational_operation_upper_bound": 12*len(cs) + 16,
+        "machine_autograd_rounding_qualified": False,
+        "whole_network_vjp_qualified": False,
+    }
+
+
+# FILE saved_difference_bounds.py
+# bytes 6037 sha256 553e04a95397ee1dc1dc6f1ef7aabf7f3016f721e7726d487b1727b99606e21d
+"""Source-only exact-rational bounds for the original saved continuation words.
+
+This is a new scalar diagnostic, not a rerun of the old model or a replacement
+for its 8e-12 gate. The functions in this file have not been executed in this
+review. The enclosing model rounding error remains unqualified.
+"""
+from fractions import Fraction as F
+from math import isfinite, isqrt
+
+BITS = 192
+RHO, LAMBDA, BETA = map(F.from_float, (0.02, 0.005, 0.1))
+# The original Python expression 1.0 + 1.0 * profile.rho is already rounded
+# before the Tensor multiplication. Keep that concrete effective coefficient.
+A = F.from_float(1.02)
+
+
+def word(value):
+    if type(value) is not float or not isfinite(value):
+        raise ValueError("finite saved binary64 word")
+    return F.from_float(value)
+
+
+def encode(value):
+    return {"n": str(value.numerator), "d": str(value.denominator)}
+
+
+def interval(value):
+    return [encode(value[0]), encode(value[1])]
+
+
+def down(value):
+    return F((value.numerator << BITS) // value.denominator, 1 << BITS)
+
+
+def up(value):
+    return -down(-value)
+
+
+def sqrt_outward(value):
+    if not 0 <= value <= 2:
+        raise ValueError("fixed speech scalar square-root domain")
+    scaled = value.numerator << (2 * BITS)
+    floor = isqrt(scaled // value.denominator)
+    exact = floor * floor * value.denominator == scaled
+    ceiling = floor if exact else floor + 1
+    result = (F(floor, 1 << BITS), F(ceiling, 1 << BITS))
+    if not result[0] ** 2 <= value <= result[1] ** 2:
+        raise ArithmeticError("outward square inequalities")
+    return result
+
+
+def divide_positive(numerator, denominator):
+    if not denominator[0] > 0 or denominator[1] < denominator[0]:
+        raise ValueError("positive ordered denominator")
+    values = [x / y for x in numerator for y in denominator]
+    return min(values), max(values)
+
+
+def moments(values):
+    if type(values) is not list or len(values) != 4:
+        raise ValueError("four original equal-probability continuation atoms")
+    q = tuple(word(x) for x in values)
+    if not all(F(-9, 4) <= x <= F(-1, 4) for x in q):
+        raise ValueError("speech continuation box")
+    mean = sum(q, F(0)) / 4
+    variance = sum(((x - mean) ** 2 for x in q), F(0)) / 4
+    if not 0 <= variance <= 1:
+        raise ValueError("four-atom fixed-width variance bound")
+    return q, mean, variance
+
+
+def root_box(rhs):
+    """Bracket H(u)=rhs without evaluating H, solving its root, or exp/log.
+
+    For u<=0, 0<=logcosh(u)<=u^2/2. H' >= A-LAMBDA>0.
+    The invariant [-4,0] is proved by the inequalities tested below.
+    Eight fixed interval refinements are bounds, not a numerical root oracle.
+    """
+    low, high = F(-4), F(0)
+    if not (A - LAMBDA > 0 and A * low + LAMBDA * low * low / 2 <= rhs[0]
+            and rhs[0] <= rhs[1] <= 0):
+        raise ValueError("fixed invariant root box")
+    trace = []
+    for _ in range(8):
+        next_low = max(low, down((rhs[0] - LAMBDA * low * low / 2) / A))
+        next_high = min(high, up(rhs[1] / A))
+        if not next_low <= next_high <= 0:
+            raise ArithmeticError("ordered negative root enclosure")
+        low, high = next_low, next_high
+        trace.append(interval((low, high)))
+    return (low, high), trace
+
+
+def bound_pair(plus, minus, *, step, original_ad):
+    qp, mp, vp = moments(plus)
+    qm, mm, vm = moments(minus)
+    sp, sm = sqrt_outward(1 + vp), sqrt_outward(1 + vm)
+    rp = (mp - BETA * (sp[1] - 1), mp - BETA * (sp[0] - 1))
+    rm = (mm - BETA * (sm[1] - 1), mm - BETA * (sm[0] - 1))
+    up, tp = root_box(rp)
+    um, tm = root_box(rm)
+    # Rationalize the two square roots before subtraction. This preserves the
+    # tiny paired difference without subtracting two O(1) scalar roots.
+    ds = divide_positive((vp - vm, vp - vm), (sp[0] + sm[0], sp[1] + sm[1]))
+    dr = (mp - mm - BETA * ds[1], mp - mm - BETA * ds[0])
+    low, high = min(up[0], um[0]), max(up[1], um[1])
+    # For x<=0: x <= tanh(x) <= x-x^3/3. The latter follows by
+    # integrating x^2-tanh(x)^2>=0 on the positive half-line.
+    derivative = (A + LAMBDA * low, A + LAMBDA * (high - high ** 3 / 3))
+    difference = divide_positive(dr, derivative)
+    h = word(step)
+    if h not in (F(1, 1024), F(1, 4096)):
+        raise ValueError("original prespecified finite-difference step")
+    slope = difference[0] / (2 * h), difference[1] / (2 * h)
+    ad = word(original_ad)
+    mean_terms = [(x - y) / 4 for x, y in zip(qp, qm)]
+    return {
+        "schema": "speech.saved-continuation-scalar-difference.v1",
+        "effective_linear_coefficient_word": "0x1.051eb851eb852p+0",
+        "plus_words": plus, "minus_words": minus, "step": step,
+        "original_ad": original_ad, "plus_mean": encode(mp), "minus_mean": encode(mm),
+        "plus_variance": encode(vp), "minus_variance": encode(vm),
+        "plus_sqrt": interval(sp), "minus_sqrt": interval(sm),
+        "plus_rhs": interval(rp), "minus_rhs": interval(rm),
+        "plus_root_enclosure": interval(up), "minus_root_enclosure": interval(um),
+        "plus_root_bound_trace": tp, "minus_root_bound_trace": tm,
+        "per_atom_mean_difference": [encode(x) for x in mean_terms],
+        "positive_mean_contribution": encode(sum((x for x in mean_terms if x > 0), F(0))),
+        "negative_mean_contribution": encode(sum((x for x in mean_terms if x < 0), F(0))),
+        "variance_difference": encode(vp - vm), "rationalized_sqrt_difference": interval(ds),
+        "rhs_difference": interval(dr), "mean_value_derivative": interval(derivative),
+        "ideal_scalar_difference": interval(difference), "ideal_saved_word_slope": interval(slope),
+        "original_ad_inside_saved_word_slope_enclosure": slope[0] <= ad <= slope[1],
+        "new_sqrt_enclosures": 2, "fixed_root_bound_refinements": 16,
+        "old_gate_or_old_result_changed": False,
+        "whole_model_rounding_error_bounded": False,
+        "network_gradient_qualified": False,
+        "scope": "Real implicit NDU evaluated on the exact previously saved binary64 continuation words",
+    }
+
+
+# FILE verify_difference_bounds.py
+# bytes 6063 sha256 4a9d5bb524bc8c3f9f7039cf5081f63e4825d55611bf9aad46299e96bc183fd6
+"""Unexecuted independent saved bounds verifier; no isqrt or root solver.
+
+It checks rational square inequalities, the fixed interval updates and the
+mean-value identity. It does not import the constructor or any model module.
+"""
+from fractions import Fraction as F
+from math import isfinite
+
+
+def q(x):
+    if (type(x) is not dict or set(x) != {"n", "d"}
+            or type(x["n"]) is not str or type(x["d"]) is not str
+            or max(len(x["n"]), len(x["d"])) > 2000):
+        raise ValueError("bounded rational schema")
+    a, b = int(x["n"]), int(x["d"])
+    if b <= 0 or str(a) != x["n"] or str(b) != x["d"]:
+        raise ValueError("canonical signed numerator and positive denominator")
+    v = F(a, b)
+    if v.numerator != a or v.denominator != b:
+        raise ValueError("reduced rational")
+    return v
+
+
+def iv(x):
+    if type(x) is not list or len(x) != 2:
+        raise ValueError("closed interval schema")
+    a, b = map(q, x)
+    if a > b:
+        raise ValueError("ordered interval")
+    return a, b
+
+
+def w(x):
+    if type(x) is not float or not isfinite(x):
+        raise ValueError("finite saved binary64")
+    return F.from_float(x)
+
+
+def verify(record, plus, minus, step, ad):
+    if record["schema"] != "speech.saved-continuation-scalar-difference.v1":
+        raise ValueError("new diagnostic schema")
+    if record["effective_linear_coefficient_word"] != "0x1.051eb851eb852p+0":
+        raise ValueError("original pre-rounded linear coefficient identity")
+    if (record["plus_words"] != plus or record["minus_words"] != minus
+            or record["step"] != step or record["original_ad"] != ad):
+        raise ValueError("complete original saved endpoint and adjoint binding")
+    a, lam, beta = w(1.02), w(0.005), w(0.1)
+    scale = 1 << 192
+    ds = {}
+    for name, supplied in (("plus", plus), ("minus", minus)):
+        if type(supplied) is not list or len(supplied) != 4:
+            raise ValueError("four equal-mass speech atoms")
+        values = [w(x) for x in supplied]
+        if not all(F(-9, 4) <= x <= F(-1, 4) for x in values):
+            raise ValueError("speech continuation domain")
+        mean = sum(values) / 4
+        variance = sum(x*x for x in values) / 4 - mean*mean
+        if not 0 <= variance <= 1:
+            raise ValueError("fixed four-atom variance domain")
+        if q(record[name + "_mean"]) != mean or q(record[name + "_variance"]) != variance:
+            raise ValueError("independent moment identity")
+        sl, su = iv(record[name + "_sqrt"])
+        if not (0 <= sl <= su and sl*sl <= 1+variance <= su*su
+                and su-sl <= F(1, scale) and (sl*scale).denominator == 1
+                and (su*scale).denominator == 1):
+            raise ValueError("outward squared interval witness")
+        rhs = (mean-beta*(su-1), mean-beta*(sl-1))
+        if iv(record[name + "_rhs"]) != rhs:
+            raise ValueError("fixed-profile rhs interval")
+        lo, hi = F(-4), F(0)
+        if not a*lo + lam*lo*lo/2 <= rhs[0] <= rhs[1] <= 0:
+            raise ValueError("invariant initial root bracket")
+        trace = record[name + "_root_bound_trace"]
+        if type(trace) is not list or len(trace) != 8:
+            raise ValueError("fixed eight interval bound steps")
+        for state in trace:
+            left, right = (rhs[0]-lam*lo*lo/2)/a, rhs[1]/a
+            lower = F((left.numerator*scale)//left.denominator, scale)
+            upper = F(-((-right.numerator*scale)//right.denominator), scale)
+            lo, hi = max(lo, lower), min(hi, upper)
+            if iv(state) != (lo, hi) or not lo <= hi <= 0:
+                raise ValueError("outward bound step")
+        if iv(record[name + "_root_enclosure"]) != (lo, hi):
+            raise ValueError("final root enclosure")
+        ds[name] = dict(values=values, mean=mean, var=variance, sqrt=(sl,su), box=(lo,hi))
+    p, m = ds["plus"], ds["minus"]
+    dv = p["var"]-m["var"]
+    denominator = (p["sqrt"][0]+m["sqrt"][0], p["sqrt"][1]+m["sqrt"][1])
+    ratios = (dv/denominator[0], dv/denominator[1])
+    sdiff = min(ratios), max(ratios)
+    dr = (p["mean"]-m["mean"]-beta*sdiff[1], p["mean"]-m["mean"]-beta*sdiff[0])
+    lo, hi = min(p["box"][0],m["box"][0]), max(p["box"][1],m["box"][1])
+    derivative = (a+lam*lo, a+lam*(hi-hi**3/3))
+    if derivative[0] <= 0:
+        raise ValueError("strict implicit monotonicity")
+    endpoints = [x/y for x in dr for y in derivative]
+    delta = min(endpoints), max(endpoints)
+    h = w(step)
+    if h not in (F(1,1024),F(1,4096)):
+        raise ValueError("original finite-difference grid")
+    slope = delta[0]/(2*h), delta[1]/(2*h)
+    expected = {"rationalized_sqrt_difference": sdiff,
+                "rhs_difference": dr, "mean_value_derivative": derivative,
+                "ideal_scalar_difference": delta, "ideal_saved_word_slope": slope}
+    if any(iv(record[k]) != v for k,v in expected.items()):
+        raise ValueError("paired mean-value inequality")
+    terms = [(x-y)/4 for x,y in zip(p["values"],m["values"])]
+    if ([q(x) for x in record["per_atom_mean_difference"]] != terms
+            or q(record["positive_mean_contribution"]) != sum(x for x in terms if x>0)
+            or q(record["negative_mean_contribution"]) != sum(x for x in terms if x<0)
+            or q(record["variance_difference"]) != dv):
+        raise ValueError("all four signed mean and risk contributions")
+    if record["original_ad_inside_saved_word_slope_enclosure"] != (slope[0] <= w(ad) <= slope[1]):
+        raise ValueError("diagnostic membership")
+    for name in ("old_gate_or_old_result_changed", "whole_model_rounding_error_bounded",
+                 "network_gradient_qualified"):
+        if record[name] is not False:
+            raise ValueError("scope must not promote the old failed gate")
+    if record["new_sqrt_enclosures"] != 2 or record["fixed_root_bound_refinements"] != 16:
+        raise ValueError("complete bounded numerical count")
+    return {"saved_rational_relations_passed": True, "sqrt_or_root_calls": 0,
+            "old_scientific_result_changed": False}
+

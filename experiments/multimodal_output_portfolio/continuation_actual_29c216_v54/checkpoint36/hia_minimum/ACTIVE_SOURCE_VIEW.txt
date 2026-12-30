@@ -1,0 +1,1205 @@
+===== README_ZH.md 8121 B SHA256 c408b82b36e5ab58214fd4737324e66f6ded050ca9e1890f39261347cf32b2e4 =====
+# 精确 225/340 位联合律：现有 HIA 整数核接线
+
+## 结论与交付边界
+
+本包给出可送入现有正式 HIA 工具的十份 primitive Core JSON、逐核固定 workload、一次请求构造器，以及只依赖真实标量返回的组合源码和独立保存整数消费者。**当前只完成源码和元数据核验；十核的 Core admission、原生发射、独立 refinement、实际 workload、adoption 与 lease 调用全部未执行。** 所有实际能力引用和根审字段在模板中保持空值或 false。
+
+最小路线只需四核：`grid56_decode`、`mask_top`、`compare128_fold`、`cdf_rank_step`。它能把合法 binary64 概率原词精确解为 2^56 网格整数，并对已按原参考构造且绑定来源的 CDF 完成四/六 limb 的原生分类。完整 225/340 位权重多项式仍由外部已准入原参考提供；本包不称已把整条联合律计算搬入 native。
+
+另六核是加减与乘法基础。`octet64` 的静态操作数为 63，但证明路径/求解时限尚未资格。它不属于最小派发集。若该核实际返回 unsupported、unproved 或超限，必须保留该结果，不能改用未声明的 buffer profile、右移或扩大原 proof 白名单。
+
+## 固定来源
+
+| 项目 | 本次读取的不可变版本 | 用途 |
+|---|---|---|
+| 官方 Hepta | `632c7a928a762b2de842fed56f4d658ad07ff675` | Core 语法、typed opcode、直接 x86 后端、独立证明边界、Agent 服务 |
+| 官方 hepta-runtime | `28bcc3cf2a51cd0614c21a414a2e81b784299f82` | 当前源码中的 HIA MCP 请求/执行协议 |
+| 保存的已安装目录 | `provenance/saved_installed/` 的完整原件 | 已有安装能力证据；不能代替本轮 fresh discovery |
+| 原 225 参考 | MF `5b59505e9d594a9e701151b61fe6d0d44ab2b2500ad0e1ae281b5541104b3d6f` | sampler `2dd38ba3…` 与 checker `bdcad73d…` 完整原字 |
+| 原 340 参考 | `provenance/reference340/SOURCE_MANIFEST.original.json` | `four_modal_law.py` 的 `50b2ac11…` 与 checker `e4403c05…` 完整原字 |
+
+完整 Git 路径、blob、长度在 `data/UPSTREAM_COMPLETE_SUBTREE_PINS.json`；已取正文的 SHA-256/Git blob 在 `data/UPSTREAM_RETRIEVED_FILES.json`。完整 Core admission 44 文件、checker 53 文件、native 静态 37 文件与四个 ABI 资源的原源码清单逐项接到相同 commit。动态选择的本机 native helper、Python、Z3 binding/共享库、linker/loader 仍须实际构建/证明回执绑定，Git checkout 身份不能推导它们已安装。
+
+已保存安装目录和本次官方 catalog 的完整 SHA 均为 `e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9`。这只闭合 catalog 字节；不等于所有安装实现和当前 Git 源一模一样。详见 `ISA_AND_SOURCE_AUDIT_ZH.md`。
+
+## 小核 ABI
+
+| role / 导出名 | 参数 → 返回 | Core ops | 地位 |
+|---|---|---:|---|
+| `grid56_decode` | u64 原词 → u64 网格整数，域外为 0 | 25 | 最小 |
+| `mask_top` | u64, bool(is340) → u64 | 4 | 最小 |
+| `compare128_fold` | u64×4, bool(lower_lt) → bool | 8 | 最小 |
+| `cdf_rank_step` | u32(rank), bool(below) → u32 | 4 | 最小 |
+| `adc64` | u64 a,b, bool carry,high → u64 | 10 | 可选 |
+| `sbb64` | u64 a,b, bool borrow,high → u64 | 10 | 可选 |
+| `mul32` | u32×2 → u64 | 3 | 可选 |
+| `pack32` | u32 low,high → u64 | 5 | 可选 |
+| `octet64` | u64 raw,index → u64；index≥8 为 256 | 63 | 可选，证明容量未核 |
+| `pack_octets32` | u8×4 → u32 | 13 | 可选 |
+
+全部为单函数、单基本块、零 effects、单标量结果、最多 5 个参数，未使用 borrowed buffer、移位、除法、余数、浮点 op、外部调用或循环。生成器只构造 JSON 源树；作者没有让这些树进入 verifier/VM/compiler。固定 fixtures 是源码中的显式整数，不是候选计算的运行结果。
+
+## 根代理可立即审阅的最小正式序列
+
+1. 用当前正式服务重新取得 manifest/backend/profile 原件，核对普通 hosted x86 scalar refinement 路线；填 `templates/CURRENT_BINDINGS.template.json` 的实际值。旧 opaque ID、epoch、generation 和 lease 不复用。
+2. 只启用模板中四个最小 roles。保全 `data/OBJECTIVE.json`、`COST_POLICY.json` 和四份 core/workload，共十个原始 artifact。
+3. 对每核完成 context → candidate → verify Core → emit shared → verify native（encoding 和 lowering）→ evaluate 同一 native 的自比较 → 经根明确许可 adopt 新非生产 slot。一个核走完再创建下一个 context。
+4. 每步由 `controls/MAKE_REQUEST.py` 构造完整原请求；它不发工具。将真实返回填入绑定，再构造下一步。根负责全原始工具返回、ELF、proof、measurements、cost ledger、adoption 的实际准入。
+
+例：
+
+```bash
+python3 -I -B controls/MAKE_REQUEST.py --binding /absolute/actual-bindings.json --step artifact --artifact grid56_decode_core --output /absolute/new/request_grid_core
+python3 -I -B controls/MAKE_REQUEST.py --binding /absolute/actual-bindings.json --step context --role grid56_decode --output /absolute/new/request_grid_context
+```
+
+每个输出目录必须不存在，输出是带 `tool` 与完整 `arguments` 的 JSON。真正 tool 只发送 `arguments`，不要把说明字段混入 schema。请求键固定为 `ndu-exact-joint-law-hia-v1/...`，unknown/accepted 只能对账原键，不能另起键重放。
+
+最低正式操作数为 **38**：十 artifact，加四核各七步；不含 fresh discovery/read、异步原键对账、回读分页和后续公共 lease 调用。四份 workload 共 37 cases，warmup=0/repetitions=1；在所审 hosted evaluate 实现的完整成功路径中分别执行两遍 VM 和两遍 native，即各 74 case observations。必须以真实返回核对，不把这个计划数写成实际成功数。
+
+`artifact_bytes` 自比较的预期结论为 unchanged，不是加速、改进或净成本收益。外部 model/discovery 费用保留 null，`external_costs_complete=false`。当前 admission 阶段 `expected_invocations="0"`，后续组合单独列账。
+
+## 组合范围与精确计数
+
+`source/composition.py` 只通过外部 `invoke_retained(role,function,args)` 获得标量结果，没有 Python 回退算术结果。Python 仍承担列表/顺序、输入门、调用和结果接线，不能称单一原生 sampler。
+
+- 225：1 次高字 mask + 3×(2 次 compare fold + 1 次 rank) = **10** 次 native 调用。
+- 340：1 + 15×(3+1) = **61** 次。
+- 两者各一次，另对全部 2+4 概率词作实际 native decode，共 **77** 次 invoke。若只取得四个公共槽位，各 acquire/release 一次，则共 **85** 次公共操作。这个 future outer 尚未派发，也未被本次 formal workload替代。
+- 四/六 limb 加或减均为每 limb 两次实际调用：8/12 次，返回完整 limbs 与最终 carry/borrow。
+- 单个 u64×u64→两 limb 的可选组合为 **70** 次实际返回，详见证明。它不等于现有 opcode 提供 u128 或 mulhi。
+
+独立 `source/saved_consumer.py` 检查每次实际标量返回、链上操作数、完整 CDF 概率词→精确权重→全部阈值、四/六 limb mask/比较/rank、最终分类；也可核完整加减和 70-call 乘法链。它明确返回 `native_authority_checked_here=false`：formal proof、adoption/lease、archive 全原字/CRC/EOF、root actual normal 仍由根完整准入。没有把仅数学消费者当作全运行的独立准入器。
+
+## 当前未闭合项
+
+新十核实际均为 null。尤其尚无 new Core admission、ELF、all-input refinement、原生 workload、adoption 或组合执行。原 225 Python checker 的已运行资格不转成 HIA 资格；原 340 reference 的状态按其原件保留。本包未取得或声称随机源资格。
+
+完整 native 权重多项式及其连续多字乘加仍是后续实现项；当前 scalar CDF 的正确性不等于权重生成已 native。buffer 方案的 ISA 存在与 scalar proof 适用域不同，不能互换。任何后续改变 profile、符号域、预算、Core 源或权重生成路线，都需要新的明确版本和实际资格。
+
+===== ISA_AND_SOURCE_AUDIT_ZH.md 6647 B SHA256 4ae3bf5fc92b6d49f0dcb46e069a00a03b89a951746bdefd8ce5af6c79309ac4 =====
+# ISA 与来源审计
+
+## 三个不能混同的层级
+
+本次只读官方源和已保存安装回执，没有向 HIA 或主机发 capability 请求。官方 Hepta commit 是 `632c7a928a762b2de842fed56f4d658ad07ff675`；Runtime commit 是 `28bcc3cf2a51cd0614c21a414a2e81b784299f82`。原始 Git 工具返回保存在交付 audit archive 的 `retrieval/`。版本意味着读取的字节固定，不意味着该版本已经部署。
+
+第一层是语法/ISA。`hia_opcodes.py` 的 `_table`、`check_instruction` 和 `hia_program.py` 的函数/块/指令结构明确允许本包所用的 const、整数 wrap 加减乘、无符号 compare、bit/bool 操作、整数 cast 和 select。const 必须是精确类型的 scalar；bool 不能冒充整数。JSON 使用 `op,args,out,attrs`，entry 的参数与函数参数同名、同型、同序。primitive v7 足够，本包不伪造 v9 或新浮点指令。
+
+第二层是直接 native 实现。`hia_program_native.py` 的 `_Function.operation` 与相应 lowered arithmetic 路径使用实际 x86 emitter：wrap mul 取低 64 位，unsigned compare 使用无符号条件码。checked mul 的高位仅作溢出判定，不是一个可返回的 mulhi opcode。现有 u64 checked shift 会核 shift count；left shift 的词值仍按位宽截断。它们在 ISA/VM/native 实现存在，不代表所选独立证明路线接受。
+
+第三层是独立证明。`hia_safe_core.py` 的 `OPERATIONS`/`SCALAR_CALL_OPERATIONS` 没有 `int.shl.checked`、`int.shr.checked`、div/rem；单函数 profile 的限制是 64 operations、16 blocks、6 ABI words、4096 machine paths、65536 跨路径 machine steps、1024 Core paths、16 KiB stack、64 KiB text。它不是“所有 HIA 程序”或“任意整数程序”的证明。本包十核均不使用不在该集合的操作；静态数目吻合仍不保证 solver/路径预算能完成。
+
+## 能力表
+
+| 运算 | 已核源中的 native/ISA | 本包路线 | 独立资格边界 |
+|---|---|---|---|
+| u64 unsigned `<,≤,>,≥,==` | 已实现 | pair fold 组合 4/6 limbs | 新核仍需实际 proved |
+| wrapping add/sub | 已实现 | ADC/SBB 由 compare 和两次输出选择构造 | 无现成 carry 结果 opcode |
+| u32×u32→u64 | cast+wrap mul 已实现 | 输入界保证完整乘积不溢出 | 三 op candidate，未执行 |
+| u64×u64→128 位 | 没有直接 u128/mulhi op | 可选 70-call 标量组合 | generic byte kernel证明容量未资格 |
+| 低 33/20 位掩码 | bit.and 已实现 | 四 op `mask_top` | 不是随机源 |
+| binary64 p 原词→网格整数 | unsigned integer only | 25 op 无移位 decode | 只收 [1/16,15/16]，域外 sentinel0 |
+| 四/六 limb CDF | 比较/布尔/select/add 已实现 | 10/61 native calls | 阈值先经独立完整源关系准入 |
+| readbuf/mutbuf word load/store | v9 原生 LE/BE u64 已实现 | 本包没有采用 | 保存的普通 Agent buffer 路线 independent native refinement 为 unsupported |
+| source-tree SafeCore v3 word memory | 独立 verifier 的 opt-in 模型存在 | 不自动安装或选择 | 不能冒充当前 ordinary Agent 同一 profile |
+
+保存的 typed scalar module 接口是另一条组件路线；文档只给它自己的直线调用/槽位 ABI。它不自动提供本包所需 compare/shift/borrow，也不是把 profile 名字填进普通 Agent 即可获得的 authority。`HIA_AGENT_PROGRAM`/Runtime guide 明确要求当前选择的真实 producer 与精确 schema/ABI 对齐。
+
+## 来源与完整依赖
+
+`data/UPSTREAM_RETRIEVED_FILES.json` 记录已下载正文，每件都按官方返回 Git blob SHA-1及字节长度核对，再记录 SHA-256。`UPSTREAM_COMPLETE_SUBTREE_PINS.json` 给出 Hepta/hepta 与 docs、Runtime/src 与 docs 的完整递归树（6,102 blob entries，未截断）。它使每个路径和版本可追溯，不能被表述为已下载/全文审完 6,102 文件。
+
+`UPSTREAM_DEPENDENCY_INVENTORIES.json` 直接以 AST 字面量读取原清单：Core admission 的 44 件；checker 的 53 件（含 Core）；native `_implementation_hash` 的 37 件静态输入；另外四个 ABI JSON 资源。所有条目都在相同固定 Git 树中解析到精确 blob，没有以猜测文件名补齐实际依赖。一次对不存在 `hia_agent_specs.py` 的只读请求返回错误，原封套保留，未把它作为已存在或已读依赖。
+
+选中 native helper 的动态 image/source manifests、实际 Python/Z3/ld/libc/loader 是运行身份的一部分，仍待根的实际构建与 proof 原件。当前固定 Git 源与历史 installation b657/66ca 等 digest 不混用；相同 catalog SHA 不是相同 backend implementation SHA。
+
+## 本次真实阅读范围
+
+完整阅读 Core opcode 定义与 schema authoring、Core/program/word-memory 文档、Runtime scalar-call guide、Hepta Core-admission inventory、所新增 source/controls/docs；进一步逐函数阅读普通 SafeCore 的 profile/limits/op inventory、native arithmetic/cast/compare/select lowering、VM 对应语义、Agent context/budget、artifact request schema、emit/native-proof入口、evaluate全函数、公共 acquire/invoke/release、runner 的实际 scalar child 调用循环。目录中的更大 service/native 文件保全了全文，但未把未逐行审阅的其他 backend、Arm64、自举工具或 typed组件算入结论。
+
+官方源中的 scalar/evaluation route、保存的 installed manifest 与本次新 Core 结构合起来提供实现依据；还没有提供此次 artifact/native admission 的结果。
+
+## 资源和效果
+
+新 context 请求保持 max_candidates=1、max_model_tokens=0、max_total_wall_ms=7200000、max_native_wall_ms=30000、max_memory_bytes=536870912。实际 `created_ns` 起算的 total wall 包括客户端/工具等待；不能解释为只计 CPU。一个核完成整个正式链后才创建下一核，减少无工作等待消耗 context。
+
+所审 evaluate 对 baseline 与 candidate 分别跑 VM 和 native，哪怕两 artifact 完全相同。原 budget claim 约束该次 evaluation 的 native 花费；未来 `invoke_lease` 从实际 context 读取 native wall/memory，单次调用一个隔离 child。后者当前并非一个自动累计 77 次调用的外层总时钟，本包没有声称已给组合提供该总时钟。根以后派发 retained composition 时仍须固定外层工作/关闭/调用帽，并登记所有真正返回的 lease，在保全失败时也尝试其 release。
+
+Self-comparison 只用于 qualification，objective 明确 `artifact_bytes`/`allow_unchanged=true`，不保证性能或净收益。无科学/模型重算，无参考 sampler/checker调用，无 H 或云派发，无 Git ref 写入。
+
+===== INTEGER_PROOFS_ZH.md 6899 B SHA256 4b43590195dd04254f575c94018260dcba25687be20eef49db1844af50c974fd =====
+# 整数小核与组合证明
+
+以下为源码级推导。它不替代 Core verifier、精确 ELF 的 encoding/refinement proof 或实际 native observation。所有 unsigned scalar 都是精确 u64/u32/u8，不通过 JavaScript Number 中转。
+
+## 1. binary64 原词无移位解码
+
+设概率原词 r 为无符号 u64。合法范围精确为
+
+\[
+\mathtt{0x3fb0000000000000}\le r\le\mathtt{0x3fee000000000000}.
+\]
+
+它等价于正有限 binary64 的 p∈[1/16,15/16]。指数 e∈{1019,1020,1021,1022}，有效数整数 s=2^52+(r AND (2^52−1))。标准 binary64 语义给 p=s·2^(e−1075)，故 m=p·2^56=s·2^(e−1019)。
+
+`grid56_decode` 按最高满足的完整 raw 阈值 3fc、3fd、3fe 选择倍率 2、4、8，否则为 1；三个倍率不相加。全部合法域中 m≤15·2^52<2^56，wrap multiply 实际没有溢出。最后 select 将域外（含负值、±0、次正规、Inf、NaN、超过边界）映射为0。有效 m≥2^52，所以 sentinel 无冲突。域外的中间位运算仍是总定义 unsigned wrap 操作，不触发未定义行为。
+
+这是解码浮点**表示**的整数函数，不执行浮点运算，也不是新 binary64 opcode。
+
+## 2. 掩码与精确抽样前提
+
+四 u64 words 表示 little-endian U，225 位时只保留第四字的低33位；六字340位时只保留第六字低20位。其余词逐字传递，不重排。掩码对任意输入确定且完整。
+
+若输入四/六词在给定历史和当前 law 后是联合均匀的 256/384-bit 词串，掩码的每个输出分别有2^31或2^44个原像，因而条件分布在[0,2^225)或[0,2^340)精确均匀。仅每词边际均匀、相同 seed 名称或几个样例不能推出这个条件。程序接受预先给定的固定 words 做功能资格，不因此证明任何熵源/随机分布。
+
+## 3. 双字 fold 与完整 CDF
+
+一个 fold 的两个字按低到高 a0,a1 输入。设 lower_lt 已精确描述所有更低字的严格比较。则新前缀的比较是
+
+\[
+a_1<b_1\;\lor\;(a_1=b_1\land(a_0<b_0\lor(a_0=b_0\land lower\_lt))).
+\]
+
+这是最高不同字的字典序；它对应 unsigned 整数次序。以 false 为最低空前缀，从低字对往高字对做2或3次 fold，归纳得全部4/6 limbs的严格 U<C。不得颠倒 fold 顺序。完全相等返回 false。
+
+对严格递增阈值0<C0<…<C(k−1)<D，从rank=0起，每个阈值调用 `cdf_rank_step(rank, U<Ci)`；返回 rank 加 0 或1。因此最终 rank=\#\{i:Ci≤U\}，属于0..k，等于第一个 U<Ci 的区间索引。边界 U=Ci 进入下一个原子，完全符合两份原参考。rank≤15，合法组合中没有u32 wrap；该小核对任意u32输入仍定义为wrap，不能把其有限域证明误写成所有rank不溢出。
+
+完整分类调用数：225为1+3(2+1)=10；340为1+15(3+1)=61。`saved_consumer.verify_cdf` 独立重建原概率词对应的全权重/全部阈值，再核每个实际 call 操作数与返回链，不能仅以阈值自洽放行。
+
+## 4. Carry 与 borrow
+
+记 B=2^64，a,b∈[0,B)，c∈{0,1}。ADC 先 t=(a+b) mod B，再 s=(t+c) mod B；overflow=(t<a)∨(s<t)。第一次产生overflow时t≤B−2，第二次不再overflow，故它正好是 floor((a+b+c)/B)。低字是该和modB。两次调用仅切换 `high`，实际返回完整的两个结果，不能由主机猜测 carry。
+
+SBB 的 t=(a−b) modB、s=(t−c) modB，borrow=(a<b)∨(t<c)。第一次借位时t≥1，第二次不会再借位，故 borrow正好表明a−b−c<0。低字仍是完整差的模B值。
+
+从最低字带 c=false 依次运行，即得4/6字全宽模加/减及唯一最终carry/borrow。每字2次native，输入不相交或溢出都由同一确定 ABI 表达；没有 u128 硬件结果假设。
+
+## 5. 无移位字节与乘法构造
+
+`octet64(raw,index)` 用 index 的低三位选择因子256、65536、2^32是否参与乘积，得到2^(8·(index mod8))。将这个mask逐次加倍7次，再对raw做and/非零判断，分别选择结果位1..128并or。index<8时结果为(raw >>8index)&255；否则返回256。所有mask最高到2^63，完全在u64内。此数学构造不调用shift/div/rem。
+
+它的63 operations和12处select不证明实际独立 checker 能在4096 paths/65536 total steps内完成。若实际容量不够，保留 unproved/unsupported；不能自动替换 proof 路线。
+
+`mul32` 将两个u32各无损拓宽到u64，乘积≤(2^32−1)^2<2^64，所以wrap乘在该域就是完整乘积。`pack32` 的两项 bit域不相交，用乘2^32加or精确拼字；`pack_octets32` 同理。
+
+令 b=2^32，a=a0+ba1、c=c0+bc1，各分量∈[0,b)。四完整乘积 p00=a0c0，p01=a0c1，p10=a1c0，p11=a1c1。写 pxy=lxy+b hxy。则
+
+\[
+t=h00+l01+l10,\quad lo=l00+b(t\bmod b),\quad hi=p11+h01+h10+\lfloor t/b\rfloor.
+\]
+
+代回精确恒等式 a·c=lo+2^64 hi。t≤3b−4<2^34，hi≤2^64−1；所有实际 `adc64(...,high=false)` 中间项皆非负且不超过最终hi或t，故不溢出。字节拆分/拼字合计10calls/word：拆a,c20；四mul4；拆p00,p01,p10共30；两次middle ADC2；拆middle10；pack低字1；high ADC3，共70。
+
+这只完成两字乘积的 host/native composition证明。完整四/六字schoolbook、多项式有符号校正、CDF累加还需实际源与全部数据流/容量门。本版没有把它们伪装为已经实现的单一 native函数。
+
+## 6. 原两种联合律的位宽
+
+225参考设 M=2^56，m,n∈[2^52,15·2^52]，d=m(M−m)n(M−n)。按 (--,-+,+-,++) 顺序，权重为
+
+\[
+(2(M-m)(M-n)M^2-d,\;2(M-m)nM^2+d,\;2m(M-n)M^2+d,\;2mnM^2-d).
+\]
+
+它们为正，和为2M^4=2^225；每个权重及三个properprefix小于2^225，四limbs足够。单个边际正质量为m·2^169或n·2^169。d<2^224，构造中的整数可以在有明确有符号/无符号协议的256位中表示；这一范围不是现有HIA自动拥有的u256类型。
+
+340参考顺序是T,A,I,V四比特字典序，第一坐标为atom高位。设t_i=m_i（bit1）或M−m_i（bit0），z_i=bit_i M−m_i，权重
+
+\[
+\prod_i t_i\,[16M^2-8z_0z_1-z_0z_2-z_0z_3-z_1z_2-z_1z_3-z_2z_3].
+\]
+
+原参考完整归一为2^340；各权重和properprefix均小于2^340，需要六limbs。保守绝对值界 |z_i|<M 给校正项>3M²且<29M²<2^117，乘积<2^224，故中间乘积<2^341<2^384。单边际为m_i·2^284。原符号中心z_i需要显式符号方案，不能当成无符号原词直接乘。完整校正和累加尚未在本包 native串接；saved reader 的任意精度整数不是native证明。
+
+## 7. 资格的独立层次
+
+paper正确性、静态类型/容量、Core admission、ELF字节绑定、独立整数/x86模型refinement、真实固定workload、完整retained composition、条件均匀熵源是不同断言。Formal proof的自身模型假设（Z3、Python checker、SysV/loader/hardware）按原实现保留，不能由这里的代数推导消掉。finite fixture通过不等于whole-language soundness、CPU速度收益或随机频率保证。
+
+===== QUALIFICATION_AND_RETAINED_ABI_ZH.md 6176 B SHA256 e29fdaaaeba40570bef68670912995534eaef51a260f5b31c4e533e3ec68addd =====
+# 正式资格与随后 retained ABI
+
+## 当前可派发的最小资格包
+
+`data/ARTIFACT_REQUESTS.minimum.json` 含十个完整 `hia_artifact` 请求的原 source text：两 common 元数据、四 Core、四 workload。请求中的 catalog/profile 是本包明确支持的已核字节。根在当前 describe/backend 完整原件核同以前不能发送；若 profile变更，不把原回执改写成相同。
+
+`controls/MAKE_REQUEST.py` 只创建一个新目录，保全 exact binding、exact source manifest、完整 request。它不生成假的 context/artifact/ELF/proof，不调用 HIA，不填 root flags。当前 binding 模板是未准入态，直接运行会拒绝。根当前实际资料填齐后，可按 `data/REQUEST_SEQUENCE.json` 顺序使用。
+
+每核正式链：
+
+| 步骤 | 关键输入 | 必须保留/根核的输出 |
+|---|---|---|
+| context | frozen workload/objective/cost；实际compiler/target | 原 context artifact、context ref、创建时间、完整budget |
+| candidate | exact core artifact，core-json import | admitted canonical Core及import-source链 |
+| verify core | candidate + actualvalidation | core_admission=proved 的完整proof/源身份 |
+| emit | canonical lowering，core proof，shared | 全 ELF、build receipt、exact implementation/tool/ABI |
+| verify native | ELF/build/candidate 三方同context | encoding_check与lowering_refinement均proved，全报告及模型假设 |
+| evaluate | baseline=native=candidate，完整fixedcases | unchanged且complete/termination，全部两VM/两native观察和完整cost ledger |
+| adopt | exactevaluation+proofs，新非生产slot、实际version | previous/current/generation/active_artifact/future_calls_only等原返回 |
+
+不要求 adopt 返回不存在的 `adopted` 布尔。所有 normal请求和 completed原工具返回使用原 `content[].text`；u64大整数应保存在UTF8 JSON字符串中交 HIA artifact，或在Python整数环境处理，禁止经JavaScript Number取数后再序列化。
+
+默认 source只启用四最小roles。可选六核需要根明确追加 `enabled_roles`，它们仍有相同独立proof门，不能仅因静态数目≤64就执行 future call。十核全做时22artifact+70阶段=92正式操作；77fixturecases意味着完整hosted路线计划154VM和154nativecase观察。新actual一律待真实原件。
+
+## 预算
+
+正式context每核1 candidate、0modeltokens、创建起7200000ms totalwall、30000msnativewall、536870912bytes native/VM地址空间请求；其余服务端证明/编译资源以选定服务真实合同与回执为准，不能声称contextmemory自动约束整个MCP服务。2h是工具链与对账有效墙钟，不是增加nativefunction计算时长。所有异步accepted/unknown只对账原key，拒绝重提新key。
+
+源码侧保全帽：每Core/workload source text≤65536bytes；metadata binding≤2MiB；source MF≤2MiB；一次MAKE_REQUEST至多三件输出，各≤2MiB，由create-only目录、文件fsync、目录及父目录fsync、完整回读封口。未产生 request 时不派发。此控制器是本地元数据工具，并未运行于H服务。
+
+当前没有 forward模型、native整law或entropy调用；实际整体wall、proof峰值、构建时间、costledger、服务默认资源都为null。十核中octet64接近静态cap并可能碰到路径/步数限制；不以估计填成功。
+
+## 已实现但本轮尚未派发的 composition 接口
+
+`Kernels(invoke_retained)` callback签名为 `(role:str,function:str,arguments:list) -> actual_dict`。实际公共API仍是：
+
+```text
+lease = service.acquire_slot(target_slot)
+returned = service.invoke_lease(lease, function, arguments)
+released = service.release_slot(lease)
+```
+
+这里只引用已读官方服务方法；本包没有创建服务实例、不读取管理员配置/数据库，不默认已有lease有效。实际服务的 state_root、hepta_root、Python及当前模块pins必须由根后来填入新 bounded运行合同，不沿用旧HIA实验的私有路径。
+
+root outer至少需要以下完整关系：每个当次acquire原返回先进入owned列表，再进行任何保存/后验门；role对应新adoptedactive_artifact与generation；每次实际invoke包含完整orderedargs、return、nativeartifact/generation和termination；额外call/遗漏call均失败。root outer的独立absolute工作+关闭期限须覆盖 acquire、77 invoke、release及全原件保存。失败时对所有真正返回的lease尝试release，release实际调用不得依赖坏掉的保存请求先成功；原错/保存错/释放错全保留，不伪造成功。结果未知的能力不能猜测重复释放。
+
+本包 `composition.py` 是这个outer内部的有限数学/调用序列；它本身不承担所有权与档案管理，因此**当前不能单独当作完整可调度的live normal**。最小正式admission normal已经完整给出；future composition需要根实际opaque身份后另行装配和源审，不在本轮暗填。
+
+## 固定有限验证计划
+
+Core逐核workload共77显式cases，最小四核37。其中包括：概率域两端/四指数边界/±0/NaN/Inf/负值、225/340最高mask截断、unsigned sign边界、完全相等的carry入、rank平局/wrap定义、双溢出/借位、32-bit乘积极值、byte顺序及非法index。期望值在authoring源中是静态字面量；尚未跑任何新candidate。
+
+后续retained225/340分类的固定cases应该覆盖每个已绑定threshold的C−1/C（并核范围）、0、D−1、高unusedbits，以及LE limb进位边界。概率words/thresholds必须来自完整原reference和同一次输入，不从reference未来值猜填。保存消费者要重核相同rawwords构造的精确thresholds、所有实际native操作数链；固定words样例只证有限功能，不证随机分布。若选用已有225完整cases，可逐保存case绑定其原档/行/概率词/原casehash，但不得把旧Python通过当native结果。
+
+完整版native权重构造将另写固定控制流程、四/六limb宽度及每个partialproduct/carry/符号/累加/总和门，才可追加主张。现在只证明和提供其算术基础源，不将外部Python权重计算隐去。
+
+===== controls/AUTHOR_CORE.py 11707 B SHA256 da14dbf67fb7d35fa00088c66fb89d6a2dd2fca73eea62db2db504051e8d45bd =====
+"""Source authoring only. Does not import or execute HIA, a solver, or a law.
+
+The emitted JSON is a candidate. Its static size is not Core admission and is
+not native qualification. Expected fixture words below are explicit constants.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+class Core:
+    def __init__(self, name, parameters, result):
+        self.name, self.result = name, result
+        self.parameters = [{"name": n, "type": t} for n, t in parameters]
+        self.ops = []
+
+    def op(self, name, opcode, operands, typ, **attrs):
+        self.ops.append({"op": opcode, "args": list(operands),
+                         "out": [{"name": name, "type": typ}], "attrs": attrs})
+        return name
+
+    def c(self, name, typ, value):
+        return self.op(name, "const", [], typ, value=value)
+
+    def document(self, answer):
+        return {"schema": "hepta.hia.program.v7", "module": "ejh_" + self.name,
+                "functions": [{"name": self.name, "params": self.parameters,
+                    "returns": [self.result], "effects": [], "entry": "entry",
+                    "blocks": [{"id": "entry", "params": self.parameters,
+                        "ops": self.ops, "term": {"op": "ret", "values": [answer]}}]}]}
+
+
+def grid56_decode():
+    c = Core("grid56_decode", [("raw", "u64")], "u64")
+    for n, v in (("zero", 0), ("one", 1), ("two", 2), ("four", 4), ("eight", 8),
+                 ("fraction_mask", 0x000FFFFFFFFFFFFF), ("hidden", 0x0010000000000000),
+                 ("low", 0x3FB0000000000000), ("high", 0x3FEE000000000000),
+                 ("quarter", 0x3FC0000000000000), ("half", 0x3FD0000000000000),
+                 ("one_exponent", 0x3FE0000000000000)):
+        c.c(n, "u64", v)
+    c.op("lo_ok", "compare.ge", ["raw", "low"], "bool")
+    c.op("hi_ok", "compare.le", ["raw", "high"], "bool")
+    c.op("valid", "bool.and", ["lo_ok", "hi_ok"], "bool")
+    c.op("fraction", "bit.and", ["raw", "fraction_mask"], "u64")
+    c.op("significand", "bit.or", ["fraction", "hidden"], "u64")
+    previous = "one"
+    for i, threshold, scale in ((1, "quarter", "two"), (2, "half", "four"),
+                               (3, "one_exponent", "eight")):
+        c.op(f"ge{i}", "compare.ge", ["raw", threshold], "bool")
+        previous = c.op(f"scale{i}", "select", [f"ge{i}", scale, previous], "u64")
+    c.op("grid", "int.mul.wrap", ["significand", previous], "u64")
+    c.op("answer", "select", ["valid", "grid", "zero"], "u64")
+    return c.document("answer")
+
+
+def mask_top():
+    c = Core("mask_top", [("word", "u64"), ("is340", "bool")], "u64")
+    c.c("mask225", "u64", 0x1FFFFFFFF)
+    c.c("mask340", "u64", 0xFFFFF)
+    c.op("mask", "select", ["is340", "mask340", "mask225"], "u64")
+    c.op("answer", "bit.and", ["word", "mask"], "u64")
+    return c.document("answer")
+
+
+def compare128_fold():
+    c = Core("compare128_fold", [("a0", "u64"), ("a1", "u64"),
+        ("b0", "u64"), ("b1", "u64"), ("lower_lt", "bool")], "bool")
+    c.op("lt0", "compare.lt", ["a0", "b0"], "bool")
+    c.op("eq0", "compare.eq", ["a0", "b0"], "bool")
+    c.op("carry0", "bool.and", ["eq0", "lower_lt"], "bool")
+    c.op("low", "bool.or", ["lt0", "carry0"], "bool")
+    c.op("lt1", "compare.lt", ["a1", "b1"], "bool")
+    c.op("eq1", "compare.eq", ["a1", "b1"], "bool")
+    c.op("carry1", "bool.and", ["eq1", "low"], "bool")
+    c.op("answer", "bool.or", ["lt1", "carry1"], "bool")
+    return c.document("answer")
+
+
+def cdf_rank_step():
+    c = Core("cdf_rank_step", [("rank", "u32"), ("below", "bool")], "u32")
+    c.c("zero", "u32", 0)
+    c.c("one", "u32", 1)
+    c.op("increment", "select", ["below", "zero", "one"], "u32")
+    c.op("answer", "int.add.wrap", ["rank", "increment"], "u32")
+    return c.document("answer")
+
+
+def carry_kernel(subtract=False):
+    role = "sbb64" if subtract else "adc64"
+    c = Core(role, [("a", "u64"), ("b", "u64"), ("carry", "bool"),
+                    ("high", "bool")], "u64")
+    c.c("zero", "u64", 0)
+    c.c("one", "u64", 1)
+    c.op("c", "select", ["carry", "one", "zero"], "u64")
+    action = "int.sub.wrap" if subtract else "int.add.wrap"
+    c.op("t", action, ["a", "b"], "u64")
+    c.op("s", action, ["t", "c"], "u64")
+    c.op("over0", "compare.lt", ["a", "b"] if subtract else ["t", "a"], "bool")
+    c.op("over1", "compare.lt", ["t", "c"] if subtract else ["s", "t"], "bool")
+    c.op("over", "bool.or", ["over0", "over1"], "bool")
+    c.op("over_word", "select", ["over", "one", "zero"], "u64")
+    c.op("answer", "select", ["high", "over_word", "s"], "u64")
+    return c.document("answer")
+
+
+def mul32():
+    c = Core("mul32", [("a", "u32"), ("b", "u32")], "u64")
+    c.op("aa", "int.cast", ["a"], "u64", mode="wrap")
+    c.op("bb", "int.cast", ["b"], "u64", mode="wrap")
+    c.op("answer", "int.mul.wrap", ["aa", "bb"], "u64")
+    return c.document("answer")
+
+
+def pack32():
+    c = Core("pack32", [("low", "u32"), ("high", "u32")], "u64")
+    c.op("lo", "int.cast", ["low"], "u64", mode="wrap")
+    c.op("hi", "int.cast", ["high"], "u64", mode="wrap")
+    c.c("base", "u64", 0x100000000)
+    c.op("scaled", "int.mul.wrap", ["hi", "base"], "u64")
+    c.op("answer", "bit.or", ["lo", "scaled"], "u64")
+    return c.document("answer")
+
+
+def octet64():
+    """63 source ops, no shift/div/rem. Formal proof capacity remains untested."""
+    c = Core("octet64", [("raw", "u64"), ("index", "u64")], "u64")
+    for n, v in (("zero", 0), ("one", 1), ("two", 2), ("four", 4), ("eight", 8),
+                 ("sixteen", 16), ("thirtytwo", 32), ("sixtyfour", 64),
+                 ("onetwentyeight", 128), ("base8", 256), ("base16", 65536),
+                 ("base32", 0x100000000)):
+        c.c(n, "u64", v)
+    factors = []
+    for i, bit, power in ((0, "one", "base8"), (1, "two", "base16"), (2, "four", "base32")):
+        c.op(f"index_bit{i}", "bit.and", ["index", bit], "u64")
+        c.op(f"index_set{i}", "compare.ne", [f"index_bit{i}", "zero"], "bool")
+        factors.append(c.op(f"factor{i}", "select", [f"index_set{i}", power, "one"], "u64"))
+    c.op("factor01", "int.mul.wrap", factors[:2], "u64")
+    mask = c.op("factor", "int.mul.wrap", ["factor01", factors[2]], "u64")
+    acc = None
+    for i, weight in enumerate(("one", "two", "four", "eight", "sixteen", "thirtytwo", "sixtyfour", "onetwentyeight")):
+        if i:
+            mask = c.op(f"mask{i}", "int.add.wrap", [mask, mask], "u64")
+        c.op(f"raw_bit{i}", "bit.and", ["raw", mask], "u64")
+        c.op(f"raw_set{i}", "compare.ne", [f"raw_bit{i}", "zero"], "bool")
+        bit = c.op(f"octet_bit{i}", "select", [f"raw_set{i}", weight, "zero"], "u64")
+        acc = bit if acc is None else c.op(f"acc{i}", "bit.or", [acc, bit], "u64")
+    c.op("valid", "compare.lt", ["index", "eight"], "bool")
+    c.op("answer", "select", ["valid", acc, "base8"], "u64")
+    return c.document("answer")
+
+
+def pack_octets32():
+    c = Core("pack_octets32", [(n, "u8") for n in ("a", "b", "c", "d")], "u32")
+    for n in ("a", "b", "c", "d"):
+        c.op(n + "w", "int.cast", [n], "u32", mode="wrap")
+    terms = ["aw"]
+    for i, n in enumerate(("b", "c", "d"), 1):
+        c.c(f"base{i}", "u32", (256, 65536, 16777216)[i - 1])
+        terms.append(c.op(f"term{i}", "int.mul.wrap", [n + "w", f"base{i}"], "u32"))
+    acc = terms[0]
+    for i, term in enumerate(terms[1:], 1):
+        acc = c.op(f"sum{i}", "bit.or", [acc, term], "u32")
+    return c.document(acc)
+
+
+FIXTURES = {
+    "grid56_decode": [
+        ([0], 0), ([0x8000000000000000], 0), ([0x3FAFFFFFFFFFFFFF], 0),
+        ([0x3FB0000000000000], 0x10000000000000),
+        ([0x3FBFFFFFFFFFFFFF], 0x1FFFFFFFFFFFFF),
+        ([0x3FC0000000000000], 0x20000000000000),
+        ([0x3FCFFFFFFFFFFFFF], 0x3FFFFFFFFFFFFE),
+        ([0x3FD0000000000000], 0x40000000000000),
+        ([0x3FDFFFFFFFFFFFFF], 0x7FFFFFFFFFFFFC),
+        ([0x3FE0000000000000], 0x80000000000000),
+        ([0x3FEE000000000000], 0xF0000000000000),
+        ([0x3FEE000000000001], 0), ([0x3FF0000000000000], 0),
+        ([0x7FF0000000000000], 0), ([0x7FF8000000000001], 0),
+        ([0xBFB0000000000000], 0), ([0xFFFFFFFFFFFFFFFF], 0)],
+    "mask_top": [([0, False], 0), ([0xFFFFFFFFFFFFFFFF, False], 0x1FFFFFFFF),
+        ([0xFFFFFFFFFFFFFFFF, True], 0xFFFFF), ([0x200000000, False], 0),
+        ([0x100000, True], 0), ([0x1FFFFFFFF, False], 0x1FFFFFFFF)],
+    "compare128_fold": [
+        ([0, 0, 0, 0, False], False), ([0, 0, 0, 0, True], True),
+        ([0xFFFFFFFFFFFFFFFF, 0, 0, 1, False], True),
+        ([0, 1, 0xFFFFFFFFFFFFFFFF, 0, True], False),
+        ([0x8000000000000000, 0, 0x7FFFFFFFFFFFFFFF, 0, False], False),
+        ([0x7FFFFFFFFFFFFFFF, 0, 0x8000000000000000, 0, False], True),
+        ([1, 0, 0, 0, True], False), ([0, 0, 1, 0, False], True)],
+    "cdf_rank_step": [([0, True], 0), ([0, False], 1), ([2, False], 3),
+        ([14, False], 15), ([15, True], 15), ([0xFFFFFFFF, False], 0)],
+    "adc64": [([0, 0, False, False], 0),
+        ([0xFFFFFFFFFFFFFFFF, 0, True, False], 0),
+        ([0xFFFFFFFFFFFFFFFF, 0, True, True], 1),
+        ([0xFFFFFFFFFFFFFFFF, 1, False, False], 0),
+        ([0xFFFFFFFFFFFFFFFF, 1, False, True], 1),
+        ([0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, True, False], 0xFFFFFFFFFFFFFFFF),
+        ([0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, True, True], 1),
+        ([5, 6, True, False], 12)],
+    "sbb64": [([0, 0, False, False], 0), ([0, 0, True, False], 0xFFFFFFFFFFFFFFFF),
+        ([0, 0, True, True], 1), ([0, 1, False, False], 0xFFFFFFFFFFFFFFFF),
+        ([0, 1, False, True], 1), ([9, 5, True, False], 3),
+        ([9, 5, True, True], 0), ([0, 0xFFFFFFFFFFFFFFFF, True, False], 0)],
+    "mul32": [([0, 0xFFFFFFFF], 0), ([1, 0xFFFFFFFF], 0xFFFFFFFF),
+        ([0xFFFFFFFF, 0xFFFFFFFF], 0xFFFFFFFE00000001),
+        ([0x80000000, 2], 0x100000000), ([123, 456], 56088)],
+    "pack32": [([0, 0], 0), ([0xFFFFFFFF, 0xFFFFFFFF], 0xFFFFFFFFFFFFFFFF),
+        ([1, 1], 0x100000001), ([0x89ABCDEF, 0x01234567], 0x0123456789ABCDEF)],
+    "octet64": [([0x0123456789ABCDEF, 0], 0xEF),
+        ([0x0123456789ABCDEF, 1], 0xCD), ([0x0123456789ABCDEF, 2], 0xAB),
+        ([0x0123456789ABCDEF, 3], 0x89), ([0x0123456789ABCDEF, 4], 0x67),
+        ([0x0123456789ABCDEF, 5], 0x45), ([0x0123456789ABCDEF, 6], 0x23),
+        ([0x0123456789ABCDEF, 7], 0x01), ([0xFFFFFFFFFFFFFFFF, 7], 255),
+        ([0xFFFFFFFFFFFFFFFF, 8], 256), ([0, 0xFFFFFFFFFFFFFFFF], 256)],
+    "pack_octets32": [([0, 0, 0, 0], 0), ([255, 255, 255, 255], 0xFFFFFFFF),
+        ([0xEF, 0xCD, 0xAB, 0x89], 0x89ABCDEF), ([1, 2, 3, 4], 0x04030201)],
+}
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    builders = [grid56_decode, mask_top, compare128_fold, cdf_rank_step,
+                lambda: carry_kernel(False), lambda: carry_kernel(True),
+                mul32, pack32, octet64, pack_octets32]
+    for build in builders:
+        document = build()  # authors a JSON tree; never evaluates candidate words
+        fn = document["functions"][0]
+        role = fn["name"]
+        assert len(fn["blocks"][0]["ops"]) <= 64 and len(fn["params"]) <= 6
+        workload = {"schema": "hepta.hia.agent.workload.v1", "cases": [
+            {"function": role, "arguments": args,
+             "expected": {"status": "returned", "values": [value]}}
+            for args, value in FIXTURES[role]], "warmup_iterations": 0, "repetitions": 1}
+        for directory, value in (("cores", document), ("workloads", workload)):
+            path = root / directory / (role + ".json")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as stream:
+                stream.write((json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode())
+
+
+if __name__ == "__main__":
+    main()
+
+===== controls/MAKE_REQUEST.py 12341 B SHA256 50e1d1c33ca1c950ebc938acb477082f9d33a699cd7046d91233196e4532a380 =====
+"""Construct one official HIA request from original bytes and root-filled refs.
+
+Metadata only: no networking, HIA imports, compiler, solver, native calls, or
+state mutation beyond a new local request directory. It cannot qualify a proof
+or manufacture a capability. Root must verify the actual original responses.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "ndu-exact-joint-law-hia-v1"
+CATALOG = "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9"
+ROLES = ("grid56_decode", "mask_top", "compare128_fold", "cdf_rank_step",
+         "adc64", "sbb64", "mul32", "pack32", "octet64", "pack_octets32")
+STEPS = ("artifact", "context", "candidate", "core", "emit", "native", "evaluate", "adopt")
+ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}\Z")
+SHA = re.compile(r"[0-9a-f]{64}\Z")
+URI = re.compile(r"hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}\Z")
+U64 = re.compile(r"(?:0|[1-9][0-9]{0,19})\Z")
+PROFILES = {
+    "artifact": ("hia-artifact-v1", "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"),
+    "compiler": ("hia-compiler-v1", "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"),
+    "target": ("hia-target-v1", "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"),
+    "backend": ("hia-backend-v1", "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"),
+    "lowering": ("hia-lowering-v1", "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"),
+    "validation": ("hia-validation-v1", "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"),
+}
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def pairs(values):
+    out = {}
+    for key, value in values:
+        require(key not in out, "No duplicate JSON object keys")
+        out[key] = value
+    return out
+
+
+def parse(raw):
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs,
+        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON token")))
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False,
+                       sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def read(path, cap):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(fd)
+        require(stat.S_ISREG(before.st_mode) and 0 < before.st_size <= cap, "Bounded regular original")
+        with os.fdopen(os.dup(fd), "rb") as stream:
+            raw = stream.read(cap + 1)
+        def token(value):
+            return (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                    value.st_uid, value.st_gid, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+        require(len(raw) == before.st_size and token(os.fstat(fd)) == token(before), "Complete stable original bytes/EOF")
+        require(token(os.stat(path, follow_symlinks=False)) == token(before), "Descriptor/path identity")
+        return raw
+    finally:
+        os.close(fd)
+
+
+def descriptor(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def reference(value, *, context=False):
+    keys = {"id", "sha256"} if context else {"id", "sha256", "uri"}
+    require(type(value) is dict and set(value) == keys, "Actual complete opaque reference")
+    require(type(value["id"]) is str and ID.fullmatch(value["id"]), "Actual reference id")
+    require(type(value["sha256"]) is str and SHA.fullmatch(value["sha256"]), "Actual full digest")
+    if not context:
+        require(type(value["uri"]) is str and URI.fullmatch(value["uri"]), "Actual HIA artifact URI")
+    return value
+
+
+def original_artifact(binding, name, manifest):
+    path = ("data/OBJECTIVE.json" if name == "objective" else
+            "data/COST_POLICY.json" if name == "cost" else
+            ("cores/" + name[:-5] + ".json" if name.endswith("_core") else
+             "workloads/" + name[:-9] + ".json" if name.endswith("_workload") else ""))
+    require(path and path in manifest, "Known exact source artifact")
+    raw = read(ROOT / path, 65536)
+    require(descriptor(raw) == manifest[path], "Frozen artifact complete bytes")
+    return raw
+
+
+def current(binding):
+    require(binding.get("schema") == "ndu.exact-joint-law.hia.actual-bindings.v1", "Binding schema")
+    require(binding.get("request_namespace") == PREFIX, "Exact new request namespace")
+    require(binding.get("root_current_capability_review") is True,
+            "Root must first review fresh real discovery; saved profiles alone are insufficient")
+    discovery = binding.get("discovery")
+    require(type(discovery) is dict and discovery.get("catalog_sha256") == CATALOG,
+            "Fresh installed catalog equals the reviewed catalog")
+    for label in ("describe_original", "backend_original"):
+        pin = discovery.get(label)
+        require(type(pin) is dict and set(pin) == {"bytes", "sha256"} and
+                type(pin["bytes"]) is int and 0 < pin["bytes"] <= (8 << 20) and
+                type(pin["sha256"]) is str and SHA.fullmatch(pin["sha256"]),
+                "Fresh complete discovery original descriptor")
+    actual = discovery.get("profiles")
+    require(type(actual) is dict and set(actual) == set(PROFILES), "Every actual profile is explicit")
+    for key, (ident, digest) in PROFILES.items():
+        require(actual[key] == {"id": ident, "sha256": digest}, "Changed installed profile requires separate review")
+    require(discovery.get("ordinary_hosted_x86_scalar_refinement") is True,
+            "Root must verify the exact ordinary hosted scalar refinement route")
+    enabled = binding.get("enabled_roles")
+    require(type(enabled) is list and enabled and len(set(enabled)) == len(enabled) and
+            set(enabled) <= set(ROLES), "Explicit bounded role subset")
+    return actual, enabled
+
+
+def build(binding, step, role, artifact_name, manifest):
+    profiles, enabled = current(binding)
+    require(step in STEPS, "Exact official stage")
+    if step == "artifact":
+        allowed = {"objective", "cost"} | {name + suffix for name in enabled for suffix in ("_core", "_workload")}
+        require(artifact_name in allowed and role is None, "One declared source artifact")
+        raw = original_artifact(binding, artifact_name, manifest)
+        return {"tool": "hia_artifact", "arguments": {
+            "catalog_sha256": CATALOG, "request_key": PREFIX + "/artifact/" + artifact_name,
+            "artifact_profile": profiles["artifact"], "source": {"kind": "utf8", "text": raw.decode("utf-8")}}}
+    require(role in enabled and artifact_name is None, "One explicitly enabled kernel")
+    row = binding["roles"][role]
+    artifacts = binding["artifacts"]
+
+    def source_ref(name):
+        ref = reference(artifacts.get(name))
+        raw = original_artifact(binding, name, manifest)
+        require(ref["sha256"] == hashlib.sha256(raw).hexdigest(), "Actual retained source artifact digest")
+        return ref
+
+    base = {"catalog_sha256": CATALOG, "request_key": PREFIX + "/" + role + "/" + step}
+    if step == "context":
+        base.update(compiler_profile=profiles["compiler"], target_profile=profiles["target"],
+            baseline_program=None, workload=source_ref(role + "_workload"), objective=source_ref("objective"),
+            budget={"max_candidates": 1, "max_model_tokens": 0, "max_total_wall_ms": 7200000,
+                    "max_native_wall_ms": 30000, "max_memory_bytes": "536870912", "cost_policy": source_ref("cost")})
+        return {"tool": "hia_context", "arguments": base}
+    base["context"] = reference(row.get("context"), context=True)
+    require(row.get("root_context_open") is True, "Actual context identity/lifetime checked by root")
+    if step == "candidate":
+        base["change"] = {"kind": "import", "format": "core-json", "source": source_ref(role + "_core")}
+        return {"tool": "hia_candidate", "arguments": base}
+    candidate = reference(row.get("candidate"))
+    if step == "core":
+        base.update(candidate=candidate, base_program=None, validation_profile=profiles["validation"],
+                    subject={"kind": "core"}, claims=["core_admission"])
+        return {"tool": "hia_verify", "arguments": base}
+    require(row.get("root_core_admission_proved") is True, "Actual Core proof must already be admitted")
+    core_receipt = reference(row.get("core_receipt"))
+    if step == "emit":
+        base.update(candidate=candidate, backend_profile=profiles["backend"], output_kind="shared",
+                    codegen={"kind": "canonical", "lowering_profile": profiles["lowering"]},
+                    verification_receipts=[core_receipt])
+        return {"tool": "hia_emit", "arguments": base}
+    native, build_receipt = reference(row.get("native_artifact")), reference(row.get("build_receipt"))
+    if step == "native":
+        base.update(candidate=candidate, base_program=None, validation_profile=profiles["validation"],
+                    subject={"kind": "native_artifact", "backend_profile": profiles["backend"],
+                             "native_artifact": native, "build_receipt": build_receipt},
+                    claims=["encoding_check", "lowering_refinement"])
+        return {"tool": "hia_verify", "arguments": base}
+    require(row.get("root_encoding_and_refinement_proved") is True, "Both actual native claims must be proved")
+    native_receipt = reference(row.get("native_receipt"))
+    if step == "evaluate":
+        base.update(baseline_artifact=native, candidate_artifact=native, build_receipt=build_receipt,
+                    verification_receipts=[core_receipt, native_receipt])
+        return {"tool": "hia_evaluate", "arguments": base}
+    require(row.get("root_evaluation_unchanged_and_complete") is True,
+            "Actual complete self-comparison and all cases admitted, without a speedup claim")
+    require(row.get("root_explicit_adoption_authorized") is True, "Root must explicitly authorize this exact new slot")
+    expected = row.get("expected_current")
+    require(type(expected) is dict and set(expected) == {"generation", "epoch"}, "Actual slot snapshot required")
+    for value in expected.values():
+        require(type(value) is str and U64.fullmatch(value) and int(value) < (1 << 64), "Actual u64 slot version")
+    base.update(target_slot="nonproduction/" + PREFIX + "/" + role, expected_current=expected,
+                candidate_artifact=native, evaluation_receipt=reference(row.get("evaluation_receipt")),
+                verification_receipts=[core_receipt, native_receipt])
+    return {"tool": "hia_adopt", "arguments": base}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--binding", required=True)
+    parser.add_argument("--step", choices=STEPS, required=True)
+    parser.add_argument("--role", choices=ROLES)
+    parser.add_argument("--artifact")
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    binding_raw = read(Path(args.binding), 2 << 20)
+    source_raw = read(ROOT / "SOURCE_MANIFEST.json", 2 << 20)
+    source = parse(source_raw)
+    rows = source["files"]
+    manifest = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]} for row in rows}
+    require(len(manifest) == len(rows), "Unique source paths")
+    request = build(parse(binding_raw), args.step, args.role, args.artifact, manifest)
+    output = Path(args.output)
+    output.mkdir(parents=False, exist_ok=False)
+    written = []
+    for name, raw in (("BINDING.original.json", binding_raw), ("REQUEST.json", encode(request)),
+                      ("SOURCE_MANIFEST.original.json", source_raw)):
+        path = output / name
+        with path.open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        require(read(path, 2 << 20) == raw, "Complete saved metadata readback")
+        written.append({"path": name, **descriptor(raw)})
+    for path in (output, output.parent):
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    print(json.dumps({"metadata_only": True, "tool_dispatched": False, "files": written}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
+
+===== source/__init__.py 81 B SHA256 aac9ab35859c0d258b66b3008f56de20393f43c4b694014e3ef7600b88725426 =====
+"""Source-only exact joint-law HIA candidate and independent saved relations."""
+
+===== source/abi.py 2844 B SHA256 f98be170df734b70bd0528dfe164cff2ce979940c6776e1ce3178bb6471ff923 =====
+"""Strict scalar/limb ABI. No native service construction or execution."""
+from __future__ import annotations
+
+SCHEMA = "ndu.exact-joint-law.hia.scalar-composition.v1"
+MINIMUM_ROLES = ("grid56_decode", "mask_top", "compare128_fold", "cdf_rank_step")
+EXTENDED_ROLES = ("adc64", "sbb64", "mul32", "pack32", "octet64", "pack_octets32")
+SIGNATURES = {
+    "grid56_decode": (("u64",), "u64"),
+    "mask_top": (("u64", "bool"), "u64"),
+    "compare128_fold": (("u64", "u64", "u64", "u64", "bool"), "bool"),
+    "cdf_rank_step": (("u32", "bool"), "u32"),
+    "adc64": (("u64", "u64", "bool", "bool"), "u64"),
+    "sbb64": (("u64", "u64", "bool", "bool"), "u64"),
+    "mul32": (("u32", "u32"), "u64"),
+    "pack32": (("u32", "u32"), "u64"),
+    "octet64": (("u64", "u64"), "u64"),
+    "pack_octets32": (("u8", "u8", "u8", "u8"), "u32"),
+}
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def scalar(value, typ):
+    if typ == "bool":
+        need(type(value) is bool, "Exact bool scalar")
+    else:
+        need(typ in ("u8", "u32", "u64"), "Declared unsigned scalar type")
+        need(type(value) is int and 0 <= value < (1 << int(typ[1:])), "Exact unsigned scalar width")
+    return value
+
+
+def arguments(role, values):
+    need(role in SIGNATURES, "Declared native role")
+    types, _ = SIGNATURES[role]
+    need(type(values) is list and len(values) == len(types), "Complete ordered ABI argument list")
+    for value, typ in zip(values, types):
+        scalar(value, typ)
+    return values
+
+
+def words(values, count):
+    need(type(values) is list and len(values) == count, "Complete LE limb list")
+    for value in values:
+        scalar(value, "u64")
+    return list(values)
+
+
+def law_shape(bits):
+    need(type(bits) is int and bits in (225, 340), "Only two fixed law denominators")
+    return (4, 3, 2) if bits == 225 else (6, 15, 4)
+
+
+def validate_thresholds(thresholds, bits):
+    count, cuts, _ = law_shape(bits)
+    need(type(thresholds) is list and len(thresholds) == cuts, "Complete threshold vector")
+    limit = 1 << bits
+    previous = 0
+    for item in thresholds:
+        ws = words(item, count)
+        # Admission-only host validation. This is explicitly not a native call.
+        value = sum(word << (64 * i) for i, word in enumerate(ws))
+        need(previous < value < limit, "Positive strictly ordered proper CDF thresholds")
+        previous = value
+    return thresholds
+
+
+def scalar_return(role, result):
+    need(type(result) is dict and result.get("status") == "returned", "Actual returned native observation")
+    need(result.get("termination_confirmed") is True, "Actual native termination confirmation")
+    values = result.get("values")
+    need(type(values) in (list, tuple) and len(values) == 1, "One actual scalar result")
+    return scalar(values[0], SIGNATURES[role][1])
+
+===== source/composition.py 4540 B SHA256 c210529a87545fceb0b5613c5cec5728d25f0c6aa52017b881f5e9dfc36e7edf =====
+"""Host composition of separately qualified scalar native functions.
+
+Every numeric result in the declared native chain is an actual call return.
+The callback must own fresh public leases and retain request/return records.
+This module is not one native actor and does not acquire, authorize, or release
+capabilities. It never replaces a failed native call with Python arithmetic.
+"""
+from __future__ import annotations
+
+from .abi import arguments, law_shape, need, scalar, scalar_return, validate_thresholds, words
+
+
+class Kernels:
+    def __init__(self, invoke_retained):
+        need(callable(invoke_retained), "Explicit retained native callback")
+        self.invoke = invoke_retained
+        self.calls = 0
+
+    def call(self, role, values):
+        values = arguments(role, values)
+        result = self.invoke(role, role, values)
+        self.calls += 1
+        return scalar_return(role, result)
+
+    def grid56(self, raw):
+        return self.call("grid56_decode", [scalar(raw, "u64")])
+
+    def less(self, left, right):
+        need(len(left) in (4, 6) and len(right) == len(left), "Four or six limbs only")
+        left, right = words(left, len(left)), words(right, len(right))
+        below = False
+        for i in range(0, len(left), 2):
+            below = self.call("compare128_fold", [left[i], left[i + 1],
+                right[i], right[i + 1], below])
+        return below
+
+    def classify(self, bits, supplied_words, thresholds):
+        count, cuts, _ = law_shape(bits)
+        original = words(supplied_words, count)
+        validate_thresholds(thresholds, bits)
+        start = self.calls
+        masked = list(original)
+        masked[-1] = self.call("mask_top", [original[-1], bits == 340])
+        rank = 0
+        for threshold in thresholds:
+            below = self.less(masked, threshold)
+            rank = self.call("cdf_rank_step", [rank, below])
+        need(0 <= rank <= cuts, "Native result remains in the admitted atom set")
+        expected_calls = 10 if bits == 225 else 61
+        need(self.calls - start == expected_calls, "Exact scalar classification call count")
+        return {"bits": bits, "input_words": original, "masked_words": masked,
+                "atom": rank, "calls": expected_calls,
+                "weight_construction": "external exact-law source; not performed by this native composition"}
+
+    def fixed_add(self, left, right, *, subtract=False):
+        count = len(left)
+        need(count in (4, 6), "Fixed limb addition domain")
+        left, right = words(left, count), words(right, count)
+        start, carry, out = self.calls, False, []
+        role = "sbb64" if subtract else "adc64"
+        for a, b in zip(left, right):
+            low = self.call(role, [a, b, carry, False])
+            high = self.call(role, [a, b, carry, True])
+            need(high in (0, 1), "One actual carry or borrow bit")
+            out.append(low)
+            carry = high == 1
+        need(self.calls - start == 2 * count, "Both results actually called per limb")
+        return out, carry
+
+    def split32(self, value):
+        value = scalar(value, "u64")
+        octets = [self.call("octet64", [value, i]) for i in range(8)]
+        for octet in octets:
+            scalar(octet, "u8")
+        return (self.call("pack_octets32", octets[:4]),
+                self.call("pack_octets32", octets[4:]))
+
+    def multiply_u64(self, a, b):
+        """70 native returns, two output limbs. Requires the extended six roles.
+
+        This is an optional host composition, not a qualified single u128 op.
+        The generic octet kernel has not been proven within checker path caps.
+        """
+        start = self.calls
+        a0, a1 = self.split32(a)
+        b0, b1 = self.split32(b)
+        p00 = self.call("mul32", [a0, b0])
+        p01 = self.call("mul32", [a0, b1])
+        p10 = self.call("mul32", [a1, b0])
+        p11 = self.call("mul32", [a1, b1])
+        lo00, hi00 = self.split32(p00)
+        lo01, hi01 = self.split32(p01)
+        lo10, hi10 = self.split32(p10)
+        middle = self.call("adc64", [hi00, lo01, False, False])
+        middle = self.call("adc64", [middle, lo10, False, False])
+        mid0, mid1 = self.split32(middle)
+        low = self.call("pack32", [lo00, mid0])
+        high = self.call("adc64", [p11, hi01, False, False])
+        high = self.call("adc64", [high, hi10, False, False])
+        high = self.call("adc64", [high, mid1, False, False])
+        need(self.calls - start == 70, "Exact full-width multiply composition count")
+        return [low, high]
+
+===== source/saved_consumer.py 10389 B SHA256 0bfaa85b2381d92666d39b7a970674113f26a0e33380746ab74ebba86756bb53 =====
+"""Independent saved-integer checks, not a VM or a native execution route.
+
+No candidate, author reference, compiler, model, entropy source, or service is
+imported. Native admission/authority remains a separate root-owned gate.
+This consumer accepts complete original Python JSON integer values, never JS
+rounded numbers. It has not been run for this package.
+"""
+from __future__ import annotations
+
+from .abi import SIGNATURES, arguments, law_shape, need, scalar, scalar_return, words
+
+MASK64 = (1 << 64) - 1
+
+
+def integer_value(ws):
+    return sum(value * (1 << (64 * i)) for i, value in enumerate(ws))
+
+
+def grid_word(raw):
+    if not 0x3FB0000000000000 <= raw <= 0x3FEE000000000000:
+        return 0
+    exponent = (raw >> 52) & 2047
+    return ((1 << 52) + (raw & ((1 << 52) - 1))) << (exponent - 1019)
+
+
+def expected_scalar(role, args):
+    """Mathematical scalar specification independent of the authored Core tree."""
+    arguments(role, args)
+    if role == "grid56_decode":
+        return grid_word(args[0])
+    if role == "mask_top":
+        return args[0] % (1 << (20 if args[1] else 33))
+    if role == "compare128_fold":
+        a0, a1, b0, b1, carry = args
+        a, b = a0 + (a1 << 64), b0 + (b1 << 64)
+        return a < b or (a == b and carry)
+    if role == "cdf_rank_step":
+        return (args[0] + int(not args[1])) % (1 << 32)
+    if role in ("adc64", "sbb64"):
+        a, b, carry, high = args
+        exact = a + b + int(carry) if role == "adc64" else a - b - int(carry)
+        if high:
+            return int(exact >= (1 << 64)) if role == "adc64" else int(exact < 0)
+        return exact % (1 << 64)
+    if role == "mul32":
+        return args[0] * args[1]
+    if role == "pack32":
+        return args[0] + args[1] * (1 << 32)
+    if role == "octet64":
+        return (args[0] >> (8 * args[1])) & 255 if args[1] < 8 else 256
+    if role == "pack_octets32":
+        return sum(value * (256 ** i) for i, value in enumerate(args))
+    raise ValueError("Unknown scalar specification")
+
+
+def verify_scalar_record(record, sequence):
+    need(type(record) is dict and type(record.get("sequence")) is int and
+         record["sequence"] == sequence, "Contiguous actual call sequence")
+    role = record.get("role")
+    need(role in SIGNATURES and record.get("function") == role, "Exact exported role/function")
+    args = arguments(role, record.get("arguments"))
+    value = scalar_return(role, record.get("return"))
+    expected = expected_scalar(role, args)
+    need(type(value) is type(expected) and value == expected, "Independent saved integer equality")
+    return value
+
+
+def law_weights(bits, probability_words):
+    """Saved-data integer reconstruction of the pinned author's two formulas.
+
+    This does not assert that weight construction ran natively. It joins the
+    actual probability words and the supplied thresholds without float math.
+    """
+    _, _, variables = law_shape(bits)
+    words(probability_words, variables)
+    m = [grid_word(raw) for raw in probability_words]
+    need(all(value > 0 for value in m), "Every original probability word is in the exact source domain")
+    base = 1 << 56
+    if bits == 225:
+        a, b = m
+        independent = [(base - a) * (base - b), (base - a) * b,
+                       a * (base - b), a * b]
+        covariance_numerator = a * (base - a) * b * (base - b)
+        weights = [2 * item * base * base + sign * covariance_numerator
+                   for item, sign in zip(independent, (-1, 1, 1, -1))]
+    else:
+        weights = []
+        for atom in range(16):
+            signs = [(atom >> (3 - i)) & 1 for i in range(4)]
+            product = 1
+            centered = []
+            for bit, value in zip(signs, m):
+                product *= value if bit else base - value
+                centered.append(bit * base - value)
+            correction = 16 * base * base
+            for i in range(4):
+                for j in range(i + 1, 4):
+                    coefficient = 8 if (i, j) == (0, 1) else 1
+                    correction -= coefficient * centered[i] * centered[j]
+            weights.append(product * correction)
+    need(all(type(value) is int and value > 0 for value in weights), "Full exact positive support")
+    need(sum(weights) == 1 << bits, "Exact denominator and normalization")
+    return m, weights
+
+
+def verify_cdf(record):
+    """Complete single CDF invocation graph and source-law integer relation.
+
+    Expected record keys: bits, probability_words, threshold_words, input_words,
+    masked_words, atom, calls. calls is the ordered complete native trace for
+    classification only (10/61); optional grid-native observations are separate.
+    Origin descriptors, Core/native/proof/adoption/lease receipts, deadlines and
+    complete archive readback must also be admitted by the external owner.
+    """
+    bits = record["bits"]
+    count, cuts, _ = law_shape(bits)
+    _, weights = law_weights(bits, record["probability_words"])
+    thresholds, acc = [], 0
+    for value in weights[:-1]:
+        acc += value
+        thresholds.append([(acc >> (64 * i)) & MASK64 for i in range(count)])
+    supplied = record["threshold_words"]
+    need(type(supplied) is list and len(supplied) == cuts, "All threshold tuples")
+    for item in supplied:
+        words(item, count)
+    need(supplied == thresholds, "Exact CDF operands from the saved original law words")
+    original = words(record["input_words"], count)
+    masked = list(original)
+    masked[-1] %= 1 << (bits - 64 * (count - 1))
+    need(words(record["masked_words"], count) == masked, "Only the high unused random bits were discarded")
+    scalar(record["atom"], "u32")
+    calls = record["calls"]
+    expected_count = 10 if bits == 225 else 61
+    need(type(calls) is list and len(calls) == expected_count, "Complete finite actual trace")
+    cursor = 0
+
+    def take(role, args):
+        nonlocal cursor
+        row = calls[cursor]
+        need(row.get("role") == role and row.get("arguments") == args,
+             "Native operand/output chain including exact role and order")
+        result = verify_scalar_record(row, cursor)
+        cursor += 1
+        return result
+
+    top = take("mask_top", [original[-1], bits == 340])
+    need(top == masked[-1], "Actual mask result is the comparison operand")
+    rank = 0
+    for threshold in thresholds:
+        below = False
+        for i in range(0, count, 2):
+            below = take("compare128_fold", [masked[i], masked[i + 1],
+                threshold[i], threshold[i + 1], below])
+        rank = take("cdf_rank_step", [rank, below])
+    actual_u = integer_value(masked)
+    expected = sum(actual_u >= integer_value(ws) for ws in thresholds)
+    need(cursor == expected_count and rank == expected == record["atom"] and 0 <= rank <= cuts,
+         "Complete exact CDF classification; equality belongs to the next interval")
+    return {"passed": True, "bits": bits, "calls_checked": cursor, "atom": rank,
+            "native_authority_checked_here": False, "randomness_qualified_here": False,
+            "native_weight_construction_claimed": False}
+
+
+class SavedCalls:
+    def __init__(self, rows, count):
+        need(type(rows) is list and len(rows) == count, "Complete finite scalar call vector")
+        self.rows, self.count, self.position = rows, count, 0
+
+    def take(self, role, values):
+        need(self.position < self.count, "No extra scalar invocation")
+        row = self.rows[self.position]
+        need(row.get("role") == role and row.get("arguments") == values,
+             "Full actual operands and role joined to previous actual returns")
+        result = verify_scalar_record(row, self.position)
+        self.position += 1
+        return result
+
+    def finish(self):
+        need(self.position == self.count, "All and only retained native calls consumed")
+
+
+def verify_fixed_arithmetic(record):
+    left = record["left"]
+    count = len(left)
+    need(count in (4, 6), "Fixed arithmetic width")
+    left, right = words(left, count), words(record["right"], count)
+    need(type(record["subtract"]) is bool, "Exact operation selector")
+    subtract = record["subtract"]
+    trace = SavedCalls(record["calls"], 2 * count)
+    carry, out = False, []
+    for a, b in zip(left, right):
+        role = "sbb64" if subtract else "adc64"
+        low = trace.take(role, [a, b, carry, False])
+        high = trace.take(role, [a, b, carry, True])
+        need(high in (0, 1), "Actual one-bit carry/borrow")
+        out.append(low)
+        carry = high == 1
+    trace.finish()
+    total = integer_value(left) - integer_value(right) if subtract else integer_value(left) + integer_value(right)
+    base = 1 << (64 * count)
+    need(integer_value(out) == total % base and carry == (total < 0 if subtract else total >= base),
+         "Independent complete-width exact integer relation")
+    need(words(record["result_words"], count) == out and type(record["carry"]) is bool and record["carry"] == carry,
+         "Complete actual arithmetic result")
+    return {"passed": True, "native_calls_checked": 2 * count,
+            "native_authority_checked_here": False}
+
+
+def verify_multiply_u64(record):
+    a, b = scalar(record["a"], "u64"), scalar(record["b"], "u64")
+    trace = SavedCalls(record["calls"], 70)
+
+    def split(value):
+        octets = [trace.take("octet64", [value, index]) for index in range(8)]
+        for item in octets:
+            scalar(item, "u8")
+        return (trace.take("pack_octets32", octets[:4]), trace.take("pack_octets32", octets[4:]))
+
+    a0, a1 = split(a)
+    b0, b1 = split(b)
+    products = [trace.take("mul32", values) for values in ([a0, b0], [a0, b1], [a1, b0], [a1, b1])]
+    p00, p01, p10 = [split(value) for value in products[:3]]
+    middle = trace.take("adc64", [p00[1], p01[0], False, False])
+    middle = trace.take("adc64", [middle, p10[0], False, False])
+    t0, t1 = split(middle)
+    low = trace.take("pack32", [p00[0], t0])
+    high = trace.take("adc64", [products[3], p01[1], False, False])
+    high = trace.take("adc64", [high, p10[1], False, False])
+    high = trace.take("adc64", [high, t1, False, False])
+    trace.finish()
+    need(words(record["result_words"], 2) == [low, high] and low + (high << 64) == a * b,
+         "Both native output limbs equal the independent full unsigned product")
+    return {"passed": True, "native_calls_checked": 70, "native_authority_checked_here": False}
+
+===== cores/grid56_decode.json 2669 B SHA256 807a7561fbb0cb531a89d7716ae337bb419f186cee87234f8118c34fe20c2a20 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":0},"op":"const","out":[{"name":"zero","type":"u64"}]},{"args":[],"attrs":{"value":1},"op":"const","out":[{"name":"one","type":"u64"}]},{"args":[],"attrs":{"value":2},"op":"const","out":[{"name":"two","type":"u64"}]},{"args":[],"attrs":{"value":4},"op":"const","out":[{"name":"four","type":"u64"}]},{"args":[],"attrs":{"value":8},"op":"const","out":[{"name":"eight","type":"u64"}]},{"args":[],"attrs":{"value":4503599627370495},"op":"const","out":[{"name":"fraction_mask","type":"u64"}]},{"args":[],"attrs":{"value":4503599627370496},"op":"const","out":[{"name":"hidden","type":"u64"}]},{"args":[],"attrs":{"value":4589168020290535424},"op":"const","out":[{"name":"low","type":"u64"}]},{"args":[],"attrs":{"value":4606619468846596096},"op":"const","out":[{"name":"high","type":"u64"}]},{"args":[],"attrs":{"value":4593671619917905920},"op":"const","out":[{"name":"quarter","type":"u64"}]},{"args":[],"attrs":{"value":4598175219545276416},"op":"const","out":[{"name":"half","type":"u64"}]},{"args":[],"attrs":{"value":4602678819172646912},"op":"const","out":[{"name":"one_exponent","type":"u64"}]},{"args":["raw","low"],"attrs":{},"op":"compare.ge","out":[{"name":"lo_ok","type":"bool"}]},{"args":["raw","high"],"attrs":{},"op":"compare.le","out":[{"name":"hi_ok","type":"bool"}]},{"args":["lo_ok","hi_ok"],"attrs":{},"op":"bool.and","out":[{"name":"valid","type":"bool"}]},{"args":["raw","fraction_mask"],"attrs":{},"op":"bit.and","out":[{"name":"fraction","type":"u64"}]},{"args":["fraction","hidden"],"attrs":{},"op":"bit.or","out":[{"name":"significand","type":"u64"}]},{"args":["raw","quarter"],"attrs":{},"op":"compare.ge","out":[{"name":"ge1","type":"bool"}]},{"args":["ge1","two","one"],"attrs":{},"op":"select","out":[{"name":"scale1","type":"u64"}]},{"args":["raw","half"],"attrs":{},"op":"compare.ge","out":[{"name":"ge2","type":"bool"}]},{"args":["ge2","four","scale1"],"attrs":{},"op":"select","out":[{"name":"scale2","type":"u64"}]},{"args":["raw","one_exponent"],"attrs":{},"op":"compare.ge","out":[{"name":"ge3","type":"bool"}]},{"args":["ge3","eight","scale2"],"attrs":{},"op":"select","out":[{"name":"scale3","type":"u64"}]},{"args":["significand","scale3"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"grid","type":"u64"}]},{"args":["valid","grid","zero"],"attrs":{},"op":"select","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"raw","type":"u64"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"grid56_decode","params":[{"name":"raw","type":"u64"}],"returns":["u64"]}],"module":"ejh_grid56_decode","schema":"hepta.hia.program.v7"}
+
+===== cores/mask_top.json 731 B SHA256 929a56cb9f6f2dbd614830e99e724af3b88e894a8510207b93ebb1385e2a8921 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":8589934591},"op":"const","out":[{"name":"mask225","type":"u64"}]},{"args":[],"attrs":{"value":1048575},"op":"const","out":[{"name":"mask340","type":"u64"}]},{"args":["is340","mask340","mask225"],"attrs":{},"op":"select","out":[{"name":"mask","type":"u64"}]},{"args":["word","mask"],"attrs":{},"op":"bit.and","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"word","type":"u64"},{"name":"is340","type":"bool"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"mask_top","params":[{"name":"word","type":"u64"},{"name":"is340","type":"bool"}],"returns":["u64"]}],"module":"ejh_mask_top","schema":"hepta.hia.program.v7"}
+
+===== cores/compare128_fold.json 1248 B SHA256 280b2b1b6ad7b5278de9d6c27018ab27f0873922865d25c3c088e2a2da9adb8c =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":["a0","b0"],"attrs":{},"op":"compare.lt","out":[{"name":"lt0","type":"bool"}]},{"args":["a0","b0"],"attrs":{},"op":"compare.eq","out":[{"name":"eq0","type":"bool"}]},{"args":["eq0","lower_lt"],"attrs":{},"op":"bool.and","out":[{"name":"carry0","type":"bool"}]},{"args":["lt0","carry0"],"attrs":{},"op":"bool.or","out":[{"name":"low","type":"bool"}]},{"args":["a1","b1"],"attrs":{},"op":"compare.lt","out":[{"name":"lt1","type":"bool"}]},{"args":["a1","b1"],"attrs":{},"op":"compare.eq","out":[{"name":"eq1","type":"bool"}]},{"args":["eq1","low"],"attrs":{},"op":"bool.and","out":[{"name":"carry1","type":"bool"}]},{"args":["lt1","carry1"],"attrs":{},"op":"bool.or","out":[{"name":"answer","type":"bool"}]}],"params":[{"name":"a0","type":"u64"},{"name":"a1","type":"u64"},{"name":"b0","type":"u64"},{"name":"b1","type":"u64"},{"name":"lower_lt","type":"bool"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"compare128_fold","params":[{"name":"a0","type":"u64"},{"name":"a1","type":"u64"},{"name":"b0","type":"u64"},{"name":"b1","type":"u64"},{"name":"lower_lt","type":"bool"}],"returns":["bool"]}],"module":"ejh_compare128_fold","schema":"hepta.hia.program.v7"}
+
+===== cores/cdf_rank_step.json 727 B SHA256 b5f388e7c1df003899dbe4dd1abc3086087a7251b59675d8574fccb2a949a098 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":0},"op":"const","out":[{"name":"zero","type":"u32"}]},{"args":[],"attrs":{"value":1},"op":"const","out":[{"name":"one","type":"u32"}]},{"args":["below","zero","one"],"attrs":{},"op":"select","out":[{"name":"increment","type":"u32"}]},{"args":["rank","increment"],"attrs":{},"op":"int.add.wrap","out":[{"name":"answer","type":"u32"}]}],"params":[{"name":"rank","type":"u32"},{"name":"below","type":"bool"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"cdf_rank_step","params":[{"name":"rank","type":"u32"},{"name":"below","type":"bool"}],"returns":["u32"]}],"module":"ejh_cdf_rank_step","schema":"hepta.hia.program.v7"}
+
+===== cores/adc64.json 1338 B SHA256 2e4fd44c32b9b00ab2a89e28005d99ac23f5ace1db5ee1060224c44ec4e13ca6 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":0},"op":"const","out":[{"name":"zero","type":"u64"}]},{"args":[],"attrs":{"value":1},"op":"const","out":[{"name":"one","type":"u64"}]},{"args":["carry","one","zero"],"attrs":{},"op":"select","out":[{"name":"c","type":"u64"}]},{"args":["a","b"],"attrs":{},"op":"int.add.wrap","out":[{"name":"t","type":"u64"}]},{"args":["t","c"],"attrs":{},"op":"int.add.wrap","out":[{"name":"s","type":"u64"}]},{"args":["t","a"],"attrs":{},"op":"compare.lt","out":[{"name":"over0","type":"bool"}]},{"args":["s","t"],"attrs":{},"op":"compare.lt","out":[{"name":"over1","type":"bool"}]},{"args":["over0","over1"],"attrs":{},"op":"bool.or","out":[{"name":"over","type":"bool"}]},{"args":["over","one","zero"],"attrs":{},"op":"select","out":[{"name":"over_word","type":"u64"}]},{"args":["high","over_word","s"],"attrs":{},"op":"select","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"a","type":"u64"},{"name":"b","type":"u64"},{"name":"carry","type":"bool"},{"name":"high","type":"bool"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"adc64","params":[{"name":"a","type":"u64"},{"name":"b","type":"u64"},{"name":"carry","type":"bool"},{"name":"high","type":"bool"}],"returns":["u64"]}],"module":"ejh_adc64","schema":"hepta.hia.program.v7"}
+
+===== cores/sbb64.json 1338 B SHA256 e34c2345c0d6d6088450f5c048a4e4e9ba90d4486ce561732260d3ab8dec7d83 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":0},"op":"const","out":[{"name":"zero","type":"u64"}]},{"args":[],"attrs":{"value":1},"op":"const","out":[{"name":"one","type":"u64"}]},{"args":["carry","one","zero"],"attrs":{},"op":"select","out":[{"name":"c","type":"u64"}]},{"args":["a","b"],"attrs":{},"op":"int.sub.wrap","out":[{"name":"t","type":"u64"}]},{"args":["t","c"],"attrs":{},"op":"int.sub.wrap","out":[{"name":"s","type":"u64"}]},{"args":["a","b"],"attrs":{},"op":"compare.lt","out":[{"name":"over0","type":"bool"}]},{"args":["t","c"],"attrs":{},"op":"compare.lt","out":[{"name":"over1","type":"bool"}]},{"args":["over0","over1"],"attrs":{},"op":"bool.or","out":[{"name":"over","type":"bool"}]},{"args":["over","one","zero"],"attrs":{},"op":"select","out":[{"name":"over_word","type":"u64"}]},{"args":["high","over_word","s"],"attrs":{},"op":"select","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"a","type":"u64"},{"name":"b","type":"u64"},{"name":"carry","type":"bool"},{"name":"high","type":"bool"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"sbb64","params":[{"name":"a","type":"u64"},{"name":"b","type":"u64"},{"name":"carry","type":"bool"},{"name":"high","type":"bool"}],"returns":["u64"]}],"module":"ejh_sbb64","schema":"hepta.hia.program.v7"}
+
+===== cores/mul32.json 604 B SHA256 710958f27b7ef406c0e27af06e21fdde9fe5864c626f9a8afff3dc736b7d6ef3 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":["a"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"aa","type":"u64"}]},{"args":["b"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"bb","type":"u64"}]},{"args":["aa","bb"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"a","type":"u32"},{"name":"b","type":"u32"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"mul32","params":[{"name":"a","type":"u32"},{"name":"b","type":"u32"}],"returns":["u64"]}],"module":"ejh_mul32","schema":"hepta.hia.program.v7"}
+
+===== cores/pack32.json 803 B SHA256 b18ea76191a66b88db4e1cb31eaf35e73204bdf635150be1d98eb6acdac79a91 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":["low"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"lo","type":"u64"}]},{"args":["high"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"hi","type":"u64"}]},{"args":[],"attrs":{"value":4294967296},"op":"const","out":[{"name":"base","type":"u64"}]},{"args":["hi","base"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"scaled","type":"u64"}]},{"args":["lo","scaled"],"attrs":{},"op":"bit.or","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"low","type":"u32"},{"name":"high","type":"u32"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"pack32","params":[{"name":"low","type":"u32"},{"name":"high","type":"u32"}],"returns":["u64"]}],"module":"ejh_pack32","schema":"hepta.hia.program.v7"}
+
+===== cores/octet64.json 6406 B SHA256 800541baaba267a7257624fa8a05169b1d2d459e4958da473d8f90b6efef5160 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":[],"attrs":{"value":0},"op":"const","out":[{"name":"zero","type":"u64"}]},{"args":[],"attrs":{"value":1},"op":"const","out":[{"name":"one","type":"u64"}]},{"args":[],"attrs":{"value":2},"op":"const","out":[{"name":"two","type":"u64"}]},{"args":[],"attrs":{"value":4},"op":"const","out":[{"name":"four","type":"u64"}]},{"args":[],"attrs":{"value":8},"op":"const","out":[{"name":"eight","type":"u64"}]},{"args":[],"attrs":{"value":16},"op":"const","out":[{"name":"sixteen","type":"u64"}]},{"args":[],"attrs":{"value":32},"op":"const","out":[{"name":"thirtytwo","type":"u64"}]},{"args":[],"attrs":{"value":64},"op":"const","out":[{"name":"sixtyfour","type":"u64"}]},{"args":[],"attrs":{"value":128},"op":"const","out":[{"name":"onetwentyeight","type":"u64"}]},{"args":[],"attrs":{"value":256},"op":"const","out":[{"name":"base8","type":"u64"}]},{"args":[],"attrs":{"value":65536},"op":"const","out":[{"name":"base16","type":"u64"}]},{"args":[],"attrs":{"value":4294967296},"op":"const","out":[{"name":"base32","type":"u64"}]},{"args":["index","one"],"attrs":{},"op":"bit.and","out":[{"name":"index_bit0","type":"u64"}]},{"args":["index_bit0","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"index_set0","type":"bool"}]},{"args":["index_set0","base8","one"],"attrs":{},"op":"select","out":[{"name":"factor0","type":"u64"}]},{"args":["index","two"],"attrs":{},"op":"bit.and","out":[{"name":"index_bit1","type":"u64"}]},{"args":["index_bit1","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"index_set1","type":"bool"}]},{"args":["index_set1","base16","one"],"attrs":{},"op":"select","out":[{"name":"factor1","type":"u64"}]},{"args":["index","four"],"attrs":{},"op":"bit.and","out":[{"name":"index_bit2","type":"u64"}]},{"args":["index_bit2","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"index_set2","type":"bool"}]},{"args":["index_set2","base32","one"],"attrs":{},"op":"select","out":[{"name":"factor2","type":"u64"}]},{"args":["factor0","factor1"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"factor01","type":"u64"}]},{"args":["factor01","factor2"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"factor","type":"u64"}]},{"args":["raw","factor"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit0","type":"u64"}]},{"args":["raw_bit0","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set0","type":"bool"}]},{"args":["raw_set0","one","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit0","type":"u64"}]},{"args":["factor","factor"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask1","type":"u64"}]},{"args":["raw","mask1"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit1","type":"u64"}]},{"args":["raw_bit1","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set1","type":"bool"}]},{"args":["raw_set1","two","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit1","type":"u64"}]},{"args":["octet_bit0","octet_bit1"],"attrs":{},"op":"bit.or","out":[{"name":"acc1","type":"u64"}]},{"args":["mask1","mask1"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask2","type":"u64"}]},{"args":["raw","mask2"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit2","type":"u64"}]},{"args":["raw_bit2","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set2","type":"bool"}]},{"args":["raw_set2","four","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit2","type":"u64"}]},{"args":["acc1","octet_bit2"],"attrs":{},"op":"bit.or","out":[{"name":"acc2","type":"u64"}]},{"args":["mask2","mask2"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask3","type":"u64"}]},{"args":["raw","mask3"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit3","type":"u64"}]},{"args":["raw_bit3","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set3","type":"bool"}]},{"args":["raw_set3","eight","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit3","type":"u64"}]},{"args":["acc2","octet_bit3"],"attrs":{},"op":"bit.or","out":[{"name":"acc3","type":"u64"}]},{"args":["mask3","mask3"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask4","type":"u64"}]},{"args":["raw","mask4"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit4","type":"u64"}]},{"args":["raw_bit4","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set4","type":"bool"}]},{"args":["raw_set4","sixteen","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit4","type":"u64"}]},{"args":["acc3","octet_bit4"],"attrs":{},"op":"bit.or","out":[{"name":"acc4","type":"u64"}]},{"args":["mask4","mask4"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask5","type":"u64"}]},{"args":["raw","mask5"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit5","type":"u64"}]},{"args":["raw_bit5","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set5","type":"bool"}]},{"args":["raw_set5","thirtytwo","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit5","type":"u64"}]},{"args":["acc4","octet_bit5"],"attrs":{},"op":"bit.or","out":[{"name":"acc5","type":"u64"}]},{"args":["mask5","mask5"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask6","type":"u64"}]},{"args":["raw","mask6"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit6","type":"u64"}]},{"args":["raw_bit6","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set6","type":"bool"}]},{"args":["raw_set6","sixtyfour","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit6","type":"u64"}]},{"args":["acc5","octet_bit6"],"attrs":{},"op":"bit.or","out":[{"name":"acc6","type":"u64"}]},{"args":["mask6","mask6"],"attrs":{},"op":"int.add.wrap","out":[{"name":"mask7","type":"u64"}]},{"args":["raw","mask7"],"attrs":{},"op":"bit.and","out":[{"name":"raw_bit7","type":"u64"}]},{"args":["raw_bit7","zero"],"attrs":{},"op":"compare.ne","out":[{"name":"raw_set7","type":"bool"}]},{"args":["raw_set7","onetwentyeight","zero"],"attrs":{},"op":"select","out":[{"name":"octet_bit7","type":"u64"}]},{"args":["acc6","octet_bit7"],"attrs":{},"op":"bit.or","out":[{"name":"acc7","type":"u64"}]},{"args":["index","eight"],"attrs":{},"op":"compare.lt","out":[{"name":"valid","type":"bool"}]},{"args":["valid","acc7","base8"],"attrs":{},"op":"select","out":[{"name":"answer","type":"u64"}]}],"params":[{"name":"raw","type":"u64"},{"name":"index","type":"u64"}],"term":{"op":"ret","values":["answer"]}}],"effects":[],"entry":"entry","name":"octet64","params":[{"name":"raw","type":"u64"},{"name":"index","type":"u64"}],"returns":["u64"]}],"module":"ejh_octet64","schema":"hepta.hia.program.v7"}
+
+===== cores/pack_octets32.json 1606 B SHA256 7a3595031f580fa0e17d892f4cfb8c858ee992c26752885436e7bc83fbec8ca4 =====
+{"functions":[{"blocks":[{"id":"entry","ops":[{"args":["a"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"aw","type":"u32"}]},{"args":["b"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"bw","type":"u32"}]},{"args":["c"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"cw","type":"u32"}]},{"args":["d"],"attrs":{"mode":"wrap"},"op":"int.cast","out":[{"name":"dw","type":"u32"}]},{"args":[],"attrs":{"value":256},"op":"const","out":[{"name":"base1","type":"u32"}]},{"args":["bw","base1"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"term1","type":"u32"}]},{"args":[],"attrs":{"value":65536},"op":"const","out":[{"name":"base2","type":"u32"}]},{"args":["cw","base2"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"term2","type":"u32"}]},{"args":[],"attrs":{"value":16777216},"op":"const","out":[{"name":"base3","type":"u32"}]},{"args":["dw","base3"],"attrs":{},"op":"int.mul.wrap","out":[{"name":"term3","type":"u32"}]},{"args":["aw","term1"],"attrs":{},"op":"bit.or","out":[{"name":"sum1","type":"u32"}]},{"args":["sum1","term2"],"attrs":{},"op":"bit.or","out":[{"name":"sum2","type":"u32"}]},{"args":["sum2","term3"],"attrs":{},"op":"bit.or","out":[{"name":"sum3","type":"u32"}]}],"params":[{"name":"a","type":"u8"},{"name":"b","type":"u8"},{"name":"c","type":"u8"},{"name":"d","type":"u8"}],"term":{"op":"ret","values":["sum3"]}}],"effects":[],"entry":"entry","name":"pack_octets32","params":[{"name":"a","type":"u8"},{"name":"b","type":"u8"},{"name":"c","type":"u8"},{"name":"d","type":"u8"}],"returns":["u32"]}],"module":"ejh_pack_octets32","schema":"hepta.hia.program.v7"}

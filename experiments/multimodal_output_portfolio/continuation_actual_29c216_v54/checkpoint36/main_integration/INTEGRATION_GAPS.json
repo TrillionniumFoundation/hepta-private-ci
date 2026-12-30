@@ -1,0 +1,213 @@
+{
+  "schema": "main.integration.gaps.v1",
+  "cutoff": "2b59076f64d65e5068fddbbae5590b07c517368f",
+  "global_semantic_audit": false,
+  "actual_tests_executed": false,
+  "nodes": [
+    {
+      "id": "G1",
+      "name": "冻结同一目标与完整状态合同",
+      "depends_on": [],
+      "status": "NOT_CLOSED_BY_REVIEWED_MAIN_EVIDENCE",
+      "kind": "semantic_contract",
+      "sources": [
+        "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/output_allocation_semantics_v1/THEORY_SOURCE_ONLY_V2_ZH.md",
+        "profile_sources/f4/source/jw_contract.py",
+        "profile_sources/473a/source/fm_initial.py"
+      ],
+      "functions_or_sections": [
+        "CONTROL_ARCHITECTURE §§1–5",
+        "allocation semantics §§1,5",
+        "fm_initial.fixed_law/value/seeds/comparison"
+      ],
+      "gap": "moment-logcosh、ordinary paid J、joint G+及固定μ U的参数、费用/discount、law和误差不可互换；状态必须含真实cash/reset/history/持久输出。",
+      "acceptance": [
+        "新profile明确唯一目标与效用单位，不改变历史J-U接受和owner",
+        "保存初始μ与内部law的分离、完整合法动作/时钟/现金/燃料和停止语义",
+        "保留不同目标的报告，禁止跨目标比较绝对J当收益"
+      ],
+      "execution": "proposed acceptance only"
+    },
+    {
+      "id": "G2",
+      "name": "真实生成过程与actor可见状态",
+      "depends_on": [
+        "G1"
+      ],
+      "status": "PARTIAL_IMPLEMENTATIONS_MISSING_EXPLICIT_PROFILE_ADAPTER",
+      "kind": "runtime_adapter",
+      "sources": [
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "profile_sources/f4/source/jw_generate.py",
+        "profile_sources/f4/source/jw_transition.py"
+      ],
+      "functions_or_sections": [
+        "SharedEncoderOwnerV1::encode_for_cells",
+        "SharedEncoderDriver::encode",
+        "dispatch_prepared_cell/recover_cell_step",
+        "jw_generate/jw_transition current-parent pathways"
+      ],
+      "gap": "Q24/MP1/Cell端口有真实实现，但尚未在所审入口映射f4的F64完整状态、真实多模态forward/carry/ACK与失败收费。",
+      "acceptance": [
+        "同源initialize/advance/terminal/readout保持实际数值段与schema",
+        "正负例覆盖wrong-parent、cash耗尽、reset carry、重复ACK、stale generation与合法动作变化",
+        "actor可见字段明确，后验target不进入输入，等特征异最优动作的alias单独记录"
+      ],
+      "execution": "not run"
+    },
+    {
+      "id": "G3",
+      "name": "局部连续配置误差至初始NDU的全图账目",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "status": "THEORY_PARTLY_EXISTS_IMPLEMENTATION_JOIN_OPEN",
+      "kind": "mathematics_and_saved_verifier",
+      "sources": [
+        "research/ndu_portfolio_continuation_20261229/output_allocation_error_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/output_allocation_envelope_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/ndu_kernel_error_v1/THEORY_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/rust_moment_ndu/stochastic_finite_ndu_v1/THEORY_ZH.md",
+        "ALLOCATION_ERROR_BRIDGE_ZH.md"
+      ],
+      "functions_or_sections": [
+        "allocation error (5)-(7),(12)-(13)",
+        "envelope (5)-(7),(9)",
+        "kernel error §4",
+        "stochastic finite §4",
+        "bridge (B1)-(B3)"
+      ],
+      "gap": "已有moment有限层误差定理；未读到同一cash-additive G+/Stop/reset/fuel实际图的连续allocation误差表与初始聚合消费者。",
+      "acceptance": [
+        "全合法actions的optimal upper与自身children的policy lower分别保存",
+        "每节点ε/η/τ及L都有来源、单位和全域/置信范围；未识别项不置零",
+        "rank严格下降；reset L=1与flowγ/C按各自定义，Stop无孩子不额外折扣",
+        "若共享策略约束不矩形，松弛上界与实际可部署lower分列"
+      ],
+      "execution": "source/proof specification only"
+    },
+    {
+      "id": "G4",
+      "name": "真实终端梯度及共享W更新资格",
+      "depends_on": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "status": "CONCRETE_WEAK_SIGNAL_GATE_PLUS_PROFILE_BRIDGE_OPEN",
+      "kind": "gradient_and_training",
+      "sources": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/initial_state_content_qualification_v1/README_ZH.md",
+        "profile_sources/f4/source/jw_projection_bridge.py",
+        "profile_sources/f4/source/jw_adjoint.py",
+        "profile_sources/f4/source/jw_experiment.py",
+        "profile_sources/473a/source/fm_initial.py"
+      ],
+      "functions_or_sections": [
+        "InitialStateModalAdapter.forward",
+        "BoundedInitialConditioner.forward",
+        "jw_adjoint.reverse_row/consume",
+        "jw_experiment.run",
+        "fm_initial.seeds"
+      ],
+      "gap": "新main初态实验8语音终端方向仍weak；局部连通不等于有效终端信号，固定μ风险q和共享W一次合并VJP未接主干学习器。",
+      "acceptance": [
+        "保留当前COMPLETED_WITH_FAILED_GATES，后继独立冻结可解析终端测试而非事后降阈值",
+        "两个候选同origin同bar，完整F32实际位移/6144漂移/端点J-U门",
+        "条件性连续导数、hard codec/IEEE/primitive VJP资格分别记录",
+        "在真实独立任务/完整成本下检查质量，不以评分重权冒称内容提升"
+      ],
+      "execution": "not run"
+    },
+    {
+      "id": "G5",
+      "name": "target-free部署策略与误差",
+      "depends_on": [
+        "G2",
+        "G3"
+      ],
+      "status": "MISSING_PROFILE_SPECIFIC_DEPLOYMENT_EVIDENCE",
+      "kind": "inference",
+      "sources": [
+        "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+        "codex-rs/hepta-agentd/src/research_joint_portfolio.rs",
+        "research/ndu_portfolio_continuation_20261229/LEARNED_MODEL_ERROR_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/rust_moment_ndu/POLICY_INTERVAL_THEORY_V1.md"
+      ],
+      "functions_or_sections": [
+        "evaluate_prepared_plan_with_ndu",
+        "ResearchJointPortfolioV1::decide/confirm_refinement/confirm_emission",
+        "LEARNED_MODEL_ERROR §§1–4"
+      ],
+      "gap": "研究oracle完整图、未取得统一模型误差的预测器和产品actor是不同可行集；现有owner/plan身份不提供策略质量界。",
+      "acceptance": [
+        "不调用未来质量target决定动作",
+        "有限可达节点按完整动作残差/alias界核验，own policy不能借optimal孩子",
+        "每个generation/状态映射的模型误差单独绑定，未知联合数据不视为独立乘积"
+      ],
+      "execution": "not run"
+    },
+    {
+      "id": "G6",
+      "name": "精确数值与HIA后端范围",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "status": "BOUNDED_KERNELS_EXIST_FULL_PROFILE_NOT_ESTABLISHED",
+      "kind": "numeric_backend",
+      "sources": [
+        "research/ndu_portfolio_continuation_20261229/hia_installed_scope_v1/INSTALLED_MANIFEST.json",
+        "research/ndu_portfolio_continuation_20261229/hia_installed_scope_v1/TYPED_GUIDE_RESPONSE.json",
+        "research/hcsn_rollover_theta_20261229/HIA_INTEGRATION_REQUIREMENTS.md",
+        "tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md"
+      ],
+      "functions_or_sections": [
+        "installed selected_capabilities/proof scopes",
+        "HIA requirements §§1–5",
+        "R17 §7"
+      ],
+      "gap": "保存的整数Agent profile、typed源码组件、另报软件F64/SSE2核不能合并为当前完整HCSN/NDU/VJP native资格。",
+      "acceptance": [
+        "精确选择profile/catalog/worker/source/object/ELF与支持ABI",
+        "舍入/溢出/域/特殊函数/量化转换独立验证，资格范围不外推",
+        "完整成本含调用/留存/关闭；局部更快不外推全模型"
+      ],
+      "execution": "no HIA calls"
+    },
+    {
+      "id": "G7",
+      "name": "产品采用、持久恢复与持续更新",
+      "depends_on": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "status": "REAL_RUNTIME_SEAMS_EXIST_PROFILE_JOIN_OPEN",
+      "kind": "owner_and_adoption",
+      "sources": [
+        "codex-rs/hepta-infer-core/src/cell_worker.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+        "codex-rs/hepta-neuron/src/weight_edit.rs"
+      ],
+      "functions_or_sections": [
+        "dispatch_prepared_cell/recover_cell_step",
+        "fit_bound_from_source",
+        "compile_affine_weight_edit_v1"
+      ],
+      "gap": "候选数学接受、研究selected与产品授权/质量/缓存失效是不同事件，研究profile未自动获得main采用权。",
+      "acceptance": [
+        "精确新模型/profile/generation完整绑定；pending/fsync/grant/recovery原门不减",
+        "旧owner恢复仍消费旧冻结源，stale缓存和同key重放负例拒绝",
+        "独立完整readback和任务质量/完整成本验收后才另行采用，失败回滚原件保留"
+      ],
+      "execution": "not run"
+    }
+  ]
+}
