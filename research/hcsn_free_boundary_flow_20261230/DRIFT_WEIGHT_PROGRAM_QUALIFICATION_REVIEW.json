@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.hcsn.drift-weight-program-qualification-source-review.v1",
+  "reviewer": "rollover_theory",
+  "date_label": "2026-12-30",
+  "verdict": "no_must_fix_static_findings; ready_for_source_publication_and_single_authorized_run",
+  "review": {
+    "path": "research/hcsn_free_boundary_flow_20261230/DRIFT_WEIGHT_PROGRAM_QUALIFICATION_REVIEW.zh.md",
+    "bytes": 12026,
+    "sha256": "844de70fcf6446c06b3b63278beb9a7763448c4e425d7214d90fcfe3d900f10b"
+  },
+  "protocol": {
+    "path": "tools/hcsn/drift_weight_program_20261230/PROTOCOL.json",
+    "bytes": 6629,
+    "sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04"
+  },
+  "protocol_frozen": true,
+  "bound_input_count": 11,
+  "bound_inputs": [
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md",
+      "bytes": 28637,
+      "sha256": "21def88c383830035b2de60189816d855fa1e78bef62a69d1bd1e1d2e81ba364",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md",
+      "bytes": 4306,
+      "sha256": "b29ce863b4dbf220c63f7e88c5336d70a86e0756c95e17f86127c42848f806ad",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json",
+      "bytes": 112116,
+      "sha256": "48862b0c94cb29260e2612238852009bbe9243316bbd34f657db5a8292ff4dbb",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json",
+      "bytes": 6312,
+      "sha256": "f41b6af48a1317897ec80cf9395ac0cd7bc64ae61dfa5d4bdab16e75af26dadd",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64",
+      "bytes": 18297,
+      "sha256": "97007cbb2c20abeae5a815646d19ea37add10311ec85e863031dc80c68fac887",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/README.md",
+      "bytes": 6287,
+      "sha256": "7c6c8a77572089c8c0b4f18f6668012f1ce8d21330afdffa2b14fea381af0982",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/interval.py",
+      "bytes": 10166,
+      "sha256": "63f6290a9e9a94b7c848b779b5ecc5a54d66fe6d4ba19cef3dd44a1d733a0631",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/native.py",
+      "bytes": 5023,
+      "sha256": "03141d43988631b9d21373345aa37d83992e119ce0dfa25e06c339a863e808d9",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/oracle.py",
+      "bytes": 5700,
+      "sha256": "d1b4d471b895a1bad61845a3c52b211ed738004a8eb047cc08450915a279c9b9",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/proposal.py",
+      "bytes": 11700,
+      "sha256": "9183027e14f409f0665643e80c46912b70bc496bbbb05be3149d9aa0c0e6a2f0",
+      "protocol_sha256_matches": true
+    },
+    {
+      "path": "tools/hcsn/drift_weight_program_20261230/qualify.py",
+      "bytes": 33749,
+      "sha256": "b658e52926430a15ab64e2d4c3ebff88bcaeba4a063493322fbdadb38503aa80",
+      "protocol_sha256_matches": true
+    }
+  ],
+  "builder": {
+    "path": "research/hcsn_free_boundary_flow_20261230/cloud/build_drift_weight_bundle.py",
+    "bytes": 7800,
+    "sha256": "1aeb558d2dc5ee37c201ab1bca48cd8d960c63a6982578478dad71f67612b74f"
+  },
+  "unchanged_prior_reviews": [
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/DRIFT_WEIGHT_PROGRAM_SOURCE_REVIEW.zh.md",
+      "bytes": 13334,
+      "sha256": "22b1d196c0ca4986bb7da852669d5b36b970001632e572106fd0d3515c465305"
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/DRIFT_WEIGHT_PROGRAM_SOURCE_REVIEW.json",
+      "bytes": 2798,
+      "sha256": "f5efb288d729884c51a8f1b4f8d91f5f512b9c0c9762924c97394f740ca8f503"
+    }
+  ],
+  "normal_completion_static_expectations": {
+    "families": 2,
+    "target_candidates": 8,
+    "no_change_controls": 2,
+    "primitive_controls": 12,
+    "input_rejections": 14,
+    "check_records_formula": "280 + 6 * actual_accepted",
+    "native_call_attempts_formula": "1 + 4 * actual_accepted",
+    "native_call_completed_formula": "1 + 4 * actual_accepted",
+    "oracle_exp_halvings_by_family": {
+      "neutral": 44,
+      "constant_negative": 98
+    },
+    "expected_operation_counts_are_not_measured": true
+  },
+  "findings": [],
+  "limitations": [
+    "Qualification scientific results have not been produced or reviewed by this report.",
+    "mpmath point references are diagnostics, not strict enclosures.",
+    "Nonzero-b edited-point values are not recomputed.",
+    "Python exception preservation does not guarantee in-memory records survive hard process termination.",
+    "No real checkpoint, original task NDU gain, whole-network learning or architecture advantage is established."
+  ],
+  "activities": {
+    "static_full_text_review": true,
+    "stdlib_file_hash_and_json_checks": true,
+    "scientific_module_imports": 0,
+    "scientific_evaluations": 0,
+    "native_library_loads": 0,
+    "native_calls": 0,
+    "new_static_disassemblies": 0,
+    "training_calls": 0,
+    "checkpoint_reads": 0,
+    "checkpoint_writes": 0
+  }
+}

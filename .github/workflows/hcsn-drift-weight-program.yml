@@ -1,0 +1,165 @@
+# Optional qualification. Existing required CI and Architecture checks remain in force.
+name: HCSN strict drift weight program
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hcsn-drift-weight-program.yml"
+      - "tools/hcsn/drift_weight_program_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hcsn-drift-weight-program.yml"
+      - "tools/hcsn/drift_weight_program_20261230/**"
+      - "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md"
+      - "research/hcsn_free_boundary_flow_20261230/cloud/rog_zero_slope/zero_slope.json"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/pair_edit.so.base64"
+      - "research/hcsn_free_boundary_flow_20261230/hia_pair_edit_v1/BUILD_EVIDENCE.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hcsn-drift-weight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: Strict intervals, quantized response and native rollback
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize result directory
+        run: |
+          set -euo pipefail
+          HCSN_DRIFT_RESULTS="$RUNNER_TEMP/hcsn-drift-weight-results"
+          mkdir -p "$HCSN_DRIFT_RESULTS"
+          printf 'HCSN_DRIFT_RESULTS=%s\n' "$HCSN_DRIFT_RESULTS" >> "$GITHUB_ENV"
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/drift_weight_program_20261230
+            research/hcsn_free_boundary_flow_20261230
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Bind the published protocol and all inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$HCSN_DRIFT_RESULTS/tested-sha.txt"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          path = Path("tools/hcsn/drift_weight_program_20261230/PROTOCOL.json")
+          raw = path.read_bytes()
+          digest = hashlib.sha256(raw).hexdigest()
+          assert digest == "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04"
+          protocol = json.loads(raw)
+          assert protocol["frozen"] is True
+          assert len(protocol["source_sha256"]) == 11
+          sources = {str(path): {"bytes": len(raw), "sha256": digest}}
+          for relative, expected in protocol["source_sha256"].items():
+              source = Path(relative)
+              assert not source.is_absolute() and ".." not in source.parts
+              data = source.read_bytes()
+              observed = hashlib.sha256(data).hexdigest()
+              assert observed == expected, relative
+              sources[relative] = {"bytes": len(data), "sha256": observed}
+          output = Path(os.environ["HCSN_DRIFT_RESULTS"]) / "source_manifest.json"
+          output.write_text(json.dumps(sources, indent=2) + "\n")
+          PY
+
+      - name: Install pinned diagnostic dependency
+        run: |
+          set -euo pipefail
+          python -m pip install mpmath==1.3.0
+          python -m pip check
+          python -m pip freeze --all > "$HCSN_DRIFT_RESULTS/installed-distributions.txt"
+          python - <<'PY'
+          import importlib.metadata
+          import json
+          import os
+          import platform
+          from pathlib import Path
+          metadata = {"python": platform.python_version(), "platform": platform.platform(),
+                      "mpmath_distribution_version": importlib.metadata.version("mpmath")}
+          assert metadata["mpmath_distribution_version"] == "1.3.0"
+          (Path(os.environ["HCSN_DRIFT_RESULTS"]) / "environment-preflight.json").write_text(
+              json.dumps(metadata, indent=2) + "\n")
+          PY
+
+      - name: Qualify strict finite response and native rollback
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 300s python -B -m tools.hcsn.drift_weight_program_20261230.qualify \
+            --output "$HCSN_DRIFT_RESULTS/drift_weight.json" \
+            2>&1 | tee "$HCSN_DRIFT_RESULTS/qualification.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          output = Path(os.environ["HCSN_DRIFT_RESULTS"])
+          result = json.loads((output / "drift_weight.json").read_text())
+          preflight = json.loads((output / "environment-preflight.json").read_text())
+          assert result["schema"] == "hepta.hcsn.drift-weight-program-result.v1"
+          assert result["run_completed"] is True and result["all_passed"] is True
+          assert result["failures"] == []
+          accepted = result["accepted_count"]
+          assert 2 <= accepted <= 8 and result["rejected_count"] == 8 - accepted
+          assert result["checks"] == result["checks_passed"] == 280 + 6 * accepted
+          assert len(result["check_records"]) == result["checks"]
+          assert all(row["passed"] for row in result["check_records"])
+          assert result["protocol"]["sha256"] == "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04"
+          assert len(result["source_records"]) == 11
+          assert all(row["actual_sha256"] == row["expected_sha256"] and row["error"] is None
+                     for row in result["source_records"])
+          native = result["execution_counts"]["native"]
+          assert native["call_attempts"] == native["call_completed"] == 1 + 4 * accepted
+          assert len(result["native"]["call_records"]) == 1 + 4 * accepted
+          assert all(case["native"]["restored"] for family in result["families"]
+                     for case in family["cases"] if case["proposal"]["status"] == "accepted")
+          assert all(value == 0 for value in result["zero_work_claims"].values())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          assert actual["mpmath_loaded_version"] == actual["mpmath_distribution_version"] == preflight["mpmath_distribution_version"]
+          assert actual["mpmath_working_dps_observed"] == 100
+          assert actual["forbidden_modules_loaded"] == []
+          print("Frozen inputs, strict-response gates and complete native rollback observations passed on this runner.")
+          PY
+
+      - name: Preserve results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hcsn-drift-weight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-drift-weight-results
+          if-no-files-found: warn
+          retention-days: 14

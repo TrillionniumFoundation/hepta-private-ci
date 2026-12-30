@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn.drift-weight-program.collection-receipt.v1",
+  "request_id": "hcsn-fbd3-drift-weight-20261230-v1",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-30T14:26:09.001540+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-30T14:26:33.415124+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-30T14:28:40.291741+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-30T14:26:55.529364+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-30T14:26:52.896687+00:00",
+      "status": "confirmed"
+    }
+  },
+  "runtime_released": true,
+  "source_publication_commit": "6621ea72dc95e129cc21f4a4d5482f25860c07a4",
+  "protocol_sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04",
+  "task": {
+    "source_files": 12,
+    "task_bytes": 91500,
+    "task_sha256": "fbcd1108f6c221eb6232ecc1744d2efc988babb964773d88d815d77378bbe641",
+    "archive_sha256": "175e87b6cc77574c8a045793aad526f13cefdb6f118d0aa1046187b3cf6f99ed"
+  },
+  "original_outputs": [
+    {
+      "name": "drift_weight.json",
+      "bytes": 295538,
+      "sha256": "2ad37c5dd93cb7ca0f72f87280f3ca1840a4041339cbffdc72d481a98626f057"
+    },
+    {
+      "name": "environment.json",
+      "bytes": 445,
+      "sha256": "2f26cc21d584c9931a9dc2e472c7d9e7cc4965bb168526f5fbe811a3653ef361"
+    },
+    {
+      "name": "qualification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "qualification.stdout.txt",
+      "bytes": 220,
+      "sha256": "640a21afb6972a7455ed288077d2c8373a7f0f79c73351b5b4654fc77f7387db"
+    },
+    {
+      "name": "result_summary.json",
+      "bytes": 986,
+      "sha256": "c7c064cc02038f3f6e492ff047666880d891856751d00d4abb8d996f4123bf12"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 2122,
+      "sha256": "96e7669eace0bfd4f99bd9092cf483025f088feb729e5590d4859c19dc771b75"
+    }
+  ],
+  "source_files_verified": 12,
+  "original_outputs_verified": 6,
+  "transfer_chunks_verified": 9,
+  "version_pinned_reads": true,
+  "missing_expected_artifacts": [],
+  "scientific_runs": 1,
+  "kaggle_executions": 0,
+  "rog_scientific_executions": 0,
+  "scope": "One source-published Colab CPU qualification. Collection and source/byte verification are read-only; no scientific replay. Other earlier unknown cloud allocations retain their separate unresolved status.",
+  "submission_counts": {
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "scientific_submit_attempts": 1,
+    "release_submit_attempts": 1
+  }
+}

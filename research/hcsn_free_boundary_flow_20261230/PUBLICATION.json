@@ -569,10 +569,17 @@
     "old_frozen_package_modified": false,
     "old_maximum_test_extent": 32,
     "new_extent33_execution_claimed_at_correction": false,
-    "old_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd"
+    "old_elf_sha256": "88336b8b505219feb498f0f7d08d9eefd6e9f7a19a922a0957571bc4ca0055cd",
+    "new_extent33_observation": {
+      "result": "cloud/colab_drift_weight/drift_weight.json",
+      "raw_return_word": "4294967296",
+      "abi_error": 1,
+      "program_return": null,
+      "all_33_bytes_unchanged": true
+    }
   },
   "drift_weight_program_v1": {
-    "stage": "frozen source and pre-execution plan; no scientific execution yet",
+    "stage": "one source-published Colab CPU qualification completed and complete-byte collection verified",
     "source_directory": "tools/hcsn/drift_weight_program_20261230",
     "protocol_sha256": "1c91f81c398b3b4b6bfac84e230d820753a99455032dd4435bc764f2b8cbca04",
     "execution_plan": "DRIFT_WEIGHT_PROGRAM_EXECUTION_PLAN.v1.json",
@@ -580,7 +587,155 @@
     "source_files": 12,
     "task_bytes": 91500,
     "task_sha256": "fbcd1108f6c221eb6232ecc1744d2efc988babb964773d88d815d77378bbe641",
+    "scientific_runs": 1,
+    "scope": "Two b=0 analytic bases and eight bounded Q32 finite-response proposals; synthetic native pair writes followed by rollback. No new nonzero-b forward evaluation, BP, gradient descent, quadrature, real checkpoint access, or architecture benchmark.",
+    "source_publication_commit": "6621ea72dc95e129cc21f4a4d5482f25860c07a4",
+    "request_id": "hcsn-fbd3-drift-weight-20261230-v1",
+    "provider": "colab",
+    "checks": 316,
+    "failures": 0,
+    "accepted": 6,
+    "rejected": 2,
+    "native_calls": 25,
+    "synthetic_writes_restored": 6,
+    "raw_result": "cloud/colab_drift_weight/drift_weight.json",
+    "raw_result_bytes": 295538,
+    "raw_result_sha256": "2ad37c5dd93cb7ca0f72f87280f3ca1840a4041339cbffdc72d481a98626f057",
+    "source_files_verified": 12,
+    "original_outputs_verified": 6,
+    "transfer_chunks_verified": 9,
+    "runtime_released": true,
+    "actual_environment": {
+      "python": "3.13.18",
+      "python_full": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "byteorder": "little",
+      "mpmath_loaded_version": "1.3.0",
+      "mpmath_distribution_version": "1.3.0",
+      "mpmath_working_dps_observed": 100,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": null
+      },
+      "forbidden_modules_loaded": []
+    },
+    "qualification_cost": {
+      "phases": [
+        {
+          "name": "protocol_and_source_binding",
+          "wall_seconds": 0.002507409999907395,
+          "cpu_seconds": 0.0019326640000000006
+        },
+        {
+          "name": "scientific_imports",
+          "wall_seconds": 0.3796858809996593,
+          "cpu_seconds": 0.31098040499999996
+        },
+        {
+          "name": "retained_integral_read",
+          "wall_seconds": 0.001494589000230917,
+          "cpu_seconds": 0.0014544639999999887
+        },
+        {
+          "name": "primitive_interval_and_MP_controls",
+          "wall_seconds": 0.05296897699963665,
+          "cpu_seconds": 0.05042964299999997
+        },
+        {
+          "name": "base_oracle_and_record/neutral",
+          "wall_seconds": 0.10698850399967341,
+          "cpu_seconds": 0.10628249099999992
+        },
+        {
+          "name": "MP_point_reference/neutral",
+          "wall_seconds": 0.002314830000159418,
+          "cpu_seconds": 0.002317244999999968
+        },
+        {
+          "name": "base_checks/neutral",
+          "wall_seconds": 0.0005596300002252974,
+          "cpu_seconds": 0.0005608509999999178
+        },
+        {
+          "name": "base_oracle_and_record/constant_negative",
+          "wall_seconds": 0.319745064000017,
+          "cpu_seconds": 0.318285193
+        },
+        {
+          "name": "MP_point_reference/constant_negative",
+          "wall_seconds": 0.0024100699997688935,
+          "cpu_seconds": 0.0024115450000000704
+        },
+        {
+          "name": "base_checks/constant_negative",
+          "wall_seconds": 0.0005723399999624235,
+          "cpu_seconds": 0.0005737210000000825
+        },
+        {
+          "name": "native_library_load",
+          "wall_seconds": 0.0014690799998788862,
+          "cpu_seconds": 0.0014698719999999277
+        },
+        {
+          "name": "native_wrapper33_control",
+          "wall_seconds": 0.0001407599997946818,
+          "cpu_seconds": 0.00014194099999997878
+        },
+        {
+          "name": "proposal_and_native/neutral",
+          "wall_seconds": 0.0030240290002438996,
+          "cpu_seconds": 0.0030252060000000025
+        },
+        {
+          "name": "proposal_and_native/constant_negative",
+          "wall_seconds": 0.002578269999958138,
+          "cpu_seconds": 0.0025797360000000547
+        },
+        {
+          "name": "precondition_rejections",
+          "wall_seconds": 0.00019289000010758173,
+          "cpu_seconds": 0.00019318099999998672
+        },
+        {
+          "name": "native_temporary_cleanup",
+          "wall_seconds": 0.000203789000352117,
+          "cpu_seconds": 0.00020434000000002506
+        }
+      ],
+      "native_call_with_ctypes_ns_sum": 166306,
+      "native_call_cost_is_nested_in_total": true,
+      "scope": "timed section after CLI/output reservation and initial metadata; includes base oracles, MP controls, proposals and HIA; excludes process startup, final serialization, scheduling, transfer and research",
+      "total_wall_seconds": 0.8776178650000475,
+      "total_cpu_seconds": 0.8035651899999999,
+      "peak_rss_bytes": 31453184,
+      "final_json_serialization_included": false
+    },
+    "report": "DRIFT_WEIGHT_PROGRAM_RESULTS.zh.md",
+    "ci_integration": {
+      "workflow": ".github/workflows/hcsn-drift-weight-program.yml",
+      "sha256": "cc57a515c31c4a2d8950a6ac759dc06e447cefce0f886e00e9d88797fb04d3de",
+      "root_static_review": "CI_DRIFT_WEIGHT_REVIEW.json",
+      "independent_static_review": "CI_DRIFT_WEIGHT_INDEPENDENT_REVIEW.json",
+      "hosted_run_success_claimed": false
+    },
+    "independent_saved_result_review": {
+      "checks": 508,
+      "failures": 0,
+      "new_scientific_runs": 0,
+      "report": "DRIFT_WEIGHT_PROGRAM_RESULT_REVIEW.json",
+      "sha256": "28d91d59db907ff5bb309a4eef5a6d79c420ecf5ee3a244f2559ede9f0f210ca"
+    }
+  },
+  "ndu_continuous_drift_theory": {
+    "stage": "complete real-arithmetic derivation independently reviewed; no numerical instantiation",
+    "source": "NDU_CONTINUOUS_DRIFT_EDIT.zh.md",
+    "source_sha256": "9b50e8d9e5d7b4f08542dd9927d1aeccf649e4cfd481bde650a2735c5458154a",
+    "review": "NDU_CONTINUOUS_DRIFT_EDIT_REVIEW.zh.md",
+    "review_sha256": "93868ae5a1f9cd908d6cd2ed08ea102b5fdbfd01d61dd93904ac57b120d7e453",
     "scientific_runs": 0,
-    "scope": "Two b=0 analytic bases and eight bounded Q32 finite-response proposals; synthetic native pair writes followed by rollback. No new nonzero-b forward evaluation, BP, gradient descent, quadrature, real checkpoint access, or architecture benchmark."
+    "scope": "Fixed bounded canonical payoff, deterministic frozen features, same probability and cost identity. Global NDU F/U derivative bounds and finite positive-gain gate; original checkpoint-to-drift payoff identity remains unestablished."
   }
 }

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.hcsn.ndu-continuous-drift-edit-math-review.v1",
+  "reviewer": "rollover_theory",
+  "date_label": "2026-12-30",
+  "source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_CONTINUOUS_DRIFT_EDIT.zh.md",
+    "bytes": 21174,
+    "lines": 584,
+    "sha256": "9b50e8d9e5d7b4f08542dd9927d1aeccf649e4cfd481bde650a2735c5458154a"
+  },
+  "review": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NDU_CONTINUOUS_DRIFT_EDIT_REVIEW.zh.md",
+    "bytes": 12516,
+    "lines": 248,
+    "sha256": "93868ae5a1f9cd908d6cd2ed08ea102b5fdbfd01d61dd93904ac57b120d7e453"
+  },
+  "supporting_source_identities": [
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/CONTINUOUS_DRIFT_WEIGHT_PROGRAMMING.zh.md",
+      "bytes": 28637,
+      "lines": 642,
+      "sha256": "21def88c383830035b2de60189816d855fa1e78bef62a69d1bd1e1d2e81ba364"
+    },
+    {
+      "path": "research/hcsn_free_boundary_flow_20261230/WSP_SPEECH_EDIT_PROTOCOL.zh.md",
+      "bytes": 15396,
+      "lines": 186,
+      "sha256": "45d680fb649544ca866d704440e2ad99f19f3a292394f7a11a90348e4aef9aa7"
+    }
+  ],
+  "verdict": "no_must_fix_findings; conditional_theory_publishable_at_frozen_identity",
+  "complete_source_sections_reviewed": "0 through 12; all 49 numbered equations",
+  "verified_claims": [
+    "Fixed bounded canonical payoff under common deterministic full-calendar drift and fixed noise/reset rules.",
+    "Correct score base-point derivative and single-copy Hessian subtraction c.",
+    "Independent-pair variance score covariance 2c, Hessian subtraction 2c, and centered range R^2/4.",
+    "LF=R/2+lambda*R^2/(4*sqrt(2)); BF=phi(1)*(2R+lambda*R^2)+lambda*R^4/32.",
+    "Risk composite positive outer-product term; implicit utility negative outer-product term and BU bound.",
+    "Uniform finite-response Taylor remainders, Gram Hessian order bounds, and minimum-energy constrained direction.",
+    "Positive F gain to U lower bound uses kappa+epsilon.",
+    "Box ray restriction, protected subspace reachability and singular-Gram quotient limitations.",
+    "Actual stored increment, interval gradient, curvature/energy upper bounds and absolute versus relative target distinction.",
+    "Exact design-value coefficient substitution kept separate from binary64 identity.",
+    "Count second-moment tail sum and cumulative Fb wiring; not an executed NDU oracle.",
+    "Explicit payoff-parameter derivatives and unchanged original task identity remain required."
+  ],
+  "must_fix_findings": [],
+  "remaining_scope_gaps": [
+    "No identification of the original image/speech checkpoint payoff with a fixed canonical payoff drift-change family.",
+    "No numerical original-NDU gradient enclosure or edited-point NDU gain generated here.",
+    "No whole-network stochastic closure, no learning-cost or generalization advantage."
+  ],
+  "activities": {
+    "full_text_math_review": true,
+    "stdlib_hash_and_text_checks": true,
+    "scientific_module_imports": 0,
+    "scientific_evaluations": 0,
+    "data_fits": 0,
+    "training_calls": 0,
+    "native_library_calls": 0,
+    "checkpoint_reads": 0,
+    "checkpoint_writes": 0,
+    "remote_pushes": 0
+  }
+}

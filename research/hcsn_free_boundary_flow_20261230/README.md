@@ -341,6 +341,12 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m tools.hc
 
 本报告只计实际完成的研究、源码和运行，不将检查数、参数规模或数分钟计算兑换成已完成的 20 小时研究或全项目闭合。
 
-## 严格区间漂移权重程序：冻结源码阶段
+## 严格连续响应、实际 Q32 写入与 NDU 推导
 
-新增 [drift_weight_program_20261230](../../tools/hcsn/drift_weight_program_20261230/README.md) 与 [执行计划](DRIFT_WEIGHT_PROGRAM_EXECUTION_PLAN.v1.json)：两个固定 b=0 基点，八个有限响应目标，Q192 向外有理区间、实际 Q32 参数误差界及合成 HIA 字写入/回滚。源码与 11 件输入身份已冻结；本条记录源码阶段，不声称运行通过。实际运行及结果复核另行发布。
+[漂移权重程序](../../tools/hcsn/drift_weight_program_20261230/README.md) 在提交 `6621ea7` 冻结后单次 Colab 执行：**316/316 检查通过，6 个提案接受、2 个盒越界拒绝，25 次 HIA 调用完成，6 个写入全部恢复完整原字节**。两个基点的连续累计导数由 Q192 向外有理区间计算，实际 Q32 增量的响应界约为目标幅度的 2.24%–6.88%；新非零 b 点没有重跑前向。12 件输入、6 件输出和9个传输块全部核对，runtime 已释放。详情见 [结果与费用](DRIFT_WEIGHT_PROGRAM_RESULTS.zh.md)、[完整原始结果](cloud/colab_drift_weight/drift_weight.json) 及 [源码独审](DRIFT_WEIGHT_PROGRAM_SOURCE_REVIEW.zh.md)、[资格独审](DRIFT_WEIGHT_PROGRAM_QUALIFICATION_REVIEW.zh.md)。
+
+新长度33控制实际返回 `0x100000000` 且33字节完全不变，确认 [ABI 勘误](HIA_RETURN_WORD_ABI_CORRECTION.zh.md)：外部 wrapper 返回 u64，高32位错误不能被旧u32原型截掉。此次合成记录不涉及真实 checkpoint；它不改变旧32次native/32次VM实验的冻结字节和历史计数。
+
+[原 NDU 的连续漂移编辑](NDU_CONTINUOUS_DRIFT_EDIT.zh.md) 已完成独立数学审查：在固定有界同一 payoff 下，对均值、方差惩罚和隐式效用给出全局一阶/二阶界、最小能量线性响应与真实有限增益门。计数收益可以接现有累计 F/Fa/Fb，但本次316项资格没有执行NDU编辑，也没有把原speech/image收益识别为该固定漂移模型。
+
+新增 [专项 CI](../../.github/workflows/hcsn-drift-weight-program.yml) 固定源码和环境并保留失败；静审通过不等同远端 required checks 成功，实际合并状态以 GitHub 为准。
