@@ -100,10 +100,13 @@ impl LearningArtifactOwnerHost {
 
     /// Internal readback only. The caller must hold/revalidate this owner's
     /// opaque CURRENT view and apply current target withdrawal/DAG eligibility.
+    /// The index comes from this same view's records; it is only a lookup hint.
+    /// Exact Register identity, predecessor and original ACK remain mandatory.
     pub(crate) fn read_current_manifest_record(
         &self,
         current: &VerifiedCurrentRegistryViewV1,
         artifact_id: &StableId,
+        registration_index: usize,
     ) -> Result<ArtifactPublicationTransactionSnapshotV1, ArtifactOwnerHostError> {
         if current.trust_digest() != self.verifier.trust_digest()
             || current.signed_head().withdrawal_scope_digest
@@ -133,8 +136,8 @@ impl LearningArtifactOwnerHost {
         let record = current
             .registry()
             .records()
-            .iter()
-            .find(|record| {
+            .get(registration_index)
+            .filter(|record| {
                 matches!(&record.event, ArtifactEvent::Register { event_id: actual, manifest }
                 if actual == &event_id && manifest == projected)
             })

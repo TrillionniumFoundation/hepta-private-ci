@@ -78,7 +78,7 @@ fn signed_owner_retains_full_multi_parent_body_across_cold_restart() {
     let current = reopened.current_registry_view(21).fixture("real CURRENT");
     let restored = reopened
         .host
-        .read_current_manifest_record(&current, &artifact_id)
+        .read_current_manifest_record(&current, &artifact_id, /*registration_index*/ 2)
         .fixture("read full body without a caller-supplied manifest");
     assert_eq!(restored.intent.admission, expected);
     assert_eq!(restored.phase, ArtifactPublicationPhaseV1::Prepared);
@@ -137,7 +137,7 @@ fn original_owner_body_read_refuses_missing_changed_noncanonical_and_oversized_i
         assert!(
             service
                 .host
-                .read_current_manifest_record(&current, artifact_id)
+                .read_current_manifest_record(&current, artifact_id, /*registration_index*/ 0)
                 .is_err(),
             "{label}"
         );
@@ -156,9 +156,11 @@ fn original_owner_body_read_refuses_missing_changed_noncanonical_and_oversized_i
     }
     fs::remove_file(&path).fixture("remove body");
     assert!(matches!(
-        service
-            .host
-            .read_current_manifest_record(&current, artifact_id),
+        service.host.read_current_manifest_record(
+            &current,
+            artifact_id,
+            /*registration_index*/ 0
+        ),
         Err(ArtifactOwnerHostError::ManifestRecordMissing)
     ));
     assert_eq!(
@@ -172,7 +174,7 @@ fn original_owner_body_read_refuses_missing_changed_noncanonical_and_oversized_i
     assert_eq!(
         service
             .host
-            .read_current_manifest_record(&current, artifact_id)
+            .read_current_manifest_record(&current, artifact_id, /*registration_index*/ 0)
             .fixture("restored exact original bytes")
             .intent
             .admission,
@@ -227,6 +229,7 @@ fn failed_body_durability_keeps_prepared_recovery_fence_before_payload() {
             .read_current_manifest_record(
                 &current,
                 &request.admission.validated_manifest.manifest.artifact_id,
+                /*registration_index*/ 0
             )
             .fixture("durable full declaration")
             .intent
@@ -253,6 +256,7 @@ fn current_body_requires_the_original_ack_checkpoint() {
         service.host.read_current_manifest_record(
             &current,
             &request.admission.validated_manifest.manifest.artifact_id,
+            /*registration_index*/ 0
         ),
         Err(ArtifactOwnerHostError::CheckpointMismatch)
     ));
@@ -279,7 +283,8 @@ fn owner_body_read_refuses_symlinks_hardlinks_and_nonprivate_modes() {
             .host
             .read_current_manifest_record(
                 &current,
-                &request.admission.validated_manifest.manifest.artifact_id
+                &request.admission.validated_manifest.manifest.artifact_id,
+                /*registration_index*/ 0
             )
             .is_err()
     );
@@ -290,7 +295,8 @@ fn owner_body_read_refuses_symlinks_hardlinks_and_nonprivate_modes() {
             .host
             .read_current_manifest_record(
                 &current,
-                &request.admission.validated_manifest.manifest.artifact_id
+                &request.admission.validated_manifest.manifest.artifact_id,
+                /*registration_index*/ 0
             )
             .is_err()
     );
@@ -302,7 +308,8 @@ fn owner_body_read_refuses_symlinks_hardlinks_and_nonprivate_modes() {
             .host
             .read_current_manifest_record(
                 &current,
-                &request.admission.validated_manifest.manifest.artifact_id
+                &request.admission.validated_manifest.manifest.artifact_id,
+                /*registration_index*/ 0
             )
             .is_err()
     );
@@ -313,6 +320,7 @@ fn owner_body_read_refuses_symlinks_hardlinks_and_nonprivate_modes() {
         .read_current_manifest_record(
             &current,
             &request.admission.validated_manifest.manifest.artifact_id,
+            /*registration_index*/ 0,
         )
         .fixture("legal body");
 }

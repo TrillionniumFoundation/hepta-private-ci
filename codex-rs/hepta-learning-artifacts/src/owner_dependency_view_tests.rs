@@ -14,22 +14,32 @@ fn publish_node(
     parents: Vec<StableId>,
     datasets: Vec<Digest32>,
 ) -> LearningArtifactPublishRequestV1 {
+    let request = node_request(owner, name, generation, parents, datasets);
+    owner
+        .publish(request.clone())
+        .fixture("original owner publication");
+    request
+}
+
+fn node_request(
+    owner: &LearningArtifactOwnerService,
+    name: &str,
+    generation: u64,
+    parents: Vec<StableId>,
+    datasets: Vec<Digest32>,
+) -> LearningArtifactPublishRequestV1 {
     let mut value = manifest();
     value.artifact_id = id(name);
     value.generation = Generation::new(generation).fixture("artifact generation");
     value.predecessor_ids = parents;
     value.source_dataset_digests = datasets;
     let next = owner.registry().records().len() as u64 + 1;
-    let request = publish_manifest_request(
+    publish_manifest_request(
         owner,
         value,
         id(&format!("publish:{name}")),
         Generation::new(next).fixture("registry generation"),
-    );
-    owner
-        .publish(request.clone())
-        .fixture("original owner publication");
-    request
+    )
 }
 
 fn withdraw_dataset(owner: &mut LearningArtifactOwnerService, dataset: Digest32) {
@@ -349,33 +359,72 @@ fn owner_v2_current_change_requires_refresh_and_cache_remains_target_scoped() {
 
 #[test]
 fn real_owner_dag_enforces_node_bound_at_256_without_recursive_stack_growth() {
+    use std::time::Duration;
+    use std::time::Instant;
+
+    let started = Instant::now();
     let directory = artifact_test_dir();
     let mut owner = LearningArtifactOwnerService::open(configuration(&directory)).fixture("owner");
     let mut previous = None;
+    let mut prepare_time = Duration::ZERO;
+    let mut publish_time = Duration::ZERO;
+    eprintln!("owner_node_bound phase=setup_begin");
     for index in 0..257 {
         let name = format!("bounded-node-{index:03}");
         let parents = previous.clone().into_iter().collect();
-        publish_node(
-            &mut owner,
+        let preparing = Instant::now();
+        let request = node_request(
+            &owner,
             &name,
             index as u64 + 1,
             parents,
             vec![digest("bounded-data")],
         );
+        prepare_time += preparing.elapsed();
+        let publishing = Instant::now();
+        owner.publish(request).fixture("original owner publication");
+        publish_time += publishing.elapsed();
         previous = Some(id(&name));
+        let completed = index + 1;
+        if completed % 64 == 0 || completed == 257 {
+            eprintln!(
+                "owner_node_bound phase=published completed={completed} prepare={prepare_time:?} publish={publish_time:?} elapsed={:?}",
+                started.elapsed(),
+            );
+        }
         if index == 255 {
+            eprintln!(
+                "owner_node_bound phase=view_256_begin elapsed={:?}",
+                started.elapsed()
+            );
+            let reading = Instant::now();
             let view = owner
                 .current_artifact_view_v2(&id(&name), /*now*/ 20)
                 .fixture("256 actual nodes");
             assert_eq!(view.node_count(), 256);
+            eprintln!(
+                "owner_node_bound phase=view_256_end read={:?} elapsed={:?}",
+                reading.elapsed(),
+                started.elapsed()
+            );
         }
     }
+    eprintln!(
+        "owner_node_bound phase=view_257_begin elapsed={:?}",
+        started.elapsed()
+    );
+    let reading = Instant::now();
     assert!(matches!(
         owner.current_artifact_view_v2(&previous.fixture("final target"), /*now*/ 20),
         Err(LearningArtifactOwnerServiceError::Dependency(
             DependencyError::Capacity
         ))
     ));
+    eprintln!(
+        "owner_node_bound phase=view_257_end read={:?} elapsed={:?}",
+        reading.elapsed(),
+        started.elapsed()
+    );
 }
 
 #[test]
@@ -453,3 +502,6 @@ mod state;
 
 #[path = "owner_snapshot_reuse_tests.rs"]
 mod snapshot_reuse;
+
+#[path = "owner_registration_index_tests.rs"]
+mod registration_index;

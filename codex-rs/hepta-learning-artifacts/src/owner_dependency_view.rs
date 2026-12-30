@@ -167,9 +167,10 @@ pub(super) fn read_graph(
         .registry()
         .records()
         .iter()
-        .filter_map(|record| match &record.event {
+        .enumerate()
+        .filter_map(|(index, record)| match &record.event {
             ArtifactEvent::Register { manifest, .. } => {
-                Some((manifest.artifact_id.clone(), record.sequence.get()))
+                Some((manifest.artifact_id.clone(), (index, record.sequence.get())))
             }
             ArtifactEvent::Quarantine(_) | ArtifactEvent::Revoke(_) => None,
         })
@@ -198,7 +199,10 @@ pub(super) fn read_graph(
                     }
                     None => return Err(ArtifactDependencyErrorV2::MissingArtifact(id).into()),
                 }
-                let body = host.read_current_manifest_record(current, &id)?;
+                let (registration_index, _) = registrations
+                    .get(&id)
+                    .ok_or(ArtifactDependencyErrorV2::ManifestMismatch)?;
+                let body = host.read_current_manifest_record(current, &id, *registration_index)?;
                 let manifest = body.intent.admission.validated_manifest;
                 edges = edges
                     .checked_add(manifest.manifest.predecessor_ids.len())
@@ -221,11 +225,11 @@ pub(super) fn read_graph(
                     .get(&id)
                     .ok_or(ArtifactDependencyErrorV2::ManifestMismatch)?
                     .manifest;
-                let child_sequence = registrations
+                let (_, child_sequence) = registrations
                     .get(&id)
                     .ok_or(ArtifactDependencyErrorV2::ManifestMismatch)?;
                 for parent_id in &child.predecessor_ids {
-                    let parent_sequence = registrations
+                    let (_, parent_sequence) = registrations
                         .get(parent_id)
                         .ok_or(ArtifactDependencyErrorV2::ManifestMismatch)?;
                     let parent = &nodes
