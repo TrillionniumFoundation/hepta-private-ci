@@ -50,6 +50,9 @@ jobs:
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
       - name: Prospective merge identity regressions
+        env:
+          TESTED_SHA: ${{ env.SOURCE_SHA }}
+          HEPTA_CI_LANE: source-head
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/hepta-command-records"

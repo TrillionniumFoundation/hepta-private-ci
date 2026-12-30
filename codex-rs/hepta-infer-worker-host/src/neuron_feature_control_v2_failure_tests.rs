@@ -4,13 +4,17 @@ use super::*;
 fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_success() {
     let fixture = Fixture::new();
     let authority = fixture.authority();
-    let mut worker = fixture.worker(&authority);
+    let metrics_file = fixture.metrics_file();
+    let fault_file = metrics_file
+        .try_clone()
+        .expect("same-description fault handle");
+    let mut worker = fixture.worker_from_metrics_file(&authority, metrics_file);
     let mut control = fixture.control();
     fixture.assign(&mut control);
     let signed = fixture.signed(fixture.plan.final_use_binding());
     let mut backend = MatrixBackend {
         calls: 0,
-        fault: Fault::MetricsTail(fixture.root.path().join("metrics")),
+        fault: Fault::MetricsTail(fault_file),
     };
     assert!(matches!(
         fixture.run(&mut control, &mut worker, &mut backend, &signed),
@@ -33,13 +37,21 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
             NeuronMicrobatchErrorV1::Poisoned
         ))
     );
+    drop(backend);
+    // Closing the fixture's duplicate must not release the live owner's lock.
+    assert!(matches!(
+        NeuronMetricsGroupCommitWriterV1::open(fixture.metrics_file(), d("scope"), generation()),
+        Err(codex_hepta_neuron::NeuronMetricsErrorV1::Busy)
+    ));
     drop(worker);
     drop(control);
-    let mut worker = fixture.worker(&authority);
-    let mut control = fixture.control();
+    let worker = fixture.worker(&authority);
     assert_eq!(worker.metrics.recorded_sequence(), 1);
+    drop(worker);
     let metrics_bytes = fs::read(fixture.root.path().join("metrics")).expect("recovered metrics");
     let control_bytes = fs::read(fixture.root.path().join("control")).expect("complete control");
+    let mut worker = fixture.worker(&authority);
+    let mut control = fixture.control();
     assert_eq!(
         recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("unresolved"),
         None
@@ -50,6 +62,8 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
         Err(NeuronFeatureControlErrorV2::ReconcileOnly)
     );
     assert_eq!(after.calls, 0);
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("metrics")).expect("metrics"),
         metrics_bytes
@@ -101,6 +115,15 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
             measurements_mask: 0,
         }])
         .expect("different numerical fact");
+    drop(metrics);
+    let before = fs::read(fixture.root.path().join("other-metrics")).expect("bytes");
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(fixture.root.path().join("other-metrics"))
+        .expect("retained distinct owner file");
+    let metrics = NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
+        .expect("recovered other writer");
     let other = NeuronMicrobatchWorkerV1::new_authorized(
         id("worker"),
         generation(),
@@ -109,11 +132,11 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         authority,
     )
     .expect("other worker");
-    let before = fs::read(fixture.root.path().join("other-metrics")).expect("bytes");
     assert_eq!(
         recover_neuron_feature_v2(&control, &other, &fixture.plan),
         Err(NeuronFeatureControlErrorV2::BindingMismatch)
     );
+    drop(other);
     assert_eq!(
         fs::read(fixture.root.path().join("other-metrics")).expect("bytes"),
         before
@@ -135,7 +158,9 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     )
     .expect("legacy plan");
     let mut backend = MatrixBackend::default();
+    drop(control);
     let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    let mut control = fixture.control();
     assert!(
         fixture
             .run(
@@ -171,6 +196,7 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
             .expect("lookup"),
         None
     );
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes
