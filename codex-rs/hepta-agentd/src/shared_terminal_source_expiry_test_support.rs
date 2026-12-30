@@ -61,7 +61,10 @@ impl SourceWindowFixture {
         let appended = capture
             .fixture
             .learning
-            .append_decision(observed.chain_digest, abstain.clone(), signed, now_ms())
+            .with_writer(|writer| {
+                writer.append_decision(observed.chain_digest, abstain.clone(), &signed, now_ms())
+            })
+            .expect("original writer")
             .expect("same production Decision writer");
         append_outcome(&capture, &abstain, appended.chain_digest, FixedQ32::ZERO);
         let dataset = capture
@@ -135,7 +138,7 @@ impl SourceWindowFixture {
             .execute(
                 Request::TrainBound {
                     policy_id: capture.source.policy_id().clone(),
-                    dataset,
+                    dataset: Box::new(dataset),
                     profile: TerminalCellProfileV1 {
                         artifact_id: id("source-window-terminal"),
                         producer_id: id("native-cell-producer"),
