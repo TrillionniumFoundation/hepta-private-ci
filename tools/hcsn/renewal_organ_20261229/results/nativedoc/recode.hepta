@@ -1,0 +1,114 @@
+hia-asm.v1 hepta.hia.program.v9 address_dual
+fn recode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  m:usize = buffer.len(src)
+  n:usize = buffer.len(dst)
+  ns:usize = const() {"value":32}
+  ny:usize = const() {"value":40}
+  sx:bool = compare.eq(m,ns)
+  sy:bool = compare.eq(n,ny)
+  ok:bool = bool.and(sx,sy)
+  branch ok data(src,dst) fail()
+block data(w:readbuf,o:mutbuf)
+  k0:usize = const() {"value":0}
+  k1:usize = const() {"value":8}
+  k2:usize = const() {"value":16}
+  k3:usize = const() {"value":24}
+  word:u64 = buffer.load.u64.le(w,k0)
+  op:u64 = buffer.load.u64.le(w,k1)
+  value:u64 = buffer.load.u64.le(w,k2)
+  denied:u64 = buffer.load.u64.le(w,k3)
+  base:u64 = const() {"value":32}
+  nil:u64 = const() {"value":0}
+  l1:u64 = const() {"value":1}
+  l2:u64 = const() {"value":2}
+  l3:u64 = const() {"value":16}
+  l4:u64 = const() {"value":48}
+  s:u64 = int.rem.checked(word,base)
+  h1:u64 = int.div.checked(word,base)
+  age:u64 = int.rem.checked(h1,base)
+  h2:u64 = int.div.checked(h1,base)
+  l:u64 = int.rem.checked(h2,base)
+  j:u64 = int.div.checked(h2,base)
+  d1:bool = compare.le(op,l2)
+  d2:bool = compare.le(value,l3)
+  d3:bool = compare.le(denied,l1)
+  d4:bool = compare.le(s,l3)
+  d5:bool = compare.le(age,l3)
+  d6:bool = compare.le(l,l3)
+  d7:bool = compare.le(j,l4)
+  x1:bool = compare.gt(s,nil)
+  x2:bool = compare.eq(age,nil)
+  x3:bool = compare.gt(l,nil)
+  x4:bool = compare.eq(j,nil)
+  d8:bool = bool.or(x1,x2)
+  d9:bool = bool.or(x3,x4)
+  f1:bool = bool.and(d1,d2)
+  f2:bool = bool.and(d3,d4)
+  f3:bool = bool.and(d5,d6)
+  f4:bool = bool.and(d7,d8)
+  f5:bool = bool.and(f1,f2)
+  f6:bool = bool.and(f3,f4)
+  f7:bool = bool.and(f5,f6)
+  valid:bool = bool.and(f7,d9)
+  branch valid dispatch(o,s,age,l,j,op,value,denied) fail()
+block dispatch(a:mutbuf,oldshort:u64,sa:u64,oldlong:u64,la:u64,command:u64,newvalue:u64,no:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  permitted:bool = compare.eq(no,zero)
+  updating:bool = compare.gt(command,zero)
+  use:bool = bool.and(permitted,updating)
+  branch use update(a,oldshort,sa,oldlong,la,command,newvalue) commit(a,oldshort,sa,oldlong,la,one)
+block update(dest:mutbuf,s0:u64,as0:u64,l0:u64,al0:u64,tag:u64,nextval:u64)
+  z:u64 = const() {"value":0}
+  u:u64 = const() {"value":1}
+  d:u64 = const() {"value":2}
+  kt:u64 = const() {"value":16}
+  life:u64 = const() {"value":17}
+  offset:u64 = const() {"value":272}
+  width:u64 = const() {"value":1089}
+  single:bool = compare.eq(tag,u)
+  v:u64 = select(single,nextval,s0)
+  i:u64 = select(single,z,as0)
+  y:u64 = select(single,l0,nextval)
+  t:u64 = select(single,al0,z)
+  shortexists:bool = compare.gt(v,z)
+  longexists:bool = compare.gt(y,z)
+  fresh:bool = compare.eq(t,z)
+  block0:u64 = int.mul.checked(kt,i)
+  shortindex:u64 = int.add.checked(block0,v)
+  solo:u64 = int.add.checked(shortindex,u)
+  soloout:u64 = select(shortexists,solo,z)
+  safe:u64 = select(longexists,y,u)
+  index:u64 = int.sub.checked(safe,u)
+  extra:u64 = int.mul.checked(index,width)
+  bias:u64 = int.add.checked(offset,extra)
+  shifted:u64 = int.add.checked(bias,d)
+  newgroup:u64 = int.add.checked(shifted,shortindex)
+  safetime:u64 = select(fresh,u,t)
+  delta:u64 = int.sub.checked(safetime,u)
+  aged:u64 = int.mul.checked(delta,life)
+  empty:u64 = int.add.checked(offset,u)
+  oldbase:u64 = int.add.checked(shifted,empty)
+  oldblock:u64 = int.add.checked(oldbase,aged)
+  oldgroup:u64 = int.add.checked(oldblock,v)
+  either:u64 = select(fresh,newgroup,oldgroup)
+  address:u64 = select(longexists,either,soloout)
+  jump commit(dest,v,i,y,t,address)
+block commit(out:mutbuf,left:u64,leftage:u64,right:u64,rightage:u64,id:u64)
+  b0:usize = const() {"value":0}
+  b1:usize = const() {"value":8}
+  b2:usize = const() {"value":16}
+  b3:usize = const() {"value":24}
+  b4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(out,b0,left)
+  _ = buffer.store.u64.le(out,b1,leftage)
+  _ = buffer.store.u64.le(out,b2,right)
+  _ = buffer.store.u64.le(out,b3,rightage)
+  _ = buffer.store.u64.le(out,b4,id)
+  accept:u32 = const() {"value":0}
+  ret(accept)
+block fail()
+  code:u32 = const() {"value":1}
+  ret(code)
+end

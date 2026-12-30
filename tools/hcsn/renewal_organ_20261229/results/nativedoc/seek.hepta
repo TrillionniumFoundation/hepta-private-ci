@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v9 lookup_dual
+fn seek(src:readbuf,bank:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(begin)
+block begin(src:readbuf,bank:readbuf,out:mutbuf)
+  bytes:usize = buffer.len(bank)
+  ns:usize = buffer.len(src)
+  no:usize = buffer.len(out)
+  stride:usize = const() {"value":24}
+  one:usize = const() {"value":8}
+  zero:usize = const() {"value":0}
+  remain:usize = int.rem.checked(bytes,stride)
+  count:usize = int.div.checked(bytes,stride)
+  ok1:bool = compare.eq(remain,zero)
+  ok2:bool = compare.gt(count,zero)
+  ok3:bool = compare.eq(ns,one)
+  ok4:bool = compare.eq(no,one)
+  pair1:bool = bool.and(ok1,ok2)
+  pair2:bool = bool.and(ok3,ok4)
+  ready:bool = bool.and(pair1,pair2)
+  branch ready start(src,bank,out,zero,count) reject()
+block start(s:readbuf,w:readbuf,d:mutbuf,z:usize,n:usize)
+  a:u64 = buffer.load.u64.le(s,z)
+  first:u64 = buffer.load.u64.le(w,z)
+  cold:bool = compare.lt(a,first)
+  nil:u64 = const() {"value":0}
+  branch cold done(d,nil) step(w,d,z,n,a)
+block step(k:readbuf,p:mutbuf,lo:usize,hi:usize,v:u64)
+  sum:usize = int.add.checked(lo,hi)
+  two:usize = const() {"value":2}
+  row:usize = const() {"value":24}
+  off:usize = const() {"value":8}
+  mid:usize = int.div.checked(sum,two)
+  base:usize = int.mul.checked(mid,row)
+  tail:usize = int.add.checked(base,off)
+  col:usize = int.add.checked(tail,off)
+  lower:u64 = buffer.load.u64.le(k,base)
+  upper:u64 = buffer.load.u64.le(k,tail)
+  item:u64 = buffer.load.u64.le(k,col)
+  before:bool = compare.lt(v,lower)
+  after:bool = compare.gt(v,upper)
+  missed:bool = bool.or(before,after)
+  branch missed change(k,p,lo,hi,v,mid,before) done(p,item)
+block change(table:readbuf,dst:mutbuf,left:usize,right:usize,needle:u64,ix:usize,back:bool)
+  by:usize = const() {"value":1}
+  next:usize = int.add.checked(ix,by)
+  bottom:usize = select(back,left,next)
+  top:usize = select(back,ix,right)
+  live:bool = compare.lt(bottom,top)
+  branch live step(table,dst,bottom,top,needle) reject()
+block done(target:mutbuf,value:u64)
+  firstoffset:usize = const() {"value":0}
+  _ = buffer.store.u64.le(target,firstoffset,value)
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block reject()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
