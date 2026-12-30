@@ -1,0 +1,39 @@
+{
+ "schema": "hepta.table.intent.v1",
+ "classes": ["value","max","min","count","sum","average"],
+ "clock": 1.5,
+ "readout": [1.0,0.4,0.35],
+ "scale": 16,
+ "max_tokens": 120,
+ "max_headers": 128,
+ "value_bias": 4,
+ "prefix_bias": 2,
+ "header_drag": 4,
+ "selected_header_bonus": 4,
+ "type_inhibition": 7,
+ "phrases": [
+  [1,11,"highest largest greatest biggest top longest oldest latest most maximum maximal heaviest tallest fastest highest-ranking best last furthest farthest max"],
+  [2,11,"lowest smallest least shortest youngest earliest minimum minimal lightest slowest worst min fewest first"],
+  [3,13,"count"],
+  [4,11,"sum combined altogether cumulative aggregate totaled totalled"],
+  [4,8,"total"],
+  [5,14,"average averaged averages avg mean"]
+ ],
+ "patterns": [
+  [3,16,"how many"], [3,16,"number of"], [3,15,"amount of"], [3,15,"how often"],
+  [3,16,"total number of"], [4,16,"sum of"], [4,16,"in total"], [4,16,"all together"],
+  [4,15,"how much"], [4,16,"total amount"], [4,16,"added together"],
+  [5,16,"on average"], [5,16,"arithmetic mean"], [1,16,"most recent"],
+  [1,15,"maximum value"], [2,15,"minimum value"]
+ ],
+ "omit": "a an are as at and by do for from had has have how if in is it its many of on or that the their to was were what when where which who whose with would you",
+ "column_score": {"ordered":16,"density":8,"early":3,"single":2,"prefix":3,"contiguous":5},
+ "reliable_column_gap": 3,
+ "synonyms": [
+   "date day", "year yr", "people population", "nation country nationality",
+   "surname lastname", "location place venue", "town city", "tall height",
+   "length long", "points pts", "value amount", "position place rank",
+   "cost price", "win won wins", "loss lost losses", "games matches", "goals scored",
+   "attendance spectators crowd", "airport airfield"
+ ]
+}
