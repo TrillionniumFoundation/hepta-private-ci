@@ -1,0 +1,74 @@
+{
+  "schema": "ndu.runtime-hia.main-incremental-findings.v1",
+  "old_head": "9733f3e4a13727dbd92070086aef744519ab544d",
+  "new_head": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+  "codex_rs_tree_unchanged": "899b9ba2c526fecd19c99c462736d79f7cbf3166",
+  "unchanged_historical_global_training_tree": "abf4c83c550b2eefd60431e1e6d44e0d2ac0cc46",
+  "findings": [
+    {
+      "id": "NDU-01",
+      "classification": "historical_actual_unchanged_in_delta",
+      "finding": "The historical four-arm finite-law experiment genuinely updates image/speech encoders, recurrent bodies and decoders. It is not a new capability introduced by this delta.",
+      "updates": 24,
+      "model_backwards": 384,
+      "trials": 72,
+      "rejected_trials": 48,
+      "global_nonconvex_optimum_claim": false,
+      "evidence": ["M04", "E01", "E02", "E03"]
+    },
+    {
+      "id": "NDU-02",
+      "classification": "new_actual_finite_structural_gradient_qualification",
+      "finding": "Zero-residual E+C preserves the original function/gradient within declared tolerances and admits nonzero head gradients. This is not a trained-quality or learned-fast-initial-state result.",
+      "model_backwards": 4,
+      "finite_difference_pairs": 8,
+      "training_updates": 0,
+      "evidence": ["E04", "E05", "E06", "E07"]
+    },
+    {
+      "id": "NDU-03",
+      "classification": "new_actual_fixed_catalog_selector",
+      "finding": "The selector chooses once among ten predeclared front-loaded plans. All four requests chose image1_video4 and all four full-setup economic comparisons against known_image_copy_and_video were negative.",
+      "state_dependent_continuous_share_policy_implemented": false,
+      "learned_shared_actor_in_this_experiment": false,
+      "training_updates": 0,
+      "calibration_bound": null,
+      "evidence": ["E08", "E09", "E10", "E11", "E12"]
+    },
+    {
+      "id": "NDU-04",
+      "classification": "new_actual_metadata_only_qualification",
+      "finding": "Critic identity/query/transition checks executed 52 fixed metadata cases; new generations and weights are fixtures, with DENY_ALL and external receipt truth explicitly unverified.",
+      "model_calls": 0,
+      "training_updates": 0,
+      "evidence": ["E13", "E14"]
+    },
+    {
+      "id": "HCSN-01",
+      "classification": "exact_source_profile_adaptation",
+      "finding": "The three modified HCSN Python files add explicit source/profile and cached-module admission. Upstream model/config and the existing numerical kernel are not replaced by a newly trained model or floating-point native backend.",
+      "new_compatibility_actual_native_calls": 0,
+      "new_compatibility_actual_updates": 0,
+      "evidence": ["M04", "E15", "E16", "E20", "E21", "E22", "E23"]
+    },
+    {
+      "id": "SCOPE-01",
+      "classification": "research_positioning",
+      "finding": "The new research does not replace this thread's distinct ordinary paid-J, fixed-input/current-parent/Stop-reset, dynamic forward or independent-reader contracts. It does require acknowledging pre-existing real encoder training and preserving negative quality/economic results.",
+      "automatic_scientific_rerun_required_by_source_delta": false,
+      "new_joint_training_end_to_end_actual_established_by_this_delta": false,
+      "evidence": ["E01", "E06", "E10", "E17", "E18", "E19"]
+    }
+  ],
+  "audit_boundary": {
+    "full_path_inventory": true,
+    "complete_repository_semantic_review": false,
+    "full_private_archive_requalification": false,
+    "new_scientific_execution": 0,
+    "project_function_calls": 0,
+    "H_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "Git_writes": 0
+  }
+}

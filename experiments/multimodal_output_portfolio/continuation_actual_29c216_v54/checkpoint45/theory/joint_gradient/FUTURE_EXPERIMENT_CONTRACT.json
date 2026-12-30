@@ -1,0 +1,79 @@
+{
+  "schema": "ndu.joint-encoder-actor-gradient.future-contract.v1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "actual": null,
+  "root_review": null,
+  "root_review_passed": false,
+  "candidate_or_reader_executed": false,
+  "scope": "finite exact-real affine-data gradient reference plus local law/exposure VJP interfaces",
+  "real_400state_adapter_implemented": false,
+  "whole_saved_reader_implemented": false,
+  "reference_input": "REFERENCE_INPUT.json",
+  "reference_counts": {
+    "nodes": 10,
+    "risk_nodes": 5,
+    "leaves": 4,
+    "reset_nodes": 1,
+    "edges": 11,
+    "parameter_dimension": 3,
+    "directions": 4,
+    "central_difference_deltas": [["1", "256"], ["1", "4096"]],
+    "reference_reverse_passes": 1,
+    "reference_forward_passes": 17,
+    "independent_raw_moment_passes": 4,
+    "forward_risk_rows": 85,
+    "producer_sqrt_intervals": 255,
+    "independent_sqrt_intervals": 20,
+    "independent_scalar_integer_bisections_max": 4040
+  },
+  "bounded_generic_api": {
+    "max_nodes": 64,
+    "max_children_per_risk": 16,
+    "max_edges": 1024,
+    "max_dependency_depth": 8,
+    "max_shared_parameters": 8,
+    "max_directions": 4,
+    "h_interval": [["1", "16"], ["1", "1"]],
+    "rational_bits_max": 12000,
+    "sqrt_fraction_bits": 96,
+    "requires_full_parameter_box_value_induction": true
+  },
+  "negative_controls_planned_not_executed": [
+    {"id": "Q_AS_PROBABILITY_SEED", "predicate": "THEORY 2.2 gives positive true derivative and negative erroneous q-chain in the same box"},
+    {"id": "OMIT_VALUE_PATH", "predicate": "nonzero shared leaf Jacobians must contribute through all q paths"},
+    {"id": "DISCOUNT_RESET", "predicate": "reset child coefficient must be 1, not 4/5"},
+    {"id": "OVERWRITE_SHARED_SEED", "predicate": "shared_continuation0 has direct and reset-mediated parents; aggregate both"},
+    {"id": "USE_MU_AS_TOP_RISK_SEED", "predicate": "initial G uses q0; a separate expectation variant uses mu and has a different objective identity"},
+    {"id": "OMIT_CORRELATION_DERIVATIVE", "predicate": "all 4 du columns include centered-factor derivative; normalization alone is insufficient"},
+    {"id": "WRONG_MODAL_PERMUTATION", "predicate": "law T,A,I,V maps to project T,I,A,V with (0,2,1,3)"},
+    {"id": "DUPLICATE_TOTAL_STATE_DERIVATIVE", "predicate": "affine-data Jacobians are already total; adding a second physical path double counts"}
+  ],
+  "future_saved_reader_requirements": [
+    "bind exact input/source/runtime result and all source-before/after bytes",
+    "check all square endpoint inequalities without importing reverse or solving model",
+    "check every local forward enclosure, q/g row, and reverse sum including duplicate/shared edges",
+    "independently recompute raw-moment JVP and uniform FD remainder bounds",
+    "preserve all negative-control outcomes, interval ambiguity, HOLD and execution failures",
+    "do not treat overlap alone as complete reverse implementation or actual-model qualification"
+  ],
+  "future_execution_proposal_not_an_installed_profile": {
+    "cpu_count": 1,
+    "work_seconds": 60,
+    "close_seconds": 30,
+    "absolute_wall_seconds": 90,
+    "cpu_soft_seconds": 60,
+    "cpu_hard_seconds": 75,
+    "address_space_bytes": 536870912,
+    "input_bytes_max": 1048576,
+    "single_output_bytes_max": 4194304,
+    "total_output_bytes_max": 16777216,
+    "source_and_outer_review_required_before_any_dispatch": true,
+    "no_model_native_HIA_target_calls": true
+  },
+  "same_target_training_acceptance": {
+    "ordinary_machine_paid_J_strictly_increases": null,
+    "new_own_U_lower_exceeds_old_own_U_upper": null,
+    "parameter_and_action_source_qualified": false,
+    "actual_training_claim": false
+  }
+}

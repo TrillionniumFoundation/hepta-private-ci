@@ -1,0 +1,103 @@
+{
+  "Git_calls": 0,
+  "H_calls": 0,
+  "actual": {
+    "FD": null,
+    "candidate": null,
+    "real_model_or_actor": null,
+    "root_review": null,
+    "runtime_normal": null,
+    "saved_reader": null,
+    "training_acceptance": null
+  },
+  "candidate_calls": 0,
+  "checker_calls": 0,
+  "decision": "ADMIT_CONDITIONAL_SOURCE_ONLY_FINITE_AFFINE_GRADIENT_REFERENCE",
+  "execution_conditions_not_claimed_source_bugs": [
+    {
+      "id": "JG-C01",
+      "requires": [
+        "New bounded carrier and exact actual normal; no such runner is in this freeze",
+        "Whole input/source before-after, full result and failed-prefix preservation",
+        "Eight explicit negative-control fixtures and outcome classification with additional call/output counts"
+      ],
+      "scope": "finite arithmetic reference"
+    },
+    {
+      "id": "JG-C02",
+      "requires": [
+        "Full saved reader; compare is only necessary interval overlap",
+        "Bind complete original theta/directions and result, every forward/reverse row and square endpoint",
+        "Predeclared precision width if claiming gradient accuracy; ambiguous negative controls remain unresolved"
+      ],
+      "scope": "independent saved acceptance"
+    },
+    {
+      "id": "JG-C03",
+      "requires": [
+        "Actual retained ActiveStep tapes; current DS keep_live=False",
+        "Replace inherited fixed-quarter physical seed with same-forward alpha and a real actor VJP",
+        "Fixed-mu initial q and all same-W current/origin/carry paths",
+        "Actual shared-W/encoder owner, primitive and rounding qualification",
+        "Original strict ordinary paid-J and own-U endpoint gates; actor-only does not force ordinary J increase"
+      ],
+      "scope": "real DS joint training"
+    },
+    {
+      "id": "JG-C04",
+      "requires": [
+        "60+30/90 and AS512MiB remain uninstalled proposals, not runtime guarantees",
+        "Explicit bounded local-interface inputs and all added negative-control work",
+        "Full output cap and preservation behavior without silently truncating the graph"
+      ],
+      "scope": "resource proposal"
+    }
+  ],
+  "frozen_source_modified": false,
+  "must_fix_math_or_four_active_source": [],
+  "nonblocking_document_corrections": [
+    {
+      "candidate_execution_impact": false,
+      "correct": "ds_value.one_class; provenance/00_ds_value.py lines 72-121",
+      "file": "IMPLEMENTATION_CONTRACT_ZH.md",
+      "id": "JG-D01",
+      "line": 22,
+      "observed": "ds_value.value_row is not present in the frozen original"
+    },
+    {
+      "candidate_execution_impact": false,
+      "correct": "aggregate is nested in ds_value.evaluate; provenance/00_ds_value.py lines 124-145",
+      "files": [
+        {
+          "line": 23,
+          "path": "IMPLEMENTATION_CONTRACT_ZH.md"
+        },
+        {
+          "line": 9,
+          "path": "THEORY_ZH.md"
+        }
+      ],
+      "id": "JG-D02",
+      "observed": "ds_value.aggregate is written as a module-level locator"
+    },
+    {
+      "candidate_execution_impact": false,
+      "correct": "Leaf offsets may share theta; all non-leaf offsets have zero Jacobian and are nonpositive",
+      "file": "THEORY_ZH.md",
+      "id": "JG-D03",
+      "line": 201,
+      "observed": "Generic affine-offset phrasing is broader than implemented non-leaf cost domain",
+      "source": [
+        "source/jg_reverse.py:65-67",
+        "source/jg_directional.py:147-149"
+      ]
+    }
+  ],
+  "project_function_calls": 0,
+  "root_flags_modified": false,
+  "schema": "ndu.joint-gradient.independent-peer.findings.v1",
+  "source_manifest": {
+    "bytes": 5541,
+    "sha256": "8cd860734a7916d6ecab40a86a6be08f38075dde56ad225e04f1011471b11486"
+  }
+}
