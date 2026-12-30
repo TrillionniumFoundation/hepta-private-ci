@@ -1,0 +1,104 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_event_field
+fn eventfield(src:readbuf,w:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,w:readbuf,dst:mutbuf)
+  nx:usize = buffer.len(src)
+  nw:usize = buffer.len(w)
+  ny:usize = buffer.len(dst)
+  empty:usize = const() {"value":0}
+  span:usize = const() {"value":48}
+  lim:usize = const() {"value":196608}
+  bank:usize = const() {"value":512}
+  words:usize = const() {"value":12288}
+  rem:usize = int.rem.checked(nx,span)
+  rows:bool = compare.eq(rem,empty)
+  enough:bool = compare.gt(nx,empty)
+  cap:bool = compare.le(nx,lim)
+  weights:bool = compare.eq(nw,bank)
+  shape:bool = compare.eq(ny,words)
+  aa:bool = bool.and(cap,enough)
+  ab:bool = bool.and(rows,weights)
+  ac:bool = bool.and(aa,ab)
+  ok:bool = bool.and(ac,shape)
+  branch ok read(src,w,dst,empty) bad()
+block read(s:readbuf,v:readbuf,o:mutbuf,i:usize)
+  stride:usize = const() {"value":8}
+  i1:usize = int.add.checked(i,stride)
+  i2:usize = int.add.checked(i1,stride)
+  i3:usize = int.add.checked(i2,stride)
+  i4:usize = int.add.checked(i3,stride)
+  i5:usize = int.add.checked(i4,stride)
+  next:usize = int.add.checked(i5,stride)
+  code:u64 = buffer.load.u64.le(s,i)
+  addr:u64 = buffer.load.u64.le(s,i1)
+  arg:u64 = buffer.load.u64.le(s,i2)
+  cond:u64 = buffer.load.u64.le(s,i3)
+  key:u64 = buffer.load.u64.le(s,i4)
+  tick:u64 = buffer.load.u64.le(s,i5)
+  zero:u64 = const() {"value":0}
+  rows32:u64 = const() {"value":32}
+  size:u64 = const() {"value":512}
+  a:bool = compare.lt(code,rows32)
+  b:bool = compare.lt(addr,size)
+  c:bool = compare.gt(addr,zero)
+  d:bool = compare.lt(arg,size)
+  e:bool = compare.lt(cond,size)
+  f:bool = compare.lt(key,size)
+  g:bool = bool.and(a,b)
+  h:bool = bool.and(c,d)
+  m:bool = bool.and(e,f)
+  n:bool = bool.and(g,h)
+  valid:bool = bool.and(m,n)
+  branch valid lookup(s,v,o,next,code,addr,arg,cond,key,tick) bad()
+block lookup(x:readbuf,p:readbuf,y:mutbuf,j:usize,op:u64,dest:u64,inval:u64,ctx:u64,req:u64,time:u64)
+  width:usize = const() {"value":24}
+  pitch:usize = const() {"value":16}
+  delta:usize = const() {"value":8}
+  ad:usize = int.cast(dest) {"mode":"wrap"}
+  cd:usize = int.cast(ctx) {"mode":"wrap"}
+  bd:usize = int.cast(inval) {"mode":"wrap"}
+  tag:usize = int.cast(op) {"mode":"wrap"}
+  row:usize = int.mul.checked(tag,pitch)
+  row2:usize = int.add.checked(row,delta)
+  dst0:usize = int.mul.checked(ad,width)
+  gate0:usize = int.mul.checked(cd,width)
+  src0:usize = int.mul.checked(bd,width)
+  clear:u64 = const() {"value":0}
+  unit:u64 = const() {"value":1}
+  enable:u64 = buffer.load.u64.le(p,row)
+  link:u64 = buffer.load.u64.le(p,row2)
+  gate:u64 = buffer.load.u64.le(y,gate0)
+  active:bool = compare.eq(enable,unit)
+  direct:bool = compare.eq(link,clear)
+  good1:bool = compare.le(enable,unit)
+  good2:bool = compare.le(link,unit)
+  legal:bool = bool.and(good1,good2)
+  match:bool = compare.eq(gate,req)
+  fire:bool = bool.and(active,match)
+  donor:u64 = buffer.load.u64.le(y,src0)
+  input:u64 = select(direct,inval,donor)
+  branch legal renew(x,p,y,j,dst0,input,time,fire) bad()
+block renew(u:readbuf,r:readbuf,z:mutbuf,k:usize,slot:usize,event:u64,instant:u64,admit:bool)
+  gap:usize = const() {"value":8}
+  prev:usize = int.add.checked(slot,gap)
+  phase:usize = int.add.checked(prev,gap)
+  before:u64 = buffer.load.u64.le(z,slot)
+  delayed:u64 = buffer.load.u64.le(z,prev)
+  oldtime:u64 = buffer.load.u64.le(z,phase)
+  change:bool = compare.ne(event,before)
+  reset:bool = bool.and(admit,change)
+  new0:u64 = select(admit,event,before)
+  new1:u64 = select(reset,before,delayed)
+  new2:u64 = select(reset,instant,oldtime)
+  _ = buffer.store.u64.le(z,slot,new0)
+  _ = buffer.store.u64.le(z,prev,new1)
+  _ = buffer.store.u64.le(z,phase,new2)
+  end:usize = buffer.len(u)
+  more:bool = compare.lt(k,end)
+  branch more read(u,r,z,k) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  accept:u32 = const() {"value":0}
+  ret(accept)
+end
