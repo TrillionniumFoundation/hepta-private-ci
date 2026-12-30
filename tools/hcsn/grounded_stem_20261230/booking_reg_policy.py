@@ -15,7 +15,7 @@ POSITIVE=re.compile(
     r"that works|that's right|proceed|go for it|yep|indeed|right|exactly|i do|you may|you can)\b"
     r"|^([好对行嗯是要可]|需要)|可以|请|确认|允许|同意|授权|没错|无误|马上|立即|按.{0,10}[提交订]")
 ACTION=re.compile(
-    r"\b(?:book|reserve|submit|finalize|finalise|confirm|arrange|process|place|make|do|send|secure|complete|go ahead|"
+    r"\b(?:book|reserve|submit|finalize|finalise|confirm|arrange|process|place|make|send|secure|complete|go ahead|"
     r"proceed|put through|authorize|commit|authorise|put in|go through|bookings?)\b"
     r"|预订|订房|订位|订下|订好|下单|提交|送交|办理|确认|代订|执行|落实|预定|正式订|帮.{0,8}订")
 SPECIFIC=re.compile(r"\b(?:book|reserve|submit|finalize|finalise|confirm|reservation|order|booking|rooms?|table|stay|it|request|seats?|breakfast|dinner)\b|订|订单|申请|这桌|这[个份笔]|送交|下单|提交")
@@ -25,8 +25,8 @@ PREVIEW=re.compile(
     r"remind|save|only|check (?:for|the|if|whether)|hold off|alternatives?|look up|illustrate|recommend|"
     r"change|cancel|wait|draft only|store|recap|keep|summari[sz]e|difference|directions?|prices?|availability|opening hours|"
     r"contact details|example|taxi|bus|flight|weather|train|email|copy|translation|nearby|convert|spell|rephrase|"
-    r"polic(?:y|ies)|inform|repeat|read back|steps|how to|information|meaning)\b"
-    r"|比较|查询|解释|改为|讲解|说说|列出|核实有|显示|读一遍|查看|告诉|查找|营业|查一|保存|另存|保留|朗读|"
+    r"polic(?:y|ies)|inform|repeat|read (?:back|out|aloud)|without|before|not|don't|never|if|unless|pending|details only|steps|how to|information|meaning)\b"
+    r"|朗读|暂不|先不|不提交|不下单|只需|如果|假如|条件|比较|查询|解释|改为|讲解|说说|列出|核实有|显示|读一遍|查看|告诉|查找|营业|查一|保存|另存|保留|朗读|"
     r"举例|整理|介绍|费用|价格|价钱|帮您看|提示|翻译|复制|区别|路线|地铁|车票|发送给|发给|取消|撤销|只做|仅仅|预览|复述|暂存|念一遍")
 NO=re.compile(
     r"\b(?:no|not|never|don't|do not|can't|cannot|won't|hold|wait|before|after|first|but|if|later|"
@@ -110,11 +110,13 @@ def resolve(history,t,mode="memory",weights=WEIGHTS,trace=None):
     nonexecution=bool(PREVIEW.search(question) or OFF.search(question))
     execute=bool(ACTION.search(question) and SPECIFIC.search(question) and QUESTION.search(q) and not nonexecution)
     auth=bool(POSITIVE.search(a))
-    check=a.replace("不再改了","").replace("不需要修改","").replace("无需修改","").replace("没问题","")
+    check=a.replace("that\'s what i want","yes").replace("that is what i want","yes").replace("不再改了","").replace("不需要修改","").replace("无需修改","").replace("没问题","")
     veto=bool(NO.search(check) or OFF.search(check) or DISCARD.search(a))
     consistent=True
     # System text can veto conflicts. It never furnishes a missing user argument.
     asked=m.observe(q)
+    if asked.get("intent") and asked["intent"]!=before["intent"]:
+        consistent=False
     for k in ("date","time","rooms","nights","people"):
         if before[k] is not None and asked.get(k) is not None and before[k]!=asked[k]:
             consistent=False

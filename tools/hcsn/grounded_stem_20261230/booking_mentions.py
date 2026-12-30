@@ -8,7 +8,7 @@ R=re.compile(r"\b(?:table|lunch\w*|brunch|dinner|breakfast|dining|restaurant|din
 DRAFT=re.compile(r"\b(?:draft|proposal|request|prepare|review|hold off|write down|note|plan|put together|booking|reservation|pending|tentative)\b|草稿|核对|提交|安排|确认|准备|留一份|拟|订单|预订|申请|客房",re.I)
 YEAR=re.compile(r"(?<!\d)(?:19|20|21)\d\d(?=\D|$)")
 MONTHS={x.lower() for x in s.MONTHS+s.WEEK}
-BAD=set("could should would please may can i you my we our an with that for it let on check room rooms seat seats they there no one draft two are shall hotel dinner breakfast lunch table restaurant from a book confirm reservation put only".split())|MONTHS
+BAD=set("do did does will have could should would please may can i you my we our an with that for it let on check room rooms seat seats they there no one draft two are shall hotel dinner breakfast lunch table restaurant from a book confirm reservation put only".split())|MONTHS
 TOKEN=r"(?:[A-ZÀ-Þ][\w'’&-]*|[0-9]+(?:st|nd|rd|th)?)"
 PROPER=re.compile(r"(?:^|(?i:\b(?:at|in|to|by|for|from|into|called|named|considering|choose|use|try|book|visit|select|restaurant|hotel|is|venue|place)\s+(?:the\s+)?))("+TOKEN+r"(?:\s+(?:(?:of|and|the|de|&)\s+)?"+TOKEN+r"){0,6})")
 SUFFIX=r"(?:酒店|宾馆|饭店|旅[馆舍店社]|驿站|度假村|客栈|公寓|民宿|饭馆|餐[厅室馆舍社]|酒家|餐吧|食[堂坊]|小馆|[面菜]馆|面坊|食府|小厨|咖啡[厅馆]|茶[楼馆]|客舍|山庄)"
@@ -36,7 +36,7 @@ def subject(raw):
         if len(parts[-1])>=4:
             name=parts[-1]
         name=re.sub(r"^(?:[一二三四五六七八九十两0-9]+[年月日号]|今天|明天|帮我|想|我想|帮忙|到|给我)+","",name)
-        if len(name)>=4 and not re.search(r"这家|那家|(?:一|两|几)间|草稿|预订|准备|帮我|替我|^住宿|^已|^现在",name):
+        if len(name)>=4 and not re.search(r"这家|那家|送交|所属|您的|我们|本次|这笔|目前|本地|不向|提交|请问|(?:一|两|几)间|草稿|预订|准备|帮我|替我|^住宿|^已|^现在",name):
             got.append((m.start(),name))
     if not got:
         return None
