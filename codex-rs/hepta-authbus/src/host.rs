@@ -681,3 +681,7 @@ fn write_private_atomic(
 #[cfg(all(test, unix))]
 #[path = "host_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_checkpoint_tests.rs"]
+mod checkpoint_tests;
