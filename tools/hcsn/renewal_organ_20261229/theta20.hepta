@@ -1,0 +1,60 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_theta_audio
+fn theta20(src:readbuf,coef:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(open)
+block open(src:readbuf,coef:readbuf,dst:mutbuf)
+  size:usize = buffer.len(src)
+  ws:usize = buffer.len(coef)
+  ns:usize = buffer.len(dst)
+  span:usize = const() {"value":160}
+  zero:usize = const() {"value":0}
+  capacity:usize = const() {"value":655360}
+  need:usize = const() {"value":32768}
+  rem:usize = int.rem.checked(size,span)
+  aligned:bool = compare.eq(rem,zero)
+  weights:bool = compare.eq(ws,need)
+  room:bool = compare.le(size,capacity)
+  equal:bool = compare.eq(size,ns)
+  any:bool = compare.gt(size,zero)
+  a:bool = bool.and(aligned,weights)
+  b:bool = bool.and(room,equal)
+  c:bool = bool.and(a,b)
+  ok:bool = bool.and(c,any)
+  branch ok next(src,coef,dst,zero) bad()
+block next(x:readbuf,w:readbuf,y:mutbuf,i:usize)
+  origin:usize = const() {"value":0}
+  offset:i64 = const() {"value":2305843146652647424}
+  jump tap(x,w,y,i,i,origin,offset)
+block tap(f:readbuf,g:readbuf,h:mutbuf,j:usize,k:usize,t:usize,v:i64)
+  z0:u64 = buffer.load.u64.le(f,k)
+  z1:u64 = buffer.load.u64.le(g,t)
+  xx:i64 = int.cast(z0) {"mode":"wrap"}
+  ww:i64 = int.cast(z1) {"mode":"wrap"}
+  product:i64 = int.mul.checked(xx,ww)
+  value:i64 = int.add.checked(v,product)
+  length:usize = const() {"value":160}
+  repeat:bool = compare.ge(k,length)
+  branch repeat earlier(f,g,h,j,k,t,value) store(f,g,h,j,value)
+block earlier(x1:readbuf,w1:readbuf,y1:mutbuf,j1:usize,k1:usize,t1:usize,v1:i64)
+  frame:usize = const() {"value":160}
+  eight:usize = const() {"value":8}
+  prev:usize = int.sub.checked(k1,frame)
+  delay:usize = int.add.checked(t1,eight)
+  jump tap(x1,w1,y1,j1,prev,delay,v1)
+block store(x2:readbuf,w2:readbuf,y2:mutbuf,j2:usize,v2:i64)
+  scale:i64 = const() {"value":274877906944}
+  bias:i64 = const() {"value":8388608}
+  u:i64 = int.div.checked(v2,scale)
+  signed:i64 = int.sub.checked(u,bias)
+  answer:u64 = int.cast(signed) {"mode":"wrap"}
+  _ = buffer.store.u64.le(y2,j2,answer)
+  len:usize = buffer.len(y2)
+  delta:usize = const() {"value":8}
+  nxt:usize = int.add.checked(j2,delta)
+  again:bool = compare.lt(nxt,len)
+  branch again next(x2,w2,y2,nxt) done()
+block bad()
+  failed:u32 = const() {"value":1}
+  ret(failed)
+block done()
+  good:u32 = const() {"value":0}
+  ret(good)
+end
