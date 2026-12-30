@@ -58,6 +58,12 @@ tokenizer v1 在逐行检查前因依赖间接导入 Torch 而触发审计程序
 
 项目研究基线读取自 `036e737ce7c5ba3c811ff5eaef6444c1569acd3a`。此前 [六模块状态](../wsp_continuation_20261226_29b5/SIX_MODULE_STATUS_20261227_ZH.md) 和 [谱系依赖审计](../wsp_continuation_20261226_29b5/laya_lineage_dependency/FINDINGS_ZH.md) 已经指出部分相关边界，本次将其落实到实际候选对照与新准入程序。最新 [HCSN 总报告](../hcsn_rollover_theta_20261229/FINAL_REPORT_ZH.md) 已包含有限非线性 NDU 与实际 affine HCSN 桥，不能再概括为完全没有接通。
 
+### 实际因子的精确放大量
+
+[一次原因子诊断](factor_amplification_diagnostic/README_ZH.md)仅重读固定parent/child两个小adapter及原job/manifest，精确处理4,692个F32标量、7,808个BA输出和13,952次乘法。parent/child W1的κF²=||A||F²||B||F²/||BA||F²分别约1.94929699、1.49807940；两个head与child ACT均精确为1，parent ACT adapter缺失。五组BA均非零，未出现非零因子精确相消为零。rank1比值1是恒等式，不能用来证明native数值安全；此BA也不替代child−parent或RNE有效预算。
+
+唯一pocket4作业durable exit0，wall0.00696秒、peak22,773,760 B/512MiB、0OOM，四个原输入前后SHA不变。base/旧32行/模型/训练/候选/重平衡均0。公开原有理数、冻结源/协议、完整耐久执行投影及根/peer窄审均已封包，私有因子和原生命周期不入Git。
+
 ## 2. 92 臂真实 checkpoint 对照
 
 数据为实际捕获的 32×7×768 个 F32 隐藏输入。32 行均曾参与训练、校准或编辑选择；按前 16 行拟合、后 16 行重放仍然是已见历史诊断。优化 seed 只改变 minibatch 路径，不增加市场样本数。
