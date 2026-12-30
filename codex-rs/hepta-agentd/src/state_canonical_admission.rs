@@ -40,6 +40,8 @@ impl AgentdState {
                     let now_ms = first_now.max(second_now);
                     let snapshot = prepared.run_snapshot();
                     let attachment = prepared.context_attachment();
+                    #[cfg(test)]
+                    test_support::observe_wait(self, &prepared, authenticated_intuition.as_ref());
                     let mut runs = self.runs.lock().map_err(poisoned_state)?;
                     budget.require_live().map_err(canonical_preparation_error)?;
                     prepared.require_live_budget().map_err(canonical_preparation_error)?;
@@ -134,3 +136,7 @@ impl AgentdState {
         .map(Some)
     }
 }
+
+#[cfg(test)]
+#[path = "state_canonical_admission_test_support.rs"]
+pub(crate) mod test_support;

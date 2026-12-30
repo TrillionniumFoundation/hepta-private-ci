@@ -23,3 +23,20 @@ Development 无 canonical composition 的旧兼容入口仍保持原语义，但
 时钟转换与 run 清理复用 robust 固定源 `f564ad396e3142fa306b6a40305c6c24b33f539d`。当前执行器没有 Cargo、rustfmt 或 just。已做固定源回读和 whitespace 检查，**Rust 编译、格式化和原生回归未执行**；针对性原生回归继续在此独立分支补齐，由既有 Mac 单队列统一执行。
 
 本工作不创建新训练任务，不包含模型质量结果，也不替换尚处 remote unknown 的原四 seed 云实验。
+
+## 针对性回归源码已补齐，原生执行待统一队列
+
+新增或从 robust 固定源移植的测试共 21 个函数，仍是**测试源码数量**。没有报告通过数：
+
+- 保守时钟转换：暂停夹在两次取样之间、取样期间到期、亚毫秒舍入。
+- 唯一 permit：原起点计入先前耗时；provider/factory/owner 交接不再获取第二槽；请求取消或超时后，真正未结束的 worker 继续占槽；worker 已完成而原 timer 同时就绪时拒绝迟到成功。
+- 真实 run owner 清理：新增 run 的失败、幂等旧 run、cleanup conflict / missing record、合法 attachment；不撤销其他尝试已经拥有的记录。
+- 真实签名 ObjectiveStart socket：阻塞 provider 和 evaluator factory 在 authentication 截止到期后拒绝；真实 publication 仍可回读，原槽到实际 worker 退出才释放；provider 返回的 total 包含实际 provider 耗时。
+- 真实 publication、七 owner 和独立 evaluator 产生 Prepared 后调用生产 final admission：合法正例实际进入 ContextAttached；负例持有真实 runs mutex，跨越从最初 ObjectiveStart 起点计算的三秒期限再释放，拒绝新增 run，并精确保留已经真实 append 的 policy receipt。整个测试使用真实时钟；没有修改或伪造 Prepared 结果。
+- Prepared clone 保留期间不占唯一 worker permit；最终成功或失败释放 slot。
+
+公开 prepare_and_admit 也在 start 和 attach 前检查 Prepared 的原时间界；attach 失败使用相同 cleanup，独立保留原错误和 cleanup 错误。此方法移至 intelligence_product_admission.rs，避免扩大 runner 模块；公开签名保持。
+
+和另一路 `37dcc39` 迟到完成修复的对应关系：最终 snapshot freshness I/O 位于 budget.run 的 work closure 内，紧接着进行 require_live；await_owner_work 在 timeout_at / JoinHandle 已返回后再次比较同一个绝对单调截止。不能因 ready worker 比 ready timer 先被 poll 而接受迟到结果。
+
+边界测试使用合成独立凭据和真实验证/owner/ledger 代码，仅验证权限、时间、所有权和失败语义。它不是新模型质量、训练收益、PoUW 或部署完成的证据。

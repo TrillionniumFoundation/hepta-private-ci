@@ -645,6 +645,8 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+#[path = "intelligence_product_admission.rs"]
+mod admission;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
@@ -760,4 +762,8 @@ mod evaluation_tests;
 
 #[cfg(test)]
 pub(crate) use tests::unprepared_invocation_fixture;
+#[cfg(test)]
+pub(crate) use tests::PreparedPublishedFixture;
+#[cfg(test)]
+pub(crate) use tests::prepare_published_fixture;
 

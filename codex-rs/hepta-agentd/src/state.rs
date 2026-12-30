@@ -31,6 +31,8 @@ use crate::RuntimeComposition;
 mod control;
 #[path = "state_canonical_admission.rs"]
 mod canonical_admission;
+#[cfg(test)]
+pub(crate) use canonical_admission::test_support as canonical_admission_test_support;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -63,6 +65,8 @@ pub(crate) struct AgentdState {
     automation: Mutex<Option<AutomationStore>>,
     cognitive: Mutex<Option<Arc<CognitiveStore>>>,
     runs: Mutex<AgentRunCoordinator>,
+    #[cfg(test)]
+    canonical_admission_wait: Mutex<Option<canonical_admission_test_support::WaitObserver>>,
     app_server_drain: AppServerDrainHandle,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
 }
@@ -224,6 +228,8 @@ impl AgentdState {
             automation: Mutex::new(None),
             cognitive: Mutex::new(None),
             runs: Mutex::new(run_coordinator),
+            #[cfg(test)]
+            canonical_admission_wait: Mutex::new(None),
             app_server_drain: AppServerDrainHandle::new(),
             prompt_pipeline,
         })

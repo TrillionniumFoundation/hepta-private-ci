@@ -213,3 +213,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         self.worker_slots.available_permits()
     }
 }
+
+#[cfg(test)]
+impl AgentdInvocationDeadlineV1 {
+    pub(super) fn monotonic_for_test(&self) -> Instant {
+        self.monotonic
+    }
+}
