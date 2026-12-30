@@ -1,0 +1,16 @@
+{
+  "dataset": "CarlSouthall/MDBDrums@b29e2d63c3a023506f4bf353c5b2e8a558eed135",
+  "scope": "All 23 songs. Class annotation times and drum symbols are inputs. No audio decoding. Beat files are evaluation-only, no offset, no calibration and no warmup. First two lines of the 80sRock class file viewed to establish schema.",
+  "stream": "Group kick KD and snare SD candidates at identical timestamps, process distinct times in order with no lookahead. Initial state (ready=1, boundary=0). Only accepted triggers write inhibition. Reset all state at each song.",
+  "primary": "renewal",
+  "main_metric": "Equal-weight song mean F1, one-to-one chronological tolerance 70 ms, include start and end, no shifting. Report micro TP/FP/FN, precision, recall, F1, and <125 ms repeated triggers. Secondary tolerance 30 ms.",
+  "clock_seconds": 0.25,
+  "gate": "A*(1-B) >= 0.5",
+  "evolution": "Use event_alt exact renewal coefficients rho=0.5, kappa=0.75, input=0.75, mix=0.25. For elapsed seconds apply h=0 over elapsed/0.25. At accepted candidate apply h=1 for one internal unit as instantaneous impulse.",
+  "fixed_ms": [0,70,125,180,250,330,400,500],
+  "fixed_primary_ms": 250,
+  "ema": "e=0, decay half-life 250ms. Fire at 1-e>=0.5, update e=e+0.75*(1-e) on accepted events only.",
+  "tempo_ema": "Start P=0.5s. Fire if elapsed since prior accepted event >= max(0.125,0.65*P). Update P=0.8P+0.2*clip(elapsed/max(1,round(elapsed/P)),0.25,1.0). No update at first trigger.",
+  "additional_controls": "ready alone A>=0.5, boundary alone 1-B>=0.5, and reset to identical post-impulse state on acceptance. A two-independent-EMA control uses the same fixed points and h-dependent rates, but no cross-term.",
+  "no_selection": "Report every arm irrespective of score. No coefficients fit, no target file read during inference, no retrial after scoring."
+}
