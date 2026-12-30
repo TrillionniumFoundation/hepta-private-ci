@@ -73,6 +73,14 @@
 - 1 号分支从 16e13cc0 到 d683e5e1，新增 192、修改 2。[五个角色](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/HIA_STACK_ZH.md)在 100,824,092 个标量上事先扩出 15 列，再改 31 个位置，1,017 个冷启动地址的 955 列均经核对。实际未受保护区域另有 8,056 项变化。[跨服务题](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/SCOPE_RESULTS_ZH.md) 72 条中只有 47 条五个字段均对，[Android 框架重放](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/mobile_scope_report.md) 在 12 项模拟许可中创建 9 件并撤回。更难的[跨轮预订](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d683e5e154691f896c0d337d4aebc636ddfa5066/tools/hcsn/grounded_stem_20261230/BOOKING_NEXT_RESULTS_ZH.md) 144 题中动作位对 98 题，联合只对 36 题。64 个获准场景实际只提议 18 次，其中 8 次错参。只判是否动作不能验证语义。
 - 2 号分支从 418674ba 到 2c073a03，新增 254、修改 3。[事实状态覆盖](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/propara/PROPARA_TEST_COVERAGE_ZH.md) 检查 42 个版本，697 个错误里 370 个在该格的所有输出里都没有正确值。[编辑中途](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/openpi/OPENPI_BOUNDARY_ZH.md)存在 31 个先打开后又关闭的地址。仅核对起点和终点漏看改变。沿用本实验的逐版观察、在途请求固定版本和每个合法候选的独立检查。[原生表读出](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2c073a03f46461212fcaa3fa3bbd9fea2e395007/tools/hcsn/renewal_organ_20261229/results/openpi/OPENPI_NATIVE_ZH.md) 有 28,672 项相同，但不能把这种离散等价核算成全部稠密张量都执行过。
 
+## 22:29 UTC 的变动
+
+本次 [265 个分支头](HEADS2229.tsv) 均取到提交号。排除本研究在现有分支上的推进，另有三支改变 [284 个路径](CHANGED2229.tsv)，其中新增 278 项、替换 6 项。共 [284 个不同对象](DELTA5.tsv)，合计 3,338,764 字节。逐个核对 UTF-8 字节长度和 Git blob ID。22 主题逐项重查有 141 个对象命中。设备断线期间这一组改用 ECMAScript 匹配，Unicode 字母、数字及下划线为词界约定。换行、单词边界和大小写细节可能与 Python 有别，单列 [掩码](V8_2229.tsv) 与 [计数](V8_2229.json)，没有把不同算法的摘要冒认相同。相同观察窗内新增的本研究资料不计作独立佐证。下列为相邻研究分支的公开记录，未一并独立复跑。
+
+- [手机 018](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/731e8c9db82fe59a2c6b9e4b38d8f2fbbe701fda/tools/hcsn/mobile_razr_20261227/ACCEPTANCE_018_20261230_ZH.md) 有实机观察连续性改变后停手的记录。实机业务 NPU 对照与跨步完成仍待验。文档变动没有重发权重。
+- [BiToD](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2a3d3a7f0a6cfbb910f250636196fe044390610a/tools/hcsn/grounded_stem_20261230/VENUE_TEST_ZH.md) 的 821 个预订调用中，准确提议 610 个，33 个错参、176 个漏提、2 个有歧义。无调用轮 8,265 个，未发生误提。639 段涉及调用的对话中 456 段全对。未通过分语言晋级门。相同分支的人声数字归一化也令完整多模板命中从 88/100 变为 73/100。
+- [因果比较流](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/39fdff775fdb531172bbbb73d34064e260a8d8ab/tools/hcsn/renewal_organ_20261229/results/stream/HISTORY_STREAM_ZH.md) 的 Q24 双态相对去耦仅获很小收益，7/8 单时标在两仓的文件等权对数损失都更低。OpenPI 复核发现新增 19 个主体提议中 6 个主体正确，位置核心没有新增正确。这些负结果要求区分提议、时序、完整参数和端到端验收。
+
 ## 核对方式
 
 在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
@@ -107,4 +115,6 @@ cmp "$w/derived/MAINEXT2.json" MAINEXT2.json
 python3 -B packs.py "$w/blob.git" DELTA4.tsv
 python3 -B scan.py "$w/blob.git" "$w/derived/MOVES4" DELTA4.tsv
 cmp "$w/derived/MOVES4.json" MOVES4.json
+python3 -B packs.py "$w/blob.git" DELTA5.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MOVES5" DELTA5.tsv
 ~~~
