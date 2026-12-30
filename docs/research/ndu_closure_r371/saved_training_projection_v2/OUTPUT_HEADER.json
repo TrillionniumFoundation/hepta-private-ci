@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.r371.saved_training_mixture_projection.v2",
+  "input_status": "PASSED_FUNCTIONAL_UPDATE",
+  "source_scope": "exact binary64 lifting of stored RESULT numbers; no Tensor load, model, root, gradient or retraining",
+  "recovery_note": "V1 in-memory source/results were lost in runtime replacement. V2 reconstructs the same saved arithmetic and explicitly labels F weights. This is a second saved-data projection, not a second scientific training run.",
+  "beta_word": "3fb999999999999a",
+  "weight_definition": "w_i=dF/dY_i=h'(U)*dU/dY_i",
+  "pointwise_bound": "|w_i/p_i-1| <= beta * max_j |Y_j-mu| because sqrt(1+v)>=1",
+  "joint_semantic_law_identified": false,
+  "new_model_calls": 0,
+  "new_root_calls": 0,
+  "new_backward_calls": 0,
+  "new_training_updates": 0,
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "fixed_main": "fc44989916a2832869db235845924ad403825b2d",
+    "input_blob": "04d40769c513e279ea3b4175e9b48ccda83dedda",
+    "input": {
+      "bytes": 391831,
+      "sha256": "d0ee406e8cf6815687c17364471b66a2acc812c700e134a5f590fa4dcb9dc080"
+    },
+    "projection_source": {
+      "blob": "156389af3e49e061fc148702907884c69990951a",
+      "bytes": 3818,
+      "sha256": "8f6c49497281fa101808490658979e75c307c35a7d5f2ac42beaf4d754a10643"
+    }
+  },
+  "original_full_output": {
+    "blob": "467c4521977c6a200c6f4ad8715b3e6d4f0b1a43",
+    "bytes": 31656,
+    "sha256": "ff910a557814edbaf2b4fcdc10ed6394a9f72b02a2f51ebde1c35785a24148ee"
+  },
+  "arm_files": [
+    "original_mean.json",
+    "original_ndu.json",
+    "context_mean.json",
+    "context_ndu.json"
+  ]
+}
