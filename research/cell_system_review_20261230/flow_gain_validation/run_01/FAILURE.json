@@ -1,0 +1,13 @@
+{
+  "correction": "Use h=1e-7 for channel finite differences; retain the original 1e-6 acceptance threshold and this failed attempt.",
+  "diagnosis": "Put is C1 but not C2 at x=0. Symmetric difference has O(h) error there: P(h)=1-(9/2)h^2+O(h^3), P(-h)=1. Its spurious derivative is -(9/4)h+O(h^2). No production formula change.",
+  "diagnostic_max_at_x_zero": 2.2500334928565735e-06,
+  "exception": "AssertionError: channel finite differences",
+  "exit_code": 1,
+  "initial_h": 1e-06,
+  "production_or_native_executed": false,
+  "script_sha256": "c760a8670845b7289fbbc9392f76a71fad10f6ce09aecd5c4ff93dff7319aec2",
+  "stage": "channel finite differences",
+  "status": "failed",
+  "threshold": 1e-06
+}

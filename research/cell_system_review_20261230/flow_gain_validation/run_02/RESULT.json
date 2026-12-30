@@ -1,0 +1,198 @@
+{
+  "actual_execution": {
+    "backward_calls": 0,
+    "cell_owner_or_journal_calls": 0,
+    "full_model_gains_measured": false,
+    "model_forwards": 0,
+    "native_calls": 0,
+    "optimizer_steps": 0,
+    "torch_imports": 0
+  },
+  "branch_boundary": [
+    {
+      "gap": -0.00010000001,
+      "integral_error": 0.0,
+      "state_error": 1.1102230246251565e-16
+    },
+    {
+      "gap": -9.999999e-05,
+      "integral_error": 5.551115123125783e-17,
+      "state_error": 0.0
+    },
+    {
+      "gap": -1e-12,
+      "integral_error": 0.0,
+      "state_error": 0.0
+    },
+    {
+      "gap": 0.0,
+      "integral_error": 0.0,
+      "state_error": 0.0
+    },
+    {
+      "gap": 1e-12,
+      "integral_error": 0.0,
+      "state_error": 0.0
+    },
+    {
+      "gap": 9.999999e-05,
+      "integral_error": 5.551115123125783e-17,
+      "state_error": 0.0
+    },
+    {
+      "gap": 0.00010000001,
+      "integral_error": 0.0,
+      "state_error": 0.0
+    }
+  ],
+  "counts": {
+    "branch_boundary_cases": 7,
+    "channel_points": 256,
+    "flow_reference_cases": 840,
+    "independent_rk4_cases": 36,
+    "jacobian_cases": 18,
+    "paired_input_cases": 240,
+    "varying_input_profiles": 2
+  },
+  "decimal_precision": 80,
+  "default_bounds": {
+    "drive_gain": 0.5902040104310499,
+    "q_local": 0.9753099120283326,
+    "time_pre_gain": 0.2375
+  },
+  "elapsed_seconds": 1.3771190729967202,
+  "errors": {
+    "channel_finite_difference": 2.2537527399890678e-07,
+    "decimal_integral": 1.1102230246251565e-16,
+    "decimal_state": 2.220446049250313e-16,
+    "finite_pair_bound_excess": 0.0,
+    "independent_rk4": 7.532863222081687e-14,
+    "input_gain_excess": 0.0,
+    "input_jacobian_finite_difference": 5.683877079762367e-07,
+    "same_rate_semigroup": 2.220446049250313e-16,
+    "state_gain_excess": 0.0,
+    "state_jacobian_finite_difference": 6.774347749427534e-11
+  },
+  "evidence": {
+    "cases": "CASES.jsonl.gz",
+    "cases_rows": 1114,
+    "cases_sha256": "c1bae9e5ad300ebb799616182879dc7f2bc284b662e8ea8b638c605ee3aad4b8",
+    "cases_uncompressed_bytes": 189295
+  },
+  "extreme_negative_gap": {
+    "dt": 4000.0,
+    "hit": 0.0,
+    "note": "exponentials underflow to zero; finite reference stability check only",
+    "old_expression_overflowed": true,
+    "stable_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stable_state": [
+      1.0,
+      0.50625
+    ]
+  },
+  "float_mantissa_bits": 53,
+  "implementation_sha256": "8bf26e8c879baf609961d588ae985e0114822e8dc7c3da9103ec4d777264afff",
+  "input_order_counterexample": {
+    "average_error": 0.03342660896177285,
+    "first_rates": [
+      0.0,
+      1.0,
+      0.9242888057520042
+    ],
+    "first_then_second": [
+      0.47365736964748645,
+      0.5045658829900665
+    ],
+    "frozen_average": [
+      0.4402307606857136,
+      0.5302045472928488
+    ],
+    "initial": [
+      0.35,
+      0.65
+    ],
+    "order_gap": 0.06264982944951875,
+    "second_rates": [
+      0.5711196553857449,
+      0.1256891232575458,
+      0.11112949277953035
+    ],
+    "second_then_first": [
+      0.4110075401979677,
+      0.5551924747005768
+    ]
+  },
+  "limitations": [
+    "Real-domain inequalities are proved in the derivation; finite samples do not prove them.",
+    "No full dense-model, learned-weight, feedback, optimizer, adopted-update or HIA gain is measured.",
+    "RK4 refinement is a consistency check, not a certified time-varying interval enclosure.",
+    "Binary64 and Decimal checks do not qualify Float32/BFloat16/Q24 deployment behavior.",
+    "Snapshots are read and hashed only; upstream source is not imported or executed."
+  ],
+  "passed": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "schema": "hepta.hcsn.flow-gain-finite-validation.v1",
+  "scope": "independent scalar reference and analytic-bound checks; not model or native execution",
+  "seed": 20261230,
+  "source_commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+  "source_identity": [
+    {
+      "bytes": 13012,
+      "commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+      "executed": false,
+      "git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "snapshot": "model.py.txt"
+    },
+    {
+      "bytes": 4854,
+      "commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+      "executed": false,
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "snapshot": "config.py.txt"
+    }
+  ],
+  "variable_input": [
+    {
+      "errors_against_4096": [
+        8.66234861618409e-12,
+        5.416223025633826e-13,
+        3.4583447217073626e-14
+      ],
+      "name": "smooth_positive_channel_argument",
+      "same_drive_state_bound": 9.931706075827097e-05,
+      "same_drive_state_difference": 6.814926426712553e-05,
+      "shifted_drive_state_bound": 7.551220443128857e-05,
+      "shifted_drive_state_difference": 1.9313732608550183e-05,
+      "state": [
+        0.5491458368468227,
+        0.4175240678331965
+      ]
+    },
+    {
+      "errors_against_4096": [
+        2.0238392073324007e-08,
+        2.119420861035337e-09,
+        6.64171495579069e-10
+      ],
+      "name": "crossing_zero_channel_argument",
+      "same_drive_state_bound": 9.931706075827097e-05,
+      "same_drive_state_difference": 6.644464482674639e-05,
+      "shifted_drive_state_bound": 7.551220443128857e-05,
+      "shifted_drive_state_difference": 1.1988387246364418e-05,
+      "state": [
+        0.4613107203897349,
+        0.5100081493749661
+      ]
+    }
+  ]
+}

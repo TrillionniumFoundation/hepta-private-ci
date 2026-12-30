@@ -1,0 +1,69 @@
+{
+  "beta": null,
+  "cost": {
+    "max_rss_kib_linux": 15872,
+    "model_forward_calls": 0,
+    "native_hia_kernel_calls": 0,
+    "optimizer_calls": 0,
+    "process_cpu_seconds_before_final_receipt": 0.448755672,
+    "training_steps": 0,
+    "wall_seconds_before_final_receipt": 0.4811421669946867
+  },
+  "input_identities_sha256": "91dc5abc2d10c6db408ff040e22e2f1e1bf2f4d90e55d233af76b57519776c5f",
+  "input_receipts": {
+    "manifest": {
+      "bytes": 45004,
+      "copied_to_output": false,
+      "name": "manifest.json",
+      "sha256": "07b07c831f4990e2ce0875298184f79524eb4803f5a239b62b9516ffd728d6ee",
+      "source_read_only": true
+    },
+    "parameters_npz": {
+      "bytes": 157442,
+      "copied_to_output": false,
+      "name": "initial_loader_parameters.npz",
+      "sha256": "d59e434f008efeb3db4d28a8e9049cebb817fb79a74fb01b3782960aba3d58f8",
+      "source_read_only": true
+    }
+  },
+  "output_receipts": [
+    {
+      "bytes": 25074,
+      "file": "TENSOR_VALIDATION.json",
+      "sha256": "f2dac3242fedc779988d2a8eacfe2ef8d9b4c86a7942e3125fdbe1d6588bc4b0"
+    },
+    {
+      "bytes": 15480,
+      "file": "PROFILE.json",
+      "sha256": "ebdd80569212d030d069432a3fd2af68cbbc37de9af38c78d6bc49ee16f6adcf"
+    },
+    {
+      "bytes": 1280,
+      "file": "MINIMUM_HORIZON.json",
+      "sha256": "90d6306c876974563b606fdad2f278ed5605c74f1e184e03a0eb1487ed207db3"
+    }
+  ],
+  "p": null,
+  "production_adoption": false,
+  "publication": {
+    "aggregate_norms_and_public_identities_only": true,
+    "private_manifest_written": false,
+    "raw_weights_written": false
+  },
+  "runtime": {
+    "forbidden_model_or_array_modules_loaded": [],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema": "hepta.cell.checkpoint-gain-run.v1",
+  "script_sha256": "4e2ca36c56ffe71dbe0af868b727be742b8ef0708a86ef61d8d34049823a752b",
+  "source_commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b",
+  "started_utc": "2026-12-30T12:01:03.609706+00:00",
+  "status": "passed",
+  "verification": {
+    "all_32_raw_tensor_identities_matched": true,
+    "all_37212_f32_values_finite": true,
+    "all_bound_arithmetic_exact": true,
+    "minimum_horizon_adjacent_integer_checks_passed": true
+  }
+}

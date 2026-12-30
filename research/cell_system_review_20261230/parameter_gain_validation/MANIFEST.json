@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.parameter-cascade.fraction-validation.manifest.v1",
+  "session_date": "2026-12-30",
+  "status": "completed_single_run_passed",
+  "proof_input": {
+    "original_repository_path": "research/cell_system_review_20261230/HCSN_PARAMETER_GAIN_DERIVATION.md",
+    "snapshot_path": "DERIVATION_AT_RUN.md",
+    "snapshot_sha256": "3bdfd38844d4728550a06c9c7cb2ebb0884a9cdbffa7431d747295c807be1d78",
+    "current_source_sha256_at_manifest": "21ae5d8a80cbd66dbb7afd4e93cc0a6bc8905b8717960c4ea5595b6330f9e6e0",
+    "unchanged_since_read": false,
+    "used_to_generate_expected": false,
+    "current_source_delta_assessment": "Only the conditional G clause in section 4 was strengthened to require a common domain/units and nonnegative finite beta with p in [0,1). Exact byte comparison after that one substitution confirms P5-P10 and P12 are unchanged. No validation rerun."
+  },
+  "script_sha256": "613be57ab982ade610578d8d25693045b60f0f6230ce6cb9e558d7fdba5590a2",
+  "inputs_sha256": "edd672060ec47be016df6ea11b729a1c2b9a63901e19c96a49240704d1fd4220",
+  "execution_attempts": 1,
+  "retries": 0,
+  "full_process_wall_nanoseconds": 318538552,
+  "internal_cost": {
+    "host_utc_start": "2026-12-30T11:54:04.929376+00:00",
+    "host_utc_end": "2026-12-30T11:54:05.106904+00:00",
+    "measured_region": "after fresh output-directory creation through all profile calculations and JSONL writes; excludes final SUMMARY write and process startup/exit",
+    "wall_nanoseconds": 177140126,
+    "wall_seconds_exact": "88570063/500000000",
+    "process_cpu_nanoseconds": 176271469,
+    "process_cpu_seconds_exact": "176271469/1000000000",
+    "max_rss_raw": 15744,
+    "max_rss_unit": "KiB",
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "linux"
+  },
+  "execution_counts": {
+    "model_forward_calls": 0,
+    "checkpoint_reads": 0,
+    "native_model_or_hia_executions": 0,
+    "training_invocations": 0,
+    "optimizer_steps": 0,
+    "gpu_operations": 0,
+    "old_flow_or_T_test_runs": 0
+  },
+  "result_counts": {
+    "profiles_completed": 64,
+    "profiles_passed": 64,
+    "layer_parameter_columns_checked": 160,
+    "weighted_alpha_profiles_checked": 64,
+    "parameter_active_probes": 192,
+    "scalar_or_vector_assertions": 1408
+  },
+  "coverage": {
+    "profiles_by_depth": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16
+    },
+    "omission_detected_profiles": {
+      "gate": 47,
+      "out_matrix": 47,
+      "out_bias": 47,
+      "lower_layer_parameter_transport": 47
+    },
+    "multiple_lower_injection_profiles": {
+      "gate": 29,
+      "out_matrix": 30,
+      "out_bias": 30
+    }
+  },
+  "assertion_failures": 0,
+  "exception": null,
+  "scope": "Exact Fraction algebra for 64 explicit comparison profiles; no continuous-domain proof, checkpoint gain measurement, production G/adoption/RSI claim.",
+  "artifact_count": 13,
+  "total_artifact_bytes": 654147,
+  "artifacts": [
+    {
+      "path": "DERIVATION_AT_RUN.md",
+      "bytes": 9086,
+      "sha256": "3bdfd38844d4728550a06c9c7cb2ebb0884a9cdbffa7431d747295c807be1d78"
+    },
+    {
+      "path": "EXECUTION_ATTEMPT_001.json",
+      "bytes": 986,
+      "sha256": "fa8728c24051ce1959355f8241612026ebda15d0a4cb3b699c324e415615ba96"
+    },
+    {
+      "path": "PROFILES.json",
+      "bytes": 100554,
+      "sha256": "edd672060ec47be016df6ea11b729a1c2b9a63901e19c96a49240704d1fd4220"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8915,
+      "sha256": "ebfd39b7b5fb0fcf04c80f43a4e092883eabf3bf961e0dba9a912771858c5668"
+    },
+    {
+      "path": "RETAINED_RESULT_INSPECTION.json",
+      "bytes": 4438,
+      "sha256": "6b7d4f554038c7152f679b4fc55404c8af0e959915ea11c3295360e65ea4e9fa"
+    },
+    {
+      "path": "check_parameter_cascade_fraction.py",
+      "bytes": 18754,
+      "sha256": "613be57ab982ade610578d8d25693045b60f0f6230ce6cb9e558d7fdba5590a2"
+    },
+    {
+      "path": "run_001/EXECUTION.json",
+      "bytes": 1497,
+      "sha256": "58b95702410d2f43863ade65364ddad3de2efd99c71f6006535b2349f4859766"
+    },
+    {
+      "path": "run_001/INPUTS.json",
+      "bytes": 100554,
+      "sha256": "edd672060ec47be016df6ea11b729a1c2b9a63901e19c96a49240704d1fd4220"
+    },
+    {
+      "path": "run_001/RESULTS.jsonl",
+      "bytes": 388491,
+      "sha256": "572d64fc335c3cbb5d9fc6695d73fa5efa7bd1f99544c61738654f661d55dfb6"
+    },
+    {
+      "path": "run_001/SCRIPT_AT_RUN.py",
+      "bytes": 18754,
+      "sha256": "613be57ab982ade610578d8d25693045b60f0f6230ce6cb9e558d7fdba5590a2"
+    },
+    {
+      "path": "run_001/STDERR.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_001/STDOUT.txt",
+      "bytes": 164,
+      "sha256": "922ea76b51c8c451527500f6bc5e14ab78ab73378fef398921431f88774f7c6a"
+    },
+    {
+      "path": "run_001/SUMMARY.json",
+      "bytes": 1954,
+      "sha256": "67a87cabb0717386df521bb70905b6cf1b984791c4468ae817c1b2590a15983f"
+    }
+  ],
+  "live_derivation_formatting_after_manifest": {
+    "path": "research/cell_system_review_20261230/HCSN_PARAMETER_GAIN_DERIVATION.md",
+    "before_sha256": "21ae5d8a80cbd66dbb7afd4e93cc0a6bc8905b8717960c4ea5595b6330f9e6e0",
+    "after_sha256": "7348afa41036094917b47cf31b36266ccdcce8c09330c8b032d987e0a42d9119",
+    "change": "Remove one redundant trailing newline only"
+  }
+}

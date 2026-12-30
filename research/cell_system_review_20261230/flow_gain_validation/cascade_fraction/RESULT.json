@@ -1,0 +1,286 @@
+{
+  "actual_execution": {
+    "actual_weight_matrices_read": 0,
+    "model_forwards": 0,
+    "native_calls": 0,
+    "optimizer_steps": 0,
+    "production_changes": 0
+  },
+  "comparison_matrices": 150,
+  "elapsed_seconds": 1.8829247370013036,
+  "exact_power_steps_per_matrix": 32,
+  "illustrative_examples": [
+    {
+      "label": "zero_one_layer",
+      "matrix": [
+        [
+          "0"
+        ]
+      ],
+      "physical_single_step_norm": "0",
+      "powers": [
+        {
+          "n": 1,
+          "physical_bound": "1/2",
+          "physical_norm": "0"
+        },
+        {
+          "n": 2,
+          "physical_bound": "1/4",
+          "physical_norm": "0"
+        },
+        {
+          "n": 4,
+          "physical_bound": "1/16",
+          "physical_norm": "0"
+        },
+        {
+          "n": 8,
+          "physical_bound": "1/256",
+          "physical_norm": "0"
+        },
+        {
+          "n": 16,
+          "physical_bound": "1/65536",
+          "physical_norm": "0"
+        },
+        {
+          "n": 32,
+          "physical_bound": "1/4294967296",
+          "physical_norm": "0"
+        }
+      ],
+      "qmax": "0",
+      "r": "1/2",
+      "residual": [
+        "1/2"
+      ],
+      "size": 1,
+      "transient_constant": "1",
+      "v": [
+        "1"
+      ],
+      "weighted_norm": "0"
+    },
+    {
+      "label": "physical_one_step_gain_4.5",
+      "matrix": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "4",
+          "1/2"
+        ]
+      ],
+      "physical_single_step_norm": "9/2",
+      "powers": [
+        {
+          "n": 1,
+          "physical_bound": "51/4",
+          "physical_norm": "9/2"
+        },
+        {
+          "n": 2,
+          "physical_bound": "153/16",
+          "physical_norm": "17/4"
+        },
+        {
+          "n": 4,
+          "physical_bound": "1377/256",
+          "physical_norm": "33/16"
+        },
+        {
+          "n": 8,
+          "physical_bound": "111537/65536",
+          "physical_norm": "65/256"
+        },
+        {
+          "n": 16,
+          "physical_bound": "731794257/4294967296",
+          "physical_norm": "129/65536"
+        },
+        {
+          "n": 32,
+          "physical_bound": "31501343210481297/18446744073709551616",
+          "physical_norm": "257/4294967296"
+        }
+      ],
+      "qmax": "1/2",
+      "r": "3/4",
+      "residual": [
+        "1/4",
+        "1/4"
+      ],
+      "size": 2,
+      "transient_constant": "17",
+      "v": [
+        "1",
+        "17"
+      ],
+      "weighted_norm": "25/34"
+    },
+    {
+      "label": "large_transient_constant",
+      "matrix": [
+        [
+          "40/41",
+          "0",
+          "0"
+        ],
+        [
+          "1000000",
+          "40/41",
+          "0"
+        ],
+        [
+          "1000000",
+          "1000000",
+          "40/41"
+        ]
+      ],
+      "physical_single_step_norm": "82000040/41",
+      "powers": [
+        {
+          "n": 1,
+          "physical_bound": "544644013284000081/82",
+          "physical_norm": "82000040/41"
+        },
+        {
+          "n": 2,
+          "physical_bound": "44116165076004006561/6724",
+          "physical_norm": "1681006560001600/1681"
+        },
+        {
+          "n": 4,
+          "physical_bound": "289446159063662287046721/45212176",
+          "physical_norm": "16137620992002560000/2825761"
+        },
+        {
+          "n": 8,
+          "physical_bound": "12459708053735091708722112851841/2044140858654976",
+          "physical_norm": "192790635479046553600000000/7984925229121"
+        },
+        {
+          "n": 16,
+          "physical_bound": "23088090570771003908495245052725179299933089281/4178511850022702569647809560576",
+          "physical_norm": "5414881427181316037672960000000000000000/63759030914653054346432641"
+        },
+        {
+          "n": 32,
+          "physical_bound": "79277203034304515784618566988144096300546217330208122429017499931742713096961/17459961280780148412598160557488831295115329866261670213451776",
+          "physical_norm": "961278401435721412470441971915161600000000000000000000000000000000/4065214023175683899921868126254722311886802750234881"
+        }
+      ],
+      "qmax": "40/41",
+      "r": "81/82",
+      "residual": [
+        "1/82",
+        "1/82",
+        "1/82"
+      ],
+      "size": 3,
+      "transient_constant": "6724000164000001",
+      "v": [
+        "1",
+        "82000001",
+        "6724000164000001"
+      ],
+      "weighted_norm": "272322006642000040/275684006724000041"
+    },
+    {
+      "label": "decoupled_unequal_diagonal",
+      "matrix": [
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "40/41"
+        ]
+      ],
+      "physical_single_step_norm": "40/41",
+      "powers": [
+        {
+          "n": 1,
+          "physical_bound": "81/82",
+          "physical_norm": "40/41"
+        },
+        {
+          "n": 2,
+          "physical_bound": "6561/6724",
+          "physical_norm": "1600/1681"
+        },
+        {
+          "n": 4,
+          "physical_bound": "43046721/45212176",
+          "physical_norm": "2560000/2825761"
+        },
+        {
+          "n": 8,
+          "physical_bound": "1853020188851841/2044140858654976",
+          "physical_norm": "6553600000000/7984925229121"
+        },
+        {
+          "n": 16,
+          "physical_bound": "3433683820292512484657849089281/4178511850022702569647809560576",
+          "physical_norm": "42949672960000000000000000/63759030914653054346432641"
+        },
+        {
+          "n": 32,
+          "physical_bound": "11790184577738583171520872861412518665678211592275841109096961/17459961280780148412598160557488831295115329866261670213451776",
+          "physical_norm": "1844674407370955161600000000000000000000000000000000/4065214023175683899921868126254722311886802750234881"
+        }
+      ],
+      "qmax": "40/41",
+      "r": "81/82",
+      "residual": [
+        "121/164",
+        "1/82"
+      ],
+      "size": 2,
+      "transient_constant": "1",
+      "v": [
+        "1",
+        "1"
+      ],
+      "weighted_norm": "40/41"
+    }
+  ],
+  "implementation_sha256": "d9769c8acb4355427ee832a947794f215ba73a2cbbd0949a44d7286a410c5d75",
+  "independently_eliminated_layer_systems": 50,
+  "matrices_with_physical_single_step_gain_above_one": 111,
+  "passed": true,
+  "python": "3.12.16",
+  "records": {
+    "path": "EXACT_CASES.jsonl.gz",
+    "rows": 150,
+    "sha256": "42edac18f180bbbd932706c2a342c7778a04b2550814c8804726186f18d3d551",
+    "uncompressed_bytes": 158436
+  },
+  "rejected_outside_hypothesis": [
+    {
+      "case": "unit diagonal",
+      "error": "require max(diagonal) < r < 1"
+    },
+    {
+      "case": "reverse dependency",
+      "error": "fixed lower-triangular order required"
+    },
+    {
+      "case": "negative comparison",
+      "error": "nonnegative comparison required"
+    },
+    {
+      "case": "no spectral gap",
+      "error": "require max(diagonal) < r < 1"
+    }
+  ],
+  "residual_identity": "r*v - T*v = r - diag(T)",
+  "schema": "hepta.hcsn.cascade-comparison.fraction-validation.v1",
+  "scope": "exact rational comparison algebra; no measured HCSN weights or model/native execution",
+  "seed": 20261230,
+  "source_commit": "2d7c12b29d5f1149c3ee8d6d7517c1d68ad3498b"
+}
