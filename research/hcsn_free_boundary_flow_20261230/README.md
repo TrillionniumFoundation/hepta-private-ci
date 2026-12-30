@@ -278,6 +278,8 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 
 零趋势处另推导了连续b切向：首达密度及第n次reset密度具有有限公式，M/F1切向为有限连续积分。日历时间必须包含全部不应期，且b=0的核虽为零，其b导数不能删去。[独立推导](NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md)目前属于新增数学参照，不计入上述已冻结779项的连续对照。
 
+对零趋势处的连续b切向，已单独冻结[积分oracle](../../tools/hcsn/zero_slope_oracle_20261230/)、[源码审阅](ZERO_SLOPE_ORACLE_SOURCE_REVIEW.zh.md)与[执行计划](ZERO_SLOPE_ORACLE_EXECUTION_PLAN.v1.json)：两常漂移族、8个原Volterra点控制、预声明151项；当前为源码预发布，尚无该次运行结果。它只读取旧8组网格的保存梯度作诊断，不重跑原图。另有[累计导数闭式](NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md)，近零漂移存在数值相消，未据纸面闭式替换积分路线。
+
 ### HIA 增量：一次实际原生功能资格
 
 本轮公开Core v9/runtime支持整数和字节资源，尚无F64及renewal特殊函数合同；仓库已有Q24 affine native更新仍保留。新增一个16字节独占同步缓冲区原语，只有两个旧u64位型均匹配才写入两个新位型。一次冻结评估使用同一个产物作为两臂，每臂16例，合计32次native和32个VM观察；64组返回码、全范围长度与SHA一致，22次原生拒绝保持完整范围摘要不变。工具返回的是全范围摘要，未返回调用后raw buffer。

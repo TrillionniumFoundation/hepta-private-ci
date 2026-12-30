@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.zero-slope-oracle-source-review.v1",
+  "date": "2026-12-30",
+  "status": "no_must_fix_static_findings",
+  "source_identities": [
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/oracle.py",
+      "bytes": 6384,
+      "sha256": "9dffde2a4575ba3a60407ff1b4c2c636d0bafbf0345932f8eaba5a7dfc415ab3"
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/qualify.py",
+      "bytes": 21898,
+      "sha256": "5317287e5f60415b48f9fb59599481ee9eb7dbe3f0e4256866b27f388a9febf6"
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/README.md",
+      "bytes": 7384,
+      "sha256": "62c814391c461cc6ae30493417f65a44bd5ab21e54b36ae7f5be53eff71c4b8f"
+    },
+    {
+      "path": "tools/hcsn/zero_slope_oracle_20261230/PROTOCOL.json",
+      "bytes": 6184,
+      "sha256": "d4a6460afed37309fcafeb20f56614ffd56338fc03170b75aba98d63cf529ed1"
+    }
+  ],
+  "protocol_frozen_at_review": false,
+  "mathematical_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md",
+    "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
+    "runtime_read": false
+  },
+  "all_pins_match": true,
+  "previous_gzip_and_original_identity_verified": true,
+  "previous_result_checks": 779,
+  "previous_result_failures": 0,
+  "old_selected_grid_schema_verified": {
+    "families": 2,
+    "N_per_family": 4,
+    "parameter_order": [
+      "x",
+      "sigma",
+      "a",
+      "b"
+    ],
+    "only_stored_metadata_and_gradients_read": true
+  },
+  "expected_total_checks": 151,
+  "check_count_derivation": {
+    "initial_identities_and_contract": 6,
+    "two_families_times_25": 50,
+    "eight_points_times_8": 64,
+    "rejections": 8,
+    "fixed_counter_fields": 16,
+    "dynamic_callback_reconciliation": 2,
+    "no_torch_import": 1,
+    "final_identity_uniqueness_count": 4
+  },
+  "expected_execution_counts": {
+    "oracle": {
+      "evaluate_attempts": 7,
+      "evaluate_completed": 2,
+      "volterra_point_attempts": 11,
+      "volterra_point_completed": 8,
+      "scipy_quad_attempts": 24,
+      "scipy_quad_completed": 24
+    },
+    "qualification": {
+      "mp_evaluate_attempts": 2,
+      "mp_evaluate_completed": 2,
+      "mp_quad_attempts": 16,
+      "mp_quad_completed": 16,
+      "mp_point_attempts": 8,
+      "mp_point_completed": 8,
+      "old_grid_forward_calls": 0,
+      "backward_calls": 0,
+      "finite_difference_calls": 0,
+      "fit_calls": 0
+    }
+  },
+  "findings": {
+    "blocking": [],
+    "scope": [
+      "same analytic formula in independent SciPy/mpmath numerical implementations",
+      "quadrature estimates are not rigorous outward bounds",
+      "continuous old-grid errors are diagnostic, with no acceptance gate",
+      "varying calendar v+c is retained in each event integral",
+      "cumulative closed-form extension is not used by this frozen oracle",
+      "initial import/input-read and final-write failures belong to outer job receipts"
+    ]
+  },
+  "reviewer_scientific_imports": 0,
+  "reviewer_scientific_executions": 0,
+  "reviewer_old_grid_reruns": 0,
+  "report": {
+    "path": "research/hcsn_free_boundary_flow_20261230/ZERO_SLOPE_ORACLE_SOURCE_REVIEW.zh.md",
+    "bytes": 4999,
+    "sha256": "710d3273e681c46a746ea5087f690b430844901c81694f454dd19f9de42c3960"
+  }
+}

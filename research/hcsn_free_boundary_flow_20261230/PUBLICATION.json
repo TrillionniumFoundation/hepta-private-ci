@@ -427,7 +427,8 @@
     "report": "NONAUTONOMOUS_LINEAR_RESULTS.zh.md",
     "continuous_b_derivative_qualified_by_this_run": false,
     "coarse_constant_drift_error_nonmonotonicity_retained": true,
-    "complete_F_and_dF_matrices_retained": false
+    "complete_F_and_dF_matrices_retained": false,
+    "result_publication_commit": "70a0abe88afcd0972ce316ed0220bd6152b3690d"
   },
   "theta_latest_increment": {
     "commit": "2b18bd0872dbaff354e18c80c4a599be6c37a8e7",
@@ -444,5 +445,21 @@
     "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
     "scientific_executions": 0,
     "scope": "Continuous b tangent at b=0: first-hit and finite-n event density formulas, finite integrals for M/F1; calendar time retained; new independent mathematical reference, not a retrospective extension of 779 numerical checks."
+  },
+  "zero_slope_oracle_v1": {
+    "stage": "source and protocol frozen after independent static review; execution not started",
+    "source_directory": "tools/hcsn/zero_slope_oracle_20261230",
+    "request_id": "hcsn-fbd3-zero-slope-oracle-20261230-v1",
+    "protocol_sha256": "3dd4c7adcc9d89c11554a2344fbfbcafbecc62897fde327114e9cae78c60631e",
+    "source_review_sha256": "710d3273e681c46a746ea5087f690b430844901c81694f454dd19f9de42c3960",
+    "expected_checks": 151,
+    "numerical_runs": 0,
+    "scope": "Continuous b=0 tangent oracle for the two frozen reset/refractory families. No nonzero-b continuous oracle, general finite-network closure, strict floating-point enclosure, learning, fitting, checkpoint access, architecture ranking or training advantage. Old 779 qualification remains unchanged."
+  },
+  "nonautonomous_cumulative_tangent_theory": {
+    "report": "NONAUTONOMOUS_CUMULATIVE_TANGENT.zh.md",
+    "sha256": "b29ce863b4dbf220c63f7e88c5336d70a86e0756c95e17f86127c42848f806ad",
+    "scientific_executions": 0,
+    "scope": "Finite cumulative b derivative expressions in Phi/erfc, with a separate a=0 formula; near-zero cancellation remains, and the independent oracle continues to use integrals."
   }
 }

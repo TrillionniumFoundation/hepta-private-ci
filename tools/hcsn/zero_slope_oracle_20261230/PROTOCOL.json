@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.hcsn.zero-slope-oracle-protocol.v1",
+  "frozen": true,
+  "mathematical_source": {
+    "path": "research/hcsn_free_boundary_flow_20261230/NONAUTONOMOUS_ZERO_SLOPE_TANGENT.zh.md",
+    "sha256": "421d2f4217c4d0dda2ecea0568b1a5a3e86d85ab73872f0c4493da275e2010a3",
+    "runtime_read": false
+  },
+  "model": {
+    "x": 0.5,
+    "sigma": 0.75,
+    "T": 2.0,
+    "r": 0.25,
+    "initial_release": 0.0,
+    "initial_refractory": false,
+    "active_event_terms": 8,
+    "derivative": "partial_b at b=0, mu(t)=a+b*t/T",
+    "reset": "same x and sigma after deterministic r; no surviving hidden state"
+  },
+  "families": [
+    {
+      "family": "neutral",
+      "a": 0.0
+    },
+    {
+      "family": "constant_negative",
+      "a": -0.25
+    }
+  ],
+  "points": [
+    [
+      0.0,
+      0.125
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      1.0,
+      1.0
+    ]
+  ],
+  "readouts": [
+    "M",
+    "JT",
+    "F1"
+  ],
+  "readout_meaning": "All three output values are b derivatives. JT uses eight finite density terms; M integrates each term with varying calendar v+(n-1)r; F1 reuses cumulative n=1.",
+  "numeric_cross_scaled_tolerance": 2e-11,
+  "scaled_error": "abs(observed-reference)/max(1,abs(observed),abs(reference)); mpmath arithmetic at 80 dps for comparison, no relative-error claim when scale=1.",
+  "scipy_quad": {
+    "epsabs": 1e-12,
+    "epsrel": 1e-12,
+    "limit": 256,
+    "breakpoint_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "full_output": true,
+    "estimate_gate": 5e-12,
+    "error_scope": "reported quadrature estimate only; not an outward enclosure"
+  },
+  "mpmath": {
+    "dps": 80,
+    "method": "tanh-sinh",
+    "maxdegree": 10,
+    "breakpoint_fractions": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "error": true,
+    "estimate_gate": "1e-45",
+    "decimal_display_digits": 85,
+    "scope": "separately implemented same analytic formula; an independent numerical cross-check, not a second mathematical proof or rigorous enclosure"
+  },
+  "volterra_controls": "At each fixed (s,u), evaluate original g_b plus integral K_b*f; compare with binary64 simplified closed formula and mpmath simplified formula. K_b is nonzero at b=0.",
+  "previous_result": {
+    "repo_relative_path": "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz",
+    "gzip_bytes": 97239,
+    "gzip_sha256": "20332ec6788cf51dcb1431ccf0bb7564196bc40349f0867b42d76b75e14c9de6",
+    "original_bytes": 532313,
+    "original_sha256": "1f49b68f2f1543244b6a9939780f22ec846f9b8f878483021d27612b36314519",
+    "protocol_sha256": "977847498f96e370e224e1414a3b446e566fc3a0e5cb8d4badc09a88d1828e08",
+    "checks": 779,
+    "selected_families": [
+      "neutral",
+      "constant_negative"
+    ],
+    "selected_N": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "saved_grid_comparison": "Only saved b gradients from the eight constant-drift grids are read. Compare both old implementations with the new continuous numerical oracle; retain all errors and observed orders, with no pass/fail continuous-error threshold. No old forward/reference/BP call.",
+  "rejection_names": [
+    "evaluate_bool",
+    "evaluate_integer",
+    "evaluate_unsupported",
+    "evaluate_nan",
+    "evaluate_infinity",
+    "point_negative_release",
+    "point_zero_duration",
+    "point_past_horizon"
+  ],
+  "rejection_contract": "Recognized TypeError/ValueError before numerical work; only the attempted public entry counter increases.",
+  "expected_execution_counts": {
+    "oracle": {
+      "evaluate_attempts": 7,
+      "evaluate_completed": 2,
+      "volterra_point_attempts": 11,
+      "volterra_point_completed": 8,
+      "scipy_quad_attempts": 24,
+      "scipy_quad_completed": 24
+    },
+    "qualification": {
+      "mp_evaluate_attempts": 2,
+      "mp_evaluate_completed": 2,
+      "mp_quad_attempts": 16,
+      "mp_quad_completed": 16,
+      "mp_point_attempts": 8,
+      "mp_point_completed": 8,
+      "old_grid_forward_calls": 0,
+      "backward_calls": 0,
+      "finite_difference_calls": 0,
+      "fit_calls": 0
+    }
+  },
+  "dynamic_counts": "scipy_integrand_calls and mp_integrand_calls are actual callback counts, not prefilled predictions. Reconcile all retained traces; check each SciPy trace against native neval.",
+  "expected_total_checks": 151,
+  "check_count_derivation": {
+    "initial_identities_and_contract": 6,
+    "two_families_times_25": 50,
+    "eight_points_times_8": 64,
+    "rejections": 8,
+    "fixed_counter_fields": 16,
+    "dynamic_callback_reconciliation": 2,
+    "no_torch_import": 1,
+    "final_identity_uniqueness_count": 4
+  },
+  "cost_scope": "Quadrature, family, point and process times are nested. Includes actual numerical work and import/setup within the process; no cloud scheduling/transport/research-development cost or training speed claim.",
+  "environment_policy": "Record loaded Python/platform/NumPy/SciPy/mpmath, CPU float64 SciPy arithmetic, actual active mpmath dps, and thread environment. Outer cloud driver compares metadata with loaded versions. Torch must not be imported.",
+  "failure_policy": "No retries, replacement points, tolerance changes, clipping or old-result mutations. Preserve all available failed traces, native warning/message text, exceptions, counters and costs. Create-only output; nonzero return if any gate fails.",
+  "runtime_files": [
+    "oracle.py",
+    "qualify.py",
+    "PROTOCOL.json",
+    "README.md",
+    "research/hcsn_free_boundary_flow_20261230/cloud/colab_nonautonomous/nonautonomous.json.gz"
+  ],
+  "source_sha256": {
+    "oracle.py": "9dffde2a4575ba3a60407ff1b4c2c636d0bafbf0345932f8eaba5a7dfc415ab3",
+    "qualify.py": "5317287e5f60415b48f9fb59599481ee9eb7dbe3f0e4256866b27f388a9febf6",
+    "README.md": "62c814391c461cc6ae30493417f65a44bd5ab21e54b36ae7f5be53eff71c4b8f"
+  },
+  "scope": "Continuous b=0 tangent oracle for the two frozen reset/refractory families. No nonzero-b continuous oracle, general finite-network closure, strict floating-point enclosure, learning, fitting, checkpoint access, architecture ranking or training advantage. Old 779 qualification remains unchanged."
+}
