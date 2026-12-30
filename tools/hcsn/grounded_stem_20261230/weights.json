@@ -1,0 +1,18 @@
+{
+  "inputs": ["button", "link", "tab", "section", "checkbox", "radio", "text", "match", "checked", "visited", "requested_next", "finish", "explore", "filled", "focused_position", "ordinal", "current", "pixel"],
+  "mother": [0,0,0,0,0,0,0,0,0,-4096,0,0,0,0,0,-1,-4096,0],
+  "children": {
+    "point": {"button":25, "link":25, "tab":25, "match":1024, "requested_next":800},
+    "traverse": {"link":40, "match":1024, "explore":400, "finish":200},
+    "mark": {"match":900, "checked":-2048, "finish":300},
+    "write": {"text":1000, "filled":-2048, "finish":300},
+    "focus": {"focused_position":1100},
+    "vision": {"pixel":1100}
+  },
+  "threshold":100,
+  "margin":1,
+  "dt":0.3,
+  "trace_floor":0.002,
+  "trace_readout":[0.25,0.25,0.5],
+  "motor":[[1,0,0],[0,1,0]]
+}
