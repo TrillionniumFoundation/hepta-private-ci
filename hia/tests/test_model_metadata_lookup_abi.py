@@ -14,6 +14,7 @@ from model_metadata_lookup_common import ROOT, command, identity, recheck, track
 from model_metadata_lookup_oracle import CASES, capture_dependencies, compile_and_execute
 from model_metadata_lookup_sources import FIXTURE, ORIGINAL_MANIFEST_SHA256, default_projection, originals
 from test_network_host_abi import native_inputs
+from native_producer_admission import native_mode
 
 HERE = Path(__file__).resolve().parent
 PROFILE = "model-metadata-owned-slice-extents-v1"
@@ -37,6 +38,7 @@ EXTRA_SOURCE_PATHS = (
     "hia/tests/model_metadata_lookup_sources.py",
     "hia/tests/model_metadata_lookup_raw.py",
     "hia/tests/test_network_host_abi.py",
+    "hia/tests/native_producer_admission.py",
     "hia/tests/test_automation_interval_math_abi.py",
     "hia/tests/automation_interval_math_oracle.py",
     "hia/tests/automation_interval_math_cases.py",
@@ -67,7 +69,10 @@ def admit_sources(library, args, report):
             raise AssertionError(f"native input identity conflicts: {conflicts}")
     build = json.loads((library / "build.json").read_bytes())
     lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
-    assert build["build_mode"] == "native-selfhost" and len(build["bootstrap_generations"]) == 3
+    # Shared admission already binds the source producer, linkers and every image.
+    source_producer = native_mode(build)
+    assert source_producer or build["build_mode"] == "native-selfhost"
+    assert [row["case"] for row in build["bootstrap_generations"]] == ["B1", "B2", "B3"]
     assert build["toolchain"] == lock
     expected_profiles = {
         "control_candidate_digest": "candidate-owned-slice-extents-v1",

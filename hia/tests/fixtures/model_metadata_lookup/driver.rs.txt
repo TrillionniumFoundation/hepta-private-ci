@@ -32,7 +32,14 @@ struct LookupConfig {
     base_instructions: Option<String>,
     personality_enabled: bool,
     personality: Option<Personality>,
-    model_catalog: Option<ModelsResponse>,
+    model_catalog: Option<LookupCatalog>,
+}
+
+// Preserve every typed ModelInfo field in the optional fixture catalog.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LookupCatalog {
+    models: Vec<Value>,
 }
 
 impl LookupConfig {
@@ -46,7 +53,9 @@ impl LookupConfig {
             base_instructions: self.base_instructions,
             personality_enabled: self.personality_enabled,
             personality: self.personality,
-            model_catalog: self.model_catalog,
+            model_catalog: self.model_catalog.map(|catalog| ModelsResponse {
+                models: catalog.models.into_iter().map(lookup_parse_model).collect(),
+            }),
         }
     }
 }
@@ -95,13 +104,10 @@ impl tracing::Subscriber for LookupWarnings {
 
 fn lookup_full_model(model: &ModelInfo) -> Value {
     let mut value = serde_json::to_value(model).expect("serialize complete ModelInfo");
-    value
-        .as_object_mut()
-        .expect("ModelInfo object")
-        .insert(
-            "used_fallback_model_metadata".to_owned(),
-            Value::Bool(model.used_fallback_model_metadata),
-        );
+    value.as_object_mut().expect("ModelInfo object").insert(
+        "used_fallback_model_metadata".to_owned(),
+        Value::Bool(model.used_fallback_model_metadata),
+    );
     json!({
         "serialized": value,
         "debug": format!("{model:?}"),
@@ -132,26 +138,30 @@ fn lookup_config_snapshot(value: &config::ModelsManagerConfig) -> Value {
     })
 }
 
-
 #[cfg(feature = "hia-native")]
-static LOOKUP_NATIVE_CALLS: std::sync::atomic::AtomicU64 =
-    std::sync::atomic::AtomicU64::new(0);
+static LOOKUP_NATIVE_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 #[cfg(feature = "hia-native")]
 unsafe extern "C" {
     fn __real_codex_hia_model_metadata_lookup(
-        source: *const u8, source_len: u64,
-        output: *mut u8, output_len: u64,
-        workspace: *mut u8, workspace_len: u64,
+        source: *const u8,
+        source_len: u64,
+        output: *mut u8,
+        output_len: u64,
+        workspace: *mut u8,
+        workspace_len: u64,
     ) -> u64;
 }
 
 #[cfg(feature = "hia-native")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn __wrap_codex_hia_model_metadata_lookup(
-    source: *const u8, source_len: u64,
-    output: *mut u8, output_len: u64,
-    workspace: *mut u8, workspace_len: u64,
+    source: *const u8,
+    source_len: u64,
+    output: *mut u8,
+    output_len: u64,
+    workspace: *mut u8,
+    workspace_len: u64,
 ) -> u64 {
     LOOKUP_NATIVE_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     // SAFETY: GNU ld wraps only the fixed actual symbol. The real bridge has
@@ -159,7 +169,12 @@ unsafe extern "C" fn __wrap_codex_hia_model_metadata_lookup(
     // unchanged, without inspecting data or constructing a replacement result.
     unsafe {
         __real_codex_hia_model_metadata_lookup(
-            source, source_len, output, output_len, workspace, workspace_len,
+            source,
+            source_len,
+            output,
+            output_len,
+            workspace,
+            workspace_len,
         )
     }
 }
@@ -180,7 +195,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(args.len(), 3, "input and complete output paths");
     assert_eq!(usize::BITS, 64, "original usize domain");
     let input = BufReader::new(File::open(&args[1])?);
-    let output = File::options().write(true).create_new(true).open(&args[2])?;
+    let output = File::options()
+        .write(true)
+        .create_new(true)
+        .open(&args[2])?;
     let mut output = BufWriter::new(output);
     let mut records = 0_u64;
     let mut native_capture_calls = 0_u64;
@@ -234,7 +252,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .expect("complete captured warnings")
             .clone();
         warnings_observed += u64::try_from(events.len())?;
-        assert_eq!(candidates, candidates_before, "whole candidate objects changed");
+        assert_eq!(
+            candidates, candidates_before,
+            "whole candidate objects changed"
+        );
         let config_after = lookup_config_snapshot(&config);
         assert_eq!(config_after, config_before, "whole config changed");
         let result = json!({
