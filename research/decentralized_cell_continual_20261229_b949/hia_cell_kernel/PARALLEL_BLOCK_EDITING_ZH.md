@@ -6,7 +6,7 @@
 
 固定表示、固定目标和固定原始锚点时，可以用线性系统直接求解读出权重，也可以把宽读出拆成小块并用局部线性求解迭代。这条路线能够省去这一子问题的反向传播。并发局部最优修改是否改善同一个全局目标，则取决于块间耦合和共同读取的版本。本节给出可检查的条件、反例和计算实现，不把固定表示下的二次优化推广为整个 foundation model 的训练结论。
 
-`parallel_block_edit_controls.py` 使用 Python 标准库 `Fraction` 做独立的有限算例。它没有重新拟合原四 seed 数据，没有运行神经模型 forward，没有启动第二个云实验，也没有修改生产 owner。实际输出见 `PARALLEL_BLOCK_EDIT_RESULTS.json`。有限算例用于核对公式和反例；一般性结论的依据是下面的证明。
+`parallel_block_edit_controls.py` 使用 Python 标准库 `Fraction` 做独立的有限算例。它没有重新拟合原四 seed 数据，没有运行神经模型 forward，没有启动第二个云实验，也没有修改生产 owner。初次输出见 `PARALLEL_BLOCK_EDIT_RESULTS.json`；独立复核后移除未使用的 Python future import，并以当前脚本重新执行同一批固定控制，结果见 `PARALLEL_BLOCK_EDIT_RESULTS_REVIEWED.json`。两次原始输出分别保留，脚本 SHA-256 各自绑定实际运行。有限算例用于核对公式和反例；一般性结论的依据是下面的证明。
 
 ## 2. 固定一个明确的全局目标
 
@@ -82,7 +82,7 @@ F(W+\Delta/k)-F(W)\le-\frac{T}{2k}<0.
 
 这只省去联合曲率上界的额外计算；每个局部更新仍然需要由同一全局权重产生的正确 \(g_b\)。不能把旧残差或每个 Cell 的私人目标替代它。
 
-更紧的已验证界 \(A\preceq\kappa D\) 可以使用 \(\eta=1/\kappa\)。例如，若本轮不同参与块之间的 \(A_{bc}=0\)，则 \(S=T\)，全部步幅 \(\eta=1\) 的联合修改也下降。实际构建“可同时更新的 Cell 图”时，可把非零耦合作为边，同一独立集可以同时进行这类二次更新。将很小的耦合近似为零需要保留它对 \(S\) 的误差上界。
+这里的 \(k\) 是本轮参与块数。若只参与 \(k<m\) 个块，令 \(J\) 为其坐标并集，上式给出的是 \(A_{JJ}\preceq kD_J\)，或者对支持在 \(J\) 上的实际修改给出 \(S\le kT\)；它不推出整个参数空间中的 \(A\preceq kD\)。更紧的已验证支持子空间界 \(A_{JJ}\preceq\kappa D_J\) 可以使用 \(\eta=1/\kappa\)。例如，若本轮不同参与块之间的 \(A_{bc}=0\)，则 \(S=T\)，全部步幅 \(\eta=1\) 的联合修改也下降。实际构建“可同时更新的 Cell 图”时，可把非零耦合作为边，同一独立集可以同时进行这类二次更新。将很小的耦合近似为零需要保留它对 \(S\) 的误差上界。
 
 这给出一种有明确用途的 Circuit 组织准则：按共享目标中的实际耦合及数据访问成本分组。稀疏耦合提供并发机会；稠密耦合可能需要较小步幅或更多通信。用户数、Cell 数与优化收益之间没有无条件的单调关系。并行坐标下降文献也明确将加速联系到问题的可分离性；本文使用的确定性二次推导没有直接借用其随机算法的收敛速率。[1][2]
 
@@ -138,9 +138,9 @@ F(W)-F(W_*)=\frac12\operatorname{tr}(g^\top A^{-1}g)
 
 并检查实际参数范围、编辑预算和原始锚点。使用连续修改的下降值替代实际 Q24 数值会错。
 
-具体取 \(Q=2^{24}\)、\(X=(3,-3)\)、零目标、\(\lambda=1\)、锚点 \((1/Q,0)^\top\)、当前权重零。连续最优权重的 raw Q24 单位为 \((10/19,9/19)\)，四舍五入后为 \((1,0)\)。相对于当前零权重，连续目标变化是 \(-5/(19Q^2)\)，实际存入参数的变化却是 \(4/Q^2>0\)。这是一个合法的固定锚点二次问题；当前点无需等于锚点。下降检查应拒绝这一量化候选。零修改也不能计作新的有用训练收益。
+具体取 \(Q=2^{24}\)、\(X=(3,-3)\)、零目标、\(\lambda=1\)、锚点 \((1/Q,0)^\top\)、当前权重零。连续最优权重的 raw Q24 单位为 \((10/19,9/19)\)，四舍五入后为 \((1,0)\)。相对于当前零权重，连续目标变化是 \(-5/(19Q^2)\)，实际存入参数的变化却是 \(4/Q^2>0\)。这是一个合法的固定锚点二次问题；当前点无需等于锚点。下降检查应拒绝这一量化候选。零修改也不能计作新的有用训练收益。此处是对所述量化规则的数学反例，不能单凭 Fraction 算例宣称已经复现原生 solver 的运行失败；包含原生增广偏置的独立回归另按实际执行记录报告。
 
-本节的目标仍是**未截断的仿射预测**的二次损失。原生 `CellHeadV1::evaluate` 对每个仿射行做一次 Q24 最终截断，因此还存在执行目标差异。若 \(R=XW-Y\)，每个归一化输出的截断误差绝对值小于 \(1/Q\)，直接展开得到
+本节的目标仍是**未截断的仿射预测**的二次损失。原生 `CellHeadV1::evaluate` 对每个仿射行做一次 Q24 最终截断，因此还存在执行目标差异。下面仅比较成功执行、未溢出且未被范围检查拒绝的仿射行，没有额外 clamp、概率映射或其他非线性后处理；使用同一批输入、目标和正则项。若 \(R=XW-Y\)，每个归一化输出的截断误差绝对值小于 \(1/Q\)，直接展开得到
 
 \[
 |F_{\mathrm{executed}}(W)-F(W)|
@@ -180,8 +180,10 @@ Cell 自发组织要优化的不只是连接数量，还包括块间耦合、实
 
 ## 8. 可复核证据与文献
 
-运行结果包括 24 个固定有理数问题、240 个严格下降步骤、960 个精确二次恒等式/上界比较；64 个实际 Q24 截断算例、128 个精确检查；另有并发变坏、量化变坏和旧头修改的三个明确反例。参考程序从原始 X/Y/锚点直接计算目标，和 Gram 形式的预测变化独立比较。运行耗时记录在 JSON 中，不能作为训练吞吐或 HIA 性能结果。
+运行结果包括 24 个固定有理数问题、240 个严格下降步骤、960 个精确二次恒等式/上界比较；64 个实际 Q24 截断算例、128 个精确检查；另有并发变坏、量化变坏和旧头修改的三个明确反例。240 步实验采用全部块的阻尼 Jacobi 更新；第 4 节串行循环的结论依据是解析证明，此程序没有执行串行原生训练或串行迭代对照。参考程序从原始 X/Y/锚点直接计算目标，和 Gram 形式的预测变化独立比较。运行耗时记录在 JSON 中，不能作为训练吞吐或 HIA 性能结果。
 
 - 源码固定链接：[CellHead](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d20b798efef7537781ee0dc15c8a0557014375a/codex-rs/hepta-neuron/src/cell_head.rs)、[训练契约](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d20b798efef7537781ee0dc15c8a0557014375a/codex-rs/hepta-neuron/src/head_learning_contract.rs)、[固定锚点求解器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d20b798efef7537781ee0dc15c8a0557014375a/codex-rs/hepta-neuron/src/anchored_head_ridge.rs)、[当前路由](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d20b798efef7537781ee0dc15c8a0557014375a/codex-rs/hepta-intelligence/src/cell_circuit_route.rs)。
 - [1] Richtárik, P. and Takáč, M. (2016), *Parallel coordinate descent methods for big data optimization*, Mathematical Programming 156, 433–484. [出版版本](https://link.springer.com/article/10.1007/s10107-015-0901-6)。这里仅以其可分离性/并行度研究作为背景，不把其随机方法定理当成本实现的已验证结论。
 - [2] Richtárik, P. and Takáč, M. (2016), *Distributed Coordinate Descent Method for Learning with Big Data*, JMLR 17(75), 1–25. [出版版本](https://www.jmlr.org/papers/v17/15-001.html)。按特征分配到节点、协调并发更新已有正式研究；本节不声称发明分布式坐标下降。
+
+独立复核固定在 `68099423ea7d1b5ca6563f0efbd88060f0ab258e`，审查的是原始 `d983f1c2deceae80d6c3bad716f070b72f5b2662`。本后继已落实参与子空间、成功仿射输出、串行证明与运行范围三项澄清；复核记录不被重标成新脚本的执行报告。新增原生 campaign 量化回归单独位于 `439ad60d7989206d71db74d9be2e54c76c2a0e88`，其状态以实际原生验证回执为准。

@@ -4,8 +4,6 @@
 This is a mathematical reference, not a production Cell owner or neural model
 training run. All comparisons use Fraction; no original experiment is refit.
 """
-from __future__ import annotations
-
 import hashlib
 import json
 import random
