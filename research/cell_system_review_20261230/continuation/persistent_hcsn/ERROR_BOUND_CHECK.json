@@ -1,0 +1,72 @@
+{
+  "method": "exact Fraction arithmetic for declared analytic constants",
+  "checks": {
+    "exp": {
+      "left": "9727",
+      "right": "10000",
+      "strict": true
+    },
+    "call_inner_a": {
+      "left": "190419/100",
+      "right": "1905",
+      "strict": true
+    },
+    "call_inner_u": {
+      "left": "424333/40",
+      "right": "10609",
+      "strict": true
+    },
+    "call_first": {
+      "left": "282608/5",
+      "right": "56522",
+      "strict": true
+    },
+    "call_second": {
+      "left": "32012209/500",
+      "right": "64025",
+      "strict": true
+    },
+    "call_total": {
+      "left": "120547",
+      "right": "150000",
+      "strict": true
+    },
+    "put": {
+      "left": "280088",
+      "right": "300000",
+      "strict": true
+    },
+    "hit_positive": {
+      "left": "205051/4",
+      "right": "60000",
+      "strict": true
+    },
+    "hit_negative": {
+      "left": "15007/4",
+      "right": "4000",
+      "strict": true
+    },
+    "exp_one_point_five": {
+      "left": "2088119/465920",
+      "right": "5",
+      "strict": true
+    },
+    "poisson_tail": {
+      "left": "14348907/8305690804767313362944000000",
+      "right": "1/72057594037927936",
+      "strict": true
+    },
+    "taylor_tail": {
+      "left": "1/46009701534740225458176000",
+      "right": "1/72057594037927936",
+      "strict": true
+    },
+    "combined": {
+      "left": "500465/72057594037927936",
+      "right": "1/68719476736",
+      "strict": true
+    }
+  },
+  "continuous_domain_proof": "NUMERICS.md sections 2-4",
+  "rust_executed": false
+}

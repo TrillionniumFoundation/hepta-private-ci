@@ -1,0 +1,598 @@
+{
+  "packages": [
+    {
+      "name": "codex-hepta-learning-artifacts",
+      "features": {},
+      "targets": [
+        {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "codex_hepta_learning_artifacts",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-learning-artifacts/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        }
+      ]
+    },
+    {
+      "name": "codex-hepta-agentd",
+      "features": {
+        "default": [
+          "production-cognitive-write"
+        ],
+        "frozen-credit-preview": [],
+        "production-cognitive-write": [],
+        "qualification-cognitive-write": [
+          "production-cognitive-write"
+        ],
+        "qualification-legacy-learning-write": [
+          "codex-hepta-learning-ledger/qualification-legacy-write"
+        ]
+      },
+      "targets": [
+        {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "codex_hepta_agentd",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "codex-hepta-agentd",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/src/main.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "hepta-agentd-browser",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "h4_persistent_writer",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+          "edition": "2024",
+          "required-features": [
+            "qualification-cognitive-write"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "authbus_text_product",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/authbus_text_product.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "cognitive_product_e2e",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "cognitive_store_product_writer",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "decision_replay_binding",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "five_agent_rolling_upgrade",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "fleet_harness_diagnostics",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/fleet_harness_diagnostics.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "intuition_policy_commit_boundary",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "intuition_policy_product",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/intuition_policy_product.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "intuition_policy_product_v3",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/intuition_policy_product_v3.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "kernel_evidence_product",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "native_terminal_capture_driver",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "native_terminal_capture_durable_driver",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "native_terminal_capture_durable_history",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "optional_module_restart",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/optional_module_restart.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "plasticity_process_e2e",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "queue_capacity_product",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/queue_capacity_product.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "runtime_codex_product_e2e",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "runtime_shutdown_outcomes",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/runtime_shutdown_outcomes.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "supervised_two_agents",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/supervised_two_agents.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "supervisord_product_e2e",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "terminal_cell_owner",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "two_agent_turn_recovery",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-agentd/tests/two_agent_turn_recovery.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        }
+      ]
+    },
+    {
+      "name": "codex-hepta-infer-worker-host",
+      "features": {
+        "default": [
+          "codex-hepta-agentd/default"
+        ]
+      },
+      "targets": [
+        {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "codex_hepta_infer_worker_host",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "hepta-infer-worker",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "hepta-neuron-microbatch-qualification",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "test_final_use_issuer",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "final_use_process",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/tests/final_use_process.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "runtime_codex_crash_matrix",
+          "src_path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/source/codex-rs/hepta-infer-worker-host/tests/runtime_codex_crash_matrix.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        }
+      ]
+    }
+  ],
+  "existing_own_test_binaries": [
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/cognitive_store_product_writer-083d5b752534b3b6",
+      "bytes": 872680040,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/test_final_use_issuer-2be5c977ea0fa2ab",
+      "bytes": 4496432,
+      "link_count": 2
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/five_agent_rolling_upgrade-b102bef6433afa0b",
+      "bytes": 925102528,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/authbus_text_product-af31c26f9c11e0d0",
+      "bytes": 930360408,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/native_terminal_capture_durable_driver-c1bcb13bfa88e739",
+      "bytes": 1306012424,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/hepta_neuron_microbatch_qualification-51e8021987407dde",
+      "bytes": 360238536,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/hepta_infer_worker-3bd8240763701041",
+      "bytes": 889105424,
+      "link_count": 2
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/codex_hepta_agentd-6d2c04005de65a3c",
+      "bytes": 1286232792,
+      "link_count": 2
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/codex_hepta_infer_worker_host-255adeada9cd5a93",
+      "bytes": 1315808728,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/kernel_evidence_product-a96b6cc88bc1b62d",
+      "bytes": 907390920,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/intuition_policy_product_v3-ff19d11b8ae3a9a2",
+      "bytes": 856507672,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/runtime_codex_product_e2e-8cd6772220c62e84",
+      "bytes": 930820344,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/codex_hepta_learning_artifacts-4168d2d098fcad6f",
+      "bytes": 24219480,
+      "link_count": 1
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/build-target/debug/deps/plasticity_process_e2e-20793ca9d2b18276",
+      "bytes": 876784200,
+      "link_count": 1
+    }
+  ],
+  "disk": {
+    "/home/qian-qi/hepta-cell-main-0a2c-20261230": {
+      "total": 1005867986944,
+      "used": 996837462016,
+      "free": 3893747712
+    },
+    "/tmp": {
+      "total": 65869471744,
+      "used": 52480544768,
+      "free": 13388926976
+    },
+    "/mnt": {
+      "total": 1005867986944,
+      "used": 996837462016,
+      "free": 3893747712
+    }
+  },
+  "memory": [
+    "MemTotal:       128651312 kB",
+    "MemAvailable:   21771036 kB",
+    "SwapFree:             36 kB"
+  ]
+}
+

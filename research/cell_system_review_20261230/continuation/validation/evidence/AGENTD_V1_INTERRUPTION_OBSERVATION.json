@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.cell.validation-interruption-observation.v1",
+  "original_job": "1a2c79a52d8-49c7-2433d",
+  "status": {
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "job_id": "1a2c79a52d8-49c7-2433d",
+    "outcome": "unknown",
+    "reason": "supervisor disappeared without a confirmed terminal receipt",
+    "state": "finalizing",
+    "status_authoritative": false,
+    "terminal_publication_confirmed": false
+  },
+  "logs": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/continuation-rust/cli-build-v1.log",
+      "sha256": "d06937ee10ae1a251a1cd2f27b96f6a280b9d60c69802d7e5a7e7fa71453ba2e",
+      "size": 75625,
+      "version": "66306:46348583:75625:1798645444930933215:1798645444930933215"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/hepta-cell-main-0a2c-20261230/continuation-rust/agentd-worker-full-v1.log",
+      "sha256": "3c14244c012a130541c708c01e8abb142ce027c04cd7b150e3c0385c4c5557c1",
+      "size": 49152,
+      "version": "66306:46371418:49152:1798645596019140812:1798645596019140812"
+    }
+  ],
+  "original_parent_pid_absent": 1326247,
+  "actual_host_process_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"has_more\": true,\n  \"next_after_pid\": 1379989,\n  \"processes\": [\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13726820\",\n      \"name\": \"kworker/13:0-events\",\n      \"pid\": 1332752,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13745847\",\n      \"name\": \"sshd-session\",\n      \"pid\": 1369350,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13745862\",\n      \"name\": \"sshd-session\",\n      \"pid\": 1369483,\n      \"uid\": 1000\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13745883\",\n      \"name\": \"kworker/15:2-mm_percpu_wq\",\n      \"pid\": 1369505,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13746997\",\n      \"name\": \"kworker/22:1\",\n      \"pid\": 1369630,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13751948\",\n      \"name\": \"kworker/u129:3-flush-259:0\",\n      \"pid\": 1373625,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13752486\",\n      \"name\": \"kworker/27:2\",\n      \"pid\": 1374427,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13755484\",\n      \"name\": \"kworker/u129:6-flush-259:0\",\n      \"pid\": 1376632,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13755484\",\n      \"name\": \"kworker/u129:9-events_power_efficient\",\n      \"pid\": 1376633,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13755819\",\n      \"name\": \"kworker/26:2\",\n      \"pid\": 1376740,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13758961\",\n      \"name\": \"kworker/25:1\",\n      \"pid\": 1378327,\n      \"uid\": 0\n    },\n    {\n      \"identity\": \"linux:69c5abfe-76b9-49a0-8802-2aa64b936aa4:13760274\",\n      \"name\": \"chrome\",\n      \"pid\": 1379989,\n      \"uid\": 1000\n    }\n  ],\n  \"sampled_at_unix_ms\": 1798646470758,\n  \"snapshot_atomic\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "compilers_in_own_workspace_before_incremental_cleanup": [],
+  "tests_completed": false,
+  "cli_log_completion_observed": true,
+  "observed_test_compilation_failure": "wiremock rustc LLVM IO failure: No space left on device",
+  "exit_code": null,
+  "scope": "Observation preserves the missing authoritative terminal receipt; it does not fabricate a process exit."
+}
+

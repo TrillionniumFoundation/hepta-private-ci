@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.cell.learning-numeric-validation.v2",
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-intelligence",
+    "--locked",
+    "--offline",
+    "--retries",
+    "0",
+    "--test-threads",
+    "2",
+    "--success-output",
+    "immediate"
+  ],
+  "started_unix": 1798645049.0712495,
+  "source_files": {
+    "codex-rs/hepta-intelligence/src/lib.rs": {
+      "before_sha256": "7dd8d4ff37b95a76b44def6b6d086d0c5138735a2ea3aef8382007c3a422a070",
+      "sha256": "b4a03a2cdac77a427983c6a6da02ce6688b92589fc9df8e88e1e2ecbb7e098d2",
+      "bytes": 14961
+    },
+    "codex-rs/hepta-intelligence/src/observed_action_bias.rs": {
+      "before_sha256": null,
+      "sha256": "69719619e256c940f61baa4274074c6694c4ce5fc9e3567ff42e03360bd6a98b",
+      "bytes": 9070
+    },
+    "codex-rs/hepta-intelligence/src/observed_action_bias_tests.rs": {
+      "before_sha256": null,
+      "sha256": "a36dddd8b498b4827981202edec98bb6a47a5bf97dd6ea6a79553621642cdb19",
+      "bytes": 7828
+    },
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": {
+      "before_sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000",
+      "sha256": "b6f5def0a541c2fa0b67d1262d89dd465e399e20832b4b6763bd4acdab991025",
+      "bytes": 9380
+    }
+  },
+  "prior_failure": "Six numeric fixtures violated existing all-input uncertainty bounds; fixed fixture biases only. Bellman original package already passed in V1; not repeated.",
+  "exit_code": 0,
+  "completed_unix": 1798645053.6138804,
+  "elapsed_seconds": 4.54263162612915,
+  "log_sha256": "daee7b8784d545b1c5670220b5ddb09ff4ab9239a42e35ae3b4b15a829054122",
+  "log_bytes": 50811,
+  "source_unchanged": true
+}
