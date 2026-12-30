@@ -73,7 +73,7 @@ fn checked<'p>(port: &'p CellHeadRidgeUpdatePortV1<'_>) -> &'p CellHeadQ24Object
 
 // Independent per-row primal calculation, using actual head words and raw
 // training rows rather than Gram/RHS, the solve residual, or the gate formula.
-fn primal(head: &CellHeadV1, source: &CellHeadV1, rows: &[HeadTrainingRowV1]) -> i128 {
+fn primal(head: &CellHeadV1, source: &CellHeadV1, rows: &[HeadTrainingRowV1], lambda_q24: i64) -> i128 {
     let width = source.input_width();
     let mut value = 0_i128;
     for row in rows {
@@ -91,7 +91,8 @@ fn primal(head: &CellHeadV1, source: &CellHeadV1, rows: &[HeadTrainingRowV1]) ->
             } else {
                 (head.weights_q24()[action * width + coordinate], source.weights_q24()[action * width + coordinate])
             };
-            value += i128::from(Q).pow(2) * (i128::from(after) - i128::from(before)).pow(2);
+            value += i128::from(lambda_q24) * i128::from(Q)
+                * (i128::from(after) - i128::from(before)).pow(2);
         }
     }
     value
@@ -108,8 +109,8 @@ fn single_generation_rounding_increase_returns_no_update_with_actual_cost() {
     let candidate = legacy.retained_candidate(&original).expect("original represented ridge candidate");
     assert_eq!(candidate.candidate().head().weights_q24()[0], 1);
     assert_eq!(candidate.candidate().head().bias_q24()[0], 0);
-    assert_eq!(primal(&value.source, &value.source, &rows), 2 * i128::from(Q).pow(2));
-    assert_eq!(primal(candidate.candidate().head(), &value.source, &rows), 4 * i128::from(Q).pow(2));
+    assert_eq!(primal(&value.source, &value.source, &rows, Q), 2 * i128::from(Q).pow(2));
+    assert_eq!(primal(candidate.candidate().head(), &value.source, &rows, Q), 4 * i128::from(Q).pow(2));
     let mut strict = port_for(&value, Mode::Strict);
     assert_eq!(must(strict.propose(&value.request)), CellUpdateOutcomeV1::NoUpdate);
     assert_eq!(checked(&strict).change_q96(), 2 * i128::from(Q).pow(2));
@@ -126,8 +127,8 @@ fn changed_but_equal_objective_is_also_no_update() {
     let original = receipt(must(legacy.propose(&value.request)));
     let candidate = legacy.retained_candidate(&original).expect("changed rounded candidate");
     assert_eq!(candidate.candidate().head().bias_q24()[0], 0);
-    assert_eq!(primal(candidate.candidate().head(), &value.source, &rows),
-        primal(&value.source, &value.source, &rows));
+    assert_eq!(primal(candidate.candidate().head(), &value.source, &rows, Q),
+        primal(&value.source, &value.source, &rows, Q));
     let mut strict = port_for(&value, Mode::Strict);
     assert_eq!(must(strict.propose(&value.request)), CellUpdateOutcomeV1::NoUpdate);
     assert_eq!(checked(&strict).change_q96(), 0);
@@ -148,8 +149,8 @@ fn strict_candidate_keeps_original_payload_but_binds_mode_and_replays_no_new_gai
     let retained = strict.retained_candidate(&right).expect("strict").clone();
     let change = retained.q24_objective_change().expect("negative objective proof");
     assert!(change.is_strict_decrease());
-    assert_eq!(change.change_q96(), primal(retained.candidate().head(), &value.source, &rows)
-        - primal(&value.source, &value.source, &rows));
+    assert_eq!(change.change_q96(), primal(retained.candidate().head(), &value.source, &rows, Q)
+        - primal(&value.source, &value.source, &rows, Q));
     assert_eq!(retained.payload(), original.payload());
     std::assert_ne!(retained.binding_digest(), original.binding_digest());
     assert!(original.q24_objective_change().is_none());
@@ -183,12 +184,25 @@ fn exact_change_matches_independent_primal_rows_with_multiple_actions_and_fracti
             (((row * 3 + column * 5 + case) % 7) as i64 - 3) * Q + 1).collect()).collect();
         let targets = (0..5).map(|row| (0..actions).map(|action|
             ((row * 7 + action * 3 + case) % 9) as i64 - 4).collect()).collect();
-        let (value, rows) = numerical_fixture(width, actions, anchor, features, targets);
-        let candidate = must(propose_cell_head_ridge_v1(&value.source, &value.declaration, &value.statistics, Q, u64::MAX));
-        let change = must(cell_head_ridge_q24_objective_change_v1(&value.source, &candidate, &value.statistics, Q));
-        assert_eq!(change.change_q96(), primal(candidate.head(), &value.source, &rows)
-            - primal(&value.source, &value.source, &rows));
-        let mut port = port_for(&value, Mode::Strict);
+        let (mut value, rows) = numerical_fixture(width, actions, anchor, features, targets);
+        let lambda_q24 = [Q / 2, Q, 3 * Q][case % 3];
+        let prior = must(AnchoredHeadPriorV1::from_cell_head(
+            &value.source, value.declaration.contract.action_ids.clone(), lambda_q24,
+        ));
+        value.declaration.contract.prior_digest = prior.digest();
+        value.statistics = must(HeadStatisticsV1::from_rows(value.declaration.contract.clone(), &rows));
+        let candidate = must(propose_cell_head_ridge_v1(
+            &value.source, &value.declaration, &value.statistics, lambda_q24, u64::MAX,
+        ));
+        let change = must(cell_head_ridge_q24_objective_change_v1(
+            &value.source, &candidate, &value.statistics, lambda_q24,
+        ));
+        assert_eq!(change.change_q96(), primal(candidate.head(), &value.source, &rows, lambda_q24)
+            - primal(&value.source, &value.source, &rows, lambda_q24));
+        let mut port = must(CellHeadRidgeUpdatePortV1::new_strict_q24(
+            &value.source, &value.declaration, &value.statistics, value.binding.clone(),
+            CellHeadUpdateSolverV1 { lambda_q24, maximum_delta_l2_q24: u64::MAX },
+        ));
         let outcome = must(port.propose(&value.request));
         assert_eq!(matches!(outcome, CellUpdateOutcomeV1::Candidate(_)), change.is_strict_decrease());
         assert_eq!(checked(&port), &change);
