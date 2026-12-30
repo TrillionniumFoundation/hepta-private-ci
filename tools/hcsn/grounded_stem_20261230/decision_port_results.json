@@ -1,0 +1,86 @@
+{
+  "commit": "cd79f5edd17f6e50c24c00702c6d1b12644d28ad",
+  "model": "08af86d52f2afb0dfdf0cf2bad02f8d00144ea82b6a9aba4a61adf7f2c04d9e4",
+  "probe": "37ffec956e3c030e41101a5ee60b71c86816203c376587ec2ba1210c844a3b14",
+  "results": {
+    "accepted_role_metrics": 0,
+    "before_vm_abstentions": 47,
+    "device_actions": 0,
+    "diagnostic_ppm": {
+      "DecisionAbstention": 490000,
+      "DecisionCoverage": 510000,
+      "DecisionPropensity": 1000000
+    },
+    "formal_admission": false,
+    "hia_action_calls": 53,
+    "hia_parent_calls": 53,
+    "in_sample": {
+      "calibration": "a0d697e6082217f9cb6d499373e06451d29a22ed2db4cd6762b74080f120810d",
+      "ece": 545472,
+      "far": 520000,
+      "rejection": "f9f5bcc9de6c1904e4243a9684bc77d16ea2da3b9ad1164f44fea35b143dbac9"
+    },
+    "independent_window": false,
+    "missing": [
+      "DecisionRegret",
+      "DecisionTaskSuccess"
+    ],
+    "native": {
+      "authority": "DENY_ALL",
+      "calls": 100,
+      "cold_replayed": 100,
+      "committed": 100,
+      "ece_fixture_rejected": true,
+      "far_fixture_rejected": true,
+      "first_missing": "DecisionRegret",
+      "incomplete_rejected": 100,
+      "wrong_family_rejected": true,
+      "wrong_journal_frontier_rejected": true
+    },
+    "observations": 100,
+    "replay_digest": "d111b651c6ca31dd3914e2ce05d2ce1e263496df1e06c6fa2ce7492a5903cf8e",
+    "single_decision": {
+      "correct_action": 20,
+      "correct_reject": 24,
+      "false_action": 26,
+      "missed_action": 25,
+      "wrong_action": 5
+    },
+    "vm_abstentions": 2
+  },
+  "run_specific": {
+    "latency": {
+      "max": 824077,
+      "min": 1083,
+      "p95": 588903,
+      "p99": 744761
+    },
+    "queue": {
+      "max": 50712,
+      "min": 428,
+      "p95": 3774,
+      "p99": 8891
+    },
+    "role_evidence_sha256": "118fc74c2897d3738debc973173436314801fdd844fd5251a768b63cc811136d",
+    "rss": {
+      "max": 30941184,
+      "min": 30105600,
+      "p95": 30658560,
+      "p99": 30658560
+    },
+    "state": {
+      "max": 448,
+      "min": 448,
+      "p95": 448,
+      "p99": 448
+    },
+    "transient": {
+      "max": 302431,
+      "min": 4962,
+      "p95": 286179,
+      "p99": 287288
+    }
+  },
+  "schema": "research.hcsn.native-decision.v1",
+  "vm_files": 26
+}
