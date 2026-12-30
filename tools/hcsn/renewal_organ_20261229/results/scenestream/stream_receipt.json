@@ -1,0 +1,177 @@
+{
+ "build": {
+  "bridge_sha": "6e29db5252d098782ca08577d886a97a1053bcfbc8a1d021dbb6ab45dbade558",
+  "compiler": "13.3.0",
+  "flags": [
+   "-std=c11",
+   "-O3",
+   "-ffp-contract=off",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-fPIC",
+   "-shared"
+  ]
+ },
+ "by_query": {
+  "attributes": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 3000,
+   "unaugmented_vs_scene": 0
+  },
+  "count": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 1000,
+   "unaugmented_vs_scene": 0
+  },
+  "ledger": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 1000,
+   "unaugmented_vs_scene": 0
+  },
+  "list": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 1000,
+   "unaugmented_vs_scene": 4
+  },
+  "maybe": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 3000,
+   "unaugmented_vs_scene": 0
+  },
+  "past": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 2000,
+   "unaugmented_vs_scene": 442
+  },
+  "present": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 5000,
+   "unaugmented_vs_scene": 0
+  },
+  "spatial": {
+   "compressed_empty": 0,
+   "enhanced_vs_legacy": 0,
+   "enhanced_vs_scene": 0,
+   "enhanced_vs_sealed": 0,
+   "legacy_vs_scene": 0,
+   "rows": 4000,
+   "unaugmented_vs_scene": 0
+  }
+ },
+ "bytes": {
+  "online_extra": 100,
+  "order_extra": 168,
+  "scene": 12288,
+  "special_history_inside_scene": 48
+ },
+ "child": "1285074ffedf516e216d8ea950ac8f1d67f91fa781300e1054917f108f2cc582",
+ "counts": {
+  "all_pairs": 3874500,
+  "compressed_updates": 149198,
+  "counterfactual_disagreements": 0,
+  "current_pairs": 430500,
+  "expanded_native_calls": 430500,
+  "fallback_nonzero": 0,
+  "groups": 177962,
+  "history_blocks": 177962,
+  "known_current": 51391,
+  "max_neutral_rows": 590,
+  "max_template_rows": 2642,
+  "native_specialized_calls": 3874500,
+  "neutral_empty": 0,
+  "neutral_rows": 477674,
+  "nonempty_codes": 51866,
+  "nonempty_compressed": 75113,
+  "nonempty_specialized": 75113,
+  "order_entries": 15758,
+  "original_legacy_rows": 1033331,
+  "original_scene_rows": 1033331,
+  "populated_history_pairs": 466794,
+  "specialized_empty": 0,
+  "specialized_rows": 467849700,
+  "specialized_rows_one_subject": 18713988,
+  "stories": 17220,
+  "unique_statements": 177962,
+  "unknown_updates": 807
+ },
+ "files": {
+  "scene_bridge.c": "70653386beca1505d23c61aa502b82143b0b84c48695e084a0f5cc9da79c2801",
+  "scene_stream.py": "aae062a004edd9c3dd8abff009cba0094206073f195f19f6f5ec367bb99ed1a0"
+ },
+ "input": "8ae68715f422b7dd8b3bf4cf2d9c69470199fc128ef8b00fa2e2b680c7596ddd",
+ "output": "cb42cd71944ed7670be9c5733efd19ec461f9134236da13d78622bab8fd3ee77",
+ "prediction": "cb42cd71944ed7670be9c5733efd19ec461f9134236da13d78622bab8fd3ee77",
+ "rows": 20000,
+ "statements": 191227,
+ "timing": {
+  "encode_neutral": {
+   "calls": 17220,
+   "cpu_ns": 891467507,
+   "wall_ns": 860313987
+  },
+  "encode_template": {
+   "calls": 17220,
+   "cpu_ns": 1617998858,
+   "wall_ns": 1585969402
+  },
+  "expand_25x10": {
+   "calls": 17220,
+   "cpu_ns": 8247758231,
+   "wall_ns": 8214701286
+  },
+  "original_legacy_infer": {
+   "calls": 20000,
+   "cpu_ns": 1888489416,
+   "wall_ns": 1825312684
+  },
+  "original_postread": {
+   "calls": 20000,
+   "cpu_ns": 200098426,
+   "wall_ns": 168317316
+  },
+  "original_scene_infer": {
+   "calls": 20000,
+   "cpu_ns": 1574362639,
+   "wall_ns": 1533438865
+  },
+  "scan_neutral": {
+   "calls": 17220,
+   "cpu_ns": 584088404,
+   "wall_ns": 554147713
+  },
+  "specialize_25x9": {
+   "calls": 17220,
+   "cpu_ns": 35947914965,
+   "wall_ns": 35918333051
+  }
+ }
+}
