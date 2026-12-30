@@ -88,10 +88,18 @@ impl CognitiveSourceOperationV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CognitiveSourceTerminalObservation {
-    Applied { receipt: String },
+    Applied {
+        receipt: String,
+    },
+    /// No committed row was visible at this read cut. A dispatch may still be
+    /// in flight, so this is not terminal evidence that it cannot apply.
     NotApplied,
-    Quarantined { reason: String },
-    Unavailable { reason: String },
+    Quarantined {
+        reason: String,
+    },
+    Unavailable {
+        reason: String,
+    },
 }
 
 #[derive(Clone)]
@@ -215,18 +223,23 @@ impl CognitiveSourceOutboxTarget {
         format!("{}:{}", id.source_id.as_str(), id.revision)
     }
 
-    async fn exact_count(
+    async fn observed_counts(
         &self,
         draft: &SourceDraft,
         source_id: &SourceEventId,
-    ) -> Result<i64, sqlx::Error> {
+    ) -> Result<(i64, i64), sqlx::Error> {
         let content_sha256 = Sha256Digest::for_bytes(&draft.content);
         let (scope_kind, workspace_sha256) = draft.scope.database_parts();
-        sqlx::query_scalar(
-            "SELECT COUNT(*) FROM source_ledger
-             WHERE source_id = ? AND source_revision = 1 AND owner_agent_id = ?
-               AND scope_kind = ? AND workspace_sha256 IS ? AND source_kind = ?
-               AND content = ? AND content_sha256 = ? AND observed_at_unix_seconds = ?",
+        // Both counts must share one statement's read snapshot. A commit
+        // between separate reads must not look like conflicting semantics.
+        sqlx::query_as(
+            "SELECT
+                (SELECT COUNT(*) FROM source_ledger
+                 WHERE source_id = ? AND source_revision = 1 AND owner_agent_id = ?
+                   AND scope_kind = ? AND workspace_sha256 IS ? AND source_kind = ?
+                   AND content = ? AND content_sha256 = ? AND observed_at_unix_seconds = ?),
+                (SELECT COUNT(*) FROM source_ledger
+                 WHERE source_id = ? AND source_revision = 1)",
         )
         .bind(source_id.as_str())
         .bind(self.store.owner_agent_id().as_str())
@@ -236,6 +249,7 @@ impl CognitiveSourceOutboxTarget {
         .bind(&draft.content)
         .bind(content_sha256.as_str())
         .bind(draft.observed_at_unix_seconds)
+        .bind(source_id.as_str())
         .fetch_one(&self.store.pool)
         .await
     }
@@ -259,28 +273,11 @@ impl CognitiveSourceOutboxTarget {
             draft.kind,
             &draft.event_key,
         );
-        match self.exact_count(&draft, &source_id).await {
-            Ok(1) => {
-                return CognitiveSourceTerminalObservation::Applied {
-                    receipt: Self::receipt(&SourceRevisionId::new(source_id)),
-                };
-            }
-            Ok(_) => {}
-            Err(error) => {
-                return CognitiveSourceTerminalObservation::Unavailable {
-                    reason: error.to_string(),
-                };
-            }
-        }
-
-        let same_identity: Result<i64, sqlx::Error> = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM source_ledger WHERE source_id = ? AND source_revision = 1",
-        )
-        .bind(source_id.as_str())
-        .fetch_one(&self.store.pool)
-        .await;
-        match same_identity {
-            Ok(0) => CognitiveSourceTerminalObservation::NotApplied,
+        match self.observed_counts(&draft, &source_id).await {
+            Ok((1, _)) => CognitiveSourceTerminalObservation::Applied {
+                receipt: Self::receipt(&SourceRevisionId::new(source_id)),
+            },
+            Ok((_, 0)) => CognitiveSourceTerminalObservation::NotApplied,
             Ok(_) => CognitiveSourceTerminalObservation::Quarantined {
                 reason: "destination source identity exists with different semantics".to_string(),
             },
@@ -430,8 +427,9 @@ impl FinalUseProductionOutboxTarget for CognitiveSourceOutboxTarget {
                     ProductionTerminalObservation::Applied { receipt }
                 }
                 CognitiveSourceTerminalObservation::NotApplied => {
-                    ProductionTerminalObservation::NotApplied {
-                        reason: "destination has no committed source row".to_string(),
+                    ProductionTerminalObservation::Indeterminate {
+                        reason: "destination source row is absent; dispatch may still be in flight"
+                            .to_string(),
                     }
                 }
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
