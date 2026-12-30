@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.production-fix.actual-qualification.v1",
+  "pull_request": 8888,
+  "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8888",
+  "commit": "01726212210c95d6aa4db5bcd4686b507c3bc9a9",
+  "tested_base": "cbb73c85bbee1fc699976cb714ede78dcd5d0a9b",
+  "actual_test": {
+    "tests": 195,
+    "passed": 195,
+    "original_nextest_skipped": 1,
+    "junit_cases": 195,
+    "junit_skipped": 0,
+    "junit_failures": 0,
+    "junit_errors": 0,
+    "junit_uuid": "2ae44dd4-a68b-40c3-b562-c925baad9c10",
+    "junit_time_seconds": "5.688",
+    "junit": {
+      "bytes": 40525,
+      "sha256": "ea2f6fb77ead84ad3859b1b649c8e0968e5487cabe97e712e3434f414137b781"
+    },
+    "stderr": {
+      "bytes": 111979,
+      "sha256": "814309e4780a3e706d88a45ec17fc9a6302bfdee0d0893cdcf36b83c71fa427e"
+    },
+    "required": [
+      "entry_rejection_preserves_primary_when_release_also_fails",
+      "entry_rejection_keeps_original_error_when_release_succeeds"
+    ],
+    "suites": [
+      "codex-hepta-automation",
+      "codex-hepta-automation::authorized_effect",
+      "codex-hepta-automation::automation",
+      "codex-hepta-automation::circuit_v2",
+      "codex-hepta-automation::durable_causal_chain",
+      "codex-hepta-automation::hcsn_taskflow",
+      "codex-hepta-automation::kernel_operations_destination",
+      "codex-hepta-automation::operation_timer_fence",
+      "codex-hepta-automation::retirement_recovery",
+      "codex-hepta-automation::scheduler_batch",
+      "codex-hepta-automation::taskflow",
+      "codex-hepta-automation::taskflow_bounded_startup",
+      "codex-hepta-automation::taskflow_execution_boundary",
+      "codex-hepta-automation::taskflow_step",
+      "codex-hepta-operations",
+      "codex-hepta-operations::destination_recovery_binding"
+    ],
+    "full_log_lossless": true,
+    "test_job": "1a2c72b872c-49c7-22ce1"
+  },
+  "order": [
+    "TEST",
+    "FIX",
+    "FMT",
+    "FULL_SOURCE_READBACK",
+    "GIT_FULL_READBACK"
+  ],
+  "fix_exit": 0,
+  "fix_stderr": {
+    "bytes": 33870,
+    "sha256": "b9353016133c0c5114c7dbe507414bc15028cc43f131d17baae3a117507f221a"
+  },
+  "fmt_exit": 0,
+  "tests_after_fix_fmt": 0,
+  "final_source_files": 5,
+  "unchanged_fixed_inputs": 21,
+  "changed_lines": 209,
+  "dependency_lock_changed": false,
+  "whole_main_CI_claimed": false,
+  "deployed": false,
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-automation/src/operation_destination.rs",
+      "bytes": 10490,
+      "sha256": "e2248b6035c60ce53dcc354728dcef850c6ee99a6b10564aa79063e048d5a40b"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_dispatch_error_tests.rs",
+      "bytes": 5934,
+      "sha256": "cfbcabc6fd2a84d62cb1718352c0dcd3532e728ad3cdaed176f16ba97b725b0b"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_model.rs",
+      "bytes": 12645,
+      "sha256": "15df8a6ecde772a994aedc83cf9690b370de73b6b7a97613bd22ee0a19e3103e"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store.rs",
+      "bytes": 69173,
+      "sha256": "e94897d0ff6944f653ba297e49d1412ac80402cc4658f9bbe17347e748ebf2a2"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "bytes": 23581,
+      "sha256": "6c3c13354ce81e56981630b9ffaf789c9b33a45ff966c947620c90ad6322dbee"
+    }
+  ]
+}

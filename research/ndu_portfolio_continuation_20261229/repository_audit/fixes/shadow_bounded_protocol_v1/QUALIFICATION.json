@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.production-fix.actual-qualification.v1",
+  "pull_request": 8890,
+  "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8890",
+  "commit": "5ad11f713735eccb5472526d0b8d952adc0f8ff8",
+  "tested_base": "91a97a6da6c117432035baf10b6a0a8ffdcd7e55",
+  "actual_test": {
+    "passed": 42,
+    "original_nextest_skipped": 1,
+    "binaries": 5,
+    "junit_cases": 42,
+    "failures": 0,
+    "errors": 0,
+    "stderr": {
+      "bytes": 41733,
+      "sha256": "3675bbea285a07bb609b4c98464735f8375af1fca82482bc8813f3ad49c38c9e"
+    },
+    "junit": {
+      "bytes": 9130,
+      "sha256": "77ce6a798c1791e082349e7473574469794aa28660c971d62d1ab3e0f27f930f"
+    },
+    "regressions": [
+      "direct_oversize_persistence_keeps_only_the_marked_prefix",
+      "stdout_oversize_prefix_returns_without_newline_or_eof",
+      "stdout_unterminated_eof_retains_observed_bytes_then_rejects",
+      "stdout_maximum_line_preserves_following_frames_and_clean_eof"
+    ]
+  },
+  "order": [
+    "TEST",
+    "FIX",
+    "FMT",
+    "FULL_SOURCE_READBACK",
+    "GIT_FULL_READBACK"
+  ],
+  "fix_exit": 0,
+  "fix_stderr": {
+    "bytes": 17060,
+    "sha256": "e7b669b79d8f8ae7d0a336446c85c7aa21b6474e5746b935b71500304dd9cece"
+  },
+  "fmt_exit": 0,
+  "tests_after_fix_fmt": 0,
+  "final_source_files": 2,
+  "unchanged_fixed_inputs": 12,
+  "changed_lines": 190,
+  "dependency_lock_changed": false,
+  "whole_main_CI_claimed": false,
+  "deployed": false,
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/child.rs",
+      "bytes": 14408,
+      "sha256": "ff6fc67094c315d05b45901a0c08f2ac4f68b3059faf07797437f8124f602005"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/child_tests.rs",
+      "bytes": 7065,
+      "sha256": "a51e2c4dd0b5e08b4bb8af2d86ccb51335c757719cd6460a79d9ec3b4538debd"
+    }
+  ]
+}

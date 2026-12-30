@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.production-fix.actual-qualification.v1",
+  "pull_request": 8891,
+  "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8891",
+  "commit": "fa14accaadac09005873e90828bd1f0f9d571dce",
+  "tested_base": "d055b89b582a6d303f315ab3dfe557a8c530f313",
+  "actual_test": {
+    "passed": 48,
+    "skipped": 0,
+    "binaries": 1,
+    "regressions": [
+      "visible_receipt_after_parent_sync_failure_requires_recovery_barrier",
+      "conflicting_claim_never_attempts_recovery",
+      "recovery_rejects_bytes_changed_after_validation",
+      "recovery_rejects_replacement_during_directory_sync"
+    ],
+    "stderr": {
+      "bytes": 27332,
+      "sha256": "812370d17167ed7a473132429f1dfd839c4d88e2069af3d1deafc7cfe7c8c71b"
+    },
+    "junit": {
+      "bytes": 10191,
+      "sha256": "baf4fa57bd116b3e8ff3d02f975415c2cb225267735f1aa9d7f31f50a75c08b7"
+    },
+    "full_stream": true
+  },
+  "order": [
+    "TEST",
+    "FIX",
+    "FMT",
+    "FULL_SOURCE_READBACK",
+    "GIT_FULL_READBACK"
+  ],
+  "fix_exit": 0,
+  "fix_stderr": {
+    "bytes": 1129,
+    "sha256": "1f52c254ae5b25fe3d4bf7f12475d400cb91c08717798907c11c2d3533a67b54"
+  },
+  "fmt_exit": 0,
+  "tests_after_fix_fmt": 0,
+  "final_source_files": 5,
+  "unchanged_fixed_inputs": 16,
+  "changed_lines": 384,
+  "dependency_lock_changed": false,
+  "whole_main_CI_claimed": false,
+  "deployed": false,
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/durable.rs",
+      "bytes": 15952,
+      "sha256": "71c4cf4f073acbdb5f80555e41277c198b718fad0a871a4c3ed7f64654ad1057"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/durable_recovery.rs",
+      "bytes": 4629,
+      "sha256": "d7bc18c6c34234ec6579e382e2d38bc6279468763ea573e1b9a49056946588ba"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/lib_tests.rs",
+      "bytes": 14522,
+      "sha256": "2cc9d4d0b2f57524f52d7028eb7ba6fa4cda58f5d0fdd79838bc3f5ea4c9c839"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/receipt_recovery_tests.rs",
+      "bytes": 7094,
+      "sha256": "256e5680912064fa0f2844c4e92bed029ae93482ffd351b74fce160082feac93"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/receipt_store.rs",
+      "bytes": 7876,
+      "sha256": "c40100e9cefbb01ba78d50fcdacb0e29ad0a12e85c95511c8e31b968618f50b0"
+    }
+  ]
+}
