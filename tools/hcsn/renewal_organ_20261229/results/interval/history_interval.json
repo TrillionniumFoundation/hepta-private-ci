@@ -1,0 +1,277 @@
+{
+  "actual_episodes": 154,
+  "calls": 223662,
+  "files": {
+    "R14173": "43afb68242bafec0900062d0d81d3c034955ee86",
+    "R14174": "a176239be6026db867185f74c890cd72b947ee2d",
+    "R14175": "1103cee350f6e13a8b1d76fd36240db789ab1552",
+    "R14177": "6d3160e8583ea5e11304e8ae2b40cda97cd1b523",
+    "R14179": "3fafca893c951967c376603d0d3eb7b8dca0f753",
+    "R14196": "d6fab91ca7d932c0ab1a3f8f292ffcb4e3adf57b"
+  },
+  "frozen_input_episodes": 19712,
+  "frozen_input_intervals": 551936,
+  "io_sha256": "87e27d51f5774fc4963ff4a5c8a48ebeac4439e006cb65828bfb57c4e36a89b0",
+  "mode": "compiled",
+  "original": {
+    "Brier_risk_by_method": {
+      "admit": [
+        0.047012532411980626,
+        0.06434979673786895
+      ],
+      "always": [
+        0.051826642334906976,
+        0.06625000537292025
+      ],
+      "last": [
+        0.03896103896103896,
+        0.08843557025154623
+      ],
+      "never": [
+        0.04787990380882261,
+        0.0750042381686988
+      ]
+    },
+    "causal_steps": 176,
+    "distinct_inputs": 5,
+    "paired_vector_sha256": 33,
+    "panel": 11,
+    "qualified": 3,
+    "readouts": 77,
+    "rust_reconstruction_report": {
+      "host": 0,
+      "reduced": 11
+    }
+  },
+  "pinned_build": {
+    "bytes": 21912,
+    "compiler": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+    "core": "778b2126181a878bb63e5ebbce0702dcb0d3bcc4616f7fd67a94be9005fa07ed",
+    "elf": "51260d5c3fcf5e26ecedeff646adb19ef4e564ed99e33f86e79dfa53963f183b",
+    "object": "e1b130f6738c24e242a387bcfa558577a1817c810c374850aab537d06c1efb8a",
+    "rebuilt_twice": true
+  },
+  "results": {
+    "admit": [
+      {
+        "altered_steps": 0,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.04787990380882261,
+        "cap": 0.0,
+        "full_proposal_steps": 0,
+        "max_q48": 0,
+        "peak_fixed_counterfactual": 0.0,
+        "peak_real": 0.0,
+        "risk": 0.0750042381686988,
+        "same": 11,
+        "worse": 0,
+        "worst_stream_mean": 0.0
+      },
+      {
+        "altered_steps": 5,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.04787990789324146,
+        "cap": 1.1920928599806757e-07,
+        "full_proposal_steps": 0,
+        "max_q48": 33554431,
+        "peak_fixed_counterfactual": 1.1901404306513541e-07,
+        "peak_real": 1.1795581755791318e-07,
+        "risk": 0.07500424133324822,
+        "same": 8,
+        "worse": 3,
+        "worst_stream_mean": 1.6850831079701882e-08
+      },
+      {
+        "altered_steps": 6,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.0478885886117143,
+        "cap": 0.000244140625,
+        "full_proposal_steps": 0,
+        "max_q48": 68719476736,
+        "peak_fixed_counterfactual": 0.00024414035555864189,
+        "peak_real": 0.00024413998502126333,
+        "risk": 0.07501092436025926,
+        "same": 8,
+        "worse": 3,
+        "worst_stream_mean": 3.487671828444101e-05
+      },
+      {
+        "altered_steps": 5,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.04801895396378748,
+        "cap": 0.00390625,
+        "full_proposal_steps": 1,
+        "max_q48": 1099511627776,
+        "peak_fixed_counterfactual": 0.003906249699113573,
+        "peak_real": 0.0039062489468904005,
+        "risk": 0.07511100972743757,
+        "same": 8,
+        "worse": 3,
+        "worst_stream_mean": 0.0005580354221496212
+      },
+      {
+        "altered_steps": 12,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.04986165072450131,
+        "cap": 0.0625,
+        "full_proposal_steps": 8,
+        "max_q48": 17592186044416,
+        "peak_fixed_counterfactual": 0.06249999918497906,
+        "peak_real": 0.06249999906632553,
+        "risk": 0.07650910214795387,
+        "same": 8,
+        "worse": 3,
+        "worst_stream_mean": 0.00892857129518936
+      },
+      {
+        "altered_steps": 16,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.051887197438860076,
+        "cap": 0.25,
+        "full_proposal_steps": 14,
+        "max_q48": 70368744177664,
+        "peak_fixed_counterfactual": 0.24999999385412863,
+        "peak_real": 0.24999997880961544,
+        "risk": 0.07276893752855719,
+        "same": 8,
+        "worse": 3,
+        "worst_stream_mean": 0.03571428268708792
+      },
+      {
+        "altered_steps": 21,
+        "best_stream_mean": -0.013936929073713498,
+        "better": 1,
+        "brier": 0.047012532411980626,
+        "cap": 1.0,
+        "full_proposal_steps": 21,
+        "max_q48": 281474976710656,
+        "peak_fixed_counterfactual": 0.6035005994960905,
+        "peak_real": 0.2923336426141425,
+        "risk": 0.06434979673786895,
+        "same": 8,
+        "worse": 2,
+        "worst_stream_mean": 0.003942075827319107
+      }
+    ],
+    "always": [
+      {
+        "altered_steps": 0,
+        "best_stream_mean": 0.0,
+        "better": 0,
+        "brier": 0.04787990380882261,
+        "cap": 0.0,
+        "full_proposal_steps": 0,
+        "max_q48": 0,
+        "peak_fixed_counterfactual": 0.0,
+        "peak_real": 0.0,
+        "risk": 0.0750042381686988,
+        "same": 11,
+        "worse": 0,
+        "worst_stream_mean": 0.0
+      },
+      {
+        "altered_steps": 13,
+        "best_stream_mean": 1.3074407080791519e-08,
+        "better": 0,
+        "brier": 0.04787992007580229,
+        "cap": 1.1920928599806757e-07,
+        "full_proposal_steps": 0,
+        "max_q48": 33554431,
+        "peak_fixed_counterfactual": 1.1907848573855517e-07,
+        "peak_real": 1.1795581755791318e-07,
+        "risk": 0.07500425301020769,
+        "same": 0,
+        "worse": 11,
+        "worst_stream_mean": 1.6850831079701882e-08
+      },
+      {
+        "altered_steps": 14,
+        "best_stream_mean": 2.5779643986010926e-05,
+        "better": 0,
+        "brier": 0.047913953704597716,
+        "cap": 0.000244140625,
+        "full_proposal_steps": 0,
+        "max_q48": 68719476736,
+        "peak_fixed_counterfactual": 0.00024414035555864189,
+        "peak_real": 0.00024413998502126333,
+        "risk": 0.07503524185475792,
+        "same": 0,
+        "worse": 11,
+        "worst_stream_mean": 3.4877002714698134e-05
+      },
+      {
+        "altered_steps": 21,
+        "best_stream_mean": 0.0004134827107163476,
+        "better": 0,
+        "brier": 0.04842479806134794,
+        "cap": 0.00390625,
+        "full_proposal_steps": 1,
+        "max_q48": 1099511627776,
+        "peak_fixed_counterfactual": 0.003906249699113573,
+        "peak_real": 0.0039062494390194047,
+        "risk": 0.07550132028788296,
+        "same": 0,
+        "worse": 11,
+        "worst_stream_mean": 0.0005580356341456293
+      },
+      {
+        "altered_steps": 68,
+        "best_stream_mean": -0.006107859445575871,
+        "better": 1,
+        "brier": 0.05467576064742767,
+        "cap": 0.0625,
+        "full_proposal_steps": 64,
+        "max_q48": 17592186044416,
+        "peak_fixed_counterfactual": 0.06249999918497906,
+        "peak_real": 0.06249999906632553,
+        "risk": 0.07840931078300516,
+        "same": 0,
+        "worse": 10,
+        "worst_stream_mean": 0.00892857129518936
+      },
+      {
+        "altered_steps": 72,
+        "best_stream_mean": -0.006107859445575871,
+        "better": 1,
+        "brier": 0.05670130736178644,
+        "cap": 0.25,
+        "full_proposal_steps": 70,
+        "max_q48": 70368744177664,
+        "peak_fixed_counterfactual": 0.24999999385412863,
+        "peak_real": 0.24999997880961544,
+        "risk": 0.07466914616360851,
+        "same": 0,
+        "worse": 10,
+        "worst_stream_mean": 0.03571428268708792
+      },
+      {
+        "altered_steps": 77,
+        "best_stream_mean": -0.013936929073713498,
+        "better": 2,
+        "brier": 0.051826642334906976,
+        "cap": 1.0,
+        "full_proposal_steps": 77,
+        "max_q48": 281474976710656,
+        "peak_fixed_counterfactual": 0.6035005994960905,
+        "peak_real": 0.2923336426141425,
+        "risk": 0.06625000537292025,
+        "same": 0,
+        "worse": 9,
+        "worst_stream_mean": 0.008437581228252253
+      }
+    ]
+  },
+  "script_sha256": "ca311632e435592179e29d58bb5e426654f91846857dadd810d0bafe4c8692c5",
+  "source_sha256": "c4992a38eb05e9fcf3c2d1e63e626979331cad2436f92334d67d05b99fc7139f",
+  "tests": {
+    "enumerated": 80016,
+    "invalid": 13,
+    "stress_calls": 84600
+  }
+}
