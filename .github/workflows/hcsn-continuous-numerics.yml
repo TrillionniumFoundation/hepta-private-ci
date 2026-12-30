@@ -40,13 +40,19 @@ jobs:
       run:
         shell: bash
     env:
-      HCSN_RESULTS: ${{ runner.temp }}/hcsn-flow-results
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Initialize result directory on the runner
+        run: |
+          set -euo pipefail
+          HCSN_RESULTS="$RUNNER_TEMP/hcsn-flow-results"
+          mkdir -p "$HCSN_RESULTS"
+          printf 'HCSN_RESULTS=%s\n' "$HCSN_RESULTS" >> "$GITHUB_ENV"
+
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
