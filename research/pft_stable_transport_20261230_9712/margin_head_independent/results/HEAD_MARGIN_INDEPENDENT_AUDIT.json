@@ -1,0 +1,1223 @@
+{
+  "schema": "hepta.head_margin.independent_audit.v1",
+  "complete": true,
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "input_manifest_sha256": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+  "protocol_sha256": "6c10c21910373baa3f83136584d5a4b8db38c34f6cd7581871e9dbb2572dc1d4",
+  "executed_source_manifest_sha256": "6d0e129784636d080391dfecda1166ad54f5f66af78d9350d7f925389cd7d055",
+  "audit_source_sha256": "61a519f93b69006922326cb5b207a505da91503341b247414137238bf0a3743c",
+  "construction_seal_sha256": "b7a3c866fe576bc295476d1a653bd862ea831b0588689b6c9343c43522c5449a",
+  "construction_result_sha256": "55985e384a5ea268e3b19d9747d3bec82339021895f97764715386ac9462a122",
+  "candidate_archive_sha256": "b58c5db1b1946eab8202874b612586b79eb64b77cd02dd4c112b6a4d4191678e",
+  "native_result_sha256": "b88d74b5ce829df9803e78742ae3df1b5bc4855bc2f275d24a0f00360e4180cb",
+  "native_arrays_sha256": "1de992257c7d4642b1fe872be1b95ec01f7808e9be9a8d77e2766e3c57f88a99",
+  "controls": {
+    "passed": true,
+    "exact_closed_form_primal_dual": true,
+    "negative_multiplier_invalid_lower_bound_control": true,
+    "distinct_solve_and_accept_feasibility_control": true,
+    "signed_constraint_direction_control": true,
+    "zero_dual_does_not_claim_optimality": true,
+    "signed_decimal_and_binary64_outward_conversion": true,
+    "exact_rational_square_root_enclosures": true
+  },
+  "record": {
+    "evaluated": true,
+    "candidate_id": "shared_head_margin_f32",
+    "candidate_count": 1,
+    "candidate_a3_sha256": "b8577e5a87dc46041cbbd6e3ba3f90226f5e43febcb6c059265a7dc29ff06ba6",
+    "candidate_storage_and_identity_verified": true,
+    "constraint_count": 36,
+    "constraint_order_verified": true,
+    "constraints": [
+      {
+        "constraint": 0,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 0,
+        "exact_stored_margin": {
+          "lower_decimal": "0.005476698192394531",
+          "upper_decimal": "0.005476698192394532",
+          "lower_binary64": 0.005476698192394531,
+          "upper_binary64": 0.005476698192394532,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.005476951599121093",
+          "upper_decimal": "0.005476951599121094",
+          "lower_binary64": 0.005476951599121094,
+          "upper_binary64": 0.005476951599121094,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 1,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 1,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953117716483756",
+          "upper_decimal": "0.001953117716483757",
+          "lower_binary64": 0.0019531177164837563,
+          "upper_binary64": 0.0019531177164837565,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953125000000000",
+          "upper_decimal": "0.001953125000000000",
+          "lower_binary64": 0.001953125,
+          "upper_binary64": 0.001953125,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 2,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 2,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003748562424886134",
+          "upper_decimal": "0.003748562424886135",
+          "lower_binary64": 0.0037485624248861345,
+          "upper_binary64": 0.003748562424886135,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003748416900634765",
+          "upper_decimal": "0.003748416900634766",
+          "lower_binary64": 0.0037484169006347656,
+          "upper_binary64": 0.0037484169006347656,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 3,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953098746423984",
+          "upper_decimal": "0.001953098746423985",
+          "lower_binary64": 0.0019530987464239848,
+          "upper_binary64": 0.001953098746423985,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001952409744262695",
+          "upper_decimal": "0.001952409744262696",
+          "lower_binary64": 0.0019524097442626953,
+          "upper_binary64": 0.0019524097442626953,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": false,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 4,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.002150288189872849",
+          "upper_decimal": "0.002150288189872850",
+          "lower_binary64": 0.002150288189872849,
+          "upper_binary64": 0.0021502881898728494,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.002150058746337890",
+          "upper_decimal": "0.002150058746337891",
+          "lower_binary64": 0.0021500587463378906,
+          "upper_binary64": 0.0021500587463378906,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 5,
+        "group": 0,
+        "target_slot": 3,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003080695065062431",
+          "upper_decimal": "0.003080695065062432",
+          "lower_binary64": 0.0030806950650624316,
+          "upper_binary64": 0.003080695065062432,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003080129623413085",
+          "upper_decimal": "0.003080129623413086",
+          "lower_binary64": 0.003080129623413086,
+          "upper_binary64": 0.003080129623413086,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 6,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 0,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953167212075340",
+          "upper_decimal": "0.001953167212075341",
+          "lower_binary64": 0.0019531672120753404,
+          "upper_binary64": 0.001953167212075341,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953601837158203",
+          "upper_decimal": "0.001953601837158204",
+          "lower_binary64": 0.001953601837158203,
+          "upper_binary64": 0.001953601837158203,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 7,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 1,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003722548226669941",
+          "upper_decimal": "0.003722548226669942",
+          "lower_binary64": 0.003722548226669941,
+          "upper_binary64": 0.0037225482266699415,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003722190856933593",
+          "upper_decimal": "0.003722190856933594",
+          "lower_binary64": 0.0037221908569335938,
+          "upper_binary64": 0.0037221908569335938,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 8,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 3,
+        "exact_stored_margin": {
+          "lower_decimal": "0.004032138285792969",
+          "upper_decimal": "0.004032138285792970",
+          "lower_binary64": 0.004032138285792969,
+          "upper_binary64": 0.00403213828579297,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.004032135009765625",
+          "upper_decimal": "0.004032135009765625",
+          "lower_binary64": 0.004032135009765625,
+          "upper_binary64": 0.004032135009765625,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 9,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003820295939139997",
+          "upper_decimal": "0.003820295939139998",
+          "lower_binary64": 0.0038202959391399976,
+          "upper_binary64": 0.003820295939139998,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003819465637207031",
+          "upper_decimal": "0.003819465637207032",
+          "lower_binary64": 0.0038194656372070312,
+          "upper_binary64": 0.0038194656372070312,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 10,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.002472810082008257",
+          "upper_decimal": "0.002472810082008258",
+          "lower_binary64": 0.0024728100820082576,
+          "upper_binary64": 0.002472810082008258,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.002472400665283203",
+          "upper_decimal": "0.002472400665283204",
+          "lower_binary64": 0.002472400665283203,
+          "upper_binary64": 0.002472400665283203,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 11,
+        "group": 1,
+        "target_slot": 2,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.002203773947522736",
+          "upper_decimal": "0.002203773947522737",
+          "lower_binary64": 0.0022037739475227365,
+          "upper_binary64": 0.002203773947522737,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.002202510833740234",
+          "upper_decimal": "0.002202510833740235",
+          "lower_binary64": 0.0022025108337402344,
+          "upper_binary64": 0.0022025108337402344,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 12,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 0,
+        "exact_stored_margin": {
+          "lower_decimal": "0.005295969583882427",
+          "upper_decimal": "0.005295969583882428",
+          "lower_binary64": 0.005295969583882427,
+          "upper_binary64": 0.005295969583882428,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.005296468734741210",
+          "upper_decimal": "0.005296468734741211",
+          "lower_binary64": 0.005296468734741211,
+          "upper_binary64": 0.005296468734741211,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 13,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 1,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953132437939414",
+          "upper_decimal": "0.001953132437939415",
+          "lower_binary64": 0.001953132437939414,
+          "upper_binary64": 0.0019531324379394146,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953840255737304",
+          "upper_decimal": "0.001953840255737305",
+          "lower_binary64": 0.0019538402557373047,
+          "upper_binary64": 0.0019538402557373047,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 14,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 2,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953120274875889",
+          "upper_decimal": "0.001953120274875890",
+          "lower_binary64": 0.0019531202748758892,
+          "upper_binary64": 0.0019531202748758894,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953125000000000",
+          "upper_decimal": "0.001953125000000000",
+          "lower_binary64": 0.001953125,
+          "upper_binary64": 0.001953125,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 15,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003660929957684440",
+          "upper_decimal": "0.003660929957684441",
+          "lower_binary64": 0.0036609299576844407,
+          "upper_binary64": 0.003660929957684441,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003660440444946289",
+          "upper_decimal": "0.003660440444946290",
+          "lower_binary64": 0.003660440444946289,
+          "upper_binary64": 0.003660440444946289,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 16,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.002422083362833582",
+          "upper_decimal": "0.002422083362833583",
+          "lower_binary64": 0.002422083362833582,
+          "upper_binary64": 0.0024220833628335824,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.002422332763671875",
+          "upper_decimal": "0.002422332763671875",
+          "lower_binary64": 0.002422332763671875,
+          "upper_binary64": 0.002422332763671875,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 17,
+        "group": 2,
+        "target_slot": 3,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003107329873268834",
+          "upper_decimal": "0.003107329873268835",
+          "lower_binary64": 0.0031073298732688342,
+          "upper_binary64": 0.0031073298732688347,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003106355667114257",
+          "upper_decimal": "0.003106355667114258",
+          "lower_binary64": 0.003106355667114258,
+          "upper_binary64": 0.003106355667114258,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 18,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 0,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953211022189895",
+          "upper_decimal": "0.001953211022189896",
+          "lower_binary64": 0.001953211022189895,
+          "upper_binary64": 0.0019532110221898956,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953125000000000",
+          "upper_decimal": "0.001953125000000000",
+          "lower_binary64": 0.001953125,
+          "upper_binary64": 0.001953125,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 19,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 1,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003197133215171470",
+          "upper_decimal": "0.003197133215171471",
+          "lower_binary64": 0.0031971332151714705,
+          "upper_binary64": 0.003197133215171471,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003196239471435546",
+          "upper_decimal": "0.003196239471435547",
+          "lower_binary64": 0.003196239471435547,
+          "upper_binary64": 0.003196239471435547,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 20,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 3,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003286469868755988",
+          "upper_decimal": "0.003286469868755989",
+          "lower_binary64": 0.003286469868755989,
+          "upper_binary64": 0.0032864698687559892,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003286361694335937",
+          "upper_decimal": "0.003286361694335938",
+          "lower_binary64": 0.0032863616943359375,
+          "upper_binary64": 0.0032863616943359375,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 21,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003152093254838442",
+          "upper_decimal": "0.003152093254838443",
+          "lower_binary64": 0.003152093254838442,
+          "upper_binary64": 0.0031520932548384424,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003150939941406250",
+          "upper_decimal": "0.003150939941406250",
+          "lower_binary64": 0.00315093994140625,
+          "upper_binary64": 0.00315093994140625,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 22,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003053197100688272",
+          "upper_decimal": "0.003053197100688273",
+          "lower_binary64": 0.003053197100688272,
+          "upper_binary64": 0.0030531971006882725,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003052711486816406",
+          "upper_decimal": "0.003052711486816407",
+          "lower_binary64": 0.0030527114868164062,
+          "upper_binary64": 0.0030527114868164062,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 23,
+        "group": 3,
+        "target_slot": 2,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.004787547713462742",
+          "upper_decimal": "0.004787547713462743",
+          "lower_binary64": 0.0047875477134627425,
+          "upper_binary64": 0.004787547713462743,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.004786252975463867",
+          "upper_decimal": "0.004786252975463868",
+          "lower_binary64": 0.004786252975463867,
+          "upper_binary64": 0.004786252975463867,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 24,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 0,
+        "exact_stored_margin": {
+          "lower_decimal": "0.005343311539765977",
+          "upper_decimal": "0.005343311539765978",
+          "lower_binary64": 0.0053433115397659775,
+          "upper_binary64": 0.005343311539765978,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.005343377590179443",
+          "upper_decimal": "0.005343377590179444",
+          "lower_binary64": 0.005343377590179443,
+          "upper_binary64": 0.005343377590179443,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 25,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 2,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953100993937707",
+          "upper_decimal": "0.001953100993937708",
+          "lower_binary64": 0.0019531009939377072,
+          "upper_binary64": 0.0019531009939377075,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953601837158203",
+          "upper_decimal": "0.001953601837158204",
+          "lower_binary64": 0.001953601837158203,
+          "upper_binary64": 0.001953601837158203,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 26,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 3,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953124947005449",
+          "upper_decimal": "0.001953124947005450",
+          "lower_binary64": 0.0019531249470054494,
+          "upper_binary64": 0.0019531249470054496,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001954078674316406",
+          "upper_decimal": "0.001954078674316407",
+          "lower_binary64": 0.0019540786743164062,
+          "upper_binary64": 0.0019540786743164062,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 27,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003106996941733122",
+          "upper_decimal": "0.003106996941733123",
+          "lower_binary64": 0.003106996941733123,
+          "upper_binary64": 0.0031069969417331232,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003106832504272460",
+          "upper_decimal": "0.003106832504272461",
+          "lower_binary64": 0.003106832504272461,
+          "upper_binary64": 0.003106832504272461,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 28,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953115128464376",
+          "upper_decimal": "0.001953115128464377",
+          "lower_binary64": 0.001953115128464376,
+          "upper_binary64": 0.0019531151284643761,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001953363418579101",
+          "upper_decimal": "0.001953363418579102",
+          "lower_binary64": 0.0019533634185791016,
+          "upper_binary64": 0.0019533634185791016,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 29,
+        "group": 4,
+        "target_slot": 1,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.003331817002701319",
+          "upper_decimal": "0.003331817002701320",
+          "lower_binary64": 0.0033318170027013196,
+          "upper_binary64": 0.00333181700270132,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.003331661224365234",
+          "upper_decimal": "0.003331661224365235",
+          "lower_binary64": 0.0033316612243652344,
+          "upper_binary64": 0.0033316612243652344,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 30,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 1,
+        "exact_stored_margin": {
+          "lower_decimal": "0.004391260803983502",
+          "upper_decimal": "0.004391260803983503",
+          "lower_binary64": 0.004391260803983502,
+          "upper_binary64": 0.004391260803983503,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.004390954971313476",
+          "upper_decimal": "0.004390954971313477",
+          "lower_binary64": 0.0043909549713134766,
+          "upper_binary64": 0.0043909549713134766,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 31,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 2,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953038059839277",
+          "upper_decimal": "0.001953038059839278",
+          "lower_binary64": 0.0019530380598392775,
+          "upper_binary64": 0.0019530380598392777,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": false,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001952648162841796",
+          "upper_decimal": "0.001952648162841797",
+          "lower_binary64": 0.0019526481628417969,
+          "upper_binary64": 0.0019526481628417969,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": false,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 32,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 3,
+        "exact_stored_margin": {
+          "lower_decimal": "0.005851096512301195",
+          "upper_decimal": "0.005851096512301196",
+          "lower_binary64": 0.005851096512301195,
+          "upper_binary64": 0.0058510965123011955,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.005849361419677734",
+          "upper_decimal": "0.005849361419677735",
+          "lower_binary64": 0.005849361419677734,
+          "upper_binary64": 0.005849361419677734,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 33,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 4,
+        "exact_stored_margin": {
+          "lower_decimal": "0.004706143742374400",
+          "upper_decimal": "0.004706143742374401",
+          "lower_binary64": 0.004706143742374401,
+          "upper_binary64": 0.004706143742374402,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.004705190658569335",
+          "upper_decimal": "0.004705190658569336",
+          "lower_binary64": 0.004705190658569336,
+          "upper_binary64": 0.004705190658569336,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 34,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 5,
+        "exact_stored_margin": {
+          "lower_decimal": "0.004965947037164102",
+          "upper_decimal": "0.004965947037164103",
+          "lower_binary64": 0.004965947037164102,
+          "upper_binary64": 0.004965947037164103,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.004965066909790039",
+          "upper_decimal": "0.004965066909790040",
+          "lower_binary64": 0.004965066909790039,
+          "upper_binary64": 0.004965066909790039,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": true,
+        "native_ge_accept_margin": true
+      },
+      {
+        "constraint": 35,
+        "group": 5,
+        "target_slot": 0,
+        "competitor_slot": 6,
+        "exact_stored_margin": {
+          "lower_decimal": "0.001953169383630064",
+          "upper_decimal": "0.001953169383630065",
+          "lower_binary64": 0.0019531693836300646,
+          "upper_binary64": 0.001953169383630065,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_ge_solve_margin": true,
+        "stored_ge_accept_margin": true,
+        "native_margin": {
+          "lower_decimal": "0.001951992511749267",
+          "upper_decimal": "0.001951992511749268",
+          "lower_binary64": 0.0019519925117492676,
+          "upper_binary64": 0.0019519925117492676,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "native_ge_solve_margin": false,
+        "native_ge_accept_margin": true
+      }
+    ],
+    "raw_alpha_negative_count": 0,
+    "raw_returned_z_negative_count": 0,
+    "raw_multipliers_clipped": false,
+    "new_dual_or_primal_optimization": false,
+    "primal_dual_problems": [
+      {
+        "problem": "solve_margin",
+        "threshold": "1/512",
+        "stored_primal_feasible": false,
+        "stored_satisfied_constraints": 29,
+        "raw_alpha_dual_feasible": true,
+        "stored_half_squared_norm": {
+          "lower_decimal": "0.035323833869299562",
+          "upper_decimal": "0.035323833869299563",
+          "lower_binary64": 0.03532383386929956,
+          "upper_binary64": 0.03532383386929957,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "raw_dual_expression": {
+          "lower_decimal": "0.035323839538433214",
+          "upper_decimal": "0.035323839538433215",
+          "lower_binary64": 0.03532383953843321,
+          "upper_binary64": 0.03532383953843322,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_primal_upper_bound": null,
+        "valid_dual_lower_bound": {
+          "lower_decimal": "0.035323839538433214",
+          "upper_decimal": "0.035323839538433215",
+          "lower_binary64": 0.03532383953843321,
+          "upper_binary64": 0.03532383953843322,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "both_bounds_apply_to_same_problem": false,
+        "primal_dual_gap": null,
+        "gap_divided_by_stored_primal": null,
+        "stored_norm_over_optimum_norm_upper": null,
+        "exact_minimum_norm_optimality_proved": false
+      },
+      {
+        "problem": "accept_margin",
+        "threshold": "1/1024",
+        "stored_primal_feasible": true,
+        "stored_satisfied_constraints": 36,
+        "raw_alpha_dual_feasible": true,
+        "stored_half_squared_norm": {
+          "lower_decimal": "0.035323833869299562",
+          "upper_decimal": "0.035323833869299563",
+          "lower_binary64": 0.03532383386929956,
+          "upper_binary64": 0.03532383386929957,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "raw_dual_expression": {
+          "lower_decimal": "0.005093849090488861",
+          "upper_decimal": "0.005093849090488862",
+          "lower_binary64": 0.005093849090488861,
+          "upper_binary64": 0.005093849090488862,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_primal_upper_bound": {
+          "lower_decimal": "0.035323833869299562",
+          "upper_decimal": "0.035323833869299563",
+          "lower_binary64": 0.03532383386929956,
+          "upper_binary64": 0.03532383386929957,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_dual_lower_bound": {
+          "lower_decimal": "0.005093849090488861",
+          "upper_decimal": "0.005093849090488862",
+          "lower_binary64": 0.005093849090488861,
+          "upper_binary64": 0.005093849090488862,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "both_bounds_apply_to_same_problem": true,
+        "primal_dual_gap": {
+          "lower_decimal": "0.030229984778810700",
+          "upper_decimal": "0.030229984778810701",
+          "lower_binary64": 0.030229984778810698,
+          "upper_binary64": 0.0302299847788107,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "gap_divided_by_stored_primal": {
+          "lower_decimal": "0.855795689977015855",
+          "upper_decimal": "0.855795689977015856",
+          "lower_binary64": 0.8557956899770158,
+          "upper_binary64": 0.8557956899770159,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_norm_over_optimum_norm_upper": {
+          "lower_decimal": "2.633363911469227597",
+          "upper_decimal": "2.633363911469227598",
+          "lower_binary64": 2.6333639114692273,
+          "upper_binary64": 2.6333639114692278,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "exact_minimum_norm_optimality_proved": false
+      }
+    ],
+    "actual_stored_update_squared_norm": {
+      "lower_decimal": "0.070647667738599124",
+      "upper_decimal": "0.070647667738599125",
+      "lower_binary64": 0.07064766773859912,
+      "upper_binary64": 0.07064766773859914,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "actual_stored_update_norm": {
+      "lower_decimal": "0.265796289926325202",
+      "upper_decimal": "0.265796289926325203",
+      "lower_binary64": 0.2657962899263252,
+      "upper_binary64": 0.26579628992632526,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "original_exact_physical_head_squared_norm": {
+      "lower_decimal": "0.173467224887290146",
+      "upper_decimal": "0.173467224887290147",
+      "lower_binary64": 0.17346722488729013,
+      "upper_binary64": 0.17346722488729016,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "relative_update_to_original_physical_head": {
+      "lower_decimal": "0.638175605712731781",
+      "upper_decimal": "0.638175605712731782",
+      "lower_binary64": 0.6381756057127317,
+      "upper_binary64": 0.6381756057127318,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "minimum_exact_stored_margin": {
+      "lower_decimal": "0.001953038059839277",
+      "upper_decimal": "0.001953038059839278",
+      "lower_binary64": 0.0019530380598392775,
+      "upper_binary64": 0.0019530380598392777,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "minimum_exact_native_margin": {
+      "lower_decimal": "0.001951992511749267",
+      "upper_decimal": "0.001951992511749268",
+      "lower_binary64": 0.0019519925117492676,
+      "upper_binary64": 0.0019519925117492676,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "maximum_abs_native_vs_stored_margin": {
+      "lower_decimal": "0.000001735092623460",
+      "upper_decimal": "0.000001735092623461",
+      "lower_binary64": 1.7350926234609157e-06,
+      "upper_binary64": 1.7350926234609159e-06,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "maximum_abs_exact_feature_difference_vs_f64_matrix": {
+      "lower_decimal": "0.000000000000000000",
+      "upper_decimal": "0.000000000000000000",
+      "lower_binary64": 0.0,
+      "upper_binary64": 0.0,
+      "decimal_places": 18,
+      "outward_conversion_verified": true
+    },
+    "original_exact_witness_matches_independent_computation": true,
+    "archived_baseline_logits_bitwise_bound": true,
+    "baseline_h1_z_h3_logit_receipt_hashes_bound": true,
+    "native_output_finite": true,
+    "native_candidate_identity_bound": true,
+    "native_fixed_fields_and_hidden_preservation_reported": true,
+    "full_post_native_weight_and_hidden_buffers_archived": false,
+    "preservation_scope": "Original/candidate A3 bytes and archived logits independently verified. Full hidden/weight buffers rely on sealed executed source and runtime byte checks.",
+    "all_native_targets_unique_argmax_exactly": true,
+    "all_36_stored_margins_ge_accept": true,
+    "all_36_native_margins_ge_accept": true,
+    "all_declared_acceptance_gates_independently_passed": true,
+    "original_gate_agrees": true,
+    "original_solver_status": {
+      "solver_success": true,
+      "solver_status": 0,
+      "solver_message": "Optimization terminated successfully",
+      "solver_iterations": 357,
+      "solver_invocations": 1,
+      "maxiter": 2000,
+      "ftol": 1e-14,
+      "raw_negative_multiplier_count": 0,
+      "raw_minimum_multiplier": 0.0,
+      "all_returned_multipliers_nonnegative": true,
+      "returned_multiplier_clipping": false,
+      "dual_feasible_multiplier_sign": true,
+      "dual_objective_is_rigorous_lower_bound": false,
+      "primal_minus_dual_is_rigorous_optimality_gap": false,
+      "floating_minimum_constructed_margin": 0.001953034834507844,
+      "floating_primal_objective": 0.03532383408126749,
+      "floating_dual_objective": 0.03532383953843973,
+      "floating_primal_minus_dual": -5.45717224187392e-09,
+      "floating_complementarity_max_abs": 5.038293822883964e-07,
+      "optimality_proved": false,
+      "radius_constraint": null,
+      "accept_margin": 0.0009765625,
+      "solve_margin": 0.001953125
+    },
+    "original_native_descriptive_metrics": {
+      "argmax_slots": [
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "correct_groups": 6,
+      "group_count": 6,
+      "target_probabilities": [
+        0.14323217060905627,
+        0.14322897752686584,
+        0.1432328283498137,
+        0.14325400101459412,
+        0.14321748989118235,
+        0.14334371999312134
+      ],
+      "mean_target_nll": 1.9431532784621293
+    },
+    "probability_threshold_required": false,
+    "radius_constraint": null,
+    "historical_groups": 6,
+    "unique_historical_examples": 3,
+    "holdout": false
+  },
+  "private_witness_file": "HEAD_MARGIN_INDEPENDENT_WITNESS.private.json",
+  "private_witness_sha256": "0a56143d69a11833dd9abe5ef56990c459d7cdd84e4f06123b8084dd7de458c7",
+  "frozen_evidence_unchanged": true,
+  "previous_small_radius_audit_sha256": "3fcbffbe37be4379905030179462de99df5fe34b8354cd16e9572ae73609ceb3",
+  "previous_small_radius_audit_total_flag_preserved_false": true,
+  "previous_small_radius_step_comparisons_preserved": "68/70 strict lower comparisons; two failures retained",
+  "previous_one_row_audit_sha256": "8b1e2363aa70eebacf24216ff891b324a90b2dad6a03e699e0fae64f03a755bb",
+  "previous_one_row_threshold_counts_preserved": "12 at least 9/10 and 12 below 9/10",
+  "optimizer_invocations": 0,
+  "model_forwards": 0,
+  "candidate_changes": 0,
+  "cost": {
+    "wall_seconds_after_import": 2.1325637359987013,
+    "process_cpu_seconds": 2.458344,
+    "peak_rss_kib": 39700
+  }
+}

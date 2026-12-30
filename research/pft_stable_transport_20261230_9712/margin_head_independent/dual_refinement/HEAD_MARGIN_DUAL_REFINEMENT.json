@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.head_margin.dual_refinement.v1",
+  "original_audit_sha256": "bdca032141daace367431f90d80f444ab104edf59e4a7f39cbd5d8c0f5310a08",
+  "original_private_witness_sha256": "0a56143d69a11833dd9abe5ef56990c459d7cdd84e4f06123b8084dd7de458c7",
+  "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+  "candidate_archive_sha256": "b58c5db1b1946eab8202874b612586b79eb64b77cd02dd4c112b6a4d4191678e",
+  "refinement_protocol_sha256": "785bd177cfd9c1bfafb6a3cabe96e62c0509b8c194edf445804ab288637cfbe8",
+  "refinement_source_sha256": "61cf9ab47783ce1826994f0aa316f8109f24827af947d84e6585331d3f6fb2b8",
+  "exact_arithmetic_source_sha256": "61a519f93b69006922326cb5b207a505da91503341b247414137238bf0a3743c",
+  "complete": true,
+  "created_after_original_results": true,
+  "controls": {
+    "passed": true,
+    "known_ray_maximum": true,
+    "negative_c_zero_ray": true,
+    "zero_q_and_unbounded_ray_controls": true,
+    "fractional_and_pivoted_linear_solve": true,
+    "exact_identity_kkt_optimum": true,
+    "missing_constraint_negative_control": true,
+    "negative_multiplier_kkt_control": true,
+    "singular_support_control": true
+  },
+  "original_raw_positive_support_size": 30,
+  "support_rule": "Exact original alpha_i > 0; no tolerance, search, or support changes.",
+  "records": [
+    {
+      "problem": "solve_margin",
+      "threshold": "1/512",
+      "original_stored_primal_feasible": false,
+      "analytic_ray": {
+        "unbounded": false,
+        "scale": {
+          "lower_decimal": "1.000000077244805247",
+          "upper_decimal": "1.000000077244805248",
+          "lower_binary64": 1.0000000772448052,
+          "upper_binary64": 1.0000000772448054,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_dual_lower_bound": {
+          "lower_decimal": "0.035323839538433425",
+          "upper_decimal": "0.035323839538433426",
+          "lower_binary64": 0.03532383953843342,
+          "upper_binary64": 0.035323839538433426,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "improvement_over_original_raw_bound": {
+          "lower_decimal": "0.000000000000000210",
+          "upper_decimal": "0.000000000000000211",
+          "lower_binary64": 2.1076883804512686e-16,
+          "upper_binary64": 2.1076883804512688e-16,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "original_raw_witness_unchanged": true,
+        "new_witness_is_nonnegative": true,
+        "stored_primal_upper_bound": null,
+        "valid_primal_dual_gap": null,
+        "gap_divided_by_stored_primal": null,
+        "stored_norm_over_optimum_norm_upper": null,
+        "enclosure_of_minimum_required_normalized_norm_lower_bound": {
+          "lower_decimal": "0.638175656923237486",
+          "upper_decimal": "0.638175656923237487",
+          "lower_binary64": 0.6381756569232374,
+          "upper_binary64": 0.6381756569232375,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        }
+      },
+      "original_support_kkt": {
+        "status": "solved_exactly",
+        "support_size": 30,
+        "support_changed": false,
+        "linear_equations_verified_exactly": true,
+        "all_multipliers_nonnegative": false,
+        "negative_multiplier_count": 11,
+        "all_36_primal_slacks_nonnegative": false,
+        "negative_primal_slack_count": 3,
+        "minimum_primal_slack": {
+          "lower_decimal": "-0.001365913446229286",
+          "upper_decimal": "-0.001365913446229285",
+          "lower_binary64": -0.0013659134462292858,
+          "upper_binary64": -0.0013659134462292856,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "complementarity_exact": true,
+        "continuous_minimum_norm_optimum_proved": false,
+        "continuous_optimum_objective": null,
+        "valid_dual_lower_bound": null,
+        "stored_candidate_feasible_for_this_threshold": false,
+        "stored_primal_minus_proved_optimum": null,
+        "stored_norm_over_proved_optimum_norm": null,
+        "model_weights_constructed_or_stored": false
+      }
+    },
+    {
+      "problem": "accept_margin",
+      "threshold": "1/1024",
+      "original_stored_primal_feasible": true,
+      "analytic_ray": {
+        "unbounded": false,
+        "scale": {
+          "lower_decimal": "0.572102154578827542",
+          "upper_decimal": "0.572102154578827543",
+          "lower_binary64": 0.5721021545788275,
+          "upper_binary64": 0.5721021545788276,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_dual_lower_bound": {
+          "lower_decimal": "0.011561521812823216",
+          "upper_decimal": "0.011561521812823217",
+          "lower_binary64": 0.011561521812823215,
+          "upper_binary64": 0.011561521812823217,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "improvement_over_original_raw_bound": {
+          "lower_decimal": "0.006467672722334354",
+          "upper_decimal": "0.006467672722334355",
+          "lower_binary64": 0.0064676727223343545,
+          "upper_binary64": 0.006467672722334355,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "original_raw_witness_unchanged": true,
+        "new_witness_is_nonnegative": true,
+        "stored_primal_upper_bound": {
+          "lower_decimal": "0.035323833869299562",
+          "upper_decimal": "0.035323833869299563",
+          "lower_binary64": 0.03532383386929956,
+          "upper_binary64": 0.03532383386929957,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "valid_primal_dual_gap": {
+          "lower_decimal": "0.023762312056476345",
+          "upper_decimal": "0.023762312056476346",
+          "lower_binary64": 0.023762312056476345,
+          "upper_binary64": 0.02376231205647635,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "gap_divided_by_stored_primal": {
+          "lower_decimal": "0.672699122762223820",
+          "upper_decimal": "0.672699122762223821",
+          "lower_binary64": 0.6726991227622238,
+          "upper_binary64": 0.6726991227622239,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "stored_norm_over_optimum_norm_upper": {
+          "lower_decimal": "1.747939575119807367",
+          "upper_decimal": "1.747939575119807368",
+          "lower_binary64": 1.7479395751198072,
+          "upper_binary64": 1.7479395751198075,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "enclosure_of_minimum_required_normalized_norm_lower_bound": {
+          "lower_decimal": "0.365101640123337739",
+          "upper_decimal": "0.365101640123337740",
+          "lower_binary64": 0.36510164012333773,
+          "upper_binary64": 0.3651016401233378,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        }
+      },
+      "original_support_kkt": {
+        "status": "solved_exactly",
+        "support_size": 30,
+        "support_changed": false,
+        "linear_equations_verified_exactly": true,
+        "all_multipliers_nonnegative": false,
+        "negative_multiplier_count": 11,
+        "all_36_primal_slacks_nonnegative": false,
+        "negative_primal_slack_count": 3,
+        "minimum_primal_slack": {
+          "lower_decimal": "-0.000687887704931455",
+          "upper_decimal": "-0.000687887704931454",
+          "lower_binary64": -0.000687887704931455,
+          "upper_binary64": -0.0006878877049314549,
+          "decimal_places": 18,
+          "outward_conversion_verified": true
+        },
+        "complementarity_exact": true,
+        "continuous_minimum_norm_optimum_proved": false,
+        "continuous_optimum_objective": null,
+        "valid_dual_lower_bound": null,
+        "stored_candidate_feasible_for_this_threshold": true,
+        "stored_primal_minus_proved_optimum": null,
+        "stored_norm_over_proved_optimum_norm": null,
+        "model_weights_constructed_or_stored": false
+      }
+    }
+  ],
+  "original_raw_audit_retained_unchanged": true,
+  "new_analytical_dual_witnesses": 2,
+  "fixed_support_exact_linear_solve_attempts": 2,
+  "new_numerical_optimizer_calls": 0,
+  "new_model_forwards": 0,
+  "candidate_changes": 0,
+  "new_model_weight_arrays_stored": 0,
+  "private_witness_file": "HEAD_MARGIN_DUAL_REFINEMENT.private.json",
+  "private_witness_sha256": "b466f32a41b51ac4275fd7c581e72d0ebaee4a6fb0bfe106b60052d1c539e61c",
+  "scope": "Continuous shared-head minimum-norm problem on the original captured-H3 dyadics. No new stored model candidate, native replay, changed body, or held-out inference.",
+  "cost": {
+    "wall_seconds_after_import": 3.426045072999841,
+    "process_cpu_seconds": 3.9116049999999998,
+    "peak_rss_kib": 38400
+  }
+}

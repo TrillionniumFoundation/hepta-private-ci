@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.head_margin.independent_source_review.v1",
+  "complete_source_read": true,
+  "real_inputs_read": false,
+  "actual_fit_or_native_executed": false,
+  "protocol_sha256": "6c10c21910373baa3f83136584d5a4b8db38c34f6cd7581871e9dbb2572dc1d4",
+  "original_manifest_sha256": "f83275425cf38e8ca09c90a7cbfe699a802795b09f0debe9c844a3b9e89d2ec6",
+  "reviewed_manifest_sha256": "6d0e129784636d080391dfecda1166ad54f5f66af78d9350d7f925389cd7d055",
+  "core_sha256": "9bd6308b034e4ef300aa807c67c8f92ab56bf0d4e268995b378839d0d80dbc97",
+  "original_runner_sha256": "7c16f2e1d8e8f09d2e6e8b26ee989d08a993ce2af7e08764ae63cc98de9bc7ea",
+  "reviewed_runner_sha256": "b5bf2de8b640a133e1e36f0f83c1977226d0765aec0d152f242faedb6f5fca23",
+  "all_ten_manifest_records_byte_matched": true,
+  "original_failure_reproduced_synthetic_only": "Nonfinite baseline metrics generated NaN and allow_nan=False rejected final result JSON.",
+  "v2_failure_path_correction": "summary_logits returns None for nonfinite input; baseline finite and acceptance flags remain false.",
+  "v2_numerical_core_protocol_native_graph_unchanged": true,
+  "v2_synthetic_tests": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reviewed_conditions": [
+    "Frozen 36 group/competitor constraints; solve margin 1/512 and acceptance margin 1/1024 remain distinct.",
+    "One normalized nonnegative-dual SLSQP call, frozen initial/scaling/options, returned multipliers and update not clipped.",
+    "Exact stored-feature margins and physical update computed from original/candidate F32 factors.",
+    "Source/input/array identity binding before and after execution, distinct construction seal before native.",
+    "Original per-group native LayerNorm/full body/LoRA/GELU/shared-head order; baseline byte binding and only A3 replacement.",
+    "Finite solver-failure candidate retained; native invalid result retains failure and cannot pass acceptance.",
+    "Floating objectives do not establish optimum; independent primal/dual bounds require their own exact feasibility checks.",
+    "Existing outputs are preserved; outer operator provides one bounded 120-second invocation per phase."
+  ],
+  "blocking_issues_remaining_identified": [],
+  "independent_bound_rule": "For each threshold separately, stored half squared norm is an upper bound only if exact stored margins meet that threshold. Raw alpha gives a lower bound only if every alpha is nonnegative. No silent clipping or candidate change.",
+  "previous_probability_and_68_of_70_audit_failures_unchanged": true
+}
