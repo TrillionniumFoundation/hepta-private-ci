@@ -1,3 +1,6 @@
+#[path = "lane_b_admission_cleanup.rs"]
+mod admission_cleanup;
+
 use std::collections::BTreeMap;
 
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;

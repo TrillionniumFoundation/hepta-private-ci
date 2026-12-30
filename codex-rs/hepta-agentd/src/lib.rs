@@ -41,6 +41,7 @@ mod lane_b_runtime;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
+mod objective_deadline;
 mod objective_input_replay;
 mod objective_runtime;
 mod plasticity_anchor_journal;

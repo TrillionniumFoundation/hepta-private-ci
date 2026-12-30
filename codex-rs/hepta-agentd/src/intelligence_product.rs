@@ -26,6 +26,13 @@ use codex_hepta_learning_ledger::OutcomeObservation;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_types::FixedQ32;
 
+#[path = "intelligence_deadline.rs"]
+mod deadline;
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
+pub(crate) use invocation_budget::AgentdInvocationStartV1;
+
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
