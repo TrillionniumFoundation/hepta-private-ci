@@ -1,0 +1,364 @@
+{
+  "bounds": {
+    "behavioral_upper": {
+      "circuit": 314,
+      "circuit_and_synchronized_pin": 347
+    },
+    "clock_three_axes": {
+      "coupled_lower": 81,
+      "coupled_upper": 154,
+      "joint_upper": 158,
+      "uncoupled_or_joint_lower": 83,
+      "uncoupled_upper": 151
+    },
+    "controls": {
+      "bits": 4,
+      "states": 13
+    },
+    "fast_alone_exact_bits": 26,
+    "fields": {
+      "bits": 33,
+      "echo_conditional_upper_bits": 19,
+      "reset_bits": 17,
+      "reset_conditional_bits": 3,
+      "reset_states": 104494,
+      "states": 6454204416
+    },
+    "nominal_separation_after_suffix": [
+      "8862938119652501095929/1180591620717411303424",
+      "239299329230617529590083/75557863725914323419136"
+    ],
+    "single_persistent_field_plus_coupled_lower": 114,
+    "single_persistent_field_plus_joint_clock_lower": 116,
+    "slow_alone_upper_bits": 27
+  },
+  "envelope": {
+    "correction_first_seen": {
+      "-3": 21,
+      "-2": 14,
+      "-1": 13,
+      "0": 1,
+      "1": 28,
+      "2": 347
+    },
+    "first_remainder_bit": {
+      "coupled_0": 13,
+      "coupled_1": 13,
+      "fast_0": 24,
+      "uncoupled_0": 13,
+      "uncoupled_1": 12
+    },
+    "reduced_prefix_checks": 729
+  },
+  "hia": {
+    "backend": "hia-direct-native-linux-x86_64",
+    "calls": 6133,
+    "overrides_two_blocks": 2,
+    "silent_turns_between_payloads": {
+      "1": {
+        "coupled": {
+          "train-bookpeople": "2"
+        },
+        "uncoupled": {
+          "train-bookpeople": "2"
+        }
+      },
+      "2": {
+        "coupled": {},
+        "uncoupled": {}
+      }
+    }
+  },
+  "synthetic_only": true,
+  "threshold": 2097152,
+  "witnesses": [
+    {
+      "arm": "uncoupled",
+      "circuit": {
+        "cut": {
+          "hotel-bookpeople": "2"
+        },
+        "full": {}
+      },
+      "cut": {
+        "owner": 1,
+        "scores": [
+          3719987,
+          3719988,
+          34751
+        ]
+      },
+      "dropped": "slow_hi",
+      "extended_before": [
+        [
+          20480,
+          984150,
+          1927340
+        ],
+        [
+          11321344,
+          34074384,
+          45506080
+        ],
+        [
+          8192,
+          708588,
+          1400792
+        ]
+      ],
+      "full": {
+        "owner": null,
+        "scores": [
+          3719988,
+          3719988,
+          34751
+        ]
+      },
+      "steps": 13,
+      "symbols": "102 020 100 010 020 010 020 020 010 020 010 000 100"
+    },
+    {
+      "arm": "uncoupled",
+      "circuit": {
+        "cut": {},
+        "full": {
+          "restaurant-bookpeople": "2"
+        }
+      },
+      "cut": {
+        "owner": null,
+        "scores": [
+          7554831,
+          7554831,
+          0
+        ]
+      },
+      "dropped": "slow_lo",
+      "extended_before": [
+        [
+          27994112,
+          49193301,
+          42398377
+        ],
+        [
+          266240,
+          3517425,
+          6502370
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "full": {
+        "owner": 0,
+        "scores": [
+          7554832,
+          7554831,
+          0
+        ]
+      },
+      "steps": 14,
+      "symbols": "120 200 200 100 100 200 020 200 000 200 200 100 200 020"
+    },
+    {
+      "arm": "coupled",
+      "circuit": {
+        "cut": {},
+        "full": {
+          "restaurant-bookpeople": "2"
+        }
+      },
+      "cut": {
+        "owner": null,
+        "scores": [
+          10983624,
+          10983624,
+          666358
+        ]
+      },
+      "dropped": "slow_hi",
+      "explicit": {
+        "cut": {},
+        "full": {
+          "restaurant-bookpeople": "2"
+        }
+      },
+      "extended_before": [
+        [
+          24433664,
+          51026016,
+          53184703
+        ],
+        [
+          17669120,
+          26490970,
+          17643698
+        ],
+        [
+          1050624,
+          5706997,
+          9312746
+        ]
+      ],
+      "full": {
+        "owner": 0,
+        "scores": [
+          10983625,
+          10983624,
+          666359
+        ]
+      },
+      "steps": 15,
+      "symbols": "112 210 210 120 210 020 200 120 200 112 200 200 200 120 120"
+    },
+    {
+      "arm": "coupled",
+      "circuit": {
+        "cut": {},
+        "full": {
+          "restaurant-bookpeople": "2"
+        }
+      },
+      "cut": {
+        "owner": null,
+        "scores": [
+          10983624,
+          10983624,
+          666359
+        ]
+      },
+      "dropped": "slow_lo",
+      "explicit": {
+        "cut": {},
+        "full": {
+          "restaurant-bookpeople": "2"
+        }
+      },
+      "extended_before": [
+        [
+          24433664,
+          51026016,
+          53184703
+        ],
+        [
+          17669120,
+          26490970,
+          17643698
+        ],
+        [
+          1050624,
+          5706997,
+          9312746
+        ]
+      ],
+      "full": {
+        "owner": 0,
+        "scores": [
+          10983625,
+          10983624,
+          666359
+        ]
+      },
+      "steps": 15,
+      "symbols": "112 210 210 120 210 020 200 120 200 112 200 200 200 120 120"
+    },
+    {
+      "arm": "uncoupled",
+      "circuit": {
+        "cut": {},
+        "full": {
+          "train-bookpeople": "2"
+        }
+      },
+      "cut": {
+        "owner": null,
+        "scores": [
+          1052,
+          0,
+          2097151
+        ]
+      },
+      "dropped": "fast",
+      "extended_before": [
+        [
+          2,
+          22446,
+          44888
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7342835,
+          15367906,
+          16050140
+        ]
+      ],
+      "full": {
+        "owner": 2,
+        "scores": [
+          1052,
+          0,
+          2097152
+        ]
+      },
+      "steps": 25,
+      "symbols": "201 001 000 002 002 002 000 001 002 000 000 001 000 000 000 000 000 000 000 000 001 001 001 000 000"
+    },
+    {
+      "arm": "coupled",
+      "circuit": {
+        "cut": {},
+        "full": {
+          "train-bookpeople": "2"
+        }
+      },
+      "cut": {
+        "owner": null,
+        "scores": [
+          2104,
+          0,
+          2097151
+        ]
+      },
+      "dropped": "fast",
+      "explicit": {
+        "cut": {},
+        "full": {
+          "train-bookpeople": "2"
+        }
+      },
+      "extended_before": [
+        [
+          2,
+          22446,
+          44888
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4729895,
+          16063095,
+          22666399
+        ]
+      ],
+      "full": {
+        "owner": 2,
+        "scores": [
+          2104,
+          0,
+          2097152
+        ]
+      },
+      "steps": 25,
+      "symbols": "201 001 001 002 001 002 001 001 001 001 000 001 002 000 000 000 000 000 000 001 002 001 000 000 000"
+    }
+  ]
+}
