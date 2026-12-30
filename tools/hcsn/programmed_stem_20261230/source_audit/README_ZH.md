@@ -1,0 +1,64 @@
+# 历史分支中的源代码、数值记录与新增研究
+
+**本轮选型保持输入条件化的双状态核。** 用其表示可衰减的事件状态，用有来源和代次的稀疏权重表示需要逐项更正的事实。单条事实更改会影响哪些答案，取决于实际寻址和路径依赖。局部写入的物理大小无法给出语义影响边界。没有全局最优性或通用能力结论。
+
+## 范围与独立核对
+
+[先前列出的分支](../history_audit/HEADS.tsv)固定了 264 个相关头。沿当时的 12 类入口扫描 [725 个不同树对象](../history_audit/CHILDREN.tsv)。本轮不再限制为文档。仍未覆盖未命名入口、入口的三个独立根文件、任意历史祖先或不可见仓库。与主线和早先文档有大量重叠，不能相加。
+
+- 首次通过 GitHub 逐树读取递归结果，按内容对象去重。另将相同树的原始内容取到一个空的 Git 对象库，逐项核对根树标识、递归项目数。第二条路径不检出文件，重新计算排序和分组。两份有序清单的每个字节相同。共 183,608 个树内项，162,733 次文件出现，46,476 个唯一 blob。[INDEX.json](INDEX.json) 给出三个清单的摘要。顺序按子树清单、树内 Git 路径和首个后缀归类。SIZE 文件只记录按对象 ID 排序后的预期大小和类号。
+- 另取原始文件对象，逐件核对声明类型、大小、Git 头加未压缩字节构成的 ID，再记 SHA-256。只对无 NUL 的严格 UTF-8 文件搜索 22 类主题。不运行这些代码，不解包文档中的二进制，不用关键词替代方法评估。完整对象校验和原始 TSV 只保留在复核环境，发布可重建的程序与整表摘要。
+- [源代码类](SOURCE.json) 10,500 个，79,394,207 字节。[文档和数据类](DATA.json) 25,288 个，539,126,722 字节。两类全部可读。未归入两类的 10,688 个、4,190,081,937 字节另计，须有相应实际字节记录才视为已核验。
+- 第一次用 Git 批量查询缺失树时超时。改为每组最多 100 个树直接请求，再作独立比对。改动不涉及清单或主题词。
+
+| 命中项，可重叠 | 代码 | 文档与数据 |
+|---|---:|---:|
+| 任一关键词组 | 7,877 | 18,247 |
+| 直接改写、闭式等 | 350 | 1,230 |
+| HIA 或定点等 | 1,498 | 2,854 |
+| θ 记忆或正谱 | 30 | 145 |
+| 参数场 | 125 | 355 |
+| 指定运行时接口标识 | 129 | 91 |
+| 改写、θ、参数场、神经元或细胞、RSI 五组同时出现 | 1 | 8 |
+| 运行时标识和手填或无梯度标记 | 0 | 4 |
+
+## 交叉检查为什么改变验收方法
+
+唯一五类同现的代码为 renewal_organ_20261229/history_text.py，本身是材料清点程序。四项接口与手填同现的材料包括同一 [RR-SNN V4 报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c440d2baff9c2befaef3ea96148b77f2ae3582b6/research/rrsnn_v4/REPORT.zh-CN.md)和[模板](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c440d2baff9c2befaef3ea96148b77f2ae3582b6/research/rrsnn_v4/REPORT_TEMPLATE.zh-CN.md)。该项目完成检查点和正式评估，但报告明确拒绝该候选晋级。另两项为[规范](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f96ac595e14585f6d0046560e5a5497211817065/research/hcsn_rsi_stem_20261227/audit/main_74e9f8c_followup/docs/learning/NEURAL_BIOMIMICRY_SPEC.md)及[构造产物准入说明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4f815fbb1a42f8bed6eb1bc82367b23e43ef0ad0/research/hcsn_stem_field_20261229/DIRECT_CONSTRUCTION_ADMISSION_ZH.md)。后者区分普通后继不能换共享基座、未变部分可以克隆，以及后续单独完成的冷加载。因此后继实验必须确认真实参数所有者和使用方，不能从命中数推断端到端实现。
+
+[架构专项审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4f815fbb1a42f8bed6eb1bc82367b23e43ef0ad0/research/hcsn_stem_field_20261229/ARCHITECTURE_AUDIT_ZH.md)把事件骨干、低预算策略、已知动力学控制和首达分布区分开。[证据汇总](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9aa6cccb65760ae3d9260a7a61d0a7549063c3fd/research/hcsn_evidence_20261228/PROGRESS_ZH.md)在四路选择推荐小型双时钟，对需要完整头部和首层改写的场合采用小档全宽模型。[两态设计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fa872689f89d696e7b8da4b7a3a2803a63984a36/tools/hcsn/renewal_organ_20261229/ARCHITECTURE_ZH.md)与[θ 的正谱界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fa872689f89d696e7b8da4b7a3a2803a63984a36/tools/hcsn/renewal_organ_20261229/THEORY_ZH.md)分别约束事件和低通回放。两种方法均不能凭衰减状态保证任意久远记录的精确复原。当前据此将长期事实存为可冲突、可撤回的有类型行，短期读出另由时钟更新。
+
+## 本日增量
+
+[两次读取](BRANCHES.tsv)从 2026-12-30 17:18:37 UTC 到 18:50:00 UTC。逐个比较 265 个含 HCSN 的分支头，变化四个，排除本实验分支的自增量。对其余三个沿不同子树递归比较，未接受 GitHub 截断的目录页。共 536 个变化路径，无删除，79 个 Markdown 和 457 个其他文本。首遍按 GitHub 对象标识和 UTF-8 文本计 6,457,068 字节。按目标对象去重后，[第二条路径](MOVES.json)核对 535 个不同 blob，6,455,934 字节。增量原始输入不并入前述 725 个子树的计数。以下是对外部提交的审阅，单独说明实际复跑。
+
+| 范围 | 原头 → 新头 | 新增 | 更改 | 读取字节 |
+|---|---|---:|---:|---:|
+| 移动端 | 3c6601d57 → 67fb8de31 | 55 | 15 | 1,743,353 |
+| 语义基座 | ef178f919 → bc3e1dfd8 | 236 | 2 | 2,054,041 |
+| 时序器官 | 97b046b48 → 1602f81f4 | 226 | 2 | 2,659,674 |
+
+- [017 构建说明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67fb8de3137f1a30db3263fd12be750036d8225f/tools/hcsn/mobile_razr_20261227/BUILD_017.md)要求冻结 016 JAR，编译五个家族并复用其余字节。不能从 Java 源文件数推断已经可以独立构建或已经安装。
+- [四语意图](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bc3e1dfd8f0a6e769f32ffa89d62ead19ee01909/tools/hcsn/grounded_stem_20261230/MASSIVE_RESULTS_ZH.md)同时正确 777/2,974，一致非空的 887 组里 110 组同时错。[同任务保留](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bc3e1dfd8f0a6e769f32ffa89d62ead19ee01909/tools/hcsn/grounded_stem_20261230/ROLE_INTENT_RESULTS_ZH.md)显示 BANKING77 限定四类从 126 到 128，分母 160，CLINC 却从 1,842 到 1,719，分母 3,000。[操作系数改写](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bc3e1dfd8f0a6e769f32ffa89d62ead19ee01909/tools/hcsn/grounded_stem_20261230/BIND_RESULTS_ZH.md)实际改变 48 个数值，另 51 类出现 30 个额外错分。因此不把投票的一致性、物理回读成功、跨来源其中一组提升视作发布门。
+- [第六组语音](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/results/filmsixth/SIXTH_RESULTS_ZH.md)联合正确 690 到 692，改对 4、改错 2，分母 768。集合正确 681 到 682。块置换双侧尾概率分别为 0.6875 和 1。[五代读头](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/VOICE_NATIVE_ZH.md)有 49×375 的 F32 关系矩阵，还需要原声学权重、主体定位与图，不能把这一小块当作完整语音模型。
+- [编译恢复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1602f81f481a6ffb55f9b751929f290f7c4794a5/tools/hcsn/renewal_organ_20261229/results/hiarestore/HIA_RESTORE_ZH.md)给出 75 个依赖的范围。已利用这份清单在[独立的动作程序](../action_native/README_ZH.md)上编译、链接、比较原生调用。该复跑不包含外部语音、设备及意图模型。
+
+## 核对方式
+
+在本目录使用空的临时对象库，Linux 上的 Git、Python 3.12。需要访问固定公开 Git 对象。耗时和空间主要取决于要读的组。脚本拒绝大小变化、重复输入和覆盖不同结果。下列示例使用 Bash。DELTA.tsv 的末列是来源分支编号，首三组的末列是后缀类。增量去重采用最后一个分支的编号，不影响内容核对。
+
+~~~sh
+set -euo pipefail
+w=$(mktemp -d)
+python3 -B index.py "$w/tree.git" "$w/lists" | cmp - INDEX.json
+git init -q --bare "$w/blob.git"
+mkdir "$w/derived"
+for g in SOURCE DATA; do
+  python3 -B packs.py "$w/blob.git" "$w/lists/$g.tsv"
+  python3 -B scan.py "$w/blob.git" "$w/derived/$g" "$w/lists/$g.tsv"
+  cmp "$w/derived/$g.json" "$g.json"
+done
+python3 -B packs.py "$w/blob.git" DELTA.tsv
+python3 -B scan.py "$w/blob.git" "$w/derived/MOVES" DELTA.tsv
+cmp "$w/derived/MOVES.json" MOVES.json
+~~~
