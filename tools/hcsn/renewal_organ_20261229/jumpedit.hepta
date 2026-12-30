@@ -1,0 +1,86 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_jump_edit
+fn jumpedit(src:readbuf,price:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,price:readbuf,dst:mutbuf)
+  nx:usize = buffer.len(src)
+  nw:usize = buffer.len(price)
+  ny:usize = buffer.len(dst)
+  span:usize = const() {"value":16}
+  lim:usize = const() {"value":65536}
+  z:usize = const() {"value":0}
+  enough:bool = compare.gt(nx,z)
+  cap:bool = compare.le(nx,lim)
+  rem:usize = int.rem.checked(nx,span)
+  rows:bool = compare.eq(rem,z)
+  weights:bool = compare.eq(nw,span)
+  same:bool = compare.eq(nx,ny)
+  aa:bool = bool.and(cap,enough)
+  ab:bool = bool.and(rows,weights)
+  ac:bool = bool.and(aa,ab)
+  size_ok:bool = bool.and(same,ac)
+  branch size_ok read(src,price,dst,z) bad()
+block read(s:readbuf,w:readbuf,o:mutbuf,i:usize)
+  eight:usize = const() {"value":8}
+  fee:u64 = buffer.load.u64.le(w,i)
+  ticks:u64 = buffer.load.u64.le(w,eight)
+  maxfee:u64 = const() {"value":2097152}
+  mint:u64 = const() {"value":2}
+  maxt:u64 = const() {"value":65536}
+  ca:bool = compare.le(fee,maxfee)
+  cb:bool = compare.ge(ticks,mint)
+  cc:bool = compare.le(ticks,maxt)
+  cd:bool = bool.and(ca,cb)
+  good:bool = bool.and(cc,cd)
+  branch good setup(s,o,i,fee,ticks) bad()
+block setup(x:readbuf,y:mutbuf,j:usize,c:u64,n:u64)
+  unit:u64 = const() {"value":134217728}
+  units:u64 = int.mul.checked(n,unit)
+  cost:u64 = int.mul.checked(c,unit)
+  half:u64 = const() {"value":2}
+  mid:u64 = int.div.checked(units,half)
+  jump loop(x,y,j,cost,units,mid)
+block loop(a:readbuf,b:mutbuf,k:usize,r:u64,d:u64,h:u64)
+  stride:usize = const() {"value":8}
+  p:usize = int.add.checked(k,stride)
+  left:u64 = buffer.load.u64.le(a,k)
+  right:u64 = buffer.load.u64.le(a,p)
+  scale:u64 = const() {"value":16777216}
+  valid1:bool = compare.le(left,scale)
+  valid2:bool = compare.le(right,scale)
+  safe:bool = bool.and(valid1,valid2)
+  branch safe solve(a,b,k,p,r,d,h,left,right) bad()
+block solve(buf:readbuf,out:mutbuf,k1:usize,p1:usize,r1:u64,d1:u64,h1:u64,v:u64,u:u64)
+  den:u64 = const() {"value":134217728}
+  q:u64 = const() {"value":16777216}
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  positive:bool = compare.gt(v,u)
+  low:u64 = select(positive,u,v)
+  drop:u64 = int.sub.checked(v,low)
+  gross:u64 = int.mul.checked(drop,den)
+  sq:u64 = int.mul.checked(drop,drop)
+  risk:u64 = int.mul.checked(sq,two)
+  bill:u64 = int.add.checked(r1,risk)
+  take:bool = compare.gt(gross,bill)
+  high:u64 = select(take,gross,bill)
+  saving:u64 = int.sub.checked(high,bill)
+  choice:u64 = select(take,one,zero)
+  disc:u64 = int.mul.checked(q,v)
+  force:u64 = int.add.checked(disc,saving)
+  rounded:u64 = int.add.checked(force,h1)
+  delta:u64 = int.div.checked(rounded,d1)
+  updated:u64 = int.sub.checked(v,delta)
+  _ = buffer.store.u64.le(out,k1,updated)
+  _ = buffer.store.u64.le(out,p1,choice)
+  advance:usize = const() {"value":8}
+  after:usize = int.add.checked(p1,advance)
+  end:usize = buffer.len(buf)
+  more:bool = compare.lt(after,end)
+  branch more loop(buf,out,after,r1,d1,h1) done()
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block done()
+  accept:u32 = const() {"value":0}
+  ret(accept)
+end
