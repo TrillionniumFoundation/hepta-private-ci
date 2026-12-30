@@ -52,6 +52,10 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_canonical_input.rs"]
+mod canonical_input;
+pub use canonical_input::AgentdCanonicalObjectiveMaterialV1;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -356,7 +360,19 @@ impl ObjectiveRuntimeHost {
 
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
-                match agentd.start_canonical_intelligence(&record).await? {
+                let material = AgentdCanonicalObjectiveMaterialV1::new(
+                    &request.body,
+                    &source,
+                    &self.profile,
+                    &context,
+                    &published,
+                    &record,
+                    agentd.prompt_pipeline_owner(),
+                );
+                match agentd
+                    .start_canonical_intelligence(&record, &material)
+                    .await?
+                {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process

@@ -3,6 +3,8 @@
 use super::*;
 #[path = "cell_sequence_bridge_tests.rs"]
 mod cell_bridge;
+#[path = "sequence_reader_readout_host_tests.rs"]
+mod source_readout;
 use crate::NeuronFeatureAcquisitionFenceErrorV2;
 use crate::SequenceReaderHostErrorV2;
 use crate::SequenceReaderHostOutcomeV2;

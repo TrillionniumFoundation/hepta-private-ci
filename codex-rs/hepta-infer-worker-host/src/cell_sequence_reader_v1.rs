@@ -11,6 +11,7 @@ use codex_hepta_neuron::CellEncodedInputV1;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellPreparedDispatchV1;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 use super::SequenceProviderErrorV1;
 use super::SequenceReaderBackend;
@@ -121,6 +122,16 @@ impl<'a> CellSequenceReaderV1<'a> {
     }
     pub fn output_width(&self) -> usize {
         self.readout.width
+    }
+
+    /// A source-bound invocation of the declared scalar-axis model. This is a
+    /// feature proposal, not a Cell operation, checkpoint or admission receipt.
+    /// The original immutable source-use digest remains the request input.
+    pub fn source_request(&self, request_id: StableId) -> NeuronFeatureRequestV1 {
+        let mut request = self.provider.request(request_id);
+        request.head_digest = self.head_digest;
+        request.expected_output_width = self.readout.width;
+        request
     }
 
     pub(crate) fn validate_prepared(

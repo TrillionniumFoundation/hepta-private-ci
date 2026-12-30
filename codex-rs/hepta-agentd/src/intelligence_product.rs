@@ -39,6 +39,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
+#[cfg(test)]
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -97,6 +98,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -627,6 +629,12 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
 }
 
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+use invocation_budget::AgentdInvocationBudgetV1;
+#[path = "intelligence_deadline.rs"]
+mod deadline;
+
 #[path = "intelligence_product_runner.rs"]
 mod runner;
 
@@ -736,7 +744,7 @@ impl StdError for AgentdIntelligenceLedgerError {}
 
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
-mod tests;
+pub(crate) mod tests;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

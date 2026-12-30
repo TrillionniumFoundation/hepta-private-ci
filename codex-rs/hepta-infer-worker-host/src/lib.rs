@@ -10,6 +10,10 @@
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
 
+mod agentd_sequence_provider_v1;
+pub use agentd_sequence_provider_v1::AgentdSequenceReadoutBindingV1;
+pub use agentd_sequence_provider_v1::AgentdSequenceReadoutProviderV1;
+
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 

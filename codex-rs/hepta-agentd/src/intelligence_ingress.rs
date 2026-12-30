@@ -55,7 +55,9 @@ pub struct AgentdIntelligenceInvocationV1 {
 }
 
 impl AgentdIntelligenceInvocationV1 {
-    pub(crate) fn validate(
+    /// Read-only structural binding check for an upper host composition. This
+    /// does not admit a run, verify all owner currentness or grant FinalUse.
+    pub fn validate(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
@@ -131,4 +133,16 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// The ordinary signed ingress supplies the exact host-admitted objective.
+    /// Returned inputs are checked by Agentd even when this method is overridden.
+    /// Other owner state, independent evaluation and FinalUse remain separate.
+    fn build_published(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        _objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, record)
+    }
 }

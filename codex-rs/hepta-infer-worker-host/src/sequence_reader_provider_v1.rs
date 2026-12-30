@@ -157,6 +157,9 @@ impl SequenceReaderProviderV1 {
     pub fn artifact_digest(&self) -> Digest32 {
         self.artifact.artifact_digest()
     }
+    pub(crate) fn sequence(&self) -> &ImmutableFeatureSequenceV3 {
+        &self.sequence
+    }
     pub fn source_binding(&self) -> Digest32 {
         self.source_binding
     }

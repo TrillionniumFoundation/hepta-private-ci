@@ -369,13 +369,13 @@ fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], front
     }
 }
 
-struct Fixture {
-    request: CanonicalIntelligenceRunRequestV1,
-    inputs: AgentdIntelligenceOwnerInputsV1,
+pub(crate) struct Fixture {
+    pub(crate) request: CanonicalIntelligenceRunRequestV1,
+    pub(crate) inputs: AgentdIntelligenceOwnerInputsV1,
     owners: Vec<OwnerBindingV1>,
 }
 
-fn fixture() -> Fixture {
+pub(crate) fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
 
@@ -1057,6 +1057,9 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         1,
         RunStartObjectiveDispositionV1::Compiled,
     );
+    let now_ms = wall_clock_ms().expect("clock");
+    record.admission.deadline_unix_micros = (now_ms + 30_000) * 1_000;
+    record.authentication.expires_at_ms = now_ms + 20_000;
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = running;

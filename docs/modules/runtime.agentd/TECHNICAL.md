@@ -394,6 +394,38 @@ The default `runtime.rs` path registers long-lived components through the existi
 
 The configured product profile now routes authenticated `ObjectiveStart` through the canonical runner and a host-owned invocation provider, then freezes the exact prepared envelope into the existing Agentd run/context lifecycle. Bare/compatibility profiles do not install that provider, do not advertise `intelligence.canonical_v1`, and compatibility `RunStart` is never counted as canonical execution. Real provider dispatch, durable product Decision/Outcome recovery and target-host qualification remain separate boundaries.
 
+### Published Objective material and a bounded Q24 composition
+
+The ordinary product path now passes the published Objective envelope, profile,
+context and original source bytes to the existing
+`AgentdIntelligenceInvocationProviderV1::build_published` seam. The material is
+bound to the admitted RunStart identity; source mismatch and another run are
+rejected. The Prompt snapshot is read through the existing Agentd-owned registry,
+with the current generation/scope binding, instead of constructing another owner.
+The bounded blocking invocation holds its original permit until the provider
+actually returns; a deadline or cancellation response does not imply that a
+blocking worker has stopped. Deadline propagation after Ready through all
+policy/admit/context/cleanup stages remains a separate limitation.
+
+`codex-hepta-infer-worker-host::AgentdSequenceReadoutProviderV1` is an explicit
+upper-host composition for one signed body and an already selected Q24 source.
+It invokes the original CPU readout, control owner, FinalUse worker and journals
+before asking the existing delegate for other owner inputs. It validates the
+returned Objective, numerical receipt, exact drive/prediction and sparse state
+binding before returning an invocation to the normal canonical runner.
+
+The external regression
+`codex-rs/hepta-agentd/tests/objective_sequence_provider.rs` uses public
+`AgentdConfig`, the normal daemon and authenticated Objective control socket.
+Its isolated Linux children exercise a real numerical success and context
+attachment, cross-run rejection, and substituted drive/state/Objective rejection.
+It explicitly selects the development Intuition profile and test signing and
+other-owner fixtures. A non-test complete input delegate, production source
+admission and issuer provisioning, full daemon/provider crash recovery, Cell
+checkpoint adoption, Outcome/learning benefit and settlement remain separate
+open boundaries. This is not a default provider installation, text encoder or
+production qualification.
+
 ## 17. Source implementation receipt
 
 This receipt records repository source bindings for the current documentation candidate. It is navigation evidence only; it does not claim product composition, deployment, or external effect authority.

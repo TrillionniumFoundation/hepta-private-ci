@@ -311,6 +311,41 @@ Consumed readiness protocols:
 
 Ordinary authorized coding identifies the Git baseline, relevant contracts, owned paths, mandatory fixtures, deterministic fallback and rollback. A runtime coordinator admitting an envelope still verifies its current `CanonicalSourceReceiptV1`, frozen contract/readiness digest, expiry and zero authority delta; manually issuing an envelope is not a separate permission gate for ordinary repository work. This overlay does not change activation, acceptance, selection, promotion or release.
 
+### Source-bound declared readout through the ordinary Agentd seam
+
+`SequenceReaderHostV2::run_existing_readout` reuses the original
+`CellSequenceReadoutV1` scalar-axis model and its zero prediction channel. The
+profile, output width and axis are frozen before issuance; the original worker
+computes and records the full-width numerical receipt. No scalar receipt is
+relabelled by the Agentd adapter.
+
+The host retains the existing Assigned request/reservation/assignment checks,
+independent FinalUse acquisition, current revocation checks, attempt file and
+control/worker WALs. `recover_existing_readout` reconstructs the same plan and
+reads both original journals; missing or uncertain facts are reconciliation
+cases, not permission to acquire or compute again. The readout creates no Cell
+pending step or Cell checkpoint. Its no-op `before_compute` callback omits only
+the Cell-specific dispatch-clock sampling performed by `cell_sequence_bridge_v1`;
+original sequence expiry and feature/authority checks remain in their owners.
+Source-frontier admission and a current Cell/Circuit lease are still external
+owner obligations; digest equality alone is not that admission.
+
+`AgentdSequenceReadoutProviderV1` requires the original Reader, qualified local
+runtime/head, original host/control, stable attempt file, existing executor and
+other-owner delegate. Source bytes use the bounded
+`hepta.agentd.source.q24.v1` shape (rows, width, Q24 values, mask, coordinates and
+expiry); they must match the original immutable sequence and published Objective.
+The provider binds one exact signed body/run and checks the complete returned
+neural/Objective state. It supplies no default issuer, reservation, source
+selection, text encoding or successful other-owner input.
+
+The readout and ordinary-entry regressions use real CPU arithmetic and original
+WALs, with explicit test signing and development-profile inputs. They establish
+the limited development composition, not a non-test complete delegate,
+production source/issuer provisioning, persistent Cell adoption, learned benefit
+or economic settlement. Source changes also require the normal runtime/head
+qualification path; existing deployed selections are not silently reused.
+
 ## 17. Source implementation receipt
 
 The bootstrap source-location obligation for `inference.worker` is implemented by work package `INFER-V4-T4` in:
