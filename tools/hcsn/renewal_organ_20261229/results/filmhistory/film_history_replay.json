@@ -1,0 +1,322 @@
+{
+ "exact_no_side_effect": {
+  "all_keys": {
+   "by_level": [
+    54,
+    41,
+    3
+   ],
+   "contrary": 0,
+   "deletions": 5960,
+   "disabled_activations": 0,
+   "empty_slots": 0,
+   "old_lost": 0,
+   "protected": 3672,
+   "restored": 98,
+   "targets": 131,
+   "unintended_eligible": 0
+  },
+  "eligible_keys": {
+   "by_level": [
+    54,
+    41,
+    2
+   ],
+   "contrary": 0,
+   "deletions": 5960,
+   "disabled_activations": 1,
+   "empty_slots": 0,
+   "old_lost": 0,
+   "protected": 3672,
+   "restored": 97,
+   "targets": 129,
+   "unintended_eligible": 0
+  }
+ },
+ "features": {
+  "disabled_role_events": 24682,
+  "disabled_roles": 3,
+  "empty_real_keys": 0,
+  "empty_synthetic_tested": true,
+  "total_keys": 3956
+ },
+ "inputs": [
+  "41643e0114149558471051a779642554143ad2d6e2280b48e18e415c33b95642",
+  "1eaa757b1606030b1d9fb5e5f6ae642292c3e75fff83a5a397373b0c292bfee1"
+ ],
+ "overlap_train_variants": [
+  {
+   "active": 3033,
+   "excluded": 0,
+   "keys": 3274,
+   "removed": 4743,
+   "strict_restorable": 82,
+   "targets": 110,
+   "training_rows": 266786
+  },
+  {
+   "active": 3034,
+   "excluded": 1,
+   "keys": 3276,
+   "removed": 5340,
+   "strict_restorable": 80,
+   "targets": 109,
+   "training_rows": 268218
+  },
+  {
+   "active": 3041,
+   "excluded": 2,
+   "keys": 3291,
+   "removed": 4823,
+   "strict_restorable": 84,
+   "targets": 108,
+   "training_rows": 265615
+  },
+  {
+   "active": 3028,
+   "excluded": 3,
+   "keys": 3271,
+   "removed": 4890,
+   "strict_restorable": 86,
+   "targets": 113,
+   "training_rows": 267613
+  },
+  {
+   "active": 2949,
+   "excluded": 4,
+   "keys": 3163,
+   "removed": 4330,
+   "strict_restorable": 73,
+   "targets": 102,
+   "training_rows": 248896
+  }
+ ],
+ "stack": {
+  "bits_given_per_key_lengths_at_final": 51348,
+  "pops": 987846,
+  "pushes": 987846,
+  "restored_during_rewind": 131,
+  "rolled_back": true
+ },
+ "stages": [
+  {
+   "prefix": 41160,
+   "prior_valid": 3494,
+   "removed": 0,
+   "strict_restorable": 0,
+   "targets": 1
+  },
+  {
+   "prefix": 82320,
+   "prior_valid": 3562,
+   "removed": 0,
+   "strict_restorable": 0,
+   "targets": 0
+  },
+  {
+   "prefix": 164641,
+   "prior_valid": 3616,
+   "removed": 0,
+   "strict_restorable": 0,
+   "targets": 0
+  }
+ ],
+ "whole_records": {
+  "active": 3672,
+  "all_mandatory": {
+   "by_level": [
+    44,
+    43,
+    29
+   ],
+   "contrary": 0,
+   "deletions": 31095,
+   "empty_slots": 310,
+   "old_lost": 283,
+   "other_activated": 15,
+   "restored": 116
+  },
+  "invalid_if_all": 298,
+  "levels": {
+   "0": {
+    "conflict": 103,
+    "former": 54,
+    "keys": 2087,
+    "protected": 1965
+   },
+   "1": {
+    "conflict": 92,
+    "former": 48,
+    "keys": 1656,
+    "protected": 1549
+   },
+   "2": {
+    "conflict": 55,
+    "former": 29,
+    "keys": 213,
+    "protected": 158
+   }
+  },
+  "lines": 329282,
+  "prior_targets": 131,
+  "protected": {
+   "by_level": [
+    54,
+    41,
+    3
+   ],
+   "contrary": 0,
+   "deletions": 5694,
+   "empty_slots": 0,
+   "old_lost": 0,
+   "other_activated": 4,
+   "restored": 98
+  },
+  "unrestricted": {
+   "by_level": [
+    54,
+    46,
+    26
+   ],
+   "contrary": 0,
+   "deletions": 24467,
+   "empty_slots": 143,
+   "old_lost": 143,
+   "other_activated": 12,
+   "restored": 126
+  }
+ },
+ "windows": [
+  {
+   "bits": 10,
+   "classes": 785,
+   "clock": "key",
+   "snapshots": [
+    {
+     "active": 3497,
+     "full_active_now_off": 0,
+     "recovered": 3,
+     "rows": 41160,
+     "states_nonzero": 3828
+    },
+    {
+     "active": 3565,
+     "full_active_now_off": 0,
+     "recovered": 3,
+     "rows": 82320,
+     "states_nonzero": 3881
+    },
+    {
+     "active": 3621,
+     "full_active_now_off": 0,
+     "recovered": 5,
+     "rows": 164641,
+     "states_nonzero": 3930
+    },
+    {
+     "active": 3676,
+     "full_active_now_off": 0,
+     "recovered": 4,
+     "rows": 329282,
+     "states_nonzero": 3956
+    }
+   ],
+   "summary": {
+    "already_valid_before_arrival": 482,
+    "resolved_since_previous_key_update": 482,
+    "updates": 987846,
+    "valid_after": 738917,
+    "valid_despite_full_conflict": 4474
+   },
+   "width": 16
+  },
+  {
+   "bits": 22,
+   "classes": 2239105,
+   "clock": "global",
+   "snapshots": [
+    {
+     "active": 19,
+     "full_active_now_off": 3482,
+     "recovered": 7,
+     "rows": 41160,
+     "states_nonzero": 159
+    },
+    {
+     "active": 6,
+     "full_active_now_off": 3557,
+     "recovered": 1,
+     "rows": 82320,
+     "states_nonzero": 155
+    },
+    {
+     "active": 10,
+     "full_active_now_off": 3608,
+     "recovered": 2,
+     "rows": 164641,
+     "states_nonzero": 165
+    },
+    {
+     "active": 10,
+     "full_active_now_off": 3664,
+     "recovered": 2,
+     "rows": 329282,
+     "states_nonzero": 159
+    }
+   ],
+   "summary": {
+    "already_valid_before_arrival": 1675,
+    "arrival_completed_support": 4084,
+    "resolved_since_previous_key_update": 5759,
+    "updates": 987846,
+    "valid_after": 114464,
+    "valid_despite_full_conflict": 34184
+   },
+   "width": 64
+  },
+  {
+   "bits": 40,
+   "classes": 561619968001,
+   "clock": "global",
+   "snapshots": [
+    {
+     "active": 1698,
+     "full_active_now_off": 1828,
+     "recovered": 32,
+     "rows": 41160,
+     "states_nonzero": 2872
+    },
+    {
+     "active": 1731,
+     "full_active_now_off": 1859,
+     "recovered": 28,
+     "rows": 82320,
+     "states_nonzero": 2851
+    },
+    {
+     "active": 1717,
+     "full_active_now_off": 1946,
+     "recovered": 47,
+     "rows": 164641,
+     "states_nonzero": 2811
+    },
+    {
+     "active": 1672,
+     "full_active_now_off": 2032,
+     "recovered": 32,
+     "rows": 329282,
+     "states_nonzero": 2793
+    }
+   ],
+   "summary": {
+    "already_valid_before_arrival": 1515,
+    "arrival_completed_support": 1131,
+    "resolved_since_previous_key_update": 2646,
+    "updates": 987846,
+    "valid_after": 673996,
+    "valid_despite_full_conflict": 11673
+   },
+   "width": 4096
+  }
+ ]
+}
