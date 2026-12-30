@@ -1,0 +1,564 @@
+﻿2026-12-30T22:26:51.7480552Z Current runner version: '2.338.2'
+2026-12-30T22:26:51.7504849Z ##[group]Runner Image Provisioner
+2026-12-30T22:26:51.7505658Z Hosted Compute Agent
+2026-12-30T22:26:51.7506209Z Version: 20261111.635
+2026-12-30T22:26:51.7506734Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-30T22:26:51.7507421Z Build Date: 2026-11-11T01:49:01Z
+2026-12-30T22:26:51.7507989Z Worker ID: {4c8876d9-30e0-49ca-a529-e2afddd14f1d}
+2026-12-30T22:26:51.7509022Z Region: westus2
+2026-12-30T22:26:51.7509562Z Cloud: Azure
+2026-12-30T22:26:51.7510043Z ##[endgroup]
+2026-12-30T22:26:51.7511749Z ##[group]Operating System
+2026-12-30T22:26:51.7512282Z Ubuntu
+2026-12-30T22:26:51.7512818Z 24.04.5
+2026-12-30T22:26:51.7513267Z LTS
+2026-12-30T22:26:51.7513706Z ##[endgroup]
+2026-12-30T22:26:51.7514230Z ##[group]Runner Image
+2026-12-30T22:26:51.7514734Z Image: ubuntu-24.04
+2026-12-30T22:26:51.7515193Z Version: 20261129.29.1
+2026-12-30T22:26:51.7516415Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-30T22:26:51.7517820Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-30T22:26:51.7518658Z ##[endgroup]
+2026-12-30T22:26:51.7519724Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T22:26:51.7521898Z Contents: read
+2026-12-30T22:26:51.7522497Z Metadata: read
+2026-12-30T22:26:51.7522990Z ##[endgroup]
+2026-12-30T22:26:51.7524993Z Secret source: Actions
+2026-12-30T22:26:51.7525837Z Cache mode: write
+2026-12-30T22:26:51.7526441Z Prepare workflow directory
+2026-12-30T22:26:51.7848494Z Prepare all required actions
+2026-12-30T22:26:51.7898992Z Getting action download info
+2026-12-30T22:26:52.2031128Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-30T22:26:52.3262031Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-30T22:26:52.5101275Z Complete job name: qualify
+2026-12-30T22:26:52.5593144Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-30T22:26:52.5593683Z with:
+2026-12-30T22:26:52.5593962Z   ref: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:26:52.5594315Z   persist-credentials: false
+2026-12-30T22:26:52.5594604Z   fetch-depth: 1
+2026-12-30T22:26:52.5595166Z   sparse-checkout: research/ndu_portfolio_continuation_20261229
+research/decentralized_cell_continual_20261229_b949/diagnostics
+2026-12-30T22:26:52.5595830Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-30T22:26:52.5598122Z   token: ***
+2026-12-30T22:26:52.5598367Z   ssh-strict: true
+2026-12-30T22:26:52.5598617Z   ssh-user: git
+2026-12-30T22:26:52.5598867Z   clean: true
+2026-12-30T22:26:52.5599131Z   sparse-checkout-cone-mode: true
+2026-12-30T22:26:52.5599439Z   fetch-tags: false
+2026-12-30T22:26:52.5599692Z   show-progress: true
+2026-12-30T22:26:52.5599951Z   lfs: false
+2026-12-30T22:26:52.5600194Z   submodules: false
+2026-12-30T22:26:52.5600669Z   set-safe-directory: true
+2026-12-30T22:26:52.5601033Z env:
+2026-12-30T22:26:52.5601276Z   OMP_NUM_THREADS: 1
+2026-12-30T22:26:52.5601544Z   OPENBLAS_NUM_THREADS: 1
+2026-12-30T22:26:52.5601812Z   MKL_NUM_THREADS: 1
+2026-12-30T22:26:52.5602078Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-30T22:26:52.5602411Z   SOURCE_SHA: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:26:52.5602757Z ##[endgroup]
+2026-12-30T22:26:52.7423742Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-30T22:26:52.7426081Z ##[group]Getting Git version info
+2026-12-30T22:26:52.7427219Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-30T22:26:52.7428675Z [command]/usr/bin/git version
+2026-12-30T22:26:52.7479748Z git version 2.56.1
+2026-12-30T22:26:52.7494503Z ##[endgroup]
+2026-12-30T22:26:52.7504826Z Temporarily overriding HOME='/home/runner/work/_temp/a145537e-8a5d-4058-be25-8a95c4103820' before making global git config changes
+2026-12-30T22:26:52.7507183Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T22:26:52.7509821Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-30T22:26:52.7551652Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-30T22:26:52.7554675Z ##[group]Initializing the repository
+2026-12-30T22:26:52.7557305Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-30T22:26:52.7645858Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T22:26:52.7648016Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-30T22:26:52.7650028Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-30T22:26:52.7651771Z hint: call:
+2026-12-30T22:26:52.7652688Z hint:
+2026-12-30T22:26:52.7653762Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T22:26:52.7655123Z hint:
+2026-12-30T22:26:52.7656439Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T22:26:52.7658440Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T22:26:52.7660040Z hint:
+2026-12-30T22:26:52.7661010Z hint: 	git branch -m <name>
+2026-12-30T22:26:52.7662014Z hint:
+2026-12-30T22:26:52.7663347Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-30T22:26:52.7665688Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-30T22:26:52.7669605Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-30T22:26:52.7720877Z ##[endgroup]
+2026-12-30T22:26:52.7722389Z ##[group]Disabling automatic garbage collection
+2026-12-30T22:26:52.7723727Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T22:26:52.7754128Z ##[endgroup]
+2026-12-30T22:26:52.7755539Z ##[group]Setting up auth
+2026-12-30T22:26:52.7756545Z Removing SSH command configuration
+2026-12-30T22:26:52.7773870Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T22:26:52.7791450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T22:26:52.8112990Z Removing HTTP extra header
+2026-12-30T22:26:52.8120823Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T22:26:52.8176447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T22:26:52.8393771Z Removing includeIf entries pointing to credentials config files
+2026-12-30T22:26:52.8395740Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T22:26:52.8432468Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T22:26:52.8625815Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T22:26:52.8667893Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:26:52.8713795Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:26:52.8750831Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:26:52.8820242Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:26:52.8851726Z ##[endgroup]
+2026-12-30T22:26:52.8852739Z ##[group]Fetching the repository
+2026-12-30T22:26:52.8857414Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:26:53.3634676Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-30T22:26:53.3636439Z  * branch            9577aed9ef916eb8651dd1f348337694da48c491 -> FETCH_HEAD
+2026-12-30T22:26:53.3643906Z [command]/usr/bin/git rev-parse --verify --quiet 9577aed9ef916eb8651dd1f348337694da48c491^{object}
+2026-12-30T22:26:53.3676329Z 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:26:53.3681020Z ##[endgroup]
+2026-12-30T22:26:53.3682361Z ##[group]Determining the checkout info
+2026-12-30T22:26:53.3683881Z ##[endgroup]
+2026-12-30T22:26:53.3684862Z ##[group]Setting up sparse checkout
+2026-12-30T22:26:53.3686475Z [command]/usr/bin/git sparse-checkout set research/ndu_portfolio_continuation_20261229 research/decentralized_cell_continual_20261229_b949/diagnostics
+2026-12-30T22:26:53.3744143Z ##[endgroup]
+2026-12-30T22:26:53.3745345Z ##[group]Checking out the ref
+2026-12-30T22:26:53.3746840Z [command]/usr/bin/git checkout --progress --force 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:00.1433109Z Updating files:   0% (1/9301)
+2026-12-30T22:27:00.1516896Z Updating files:   1% (94/9301)
+2026-12-30T22:27:00.1607233Z Updating files:   2% (187/9301)
+2026-12-30T22:27:00.1654061Z Updating files:   3% (280/9301)
+2026-12-30T22:27:00.1685375Z Updating files:   4% (373/9301)
+2026-12-30T22:27:00.1728732Z Updating files:   5% (466/9301)
+2026-12-30T22:27:00.1806439Z Updating files:   6% (559/9301)
+2026-12-30T22:27:00.1862050Z Updating files:   7% (652/9301)
+2026-12-30T22:27:00.2139231Z Updating files:   8% (745/9301)
+2026-12-30T22:27:00.2201839Z Updating files:   9% (838/9301)
+2026-12-30T22:27:00.2253899Z Updating files:  10% (931/9301)
+2026-12-30T22:27:00.2299010Z Updating files:  11% (1024/9301)
+2026-12-30T22:27:00.2334840Z Updating files:  12% (1117/9301)
+2026-12-30T22:27:00.2441137Z Updating files:  13% (1210/9301)
+2026-12-30T22:27:00.2551358Z Updating files:  14% (1303/9301)
+2026-12-30T22:27:00.2633675Z Updating files:  15% (1396/9301)
+2026-12-30T22:27:00.2689582Z Updating files:  16% (1489/9301)
+2026-12-30T22:27:00.2741725Z Updating files:  17% (1582/9301)
+2026-12-30T22:27:00.2893017Z Updating files:  18% (1675/9301)
+2026-12-30T22:27:00.2931830Z Updating files:  19% (1768/9301)
+2026-12-30T22:27:00.3002155Z Updating files:  20% (1861/9301)
+2026-12-30T22:27:00.3050000Z Updating files:  21% (1954/9301)
+2026-12-30T22:27:00.3095481Z Updating files:  22% (2047/9301)
+2026-12-30T22:27:00.3181831Z Updating files:  23% (2140/9301)
+2026-12-30T22:27:00.3256400Z Updating files:  24% (2233/9301)
+2026-12-30T22:27:00.3326411Z Updating files:  25% (2326/9301)
+2026-12-30T22:27:00.3389678Z Updating files:  26% (2419/9301)
+2026-12-30T22:27:00.3466833Z Updating files:  27% (2512/9301)
+2026-12-30T22:27:00.3550504Z Updating files:  28% (2605/9301)
+2026-12-30T22:27:00.3626417Z Updating files:  29% (2698/9301)
+2026-12-30T22:27:00.3736004Z Updating files:  30% (2791/9301)
+2026-12-30T22:27:00.3779843Z Updating files:  31% (2884/9301)
+2026-12-30T22:27:00.3835095Z Updating files:  32% (2977/9301)
+2026-12-30T22:27:00.3879640Z Updating files:  33% (3070/9301)
+2026-12-30T22:27:00.3935140Z Updating files:  34% (3163/9301)
+2026-12-30T22:27:00.4062471Z Updating files:  35% (3256/9301)
+2026-12-30T22:27:00.4104874Z Updating files:  35% (3299/9301)
+2026-12-30T22:27:00.4153088Z Updating files:  36% (3349/9301)
+2026-12-30T22:27:00.4258812Z Updating files:  37% (3442/9301)
+2026-12-30T22:27:00.4326497Z Updating files:  38% (3535/9301)
+2026-12-30T22:27:00.4383364Z Updating files:  39% (3628/9301)
+2026-12-30T22:27:00.4449711Z Updating files:  40% (3721/9301)
+2026-12-30T22:27:00.4490479Z Updating files:  41% (3814/9301)
+2026-12-30T22:27:00.4579569Z Updating files:  42% (3907/9301)
+2026-12-30T22:27:00.4628627Z Updating files:  43% (4000/9301)
+2026-12-30T22:27:00.4689689Z Updating files:  44% (4093/9301)
+2026-12-30T22:27:00.4730037Z Updating files:  45% (4186/9301)
+2026-12-30T22:27:00.4764416Z Updating files:  46% (4279/9301)
+2026-12-30T22:27:00.4799836Z Updating files:  47% (4372/9301)
+2026-12-30T22:27:00.4869386Z Updating files:  48% (4465/9301)
+2026-12-30T22:27:00.4928936Z Updating files:  49% (4558/9301)
+2026-12-30T22:27:00.4970761Z Updating files:  50% (4651/9301)
+2026-12-30T22:27:00.5022033Z Updating files:  51% (4744/9301)
+2026-12-30T22:27:00.5092612Z Updating files:  52% (4837/9301)
+2026-12-30T22:27:00.5142705Z Updating files:  53% (4930/9301)
+2026-12-30T22:27:00.5180596Z Updating files:  54% (5023/9301)
+2026-12-30T22:27:00.5227333Z Updating files:  55% (5116/9301)
+2026-12-30T22:27:00.5265348Z Updating files:  56% (5209/9301)
+2026-12-30T22:27:00.5320969Z Updating files:  57% (5302/9301)
+2026-12-30T22:27:00.5359743Z Updating files:  58% (5395/9301)
+2026-12-30T22:27:00.5399580Z Updating files:  59% (5488/9301)
+2026-12-30T22:27:00.5463369Z Updating files:  60% (5581/9301)
+2026-12-30T22:27:00.5528360Z Updating files:  61% (5674/9301)
+2026-12-30T22:27:00.5595760Z Updating files:  62% (5767/9301)
+2026-12-30T22:27:00.5653357Z Updating files:  63% (5860/9301)
+2026-12-30T22:27:00.5748421Z Updating files:  64% (5953/9301)
+2026-12-30T22:27:00.5821550Z Updating files:  65% (6046/9301)
+2026-12-30T22:27:00.5866046Z Updating files:  66% (6139/9301)
+2026-12-30T22:27:00.5896613Z Updating files:  67% (6232/9301)
+2026-12-30T22:27:00.5931768Z Updating files:  68% (6325/9301)
+2026-12-30T22:27:00.5972481Z Updating files:  69% (6418/9301)
+2026-12-30T22:27:00.6081108Z Updating files:  70% (6511/9301)
+2026-12-30T22:27:00.6175206Z Updating files:  71% (6604/9301)
+2026-12-30T22:27:00.6229325Z Updating files:  72% (6697/9301)
+2026-12-30T22:27:00.6272255Z Updating files:  73% (6790/9301)
+2026-12-30T22:27:00.6333093Z Updating files:  74% (6883/9301)
+2026-12-30T22:27:00.6389937Z Updating files:  75% (6976/9301)
+2026-12-30T22:27:00.6440123Z Updating files:  76% (7069/9301)
+2026-12-30T22:27:00.6471858Z Updating files:  77% (7162/9301)
+2026-12-30T22:27:00.6506913Z Updating files:  78% (7255/9301)
+2026-12-30T22:27:00.6534735Z Updating files:  79% (7348/9301)
+2026-12-30T22:27:00.6563349Z Updating files:  80% (7441/9301)
+2026-12-30T22:27:00.7016495Z Updating files:  81% (7534/9301)
+2026-12-30T22:27:00.7039456Z Updating files:  82% (7627/9301)
+2026-12-30T22:27:00.7090997Z Updating files:  83% (7720/9301)
+2026-12-30T22:27:00.7117811Z Updating files:  84% (7813/9301)
+2026-12-30T22:27:00.7666686Z Updating files:  85% (7906/9301)
+2026-12-30T22:27:00.7693948Z Updating files:  86% (7999/9301)
+2026-12-30T22:27:00.7785435Z Updating files:  87% (8092/9301)
+2026-12-30T22:27:00.7819613Z Updating files:  88% (8185/9301)
+2026-12-30T22:27:00.7857077Z Updating files:  89% (8278/9301)
+2026-12-30T22:27:00.7923730Z Updating files:  90% (8371/9301)
+2026-12-30T22:27:00.7983430Z Updating files:  91% (8464/9301)
+2026-12-30T22:27:00.8014229Z Updating files:  92% (8557/9301)
+2026-12-30T22:27:00.8200917Z Updating files:  93% (8650/9301)
+2026-12-30T22:27:00.8230675Z Updating files:  94% (8743/9301)
+2026-12-30T22:27:00.8286836Z Updating files:  95% (8836/9301)
+2026-12-30T22:27:00.8317806Z Updating files:  96% (8929/9301)
+2026-12-30T22:27:00.8344406Z Updating files:  97% (9022/9301)
+2026-12-30T22:27:00.8369724Z Updating files:  98% (9115/9301)
+2026-12-30T22:27:00.8408019Z Updating files:  99% (9208/9301)
+2026-12-30T22:27:00.8408589Z Updating files: 100% (9301/9301)
+2026-12-30T22:27:00.8408800Z Updating files: 100% (9301/9301), done.
+2026-12-30T22:27:00.8648889Z Note: switching to '9577aed9ef916eb8651dd1f348337694da48c491'.
+2026-12-30T22:27:00.8649172Z 
+2026-12-30T22:27:00.8649332Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-30T22:27:00.8649686Z changes and commit them, and you can discard any commits you make in this
+2026-12-30T22:27:00.8650158Z state without impacting any branches by switching back to a branch.
+2026-12-30T22:27:00.8650444Z 
+2026-12-30T22:27:00.8650598Z If you want to create a new branch to retain commits you create, you may
+2026-12-30T22:27:00.8650974Z do so (now or later) by using -c with the switch command. Example:
+2026-12-30T22:27:00.8651190Z 
+2026-12-30T22:27:00.8651286Z   git switch -c <new-branch-name>
+2026-12-30T22:27:00.8651429Z 
+2026-12-30T22:27:00.8651521Z Or undo this operation with:
+2026-12-30T22:27:00.8651653Z 
+2026-12-30T22:27:00.8651730Z   git switch -
+2026-12-30T22:27:00.8651827Z 
+2026-12-30T22:27:00.8651998Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-30T22:27:00.8652247Z 
+2026-12-30T22:27:00.8652499Z HEAD is now at 9577aed ci: execute frozen direct-value bounds and independent reference on bounded Ubuntu job
+2026-12-30T22:27:00.8745798Z ##[endgroup]
+2026-12-30T22:27:00.8792325Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T22:27:00.8824059Z 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:00.8833511Z ##[group]Removing auth
+2026-12-30T22:27:00.8833756Z Removing SSH command configuration
+2026-12-30T22:27:00.8836800Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T22:27:00.8873370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T22:27:00.9112291Z Removing HTTP extra header
+2026-12-30T22:27:00.9116778Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T22:27:00.9155936Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T22:27:00.9389808Z Removing includeIf entries pointing to credentials config files
+2026-12-30T22:27:00.9393320Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T22:27:00.9427338Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-30T22:27:00.9427680Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-30T22:27:00.9428022Z includeif.gitdir:/github/workspace/.git.path
+2026-12-30T22:27:00.9428319Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T22:27:00.9436548Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-30T22:27:00.9465349Z /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9473780Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9512283Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-30T22:27:00.9539729Z /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9552232Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9591544Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-30T22:27:00.9623064Z /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9628214Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9665348Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T22:27:00.9727629Z /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9729219Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config
+2026-12-30T22:27:00.9739021Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T22:27:00.9968706Z Removing credentials config '/home/runner/work/_temp/git-credentials-9810c318-be83-4186-8f47-1571e8feed70.config'
+2026-12-30T22:27:00.9978679Z ##[endgroup]
+2026-12-30T22:27:01.0147413Z ##[group]Run set -euo pipefail
+2026-12-30T22:27:01.0147632Z [36;1mset -euo pipefail[0m
+2026-12-30T22:27:01.0147812Z [36;1mtest "$(git rev-parse HEAD)" = "$SOURCE_SHA"[0m
+2026-12-30T22:27:01.0147996Z [36;1mgit diff --exit-code[0m
+2026-12-30T22:27:01.0148141Z [36;1mpython3 --version[0m
+2026-12-30T22:27:01.0148619Z [36;1mpython3 -B research/decentralized_cell_continual_20261229_b949/diagnostics/direct_value_bounds_20261230/run.py --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/direct-value-results" --source-commit "$SOURCE_SHA"[0m
+2026-12-30T22:27:01.0187992Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T22:27:01.0188191Z env:
+2026-12-30T22:27:01.0188303Z   OMP_NUM_THREADS: 1
+2026-12-30T22:27:01.0188430Z   OPENBLAS_NUM_THREADS: 1
+2026-12-30T22:27:01.0188557Z   MKL_NUM_THREADS: 1
+2026-12-30T22:27:01.0188685Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-30T22:27:01.0188847Z   SOURCE_SHA: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:01.0189054Z ##[endgroup]
+2026-12-30T22:27:01.5406695Z Python 3.12.3
+2026-12-30T22:27:01.7829604Z {"elapsed_seconds": 0.1666321809999971, "exit_code": 0, "name": "anchored", "stderr_bytes": 0, "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_bytes": 208, "stdout_sha256": "09520ea0f891c7708343802e337c7d984653e1e2f765b789b736ded11071aa3c", "timed_out": false}
+2026-12-30T22:27:01.9718419Z {"elapsed_seconds": 0.1878025809999997, "exit_code": 0, "name": "direct", "stderr_bytes": 0, "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_bytes": 305, "stdout_sha256": "05aa43e062388e241f6b69d544cda0075843bc6850794dd0a13fee7bccc6e2bd", "timed_out": false}
+2026-12-30T22:27:03.4755292Z {"elapsed_seconds": 1.5023497150000011, "exit_code": 0, "name": "reference", "stderr_bytes": 0, "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_bytes": 805, "stdout_sha256": "1bd71a0d295945ee7c57e22743068673327b41a55a8a6e29b8e6da5c40f5792c", "timed_out": false}
+2026-12-30T22:27:03.4867894Z ##[group]Run python3 - <<'PY'
+2026-12-30T22:27:03.4868085Z [36;1mpython3 - <<'PY'[0m
+2026-12-30T22:27:03.4868221Z [36;1mimport json,os[0m
+2026-12-30T22:27:03.4868354Z [36;1mfrom pathlib import Path[0m
+2026-12-30T22:27:03.4868541Z [36;1mp=Path(os.environ["RUNNER_TEMP"])/"direct-value-results"[0m
+2026-12-30T22:27:03.4868802Z [36;1mfor n in ("ENTERED.json","EXECUTION.json","REFERENCE_RESULT.json"):[0m
+2026-12-30T22:27:03.4869004Z [36;1m f=p/n[0m
+2026-12-30T22:27:03.4869155Z [36;1m print(json.dumps({"file":n,"exists":f.is_file()}))[0m
+2026-12-30T22:27:03.4869350Z [36;1m if f.is_file(): print(f.read_text())[0m
+2026-12-30T22:27:03.4869502Z [36;1mPY[0m
+2026-12-30T22:27:03.4902349Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T22:27:03.4902528Z env:
+2026-12-30T22:27:03.4902637Z   OMP_NUM_THREADS: 1
+2026-12-30T22:27:03.4902759Z   OPENBLAS_NUM_THREADS: 1
+2026-12-30T22:27:03.4902887Z   MKL_NUM_THREADS: 1
+2026-12-30T22:27:03.4903046Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-30T22:27:03.4903212Z   SOURCE_SHA: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:03.4903377Z ##[endgroup]
+2026-12-30T22:27:03.5101646Z {"file": "ENTERED.json", "exists": true}
+2026-12-30T22:27:03.5101944Z {
+2026-12-30T22:27:03.5102211Z   "input_git_blob": "e1ca9ad0b9d2562c757a67329c029dce13ef3052",
+2026-12-30T22:27:03.5102830Z   "model_forwards": 0,
+2026-12-30T22:27:03.5103014Z   "native_runs": 0,
+2026-12-30T22:27:03.5103255Z   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+2026-12-30T22:27:03.5103566Z   "process_address_space_limit_bytes": 1073741824,
+2026-12-30T22:27:03.5103828Z   "process_cpu_hard_limit_seconds": 121,
+2026-12-30T22:27:03.5104069Z   "process_cpu_soft_limit_seconds": 120,
+2026-12-30T22:27:03.5104338Z   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+2026-12-30T22:27:03.5104649Z   "source_commit": "9577aed9ef916eb8651dd1f348337694da48c491",
+2026-12-30T22:27:03.5105082Z   "source_manifest_sha256": "8d4fd62647250a0289db0e961cfdde3eed1fc493f5d9e086d2beeade826d2a6a",
+2026-12-30T22:27:03.5105470Z   "stage": "pre_execution_source_check",
+2026-12-30T22:27:03.5105704Z   "subprocess_timeout_seconds": 120,
+2026-12-30T22:27:03.5105932Z   "total_output_cap_bytes": 16777216,
+2026-12-30T22:27:03.5106114Z   "training_runs": 0
+2026-12-30T22:27:03.5106237Z }
+2026-12-30T22:27:03.5106298Z 
+2026-12-30T22:27:03.5106362Z {"file": "EXECUTION.json", "exists": true}
+2026-12-30T22:27:03.5106515Z {
+2026-12-30T22:27:03.5106615Z   "complete": true,
+2026-12-30T22:27:03.5106730Z   "model_forwards": 0,
+2026-12-30T22:27:03.5106848Z   "native_runs": 0,
+2026-12-30T22:27:03.5106963Z   "processes": [
+2026-12-30T22:27:03.5107070Z     {
+2026-12-30T22:27:03.5107185Z       "elapsed_seconds": 0.1666321809999971,
+2026-12-30T22:27:03.5107330Z       "exit_code": 0,
+2026-12-30T22:27:03.5107453Z       "name": "anchored",
+2026-12-30T22:27:03.5107578Z       "stderr_bytes": 0,
+2026-12-30T22:27:03.5107785Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-30T22:27:03.5108015Z       "stdout_bytes": 208,
+2026-12-30T22:27:03.5108214Z       "stdout_sha256": "09520ea0f891c7708343802e337c7d984653e1e2f765b789b736ded11071aa3c",
+2026-12-30T22:27:03.5108428Z       "timed_out": false
+2026-12-30T22:27:03.5108542Z     },
+2026-12-30T22:27:03.5108642Z     {
+2026-12-30T22:27:03.5108752Z       "elapsed_seconds": 0.1878025809999997,
+2026-12-30T22:27:03.5108894Z       "exit_code": 0,
+2026-12-30T22:27:03.5109012Z       "name": "direct",
+2026-12-30T22:27:03.5109129Z       "stderr_bytes": 0,
+2026-12-30T22:27:03.5109328Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-30T22:27:03.5109550Z       "stdout_bytes": 305,
+2026-12-30T22:27:03.5109748Z       "stdout_sha256": "05aa43e062388e241f6b69d544cda0075843bc6850794dd0a13fee7bccc6e2bd",
+2026-12-30T22:27:03.5109962Z       "timed_out": false
+2026-12-30T22:27:03.5110076Z     },
+2026-12-30T22:27:03.5110175Z     {
+2026-12-30T22:27:03.5110602Z       "elapsed_seconds": 1.5023497150000011,
+2026-12-30T22:27:03.5110750Z       "exit_code": 0,
+2026-12-30T22:27:03.5110866Z       "name": "reference",
+2026-12-30T22:27:03.5110990Z       "stderr_bytes": 0,
+2026-12-30T22:27:03.5111186Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-30T22:27:03.5111406Z       "stdout_bytes": 805,
+2026-12-30T22:27:03.5111605Z       "stdout_sha256": "1bd71a0d295945ee7c57e22743068673327b41a55a8a6e29b8e6da5c40f5792c",
+2026-12-30T22:27:03.5111819Z       "timed_out": false
+2026-12-30T22:27:03.5111935Z     }
+2026-12-30T22:27:03.5112031Z   ],
+2026-12-30T22:27:03.5112170Z   "source_commit": "9577aed9ef916eb8651dd1f348337694da48c491",
+2026-12-30T22:27:03.5112343Z   "training_runs": 0
+2026-12-30T22:27:03.5112453Z }
+2026-12-30T22:27:03.5112510Z 
+2026-12-30T22:27:03.5112577Z {"file": "REFERENCE_RESULT.json", "exists": true}
+2026-12-30T22:27:03.5112727Z {
+2026-12-30T22:27:03.5112828Z   "actual_host_fee": null,
+2026-12-30T22:27:03.5112960Z   "actual_retained_calls": {
+2026-12-30T22:27:03.5113094Z     "anchored": 14,
+2026-12-30T22:27:03.5113206Z     "direct": 20
+2026-12-30T22:27:03.5113309Z   },
+2026-12-30T22:27:03.5113411Z   "authority": "DENY_ALL",
+2026-12-30T22:27:03.5113533Z   "checks": 1560,
+2026-12-30T22:27:03.5113646Z   "checks_passed": 1560,
+2026-12-30T22:27:03.5113860Z   "expected_calls": {
+2026-12-30T22:27:03.5113976Z     "anchored": 14,
+2026-12-30T22:27:03.5114086Z     "direct": 20
+2026-12-30T22:27:03.5114194Z   },
+2026-12-30T22:27:03.5114294Z   "failed_checks": [],
+2026-12-30T22:27:03.5114420Z   "fixed_denominator_bits": 256,
+2026-12-30T22:27:03.5114555Z   "model_forwards": 0,
+2026-12-30T22:27:03.5114671Z   "native_runs": 0,
+2026-12-30T22:27:03.5114797Z   "natural_population_coverage": null,
+2026-12-30T22:27:03.5114940Z   "passed": true,
+2026-12-30T22:27:03.5115051Z   "reference_work": {
+2026-12-30T22:27:03.5115174Z     "bisection_steps": 11200,
+2026-12-30T22:27:03.5115311Z     "decimal_digits": 110,
+2026-12-30T22:27:03.5115438Z     "h_evaluations": 11272,
+2026-12-30T22:27:03.5115568Z     "inverse_calls": 36
+2026-12-30T22:27:03.5115686Z   },
+2026-12-30T22:27:03.5115919Z   "representative_fee_rule": "same frozen lower fee for optimal and policy; whole fee interval bounds also checked",
+2026-12-30T22:27:03.5116312Z   "representative_terminal_rule": "one shared midpoint in each frozen terminal interval; full interval also checked",
+2026-12-30T22:27:03.5116637Z   "schema": "hepta.direct-value-residual-independent-result.v1",
+2026-12-30T22:27:03.5116842Z   "strict_root_regret_reductions": 6,
+2026-12-30T22:27:03.5116985Z   "training_runs": 0,
+2026-12-30T22:27:03.5117107Z   "tree_comparisons": [
+2026-12-30T22:27:03.5117221Z     {
+2026-12-30T22:27:03.5117482Z       "actual_root_optimal_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+2026-12-30T22:27:03.5117935Z       "actual_root_policy_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+2026-12-30T22:27:03.5118240Z       "actual_root_regret": "0E-109",
+2026-12-30T22:27:03.5118537Z       "anchored_root_regret_bound": "0.088883885256303569291134446465609078184130362945256875523010629615351656411036937134960021151513749778824667371",
+2026-12-30T22:27:03.5118836Z       "case": "T01",
+2026-12-30T22:27:03.5119111Z       "direct_root_regret_bound": "2.7171148916346120467783749261656996764856595663028879242200452522265305773540464684755219419845376203591257721E-50",
+2026-12-30T22:27:03.5119404Z       "node_count": 3,
+2026-12-30T22:27:03.5119521Z       "policy": [
+2026-12-30T22:27:03.5119630Z         0,
+2026-12-30T22:27:03.5119731Z         null,
+2026-12-30T22:27:03.5119837Z         null
+2026-12-30T22:27:03.5119939Z       ],
+2026-12-30T22:27:03.5120050Z       "strict_reduction": true
+2026-12-30T22:27:03.5120178Z     },
+2026-12-30T22:27:03.5120364Z     {
+2026-12-30T22:27:03.5120730Z       "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+2026-12-30T22:27:03.5121173Z       "actual_root_policy_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+2026-12-30T22:27:03.5121472Z       "actual_root_regret": "0E-109",
+2026-12-30T22:27:03.5121773Z       "anchored_root_regret_bound": "0.41913389262334100952513726427870781055246819940131593332952840315361299690802444317765717797139587135757051513",
+2026-12-30T22:27:03.5122066Z       "case": "T02",
+2026-12-30T22:27:03.5122364Z       "direct_root_regret_bound": "5.6758529335385959560138703884425731390900924534287208238746344221538704224449461921810083246956350197390100896E-51",
+2026-12-30T22:27:03.5122800Z       "node_count": 4,
+2026-12-30T22:27:03.5122916Z       "policy": [
+2026-12-30T22:27:03.5123022Z         0,
+2026-12-30T22:27:03.5123122Z         null,
+2026-12-30T22:27:03.5123227Z         null,
+2026-12-30T22:27:03.5123331Z         null
+2026-12-30T22:27:03.5123433Z       ],
+2026-12-30T22:27:03.5123546Z       "strict_reduction": true
+2026-12-30T22:27:03.5123674Z     },
+2026-12-30T22:27:03.5123771Z     {
+2026-12-30T22:27:03.5124028Z       "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+2026-12-30T22:27:03.5124553Z       "actual_root_policy_value": "-1.4746694664311927123487674754321425287301593662537449533374526159898181684371955928120466262175047412021405504",
+2026-12-30T22:27:03.5124986Z       "actual_root_regret": "0.3938033590545337218739047397108503392826275656550602955202222248911790484148369086591747543658939256428864812",
+2026-12-30T22:27:03.5125426Z       "anchored_root_regret_bound": "0.41913389262334100952513726427870781055246819940131593332952840315361299690802444317765717797139587135757051513",
+2026-12-30T22:27:03.5125727Z       "case": "T03",
+2026-12-30T22:27:03.5125999Z       "direct_root_regret_bound": "0.39380335905453372187390473971085033928262756565509675512719532869236392546265602559865985847833862742438659415",
+2026-12-30T22:27:03.5126291Z       "node_count": 4,
+2026-12-30T22:27:03.5126407Z       "policy": [
+2026-12-30T22:27:03.5126514Z         1,
+2026-12-30T22:27:03.5126615Z         null,
+2026-12-30T22:27:03.5126720Z         null,
+2026-12-30T22:27:03.5126822Z         null
+2026-12-30T22:27:03.5126928Z       ],
+2026-12-30T22:27:03.5127061Z       "strict_reduction": true
+2026-12-30T22:27:03.5127187Z     },
+2026-12-30T22:27:03.5127286Z     {
+2026-12-30T22:27:03.5127543Z       "actual_root_optimal_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+2026-12-30T22:27:03.5127992Z       "actual_root_policy_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+2026-12-30T22:27:03.5128291Z       "actual_root_regret": "0E-110",
+2026-12-30T22:27:03.5128593Z       "anchored_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+2026-12-30T22:27:03.5128884Z       "case": "T04",
+2026-12-30T22:27:03.5129152Z       "direct_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+2026-12-30T22:27:03.5129445Z       "node_count": 4,
+2026-12-30T22:27:03.5129632Z       "policy": [
+2026-12-30T22:27:03.5129786Z         0,
+2026-12-30T22:27:03.5129929Z         null,
+2026-12-30T22:27:03.5130076Z         null,
+2026-12-30T22:27:03.5130224Z         0
+2026-12-30T22:27:03.5130482Z       ],
+2026-12-30T22:27:03.5130642Z       "strict_reduction": false
+2026-12-30T22:27:03.5130833Z     },
+2026-12-30T22:27:03.5130977Z     {
+2026-12-30T22:27:03.5131381Z       "actual_root_optimal_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+2026-12-30T22:27:03.5132236Z       "actual_root_policy_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+2026-12-30T22:27:03.5132734Z       "actual_root_regret": "0E-110",
+2026-12-30T22:27:03.5133308Z       "anchored_root_regret_bound": "0.48245334623459649711173956622955767481827425657084920481269086991335841675390447099548370949343603724189361334",
+2026-12-30T22:27:03.5133764Z       "case": "T05",
+2026-12-30T22:27:03.5134121Z       "direct_root_regret_bound": "6.3768429363513047595507008407286086705898476407015512934028047823207417398596925362117245497997127114709815780E-49",
+2026-12-30T22:27:03.5134418Z       "node_count": 3,
+2026-12-30T22:27:03.5134534Z       "policy": [
+2026-12-30T22:27:03.5134641Z         0,
+2026-12-30T22:27:03.5134741Z         null,
+2026-12-30T22:27:03.5134842Z         null
+2026-12-30T22:27:03.5134942Z       ],
+2026-12-30T22:27:03.5135047Z       "strict_reduction": true
+2026-12-30T22:27:03.5135171Z     },
+2026-12-30T22:27:03.5135267Z     {
+2026-12-30T22:27:03.5135377Z       "actual_root_optimal_value": "-1",
+2026-12-30T22:27:03.5135532Z       "actual_root_policy_value": "-1",
+2026-12-30T22:27:03.5135679Z       "actual_root_regret": "0",
+2026-12-30T22:27:03.5135817Z       "anchored_root_regret_bound": "3",
+2026-12-30T22:27:03.5135956Z       "case": "T06",
+2026-12-30T22:27:03.5136078Z       "direct_root_regret_bound": "0",
+2026-12-30T22:27:03.5136316Z       "node_count": 1,
+2026-12-30T22:27:03.5136430Z       "policy": [
+2026-12-30T22:27:03.5136535Z         null
+2026-12-30T22:27:03.5136635Z       ],
+2026-12-30T22:27:03.5136740Z       "strict_reduction": true
+2026-12-30T22:27:03.5136864Z     },
+2026-12-30T22:27:03.5136961Z     {
+2026-12-30T22:27:03.5137071Z       "actual_root_optimal_value": "-2.5",
+2026-12-30T22:27:03.5137223Z       "actual_root_policy_value": "-2.5",
+2026-12-30T22:27:03.5137370Z       "actual_root_regret": "0.0",
+2026-12-30T22:27:03.5137512Z       "anchored_root_regret_bound": "3",
+2026-12-30T22:27:03.5137649Z       "case": "T07",
+2026-12-30T22:27:03.5137768Z       "direct_root_regret_bound": "0",
+2026-12-30T22:27:03.5137907Z       "node_count": 1,
+2026-12-30T22:27:03.5138020Z       "policy": [
+2026-12-30T22:27:03.5138127Z         null
+2026-12-30T22:27:03.5138228Z       ],
+2026-12-30T22:27:03.5138335Z       "strict_reduction": true
+2026-12-30T22:27:03.5138459Z     }
+2026-12-30T22:27:03.5138555Z   ]
+2026-12-30T22:27:03.5138654Z }
+2026-12-30T22:27:03.5138708Z 
+2026-12-30T22:27:03.5196104Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-30T22:27:03.5196330Z with:
+2026-12-30T22:27:03.5196492Z   name: direct-value-9577aed9ef916eb8651dd1f348337694da48c491-1
+2026-12-30T22:27:03.5196711Z   path: /home/runner/work/_temp/direct-value-results/
+2026-12-30T22:27:03.5196886Z   if-no-files-found: error
+2026-12-30T22:27:03.5197022Z   retention-days: 30
+2026-12-30T22:27:03.5197146Z   compression-level: 6
+2026-12-30T22:27:03.5197270Z   overwrite: false
+2026-12-30T22:27:03.5197392Z   include-hidden-files: false
+2026-12-30T22:27:03.5197537Z env:
+2026-12-30T22:27:03.5197642Z   OMP_NUM_THREADS: 1
+2026-12-30T22:27:03.5197764Z   OPENBLAS_NUM_THREADS: 1
+2026-12-30T22:27:03.5197888Z   MKL_NUM_THREADS: 1
+2026-12-30T22:27:03.5198014Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-30T22:27:03.5198171Z   SOURCE_SHA: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:03.5198332Z ##[endgroup]
+2026-12-30T22:27:03.6343057Z (node:2669) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T22:27:03.6343717Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T22:27:03.6465632Z With the provided path, there will be 87 files uploaded
+2026-12-30T22:27:03.6469792Z Artifact name is valid!
+2026-12-30T22:27:03.6470169Z Root directory input is valid!
+2026-12-30T22:27:04.0360127Z Beginning upload of artifact content to blob storage
+2026-12-30T22:27:04.1052920Z (node:2669) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-30T22:27:04.6061725Z Uploaded bytes 111991
+2026-12-30T22:27:04.6865101Z Finished uploading artifact content to blob storage!
+2026-12-30T22:27:04.6865663Z SHA256 digest of uploaded artifact zip is a9ba44e9ca1516db7dd78f68b2988cf21a6d2689fdded2a3f67d8060e2f64f81
+2026-12-30T22:27:04.6868612Z Finalizing artifact upload
+2026-12-30T22:27:05.0344393Z Artifact direct-value-9577aed9ef916eb8651dd1f348337694da48c491-1.zip successfully finalized. Artifact ID 18283180933
+2026-12-30T22:27:05.0345175Z Artifact direct-value-9577aed9ef916eb8651dd1f348337694da48c491-1 has been successfully uploaded! Final size is 111991 bytes. Artifact ID is 18283180933
+2026-12-30T22:27:05.0349500Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52851541509/artifacts/18283180933
+2026-12-30T22:27:05.0479004Z ##[group]Run set -euo pipefail
+2026-12-30T22:27:05.0479191Z [36;1mset -euo pipefail[0m
+2026-12-30T22:27:05.0479337Z [36;1mgit diff --exit-code[0m
+2026-12-30T22:27:05.0479503Z [36;1mtest "$(git rev-parse HEAD)" = "$SOURCE_SHA"[0m
+2026-12-30T22:27:05.0512013Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T22:27:05.0512199Z env:
+2026-12-30T22:27:05.0512315Z   OMP_NUM_THREADS: 1
+2026-12-30T22:27:05.0512662Z   OPENBLAS_NUM_THREADS: 1
+2026-12-30T22:27:05.0527224Z   MKL_NUM_THREADS: 1
+2026-12-30T22:27:05.0527373Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-30T22:27:05.0527551Z   SOURCE_SHA: 9577aed9ef916eb8651dd1f348337694da48c491
+2026-12-30T22:27:05.0527725Z ##[endgroup]
+2026-12-30T22:27:05.5765059Z Post job cleanup.
+2026-12-30T22:27:05.6320723Z [command]/usr/bin/git version
+2026-12-30T22:27:05.6356330Z git version 2.56.1
+2026-12-30T22:27:05.6381863Z Temporarily overriding HOME='/home/runner/work/_temp/838c46f4-934c-4dcc-bcff-a79f5c216f67' before making global git config changes
+2026-12-30T22:27:05.6382567Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T22:27:05.6385362Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-30T22:27:05.6417359Z Removing SSH command configuration
+2026-12-30T22:27:05.6422950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T22:27:05.6456559Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T22:27:05.6738720Z Removing HTTP extra header
+2026-12-30T22:27:05.6743976Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T22:27:05.6781873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T22:27:05.7039584Z Removing includeIf entries pointing to credentials config files
+2026-12-30T22:27:05.7046071Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T22:27:05.7085493Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T22:27:05.7445655Z Cleaning up orphan processes
+2026-12-30T22:27:05.7715124Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

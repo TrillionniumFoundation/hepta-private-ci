@@ -1,0 +1,138 @@
+{
+  "actual_host_fee": null,
+  "actual_retained_calls": {
+    "anchored": 14,
+    "direct": 20
+  },
+  "authority": "DENY_ALL",
+  "checks": 1560,
+  "checks_passed": 1560,
+  "expected_calls": {
+    "anchored": 14,
+    "direct": 20
+  },
+  "failed_checks": [],
+  "fixed_denominator_bits": 256,
+  "model_forwards": 0,
+  "native_runs": 0,
+  "natural_population_coverage": null,
+  "passed": true,
+  "reference_work": {
+    "bisection_steps": 11200,
+    "decimal_digits": 110,
+    "h_evaluations": 11272,
+    "inverse_calls": 36
+  },
+  "representative_fee_rule": "same frozen lower fee for optimal and policy; whole fee interval bounds also checked",
+  "representative_terminal_rule": "one shared midpoint in each frozen terminal interval; full interval also checked",
+  "schema": "hepta.direct-value-residual-independent-result.v1",
+  "strict_root_regret_reductions": 6,
+  "training_runs": 0,
+  "tree_comparisons": [
+    {
+      "actual_root_optimal_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+      "actual_root_policy_value": "-2.0888838852563035692911344464656090781841303629452564612264236739189104226834411830891173368919704519150655722",
+      "actual_root_regret": "0E-109",
+      "anchored_root_regret_bound": "0.088883885256303569291134446465609078184130362945256875523010629615351656411036937134960021151513749778824667371",
+      "case": "T01",
+      "direct_root_regret_bound": "2.7171148916346120467783749261656996764856595663028879242200452522265305773540464684755219419845376203591257721E-50",
+      "node_count": 3,
+      "policy": [
+        0,
+        null,
+        null
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_policy_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_regret": "0E-109",
+      "anchored_root_regret_bound": "0.41913389262334100952513726427870781055246819940131593332952840315361299690802444317765717797139587135757051513",
+      "case": "T02",
+      "direct_root_regret_bound": "5.6758529335385959560138703884425731390900924534287208238746344221538704224449461921810083246956350197390100896E-51",
+      "node_count": 4,
+      "policy": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-1.0808661073766589904748627357212921894475318005986846578172303910986391200223586841528718718516108155592540692",
+      "actual_root_policy_value": "-1.4746694664311927123487674754321425287301593662537449533374526159898181684371955928120466262175047412021405504",
+      "actual_root_regret": "0.3938033590545337218739047397108503392826275656550602955202222248911790484148369086591747543658939256428864812",
+      "anchored_root_regret_bound": "0.41913389262334100952513726427870781055246819940131593332952840315361299690802444317765717797139587135757051513",
+      "case": "T03",
+      "direct_root_regret_bound": "0.39380335905453372187390473971085033928262756565509675512719532869236392546265602559865985847833862742438659415",
+      "node_count": 4,
+      "policy": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+      "actual_root_policy_value": "-0.49335862187969743757381253993459423075376918655158156187415590412569110005908026380372154288670110781857670488",
+      "actual_root_regret": "0E-110",
+      "anchored_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+      "case": "T04",
+      "direct_root_regret_bound": "0.96608761189244848683460590799902755328536941637297886222378002924267209286974875389652863828902517462336915611",
+      "node_count": 4,
+      "policy": [
+        0,
+        null,
+        null,
+        0
+      ],
+      "strict_reduction": false
+    },
+    {
+      "actual_root_optimal_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+      "actual_root_policy_value": "-0.98245334623459649711173956622955767481827425657029059211308377383209080550526881257588552636879085215291119875",
+      "actual_root_regret": "0E-110",
+      "anchored_root_regret_bound": "0.48245334623459649711173956622955767481827425657084920481269086991335841675390447099548370949343603724189361334",
+      "case": "T05",
+      "direct_root_regret_bound": "6.3768429363513047595507008407286086705898476407015512934028047823207417398596925362117245497997127114709815780E-49",
+      "node_count": 3,
+      "policy": [
+        0,
+        null,
+        null
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-1",
+      "actual_root_policy_value": "-1",
+      "actual_root_regret": "0",
+      "anchored_root_regret_bound": "3",
+      "case": "T06",
+      "direct_root_regret_bound": "0",
+      "node_count": 1,
+      "policy": [
+        null
+      ],
+      "strict_reduction": true
+    },
+    {
+      "actual_root_optimal_value": "-2.5",
+      "actual_root_policy_value": "-2.5",
+      "actual_root_regret": "0.0",
+      "anchored_root_regret_bound": "3",
+      "case": "T07",
+      "direct_root_regret_bound": "0",
+      "node_count": 1,
+      "policy": [
+        null
+      ],
+      "strict_reduction": true
+    }
+  ]
+}
+
