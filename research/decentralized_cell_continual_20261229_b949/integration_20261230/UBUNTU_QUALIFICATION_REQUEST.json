@@ -1,8 +1,14 @@
 {
   "schema": "hepta.cell-ubuntu-qualification-request.v1",
-  "request_id": "cell-continual-native-round7-20261230-b949",
+  "request_id": "cell-continual-native-round8-sparse-fixture-20261230-b949",
   "source_mode": "exact_event_head",
-  "purpose": "Run the fixed seven-stage native qualification and retain final uncommitted fix/fmt patch after all native stages pass.",
+  "purpose": "Qualify the one-line SparseConfig test fixture repair against the original seven fixed native stages; retain final scoped fix/fmt only after all stages pass.",
+  "previous_source": "cbb3af528ec0bba8b62988fe08da9ab83ae01b73",
+  "previous_run": 52857245870,
+  "previous_job": 163629537656,
+  "previous_terminal": "failure",
+  "repair_source": "81b75f904ea074a1a340be9b0dc560193afb18ca",
+  "repair_scope": "native_cell_owner_fixture.rs native.width 4 -> 5; unchanged production code and receipt capacity",
   "mac_unknown_job_is_not_replayed": true,
   "commands_are_fixed_in_reviewed_workflow": true
 }
