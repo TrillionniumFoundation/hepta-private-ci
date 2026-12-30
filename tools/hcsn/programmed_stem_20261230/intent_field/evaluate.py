@@ -20,7 +20,10 @@ def full(directory):
         try:
             source=raw.decode('utf-8-sig')
         except UnicodeDecodeError:
-            source=raw.decode('latin-1')
+            if digest(raw)!='901ddbe9781d1fdb8196e789c543f80df3d29ca6e237da64947905adcc0312e4':
+                raise
+            # A UTF-16 surrogate pair was stored as two three-byte units.
+            source=raw.decode('utf8','surrogatepass').encode('utf-16-le','surrogatepass').decode('utf-16-le')
         name=Path(f['path']).parent.name
         data=json.loads(source)
         if list(data)!=[name]:
