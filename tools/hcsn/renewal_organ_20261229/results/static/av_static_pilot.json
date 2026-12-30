@@ -1,0 +1,294 @@
+{
+  "micro": {
+    "authority": "no_authority",
+    "batch_ns_head_then_request_digest": [
+      [
+        928503,
+        1106943
+      ],
+      [
+        853121,
+        1070454
+      ],
+      [
+        839551,
+        1023272
+      ],
+      [
+        826358,
+        999446
+      ],
+      [
+        818949,
+        987744
+      ],
+      [
+        792347,
+        935667
+      ],
+      [
+        762718,
+        963799
+      ],
+      [
+        772969,
+        929549
+      ],
+      [
+        781188,
+        961898
+      ],
+      [
+        786415,
+        945869
+      ],
+      [
+        773780,
+        917428
+      ],
+      [
+        795872,
+        930548
+      ],
+      [
+        791946,
+        936256
+      ],
+      [
+        806116,
+        952169
+      ],
+      [
+        769414,
+        947912
+      ],
+      [
+        778020,
+        935052
+      ],
+      [
+        794095,
+        952872
+      ],
+      [
+        822708,
+        980160
+      ],
+      [
+        763713,
+        946245
+      ],
+      [
+        745130,
+        955926
+      ],
+      [
+        785272,
+        940176
+      ],
+      [
+        780747,
+        939123
+      ],
+      [
+        796766,
+        963319
+      ],
+      [
+        796535,
+        960791
+      ],
+      [
+        789950,
+        928563
+      ],
+      [
+        785915,
+        934312
+      ],
+      [
+        787486,
+        953062
+      ],
+      [
+        757218,
+        944355
+      ],
+      [
+        779126,
+        936923
+      ],
+      [
+        781644,
+        935025
+      ],
+      [
+        797016,
+        908179
+      ],
+      [
+        791050,
+        932158
+      ]
+    ],
+    "batch_size": 256,
+    "digest_average_ns_per_call_min_median": [
+      3547.57421875,
+      3695.53515625
+    ],
+    "dispatch_calls": 0,
+    "head_average_ns_per_call_min_median": [
+      2910.6640625,
+      3080.9296875
+    ],
+    "head_calls": 8199,
+    "ok": true,
+    "onehot_verified": 7,
+    "process_us": 60337,
+    "service_actions": 0,
+    "synthetic_microbench": true
+  },
+  "rows": [
+    {
+      "arm": "cell",
+      "arrival_to_read_us": 82179,
+      "audit": {
+        "active": true,
+        "anchor": "2-7520aa8f8c3e1e9cba0adc9dc76a69d5d7c5e2fd0df9500a672b0a6295047b97",
+        "calls": 0,
+        "cell_after": "7559a1690e69c9e4b32007d8b84577d0f6662b74c8c27b94839c9809f55e1685",
+        "feature_digest": "ad73ea7302b811f3a3fdd04f51177ead014fadaf82bd0b83760c8e286a1fe85e",
+        "fenced": null,
+        "latency_us": 39,
+        "lease": 1,
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 12816,
+        "queue_us": 15592,
+        "quota": 126,
+        "revision": 4,
+        "service_actions": 0,
+        "slots": 1,
+        "state": "Completed",
+        "typed": true,
+        "usage": 63
+      },
+      "batch": "packed",
+      "expected": 4,
+      "generation": 4,
+      "installation": "1c0caba5f8106bdd912bc5bfcb56a163333b704b28c355839cc328f1af341485",
+      "output": {
+        "activation": "2c9a3b139f8d98bc5ecb7cdc1ea2a7d441657b5758e6899a7a980e76497107df",
+        "after": "7559a1690e69c9e4b32007d8b84577d0f6662b74c8c27b94839c9809f55e1685",
+        "authority": "deny_all",
+        "calls": 1,
+        "definition": "f0bdebf8c8cd2b64a17be85d4f8fb8307b069f976e8c443ab1fe0df607832a20",
+        "head_us": 39,
+        "ok": true,
+        "proposal": 4,
+        "queue_us": 15656,
+        "return_us": 80163,
+        "service_actions": 0,
+        "slots": 1,
+        "source_to_observer_us": 82179,
+        "timing": {
+          "computed": 22850,
+          "event_received": 308,
+          "forward_start_us": 17016,
+          "grant": 17012,
+          "lease_verified_us": 74133,
+          "opened": 6382,
+          "owner_done": 6233,
+          "owner_start": 777,
+          "settled_us": 79848
+        }
+      },
+      "phase": "warm",
+      "pitch": 2,
+      "ready_definition": "f0bdebf8c8cd2b64a17be85d4f8fb8307b069f976e8c443ab1fe0df607832a20",
+      "setup": {
+        "cell_prepared": 63651,
+        "definition": 48877,
+        "neuron_prepared": 63652
+      },
+      "setup_seen_us": 71126,
+      "setup_us": 69057,
+      "total_to_read_us": 151236
+    },
+    {
+      "arm": "neuron",
+      "arrival_to_read_us": 122266,
+      "audit": {
+        "active": true,
+        "anchor": "2-600768839837ef326f1bf8b9bb13916b6879fb533d3eea56a82da2da2a927ca5",
+        "calls": 0,
+        "cell_after": "466df966c38ba3c1a9c83f81dfd91f2586206c5bcf4ff23ff71bec23911fc861",
+        "feature_digest": "491670ced373fc5ce9a205dba7f344d7d80fadbfb74c39c31f9ec44ffa362140",
+        "fenced": null,
+        "latency_us": 23,
+        "lease": 1,
+        "neuron_after": "3bf15cec515e1c7ba1d9584be7ec8d9834fa820c101f3712b8dda7d1b5c4546f",
+        "ok": true,
+        "outstanding": 0,
+        "process_us": 13323,
+        "queue_us": 80566,
+        "quota": 126,
+        "revision": 4,
+        "service_actions": 0,
+        "slots": 1,
+        "state": "Completed",
+        "typed": true,
+        "usage": 63
+      },
+      "batch": "packed",
+      "expected": 4,
+      "generation": 4,
+      "installation": "d39a247cac15acaffa30d2cc8d74ad7a96890916aaf84005f94c4a1409c61746",
+      "output": {
+        "activation": "70afdcb1f6d12e0f7b70287077b2585b756023ca7215581027bd22a19026a54c",
+        "after": "3bf15cec515e1c7ba1d9584be7ec8d9834fa820c101f3712b8dda7d1b5c4546f",
+        "authority": "deny_all",
+        "calls": 1,
+        "definition": "bfb2f8a4d9869c075c3fb6e6f81e13382e27193a90ce97605fe193ac63f35258",
+        "ok": true,
+        "proposal": 4,
+        "queue_us": 80566,
+        "return_us": 119834,
+        "service_actions": 0,
+        "slots": 1,
+        "source_to_observer_us": 122266,
+        "tick_us": 113325,
+        "timing": {
+          "abstain": false,
+          "active": [
+            3
+          ],
+          "computed": 87733,
+          "event_received": 338,
+          "forward_start_us": 83992,
+          "grant": 83989,
+          "lease_verified_us": 100656,
+          "native_execution": 113325,
+          "neuron_bootstrapped": 347,
+          "neuron_open": 339,
+          "opened": 6657,
+          "owner_done": 6527,
+          "owner_start": 539,
+          "settled_us": 107740,
+          "tick_end": 119738
+        }
+      },
+      "phase": "warm",
+      "pitch": 2,
+      "ready_definition": "bfb2f8a4d9869c075c3fb6e6f81e13382e27193a90ce97605fe193ac63f35258",
+      "setup": {
+        "cell_prepared": 18132,
+        "definition": 6554,
+        "neuron_prepared": 87475
+      },
+      "setup_seen_us": 101450,
+      "setup_us": 99016,
+      "total_to_read_us": 221282
+    }
+  ]
+}
