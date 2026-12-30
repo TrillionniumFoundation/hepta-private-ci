@@ -37,7 +37,7 @@ def step(drive,dt,b,a):
     y=np.maximum(0,z)
     r=np.exp(-y)
     d=-np.expm1(-y)
-    c=d*d*((469/2474)*(2+r)+(2944/11133)*(3+2*r+r*r))+(640/3711)*(y*r*r*r*r-d)
+    c=d*d*((469/2474)*(2+r)+(2944/11133)*(3+2*r+r*r))+(640/3711)*(y*(r*r)*(r*r)-d)
     p=(1+3*y)*np.exp(-3*y)
     h=np.where(z>=0,(.625+.5*y)*(r*r),1-.375*np.exp(2*np.minimum(z,0)))
     lam=.5+h
@@ -47,7 +47,7 @@ def step(drive,dt,b,a):
     da=np.exp(-lam*dt)
     gap=(lam-.75)*dt
     near=np.abs(gap)<1e-4
-    u=np.where(near,0,gap)
+    u=np.where(near,gap,0)
     integral=dt*np.where(near,db*(1+u*(-.5+u*(1/6-u/24))),
                   np.where(gap>=0,db,da)*(-np.expm1(-np.abs(gap))/np.where(near,1,np.abs(gap))))
     g=.1875*h*integral
@@ -204,7 +204,7 @@ def run(repo,data,size,scratch,keep=None):
         maximum_token_delta=float(np.max(abs(dense-control))),
         maximum_pooled_delta=float(np.max(abs(scores_by_arm['dense']-scores_by_arm['compact']))),
         words=len(x),n=len(y),hia_calls=calls,results=results,passed=passed,authority='DENY_ALL',
-        trained=False,code={f:digest((HERE/f).read_bytes()) for f in ('compile.py','run.py','PROTOCOL_ZH.md')})
+        trained=False,code={f:digest(Path(__file__).with_name(f).read_bytes()) for f in ('compile.py','run.py','PROTOCOL_ZH.md')})
 
 
 if __name__=='__main__':
