@@ -8,7 +8,7 @@ import phone_evaluate as ev
 import phone_fixed as fixed
 from sem_frozen import file_sha,lock_weights,grade,paired
 from phase_core import check
-from phone_data import sparse,packet,partition
+from phone_data import sparse,packet,ZIP
 from sem_heads import audio_features
 HERE=Path(__file__).resolve().parent
 COMMIT='630d7dab4c040882834de6fa21baf9a60372accd'
@@ -118,8 +118,17 @@ def grade_captured(base,out,pin):
     expected={'pred_%02d.npz'%k for k in range(1,61)}|{'rows.npz'}
     check(set(record['files'])==expected,'set')
     for n,s in record['files'].items():check(file_sha(out/n)==s,'capture')
-    origin,_,_=partition(base)
-    earlier={sha256(v[2]).digest() for v in origin.values()}
+    # Only public source PCM identities are needed. Do not import any prior subset or labels.
+    old=base/'fsdd_public_pinned.zip'
+    check(file_sha(old)==ZIP,'original public archive')
+    earlier=set()
+    with zipfile.ZipFile(old) as z:
+        for n in z.namelist():
+            if n.endswith('.wav'):
+                with wave.open(io.BytesIO(z.read(n)),'rb') as fp:
+                    check(fp.getsampwidth()==2 and fp.getnchannels()==1 and fp.getframerate()==8000,'earlier format')
+                    earlier.add(sha256(fp.readframes(fp.getnframes())).digest())
+    check(len(earlier)==3000,'public PCM set')
     votes={k:[] for k in ARMS}
     y=[]
     ids=[]
