@@ -1,0 +1,77 @@
+{
+  "audit_checks": {
+    "logical_bytes": 3296194,
+    "logical_name": "SAVED_AUDIT_CHECKS.jsonl",
+    "parts": [
+      {
+        "bytes": 2096864,
+        "offset": 0,
+        "path": "SAVED_AUDIT_CHECKS.part000.jsonl",
+        "sha256": "fa6263a367e9401051270ca2e0cf6de4861d7febc75e786524185a99d13062c9"
+      },
+      {
+        "bytes": 1199330,
+        "offset": 2096864,
+        "path": "SAVED_AUDIT_CHECKS.part001.jsonl",
+        "sha256": "451d54c256c8d2430a8f19e04e82716401f0744c9d8de8c8502d946593806935"
+      }
+    ],
+    "physical_part_limit_bytes": 2097152
+  },
+  "candidate_imports": 0,
+  "candidate_status": "QUALIFIED_FINITE_MENU",
+  "checks": 16707,
+  "collected_archive_manifest_bytes": 1179,
+  "collected_archive_manifest_sha256": "f5e5e8cc68935f14342c5291cb77f1e6578a7e30d224b10f158a775c9e9f3a3a",
+  "expected_fixed_menu_work": {
+    "arrays": 2532,
+    "bases": 6,
+    "checks": 1920,
+    "curves": 196,
+    "failed_checks": 0,
+    "legacy_jvp_calls": 992,
+    "legacy_jvp_steps": 75904,
+    "mutant_second_jet_calls": 12,
+    "mutant_second_jet_steps": 960,
+    "native_forward_calls": 796,
+    "native_forward_steps": 60864,
+    "negative_rejections": 14,
+    "new_labels": 0,
+    "optimizer_updates": 0,
+    "provider_calls_by_candidate": 0,
+    "repository_ref_writes": 0,
+    "sampling_calls": 0,
+    "second_jet_calls": 208,
+    "second_jet_steps": 15744,
+    "training_steps": 0,
+    "vector_file_bytes": 18140264
+  },
+  "failed_checks": 0,
+  "failed_names": [],
+  "failure": null,
+  "limitations": [
+    "Finite saved arithmetic and identity audit; no whole-segment Hessian or global NDU theorem.",
+    "196 final-direction records and six joint full traces; other 190 intermediate jet traces were not retained.",
+    "The duplicate primal, zero full traces, and straight first jets are receipts where not retained.",
+    "14 domain rejection executions and internal work counters are receipt checks, not independent reruns.",
+    "12 mutant differences show observability versus the complete jet, not independent FD rejection.",
+    "No nonlinear primitive, initial deposit, model forward, JVP, second jet, training, sampling, or solver.",
+    "Native independent 166 parameters are not the anchored training map or a general neural encoder path.",
+    "The radius gate covers only the specified quadratic parameter/input curves.",
+    "Finite differences and floating saved algebra do not supply interval bounds on true derivatives.",
+    "Provider release and runtime ownership are not observed by this saved-only program."
+  ],
+  "new_forward_calls": 0,
+  "new_jvp_or_second_jet_calls": 0,
+  "new_root_or_inverse_solves": 0,
+  "new_training_or_sampling_calls": 0,
+  "ordinary_ref_writes": 0,
+  "provider_calls": 0,
+  "provider_release_status": "not_observed_by_saved_auditor",
+  "receipt_only_checks": 1965,
+  "scalar_comparisons": 1754704,
+  "schema": "hepta.qvi.second-jet.independent-saved-audit.v1",
+  "source_manifest_bytes": 8642,
+  "source_manifest_sha256": "31fbfd0edc0b14462ea7d91a2e46b254ea3b0b1f3b6ed6120d2fe775e0bb31bc",
+  "status": "SAVED_ARITHMETIC_PASSED_WITH_LIMITED_SCOPE"
+}

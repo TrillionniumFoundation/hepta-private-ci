@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.qvi.native-saved-audit.execution-observations.public.v1",
+  "observation_scope": "H saved-only execution and complete remote readback; normal cloud lifecycle supplied by Root",
+  "actual_job_id": "1a2c84d5182-49c7-26549",
+  "host": "rog",
+  "idempotency_key": "ndu-native-second-jet-saved-audit-282018-v1",
+  "request_digest": "a6f8c7f3c7afc998de7f2c14c65afb62a48f0e3c8cd3ec49acd6be59cdd37416",
+  "executable": "/usr/bin/python3",
+  "resources_requested": {
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "concurrent_H_maximum": 1
+  },
+  "initial_rejected_call": {
+    "executable": "python3",
+    "error_code": "INVALID_ARGUMENT",
+    "message": "executable `python3` must be an absolute path without parent traversal",
+    "job_id": null,
+    "process_or_science_started": false
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_stored": 192,
+    "stderr_stored": 0,
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "normal_cloud_root_report": {
+    "adapter_id": "4c027b81-6a42-4692-824d-57782ab26773",
+    "collected": true,
+    "released": true,
+    "scientific_elapsed_seconds": 2.193382182,
+    "observed_live_by_this_subagent": false
+  },
+  "observed_outer_receipt": {
+    "bytes": 6517,
+    "sha256": "c47f9cba44435a776455c4d543695c198cd3a27fadccd53eeffd656cb5677277",
+    "compilation_executed_here": false
+  },
+  "static_build_identity_from_root": {
+    "mode": "pinned_static_prebuilt_from_rog",
+    "binary_bytes": 1486832,
+    "binary_sha256": "f27203789b5544cd10f879678bc04767999076d1ebe1b62b84d890d3256b60a7",
+    "build_origin_receipt_bytes": 1477,
+    "build_origin_receipt_sha256": "7581260450a1c0713575e85c6c63a85af91179a47ed606ad7609d9e5735617a4",
+    "independent_build_replay_by_this_subagent": false
+  },
+  "receipt_only_policy": "BUILD and work/negative execution claims remain receipt-only; no independent compile or provider release proof",
+  "no_private_provider_control_payloads": true
+}
