@@ -1,0 +1,69 @@
+{
+  "name": "Hepta original direct-value evidence retention",
+  "on": {
+    "push": {
+      "branches": [
+        "research/decentralized-cell-continual-20261229-b949"
+      ],
+      "paths": [
+        ".github/workflows/hepta-direct-value-evidence.yml",
+        "research/decentralized_cell_continual_20261229_b949/diagnostics/direct_value_bounds_20261230/verify_original_archive.py"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "hepta-direct-original-evidence-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "verify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 4,
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SOURCE_SHA": "${{ github.sha }}"
+      },
+      "steps": [
+        {
+          "name": "Checkout pinned verifier and original frozen inputs",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "sparse-checkout": "research/decentralized_cell_continual_20261229_b949/diagnostics/direct_value_bounds_20261230"
+          }
+        },
+        {
+          "name": "Verify original ZIP, every member and retained process evidence",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "shell": "bash",
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\"\npython3 -B research/decentralized_cell_continual_20261229_b949/diagnostics/direct_value_bounds_20261230/verify_original_archive.py"
+        },
+        {
+          "name": "Retain original unchanged ZIP and byte-level verification",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "direct-original-evidence-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/hepta-direct-original-evidence/",
+            "if-no-files-found": "error",
+            "retention-days": 30
+          }
+        },
+        {
+          "name": "Unchanged verifier source",
+          "if": "always()",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit diff --exit-code\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\""
+        }
+      ]
+    }
+  }
+}
