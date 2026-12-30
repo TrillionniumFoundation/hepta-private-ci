@@ -24,6 +24,14 @@
 
 新的[固定表示NDU凸编辑推导](NDU_CONVEX_WEIGHT_EDITOR_DERIVATION_ZH.md)给出仿射继续值的精确SOCP形式，以及合法值域内仿射读出/二次误差分支的精确提升；同时推导有效权重域上的KKT充分条件与可核验差距界。它经过[独立数学审查](ndu_convex_math_review/INDEPENDENT_MATH_REVIEW_ZH.md)，但新solver、模型、候选执行均为0。参数相关Belief/Reset、一般非线性decoder、双LoRA因素与离散策略联合优化没有因此变成凸问题。
 
+补充[精确盒域单调性定理](NDU_SHARP_BOX_MONOTONICITY_ZH.md)及[独立数学审查](NDU_SHARP_BOX_INDEPENDENT_REVIEW_ZH.md)：固定正概率、非负β、正δ和独立盒[-M,0]上，保序充要条件为β²(1−p_min)²M²≤1+p_min(1−p_min)M²/δ。它替代较粗的βM≤1，且允许等号；均匀128原子、精确β=1/10、δ=1的最大盒宽为1280/√3429。逐参数通过不能自动保留参数相关概率律的联合凹性；实际值域与浮点参数上界仍须绑定。
+
+对应[HIA有理参数门](ndu_box_monotonicity_native/README_ZH.md)已完成唯一一次真实资格：13,728字节ELF，9,380次五u64 ABI全部与精确参考一致，返回1/0/2分别6,022/3,343/15，另32次host拒绝未进入原生调用。实际wall2.220747319秒、RSS25,068KiB，未提供cgroup OOM计数。完整18,760条原事件无损gzip、原Core/object/ELF及两轮独审保留；[根代理复核](NDU_BOX_NATIVE_ROOT_REVIEW_ZH.md)说明原归档与公开布局。新模型/solver/候选均0，真实模型域和正式MCP未由此认证。
+
+[原预算同倍放大的必要阈值](PRICE_COMMON_BUDGET_SCALE_DERIVATION_ZH.md)与[独立窄审](PRICE_COMMON_BUDGET_SCALE_REVIEW_ZH.md)仅使用已公开的严格区间整数。固定ACT费用a、原全局平方限额T、E=T−a>0时，要纠正任一原错行，层与全局预算共同倍数s必须满足s²≥1+(E/T)(rho_min−1)。它是必要条件，不能把旧margin/bound比直接称作预算倍数；未改变配置或生成新候选。
+
+[受控全新进程恢复](controlled_fresh_process_recovery/README_ZH.md)已取得唯一durable exit0终态：真实patch后确认原Rust正常EOF，原Python实际退出76；新的Python/Rust重读磁盘记录并真实restore，全部9,988字节恢复为原child。patch/restore各1次，HIA/model均0，quality_status=null，峰值69,246,976字节、wall2.24945秒。该已确认交接窗口与旧质量触发v2实验相互独立；未知RPC、断电和生产active-pointer恢复仍未验证。原记录、两类发布问题、独立结果审查及[根代理复核](CONTROLLED_FRESH_RECOVERY_ROOT_REVIEW_ZH.md)完整保留。
+
 ## 1. 实际驻留模型与研究模型
 
 读取实际 pocket4 后，需要区分三个对象：
