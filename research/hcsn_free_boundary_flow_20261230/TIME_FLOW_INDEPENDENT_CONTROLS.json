@@ -1,0 +1,142 @@
+{
+  "scope": "Independent two-state affine-rate closed form; source review and directed enclosure controls, not task training",
+  "source_sha256": "37e729829a22e2fe783ee804ac5afd6bc5f62bf68e66ab823aa0e4ea31347f90",
+  "independent_review_sha256": "54430eb738430d6da4994be56fe932f9624e03afb009f5a45a1d36652dd04d9c",
+  "independent_review_path": "tools/hcsn/time_ordered_flow_20261230/independent_review.py",
+  "precision_digits": 90,
+  "positive_controls": 17,
+  "negative_controls": 3,
+  "controls": [
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 16,
+      "steps": 1,
+      "actual_l1_error": 0.14047778025975213,
+      "freezing_l1_bound": 0.28125,
+      "certified_width": 0.28129577636718756
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 16,
+      "steps": 3,
+      "actual_l1_error": 0.016117750627575127,
+      "freezing_l1_bound": 0.03125,
+      "certified_width": 0.03132629394531251
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 16,
+      "steps": 9,
+      "actual_l1_error": 0.0017974778138779958,
+      "freezing_l1_bound": 0.003472222222222222,
+      "certified_width": 0.003706190321180556
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 24,
+      "steps": 1,
+      "actual_l1_error": 0.14047778025975213,
+      "freezing_l1_bound": 0.28125,
+      "certified_width": 0.28125005960464483
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 24,
+      "steps": 3,
+      "actual_l1_error": 0.016117750627575127,
+      "freezing_l1_bound": 0.03125,
+      "certified_width": 0.03125023841857911
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 24,
+      "steps": 9,
+      "actual_l1_error": 0.0017974778138779958,
+      "freezing_l1_bound": 0.003472222222222222,
+      "certified_width": 0.0034729573461744524
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 52,
+      "steps": 1,
+      "actual_l1_error": 0.14047778025975213,
+      "freezing_l1_bound": 0.28125,
+      "certified_width": 0.2812500000000003
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 52,
+      "steps": 3,
+      "actual_l1_error": 0.016117750627575127,
+      "freezing_l1_bound": 0.03125,
+      "certified_width": 0.03125000000000112
+    },
+    {
+      "case": "noncommuting_fixed_total_rate",
+      "bits": 52,
+      "steps": 9,
+      "actual_l1_error": 0.0017974778138779958,
+      "freezing_l1_bound": 0.003472222222222222,
+      "certified_width": 0.003472222222225183
+    },
+    {
+      "case": "varying_total_rate_integrating_factor",
+      "bits": 16,
+      "steps": 1,
+      "actual_l1_error": 0.053131179033743245,
+      "freezing_l1_bound": 0.11572265625,
+      "certified_width": 0.11573791503906251
+    },
+    {
+      "case": "varying_total_rate_integrating_factor",
+      "bits": 16,
+      "steps": 4,
+      "actual_l1_error": 0.003310021785436197,
+      "freezing_l1_bound": 0.00620269775390625,
+      "certified_width": 0.006294250488281251
+    },
+    {
+      "case": "varying_total_rate_integrating_factor",
+      "bits": 52,
+      "steps": 1,
+      "actual_l1_error": 0.053131179033743245,
+      "freezing_l1_bound": 0.11572265625,
+      "certified_width": 0.11572265625000024
+    },
+    {
+      "case": "varying_total_rate_integrating_factor",
+      "bits": 52,
+      "steps": 4,
+      "actual_l1_error": 0.003310021785436197,
+      "freezing_l1_bound": 0.00620269775390625,
+      "certified_width": 0.006202697753907361
+    },
+    {
+      "case": "minimal_automatic_steps",
+      "steps": 17,
+      "bound": 0.0009731833910034602
+    },
+    {
+      "case": "commuting_unequal_rates",
+      "bits": 16,
+      "bound": 0,
+      "width": 1.5258789062500003e-05
+    },
+    {
+      "case": "commuting_unequal_rates",
+      "bits": 52,
+      "bound": 0,
+      "width": 2.2204460492503136e-16
+    },
+    {
+      "case": "zero_generator",
+      "bound": 0.0
+    }
+  ],
+  "rejections": {
+    "nonconservative_diagonal": "nonconservative supplied diagonal; tilted generators require a different bound",
+    "tilted_original_diagonal": "nonconservative supplied diagonal; tilted generators require a different bound",
+    "inexact_binary64_probability_sum": "prior must be an exactly normalized binary64 row distribution"
+  },
+  "all_passed": true
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.hcsn.affine-time-flow.protocol.v1",
+  "source_main": "8de88fd39f823b7707b6906dbe7892b8855b20dd",
+  "model": "Exact rational conservative row generator from binary64 off-diagonal rates, linearly interpolated in physical time. Existing finite CTMC semantics retained; no continuum diffusion or arbitrary moving-boundary equivalence claimed.",
+  "qualification": {
+    "seed": 20261230,
+    "dimensions": [2, 3, 5, 10],
+    "durations": [0.125, 0.5, 1.5],
+    "fixed_steps": [1, 2, 4, 8, 16],
+    "reference": "DOP853 rtol=2e-13 atol=2e-15, separately evaluated",
+    "enclosure_dimensions": [2, 3, 5],
+    "enclosure_tolerance": 0.002,
+    "integer_bits": 52,
+    "negative_controls": ["single midpoint exponential loses temporal order", "reversing endpoint order changes a noncommuting flow", "tilted or nonconservative generator is rejected", "resource cap cannot silently relax the requested bound"]
+  },
+  "dynamic_validation": {
+    "family": "R12-shaped active-distance plus Erlang-2 recovery finite chain; synthetic rates, no privileged hidden posterior supplied to a learned competitor",
+    "trajectories": 36,
+    "intervals_per_trajectory": 6,
+    "interval_tolerance": 0.002,
+    "regimes": ["in-domain ramps", "long intervals", "reversed fast ramps"],
+    "comparisons": ["independent continuous ODE reference", "one midpoint exponential per interval", "tolerance-selected midpoint products"],
+    "training": "none; deterministic numerical-method comparison, not an architecture learning benchmark"
+  },
+  "outcome_policy": "Exclusive output file; preserve all failures; no quality advantage is inferred from numerical correctness. Cost includes exact plan construction and propagation separately. Mathematical time error, directed numerical enclosure, and binary64 diagnostic are separate fields."
+}
