@@ -1,0 +1,151 @@
+hia-asm.v1 hepta.hia.program.v9 openpi_edit
+fn openpi_score(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(data:readbuf,out:mutbuf)
+  first:usize = const() {"value":672}
+  start:usize = const() {"value":0}
+  jump sample(data,out,first,start)
+block sample(src:readbuf,dst:mutbuf,p:usize,o:usize)
+  sz:usize = const() {"value":8}
+  stride:usize = const() {"value":96}
+  iw:u64 = buffer.load.u64.le(src,p)
+  idx:usize = int.cast(iw) {"mode":"wrap"}
+  wp:usize = int.mul.checked(idx,stride)
+  pnext:usize = int.add.checked(p,sz)
+  mw:u64 = buffer.load.u64.le(src,pnext)
+  mask:i64 = int.cast(mw) {"mode":"wrap"}
+  next:usize = int.add.checked(pnext,sz)
+  n:i64 = const() {"value":12}
+  empty:i64 = const() {"value":0}
+  jump dot(src,dst,next,o,wp,mask,n,empty)
+block dot(ds:readbuf,dd:mutbuf,dp:usize,dy:usize,dw:usize,dm:i64,count:i64,sum:i64)
+  step:usize = const() {"value":8}
+  two:i64 = const() {"value":2}
+  one:i64 = const() {"value":1}
+  raw:u64 = buffer.load.u64.le(ds,dw)
+  weight:i64 = int.cast(raw) {"mode":"wrap"}
+  bit:i64 = int.rem.checked(dm,two)
+  rest:i64 = int.div.checked(dm,two)
+  prod:i64 = int.mul.checked(weight,bit)
+  value:i64 = int.add.checked(sum,prod)
+  wn:usize = int.add.checked(dw,step)
+  more:i64 = int.sub.checked(count,one)
+  stop:bool = compare.eq(count,one)
+  branch stop write(ds,dd,dp,dy,value) dot(ds,dd,dp,dy,wn,rest,more,value)
+block write(es:readbuf,ed:mutbuf,ep:usize,ey:usize,ev:i64)
+  encoded:u64 = int.cast(ev) {"mode":"wrap"}
+  _ = buffer.store.u64.le(ed,ey,encoded)
+  word:usize = const() {"value":8}
+  ny:usize = int.add.checked(ey,word)
+  limit:usize = buffer.len(es)
+  last:bool = compare.eq(ep,limit)
+  branch last finish() sample(es,ed,ep,ny)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn openpi_accept(trial:readbuf,assignment:mutbuf) -> (u32) effects(read,write,trap) entry(test)
+block test(trial:readbuf,assignment:mutbuf)
+  z:i64 = const() {"value":0}
+  unit:i64 = const() {"value":1}
+  cap:i64 = const() {"value":31}
+  floor:i64 = const() {"value":-31}
+  off_old:usize = const() {"value":0}
+  raw_old:u64 = buffer.load.u64.le(trial,off_old)
+  old:i64 = int.cast(raw_old) {"mode":"wrap"}
+  off_shift:usize = const() {"value":8}
+  raw_shift:u64 = buffer.load.u64.le(trial,off_shift)
+  shift:i64 = int.cast(raw_shift) {"mode":"wrap"}
+  off_loss:usize = const() {"value":16}
+  raw_loss:u64 = buffer.load.u64.le(trial,off_loss)
+  loss:i64 = int.cast(raw_loss) {"mode":"wrap"}
+  nomiss:bool = compare.eq(loss,z)
+  proposed:i64 = int.add.checked(old,shift)
+  high:bool = compare.ge(cap,proposed)
+  low:bool = compare.ge(proposed,floor)
+  inside:bool = bool.and(high,low)
+  base:bool = bool.and(nomiss,inside)
+  off_goal0:usize = const() {"value":24}
+  raw_goal0:u64 = buffer.load.u64.le(trial,off_goal0)
+  goal0:i64 = int.cast(raw_goal0) {"mode":"wrap"}
+  off_oe0:usize = const() {"value":32}
+  raw_oe0:u64 = buffer.load.u64.le(trial,off_oe0)
+  oe0:i64 = int.cast(raw_oe0) {"mode":"wrap"}
+  off_oh0:usize = const() {"value":40}
+  raw_oh0:u64 = buffer.load.u64.le(trial,off_oh0)
+  oh0:i64 = int.cast(raw_oh0) {"mode":"wrap"}
+  off_ne0:usize = const() {"value":48}
+  raw_ne0:u64 = buffer.load.u64.le(trial,off_ne0)
+  ne0:i64 = int.cast(raw_ne0) {"mode":"wrap"}
+  off_nh0:usize = const() {"value":56}
+  raw_nh0:u64 = buffer.load.u64.le(trial,off_nh0)
+  nh0:i64 = int.cast(raw_nh0) {"mode":"wrap"}
+  od0:i64 = int.add.checked(oe0,goal0)
+  nd0:i64 = int.add.checked(ne0,goal0)
+  lhs0:i64 = int.mul.checked(nh0,od0)
+  rhs0:i64 = int.mul.checked(oh0,nd0)
+  pass0:bool = compare.ge(lhs0,rhs0)
+  safe0:bool = bool.and(base,pass0)
+  off_goal1:usize = const() {"value":64}
+  raw_goal1:u64 = buffer.load.u64.le(trial,off_goal1)
+  goal1:i64 = int.cast(raw_goal1) {"mode":"wrap"}
+  off_oe1:usize = const() {"value":72}
+  raw_oe1:u64 = buffer.load.u64.le(trial,off_oe1)
+  oe1:i64 = int.cast(raw_oe1) {"mode":"wrap"}
+  off_oh1:usize = const() {"value":80}
+  raw_oh1:u64 = buffer.load.u64.le(trial,off_oh1)
+  oh1:i64 = int.cast(raw_oh1) {"mode":"wrap"}
+  off_ne1:usize = const() {"value":88}
+  raw_ne1:u64 = buffer.load.u64.le(trial,off_ne1)
+  ne1:i64 = int.cast(raw_ne1) {"mode":"wrap"}
+  off_nh1:usize = const() {"value":96}
+  raw_nh1:u64 = buffer.load.u64.le(trial,off_nh1)
+  nh1:i64 = int.cast(raw_nh1) {"mode":"wrap"}
+  od1:i64 = int.add.checked(oe1,goal1)
+  nd1:i64 = int.add.checked(ne1,goal1)
+  lhs1:i64 = int.mul.checked(nh1,od1)
+  rhs1:i64 = int.mul.checked(oh1,nd1)
+  pass1:bool = compare.ge(lhs1,rhs1)
+  safe1:bool = bool.and(safe0,pass1)
+  off_goal2:usize = const() {"value":104}
+  raw_goal2:u64 = buffer.load.u64.le(trial,off_goal2)
+  goal2:i64 = int.cast(raw_goal2) {"mode":"wrap"}
+  off_oe2:usize = const() {"value":112}
+  raw_oe2:u64 = buffer.load.u64.le(trial,off_oe2)
+  oe2:i64 = int.cast(raw_oe2) {"mode":"wrap"}
+  off_oh2:usize = const() {"value":120}
+  raw_oh2:u64 = buffer.load.u64.le(trial,off_oh2)
+  oh2:i64 = int.cast(raw_oh2) {"mode":"wrap"}
+  off_ne2:usize = const() {"value":128}
+  raw_ne2:u64 = buffer.load.u64.le(trial,off_ne2)
+  ne2:i64 = int.cast(raw_ne2) {"mode":"wrap"}
+  off_nh2:usize = const() {"value":136}
+  raw_nh2:u64 = buffer.load.u64.le(trial,off_nh2)
+  nh2:i64 = int.cast(raw_nh2) {"mode":"wrap"}
+  od2:i64 = int.add.checked(oe2,goal2)
+  nd2:i64 = int.add.checked(ne2,goal2)
+  lhs2:i64 = int.mul.checked(nh2,od2)
+  rhs2:i64 = int.mul.checked(oh2,nd2)
+  pass2:bool = compare.ge(lhs2,rhs2)
+  safe2:bool = bool.and(safe1,pass2)
+  aaoh:i64 = int.add.checked(oh0,oh1)
+  totaloh:i64 = int.add.checked(aaoh,oh2)
+  aanh:i64 = int.add.checked(nh0,nh1)
+  totalnh:i64 = int.add.checked(aanh,nh2)
+  aaod:i64 = int.add.checked(od0,od1)
+  totalod:i64 = int.add.checked(aaod,od2)
+  aand:i64 = int.add.checked(nd0,nd1)
+  totalnd:i64 = int.add.checked(aand,nd2)
+  left:i64 = int.mul.checked(totalnh,totalod)
+  right:i64 = int.mul.checked(totaloh,totalnd)
+  minwin:i64 = int.add.checked(right,unit)
+  win:bool = compare.ge(left,minwin)
+  allow:bool = bool.and(safe2,win)
+  result:i64 = select(allow,proposed,old)
+  yes:i64 = select(allow,unit,z)
+  valuebits:u64 = int.cast(result) {"mode":"wrap"}
+  yesbits:u64 = int.cast(yes) {"mode":"wrap"}
+  _ = buffer.store.u64.le(assignment,off_old,valuebits)
+  _ = buffer.store.u64.le(assignment,off_shift,yesbits)
+  success:u32 = const() {"value":0}
+  ret(success)
+end
