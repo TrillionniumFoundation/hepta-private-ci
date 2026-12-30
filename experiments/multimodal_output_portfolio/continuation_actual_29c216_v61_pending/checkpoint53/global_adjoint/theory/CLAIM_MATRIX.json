@@ -1,0 +1,185 @@
+{
+  "format": "probability-ndu-global-adjoint-paper-claims-v1",
+  "mathematical_status": "AUTHOR_DERIVATION_PENDING_INDEPENDENT_REVIEW",
+  "claims": [
+    {
+      "id": "G01",
+      "equations": [
+        "9",
+        "11"
+      ],
+      "claim": "joint value/law first derivative",
+      "conditions": [
+        "fixed h and beta",
+        "simplex feasible direction",
+        "stable psi gauge; beta-zero separately"
+      ],
+      "not_claimed": [
+        "unrestricted off-simplex derivative",
+        "Hessian across support changes"
+      ]
+    },
+    {
+      "id": "G02",
+      "equations": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "claim": "exact finite-DAG shared-parameter adjoint",
+      "conditions": [
+        "complete fixed DAG",
+        "C1 primitives with full state/actor paths",
+        "fixed policy or a qualified locally selected branch"
+      ],
+      "not_claimed": [
+        "omitted implicit dependencies",
+        "hard-codec differentiability"
+      ]
+    },
+    {
+      "id": "G03",
+      "equations": [
+        "18",
+        "19",
+        "20"
+      ],
+      "claim": "q-tilted discounted occupancy and finite-depth mass bounds",
+      "conditions": [
+        "initial nu is a probability",
+        "at most N flow and K reset edges",
+        "gamma <= 1"
+      ],
+      "not_claimed": [
+        "nominal-world occupancy",
+        "outer action probabilities equal q"
+      ]
+    },
+    {
+      "id": "G04",
+      "equations": [
+        "21",
+        "22",
+        "23"
+      ],
+      "claim": "finite N/K gradient norm bound",
+      "conditions": [
+        "complete own-policy value box",
+        "qualified primitive derivative bounds"
+      ],
+      "not_claimed": [
+        "automatic global ascent",
+        "actual native derivative error qualification"
+      ]
+    },
+    {
+      "id": "G05",
+      "equations": [
+        "24",
+        "25"
+      ],
+      "claim": "finite-model value propagation bound including reset fees",
+      "conditions": [
+        "same graph, action contract, h/beta/gamma",
+        "own-policy value-box condition",
+        "uniform local input errors"
+      ],
+      "not_claimed": [
+        "arbitrary deployed-policy guarantee from optimal arrays only"
+      ]
+    },
+    {
+      "id": "G06",
+      "equations": [
+        "26"
+      ],
+      "claim": "finite max ties have recursive one-sided direction selection",
+      "conditions": [
+        "finite action set",
+        "active branch derivatives as stated"
+      ],
+      "not_claimed": [
+        "one arbitrary tie-break is the full smooth gradient",
+        "shared neural class realizes Bellman optimum"
+      ]
+    },
+    {
+      "id": "G07",
+      "equations": [
+        "27",
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "claim": "conditional approximate-adjoint error bound",
+      "conditions": [
+        "same nilpotent graph",
+        "both A matrices substochastic",
+        "independent delta_A and epsilon_b"
+      ],
+      "not_claimed": [
+        "small value error implies small gradient error"
+      ]
+    },
+    {
+      "id": "G08",
+      "equations": [
+        "32",
+        "33",
+        "34"
+      ],
+      "claim": "fixed-h pure-jump law derivative carries physical h",
+      "conditions": [
+        "actual p_h=(1-h Lambda,h lambda)",
+        "h fixed; h Lambda < 1",
+        "complete rate Jacobian"
+      ],
+      "not_claimed": [
+        "arbitrary per-step softmax has h scaling"
+      ]
+    },
+    {
+      "id": "G09",
+      "equations": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "claim": "direct pure-jump generator rate derivative",
+      "conditions": [
+        "fixed beta",
+        "finite bounded local rates and jump differences",
+        "feasible directions at lambda=0"
+      ],
+      "not_claimed": [
+        "full continuous-time gradient limit",
+        "optimal policy sensitivity across contact changes"
+      ]
+    },
+    {
+      "id": "G10",
+      "equations": [
+        "17"
+      ],
+      "claim": "fixed-p training is valid; initial reweighting and predictive-law calibration are separate",
+      "conditions": [
+        "objective and data-generation meanings are explicit"
+      ],
+      "not_claimed": [
+        "utility optimization certifies predictive calibration",
+        "reweighting alone improves fixed-task quality"
+      ]
+    }
+  ],
+  "actual": null,
+  "executed_mathematical_cases": 0,
+  "H_calls": 0,
+  "Git_calls": 0,
+  "project_function_calls": 0,
+  "mathematical_program_calls": 0
+}
