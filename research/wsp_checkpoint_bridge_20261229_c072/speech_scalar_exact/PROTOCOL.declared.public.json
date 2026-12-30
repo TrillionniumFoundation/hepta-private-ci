@@ -1,0 +1,153 @@
+{
+  "exact_constants": {
+    "bytes": 10089,
+    "file": "PREPARATION_EXACT_CONSTANTS.json",
+    "sha256": "40b076c17c5a3e0d9f4fda31af7c0f0b09c273b5b6e1bc0b3a0df1cbae14cdf9"
+  },
+  "expected_output_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1/output",
+  "expected_task_directory": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/c072-speech-exact-stage-b-20261230-v1",
+  "failure_policy": "Preserve any failure, partial records or unresolved result. No alternate degree, precision, threshold, seed, parameter family, resource budget or automatic scientific retry. One dispatch only; exact transport-key reconciliation does not launch a second scientific attempt.",
+  "idempotency_key": "c072-speech-exact-stage-b-20261230-v1",
+  "inputs_declaration": {
+    "bytes": 56591,
+    "file": "INPUTS.declared.json",
+    "sha256": "bfa736e540517f35e10125ad4633da23eaad4bf14611c02baf1a2f06b6ae67b4"
+  },
+  "mathematics": {
+    "beta_exact": [
+      3602879701896397,
+      36028797018963968
+    ],
+    "captured_real_baseline_compatibility_bound": "1/500000000000",
+    "degree": 25,
+    "gap_target": "1/1000000000000",
+    "implicit_root_calls": 0,
+    "k_domain": [
+      0,
+      1
+    ],
+    "ordinary_float_used_for_scientific_decisions": false,
+    "quantization_bits": 48,
+    "sqrt_bits": 128
+  },
+  "matrix": {
+    "arms": [
+      "original_mean",
+      "original_ndu",
+      "context_mean",
+      "context_ndu"
+    ],
+    "backward_or_model_forward_or_parameter_edit": 0,
+    "maximum_bisections_per_arm": 48,
+    "maximum_search_points_per_arm": 50,
+    "maximum_stored_coordinates": 1048576,
+    "public_controls": 28,
+    "samples_per_arm": 64,
+    "total_valid_coordinates": 878892
+  },
+  "read_only_identity_count": 78,
+  "resources": {
+    "CPU_quota_percent": 100,
+    "RLIMIT_AS_bytes": 1073741824,
+    "RLIMIT_CPU_seconds": [
+      330,
+      345
+    ],
+    "affinity": [
+      0
+    ],
+    "affinity_argument": "0",
+    "cgroup_memory_max_bytes": 1073741824,
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "host": "rog",
+    "inner_deadline_seconds": 300,
+    "launcher": "/usr/bin/taskset",
+    "minimum_free_bytes": 134217728,
+    "new_GPU_or_environment": false,
+    "nice": 15,
+    "outer_timeout_seconds": 360,
+    "private_output_bytes": 0,
+    "public_total_max_bytes": 33554432,
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "python_version": "3.12.3",
+    "single_file_max_bytes": 16777216
+  },
+  "review_bindings": [
+    {
+      "bytes": 6141,
+      "file": "SOLVER_THEOREMS_ZH.md",
+      "sha256": "5f4fcda17af556c2606bea0d7ec4e15b4d635e0310456bed721ea6620372e2d7"
+    },
+    {
+      "bytes": 3502,
+      "file": "INDEPENDENT_MATHEMATICAL_REVIEW_ZH.md",
+      "sha256": "a9761d996273715a2c12e506ec8dce9ef929a2e9212615c0e8a50db227d20194"
+    },
+    {
+      "bytes": 5357,
+      "file": "INDEPENDENT_CHECKPOINT_MATH_SOURCE_REVIEW_ZH.md",
+      "sha256": "1927a1c05a81559eb1af95c6d7eecdc78e64ea70c946b83401aa9afa711b0c65"
+    },
+    {
+      "bytes": 3608,
+      "file": "MATH_SOURCE_MANIFEST.prepared.json",
+      "sha256": "255ebf40702d3a47c5d77944cb51c1ab86d9a090e3ef2983e2705f3251d12d53"
+    }
+  ],
+  "schema": "hepta.ndu.speech-exact-stage-b-protocol.v1",
+  "scope": "Fixed already-seen TRAIN capture real function only. No full-network or unseen-data improvement inferred; actual scaled-parameter replay and rollback are separate.",
+  "sources": [
+    {
+      "bytes": 5137,
+      "file": "scalar_io.py",
+      "sha256": "3323985e5292bb1a6b6fd7b6861186f110683f38f5ce56f754ced53c3e153a67"
+    },
+    {
+      "bytes": 4071,
+      "file": "scalar_arithmetic.py",
+      "sha256": "e346706215166e19f1cb3d3c2c8660ae79c55e2aeb022e8a8dd517bc32f0904e"
+    },
+    {
+      "bytes": 3853,
+      "file": "scalar_bounds.py",
+      "sha256": "40bb638c044c87a80145bb4cd7a282072fe8c4a676914933ab8a1ae353aeac75"
+    },
+    {
+      "bytes": 5018,
+      "file": "scalar_moments.py",
+      "sha256": "b2b278d0729052a6dbb616b8b29fd6f9f470b67ae198d04a827998ff46df8364"
+    },
+    {
+      "bytes": 3155,
+      "file": "scalar_objective.py",
+      "sha256": "bdfdaa0141945d6ea2e0e769dbe5f20fa005ab708d1d89d8690ba9c652645422"
+    },
+    {
+      "bytes": 4649,
+      "file": "scalar_search.py",
+      "sha256": "895e2c7e982907ed71d6b3f7fe5a3004322c25612e712cf96f2c0e229f2fb4a3"
+    },
+    {
+      "bytes": 10082,
+      "file": "scalar_controls.py",
+      "sha256": "50d27cf12597b745a59a39117348d241f566a572b6f9a3d59c0f4a16d1c76296"
+    },
+    {
+      "bytes": 7034,
+      "file": "scalar_input.py",
+      "sha256": "23cb1c217c4ed13e045a6dee9755c6f2974c5790e2211d0705ee6b01ae2c1495"
+    },
+    {
+      "bytes": 10662,
+      "file": "solve_train.py",
+      "sha256": "ebb663bf5f34908dd629ef2a0c670f1fbc04cbfcc84392e353b49b2142e99124"
+    }
+  ],
+  "stage_A_protocol_sha256": "c6055b79fff56cf5afbe214bb8620dff2baab5e1a91ae09197cd04445119dd1e",
+  "stage_A_result_sha256": "a495b127486447294b396d9652980a505ec16accf114ad92c727a58a9cd69eeb",
+  "state_at_declaration": "PREPARED_NOT_EXECUTED_PENDING_PEER_REVIEW"
+}
