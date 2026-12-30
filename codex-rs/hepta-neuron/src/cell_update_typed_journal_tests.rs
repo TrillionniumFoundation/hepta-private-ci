@@ -493,3 +493,6 @@ fn mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption()
     );
     assert_eq!((encoders.v1.0.get(), encoders.v2.0.get()), (2, 2));
 }
+
+#[path = "cell_population_update_tests.rs"]
+mod population;
