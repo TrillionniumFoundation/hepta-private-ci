@@ -15,6 +15,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
+use crate::AgentdCanonicalObjectiveMaterialV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
@@ -125,10 +126,28 @@ impl AgentdIntelligenceInvocationV1 {
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// The authenticated publication path supplies borrowed objective material and
+/// checks all three returned objective inputs for exact equality before owner use.
+/// Building inputs grants no run, dispatch, evaluation or adoption authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.published_material_required".to_string(),
+        ))
+    }
+
+    /// Consume the exact host-admitted inputs. The default preserves existing
+    /// providers; their independently derived inputs pass the same equality check.
+    fn build_published(
+        &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+        _objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, record)
+    }
 }

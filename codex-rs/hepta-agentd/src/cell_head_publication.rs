@@ -10,17 +10,15 @@ use std::fs::File;
 
 use codex_hepta_learning_artifacts::ArtifactClosureError;
 use codex_hepta_learning_artifacts::ArtifactKind;
-use codex_hepta_learning_artifacts::ArtifactManifest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
-use codex_hepta_learning_artifacts::PinnedCandidateSpec;
 use codex_hepta_learning_artifacts::ProvenanceModeV1;
 use codex_hepta_learning_artifacts::RevalidatingCandidate;
 use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
-use codex_hepta_learning_artifacts::load_pinned_candidate;
+use codex_hepta_learning_artifacts::load_pinned_candidate_v2;
 use codex_hepta_learning_artifacts::validate_artifact_manifest_v2;
 use codex_hepta_neuron::AnchoredCellHeadCampaignV1;
 use codex_hepta_neuron::CellHeadError;
@@ -330,51 +328,23 @@ impl LoadedPublishedCellHeadV1 {
             &ValidatedArtifactManifestV2,
         ) -> Result<(), CellHeadPublicationErrorV1>,
     ) -> Result<Self, CellHeadPublicationErrorV1> {
-        require_compatibility_lineage(&manifest)?;
-        let current = owner.current_registry_view(now)?;
-        owner.revalidate_current_registry_view(&current, now)?;
-        if owner
-            .withdrawal_registry()
-            .admit_manifest(manifest.manifest.clone(), now)?
-            != manifest
-        {
-            return Err(CellHeadPublicationErrorV1::Binding("current manifest"));
+        let current = owner.current_artifact_view_v2(&manifest.manifest.artifact_id, now)?;
+        if current.manifest() != &manifest {
+            return Err(CellHeadPublicationErrorV1::Binding("current full manifest"));
         }
         let value = &manifest.manifest;
-        let pin = ArtifactManifest {
-            artifact_id: value.artifact_id.clone(),
-            kind: value.kind,
-            generation: value.generation,
-            predecessor_id: if value.predecessor_ids.len() == 1 {
-                value.predecessor_ids.first().cloned()
-            } else {
-                None
-            },
-            content_digest: value.bytes_digest,
-            objective_digest: value.objective_class_digest,
-            support_digest: manifest.manifest_digest,
-            producer_id: value.producer_id.clone(),
-            compatibility_digest: value.compatibility_digest,
-            encoded_size_bytes: value.encoded_size_bytes,
-        };
-        let candidate = load_pinned_candidate(
-            snapshot,
-            payload,
-            PinnedCandidateSpec {
-                registry_receipt: current.receipt(),
-                manifest: pin,
-            },
-        )?;
+        let candidate = load_pinned_candidate_v2(snapshot, payload, &current)?;
         let model = PublishedCellHeadPayloadV1::from_payload(
             candidate.bytes(),
             value.bytes_digest,
             value.schema_profile_digest,
         )?;
         check(&model, &manifest)?;
-        let storage_binding = current.receipt().binding;
+        let storage_binding = current.registry_receipt().binding;
         let trust_digest = current.trust_digest();
         let mut cache = RevalidatingCandidate::new(candidate);
-        cache.with_current(current, |_| ())?;
+        owner.revalidate_current_artifact_view_v2(&current, now)?;
+        cache.with_current_v2(current, |_| ())?;
         Ok(Self {
             manifest,
             model,
@@ -405,38 +375,20 @@ impl LoadedPublishedCellHeadV1 {
             .cache
             .take()
             .ok_or(PinnedCandidateLoadError::Unavailable)?;
-        require_compatibility_lineage(&self.manifest)?;
-        let current = owner.current_registry_view(now)?;
-        owner.revalidate_current_registry_view(&current, now)?;
+        let current = owner.current_artifact_view_v2(&self.manifest.manifest.artifact_id, now)?;
         if current.trust_digest() != self.trust_digest
-            || current.receipt().binding != self.storage_binding
-            || owner
-                .withdrawal_registry()
-                .admit_manifest(self.manifest.manifest.clone(), now)?
-                != self.manifest
+            || current.registry_receipt().binding != self.storage_binding
+            || current.manifest() != &self.manifest
         {
             return Err(CellHeadPublicationErrorV1::Binding(
-                "current owner or manifest",
+                "current owner or full manifest",
             ));
         }
-        let prediction = cache.with_current(current, |_| self.model.head().evaluate(batch))?;
+        owner.revalidate_current_artifact_view_v2(&current, now)?;
+        let prediction = cache.with_current_v2(current, |_| self.model.head().evaluate(batch))?;
         self.cache = Some(cache);
         Ok(prediction?)
     }
-}
-
-/// The current consumer reads the V1 compatibility registry, which represents
-/// at most one artifact dependency. V2 sidecar history and multiple datasets
-/// remain valid publication data, but cannot silently stand in for that graph.
-fn require_compatibility_lineage(
-    manifest: &ValidatedArtifactManifestV2,
-) -> Result<(), CellHeadPublicationErrorV1> {
-    if manifest.manifest.predecessor_ids.len() > 1 {
-        return Err(CellHeadPublicationErrorV1::Binding(
-            "compatibility predecessor graph",
-        ));
-    }
-    Ok(())
 }
 
 fn validate_binding(

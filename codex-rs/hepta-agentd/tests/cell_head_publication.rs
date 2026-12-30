@@ -25,7 +25,7 @@ use support::FixtureValue;
 use support::PublicationFixture;
 
 #[test]
-fn ridge_cold_load_refuses_multi_parent_sidecar_after_real_owner_publication() {
+fn ridge_cold_load_refuses_missing_multi_parent_bodies_after_real_owner_publication() {
     let candidate = candidate();
     let fixture = PublicationFixture::new(id("fixture:producer"));
     let mut owner = LearningArtifactOwnerService::open(fixture.config.clone()).fixture();
@@ -42,8 +42,8 @@ fn ridge_cold_load_refuses_multi_parent_sidecar_after_real_owner_publication() {
     restart.required_current_head = Some(request.signed_current_head.clone());
     let prepared = PreparedCellHeadPublicationV1::prepare(&candidate, &source(), request).fixture();
     let ack = prepared.publish(&mut owner, /*now*/ 50).fixture();
-    // The original owner retains the V2 sidecar; this consumer cannot interpret
-    // its multi-parent dependency graph through a V1 None predecessor.
+    // New owner publications retain the full body. These declared parents have
+    // no actual owner records/bodies and cannot become a V1 genesis projection.
     assert_eq!(manifest.manifest.predecessor_ids, parents);
     assert_eq!(
         owner
@@ -70,8 +70,10 @@ fn ridge_cold_load_refuses_multi_parent_sidecar_after_real_owner_publication() {
             &source(),
             /*now*/ 50
         ),
-        Err(CellHeadPublicationErrorV1::Binding(
-            "compatibility predecessor graph"
+        Err(CellHeadPublicationErrorV1::Owner(
+            codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError::Dependency(
+                codex_hepta_learning_artifacts::ArtifactDependencyErrorV2::MissingArtifact(_)
+            )
         ))
     ));
     assert_eq!(prepared.acknowledged_receipt(&owner).fixture(), Some(ack));
@@ -220,3 +222,6 @@ fn cell_head_publication_expiry_and_payload_corruption_fail_closed() {
         .is_err()
     );
 }
+
+#[path = "cell_head_ridge_dependency_tests.rs"]
+mod dependency;

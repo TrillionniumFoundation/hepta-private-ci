@@ -1002,6 +1002,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_selected_evaluation_tests.rs"]
+mod selected_evaluation;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1099,3 +1102,13 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let Fixture { request, inputs, .. } = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request,
+        inputs,
+        intuition_product: None,
+    }
+}
+

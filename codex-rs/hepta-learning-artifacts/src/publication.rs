@@ -2,9 +2,11 @@
 //!
 //! The stable V1 registry remains a compatibility index. A V1 manifest cannot
 //! represent every V2 lineage field, so this transaction keeps the complete
-//! validated V2 admission as the authoritative sidecar and binds it to the exact
-//! durable V1 registry snapshot and current-head witness. A host may acknowledge
-//! publication only after all ordered durability phases have completed.
+//! validated V2 admission in its in-memory snapshot and binds it to the exact
+//! durable V1 registry snapshot and current-head witness. The ordinary owner
+//! additionally persists the complete intent through owner_manifest_record;
+//! legacy checkpoints alone contain commitments, not a recoverable V2 body.
+//! A host may acknowledge only after all ordered durability phases complete.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -300,6 +302,24 @@ impl ArtifactPublicationTransactionV1 {
             witness_receipt: self.witness_receipt,
             acknowledged_at: self.acknowledged_at,
             state_digest: self.state_digest,
+        }
+    }
+
+    pub(crate) fn prepared_snapshot(&self) -> ArtifactPublicationTransactionSnapshotV1 {
+        let phase = ArtifactPublicationPhaseV1::Prepared;
+        ArtifactPublicationTransactionSnapshotV1 {
+            intent: self.intent.clone(),
+            phase,
+            registry_receipt: None,
+            witness_receipt: None,
+            acknowledged_at: None,
+            state_digest: digest_state(
+                &self.intent,
+                phase,
+                /*registry_receipt*/ None,
+                /*witness_receipt*/ None,
+                /*acknowledged_at*/ None,
+            ),
         }
     }
 

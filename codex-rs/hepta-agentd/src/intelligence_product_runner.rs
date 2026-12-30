@@ -77,13 +77,39 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_composition_material(composition, request, inputs, None)
+            .await
+    }
+
+    /// Consume an evaluator port only after the actual selection and context.
+    /// This prepares an envelope; the existing run owner still admits its use.
+    pub async fn prepare_with_selected_evaluation(
+        &self,
+        coordinator: &crate::AgentRunCoordinator,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        evaluation: Box<dyn AgentdSelectedEvaluationPortV1>,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_composition_material(
+            coordinator.composition(), request, inputs, Some(evaluation),
+        )
+        .await
+    }
+
+    async fn prepare_composition_material(
+        &self,
+        composition: &crate::RuntimeComposition,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let generation = composition.agentd_generation;
         let mut fence_bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
         fence_bytes.extend_from_slice(composition.agent_id.as_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        self.prepare_with_run_fence(request, inputs, generation, fence, evaluation)
             .await
     }
 
@@ -95,11 +121,25 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_for_run_start_with_evaluation(record, request, inputs, None)
+            .await
+    }
+
+    /// The authenticated ObjectiveStart provider opens the evaluator port;
+    /// evidence is requested later for the actual selected/context-bound use.
+    pub(crate) async fn prepare_for_run_start_with_evaluation(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            evaluation,
         )
         .await
     }
@@ -110,7 +150,16 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let evaluation_material = match (selected_evaluation, inputs.signed_evaluation.take()) {
+            (None, None) => None,
+            (Some(port), None) => Some(AgentdEvaluationMaterialV1::ForSelected(port)),
+            (None, Some(signed)) => Some(AgentdEvaluationMaterialV1::Prebuilt(Box::new(signed))),
+            (Some(_), Some(_)) => {
+                return Err(AgentdIntelligenceProductError::AmbiguousEvaluationSource);
+            }
+        };
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -136,9 +185,9 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
+        let evaluation_source = match evaluation_material {
             None => None,
-            Some(signed) => {
+            Some(material) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
@@ -152,16 +201,16 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
+                Some(AgentdEvaluationSourceV1 {
                     run_id: request.run_id.clone(),
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
-                    signed,
+                    material,
                 })
             }
         };
         let mut worker = self.spawn_owner_work(move || {
-            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_source);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
         })?;
@@ -409,3 +458,4 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_err(AgentdIntelligenceLedgerError::Ledger)
     }
 }
+
