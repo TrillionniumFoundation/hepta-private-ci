@@ -1,0 +1,126 @@
+{
+ "cases": {
+  "competing_writers": {
+   "common_tick": 23,
+   "losers": 1,
+   "proposed_stops": [
+    30,
+    36
+   ],
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "winner_identity_omitted_for_repeatability": true,
+   "winners": 1
+  },
+  "cuts": {
+   "repeated_repairs_added_rows": 0,
+   "stopped_before_and_after_both_commits": true,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "ticks_after_recovery": [
+    0,
+    23,
+    30,
+    36,
+    52
+   ]
+  },
+  "joint_rollback_counterexample": {
+   "after_dual_rollback": 23,
+   "alternate_output_reappeared": true,
+   "independent_newer_ticket_failed_closed": true,
+   "mixed_fork_blocked": true,
+   "old_ticket_accepted": true,
+   "once_revoked_at_tick": 52
+  },
+  "outages": {
+   "blocked_each": [
+    "read",
+    "advance",
+    "revoke",
+    "recover"
+   ],
+   "unavailable_sides": [
+    "A",
+    "B"
+   ],
+   "unchanged_tick": 23,
+   "version_checked_on_both": true,
+   "witness_received_raw_text_or_registers": false
+  },
+  "revoke": {
+   "final_tick": 52,
+   "restored_single_rollbacks": [
+    "A",
+    "B"
+   ],
+   "revoked_after_decoding": true,
+   "visible_ids_after_revocation": false
+  },
+  "revoke_race": {
+   "pending_published": false,
+   "pending_stop": 52,
+   "revocation_tick": 23
+  },
+  "single_rollback": {
+   "A_recomputed_calls": [
+    6409,
+    7888
+   ],
+   "B_recomputed_calls": [
+    0,
+    0
+   ],
+   "bad_digest_changed_A": false,
+   "interrupted_A_retry_calls": [
+    4862,
+    5984
+   ],
+   "lost_suffix_records": 3,
+   "restored_from_tick": 23,
+   "terminal_ids": [
+    1,
+    5
+   ],
+   "to": 52
+  }
+ },
+ "intentional_exit_codes": {
+  "71": 2,
+  "72": 2,
+  "81": 3,
+  "82": 1
+ },
+ "prior_manifest": "9e9275ddb1f066b2f4a87defb6d8fc747a06fa23fdf9691f01b82e8ef9346fef",
+ "refusal_counts": {
+  "cut_71": 2,
+  "cut_72": 2,
+  "cut_81": 3,
+  "cut_82": 1,
+  "disagreement": 13,
+  "fork": 3,
+  "lost_race": 1,
+  "nonmonotonic": 1,
+  "offline_A": 5,
+  "offline_B": 5,
+  "operator_rejected": 1,
+  "replay_digest": 1,
+  "revoked": 3,
+  "stale_public": 4,
+  "stale_witness": 1,
+  "wrong_input": 4,
+  "wrong_plan": 1,
+  "wrong_version": 4
+ },
+ "schema": "hepta.hia-witness.v1",
+ "service_process_starts": {
+  "A": 22,
+  "B": 20
+ },
+ "synthetic": true,
+ "total_expected_refusals": 55
+}

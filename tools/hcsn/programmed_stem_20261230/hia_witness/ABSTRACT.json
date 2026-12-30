@@ -1,0 +1,28 @@
+{
+ "abstract_end": 4,
+ "one_rollback_per_agreement": {
+  "states": 477,
+  "transition_counts": {
+   "agree": 94,
+   "copy": 191,
+   "propose": 114,
+   "replay": 160,
+   "rollback": 449
+  },
+  "transitions": 1008,
+  "violations": 0
+ },
+ "unconstrained_rollback": {
+  "now_visible": [],
+  "previously_visible": [
+   1
+  ],
+  "trace": [
+   "propose_1",
+   "copy_to_B",
+   "agree",
+   "rollback_A_0",
+   "rollback_B_0"
+  ]
+ }
+}
