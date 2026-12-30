@@ -1,0 +1,71 @@
+{
+  "verified_at_utc": "2026-12-30T16:09:35.952667+00:00",
+  "source_manifest_sha256": "9e1723e8cf0b9577628a62ae020973d51189bce1190c78797cbc428466f6b151",
+  "selection_manifest_sha256": "b1441ee6952b1d9e9e54edc47cc04fa9edec8b3357f865906f5425ad68f7d120",
+  "stage1_reports_checkpoints_and_all_field_hashes_verified": true,
+  "all_candidates_completed": 63,
+  "budget_checks_passed": 36,
+  "calibration_rule_independently_recomputed": true,
+  "dataset_roles_observed_before_test": [
+    "train_images",
+    "train_labels"
+  ],
+  "test_data_accessed": false,
+  "records": [
+    {
+      "seed": 8201,
+      "completed_candidates": 21,
+      "selected_ids_verified": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_0.25",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      },
+      "checkpoint_sha256": "e8d996fa429d9952c780147751cdd3d85f5357ad8e2ffc595bcc76c96a51820f"
+    },
+    {
+      "seed": 8202,
+      "completed_candidates": 21,
+      "selected_ids_verified": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_1",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      },
+      "checkpoint_sha256": "4746e871cfeb43563c0b82fa92af01b40846b94653d5123e7838de6bd1d3fb2b"
+    },
+    {
+      "seed": 8203,
+      "completed_candidates": 21,
+      "selected_ids_verified": {
+        "anchors_32": "anchors_32_joint_ridge_0.01_budget_1",
+        "anchors_400": "anchors_400_joint_ridge_0.0001_budget_1",
+        "global": "anchors_400_joint_ridge_0.0001_budget_1"
+      },
+      "checkpoint_sha256": "c3724d03854e0f7aff54e022591a0b1cd36a92dff2ce2182390c960c1c12f27d"
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "blas_threads": 1
+  },
+  "stage1_process_cost": {
+    "wall_seconds": 5.029090488999998,
+    "wall_scope": "main-stage body, excluding Python imports",
+    "cpu_scope": "cumulative child-process CPU, including imports",
+    "cpu_user_seconds": 4.718989,
+    "cpu_system_seconds": 0.205835,
+    "max_rss_native_units": 209572,
+    "max_rss_units": "KiB on Linux, bytes on macOS"
+  },
+  "qualification": {
+    "rk4_max_errors": {
+      "hidden": 2.220446049250313e-16,
+      "boundary": 9.992007221626409e-16,
+      "ready": 1.1102230246251565e-15
+    },
+    "native_torch_checked_this_run": false
+  },
+  "authorization_scope": "Proceed with the already frozen stage2 only; no source, candidate, hyperparameter, preprocessing, or selection changes."
+}
