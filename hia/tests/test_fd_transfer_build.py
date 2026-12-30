@@ -17,6 +17,8 @@ from native_archive_admission import mutation_paths, selected as archive_selecte
 from native_archive_mutations import rejected_cases as rejected_archive_cases
 from native_elf_naming_admission import selected as naming_selected
 from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
+from native_elf_shared_admission import selected as shared_selected
+from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
 
 
 def digest(raw):
@@ -171,6 +173,9 @@ def main(module="fd_transfer"):
                 rejected_archive_cases(native, module, lambda label: run(label))
             if naming_selected(json.loads(saved[native / "build.json"])):
                 rejected_naming_cases(native, module, lambda label: run(label))
+            if shared_selected(json.loads(saved[native / "build.json"])):
+                rejected_shared_cases(native, module, lambda label: run(label))
+                run("admit-exact-native-after-shared-mutations", True)
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

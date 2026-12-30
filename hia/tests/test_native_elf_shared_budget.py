@@ -101,6 +101,8 @@ def main():
         report["refused_operations"] = 1;report["native_calls"] += 1
         report["cases"].append({"name": "invalid-ELF-refusal", "complete_output_returned": False,
                                 "failed_driver_sha256": sha((failed / "driver.json").read_bytes())})
+        from native_elf_shared_fd_cases import run_fd_cases
+        run_fd_cases(artifacts, output, runtime, image, selected, ld_path, fixtures, report)
         require(all(sha(path.read_bytes()) == digest for path, digest in inputs.items()),
                 "shared admitted inputs changed during budget gate")
         require(ld_path.read_bytes() == ld_bytes, "GNU oracle changed during qualification")

@@ -156,6 +156,11 @@ fn hia_shared_context(
     for (key, file) in [
         ("shared_driver_sha256", "native_elf_shared_backend.py"),
         ("shared_cargo_helper_sha256", "cargo_native_elf_shared.rs"),
+        ("shared_fd_driver_sha256", "native_elf_shared_fd.py"),
+        (
+            "shared_fd_cargo_helper_sha256",
+            "cargo_native_elf_shared_fd.rs",
+        ),
     ] {
         hia_checked(&root.join(file), &hia_json_hash(report, key));
     }
@@ -227,6 +232,11 @@ fn hia_shared_context(
     for (key, file) in [
         ("shared_driver_sha256", "native_elf_shared_backend.py"),
         ("shared_cargo_helper_sha256", "cargo_native_elf_shared.rs"),
+        ("shared_fd_driver_sha256", "native_elf_shared_fd.py"),
+        (
+            "shared_fd_cargo_helper_sha256",
+            "cargo_native_elf_shared_fd.rs",
+        ),
         (
             "shared_selection_sha256",
             "native_elf_shared.selection.json",
@@ -446,14 +456,22 @@ fn hia_shared_context(
         link.value("toolchain_lock_sha256"),
     );
     let lock = std::str::from_utf8(&lock_bytes).unwrap_or_else(|_| panic!("shared lock UTF8"));
-    let modules = hia_naming_names(lock, "modules");
+    let mut modules = hia_naming_names(lock, "modules");
     assert!(
         !modules.is_empty()
-            && !modules
-                .iter()
-                .any(|name| name == "native_elf_shared_kernel"),
+            && !modules.iter().any(|name| matches!(
+                name.as_str(),
+                "native_elf_shared_kernel" | "fd_transfer" | "fd_sync"
+            )),
         "shared locked inventory"
     );
+    let platform_components = hia_naming_names(lock, "platform_components");
+    assert_eq!(
+        platform_components,
+        vec!["fd_transfer".to_owned(), "fd_sync".to_owned()],
+        "shared closed FD inventory"
+    );
+    modules.extend(platform_components);
     assert_eq!(
         hia_naming_names(&backend, "modules"),
         modules,
@@ -623,30 +641,56 @@ fn hia_shared_call(
             !recipe.lines().any(|line| line.starts_with("  \"archive")),
             "raw shared link claims archive"
         );
-        assert!(source.starts_with(b"\x7fELF\x02\x01\x01"), "shared raw ELF");
-        assert_eq!(hia_word(&source, 16, 2), 1);
-        assert_eq!(hia_word(&source, 18, 2), 62);
-        assert!(
-            matches!(hia_word(&source, 60, 2), 6 | 7),
-            "shared raw sections"
-        );
-        let header = hia_word(&source, 40, 8)
-            .checked_add(64)
-            .unwrap_or_else(|| panic!("shared raw section table overflow"));
-        assert_eq!(hia_word(&source, header + 24, 8), 64);
-        let end = 64usize
-            .checked_add(hia_word(&source, header + 32, 8))
-            .unwrap_or_else(|| panic!("shared raw text extent overflow"));
-        assert_eq!(
-            source
-                .get(64..end)
-                .unwrap_or_else(|| panic!("shared raw text range")),
-            hia_object_text(named, symbol),
-            "shared raw/named text"
-        );
+        hia_shared_raw_object(&source, named, symbol);
     }
     let library_digest = hia_json_hash(&recipe, "library_sha256");
     let library = hia_checked(&dir.join(&library_name), &library_digest);
+    hia_shared_stream_custody(
+        root,
+        context,
+        &call_name,
+        &recipe,
+        &source,
+        &source_digest,
+        &library,
+        &library_digest,
+    );
+}
+
+fn hia_shared_raw_object(source: &[u8], named: &[u8], symbol: &str) {
+    assert!(source.starts_with(b"\x7fELF\x02\x01\x01"), "shared raw ELF");
+    assert_eq!(hia_word(&source, 16, 2), 1);
+    assert_eq!(hia_word(&source, 18, 2), 62);
+    assert!(
+        matches!(hia_word(&source, 60, 2), 6 | 7),
+        "shared raw sections"
+    );
+    let header = hia_word(&source, 40, 8)
+        .checked_add(64)
+        .unwrap_or_else(|| panic!("shared raw section table overflow"));
+    assert_eq!(hia_word(&source, header + 24, 8), 64);
+    let end = 64usize
+        .checked_add(hia_word(&source, header + 32, 8))
+        .unwrap_or_else(|| panic!("shared raw text extent overflow"));
+    assert_eq!(
+        source
+            .get(64..end)
+            .unwrap_or_else(|| panic!("shared raw text range")),
+        hia_object_text(named, symbol),
+        "shared raw/named text"
+    );
+}
+
+fn hia_shared_stream_custody(
+    root: &std::path::Path,
+    context: &HiaSharedContext,
+    call_name: &str,
+    recipe: &str,
+    source: &[u8],
+    source_digest: &str,
+    library: &[u8],
+    library_digest: &str,
+) {
     assert!(
         !library.is_empty() && library.len() <= 2 << 20,
         "shared artifact bound"
@@ -657,11 +701,11 @@ fn hia_shared_call(
     );
     assert_eq!(hia_word(&library, 16, 2), 3, "shared output ET_DYN");
     assert_eq!(hia_word(&library, 18, 2), 62);
-    hia_archive_expect(&recipe, "library_bytes", &library.len().to_string());
-    let calls = context.directory.join("calls").join(&call_name);
-    assert_eq!(hia_checked(&calls.join("input.o"), &source_digest), source);
+    hia_archive_expect(recipe, "library_bytes", &library.len().to_string());
+    let calls = context.directory.join("calls").join(call_name);
+    assert_eq!(hia_checked(&calls.join("input.o"), source_digest), source);
     assert_eq!(
-        hia_checked(&calls.join("output.partial.bin"), &library_digest),
+        hia_checked(&calls.join("output.partial.bin"), library_digest),
         library,
         "shared output differs from the complete native stream"
     );
@@ -673,7 +717,7 @@ fn hia_shared_call(
             &observer_digest
         )
     );
-    let request_digest = hia_json_hash(&recipe, "request_sha256");
+    let request_digest = hia_json_hash(recipe, "request_sha256");
     let request = hia_archive_json(&calls.join("request.json"), &request_digest);
     assert_eq!(hia_shared_fields(&request), 6, "shared request inventory");
     hia_archive_expect(&request, "schema", "\"codex.hia.shared-stream-request.v1\"");
@@ -693,7 +737,7 @@ fn hia_shared_call(
         "output",
         &format!("/native-elf-shared/calls/{call_name}/output.partial.bin"),
     );
-    let invocation_digest = hia_json_hash(&recipe, "invocation_sha256");
+    let invocation_digest = hia_json_hash(recipe, "invocation_sha256");
     let invocation = hia_archive_json(&calls.join("invocation.json"), &invocation_digest);
     for (key, value) in [
         ("schema", "\"codex.hia.shared-stream-invocation.v1\""),
@@ -711,9 +755,9 @@ fn hia_shared_call(
     }
     for (key, value) in [
         ("request_sha256", request_digest.as_str()),
-        ("source_sha256", source_digest.as_str()),
+        ("source_sha256", source_digest),
         ("image_sha256", context.image_digest.as_str()),
-        ("output_sha256", library_digest.as_str()),
+        ("output_sha256", library_digest),
     ] {
         assert_eq!(hia_json_hash(&invocation, key), value);
     }
@@ -732,8 +776,8 @@ fn hia_shared_call(
     let pid = hia_shared_uint(&invocation, "pid");
     let ticks = hia_shared_uint(&invocation, "process_start_ticks");
     assert!(pid > 0 && ticks > 0, "shared process identity");
-    hia_archive_expect(&recipe, "pid", &pid.to_string());
-    hia_archive_expect(&recipe, "process_start_ticks", &ticks.to_string());
+    hia_archive_expect(recipe, "pid", &pid.to_string());
+    hia_archive_expect(recipe, "process_start_ticks", &ticks.to_string());
     assert!(
         hia_shared_uint(&invocation, "elapsed_ns") <= 20_000_000_000usize,
         "shared child wall"
@@ -753,12 +797,12 @@ fn hia_shared_call(
         "shared chunk receipt inventory"
     );
     assert_eq!(chunks.len(), chunk_count, "shared derived chunk count");
-    hia_archive_expect(&recipe, "chunk_count", &chunk_count.to_string());
+    hia_archive_expect(recipe, "chunk_count", &chunk_count.to_string());
     let mut offset = 0;
     for (index, chunk) in chunks.iter().enumerate() {
         let captured = hia_archive_json(
             &calls.join(format!("chunk{index}.json")),
-            &hia_json_hash(&recipe, &format!("chunk{index}_sha256")),
+            &hia_json_hash(recipe, &format!("chunk{index}_sha256")),
         );
         assert_eq!(
             hia_shared_compact(&captured),
@@ -793,7 +837,7 @@ fn hia_shared_call(
     assert_eq!(offset, library.len(), "shared truncated windows");
     let driver = hia_archive_json(
         &calls.join("driver.json"),
-        &hia_json_hash(&recipe, "driver_receipt_sha256"),
+        &hia_json_hash(recipe, "driver_receipt_sha256"),
     );
     for (key, value) in [
         ("schema", "\"codex.hia.shared-stream-driver.v1\""),
@@ -816,8 +860,8 @@ fn hia_shared_call(
         ("request_sha256", request_digest.as_str()),
         ("observer_sha256", observer_digest.as_str()),
         ("image_sha256", context.image_digest.as_str()),
-        ("source_sha256", source_digest.as_str()),
-        ("output_sha256", library_digest.as_str()),
+        ("source_sha256", source_digest),
+        ("output_sha256", library_digest),
         ("invocation_sha256", invocation_digest.as_str()),
     ] {
         assert_eq!(hia_json_hash(&driver, key), value);
@@ -897,24 +941,5 @@ fn hia_admit_elf_shared(
     );
     for kind in ["raw", "namespaced"] {
         hia_shared_call(root, dir, link, &context, kind, named, archive, symbol);
-    }
-}
-
-fn hia_admit_elf_shared_fd_boundary(
-    root: &std::path::Path,
-    dir: &std::path::Path,
-    report: &str,
-    link: &HiaLink<'_>,
-) {
-    if hia_shared_context(root, dir, report, link).is_some() {
-        assert!(
-            matches!(link.value("module"), "fd_transfer" | "fd_sync"),
-            "closed FD boundary"
-        );
-        assert_eq!(
-            link.value("shared_backend"),
-            "gnu-ld-fd-boundary",
-            "FD does not use the pure single-object shared linker"
-        );
     }
 }

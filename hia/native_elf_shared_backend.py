@@ -12,7 +12,7 @@ from pathlib import Path
 
 MODE = "native-hia-elf-shared-stream-v1"
 LEGACY = "gnu-ld-shared"
-FD_BOUNDARY = "gnu-ld-fd-boundary"
+FD_BOUNDARY = "gnu-ld-fd-boundary"  # Historical receipts only; selected FD routes now require MODE.
 SCHEMA = "codex.hia.native-build.v6"
 AUXILIARY = "native_elf_shared_kernel"
 CAPACITY = 1 << 20
@@ -21,6 +21,8 @@ LINK_FIELDS = ("shared_backend", "shared_backend_receipt_sha256",
 INPUTS = {
     "shared_driver_sha256": "native_elf_shared_backend.py",
     "shared_cargo_helper_sha256": "cargo_native_elf_shared.rs",
+    "shared_fd_driver_sha256": "native_elf_shared_fd.py",
+    "shared_fd_cargo_helper_sha256": "cargo_native_elf_shared_fd.rs",
     "shared_selection_sha256": "native_elf_shared.selection.json",
     "shared_source_sha256": "experimental/native_elf_shared_stream/link_shared_stream.hepta",
     "shared_contract_sha256": "experimental/native_elf_shared_stream/contract.json",
@@ -58,12 +60,10 @@ def rendered(value):
 def link_fields(record, row):
     if record["schema"] != SCHEMA:
         return {}
-    fields = {"shared_backend": FD_BOUNDARY if "fd_link_abi" in row else MODE,
-              "shared_backend_receipt_sha256": record["native_elf_shared_receipt_sha256"]}
-    if "fd_link_abi" not in row:
-        fields.update(shared_raw_recipe_sha256=row["shared_raw_recipe_sha256"],
-                      shared_named_recipe_sha256=row["shared_named_recipe_sha256"])
-    return fields
+    return {"shared_backend": MODE,
+            "shared_backend_receipt_sha256": record["native_elf_shared_receipt_sha256"],
+            "shared_raw_recipe_sha256": row["shared_raw_recipe_sha256"],
+            "shared_named_recipe_sha256": row["shared_named_recipe_sha256"]}
 
 
 class NativeElfShared:
@@ -276,8 +276,8 @@ class NativeElfShared:
             "runtime_python": True, "runtime_ld": False, "whole_native_delivery_qualified": False,
             "operation_budget_scope": "one child CPU limit and one cumulative invocation wall deadline for all windows",
             "host_owner": "Python selection/custody, admitted text copy, byte transport, restricted observer and receipts",
-            "native_owner": "repository HIA ELF admission, GNU hash, complete ET_DYN layout and every output byte",
-            "remaining_ld_boundaries": ["B0 seed", "FD platform libraries"],
+            "native_owner": "repository HIA pure and closed FD ELF admission, internal relocation, hash tables, complete ET_DYN layout and every output byte",
+            "remaining_ld_boundaries": ["B0 seed"],
         }
         receipt.update({key: sha(self.inputs[self.root / name]) for key, name in INPUTS.items()})
         receipt.update({key: self.config[key] for key in self.compiler_observers})
