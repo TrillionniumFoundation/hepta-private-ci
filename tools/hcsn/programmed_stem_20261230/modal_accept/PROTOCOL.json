@@ -1,0 +1,77 @@
+{
+  "schema": "Hepta.Accept.1",
+  "classes": [
+    "hypothesis",
+    "rejected",
+    "withdrawn",
+    "unknown"
+  ],
+  "methods": [
+    "nearest",
+    "bounded",
+    "single",
+    "pair",
+    "protect"
+  ],
+  "programs": [
+    "plain",
+    "repeat",
+    "joint",
+    "pitch",
+    "written"
+  ],
+  "predeclared": {
+    "seed": 8127373,
+    "repsPerStatusPerEnd": 128,
+    "availableEnds": 1,
+    "geometry": false,
+    "rateDeviation": [
+      0.12,
+      0.21
+    ],
+    "warpSineSamples": 12,
+    "warpPeriodSamples": 2880,
+    "offsetSamples": 120,
+    "absNoise": 5100,
+    "gain": 0.6,
+    "clamp": 3800,
+    "pulseJitterMs": 17,
+    "dropOneFullToneBeforeResampling": true,
+    "dropOnePulse": true,
+    "secondCondition": "replace every surviving touch slot by the exact candidate touch slot, hold sound fixed"
+  },
+  "legacy": {
+    "seed": 7156573,
+    "repsPerStatus": 128,
+    "condition": "opposedHeavyDrift"
+  },
+  "rules": {
+    "gridPercent": [
+      77,
+      123
+    ],
+    "gridShift": [
+      -150,
+      150,
+      30
+    ],
+    "fft": 256,
+    "window": 160,
+    "coherence": 0.28,
+    "minRMS": 800,
+    "toleranceHz": 55,
+    "centralSamples": [
+      120,
+      520
+    ],
+    "requiredNotes": 2,
+    "minWindowsPerNote": 2,
+    "hardPulseChanges": 3,
+    "softJitterMs": 17,
+    "zeroWidthErased": true,
+    "geometryCountsOnce": true,
+    "domainVetoOnConflict": true,
+    "protectRequiresTwoDomainsToPropose": true
+  },
+  "stressCounterexample": "replace sound and touch together, erase both visual tracks"
+}
