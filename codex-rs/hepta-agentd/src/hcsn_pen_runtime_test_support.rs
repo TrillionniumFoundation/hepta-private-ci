@@ -72,6 +72,21 @@ pub(super) async fn publish(
     payload: &[u8],
     edit: impl FnOnce(&mut artifacts::LearningArtifactManifestV2),
 ) -> Publication {
+    publish_with_source_lifetime(
+        fixture,
+        payload,
+        std::time::Duration::from_secs(/*secs*/ 3_600),
+        edit,
+    )
+    .await
+}
+
+pub(super) async fn publish_with_source_lifetime(
+    fixture: &mut Fixture,
+    payload: &[u8],
+    source_lifetime: std::time::Duration,
+    edit: impl FnOnce(&mut artifacts::LearningArtifactManifestV2),
+) -> Publication {
     let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
     let seconds =
         i64::try_from(crate::authbus_ingress::now_ms().expect("clock") / 1_000).expect("seconds");
@@ -125,7 +140,8 @@ pub(super) async fn publish(
                     parameter_scope: "native.terminal".into(),
                     artifact_consumer: fixture.identity.agent_id.clone(),
                 },
-                expires_at_unix_seconds: seconds + 3_600,
+                expires_at_unix_seconds: seconds
+                    + i64::try_from(source_lifetime.as_secs()).expect("source lifetime seconds"),
             },
             0,
         )

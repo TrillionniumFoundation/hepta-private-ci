@@ -139,20 +139,46 @@ fn current_manifest(
     Ok((validated, owner.current_registry_view(now)?))
 }
 
+fn revalidate_current_use(
+    source: &SharedExperienceUseV1,
+    owner: &LearningArtifactOwnerService,
+    manifest: &ValidatedArtifactManifestV2,
+    current: &VerifiedCurrentRegistryViewV1,
+    now: u64,
+) -> Result<(), HcsnPenModelErrorV1> {
+    SharedTerminalClockV1::NativeMilliseconds.revalidate_source_time_window(source, now)?;
+    if !owner.status(now).ready {
+        return Err(HcsnPenModelErrorV1::Binding("artifact owner unavailable"));
+    }
+    owner.revalidate_current_registry_view(current, now)?;
+    if owner
+        .withdrawal_registry()
+        .admit_manifest(manifest.manifest.clone(), now)?
+        != *manifest
+    {
+        return Err(HcsnPenModelErrorV1::Binding("current manifest"));
+    }
+    Ok(())
+}
+
 impl PenPhaseState {
     fn current(
         &self,
         source: &SharedExperienceUseV1,
         owner: &LearningArtifactOwnerService,
-        now: u64,
+        clock: &mut impl FnMut() -> Result<u64, SharedTerminalCellError>,
     ) -> Result<VerifiedCurrentRegistryViewV1, HcsnPenModelErrorV1> {
         if source != &self.source {
             return Err(HcsnPenModelErrorV1::Binding("Replay source use changed"));
         }
-        let (manifest, current) = current_manifest(owner, self.manifest.manifest.clone(), now)?;
+        let (manifest, current) =
+            current_manifest(owner, self.manifest.manifest.clone(), clock()?)?;
         if manifest != self.manifest || current.trust_digest() != self.trust_digest {
             return Err(HcsnPenModelErrorV1::Binding("current manifest or trust"));
         }
+        // CURRENT is actual owner I/O; its prior clock sample cannot extend a
+        // Replay lease, manifest window or authenticated current-view lifetime.
+        revalidate_current_use(source, owner, &manifest, &current, clock()?)?;
         Ok(current)
     }
 }
@@ -169,9 +195,24 @@ impl AgentdSharedReplayHostV1 {
         snapshot: File,
         payload: File,
     ) -> Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1> {
+        self.load_pen_phase_with_clock(owner, manifest, policy_id, snapshot, payload, || {
+            SharedTerminalClockV1::NativeMilliseconds.now()
+        })
+        .await
+    }
+
+    pub(crate) async fn load_pen_phase_with_clock(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        manifest: LearningArtifactManifestV2,
+        policy_id: &Sha256Digest,
+        snapshot: File,
+        payload: File,
+        mut clock: impl FnMut() -> Result<u64, SharedTerminalCellError>,
+    ) -> Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1> {
         let source = self.read_source(policy_id).await?;
-        let clock = SharedTerminalClockV1::NativeMilliseconds;
-        let (validated, current) = current_manifest(owner, manifest, clock.now()?)?;
+        let (validated, current) = current_manifest(owner, manifest, clock()?)?;
+        revalidate_current_use(&source, owner, &validated, &current, clock()?)?;
         let value = &validated.manifest;
         let profile = HcsnPenPhaseProfileV1::native_scalar();
         if value.kind != ArtifactKind::Model
@@ -233,7 +274,7 @@ impl AgentdSharedReplayHostV1 {
             trust_digest,
         };
         let source = self.read_source(policy_id).await?;
-        let current = state.current(&source, owner, clock.now()?)?;
+        let current = state.current(&source, owner, &mut clock)?;
         state.cache.with_current(current, |_| ())?;
         Ok(PublishedHcsnPenPhaseModelV1 { state: Some(state) })
     }
@@ -246,16 +287,30 @@ impl AgentdSharedReplayHostV1 {
         owner: &LearningArtifactOwnerService,
         points: &[u8; 16],
     ) -> Result<HcsnPenModelPredictionV1, HcsnPenModelErrorV1> {
+        self.predict_pen_phase_with_clock(model, owner, points, || {
+            SharedTerminalClockV1::NativeMilliseconds.now()
+        })
+        .await
+    }
+
+    pub(crate) async fn predict_pen_phase_with_clock(
+        &self,
+        model: &mut PublishedHcsnPenPhaseModelV1,
+        owner: &LearningArtifactOwnerService,
+        points: &[u8; 16],
+        mut clock: impl FnMut() -> Result<u64, SharedTerminalCellError>,
+    ) -> Result<HcsnPenModelPredictionV1, HcsnPenModelErrorV1> {
         let mut state = model
             .state
             .take()
             .ok_or(PinnedCandidateLoadError::Unavailable)?;
         let source = self.read_source(state.source.policy_id()).await?;
-        let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
-        let current = state.current(&source, owner, now)?;
+        let current = state.current(&source, owner, &mut clock)?;
         let prediction = state
             .cache
             .with_current(current, |_| state.model.predict(points))??;
+        SharedTerminalClockV1::NativeMilliseconds
+            .revalidate_source_time_window(&source, clock()?)?;
         let output = HcsnPenModelPredictionV1 {
             artifact_id: state.manifest.manifest.artifact_id.clone(),
             manifest_digest: state.manifest.manifest_digest,
