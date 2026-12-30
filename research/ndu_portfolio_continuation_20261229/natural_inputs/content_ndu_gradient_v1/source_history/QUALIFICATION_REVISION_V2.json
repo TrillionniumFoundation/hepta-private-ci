@@ -1,0 +1,50 @@
+{
+  "backward_calls_added": 0,
+  "candidate_imports": 0,
+  "changed_source": {
+    "bytes": 15971,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v2/gradient_checks.py",
+    "sha256": "0719a44c830477c5719c2941cf01794b59d4b541f43b228a7e6680b025ec718c"
+  },
+  "diff": {
+    "bytes": 2121,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v2/QUALIFICATION_REVISION_V2.patch",
+    "sha256": "43d449dc76ef63e433fae40600d552a0e432e233320b0160cdc5025a28834e7b"
+  },
+  "model_calls_added": 0,
+  "native_calls": 0,
+  "new_fields": [
+    "chain.by_group.*.tensor_count",
+    "chain.by_group.*.all_differences_finite",
+    "chain.by_group.*.max_abs_diff",
+    "chain.by_group.*.l2_diff",
+    "chain.tensors.*.l2_diff"
+  ],
+  "old_files_preserved_in_place": true,
+  "parent_candidate": {
+    "bytes": 8374,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v1/QUALIFICATION_CANDIDATE_V1.json",
+    "sha256": "e5839339fd1f35dbdfb96a32af818bddd3f5166669a4a93f7497eb12f01f2e30"
+  },
+  "parent_locations": {
+    "bytes": 6002,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v1/SOURCE_LOCATIONS_V1.json",
+    "sha256": "6af53c39d0354d0df768cedec79bdabd2caacec5c320ca4163eb195ebc02b901"
+  },
+  "parent_source_freeze": {
+    "bytes": 3391,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v1/SOURCE_FREEZE_V1.json",
+    "sha256": "de5945d985092b3f73d7268e4f115781b9235321ce801bf10b9dcb8d4b1d7dcf"
+  },
+  "prior_source": {
+    "bytes": 14821,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/content_ndu_gradient_qualification_source_v1/gradient_checks.py",
+    "sha256": "640add678ab8e661a00384414a67fa453988c37a34a92689ecad12d0e1e1468e"
+  },
+  "private_preparation_separate_approved_process": true,
+  "reason": "Independent D01: protocol promises per-group maximum/L2 gradient differences. Compute summaries from the already-returned AD and explicit-chain tensors.",
+  "schema": "hepta.content-gradient-source-revision.v2",
+  "semantic_scope": "summary-only: original per-Tensor allclose and gates, thresholds, model forwards/backwards, private tensors, input rows, resources and protocol unchanged",
+  "status": "SOURCE_ONLY_PRE_SCIENCE",
+  "training_updates": 0
+}

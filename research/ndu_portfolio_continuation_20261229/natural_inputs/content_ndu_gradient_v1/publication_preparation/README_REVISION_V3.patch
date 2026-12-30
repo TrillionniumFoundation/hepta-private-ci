@@ -1,0 +1,20 @@
+--- README_ZH.md@V2
++++ README_ZH.md@V3
+@@ -29,7 +29,7 @@
+ | HCSN 主体 | 0.0007123616449138263 | 1.022026104695917e-6 |
+ | Decoder | 0.0002434430769093022 | 3.474324768184797e-6 |
+ 
+-原四个 inactive tensor 的 .grad buffer 保持空；它们仍执行的前向运算已计费。完整 input、encoded、四层态分量、latent、reconstruction、continuation 的九类梯度记录都有限、存在且非零。语音有效样本 mask 外的输入导数和输出损失导数均精确为零。
++原四个 inactive tensor 的 .grad buffer 保持空；它们仍执行的前向运算已计费。完整 input、encoded、两层的四个状态分量、latent、reconstruction、continuation 的九类梯度记录都有限、存在且非零。语音有效样本 mask 外的输入导数和输出损失导数均精确为零。
+ 
+ ## 独立链式核对与方向差分
+ 
+@@ -66,7 +66,7 @@
+ 
+ ## 3331 项独立已存 Tensor 审计
+ 
+-原始报告完整保留在 `tensor_review/actual/results/REVIEW.json`，摘要为 `tensor_review/actual/REVIEW_SUMMARY.json`。只读审计作业 `1a2c43cc9080` 核对91项固定原件、38份私有Tensor、每模态14份输出、原检查点恢复、六条固定方向、AD/CHAIN逐Tensor与组差、12个FD以及既有标量方程。3331条记录全部通过；新model/implicit-root/backward/update均为0。它是既有证据的独立算术检查，不能称为独立神经重放或额外训练实验，也不能把两审计条数相加当作独立实验样本数。
++原始报告完整保留在 `tensor_review/actual/results/REVIEW.json`，摘要为 `tensor_review/actual/REVIEW_SUMMARY.json`。只读审计作业 `1a2c43cc908-49c7-1b3ef` 核对91项固定原件、38份私有Tensor、每模态14份输出、原检查点恢复、六条固定方向、AD/CHAIN逐Tensor与组差、12个FD以及既有标量方程。3331条记录全部通过；新model/implicit-root/backward/update均为0。它是既有证据的独立算术检查，不能称为独立神经重放或额外训练实验，也不能把两审计条数相加当作独立实验样本数。
+ 
+ 该审计重算最大方程残差约5.55e-17（image）、1.11e-16（speech）；与前述公共JSON审计的最后位差异来自不同已存表示/浮点求值，均是诊断，未扩大为严格实数误差证明。审计自己的实际cgroup为2GiB，但这不能回推原28-forward作业的aggregate限制。
+ 
