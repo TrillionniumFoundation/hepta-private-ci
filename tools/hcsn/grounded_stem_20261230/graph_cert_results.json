@@ -1,0 +1,548 @@
+{
+  "fully_synthetic": true,
+  "independent_sparse_96_seed38013": {
+    "count": 24,
+    "degree_scalars": 2304,
+    "methods": {
+      "exact": {
+        "maximum": 184,
+        "minimum": 155,
+        "payload_bits": 46013,
+        "total": 3994
+      },
+      "hybrid": {
+        "maximum": 184,
+        "minimum": 155,
+        "payload_bits": 46013,
+        "total": 3994
+      },
+      "separator": {
+        "maximum": 238,
+        "minimum": 208,
+        "payload_bits": 76494,
+        "total": 5393
+      },
+      "static": {
+        "maximum": 238,
+        "minimum": 208,
+        "payload_bits": 76494,
+        "total": 5393
+      }
+    },
+    "queried_rows_all_methods": 2069
+  },
+  "paired_band_256_switch_seed531": {
+    "count": 48,
+    "degree_scalars": 12288,
+    "methods": {
+      "exact": {
+        "maximum": 253,
+        "minimum": 251,
+        "payload_bits": 126902,
+        "total": 12099
+      },
+      "hybrid": {
+        "maximum": 253,
+        "minimum": 251,
+        "payload_bits": 126902,
+        "total": 12099
+      },
+      "separator": {
+        "maximum": 261,
+        "minimum": 255,
+        "payload_bits": 140147,
+        "total": 12512
+      },
+      "static": {
+        "maximum": 1236,
+        "minimum": 1235,
+        "payload_bits": 1394850,
+        "total": 59284
+      }
+    },
+    "queried_rows_all_methods": 11952
+  },
+  "scenarios": {
+    "band_same": {
+      "flips": 0,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 249
+          },
+          "payload_bits": 2586,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 249
+        },
+        "hybrid": {
+          "orders": {
+            "1": 249
+          },
+          "payload_bits": 2586,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 248,
+            "unique": 0
+          },
+          "sums": 249
+        },
+        "separator": {
+          "orders": {
+            "1": 249
+          },
+          "payload_bits": 2586,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 248,
+            "unique": 0
+          },
+          "sums": 249
+        },
+        "static": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 28942,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        }
+      },
+      "n": 256,
+      "new_edges": 1265,
+      "queried_rows_all_methods": 249
+    },
+    "band_switch": {
+      "flips": 4,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 246,
+            "2": 3
+          },
+          "payload_bits": 2641,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 252
+        },
+        "hybrid": {
+          "orders": {
+            "1": 246,
+            "2": 3
+          },
+          "payload_bits": 2641,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 245,
+            "unique": 3
+          },
+          "sums": 252
+        },
+        "separator": {
+          "orders": {
+            "1": 246,
+            "5": 3
+          },
+          "payload_bits": 2929,
+          "routes": {
+            "forced": 7,
+            "newton": 4,
+            "separator": 245,
+            "unique": 0
+          },
+          "sums": 261
+        },
+        "static": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 29045,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        }
+      },
+      "n": 256,
+      "new_edges": 1265,
+      "queried_rows_all_methods": 249
+    },
+    "band_wrong_old": {
+      "flips": 2440,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 246,
+            "2": 3
+          },
+          "payload_bits": 2641,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 252
+        },
+        "hybrid": {
+          "orders": {
+            "1": 246,
+            "2": 3
+          },
+          "payload_bits": 2641,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 252
+        },
+        "separator": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 29045,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        },
+        "static": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 29045,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        }
+      },
+      "n": 256,
+      "new_edges": 1265,
+      "queried_rows_all_methods": 249
+    },
+    "four_moment_collision": {
+      "flips": 100,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 11,
+            "2": 4,
+            "5": 1
+          },
+          "payload_bits": 242,
+          "routes": {
+            "forced": 22,
+            "newton": 3,
+            "separator": 0,
+            "unique": 13
+          },
+          "sums": 24
+        },
+        "hybrid": {
+          "orders": {
+            "1": 11,
+            "2": 4,
+            "5": 1
+          },
+          "payload_bits": 242,
+          "routes": {
+            "forced": 22,
+            "newton": 3,
+            "separator": 0,
+            "unique": 13
+          },
+          "sums": 24
+        },
+        "separator": {
+          "orders": {
+            "1": 2,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 2
+          },
+          "payload_bits": 626,
+          "routes": {
+            "forced": 22,
+            "newton": 16,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 48
+        },
+        "static": {
+          "orders": {
+            "1": 2,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 2
+          },
+          "payload_bits": 626,
+          "routes": {
+            "forced": 22,
+            "newton": 16,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 48
+        }
+      },
+      "n": 38,
+      "new_edges": 50,
+      "queried_rows_all_methods": 16
+    },
+    "matching_same": {
+      "flips": 0,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 127
+          },
+          "payload_bits": 896,
+          "routes": {
+            "forced": 129,
+            "newton": 127,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 127
+        },
+        "hybrid": {
+          "orders": {
+            "1": 127
+          },
+          "payload_bits": 896,
+          "routes": {
+            "forced": 129,
+            "newton": 127,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 127
+        },
+        "separator": {
+          "orders": {
+            "1": 127
+          },
+          "payload_bits": 896,
+          "routes": {
+            "forced": 129,
+            "newton": 127,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 127
+        },
+        "static": {
+          "orders": {
+            "1": 127
+          },
+          "payload_bits": 896,
+          "routes": {
+            "forced": 129,
+            "newton": 127,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 127
+        }
+      },
+      "n": 256,
+      "new_edges": 128,
+      "queried_rows_all_methods": 127
+    },
+    "permuted_band_same": {
+      "flips": 0,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 4,
+            "2": 53,
+            "3": 186,
+            "4": 6
+          },
+          "payload_bits": 12278,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 692
+        },
+        "hybrid": {
+          "orders": {
+            "1": 4,
+            "2": 53,
+            "3": 186,
+            "4": 6
+          },
+          "payload_bits": 12278,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 692
+        },
+        "separator": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 2,
+            "4": 2,
+            "5": 243
+          },
+          "payload_bits": 31677,
+          "routes": {
+            "forced": 7,
+            "newton": 247,
+            "separator": 2,
+            "unique": 0
+          },
+          "sums": 1232
+        },
+        "static": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 31792,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        }
+      },
+      "n": 256,
+      "new_edges": 1265,
+      "queried_rows_all_methods": 249
+    },
+    "permuted_band_switch": {
+      "flips": 4,
+      "methods": {
+        "exact": {
+          "orders": {
+            "1": 5,
+            "2": 52,
+            "3": 186,
+            "4": 6
+          },
+          "payload_bits": 12265,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 0,
+            "unique": 248
+          },
+          "sums": 691
+        },
+        "hybrid": {
+          "orders": {
+            "1": 5,
+            "2": 52,
+            "3": 186,
+            "4": 6
+          },
+          "payload_bits": 12265,
+          "routes": {
+            "forced": 7,
+            "newton": 1,
+            "separator": 1,
+            "unique": 247
+          },
+          "sums": 691
+        },
+        "separator": {
+          "orders": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 31781,
+          "routes": {
+            "forced": 7,
+            "newton": 248,
+            "separator": 1,
+            "unique": 0
+          },
+          "sums": 1234
+        },
+        "static": {
+          "orders": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 245
+          },
+          "payload_bits": 31799,
+          "routes": {
+            "forced": 7,
+            "newton": 249,
+            "separator": 0,
+            "unique": 0
+          },
+          "sums": 1235
+        }
+      },
+      "n": 256,
+      "new_edges": 1265,
+      "queried_rows_all_methods": 249
+    }
+  },
+  "untrusted_prior": true
+}
