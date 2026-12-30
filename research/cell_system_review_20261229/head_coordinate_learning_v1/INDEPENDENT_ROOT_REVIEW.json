@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.head-coordinate-learning.root-review.v1",
+  "reviewer": "/root",
+  "theory_sha256": "eb0c7aa1df06287dbb38ed029e7a7a0e500fffb32398c030d37b7f2b58ec2003",
+  "theory_git_blob": "b5bf152c17dcc6ac2f36da1a461de3855b3d5d12",
+  "source_bindings_verified": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "git_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "git_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "bytes": 12185,
+      "sha256": "fe20f12d3c77cbca9cc50e135cbeb3811aad9a0bb355f2e581a7fb9b4b049461"
+    }
+  ],
+  "scope": "Complete mathematical derivation and explicit paper counterexamples were read, with the previously read complete production statistics and floating-point editor sources. This review does not execute the proposed learner.",
+  "conclusion": "No blocking discrepancy found in the declared nonempty, common-feature, unregularized one-action coordinate problem.",
+  "checked": [
+    "The augmented feature is (x,S), targets are Q24 raw, and the integer numerator objective requires S times RHS. Absolute objective cannot be reconstructed without the missing target square sum.",
+    "The full-box row condition yields exact signed weight and bias intervals; the output difference budget and Q32 increment bounds intersect as mathematical integer intervals.",
+    "For A>0, exact floor division and its adjacent integer, clamped before polynomial evaluation, contain the optimum. The stated deterministic tie rule preserves zero when it is optimal and feasible.",
+    "For a nonempty authentic statistics object, A=0 implies a zero feature column, zero RHS coordinate and B=0. Empty statistics require separate rejection; the bias-column positivity premise does not apply to zero samples.",
+    "The full-domain parent and candidate bounds control all dot-product prefixes and feasible step magnitudes. Checked evaluation of A*h*h-2*B*h stays below the stated conservative 2^122 magnitude; B squared is unnecessary.",
+    "The one-row rounding counterexample and the two three-row datasets with identical Gram/RHS were independently recomputed on paper. Their actual loss changes have opposite signs.",
+    "The residual bound uses both real and truncated predictions in [-C,C], yielding 4*C*(1-1/S) per squared-loss discrepancy and the stated two-model sufficient condition. Failure of that condition is inconclusive.",
+    "Direct comparison requires original rows and actual separately bound evaluation batches. No teacher authenticity, objective equivalence, held-out gain or continuation-value semantics is inferred from numeric contracts."
+  ],
+  "implementation_requirements": [
+    "Reject or explicitly report empty statistics before using m>=1 premises.",
+    "Keep synthetic data and declared action semantics visible in execution evidence.",
+    "Do not reconstruct source rows from moments or relabel an old-generation batch.",
+    "Keep surrogate delta, actual truncated loss delta and full-box output budget as distinct quantities.",
+    "Retain candidate rejection and no-change results; no publication or adoption authority is created."
+  ],
+  "new_execution": {
+    "rust_tests": false,
+    "model_runs": 0,
+    "native_calls": 0,
+    "scientific_experiments": 0
+  }
+}
