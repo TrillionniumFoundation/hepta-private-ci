@@ -1,0 +1,76 @@
+{
+  "HIA": {
+    "calls": 55296,
+    "modes": 27,
+    "prefixes": 256,
+    "theta_vs_f64_max_abs": 1.5543122344752192e-15
+  },
+  "expert_predictions_moved": 205,
+  "inherited_diagnostics": {
+    "cost": false,
+    "leave_one": false,
+    "no_new_miss": true,
+    "over_0.01": false
+  },
+  "log_mixture_identity_max_abs": 3.552713678800501e-15,
+  "original_script": "3eba84b4795acc81b20b1825bec3e02e0f4706ee05ff7b320e8f5a63a01fba70",
+  "prefix_expert_checks": 1024,
+  "projection": {
+    "brier_macro": 0.03581693003719362,
+    "brier_micro": 0.03644807637269484,
+    "cost1": {
+      "FN": 27,
+      "FN_new_vs_four": 0,
+      "FP": 12,
+      "macro": 0.04948330683624802
+    },
+    "cost5": {
+      "FN": 17,
+      "FN_new_vs_four": 0,
+      "FP": 35,
+      "macro": 0.1388447270800212
+    },
+    "nll_micro": 0.15397637696688174
+  },
+  "script": "8bfa43df876351c7116d82fdfcc46452b2fae4b75d21584e47b5dcdc49ae2a9f",
+  "separate_event_queue_max_abs": 2.220446049250313e-16,
+  "status": "posthoc, same 804 targets, no deployment",
+  "versus": {
+    "four": {
+      "delta": -0.0005354709537950506,
+      "leave_one_range": [
+        -0.0008686815940856952,
+        0.0011060175138003692
+      ],
+      "win_tie_loss": [
+        5,
+        0,
+        32
+      ]
+    },
+    "original_online": {
+      "delta": -0.0004957720589196472,
+      "leave_one_range": [
+        -0.0010875909885191093,
+        0.0002611923711260947
+      ],
+      "win_tie_loss": [
+        12,
+        0,
+        25
+      ]
+    },
+    "without_renewal": {
+      "delta": -0.0002712118263823573,
+      "leave_one_range": [
+        -0.0008816610599257257,
+        0.0004865375501792642
+      ],
+      "win_tie_loss": [
+        6,
+        0,
+        31
+      ]
+    }
+  }
+}
