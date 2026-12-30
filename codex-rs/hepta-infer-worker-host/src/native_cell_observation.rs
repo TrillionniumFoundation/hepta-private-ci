@@ -34,6 +34,14 @@ mod error;
 #[path = "native_cell_head_proposal.rs"]
 mod proposal;
 pub use proposal::NativeReplayCellProposalV1;
+#[path = "native_q24_encoder.rs"]
+mod q24_encoder;
+pub use q24_encoder::NativeQ24EncoderDriverV1;
+pub use q24_encoder::NativeQ24EncoderErrorV1;
+pub use q24_encoder::NativeQ24EncoderPlanContextV1;
+pub use q24_encoder::NativeQ24EncoderRuntimeV1;
+pub use q24_encoder::NativeQ24EncoderWorkV1;
+pub use q24_encoder::PreparedNativeQ24EncoderV1;
 pub use error::NativeCellEncoderAttemptV1;
 pub use error::NativeCellObservationErrorV1;
 use NativeCellObservationErrorV1 as E;
@@ -41,9 +49,7 @@ use NativeCellObservationErrorV1 as E;
 /// Full original UTF-8 TurnStartParams serialization, one byte / 256 per Q24
 /// component. This is a bounded input transport profile, not a tokenizer or a
 /// claim that a pretrained backend accepts it. Longer requests are rejected.
-pub fn native_cell_request_bytes_profile_v1() -> Digest32 {
-    Digest32::of_bytes(b"hepta.native-cell.complete-turn-start.bytes-over-256.q24.v1\0")
-}
+pub use codex_hepta_agentd::native_cell_request_bytes_profile_v1;
 
 pub fn native_cell_observation_schema_v1() -> Digest32 {
     Digest32::of_bytes(b"hepta.native-cell.original-observed-and-durable-record.v1\0")
