@@ -13,7 +13,6 @@ use codex_hepta_neuron::CellDefinitionV1;
 use codex_hepta_neuron::CellEncodedInputV1;
 use codex_hepta_neuron::CellEncodingRequestV1;
 use codex_hepta_neuron::CellExecutionError;
-use codex_hepta_neuron::CellInputEncoderV1;
 use codex_hepta_neuron::CellJournalPartitionV1;
 use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellPreparedDispatchV1;
@@ -28,6 +27,9 @@ use codex_hepta_neuron::SparseConfig;
 
 #[path = "cell_sequence_bridge_behavior_tests.rs"]
 mod behavior;
+
+#[path = "cell_sequence_bridge_typed_tests.rs"]
+mod typed;
 
 fn table(reader: &CellSequenceReaderV1<'_>) -> Vec<CellJournalPartitionV1> {
     ["cell", "other-cell"]
