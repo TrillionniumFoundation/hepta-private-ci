@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.pft.integration_validation.v2",
+  "scope": "Only tools.parameter_field; not whole-repository CI. Real native Torch qualification is recorded separately.",
+  "tests_run": 65,
+  "passed": 64,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    {
+      "test": "test_native_float32_torch_graph_separate_qualification (tools.parameter_field.test_gelu_scorer.GeluScorerTests.test_native_float32_torch_graph_separate_qualification)",
+      "reason": "Native Torch unavailable; float64 tests do not verify native float32 inference"
+    }
+  ],
+  "successful": true,
+  "python": "3.12.16",
+  "elapsed_seconds": 5.132719036999333,
+  "sources": {
+    "tools/parameter_field/__init__.py": "17de8c2754cf73d1e980bbdd83742bda33da8b807e84e02f274a69c9053cb152",
+    "tools/parameter_field/bounded_quadratic.py": "d490ab71ea11b46e3537c15d64acc41f218be91948abf5bea46262a8e25502ac",
+    "tools/parameter_field/distributed_stable.py": "9ef5fb717fcb12da08ef791ede60284eeaccb857f87106603bde44f33a0c6542",
+    "tools/parameter_field/gelu_scorer.py": "75cdce8259112766a83bf6854e26c7008c3b584e3415a59b80363b6f06cae24a",
+    "tools/parameter_field/mergeable_readout.py": "a57f6dfbc3ab9e6a74a10dbd9d17912e7efb910b56ff8ab34f23b163f355e3f8",
+    "tools/parameter_field/observable_readout.py": "9781cfd4c316bdbbf7148be2c65e3351c85c43008bcc58fe9f053ae7c2f18487",
+    "tools/parameter_field/shared_scorer.py": "ca2f816276f7b578c957336dde4be723118dd4aed25ba0aa95924cc0920dec60",
+    "tools/parameter_field/stable_transport.py": "c56efc8fd32870f5a113a4f6b58fe8e30385832d46b7b236ef8c2e4c7f120dcd",
+    "tools/parameter_field/test_bounded_quadratic.py": "d13f3427a0a459390e7791dd93a5d42186b43a4647adff08164aa210740b136f",
+    "tools/parameter_field/test_distributed_stable.py": "f9674982d71ef65ba502b061f18f8f987986532dc277b3639e3ad7d545ea4261",
+    "tools/parameter_field/test_gelu_scorer.py": "2754c1f2fced168721376cda7345f1a54bc6cea9b9f98b32453e95bbe6577ba5",
+    "tools/parameter_field/test_mergeable_readout.py": "74998b58216b86d8e976ced83bef4ade8c6aa7f2bb6fa0b60aaf64f504a03224",
+    "tools/parameter_field/test_observable_readout.py": "f6815872a0967545ffc2ebe5be2b27d66fd69ca5368d53184e8057e7bd3cc7ac",
+    "tools/parameter_field/test_shared_scorer.py": "38513c2e8f4cb1f9949bf11e11eb9a001469ab1c0112144eef2aa49bb7d5ad15",
+    "tools/parameter_field/test_stable_transport.py": "05181d768e6024eac9f08398ba942e1b8555fb9a86d4ae010aa211b08a804e77",
+    "tools/parameter_field/test_transported_readout.py": "711005f39c386021dd374fdc78a3c9809675d97a9c2e14326f589e4421dc73f0",
+    "tools/parameter_field/transported_readout.py": "dcb086dd1cf2cfcfa89839932f0ebe5c0923974ccdbb6434435844236dcdb04b"
+  }
+}
