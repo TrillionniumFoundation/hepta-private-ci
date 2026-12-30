@@ -1,0 +1,81 @@
+{
+  "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+  "source_tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+  "before": {
+    "bytes": 1750757,
+    "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+    "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+  },
+  "after": {
+    "bytes": 1750757,
+    "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+    "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+  },
+  "cargo_lock": {
+    "bytes": 419848,
+    "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd",
+    "git_blob": "4f6811961617b3aae4add73e3d1ac53d844937e7"
+  },
+  "stages": [
+    {
+      "name": "00-bazel-server-shutdown-retry4",
+      "argv": [
+        "/opt/homebrew/bin/bazel",
+        "shutdown"
+      ],
+      "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+      "source_tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+      "started_utc": "2026-12-30T21:26:49.449042+00:00",
+      "cwd": "/Users/qianqi/hepta-continuation-b949-provider-library-20261230",
+      "exit_code": 0,
+      "elapsed_seconds": 0.750920125,
+      "completed_utc": "2026-12-30T21:26:50.199964+00:00",
+      "log": {
+        "bytes": 58,
+        "sha256": "8097de7c5ccf78f26fa086b2e610f079a8949b0cb34820b0bc9fa070b1ef1fe2",
+        "git_blob": "93132d4a8dc6c02b62ccca17f2f1809f18f6bc8b"
+      }
+    },
+    {
+      "name": "00-bazel-lock-update-retry4",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "bazel-lock-update"
+      ],
+      "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+      "source_tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+      "started_utc": "2026-12-30T21:26:50.203301+00:00",
+      "cwd": "/Users/qianqi/hepta-continuation-b949-provider-library-20261230",
+      "exit_code": 0,
+      "elapsed_seconds": 18.198374958,
+      "completed_utc": "2026-12-30T21:27:08.401864+00:00",
+      "log": {
+        "bytes": 729,
+        "sha256": "59194461ecfcd2c50b73a771e88ef1046a21baf958d05953b47a41238146a0d3",
+        "git_blob": "f4d26292b2bf7f4a4a51beae409b9bc8384bf7e9"
+      }
+    },
+    {
+      "name": "00-bazel-lock-check-retry4",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "bazel-lock-check"
+      ],
+      "source_head": "e468c34cfab97c3649c9cfb0082ae7f02823c311",
+      "source_tree": "6e92be8b22190bc53f540d191890473dbb1c4156",
+      "started_utc": "2026-12-30T21:27:08.403506+00:00",
+      "cwd": "/Users/qianqi/hepta-continuation-b949-provider-library-20261230",
+      "exit_code": 0,
+      "elapsed_seconds": 2.460722750000002,
+      "completed_utc": "2026-12-30T21:27:10.864271+00:00",
+      "log": {
+        "bytes": 711,
+        "sha256": "874c3e68505f0681ff8c7ccbfe8c62d1e73316104211d27dbdacb96f1d42c74f",
+        "git_blob": "f513eb808a154e4c6c64194bfab15f5fe8b5dc00"
+      }
+    }
+  ],
+  "tracked_changes_after": "",
+  "diff_stat": "",
+  "all_bazel_gates_passed": true
+}
