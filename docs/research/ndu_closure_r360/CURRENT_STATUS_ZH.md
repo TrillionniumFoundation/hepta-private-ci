@@ -1,4 +1,4 @@
-# 多模态NDU输出组合：当前闭合账 R367
+# 多模态NDU输出组合：当前闭合账 R369
 
 本账替代较早CURRENT_STATUS的执行状态；历史原件、失败和负结果保留。客户端日期为2026-12-22 America/New_York，运行器原时间戳按原字保存。条件证明、固定实验、源码修复分别记账，不合并成全仓或所有blocker已完成。
 
@@ -22,6 +22,10 @@ R360已采纳独立同行的定义补充：近似参数credit须按Chat+Qhat·Gh
 
 ## 最新实际结果
 
+R368 的整段有理界和 105 个原生字段已分别经正常 Colab 完整执行、收集和释放。R369 的更紧四臂整段界已在本地受限 CPU 后继完整执行：784/784 曲线、60,160 时间步、481,280 cell 步，零失败。该次本地后继明确保留正常 provider 资格未完成；此前 HeptaRuntime 单次源码写入超时没有重放，也没有把后续文件缺席观察改写成历史效果已知。完整源码、正负结果和核验报告见 `../ndu_closure_r368/` 与 `../ndu_closure_r369/whole_curve_actual/`。
+
+共享 latent 联合输出分布、完整 posterior score/Hessian、encoder/policy/cost 链及条件 NDU 已实现为 `tools/hcsn/shared_latent_joint_v1/` 的独立新模型；当前是已推送 SOURCE_ONLY，尚无候选执行。正平方链接不是旧 softmax，原图像分类结果不作为这个新联合模型的质量证据。
+
 |实验|结果|
 |---|---|
 |R349 E+|正常Colab已收集；独立保存审计14718项。52传播/104sqrt/8根/128步，8真值均包含，7严格正界。39002/n64/root.0仍负[-0.059652387189,-0.034964769981]；root.1四行共享policy/event。旧未声明post-tar ARCHIVE_RESULT未取回，不能补造。|
@@ -32,6 +36,9 @@ R360已采纳独立同行的定义补充：近似参数credit须按Chat+Qhat·Gh
 |R361|正常Colab一次执行548行；Root保存核验27,695项，另独立同行算术核验67,191项通过，两数不合并成独立实验数。2,064菜单决策中117个严格正界、1,280个不可用界保留。131次逆/12,576迭代、582平方根、14,064,747有理数操作尝试，0模型F/B/训练。8输出完整、科学停止；后续正常观察将预约收口为RETIRED_REMOTE_ABSENT。原release unknown/FIXED_RUNTIME_NOT_FOUND保留，后续收口没有远端变更。|
 |R362|一次正常Colab，10次critic拟合、402优化步、1,078系数更新、412轨迹点；6完整梯度误差界、12负例。全部10输出758,234B完整；COLLECTED且正常release确认。独立保存算术3,262项通过，Root完整审阅515行核验器并接合原件身份。0物理theta更新、0新采样。|
 |原生QVI二阶导数v1.2.1|六基点196曲线，正常Colab运行2.193382182秒；796 forward、992 legacy JVP、208 second jets、12mutants、14拒绝均按原固定菜单。28产物完整收回且release；独立保存审计16707行/0fail，其中1965 receipt-only，1754704标量比较；全29审计成员及3296194B完整ledger已Root核同。详见NATIVE_SECOND_JET_V121_ROOT_ACTUAL_JOIN.json和完整证据索引。|
+|R368 整段精确有理界|正常 Colab 196/196 曲线、15,040 时间步、120,320 cell 步，零失败；153.504422987 秒，42 个输入源前后相同，17 个产物完整收回，COLLECTED/released。最大整数位长 7467。|
+|R368 原生字段|正常 Colab 一次 fresh PhaseFields 构造，105 个 f64 字段完整收回；124 项保存核验零失败，3 项 receipt-only。Root 独立核对 105 个位往返及 88 字节物理头。新快照不证明已释放旧 native 进程的字段身份。|
+|R369 四臂整段界|本地原字冻结后继 784/784 曲线、60,160 时间步，零失败，wrapper 462.990939709 秒。Root 完整核对 784 行、29,008 个非负有理界及 16,284 项精确比较。96-bit 外向舍入相对精确 v1 的最大膨胀约 1.601107639e-27；有号增益使非零二阶界逐曲线改善的中位数为 intended 2.429812198e5、frozen 2.103483842e5。最大二阶界仍为 intended 3.048664588e20、frozen 1.942269840e20，尚不足以闭合真实全局 NDU 更新。|
 |HIA主错修复|固定异常菜单23例实际通过，0native/model/F/B/求根；不扩增原65 native数值调用资格。|
 
 R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34bit、科学入口0.170640802秒；不代表整体云延迟或长期运行时长。
@@ -64,7 +71,7 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 |8891|可见receipt重放前恢复文件及父目录同步屏障|48通过0跳过，四新回归；正常FIX/FMT、5文件384行|
 |8893|Browser满帧队列退出时先断开receiver再join|333通过6原有跳过，23binaries、两真实子进程回归；正常FIX/FMT、2文件176行|
 
-合并、部署和下一请求消费分别记账。8887–8891及8893均已推送、完整源码/commit/tree/ref读回；最新观察main为4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，8893该次观察mergeable=true、尚未合并。各PR保留自己的实际测试基点，不能称已测试最新main。Browser原生产文件与最新main原字相同；其10项构建/模块/lock输入在前一main 82165f逐件相同。AuthBus普通Git失败、Compact首次SQLx失败、Shadow首次/tmp失败和Browser早期失败均保留。没有依赖升级或force push。
+合并、部署和下一请求消费分别记账。8887–8891及8893均已推送、完整源码/commit/tree/ref读回；较早观察main为4a7ab4e339eb57cb34ab05e382aa68b0bb58290f，8893在该历史观察中mergeable=true、尚未合并；不能外推其当前合并状态。最新读取main为fc44989916a2832869db235845924ad403825b2d、tree 3761e64f103152d267521914e425b8270e01a65c，相关源码差分正在独立接合。各PR保留自己的实际测试基点，不能称已测试最新main。Browser原生产文件与最新main原字相同；其10项构建/模块/lock输入在前一main 82165f逐件相同。AuthBus普通Git失败、Compact首次SQLx失败、Shadow首次/tmp失败和Browser早期失败均保留。没有依赖升级或force push。
 
 ## 正在闭合的blocker
 
@@ -73,9 +80,11 @@ R358/R359保留complete_dynamic_runtime_closure=false。R359 Work5643、最大34
 3. **R361有限改进界与预约收口。** 科学、Root保存审核与独立同行67,191项核验均通过；后续正常inspect按原endpoint/account、输出完整性和时间门取得缺席证据并收口预约。历史release未知保持原样，原请求不能重放。
 4. **旧R353 recenter。** RECONCILIATION_REQUIRED/IntegrityError、cloud_execution_stopped=false；原cancel和后inspect保留，科学未知。无重派或强行释放。
 5. **共同多模态目标。** 联合条件law、质量量纲、完整费用、deadline、STOP和预算须同controller实测。四历史输入不构成共同语义world或新holdout。已有共享capture选择器仍须完整读回其真实结果，不能把经验联合law等同生成优势。
-6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第三次inspect仍kernel0，15:20同为BOOTSTRAP_OPERATION_FAILED且仅保留一份14:31有效观察。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet固定196曲线菜单已封存，v1.2将同一18140264逻辑字节向量拆成9个不超过2MiB的物理片，ZIP也按固定上限分片；v1.2.1另修8个实际fixture路径。数学模块和科学菜单未变；已在ROG按原37源构建静态x86-64二进制，再经正常Colab执行固定菜单并完整收集/release。1920项原程序检查零失败，独立保存核验16707行零失败，1965行receipt-only单列；1754704次标量比较。其forward同义对象为实际native Model。整段exact-rational界的196曲线后继已另行启动正常Colab，结果尚未收回；它不把点上2-jet冒充整段上界。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
+6. **真实训练与消费。** R361的Q2为零critic误差oracle菜单，原结果不改。R362已经闭合声明有限总体上的非零critic训练与误差递推：C1训练至64步仍有完整梯度误差约0.080205494；C2 ridge critic完整界约0.087838527、实际误差上界约0.054358150；C3遗漏score时残差1/2。近零训练normal gradient不能替代真实credit误差。整段有限S23源码已完成，固定critic的两个独立theta0→1/16更新仍待原R363正常云分配确认；第三次inspect仍kernel0，15:20同为BOOTSTRAP_OPERATION_FAILED且仅保留一份14:31有效观察。一般神经S23全文、QVI原生400状态/166参数二阶primitive推导已经发布。完整directional 2-jet固定196曲线菜单已封存，v1.2将同一18140264逻辑字节向量拆成9个不超过2MiB的物理片，ZIP也按固定上限分片；v1.2.1另修8个实际fixture路径。数学模块和科学菜单未变；已在ROG按原37源构建静态x86-64二进制，再经正常Colab执行固定菜单并完整收集/release。1920项原程序检查零失败，独立保存核验16707行零失败，1965行receipt-only单列；1754704次标量比较。其forward同义对象为实际native Model。整段 exact-rational 界的 196 曲线正常 Colab 后继已完整执行、收集和释放；R369 又完成本地四臂 784 条整段界，加入 96-bit 外向舍入与保留有号 preactivation 的 softplus 上界。舍入单调性、全路径主序递推及有号改进的独立纸面审查通过，保存结果逐行核同。最大二阶界仍偏大，联合概率层、真实同实例系数、完整 encoder 和全局 NDU 接合继续开放；点上 2-jet 与整段上界仍分别记账。anchored导出仅在冻结点等价，接回原训练参数须补完整Pθ/Pθθ和anchor偏置导数。HCSN的TaskLossBackprop准入不等于NduCredit/EligibilityModulation可用。
 7. **全仓与实时main。** 未读源码、实际owner、当前main适用性、合并与平台资格继续审计。R359独立保存审核2029项已经闭合；前三阶段原START缺失仍按原件保留。
-8. **嵌入式停机与Exec预留。** 停机选择器的3文件409行候选已正常stage，22项固定输入核同；完整app-server测试尚未开始。同基点v8 150.4.0已按原sandbox/feature正常源构建成功，原Cargo耗时58m18s，完整Cargo/Ninja及匹配artifact封存。接入前READINESS发现旧target/release目录已缺失，完整失败保留；98MB匹配归档仍在且全hash一致，正在create-only恢复两件原字节到新独占目录，随后走readiness→debug前置→TEST/FIX/FMT；目前不计drain测试通过。旧预编译URL404及53801B日志仍保留。Exec process-id准入顺序的2文件147行候选已封存，Root尚未完成源码/实际core及全workspace资格，不能计已修闭合。
+8. **嵌入式停机与Exec预留。** 停机选择器的 3 文件 409 行候选及 22 项固定输入已绑定；原 V8 150.4.0 两件匹配产物的 create-only 恢复、readiness 和 debug 前置实际完成。首次正常 TEST 因离线缺 scc 2.4.0 失败；后续原缓存出现且与 lock 一致，其来源不归功于本任务。第二次同冻结候选正常 TEST 实际 1345 项：1332 通过、13 失败，另有 3 个原有跳过，退出 100。7 个失败缺 test_stdio_server；6 个失败带系统 shell 初始化的 stream-fd stderr，其中一个日志仅保留 5 字节，未用成功期望值覆盖失败。5 个新增 shutdown_events 单元测试通过只作为局部事实。标准 helper build 已冻结但尚未执行，FIX/FMT 仍为 0。已有 readonly 诊断启动结果未知，其历史效果与未来启动边界分别保留。Exec process-id 的 2 文件 147 行候选仍待 Root 源码及完整 workspace 资格。
+9. **HeptaRuntime direct SSH owner。** 对固定 runtime 源 41091c355af0eb91dc3d9eff1bc72ef3944e4ac2 的源码诊断发现 process_start、retire、binary_write 共用 direct owner，而 health 和部分 observation 可走独立路径；观察成功不能证明 direct owner 健康。owner 停止、回收不确定、registry 错误和 panic 是与症状一致的源码分支，尚未绑定现网二进制及首个原始错误，不能宣称已定位实际根因。R369 源码写入 MCP 超时后仅做正常只读核对，见 FileNotFoundError；它只证明读取时该路径缺席。未重放写入，未发出该后继的 Colab plan/execute。
+10. **stderr 消费修复后继。** 原 APPLY 启动未知，后续同身份 retirement 已确认 future_original_launch_fenced=true，但 historical_execution_outcome 仍 unknown、current_process_quiescence_verified=false、effects_reverted=false。独立后继从固定 Git 对象构造新源目录及新 target，不复制旧可变目录。源码资格和正常 TEST→FIX→FMT 尚未完成。
 
 ## 当前运行路径的新发现
 
@@ -87,7 +96,7 @@ V24 R2的261项离线资格及当时active identity保持历史结果。其两�
 
 固定main85f378d4738b655294ff3b31647a2817ba87232c、tree eee74624a5298d89daeb1000a3ded54535275ee8，29670路径/26801不同blob。hepta/src917全部完成，732新全文+185精确继承。checkpoint159累计支持账780新全文+385独占继承=1165，112→159的136新增及原112全部记录已独立接合并发布。
 
-原始canonical分类分母3898必须另算：159累计1165中，域内957、域外208、原canonical剩2941。Root现已把160–187逐包所有成员pin、新语义行、原累积行逐字不变及完整29670路径身份表接合：域内1080/3898、域外212、余2818，总支持账1292。176–187新增50条全文语义记录，其中47条在原canonical域内；逐轮完整剩余集合与原3898映射精确相减。**不能写1165/3898或剩2733。** 188以后同行包继续封存，尚未完成Root接合的不增加本账分子；selected917仍单列。
+原始canonical分类分母3898必须另算：159累计1165中，域内957、域外208、原canonical剩2941。Root现已把160–187逐包所有成员pin、新语义行、原累积行逐字不变及完整29670路径身份表接合：域内1080/3898、域外212、余2818，总支持账1292。176–187新增50条全文语义记录，其中47条在原canonical域内；逐轮完整剩余集合与原3898映射精确相减。**不能写1165/3898或剩2733。** 188–214 同行包已报告域内1151/3898、域外214、剩2747；Root尚未完成这批原包的逐件接合，因此本账Root分子仍为1080。selected917仍单列。同行对最新main fc449的codex-rs完整tree及scripts/.cargo/AGENTS/justfile取得同身份观察；tools已有差异，不能用未变化切片替代整个新main审计。
 
 Root已完整读取并核验原24,062,191B分类表，逐字段核同3898及其中201原semantic_status；与29670路径身份表接合，原159的1165全文记录逐字保持，四个新增原包所有成员pin和18完整语义行核同。更正详见research/ndu_portfolio_continuation_20261229/repository_audit/canonical_membership_correction_v1/；完整映射和补集在所指immutable包。集合检查不增加语义阅读信用，59条旧SHA256缺失保持null。
 

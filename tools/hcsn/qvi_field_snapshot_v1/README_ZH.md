@@ -2,11 +2,11 @@
 
 ## 当前状态
 
-Root 已完成源码审阅和独立静态构建：编译返回 0，原生源码前缀与编译器前后保持一致，产物为 1301424 字节的静态 x86-64 二进制。完整构建事实见 `ROOT_BUILD_RECEIPT.json`。实际字段采集及保存位核验尚待正常 cloud 执行；归档合同中的 SOURCE_ONLY 状态保留其原始冻结含义。接口为既有完整曲线界补齐可审阅的常数来源，不改变 native v1.2.1 的 196 曲线/1920 检查菜单。
+Root 已完成源码审阅和独立静态构建：编译返回 0，原生源码前缀与编译器前后保持一致，产物为 1301424 字节的静态 x86-64 二进制。完整构建事实见 `ROOT_BUILD_RECEIPT.json`。R368 已经正常 Colab 完成一次 fresh 构造、105 字段采集和完整收集/release；保存位核验 124 项零失败，其中 3 项明确为 receipt-only。Root 独立核对 105 位往返及 88 字节 physical header，实际结果见 `../../../docs/research/ndu_closure_r368/native_fields_actual/ROOT_ACTUAL_JOIN.json`。归档合同中的 SOURCE_ONLY 状态保留其原始冻结含义。接口为既有完整曲线界补齐可审阅的常数来源，不改变 native v1.2.1 的 196 曲线/1920 检查菜单。
 
 生产同义对象仍为完整 Rust `Model::forward`。基线 commit 为 `85f378d4738b655294ff3b31647a2817ba87232c`，文件 `codex-rs/hepta-neuron/src/hcsn_qvi.rs`，blob `2494aed61430e9b3b712dd669d8b1e8de253cc67`，18313 B / SHA256 `dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28`。完整 before 与 after 均随源码归档保留。
 
-Root 已实际完成的有限菜单及其独立保存审计以索引 blob `0950b9833e24ee8473ffbe1067204fe0f1a34b4b` 为据。这不是本包字段已运行的证据。
+较早 native 二阶导数有限菜单及其独立保存审计以索引 blob `0950b9833e24ee8473ffbe1067204fe0f1a34b4b` 为据。本包新增字段实际执行另有完整正常来源：请求 `ndu-native-field-capture-r368-282018-colab-v1`，adapter `ce491a40-5621-4c25-90f4-4c1ff6a2e205`；`NATIVE_FIELDS.json` 5784 B / SHA256 `8b59b936dec9aa510584f9aa5d267ae8233c1c865345f8016cde83bbee6ac209`。两次运行身份不互相替代。
 
 ## 两种采集对象必须区分
 
@@ -84,7 +84,7 @@ python3 VERIFY_FIELDS_SAVED.py \
   --output /FRESH_OUTPUT/FIELDS_SAVED_AUDIT.json
 ```
 
-完整成功路径应产生 124 行检查，其中 105 行是独立 hex-to-bits 核对，3 行来源/调用声明明确标为 receipt-only。该数字是源码固定合同，当前未执行、没有预填 PASS。任何失败保留全部行、错误类型与消息，状态为失败或不完整；禁止把缺失字段补成猜测值。
+完整成功路径应产生 124 行检查，其中 105 行是独立 hex-to-bits 核对，3 行来源/调用声明明确标为 receipt-only。该数字最初是源码固定合同；R368 实际保存核验已经得到 124 项零失败、3 项 receipt-only，原冻结合同仍保留 SOURCE_ONLY 历史状态。任何失败保留全部行、错误类型与消息，状态为失败或不完整；禁止把缺失字段补成猜测值。
 
 ## 接入 whole-curve 证书
 
@@ -102,4 +102,4 @@ Root 已审阅的五模块 whole-curve 入口和 canonical Q1–Q10 证明不在
 
 建议普通新源码目录为 `tools/hcsn/qvi_field_snapshot_v1/`。四个新源文件是完整自然模块，合计少于 499 行，可作为一个逻辑源码提交。README、合同与 pins 可另作一个文档提交。完整 541 行 before 与 544 行 after 仅保存在不可变源码归档/Library，不重复作为普通新增源文件提交；生产文件不需要为本 standalone 构建作直接修改。
 
-本包不含实际字段样本，不执行模型、不导入候选、不调用 provider、不写普通 ref。新科学执行由 Root 在全文审阅后接正常资源路线。
+原冻结源码包不含实际字段样本；新增实际字段、完整保存核验、构建/运行/收集接合与私有证据分别保存在 R368 actual 目录及对应 Library 包。字段采集未执行 Model/forward/derivative/training。
