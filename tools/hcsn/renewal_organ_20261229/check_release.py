@@ -387,6 +387,50 @@ def check():
             5.52 < age["split"]["ratio"] < 5.53 and
             age["compression"]["0.03355"]["path_tv_upper_bound"] < .000955,
             "renewal age and split law")
+    archive = records["results/artifact_census"]
+    coverage = records["coverage"]
+    numbers = records["array_review"]
+    ledger = records["receipt_review"]
+    require(archive["commit"] == coverage["commit"] == numbers["commit"] and
+            archive["script_sha256"] == sha("artifact_census.py") and
+            archive["paths"] == coverage["hcsn_paths"] and archive["unique"] == coverage["hcsn_unique"] and
+            archive["previous"] == coverage["scanned_blobs"] and archive["added"] == 1370 and
+            archive["streamed"][".zip"]["streams"] == 47 and
+            len(archive["failed_archives"]) == numbers["crc_failures"] == 3 and
+            set(item[0] for item in archive["failed_archives"]) == set(numbers["quarantined_archives"]),
+            "artifact coverage")
+    require(numbers["runner_sha256"] == sha("array_review.py") and
+            numbers["index_sha256"] == sha("array_review_index.json") and
+            numbers["all_blobs_verified"] and numbers["all"]["files"] == 105 and
+            numbers["remote_head_total"]["changed_weight_values"] == 5632 and
+            numbers["remote_head_total"]["changed_bias_values"] == 3, "array audit")
+    require(ledger["script_sha256"] == sha("receipt_review.py") and
+            ledger["coverage"]["counts"]["verified_blobs"] == 982 and
+            ledger["coverage"]["counts"]["parsed_blobs"] == 980 and
+            ledger["named_links"]["paths_with_discrepancy"] == 50 and
+            ledger["finite_difference"]["followup"]["failed"] == 1 and
+            ledger["in_memory_controls"]["rejected"] == 6, "receipt audit")
+    relations = records["results/branch_relationships"]
+    history = records["results/historical_indices"]
+    require(history["script"] == sha("historical_indices.py") and
+            history["extra"]["outside_additional_unique"] == 111 and
+            history["extra"]["outside_paths"] == 114 and
+            relations["data"] == sha("results/branch_compare.json") and
+            relations["script"] == sha("branch_relationships.py") and
+            records["results/branch_compare"]["inventory_sha256"] == sha("branch_heads.json") and
+            relations["all_heads"]["heads"] == 258 and relations["all_heads"]["may_be_partial"] == 242,
+            "branches")
+    tips = records["results/tip_audit"]
+    roots = records["results/branch_roots"]
+    require(tips["script_sha256"] == sha("tip_audit.py") and
+            tips["root_ids"] == sha("results/branch_roots.json") and
+            tips["direct_sha256"] == sha("results/branch_direct_trees.json") and
+            set(tips["heads"]) == set(roots) == set(records["branch_heads"]["heads"].values()) and
+            tips["inherited"]["tips"] == 239 and tips["direct"]["tips"] == 19 and
+            tips["combined"]["tips"] == 258 and tips["combined"]["exact_paths"] == 2321017 and
+            tips["union"]["objects_absent_from_baseline"] == 44762 and
+            all(v["tree"] == roots[k] for k,v in records["results/branch_direct_trees"].items()),
+            "archive to current root alignment")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

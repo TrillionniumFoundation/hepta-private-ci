@@ -22,7 +22,7 @@
 
 | 问题 | 入口 | 主要结论 |
 |---|---|---|
-| 怎样选架构 | [架构与反例](ARCHITECTURE_ZH.md) · [分支](branch_heads.json) · [覆盖](coverage.json) · [主线增量](DELTA_ZH.md) | 逐文件路径清点，分开记录专项阅读与历史回执 |
+| 怎样选架构 | [架构与反例](ARCHITECTURE_ZH.md) · [分支](branch_heads.json) · [源码覆盖](coverage.json) · [归档及原始证据](ARTIFACTS_ZH.md) · [主线增量](DELTA_ZH.md) | 逐文件路径清点，分开记录专项阅读与历史回执 |
 | Hepta 实际需要什么 | [七族与十一角色](INTERFACES_ZH.md) | 冻结共享层，保留独立适配、角色、时钟、状态、授权与执行回执 |
 | 如何直接填权重 | [构造器](forge.py) · [基础笔画](ink.py) · [更新后的视觉权重](ink_alt.md) · [压缩格式](pack.py) | 基矩阵直接赋值，笔画编译成矩阵，测量每条路径的实际贡献 |
 | 怎样保留其他能力 | [θ 正谱记忆与参数场](THEORY_ZH.md) · [切换反例](SWITCH_ZH.md) · [实际改动界](RADIUS_ZH.md) · [跨读出编辑](field_preserve_ZH.md) · [末层 31 秩补丁](field_preserve_exact_ZH.md) | 固定表征下的分块可达性与保留性，跨代还需共同稳定性条件 |

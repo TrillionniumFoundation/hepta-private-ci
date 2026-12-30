@@ -1,0 +1,2072 @@
+{
+  "schema": "hepta.hcsn.numeric-array-review.v1",
+  "commit": "b5b4cf1fe2305c1c620dc2a8c77754936e439fae",
+  "scope_paths": 2625,
+  "index_sha256": "7a3300d5ae6342d84d62f2b4abee57980276889a60375ce8377b4e0960322f16",
+  "runner_sha256": "7032ebc9bd051c752b864fb824a9ca46fd14c00eb42c00a068d354298c35c6c2",
+  "numpy": "2.3.5",
+  "zlib_version": "1.4",
+  "limits": {
+    "file": 8388608,
+    "physical_unique": 67108864,
+    "compressed_member": 8388608,
+    "expanded_member": 33554432,
+    "expanded_file": 67108864,
+    "expanded_unique": 268435456,
+    "max_ratio": 2048,
+    "members": 1024,
+    "header": 8192,
+    "ndim": 16,
+    "elements": 4194304
+  },
+  "all_blobs_verified": true,
+  "missing_files": 0,
+  "missing_paths": 0,
+  "paths_by_suffix": {
+    ".npz": 118,
+    ".npy": 84
+  },
+  "unique_blobs_by_suffix": {
+    ".npz": 64,
+    ".npy": 41
+  },
+  "all_payload_bytes_including_npy_headers": 15001400,
+  "checked_unique_members": 1321,
+  "skipped_members": {
+    "metadata_not_loaded": 7,
+    "nonnumeric_not_loaded": 10
+  },
+  "quarantined_archives": {
+    "8b3286db5e9c69cdf5da4531ffac4f33140cc743": {
+      "failed_crc_members": 1,
+      "excluded_members": 4,
+      "paths": 2,
+      "parent_directory_counts": {
+        "bad_patch_candidate": 1,
+        "bad_source_patch": 1
+      }
+    },
+    "92296817c2e76f3bbe4dc36d657753f32f6e03db": {
+      "failed_crc_members": 1,
+      "excluded_members": 4,
+      "paths": 4,
+      "parent_directory_counts": {
+        "bad_patch_candidate": 2,
+        "bad_source_patch": 2
+      }
+    },
+    "fad9df7dcef443ea23dd7ad4752783329fd65608": {
+      "failed_crc_members": 1,
+      "excluded_members": 3,
+      "paths": 1,
+      "parent_directory_counts": {
+        "corrupt_snapshot": 1
+      }
+    }
+  },
+  "quarantined_paths": 7,
+  "quarantined_members": 11,
+  "crc_failures": 3,
+  "verified_blob_list_sha256": "2bd2fe76daf1378a7f5359321103b79d9ba048fb5795ed5113e8d09af51878f6",
+  "all": {
+    "paths": 202,
+    "files": 105,
+    "physical_path_bytes": 11763649,
+    "physical_unique_bytes": 10095025,
+    "path_expanded": {
+      "elements": 2413160,
+      "bytes": 15048560,
+      "zeros": 119450,
+      "nonfinite": 0,
+      "distinct_words": 1878261,
+      "deflate_bytes": 10259391,
+      "arrays": 1635,
+      "constant_arrays": 78,
+      "empty_arrays": 0,
+      "constant_elements": 928,
+      "fp_elements": 2392610,
+      "nonzero_finite": 2293710,
+      "max_single_elements": 143325,
+      "order0_bits": 29318495.93948,
+      "order0_bits_per_element": 12.1494207,
+      "zero_fraction": 0.0494994
+    },
+    "file_dedup": {
+      "elements": 2042349,
+      "bytes": 13505252,
+      "zeros": 118303,
+      "nonfinite": 0,
+      "distinct_words": 1553793,
+      "deflate_bytes": 9049945,
+      "arrays": 1293,
+      "constant_arrays": 34,
+      "empty_arrays": 0,
+      "constant_elements": 442,
+      "fp_elements": 2021799,
+      "nonzero_finite": 1924046,
+      "max_single_elements": 143325,
+      "order0_bits": 24595314.27346,
+      "order0_bits_per_element": 12.0426598,
+      "zero_fraction": 0.057925
+    },
+    "tensor_dedup": {
+      "elements": 1515269,
+      "bytes": 10502576,
+      "zeros": 71579,
+      "nonfinite": 0,
+      "distinct_words": 1088188,
+      "deflate_bytes": 6727330,
+      "arrays": 960,
+      "constant_arrays": 18,
+      "empty_arrays": 0,
+      "constant_elements": 383,
+      "fp_elements": 1498123,
+      "nonzero_finite": 1443690,
+      "max_single_elements": 143325,
+      "order0_bits": 18323241.62993,
+      "order0_bits_per_element": 12.0924018,
+      "zero_fraction": 0.0472385
+    }
+  },
+  "groups": {
+    "compact_checkpoint": {
+      "paths": 5,
+      "files": 5,
+      "physical_path_bytes": 6392,
+      "physical_unique_bytes": 6392,
+      "path_expanded": {
+        "elements": 1438,
+        "bytes": 5752,
+        "zeros": 1275,
+        "nonfinite": 0,
+        "distinct_words": 36,
+        "deflate_bytes": 246,
+        "arrays": 5,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 1438,
+        "nonzero_finite": 163,
+        "max_single_elements": 1372,
+        "order0_bits": 723.17834,
+        "order0_bits_per_element": 0.5029057,
+        "zero_fraction": 0.8866481
+      },
+      "file_dedup": {
+        "elements": 1438,
+        "bytes": 5752,
+        "zeros": 1275,
+        "nonfinite": 0,
+        "distinct_words": 36,
+        "deflate_bytes": 246,
+        "arrays": 5,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 1438,
+        "nonzero_finite": 163,
+        "max_single_elements": 1372,
+        "order0_bits": 723.17834,
+        "order0_bits_per_element": 0.5029057,
+        "zero_fraction": 0.8866481
+      },
+      "tensor_dedup": {
+        "elements": 1438,
+        "bytes": 5752,
+        "zeros": 1275,
+        "nonfinite": 0,
+        "distinct_words": 36,
+        "deflate_bytes": 246,
+        "arrays": 5,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 1438,
+        "nonzero_finite": 163,
+        "max_single_elements": 1372,
+        "order0_bits": 723.17834,
+        "order0_bits_per_element": 0.5029057,
+        "zero_fraction": 0.8866481
+      }
+    },
+    "controller_checkpoint": {
+      "paths": 3,
+      "files": 3,
+      "physical_path_bytes": 1684,
+      "physical_unique_bytes": 1684,
+      "path_expanded": {
+        "elements": 325,
+        "bytes": 1300,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 325,
+        "deflate_bytes": 1296,
+        "arrays": 3,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 1,
+        "fp_elements": 325,
+        "nonzero_finite": 325,
+        "max_single_elements": 320,
+        "order0_bits": 2671.01699,
+        "order0_bits_per_element": 8.2185138,
+        "zero_fraction": 0.0
+      },
+      "file_dedup": {
+        "elements": 325,
+        "bytes": 1300,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 325,
+        "deflate_bytes": 1296,
+        "arrays": 3,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 1,
+        "fp_elements": 325,
+        "nonzero_finite": 325,
+        "max_single_elements": 320,
+        "order0_bits": 2671.01699,
+        "order0_bits_per_element": 8.2185138,
+        "zero_fraction": 0.0
+      },
+      "tensor_dedup": {
+        "elements": 325,
+        "bytes": 1300,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 325,
+        "deflate_bytes": 1296,
+        "arrays": 3,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 1,
+        "fp_elements": 325,
+        "nonzero_finite": 325,
+        "max_single_elements": 320,
+        "order0_bits": 2671.01699,
+        "order0_bits_per_element": 8.2185138,
+        "zero_fraction": 0.0
+      }
+    },
+    "edit_and_bridge_fixtures": {
+      "paths": 11,
+      "files": 6,
+      "physical_path_bytes": 1314126,
+      "physical_unique_bytes": 1074460,
+      "path_expanded": {
+        "elements": 321356,
+        "bytes": 1285424,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 320319,
+        "deflate_bytes": 1068289,
+        "arrays": 115,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 321356,
+        "nonzero_finite": 321356,
+        "max_single_elements": 24576,
+        "order0_bits": 4587324.72853,
+        "order0_bits_per_element": 14.2748999,
+        "zero_fraction": 0.0
+      },
+      "file_dedup": {
+        "elements": 264744,
+        "bytes": 1058976,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 263866,
+        "deflate_bytes": 878114,
+        "arrays": 62,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 264744,
+        "nonzero_finite": 264744,
+        "max_single_elements": 24576,
+        "order0_bits": 3798077.86762,
+        "order0_bits_per_element": 14.3462283,
+        "zero_fraction": 0.0
+      },
+      "tensor_dedup": {
+        "elements": 116168,
+        "bytes": 464672,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 115808,
+        "deflate_bytes": 389825,
+        "arrays": 48,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 116168,
+        "nonzero_finite": 116168,
+        "max_single_elements": 24576,
+        "order0_bits": 1640453.5445,
+        "order0_bits_per_element": 14.1213892,
+        "zero_fraction": 0.0
+      }
+    },
+    "field_edit_sparse_outputs": {
+      "paths": 7,
+      "files": 7,
+      "physical_path_bytes": 1622532,
+      "physical_unique_bytes": 1622532,
+      "path_expanded": {
+        "elements": 291406,
+        "bytes": 2310920,
+        "zeros": 34814,
+        "nonfinite": 0,
+        "distinct_words": 209906,
+        "deflate_bytes": 1582326,
+        "arrays": 61,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 286324,
+        "nonzero_finite": 256592,
+        "max_single_elements": 27636,
+        "order0_bits": 3380104.5374,
+        "order0_bits_per_element": 11.5992963,
+        "zero_fraction": 0.1194691
+      },
+      "file_dedup": {
+        "elements": 291406,
+        "bytes": 2310920,
+        "zeros": 34814,
+        "nonfinite": 0,
+        "distinct_words": 209906,
+        "deflate_bytes": 1582326,
+        "arrays": 61,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 286324,
+        "nonzero_finite": 256592,
+        "max_single_elements": 27636,
+        "order0_bits": 3380104.5374,
+        "order0_bits_per_element": 11.5992963,
+        "zero_fraction": 0.1194691
+      },
+      "tensor_dedup": {
+        "elements": 219866,
+        "bytes": 1752152,
+        "zeros": 32396,
+        "nonfinite": 0,
+        "distinct_words": 147234,
+        "deflate_bytes": 1102274,
+        "arrays": 46,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 218172,
+        "nonzero_finite": 187470,
+        "max_single_elements": 27636,
+        "order0_bits": 2470924.0301,
+        "order0_bits_per_element": 11.238318,
+        "zero_fraction": 0.1473443
+      }
+    },
+    "local_checkpoint": {
+      "paths": 64,
+      "files": 23,
+      "physical_path_bytes": 305888,
+      "physical_unique_bytes": 134800,
+      "path_expanded": {
+        "elements": 74424,
+        "bytes": 297696,
+        "zeros": 440,
+        "nonfinite": 0,
+        "distinct_words": 5714,
+        "deflate_bytes": 114868,
+        "arrays": 64,
+        "constant_arrays": 20,
+        "empty_arrays": 0,
+        "constant_elements": 440,
+        "fp_elements": 74424,
+        "nonzero_finite": 73984,
+        "max_single_elements": 4096,
+        "order0_bits": 515717.4976,
+        "order0_bits_per_element": 6.9294515,
+        "zero_fraction": 0.0059121
+      },
+      "file_dedup": {
+        "elements": 32964,
+        "bytes": 131856,
+        "zeros": 68,
+        "nonfinite": 0,
+        "distinct_words": 2723,
+        "deflate_bytes": 51937,
+        "arrays": 23,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 68,
+        "fp_elements": 32964,
+        "nonzero_finite": 32896,
+        "max_single_elements": 4096,
+        "order0_bits": 229338.9052,
+        "order0_bits_per_element": 6.9572535,
+        "zero_fraction": 0.0020629
+      },
+      "tensor_dedup": {
+        "elements": 32964,
+        "bytes": 131856,
+        "zeros": 68,
+        "nonfinite": 0,
+        "distinct_words": 2723,
+        "deflate_bytes": 51937,
+        "arrays": 23,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 68,
+        "fp_elements": 32964,
+        "nonzero_finite": 32896,
+        "max_single_elements": 4096,
+        "order0_bits": 229338.9052,
+        "order0_bits_per_element": 6.9572535,
+        "zero_fraction": 0.0020629
+      }
+    },
+    "local_head_examples": {
+      "paths": 33,
+      "files": 6,
+      "physical_path_bytes": 409038,
+      "physical_unique_bytes": 110676,
+      "path_expanded": {
+        "elements": 75480,
+        "bytes": 301920,
+        "zeros": 189,
+        "nonfinite": 0,
+        "distinct_words": 68289,
+        "deflate_bytes": 252085,
+        "arrays": 108,
+        "constant_arrays": 27,
+        "empty_arrays": 0,
+        "constant_elements": 108,
+        "fp_elements": 75480,
+        "nonzero_finite": 75291,
+        "max_single_elements": 4096,
+        "order0_bits": 845527.61804,
+        "order0_bits_per_element": 11.2020087,
+        "zero_fraction": 0.002504
+      },
+      "file_dedup": {
+        "elements": 17440,
+        "bytes": 69760,
+        "zeros": 28,
+        "nonfinite": 0,
+        "distinct_words": 15788,
+        "deflate_bytes": 58030,
+        "arrays": 16,
+        "constant_arrays": 4,
+        "empty_arrays": 0,
+        "constant_elements": 16,
+        "fp_elements": 17440,
+        "nonzero_finite": 17412,
+        "max_single_elements": 4096,
+        "order0_bits": 200460.98045,
+        "order0_bits_per_element": 11.4943223,
+        "zero_fraction": 0.0016055
+      },
+      "tensor_dedup": {
+        "elements": 8716,
+        "bytes": 34864,
+        "zeros": 10,
+        "nonfinite": 0,
+        "distinct_words": 7893,
+        "deflate_bytes": 29004,
+        "arrays": 7,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 4,
+        "fp_elements": 8716,
+        "nonzero_finite": 8706,
+        "max_single_elements": 4096,
+        "order0_bits": 100230.49022,
+        "order0_bits_per_element": 11.4995973,
+        "zero_fraction": 0.0011473
+      }
+    },
+    "other_controls": {
+      "paths": 26,
+      "files": 24,
+      "physical_path_bytes": 2586434,
+      "physical_unique_bytes": 2553838,
+      "path_expanded": {
+        "elements": 690932,
+        "bytes": 5486776,
+        "zeros": 78916,
+        "nonfinite": 0,
+        "distinct_words": 325987,
+        "deflate_bytes": 2326480,
+        "arrays": 736,
+        "constant_arrays": 18,
+        "empty_arrays": 0,
+        "constant_elements": 288,
+        "fp_elements": 675464,
+        "nonzero_finite": 612016,
+        "max_single_elements": 143325,
+        "order0_bits": 7731134.20081,
+        "order0_bits_per_element": 11.1894285,
+        "zero_fraction": 0.1142167
+      },
+      "file_dedup": {
+        "elements": 687541,
+        "bytes": 5459648,
+        "zeros": 78328,
+        "nonfinite": 0,
+        "distinct_words": 323737,
+        "deflate_bytes": 2308427,
+        "arrays": 664,
+        "constant_arrays": 16,
+        "empty_arrays": 0,
+        "constant_elements": 267,
+        "fp_elements": 672073,
+        "nonzero_finite": 609213,
+        "max_single_elements": 143325,
+        "order0_bits": 7715051.63993,
+        "order0_bits_per_element": 11.2212241,
+        "zero_fraction": 0.1139248
+      },
+      "tensor_dedup": {
+        "elements": 634984,
+        "bytes": 5039288,
+        "zeros": 34060,
+        "nonfinite": 0,
+        "distinct_words": 321447,
+        "deflate_bytes": 2288598,
+        "arrays": 582,
+        "constant_arrays": 7,
+        "empty_arrays": 0,
+        "constant_elements": 236,
+        "fp_elements": 619532,
+        "nonzero_finite": 600924,
+        "max_single_elements": 143325,
+        "order0_bits": 7650829.19638,
+        "order0_bits_per_element": 12.0488535,
+        "zero_fraction": 0.0536391
+      }
+    },
+    "remote_head": {
+      "paths": 3,
+      "files": 3,
+      "physical_path_bytes": 183338,
+      "physical_unique_bytes": 183338,
+      "path_expanded": {
+        "elements": 45080,
+        "bytes": 180320,
+        "zeros": 21,
+        "nonfinite": 0,
+        "distinct_words": 40841,
+        "deflate_bytes": 151528,
+        "arrays": 12,
+        "constant_arrays": 3,
+        "empty_arrays": 0,
+        "constant_elements": 12,
+        "fp_elements": 45080,
+        "nonzero_finite": 45059,
+        "max_single_elements": 10240,
+        "order0_bits": 572874.82272,
+        "order0_bits_per_element": 12.7079597,
+        "zero_fraction": 0.0004658
+      },
+      "file_dedup": {
+        "elements": 45080,
+        "bytes": 180320,
+        "zeros": 21,
+        "nonfinite": 0,
+        "distinct_words": 40841,
+        "deflate_bytes": 151528,
+        "arrays": 12,
+        "constant_arrays": 3,
+        "empty_arrays": 0,
+        "constant_elements": 12,
+        "fp_elements": 45080,
+        "nonzero_finite": 45059,
+        "max_single_elements": 10240,
+        "order0_bits": 572874.82272,
+        "order0_bits_per_element": 12.7079597,
+        "zero_fraction": 0.0004658
+      },
+      "tensor_dedup": {
+        "elements": 45072,
+        "bytes": 180288,
+        "zeros": 13,
+        "nonfinite": 0,
+        "distinct_words": 40839,
+        "deflate_bytes": 151506,
+        "arrays": 10,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 4,
+        "fp_elements": 45072,
+        "nonzero_finite": 45059,
+        "max_single_elements": 10240,
+        "order0_bits": 572874.82272,
+        "order0_bits_per_element": 12.7102153,
+        "zero_fraction": 0.0002884
+      }
+    },
+    "scan_outputs": {
+      "paths": 2,
+      "files": 2,
+      "physical_path_bytes": 3582914,
+      "physical_unique_bytes": 3582914,
+      "path_expanded": {
+        "elements": 576124,
+        "bytes": 3683024,
+        "zeros": 3360,
+        "nonfinite": 0,
+        "distinct_words": 572668,
+        "deflate_bytes": 3500741,
+        "arrays": 316,
+        "constant_arrays": 4,
+        "empty_arrays": 0,
+        "constant_elements": 4,
+        "fp_elements": 576124,
+        "nonzero_finite": 572764,
+        "max_single_elements": 14360,
+        "order0_bits": 7013991.01626,
+        "order0_bits_per_element": 12.1744468,
+        "zero_fraction": 0.0058321
+      },
+      "file_dedup": {
+        "elements": 576124,
+        "bytes": 3683024,
+        "zeros": 3360,
+        "nonfinite": 0,
+        "distinct_words": 572668,
+        "deflate_bytes": 3500741,
+        "arrays": 316,
+        "constant_arrays": 4,
+        "empty_arrays": 0,
+        "constant_elements": 4,
+        "fp_elements": 576124,
+        "nonzero_finite": 572764,
+        "max_single_elements": 14360,
+        "order0_bits": 7013991.01626,
+        "order0_bits_per_element": 12.1744468,
+        "zero_fraction": 0.0058321
+      },
+      "tensor_dedup": {
+        "elements": 387000,
+        "bytes": 2524508,
+        "zeros": 3360,
+        "nonfinite": 0,
+        "distinct_words": 383544,
+        "deflate_bytes": 2391491,
+        "arrays": 144,
+        "constant_arrays": 4,
+        "empty_arrays": 0,
+        "constant_elements": 4,
+        "fp_elements": 387000,
+        "nonzero_finite": 383640,
+        "max_single_elements": 14360,
+        "order0_bits": 4759370.72314,
+        "order0_bits_per_element": 12.2981156,
+        "zero_fraction": 0.0086822
+      }
+    },
+    "sparse_program": {
+      "paths": 12,
+      "files": 10,
+      "physical_path_bytes": 1812,
+      "physical_unique_bytes": 1544,
+      "path_expanded": {
+        "elements": 69,
+        "bytes": 276,
+        "zeros": 38,
+        "nonfinite": 0,
+        "distinct_words": 32,
+        "deflate_bytes": 192,
+        "arrays": 12,
+        "constant_arrays": 3,
+        "empty_arrays": 0,
+        "constant_elements": 3,
+        "fp_elements": 69,
+        "nonzero_finite": 31,
+        "max_single_elements": 14,
+        "order0_bits": 84.27699,
+        "order0_bits_per_element": 1.2214056,
+        "zero_fraction": 0.5507246
+      },
+      "file_dedup": {
+        "elements": 66,
+        "bytes": 264,
+        "zeros": 38,
+        "nonfinite": 0,
+        "distinct_words": 29,
+        "deflate_bytes": 166,
+        "arrays": 10,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 2,
+        "fp_elements": 66,
+        "nonzero_finite": 28,
+        "max_single_elements": 14,
+        "order0_bits": 82.27699,
+        "order0_bits_per_element": 1.246621,
+        "zero_fraction": 0.5757576
+      },
+      "tensor_dedup": {
+        "elements": 66,
+        "bytes": 264,
+        "zeros": 38,
+        "nonfinite": 0,
+        "distinct_words": 29,
+        "deflate_bytes": 166,
+        "arrays": 10,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 2,
+        "fp_elements": 66,
+        "nonzero_finite": 28,
+        "max_single_elements": 14,
+        "order0_bits": 82.27699,
+        "order0_bits_per_element": 1.246621,
+        "zero_fraction": 0.5757576
+      }
+    },
+    "state": {
+      "paths": 24,
+      "files": 8,
+      "physical_path_bytes": 1438392,
+      "physical_unique_bytes": 609860,
+      "path_expanded": {
+        "elements": 299264,
+        "bytes": 1197056,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 297997,
+        "deflate_bytes": 982046,
+        "arrays": 46,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 299264,
+        "nonzero_finite": 299264,
+        "max_single_elements": 24576,
+        "order0_bits": 4329205.93169,
+        "order0_bits_per_element": 14.4661768,
+        "zero_fraction": 0.0
+      },
+      "file_dedup": {
+        "elements": 99584,
+        "bytes": 398336,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 99117,
+        "deflate_bytes": 325857,
+        "arrays": 14,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 99584,
+        "nonzero_finite": 99584,
+        "max_single_elements": 24576,
+        "order0_bits": 1441784.6439,
+        "order0_bits_per_element": 14.4780752,
+        "zero_fraction": 0.0
+      },
+      "tensor_dedup": {
+        "elements": 98944,
+        "bytes": 395776,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 98477,
+        "deflate_bytes": 323419,
+        "arrays": 9,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 98944,
+        "nonzero_finite": 98944,
+        "max_single_elements": 24576,
+        "order0_bits": 1437304.6439,
+        "order0_bits_per_element": 14.5264457,
+        "zero_fraction": 0.0
+      }
+    },
+    "trajectories": {
+      "paths": 12,
+      "files": 8,
+      "physical_path_bytes": 311099,
+      "physical_unique_bytes": 212987,
+      "path_expanded": {
+        "elements": 37262,
+        "bytes": 298096,
+        "zeros": 397,
+        "nonfinite": 0,
+        "distinct_words": 36147,
+        "deflate_bytes": 279294,
+        "arrays": 157,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 72,
+        "fp_elements": 37262,
+        "nonzero_finite": 36865,
+        "max_single_elements": 3341,
+        "order0_bits": 339137.11412,
+        "order0_bits_per_element": 9.1014201,
+        "zero_fraction": 0.0106543
+      },
+      "file_dedup": {
+        "elements": 25637,
+        "bytes": 205096,
+        "zeros": 371,
+        "nonfinite": 0,
+        "distinct_words": 24757,
+        "deflate_bytes": 191277,
+        "arrays": 107,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 72,
+        "fp_elements": 25637,
+        "nonzero_finite": 25266,
+        "max_single_elements": 3341,
+        "order0_bits": 240153.38766,
+        "order0_bits_per_element": 9.3674528,
+        "zero_fraction": 0.0144713
+      },
+      "tensor_dedup": {
+        "elements": 23238,
+        "bytes": 185904,
+        "zeros": 367,
+        "nonfinite": 0,
+        "distinct_words": 22371,
+        "deflate_bytes": 172080,
+        "arrays": 80,
+        "constant_arrays": 2,
+        "empty_arrays": 0,
+        "constant_elements": 72,
+        "fp_elements": 23238,
+        "nonzero_finite": 22871,
+        "max_single_elements": 3341,
+        "order0_bits": 223814.1234,
+        "order0_bits_per_element": 9.6313849,
+        "zero_fraction": 0.0157931
+      }
+    }
+  },
+  "unique_by_dtype": {
+    "<c16": {
+      "elements": 480,
+      "bytes": 7680,
+      "zeros": 0,
+      "nonfinite": 0,
+      "distinct_words": 480,
+      "deflate_bytes": 4396,
+      "arrays": 8,
+      "constant_arrays": 0,
+      "empty_arrays": 0,
+      "constant_elements": 0,
+      "fp_elements": 480,
+      "nonzero_finite": 480,
+      "max_single_elements": 60,
+      "order0_bits": 2835.30749,
+      "order0_bits_per_element": 5.9068906,
+      "zero_fraction": 0.0
+    },
+    "<f4": {
+      "elements": 393054,
+      "bytes": 1572216,
+      "zeros": 1396,
+      "nonfinite": 0,
+      "distinct_words": 356465,
+      "deflate_bytes": 1313718,
+      "arrays": 171,
+      "constant_arrays": 5,
+      "empty_arrays": 0,
+      "constant_elements": 71,
+      "fp_elements": 393054,
+      "nonzero_finite": 391658,
+      "max_single_elements": 24576,
+      "order0_bits": 4957757.18308,
+      "order0_bits_per_element": 12.6134251,
+      "zero_fraction": 0.0035517
+    },
+    "<f8": {
+      "elements": 1104589,
+      "bytes": 8836712,
+      "zeros": 68009,
+      "nonfinite": 0,
+      "distinct_words": 730340,
+      "deflate_bytes": 5394489,
+      "arrays": 764,
+      "constant_arrays": 11,
+      "empty_arrays": 0,
+      "constant_elements": 304,
+      "fp_elements": 1104589,
+      "nonzero_finite": 1036580,
+      "max_single_elements": 143325,
+      "order0_bits": 13267895.0858,
+      "order0_bits_per_element": 12.0116125,
+      "zero_fraction": 0.0615695
+    },
+    "<i2": {
+      "elements": 7404,
+      "bytes": 14808,
+      "zeros": 1892,
+      "nonfinite": 0,
+      "distinct_words": 33,
+      "deflate_bytes": 3381,
+      "arrays": 11,
+      "constant_arrays": 2,
+      "empty_arrays": 0,
+      "constant_elements": 8,
+      "fp_elements": 0,
+      "nonzero_finite": 5512,
+      "max_single_elements": 7280,
+      "order0_bits": 21456.83363,
+      "order0_bits_per_element": 2.8980056,
+      "zero_fraction": 0.2555375
+    },
+    "<i4": {
+      "elements": 1694,
+      "bytes": 6776,
+      "zeros": 242,
+      "nonfinite": 0,
+      "distinct_words": 7,
+      "deflate_bytes": 40,
+      "arrays": 1,
+      "constant_arrays": 0,
+      "empty_arrays": 0,
+      "constant_elements": 0,
+      "fp_elements": 0,
+      "nonzero_finite": 1452,
+      "max_single_elements": 1694,
+      "order0_bits": 4755.65924,
+      "order0_bits_per_element": 2.8073549,
+      "zero_fraction": 0.1428571
+    },
+    "<i8": {
+      "elements": 8048,
+      "bytes": 64384,
+      "zeros": 40,
+      "nonfinite": 0,
+      "distinct_words": 863,
+      "deflate_bytes": 11306,
+      "arrays": 5,
+      "constant_arrays": 0,
+      "empty_arrays": 0,
+      "constant_elements": 0,
+      "fp_elements": 0,
+      "nonzero_finite": 8008,
+      "max_single_elements": 7280,
+      "order0_bits": 68541.56069,
+      "order0_bits_per_element": 8.5165955,
+      "zero_fraction": 0.0049702
+    }
+  },
+  "checkpoint_directories": {
+    "research/hcsn_continuation_20261228/editing/results/local_v1/checkpoint": {
+      "shapes": {
+        "(4,)": 7,
+        "(64,)": 9,
+        "(256,)": 7,
+        "(2048,)": 1,
+        "(4096,)": 8
+      },
+      "unique_arrays": 23,
+      "occurrence": {
+        "elements": 37212,
+        "bytes": 148848,
+        "zeros": 220,
+        "nonfinite": 0,
+        "distinct_words": 2857,
+        "deflate_bytes": 57434,
+        "arrays": 32,
+        "constant_arrays": 10,
+        "empty_arrays": 0,
+        "constant_elements": 220,
+        "fp_elements": 37212,
+        "nonzero_finite": 36992,
+        "max_single_elements": 4096,
+        "order0_bits": 257858.7488,
+        "order0_bits_per_element": 6.9294515,
+        "zero_fraction": 0.0059121
+      },
+      "ordered_tensor_digest": "ca510c9a268cc809764942ab599685adacccb71d4665c3c8da804032af64ca5e"
+    },
+    "research/hcsn_continuation_20261228/editing/results/local_v2/checkpoint": {
+      "shapes": {
+        "(4,)": 7,
+        "(64,)": 9,
+        "(256,)": 7,
+        "(2048,)": 1,
+        "(4096,)": 8
+      },
+      "unique_arrays": 23,
+      "occurrence": {
+        "elements": 37212,
+        "bytes": 148848,
+        "zeros": 220,
+        "nonfinite": 0,
+        "distinct_words": 2857,
+        "deflate_bytes": 57434,
+        "arrays": 32,
+        "constant_arrays": 10,
+        "empty_arrays": 0,
+        "constant_elements": 220,
+        "fp_elements": 37212,
+        "nonzero_finite": 36992,
+        "max_single_elements": 4096,
+        "order0_bits": 257858.7488,
+        "order0_bits_per_element": 6.9294515,
+        "zero_fraction": 0.0059121
+      },
+      "ordered_tensor_digest": "ca510c9a268cc809764942ab599685adacccb71d4665c3c8da804032af64ca5e"
+    },
+    "research/hcsn_foundation_20261227/budget_controller_checkpoint": {
+      "shapes": {
+        "(1,)": 1,
+        "(4,)": 1,
+        "(320,)": 1
+      },
+      "unique_arrays": 3,
+      "occurrence": {
+        "elements": 325,
+        "bytes": 1300,
+        "zeros": 0,
+        "nonfinite": 0,
+        "distinct_words": 325,
+        "deflate_bytes": 1296,
+        "arrays": 3,
+        "constant_arrays": 1,
+        "empty_arrays": 0,
+        "constant_elements": 1,
+        "fp_elements": 325,
+        "nonzero_finite": 325,
+        "max_single_elements": 320,
+        "order0_bits": 2671.01699,
+        "order0_bits_per_element": 8.2185138,
+        "zero_fraction": 0.0
+      },
+      "ordered_tensor_digest": "680dd9433e87335174660a38cb8595caa75da602c5f7fa69e6f573d0dc377345"
+    },
+    "research/hcsn_foundation_20261227/compact_checkpoint": {
+      "shapes": {
+        "(2,)": 1,
+        "(9,)": 1,
+        "(20,)": 1,
+        "(35,)": 1,
+        "(1372,)": 1
+      },
+      "unique_arrays": 5,
+      "occurrence": {
+        "elements": 1438,
+        "bytes": 5752,
+        "zeros": 1275,
+        "nonfinite": 0,
+        "distinct_words": 36,
+        "deflate_bytes": 246,
+        "arrays": 5,
+        "constant_arrays": 0,
+        "empty_arrays": 0,
+        "constant_elements": 0,
+        "fp_elements": 1438,
+        "nonzero_finite": 163,
+        "max_single_elements": 1372,
+        "order0_bits": 723.17834,
+        "order0_bits_per_element": 0.5029057,
+        "zero_fraction": 0.8866481
+      },
+      "ordered_tensor_digest": "d7a0e9226745df785370ecb3b0c11213b1d4bfc8f70901a904061f72e91f9c3a"
+    },
+    "research/hcsn_foundation_20261227/sparse_qualification/sparse_program": {
+      "shapes": {
+        "(1,)": 3,
+        "(2,)": 3,
+        "(6,)": 3,
+        "(14,)": 3
+      },
+      "unique_arrays": 10,
+      "occurrence": {
+        "elements": 69,
+        "bytes": 276,
+        "zeros": 38,
+        "nonfinite": 0,
+        "distinct_words": 32,
+        "deflate_bytes": 192,
+        "arrays": 12,
+        "constant_arrays": 3,
+        "empty_arrays": 0,
+        "constant_elements": 3,
+        "fp_elements": 69,
+        "nonzero_finite": 31,
+        "max_single_elements": 14,
+        "order0_bits": 84.27699,
+        "order0_bits_per_element": 1.2214056,
+        "zero_fraction": 0.5507246
+      },
+      "ordered_tensor_digest": "48e024ce6c7741f4dd636b6e39676b19b5bf3069d1b4a7925ba58a2cf096bcf2"
+    }
+  },
+  "heads": {
+    "0b3a2e5691a2314e02f3886f31638d4c088f4eb2": {
+      "paths": 17,
+      "remote_presets": [],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 260,
+        "two_snapshots_elements": 520,
+        "changed_weight_values": 64,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 64,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 260,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 64,
+        "distinct_weight_delta_words": 65,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.007301229,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            64
+          ],
+          "elements": 256,
+          "bytes": 1024,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 256,
+          "constant": false,
+          "deflate_bytes": 980,
+          "order0_bits": 2048.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.877344,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 14,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            64
+          ],
+          "elements": 256,
+          "bytes": 1024,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 208,
+          "constant": false,
+          "deflate_bytes": 810,
+          "order0_bits": 1920.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "f1a565c10284350b",
+        "3be85354398796f6",
+        "998da610c62b4e02",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "92296817c2e76f3bbe4dc36d657753f32f6e03db": {
+      "paths": 4,
+      "remote_presets": [],
+      "quarantined": true,
+      "field_order": [],
+      "edit": null,
+      "arrays": [],
+      "array_content_group": []
+    },
+    "f5e91ef6532af038a7eb037db6cbcf9a8aea005b": {
+      "paths": 2,
+      "remote_presets": [],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 260,
+        "two_snapshots_elements": 520,
+        "changed_weight_values": 64,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 64,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 260,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 64,
+        "distinct_weight_delta_words": 65,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.007301229,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            64
+          ],
+          "elements": 256,
+          "bytes": 1024,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 256,
+          "constant": false,
+          "deflate_bytes": 980,
+          "order0_bits": 2048.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.877344,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 14,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            64
+          ],
+          "elements": 256,
+          "bytes": 1024,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 208,
+          "constant": false,
+          "deflate_bytes": 810,
+          "order0_bits": 1920.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "f1a565c10284350b",
+        "3be85354398796f6",
+        "998da610c62b4e02",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "8b3286db5e9c69cdf5da4531ffac4f33140cc743": {
+      "paths": 2,
+      "remote_presets": [],
+      "quarantined": true,
+      "field_order": [],
+      "edit": null,
+      "arrays": [],
+      "array_content_group": []
+    },
+    "67dca9fb092056c76c68da0920b722d048397d1b": {
+      "paths": 7,
+      "remote_presets": [],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 4100,
+        "two_snapshots_elements": 8200,
+        "changed_weight_values": 1024,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 1024,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 4100,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 1024,
+        "distinct_weight_delta_words": 1023,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.008121714,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 4096,
+          "constant": false,
+          "deflate_bytes": 14773,
+          "order0_bits": 49152.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.877487,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 15,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 3328,
+          "constant": false,
+          "deflate_bytes": 12401,
+          "order0_bits": 47104.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "1082f06fe820dba6",
+        "b6e04106fe5e24a4",
+        "67d1164f1e5a26b7",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "db9f8fafe28320c3f92db222a57968a3ad855779": {
+      "paths": 1,
+      "remote_presets": [],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 4100,
+        "two_snapshots_elements": 8200,
+        "changed_weight_values": 1024,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 1024,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 4100,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 1024,
+        "distinct_weight_delta_words": 1023,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.008121714,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 4096,
+          "constant": false,
+          "deflate_bytes": 14773,
+          "order0_bits": 49152.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.877487,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 15,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 3328,
+          "constant": false,
+          "deflate_bytes": 12401,
+          "order0_bits": 47104.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "1082f06fe820dba6",
+        "b6e04106fe5e24a4",
+        "67d1164f1e5a26b7",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "846c9b1209925fbb1a617930e17dd46231c5c915": {
+      "paths": 1,
+      "remote_presets": [
+        "0.1B"
+      ],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 4100,
+        "two_snapshots_elements": 8200,
+        "changed_weight_values": 1024,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 1024,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 4100,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 1024,
+        "distinct_weight_delta_words": 1024,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.007042202,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 4096,
+          "constant": false,
+          "deflate_bytes": 14767,
+          "order0_bits": 49152.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.88262,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 14,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            1024
+          ],
+          "elements": 4096,
+          "bytes": 16384,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 3328,
+          "constant": false,
+          "deflate_bytes": 12401,
+          "order0_bits": 47104.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "9d2a4b8f009c5674",
+        "4b335708ab875dc3",
+        "67d1164f1e5a26b7",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "f4334a8aa7d6bdd5dbe18ea8f73e65f0677a3f64": {
+      "paths": 1,
+      "remote_presets": [
+        "0.5B"
+      ],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 8196,
+        "two_snapshots_elements": 16392,
+        "changed_weight_values": 2048,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 2048,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 8196,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 2048,
+        "distinct_weight_delta_words": 2048,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.007042142,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            2048
+          ],
+          "elements": 8192,
+          "bytes": 32768,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 8192,
+          "constant": false,
+          "deflate_bytes": 29814,
+          "order0_bits": 106496.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.88262,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 15,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            2048
+          ],
+          "elements": 8192,
+          "bytes": 32768,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 6656,
+          "constant": false,
+          "deflate_bytes": 25197,
+          "order0_bits": 102400.0,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "6f56bd21f393f91d",
+        "9cd28bc9c31dd498",
+        "a3f0194eb3746bcc",
+        "e23a1ccf0510db2a"
+      ]
+    },
+    "a5116ab11719e5def5166206ef2c8969784de3b2": {
+      "paths": 1,
+      "remote_presets": [
+        "1B"
+      ],
+      "quarantined": false,
+      "field_order": [
+        "weight.npy",
+        "bias.npy",
+        "old_weight.npy",
+        "old_bias.npy"
+      ],
+      "edit": {
+        "one_generation_elements": 10244,
+        "two_snapshots_elements": 20488,
+        "changed_weight_values": 2560,
+        "changed_bias_values": 1,
+        "changed_weight_bitpatterns": 2560,
+        "changed_bias_bitpatterns": 1,
+        "changed_weight_rows": 1,
+        "changed_affine_rows": 1,
+        "bias_and_weight_support_equal": true,
+        "changed_row_replacement_bytes": 10244,
+        "delta_affine_rank_f64": 1,
+        "changed_weight_columns": 2560,
+        "distinct_weight_delta_words": 2556,
+        "delta_rank_f64": 1,
+        "delta_stable_rank": 1.0,
+        "delta_rank_99_energy": 1,
+        "delta_rank_f32_eps": 1,
+        "relative_weight_delta_frobenius": 0.007042147,
+        "f64_delta_reconstructs_stored_f32": true
+      },
+      "arrays": [
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            2560
+          ],
+          "elements": 10240,
+          "bytes": 40960,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 10240,
+          "constant": false,
+          "deflate_bytes": 37504,
+          "order0_bits": 136416.543692,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.882619,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 3,
+          "distinct_words": 2,
+          "constant": false,
+          "deflate_bytes": 15,
+          "order0_bits": 3.245112
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4,
+            2560
+          ],
+          "elements": 10240,
+          "bytes": 40960,
+          "nonfinite": 0,
+          "zeros": 0,
+          "distinct_words": 8320,
+          "constant": false,
+          "deflate_bytes": 31768,
+          "order0_bits": 131296.543692,
+          "rank_storage_eps": 4,
+          "stable_rank": 2.876894,
+          "rank_99_energy": 4,
+          "distinct_rows": 4
+        },
+        {
+          "dtype": "<f4",
+          "shape": [
+            4
+          ],
+          "elements": 4,
+          "bytes": 16,
+          "nonfinite": 0,
+          "zeros": 4,
+          "distinct_words": 1,
+          "constant": true,
+          "deflate_bytes": 11,
+          "order0_bits": 0.0
+        }
+      ],
+      "array_content_group": [
+        "d86644a5c75aec94",
+        "06b962843520a770",
+        "b4eef17d1016147b",
+        "e23a1ccf0510db2a"
+      ]
+    }
+  },
+  "remote_head_total": {
+    "one_generation_elements": 22540,
+    "two_snapshots_elements": 45080,
+    "changed_weight_values": 5632,
+    "changed_bias_values": 3,
+    "changed_row_replacement_bytes": 22540
+  },
+  "local_v1_v2_ordered_content_equal": true,
+  "most_common_unique_shapes": [
+    {
+      "dtype": "<f8",
+      "shape": [
+        513,
+        2
+      ],
+      "arrays": 43
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        7,
+        5
+      ],
+      "arrays": 43
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        7
+      ],
+      "arrays": 33
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        3
+      ],
+      "arrays": 22
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        16,
+        3
+      ],
+      "arrays": 19
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        64,
+        2
+      ],
+      "arrays": 18
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        2,
+        2
+      ],
+      "arrays": 18
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        4,
+        2
+      ],
+      "arrays": 17
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        63
+      ],
+      "arrays": 16
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        60,
+        60
+      ],
+      "arrays": 16
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        3,
+        5
+      ],
+      "arrays": 14
+    },
+    {
+      "dtype": "<f8",
+      "shape": [
+        513
+      ],
+      "arrays": 14
+    }
+  ],
+  "max_arrays_by_group": {
+    "compact_checkpoint": {
+      "shape": [
+        1372
+      ],
+      "dtype": "<f4",
+      "elements": 1372
+    },
+    "controller_checkpoint": {
+      "shape": [
+        320
+      ],
+      "dtype": "<f4",
+      "elements": 320
+    },
+    "edit_and_bridge_fixtures": {
+      "shape": [
+        24,
+        1,
+        1024
+      ],
+      "dtype": "<f4",
+      "elements": 24576
+    },
+    "field_edit_sparse_outputs": {
+      "shape": [
+        1974,
+        14
+      ],
+      "dtype": "<f8",
+      "elements": 27636
+    },
+    "local_checkpoint": {
+      "shape": [
+        4096
+      ],
+      "dtype": "<f4",
+      "elements": 4096
+    },
+    "local_head_examples": {
+      "shape": [
+        4,
+        1024
+      ],
+      "dtype": "<f4",
+      "elements": 4096
+    },
+    "other_controls": {
+      "shape": [
+        20475,
+        7
+      ],
+      "dtype": "<f8",
+      "elements": 143325
+    },
+    "remote_head": {
+      "shape": [
+        4,
+        2560
+      ],
+      "dtype": "<f4",
+      "elements": 10240
+    },
+    "scan_outputs": {
+      "shape": [
+        14360
+      ],
+      "dtype": "<f8",
+      "elements": 14360
+    },
+    "sparse_program": {
+      "shape": [
+        14
+      ],
+      "dtype": "<f4",
+      "elements": 14
+    },
+    "state": {
+      "shape": [
+        24,
+        1,
+        1024
+      ],
+      "dtype": "<f4",
+      "elements": 24576
+    },
+    "trajectories": {
+      "shape": [
+        257,
+        13
+      ],
+      "dtype": "<f8",
+      "elements": 3341
+    }
+  }
+}
