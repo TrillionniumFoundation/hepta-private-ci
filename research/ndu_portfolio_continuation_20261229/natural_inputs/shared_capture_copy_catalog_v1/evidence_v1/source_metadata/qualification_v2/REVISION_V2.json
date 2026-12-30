@@ -1,0 +1,41 @@
+{
+  "added_neural_native_or_reference_calls": 0,
+  "budgets_thresholds_cases_inputs_models_unchanged": true,
+  "changed_scientific_files": [
+    "q_fixed_session.py"
+  ],
+  "execution_observed": false,
+  "original_candidate": {
+    "bytes": 22708,
+    "sha256": "bc5ee6562ae84541e78c62788ade4873afde1e4c7558ae7fe5f3d74f2dac231c"
+  },
+  "original_freeze": {
+    "bytes": 49659,
+    "sha256": "5b28721d385c6960d41ba03a612491a36a3815c8e2ed3878ba6f275d18faad6d"
+  },
+  "original_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/shared_capture_copy_catalog_qualification_source_v1",
+  "original_v1_retained_unchanged": true,
+  "other_scientific_files_unchanged": 132,
+  "owner_fee_ticks_unchanged": 100000,
+  "owner_operation_count_unchanged": 1,
+  "patch": {
+    "bytes": 662,
+    "sha256": "799f69499f6be76e9cb434251aaedbaba6807cfb4c4999d8c77e25f7a1113279"
+  },
+  "physical_reservation": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reason": "R1 original JointOwner forbids cleanup without model stop tickets",
+  "resolution": "fixed.cleanup uses wait if actions is empty; otherwise cleanup; CLEANED and separate close preserved",
+  "schema": "hepta.copy-catalog-qualification-revision.v2",
+  "status": "SOURCE_ONLY",
+  "timing_clarification": {
+    "recovery_RESULT_host_whole_case_seconds": "last fresh close segment only, because partial_resume=true",
+    "sums_of_child_durations_exclude_parent_fixture_copy_and_coordination": true,
+    "whole_recovery_process_measurement": "the three actual crash/resume_cleanup/resume_close child receipts, separately retained",
+    "whole_run_measurement": "main entry + actual whole-tree transport receipts, not falsely inferred from recovery RESULT"
+  }
+}
