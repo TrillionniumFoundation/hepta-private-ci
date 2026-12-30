@@ -1,0 +1,121 @@
+{
+  "all_source_match": true,
+  "calls": {
+    "bind_critic": 11,
+    "bounded_work_loop": 1,
+    "persistent_deadline_backup": 1,
+    "private_gate": 26,
+    "residual_bounds": 7
+  },
+  "candidate_bytes": 152190,
+  "candidate_git_blob": "7c84fe813438056ee20ba40bc247aa03b1276f80",
+  "candidate_invocations_this_review": 0,
+  "candidate_sha256": "44b25f372d76e45e3af8eb57204de13cf9540bf47bfc7774e820290024b55b38",
+  "checks": [
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/__init__.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/bindings.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/moments.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/residual_contract.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/residual_solver.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/types.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "continuation_moment_ndu_v1/work.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "finite_census_interval_v2/__init__.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "finite_census_interval_v2/elementary.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": true,
+      "kind": "base",
+      "path": "finite_census_interval_v2/interval_fixed.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": null,
+      "kind": "overlay",
+      "path": "continuation_moment_ndu_v1/finite_child_support.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": null,
+      "kind": "overlay",
+      "path": "continuation_moment_ndu_v1/residual_solver.py",
+      "sha256_match": true
+    },
+    {
+      "git_blob_match": null,
+      "kind": "overlay",
+      "path": "continuation_moment_ndu_v1/work.py",
+      "sha256_match": true
+    },
+    {
+      "kind": "qualification",
+      "path": "capture_controls.py",
+      "sha256_match": true
+    },
+    {
+      "kind": "qualification",
+      "path": "verify_controls.py",
+      "sha256_match": true
+    },
+    {
+      "kind": "qualification",
+      "path": "run_frozen_controls.py",
+      "sha256_match": true
+    }
+  ],
+  "input_sha256_match": true,
+  "native_invocations_this_review": 0,
+  "review": "root independent source/artifact identity read only",
+  "rows": 38,
+  "status_counts": {
+    "COMPLETE": 17,
+    "EMPTY_MOMENT_SET": 13,
+    "INPUT_REJECTED": 3,
+    "TIMED_OUT": 2,
+    "UNKNOWN_INPUT": 2,
+    "WORK_LIMIT": 1
+  }
+}
