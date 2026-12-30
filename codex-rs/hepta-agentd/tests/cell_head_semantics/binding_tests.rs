@@ -92,6 +92,7 @@ fn arbitrary_published_bytes_do_not_gain_a_semantic_capability_on_decode() {
     let duplicate = format!("{},\"head_generation\":8}}", &original[..original.len() - 1]);
     let cases = [
         ("generation", incorrect_generation.into_bytes()),
+        ("lambda", original.replace("\"lambda_q24\":16777216", "\"lambda_q24\":33554432").into_bytes()),
         ("unknown", unknown.into_bytes()),
         ("duplicate", duplicate.into_bytes()),
         ("noncanonical", format!("{original}\n").into_bytes()),
@@ -110,7 +111,7 @@ fn arbitrary_published_bytes_do_not_gain_a_semantic_capability_on_decode() {
         fixture.artifacts.publish(request).fixture();
         let error = fixture.load_record(&artifact);
         match case {
-            "generation" => assert!(matches!(error,
+            "generation" | "lambda" => assert!(matches!(error,
                 Err(CellHeadSemanticErrorV1::Binding("current record differs")))),
             "unknown" | "duplicate" => assert!(matches!(error,
                 Err(CellHeadSemanticErrorV1::Encoding(_)))),

@@ -17,13 +17,21 @@ pub struct SelectionFixture {
 
 impl SelectionFixture {
     pub fn new(owner_trust: &ArtifactOwnerTrustV1) -> Self {
-        let key = SigningKey::from_bytes(&[23; 32]);
+        Self::with_seed(owner_trust, [23; 32], id("fixture:semantic-selector"))
+    }
+
+    pub fn rotated(owner_trust: &ArtifactOwnerTrustV1) -> Self {
+        Self::with_seed(owner_trust, [24; 32], id("fixture:rotated-selector"))
+    }
+
+    fn with_seed(owner_trust: &ArtifactOwnerTrustV1, seed: [u8; 32], selector_id: StableId) -> Self {
+        let key = SigningKey::from_bytes(&seed);
         let trust = ArtifactSelectionTrustV1 {
             registry_id: owner_trust.registry_id.clone(),
             withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
             minimum_authority_epoch: 1,
             selectors: vec![TrustedArtifactSelectorV1 {
-                selector_id: id("fixture:semantic-selector"),
+                selector_id,
                 verifying_key: key.verifying_key().to_bytes(),
                 minimum_authority_epoch: 1,
                 maximum_authority_epoch: 10,

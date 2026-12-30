@@ -121,3 +121,6 @@ fn semantic_record_cold_load_uses_reopened_real_artifact_owner() {
 mod permission_tests;
 #[path = "cell_head_semantics/binding_tests.rs"]
 mod binding_tests;
+
+#[path = "cell_head_semantics/lifecycle_tests.rs"]
+mod lifecycle_tests;
