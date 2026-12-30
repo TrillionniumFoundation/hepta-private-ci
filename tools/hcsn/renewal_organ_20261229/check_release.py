@@ -235,6 +235,23 @@ def check():
             replay["byte_restored"] and replay["negative_cases"] == 3 and not replay["activated"] and
             exact["balanced"]["naive_changed_words"] == 4006 and
             not exact["balanced"]["balanced_changed_words"], "FP32 field")
+    memory = records["results/terminal"]
+    require(memory["script"] == sha("internal_memory.py") and
+            memory["predictions_sha256"] == sha("results/terminal_predictions.json") and
+            memory["correct"]["reset"] == memory["correct"]["old_terminal"] == 341 and
+            memory["correct"]["patched"] == memory["correct"]["literal"] == 639 and
+            memory["arms"]["patched"]["grid_and_random"]["rows_correct"] == 1056 and
+            not memory["diagnostics"]["plateau_changes"], "native terminal memory")
+    precision = records["results/terminal_precision"]
+    require(precision["fp32"]["ready_excess"] == 12288 and not precision["fp32"]["admitted"]
+            and precision["fp64"]["admitted"], "rounding regression")
+    for size,(layers,width) in SIZES.items():
+        fleet = records["results/terminal-"+size]
+        require(fleet["preset_manifest_sha256"] == sha("weights/"+size+".json") and
+                fleet["tensors_read"] == 8*layers+2 and fleet["coef_changes"] == 0 and
+                fleet["metrics"]["rows_correct"] == 700 and fleet["correct"] == 639 and
+                fleet["terminal_calls"] == 1400*((width+9)//10) and
+                fleet["last_integer_words"] == 8*700*width and not fleet["active"], "scale "+size)
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

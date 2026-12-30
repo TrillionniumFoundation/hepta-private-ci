@@ -1,0 +1,177 @@
+{
+ "parent": "c1b046e0e54098d90faaac554495f862fdfc2db80376043949ce4efcf6a06caf",
+ "script": "f77061621f6d80b340f11d898235faa9c84d2ec4d658cdc33091c9f845779dca",
+ "change_count": {
+  "drive.weight": 444416,
+  "drive.bias": 434,
+  "time.weight": 444416,
+  "time.bias": 434,
+  "gate.weight": 444416,
+  "gate.bias": 434,
+  "out.weight": 444416,
+  "out.bias": 1024
+ },
+ "patch_sha256": "9cc34645886c704229ff16e29dcd0296154ddb56805ec5fcd149f6bc0c224ecf",
+ "patch_bytes": 1748537,
+ "calibration": {
+  "low": [
+   0.6745226658298248,
+   9.624462751456287e-88,
+   0.06102700015690785,
+   0.7691263643685705,
+   0.2308736356314295
+  ],
+  "high": [
+   0.6745226658298248,
+   0.05488545977791283,
+   0.19190895839226724,
+   0.45498082671817347,
+   0.18167305776060885
+  ],
+  "after_low": [
+   0.39828833307182027,
+   0.6154368178157148
+  ],
+  "after_high": [
+   0.556613021196136,
+   0.4091634711196956
+  ],
+  "second_low_history": 0.49434199929485967,
+  "second_high_history": 0.5898141825218088,
+  "contrast": 0.09547218322694917,
+  "from_boundary": 0.10679359070028904,
+  "from_ready": -0.011321407473339831
+ },
+ "hia_elf": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+ "recurrence_calls": 2170416,
+ "prior_layers": 23,
+ "installed_pairs": 434,
+ "terminal_hidden_width": 1024,
+ "diagnostics": {
+  "plateau_changes": 0,
+  "min_high": 138.14316761744612,
+  "max_low": -137.90532143992732,
+  "coefficients_checked": 7621040,
+  "all_symbols_checked": 49168,
+  "prefix_response_max": 0.009144067764282227,
+  "head_calls": 3512
+ },
+ "arms": {
+  "patched": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 700,
+    "first_slots_correct": 9800,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.00010971057925024397
+   },
+   "grid_and_random": {
+    "rows_correct": 1056,
+    "first_slots_correct": 14784,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.00012029485001985307
+   }
+  },
+  "reset": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 0,
+    "first_slots_correct": 3,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.6319532768123433
+   },
+   "grid_and_random": {
+    "rows_correct": 1,
+    "first_slots_correct": 492,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.6319529661586006
+   }
+  },
+  "no_ready": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 0,
+    "first_slots_correct": 284,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 8671,
+    "max_deviation": 0.06420023001216839
+   },
+   "grid_and_random": {
+    "rows_correct": 8,
+    "first_slots_correct": 3748,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 1865,
+    "max_deviation": 0.0642012341077492
+   }
+  },
+  "no_boundary": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 0,
+    "first_slots_correct": 3,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.6962421755721314
+   },
+   "grid_and_random": {
+    "rows_correct": 1,
+    "first_slots_correct": 492,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.6962418652009891
+   }
+  },
+  "skip23": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 700,
+    "first_slots_correct": 9800,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 0,
+    "max_deviation": 6.13971654628287e-07
+   },
+   "grid_and_random": {
+    "rows_correct": 1056,
+    "first_slots_correct": 14784,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 0,
+    "max_deviation": 6.47061196401566e-07
+   }
+  },
+  "old_terminal": {
+   "calls": 361736,
+   "text": {
+    "rows_correct": 49,
+    "first_slots_correct": 8632,
+    "final_slots_correct": 9800,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.9686580580582396
+   },
+   "grid_and_random": {
+    "rows_correct": 1,
+    "first_slots_correct": 469,
+    "final_slots_correct": 14784,
+    "out_of_range_slots": 0,
+    "max_deviation": 0.9686613822037805
+   }
+  }
+ },
+ "correct": {
+  "patched": 639,
+  "reset": 341,
+  "no_ready": 640,
+  "no_boundary": 283,
+  "skip23": 639,
+  "old_terminal": 341,
+  "literal": 639
+ },
+ "literal_first_bits": 70,
+ "n": 700,
+ "grid_and_random": 1056,
+ "predictions_sha256": "ab5fe09ce7ead9baa69569267e6d5dcf92072810145a45716b325c23fb2e4cfc",
+ "automatic_adoption": false
+}
