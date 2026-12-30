@@ -453,6 +453,27 @@ def check():
             roles["recomputed"]["minimal_completion_checks"] == 10090 and
             roles["recomputed"]["fee8"]["integer_scores"]["24"] == [-80,1888],
             "conditional fallback")
+    legacy = records["legacy_ports"]
+    require(legacy["static"]["historical_unique_blobs"] == 97 and
+            legacy["static"]["main_selected"] == 26 and legacy["pft"]["actual_shards_read"] == 6
+            and not legacy["pft"]["owner_admission_proven"] and not legacy["pft"]["rust_executed"],
+            "historical Rust ports")
+    bounded = records["results/bounded_retry"]
+    summary = records["results/role_totals"]
+    ar = bounded["arithmetic"]
+    manifest = records["weights/bounded_retry"]
+    require(bounded["runner_sha256"] == sha("bounded_retry.py") and
+            bounded["weight_sha256"] == sha("weights/bounded_retry.json") and
+            bounded["prior_sha256"] == sha("role_comparison.py") and
+            bounded["audit_sha256"] == sha("role_totals.py") and
+            bounded["build"]["source"] == sha("role_score.hepta") and
+            len(bytes.fromhex(manifest["u32le"])) == manifest["byte_length"] == 136 and
+            sha256(bytes.fromhex(manifest["u32le"])).hexdigest() == manifest["payload_sha256"] and
+            ar["totals"] == summary["total"] and ar["totals"]["deferred"] == 125829127 and
+            summary["full_oracle"]["interior_fee_denominators"] == 251658240 and
+            ar["margin_calls"] == 35286 and ar["complete_example"] == [541,541] and
+            ar["incomplete_example"][0] < 0 < ar["incomplete_example"][1] and not bounded["actions"],
+            "bounded fallback margins")
     tr = records["results/transfer"]
     blind = records["results/blind"]
     require(sha("results/blind.json") == tr["blind_sha256"] and

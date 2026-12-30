@@ -1,0 +1,8 @@
+hia-asm.v1 hepta.hia.program.v9 bounded_retry_margin
+fn retry_margin(den:i64,count:i64,weight_den:i64,weight_count:i64) -> (i64) effects(trap) entry(begin)
+block begin(den:i64,count:i64,weight_den:i64,weight_count:i64)
+  penalty:i64 = int.mul.checked(den,weight_den)
+  evidence:i64 = int.mul.checked(count,weight_count)
+  margin:i64 = int.sub.checked(evidence,penalty)
+  ret(margin)
+end
