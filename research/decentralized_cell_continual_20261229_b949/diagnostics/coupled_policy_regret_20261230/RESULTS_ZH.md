@@ -55,4 +55,6 @@ T08根节点只有一个行动，但子节点策略选错；根真实遗憾约0.
 
 本目录保留完整 job 日志 ACTIONS_JOB_163630566286.log，三个 LOG_EXTRACTED_*.json 来自原日志中真实输出的JSON段，另存完整精度比较CSV。
 
-[原始Actions artifact](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52857547449/artifacts/18287251293) ID18287251293，共130105字节，GitHub报告SHA256为66d2653e1e810ee90edf3401dec64ccb10ee1b3d111d276ce17f4185b651e11e，保留至2027-01-29T23:27:08Z。原ZIP的逐成员独立核验仍单独标注待完成；没有为取回原件而重复候选或参考。
+[原始Actions artifact](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52857547449/artifacts/18287251293) ID18287251293，共130105字节，GitHub报告SHA256为66d2653e1e810ee90edf3401dec64ccb10ee1b3d111d276ce17f4185b651e11e，保留至2027-01-29T23:27:08Z。原ZIP已由固定校验源329a1dea的实际run52863686097/job163653843696完成逐成员核验；根代理在恢复的本地环境再次独立校验95个成员、773649展开字节、全部1900条检查、执行前清单与进程stdout/stderr。原ZIP完整保存为 COUPLED_REGRET_EXECUTION_1CB9.zip，SHA及130105字节长度与GitHub报告完全相符。没有为取回原件而重复候选或参考。
+
+归档工具的初版9f5b4cc发生类名替换错误，实际run52863619066/job163651133610在Python导入阶段失败，未产生归档，未执行归档下载或候选计算。修正源329a1dea完成资格；初版完整失败日志同时保留。这是归档工具失败，与原1900项科学运行分开记录。

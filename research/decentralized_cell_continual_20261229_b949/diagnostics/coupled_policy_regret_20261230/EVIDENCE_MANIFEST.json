@@ -1,6 +1,6 @@
 {
   "schema": "hepta.coupled-regret-execution-evidence.v1",
-  "status": "actual_execution_passed_original_archive_member_verification_pending",
+  "status": "actual_execution_passed_original_archive_fully_verified",
   "source_commit": "1cb9cb0182a39277d2969f8a238c09103f89ffe4",
   "workflow_run": 52857547449,
   "workflow_job": 163630566286,
@@ -46,9 +46,29 @@
     "reported_zip_bytes": 130105,
     "github_reported_sha256": "sha256:66d2653e1e810ee90edf3401dec64ccb10ee1b3d111d276ce17f4185b651e11e",
     "expires_at": "2027-01-29T23:27:08Z",
-    "zip_hash_independently_verified": false,
-    "zip_members_independently_verified": false
+    "zip_hash_independently_verified": true,
+    "zip_members_independently_verified": true,
+    "git_archive": "COUPLED_REGRET_EXECUTION_1CB9.zip",
+    "member_count": 95,
+    "expanded_bytes": 773649
   },
   "natural_population_coverage": null,
-  "actual_host_fee": null
+  "actual_host_fee": null,
+  "archive_verifier": {
+    "source": "329a1dea2b5eb9fe9c3123bd0a70b5ad89cd10cb",
+    "run": 52863686097,
+    "job": 163653843696,
+    "status": "success",
+    "local_independent_readback": "ROOT_ARCHIVE_VERIFICATION.json",
+    "new_candidate_or_reference_calls": 0
+  },
+  "failed_initial_archive_verifier": {
+    "source": "9f5b4cc63af92e2bd03f294cbef87df29a568b6a",
+    "run": 52863619066,
+    "job": 163651133610,
+    "status": "failure",
+    "stage": "module import",
+    "exception": "AttributeError: urllib.request.HTTPRecoupledHandler does not exist",
+    "candidate_or_reference_calls": 0
+  }
 }
