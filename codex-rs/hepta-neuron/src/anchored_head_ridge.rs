@@ -249,6 +249,13 @@ pub fn solve_anchored_head_ridge_v1(
     })
 }
 
+#[path = "anchored_head_polish.rs"]
+mod polish;
+pub use polish::AnchoredHeadPolishErrorV1;
+pub use polish::AnchoredHeadPolishV1;
+pub use polish::solve_anchored_head_polished_v1;
+
 #[cfg(test)]
 #[path = "anchored_head_ridge_tests.rs"]
 mod tests;
+

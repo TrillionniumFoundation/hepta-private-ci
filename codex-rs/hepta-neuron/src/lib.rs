@@ -90,10 +90,13 @@ pub use anchored_head_campaign::AnchoredHeadCampaignLimitsV1;
 pub use anchored_head_campaign_payload::LoadedAnchoredCellHeadPayloadV1;
 pub use anchored_head_campaign_payload::cell_head_campaign_payload_schema_v1;
 pub use anchored_head_campaign_payload::encode_cell_head_campaign_payload_v1;
+pub use anchored_head_ridge::AnchoredHeadPolishErrorV1;
+pub use anchored_head_ridge::AnchoredHeadPolishV1;
 pub use anchored_head_ridge::AnchoredHeadPriorV1;
 pub use anchored_head_ridge::AnchoredHeadRidgeErrorV1;
 pub use anchored_head_ridge::AnchoredHeadSolutionV1;
 pub use anchored_head_ridge::anchored_head_ridge_objective_v1;
+pub use anchored_head_ridge::solve_anchored_head_polished_v1;
 pub use anchored_head_ridge::solve_anchored_head_ridge_v1;
 pub use cell::commit_cell_step;
 pub use cell::decide_cell;
@@ -532,3 +535,4 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
