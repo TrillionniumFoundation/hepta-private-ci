@@ -1,0 +1,48 @@
+{
+ "access": "full except legacy_mask",
+ "closed": "start with correct weights, stop at first rejection, score uninterrupted exact blocks",
+ "cycle": 2,
+ "frozen": {
+  "hia_q38.hepta": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+  "hia_q38.py": "98a10bf13cff9c49918965a8fe41e3d10557f90dbf9053738b896b282af32268",
+  "risk_bounds.py": "efb98b43af4818e592e8e0825c812bd68ddb8d7ddadd0d690c9b80a5a7f04c6c",
+  "risk_cases.py": "7f2070400649c3c1ba4a2621c06505b2402999f0d82f49e2b486ab76acf15c0c",
+  "risk_model.py": "c2efb3d15dc15397a6cb8024e6fb181b34540ccf5595a5eab321209bdb3ee983",
+  "risk_score.py": "3bf3b6e5f732b2cdc3e0c3077321bc4ea7efcd6973271e0df46633e9231e6ddf",
+  "track.py": "13781354be3bf791be114fcecd52f5511663af803cdd383b98209fc7ca6c96d8",
+  "track_fast.py": "fb261dc65778b8c58087f8bc14809057385148a879783aac45c2a04f215ee2a3"
+ },
+ "hia": "cycle rep 0 of each nominal stream, 32 routes per completed step",
+ "horizon_error": "1/100",
+ "iid_percent": 3,
+ "legacy_controls": [
+  "legacy_full",
+  "legacy_mask"
+ ],
+ "main": "all opportunities using previous true maps",
+ "min_complete_coverage": "99/100",
+ "ordinary": 4,
+ "outside_percent": 19,
+ "outside_reps": 2,
+ "per_generation_budget": 440,
+ "per_generation_error": "1/12800",
+ "policies": [
+  "majority",
+  "wald",
+  "wald_shared",
+  "cycle"
+ ],
+ "proposal_budget": 176,
+ "repetitions": 11,
+ "scenes": [
+  "steady",
+  "coupled",
+  "hidden",
+  "blocks"
+ ],
+ "seed": 87888617,
+ "service_actions": 0,
+ "steps": 128,
+ "streams_per_scene": 8,
+ "unit": "one binary question to one map"
+}
