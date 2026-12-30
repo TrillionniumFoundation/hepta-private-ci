@@ -1,0 +1,63 @@
+--- v1_bound_native_curve
++++ v2_bound_native_curve
+@@ -1,4 +1,5 @@
+-def bound_native_curve(kernel, p, inputs, max_bits=16384, work=None):
++def bound_native_curve(kernel, p, inputs, max_bits=16384, work=None,
++                       precision_bits=96, gain_bounds=None):
+     """p[166], inputs[T][5] contain uniform (abs value,D1,D2) upper bounds.
+     Fixed menu inputs cover the whole quadratic interval [-1/16,1/16].
+     The algebra also supports independently supplied operator/bilinear bounds;
+@@ -13,6 +14,7 @@
+     work["curve_calls_started"] = work.get("curve_calls_started", 0) + 1
+     budget = Budget(max_bits, work)
+     budget.check((p, inputs))
++    rounder = MajorantRounder(precision_bits, budget, work)
+     b1, b2, m1, m2 = [], [], [], []
+     for c in range(8):
+         initial = p[68 + c]
+@@ -22,11 +24,21 @@
+         b2.append(two)
+         m1.append(kernel.deposit_first * one)
+         m2.append(kernel.deposit_second * one * one + kernel.deposit_first * two)
++    b1, b2, m1, m2 = rounder.tree((b1, b2, m1, m2))
+     ages = [[ZERO for _ in range(8)] for _ in range(8)]
+     totals = [ZERO for _ in range(8)]
+     accumulated = [[F(0), F(0)] for _ in range(4)]
+     full_trace = ZERO
+     gains = [softplus_bound(p[28 + j]) for j in range(16)]
++    if gain_bounds is not None:
++        if len(gain_bounds) != 16 or any(len(x) != 3 for x in gain_bounds):
++            raise ValueError("signed gain shape")
++        if any(not isinstance(v, F) or v < 0 for row in gain_bounds for v in row):
++            raise ValueError("signed gain type/sign")
++        if any(a > b for row, old in zip(gain_bounds, gains) for a, b in zip(row, old)):
++            raise ValueError("gain refinement expands the original primitive bounds")
++        gains = gain_bounds
++    gains = rounder.tree(gains)
+     c_relax, slope = kernel.relax_fraction, kernel.normalization_slope
+     for tick, x in enumerate(inputs):
+         work["tick_iterations_started"] = work.get("tick_iterations_started", 0) + 1
+@@ -78,6 +90,8 @@
+         for j in range(4):
+             accumulated[j][0] += slope * b1[4 + j]
+             accumulated[j][1] += slope * b2[4 + j]
++        b1, b2, m1, m2, ages, totals, accumulated, full_trace = rounder.tree(
++            (b1, b2, m1, m2, ages, totals, accumulated, full_trace))
+         budget.tick_checks += 1
+         budget.check((b1, b2, m1, m2, ages, totals, accumulated, full_trace))
+         work["tick_iterations_completed"] = work.get("tick_iterations_completed", 0) + 1
+@@ -98,9 +112,14 @@
+               "law_first": m1, "law_second": m2,
+               "features": features, "logits": logits, "event_counts": totals,
+               "optional_cross_entropy_second_bound": logit_two + logit_one ** 2 / 4}
++    result = rounder.tree(result)
+     budget.check(result)
+     result["tick_propagations"] = budget.tick_checks
+     result["maximum_inspected_rational_bits"] = budget.observed_bits
+     result["kernel_kind"] = kernel.kind
++    result["outward_precision_bits"] = precision_bits
++    result["outward_rounding_calls"] = rounder.calls
++    result["outward_rounding_changes"] = rounder.changed
++    result["pre_round_maximum_inspected_bits"] = rounder.pre_round_max_bits
+     work["curve_calls_completed"] = work.get("curve_calls_completed", 0) + 1
+     return result
