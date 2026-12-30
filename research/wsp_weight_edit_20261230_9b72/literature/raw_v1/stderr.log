@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/content/hepta_jobs/[owned-job]/code.py", line 265, in <module>
+    result_code = main()
+  File "/content/hepta_jobs/[owned-job]/code.py", line 207, in main
+    download(model_root + name, model_dir / name, 20 << 20)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/[owned-job]/code.py", line 115, in download
+    event("artifact_downloaded", name=item["name"], bytes=item["bytes"], wall_seconds=item["wall_seconds"])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: event() got multiple values for argument 'name'

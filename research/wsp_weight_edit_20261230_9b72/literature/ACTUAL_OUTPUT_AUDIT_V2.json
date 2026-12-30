@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.wsp.actual_output_independent_audit.v1",
+  "new_model_forward_calls": 0,
+  "kind": "deterministic_post_result_scoring_audit",
+  "dataset_sha256": "924c05ec75391376f615b49c95e99ecb8a750b21898c69afa6c13bcbb06c9110",
+  "dataset_order_matches_published": true,
+  "conditions": {
+    "base_zero_shot": {
+      "n": 114,
+      "original_correct": 3,
+      "strict_correct": 2,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        }
+      ]
+    },
+    "base_16_shot": {
+      "n": 114,
+      "original_correct": 110,
+      "strict_correct": 110,
+      "prefix_only_examples": []
+    },
+    "author_delta": {
+      "n": 114,
+      "original_correct": 103,
+      "strict_correct": 100,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        },
+        {
+          "input": "Switzerland",
+          "gold": [
+            "Bern",
+            "Berne"
+          ],
+          "raw_generation": " Bern, Geneva, Zurich, Geneva,"
+        },
+        {
+          "input": "Luxembourg",
+          "gold": [
+            "Luxembourg"
+          ],
+          "raw_generation": " Luxembourg is a country in Europe.\n\n#"
+        }
+      ]
+    },
+    "random_42": {
+      "n": 114,
+      "original_correct": 3,
+      "strict_correct": 2,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        }
+      ]
+    },
+    "random_137": {
+      "n": 114,
+      "original_correct": 3,
+      "strict_correct": 2,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        }
+      ]
+    },
+    "random_271": {
+      "n": 114,
+      "original_correct": 3,
+      "strict_correct": 2,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        }
+      ]
+    },
+    "restored_zero_shot": {
+      "n": 114,
+      "original_correct": 3,
+      "strict_correct": 2,
+      "prefix_only_examples": [
+        {
+          "input": "Vatican City",
+          "gold": [
+            "Vatican City"
+          ],
+          "raw_generation": " Vatican City is a city in the Italian"
+        }
+      ]
+    }
+  },
+  "published_normalized_generation_agreement": {
+    "base_zero_shot": 106,
+    "base_16_shot": 114,
+    "author_delta": 112
+  },
+  "random_raw_generation_agreement_with_base": {
+    "random_42": 111,
+    "random_137": 113,
+    "random_271": 114
+  },
+  "strict_regressions_vs_base": [
+    {
+      "input": "Luxembourg",
+      "gold": [
+        "Luxembourg"
+      ],
+      "base": " Luxembourg\n\n# Complexity\n- Time complexity",
+      "edited": " Luxembourg is a country in Europe.\n\n#"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.wsp.run_ledger.public_projection.v1",
+  "retained_private_ledger_sha256": "35d2eb5a0ca436c51aaa87267bc6a461547335c37f1f77a9d16dbc0de9f585d3",
+  "redactions": "account labels, host/SSH details, cloud job/kernel/session identifiers, remote filesystem paths",
+  "source_execution_evidence": "Original private receipts retained; this file is a projection, not replacement router state.",
+  "attempts": {
+    "v1": {
+      "provider": "colab",
+      "accelerator": "T4",
+      "source_sha256": "e59a040618eb8c9f179950805e3b26e2b9fa293fee8872e6e6f47b42f6df22a4",
+      "source_bytes": 112058,
+      "scientific_terminal": "failed_in_preparation",
+      "cloud_execution_stopped": true,
+      "cloud_submit_attempts": 1,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "result_artifacts_collected": true,
+      "last_observed_router_state": "RELEASE_PENDING",
+      "release_blocker": "FIXED_RUNTIME_NOT_FOUND",
+      "resource_release_confirmed": false,
+      "reservation_retirement_confirmed": false,
+      "retirement_age_threshold_utc": "2026-12-30T17:02:37.325063Z",
+      "at_age_inspect_result": "original state still RELEASE_PENDING",
+      "last_formal_inspect": {
+        "terminal_utc": "2026-12-30T17:12:36.589Z",
+        "exit_code": 2,
+        "error_code": "ACCOUNT_OR_REQUEST_BUSY",
+        "output_durable": true,
+        "new_science_submissions": 0
+      },
+      "known_costs": {
+        "cloud_forward_calls": 0,
+        "model_download_bytes": 0,
+        "gpu_residency_seconds": null,
+        "billed_cost": null,
+        "note": "Prepare failed on own event() name collision after downloading config.json; no model or delta was downloaded and scientific runner never started. GPU runtime residency/billing remains separate and unresolved.",
+        "auxiliary_model_download_bytes": 681,
+        "dependency_download_bytes": 0,
+        "task_wall_seconds": 19.86214143899997,
+        "gpu_model_inference_seconds": 0
+      }
+    },
+    "v2": {
+      "provider": "colab",
+      "source_sha256": "8b86553b331cf304ee5263d2c99469ce03a54266f33d8c15750c64e721565054",
+      "source_bytes": 113355,
+      "cloud_state": "COLLECTED",
+      "cloud_execution_stopped": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "cloud_submit_attempts": 1,
+      "resource_release_confirmed": true,
+      "release_phase": "released",
+      "release_submit_attempts": 1,
+      "release_confirmed_at": "2026-12-30T16:26:33.761716+00:00",
+      "known_costs": {
+        "task_wall_seconds": 60.262326578,
+        "preparation_wall_seconds": 29.22617631999998,
+        "science_process_wall_seconds": 31.033976087999974,
+        "scientific_runner_wall_seconds": 18.454398486000002,
+        "evaluation_wall_seconds_sum": 12.881741332000104,
+        "model_weight_download_bytes": 988097824,
+        "auxiliary_model_download_bytes": 11499707,
+        "delta_download_bytes": 35197,
+        "total_public_artifact_download_bytes": 999632728,
+        "dependency_download_bytes": 0,
+        "forward_calls": 224,
+        "forward_input_slots": 29860,
+        "backward_steps": 0,
+        "editor_api_calls": 0,
+        "cuda_peak_allocated_bytes": 2565734400,
+        "cuda_peak_reserved_bytes": 2734686208,
+        "billed_cost": null,
+        "gpu_active_seconds": null,
+        "gpu_residency_seconds": null
+      },
+      "model_assets_returned_to_workspace_bytes": 0,
+      "accelerator": "T4",
+      "scientific_terminal": "completed"
+    }
+  },
+  "management_unknowns": {
+    "two_original_collect_launches": {
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "manual_ledger_edits": false
+    },
+    "old_readonly_inspect_pty": {
+      "state": "unknown",
+      "termination_confirmed": false,
+      "same_key_reconciliation": "request mismatch rejected; no new terminal created",
+      "unavailable_original_options_were_not_guessed": true,
+      "scientific_submission_command": false
+    }
+  },
+  "scope": "v2 scientific success and release are confirmed. v1 reservation cleanup and an old readonly management PTY remain explicitly unresolved. A busy refusal does not identify its cause."
+}

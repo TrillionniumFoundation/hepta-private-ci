@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.wsp.public_colab_preparation.v1",
+  "status": "failed",
+  "experiment": "published_delta_replay_not_editor_search",
+  "downloads": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json",
+      "name": "model/config.json",
+      "status": "verified",
+      "bytes": 681,
+      "sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "wall_seconds": 0.19450869299998885
+    }
+  ],
+  "dependency_wheels": [],
+  "events": [
+    {
+      "event": "task_started",
+      "elapsed_seconds": 0.0022991569999248895,
+      "bundle_files": 7
+    },
+    {
+      "event": "environment_qualified",
+      "elapsed_seconds": 19.663928115999965,
+      "versions": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.24.1",
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "huggingface-hub": "1.33.0"
+      },
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "cuda": "13.0",
+      "gpu_name": "Tesla T4",
+      "gpu_free_bytes": 15527116800,
+      "gpu_total_bytes": 15637086208
+    }
+  ],
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "preparation_wall_cap_seconds": 110,
+  "science_subprocess_wall_cap_seconds": 480,
+  "adapter_wall_cap_seconds": 600,
+  "network_scope": "fixed public artifacts and optional fixed dependency wheels, before offline science",
+  "editor_api_calls": 0,
+  "backward_steps": 0,
+  "protocol_sha256": "0ed937d36eb9f3c561615982de9b3b882173b849cb59b273e8f6e3ae267e8d78",
+  "bundle_files": [
+    {
+      "name": "REPLAY_PROTOCOL.json",
+      "bytes": 4071,
+      "sha256": "0ed937d36eb9f3c561615982de9b3b882173b849cb59b273e8f6e3ae267e8d78"
+    },
+    {
+      "name": "source_manifest.json",
+      "bytes": 6321,
+      "sha256": "18f7faf5e2aa2334b87446ab3399f6f455dae560245deb2efc12fa6878137964"
+    },
+    {
+      "name": "minimal_replay.py",
+      "bytes": 16478,
+      "sha256": "35b4e66e6c26868a28fa699b9b78e4fd375ecfa6a2241c18aec43ef3388af75c"
+    },
+    {
+      "name": "upstream/wsp/common.py",
+      "bytes": 15602,
+      "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88"
+    },
+    {
+      "name": "upstream/wsp/tasks.py",
+      "bytes": 28102,
+      "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640"
+    },
+    {
+      "name": "upstream/LICENSE",
+      "bytes": 1097,
+      "sha256": "c28e4edd890980e0d7c21b55cb72ddfc459f725b7289835bd47ed7ef5c8af5bc"
+    },
+    {
+      "name": "upstream/results/v2/capital_fable_s2.json",
+      "bytes": 23679,
+      "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6"
+    }
+  ],
+  "environment_probes": [
+    {
+      "returncode": 0,
+      "stdout": "{\"versions\": {\"torch\": \"2.14.1+cu130\", \"transformers\": \"5.24.1\", \"numpy\": \"2.4.6\", \"safetensors\": \"0.8.0\", \"tokenizers\": \"0.23.3\", \"huggingface-hub\": \"1.33.0\"}, \"python\": \"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\", \"cuda\": \"13.0\", \"gpu_name\": \"Tesla T4\", \"gpu_free_bytes\": 15527116800, \"gpu_total_bytes\": 15637086208}\n",
+      "stderr": ""
+    }
+  ],
+  "environment_frozen_before_science": {
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "1.33.0"
+    },
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "cuda": "13.0",
+    "gpu_name": "Tesla T4",
+    "gpu_free_bytes": 15527116800,
+    "gpu_total_bytes": 15637086208
+  },
+  "error": {
+    "type": "TypeError",
+    "message": "event() got multiple values for argument 'name'",
+    "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/[owned-job]/code.py\", line 265, in <module>\n    result_code = main()\n  File \"/content/hepta_jobs/[owned-job]/code.py\", line 207, in main\n    download(model_root + name, model_dir / name, 20 << 20)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/[owned-job]/code.py\", line 115, in download\n    event(\"artifact_downloaded\", name=item[\"name\"], bytes=item[\"bytes\"], wall_seconds=item[\"wall_seconds\"])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: event() got multiple values for argument 'name'\n"
+  },
+  "task_wall_seconds": 19.86214143899997
+}

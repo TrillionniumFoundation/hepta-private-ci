@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.wsp.failure_history.public.v1",
+  "failures": [
+    {
+      "id": "preparation_v1",
+      "phase": "before model/delta download and before science",
+      "exception": "TypeError: event() got multiple values for argument 'name'",
+      "cause": "own wrapper event(name, **fields) collided with the downloaded file's name field",
+      "fix": "event(event_name, **fields); exact diff retained in v2_change_audit.json",
+      "model_download_bytes": 0,
+      "delta_download_bytes": 0,
+      "config_download_bytes": 681,
+      "forward_calls": 0,
+      "backward_steps": 0,
+      "editor_api_calls": 0,
+      "task_finally_wall_seconds": 19.86214143899997,
+      "note": "Not evidence against the public editing method; no evaluated model existed in this attempt."
+    },
+    {
+      "id": "source_metadata_v1",
+      "field": "tree_sha",
+      "incorrect_value": "82a218c340b4ba32b5f224d552100090cd70a69e",
+      "correct_value": "2e5f9ece62d4fb5d623c827b79c104d87bf72ce9",
+      "original_preserved": true,
+      "effect": "No changed source blobs or scientific conditions; explicit separate correction projection."
+    },
+    {
+      "id": "readonly_result_transfer_v2",
+      "exception": "NameError: name 'true' is not defined",
+      "cause": "JSON boolean placed in a Python literal in a readonly transfer helper",
+      "scientific_reexecution": false,
+      "corrected_readonly_transfer_succeeded": true
+    },
+    {
+      "id": "control_transport",
+      "error": "Session open refused by peer",
+      "action": "Existing authorized strict-host-key alternate connection to unchanged original owner/CLI/ledger; no service or access-control change",
+      "historical_launch_unknowns_preserved": true
+    },
+    {
+      "id": "resource_cleanup_v1",
+      "error": "FIXED_RUNTIME_NOT_FOUND",
+      "formal_retirement_at_age": "not confirmed",
+      "latest_reconcile_error": "ACCOUNT_OR_REQUEST_BUSY",
+      "repeat_scientific_submissions": 0,
+      "status": "explicit_management_blocker"
+    },
+    {
+      "id": "publication_projection_guard",
+      "phase": "after all model experiments, during evidence publication",
+      "exception": "Unexpected scientific result projection change: preflight",
+      "cause": "The initial guard omitted five intended cloud temporary source paths from its allowed metadata projection.",
+      "resolution": "Explicitly checked only those transformed path strings and required every other preflight field identical.",
+      "incomplete_first_staging_retained_privately": true,
+      "new_model_forward_calls": 0
+    }
+  ],
+  "success_after_single_point_preparation_fix": "v2: seven fixed conditions completed; 224 forwards; no gradients or editor search",
+  "immutable_originals_retained": true,
+  "public_raw_files": "Some public copies hide only transport labels/temp paths; see PUBLICATION_MANIFEST.json for exact original and public hashes."
+}
