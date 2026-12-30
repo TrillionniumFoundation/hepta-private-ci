@@ -275,6 +275,8 @@ jobs:
           cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
+          else
+            cargo_args+=(--no-default-features)
           fi
 
           (

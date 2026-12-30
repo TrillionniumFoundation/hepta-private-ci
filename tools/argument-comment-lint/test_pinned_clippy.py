@@ -1,9 +1,12 @@
 """Exercise the real Git compatibility alias without contacting the network."""
 
+import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -93,6 +96,55 @@ class PinnedClippyTests(unittest.TestCase):
         self.assertNotIn("unexpected-helper", values)
         self.assertEqual(values[-1], CLIPPY_URL)
         self.assertEqual(child["GIT_CONFIG_GLOBAL"], os.devnull)
+
+    def test_resolver_policy_reaches_child_without_changing_parent_environment(self):
+        source, revision = self.source_history()
+        resolver = "CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS"
+        child_script = (
+            "import json, os, pathlib, sys\n"
+            "pathlib.Path(sys.argv[1]).write_text(json.dumps({"
+            "'resolver': os.environ.get(sys.argv[2]), "
+            "'rustflags': os.environ.get('RUSTFLAGS'), "
+            "'driver': os.environ.get('DYLINT_DRIVER_PATH')}), encoding='utf-8')\n"
+        )
+        for inherited in (None, "allow"):
+            with self.subTest(inherited=inherited):
+                environment = dict(os.environ)
+                environment.pop(resolver, None)
+                if inherited is not None:
+                    environment[resolver] = inherited
+                environment["RUSTFLAGS"] = "-Dwarnings"
+                before = environment.copy()
+                output = self.root / "child-environment.json"
+                command = [sys.executable, "-c", child_script, str(output), resolver]
+                with (
+                    patch("with_pinned_clippy.CLIPPY_URL", source.as_uri()),
+                    patch(
+                        "with_pinned_clippy.pinned_inputs",
+                        return_value=(revision, "nightly-2025-09-18"),
+                    ),
+                    patch(
+                        "with_pinned_clippy.os",
+                        SimpleNamespace(environ=environment, devnull=os.devnull),
+                    ),
+                    patch(
+                        "with_pinned_clippy.prepare_locked_driver",
+                        return_value=self.root / "drivers",
+                    ) as driver,
+                ):
+                    self.assertEqual(main(["--", *command]), 0)
+                self.assertEqual(
+                    driver.call_args.args[3][resolver], inherited or "fallback"
+                )
+                self.assertEqual(
+                    json.loads(output.read_text(encoding="utf-8")),
+                    {
+                        "resolver": inherited or "fallback",
+                        "rustflags": "-Dwarnings",
+                        "driver": str(self.root / "drivers"),
+                    },
+                )
+                self.assertEqual(environment, before)
 
     def test_original_command_arguments_and_failure_exit_are_preserved(self):
         command = ["cargo", "test", "--", "unchanged fixture"]

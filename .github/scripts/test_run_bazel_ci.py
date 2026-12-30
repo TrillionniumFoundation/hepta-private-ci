@@ -35,7 +35,10 @@ with Path(os.environ['BAZEL_PROBE_LOG']).open('a', encoding='utf-8') as output:
     output.write(json.dumps(sys.argv[1:]) + '\\n')
 command = next(arg for arg in sys.argv[1:] if not arg.startswith('-'))
 if command == 'info':
-    print(os.environ['BAZEL_PROBE_TESTLOGS'])
+    if os.environ.get('BAZEL_PROBE_INFO_CRLF'):
+        sys.stdout.buffer.write((os.environ['BAZEL_PROBE_TESTLOGS'] + '\\r\\n').encode())
+    else:
+        print(os.environ['BAZEL_PROBE_TESTLOGS'])
 elif command == 'query':
     if os.environ.get('BAZEL_PROBE_QUERY_FILE'):
         sys.stdout.buffer.write(Path(os.environ['BAZEL_PROBE_QUERY_FILE']).read_bytes())
@@ -82,7 +85,7 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.testlogs = self.root / "testlogs"
         target_log = self.testlogs / "fake" / "target" / "test.log"
         target_log.parent.mkdir(parents=True)
-        target_log.write_text("actual failing test diagnostic\n", encoding="utf-8")
+        target_log.write_bytes(b"actual failing test diagnostic\n")
         probe = self.root / "probe.py"
         probe.write_text(PROBE, encoding="utf-8")
         if os.name == "nt":
@@ -809,6 +812,10 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         test_log.parent.mkdir(parents=True)
         test_log.write_text("timeout diagnostic from the test\n", encoding="utf-8")
         self.env["BAZEL_PROBE_TIMEOUT_LOG"] = str(test_log)
+        self.env["BAZEL_PROBE_TESTLOGS"] = str(self.root / "explicit test logs")
+        artifacts = self.root / "execution logs"
+        artifacts.mkdir()
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifacts)
 
         result, _ = self.run_wrapper(
             "--print-failed-test-logs", "--", "test", "--", "//fake:timed-out"
@@ -817,6 +824,57 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
         self.assertIn("Bazel test log tail for //fake:timed-out", result.stdout)
         self.assertIn("timeout diagnostic from the test", result.stdout)
+        (manifest_path,) = artifacts.glob("failed-tests-*/manifest.json")
+        manifest = json.loads(manifest_path.read_text())
+        record = manifest["targets"][0]["files"][0]
+        self.assertEqual(
+            (manifest_path.parent / record["saved_as"]).read_bytes(),
+            test_log.read_bytes(),
+        )
+
+    def test_failure_retains_logs_in_existing_artifact_without_changing_status(
+        self,
+    ) -> None:
+        artifacts = self.root / "execution logs"
+        artifacts.mkdir()
+        self.env.update(
+            BAZEL_PROBE_FAIL="1",
+            BAZEL_PROBE_INFO_CRLF="1",
+            CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR=str(artifacts),
+        )
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("actual failing test diagnostic", result.stdout)
+        (manifest_path,) = artifacts.glob("failed-tests-*/manifest.json")
+        manifest = json.loads(manifest_path.read_text())
+        (entry,) = manifest["targets"]
+        self.assertEqual(entry["label"], "//fake:target")
+        log, xml = entry["files"]
+        self.assertEqual(
+            (manifest_path.parent / log["saved_as"]).read_bytes(),
+            b"actual failing test diagnostic\n",
+        )
+        self.assertEqual(xml["status"], "missing")
+        self.assertFalse(manifest["complete_requested_test_logs"])
+
+    def test_artifact_error_preserves_original_failure_and_console_diagnostics(
+        self,
+    ) -> None:
+        invalid_output = self.root / "not a directory"
+        invalid_output.write_text("existing file", encoding="utf-8")
+        self.env.update(
+            BAZEL_PROBE_FAIL="1",
+            CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR=str(invalid_output),
+        )
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("actual failing test diagnostic", result.stdout)
+        self.assertIn("Failed to retain Bazel test log artifacts", result.stdout)
+        self.assertEqual(invalid_output.read_text(), "existing file")
 
     def test_failure_preserves_status_linker_diagnostics_and_test_log_configuration(
         self,

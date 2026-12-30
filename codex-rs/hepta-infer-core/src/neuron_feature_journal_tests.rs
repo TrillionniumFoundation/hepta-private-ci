@@ -8,6 +8,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use std::fs;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -19,20 +22,17 @@ fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     result.unwrap_or_else(|error| panic!("{error:?}"))
 }
 
-// Use the owner handle while its exclusive lock is held and restore its cursor.
-fn journal_bytes(control: &DurableInferenceControl) -> Vec<u8> {
-    use std::io::Read;
-    use std::io::Seek;
-    use std::io::SeekFrom;
-
-    let mut file = &control.file;
-    let position = checked(file.stream_position());
-    checked(file.seek(SeekFrom::Start(0)));
-    let mut bytes = Vec::new();
-    let result = file.read_to_end(&mut bytes);
-    checked(file.seek(SeekFrom::Start(position)));
-    checked(result);
-    bytes
+fn read_journal_bytes(control: &mut DurableInferenceControl) -> std::io::Result<Vec<u8>> {
+    // Read through the locked owner handle; Windows denies a separate reader.
+    let file = &mut control.file;
+    let position = file.stream_position()?;
+    let read_result = file.rewind().and_then(|()| {
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes).map(|_| bytes)
+    });
+    // Restore the cursor even when reading fails, before this owner is reused.
+    file.seek(SeekFrom::Start(position))?;
+    read_result
 }
 
 fn d(value: &str) -> Digest32 {
@@ -162,14 +162,14 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(verify_neuron_feature_receipt_v1(&req, &receipt));
     assert_eq!(receipt.drive_q24, vec![Q / 2, Q / 4]);
-    let bytes = journal_bytes(&control);
+    let bytes = checked(read_journal_bytes(&mut control));
     assert_eq!(
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req))),
         receipt
     );
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
     drop(control);
-    let control = fixture.open();
+    let mut control = fixture.open();
     assert_eq!(
         checked(control.neuron_feature_record(&req)),
         Some(&NeuronFeatureJournalRecordV1 {
@@ -179,7 +179,7 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         })
     );
     assert_eq!(control.get("run").cloned(), legacy);
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
 }
 
 #[test]
@@ -192,7 +192,7 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
     assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
     drop(control);
     let mut control = fixture.open();
-    let bytes = journal_bytes(&control);
+    let bytes = checked(read_journal_bytes(&mut control));
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
         Err(Error::Conflict)
@@ -215,7 +215,7 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
             .receipt,
         None
     );
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
 }
 
 #[test]
@@ -224,16 +224,16 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
     let req = request("bound");
     let mut control = fixture.open();
     checked(assign(&mut control, &req));
-    let bytes = journal_bytes(&control);
+    let bytes = checked(read_journal_bytes(&mut control));
     let mut changed = req.clone();
     changed.feature_vector_q24[0] += 1;
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, changed, runtime()),
         Err(Error::Conflict)
     );
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
     checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let bytes = journal_bytes(&control);
+    let bytes = checked(read_journal_bytes(&mut control));
     let mut wrong_runtime = runtime();
     wrong_runtime.device_digest = d("different-device");
     assert_eq!(
@@ -247,7 +247,7 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
             .record_neuron_feature_observation(&req, runtime(), invalid)
             .is_err()
     );
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
 }
 
 #[test]
@@ -289,7 +289,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
         }
     }
     assert!(pending > 0 && pending < 2048);
-    let bytes = journal_bytes(&control);
+    let bytes = checked(read_journal_bytes(&mut control));
     // Blank lines are valid legacy journal content. The common append path must
     // reject their growth while complete pending receipts own this space.
     let remaining = super::super::MAX_JOURNAL_BYTES
@@ -297,7 +297,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
         - control.neuron.pending_receipt_bytes();
     let growth = "\n".repeat(remaining as usize + 1);
     assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
-    assert_eq!(journal_bytes(&control), bytes);
+    assert_eq!(checked(read_journal_bytes(&mut control)), bytes);
     let req = request("budget:0");
     checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(control.append(&growth));
