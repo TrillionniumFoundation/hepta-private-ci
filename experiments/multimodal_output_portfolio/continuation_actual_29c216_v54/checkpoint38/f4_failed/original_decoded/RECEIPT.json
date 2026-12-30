@@ -1,0 +1,33 @@
+{
+  "actual_runtime_host": "desktop",
+  "archive": {
+    "bytes": 1448561546,
+    "member_count": 208883,
+    "passed": true,
+    "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1/ORIGINALS.zip",
+    "sha256": "29008acfc8b1dacb08c5d32a6e75613a9b111e19437a5f46316333e14cd93cb2"
+  },
+  "automatic_retry": false,
+  "binding_sha256": "dae5402c91bcfa8c746ce5266a76bc7b01fb49edec05aeedfaeab502f2a4ff37",
+  "closing_seconds": 1164.8963852479937,
+  "cloud_runtime_attestation": null,
+  "deadline_retains_only_prior_durable_prefix": true,
+  "error": {
+    "message": "Complete frozen original legacy source tree",
+    "traceback": "Traceback (most recent call last):\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/run_once.py\", line 72, in main\n    result=execute(root,binding,args.source_sha,store=store,clients=clients,writer=writer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/jw_experiment.py\", line 193, in run\n    source_after=hq_live.source_snapshot(old['legacy_root'],parent/'dependencies/B',retain)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/dependencies/W/dependencies/B/source/hq_live.py\", line 44, in source_snapshot\n    if path.is_symlink() or not path.is_file():raise ValueError('Complete frozen original legacy source tree')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Complete frozen original legacy source tree\n",
+    "type": "ValueError"
+  },
+  "external_adoption": false,
+  "full_independent_saved_reader_actual": null,
+  "passed": false,
+  "preservation_errors": [
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "phase": "source_after"
+    }
+  ],
+  "schema": "ndu.encoder-shared-W.joint-TA.initial-Gplus.max2.v1.receipt",
+  "selected_update_count": null,
+  "source_manifest_sha256": "f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca",
+  "wall_seconds": 12192.492014787975
+}

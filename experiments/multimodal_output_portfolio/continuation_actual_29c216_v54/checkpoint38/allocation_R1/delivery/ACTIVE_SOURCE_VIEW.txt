@@ -1,0 +1,2727 @@
+===== source_package/HOST_RUN.py {"bytes": 36950, "sha256": "6c548c331c6695495daf9fa12f95d7f986ed1778eb57dda525d0f35f648d0501"} =====
+"""One owned-ROG allocation producer or saved-checker child; no math import."""
+import time
+START=time.monotonic()
+import os
+import signal
+CHILD=None
+
+def kill_child():
+    if CHILD is not None and CHILD.poll() is None:
+        try:os.killpg(CHILD.pid,signal.SIGKILL)
+        except ProcessLookupError:pass
+
+def hard_exit(*unused):
+    try:kill_child()
+    finally:os._exit(124)
+
+signal.signal(signal.SIGALRM,hard_exit)
+signal.setitimer(signal.ITIMER_REAL,max(.001,START+240-time.monotonic()))
+import argparse
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path,PurePosixPath
+import re
+import resource
+import stat
+import struct
+import subprocess
+import sys
+import traceback
+import zipfile
+sys.dont_write_bytecode=True
+PROFILE='ndu.four-modal-allocation.early-bounds.owned-rog.v1'
+KEY='ndu-four-modal-allocation-early-bounds-29c21622-v1'
+ROOT=Path('/home/qian-qi/HeptaRuntimeTasks')/KEY
+SOURCE=ROOT/'source_package'
+MATH=ROOT/'math_source'
+MATH_MF={'bytes': 6436, 'sha256': '03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc'}
+MATH_ZIP={'bytes': 108257, 'sha256': '9060f4d548d08d31e71d6e4bd237eacf783a84317d78385112b547e62d76b4a4'}
+PRODUCER=ROOT/'first_producer_v1'
+SAVED=ROOT/'first_saved_v1'
+NORMALS=ROOT/'actual_producer_normals'
+FLAGS=('mathematical_source_and_scope_reviewed','whole_carrier_and_failure_preservation_reviewed',
+       'current_cloud_preference_and_owned_host_fallback_reviewed')
+FILE_CAP=64<<20
+CONTENT_CAP=40<<20
+ARCHIVE_CAP=48<<20
+
+def need(ok,message):
+    if not ok:raise ValueError(message)
+
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+
+def encode(v):return (json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False)+'\n').encode()
+
+def parse(raw):
+    def pairs(items):
+        result={}
+        for key,value in items:
+            need(key not in result,'Unique original JSON field');result[key]=value
+        return result
+    def invalid(value):raise ValueError('Nonfinite JSON constant: '+value)
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
+
+def token(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+
+def real(path):
+    p=Path(path)
+    need(p.is_absolute() and '..' not in p.parts and p==p.resolve()
+         and all(stat.S_ISDIR(os.lstat(x).st_mode) for x in p.parents),'Canonical path and real parent directories')
+    return p
+
+def safe(name):
+    need(type(name) is str and 0<len(name)<=256 and name.isascii(),'Finite ASCII member name')
+    p=PurePosixPath(name)
+    need(p.as_posix()==name and not p.is_absolute() and '..' not in p.parts and '\\' not in name and '\0' not in name,'Safe member name')
+
+class Clock:
+    def __init__(self,role):
+        self.work,self.close_seconds,self.total=((195,45,240) if role=='producer' else (105,45,150))
+        self.end=START+self.work;self.closing=False
+        signal.signal(signal.SIGALRM,self.alarm);signal.signal(signal.SIGXCPU,self.alarm);self.arm()
+    def arm(self):signal.setitimer(signal.ITIMER_REAL,max(.001,self.end-time.monotonic()))
+    def close(self):
+        if not self.closing:
+            self.closing=True;self.end=min(START+self.total,time.monotonic()+self.close_seconds);self.arm()
+    def alarm(self,*unused):
+        kill_child()
+        if self.closing:os._exit(124)
+        self.close();raise TimeoutError('Carrier work/CPU deadline; own child killed, close deadline locked')
+    def check(self):
+        if time.monotonic()>=self.end:self.alarm()
+
+def limits(role):
+    wanted={'CPU':(180,210) if role=='producer' else (120,150),'AS':(256<<20,256<<20),
+            'FSIZE':(64<<20,64<<20),'NOFILE':(64,64),'CORE':(0,0)}
+    for name,value in wanted.items():
+        which=getattr(resource,'RLIMIT_'+name);old=resource.getrlimit(which)
+        need(all(o==resource.RLIM_INFINITY or o>=v for o,v in zip(old,value)),'Inherited resource capacity: '+name)
+        resource.setrlimit(which,value)
+    allowed=sorted(os.sched_getaffinity(0));need(bool(allowed),'An actual allowed CPU')
+    os.sched_setaffinity(0,{allowed[0]});current=os.nice(0)
+    if current<15:os.nice(15-current)
+    return {'actual_rlimits':{n:list(resource.getrlimit(getattr(resource,'RLIMIT_'+n))) for n in wanted},
+            'allowed_before':allowed,'affinity':sorted(os.sched_getaffinity(0)),'nice':os.nice(0),
+            'declared_normal_host':'rog','cloud_attestation':None,'cgroup_enforced_by_this_code':False}
+
+def read(path,cap,clock,expected=None):
+    clock.check();p=real(path);before=os.lstat(p)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_uid==os.geteuid()
+         and 0<=before.st_size<=cap,'Owned bounded complete regular file')
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        need(token(os.fstat(fd))==token(before),'Opened original descriptor')
+        parts=[];count=0
+        while True:
+            clock.check();body=os.read(fd,min(65536,cap-count+1))
+            if not body:break
+            count+=len(body);need(count<=cap,'Whole file byte limit');parts.append(body)
+        need(count==before.st_size and token(before)==token(os.fstat(fd))==token(os.lstat(p)),
+             'Complete EOF and stable original; access time excluded')
+    finally:os.close(fd)
+    raw=b''.join(parts)
+    if expected is not None:need(pin(raw)==expected,'Exact whole original pin')
+    return raw,token(before)
+
+def sync(path):
+    fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def directory(path,clock):
+    clock.check();p=real(path);p.mkdir(mode=0o700);sync(p.parent)
+    need(os.lstat(p).st_uid==os.geteuid(),'New owned directory')
+
+def put(path,body,clock,cap=2<<20):
+    clock.check();p=real(path);need(type(body) is bytes and len(body)<=cap,'Bounded original byte artifact')
+    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        remaining=memoryview(body)
+        while remaining:
+            clock.check();n=os.write(fd,remaining);need(n>0,'Complete write progress');remaining=remaining[n:]
+        os.fsync(fd)
+    finally:os.close(fd)
+    sync(p.parent);actual,unused=read(p,cap,clock);need(actual==body,'Create-only fsync/readback exact artifact')
+    return pin(body)
+
+def inventory(root,manifest_pin,clock):
+    root=real(root);need(stat.S_ISDIR(os.lstat(root).st_mode),'Real source root')
+    raw,t=read(root/'SOURCE_MANIFEST.json',128<<10,clock,manifest_pin);mf=parse(raw)
+    need(type(mf['files']) is dict and 1<=len(mf['files'])<=64,'Finite full source manifest')
+    paths=list(root.rglob('*'));need(len(paths)<=128,'Bounded source namespace')
+    need(all(stat.S_ISDIR(os.lstat(p).st_mode) or stat.S_ISREG(os.lstat(p).st_mode) for p in paths),'No source links/devices')
+    need({p.relative_to(root).as_posix() for p in paths if p.is_file()}==set(mf['files'])|{'SOURCE_MANIFEST.json'},'Exact source namespace')
+    files={'SOURCE_MANIFEST.json':raw};rows={'SOURCE_MANIFEST.json':{'pin':pin(raw),'token':t}}
+    for name,expected in sorted(mf['files'].items()):
+        safe(name);body,t=read(root/name,2<<20,clock,expected);files[name]=body;rows[name]={'pin':expected,'token':t}
+    need(sum(len(b) for b in files.values())<=4<<20,'Whole small source cap')
+    return files,{'root':str(root),'manifest':manifest_pin,'files':rows}
+
+def copy_files(files,destination,clock):
+    directory(destination,clock);made={destination}
+    for name,body in sorted(files.items()):
+        safe(name);path=destination/name
+        for parent in reversed(path.parents):
+            if destination in parent.parents and parent not in made:
+                directory(parent,clock);made.add(parent)
+        put(path,body,clock)
+    for parent in sorted(made,key=lambda p:len(p.parts),reverse=True):sync(parent)
+
+def original(desc,name,clock,loaded,work,cap=2<<20,save=True):
+    need(type(desc) is dict and set(desc)=={'path','bytes','sha256'} and type(desc['bytes']) is int
+         and 0<=desc['bytes']<=cap and type(desc['sha256']) is str and re.fullmatch('[0-9a-f]{64}',desc['sha256']),
+         'Complete exact original descriptor '+name)
+    raw,t=read(desc['path'],cap,clock,{k:desc[k] for k in ('bytes','sha256')});loaded.append((desc,cap,t))
+    if save:put(work/name,raw,clock,cap)
+    return raw
+
+def object_original(raw):
+    v=parse(raw)
+    if type(v) is dict and set(v)=={'request','response'}:v=v['response']
+    if type(v) is dict and set(v)=={'status','value'} and v['status']=='fulfilled':v=v['value']
+    if type(v) is dict and 'content' in v:
+        need(v.get('isError') is not True,'Successful original tool envelope')
+        texts=[b['text'] for b in v['content'] if b.get('type')=='text']
+        need(len(texts)==1,'One complete original text, never rounded structuredContent');v=parse(texts[0])
+    need(type(v) is dict,'Complete actual original JSON object');return v
+
+def expected_normal(role,source_pin,raw):
+    return {'host':'rog','executable':'/usr/bin/python3',
+            'args':['-I','-B','-u',str(SOURCE/'HOST_RUN.py'),'--role',role,'--source-sha',source_pin['sha256']],
+            'cwd':str(ROOT),'stdin':raw.decode('utf-8'),'timeout_seconds':300 if role=='producer' else 210,
+            'cpu_quota_percent':100,'memory_max_bytes':512<<20,'nice':15,'idempotency_key':KEY+'-'+role+'-v1'}
+
+def normal_join(normals,source_pin,raw,request_record,receipt,job_id):
+    request=parse(normals['request']);start=object_original(normals['start'])
+    status=object_original(normals['status']);logs=object_original(normals['logs'])
+    need(request==expected_normal('producer',source_pin,raw),'Exact host normal including original stdin')
+    job=start['job'];need(type(job_id) is str and job_id==job['id']==status['job_id']==logs['job_id'],'One actual normal identity')
+    need(all(job[k]==request[k] for k in ('host','executable','args','cwd','idempotency_key')) and job['env_keys']==[]
+         and job['launch_state']=='launched' and start['reused'] is False,'Exact first owned host launch')
+    need(status['output_complete'] is True and status['output_durable'] is True and status['timed_out'] is False
+         and status.get('cancelled') is False and status.get('automatic_retry') is False,'Complete durable terminal normal')
+    streams={}
+    for name in ('stdout','stderr'):
+        row=logs[name];body=bytes.fromhex(row['bytes_hex'])
+        need(row['offset']==0 and row['eof'] is True and row['size']==row['next_offset']==len(body)
+             and status['log_bytes'][name]=={'seen':len(body),'stored':len(body)} and status['log_truncated'][name] is False
+             and status['log_synced'][name] is True and status['log_errors'][name] is None,'Whole actual normal '+name)
+        streams[name]=body
+    need(streams['stderr']==b'' and len(streams['stdout'].splitlines())==1 and parse(streams['stdout'])==receipt,'Exact complete receipt stdout')
+    need(receipt['passed'] is True and receipt['error'] is None and receipt['preservation_errors']==[]
+         and status['exit_code']==0 and status['state']=='succeeded','Actual normal success, never failed-prefix promotion')
+    need(request_record=={'profile':PROFILE,'role':'producer','argv':request['args'][3:],
+                          'source_manifest':source_pin,'math_manifest':MATH_MF,'input':pin(raw)},'Full archived request identity')
+    return {'job_id':job_id,'request':pin(normals['request']),'stdout':pin(streams['stdout']),
+            'stderr':pin(streams['stderr']),'complete_actual_normal_verified':True,'actual_host':'rog'}
+
+def inspect_zip(path,clock,expected=None):
+    raw,t=read(path,ARCHIVE_CAP,clock,expected);need(len(raw)>=22,'Whole ZIP minimum size')
+    end=struct.unpack('<4s4H2LH',raw[-22:])
+    need(end[0]==b'PK\x05\x06' and end[1:3]==(0,0) and end[3]==end[4] and end[7]==0
+         and end[5]+end[6]==len(raw)-22,'Single-disk whole ZIP and exact EOF')
+    found={};cursor=0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        rows=z.infolist();need(len(rows)==end[4]<=128 and sum(x.file_size for x in rows)<=CONTENT_CAP,'Finite full archive')
+        for row in rows:
+            clock.check();safe(row.filename)
+            need(row.filename not in found and not row.is_dir() and stat.S_ISREG(row.external_attr>>16)
+                 and row.compress_type==zipfile.ZIP_STORED and row.flag_bits==0 and not row.extra and not row.comment
+                 and row.header_offset==cursor and row.file_size==row.compress_size<=FILE_CAP,'Exact stored archive member')
+            h=struct.unpack('<4s5H3L2H',raw[cursor:cursor+30]);start=cursor+30+h[9]
+            need(h[0]==b'PK\x03\x04' and h[2]==h[3]==0 and h[6]==row.CRC and h[7]==h[8]==row.file_size
+                 and h[10]==0 and raw[cursor+30:start]==row.filename.encode('ascii'),'Exact local header and name')
+            body=z.read(row);need(body==raw[start:start+row.file_size] and len(body)==row.file_size,'Complete member CRC and physical bytes')
+            found[row.filename]=body;cursor=start+row.file_size
+    need(cursor==end[6],'All local archive bytes reach central directory')
+    return found,{'path':str(path),**pin(raw),'members':len(found),'token':t}
+
+def source_members(files,prefix,source_pin):
+    raw=files[prefix+'SOURCE_MANIFEST.json'];need(pin(raw)==source_pin,'Archived exact source manifest')
+    mf=parse(raw);found={n[len(prefix):]:b for n,b in files.items() if n.startswith(prefix)}
+    need(set(found)==set(mf['files'])|{'SOURCE_MANIFEST.json'}
+         and all(pin(found[n])==p for n,p in mf['files'].items()),'Every archived original source member')
+    return found
+
+def child_argv(role):
+    # -I excludes allocation_core's script directory. -E -s -S retains exactly
+    # the verified local script directory plus stdlib, with no PYTHON*/site injection.
+    argv=['/usr/bin/python3','-E','-s','-S','-B','-u',str(MATH/('allocation_run.py' if role=='producer' else 'check_saved.py'))]
+    if role=='saved':argv+=['--originals',str(PRODUCER/'run/math_output')]
+    argv+=['--output',str((PRODUCER if role=='producer' else SAVED)/'run/math_output')]
+    return argv
+
+def math_outputs(role,files,stdout,stderr,return_code):
+    need(return_code==0 and stderr==b'' and len(stdout.splitlines())==1,'Actual child exit zero, complete single stdout, empty stderr')
+    said=parse(stdout)
+    if role=='producer':
+        expected={'STATE.json','RESULT.json','SOURCE_BEFORE.json','SOURCE_AFTER.json'}|{'TRACE_'+format(i,'02d')+'.jsonl' for i in range(8)}
+        need(set(files)==expected,'All twelve original producer artifacts')
+        state=parse(files['STATE.json']);result=parse(files['RESULT.json'])
+        need(said==state and state['passed'] is True and state['error'] is None and 'preservation_error' not in state
+             and state['completed_cases']==8 and state['schema']=='four_modal_allocation.early_bounds.execution.v1','STATE/stdout complete and no preservation failure')
+        need(set(state['outputs'])==expected-{'STATE.json'} and all(pin(files[n])==p for n,p in state['outputs'].items()),'Every original producer artifact pin')
+        before=parse(files['SOURCE_BEFORE.json']);after=parse(files['SOURCE_AFTER.json'])
+        need(before==after and before['SOURCE_MANIFEST.json']==MATH_MF,'Mathematical source before/after identity')
+        need(result['passed'] is True and result['source_manifest']==MATH_MF and result['case_count']==len(result['cases'])==8
+             and set(result['traces'])=={n for n in expected if n.startswith('TRACE_')}
+             and all(result['traces'][n]==pin(files[n]) for n in result['traces']),'Complete original mathematical result')
+        need(result['records']==sum(x['records'] for x in result['cases'])<=969
+             and result['updates']==sum(x['updates'] for x in result['cases'])<=960
+             and all(x['status'] in ('CONDITIONAL_GAP_CERTIFIED','BUDGET_HOLD') for x in result['cases'])
+             and result['full_W_global_optimum_claim'] is False and result['hard_codec_gain_claim'] is False,'Finite counts and every original HOLD')
+        return {'passed':True,'role':role,'result':pin(files['RESULT.json']),
+                'case_statuses':[{k:x[k] for k in ('case','status','global_conditional_gap_upper','target_gap')} for x in result['cases']],
+                'all_gaps_certified':all(x['status']=='CONDITIONAL_GAP_CERTIFIED' for x in result['cases']),
+                'records':result['records'],'updates':result['updates'],'mathematical_saved_checker_pending':True}
+    need(set(files)=={'RESULT.json'},'One complete independent checker report')
+    result=parse(files['RESULT.json'])
+    need(set(said)=={'passed','RESULT','error','preservation_error'} and said['passed'] is True
+         and said['error'] is None and said['preservation_error'] is None and said['RESULT']==pin(files['RESULT.json']),
+         'Actual checker exit/stdout/result and no preservation failure')
+    need(result['schema']=='four_modal_allocation.early_bounds.saved_reader.v1' and result['passed'] is True and result['error'] is None
+         and len(result['cases'])==8 and result['producer_imports']==result['new_solver_points']==result['new_sqrt_searches']==0
+         and result['physical_model_kernel_codec_calls']==0 and result['runtime_normal_owned_lifecycle_root_admission'] is None,
+         'Original independent saved arithmetic; external normal admission is separate')
+    return {'passed':True,'role':role,'result':pin(files['RESULT.json']),'saved_checks':result['checks'],
+            'case_statuses':result['cases'],'producer_imports':0,'new_solver_points':0,'new_sqrt_searches':0}
+
+def prior_actual(inp,source_pin,clock,loaded,work):
+    prior=inp['producer_actual']
+    need(type(prior) is dict and set(prior)=={'archive','gzip','archive_report','receipt','normal_originals','expected_job_id'},'Complete actual producer input')
+    directory(work/'producer_originals',clock);raws={}
+    for key,name in (('archive','ORIGINALS.zip'),('gzip','ORIGINALS.zip.gz'),('archive_report','ARCHIVE_REPORT.json'),('receipt','RECEIPT.json')):
+        need(prior[key]['path']==str(PRODUCER/name),'Fixed actual producer artifact '+key)
+        if key not in ('archive','gzip'):raws[key]=original(prior[key],'producer_originals/'+name,clock,loaded,work)
+    receipt=parse(raws['receipt']);report=parse(raws['archive_report'])
+    need(receipt['schema']==PROFILE+'.receipt' and receipt['role']=='producer' and receipt['source_manifest']==source_pin
+         and receipt['math_manifest']==MATH_MF and receipt['passed'] is True and receipt['error'] is None
+         and receipt['preservation_errors']==[] and report['schema']==PROFILE+'.archive-report' and report['passed'] is True,
+         'Successful original host producer; no failed-prefix promotion')
+    for key in ('archive','gzip'):
+        need(receipt[key]==report[key] and {k:report[key][k] for k in ('path','bytes','sha256')}==prior[key],'Actual transport pin '+key)
+    files,desc=inspect_zip(Path(prior['archive']['path']),clock,{k:prior['archive'][k] for k in ('bytes','sha256')})
+    loaded.append((prior['archive'],ARCHIVE_CAP,desc['token']))
+    need(desc==report['archive'] and {n:pin(b) for n,b in files.items()}==report['member_pins'],'Full original archive SHA/CRC/EOF')
+    gz=original(prior['gzip'],'unused',clock,loaded,work,ARCHIVE_CAP,False);digest=hashlib.sha256();size=0
+    with gzip.GzipFile(fileobj=io.BytesIO(gz)) as stream:
+        while True:
+            clock.check();part=stream.read(65536)
+            if not part:break
+            size+=len(part);need(size<=ARCHIVE_CAP,'Bounded complete gzip expansion');digest.update(part)
+    need({'bytes':size,'sha256':digest.hexdigest()}=={k:prior['archive'][k] for k in ('bytes','sha256')},'Lossless actual gzip/ZIP identity')
+    del gz
+    index=parse(files['FILE_INDEX.json'])
+    need(index['schema']==PROFILE+'.file-index' and set(files)==set(index['files'])|{'FILE_INDEX.json'}
+         and all(pin(files[n])==p['pin'] for n,p in index['files'].items()),'Every original member joins full index')
+    own=source_members(files,'source/',source_pin);math=source_members(files,'math_source/',MATH_MF)
+    need(pin(own['provenance/MATH_SOURCE_ORIGINALS.zip'])==MATH_ZIP and len(math)==37,'All thirty-seven new mathematical source members')
+    before=parse(files['SOURCE_BEFORE.json']);after=parse(files['SOURCE_AFTER.json'])
+    need(before==after and before['carrier']['manifest']==source_pin and before['mathematics']['manifest']==MATH_MF,'Complete source before/after')
+    for role,child,root in (('carrier',own,SOURCE),('mathematics',math,MATH)):
+        need(before[role]['root']==str(root) and set(before[role]['files'])==set(child)
+             and all(before[role]['files'][n]['pin']==pin(b) for n,b in child.items()),'Full actual source binding '+role)
+    old=parse(files['INPUT.original.json'])
+    need(old['role']=='producer' and old['producer_actual'] is None and old['source_manifest']==source_pin
+         and old['math_manifest']==MATH_MF and old['root_review']['passed'] is True
+         and old['root_review']['flags']=={k:True for k in FLAGS} and old['root_review']['actual_execution'] is None,
+         'Actual pre-execution root approval preserved as original')
+    child=parse(files['CHILD_PROCESS.json']);request=parse(files['CHILD_REQUEST.json'])
+    need(request['argv']==child_argv('producer') and request['cwd']==str(MATH) and request['stdin']=='DEVNULL'
+         and request['environment']=={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8'}
+         and request['wall_timeout_seconds']==180 and child['return_code']==0 and child['timed_out'] is False
+         and child['launch_attempts']==1 and child['argv']==request['argv'] and child['started'] is True,
+         'Single original mathematical child and real successful termination')
+    need(child['stdout']==pin(files['child.stdout']) and child['stderr']==pin(files['child.stderr']),'Complete original child log pins')
+    mathematical={n[len('math_output/'):]:b for n,b in files.items() if n.startswith('math_output/')}
+    result=math_outputs('producer',mathematical,files['child.stdout'],files['child.stderr'],child['return_code'])
+    need(parse(files['RESULT.json'])==result,'Original host projection retains all HOLD rows')
+    process=parse(files['PROCESS.json'])
+    need(process['error'] is None and process['preservation_errors']==[] and process['role']=='producer'
+         and process['source_manifest']==source_pin and process['math_manifest']==MATH_MF
+         and process['producer_launch_attempts']==1 and process['saved_checker_launch_attempts']==0,'Original carrier completed once')
+    need(set(prior['normal_originals'])=={'request','start','status','logs'},'Four actual producer normal originals')
+    normals={}
+    for name,descriptor in prior['normal_originals'].items():
+        need(descriptor['path']==str(NORMALS/(name.upper()+'.original.json')),'Fixed original normal role')
+        normals[name]=original(descriptor,'producer_originals/NORMAL_'+name+'.original.json',clock,loaded,work)
+    normal=normal_join(normals,source_pin,files['INPUT.original.json'],parse(files['REQUEST.json']),receipt,prior['expected_job_id'])
+    current_root=PRODUCER/'run/math_output'
+    need({p.name for p in current_root.iterdir()}==set(mathematical),'Current original mathematical namespace')
+    for name,body in mathematical.items():
+        descriptor={'path':str(current_root/name),**pin(body)}
+        need(original(descriptor,'unused',clock,loaded,work,4<<20,False)==body,'Checker input is the original archived mathematical file')
+    return {'passed':True,'normal':normal,'producer_archive':report['archive'],'producer_result':pin(files['RESULT.json']),
+            'original_case_statuses':result['case_statuses'],'whole_producer_archive_verified':True}
+
+def execute_child(role,clock,work):
+    global CHILD
+    argv=child_argv(role);cap=180 if role=='producer' else 90
+    request={'argv':argv,'cwd':str(MATH),'stdin':'DEVNULL','wall_timeout_seconds':cap,
+             'environment':{'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8'},
+             'source_manifest':MATH_MF,'new_child_session':True,'automatic_retry':False}
+    put(work/'CHILD_REQUEST.json',encode(request),clock)
+    need(not os.path.lexists(work/'math_output'),'One new child-owned mathematical output directory')
+    outfd=os.open(work/'child.stdout',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    errfd=os.open(work/'child.stderr',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    sync(work);started=False;timed_out=False;return_code=None;failure=None;began=time.monotonic()
+    try:
+        clock.check();need(not clock.closing and CHILD is None,'Exactly one fresh child launch')
+        CHILD=subprocess.Popen(argv,cwd=str(MATH),stdin=subprocess.DEVNULL,stdout=outfd,stderr=errfd,
+                               env=request['environment'],close_fds=True,start_new_session=True)
+        started=True
+        try:return_code=CHILD.wait(timeout=max(.001,min(cap,clock.end-time.monotonic())))
+        except subprocess.TimeoutExpired:
+            timed_out=True;kill_child();return_code=CHILD.wait(timeout=5)
+            raise TimeoutError('Fixed child hard wall deadline')
+    except BaseException as exc:
+        timed_out=timed_out or isinstance(exc,TimeoutError)
+        failure={'type':type(exc).__name__,'message':str(exc)};kill_child()
+        if CHILD is not None and return_code is None:
+            try:return_code=CHILD.wait(timeout=5)
+            except BaseException:pass
+    finally:
+        os.fsync(outfd);os.fsync(errfd);os.close(outfd);os.close(errfd);sync(work)
+    stdout,unused=read(work/'child.stdout',4<<20,clock);stderr,unused=read(work/'child.stderr',4<<20,clock)
+    process={'role':role,'argv':argv,'started':started,'pid':None if CHILD is None else CHILD.pid,
+             'return_code':return_code,'timed_out':timed_out,'error':failure,'launch_attempts':1,
+             'elapsed_seconds':time.monotonic()-began,'stdout':pin(stdout),'stderr':pin(stderr),
+             'single_allowed_CPU_inherited':True,'automatic_retry':False}
+    put(work/'CHILD_PROCESS.json',encode(process),clock)
+    need(failure is None and started and return_code==0 and not timed_out,'Real child success; saved passed flag is insufficient')
+    root=work/'math_output';files={};need(root.is_dir() and not root.is_symlink(),'Real child output directory')
+    for path in sorted(root.iterdir()):
+        need(path.is_file() and not path.is_symlink(),'Only mathematical output files');files[path.name]=read(path,4<<20,clock)[0]
+    return math_outputs(role,files,stdout,stderr,return_code)
+
+def archive(work,output,clock):
+    paths=list(work.rglob('*'));need(len(paths)<=160,'Bounded complete work namespace');rows={};total=0
+    for path in sorted(paths):
+        clock.check();s=os.lstat(path)
+        if stat.S_ISDIR(s.st_mode):continue
+        name=path.relative_to(work).as_posix();safe(name);body,t=read(path,FILE_CAP,clock)
+        total+=len(body);need(total<=CONTENT_CAP,'Untrimmed complete work content cap')
+        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+        rows[name]={'pin':pin(body),'token':t}
+    for path in sorted((p for p in paths if p.is_dir()),key=lambda p:len(p.parts),reverse=True):sync(path)
+    sync(work);put(work/'FILE_INDEX.json',encode({'schema':PROFILE+'.file-index','files':rows}),clock)
+    names=sorted(list(rows)+['FILE_INDEX.json']);need(len(names)<=128,'Complete archive member cap')
+    path=output/'ORIGINALS.zip';fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,'wb',closefd=False) as f:
+            with zipfile.ZipFile(f,'w',compression=zipfile.ZIP_STORED,allowZip64=False) as z:
+                for name in names:
+                    body,t=read(work/name,FILE_CAP,clock)
+                    if name in rows:need(rows[name]=={'pin':pin(body),'token':t},'Same original bytes/token during archive')
+                    info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.create_system=3;info.external_attr=(stat.S_IFREG|0o400)<<16
+                    z.writestr(info,body);need(f.tell()<=ARCHIVE_CAP,'Whole archive cap')
+            f.flush();os.fsync(fd)
+    finally:os.close(fd)
+    sync(output);members,desc=inspect_zip(path,clock)
+    need(set(members)==set(names) and all(pin(members[n])==r['pin'] for n,r in rows.items()),'Every original read from full ZIP')
+    gzpath=output/'ORIGINALS.zip.gz';fd=os.open(gzpath,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        with os.fdopen(fd,'wb',closefd=False) as f:
+            with gzip.GzipFile(filename='',fileobj=f,mode='wb',mtime=0,compresslevel=6) as zipped:
+                with path.open('rb') as src:
+                    while True:
+                        clock.check();part=src.read(65536)
+                        if not part:break
+                        zipped.write(part)
+            f.flush();os.fsync(fd)
+    finally:os.close(fd)
+    sync(output);gz,t=read(gzpath,ARCHIVE_CAP,clock);count=0;digest=hashlib.sha256()
+    with gzip.GzipFile(fileobj=io.BytesIO(gz)) as stream:
+        while True:
+            clock.check();part=stream.read(65536)
+            if not part:break
+            count+=len(part);need(count<=ARCHIVE_CAP,'Bounded complete gzip expansion');digest.update(part)
+    need({'bytes':count,'sha256':digest.hexdigest()}=={k:desc[k] for k in ('bytes','sha256')},'Lossless gzip to whole ZIP EOF')
+    report={'schema':PROFILE+'.archive-report','passed':True,'archive':desc,
+            'gzip':{'path':str(gzpath),**pin(gz),'token':t},'member_pins':{n:pin(b) for n,b in members.items()},
+            'whole_SHA_CRC_EOF':True}
+    put(output/'ARCHIVE_REPORT.json',encode(report),clock);return report
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--role',choices=('producer','saved'),required=True)
+    parser.add_argument('--source-sha',required=True);args=parser.parse_args()
+    need(re.fullmatch('[0-9a-f]{64}',args.source_sha),'Root-pinned carrier SHA')
+    need(Path(__file__).resolve()==SOURCE/'HOST_RUN.py','Exact installed carrier path')
+    role=args.role;clock=Clock(role);os.umask(0o077)
+    output=work=None;error=None;errors=[];result=None;report=None;source_pin=None;before=None
+    loaded=[];launch_attempts=0;origin=None;resources=None
+    try:
+        resources=limits(role);disk=os.statvfs(ROOT)
+        need(disk.f_bavail*disk.f_frsize>=256<<20,'Sufficient bounded free disk')
+        output=PRODUCER if role=='producer' else SAVED;directory(output,clock);work=output/'run';directory(work,clock)
+        raw=sys.stdin.buffer.read((1<<20)+1);need(len(raw)<=1<<20 and sys.stdin.buffer.read(1)==b'','Whole <=1MiB input stdin')
+        put(work/'INPUT.original.json',raw,clock);inp=parse(raw)
+        mfraw,unused=read(SOURCE/'SOURCE_MANIFEST.json',128<<10,clock);source_pin=pin(mfraw)
+        need(source_pin['sha256']==args.source_sha,'Full source manifest equals normal SHA')
+        own,own_state=inventory(SOURCE,source_pin,clock);math,math_state=inventory(MATH,MATH_MF,clock)
+        need(len(math)==37 and pin(own['provenance/MATH_SOURCE_ORIGINALS.zip'])==MATH_ZIP,'Exact early-bounds mathematical source family')
+        before={'carrier':own_state,'mathematics':math_state}
+        copy_files(own,work/'source',clock);copy_files(math,work/'math_source',clock)
+        put(work/'SOURCE_BEFORE.json',encode(before),clock);put(work/'RESOURCES.json',encode(resources),clock)
+        need(set(inp)=={'schema','role','host','source_manifest','math_manifest','root_review','producer_actual'}
+             and inp['schema']==PROFILE+'.input' and inp['role']==role and inp['host']=='rog'
+             and inp['source_manifest']==source_pin and inp['math_manifest']==MATH_MF,'Exact role/input/source contract')
+        review=inp['root_review'];flags=FLAGS+(('producer_complete_actual_and_normals_reviewed',) if role=='saved' else ())
+        need(set(review)=={'passed','flags','cloud_preference_evidence','actual_execution'} and review['passed'] is True
+             and review['flags']=={name:True for name in flags} and review['actual_execution'] is None,'Root gate before any child; no author approval')
+        evidence=review['cloud_preference_evidence'];need(type(evidence) is list and 1<=len(evidence)<=8,'Root supplied actual cloud-priority evidence')
+        directory(work/'cloud_evidence',clock);evidence_bytes=0
+        for i,descriptor in enumerate(evidence):
+            body=original(descriptor,'cloud_evidence/'+format(i,'02d')+'.original.json',clock,loaded,work,1<<20)
+            evidence_bytes+=len(body);need(evidence_bytes<=2<<20,'Whole cloud evidence cap')
+        put(work/'REQUEST.json',encode({'profile':PROFILE,'role':role,'argv':sys.argv,
+                                     'source_manifest':source_pin,'math_manifest':MATH_MF,'input':pin(raw)}),clock)
+        if role=='saved':
+            origin=prior_actual(inp,source_pin,clock,loaded,work)
+            put(work/'PRODUCER_ACTUAL_ADMISSION.json',encode(origin),clock)
+        else:need(inp['producer_actual'] is None,'No fabricated earlier producer actual')
+        launch_attempts=1;result=execute_child(role,clock,work)
+        if origin is not None:result['actual_producer_normal']=origin['normal']
+        put(work/'RESULT.json',encode(result),clock)
+    except BaseException as exc:
+        error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()[-16384:]}
+    finally:
+        kill_child();work_end=time.monotonic();clock.close()
+        if work is not None:
+            if error is not None:
+                try:put(work/'FAILED_PREFIX.json',encode({'error':error,'role':role,'launch_attempts':launch_attempts}),clock)
+                except BaseException as exc:errors.append({'phase':'failure-prefix','error':repr(exc)})
+            try:
+                if before is not None:
+                    unused,own_after=inventory(SOURCE,source_pin,clock);unused,math_after=inventory(MATH,MATH_MF,clock)
+                    after={'carrier':own_after,'mathematics':math_after};need(after==before,'All original source tokens/bytes unchanged')
+                    put(work/'SOURCE_AFTER.json',encode(after),clock)
+                for descriptor,cap,oldtoken in loaded:
+                    unused,newtoken=read(descriptor['path'],cap,clock,{k:descriptor[k] for k in ('bytes','sha256')})
+                    need(newtoken==oldtoken,'Every actual external input unchanged after consumption')
+                use=resource.getrusage(resource.RUSAGE_SELF);children=resource.getrusage(resource.RUSAGE_CHILDREN)
+                put(work/'PROCESS.json',encode({'role':role,'source_manifest':source_pin,'math_manifest':MATH_MF,
+                    'error':error,'preservation_errors':list(errors),'work_wall_seconds':work_end-START,
+                    'close_deadline_from_start':clock.end-START,'resources':resources,
+                    'user_cpu_seconds':use.ru_utime,'system_cpu_seconds':use.ru_stime,'max_rss_kib':use.ru_maxrss,
+                    'children_user_cpu_seconds':children.ru_utime,'children_system_cpu_seconds':children.ru_stime,
+                    'producer_launch_attempts':launch_attempts if role=='producer' else 0,
+                    'saved_checker_launch_attempts':launch_attempts if role=='saved' else 0,
+                    'cloud_attestation':None,'automatic_retry':False}),clock)
+                report=archive(work,output,clock)
+            except BaseException as exc:errors.append({'phase':'source-input-close-archive','error':repr(exc)})
+        passed=error is None and not errors and result is not None and result.get('passed') is True and report is not None
+        receipt={'schema':PROFILE+'.receipt','role':role,'passed':passed,'error':error,'preservation_errors':errors,
+                 'source_manifest':source_pin,'math_manifest':MATH_MF,
+                 'archive':None if report is None else report['archive'],'gzip':None if report is None else report['gzip'],
+                 'elapsed_seconds':time.monotonic()-START,'declared_normal_host':'rog','cloud_attestation':None,
+                 'producer_launch_attempts':launch_attempts if role=='producer' else 0,
+                 'saved_checker_launch_attempts':launch_attempts if role=='saved' else 0,
+                 'all_budget_hold_rows_preserved':True,'automatic_retry':False,
+                 'hard_close_guarantees_only_already_durable_prefix':True}
+        if output is not None:
+            try:put(output/'RECEIPT.json',encode(receipt),clock)
+            except BaseException as exc:
+                receipt['passed']=False;receipt['preservation_errors'].append({'phase':'receipt','error':repr(exc)})
+        clock.check();sys.stdout.buffer.write(encode(receipt));sys.stdout.buffer.flush();clock.check()
+        os._exit(0 if receipt['passed'] else 1)
+
+if __name__=='__main__':main()
+
+
+===== source_package/RESOURCE_CONTRACT.json {"bytes": 2965, "sha256": "af35a569774f3eaae4229c6a38ad4d46fd6208810277cb48854ddb9fd8960ce0"} =====
+{
+  "all_budget_hold_retained": true,
+  "automatic_retry": false,
+  "cases": 8,
+  "change_scope": "Original cases and updates, plus two proven upper-bound families and earliest legal stop",
+  "child_environment": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "child_python_flags": [
+    "-E",
+    "-s",
+    "-S",
+    "-B",
+    "-u"
+  ],
+  "cloud_attestation": null,
+  "host": "rog",
+  "install_actual": null,
+  "math_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/math_source",
+  "math_source_modified": true,
+  "mathematical_source_manifest": {
+    "bytes": 6436,
+    "sha256": "03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc"
+  },
+  "mathematical_source_members": 37,
+  "max_additional_bounds": {
+    "cost_planes": 1233,
+    "strong_tangent": 516
+  },
+  "max_points": 969,
+  "max_updates": 960,
+  "namespace": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1",
+  "producer": {
+    "carrier_CPU": [
+      180,
+      210
+    ],
+    "carrier_work_close_absolute": [
+      195,
+      45,
+      240
+    ],
+    "child_entry": "allocation_run.py",
+    "child_hard_wall_seconds": 180,
+    "formal_normal_timeout_seconds": 300,
+    "unchanged_inner_budget": {
+      "AS_bytes": 268435456,
+      "CPU": [
+        110,
+        140
+      ],
+      "FSIZE_bytes": 4194304,
+      "absolute": 150,
+      "close": 30,
+      "work": 120
+    }
+  },
+  "producer_actual": null,
+  "root_approval": null,
+  "saved": {
+    "carrier_CPU": [
+      120,
+      150
+    ],
+    "carrier_work_close_absolute": [
+      105,
+      45,
+      150
+    ],
+    "child_entry": "check_saved.py",
+    "child_hard_wall_seconds": 90,
+    "formal_normal_timeout_seconds": 210,
+    "strict_prior_complete_producer_and_four_normals": true,
+    "unchanged_inner_budget": {
+      "AS_bytes": 268435456,
+      "CPU": [
+        60,
+        75
+      ],
+      "FSIZE_bytes": 4194304,
+      "absolute": 75,
+      "close": 15,
+      "work": 60
+    }
+  },
+  "saved_actual": null,
+  "schema": "ndu.four-modal-allocation.early-bounds.owned-rog.v1.resource-contract",
+  "shared": {
+    "CORE": 0,
+    "CPU_quota_percent": 100,
+    "NOFILE": 64,
+    "archive_cap_bytes": 50331648,
+    "archive_members_max": 128,
+    "carrier_AS_bytes": 268435456,
+    "carrier_FSIZE_bytes": 67108864,
+    "child_stdout_or_stderr_cap_bytes": 4194304,
+    "cloud_evidence_count_max": 8,
+    "cloud_evidence_individual_cap_bytes": 1048576,
+    "cloud_evidence_total_cap_bytes": 2097152,
+    "gzip_cap_bytes": 50331648,
+    "minimum_free_disk_bytes": 268435456,
+    "nice_min": 15,
+    "normal_memory_max_bytes": 536870912,
+    "one_allowed_CPU": true,
+    "stdin_max_bytes": 1048576,
+    "work_content_cap_bytes": 41943040
+  },
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/source_package",
+  "whole_work_content_and_archive_caps_unchanged": true
+}
+
+
+===== source_package/README_ZH.md {"bytes": 2332, "sha256": "44b22d6479aa89ef56a1bacfecd4aa44f4d06972635cac5fc1f5b34e9db68a20"} =====
+# 原 allocation 的更早合法停止：完整 host 执行载体
+
+本包以原 3dd6 八案例求解器和已实际使用的 b70 host 载体为父本。
+新数学源仅把强凹切空间上界与全部原费用平面界加入每步停止；完整理论与三文件 diff 位于安装后的 math_source。
+原八案例原字、起点、梯度、更新、精度、最大步数和资源不变。源码冻结未运行求解器/checker。
+
+## 执行边界
+
+HOST_RUN.py 是标准库外层，不导入数学模块。producer 只启动一个新的 allocation_run.py 子进程；
+saved 先完整核 producer 的 ZIP/gzip、所有十二件数学原件、source before/after、原 normal request/start/status/logs，
+然后只启动独立 check_saved.py。新 namespace/create-only；旧 b70/3dd6 源与所有结果不改。
+
+没有借用云 runtime。正式模板给出 ROG fallback；根必须先提交真实云优先评估原件并审阅 fallback，
+不能仅因模板写了 rog 就称云不可用。root flags 与所有 actual 均空/false。
+如果根选择另一个云 carrier，需要显式来源和资源适配，不伪造本 host 的 attestation。
+
+## 结果与限度
+
+完成的 producer 可以同时包含 CONDITIONAL_GAP_CERTIFIED 与 BUDGET_HOLD，资源或保全错误仍 FAIL。
+新 saved checker 不导入 core，不发新点、不重求根，独立核全部新上界、来源操作数、最早停止及原更新关系。
+它不是另一次优化；证明的适用域仍是固定状态/critic/W/law 的四维条件问题。
+旧333点事后8/8达标不预填成本次结果，actual 由真实运行与独立 reader 决定。
+
+每 case 汇总保留 updates/records/上下界/owner，并新增两类证书计数。数学 STATE 保留真实 wall/CPU/RSS，
+外层 PROCESS 保留父/子 rusage 与全归档字节。点数减少不自动等于墙时、CPU或NDU费用减少。
+原四个资源层（数学 work/close、子进程 hard wall、host work/close、normal timeout）原字保持。
+达到 cap 只保实际 durable prefix，不截断证据后宣称通过，不自动重试。
+
+源码完整安装包括新 math 37件/10 AST 和载体自身完整 closure；原数学16件在 math provenance 原样保存。
+所有 inherited control helper 原函数仅必要身份常量更新，完整 HOST_PARENT_TO_R1.patch 可逐字复核。
+
+
+===== source_package/ROOT_SEQUENCE_ZH.md {"bytes": 1591, "sha256": "241f86ac140b1c2254d18a37e4d55b06de271355b6a884f4eae28047a4d5c165"} =====
+# 根执行顺序：未执行模板
+
+1. 全文审阅新 core/checker/math 证明与完整差分，核 CASES 原字、原更新分支与资源合同；本来源审查不声称实际通过。
+2. 用 NORMAL_INSTALL_SOURCE.json 在全新专属 ROOT 创建安装，核完整 source 和数学37件/10AST、模式0400、无原目录覆盖。
+3. 根填 producer source-bound input 中真实 cloud_preference_evidence，审三个 flags 后才填 true；actual_execution 保持 null。
+   将最终 input 原字替换 NORMAL_PRODUCER.template.json 的 stdin；不得仅改 args 而遗漏原 stdin。root 保存最终normal/start。
+4. 唯一运行 producer。完整收 status/logs/RECEIPT/ARCHIVE_REPORT/whole ZIP 和 lossless gzip，保留所有失败或 HOLD。
+   完成与未完成分开；上界收紧不能替代子进程正常结束、源关闭或日志完整门。
+5. 将本次 REQUEST/START/STATUS/LOGS 的完整原工具文本 create-only 存到 actual_producer_normals 四固定路径。
+   填 saved 输入中的真实 archive/gzip/report/receipt descriptors、normal四pins、expected_job_id；
+   根审 fourth flag 后才能运行 NORMAL_SAVED.template.json，不以旧实际填新身份。
+6. 完整收独立 saved 结果及其 normal/全归档，再做整体实际准入。新代码没有自动第二次运行入口。
+
+安装150秒；producer正常请求300秒（inner120+30/150，child180，host195+45/240）；
+saved正常请求210秒（inner60+15/75，child90，host105+45/150）。
+所有 normal memory512MiB/cpu100/nice15；数学和外层AS256MiB。既有预算完全不增。
+
+
+===== source_package/templates/PRODUCER_INPUT.template.json {"bytes": 620, "sha256": "38597793f0bd9f1a5d200f29bd65772f46b53047cb3dd8c21dd640b33438b321"} =====
+{
+  "host": "rog",
+  "math_manifest": {
+    "bytes": 6436,
+    "sha256": "03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc"
+  },
+  "producer_actual": null,
+  "role": "producer",
+  "root_review": {
+    "actual_execution": null,
+    "cloud_preference_evidence": [],
+    "flags": {
+      "current_cloud_preference_and_owned_host_fallback_reviewed": false,
+      "mathematical_source_and_scope_reviewed": false,
+      "whole_carrier_and_failure_preservation_reviewed": false
+    },
+    "passed": false
+  },
+  "schema": "ndu.four-modal-allocation.early-bounds.owned-rog.v1.input",
+  "source_manifest": null
+}
+
+
+===== source_package/templates/SAVED_INPUT.template.json {"bytes": 2420, "sha256": "51daed87195c4e12c7914e20f8c6525afd782572e025e5050e062c2c809626dd"} =====
+{
+  "host": "rog",
+  "math_manifest": {
+    "bytes": 6436,
+    "sha256": "03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc"
+  },
+  "producer_actual": {
+    "archive": {
+      "bytes": null,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/first_producer_v1/ORIGINALS.zip",
+      "sha256": null
+    },
+    "archive_report": {
+      "bytes": null,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/first_producer_v1/ARCHIVE_REPORT.json",
+      "sha256": null
+    },
+    "expected_job_id": null,
+    "gzip": {
+      "bytes": null,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/first_producer_v1/ORIGINALS.zip.gz",
+      "sha256": null
+    },
+    "normal_originals": {
+      "logs": {
+        "bytes": null,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/actual_producer_normals/LOGS.original.json",
+        "sha256": null
+      },
+      "request": {
+        "bytes": null,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/actual_producer_normals/REQUEST.original.json",
+        "sha256": null
+      },
+      "start": {
+        "bytes": null,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/actual_producer_normals/START.original.json",
+        "sha256": null
+      },
+      "status": {
+        "bytes": null,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/actual_producer_normals/STATUS.original.json",
+        "sha256": null
+      }
+    },
+    "receipt": {
+      "bytes": null,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1/first_producer_v1/RECEIPT.json",
+      "sha256": null
+    }
+  },
+  "role": "saved",
+  "root_review": {
+    "actual_execution": null,
+    "cloud_preference_evidence": [],
+    "flags": {
+      "current_cloud_preference_and_owned_host_fallback_reviewed": false,
+      "mathematical_source_and_scope_reviewed": false,
+      "producer_complete_actual_and_normals_reviewed": false,
+      "whole_carrier_and_failure_preservation_reviewed": false
+    },
+    "passed": false
+  },
+  "schema": "ndu.four-modal-allocation.early-bounds.owned-rog.v1.input",
+  "source_manifest": null
+}
+
+
+===== math_source/allocation_core.py {"bytes": 16582, "sha256": "e72e7614b8e67b62fd96d67691df9eb95ec8c989625e95be37cc9f39d5e662b5"} =====
+"""Finite conditional allocation reference. Source-only until separately run.
+
+All mathematical values are Fractions; sqrt is enclosed by integer squares.
+No model, decoder, kernel, random generator, or previous producer is imported.
+"""
+from fractions import Fraction as F
+from itertools import combinations
+from math import isqrt
+import re
+
+N = 4
+BITS = 48
+SCALE = 1 << BITS
+MAX_UPDATES = 128
+MAX_PLANES = 5
+PARENT_MANIFEST = '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'
+R = ((F(1), F(-1,8), F(-1,64), F(-1,64)),
+     (F(-1,8), F(1), F(-1,64), F(-1,64)),
+     (F(-1,64), F(-1,64), F(1), F(-1,64)),
+     (F(-1,64), F(-1,64), F(-1,64), F(1)))
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def rational(text):
+    need(type(text) is str and len(text) <= 32
+         and re.fullmatch(r'-?(0|[1-9][0-9]*)/[1-9][0-9]*', text), 'Canonical input rational')
+    a, b = text.split('/')
+    x = F(int(a), int(b))
+    need(str(x.numerator)+'/'+str(x.denominator) == text
+         and max(abs(x.numerator).bit_length(), x.denominator.bit_length()) <= 16,
+         'Reduced input rational with 16-bit components')
+    return x
+
+
+def vector(x):
+    need(type(x) is list and len(x) == N, 'Four coordinates in T,A,I,V order')
+    return tuple(rational(y) for y in x)
+
+
+def matrix(x):
+    need(type(x) is list and len(x) == N, 'Four matrix rows')
+    a = tuple(vector(row) for row in x)
+    need(all(a[i][j] == a[j][i] for i in range(N) for j in range(N)), 'Symmetric matrix')
+    return a
+
+
+def dot(x, y):
+    return sum((a*b for a, b in zip(x, y)), F(0))
+
+
+def mv(a, x):
+    return tuple(dot(row, x) for row in a)
+
+
+def determinant(a):
+    z = [list(row) for row in a]
+    result = F(1)
+    for j in range(len(z)):
+        pivot = next((i for i in range(j, len(z)) if z[i][j]), None)
+        if pivot is None:
+            return F(0)
+        if pivot != j:
+            z[j], z[pivot] = z[pivot], z[j]
+            result = -result
+        p = z[j][j]
+        result *= p
+        for i in range(j+1, len(z)):
+            factor = z[i][j]/p
+            for k in range(j+1, len(z)):
+                z[i][k] -= factor*z[j][k]
+    return result
+
+
+def psd_minors(a, label):
+    witness = []
+    for size in range(1, N+1):
+        for indices in combinations(range(N), size):
+            value = determinant(tuple(tuple(a[i][j] for j in indices) for i in indices))
+            need(value >= 0, label+' has all nonnegative principal minors')
+            witness.append({'indices': indices, 'determinant': value})
+    return witness
+
+
+def sqrt_box(x):
+    need(x >= 1, 'Risk square root radicand at least one')
+    n = isqrt((x.numerator << (2*BITS))//x.denominator)
+    exact = n*n*x.denominator == (x.numerator << (2*BITS))
+    return {'radicand': x, 'bits': BITS, 'floor': str(n),
+            'lower': F(n, SCALE), 'upper': F(n if exact else n+1, SCALE)}
+
+
+def simplex(a):
+    need(len(a) == N and min(a) >= 0 and sum(a, F(0)) == 1, 'Exact closed simplex')
+    return tuple(a)
+
+
+def norm_rows(a):
+    return max(sum((abs(x) for x in row), F(0)) for row in a)
+
+
+def load_model(raw):
+    need(type(raw) is dict and set(raw) == {'id','s','r','B','C','d','planes','c','beta',
+                                          'constant','initial','method','max_updates','target_gap'},
+         'Exact finite model fields')
+    need(type(raw['id']) is str and re.fullmatch(r'[a-z0-9_]{1,40}', raw['id']), 'Case identity')
+    s, r, d = (vector(raw[k]) for k in ('s','r','d'))
+    b, cost = matrix(raw['B']), matrix(raw['C'])
+    c, beta, constant, target = (rational(raw[k]) for k in ('c','beta','constant','target_gap'))
+    need(c > 0 and beta >= 0 and target > 0, 'c positive, beta nonnegative, gap positive')
+    planes = raw['planes']
+    need(type(planes) is list and 1 <= len(planes) <= MAX_PLANES, 'Finite convex max-affine cost')
+    parsed_planes = []
+    for plane in planes:
+        need(type(plane) is dict and set(plane) == {'a','b'}, 'Affine cost fields')
+        parsed_planes.append((vector(plane['a']), rational(plane['b'])))
+    initial = simplex(vector(raw['initial']))
+    method, steps = raw['method'], raw['max_updates']
+    need(type(steps) is int and 1 <= steps <= MAX_UPDATES, 'Finite update budget')
+    need(method in ('frank_wolfe','projected_subgradient'), 'Declared algorithm')
+    if method == 'frank_wolfe':
+        need(len(parsed_planes) == 1, 'FW convergence requires smooth cost')
+    else:
+        m = isqrt(steps)
+        need(m*m == steps, 'Projected reference uses a square update budget')
+    q = tuple(tuple(s[i]*R[i][j]*s[j] for j in range(N)) for i in range(N))
+    h = tuple(tuple(b[i][j]-cost[i][j] for j in range(N)) for i in range(N))
+    minus_b = tuple(tuple(-x for x in row) for row in b)
+    certificates = {'minus_B': psd_minors(minus_b, '-B'),
+                    'cost_C': psd_minors(cost, 'C'), 'Q': psd_minors(q, 'Q')}
+    q_rows = norm_rows(q)
+    plane_bound = max(abs(x) for a, unused in parsed_planes for x in a)
+    gradient_inf = max(abs(r[i]-d[i]) for i in range(N))+norm_rows(h)+plane_bound+beta*q_rows
+    uniform_error = (1+beta*q_rows)/SCALE
+    smoothness = norm_rows(h)+beta*q_rows
+    amax = sqrt_box(1+max(q[i][i] for i in range(N))/c)
+    nonzero = [x*x for x in s if x]
+    tangent_q = F(0)
+    if len(nonzero) == 4:
+        tangent_q = F(27,32)*min(nonzero)
+    elif len(nonzero) == 3:
+        tangent_q = F(27,128)*min(nonzero)
+    cost_lower = max(F(0), min(-h[i][i]-sum((abs(h[i][j]) for j in range(N) if j != i), F(0))
+                               for i in range(N)))
+    mu_lower = cost_lower+beta*tangent_q/(amax['upper']**3)
+    bounds = {'gradient_inf': gradient_inf, 'uniform_gradient_error_inf': uniform_error,
+              'smooth_L': smoothness, 'FW_curvature': 2*smoothness, 'Amax': amax,
+              'risk_tangent_Q_lower': tangent_q, 'strong_concavity_lower': mu_lower}
+    return {'id': raw['id'], 's': s, 'r': r, 'd': d, 'B': b, 'C': cost, 'Hquad': h,
+            'Q': q, 'c': c, 'beta': beta, 'constant': constant, 'planes': tuple(parsed_planes),
+            'initial': initial, 'method': method, 'max_updates': steps, 'target_gap': target,
+            'bounds': bounds, 'principal_minors': certificates}
+
+
+def divided_positive(x, lo, hi):
+    need(1 <= lo <= hi, 'Positive root enclosure')
+    return (x/hi, x/lo) if x >= 0 else (x/lo, x/hi)
+
+
+def evaluate(model, alpha):
+    alpha = simplex(alpha)
+    qa = mv(model['Q'], alpha)
+    q = dot(alpha, qa)
+    root = sqrt_box(1+q/model['c'])
+    values = tuple(dot(a, alpha)+b for a, b in model['planes'])
+    active_value = max(values)
+    active = tuple(i for i, value in enumerate(values) if value == active_value)
+    selected = active[0]
+    h_a = mv(model['Hquad'], alpha)
+    affine = model['constant']+dot(tuple(model['r'][i]-model['d'][i] for i in range(N)), alpha)
+    central = affine+dot(alpha, h_a)/2-active_value+model['c']*model['beta']
+    value = (central-model['c']*model['beta']*root['upper'],
+             central-model['c']*model['beta']*root['lower'])
+    gradient = []
+    approximate = []
+    errors = []
+    for i in range(N):
+        baseline = model['r'][i]-model['d'][i]+h_a[i]-model['planes'][selected][0][i]
+        risk_lo, risk_hi = divided_positive(model['beta']*qa[i], root['lower'], root['upper'])
+        interval = (baseline-risk_hi, baseline-risk_lo)
+        middle = (interval[0]+interval[1])/2
+        dyadic = F((middle*SCALE).__floor__(), SCALE)
+        error = max(abs(dyadic-interval[0]), abs(dyadic-interval[1]))
+        gradient.append(interval)
+        approximate.append(dyadic)
+        errors.append(error)
+    error = max(errors)
+    need(error <= model['bounds']['uniform_gradient_error_inf'], 'Uniform gradient error proved by root width')
+    directional_lo, directional_hi = [], []
+    for i in range(N):
+        directional_lo.append((1-alpha[i])*gradient[i][0]
+                              -sum((alpha[j]*gradient[j][1] for j in range(N) if j != i), F(0)))
+        directional_hi.append((1-alpha[i])*gradient[i][1]
+                              -sum((alpha[j]*gradient[j][0] for j in range(N) if j != i), F(0)))
+    return {'alpha': alpha, 'Qa': qa, 'q': q, 'A': root, 'affine_cost_values': values,
+            'active_planes': active, 'selected_plane': selected, 'value': value,
+            'supergradient': tuple(gradient), 'approximate_gradient': tuple(approximate),
+            'gradient_error_inf': error, 'gap': (max(F(0), *directional_lo), max(F(0), *directional_hi))}
+
+
+
+def extra_upper_bounds(model, point):
+    """Exact additional bounds; evaluate/gradient/root/update are unchanged."""
+    mu = model['bounds']['strong_concavity_lower']
+    strong = None
+    if mu > 0:
+        g = point['approximate_gradient']
+        mean = sum(g, F(0))/N
+        projected = tuple(x-mean for x in g)
+        norm_squared = sum((x*x for x in projected), F(0))
+        upper = point['value'][1]+norm_squared/(2*mu)+2*point['gradient_error_inf']
+        strong = {'mu': mu, 'gradient_mean': mean, 'projected_gradient': projected,
+                  'projected_norm_squared': norm_squared,
+                  'value_upper': point['value'][1], 'gradient_error_inf': point['gradient_error_inf'],
+                  'upper': upper}
+    planes = []
+    for j, (a, b) in enumerate(model['planes']):
+        coefficients = tuple(model['r'][i]-model['d'][i]-a[i] for i in range(N))
+        upper = model['constant']-b+max(coefficients)
+        planes.append({'plane': j, 'coefficients': coefficients, 'upper': upper})
+    return {'schema': 'four_modal_allocation.early_bounds.certificates.v1',
+            'strong_tangent': strong, 'cost_planes': tuple(planes)}
+
+
+def project_simplex(y):
+    order = tuple(sorted(range(N), key=lambda i: (-y[i], i)))
+    total = F(0)
+    rho = 0
+    threshold = F(0)
+    for k, i in enumerate(order, 1):
+        total += y[i]
+        theta = (total-1)/k
+        if y[i] > theta:
+            rho, threshold = k, theta
+    need(rho > 0, 'Simplex projection active set exists')
+    point = simplex(tuple(max(F(0), x-threshold) for x in y))
+    return point, {'argument': y, 'order': order, 'rho': rho, 'threshold': threshold}
+
+
+def solve(model, emit, guard):
+    """At most N+2 value enclosures; emit exact records, never mask HOLD."""
+    x = model['initial']
+    best_lower = None
+    best_point = None
+    global_upper = None
+    upper_owner = None
+    lower_owner = None
+    records = 0
+    fw_bound = F(0)
+    used_value_upper = F(0)
+    used_squared_norm = F(0)
+    used_error = F(0)
+    used_alpha = [F(0)]*N
+    projected_eta = None
+    if model['method'] == 'projected_subgradient':
+        m = isqrt(model['max_updates'])
+        magnitude = model['bounds']['gradient_inf']+model['bounds']['uniform_gradient_error_inf']
+        need(magnitude > 0, 'Positive declared step denominator')
+        projected_eta = 1/(2*magnitude*m)
+    distance0_squared = max(1-2*x[i]+dot(x, x) for i in range(N))
+
+    def consider(point, owner, extras):
+        nonlocal best_lower, best_point, global_upper, lower_owner, upper_owner
+        if best_lower is None or point['value'][0] > best_lower:
+            best_lower, best_point, lower_owner = point['value'][0], point['alpha'], owner
+        certificate = extra_upper_bounds(model, point)
+        choices = [('supergradient', point['value'][1]+point['gap'][1])]+extras
+        if certificate['strong_tangent'] is not None:
+            choices.append(('strong_tangent', certificate['strong_tangent']['upper']))
+        choices.extend(('cost_plane_'+str(p['plane']), p['upper']) for p in certificate['cost_planes'])
+        for kind, upper in choices:
+            if global_upper is None or upper < global_upper:
+                global_upper, upper_owner = upper, {'record': owner, 'kind': kind}
+        need(best_lower <= global_upper, 'Feasible lower cannot exceed global conditional upper')
+        return certificate
+
+    for iteration in range(model['max_updates']+1):
+        guard()
+        point = evaluate(model, x)
+        extras = []
+        convergence = None
+        if iteration and model['method'] == 'frank_wolfe':
+            convergence = fw_bound
+            extras.append(('FW_recurrence', point['value'][1]+fw_bound))
+        if iteration and model['method'] == 'projected_subgradient':
+            convergence = (distance0_squared/(2*projected_eta*iteration)
+                           +projected_eta*used_squared_norm/(2*iteration)+2*used_error/iteration)
+            extras.append(('projected_average', used_value_upper/iteration+convergence))
+        certificate = consider(point, records, extras)
+        stop_reason = ('TARGET_GAP' if global_upper-best_lower <= model['target_gap']
+                       else 'MAX_UPDATES' if iteration == model['max_updates'] else None)
+        terminate = stop_reason is not None
+        update = None
+        next_x = None
+        if not terminate:
+            g = point['approximate_gradient']
+            if model['method'] == 'frank_wolfe':
+                chosen = min(range(N), key=lambda i: (-g[i], i))
+                step = F(2, iteration+2)
+                next_x = simplex(tuple((1-step)*x[i]+step*int(i == chosen) for i in range(N)))
+                delta = 2*point['gradient_error_inf']
+                fw_bound = ((1-step)*fw_bound+step*delta
+                            +model['bounds']['FW_curvature']*step*step/2)
+                update = {'kind': 'frank_wolfe', 'vertex': chosen, 'step': step,
+                          'linear_oracle_error_bound': delta, 'next_alpha': next_x,
+                          'next_suboptimality_bound': fw_bound}
+            else:
+                y = tuple(x[i]+projected_eta*g[i] for i in range(N))
+                next_x, projection = project_simplex(y)
+                update = {'kind': 'projected_subgradient', 'step': projected_eta,
+                          'projection': projection, 'next_alpha': next_x}
+                used_value_upper += point['value'][1]
+                used_squared_norm += dot(g, g)
+                used_error += point['gradient_error_inf']
+                for i in range(N):
+                    used_alpha[i] += x[i]
+        emit({'schema': 'four_modal_allocation.early_bounds.point.v1', 'case': model['id'], 'index': records,
+              'kind': 'iterate', 'iteration': iteration, 'point': point,
+              'convergence_bound': convergence, 'update': update,
+              'running_lower': best_lower, 'running_upper': global_upper,
+              'additional_upper_bounds': certificate, 'stop_reason': stop_reason})
+        records += 1
+        if terminate:
+            break
+        x = next_x
+    updates = iteration
+    if projected_eta is not None and updates:
+        guard()
+        average = simplex(tuple(v/updates for v in used_alpha))
+        point = evaluate(model, average)
+        certificate = consider(point, records, [])
+        emit({'schema': 'four_modal_allocation.early_bounds.point.v1', 'case': model['id'], 'index': records,
+              'kind': 'average', 'iteration': None, 'point': point, 'convergence_bound': None,
+              'update': None, 'running_lower': best_lower, 'running_upper': global_upper,
+              'additional_upper_bounds': certificate, 'stop_reason': None})
+        records += 1
+    gap = global_upper-best_lower
+    mu = model['bounds']['strong_concavity_lower']
+    return {'case': model['id'], 'status': 'CONDITIONAL_GAP_CERTIFIED' if gap <= model['target_gap'] else 'BUDGET_HOLD',
+            'best_alpha': best_point, 'feasible_value_lower': best_lower, 'global_conditional_upper': global_upper,
+            'global_conditional_gap_upper': gap, 'target_gap': model['target_gap'],
+            'lower_record': lower_owner, 'upper_record': upper_owner, 'updates': updates, 'records': records,
+            'bounds': model['bounds'], 'principal_minors': model['principal_minors'],
+            'distance_squared_to_unique_optimum_upper': 2*gap/mu if mu > 0 else None,
+            'full_W_global_optimum_claim': False, 'hard_codec_gain_claim': False,
+            'stop_rule': 'original_and_tangent_and_all_cost_planes.v1',
+            'additional_bound_evaluations': {'strong_tangent': records if mu > 0 else 0,
+                                             'cost_planes': records*len(model['planes'])}}
+
+
+def encode(value):
+    if isinstance(value, F):
+        return str(value.numerator)+'/'+str(value.denominator)
+    if isinstance(value, (list, tuple)):
+        return [encode(x) for x in value]
+    if isinstance(value, dict):
+        return {k: encode(v) for k, v in value.items()}
+    return value
+
+
+===== math_source/allocation_run.py {"bytes": 9593, "sha256": "42fe33ea9d72dadefa73c57d1f3c3164cfd8f91741ba7d22385bc8343820f6ca"} =====
+"""One bounded future run of the frozen eight-case allocation reference.
+
+Invocation: python3 -B allocation_run.py --output NEW_DIRECTORY
+No runtime is allocated by this program. A caller must bind this whole source.
+"""
+import argparse
+import hashlib
+import importlib
+import json
+import math
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import time
+
+sys.dont_write_bytecode = True
+SOURCE = Path(__file__).resolve().parent
+START = time.monotonic()
+WORK_END = START+120
+ABSOLUTE_END = START+150
+CLOSING = False
+TRACE_LIMIT = 3*1024*1024
+SMALL_LIMIT = 128*1024
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def begin_close():
+    global CLOSING
+    if not CLOSING:
+        CLOSING = True
+        signal.setitimer(signal.ITIMER_REAL, max(0.001, min(ABSOLUTE_END, time.monotonic()+30)-time.monotonic()))
+
+
+def alarm(unused_signum, unused_frame):
+    if CLOSING:
+        os._exit(124)
+    begin_close()
+    raise TimeoutError('Bounded allocation work period expired')
+
+
+def guard():
+    if time.monotonic() >= WORK_END:
+        begin_close()
+        raise TimeoutError('Cooperative work deadline')
+
+
+def limits():
+    signal.signal(signal.SIGALRM, alarm)
+    signal.signal(signal.SIGXCPU, alarm)
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, ABSOLUTE_END-time.monotonic()))
+    for kind, desired in ((resource.RLIMIT_CPU, (110,140)),
+                          (resource.RLIMIT_AS, (256*1024*1024,256*1024*1024)),
+                          (resource.RLIMIT_FSIZE, (4*1024*1024,4*1024*1024)),
+                          (resource.RLIMIT_NOFILE, (64,64)), (resource.RLIMIT_CORE, (0,0))):
+        before = resource.getrlimit(kind)
+        after = tuple(x if y == resource.RLIM_INFINITY else min(x,y) for x,y in zip(desired,before))
+        resource.setrlimit(kind, after)
+    cpus = sorted(os.sched_getaffinity(0))
+    need(bool(cpus), 'An allowed CPU exists')
+    os.sched_setaffinity(0, {cpus[0]})
+    current_nice = os.getpriority(os.PRIO_PROCESS,0)
+    if current_nice < 15:
+        os.nice(15-current_nice)
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, WORK_END-time.monotonic()))
+
+
+def sync_dir(path):
+    fd = os.open(path, os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def pin_bytes(data):
+    return {'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+
+
+def observed_resources():
+    names = ('RLIMIT_CPU','RLIMIT_AS','RLIMIT_FSIZE','RLIMIT_NOFILE','RLIMIT_CORE')
+    return {'rlimits':{name:list(resource.getrlimit(getattr(resource,name))) for name in names},
+            'affinity':sorted(os.sched_getaffinity(0)), 'nice':os.getpriority(os.PRIO_PROCESS,0)}
+
+
+def read_complete(path, cap):
+    before = path.stat(follow_symlinks=False)
+    need(stat.S_ISREG(before.st_mode) and not path.is_symlink() and before.st_size <= cap, 'Bounded regular source or output')
+    with path.open('rb') as f:
+        data = f.read(cap+1)
+        need(not f.read(1), 'Complete EOF')
+    after = path.stat(follow_symlinks=False)
+    need((before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)
+         == (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns), 'File identity unchanged')
+    need(len(data) == before.st_size <= cap, 'Whole bounded file')
+    return data
+
+
+def source_snapshot():
+    manifest_raw = read_complete(SOURCE/'SOURCE_MANIFEST.json', 128*1024)
+    manifest = json.loads(manifest_raw)
+    expected = set(manifest['files'])|{'SOURCE_MANIFEST.json'}
+    actual = {p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob('*') if p.is_file() or p.is_symlink()}
+    need(actual == expected, 'Entire frozen source namespace')
+    result = {'SOURCE_MANIFEST.json':pin_bytes(manifest_raw)}
+    for name, pin in manifest['files'].items():
+        guard()
+        need(type(name) is str and not name.startswith('/') and '..' not in Path(name).parts, 'Safe source member')
+        data = read_complete(SOURCE/name, 512*1024)
+        need(pin_bytes(data) == pin, 'Exact frozen source member: '+name)
+        result[name] = pin
+    return result
+
+
+def put(path, obj):
+    data = (json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+    need(len(data) <= SMALL_LIMIT, 'Small output cap')
+    with path.open('xb') as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    sync_dir(path.parent)
+    need(read_complete(path, SMALL_LIMIT) == data, 'Durable output exact readback')
+    return pin_bytes(data)
+
+
+def run(output):
+    limits()
+    need(output.is_absolute() and output == output.resolve() and output != SOURCE and SOURCE not in output.parents,
+         'New absolute output directory outside the readonly source tree')
+    output.mkdir(mode=0o700)
+    sync_dir(output.parent)
+    outputs = {}
+    summaries = []
+    error = None
+    success = False
+    resources_before = resource.getrusage(resource.RUSAGE_SELF)
+    try:
+        before = source_snapshot()
+        outputs['SOURCE_BEFORE.json'] = put(output/'SOURCE_BEFORE.json', before)
+        need('allocation_core' not in sys.modules, 'No preloaded mathematical module')
+        core = importlib.import_module('allocation_core')
+        need(Path(core.__file__).resolve() == SOURCE/'allocation_core.py', 'Exact local mathematical module')
+        original = read_complete(SOURCE/'CASES.json', 128*1024)
+        cases = json.loads(original)
+        need(cases['schema'] == 'four_modal_allocation.fixed_cases.v1'
+             and cases['parent_source_manifest'] == core.PARENT_MANIFEST
+             and cases['canonical_u_exact'] == ['1/2']*4
+             and cases['canonical_f64le_words'] == ['000000000000e03f']*4
+             and cases['law_modal_order'] == ['text','audio','image','video']
+             and cases['project_from_law_indices'] == [0,2,1,3]
+             and cases['scientific_actual'] is None and len(cases['cases']) == 8, 'Frozen conditional reference domain')
+        need(len({x['id'] for x in cases['cases']}) == 8, 'Eight distinct cases')
+        for case_index, raw in enumerate(cases['cases']):
+            guard()
+            model = core.load_model(raw)
+            name = 'TRACE_'+format(case_index,'02d')+'.jsonl'
+            written = 0
+            with (output/name).open('xb', buffering=0) as stream:
+                sync_dir(output)
+                def emit(record):
+                    nonlocal written
+                    guard()
+                    data = (json.dumps(core.encode(record),sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+                    need(len(data) <= 65536 and written+len(data) <= TRACE_LIMIT, 'Untruncated bounded trace')
+                    need(stream.write(data) == len(data), 'Complete trace write')
+                    os.fsync(stream.fileno())
+                    written += len(data)
+                summary = core.solve(model, emit, guard)
+            data = read_complete(output/name, TRACE_LIMIT)
+            need(len(data) == written, 'Trace complete readback')
+            outputs[name] = pin_bytes(data)
+            summaries.append(core.encode(summary))
+        after = source_snapshot()
+        need(after == before, 'Entire source unchanged after allocation work')
+        outputs['SOURCE_AFTER.json'] = put(output/'SOURCE_AFTER.json', after)
+        result = {'schema':'four_modal_allocation.early_bounds.result.v1','passed':True,
+                  'source_manifest':before['SOURCE_MANIFEST.json'], 'input':pin_bytes(original),
+                  'cases':summaries,'case_count':8,
+                  'records':sum(x['records'] for x in summaries),
+                  'updates':sum(x['updates'] for x in summaries),
+                  'exact_function_calls_not_performed_by_source_freeze':True,
+                  'full_W_global_optimum_claim':False,'hard_codec_gain_claim':False,
+                  'traces':{name:pin for name,pin in outputs.items() if name.startswith('TRACE_')}}
+        outputs['RESULT.json'] = put(output/'RESULT.json', result)
+        success = True
+    except BaseException as exc:
+        error = type(exc).__name__+': '+str(exc)
+    finally:
+        begin_close()
+        ending = resource.getrusage(resource.RUSAGE_SELF)
+        state = {'schema':'four_modal_allocation.early_bounds.execution.v1','passed':success,'error':error,
+                 'outputs':outputs,'completed_cases':len(summaries),
+                 'elapsed_seconds':time.monotonic()-START,
+                 'cpu_seconds':ending.ru_utime+ending.ru_stime-resources_before.ru_utime-resources_before.ru_stime,
+                 'max_rss_kib':ending.ru_maxrss,'source_only_record_is_not_actual':False,
+                 'observed_resources':observed_resources(),
+                 'limits':{'work_wall':120,'close_wall_max':30,'absolute_wall':150,
+                           'cpu_soft':110,'cpu_hard':140,'AS_bytes':256*1024*1024,
+                           'FSIZE_bytes':4*1024*1024,'NOFILE':64,'one_cpu':True,'nice_min':15},
+                 'hard_close_only_guarantees_already_fsynced_prefix':True}
+        try:
+            put(output/'STATE.json', state)
+        except BaseException as exc:
+            success = False
+            state['preservation_error'] = type(exc).__name__+': '+str(exc)
+        print(json.dumps(state,sort_keys=True,separators=(',',':')),flush=True)
+    return 0 if success else 1
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output',required=True)
+    args = parser.parse_args()
+    raise SystemExit(run(Path(args.output)))
+
+
+===== math_source/check_saved.py {"bytes": 29426, "sha256": "c6e1cfa73a2d11d128768c29660c549ccd7f5c97ed477dba83021cf11332c661"} =====
+"""Independent arithmetic checker of saved allocation records.
+
+No producer import, isqrt, new point evaluation, optimization, or model call.
+Square brackets already saved by the producer are checked using inequalities.
+"""
+import argparse
+from fractions import Fraction as F
+import hashlib
+from itertools import combinations, permutations
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import signal
+import stat
+import time
+
+SOURCE = Path(__file__).resolve().parent
+BITS = 48
+SCALE = 1 << BITS
+CHECKS = 0
+START = time.monotonic()
+CLOSING = False
+WORK_END = START+60
+ABSOLUTE_END = START+75
+PARENT = '39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467'
+
+
+def require(ok, message):
+    global CHECKS
+    CHECKS += 1
+    if not ok:
+        raise ValueError(message)
+
+
+def close():
+    global CLOSING
+    if not CLOSING:
+        CLOSING = True
+        signal.setitimer(signal.ITIMER_REAL, max(.001,min(ABSOLUTE_END,time.monotonic()+15)-time.monotonic()))
+
+
+def alarm(unused_signum, unused_frame):
+    if CLOSING:
+        os._exit(124)
+    close()
+    raise TimeoutError('Independent saved arithmetic deadline')
+
+
+def guard():
+    if time.monotonic() >= WORK_END:
+        close()
+        raise TimeoutError('Saved arithmetic work deadline')
+
+
+def setup():
+    signal.signal(signal.SIGALRM,alarm)
+    signal.signal(signal.SIGXCPU,alarm)
+    signal.setitimer(signal.ITIMER_REAL,max(.001,WORK_END-time.monotonic()))
+    for kind,wanted in ((resource.RLIMIT_CPU,(60,75)),(resource.RLIMIT_AS,(256<<20,256<<20)),
+                        (resource.RLIMIT_FSIZE,(4<<20,4<<20)),(resource.RLIMIT_NOFILE,(64,64)),
+                        (resource.RLIMIT_CORE,(0,0))):
+        old=resource.getrlimit(kind)
+        resource.setrlimit(kind,tuple(w if p==resource.RLIM_INFINITY else min(w,p) for w,p in zip(wanted,old)))
+    cpu=min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    nice=os.getpriority(os.PRIO_PROCESS,0)
+    if nice<15:
+        os.nice(15-nice)
+
+
+def rat(s):
+    require(type(s) is str and len(s)<=4096 and re.fullmatch(r'-?(0|[1-9][0-9]*)/[1-9][0-9]*',s),
+            'Canonical saved rational')
+    n,d=s.split('/')
+    v=F(int(n),int(d))
+    require(s==str(v.numerator)+'/'+str(v.denominator), 'Reduced saved rational')
+    return v
+
+
+def decode(x):
+    if type(x) is str and '/' in x and re.fullmatch(r'-?[0-9]+/[0-9]+',x):
+        return rat(x)
+    if type(x) is list:
+        return [decode(v) for v in x]
+    if type(x) is dict:
+        return {k:decode(v) for k,v in x.items()}
+    return x
+
+
+def encode(x):
+    if isinstance(x,F):
+        return str(x.numerator)+'/'+str(x.denominator)
+    if isinstance(x,(tuple,list)):
+        return [encode(v) for v in x]
+    if type(x) is dict:
+        return {k:encode(v) for k,v in x.items()}
+    return x
+
+
+def same(actual, expected):
+    if isinstance(expected,F):
+        return isinstance(actual,F) and actual==expected
+    if type(expected) is dict:
+        return type(actual) is dict and set(actual)==set(expected) and all(same(actual[k],v) for k,v in expected.items())
+    if type(expected) in (list,tuple):
+        return type(actual) in (list,tuple) and len(actual)==len(expected) and all(same(a,b) for a,b in zip(actual,expected))
+    return type(actual) is type(expected) and actual==expected
+
+
+def rational_vector(value, size):
+    require(type(value) is list and len(value)==size and all(isinstance(x,F) for x in value),
+            'Exact rational numeric field; bool/int/float rejected')
+
+
+def total(x,y):
+    return sum((a*b for a,b in zip(x,y)),F(0))
+
+
+def product(a,x):
+    return [total(row,x) for row in a]
+
+
+def det_permutation(a):
+    result=F(0)
+    for p in permutations(range(len(a))):
+        term=F(1)
+        inversions=sum(p[i]>p[j] for i in range(len(p)) for j in range(i+1,len(p)))
+        for i,j in enumerate(p):
+            term*=a[i][j]
+        result+=(-term if inversions%2 else term)
+    return result
+
+
+def minors(a):
+    require(len(a)==4 and all(len(row)==4 for row in a)
+            and all(a[i][j]==a[j][i] for i in range(4) for j in range(4)), 'Symmetric 4 by 4 matrix')
+    out=[]
+    for n in range(1,5):
+        for ix in combinations(range(4),n):
+            d=det_permutation([[a[i][j] for j in ix] for i in ix])
+            require(d>=0,'Nonnegative principal minor')
+            out.append({'indices':list(ix),'determinant':d})
+    return out
+
+
+def sqrt_saved(record,radicand):
+    require(set(record)=={'radicand','bits','floor','lower','upper'} and isinstance(record['radicand'],F)
+            and isinstance(record['lower'],F) and isinstance(record['upper'],F) and record['radicand']==radicand
+            and type(record['bits']) is int and record['bits']==BITS and radicand>=1, 'Exact root fields and radicand')
+    word=record['floor']
+    require(type(word) is str and re.fullmatch(r'0|[1-9][0-9]*',word) and len(word)<=2048,'Root floor integer')
+    n=int(word)
+    scaled=radicand*SCALE*SCALE
+    require(n*n<=scaled<(n+1)*(n+1),'Saved adjacent squares enclose the exact radicand')
+    upper=n if n*n==scaled else n+1
+    require(record['lower']==F(n,SCALE) and record['upper']==F(upper,SCALE),'Exact dyadic square interval')
+    return record['lower'],record['upper']
+
+
+def simplex(x):
+    require(type(x) is list and len(x)==4 and all(isinstance(v,F) for v in x)
+            and min(x)>=0 and sum(x,F(0))==1,'Exact saved feasible alpha')
+
+
+def row_bound(a):
+    return max(sum((abs(v) for v in row),F(0)) for row in a)
+
+
+def model(raw,summary):
+    d=decode(raw)
+    require(d['c']>0 and d['beta']>=0 and d['target_gap']>0,'Conditional coefficient assumptions')
+    require(type(d['max_updates']) is int and 1<=d['max_updates']<=128,'Finite update cap')
+    require(d['method'] in ('frank_wolfe','projected_subgradient'),'Declared method')
+    require(1<=len(d['planes'])<=5 and all(set(p)=={'a','b'} and len(p['a'])==4 for p in d['planes']), 'Convex max-affine cost')
+    if d['method']=='frank_wolfe':
+        require(len(d['planes'])==1,'Smooth FW only')
+    else:
+        require(any(k*k==d['max_updates'] for k in range(1,12)),'Square projected step count')
+    simplex(d['initial'])
+    corr=[[F(1) if i==j else (F(-1,2) if {i,j}=={0,1} else F(-1,16))/4 for j in range(4)] for i in range(4)]
+    d['Q']=[[d['s'][i]*corr[i][j]*d['s'][j] for j in range(4)] for i in range(4)]
+    d['Hquad']=[[d['B'][i][j]-d['C'][i][j] for j in range(4)] for i in range(4)]
+    principal={'minus_B':minors([[-x for x in row] for row in d['B']]),
+               'cost_C':minors(d['C']),'Q':minors(d['Q'])}
+    require(same(summary['principal_minors'],principal),'All producer PSD witnesses match independent determinants')
+    qbound=row_bound(d['Q'])
+    gradient=max(abs(d['r'][i]-d['d'][i]) for i in range(4))+row_bound(d['Hquad'])
+    gradient+=max(abs(x) for p in d['planes'] for x in p['a'])+d['beta']*qbound
+    expected_error=(1+d['beta']*qbound)/SCALE
+    smooth=row_bound(d['Hquad'])+d['beta']*qbound
+    amax=summary['bounds']['Amax']
+    unused,amax_upper=sqrt_saved(amax,1+max(d['Q'][i][i] for i in range(4))/d['c'])
+    nonzero=[x*x for x in d['s'] if x]
+    tq=(F(27,32)*min(nonzero) if len(nonzero)==4 else
+        F(27,128)*min(nonzero) if len(nonzero)==3 else F(0))
+    cost_lower=max(F(0),min(-d['Hquad'][i][i]-sum((abs(d['Hquad'][i][j]) for j in range(4) if j!=i),F(0)) for i in range(4)))
+    bounds={'gradient_inf':gradient,'uniform_gradient_error_inf':expected_error,
+            'smooth_L':smooth,'FW_curvature':2*smooth,'Amax':amax,
+            'risk_tangent_Q_lower':tq,'strong_concavity_lower':cost_lower+d['beta']*tq/amax_upper**3}
+    require(same(summary['bounds'],bounds),'All global smoothness/error/strong-concavity bounds')
+    d['bounds']=bounds
+    return d
+
+
+def point_relations(m,p):
+    require(set(p)=={'alpha','Qa','q','A','affine_cost_values','active_planes','selected_plane','value',
+                    'supergradient','approximate_gradient','gradient_error_inf','gap'},'Complete saved point schema')
+    a=p['alpha'];simplex(a)
+    for key,size in (('Qa',4),('affine_cost_values',len(m['planes'])),('value',2),
+                     ('approximate_gradient',4),('gap',2)):
+        rational_vector(p[key],size)
+    require(isinstance(p['q'],F) and isinstance(p['gradient_error_inf'],F)
+            and type(p['supergradient']) is list and len(p['supergradient'])==4,'Exact scalar/gradient field types')
+    for interval in p['supergradient']:
+        rational_vector(interval,2)
+    require(type(p['active_planes']) is list and all(type(i) is int for i in p['active_planes']), 'Exact active indices')
+    qa=product(m['Q'],a);q=total(a,qa)
+    require(p['Qa']==qa and p['q']==q,'Actual same-alpha quadratic risk')
+    lo,hi=sqrt_saved(p['A'],1+q/m['c'])
+    affine_values=[total(x['a'],a)+x['b'] for x in m['planes']]
+    active=[i for i,x in enumerate(affine_values) if x==max(affine_values)]
+    require(p['affine_cost_values']==affine_values and p['active_planes']==active
+            and type(p['selected_plane']) is int and p['selected_plane']==active[0],'Exact active convex cost branch')
+    h=product(m['Hquad'],a)
+    central=m['constant']+total([m['r'][i]-m['d'][i] for i in range(4)],a)+total(a,h)/2-max(affine_values)+m['c']*m['beta']
+    require(p['value']==[central-m['c']*m['beta']*hi,central-m['c']*m['beta']*lo],'Signed objective enclosure')
+    intervals=[];approximations=[];errors=[]
+    for i in range(4):
+        z=m['beta']*qa[i]
+        quotients=[z/lo,z/hi]
+        center=m['r'][i]-m['d'][i]+h[i]-m['planes'][active[0]]['a'][i]
+        pair=[center-max(quotients),center-min(quotients)]
+        t=(pair[0]+pair[1])*SCALE/2
+        dyad=F(t.numerator//t.denominator,SCALE)
+        intervals.append(pair);approximations.append(dyad)
+        errors.append(max(abs(dyad-pair[0]),abs(dyad-pair[1])))
+    e=max(errors)
+    require(p['supergradient']==intervals and p['approximate_gradient']==approximations
+            and p['gradient_error_inf']==e<=m['bounds']['uniform_gradient_error_inf'],'Complete signed gradient and dyadic error')
+    dlo=[];dhi=[]
+    for i in range(4):
+        dlo.append((1-a[i])*intervals[i][0]-sum((a[j]*intervals[j][1] for j in range(4) if i!=j),F(0)))
+        dhi.append((1-a[i])*intervals[i][1]-sum((a[j]*intervals[j][0] for j in range(4) if i!=j),F(0)))
+    require(p['gap']==[max(F(0),*dlo),max(F(0),*dhi)],'Global simplex supergradient gap interval')
+
+
+
+def additional_bound_relations(m, p, certificate):
+    """Independent pairwise norm identity and plane inequalities; no new point."""
+    require(type(certificate) is dict and set(certificate) == {'schema','strong_tangent','cost_planes'}
+            and certificate['schema'] == 'four_modal_allocation.early_bounds.certificates.v1',
+            'Complete additional-bound schema')
+    output = []
+    mu = m['bounds']['strong_concavity_lower']
+    z = certificate['strong_tangent']
+    if mu == 0:
+        require(z is None, 'No division or invented strong-concavity bound when mu is zero')
+    else:
+        require(mu > 0 and type(z) is dict and set(z) ==
+                {'mu','gradient_mean','projected_gradient','projected_norm_squared',
+                 'value_upper','gradient_error_inf','upper'}, 'Positive global curvature certificate')
+        g = p['approximate_gradient']
+        mean = total(g, [F(1,4)]*4)
+        projected = [x-mean for x in g]
+        # sum_i (g_i-mean)^2 = (1/4) sum_{i<j}(g_i-g_j)^2.
+        # This path is independent of the producer's sum of centered squares.
+        norm = sum(((g[i]-g[j])**2 for i in range(4) for j in range(i+1,4)), F(0))/4
+        rational_vector(z['projected_gradient'],4)
+        expected_upper = p['value'][1]+norm/(2*mu)+2*p['gradient_error_inf']
+        require(same(z, {'mu':mu,'gradient_mean':mean,'projected_gradient':projected,
+                        'projected_norm_squared':norm,'value_upper':p['value'][1],
+                        'gradient_error_inf':p['gradient_error_inf'],'upper':expected_upper})
+                and sum(projected,F(0)) == 0 and norm >= 0,
+                'Exact tangent projection, independent pairwise norm, and 2e correction')
+        output.append(('strong_tangent',expected_upper))
+    planes = certificate['cost_planes']
+    require(type(planes) is list and len(planes) == len(m['planes']),
+            'Every original cost plane has a saved global upper')
+    for j, (saved, original) in enumerate(zip(planes,m['planes'])):
+        require(type(saved) is dict and set(saved) == {'plane','coefficients','upper'}
+                and type(saved['plane']) is int and saved['plane'] == j,
+                'Original complete plane index; no added/deleted plane')
+        rational_vector(saved['coefficients'],4)
+        require(saved['coefficients'] ==
+                [m['r'][i]-m['d'][i]-original['a'][i] for i in range(4)]
+                and isinstance(saved['upper'],F), 'Exact original plane operands')
+        vertex_values = [m['constant']-original['b']+v for v in saved['coefficients']]
+        require(all(saved['upper'] >= x for x in vertex_values)
+                and any(saved['upper'] == x for x in vertex_values),
+                'Smallest plane bound dominates all four original vertices with equality at one')
+        output.append(('cost_plane_'+str(j),saved['upper']))
+    return output
+
+
+def verify_case(raw,summary,records):
+    m=model(raw,summary)
+    require(1<=len(records)<=m['max_updates']+2,'Finite full saved trace')
+    x=m['initial'];best=None;best_alpha=None;lower_owner=None;upper=None;upper_owner=None
+    radius=F(0);used_value=F(0);used_norm=F(0);used_error=F(0);sum_alpha=[F(0)]*4
+    eta=None
+    if m['method']=='projected_subgradient':
+        sq=next(k for k in range(1,12) if k*k==m['max_updates'])
+        eta=1/(2*(m['bounds']['gradient_inf']+m['bounds']['uniform_gradient_error_inf'])*sq)
+    d0=max(1-2*x[i]+total(x,x) for i in range(4))
+    ended=False;updates=None;average_seen=False
+    for index,rec in enumerate(records):
+        guard()
+        require(set(rec)=={'schema','case','index','kind','iteration','point','convergence_bound','update','running_lower','running_upper','additional_upper_bounds','stop_reason'}
+                and rec['schema']=='four_modal_allocation.early_bounds.point.v1' and rec['case']==m['id']
+                and type(rec['index']) is int and rec['index']==index,'Contiguous complete record schema')
+        p=rec['point'];point_relations(m,p)
+        additions=additional_bound_relations(m,p,rec['additional_upper_bounds'])
+        require(isinstance(rec['running_lower'],F) and isinstance(rec['running_upper'],F)
+                and (rec['convergence_bound'] is None or isinstance(rec['convergence_bound'],F)),
+                'Exact running-bound types')
+        if rec['kind']=='average':
+            require(ended and eta is not None and updates and not average_seen and index==len(records)-1,
+                    'Exactly one final projected average')
+            require(p['alpha']==[v/updates for v in sum_alpha] and rec['iteration'] is None
+                    and rec['update'] is None and rec['convergence_bound'] is None
+                    and rec['stop_reason'] is None,'True average of used points')
+            extras=[];average_seen=True
+        else:
+            require(not ended and rec['kind']=='iterate' and type(rec['iteration']) is int
+                    and rec['iteration']==index and p['alpha']==x,'Unbroken actual iterate chain')
+            t=index;extras=[];expected_convergence=None
+            if t and eta is None:
+                expected_convergence=radius;extras=[('FW_recurrence',p['value'][1]+radius)]
+            if t and eta is not None:
+                expected_convergence=d0/(2*eta*t)+eta*used_norm/(2*t)+2*used_error/t
+                extras=[('projected_average',used_value/t+expected_convergence)]
+            require(rec['convergence_bound']==expected_convergence,'Exact saved convergence bound')
+        if best is None or p['value'][0]>best:
+            best,best_alpha,lower_owner=p['value'][0],p['alpha'],index
+        for kind,candidate in [('supergradient',p['value'][1]+p['gap'][1])]+extras+additions:
+            if upper is None or candidate<upper:
+                upper,upper_owner=candidate,{'record':index,'kind':kind}
+        require(rec['running_lower']==best and rec['running_upper']==upper and best<=upper,'All global upper/lower choices')
+        if rec['kind']=='average':
+            continue
+        reason=('TARGET_GAP' if upper-best<=m['target_gap']
+                else 'MAX_UPDATES' if t==m['max_updates'] else None)
+        require(rec['stop_reason']==reason,'Earliest exact target-or-budget stopping rule')
+        terminate=reason is not None
+        update=rec['update']
+        if terminate:
+            require(update is None,'No unreported update after termination')
+            ended=True;updates=t
+            continue
+        require(type(update) is dict,'Actual next-step record present')
+        g=p['approximate_gradient']
+        if eta is None:
+            chosen=min(range(4),key=lambda i:(-g[i],i));step=F(2,t+2);delta=2*p['gradient_error_inf']
+            x=[(1-step)*p['alpha'][i]+step*int(i==chosen) for i in range(4)]
+            radius=(1-step)*radius+step*delta+m['bounds']['FW_curvature']*step*step/2
+            require(same(update,{'kind':'frank_wolfe','vertex':chosen,'step':step,'linear_oracle_error_bound':delta,
+                                 'next_alpha':x,'next_suboptimality_bound':radius}),'FW exact same-gradient vertex and recurrence')
+        else:
+            require(set(update)=={'kind','step','projection','next_alpha'} and update['kind']=='projected_subgradient'
+                    and isinstance(update['step'],F) and update['step']==eta,'Fixed projected step')
+            proj=update['projection'];y=[p['alpha'][i]+eta*g[i] for i in range(4)];x=update['next_alpha'];simplex(x)
+            require(set(proj)=={'argument','order','rho','threshold'} and proj['argument']==y
+                    and proj['order']==sorted(range(4),key=lambda i:(-y[i],i)),'Projection argument and sorted indices')
+            theta=proj['threshold'];positive=[i for i in range(4) if x[i]>0]
+            rational_vector(proj['argument'],4)
+            require(isinstance(theta,F) and type(proj['order']) is list
+                    and all(type(v) is int for v in proj['order']), 'Exact projection witness types')
+            require(type(proj['rho']) is int and proj['rho']==len(positive)>0
+                    and all((y[i]-x[i]==theta if x[i]>0 else y[i]<=theta) for i in range(4))
+                    and theta==(sum((y[i] for i in positive),F(0))-1)/len(positive),'Exact unique Euclidean projection KKT')
+            used_value+=p['value'][1];used_norm+=total(g,g);used_error+=p['gradient_error_inf']
+            sum_alpha=[sum_alpha[i]+p['alpha'][i] for i in range(4)]
+    require(ended and (average_seen if eta is not None and updates else not average_seen),'Complete termination and average coverage')
+    gap=upper-best;mu=m['bounds']['strong_concavity_lower']
+    expected={'case':m['id'],'status':'CONDITIONAL_GAP_CERTIFIED' if gap<=m['target_gap'] else 'BUDGET_HOLD',
+              'best_alpha':best_alpha,'feasible_value_lower':best,'global_conditional_upper':upper,
+              'global_conditional_gap_upper':gap,'target_gap':m['target_gap'],'lower_record':lower_owner,
+              'upper_record':upper_owner,'updates':updates,'records':len(records),'bounds':summary['bounds'],
+              'principal_minors':summary['principal_minors'],
+              'distance_squared_to_unique_optimum_upper':2*gap/mu if mu>0 else None,
+              'full_W_global_optimum_claim':False,'hard_codec_gain_claim':False,
+              'stop_rule':'original_and_tangent_and_all_cost_planes.v1',
+              'additional_bound_evaluations':{'strong_tangent':len(records) if mu>0 else 0,
+                                             'cost_planes':len(records)*len(m['planes'])}}
+    require(same(summary,expected),'Entire same-objective summary, including HOLD')
+    return {'case':m['id'],'status':summary['status'],'gap_upper':gap,'records':len(records),'updates':updates}
+
+
+def pin(data):
+    return {'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+
+
+def read(path,cap):
+    before=path.stat(follow_symlinks=False)
+    require(stat.S_ISREG(before.st_mode) and not path.is_symlink() and before.st_size<=cap,'Bounded readonly regular original')
+    with path.open('rb') as f:
+        b=f.read(cap+1);require(not f.read(1),'Full original EOF')
+    after=path.stat(follow_symlinks=False)
+    token=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+    require(token(before)==token(after) and len(b)==before.st_size,'Read identity unchanged; atime excluded')
+    return b
+
+
+def source_pins():
+    raw=read(SOURCE/'SOURCE_MANIFEST.json',128<<10);m=json.loads(raw)
+    actual={p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob('*') if p.is_file() or p.is_symlink()}
+    require(actual==set(m['files'])|{'SOURCE_MANIFEST.json'},'Independent complete source namespace')
+    out={'SOURCE_MANIFEST.json':pin(raw)}
+    for name,expected in m['files'].items():
+        guard();require(not Path(name).is_absolute() and '..' not in Path(name).parts,'Safe frozen source member')
+        p=pin(read(SOURCE/name,512<<10));require(p==expected,'Full source pin '+name);out[name]=p
+    return out
+
+
+def directory_token(p):
+    s=p.stat(follow_symlinks=False)
+    require(stat.S_ISDIR(s.st_mode) and not p.is_symlink(),'Actual input directory')
+    return (s.st_dev,s.st_ino,s.st_mode,s.st_mtime_ns,s.st_ctime_ns)
+
+
+def resource_record():
+    names=('RLIMIT_CPU','RLIMIT_AS','RLIMIT_FSIZE','RLIMIT_NOFILE','RLIMIT_CORE')
+    return {'rlimits':{name:list(resource.getrlimit(getattr(resource,name))) for name in names},
+            'affinity':sorted(os.sched_getaffinity(0)),'nice':os.getpriority(os.PRIO_PROCESS,0)}
+
+
+def check_producer_resources(observed):
+    caps={'RLIMIT_CPU':[110,140],'RLIMIT_AS':[256<<20,256<<20],
+          'RLIMIT_FSIZE':[4<<20,4<<20],'RLIMIT_NOFILE':[64,64],'RLIMIT_CORE':[0,0]}
+    require(set(observed)=={'rlimits','affinity','nice'} and set(observed['rlimits'])==set(caps),
+            'Complete observed resource fields')
+    for name,cap in caps.items():
+        pair=observed['rlimits'][name]
+        require(type(pair) is list and len(pair)==2 and all(type(x) is int for x in pair)
+                and 0<=pair[0]<=pair[1] and all(x<=y for x,y in zip(pair,cap)), 'Actual limit no larger than contract: '+name)
+    require(type(observed['affinity']) is list and len(observed['affinity'])==1
+            and type(observed['affinity'][0]) is int and observed['affinity'][0]>=0
+            and type(observed['nice']) is int and observed['nice']>=15, 'Observed one allowed CPU and lowered priority')
+
+
+def put(path,obj):
+    b=(json.dumps(encode(obj),sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+    require(len(b)<=128<<10,'Small saved report')
+    with path.open('xb') as f:
+        f.write(b);f.flush();os.fsync(f.fileno())
+    fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+    require(read(path,128<<10)==b,'Saved report exact durable readback')
+    return pin(b)
+
+
+def run(originals,output):
+    setup()
+    require(originals.is_absolute() and output.is_absolute() and originals==originals.resolve()
+            and output==output.resolve() and originals!=output
+            and originals not in output.parents and SOURCE not in output.parents and SOURCE!=output,
+            'Independent new output outside readonly original/source trees')
+    output.mkdir(mode=0o700)
+    parent_fd=os.open(output.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:os.fsync(parent_fd)
+    finally:os.close(parent_fd)
+    success=False;error=None;verified=[];original_pins={};result_pin=None
+    try:
+        original_dir_token=directory_token(originals);source_before=source_pins()
+        expected={'SOURCE_BEFORE.json','SOURCE_AFTER.json','RESULT.json','STATE.json'}|{'TRACE_'+format(i,'02d')+'.jsonl' for i in range(8)}
+        require({p.name for p in originals.iterdir()}==expected,'Complete twelve originals, no missing/extra file')
+        state_raw=read(originals/'STATE.json',128<<10);state=json.loads(state_raw);original_pins['STATE.json']=pin(state_raw)
+        require(state['schema']=='four_modal_allocation.early_bounds.execution.v1' and state['passed'] is True
+                and state['error'] is None and state['completed_cases']==8 and 'preservation_error' not in state,
+                'Actual complete producer success, not a failure prefix')
+        check_producer_resources(state['observed_resources'])
+        require(set(state['outputs'])==expected-{'STATE.json'},'Execution state binds every prior original')
+        saved={}
+        for name in sorted(expected-{'STATE.json'}):
+            guard();b=read(originals/name,(3<<20) if name.startswith('TRACE_') else (128<<10))
+            require(pin(b)==state['outputs'][name],'Actual whole output pin '+name)
+            original_pins[name]=pin(b)
+            if not name.startswith('TRACE_'):saved[name]=json.loads(b)
+        require(saved['SOURCE_BEFORE.json']==saved['SOURCE_AFTER.json']==source_before,'Entire producer source before/after equals this frozen source')
+        raw_input=read(SOURCE/'CASES.json',128<<10);inputs=json.loads(raw_input)
+        require(inputs['schema']=='four_modal_allocation.fixed_cases.v1' and inputs['parent_source_manifest']==PARENT
+                and inputs['canonical_u_exact']==['1/2']*4 and inputs['canonical_f64le_words']==['000000000000e03f']*4
+                and inputs['law_modal_order']==['text','audio','image','video']
+                and inputs['project_from_law_indices']==[0,2,1,3] and inputs['scientific_actual'] is None,
+                'Exact canonical law/ordering and frozen input')
+        result=decode(saved['RESULT.json'])
+        require(set(result)=={'schema','passed','source_manifest','input','cases','case_count','records','updates',
+                             'exact_function_calls_not_performed_by_source_freeze','full_W_global_optimum_claim',
+                             'hard_codec_gain_claim','traces'} and result['schema']=='four_modal_allocation.early_bounds.result.v1'
+                and result['passed'] is True and result['case_count']==8 and len(result['cases'])==len(inputs['cases'])==8,
+                'Complete original result schema')
+        require(result['source_manifest']==source_before['SOURCE_MANIFEST.json'] and result['input']==pin(raw_input)
+                and result['full_W_global_optimum_claim'] is False and result['hard_codec_gain_claim'] is False
+                and result['exact_function_calls_not_performed_by_source_freeze'] is True,'Source/input and limited claims')
+        require(set(result['traces'])=={'TRACE_'+format(i,'02d')+'.jsonl' for i in range(8)},'All eight traces')
+        for i,(raw,summary) in enumerate(zip(inputs['cases'],result['cases'])):
+            guard();name='TRACE_'+format(i,'02d')+'.jsonl';b=read(originals/name,3<<20)
+            require(pin(b)==original_pins[name]==result['traces'][name] and b.endswith(b'\n'),'Exact untruncated trace')
+            lines=b.splitlines();require(1<=len(lines)<=130 and all(1<=len(line)<=65536 for line in lines),'Bounded complete trace lines')
+            records=[decode(json.loads(line)) for line in lines]
+            verified.append(verify_case(raw,summary,records))
+        require(result['records']==sum(x['records'] for x in verified)<=969
+                and result['updates']==sum(x['updates'] for x in verified)<=960,'Exact frozen-case cumulative work counts')
+        require(source_pins()==source_before and directory_token(originals)==original_dir_token,'Source and original directory identity unchanged')
+        for name,expected_pin in original_pins.items():
+            guard();require(pin(read(originals/name,(3<<20) if name.startswith('TRACE_') else (128<<10)))==expected_pin,
+                            'Every original unchanged after full check')
+        success=True
+    except BaseException as exc:
+        error=type(exc).__name__+': '+str(exc)
+    finally:
+        close()
+        report={'schema':'four_modal_allocation.early_bounds.saved_reader.v1','passed':success,'error':error,
+                'checks':CHECKS,'cases':verified,'original_pins':original_pins,
+                'observed_reader_resources':resource_record(),
+                'elapsed_seconds':time.monotonic()-START,'producer_imports':0,'new_solver_points':0,
+                'new_sqrt_searches':0,'physical_model_kernel_codec_calls':0,
+                'runtime_normal_owned_lifecycle_root_admission':None}
+        try:result_pin=put(output/'RESULT.json',report)
+        except BaseException as exc:
+            success=False;report['preservation_error']=type(exc).__name__+': '+str(exc)
+        print(json.dumps({'passed':success,'RESULT':result_pin,'error':report.get('error'),
+                          'preservation_error':report.get('preservation_error')},sort_keys=True),flush=True)
+    return 0 if success else 1
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--originals',required=True)
+    parser.add_argument('--output',required=True)
+    args=parser.parse_args()
+    raise SystemExit(run(Path(args.originals),Path(args.output)))
+
+
+===== math_source/THEORY_ZH.md {"bytes": 7738, "sha256": "507fd435ad137c9ec3226bb1e79ba8309d682c62d2d5c7f1629ac6af792af6d3"} =====
+# 在原 allocation 轨迹上更早合法停止
+
+## 1. 版本、目标与不变部分
+
+数学父本为 four_modal_allocation_solver_v1，完整 SOURCE_MANIFEST 的 SHA256 是
+3dd6aca0d67a10204e8ee3c2dc7c5b2b218785dd0325964cdcb93a8b622909cf。
+本包保留其全部 16 件原字；原八个案例、顺序、起点、可行域、目标值、48 位根区间、梯度取整、更新规则及最大资源预算都不变。
+新增之处是每次已有点计算后，保存两个全局上界族，并将其加入原全局上界的最小值，再判断是否停止。
+本包没有运行求解器或 saved checker；后续是否减少步数、CPU、墙钟或归档字节都必须由新实际回答。
+旧 333 个点可被事后界收紧，并不构成本包的新实际结果。
+
+固定目标仍是原四维单纯形上的条件目标
+\[
+ H(\alpha)=k+(r-d)^\top\alpha+
+ \tfrac12\alpha^\top(B-C)\alpha
+ -\max_j(a_j^\top\alpha+b_j)
+ +c\beta(1-\sqrt{1+\alpha^\top Q\alpha/c}).
+\]
+这里 \(\alpha\ge0,\ \mathbf1^\top\alpha=1,\ -B,C,Q\succeq0,\ c>0,\beta\ge0\)。
+父本逐模型核全部主子式、输入有理数及切空间曲率下界；新上界仅在这些同一原门通过后使用。
+这不是共享 W、硬 codec 或 NDU 总目标的全局优化结论。
+
+## 2. 有误差超梯度下的切空间强凹上界
+
+令 \(x\) 为当前已有可行点，\([l,u]\) 包围 \(H(x)\)。
+令 \(g\) 是父本选定活动费用平面对应的真实超梯度；原区间保证
+\(\|g-\widehat g\|_\infty\le e\)。
+设父本给出的 \(\mu>0\) 是整个单纯形上相对于欧氏范数的强凹下界。定义
+\[
+ Pz=z-\frac{\mathbf1^\top z}{4}\mathbf1,\qquad
+ B_{\rm tan}=u+\frac{\|P\widehat g\|_2^2}{2\mu}+2e.
+\]
+则 \(H^\star\le B_{\rm tan}\)。
+
+证明：任取可行 \(y\)，令 \(d=y-x\)，则 \(\mathbf1^\top d=0\) 且
+\(\|d\|_1\le2\)。强凹超梯度不等式给出
+\[
+ H(y)\le H(x)+g^\top d-\frac{\mu}{2}\|d\|_2^2
+ \le u+(P\widehat g)^\top d-\frac{\mu}{2}\|d\|_2^2+2e.
+\]
+完成平方，最后两项中的二次表达式不超过
+\(\|P\widehat g\|_2^2/(2\mu)\)，即得结论。
+证明没有假定 \(x\) 在相对内部，也没有假定当前梯度为零。
+原 max-affine 费用非光滑时，其任一原活动平面产生合法超梯度，故同一证明适用；
+本固定非光滑案例的 \(\mu=0\)，实现明确保存 null 并跳过除法。
+不能因为 \(\mu=0\) 推断最优点不唯一；这里只是不使用这个证书。
+
+producer 以中心化后四平方求和计算范数。独立 checker 使用
+\[
+ \|P\widehat g\|_2^2=\frac14\sum_{i<j}(\widehat g_i-\widehat g_j)^2
+\]
+重核，另核中心化向量、均值、零和、\(\mu,u,e\) 与原点记录的完整相等。
+新代码不重新调用 sqrt，也不生成另一点或梯度。
+
+## 3. 全部原费用平面的结构上界
+
+对原输入中的每一个费用平面 \(j\)，令
+\[
+ B_j=k-b_j+\max_{i=0,\ldots,3}(r_i-d_i-a_{ji}).
+\]
+有 \(H^\star\le B_j\)，无论该平面在当前点是否活动。
+
+证明：\(\max_\ell(a_\ell^\top\alpha+b_\ell)\ge a_j^\top\alpha+b_j\)。
+由于 \(-B,C,Q\succeq0\)，二次项非正，且 \(c\beta(1-\sqrt{1+\alpha^\top Q\alpha/c})\le0\)。
+于是
+\[
+ H(\alpha)\le k-b_j+(r-d-a_j)^\top\alpha
+ \le k-b_j+\max_i(r_i-d_i-a_{ji}).
+\]
+因此必须读取所有原费用平面而不能只选择有利的一项作为新模型。
+实现逐项保存原索引、四系数和上界。checker 独立验证四个顶点值均不超过保存上界，
+并至少一处相等，从而核验这是同一四系数的最小顶点上界。
+全部平面顺序不变；没有增加或删除费用平面。
+
+## 4. 停止、轨迹及平均点
+
+已有可行下界仍由所有已计算点的 value.lower 取最大，并保留原首次严格改善的 owner。
+全局上界从历史上界、原超梯度界、原 FW 递推或投影平均界、当前切空间界和所有费用平面界取最小。
+遍历次序为原次序在前，然后切空间界，再原平面索引顺序；仅严格小于才替换上界 owner。
+所有候选本来都是同一目标的全局上界，取最小仍合法。
+若可行下界大于该最小上界，则 FAIL，不能修剪或修改某一界使它看似通过。
+
+每个 iterate 在任何新更新之前判断：
+
+1. 若 upper-lower <= 原 target_gap，记录 TARGET_GAP，终止更新。
+2. 否则若 iteration 等于原 max_updates，记录 MAX_UPDATES，保留 BUDGET_HOLD。
+3. 否则记录 stop_reason=null，并执行原更新分支。
+
+在新停止之前，原 alpha、根区间、活动平面、梯度、择顶点、步长、投影和递推逐项不变。
+按归纳，所有 iterate 是父算法无限制运行至同一步数时的相同前缀；
+新的合法上界只可能使更新更早结束，不改变此前的更新。
+这不是实际 CPU/墙时更低的证明，因为额外证书与保存有成本。
+
+投影案例仍用由原最大预算决定的固定步长。若已完成至少一次更新，仍按父规则计算且只计算一个
+最终平均点，平均的是实际用于更新的那些点。新提前停止可能改变平均的前缀长度，故最终平均点不必
+是旧实际中的同一平均点；其构造规则未变。该平均点也计算新证书，但 stop_reason=null，
+不再发起更新。若更新次数为零，则不制造平均点。
+
+## 5. 独立保存验证
+
+新 saved checker 保留原主子式排列展开、根相邻平方、原目标区间、超梯度区间、取整误差、
+全部 alpha、FW 与投影 KKT、历史上/下界及最后汇总核验。
+新增核验逐记录检查完整证书字段、所有来源操作数、最小上界及其首次 owner、
+最早合法停止理由和终止后无更新；投影平均的完整性仍逐项检查。
+它不导入 producer 或 core，不调用 isqrt，不评估新 alpha，不搜索新最优点。
+它验证保存的有理关系；全局数学含义仍以本证明及父本 PSD/曲率证明为条件。
+
+所有新增值均为 Fraction 的约分有理数；序列化后 reader 只接纳原 canonical rational 形式。
+JSON tuple/list 边界沿原递归 same 实现处理，数学类型仍需 Fraction，bool/int/float 不能替代有理数。
+新 point/result/execution/reader schema 有独立 early_bounds 标识，旧档不能伪装为新运行。
+
+## 6. 有限工作与失败边界
+
+原 7 个 FW 案例每个最多 129 点，投影案例最多 65 个 iterate 加 1 个平均点，总计 969 点、
+960 次更新、977 次风险根区间，以及原两次整数预算 isqrt。全部都只是上界，不是本包实测数。
+本固定案例中，切空间证书最多 4*129=516 次；原平面证书最多
+7*129+5*66=1233 次。每个强凹证书 producer 用四次平方，reader 用六个成对差平方。
+一般 969 点/每点至多五平面的宽界仍成立；正式合同给出更紧的固定案例计数。
+
+原 producer 工作 120 秒、关闭 30 秒、绝对 150 秒、CPU110/140、AS256MiB 均不变。
+reader 原 60+15/75 秒、CPU60/75、AS256MiB 不变。
+原 8 个 trace 每个 3MiB、每行 65536B、4 个小件每个128KiB的硬帽不变。
+新增证书使每行更大；任何容量或期限触发都保存实际已 fsync 的前缀并 FAIL，不截断记录、
+不省略平面、不给旧门更大预算，且不把资源失败改为 BUDGET_HOLD。
+原 cap 是失败安全界，不是此未运行修订必能完成的保证。
+
+研究效果将由新原件比较：逐 case 的实际 updates、records、原风险根次数上界、全部新增证书数、
+数学子进程真实 CPU/墙时和完整归档字节。不能仅用少几个点宣称费用或性能必然改善，
+也不把这里的算术次数当作 NDU 的 normative tariff。
+旧 source/全部实际结果保持不变；本次实际和根审批均留 null。
+
+
+===== math_source/RUN_CONTRACT.json {"bytes": 3745, "sha256": "6bb8a4ee8f0d5b47be711147a8fff280ace17d3a267591707e444c6cf7129d70"} =====
+{
+  "H_calls_during_source_freeze": 0,
+  "acceptance": {
+    "all_cases_and_iterates_preserved": true,
+    "budget_status": "BUDGET_HOLD",
+    "completed_run_may_contain_budget_hold": true,
+    "full_W_global_optimization": false,
+    "gap_pass_status": "CONDITIONAL_GAP_CERTIFIED",
+    "global_HJB_convergence": false,
+    "hard_codec_improvement": false,
+    "resource_failure_is_not_budget_hold": true
+  },
+  "additional_artifact_fields": [
+    "additional_upper_bounds",
+    "stop_reason"
+  ],
+  "additional_integer_budget_isqrt_calls": 2,
+  "case_count": 8,
+  "failure_prefix": "Only actually fsynced prefixes survive a hard close; a missing complete result is FAIL.",
+  "finite_bound_is_not_success_or_timing_guarantee": true,
+  "input": "CASES.json",
+  "mathematical_value_type": "canonical exact rational strings",
+  "max_additional_bounds": {
+    "cost_planes": 1233,
+    "new_point_evaluations_from_bounds": 0,
+    "new_sqrt_searches_from_bounds": 0,
+    "producer_centered_squares": 2064,
+    "reader_pairwise_difference_squares": 3096,
+    "strong_tangent": 516
+  },
+  "max_minor_dimension": 4,
+  "max_point_evaluations": 969,
+  "max_principal_minor_determinants": 360,
+  "max_risk_sqrt_enclosures": 977,
+  "max_updates": 960,
+  "new_scientific_calls_during_source_freeze": 0,
+  "new_stop_rule": "original_and_tangent_and_all_cost_planes.v1",
+  "nonsmooth_cases": 1,
+  "parent_solver_manifest": {
+    "bytes": 2773,
+    "sha256": "3dd6aca0d67a10204e8ee3c2dc7c5b2b218785dd0325964cdcb93a8b622909cf"
+  },
+  "pending_external": {
+    "colab_carrier": null,
+    "owned_runtime_allocation": null,
+    "owned_runtime_release": null,
+    "producer_actual": null,
+    "producer_normal": null,
+    "reader_normal": null,
+    "root_source_approval": null,
+    "saved_reader_actual": null
+  },
+  "producer": {
+    "address_space_bytes": 268435456,
+    "application_absolute_wall_seconds": 150,
+    "argv_template": [
+      "/usr/bin/python3",
+      "-B",
+      "/ABS/SOURCE/allocation_run.py",
+      "--output",
+      "/ABS/NEW_PRODUCER_OUTPUT"
+    ],
+    "close_wall_seconds_max": 30,
+    "core_dump_bytes": 0,
+    "cpu_affinity_count": 1,
+    "cpu_seconds": [
+      110,
+      140
+    ],
+    "entry": "allocation_run.py",
+    "individual_file_size_bytes": 4194304,
+    "nice_minimum": 15,
+    "open_files": 64,
+    "outer_process_timeout_suggested": 180,
+    "output_files": 12,
+    "small_file_max_bytes": 131072,
+    "total_output_max_bytes": 25690112,
+    "trace_file_max_bytes": 3145728,
+    "trace_files": 8,
+    "trace_line_max_bytes": 65536,
+    "work_wall_seconds": 120
+  },
+  "refs_changed": 0,
+  "resource_caps_unchanged_from_parent": true,
+  "saved_reader": {
+    "address_space_bytes": 268435456,
+    "application_absolute_wall_seconds": 75,
+    "argv_template": [
+      "/usr/bin/python3",
+      "-B",
+      "/ABS/SOURCE/check_saved.py",
+      "--originals",
+      "/ABS/NEW_PRODUCER_OUTPUT",
+      "--output",
+      "/ABS/NEW_READER_OUTPUT"
+    ],
+    "close_wall_seconds_max": 15,
+    "cpu_seconds": [
+      60,
+      75
+    ],
+    "entry": "check_saved.py",
+    "full_originals_required": 12,
+    "individual_file_size_bytes": 4194304,
+    "new_allocation_search_points": 0,
+    "new_square_root_searches": 0,
+    "open_files": 64,
+    "outer_process_timeout_suggested": 90,
+    "output": "RESULT.json",
+    "producer_imports": 0,
+    "work_wall_seconds": 60
+  },
+  "schema": "four_modal_allocation.early_bounds.run_contract.v1",
+  "smooth_cases": 7,
+  "source_manifest_parent": "39dc0208ec7db964b9ae900bc1b5dd6ed64642dcb06af51006abce7e8a20f467",
+  "source_scope": "fixed state, critic, W, canonical u=(1/2)^4, constant R and D",
+  "sqrt_fractional_bits": 48,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "target_gap": "1/1000"
+}
+
+
+===== math_source/PARENT_TO_R1_ACTIVE.patch {"bytes": 16517, "sha256": "9227510ea4c1ccd6a16512d53d99f249a6771a1f7073cf5d471dca31c775cb91"} =====
+--- original_3dd6/allocation_core.py
++++ early_bounds_r1/allocation_core.py
+@@ -201,6 +201,30 @@
+             'gradient_error_inf': error, 'gap': (max(F(0), *directional_lo), max(F(0), *directional_hi))}
+ 
+ 
++
++def extra_upper_bounds(model, point):
++    """Exact additional bounds; evaluate/gradient/root/update are unchanged."""
++    mu = model['bounds']['strong_concavity_lower']
++    strong = None
++    if mu > 0:
++        g = point['approximate_gradient']
++        mean = sum(g, F(0))/N
++        projected = tuple(x-mean for x in g)
++        norm_squared = sum((x*x for x in projected), F(0))
++        upper = point['value'][1]+norm_squared/(2*mu)+2*point['gradient_error_inf']
++        strong = {'mu': mu, 'gradient_mean': mean, 'projected_gradient': projected,
++                  'projected_norm_squared': norm_squared,
++                  'value_upper': point['value'][1], 'gradient_error_inf': point['gradient_error_inf'],
++                  'upper': upper}
++    planes = []
++    for j, (a, b) in enumerate(model['planes']):
++        coefficients = tuple(model['r'][i]-model['d'][i]-a[i] for i in range(N))
++        upper = model['constant']-b+max(coefficients)
++        planes.append({'plane': j, 'coefficients': coefficients, 'upper': upper})
++    return {'schema': 'four_modal_allocation.early_bounds.certificates.v1',
++            'strong_tangent': strong, 'cost_planes': tuple(planes)}
++
++
+ def project_simplex(y):
+     order = tuple(sorted(range(N), key=lambda i: (-y[i], i)))
+     total = F(0)
+@@ -242,11 +266,16 @@
+         nonlocal best_lower, best_point, global_upper, lower_owner, upper_owner
+         if best_lower is None or point['value'][0] > best_lower:
+             best_lower, best_point, lower_owner = point['value'][0], point['alpha'], owner
++        certificate = extra_upper_bounds(model, point)
+         choices = [('supergradient', point['value'][1]+point['gap'][1])]+extras
++        if certificate['strong_tangent'] is not None:
++            choices.append(('strong_tangent', certificate['strong_tangent']['upper']))
++        choices.extend(('cost_plane_'+str(p['plane']), p['upper']) for p in certificate['cost_planes'])
+         for kind, upper in choices:
+             if global_upper is None or upper < global_upper:
+                 global_upper, upper_owner = upper, {'record': owner, 'kind': kind}
+         need(best_lower <= global_upper, 'Feasible lower cannot exceed global conditional upper')
++        return certificate
+ 
+     for iteration in range(model['max_updates']+1):
+         guard()
+@@ -260,8 +289,10 @@
+             convergence = (distance0_squared/(2*projected_eta*iteration)
+                            +projected_eta*used_squared_norm/(2*iteration)+2*used_error/iteration)
+             extras.append(('projected_average', used_value_upper/iteration+convergence))
+-        consider(point, records, extras)
+-        terminate = global_upper-best_lower <= model['target_gap'] or iteration == model['max_updates']
++        certificate = consider(point, records, extras)
++        stop_reason = ('TARGET_GAP' if global_upper-best_lower <= model['target_gap']
++                       else 'MAX_UPDATES' if iteration == model['max_updates'] else None)
++        terminate = stop_reason is not None
+         update = None
+         next_x = None
+         if not terminate:
+@@ -286,10 +317,11 @@
+                 used_error += point['gradient_error_inf']
+                 for i in range(N):
+                     used_alpha[i] += x[i]
+-        emit({'schema': 'four_modal_allocation.point.v1', 'case': model['id'], 'index': records,
++        emit({'schema': 'four_modal_allocation.early_bounds.point.v1', 'case': model['id'], 'index': records,
+               'kind': 'iterate', 'iteration': iteration, 'point': point,
+               'convergence_bound': convergence, 'update': update,
+-              'running_lower': best_lower, 'running_upper': global_upper})
++              'running_lower': best_lower, 'running_upper': global_upper,
++              'additional_upper_bounds': certificate, 'stop_reason': stop_reason})
+         records += 1
+         if terminate:
+             break
+@@ -299,10 +331,11 @@
+         guard()
+         average = simplex(tuple(v/updates for v in used_alpha))
+         point = evaluate(model, average)
+-        consider(point, records, [])
+-        emit({'schema': 'four_modal_allocation.point.v1', 'case': model['id'], 'index': records,
++        certificate = consider(point, records, [])
++        emit({'schema': 'four_modal_allocation.early_bounds.point.v1', 'case': model['id'], 'index': records,
+               'kind': 'average', 'iteration': None, 'point': point, 'convergence_bound': None,
+-              'update': None, 'running_lower': best_lower, 'running_upper': global_upper})
++              'update': None, 'running_lower': best_lower, 'running_upper': global_upper,
++              'additional_upper_bounds': certificate, 'stop_reason': None})
+         records += 1
+     gap = global_upper-best_lower
+     mu = model['bounds']['strong_concavity_lower']
+@@ -312,7 +345,10 @@
+             'lower_record': lower_owner, 'upper_record': upper_owner, 'updates': updates, 'records': records,
+             'bounds': model['bounds'], 'principal_minors': model['principal_minors'],
+             'distance_squared_to_unique_optimum_upper': 2*gap/mu if mu > 0 else None,
+-            'full_W_global_optimum_claim': False, 'hard_codec_gain_claim': False}
++            'full_W_global_optimum_claim': False, 'hard_codec_gain_claim': False,
++            'stop_rule': 'original_and_tangent_and_all_cost_planes.v1',
++            'additional_bound_evaluations': {'strong_tangent': records if mu > 0 else 0,
++                                             'cost_planes': records*len(model['planes'])}}
+ 
+ 
+ def encode(value):
+--- original_3dd6/allocation_run.py
++++ early_bounds_r1/allocation_run.py
+@@ -180,7 +180,7 @@
+         after = source_snapshot()
+         need(after == before, 'Entire source unchanged after allocation work')
+         outputs['SOURCE_AFTER.json'] = put(output/'SOURCE_AFTER.json', after)
+-        result = {'schema':'four_modal_allocation.result.v1','passed':True,
++        result = {'schema':'four_modal_allocation.early_bounds.result.v1','passed':True,
+                   'source_manifest':before['SOURCE_MANIFEST.json'], 'input':pin_bytes(original),
+                   'cases':summaries,'case_count':8,
+                   'records':sum(x['records'] for x in summaries),
+@@ -195,7 +195,7 @@
+     finally:
+         begin_close()
+         ending = resource.getrusage(resource.RUSAGE_SELF)
+-        state = {'schema':'four_modal_allocation.execution.v1','passed':success,'error':error,
++        state = {'schema':'four_modal_allocation.early_bounds.execution.v1','passed':success,'error':error,
+                  'outputs':outputs,'completed_cases':len(summaries),
+                  'elapsed_seconds':time.monotonic()-START,
+                  'cpu_seconds':ending.ru_utime+ending.ru_stime-resources_before.ru_utime-resources_before.ru_stime,
+--- original_3dd6/check_saved.py
++++ early_bounds_r1/check_saved.py
+@@ -246,6 +246,54 @@
+     require(p['gap']==[max(F(0),*dlo),max(F(0),*dhi)],'Global simplex supergradient gap interval')
+ 
+ 
++
++def additional_bound_relations(m, p, certificate):
++    """Independent pairwise norm identity and plane inequalities; no new point."""
++    require(type(certificate) is dict and set(certificate) == {'schema','strong_tangent','cost_planes'}
++            and certificate['schema'] == 'four_modal_allocation.early_bounds.certificates.v1',
++            'Complete additional-bound schema')
++    output = []
++    mu = m['bounds']['strong_concavity_lower']
++    z = certificate['strong_tangent']
++    if mu == 0:
++        require(z is None, 'No division or invented strong-concavity bound when mu is zero')
++    else:
++        require(mu > 0 and type(z) is dict and set(z) ==
++                {'mu','gradient_mean','projected_gradient','projected_norm_squared',
++                 'value_upper','gradient_error_inf','upper'}, 'Positive global curvature certificate')
++        g = p['approximate_gradient']
++        mean = total(g, [F(1,4)]*4)
++        projected = [x-mean for x in g]
++        # sum_i (g_i-mean)^2 = (1/4) sum_{i<j}(g_i-g_j)^2.
++        # This path is independent of the producer's sum of centered squares.
++        norm = sum(((g[i]-g[j])**2 for i in range(4) for j in range(i+1,4)), F(0))/4
++        rational_vector(z['projected_gradient'],4)
++        expected_upper = p['value'][1]+norm/(2*mu)+2*p['gradient_error_inf']
++        require(same(z, {'mu':mu,'gradient_mean':mean,'projected_gradient':projected,
++                        'projected_norm_squared':norm,'value_upper':p['value'][1],
++                        'gradient_error_inf':p['gradient_error_inf'],'upper':expected_upper})
++                and sum(projected,F(0)) == 0 and norm >= 0,
++                'Exact tangent projection, independent pairwise norm, and 2e correction')
++        output.append(('strong_tangent',expected_upper))
++    planes = certificate['cost_planes']
++    require(type(planes) is list and len(planes) == len(m['planes']),
++            'Every original cost plane has a saved global upper')
++    for j, (saved, original) in enumerate(zip(planes,m['planes'])):
++        require(type(saved) is dict and set(saved) == {'plane','coefficients','upper'}
++                and type(saved['plane']) is int and saved['plane'] == j,
++                'Original complete plane index; no added/deleted plane')
++        rational_vector(saved['coefficients'],4)
++        require(saved['coefficients'] ==
++                [m['r'][i]-m['d'][i]-original['a'][i] for i in range(4)]
++                and isinstance(saved['upper'],F), 'Exact original plane operands')
++        vertex_values = [m['constant']-original['b']+v for v in saved['coefficients']]
++        require(all(saved['upper'] >= x for x in vertex_values)
++                and any(saved['upper'] == x for x in vertex_values),
++                'Smallest plane bound dominates all four original vertices with equality at one')
++        output.append(('cost_plane_'+str(j),saved['upper']))
++    return output
++
++
+ def verify_case(raw,summary,records):
+     m=model(raw,summary)
+     require(1<=len(records)<=m['max_updates']+2,'Finite full saved trace')
+@@ -259,10 +307,11 @@
+     ended=False;updates=None;average_seen=False
+     for index,rec in enumerate(records):
+         guard()
+-        require(set(rec)=={'schema','case','index','kind','iteration','point','convergence_bound','update','running_lower','running_upper'}
+-                and rec['schema']=='four_modal_allocation.point.v1' and rec['case']==m['id']
++        require(set(rec)=={'schema','case','index','kind','iteration','point','convergence_bound','update','running_lower','running_upper','additional_upper_bounds','stop_reason'}
++                and rec['schema']=='four_modal_allocation.early_bounds.point.v1' and rec['case']==m['id']
+                 and type(rec['index']) is int and rec['index']==index,'Contiguous complete record schema')
+         p=rec['point'];point_relations(m,p)
++        additions=additional_bound_relations(m,p,rec['additional_upper_bounds'])
+         require(isinstance(rec['running_lower'],F) and isinstance(rec['running_upper'],F)
+                 and (rec['convergence_bound'] is None or isinstance(rec['convergence_bound'],F)),
+                 'Exact running-bound types')
+@@ -270,7 +319,8 @@
+             require(ended and eta is not None and updates and not average_seen and index==len(records)-1,
+                     'Exactly one final projected average')
+             require(p['alpha']==[v/updates for v in sum_alpha] and rec['iteration'] is None
+-                    and rec['update'] is None and rec['convergence_bound'] is None,'True average of used points')
++                    and rec['update'] is None and rec['convergence_bound'] is None
++                    and rec['stop_reason'] is None,'True average of used points')
+             extras=[];average_seen=True
+         else:
+             require(not ended and rec['kind']=='iterate' and type(rec['iteration']) is int
+@@ -284,13 +334,16 @@
+             require(rec['convergence_bound']==expected_convergence,'Exact saved convergence bound')
+         if best is None or p['value'][0]>best:
+             best,best_alpha,lower_owner=p['value'][0],p['alpha'],index
+-        for kind,candidate in [('supergradient',p['value'][1]+p['gap'][1])]+extras:
++        for kind,candidate in [('supergradient',p['value'][1]+p['gap'][1])]+extras+additions:
+             if upper is None or candidate<upper:
+                 upper,upper_owner=candidate,{'record':index,'kind':kind}
+         require(rec['running_lower']==best and rec['running_upper']==upper and best<=upper,'All global upper/lower choices')
+         if rec['kind']=='average':
+             continue
+-        terminate=upper-best<=m['target_gap'] or t==m['max_updates']
++        reason=('TARGET_GAP' if upper-best<=m['target_gap']
++                else 'MAX_UPDATES' if t==m['max_updates'] else None)
++        require(rec['stop_reason']==reason,'Earliest exact target-or-budget stopping rule')
++        terminate=reason is not None
+         update=rec['update']
+         if terminate:
+             require(update is None,'No unreported update after termination')
+@@ -327,7 +380,10 @@
+               'upper_record':upper_owner,'updates':updates,'records':len(records),'bounds':summary['bounds'],
+               'principal_minors':summary['principal_minors'],
+               'distance_squared_to_unique_optimum_upper':2*gap/mu if mu>0 else None,
+-              'full_W_global_optimum_claim':False,'hard_codec_gain_claim':False}
++              'full_W_global_optimum_claim':False,'hard_codec_gain_claim':False,
++              'stop_rule':'original_and_tangent_and_all_cost_planes.v1',
++              'additional_bound_evaluations':{'strong_tangent':len(records) if mu>0 else 0,
++                                             'cost_planes':len(records)*len(m['planes'])}}
+     require(same(summary,expected),'Entire same-objective summary, including HOLD')
+     return {'case':m['id'],'status':summary['status'],'gap_upper':gap,'records':len(records),'updates':updates}
+ 
+@@ -412,7 +468,7 @@
+         expected={'SOURCE_BEFORE.json','SOURCE_AFTER.json','RESULT.json','STATE.json'}|{'TRACE_'+format(i,'02d')+'.jsonl' for i in range(8)}
+         require({p.name for p in originals.iterdir()}==expected,'Complete twelve originals, no missing/extra file')
+         state_raw=read(originals/'STATE.json',128<<10);state=json.loads(state_raw);original_pins['STATE.json']=pin(state_raw)
+-        require(state['schema']=='four_modal_allocation.execution.v1' and state['passed'] is True
++        require(state['schema']=='four_modal_allocation.early_bounds.execution.v1' and state['passed'] is True
+                 and state['error'] is None and state['completed_cases']==8 and 'preservation_error' not in state,
+                 'Actual complete producer success, not a failure prefix')
+         check_producer_resources(state['observed_resources'])
+@@ -433,7 +489,7 @@
+         result=decode(saved['RESULT.json'])
+         require(set(result)=={'schema','passed','source_manifest','input','cases','case_count','records','updates',
+                              'exact_function_calls_not_performed_by_source_freeze','full_W_global_optimum_claim',
+-                             'hard_codec_gain_claim','traces'} and result['schema']=='four_modal_allocation.result.v1'
++                             'hard_codec_gain_claim','traces'} and result['schema']=='four_modal_allocation.early_bounds.result.v1'
+                 and result['passed'] is True and result['case_count']==8 and len(result['cases'])==len(inputs['cases'])==8,
+                 'Complete original result schema')
+         require(result['source_manifest']==source_before['SOURCE_MANIFEST.json'] and result['input']==pin(raw_input)
+@@ -457,7 +513,7 @@
+         error=type(exc).__name__+': '+str(exc)
+     finally:
+         close()
+-        report={'schema':'four_modal_allocation.saved_reader.v1','passed':success,'error':error,
++        report={'schema':'four_modal_allocation.early_bounds.saved_reader.v1','passed':success,'error':error,
+                 'checks':CHECKS,'cases':verified,'original_pins':original_pins,
+                 'observed_reader_resources':resource_record(),
+                 'elapsed_seconds':time.monotonic()-START,'producer_imports':0,'new_solver_points':0,
+
+
+===== EXTERNAL INSTALL_SOURCE.py {"bytes": 13551, "sha256": "0bbbad9593ec16f38481a5bc06d4f3db7e82d80ceb474cb294db321084aea193"} =====
+"""Create-only bounded source/AST installation. Never import a candidate."""
+import time
+STARTED = time.monotonic()
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import traceback
+import zipfile
+
+ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-four-modal-allocation-early-bounds-29c21622-v1')
+ZIP_PIN = {'bytes': 200428, 'sha256': 'b1ae9489353e61b9eac9932a483169dbb04e6805767b93841c60a8368d2f3832'}
+MANIFEST_PIN = {'bytes': 2834, 'sha256': '483e94600fe02651f4fe5a730264d8f051ec9786ea2626a2c27a3ce3930a11ec'}
+MEMBER_COUNT = 14
+MATH_ZIP_PIN = {'bytes': 108257, 'sha256': '9060f4d548d08d31e71d6e4bd237eacf783a84317d78385112b547e62d76b4a4'}
+MATH_MANIFEST_PIN = {'bytes': 6436, 'sha256': '03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc'}
+DEADLINE = STARTED + 90
+CLOSING = False
+WRITTEN = []
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def close():
+    global CLOSING, DEADLINE
+    if not CLOSING:
+        CLOSING = True
+        DEADLINE = min(STARTED + 120, time.monotonic() + 30)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+
+
+def alarm(*_):
+    if CLOSING:
+        os._exit(124)
+    close()
+    raise TimeoutError('Fixed source-install work deadline')
+
+
+def check():
+    if time.monotonic() >= DEADLINE:
+        alarm()
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + '\n').encode()
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for name, value in items:
+            need(name not in out, 'Unique complete JSON fields'); out[name] = value
+        return out
+    def bad(_):
+        raise ValueError('Finite JSON only')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+
+def token(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def parents(path):
+    need(path.is_absolute() and '..' not in path.parts and all(
+         stat.S_ISDIR(os.lstat(p).st_mode) for p in path.parents), 'Real absolute parents')
+
+
+def read(path, cap):
+    check(); parents(path); before = os.lstat(path)
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+         before.st_uid == os.geteuid() and 0 <= before.st_size <= cap, 'Owned complete bounded original')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        need(token(before) == token(os.fstat(fd)), 'Exact opened descriptor')
+        pieces, count = [], 0
+        while True:
+            check(); body = os.read(fd, min(65536, cap - count + 1))
+            if not body:
+                break
+            count += len(body); need(count <= cap, 'Whole original byte cap'); pieces.append(body)
+        need(count == before.st_size and token(before) == token(os.fstat(fd)) == token(os.lstat(path)),
+             'Whole original EOF and stable fd/path')
+    finally:
+        os.close(fd)
+    return b''.join(pieces)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def put(path, body, mode, record=True):
+    check(); parents(path); need(len(body) <= 4 << 20, 'Whole finite installation file')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        os.fchmod(fd, mode); view = memoryview(body)
+        while view:
+            check(); count = os.write(fd, view); need(count > 0, 'Full original write'); view = view[count:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(path.parent)
+    need(read(path, 4 << 20) == body and stat.S_IMODE(os.lstat(path).st_mode) == mode,
+         'Complete installed exact bytes and explicit final mode')
+    result = {'path': str(path.relative_to(ROOT)), **pin(body), 'mode': oct(mode)}
+    if record:
+        WRITTEN.append(result)
+    return result
+
+
+def original_math(archive):
+    need(pin(archive) == MATH_ZIP_PIN, 'Frozen complete mathematical source ZIP')
+    files = {}
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        rows = z.infolist()
+        need(len(rows) == 37 and len({x.filename for x in rows}) == 37 and not z.comment
+             and sum(x.file_size for x in rows) <= 2 << 20, 'Thirty-seven bounded new mathematical source members')
+        for row in rows:
+            check(); p = Path(row.filename)
+            need(not p.is_absolute() and '..' not in p.parts and str(p) == row.filename
+                 and not row.is_dir() and stat.S_ISREG(row.external_attr >> 16)
+                 and not row.flag_bits & 1 and row.compress_type == zipfile.ZIP_DEFLATED
+                 and row.file_size <= 512 << 10, 'Safe original mathematical source member')
+            body = z.read(row); need(len(body) == row.file_size, 'Original mathematical member CRC/EOF')
+            files[row.filename] = body
+    need(pin(files['SOURCE_MANIFEST.json']) == MATH_MANIFEST_PIN, 'Original mathematical manifest')
+    mf = parse(files['SOURCE_MANIFEST.json'])
+    need(set(files) == set(mf['files']) | {'SOURCE_MANIFEST.json'}, 'Original mathematical full namespace')
+    count = 0
+    for name, body in files.items():
+        if name != 'SOURCE_MANIFEST.json': need(pin(body) == mf['files'][name], 'Every original mathematical payload')
+        if name.endswith('.py'): ast.parse(body, filename=name); count += 1
+    need(count == 10, 'Ten mathematical/inert ASTs; no import or call')
+    return files, count
+
+
+def main():
+    os.umask(0o077); sys.dont_write_bytecode = True
+    resource.setrlimit(resource.RLIMIT_CPU, (90, 120))
+    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    signal.signal(signal.SIGALRM, alarm); signal.signal(signal.SIGXCPU, alarm)
+    signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE - time.monotonic()))
+    created = False; error = None; closing_errors = []; final = None
+    try:
+        allowed = sorted(os.sched_getaffinity(0)); need(allowed, 'Actual CPU available')
+        os.sched_setaffinity(0, {allowed[0]})
+        if os.nice(0) < 15:
+            os.nice(15 - os.nice(0))
+        raw = sys.stdin.buffer.read((1 << 20) + 1)
+        need(len(raw) <= 1 << 20 and sys.stdin.buffer.read(1) == b'', 'Complete <=1MiB original stdin')
+        packet = parse(raw)
+        need(set(packet) == {'schema', 'source_zip', 'source_manifest', 'archive_base64'} and
+             packet['schema'] == 'ndu.four-modal-allocation.early-bounds.host-source-install-packet.v1' and
+             packet['source_zip'] == ZIP_PIN and packet['source_manifest'] == MANIFEST_PIN,
+             'Exact frozen original source transport')
+        archive = base64.b64decode(packet['archive_base64'], validate=True)
+        need(pin(archive) == ZIP_PIN, 'Complete source ZIP original SHA/length')
+        files = {}
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            rows = z.infolist()
+            need(len(rows) == MEMBER_COUNT and not z.comment and len({r.filename for r in rows}) == len(rows)
+                 and sum(r.file_size for r in rows) <= 16 << 20, 'Finite full source ZIP')
+            for row in rows:
+                check(); path = Path(row.filename)
+                need(not path.is_absolute() and '..' not in path.parts and str(path) == row.filename
+                     and not row.is_dir() and stat.S_ISREG(row.external_attr >> 16)
+                     and not row.flag_bits & 1 and row.compress_type == zipfile.ZIP_DEFLATED
+                     and row.file_size <= 4 << 20, 'Exact safe original source member')
+                body = z.read(row); need(len(body) == row.file_size, 'Whole source member CRC/EOF')
+                files[row.filename] = body
+        mf = files['SOURCE_MANIFEST.json']; need(pin(mf) == MANIFEST_PIN, 'Whole frozen manifest')
+        expected = parse(mf)['files']
+        need(set(files) == set(expected) | {'SOURCE_MANIFEST.json'}, 'All and only frozen source members')
+        ast_count = 0
+        for name, body in sorted(files.items()):
+            check()
+            if name != 'SOURCE_MANIFEST.json':
+                need(pin(body) == expected[name], 'Every complete original source pin')
+            if name.endswith('.py'):
+                ast.parse(body, filename=name); ast_count += 1
+        math_files, math_ast = original_math(files['provenance/MATH_SOURCE_ORIGINALS.zip'])
+        need(files['provenance/MATH_SOURCE_MANIFEST.json'] == math_files['SOURCE_MANIFEST.json'],
+             'Source packet carries exact original mathematical manifest')
+        parents(ROOT)
+        need(not os.path.lexists(ROOT), 'New create-only namespace; never resume a failed install in place')
+        ROOT.mkdir(mode=0o700); created = True; sync(ROOT.parent)
+        source = ROOT / 'source_package'; source.mkdir(mode=0o700); sync(ROOT)
+        directories = {ROOT, source}
+        for name, body in sorted(files.items()):
+            destination = source / name; chain = []
+            for directory in destination.parents:
+                if directory == source:
+                    break
+                chain.append(directory)
+            for directory in reversed(chain):
+                if directory not in directories:
+                    check(); directory.mkdir(mode=0o700); directories.add(directory)
+            put(destination, body, 0o400)
+        mathematical = ROOT / 'math_source'; mathematical.mkdir(mode=0o700); directories.add(mathematical)
+        normal_dir = ROOT / 'actual_producer_normals'; normal_dir.mkdir(mode=0o700); directories.add(normal_dir)
+        sync(ROOT)
+        for name, body in sorted(math_files.items()):
+            destination = mathematical / name; chain = []
+            for directory in destination.parents:
+                if directory == mathematical: break
+                chain.append(directory)
+            for directory in reversed(chain):
+                if directory not in directories:
+                    check(); directory.mkdir(mode=0o700); directories.add(directory)
+            put(destination, body, 0o400)
+        need({str(p.relative_to(mathematical)) for p in mathematical.rglob('*') if p.is_file()} == set(math_files),
+             'Complete actual mathematical namespace')
+        for name, body in sorted(math_files.items()):
+            need(read(mathematical / name, 512 << 10) == body
+                 and stat.S_IMODE(os.lstat(mathematical / name).st_mode) == 0o400,
+                 'Every actual mathematical original byte and readonly mode')
+        for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
+            check(); sync(directory)
+        sync(ROOT.parent)
+        put(ROOT / 'SOURCE_ORIGINALS.zip', archive, 0o400)
+        put(ROOT / 'INSTALL_PACKET.original.json', raw, 0o400)
+        need({str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()} == set(files),
+             'Complete installed namespace')
+        for name, body in sorted(files.items()):
+            need(read(source / name, 4 << 20) == body and stat.S_IMODE(os.lstat(source / name).st_mode) == 0o400,
+                 'Final whole installed original bytes/mode')
+        final = {'source_files': len(files), 'python_AST_files': ast_count,
+                 'source_zip': ZIP_PIN, 'source_manifest': MANIFEST_PIN,
+                 'source_root': str(source), 'candidate_imports_or_functions': 0,
+                 'mathematical_root': str(mathematical), 'mathematical_source_files': len(math_files),
+                 'mathematical_AST_files': math_ast, 'mathematical_manifest': MATH_MANIFEST_PIN,
+                 'cloud_calls': 0, 'HIA_calls': 0, 'scientific_actual': None}
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc)[:4096],
+                 'traceback': traceback.format_exc()[-16384:]}
+    finally:
+        close()
+        result = {'schema': 'ndu.four-modal-allocation.early-bounds.host-source-install-result.v1',
+                  'passed': error is None and final is not None, 'error': error,
+                  'closing_errors': closing_errors, 'result': final,
+                  'durable_written': WRITTEN.copy(), 'work_close_absolute': [90, 30, 120],
+                  'wall_seconds': time.monotonic() - STARTED, 'automatic_retry': False}
+        result_pin = None
+        if created:
+            try:
+                data = encoded(result); need(len(data) <= 128 << 10, 'Complete finite install prefix')
+                info = put(ROOT / 'INSTALL_RESULT.json', data, 0o400, record=False)
+                result_pin = {k: info[k] for k in ('bytes', 'sha256')}
+                sync(ROOT); sync(ROOT.parent)
+            except BaseException as exc:
+                closing_errors.append({'type': type(exc).__name__, 'message': str(exc)[:4096]})
+        passed = result['passed'] and not closing_errors and result_pin is not None
+        check(); print(json.dumps({'passed': passed, 'result': result_pin, 'error': error,
+                     'closing_errors': closing_errors, 'source': final},
+                     sort_keys=True, separators=(',', ':')), flush=True)
+        check(); os._exit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()

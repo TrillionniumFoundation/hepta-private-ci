@@ -1,0 +1,107 @@
+{
+  "actual_runtime_host": "desktop",
+  "binding_sha256": "dae5402c91bcfa8c746ce5266a76bc7b01fb49edec05aeedfaeab502f2a4ff37",
+  "closing_deadline_offset": 12827.595630956988,
+  "cloud_runtime_attestation": null,
+  "error": {
+    "message": "Complete frozen original legacy source tree",
+    "traceback": "Traceback (most recent call last):\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/run_once.py\", line 72, in main\n    result=execute(root,binding,args.source_sha,store=store,clients=clients,writer=writer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/jw_experiment.py\", line 193, in run\n    source_after=hq_live.source_snapshot(old['legacy_root'],parent/'dependencies/B',retain)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/dependencies/W/dependencies/B/source/hq_live.py\", line 44, in source_snapshot\n    if path.is_symlink() or not path.is_file():raise ValueError('Complete frozen original legacy source tree')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Complete frozen original legacy source tree\n",
+    "type": "ValueError"
+  },
+  "external_adoption": false,
+  "max_rss_kib": 2207740,
+  "native_commands": [
+    34
+  ],
+  "native_complete": false,
+  "native_contexts": [
+    24
+  ],
+  "native_sessions": 1,
+  "new_foundation_calls": 0,
+  "offline_oracle_not_online_inference": true,
+  "passed_before_archive": false,
+  "preservation_errors": [
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "phase": "source_after"
+    }
+  ],
+  "resources": {
+    "absolute_total_wall": 16200,
+    "actual_usage": null,
+    "address_space": 6442450944,
+    "archive_cap": 37580963840,
+    "archive_report_cap": 134217728,
+    "artifact_size_is_a_hard_cap_not_a_measurement": true,
+    "automatic_retry": false,
+    "closing_wall": 1800,
+    "cpu_soft_hard": [
+      15300,
+      16200
+    ],
+    "current_joint_live_active_contexts": 112,
+    "current_joint_selected_active_VJPs": 40,
+    "current_joint_selected_kernel_VJPs": 20,
+    "evidence_cap": 34359738368,
+    "file_cap": 134217728,
+    "final_index_reserve": 134217728,
+    "fixed_steps_denominators": [
+      512,
+      8192
+    ],
+    "free_disk": 77309411328,
+    "max_captures": 98304,
+    "max_combined_active_candidates": 720,
+    "max_combined_nodes": 426,
+    "max_combined_payloads": 1704,
+    "max_combined_q_steps": 6144,
+    "max_combined_roots": 12,
+    "max_common_candidates": 48,
+    "max_endpoints": 3,
+    "max_files": 600000,
+    "max_joint_active_candidates": 672,
+    "max_joint_nodes": 372,
+    "max_joint_payloads": 1488,
+    "max_joint_q_steps": 5376,
+    "max_linear": 24,
+    "max_native_commands": 34,
+    "max_native_contexts": 24,
+    "max_original_active_candidates": 48,
+    "max_original_nodes": 54,
+    "max_original_payloads": 216,
+    "max_original_q_steps": 768,
+    "max_pool": 24,
+    "native_VJP": 8,
+    "native_address_space": 134217728,
+    "native_command_seconds": 5,
+    "native_cpu_soft_hard": [
+      20,
+      25
+    ],
+    "native_sessions": 1,
+    "native_total_IO_seconds": 60,
+    "new_foundation_calls": 0,
+    "nice": 15,
+    "normal_memory": 8589934592,
+    "normal_wall": 16500,
+    "offline_hard_oracle_not_online_inference": true,
+    "old_4500s_25GiB_budget_reused": false,
+    "one_cpu_affinity": true,
+    "per_graph_node_bytes": 2097152,
+    "per_graph_pool_bytes": 33554432,
+    "raw_cap": 32212254720,
+    "run_metadata_cap": 2147483648,
+    "runtime_completion_guarantee": false,
+    "shared_mixed_W_VJP": 1,
+    "unit_coordinate_bound_denominator": 1024,
+    "work_wall": 14400
+  },
+  "schema": "ndu.encoder-shared-W.joint-TA.initial-Gplus.max2.v1.process",
+  "source_manifest_sha256": "f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca",
+  "system_cpu_seconds": 220.290494,
+  "two_objective_gates_separate_from_process_success": true,
+  "user_cpu_seconds": 9567.227339,
+  "work_expired": false,
+  "work_wall_seconds": 11027.595630956988
+}

@@ -1,0 +1,51 @@
+{
+  "normal": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/run_once.py",
+      "--root",
+      "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package",
+      "--source-sha",
+      "f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca",
+      "--binding",
+      "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/metadata_producer_final_v1/BINDING.json",
+      "--binding-sha",
+      "dae5402c91bcfa8c746ce5266a76bc7b01fb49edec05aeedfaeab502f2a4ff37",
+      "--output",
+      "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1",
+    "env": {
+      "BLIS_NUM_THREADS": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "HF_HUB_OFFLINE": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false",
+      "TRANSFORMERS_OFFLINE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+    "host": "desktop",
+    "idempotency_key": "ndu-encoder-joint-initial-shared-W-29c21622-v1",
+    "memory_max_bytes": 8589934592,
+    "nice": 15,
+    "timeout_seconds": 16500
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/run_once.py\",\n      \"--root\",\n      \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package\",\n      \"--source-sha\",\n      \"f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca\",\n      \"--binding\",\n      \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/metadata_producer_final_v1/BINDING.json\",\n      \"--binding-sha\",\n      \"dae5402c91bcfa8c746ce5266a76bc7b01fb49edec05aeedfaeab502f2a4ff37\",\n      \"--output\",\n      \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1\"\n    ],\n    \"created_unix_ms\": 1798591550802,\n    \"cwd\": \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1\",\n    \"env_keys\": [\n      \"BLIS_NUM_THREADS\",\n      \"HF_HUB_DISABLE_TELEMETRY\",\n      \"HF_HUB_OFFLINE\",\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"RAYON_NUM_THREADS\",\n      \"TOKENIZERS_PARALLELISM\",\n      \"TRANSFORMERS_OFFLINE\",\n      \"VECLIB_MAXIMUM_THREADS\"\n    ],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2c4691552-49c7-1b862\",\n    \"idempotency_key\": \"ndu-encoder-joint-initial-shared-W-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c4691552-49c7-1b862\",\n    \"request_digest\": \"57d6c3dd100ec4760d9f2fedf9b103c761ccec157c0e3fbcce239afebefc7adb\",\n    \"request_fingerprint\": 6329461680540402806,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c4691552-49c7-1b862\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c4691552-49c7-1b862\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

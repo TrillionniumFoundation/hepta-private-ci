@@ -1,0 +1,2373 @@
+
+========================================================================
+FILE controls/INSTALL_SOURCE.py
+"""Create-only stdlib source installation; parse AST, never import candidates."""
+import ast
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import resource
+import signal
+import stat
+import sys
+import time
+import traceback
+import zipfile
+
+KEY = 'ndu-initial-measure-saved-attribution-29c21622-v1'
+ROOT = Path('/data/HeptaRuntimeTasks')/KEY
+START = time.monotonic()
+END = None
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def guard():
+    now = time.monotonic()
+    if END is not None:
+        if now >= END:
+            os._exit(124)
+    elif now >= START+120:
+        close()
+        raise TimeoutError('Source installation work deadline')
+
+
+def close():
+    global END
+    if END is None:
+        END = min(START+150, time.monotonic()+30)
+    signal.signal(signal.SIGALRM, lambda a, b: os._exit(124))
+    signal.signal(signal.SIGXCPU, lambda a, b: os._exit(124))
+    guard()
+    signal.setitimer(signal.ITIMER_REAL, max(.001, END-time.monotonic()))
+
+
+def alarm(signum, frame):
+    if END is not None:
+        os._exit(124)
+    close()
+    raise TimeoutError('Source installation work deadline; closing armed')
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, indent=2, allow_nan=False).encode('ascii')+b'\n'
+
+
+def parse(raw):
+    def pairs(rows):
+        result = {}
+        for k, v in rows:
+            need(k not in result, 'No duplicate JSON key')
+            result[k] = v
+        return result
+    return json.loads(raw, object_pairs_hook=pairs)
+
+
+def safe(name):
+    p = PurePosixPath(name)
+    need(type(name) is str and len(name) <= 512 and '\\' not in name and '\x00' not in name
+        and not p.is_absolute() and p.as_posix() == name
+        and all(x not in ('', '.', '..') for x in p.parts), 'Canonical source member')
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def create(path, raw, mode):
+    guard()
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
+    try:
+        pos = 0
+        while pos < len(raw):
+            guard()
+            n = os.write(fd, raw[pos:pos+(1 << 20)])
+            need(n > 0, 'Complete progressing source write')
+            pos += n
+        os.fchmod(fd, mode)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def reread(path, wanted, mode):
+    guard()
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        before = os.fstat(fd)
+        need(stat.S_ISREG(before.st_mode) and before.st_uid == os.geteuid()
+            and before.st_nlink == 1 and stat.S_IMODE(before.st_mode) == mode
+            and before.st_size == wanted['bytes'], 'Installed exact source type/owner/mode/size')
+        out = []
+        total = 0
+        while True:
+            guard()
+            block = os.read(fd, 1 << 20)
+            if not block:
+                break
+            out.append(block)
+            total += len(block)
+            need(total <= wanted['bytes'], 'Whole source EOF bound')
+        after = os.fstat(fd)
+        need((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+            == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns), 'Stable source read')
+    finally:
+        os.close(fd)
+    need(pin(b''.join(out)) == wanted and path.stat().st_ino == before.st_ino, 'Whole installed exact source SHA/EOF')
+
+
+def main():
+    signal.signal(signal.SIGALRM, alarm)
+    signal.signal(signal.SIGXCPU, alarm)
+    signal.setitimer(signal.ITIMER_REAL, 120)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 90))
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    raw = None
+    written, ast_rows, errors = [], [], []
+    primary, installed, manifest_pin, package_pin = None, False, None, None
+    output = None
+    try:
+        raw = sys.stdin.buffer.read((1 << 20)+1)
+        need(len(raw) <= 1 << 20, 'Complete stdin, never truncate a package')
+        data = parse(raw)
+        need(set(data) == {'schema', 'root', 'source_manifest', 'source_archive', 'source_zip_base64'}
+            and data['schema'] == 'ndu.initial-measure.saved-attribution.source-install.v1'
+            and data['root'] == str(ROOT), 'Fixed independent installation namespace')
+        package = base64.b64decode(data['source_zip_base64'], validate=True)
+        package_pin = pin(package)
+        need(package_pin == data['source_archive'] and package[-22:-18] == b'PK\x05\x06'
+            and package[-2:] == b'\0\0', 'Whole declared package SHA and exact ZIP EOF')
+        files = {}
+        with zipfile.ZipFile(io.BytesIO(package)) as z:
+            need(1 <= len(z.infolist()) <= 128 and len(set(z.namelist())) == len(z.infolist())
+                and not z.comment, 'Complete bounded unique source package')
+            for row in z.infolist():
+                guard()
+                safe(row.filename)
+                need(not row.is_dir() and not row.flag_bits & 1
+                    and row.compress_type == zipfile.ZIP_STORED
+                    and row.file_size == row.compress_size <= 16 << 20, 'Whole regular stored source member')
+                body = z.read(row)
+                files[row.filename] = body
+                need(sum(len(x) for x in files.values()) <= 16 << 20, 'Whole source expansion cap')
+                if row.filename.endswith('.py'):
+                    ast.parse(body.decode('utf8'), filename=row.filename)
+                    ast_rows.append(row.filename)
+        manifest_pin = pin(files['SOURCE_MANIFEST.json'])
+        need(manifest_pin == data['source_manifest'], 'Exact declared new source manifest')
+        manifest = parse(files['SOURCE_MANIFEST.json'])
+        need(set(files) == set(manifest['files']) | {'SOURCE_MANIFEST.json'}
+            and all(pin(files[n]) == p for n, p in manifest['files'].items()), 'Every source byte and complete source namespace')
+        need(sys.orig_argv.count('-c') == 1 and
+            sys.orig_argv[sys.orig_argv.index('-c')+1].encode('utf8') == files['controls/INSTALL_SOURCE.py'],
+            'The exact reviewed installer is both the actual command and a preserved source member')
+        for path in (ROOT, *ROOT.parents):
+            need(not path.is_symlink(), 'No symlink in new installation path')
+        need(not ROOT.exists(), 'New source root must not exist; no overwrite or reuse')
+        ROOT.mkdir(mode=0o700)
+        sync(ROOT)
+        sync(ROOT.parent)
+        output = ROOT/'install_v1'
+        output.mkdir(mode=0o700)
+        sync(output)
+        sync(ROOT)
+        create(output/'INSTALL_PACKET.original.json', raw, 0o600)
+        sync(output)
+        root = ROOT/'source_package'
+        root.mkdir(mode=0o700)
+        dirs = {root}
+        for name, body in sorted(files.items()):
+            guard()
+            p = root/name
+            chain = root
+            for part in PurePosixPath(name).parts[:-1]:
+                chain = chain/part
+                if chain not in dirs:
+                    chain.mkdir(mode=0o700)
+                    dirs.add(chain)
+            create(p, body, 0o444)
+            reread(p, pin(body), 0o444)
+            written.append({'path': name, **pin(body)})
+        for directory in sorted(dirs, key=lambda p: len(p.parts), reverse=True):
+            guard()
+            sync(directory)
+        sync(ROOT)
+        sync(ROOT.parent)
+        need({p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()} == set(files),
+            'All and only expected installed files')
+        for name, body in sorted(files.items()):
+            reread(root/name, pin(body), 0o444)
+        installed = True
+    except BaseException as exc:
+        primary = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+    finally:
+        close()
+        result = {'schema': 'ndu.initial-measure.saved-attribution.source-install.result.v1',
+            'passed': installed and primary is None, 'error': primary, 'preservation_errors': errors,
+            'source_manifest': manifest_pin, 'source_archive': package_pin,
+            'durable_written_files': written, 'AST_only_files': ast_rows,
+            'candidate_imports_or_function_calls': 0, 'actual_diagnostic_execution': None,
+            'elapsed_seconds': time.monotonic()-START}
+        if output is not None:
+            try:
+                body = encode(result)
+                create(output/'INSTALL_RESULT.json', body, 0o600)
+                sync(output)
+                reread(output/'INSTALL_RESULT.json', pin(body), 0o600)
+            except BaseException as exc:
+                result['passed'] = False
+                errors.append({'phase': 'terminal_result', 'error': repr(exc)})
+        guard()
+        print(encode(result).decode('ascii'), end='', flush=True)
+        guard()
+        os._exit(0 if result['passed'] else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+========================================================================
+FILE controls/MAKE_METADATA.py
+"""Create-only draft/final metadata. It never opens a science/checker entry."""
+from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'source'))
+import argparse
+import hashlib
+import os
+import resource
+import signal
+import time
+import traceback
+import am_contract as C
+import am_io as I
+from am_normal import unwrap
+
+
+class Clock:
+    def __init__(self):
+        self.start = time.monotonic()
+        self.end = None
+        signal.signal(signal.SIGALRM, self.alarm)
+        signal.signal(signal.SIGXCPU, self.alarm)
+        signal.setitimer(signal.ITIMER_REAL, 90)
+    def alarm(self, signum, frame):
+        if self.end is not None:
+            os._exit(124)
+        self.close()
+        raise TimeoutError('Metadata work expired; finite closing armed')
+    def close(self):
+        if self.end is None:
+            self.end = min(self.start+120, time.monotonic()+30)
+        signal.signal(signal.SIGALRM, lambda a, b: os._exit(124))
+        signal.signal(signal.SIGXCPU, lambda a, b: os._exit(124))
+        self.check()
+        signal.setitimer(signal.ITIMER_REAL, max(.001, self.end-time.monotonic()))
+    def check(self):
+        if self.end is not None:
+            if time.monotonic() >= self.end:
+                os._exit(124)
+        elif time.monotonic() >= self.start+90:
+            self.close()
+            raise TimeoutError('Metadata work deadline')
+
+
+def identity(data):
+    return hashlib.sha256(I.canonical({k: v for k, v in data.items() if k != 'root_review'})+b'\n').hexdigest()
+
+
+def validate_descriptors(data):
+    I.descriptor(data['producer_archive'], C.PRODUCER_ARCHIVE_CAP)
+    s = data['original_saved']
+    C.need(set(s) == {'archive', 'archive_report', 'receipt', 'normal_originals', 'root_actual_admission'}, 'All actual predecessor descriptors')
+    for k, cap in (('archive', C.SAVED_ARCHIVE_CAP), ('archive_report', C.FILE_CAP),
+                   ('receipt', 2 << 20), ('root_actual_admission', 4 << 20)):
+        I.descriptor(s[k], cap)
+    C.need(set(s['normal_originals']) == {'request', 'start', 'status', 'logs'}, 'Four exact actual tool originals')
+    for d in s['normal_originals'].values():
+        I.descriptor(d, 16 << 20)
+    C.need(data['producer_archive']['path'] == C.F4_OUTPUT+'/ORIGINALS.zip', 'Fixed original producer archive')
+    for k, f in (('archive', 'ORIGINALS.zip'), ('archive_report', 'ARCHIVE_REPORT.json'), ('receipt', 'RECEIPT.json')):
+        C.need(s[k]['path'] == C.F4_SAVED+'/'+f, 'Fixed actual old saved output '+k)
+
+
+def main():
+    clock = Clock()
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 90))
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    p = argparse.ArgumentParser()
+    p.add_argument('mode', choices=('draft', 'final'))
+    for key in ('source-sha', 'input', 'input-sha'):
+        p.add_argument('--'+key, required=True)
+    p.add_argument('--review')
+    p.add_argument('--review-sha')
+    args = p.parse_args()
+    writer = source_before = result = archive_report = None
+    error, errors, readset = None, [], []
+    output = Path(C.ROOT)/('metadata_'+args.mode+'_v1')
+    try:
+        C.need(Path(__file__).resolve() == Path(C.SOURCE)/'controls/MAKE_METADATA.py', 'Exact new metadata source')
+        source_before = I.source_tree(Path(C.SOURCE), args.source_sha, clock.check)
+        writer = I.Writer(output, clock.check)
+        writer.json('REQUEST.json', vars(args))
+        writer.json('SOURCE_BEFORE.json', source_before)
+        raw, st = I.read(Path(args.input), 4 << 20, clock.check)
+        writer.write('INPUT_ARGUMENT.original.json', raw)
+        C.need(I.pin(raw)['sha256'] == args.input_sha, 'Full metadata argument pin')
+        readset.append((args.input, I.pin(raw), st))
+        value = I.parse(raw)
+        if args.mode == 'draft':
+            C.need(args.review is None and args.review_sha is None
+                and set(value) == {'schema', 'original_saved', 'producer_archive'}
+                and value['schema'] == C.PROFILE+'.metadata-spec', 'Exact actual-only draft spec')
+            data = {'schema': C.PROFILE+'.input', 'source_manifest_sha256': args.source_sha,
+                'original_saved': value['original_saved'], 'producer_archive': value['producer_archive'],
+                'root_review': None, 'resources': C.resources()}
+            validate_descriptors(data)
+            sd = data['original_saved']['normal_originals']['status']
+            body, token = I.read(Path(sd['path']), 16 << 20, clock.check, sd)
+            writer.write('PRIOR_SAVED_STATUS.original.json', body)
+            readset.append((sd['path'], {k: sd[k] for k in ('bytes', 'sha256')}, token))
+            status = unwrap(body)
+            C.need(status['state'] == 'succeeded' and type(status['exit_code']) is int
+                and status['exit_code'] == 0 and status['output_complete'] is True
+                and status['output_durable'] is True and status['terminal_publication_confirmed'] is True,
+                'A draft cannot be prepared for an unfinished or failed original full reader')
+            reviewed = {'schema': C.PROFILE+'.root-review', 'passed': False,
+                'source_manifest_sha256': args.source_sha, 'input_identity': identity(data),
+                'prior_saved_job_id': status['job_id'],
+                'root_actual_admission': data['original_saved']['root_actual_admission'],
+                'actual_new_diagnostic_execution': None, 'new_scientific_execution_authorized': False,
+                'old_checker_execution_authorized': False, **{flag: False for flag in C.ROOT_FLAGS}}
+            writer.json('DRAFT_INPUT.json', data)
+            writer.json('ROOT_REVIEW.template.json', reviewed)
+            result = {'schema': C.PROFILE+'.metadata-draft', 'passed_before_closing': True,
+                'input_identity': identity(data), 'all_new_root_flags_still_false': True,
+                'actual_diagnostic_execution': None, 'old_checker_calls': 0}
+        else:
+            C.need(args.input == C.ROOT+'/metadata_draft_v1/DRAFT_INPUT.json'
+                and args.review == C.ROOT+'/root_inputs/ROOT_REVIEW.reviewed.json'
+                and type(args.review_sha) is str, 'Exact separate final metadata operands')
+            data = value
+            C.need(set(data) == {'schema', 'source_manifest_sha256', 'original_saved', 'producer_archive', 'root_review', 'resources'}
+                and data['schema'] == C.PROFILE+'.input' and data['source_manifest_sha256'] == args.source_sha
+                and data['root_review'] is None and data['resources'] == C.resources(), 'Unmodified exact draft input')
+            validate_descriptors(data)
+            template_raw, tt = I.read(Path(C.ROOT)/'metadata_draft_v1/ROOT_REVIEW.template.json', 4 << 20, clock.check)
+            writer.write('ROOT_REVIEW.template.original.json', template_raw)
+            readset.append((C.ROOT+'/metadata_draft_v1/ROOT_REVIEW.template.json', I.pin(template_raw), tt))
+            reviewed_raw, rt = I.read(Path(args.review), 4 << 20, clock.check)
+            writer.write('ROOT_REVIEW.reviewed.original.json', reviewed_raw)
+            C.need(I.pin(reviewed_raw)['sha256'] == args.review_sha, 'Exact root-supplied review bytes')
+            readset.append((args.review, I.pin(reviewed_raw), rt))
+            template, reviewed = I.parse(template_raw), I.parse(reviewed_raw)
+            expected = dict(template)
+            C.need(template['passed'] is False and all(template[k] is False for k in C.ROOT_FLAGS)
+                and template['source_manifest_sha256'] == args.source_sha
+                and template['input_identity'] == identity(data), 'Original all-false review template')
+            for k in ('passed', *C.ROOT_FLAGS):
+                expected[k] = True
+            C.need(I.same(reviewed, expected), 'Only the six root decisions and passed may change')
+            data = dict(data, root_review=dict(path=args.review, **I.pin(reviewed_raw)))
+            descriptor = writer.json('INPUT.json', data)
+            normal = {'host': 'desktop', 'executable': C.PYTHON,
+                'args': ['-I', '-B', '-u', C.SOURCE+'/source/RUN_SAVED.py', '--source-sha', args.source_sha,
+                    '--input', str(output/'INPUT.json'), '--input-sha', descriptor['sha256']],
+                'cwd': C.ROOT, 'env': {'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
+                'timeout_seconds': C.NORMAL, 'memory_max_bytes': C.NORMAL_MEMORY,
+                'cpu_quota_percent': 100, 'nice': 15, 'idempotency_key': C.KEY+'-first'}
+            writer.json('NORMAL_REQUEST.json', normal)
+            result = {'schema': C.PROFILE+'.metadata-final', 'passed_before_closing': True,
+                'input': dict(path=str(output/'INPUT.json'), **descriptor),
+                'input_identity': identity(data), 'actual_diagnostic_execution': None,
+                'old_checker_calls': 0, 'new_scientific_calls': 0}
+        writer.json('RESULT.json', result)
+    except BaseException as exc:
+        error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+    finally:
+        work_end = time.monotonic()
+        clock.close()
+        if writer is not None:
+            if error is not None:
+                try:
+                    writer.json('FAILED_PREFIX.json', error)
+                except BaseException as exc:
+                    errors.append({'phase': 'failure', 'error': repr(exc)})
+            try:
+                after = I.source_tree(Path(C.SOURCE), args.source_sha, clock.check)
+                C.need(after == source_before, 'Whole metadata source before/after')
+                writer.json('SOURCE_AFTER.json', after)
+                for path, wanted, initial in readset:
+                    _, final = I.read(Path(path), 16 << 20, clock.check, wanted)
+                    C.need(final == initial, 'Metadata original remains unchanged')
+                writer.json('PROCESS.json', {'work_wall_seconds': work_end-clock.start,
+                    'error': error, 'preservation_errors': errors,
+                    'old_checker_calls': 0, 'new_scientific_calls': 0})
+                archive_report = I.seal(writer, output/'ORIGINALS.zip', clock.check)
+                I.write(output/'ARCHIVE_REPORT.json', I.encode(archive_report), clock.check)
+            except BaseException as exc:
+                errors.append({'phase': 'complete_metadata_close', 'error': repr(exc)})
+        receipt = {'schema': C.PROFILE+'.metadata-receipt', 'mode': args.mode,
+            'passed': bool(error is None and not errors and result and archive_report),
+            'error': error, 'preservation_errors': errors,
+            'archive': None if archive_report is None else {k: archive_report[k]
+                for k in ('path', 'bytes', 'sha256', 'member_count', 'passed')},
+            'old_checker_calls': 0, 'new_scientific_calls': 0, 'actual_diagnostic_execution': None,
+            'elapsed_seconds': time.monotonic()-clock.start}
+        if writer is not None:
+            try:
+                I.write(output/'RECEIPT.json', I.encode(receipt), clock.check, 2 << 20)
+            except BaseException as exc:
+                receipt['passed'] = False
+                receipt['preservation_errors'].append({'phase': 'receipt', 'error': repr(exc)})
+        clock.check()
+        print(I.encode(receipt).decode('ascii'), end='', flush=True)
+        clock.check()
+        os._exit(0 if receipt['passed'] else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+========================================================================
+FILE source/RUN_SAVED.py
+"""One create-only saved-attribution run. No original checker replay."""
+from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import argparse
+import hashlib
+import os
+import resource
+import time
+import traceback
+import am_contract as C
+import am_io as I
+from am_admission import admit
+from am_operands import extract
+from am_bounds import construct
+from am_verify import verify
+
+
+def loaded_paths():
+    result = {}
+    own, old = Path(C.SOURCE), Path(C.F4_ROOT)
+    banned = ('jwr_', 'jw_', 'td_', 'ow_', 'iw_', 'gc_', 'torch', 'numpy')
+    for name, module in tuple(sys.modules.items()):
+        C.need(not name.startswith(banned), 'No old checker, producer, model or numerical library imported')
+        filename = getattr(module, '__file__', None)
+        if not filename:
+            continue
+        path = Path(filename).resolve()
+        C.need(not path.is_relative_to(old), 'No import from the old live/saved source namespace')
+        if path.is_relative_to(own):
+            relative = path.relative_to(own).as_posix()
+            C.need(relative.startswith('source/') and relative.endswith('.py'), 'Only the new reader source is executable')
+            result[name] = relative
+    return result
+
+
+def main():
+    clock = I.Clock()
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_AS, (C.ADDRESS_SPACE, C.ADDRESS_SPACE))
+    resource.setrlimit(resource.RLIMIT_CPU, (C.CPU_SOFT, C.CPU_HARD))
+    allowed = sorted(os.sched_getaffinity(0))
+    os.sched_setaffinity(0, {allowed[0]})
+    parser = argparse.ArgumentParser()
+    for key in ('source-sha', 'input', 'input-sha'):
+        parser.add_argument('--'+key, required=True)
+    args = parser.parse_args()
+    writer = before = result = state = diagnostic = archive_report = None
+    primary, errors, originals, archives = None, [], [], []
+    output = Path(C.OUTPUT)
+    stage = 'SOURCE_PREFLIGHT'
+    try:
+        C.need(Path(__file__).resolve() == Path(C.SOURCE)/'source/RUN_SAVED.py', 'Exact independent new entry')
+        before = I.source_tree(Path(C.SOURCE), args.source_sha, clock.check)
+        loaded_paths()
+        I.mkdir(output)
+        writer = I.Writer(output/'run', clock.check)
+        writer.json('REQUEST.json', vars(args))
+        writer.json('SOURCE_BEFORE.json', before)
+        stage = 'INPUT_AND_ROOT_REVIEW'
+        raw, st = I.read(Path(args.input), 4 << 20, clock.check)
+        writer.write('INPUT.original.json', raw)
+        C.need(I.pin(raw)['sha256'] == args.input_sha, 'Whole original diagnostic input pin')
+        originals.append((dict(path=args.input, **I.pin(raw)), 4 << 20, st))
+        data = I.parse(raw)
+        C.need(set(data) == {'schema', 'source_manifest_sha256', 'original_saved', 'producer_archive', 'root_review', 'resources'}
+            and data['schema'] == C.PROFILE+'.input' and data['source_manifest_sha256'] == args.source_sha
+            and data['resources'] == C.resources(), 'Whole fixed new diagnostic input')
+        def load(desc, name, cap):
+            I.descriptor(desc, cap)
+            body, initial = I.read(Path(desc['path']), cap, clock.check)
+            writer.write(name, body)
+            originals.append((desc, cap, initial))
+            C.need(I.pin(body) == {k: desc[k] for k in ('bytes', 'sha256')}, 'Whole original input pin '+name)
+            return body
+        review = I.parse(load(data['root_review'], 'ROOT_REVIEW.original.json', 4 << 20))
+        identity = hashlib.sha256(I.canonical({k: v for k, v in data.items() if k != 'root_review'})+b'\n').hexdigest()
+        C.need(set(review) == {'schema', 'passed', 'source_manifest_sha256', 'input_identity',
+            'prior_saved_job_id', 'root_actual_admission', 'actual_new_diagnostic_execution',
+            'new_scientific_execution_authorized', 'old_checker_execution_authorized', *C.ROOT_FLAGS}
+            and review['schema'] == C.PROFILE+'.root-review' and review['passed'] is True
+            and review['source_manifest_sha256'] == args.source_sha and review['input_identity'] == identity
+            and all(review[k] is True for k in C.ROOT_FLAGS)
+            and I.same(review['root_actual_admission'], data['original_saved']['root_actual_admission'])
+            and type(review['prior_saved_job_id']) is str and review['prior_saved_job_id']
+            and review['actual_new_diagnostic_execution'] is None
+            and review['new_scientific_execution_authorized'] is False
+            and review['old_checker_execution_authorized'] is False,
+            'Root supplies actual previous admission and decisions; this source author pre-approves nothing')
+        fs = os.statvfs(output)
+        free = fs.f_bavail*fs.f_frsize
+        C.need(free >= C.FREE_DISK and os.getpriority(os.PRIO_PROCESS, 0) >= 15,
+            'Finite output/archive disk reserve and declared low-priority process')
+        writer.json('RESOURCE_BEFORE.json', {'free_bytes': free, 'initial_allowed_CPU': allowed,
+            'actual_affinity': sorted(os.sched_getaffinity(0)), 'exclusive_CPU_claimed': False,
+            'nice': os.getpriority(os.PRIO_PROCESS, 0), 'resources': C.resources()})
+        stage = 'WHOLE_ARCHIVES_AND_PRIOR_ACTUAL_ADMISSION'
+        state = admit(data, load, writer, clock.check, archives)
+        C.need(state['proof']['original_saved_job_id'] == review['prior_saved_job_id'],
+            'The new root review names this actual successful original reader job')
+        stage = 'COMPLETE_SAVED_OPERANDS_AND_COORDINATE_WORDS'
+        old, complete, slots = extract(state, clock.check)
+        writer.json('SELECTED_ACK_IDENTITY_JOINS.json', {'links': state['ack'].links,
+            'unique_originals': {str(k): v for k, v in state['ack'].used.items()},
+            'typed_value_semantics_admitted_by_prior_actual_reader': True,
+            'typed_graph_materializations_here': 0})
+        writer.json('REGISTERED_SLOTS.json', slots)
+        stage = 'NEW_FRACTION_DIAGNOSTIC'
+        def completed(name, value):
+            clock.check()
+            writer.json('diagnostics/'+name+'.json', value)
+        diagnostic = construct(state, old, complete, slots, completed)
+        writer.json('DIAGNOSTICS.json', diagnostic)
+        stage = 'NEW_REPORT_READBACK_AND_DISTINCT_FORMULAS'
+        saved_raw, _ = I.read(writer.root/'DIAGNOSTICS.json', 16 << 20, clock.check,
+            writer.files['DIAGNOSTICS.json'])
+        verification = verify(state, old, complete, slots, I.parse(saved_raw))
+        writer.json('NEW_DIAGNOSTIC_SAVED_VERIFICATION.json', verification)
+        for archive in archives:
+            archive.stable()
+        result = {'schema': C.PROFILE+'.result', 'passed_before_closing': True,
+            'source_manifest_sha256': args.source_sha, 'input_identity': identity,
+            'original_actual_admission': state['proof'],
+            'complete_original_endpoints': diagnostic['completed_endpoints'],
+            'diagnostics': writer.files['DIAGNOSTICS.json'], 'saved_verification': verification,
+            'trial_statuses': {k: v['fixed_old_p_status'] for k, v in diagnostic['comparisons'].items()},
+            'all_original_slots_preserved': True,
+            'saved_coordinate_differences_checked': sum(x['drift']['coordinate_count'] for x in slots if x.get('drift') is not None),
+            'original_paid_J_and_acceptance_selection_modified': False,
+            'new_model_native_codec_target_calls': 0, 'new_risk_points': 0, 'new_gradients': 0,
+            'sqrt_calls': 0, 'old_checker_calls': 0, 'typed_graph_materializations': 0,
+            'new_report_verifier_calls': 1, 'actual_runtime_host': 'desktop',
+            'cloud_runtime_attestation': None, 'external_adoption': False}
+        writer.json('RESULT.json', result)
+        stage = 'WORK_COMPLETED_CLOSING_PENDING'
+    except BaseException as exc:
+        primary = {'stage': stage, 'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+    finally:
+        work_end = time.monotonic()
+        clock.close()
+        if writer is not None and primary is not None:
+            try:
+                writer.json('FAILED_PREFIX.json', {'error': primary,
+                    'already_durable_files': dict(writer.files),
+                    'unfinished_or_failed_outputs_are_not_qualified': True,
+                    'old_checker_calls': 0, 'sqrt_calls': 0, 'new_model_native_codec_target_calls': 0})
+            except BaseException as exc:
+                errors.append({'phase': 'failure_prefix', 'error': repr(exc)})
+        for archive in archives:
+            try:
+                archive.close()
+            except BaseException as exc:
+                errors.append({'phase': 'original_archive_close', 'path': str(archive.path), 'error': repr(exc)})
+        if writer is not None:
+            try:
+                after = I.source_tree(Path(C.SOURCE), args.source_sha, clock.check)
+                C.need(after == before, 'Complete new source content and tokens unchanged')
+                writer.json('SOURCE_AFTER.json', after)
+            except BaseException as exc:
+                errors.append({'phase': 'source_after', 'error': repr(exc)})
+            try:
+                writer.json('LOADED_MODULES.json', loaded_paths())
+            except BaseException as exc:
+                errors.append({'phase': 'loaded_module_boundary', 'error': repr(exc)})
+            revisits = []
+            for desc, cap, initial in originals:
+                try:
+                    _, final = I.read(Path(desc['path']), cap, clock.check, desc)
+                    C.need(final == initial, 'Original input token unchanged over the entire run')
+                    revisits.append({'original': desc, 'token': list(final), 'passed': True})
+                except BaseException as exc:
+                    errors.append({'phase': 'input_after', 'path': desc['path'], 'error': repr(exc)})
+                    revisits.append({'original': desc, 'passed': False, 'error': repr(exc)})
+            try:
+                writer.json('INPUTS_AFTER.json', revisits)
+                usage = resource.getrusage(resource.RUSAGE_SELF)
+                writer.json('PROCESS.json', {'passed_before_archive': primary is None and not errors and result is not None,
+                    'error': primary, 'preservation_errors': list(errors), 'work_wall_seconds': work_end-clock.start,
+                    'absolute_closing_offset': clock.end-clock.start,
+                    'user_cpu_seconds': usage.ru_utime, 'system_cpu_seconds': usage.ru_stime,
+                    'max_rss_kib': usage.ru_maxrss, 'resources': C.resources(),
+                    'new_model_native_codec_target_calls': 0, 'new_risk_points': 0,
+                    'sqrt_calls': 0, 'old_checker_calls': 0, 'new_gradients': 0})
+                archive_report = I.seal(writer, output/'ORIGINALS.zip', clock.check)
+                I.write(output/'ARCHIVE_REPORT.json', I.encode(archive_report), clock.check)
+            except BaseException as exc:
+                errors.append({'phase': 'process_and_complete_output_archive', 'error': repr(exc)})
+        receipt = {'schema': C.PROFILE+'.receipt',
+            'passed': bool(primary is None and not errors and result is not None and archive_report is not None),
+            'error': primary, 'preservation_errors': errors,
+            'archive': None if archive_report is None else {k: archive_report[k]
+                for k in ('path', 'bytes', 'sha256', 'member_count', 'passed')},
+            'elapsed_seconds': time.monotonic()-clock.start,
+            'new_model_native_codec_target_calls': 0, 'new_risk_points': 0, 'new_gradients': 0,
+            'sqrt_calls': 0, 'old_checker_calls': 0, 'automatic_retry': False,
+            'hard_deadline_guarantees_only_already_durable_prefix': True,
+            'actual_runtime_host': 'desktop', 'cloud_runtime_attestation': None, 'external_adoption': False}
+        if writer is not None:
+            try:
+                I.write(output/'RECEIPT.json', I.encode(receipt), clock.check, 2 << 20)
+            except BaseException as exc:
+                receipt['passed'] = False
+                receipt['preservation_errors'].append({'phase': 'receipt', 'error': repr(exc)})
+        clock.check()
+        print(I.encode(receipt).decode('ascii'), end='', flush=True)
+        clock.check()
+        os._exit(0 if receipt['passed'] else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+========================================================================
+FILE source/am_admission.py
+"""Whole two-archive joins to a previously ACTUAL full f4 reader PASS.
+
+The original typed/risk checker is NOT imported or run. This module verifies
+its completed result/receipt/normal/source and root admission, then connects
+complete original standalone fields and ACK entry identities to that result.
+"""
+import hashlib
+import am_contract as C
+import am_io as I
+import am_normal as N
+
+
+class Acks:
+    def __init__(self, archive, binding_sha, writer, check):
+        self.archive, self.writer, self.check = archive, writer, check
+        value = archive.json('evidence/INDEX.json')
+        C.need(value['schema'] == C.REP and value['run_identity'] == binding_sha
+            and value['failed'] is False and type(value['entries']) is list
+            and 1 <= len(value['entries']) <= 98304, 'Original admitted whole retention index')
+        self.entries = {row['sequence']: row for row in value['entries']}
+        C.need(list(self.entries) == list(range(1, len(value['entries'])+1)),
+            'Complete original ordered unique entry identities')
+        self.identity, self.used, self.links = binding_sha, {}, []
+        for seq, row in self.entries.items():
+            check()
+            C.need(type(seq) is int and set(row) == {'name', 'sequence', 'label', 'phase', 'bytes', 'sha256'}
+                and row['name'] == '%06d.json'%seq
+                and archive.hashes['evidence/entries/'+row['name']] == {k: row[k] for k in ('bytes', 'sha256')},
+                'Every indexed entry still equals its whole archive member')
+    def verify(self, ack, label, context):
+        self.check()
+        C.need(len(self.links) < C.MAX_ACK_LINKS and type(ack) is dict
+            and set(ack) == {'durable', 'sequence', 'sha256', 'run_identity', 'representation', 'phase_id'}
+            and ack['durable'] is True and ack['run_identity'] == self.identity
+            and ack['representation'] == C.REP and type(ack['sequence']) is int
+            and ack['sequence'] in self.entries, 'Complete original ACK identity')
+        seq = ack['sequence']
+        row = self.entries[seq]
+        C.need(row['label'] == label and row['phase'] == ack['phase_id']
+            and row['sha256'] == ack['sha256'], 'Original ACK label, phase and whole entry pin')
+        if seq not in self.used:
+            C.need(len(self.used) < C.MAX_UNIQUE_ACKS, 'Finite selected ACK original set')
+            raw = self.archive.raw('evidence/entries/'+row['name'])
+            self.writer.write('selected_ACK_entries/'+row['name'], raw)
+            saved = I.parse(raw)
+            C.need(saved['schema'] == C.REP and saved['sequence'] == seq
+                and saved['phase'] == row['phase'] and saved['label'] == label
+                and saved['run_identity'] == self.identity
+                and saved['cross_boundary_aliases_rejected'] is True,
+                'Whole selected entry header joins the original admission; no graph materialization')
+            self.used[seq] = row
+        self.links.append({'context': context, 'sequence': seq, 'label': label,
+            'entry': {k: row[k] for k in ('bytes', 'sha256')}})
+        return seq
+
+
+def mirrored(saved, desc, name, writer, output_name, cap=C.FILE_CAP):
+    I.descriptor(desc, cap)
+    raw = saved.raw(name)
+    writer.write(output_name, raw)
+    C.need(I.pin(raw) == {k: desc[k] for k in ('bytes', 'sha256')}, 'Exact saved original mirror '+name)
+    return raw
+
+
+def admit(data, load, writer, check, archives):
+    original = data['original_saved']
+    C.need(type(original) is dict and set(original) == {'archive', 'archive_report', 'receipt',
+        'normal_originals', 'root_actual_admission'}, 'All original actual saved-reader evidence')
+    for key, filename in (('archive', 'ORIGINALS.zip'), ('archive_report', 'ARCHIVE_REPORT.json'),
+                          ('receipt', 'RECEIPT.json')):
+        C.need(original[key]['path'] == C.F4_SAVED+'/'+filename, 'Exact original saved output '+key)
+    sreceipt = I.parse(load(original['receipt'], 'original_saved/RECEIPT.original.json', 2 << 20))
+    sreport = I.parse(load(original['archive_report'], 'original_saved/ARCHIVE_REPORT.original.json', C.FILE_CAP))
+    root_actual_raw = load(original['root_actual_admission'], 'original_saved/ROOT_ACTUAL_ADMISSION.original.json', 4 << 20)
+    C.need(type(I.parse(root_actual_raw)) is dict, 'Whole original root admission body; reviewed meaning is explicit in new root review')
+    C.need(sreceipt['schema'] == C.F4_PROFILE+'.saved-reader.receipt'
+        and sreceipt['passed'] is True and sreceipt['error'] is None
+        and sreceipt['preservation_errors'] == [] and sreceipt['new_scientific_calls'] == 0
+        and sreceipt['automatic_retry'] is False and sreceipt['external_adoption'] is False
+        and sreceipt['actual_runtime_host'] == 'desktop' and sreceipt['cloud_runtime_attestation'] is None,
+        'Original independent reader actually succeeded before this diagnostic')
+    C.need(sreceipt['archive']['path'] == original['archive']['path']
+        and {k: sreceipt['archive'][k] for k in ('bytes', 'sha256')}
+            == {k: original['archive'][k] for k in ('bytes', 'sha256')}
+        and sreceipt['archive']['passed'] is True, 'Original saved receipt pins its full archive')
+    saved = I.Archive(original['archive'], sreport, check, writer, 'original_saved',
+        C.SAVED_ARCHIVE_CAP, C.SAVED_MEMBER_CAP)
+    archives.append(saved)
+    C.need(sreceipt['archive']['member_count'] == len(saved.infos), 'Saved receipt complete member count')
+    def take(name, prefix='original_saved/members/'):
+        raw = saved.raw(name)
+        writer.write(prefix+name, raw)
+        return I.parse(raw)
+    sinput = take('INPUT.original.json')
+    srequest = take('REQUEST.json')
+    qualified = take('RESULT.json')
+    sprocess = take('PROCESS.json')
+    sbefore = take('SOURCE_BEFORE.json')
+    safter = take('SOURCE_AFTER.json')
+    modules = take('LOADED_SAVED_MODULES.json')
+    C.need(set(srequest) == {'root', 'source_sha', 'input', 'input_sha', 'output'}
+        and srequest['root'] == C.F4_SOURCE and srequest['output'] == C.F4_SAVED
+        and srequest['source_sha'] == C.F4_MANIFEST
+        and srequest['input_sha'] == saved.hashes['INPUT.original.json']['sha256'],
+        'Original actual saved entry and complete captured input')
+    C.need(set(sinput) == {'schema', 'producer_source_manifest_sha256', 'producer_archive',
+        'archive_report', 'receipt', 'producer_source_archive', 'normal_originals', 'root_review', 'resources'}
+        and sinput['schema'] == C.F4_PROFILE+'.saved-reader.input'
+        and sinput['producer_source_manifest_sha256'] == C.F4_MANIFEST,
+        'Whole original frozen full-consumer input')
+    source_raw = mirrored(saved, sinput['producer_source_archive'], 'producer/SOURCE_ORIGINALS.zip',
+        writer, 'original_source/F4_SOURCE_ORIGINALS.zip', 16 << 20)
+    source = I.source_zip(source_raw, check)
+    C.need(I.same(sbefore, C.F4_SOURCE_SUMMARY) and I.same(safter, sbefore)
+        and I.same(qualified['source']['own'], sbefore), 'Original full reader source before/after and whole source ZIP agree')
+    C.need(type(modules) is dict and modules and all(type(v) is str
+        and v in source and v.endswith('.py')
+        and v.startswith(('saved/', 'dependencies/W/saved/')) for v in modules.values()),
+        'Original reader actually loaded only its frozen inert namespaces')
+    expected_saved_input = I.parse(source['templates/SAVED_INPUT.template.json'])
+    C.need(I.same(sinput['resources'], expected_saved_input['resources'])
+        and I.same(sprocess['resources'], sinput['resources']), 'All original saved resource gates retained')
+    C.need(sprocess['passed_before_archive'] is True and sprocess['error'] is None
+        and sprocess['preservation_errors'] == [] and sprocess['new_scientific_calls'] == 0
+        and sprocess['whole_hard_or_gradient_recomputation'] is False
+        and 0 <= sprocess['work_wall_seconds'] <= 14400
+        and 0 <= sprocess['absolute_closing_offset'] <= 16200
+        and 0 <= sreceipt['elapsed_seconds'] <= 16200, 'Complete original successful saved process')
+    old_review_raw = mirrored(saved, sinput['root_review'], 'ROOT_REVIEW.original.json',
+        writer, 'original_saved/PRE_RUN_ROOT_REVIEW.original.json', 4 << 20)
+    old_review = I.parse(old_review_raw)
+    old_identity = hashlib.sha256(I.canonical({k: v for k, v in sinput.items() if k != 'root_review'})+b'\n').hexdigest()
+    C.need(old_review['schema'] == C.F4_PROFILE+'.saved-reader.root-review'
+        and old_review['passed'] is True and old_review['source_manifest_sha256'] == C.F4_MANIFEST
+        and old_review['input_identity'] == old_identity
+        and all(old_review.get(k) is True for k in C.F4_REVIEW_FLAGS)
+        and old_review['actual_new_reader_execution'] is None
+        and old_review['new_scientific_execution_authorized'] is False
+        and type(old_review['actual_origin_records']) is list
+        and 1 <= len(old_review['actual_origin_records']) <= 64,
+        'Original source/source-input authority premises remain whole and separate from its actual result')
+    for i, desc in enumerate(old_review['actual_origin_records']):
+        I.descriptor(desc, 16 << 20)
+        C.need(saved.hashes['root_origins/%02d.original'%i] == {k: desc[k] for k in ('bytes', 'sha256')},
+            'Every original authority source is a fully checked member')
+    C.need(qualified['schema'] == C.F4_PROFILE+'.saved-reader' and qualified['passed'] is True
+        and qualified['reader_source_manifest_sha256'] == C.F4_MANIFEST
+        and qualified['input_identity'] == old_identity
+        and qualified['every_original_member_SHA_CRC_EOF_checked'] is True
+        and qualified['producer_success_required'] is True
+        and qualified['no_reexecution_of_exp_log_cubic_codec_native_model_or_targets'] is True
+        and qualified['new_scientific_calls'] == 0 and qualified['external_adoption'] is False
+        and qualified['offline_oracle_not_online_inference'] is True
+        and qualified['primitive_VJP_error_or_hard_codec_derivative_qualified'] is False,
+        'Actual original full typed/numerical admission is required, not replayed or inferred')
+    expected_normal = I.parse(source['templates/SAVED_NORMAL.template.json'])
+    expected_normal['args'] = ['-I', '-B', '-u', C.F4_SOURCE+'/saved/run_saved.py',
+        '--root', C.F4_SOURCE, '--source-sha', C.F4_MANIFEST, '--input', srequest['input'],
+        '--input-sha', srequest['input_sha'], '--output', C.F4_SAVED]
+    C.need(set(original['normal_originals']) == {'request', 'start', 'status', 'logs'}, 'Actual full original saved normal set')
+    snormals = {key: load(desc, 'original_saved/normal/'+key+'.original.json', 16 << 20)
+        for key, desc in original['normal_originals'].items()}
+    saved_normal = N.verify(snormals, expected_normal, sreceipt, writer, 'original_saved')
+    C.need(I.same(data['producer_archive'], sinput['producer_archive'])
+        and data['producer_archive']['path'] == C.F4_OUTPUT+'/ORIGINALS.zip',
+        'This complete producer archive is exactly the one consumed by the actual saved reader')
+    for key, name in (('archive_report', 'ARCHIVE_REPORT.json'), ('receipt', 'RECEIPT.json')):
+        C.need(sinput[key]['path'] == C.F4_OUTPUT+'/'+name, 'Original producer namespace '+key)
+    preceipt = I.parse(mirrored(saved, sinput['receipt'], 'producer/RECEIPT.original.json',
+        writer, 'producer/RECEIPT.original.json', 2 << 20))
+    preport = I.parse(mirrored(saved, sinput['archive_report'], 'producer/ARCHIVE_REPORT.original.json',
+        writer, 'producer/ARCHIVE_REPORT.original.json'))
+    producer = I.Archive(data['producer_archive'], preport, check, writer, 'producer',
+        C.PRODUCER_ARCHIVE_CAP, C.PRODUCER_MEMBER_CAP)
+    archives.append(producer)
+    C.need(preceipt['schema'] == C.F4_PROFILE+'.receipt' and preceipt['passed'] is True
+        and preceipt['error'] is None and preceipt['preservation_errors'] == []
+        and preceipt['source_manifest_sha256'] == C.F4_MANIFEST
+        and preceipt['full_independent_saved_reader_actual'] is None
+        and preceipt['automatic_retry'] is False and preceipt['external_adoption'] is False
+        and preceipt['archive']['path'] == data['producer_archive']['path']
+        and preceipt['archive']['member_count'] == len(producer.infos)
+        and preceipt['archive']['passed'] is True
+        and {k: preceipt['archive'][k] for k in ('bytes', 'sha256')}
+            == {k: data['producer_archive'][k] for k in ('bytes', 'sha256')},
+        'Original producer process PASS is distinct from its decision and subsequent reader')
+    originals = {}
+    for name in ('BINDING.original.json', 'REQUEST.json', 'RESULT.json', 'PROCESS.json',
+                 'SOURCE_BEFORE.json', 'SOURCE_AFTER.json', 'OWN_SOURCE_PREFLIGHT.json',
+                 'CURRENT.json', 'candidates/00.json', 'candidates/01.json', 'owners/SELECTION.json'):
+        raw = producer.raw(name)
+        writer.write('producer/members/'+name, raw)
+        originals[name] = I.parse(raw)
+    binding, args = originals['BINDING.original.json'], originals['REQUEST.json']
+    presult, pprocess = originals['RESULT.json'], originals['PROCESS.json']
+    C.need(qualified['producer_result'] == producer.hashes['RESULT.json']
+        and qualified['producer_binding'] == producer.hashes['BINDING.original.json']
+        and qualified['original_archive'] == {k: data['producer_archive'][k] for k in ('bytes', 'sha256')}
+        and qualified['all_archive_members'] == len(producer.infos)
+        and qualified['all_expanded_bytes'] == producer.expanded,
+        'Actual original checker result joins these exact complete producer bytes and all counts')
+    C.need(binding['source_manifest_sha256'] == C.F4_MANIFEST
+        and presult['schema'] == C.F4_PROFILE+'.result' and presult['completed'] is True
+        and presult['source_manifest_sha256'] == C.F4_MANIFEST
+        and pprocess['schema'] == C.F4_PROFILE+'.process' and pprocess['passed_before_archive'] is True
+        and pprocess['error'] is None and pprocess['preservation_errors'] == []
+        and pprocess['work_expired'] is False and pprocess['new_foundation_calls'] == 0,
+        'Original full completed fixed f4 endpoint result')
+    for name in ('SOURCE_BEFORE.json', 'SOURCE_AFTER.json'):
+        C.need(I.same(originals[name]['own'], C.F4_SOURCE_SUMMARY), 'Original producer whole source '+name)
+    C.need(I.same(originals['OWN_SOURCE_PREFLIGHT.json'], C.F4_SOURCE_SUMMARY), 'Original complete source preflight')
+    pnormals = {}
+    C.need(set(sinput['normal_originals']) == {'request', 'start', 'status', 'logs'}, 'Whole producer normal set in old input')
+    for key, desc in sinput['normal_originals'].items():
+        raw = mirrored(saved, desc, 'normal_envelopes/'+key+'.original.json', writer,
+            'producer/normal/'+key+'.original.json', 16 << 20)
+        C.need(raw == saved.raw('normal/'+key+'.original.json'), 'Both original normal mirrors are byte-identical')
+        pnormals[key] = raw
+    C.need(set(args) == {'root', 'source_sha', 'binding', 'binding_sha', 'output'}
+        and args['root'] == C.F4_SOURCE and args['source_sha'] == C.F4_MANIFEST
+        and args['output'] == C.F4_OUTPUT
+        and args['binding_sha'] == producer.hashes['BINDING.original.json']['sha256'],
+        'Exact original producer entry operands')
+    expected_producer_normal = dict(binding['normal_contract'], args=['-I', '-B', '-u',
+        C.F4_SOURCE+'/source/run_once.py', '--root', C.F4_SOURCE, '--source-sha', C.F4_MANIFEST,
+        '--binding', args['binding'], '--binding-sha', args['binding_sha'], '--output', C.F4_OUTPUT])
+    producer_normal = N.verify(pnormals, expected_producer_normal, preceipt, writer, 'producer')
+    C.need(I.same(producer_normal, qualified['actual_normal']), 'Exact old-reader actual-normal return')
+    C.need(I.same(presult['selection']['value'], qualified['selection'])
+        and I.same(presult['final_selected_owner'], qualified['selected_owner'])
+        and I.same(presult['final_value_words'], qualified['selected_paid_J_words'])
+        and I.same(presult['final_joint_endpoint']['value']['U'], qualified['selected_joint_U'])
+        and I.same(originals['owners/SELECTION.json']['selection'], presult['selection'])
+        and presult['final_external_adoption'] is False
+        and presult['true_hard_codec_derivative_claimed'] is False
+        and presult['all_row_V_and_fixed_old_nu_attribution_saved'] is True
+        and presult['U_increase_alone_implies_generation_quality'] is False,
+        'Original paid J, dual-gate decision and owner are preserved without reinterpretation')
+    C.need(len(presult['attempts']) == 2 and [x['choice'] for x in presult['attempts']] == [0, 1]
+        and [x['step_denominator'] for x in presult['attempts']] == [512, 8192], 'Both preregistered original slots')
+    for i, item in enumerate(presult['attempts']):
+        C.need(I.same(item, originals['candidates/%02d.json'%i]), 'Whole standalone original candidate')
+    C.need(I.same(presult['current_joint_endpoint'], originals['CURRENT.json']['joint']), 'Whole current original U operand')
+    expected_endpoints = ['current'] + ['trial%d'%x['choice'] for x in presult['attempts'] if x['trial_was_executed'] is True]
+    C.need(set(qualified['joint_endpoints']) == set(expected_endpoints), 'All and only original fully admitted endpoints')
+    ack = Acks(producer, producer.hashes['BINDING.original.json']['sha256'], writer, check)
+    proof = {'passed': True, 'producer_archive': data['producer_archive'],
+        'original_saved_archive': original['archive'], 'original_saved_result': saved.hashes['RESULT.json'],
+        'original_saved_receipt': original['receipt'], 'original_saved_root_actual_admission': original['root_actual_admission'],
+        'original_saved_job_id': saved_normal['job_id'], 'producer_job_id': producer_normal['job_id'],
+        'whole_producer_members': len(producer.infos), 'whole_producer_expanded_bytes': producer.expanded,
+        'whole_saved_members': len(saved.infos), 'whole_saved_expanded_bytes': saved.expanded,
+        'frozen_complete_source': C.F4_SOURCE_SUMMARY,
+        'complete_original_typed_risk_ACK_semantics_previously_verified': True,
+        'those_semantics_replayed_here': False, 'old_checker_calls_here': 0,
+        'new_sqrt_or_model_native_codec_target_calls': 0,
+        'root_admission_meaning_is_attested_by_new_root_review': True}
+    writer.json('PRIOR_ACTUAL_ADMISSION_JOIN.json', proof)
+    return {'producer': presult, 'qualified': qualified, 'current': originals['CURRENT.json'],
+        'ack': ack, 'proof': proof, 'producer_archive': producer, 'saved_archive': saved}
+
+========================================================================
+FILE source/am_bounds.py
+"""c4349 (8), (10), (11), using only already admitted saved intervals."""
+from fractions import Fraction as F
+import am_contract as C
+import am_io as I
+import am_exact as X
+
+
+def interval_difference(right, left):
+    return right[0]-left[1], right[1]-left[0]
+
+
+def original_enclosure(value, probabilities, children):
+    # Identity/shape joins only. Its sqrt/monotonicity certificate was checked
+    # by the separately ACTUAL original full reader. No risk call here.
+    C.need(value['schema'] == 'ndu.Gplus.positive-box.enclosure.v1'
+        and I.same(value['children'], children), 'Original complete enclosure operands')
+    for side in ('lower_evaluation', 'upper_evaluation'):
+        point = value[side]
+        C.need(point['schema'] == 'ndu.Gplus.positive-box.point.v1'
+            and point['n'] == 2 and I.same(point['p'], probabilities)
+            and X.rational(point['h']) == F(1, 2) and X.rational(point['beta']) == F(1, 4),
+            'Same original two-atom initial operator; no replacement risk evaluation')
+    return X.ends(value['value'], grid=True, box=True)
+
+
+def comparison(old, item):
+    new, original = item['trial'], item['comparison']['decomposition']
+    old_rows = [x['value'] for x in old['value']['row_values']]
+    new_rows = [x['value'] for x in new['value']['row_values']]
+    C.need(original['schema'] == 'ndu.initial-U.downstream-and-reweighting.v1'
+        and I.same(original['old_nu'], old['value']['initial_law'])
+        and I.same(original['new_nu'], new['value']['initial_law'])
+        and I.same(original['old_rows'], old_rows) and I.same(original['new_rows'], new_rows)
+        and original['interval_terms_share_the_same_middle_quantity'] is True
+        and original['not_a_claim_of_generation_quality_from_U_alone'] is True
+        and original['identity'] == 'new-old=(fixed_old_nu_new-old)+(new-fixed_old_nu_new)',
+        'Exactly the original shared-middle decomposition for these two endpoints')
+    A = original_enclosure(original['old_U'], old['value']['initial_law']['nu'], old_rows)
+    B = original_enclosure(original['fixed_old_nu_new_rows'], old['value']['initial_law']['nu'], new_rows)
+    Z = original_enclosure(original['new_U'], new['value']['initial_law']['nu'], new_rows)
+    C.need(A == old['U'] and Z == new['U'], 'Old and new initial enclosures are unchanged')
+    direct = interval_difference(B, A)
+    total = interval_difference(Z, A)
+    reweighted = interval_difference(Z, B)
+    for key, actual in (('downstream_effect', direct), ('total_change', total),
+                        ('initial_reweighting_effect', reweighted)):
+        C.need(X.ends(original[key], grid=True) == actual, 'Original shared-middle interval '+key)
+    dp = new['p']-old['p']
+    differences = [new['features'][i]-old['features'][i] for i in (0, 1)]
+    coordinate_bound = (abs(differences[0])+abs(differences[1]))/8
+    C.need(item['drift']['passed'] is True and all(abs(x) <= F(1, 1024) for x in differences)
+        and abs(dp) <= coordinate_bound <= F(1, 4096),
+        'Actual two initial coordinates are covered by the complete registered input gate')
+    D = max(abs(new['rows'][0][0]-new['rows'][1][1]), abs(new['rows'][0][1]-new['rows'][1][0]))
+    E = F(21, 20)*abs(dp)*D
+    uniform = F(357, 1310720)
+    C.need(0 <= D <= F(17, 16) and 0 <= E <= uniform, 'Actual and uniform theorem envelopes')
+    transfer = total[0]-E, total[1]+E
+    intersection = max(direct[0], transfer[0]), min(direct[1], transfer[1])
+    C.need(intersection[0] <= intersection[1],
+        'FAIL: direct fixed-old-p and c4349 transfer bounds have an empty intersection')
+    reweight_intersection = max(reweighted[0], -E), min(reweighted[1], E)
+    C.need(reweight_intersection[0] <= reweight_intersection[1],
+        'FAIL: saved reweighting and its absolute theorem bound are inconsistent')
+    row_lower = [new['rows'][i][0]-old['rows'][i][1] for i in (0, 1)]
+    mixed = (row_lower[0]+row_lower[1])/2-abs(row_lower[0]-row_lower[1])/4
+    C.need(mixed <= intersection[1], 'FAIL: row-monotonicity lower bound exceeds every admitted upper')
+    return {'endpoint': new['name'], 'choice': item['choice'],
+        'current_owner': old['owner'], 'trial_owner': new['owner'],
+        'original_comparison_sequence': item['comparison_sequence'],
+        'current_probability': X.pair(old['p']), 'trial_probability': X.pair(new['p']),
+        'delta_probability': X.pair(dp), 'initial_coordinate_differences': [X.pair(x) for x in differences],
+        'Dnew': X.pair(D), 'E_actual': X.pair(E),
+        'drift_qualification': {'passed': True, 'whole_coordinate_count': item['drift']['coordinate_count'],
+            'whole_unit_count': item['drift']['unit_count'],
+            'actual_initial_coordinates_tied_to_saved_projection_words': True,
+            'coordinate_tau': X.pair(F(1, 1024)),
+            'coordinate_specific_probability_bound': X.pair(coordinate_bound),
+            'uniform_probability_bound': X.pair(F(1, 4096)), 'uniform_E_bound': X.pair(uniform)},
+        'current_rows': old['row_metadata'], 'trial_rows': new['row_metadata'],
+        'old_U': X.interval(*A), 'fixed_old_p_new_rows_U': X.interval(*B), 'new_U': X.interval(*Z),
+        'original_total_change': X.interval(*total),
+        'direct_fixed_old_p_difference': X.interval(*direct),
+        'transfer_fixed_old_p_difference': X.interval(*transfer),
+        'fixed_old_p_intersection': X.interval(*intersection),
+        'fixed_old_p_status': X.sign(*intersection),
+        'strict_fixed_old_p_improvement_proved': intersection[0] > 0,
+        'exact_zero_intersection': intersection == (F(0), F(0)),
+        'saved_reweighting_difference': X.interval(*reweighted),
+        'reweighting_with_absolute_bound': X.interval(*reweight_intersection),
+        'row_improvement_lowers': [X.pair(x) for x in row_lower],
+        'row_mixed_lower': X.pair(mixed), 'row_mixed_lower_strictly_positive': mixed > 0,
+        'row_mixed_lower_applies_to_every_fixed_p_in_support': True,
+        'original_U_gate': {'passed': item['comparison']['passed'],
+            'strict_lower_gap': item['comparison']['strict_lower_gap']},
+        'original_paid_J_comparison_unchanged': item['paid_J_comparison'],
+        'same_middle_cancels_for_actual_quantities_not_interval_endpoint_sums': True,
+        'UNKNOWN_is_not_a_decline': True,
+        'original_policy_is_max_lower_not_certified_optimal': True,
+        'population_or_generation_quality_causality_claimed': False,
+        'original_acceptance_or_selected_owner_modified': False,
+        'new_risk_points': 0, 'sqrt_calls': 0, 'old_checker_calls': 0}
+
+
+def construct(state, old, complete, slots, on_completed):
+    reports = {}
+    for name in C.ENDPOINTS[1:]:
+        if name in complete:
+            reports[name] = comparison(old, complete[name])
+            on_completed(name, reports[name])
+    D = max(abs(old['rows'][0][0]-old['rows'][1][1]), abs(old['rows'][0][1]-old['rows'][1][0]))
+    result = {'schema': C.PROFILE+'.diagnostics', 'theory': C.THEORY,
+        'operand_semantics': 'original_admitted_own_policy_at_each_actual_endpoint',
+        'actual_prior_reader_admission': state['proof'],
+        'current_reference': {'endpoint': 'current', 'owner': old['owner'],
+            'probability': X.pair(old['p']), 'delta_probability': X.pair(F(0)),
+            'Dnew': X.pair(D), 'E_actual': X.pair(F(0)),
+            'self_difference_by_identical_operand_identity': X.interval(F(0), F(0)),
+            'U': old['value']['U'], 'rows': old['row_metadata'],
+            'is_a_candidate_or_new_endpoint': False},
+        'registered_slots': slots, 'comparisons': reports,
+        'completed_endpoints': ['current']+[n for n in C.ENDPOINTS[1:] if n in reports],
+        'original_selection': state['producer']['selection'],
+        'original_final_owner': state['producer']['final_selected_owner'],
+        'original_final_paid_J_words': state['producer']['final_value_words'],
+        'original_final_joint_U': state['producer']['final_joint_endpoint']['value']['U'],
+        'original_current_paid_J_words': state['producer']['current_value_words'],
+        'diagnostic_does_not_select_candidates': True,
+        'original_paid_J_gate_and_dual_selection_unchanged': True,
+        'new_model_native_codec_target_calls': 0, 'new_risk_points': 0,
+        'new_gradients': 0, 'sqrt_calls': 0, 'old_checker_calls': 0,
+        'V2_diagnostic_or_its_risk_constructors_called': False,
+        'external_adoption': False}
+    C.need(len(reports) <= 2 and len(result['completed_endpoints']) <= 3
+        and len(slots) == 2, 'Finite original set only')
+    return result
+
+========================================================================
+FILE source/am_contract.py
+"""Saved-only attribution after an ACTUAL successful frozen f4 consumer.
+
+No original checker, model, target, risk-point constructor or sqrt is called.
+The original reader's typed/numerical admission is a separately named premise.
+"""
+PROFILE = 'ndu.initial-measure.saved-attribution.after-f4-reader.v1'
+KEY = 'ndu-initial-measure-saved-attribution-29c21622-v1'
+ROOT = '/data/HeptaRuntimeTasks/' + KEY
+SOURCE = ROOT + '/source_package'
+OUTPUT = ROOT + '/first_attribution_v1'
+F4_PROFILE = 'ndu.encoder-shared-W.joint-TA.initial-Gplus.max2.v1'
+F4_KEY = 'ndu-encoder-joint-initial-shared-W-29c21622-v1'
+F4_ROOT = '/data/HeptaRuntimeTasks/' + F4_KEY
+F4_SOURCE = F4_ROOT + '/source_package'
+F4_OUTPUT = F4_ROOT + '/first_joint_shared_W_v1'
+F4_SAVED = F4_ROOT + '/first_saved_v1'
+F4_MANIFEST = 'f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca'
+F4_ZIP = {'bytes': 4977410, 'sha256': '7030b4852ad4fbd5f9283049c88a2c527c46e00f04f7205f6da9b476a22ae85b'}
+F4_SOURCE_SUMMARY = {'manifest': {'bytes': 85915, 'sha256': F4_MANIFEST},
+                     'members': 466, 'bytes': 4884208}
+THEORY = {'bytes': 9436, 'sha256': 'c4349af4f34c8711935923473d1b73eb19f477cecc0f46d5bc6e9e2b7678dc3d'}
+V2_MANIFEST = '4eb211399a0d5702662006f42215500a5fcda42e1223da4483551649937b4957'
+PYTHON = '/usr/bin/python3'
+ENDPOINTS = ('current', 'trial0', 'trial1')
+WORK, CLOSE, TOTAL, NORMAL = 1800, 300, 2100, 2400
+CPU_SOFT, CPU_HARD = 1800, 2100
+ADDRESS_SPACE, NORMAL_MEMORY = 3 << 30, 4 << 30
+FREE_DISK = 3 << 30
+PRODUCER_ARCHIVE_CAP, PRODUCER_MEMBER_CAP = 35 << 30, 600256
+SAVED_ARCHIVE_CAP, SAVED_MEMBER_CAP = (3 << 30) + (16 << 20), 8192
+FILE_CAP, OUTPUT_CAP, OUTPUT_MEMBERS = 128 << 20, 1 << 30, 12288
+MAX_ACK_LINKS, MAX_UNIQUE_ACKS = 256, 128
+MAX_RATIONAL_BITS, MAX_COMPUTED_BITS = 16384, 12288
+REP = 'ndu.active-mask.lossless-stencil-and-dense-tuple.v1'
+ROOT_FLAGS = (
+    'new_source_and_c4349_conditional_theorem_reviewed',
+    'actual_f4_producer_and_original_full_saved_reader_root_admitted',
+    'complete_two_archives_and_four_saved_normal_originals_reviewed',
+    'old_reader_typed_risk_and_ACK_admission_is_an_explicit_dependency',
+    'posthoc_original_own_policy_scope_and_no_acceptance_change_reviewed',
+    'current_resource_caps_and_new_create_only_key_reconciled',
+)
+F4_REVIEW_FLAGS = (
+    'whole_reader_source_and_all_dependencies_reviewed',
+    'complete_actual_producer_normal_status_logs_and_artifacts_admitted',
+    'original_B_F_checkpoint_target_fee_native_and_environment_sources_admitted',
+    'new_joint_graph_mixed_seed_double_gate_and_attribution_scope_reviewed',
+    'new_saved_key_reconciled_without_scientific_retry',
+)
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def resources():
+    return {'work_wall': WORK, 'closing_wall': CLOSE, 'absolute_total_wall': TOTAL,
+        'normal_wall': NORMAL, 'cpu_soft_hard': [CPU_SOFT, CPU_HARD],
+        'address_space': ADDRESS_SPACE, 'normal_memory': NORMAL_MEMORY,
+        'one_cpu_affinity': True, 'nice': 15, 'required_free_disk': FREE_DISK,
+        'producer_archive_cap': PRODUCER_ARCHIVE_CAP,
+        'producer_member_cap': PRODUCER_MEMBER_CAP,
+        'original_saved_archive_cap': SAVED_ARCHIVE_CAP,
+        'original_saved_member_cap': SAVED_MEMBER_CAP,
+        'file_cap': FILE_CAP, 'own_output_cap': OUTPUT_CAP,
+        'own_member_cap': OUTPUT_MEMBERS, 'max_completed_endpoints': 3,
+        'max_complete_trials': 2, 'max_rows': 6,
+        'max_saved_F32_coordinate_differences': 12288,
+        'max_F32_word_decodes_including_initial_coordinate_joins': 24582,
+        'max_F64_word_decodes_for_six_original_words': 12,
+        'max_old_checker_calls': 0, 'max_new_risk_points': 0,
+        'max_sqrt_calls': 0, 'max_model_native_codec_target_calls': 0,
+        'automatic_retry': False, 'actual_usage': None}
+
+========================================================================
+FILE source/am_exact.py
+"""Bounded exact arithmetic on saved words; no root or risk-point solver."""
+from fractions import Fraction as F
+from math import gcd
+import am_contract as C
+
+
+def integer(text, bits=C.MAX_RATIONAL_BITS):
+    C.need(type(text) is str and 1 <= len(text) <= 5000, 'Bounded saved decimal')
+    negative = text.startswith('-')
+    digits = text[1:] if negative else text
+    C.need(digits and all('0' <= c <= '9' for c in digits)
+        and (len(digits) == 1 or digits[0] != '0')
+        and not (negative and digits == '0'), 'Canonical saved integer')
+    x = 0
+    for c in digits:
+        x = 10*x + ord(c)-48
+        C.need(x.bit_length() <= bits, 'Finite accumulated integer cap')
+    return -x if negative else x
+
+
+def rational(v):
+    C.need(type(v) is dict and set(v) == {'n', 'd'}, 'Whole rational pair')
+    n, d = integer(v['n']), integer(v['d'])
+    C.need(d > 0 and gcd(n, d) == 1, 'Positive reduced denominator')
+    return F(n, d)
+
+
+def pair(x):
+    C.need(type(x) in (int, F), 'Exact arithmetic result only')
+    x = F(x)
+    C.need(abs(x.numerator).bit_length() <= C.MAX_COMPUTED_BITS
+        and x.denominator.bit_length() <= C.MAX_COMPUTED_BITS,
+        'Computed rational cap below Python decimal conversion limit')
+    return {'n': str(x.numerator), 'd': str(x.denominator)}
+
+
+def ends(v, *, grid=False, box=False):
+    C.need(type(v) is dict and set(v) == {'lo', 'hi'}, 'Whole interval')
+    lo, hi = rational(v['lo']), rational(v['hi'])
+    C.need(lo <= hi, 'Ordered rational interval')
+    if grid:
+        C.need(((1 << 72)*lo).denominator == ((1 << 72)*hi).denominator == 1,
+            'Original 72-bit outward-grid endpoints')
+    if box:
+        C.need(F(-1, 16) <= lo <= hi <= 1, 'Original proved full row-value box')
+    return lo, hi
+
+
+def interval(lo, hi):
+    C.need(lo <= hi, 'Never publish an empty intersection as a valid interval')
+    return {'lo': pair(lo), 'hi': pair(hi)}
+
+
+def sign(lo, hi):
+    if lo > 0:
+        return 'STRICT_POSITIVE'
+    if hi < 0:
+        return 'STRICT_NEGATIVE'
+    return 'UNKNOWN'
+
+
+def f64word(text):
+    C.need(type(text) is str and len(text) == 16
+        and bytes.fromhex(text).hex() == text, 'Canonical full F64LE word')
+    bits = int.from_bytes(bytes.fromhex(text), 'little')
+    exponent, fraction = (bits >> 52) & 2047, bits & ((1 << 52)-1)
+    C.need(exponent != 2047, 'Finite original F64 word')
+    if exponent == 0:
+        mantissa, power = fraction, -1074
+    else:
+        mantissa, power = (1 << 52) + fraction, exponent - 1075
+    value = F(mantissa << power) if power >= 0 else F(mantissa, 1 << (-power))
+    return (-value if bits >> 63 else value), bits
+
+
+def f32fixed(bits):
+    C.need(type(bits) is int and 0 <= bits < (1 << 32), 'One whole u32 word')
+    exponent, fraction = (bits >> 23) & 255, bits & ((1 << 23)-1)
+    C.need(exponent != 255, 'Finite actual F32 unit coordinate')
+    magnitude = fraction if exponent == 0 else ((1 << 23)+fraction) << (exponent-1)
+    return -magnitude if bits >> 31 else magnitude
+
+
+def law(value):
+    C.need(value['schema'] == 'ndu.joint-initial.reference-law.v1'
+        and value['feature'] == 'actual_promoted_text_unit[0,0,0]'
+        and value['population_or_semantic_anchor_claim'] is False,
+        'The theorem uses this exact two-reference law, not a population measure')
+    C.need(len(value['e_f64le']) == len(value['s']) == len(value['nu']) == 2,
+        'Both original initial coordinates and probabilities')
+    words = [f64word(x) for x in value['e_f64le']]
+    features = [x[0] for x in words]
+    saturated = [x/(1+x*x) for x in features]
+    C.need([rational(x) for x in value['s']] == saturated, 'Exact saved saturation relation')
+    p = F(1, 2)+(saturated[0]-saturated[1])/8
+    C.need([rational(x) for x in value['nu']] == [p, 1-p]
+        and F(3, 8) <= p <= F(5, 8), 'Exact probability and theorem support')
+    return p, features, words
+
+========================================================================
+FILE source/am_io.py
+"""New bounded byte I/O only. No import from an original producer or checker."""
+from pathlib import Path, PurePosixPath
+import hashlib
+import io
+import json
+import os
+import signal
+import stat
+import time
+import zipfile
+import am_contract as C
+
+
+def pin(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def token(s):
+    return (s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_nlink,
+            s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'),
+        ensure_ascii=True, allow_nan=False).encode('ascii')
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, indent=2,
+        ensure_ascii=True, allow_nan=False).encode('ascii') + b'\n'
+
+
+def same(a, b):
+    # This declared JSON boundary identifies list and tuple, retains -0.0,
+    # and never uses lossy JS numeric parsing. Typed alias semantics are the
+    # separately required original reader's responsibility.
+    return canonical(a) == canonical(b)
+
+
+def parse(raw):
+    def pairs(rows):
+        result = {}
+        for key, value in rows:
+            C.need(key not in result, 'No duplicate JSON object key')
+            result[key] = value
+        return result
+    def invalid(value):
+        raise ValueError('Nonfinite JSON constant: ' + value)
+    value = json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+    # Reject overflowed float literals as well as explicit NaN/Infinity.
+    canonical(value)
+    return value
+
+
+def safe_name(name):
+    C.need(type(name) is str and 1 <= len(name) <= 512
+        and '\\' not in name and '\x00' not in name, 'Bounded portable name')
+    p = PurePosixPath(name)
+    C.need(not p.is_absolute() and name == p.as_posix()
+        and all(x not in ('', '.', '..') for x in p.parts), 'Canonical relative name')
+    return name
+
+
+def safe_path(path):
+    p = Path(path)
+    C.need(p.is_absolute(), 'Absolute explicit input/output path')
+    for q in (p, *p.parents):
+        C.need(not q.is_symlink(), 'No symlink in explicit path')
+    return p
+
+
+def descriptor(value, cap):
+    C.need(type(value) is dict and set(value) == {'path', 'bytes', 'sha256'},
+        'Complete exact external descriptor')
+    safe_path(value['path'])
+    C.need(type(value['bytes']) is int and 0 <= value['bytes'] <= cap
+        and type(value['sha256']) is str and len(value['sha256']) == 64
+        and all(c in '0123456789abcdef' for c in value['sha256']), 'Bounded full SHA256 descriptor')
+    return value
+
+
+class Clock:
+    def __init__(self):
+        self.start = time.monotonic()
+        self.end = None
+        signal.signal(signal.SIGALRM, self.alarm)
+        signal.signal(signal.SIGXCPU, self.alarm)
+        signal.setitimer(signal.ITIMER_REAL, C.WORK)
+    def alarm(self, signum, frame):
+        if self.end is not None:
+            os._exit(124)
+        self.close()
+        raise TimeoutError('Saved diagnostic work expired; absolute closing already armed')
+    def close(self):
+        if self.end is None:
+            self.end = min(self.start+C.TOTAL, time.monotonic()+C.CLOSE)
+        signal.signal(signal.SIGALRM, lambda a, b: os._exit(124))
+        signal.signal(signal.SIGXCPU, lambda a, b: os._exit(124))
+        self.check()
+        signal.setitimer(signal.ITIMER_REAL, max(.001, self.end-time.monotonic()))
+    def check(self):
+        now = time.monotonic()
+        if self.end is not None:
+            if now >= self.end:
+                os._exit(124)
+        elif now >= self.start+C.WORK:
+            self.close()
+            raise TimeoutError('Saved diagnostic work expired')
+
+
+def sync(path):
+    fd = os.open(str(path), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def mkdir(path):
+    p = safe_path(path)
+    p.mkdir(mode=0o700, parents=False, exist_ok=False)
+    sync(p)
+    sync(p.parent)
+    return p
+
+
+def open_regular(path, cap):
+    p = safe_path(path)
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        s = os.fstat(fd)
+        C.need(stat.S_ISREG(s.st_mode) and s.st_uid == os.geteuid()
+            and s.st_nlink == 1 and 0 <= s.st_size <= cap,
+            'Owned single-link bounded regular saved original')
+        return os.fdopen(fd, 'rb'), token(s)
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def read(path, cap, check, expected=None):
+    check()
+    f, before = open_regular(path, cap)
+    with f:
+        pieces, size = [], 0
+        while True:
+            check()
+            block = f.read(min(1 << 20, cap+1-size))
+            if not block:
+                break
+            pieces.append(block)
+            size += len(block)
+            C.need(size <= cap, 'No truncated complete input')
+        C.need(size == before[5] and token(os.fstat(f.fileno())) == before
+            == token(Path(path).stat()), 'Full input EOF and stable descriptor/path')
+    raw = b''.join(pieces)
+    if expected is not None:
+        C.need(pin(raw) == {k: expected[k] for k in ('bytes', 'sha256')}, 'Complete expected byte pin')
+    return raw, before
+
+
+def write(path, raw, check, cap=C.FILE_CAP):
+    p = safe_path(path)
+    C.need(type(raw) is bytes and len(raw) <= cap, 'Bounded complete output body')
+    check()
+    fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        offset = 0
+        while offset < len(raw):
+            check()
+            count = os.write(fd, raw[offset:offset+(1 << 20)])
+            C.need(count > 0, 'Progressing full output write')
+            offset += count
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    sync(p.parent)
+    reread, _ = read(p, cap, check, pin(raw))
+    C.need(reread == raw, 'Full durable output readback before registration')
+
+
+class Writer:
+    def __init__(self, path, check):
+        self.root, self.check = mkdir(path), check
+        self.files, self.total = {}, 0
+    def write(self, name, raw):
+        safe_name(name)
+        self.check()
+        C.need(name not in self.files and len(self.files) < C.OUTPUT_MEMBERS
+            and self.total+len(raw) <= C.OUTPUT_CAP, 'Create-only finite artifact namespace')
+        current = self.root
+        for part in PurePosixPath(name).parts[:-1]:
+            current = current/part
+            if not current.exists():
+                mkdir(current)
+            else:
+                s = current.lstat()
+                C.need(stat.S_ISDIR(s.st_mode) and not current.is_symlink()
+                    and s.st_uid == os.geteuid(), 'Owned output directory')
+        write(self.root/name, raw, self.check)
+        self.files[name] = pin(raw)
+        self.total += len(raw)
+        return self.files[name]
+    def json(self, name, value):
+        return self.write(name, encode(value))
+
+
+class IndexBatches:
+    """Every fully read member is recorded, including a mismatching member."""
+    def __init__(self, writer, role):
+        self.writer, self.role = writer, role
+        self.rows, self.bytes, self.batch, self.count = [], 0, 0, 0
+    def add(self, row):
+        raw = canonical(row)+b'\n'
+        C.need(len(raw) <= 65536, 'Whole member-index row cap')
+        if self.rows and (len(self.rows) == 64 or self.bytes+len(raw) > 65536):
+            self.flush()
+        self.rows.append(raw)
+        self.bytes += len(raw)
+        self.count += 1
+    def flush(self):
+        if self.rows:
+            self.writer.write('member_index/'+self.role+'/%05d.jsonl'%self.batch, b''.join(self.rows))
+            self.batch += 1
+            self.rows, self.bytes = [], 0
+
+
+class Archive:
+    def __init__(self, desc, report, check, writer, role, byte_cap, member_cap):
+        descriptor(desc, byte_cap)
+        self.path, self.check, self.desc = Path(desc['path']), check, desc
+        self.f, self.before = open_regular(self.path, byte_cap)
+        self.z, self.closed, self.expanded = None, False, 0
+        self.progress = IndexBatches(writer, role)
+        try:
+            size, digest = 0, hashlib.sha256()
+            while True:
+                check()
+                block = self.f.read(1 << 20)
+                if not block:
+                    break
+                digest.update(block)
+                size += len(block)
+            observed = {'bytes': size, 'sha256': digest.hexdigest()}
+            writer.json('archive_whole/'+role+'.json', {'expected': desc,
+                'observed': observed, 'initial_token': list(self.before)})
+            C.need(observed == {k: desc[k] for k in ('bytes', 'sha256')}, 'Whole '+role+' SHA/EOF')
+            self.f.seek(-22, os.SEEK_END)
+            tail = self.f.read(22)
+            C.need(tail[:4] == b'PK\x05\x06' and tail[-2:] == b'\0\0', 'Exact ZIP EOCD, no trailing bytes/comment')
+            self.f.seek(0)
+            self.z = zipfile.ZipFile(self.f)
+            infos = self.z.infolist()
+            C.need(0 < len(infos) <= member_cap and not self.z.comment
+                and infos[0].header_offset == 0, 'Finite whole namespace, no prepended bytes')
+            names = [safe_name(x.filename) for x in infos]
+            C.need(len(set(names)) == len(names), 'Unique complete archive members')
+            self.infos = self.z.NameToInfo
+            C.need(type(report['members']) is dict and set(report['members']) == set(names)
+                and report['member_count'] == len(names) and report['path'] == desc['path']
+                and {k: report[k] for k in ('bytes', 'sha256')} == observed
+                and report['passed'] is True and report['full_member_sha_and_eof_crc_checked'] is True
+                and report['compression'] == 'ZIP_STORED', 'Whole original archived-member report')
+            self.hashes = report['members']
+            for info in infos:
+                check()
+                C.need(not info.is_dir() and not info.flag_bits & 1
+                    and info.compress_type == zipfile.ZIP_STORED
+                    and info.compress_size == info.file_size <= C.FILE_CAP
+                    and stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG),
+                    'Regular bounded complete ZIP_STORED member')
+                found = self.member_pin(info.filename)
+                self.progress.add({'name': info.filename, 'observed': found,
+                    'expected': self.hashes[info.filename], 'CRC_EOF_checked': True})
+                C.need(found == self.hashes[info.filename], 'Every '+role+' member whole SHA/CRC/EOF')
+                self.expanded += found['bytes']
+                C.need(self.expanded <= byte_cap, 'Bounded whole expanded archive')
+            self.progress.flush()
+            self.stable()
+        except BaseException:
+            try:
+                self.progress.flush()
+            finally:
+                if self.z is not None:
+                    self.z.close()
+                self.f.close()
+            raise
+    def member_pin(self, name):
+        size, digest = 0, hashlib.sha256()
+        with self.z.open(name) as stream:
+            while True:
+                self.check()
+                block = stream.read(1 << 20)
+                if not block:
+                    break
+                digest.update(block)
+                size += len(block)
+                C.need(size <= self.infos[name].file_size, 'Exact member upper length')
+        C.need(size == self.infos[name].file_size, 'Whole member EOF including CRC')
+        return {'bytes': size, 'sha256': digest.hexdigest()}
+    def raw(self, name):
+        self.check()
+        C.need(name in self.infos, 'Required complete original member '+name)
+        with self.z.open(name) as stream:
+            raw = stream.read(C.FILE_CAP+1)
+        C.need(pin(raw) == self.hashes[name], 'Selected original member stays whole')
+        return raw
+    def json(self, name):
+        return parse(self.raw(name))
+    def stable(self):
+        C.need(token(os.fstat(self.f.fileno())) == self.before == token(self.path.stat()),
+            'Original whole archive descriptor and path are unchanged')
+    def close(self):
+        if not self.closed:
+            try:
+                self.stable()
+            finally:
+                self.z.close()
+                self.f.close()
+                self.closed = True
+
+
+def source_zip(raw, check):
+    C.need(pin(raw) == C.F4_ZIP and raw[-22:-18] == b'PK\x05\x06'
+        and raw[-2:] == b'\0\0', 'Exact full frozen f4 source ZIP')
+    files, total = {}, 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        C.need(len(z.infolist()) == 467 and len(set(z.namelist())) == 467
+            and not z.comment, 'All 467 original source members')
+        for item in z.infolist():
+            check()
+            safe_name(item.filename)
+            C.need(not item.is_dir() and item.compress_type == zipfile.ZIP_STORED
+                and item.file_size == item.compress_size <= 16 << 20
+                and not item.flag_bits & 1, 'Complete finite original source member')
+            body = z.read(item)
+            total += len(body)
+            C.need(total <= 32 << 20, 'Complete original source expansion cap')
+            files[item.filename] = body
+    raw_manifest = files['SOURCE_MANIFEST.json']
+    manifest = parse(raw_manifest)
+    C.need(pin(raw_manifest) == C.F4_SOURCE_SUMMARY['manifest']
+        and set(files) == set(manifest['files']) | {'SOURCE_MANIFEST.json'}
+        and all(pin(files[n]) == d for n, d in manifest['files'].items()),
+        'Every full frozen source pin, including non-Python data')
+    C.need(total == C.F4_SOURCE_SUMMARY['bytes'], 'Exact whole source bytes')
+    return files
+
+
+def source_tree(root, expected, check):
+    root = safe_path(root)
+    raw, mt = read(root/'SOURCE_MANIFEST.json', 2 << 20, check)
+    C.need(pin(raw)['sha256'] == expected, 'Exact new reader source manifest')
+    manifest = parse(raw)
+    files = manifest['files']
+    C.need(type(files) is dict and 1 <= len(files) <= 128, 'Finite new source namespace')
+    actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+    C.need(actual == set(files) | {'SOURCE_MANIFEST.json'}, 'No missing or unmanifested source/data')
+    tokens, total = {'SOURCE_MANIFEST.json': list(mt)}, len(raw)
+    for name, desc in sorted(files.items()):
+        safe_name(name)
+        body, st = read(root/name, 16 << 20, check, desc)
+        tokens[name] = list(st)
+        total += len(body)
+        C.need(total <= 16 << 20, 'New whole source cap')
+    return {'manifest': pin(raw), 'members': len(files)+1, 'bytes': total, 'tokens': tokens}
+
+
+def seal(writer, path, check):
+    p = safe_path(path)
+    fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_STORED) as z:
+            for name, desc in sorted(writer.files.items()):
+                raw, _ = read(writer.root/name, C.FILE_CAP, check, desc)
+                item = zipfile.ZipInfo(name, (2026, 12, 25, 0, 0, 0))
+                item.external_attr = 0o100600 << 16
+                z.writestr(item, raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    sync(p.parent)
+    stream, before = open_regular(p, C.OUTPUT_CAP+(16 << 20))
+    size, digest = 0, hashlib.sha256()
+    with stream:
+        while True:
+            check()
+            block = stream.read(1 << 20)
+            if not block:
+                break
+            size += len(block)
+            digest.update(block)
+        C.need(size == before[5] and token(os.fstat(stream.fileno())) == before
+            == token(p.stat()), 'Complete own archive EOF and stable path')
+    with zipfile.ZipFile(p) as z:
+        C.need(len(z.infolist()) == len(writer.files)
+            and set(z.namelist()) == set(writer.files), 'All and only preserved output files')
+        for name, desc in writer.files.items():
+            check()
+            C.need(pin(z.read(name)) == desc, 'Own whole member SHA/CRC/EOF')
+    return {'path': str(p), 'bytes': size, 'sha256': digest.hexdigest(),
+        'member_count': len(writer.files), 'members': writer.files, 'passed': True,
+        'full_member_sha_and_eof_crc_checked': True, 'compression': 'ZIP_STORED'}
+
+========================================================================
+FILE source/am_normal.py
+"""Actual normal text and complete stdout/receipt joins, not a checker replay."""
+import am_contract as C
+import am_io as I
+
+
+def unwrap(raw):
+    value = I.parse(raw)
+    if type(value) is dict and set(value) == {'request', 'response'}:
+        value = value['response']
+    if type(value) is dict and set(value) == {'status', 'value'}:
+        C.need(value['status'] == 'fulfilled', 'Only a completed raw tool result')
+        value = value['value']
+    if type(value) is dict and 'content' in value:
+        C.need(value.get('isError') is not True, 'Original successful MCP envelope')
+        texts = [x['text'] for x in value['content'] if x.get('type') == 'text']
+        C.need(len(texts) == 1, 'Exactly one complete original content text')
+        value = I.parse(texts[0])
+    elif type(value) is dict and type(value.get('structuredContent')) is dict:
+        value = value['structuredContent']
+    C.need(type(value) is dict, 'One complete normal JSON object')
+    return value
+
+
+def verify(raws, expected, receipt, writer, role):
+    C.need(set(raws) == {'request', 'start', 'status', 'logs'}, 'Four actual normal originals')
+    decoded = {name: unwrap(raw) for name, raw in raws.items()}
+    request, start, status, logs = (decoded[name] for name in ('request', 'start', 'status', 'logs'))
+    C.need(I.same(request, expected), 'Exact actual '+role+' request including all resources')
+    wrapper = I.parse(raws['start'])
+    if type(wrapper) is dict and set(wrapper) == {'request', 'response'}:
+        C.need(I.same(wrapper['request'], request), 'Actual START request is identical')
+    job = start['job']
+    job_id = job['id']
+    C.need(type(job_id) is str and 1 <= len(job_id) <= 256
+        and job_id == status['job_id'] == logs['job_id'], 'One exact actual job')
+    for key in ('host', 'cwd', 'executable', 'args', 'idempotency_key'):
+        C.need(I.same(job[key], request[key]), 'Actual launched '+role+' '+key)
+    C.need(set(job['env_keys']) == set(request['env'])
+        and len(job['env_keys']) == len(request['env'])
+        and job['launch_error'] is None and job['launch_state'] == 'launched'
+        and start['launch']['ok'] is True and start['audit_recorded'] is True,
+        'Actual successful original launch, not inferred from files')
+    C.need(status['state'] == 'succeeded' and type(status['exit_code']) is int
+        and status['exit_code'] == 0 and status['output_complete'] is True
+        and status['output_durable'] is True and status['terminal_publication_confirmed'] is True
+        and status['automatic_retry'] is False and status['timed_out'] is False
+        and status['cancelled'] is False and status['audit_recorded'] is True
+        and logs['audit_recorded'] is True, 'Complete actual successful durable terminal')
+    streams = {}
+    for name in ('stdout', 'stderr'):
+        value = logs[name]
+        C.need(type(value['bytes_hex']) is str and len(value['bytes_hex']) <= 16 << 20,
+            'Bounded whole original log bytes')
+        raw = bytes.fromhex(value['bytes_hex'])
+        C.need(raw.hex() == value['bytes_hex'] and type(value['size']) is int
+            and len(raw) == value['size'] == value['next_offset']
+            and value['offset'] == 0 and value['eof'] is True
+            and status['log_bytes'][name] == {'seen': len(raw), 'stored': len(raw)}
+            and status['log_errors'][name] is None and status['log_synced'][name] is True
+            and status['log_truncated'][name] is False, 'Whole '+role+' '+name+' EOF/durability')
+        if 'text' in value:
+            C.need(raw.decode('utf8') == value['text'], 'Original text matches complete bytes')
+        writer.write('normal_streams/'+role+'/'+name+'.original.bin', raw)
+        streams[name] = raw
+    C.need(I.same(I.parse(streams['stdout']), receipt), 'Whole stdout is the complete original receipt')
+    return {'job_id': job_id, 'request_pin': I.pin(raws['request']),
+        'stdout': I.pin(streams['stdout']), 'stderr': I.pin(streams['stderr']),
+        'terminal_complete_durable': True, 'stderr_preserved': True,
+        'actual_runtime_host': 'desktop', 'cloud_attestation': None, 'new_dispatches': 0}
+
+========================================================================
+FILE source/am_operands.py
+"""Select every actual complete endpoint, preserving original ACK identities.
+
+Only saved JSON/word arithmetic is used. Typed graph and risk validity are
+explicitly inherited from the prior actual complete consumer, not replayed.
+"""
+from fractions import Fraction as F
+import hashlib
+import am_contract as C
+import am_io as I
+import am_exact as X
+
+
+def owner_pin(value):
+    C.need(type(value) is dict and {'bytes', 'sha256'} <= set(value), 'Full original owner descriptor')
+    return {k: value[k] for k in ('bytes', 'sha256')}
+
+
+def hexbytes(text, size, description):
+    C.need(type(text) is str and len(text) == 2*size, description+' exact length')
+    raw = bytes.fromhex(text)
+    C.need(raw.hex() == text, description+' canonical complete bytes')
+    return raw
+
+
+def tickets(entries, name, owner, ack, check):
+    C.need(type(entries) is list and len(entries) == 2, 'Both complete original projection tickets')
+    result = []
+    for row, entry in enumerate(entries):
+        check()
+        C.need(set(entry) == {'value', 'receipt'}, 'Original ticket and its own ACK')
+        value = entry['value']
+        C.need(value['schema'] == 'ndu.iterative-shared-W.cached-value.v1'
+            and value['source_manifest_sha256'] == C.F4_MANIFEST
+            and value['run_identity'] == ack.identity and value['row'] == row
+            and value['W'] == owner_pin(owner)
+            and value['endpoint'] == ('current' if name == 'current' else 'trial')
+            and value['iteration'] == (0 if name == 'current' else int(name[-1]))
+            and value['new_linear_calls'] == value['new_pool_calls'] == 4
+            and value['new_foundation_calls'] == 0
+            and value['original_F_ticket_reissued'] is False
+            and value['new_F_or_R_normal_claimed'] is False,
+            'Actual same-row source, owner and frozen-tower projection identity')
+        C.need(hashlib.sha256(I.canonical({k: v for k, v in value.items() if k != 'ticket_sha256'})).hexdigest()
+            == value['ticket_sha256'], 'Whole canonical original projection-ticket hash')
+        seq = ack.verify(entry['receipt'], 'iw.projection.new_actual_value', name+':ticket:'+str(row))
+        C.need(len(value['raw_unit_pairs_f32le_hex']) == len(value['mode_sources']) == 4,
+            'Every original modality, not only the two initial coordinates')
+        units = []
+        for mode in range(4):
+            C.need(value['mode_sources'][mode]['mode'] == mode, 'Original four-mode order')
+            units.append(hexbytes(value['raw_unit_pairs_f32le_hex'][mode], 6144, 'Whole raw/unit pair')[3072:])
+        promoted = hexbytes(value['embedding_f64le_hex'], 24576, 'Whole promoted four-mode embedding')
+        first, bits64 = X.f64word(promoted[:8].hex())
+        bits32 = int.from_bytes(units[0][:4], 'little')
+        C.need(first == F(X.f32fixed(bits32), 1 << 149)
+            and (first != 0 or (bits64 >> 63) == (bits32 >> 31)),
+            'Exact actual initial text coordinate and signed-zero promotion')
+        result.append({'entry': entry, 'value': value, 'sequence': seq,
+            'units': units, 'initial_feature_word': promoted[:8].hex(), 'initial_feature': first})
+    return result
+
+
+def endpoint(name, compact, owner, tickets_here, qualified, ack, check):
+    check()
+    value = compact['value']
+    C.need(value['schema'] == 'ndu.joint.initial-U.endpoint.v1'
+        and value['endpoint'] == name and value['W_sha256'] == owner['sha256']
+        and value['ordinary_paid_J_is_a_separate_gate'] is True
+        and value['two_reference_weights_are_not_a_population_distribution'] is True,
+        'Same complete original-own-policy initial endpoint')
+    previous = qualified['joint_endpoints'][name]
+    C.need(I.same(previous['U'], value['U']) and I.same(previous['rows'], value['row_values'])
+        and I.same(previous['initial_law'], value['initial_law']),
+        'All diagnostic operands equal the original full-consumer admitted operands')
+    C.need(len(value['row_values']) == len(value['row_value_receipts'])
+        == len(value['packet_identities']) == len(compact['row_generation_receipts']) == 2,
+        'Both full original reference rows, all generation/value ACKs')
+    useq = ack.verify(compact['receipt'], 'jw.complete_initial_value', name+':initial-value')
+    dual = ack.verify(compact['dual_endpoint_receipt'], 'jw.complete_dual_endpoint', name+':dual-endpoint')
+    lawseq = ack.verify(value['initial_law_receipt'], 'jw.actual_initial_law', name+':initial-law')
+    C.need(lawseq < useq < dual, 'Original initial-law/value/dual endpoint order')
+    p, features, _ = X.law(value['initial_law'])
+    C.need(value['initial_law']['e_f64le'] == [x['initial_feature_word'] for x in tickets_here]
+        and features == [x['initial_feature'] for x in tickets_here],
+        'The drift-constrained promoted coordinates are exactly the initial-law operands')
+    rows, row_metadata = [], []
+    for row, v in enumerate(value['row_values']):
+        C.need(v['schema'] == 'ndu.joint.row-value.v1' and v['row'] == row
+            and v['endpoint'] == name and v['W_sha256'] == owner['sha256']
+            and v['hard_table_frozen_for_reverse'] is True
+            and v['max_lower_policy_not_certified_true_argmax'] is True
+            and value['packet_identities'][row] == tickets_here[row]['value']['packet_identity'],
+            'Complete row ownership and same actual reference input')
+        rows.append(X.ends(v['value'], grid=True, box=True))
+        generation = ack.verify(compact['row_generation_receipts'][row], 'jw.complete_generation_row_index', name+':generation:'+str(row))
+        rseq = ack.verify(value['row_value_receipts'][row], 'jw.complete_row_value', name+':row-value:'+str(row))
+        rootseq = ack.verify(v['root_value_receipt'], 'jw.complete_node_value', name+':root-value:'+str(row))
+        C.need(tickets_here[row]['sequence'] < generation < rootseq < rseq < useq,
+            'Original ticket/generation/root/row/initial value causal order')
+        row_metadata.append({'row': row, 'packet_identity': value['packet_identities'][row],
+            'W_sha256': v['W_sha256'], 'root_identity': v['root_identity'],
+            'root_node_identity': v['root_node_identity'], 'row_value_sequence': rseq,
+            'generation_sequence': generation, 'value': v['value'],
+            'common_prefix_cost': v['common_prefix_cost'], 'all_nodes': v['all_nodes'],
+            'full_row_value_JSON_projection_sha256': hashlib.sha256(I.canonical(v)).hexdigest()})
+    U = X.ends(value['U'], grid=True, box=True)
+    C.need(I.same(value['U'], value['risk']['value']), 'Original initial interval is its saved enclosure')
+    return {'name': name, 'value': value, 'owner': owner_pin(owner), 'p': p,
+        'features': features, 'rows': rows, 'U': U, 'value_sequence': useq,
+        'dual_sequence': dual, 'row_metadata': row_metadata, 'tickets': tickets_here}
+
+
+def drift(choice, item, old_tickets, new_tickets, old_owner, old_report, ack, check):
+    record = item['input_trust']
+    value = record['value']
+    gate = ack.verify(record['receipt'], 'iw.trust.complete_input_gate', 'trial%d:drift-gate'%choice)
+    C.need(value['schema'] == 'ndu.shared-W.input-trust.drift.v1'
+        and type(value['choice']) is int and value['choice'] == choice
+        and value['current_W'] == owner_pin(old_owner) and value['trial_W'] == owner_pin(item['trial_owner'])
+        and value['unit_count'] == 8 and value['coordinate_count'] == 6144
+        and len(value['unit_returns']) == 8 and value['threshold_fixed_before_new_endpoints'] is True
+        and value['codec_cell_or_quality_stability_proved'] is False
+        and value['hard_J_improvement_proved'] is False,
+        'Whole original 6144-coordinate gate; not a quality/codec stability claim')
+    limit = 1 << 139
+    units, coordinates, passed = [], 0, True
+    previous = max(t['sequence'] for t in new_tickets)
+    for row in (0, 1):
+        old, new = old_tickets[row], new_tickets[row]
+        C.need(old['value']['profile'] == new['value']['profile']
+            and I.same(old['value']['origin_F_ticket'], new['value']['origin_F_ticket'])
+            and I.same(old['value']['origin_F_journal'], new['value']['origin_F_journal'])
+            and old['value']['packet_identity'] == new['value']['packet_identity'],
+            'Same fixed tower/input source on both actual owners')
+        for mode in range(4):
+            check()
+            a, b = old['units'][mode], new['units'][mode]
+            C.need(all(I.same(old['value']['mode_sources'][mode][k], new['value']['mode_sources'][mode][k])
+                for k in ('H', 'mask')), 'Original H and mask are unchanged')
+            largest, squares = 0, 0
+            for offset in range(0, 3072, 4):
+                if offset % 256 == 0:
+                    check()
+                diff = X.f32fixed(int.from_bytes(b[offset:offset+4], 'little'))-X.f32fixed(int.from_bytes(a[offset:offset+4], 'little'))
+                largest = max(largest, abs(diff))
+                squares += diff*diff
+                coordinates += 1
+            entry = value['unit_returns'][4*row+mode]
+            v = entry['value']
+            rs = ack.verify(entry['receipt'], 'iw.trust.unit_word_drift.return', 'trial%d:drift-return:%d:%d'%(choice, row, mode))
+            qs = ack.verify(v['request_receipt'], 'iw.trust.unit_word_drift.request', 'trial%d:drift-request:%d:%d'%(choice, row, mode))
+            C.need(previous < qs < rs < gate, 'Every original unit request/return before gate')
+            yes = largest <= limit
+            C.need(type(v['choice']) is int and v['choice'] == choice and v['row'] == row and v['mode'] == mode
+                and v['coordinates'] == 768 and v['max_abs_denominator_power'] == 149
+                and v['squared_l2_denominator_power'] == 298
+                and X.integer(v['max_abs_numerator'], 1024) == largest
+                and X.integer(v['squared_l2_numerator'], 1024) == squares
+                and X.integer(v['bound_integer'], 1024) == limit
+                and v['passed'] is yes and v['no_tolerance_or_libm_used'] is True,
+                'Independent integer check of every original saved F32 coordinate, max and L2')
+            units.append({'row': row, 'mode': mode, 'coordinates': 768,
+                'max_abs_difference': X.pair(F(largest, 1 << 149)),
+                'squared_l2_difference': X.pair(F(squares, 1 << 298)),
+                'passed': yes, 'request_sequence': qs, 'return_sequence': rs})
+            passed = passed and yes
+            previous = rs
+    C.need(coordinates == 6144 and value['passed'] is passed
+        and item['trial_was_executed'] is passed
+        and value['status'] == ('INPUT_TRUST_ADMITTED' if passed else 'HOLD_INPUT_UNIT_DRIFT'),
+        'Actual admission branch exactly matches all saved coordinates')
+    C.need(old_report == {'passed': passed, 'coordinate_count': coordinates, 'unit_count': 8,
+        'current_ticket_ACKs_checked': 2, 'trial_ticket_ACKs_checked': 2,
+        'gate_sequence': gate, 'projection_only': not passed, 'new_normalization_or_model_calls': 0},
+        'New integer result equals prior actual full-consumer drift result')
+    return {'passed': passed, 'coordinate_count': coordinates, 'unit_count': 8,
+        'gate_sequence': gate, 'units': units, 'threshold': X.pair(F(1, 1024)),
+        'saved_words_rechecked': True, 'new_projection_or_normalization_calls': 0}
+
+
+def extract(state, check):
+    result, q, ack = state['producer'], state['qualified'], state['ack']
+    current = state['current']
+    old_tickets = tickets(current['projection_tickets'], 'current', current['current_owner'], ack, check)
+    old = endpoint('current', current['joint'], current['current_owner'], old_tickets, q, ack, check)
+    complete, slots, trust_pos = {}, [], 0
+    for choice, item in enumerate(result['attempts']):
+        check()
+        C.need(type(item['projection_was_executed']) is bool and type(item['trial_was_executed']) is bool,
+            'Original explicit branch booleans')
+        if not item['projection_was_executed']:
+            C.need(item['trial_was_executed'] is False and item['outcome'] in
+                ('HOLD_ZERO_CONDITIONAL_MIXED', 'HOLD_NO_F32_WORD_CHANGE', 'HOLD_CONDITIONAL_MIXED_WORD_SLOPE'),
+                'An original word HOLD has no invented endpoint or diagnostic')
+            slots.append({'choice': choice, 'step_denominator': item['step_denominator'],
+                'original_outcome': item['outcome'], 'diagnostic_available': False,
+                'reason': 'NO_ACTUAL_PROJECTION_OR_COMPLETE_ENDPOINT', 'attribution': None, 'drift': None})
+            continue
+        name = 'trial%d'%choice
+        new_tickets = tickets(item['projection_tickets'], name, item['trial_owner'], ack, check)
+        C.need(trust_pos < len(q['input_trust']), 'One original complete trust report per projected slot')
+        d = drift(choice, item, old_tickets, new_tickets, current['current_owner'], q['input_trust'][trust_pos], ack, check)
+        trust_pos += 1
+        if not item['trial_was_executed']:
+            C.need(item['outcome'] == 'HOLD_INPUT_UNIT_DRIFT' and not d['passed'], 'Only the original input-drift HOLD')
+            slots.append({'choice': choice, 'step_denominator': item['step_denominator'],
+                'original_outcome': item['outcome'], 'diagnostic_available': False,
+                'reason': 'NO_COMPLETE_ENDPOINT_AFTER_INPUT_DRIFT_HOLD', 'attribution': None, 'drift': d})
+            continue
+        C.need(item['outcome'] == 'COMPLETE_TWO_GATES_PENDING_SET_SELECTION'
+            and item['comparison_is_not_owner_adoption'] is True, 'Original full dual endpoint')
+        trial = endpoint(name, item['joint_endpoint'], item['trial_owner'], new_tickets, q, ack, check)
+        comp = item['U_comparison']['value']
+        seq = ack.verify(item['U_comparison']['receipt'], 'jw.U_comparison_and_attribution', name+':comparison')
+        C.need(d['gate_sequence'] < trial['value_sequence'] < trial['dual_sequence'] < seq
+            and I.same(comp['current_receipt'], current['joint']['receipt'])
+            and I.same(comp['trial_receipt'], item['joint_endpoint']['receipt'])
+            and comp['schema'] == 'ndu.joint.U-strict-comparison.v1' and comp['endpoint'] == name
+            and comp['diagnostic_selection_or_extra_candidate'] is False
+            and comp['paid_J_gate_still_required'] is True
+            and comp['nonseparation_is_unknown_not_negative'] is True,
+            'The exact saved comparison follows these complete original endpoints')
+        gap = trial['U'][0]-old['U'][1]
+        C.need(X.rational(comp['strict_lower_gap']) == gap and comp['passed'] is (gap > 0),
+            'Original U strict gate is reported, not replaced')
+        C.need(trial['value']['packet_identities'] == old['value']['packet_identities']
+            and all(I.same(a['common_prefix_cost'], b['common_prefix_cost'])
+                for a, b in zip(old['value']['row_values'], trial['value']['row_values'])),
+            'Same two fixed inputs and original common costs across owners')
+        complete[name] = {'choice': choice, 'trial': trial, 'comparison': comp,
+            'drift': d, 'paid_J_comparison': item['paid_J_comparison'], 'comparison_sequence': seq}
+        slots.append({'choice': choice, 'step_denominator': item['step_denominator'],
+            'original_outcome': item['outcome'], 'diagnostic_available': True, 'endpoint': name, 'drift': d})
+    C.need(trust_pos == len(q['input_trust']) and set(q['joint_endpoints']) == {'current', *complete},
+        'Every original actual complete endpoint and every HOLD is accounted for')
+    return old, complete, slots
+
+========================================================================
+FILE source/am_verify.py
+"""Separate exact formulas check the newly saved diagnostic, with zero roots.
+
+This is NOT the frozen original full checker. It verifies this small new
+Fraction report from unchanged operands after disk write/readback.
+"""
+from fractions import Fraction as F
+import am_contract as C
+import am_io as I
+import am_exact as X
+
+
+def span_of_differences(right, left):
+    values = [a-b for a in right for b in left]
+    return min(values), max(values)
+
+
+def verify(state, old, complete, slots, saved):
+    C.need(saved['schema'] == C.PROFILE+'.diagnostics' and saved['theory'] == C.THEORY
+        and I.same(saved['actual_prior_reader_admission'], state['proof'])
+        and I.same(saved['registered_slots'], slots)
+        and set(saved['comparisons']) == set(complete)
+        and saved['completed_endpoints'] == ['current']+[n for n in C.ENDPOINTS[1:] if n in complete],
+        'New saved report covers exactly every admitted original slot')
+    current = saved['current_reference']
+    C.need(current['endpoint'] == 'current' and current['owner'] == old['owner']
+        and X.rational(current['probability']) == old['p']
+        and X.rational(current['delta_probability']) == X.rational(current['E_actual']) == 0
+        and X.rational(current['Dnew']) == max(abs(a-b) for a in old['rows'][0] for b in old['rows'][1])
+        and X.ends(current['self_difference_by_identical_operand_identity']) == (F(0), F(0))
+        and I.same(current['U'], old['value']['U']) and I.same(current['rows'], old['row_metadata'])
+        and current['is_a_candidate_or_new_endpoint'] is False,
+        'Current is an unchanged reference with an identity-zero self difference')
+    checked = []
+    for name in C.ENDPOINTS[1:]:
+        if name not in complete:
+            continue
+        item, r = complete[name], saved['comparisons'][name]
+        new = item['trial']
+        original = item['comparison']['decomposition']
+        p0, p1 = old['p'], new['p']
+        D = max(abs(a-b) for a in new['rows'][0] for b in new['rows'][1])
+        E = abs((p1-p0)*D*21)/20
+        A = old['U']
+        B = X.ends(original['fixed_old_nu_new_rows']['value'])
+        Z = new['U']
+        direct = span_of_differences(B, A)
+        total = span_of_differences(Z, A)
+        rweight = span_of_differences(Z, B)
+        transfer = total[0]-E, total[1]+E
+        expected_lo = direct[0] if direct[0] >= transfer[0] else transfer[0]
+        expected_hi = direct[1] if direct[1] <= transfer[1] else transfer[1]
+        C.need(expected_lo <= expected_hi, 'Independent intersection nonemptiness')
+        intersection = expected_lo, expected_hi
+        lowers = [new['rows'][i][0]-old['rows'][i][1] for i in (0, 1)]
+        mixed = min((lowers[0]+3*lowers[1])/4, (3*lowers[0]+lowers[1])/4)
+        C.need(r['endpoint'] == name and r['choice'] == item['choice']
+            and r['current_owner'] == old['owner'] and r['trial_owner'] == new['owner']
+            and r['original_comparison_sequence'] == item['comparison_sequence']
+            and X.rational(r['current_probability']) == p0 and X.rational(r['trial_probability']) == p1
+            and X.rational(r['delta_probability']) == p1-p0
+            and X.rational(r['Dnew']) == D and X.rational(r['E_actual']) == E,
+            'Independent all-corner D and absolute signed-product E formulas')
+        for key, v in (('old_U', A), ('fixed_old_p_new_rows_U', B), ('new_U', Z),
+            ('direct_fixed_old_p_difference', direct), ('original_total_change', total),
+            ('transfer_fixed_old_p_difference', transfer), ('fixed_old_p_intersection', intersection),
+            ('saved_reweighting_difference', rweight),
+            ('reweighting_with_absolute_bound', (max(rweight[0], -E), min(rweight[1], E)))):
+            C.need(X.ends(r[key]) == v, 'Independent exact saved interval '+key)
+        expected_sign = 'STRICT_POSITIVE' if expected_lo > 0 else 'STRICT_NEGATIVE' if expected_hi < 0 else 'UNKNOWN'
+        C.need(r['fixed_old_p_status'] == expected_sign
+            and r['strict_fixed_old_p_improvement_proved'] is (expected_lo > 0)
+            and r['exact_zero_intersection'] is (intersection == (F(0), F(0)))
+            and [X.rational(x) for x in r['row_improvement_lowers']] == lowers
+            and X.rational(r['row_mixed_lower']) == mixed
+            and r['row_mixed_lower_strictly_positive'] is (mixed > 0)
+            and mixed <= expected_hi, 'Independent endpoint minimization of the row-mixed bound')
+        feature_delta = [new['features'][i]-old['features'][i] for i in (0, 1)]
+        cap = sum(abs(x) for x in feature_delta)/8
+        drift = r['drift_qualification']
+        C.need([X.rational(x) for x in r['initial_coordinate_differences']] == feature_delta
+            and all(abs(x) <= F(1, 1024) for x in feature_delta)
+            and abs(p1-p0) <= cap <= F(1, 4096)
+            and drift['passed'] is True and drift['whole_coordinate_count'] == 6144
+            and drift['whole_unit_count'] == 8
+            and drift['actual_initial_coordinates_tied_to_saved_projection_words'] is True
+            and X.rational(drift['coordinate_tau']) == F(1, 1024)
+            and X.rational(drift['coordinate_specific_probability_bound']) == cap
+            and X.rational(drift['uniform_probability_bound']) == F(1, 4096)
+            and X.rational(drift['uniform_E_bound']) == F(21, 20)*F(1, 4096)*F(17, 16)
+            and E <= X.rational(drift['uniform_E_bound']), 'Independent complete drift-cap consequence')
+        C.need(I.same(r['current_rows'], old['row_metadata']) and I.same(r['trial_rows'], new['row_metadata'])
+            and I.same(r['original_paid_J_comparison_unchanged'], item['paid_J_comparison'])
+            and r['original_U_gate'] == {'passed': item['comparison']['passed'],
+                'strict_lower_gap': item['comparison']['strict_lower_gap']},
+            'Original rows and both original gates preserved')
+        for flag in ('row_mixed_lower_applies_to_every_fixed_p_in_support',
+            'same_middle_cancels_for_actual_quantities_not_interval_endpoint_sums',
+            'UNKNOWN_is_not_a_decline', 'original_policy_is_max_lower_not_certified_optimal'):
+            C.need(r[flag] is True, 'Exact diagnostic scope '+flag)
+        C.need(r['population_or_generation_quality_causality_claimed'] is False
+            and r['original_acceptance_or_selected_owner_modified'] is False
+            and r['new_risk_points'] == r['sqrt_calls'] == r['old_checker_calls'] == 0,
+            'No stronger causal/algorithmic claim')
+        checked.append(name)
+    producer = state['producer']
+    for key, original in (('original_selection', producer['selection']),
+        ('original_final_owner', producer['final_selected_owner']),
+        ('original_final_paid_J_words', producer['final_value_words']),
+        ('original_final_joint_U', producer['final_joint_endpoint']['value']['U']),
+        ('original_current_paid_J_words', producer['current_value_words'])):
+        C.need(I.same(saved[key], original), 'Complete unchanged original '+key)
+    C.need(saved['diagnostic_does_not_select_candidates'] is True
+        and saved['original_paid_J_gate_and_dual_selection_unchanged'] is True
+        and saved['new_model_native_codec_target_calls'] == saved['new_risk_points']
+            == saved['new_gradients'] == saved['sqrt_calls'] == saved['old_checker_calls'] == 0
+        and saved['V2_diagnostic_or_its_risk_constructors_called'] is False
+        and saved['external_adoption'] is False, 'Saved-only no-reexecution scope')
+    return {'passed': True, 'complete_trial_reports_checked': checked,
+        'same_process_second_implementation': True, 'separate_external_actual_reader_claimed': False,
+        'independent_forms': ['all_four_interval_corners', 'signed_product_absolute_E',
+            'two_extreme_weights_for_row_lower'], 'old_checker_calls': 0, 'sqrt_calls': 0,
+        'new_model_native_codec_target_calls': 0, 'original_gates_or_owner_modified': False}
+
+========================================================================
+FILE templates/INPUT.template.json
+{
+  "original_saved": {
+    "archive": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/ORIGINALS.zip",
+      "sha256": null
+    },
+    "archive_report": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/ARCHIVE_REPORT.json",
+      "sha256": null
+    },
+    "normal_originals": {
+      "logs": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_LOGS.original.json",
+        "sha256": null
+      },
+      "request": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_REQUEST.original.json",
+        "sha256": null
+      },
+      "start": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_START.original.json",
+        "sha256": null
+      },
+      "status": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_STATUS.original.json",
+        "sha256": null
+      }
+    },
+    "receipt": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/RECEIPT.json",
+      "sha256": null
+    },
+    "root_actual_admission": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_ROOT_ACTUAL_ADMISSION.original.json",
+      "sha256": null
+    }
+  },
+  "producer_archive": {
+    "bytes": null,
+    "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1/ORIGINALS.zip",
+    "sha256": null
+  },
+  "resources": {
+    "absolute_total_wall": 2100,
+    "actual_usage": null,
+    "address_space": 3221225472,
+    "automatic_retry": false,
+    "closing_wall": 300,
+    "cpu_soft_hard": [
+      1800,
+      2100
+    ],
+    "file_cap": 134217728,
+    "max_F32_word_decodes_including_initial_coordinate_joins": 24582,
+    "max_F64_word_decodes_for_six_original_words": 12,
+    "max_complete_trials": 2,
+    "max_completed_endpoints": 3,
+    "max_model_native_codec_target_calls": 0,
+    "max_new_risk_points": 0,
+    "max_old_checker_calls": 0,
+    "max_rows": 6,
+    "max_saved_F32_coordinate_differences": 12288,
+    "max_sqrt_calls": 0,
+    "nice": 15,
+    "normal_memory": 4294967296,
+    "normal_wall": 2400,
+    "one_cpu_affinity": true,
+    "original_saved_archive_cap": 3238002688,
+    "original_saved_member_cap": 8192,
+    "own_member_cap": 12288,
+    "own_output_cap": 1073741824,
+    "producer_archive_cap": 37580963840,
+    "producer_member_cap": 600256,
+    "required_free_disk": 3221225472,
+    "work_wall": 1800
+  },
+  "root_review": null,
+  "schema": "ndu.initial-measure.saved-attribution.after-f4-reader.v1.input",
+  "source_manifest_sha256": null
+}
+
+========================================================================
+FILE templates/NORMAL_INSTALL.template.json
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    null
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/data/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-initial-measure-saved-attribution-29c21622-v1-source-install",
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "stdin_text": null,
+  "timeout_seconds": 180
+}
+
+========================================================================
+FILE templates/NORMAL_METADATA_DRAFT.template.json
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/source_package/controls/MAKE_METADATA.py",
+    "draft",
+    "--source-sha",
+    null,
+    "--input",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/SPEC.actual.json",
+    "--input-sha",
+    null
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-initial-measure-saved-attribution-29c21622-v1-metadata-draft",
+  "memory_max_bytes": 805306368,
+  "nice": 15,
+  "timeout_seconds": 180
+}
+
+========================================================================
+FILE templates/NORMAL_METADATA_FINAL.template.json
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/source_package/controls/MAKE_METADATA.py",
+    "final",
+    "--source-sha",
+    null,
+    "--input",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/metadata_draft_v1/DRAFT_INPUT.json",
+    "--input-sha",
+    null,
+    "--review",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/ROOT_REVIEW.reviewed.json",
+    "--review-sha",
+    null
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-initial-measure-saved-attribution-29c21622-v1-metadata-final",
+  "memory_max_bytes": 805306368,
+  "nice": 15,
+  "timeout_seconds": 180
+}
+
+========================================================================
+FILE templates/NORMAL_SAVED.template.json
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/source_package/source/RUN_SAVED.py",
+    "--source-sha",
+    null,
+    "--input",
+    "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/metadata_final_v1/INPUT.json",
+    "--input-sha",
+    null
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-initial-measure-saved-attribution-29c21622-v1-first",
+  "memory_max_bytes": 4294967296,
+  "nice": 15,
+  "timeout_seconds": 2400
+}
+
+========================================================================
+FILE templates/ROOT_REVIEW.template.json
+{
+  "actual_f4_producer_and_original_full_saved_reader_root_admitted": false,
+  "actual_new_diagnostic_execution": null,
+  "complete_two_archives_and_four_saved_normal_originals_reviewed": false,
+  "current_resource_caps_and_new_create_only_key_reconciled": false,
+  "input_identity": null,
+  "new_scientific_execution_authorized": false,
+  "new_source_and_c4349_conditional_theorem_reviewed": false,
+  "old_checker_execution_authorized": false,
+  "old_reader_typed_risk_and_ACK_admission_is_an_explicit_dependency": false,
+  "passed": false,
+  "posthoc_original_own_policy_scope_and_no_acceptance_change_reviewed": false,
+  "prior_saved_job_id": null,
+  "root_actual_admission": {
+    "bytes": null,
+    "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_ROOT_ACTUAL_ADMISSION.original.json",
+    "sha256": null
+  },
+  "schema": "ndu.initial-measure.saved-attribution.after-f4-reader.v1.root-review",
+  "source_manifest_sha256": null
+}
+
+========================================================================
+FILE templates/SPEC.template.json
+{
+  "original_saved": {
+    "archive": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/ORIGINALS.zip",
+      "sha256": null
+    },
+    "archive_report": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/ARCHIVE_REPORT.json",
+      "sha256": null
+    },
+    "normal_originals": {
+      "logs": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_LOGS.original.json",
+        "sha256": null
+      },
+      "request": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_REQUEST.original.json",
+        "sha256": null
+      },
+      "start": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_START.original.json",
+        "sha256": null
+      },
+      "status": {
+        "bytes": null,
+        "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_STATUS.original.json",
+        "sha256": null
+      }
+    },
+    "receipt": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_saved_v1/RECEIPT.json",
+      "sha256": null
+    },
+    "root_actual_admission": {
+      "bytes": null,
+      "path": "/data/HeptaRuntimeTasks/ndu-initial-measure-saved-attribution-29c21622-v1/root_inputs/PRIOR_SAVED_ROOT_ACTUAL_ADMISSION.original.json",
+      "sha256": null
+    }
+  },
+  "producer_archive": {
+    "bytes": null,
+    "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1/ORIGINALS.zip",
+    "sha256": null
+  },
+  "schema": "ndu.initial-measure.saved-attribution.after-f4-reader.v1.metadata-spec"
+}

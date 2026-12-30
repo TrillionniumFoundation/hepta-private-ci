@@ -1,0 +1,47 @@
+{
+  "actual_status": {
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "timed_out": false
+  },
+  "archive_reported_by_original_receipt": {
+    "bytes": 1448561546,
+    "member_count": 208883,
+    "passed": true,
+    "path": "/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/first_joint_shared_W_v1/ORIGINALS.zip",
+    "sha256": "29008acfc8b1dacb08c5d32a6e75613a9b111e19437a5f46316333e14cd93cb2"
+  },
+  "corrected_source_requires_distinct_profile_success_and_diagnostic_identity_revision": true,
+  "error": {
+    "message": "Complete frozen original legacy source tree",
+    "traceback": "Traceback (most recent call last):\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/run_once.py\", line 72, in main\n    result=execute(root,binding,args.source_sha,store=store,clients=clients,writer=writer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/source/jw_experiment.py\", line 193, in run\n    source_after=hq_live.source_snapshot(old['legacy_root'],parent/'dependencies/B',retain)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/HeptaRuntimeTasks/ndu-encoder-joint-initial-shared-W-29c21622-v1/source_package/dependencies/W/dependencies/B/source/hq_live.py\", line 44, in source_snapshot\n    if path.is_symlink() or not path.is_file():raise ValueError('Complete frozen original legacy source tree')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Complete frozen original legacy source tree\n",
+    "type": "ValueError"
+  },
+  "f4_source_manifest_sha256": "f4cb89f7522f49060332c1ef4b922f842409444d7af86f7917549a2a9476a3ca",
+  "job_id": "1a2c4691552-49c7-1b862",
+  "new_actual": null,
+  "original_files": {
+    "LOGS.original.json": {
+      "bytes": 7445,
+      "sha256": "f457ba6217c9ed0c2d02205515fc441aa077a73bffcd11b835c54ef0faa5a382"
+    },
+    "STATUS.original.json": {
+      "bytes": 909,
+      "sha256": "858bd9029536581594688c01710234d9d9dbdabeda38f99bb31feee7d31a8a6e"
+    }
+  },
+  "original_full_saved_success": null,
+  "preservation_errors": [
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "phase": "source_after"
+    }
+  ],
+  "receipt_passed": false,
+  "schema": "ndu.initial-measure.saved-attribution.after-f4-reader.v1.known-blockers",
+  "status": "BLOCKED_BY_ORIGINAL_F4_SOURCE_AFTER_FAILURE",
+  "this_package_accepts_failed_original_as_success": false,
+  "whole_failed_archive_downloaded_or_admitted_here": false
+}

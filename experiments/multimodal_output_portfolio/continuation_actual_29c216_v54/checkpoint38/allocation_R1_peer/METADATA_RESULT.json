@@ -1,0 +1,2620 @@
+{
+  "AST_files": [
+    {
+      "AST_nodes": 4409,
+      "bytes": 16582,
+      "path": "math/allocation_core.py",
+      "sha256": "e72e7614b8e67b62fd96d67691df9eb95ec8c989625e95be37cc9f39d5e662b5"
+    },
+    {
+      "AST_nodes": 2004,
+      "bytes": 9593,
+      "path": "math/allocation_run.py",
+      "sha256": "42fe33ea9d72dadefa73c57d1f3c3164cfd8f91741ba7d22385bc8343820f6ca"
+    },
+    {
+      "AST_nodes": 7887,
+      "bytes": 29426,
+      "path": "math/check_saved.py",
+      "sha256": "c6e1cfa73a2d11d128768c29660c549ccd7f5c97ed477dba83021cf11332c661"
+    },
+    {
+      "AST_nodes": 2381,
+      "bytes": 9247,
+      "path": "math/provenance/four_modal_parent/check_four_modal_law.py",
+      "sha256": "e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08"
+    },
+    {
+      "AST_nodes": 1433,
+      "bytes": 6310,
+      "path": "math/provenance/four_modal_parent/four_modal_law.py",
+      "sha256": "50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93"
+    },
+    {
+      "AST_nodes": 4012,
+      "bytes": 14506,
+      "path": "math/provenance/original_solver/allocation_core.py",
+      "sha256": "ae6abee5f6181b4f7e64c7fd0f66c62a949d6cdc2f7dec26a26ee3b0e413176f"
+    },
+    {
+      "AST_nodes": 2004,
+      "bytes": 9567,
+      "path": "math/provenance/original_solver/allocation_run.py",
+      "sha256": "db0715e2493d14d402187ff36ab5092d8dffca2cafba49ac7328f6a6332fbf1f"
+    },
+    {
+      "AST_nodes": 7199,
+      "bytes": 25844,
+      "path": "math/provenance/original_solver/check_saved.py",
+      "sha256": "54bedc698d20e115176a38152a741265f3f77736480901d91a08bc705ce47457"
+    },
+    {
+      "AST_nodes": 2381,
+      "bytes": 9247,
+      "path": "math/provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py",
+      "sha256": "e4403c05470232f5d2cdeb2a220c3f597d951b359ae5bc0e4a745b5724d2fd08"
+    },
+    {
+      "AST_nodes": 1433,
+      "bytes": 6310,
+      "path": "math/provenance/original_solver/provenance/four_modal_parent/four_modal_law.py",
+      "sha256": "50b2ac1171f4e9f2ab2df3126ba889e9c85776c77074c84b60f5585975061e93"
+    },
+    {
+      "AST_nodes": 9114,
+      "bytes": 36950,
+      "path": "host/HOST_RUN.py",
+      "sha256": "6c548c331c6695495daf9fa12f95d7f986ed1778eb57dda525d0f35f648d0501"
+    },
+    {
+      "AST_nodes": 2942,
+      "bytes": 13509,
+      "path": "host/provenance/PARENT_INSTALL_SOURCE.original.py",
+      "sha256": "11845c6e735219081bec632a1f6535bffdeb4454906b974559a658d5faa027ed"
+    }
+  ],
+  "H_calls": 0,
+  "actual_scientific_result": null,
+  "candidate_functions": 0,
+  "candidate_imports": 0,
+  "checks": 618,
+  "finite_structural_bounds": {
+    "cost_planes": 1233,
+    "point_evaluations": 969,
+    "producer_centered_squares": 2064,
+    "reader_pairwise_squares": 3096,
+    "risk_roots": 977,
+    "strong_tangent": 516,
+    "updates": 960
+  },
+  "git_refs": 0,
+  "host_manifest": {
+    "bytes": 2834,
+    "sha256": "483e94600fe02651f4fe5a730264d8f051ec9786ea2626a2c27a3ce3930a11ec"
+  },
+  "host_zip": {
+    "bytes": 200428,
+    "sha256": "b1ae9489353e61b9eac9932a483169dbb04e6805767b93841c60a8368d2f3832"
+  },
+  "installer": {
+    "bytes": 13551,
+    "sha256": "0bbbad9593ec16f38481a5bc06d4f3db7e82d80ceb474cb294db321084aea193"
+  },
+  "math_manifest": {
+    "bytes": 6436,
+    "sha256": "03e8aea347a2ce85eaac45849180f48373c94fcf774e1eebb28165cf770b64fc"
+  },
+  "math_zip": {
+    "bytes": 108257,
+    "sha256": "9060f4d548d08d31e71d6e4bd237eacf783a84317d78385112b547e62d76b4a4"
+  },
+  "mathematical_parent_diff_pins": {
+    "allocation_core.py": {
+      "bytes": 5739,
+      "sha256": "0659ae209684e1ab87541637f546c4015548735ae431dcf6eb9c9a3471035bcb"
+    },
+    "allocation_run.py": {
+      "bytes": 1193,
+      "sha256": "8a5e9523fefacdd5d8ff2cc6dffca83d5c4abfe5aacf533ddeddf207a4c9f3e8"
+    },
+    "check_saved.py": {
+      "bytes": 9445,
+      "sha256": "6970c1139b81e88084ef4e48d30ef1717fe16756e1ed33ccea4771123d115194"
+    }
+  },
+  "new_points_or_roots": 0,
+  "normal_original_pins": {
+    "install": {
+      "bytes": 281853,
+      "sha256": "55a3ab5845badf465cb4843a77085299b4e855554f3077de41307ed7d3bfab56"
+    },
+    "producer": {
+      "bytes": 1430,
+      "sha256": "ebcefcb7ebb8723da067c2233f0a6f6416b54764249a7b1ab2513ebd8f3fb4fc"
+    },
+    "saved": {
+      "bytes": 3355,
+      "sha256": "f28edca0280a5e434939fe74c883b19df4a8fe27bf87cbfd72ca8c4b8c44df50"
+    }
+  },
+  "passed": true,
+  "readset_files": 73,
+  "relations": [
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/math/provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/math/provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/math/provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/host/templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/host/templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/host/templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/ACTIVE_SOURCE_VIEW.txt"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/ACTIVE_SOURCE_VIEW.txt"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/ACTIVE_SOURCE_VIEW.txt"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/ASSEMBLE_HOST_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/ASSEMBLE_HOST_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/ASSEMBLE_HOST_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/DELIVERY_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/DELIVERY_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/DELIVERY_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/FINAL_SOURCE_ONLY_VERIFICATION.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/FINAL_SOURCE_ONLY_VERIFICATION.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/FINAL_SOURCE_ONLY_VERIFICATION.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/FREEZE_MATH_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/FREEZE_MATH_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/FREEZE_MATH_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/HANDOFF.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/HANDOFF.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/HANDOFF.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/INSTALL_PACKET.original.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/INSTALL_PACKET.original.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/INSTALL_PACKET.original.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/INSTALL_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/INSTALL_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/INSTALL_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/INSTALL_SOURCE.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/INSTALL_SOURCE.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/INSTALL_SOURCE.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/MATH_SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/MATH_SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/MATH_SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/METADATA_ASSEMBLY_EXEC.original.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/METADATA_ASSEMBLY_EXEC.original.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/METADATA_ASSEMBLY_EXEC.original.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/NORMAL_INSTALL_SOURCE.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/NORMAL_INSTALL_SOURCE.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/NORMAL_INSTALL_SOURCE.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/NORMAL_PRODUCER.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/NORMAL_PRODUCER.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/NORMAL_PRODUCER.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/NORMAL_SAVED.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/NORMAL_SAVED.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/NORMAL_SAVED.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/PREPARE_MATH_SOURCE_ONLY.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/PREPARE_MATH_SOURCE_ONLY.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/PREPARE_MATH_SOURCE_ONLY.py"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/PRODUCER_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/PRODUCER_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/PRODUCER_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/SAVED_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/SAVED_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/SAVED_INPUT.source_bound.template.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/SOURCE_READBACK.json"
+    },
+    {
+      "detail": null,
+      "name": "snapshot_pin.readset/delivery/VERIFY_AND_PACKAGE_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_equal.readset/delivery/VERIFY_AND_PACKAGE_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "frozen_original_token.readset/delivery/VERIFY_AND_PACKAGE_METADATA.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.whole_eof"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.unique_members"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.safe_member.provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.complete_crc.provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.manifest_namespace"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math_zip.payload_pin.provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.whole_eof"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.unique_members"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.safe_member.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.complete_crc.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.manifest_namespace"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host_zip.payload_pin.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "exact_member_counts"
+    },
+    {
+      "detail": null,
+      "name": "math.local_namespace"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.PARENT_TO_R1_ACTIVE.patch"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.SOURCE_ASSEMBLY.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.UNCHANGED_SPANS.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/TIGHTENING_MATH_PEER.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/TIGHTENING_THEORY.original.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "math.archive_local_equal.provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "host.local_namespace"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.HOST_PARENT_TO_R1.patch"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.LINEAGE.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.provenance/PARENT_HOST_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.provenance/PARENT_HOST_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "host.archive_local_equal.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "math_host_full_bridge"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/original_solver/allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/original_solver/allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/original_solver/check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/original_solver/provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.math/provenance/original_solver/provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.host/HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_only.host/provenance/PARENT_INSTALL_SOURCE.original.py"
+    },
+    {
+      "detail": null,
+      "name": "AST_counts_10_math_2_host_plus_installer"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "complete_original_math_parent.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "all_eight_cases_original_bytes"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:psd_minors"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:sqrt_box"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:matrix"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:evaluate"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:dot"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:encode"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:norm_rows"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:determinant"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:rational"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:need"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:project_simplex"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:mv"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:simplex"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:divided_positive"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:vector"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.allocation_core.py:load_model"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:rat"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:directory_token"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:close"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:read"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:rational_vector"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:row_bound"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:source_pins"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:setup"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:put"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:resource_record"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:total"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:require"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:sqrt_saved"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:pin"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:encode"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:same"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:minors"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:product"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:decode"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:check_producer_resources"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:det_permutation"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:point_relations"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:simplex"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:model"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:guard"
+    },
+    {
+      "detail": null,
+      "name": "full_original_function.check_saved.py:alarm"
+    },
+    {
+      "detail": null,
+      "name": "runner_only_two_schema_literals"
+    },
+    {
+      "detail": null,
+      "name": "independent_saved_no_core_no_isqrt"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.whole_eof"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.unique_members"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.safe_member.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.complete_crc.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.manifest_namespace"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.HOST_RUN.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.RESOURCE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.ROOT_SEQUENCE_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.provenance/MATH_SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.provenance/MATH_SOURCE_ORIGINALS.zip"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.templates/PRODUCER_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_host_zip.payload_pin.templates/SAVED_INPUT.template.json"
+    },
+    {
+      "detail": null,
+      "name": "original_host_manifest"
+    },
+    {
+      "detail": null,
+      "name": "host_parent_manifest_original_bytes"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.whole_eof"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.unique_members"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.safe_member.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.complete_crc.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.manifest_namespace"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "parent_math_embedded.payload_pin.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.CASES.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.README_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.allocation_core.py"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.allocation_run.py"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.check_saved.py"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/FUNCTIONAL_RUN_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/INTERFACE_CONTRACT.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/SOURCE_MANIFEST.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/STATUS.json"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/THEORY_ZH.md"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/check_four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "original_math_parent_from_host.provenance/four_modal_parent/four_modal_law.py"
+    },
+    {
+      "detail": null,
+      "name": "whole_install_packet"
+    },
+    {
+      "detail": null,
+      "name": "install_normal_all_fields_literal"
+    },
+    {
+      "detail": null,
+      "name": "install_whole_stdin_under_one_MiB"
+    },
+    {
+      "detail": null,
+      "name": "producer.normal_all_fields_literal"
+    },
+    {
+      "detail": null,
+      "name": "producer.source_bound_pending_authority"
+    },
+    {
+      "detail": null,
+      "name": "producer.source_inner_selfpin_null"
+    },
+    {
+      "detail": null,
+      "name": "producer.only_source_pin_filled_from_template"
+    },
+    {
+      "detail": null,
+      "name": "producer_no_fake_actual"
+    },
+    {
+      "detail": null,
+      "name": "saved.normal_all_fields_literal"
+    },
+    {
+      "detail": null,
+      "name": "saved.source_bound_pending_authority"
+    },
+    {
+      "detail": null,
+      "name": "saved.source_inner_selfpin_null"
+    },
+    {
+      "detail": null,
+      "name": "saved.only_source_pin_filled_from_template"
+    },
+    {
+      "detail": null,
+      "name": "reader_all_future_actual_pins_null"
+    },
+    {
+      "detail": null,
+      "name": "eight_prespecified_cases_no_actual"
+    },
+    {
+      "detail": null,
+      "name": "fixed_iteration_budgets"
+    },
+    {
+      "detail": null,
+      "name": "finite_structural_counts_only"
+    },
+    {
+      "detail": null,
+      "name": "all_new_bound_counts"
+    }
+  ],
+  "saved_checkers": 0,
+  "schema": "repo-audit.allocation-early-bounds.metadata.v1",
+  "scope": "Full byte/ZIP/AST/normal and finite loop-count metadata; not execution or numerical qualification.",
+  "solvers": 0
+}
