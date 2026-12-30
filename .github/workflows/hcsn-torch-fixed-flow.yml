@@ -1,11 +1,14 @@
 # Optional CPU numerical qualification; existing required checks still apply.
-name: HCSN fixed-grid Torch autograd
+name: HCSN Torch flow and renewal qualification
 
 on:
   pull_request:
     paths:
       - ".github/workflows/hcsn-torch-fixed-flow.yml"
       - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
+      - "tools/hcsn/closed_loop_flow_20261230/**"
+      - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
   push:
@@ -13,6 +16,9 @@ on:
     paths:
       - ".github/workflows/hcsn-torch-fixed-flow.yml"
       - "tools/hcsn/torch_fixed_flow_v2_20261230/**"
+      - "tools/hcsn/closed_loop_flow_20261230/**"
+      - "tools/hcsn/renewal_boundary_20261230/**"
+      - "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py"
       - "tools/hcsn/time_ordered_flow_20261230/flow.py"
       - "tools/hcsn/time_ordered_flow_20261230/sensitivity.py"
   workflow_dispatch:
@@ -26,7 +32,7 @@ concurrency:
 
 jobs:
   autograd:
-    name: HCSN fixed-grid Torch and Frechet comparison
+    name: HCSN fixed-grid, feedback and renewal derivatives
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -54,6 +60,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/hcsn/torch_fixed_flow_v2_20261230
+            tools/hcsn/closed_loop_flow_20261230
+            tools/hcsn/renewal_boundary_20261230
+            tools/hcsn/calibrated_operator_r11_20261031
             tools/hcsn/time_ordered_flow_20261230
 
       - name: Set up Python
@@ -76,6 +85,23 @@ jobs:
             tools/hcsn/time_ordered_flow_20261230/flow.py \
             tools/hcsn/time_ordered_flow_20261230/sensitivity.py \
             > "$HCSN_AUTOGRAD_RESULTS/SHA256SUMS"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          sources = {}
+          for directory in ("closed_loop_flow_20261230", "renewal_boundary_20261230"):
+              for path in sorted((Path("tools/hcsn") / directory).iterdir()):
+                  if path.is_file() and path.suffix in (".py", ".json", ".md"):
+                      raw = path.read_bytes()
+                      sources[str(path)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          kernel = Path("tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py")
+          raw = kernel.read_bytes()
+          sources[str(kernel)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          target = Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "feedback-renewal-source-identities.json"
+          target.write_text(json.dumps(sources, indent=2) + "\n")
+          PY
 
       - name: Install pinned CPU qualification dependencies
         id: dependencies
@@ -86,6 +112,24 @@ jobs:
           python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu \
             2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/install-torch.log"
           python -m pip freeze > "$HCSN_AUTOGRAD_RESULTS/installed-packages.txt"
+          python - <<'PY'
+          import importlib.metadata
+          import json
+          import os
+          import platform
+          from pathlib import Path
+          preflight = {
+              "python": platform.python_version(),
+              "platform": platform.platform(),
+              "installed_distribution_versions": {
+                  name: importlib.metadata.version(name)
+                  for name in ("numpy", "scipy", "torch", "mpmath")
+              },
+              "scope": "Distribution metadata before scientific imports; compare to loaded result versions.",
+          }
+          target = Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json"
+          target.write_text(json.dumps(preflight, indent=2) + "\n")
+          PY
 
       - name: Qualify forward propagation and fixed-grid backward
         if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
@@ -107,6 +151,66 @@ jobs:
           assert len(result["rejections"]) == len(protocol["rejection_names"]) == 41
           assert len(result["phi_controls"]) == protocol["expected_phi_controls"] == 11
           print("Frozen v2 result structure and complete check count match.")
+          PY
+
+      - name: Qualify complete cell and memory feedback
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.closed_loop_flow_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/closed-loop.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/closed-loop.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "closed-loop.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/closed_loop_flow_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.finite-closed-loop-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 301
+          assert all(row["passed"] for row in result["check_records"])
+          assert len(result["BP_cases"]) == len(protocol["case_names"]) == 3
+          assert len(result["rejections"]) == len(protocol["rejection_names"]) == 40
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Complete feedback qualification and frozen count match.")
+          PY
+
+      - name: Qualify first-passage renewal and scalar inverse controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python -B -m tools.hcsn.renewal_boundary_20261230.qualify \
+            --output "$HCSN_AUTOGRAD_RESULTS/renewal.json" \
+            2>&1 | tee "$HCSN_AUTOGRAD_RESULTS/renewal.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "renewal.json").read_text())
+          protocol = json.loads(Path("tools/hcsn/renewal_boundary_20261230/PROTOCOL.json").read_text())
+          assert result["schema"] == "hepta.hcsn.renewal-boundary-result.v1"
+          assert result["all_passed"] is True and not result["failures"]
+          assert result["checks"] == len(result["check_records"]) == protocol["expected_total_checks"] == 568
+          assert all(row["passed"] for row in result["check_records"])
+          assert [row["name"] for row in result["cases"]] == protocol["case_names"]
+          assert [row["name"] for row in result["inverse_controls"]] == protocol["inverse_names"]
+          assert len(result["cases"]) == 20 and len(result["inverse_controls"]) == 4
+          assert len(result["rejections"]) + len(result["boundary_controls"]["rejections"]) == 33
+          preflight = json.loads((Path(os.environ["HCSN_AUTOGRAD_RESULTS"]) / "environment-preflight.json").read_text())
+          actual = result["environment"]
+          assert actual["python"] == preflight["python"]
+          assert actual["platform"] == preflight["platform"]
+          for name in ("numpy", "scipy", "torch", "mpmath"):
+              assert actual[name] == preflight["installed_distribution_versions"][name]
+          assert actual["device"] == "cpu" and actual["dtype"] == "float64" and actual["torch_threads"] == 1
+          print("Renewal qualification, inverse controls and frozen count match.")
           PY
 
       - name: Preserve results and failures

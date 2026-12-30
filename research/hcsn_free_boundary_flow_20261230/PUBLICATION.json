@@ -74,6 +74,24 @@
       "path_overlap_with_previously_published_127_files": 0,
       "hia_fixed_fifth_obligation": "New finite-rule consumer proves the full original difference false under the existing trusted model/caller assumptions; old SMT UNKNOWN/OOM retained.",
       "old_experiments_reexecuted_for_this_review": false
+    },
+    {
+      "commit": "cbb73c85bbee1fc699976cb714ede78dcd5d0a9b",
+      "tree": "ca488911ba2b63e90f63235d729e9e20b5cf5ca6",
+      "new_files": 192,
+      "modified_files": 3,
+      "deleted_files": 0,
+      "commits": 36,
+      "comparison_complete": true,
+      "content_review_files": 17,
+      "full_content_review_files": 12,
+      "structured_field_reviews": 4,
+      "source_section_reviews": 1,
+      "metadata_only_files": 178,
+      "content_review_bytes": 2122736,
+      "path_overlap_with_previously_published_202_files": 0,
+      "old_experiments_reexecuted_for_this_review": false,
+      "merge_commit": "8fcf9150b497e5f64d83f1705602acefbc352e1e"
     }
   ],
   "wsp_v1": {
@@ -161,7 +179,7 @@
     "scope": "CPU float64 fixed-N fixed-T external affine conservative rates. First-derivative numerical approximation of the ideal fixed discrete product only; two-state Taylor branch has a tiny real approximation seam and mass defect. No adaptive grid, state feedback, moving boundary, T derivative, arbitrary cross-call probability composition, strict floating gradient envelope, training or architecture advantage.",
     "github_actions_outcome": "not established by local or ROG qualification"
   },
-  "previous_integration_stage": "4f3ffc2cadbdf1bd1a89c76308dbbc1c4539c48d",
+  "previous_integration_stage": "8fcf9150b497e5f64d83f1705602acefbc352e1e",
   "closed_loop_v1": {
     "stage": "one completed Colab qualification; source published before execution; six outputs and ten inputs verified",
     "source_directory": "tools/hcsn/closed_loop_flow_20261230",
@@ -291,6 +309,18 @@
       "native_internal_kernels_and_scalar_operations_not_separately_instrumented": true
     },
     "inverse_forward_evaluations": 228,
-    "runtime_released": true
+    "runtime_released": true,
+    "independent_saved_result_assertions": 698,
+    "independent_review_new_scientific_runs": 0
+  },
+  "feedback_ci": {
+    "workflow": ".github/workflows/hcsn-torch-fixed-flow.yml",
+    "sha256": "d3538441674b45ef7cf4484d768a065b6b4b1cee91b4cfadc72e4d624b33fa34",
+    "fixed_flow_checks": 676,
+    "closed_loop_checks": 301,
+    "renewal_checks": 568,
+    "metadata_preflight_and_loaded_version_comparisons": true,
+    "delta_static_checks": 12,
+    "actual_github_numeric_outcome": "pending; local static checks and prior Colab results do not establish it"
   }
 }

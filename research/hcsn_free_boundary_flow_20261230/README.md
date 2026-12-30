@@ -1,6 +1,6 @@
 # HCSN 连续自由边界网络：审计、增量推导与实测
 
-日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)与[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)。
+日期：2026-12-30。本轮固定审计 `hepta-private-ci@8de88fd39f823b7707b6906dbe7892b8855b20dd` 与 `theta-theory@e4b4c6c98d03f48c19346fd45a35422c6e1a1f6f`；初次发布基线为较新的 `hepta-private-ci@c6638a0f5c1438fca7316b7ab20d50e26e0f0961`，三个复用依赖的 blob 与审计基线一致。随后审查并入 main@0b827fdb5ea2a6873b87e044af68d26e912bcf76 的69个新增文件，再核对至 main@f3fcce7363a40f408711cab88a21170b9c1a1712 的920个新增文件；再审查至 main@7435d71a6b4ddadefcfc86b7418a1c4568552e59 的167个新增文件。再固定审查至 main@cbb73c85bbee1fc699976cb714ede78dcd5d0a9b 的192件新增和3件修改。各次固定端点和内容覆盖分别见 [第一次差量](MAIN_ADVANCE_REVIEW.zh.md)、[第二次差量](MAIN_ADVANCE_2_REVIEW.zh.md)、[第三次差量](MAIN_ADVANCE_3_REVIEW.zh.md)与[第四次差量](MAIN_ADVANCE_4_REVIEW.zh.md)。
 
 ## 1. 结论与本次交付
 
@@ -43,6 +43,8 @@ Rollover 自由边界、股权恢复特征、首达风险、重置和 theta 记�
 后续 main 的 ALTER 复演通过的是固定公开小矩阵，不是真实 Hepta checkpoint 编辑；selector 的四项净优势均为负，另一路 Rust required 原失败仍保留。HIA checked multiply 的旧求解记录中，修复 loader 后前四项达到预期，第五项仍为 UNKNOWN（out of memory）。第三次固定增量提供了同一完整第五差异公式的新有限规则证明：原公式 BDD 为0，保留全64位返回、abort及完整caller数组，终态对应与六项检查通过，固定 Core、object、ELF和320位原始输入域均未更换。因此在既有 Core/x86/ELF模型与caller假设下，这一个固定门的模型层精化已有完成证据。旧 UNKNOWN仍保留，不改写旧求解结果，也不扩展为全HIA/硬件/全网络证明。详见[第二次](MAIN_ADVANCE_2_REVIEW.zh.md)和[第三次专项审查](MAIN_ADVANCE_3_REVIEW.zh.md)。
 
 第三次增量的26件HIA内容全部核对字节身份并按源码/结构审阅；另两包只全文审阅四件摘要与范围文件。它们报告的critic元数据52案及固定图像/语音 E_t+C 接线资格，支持有限接口进展，不是新训练收益或独立泛化。本轮未重跑这些归档，当前CI结果也另行判断。
+
+第四次增量的195条路径和blob全部盘点，与本任务此前202件发布文件零交叉；17件内容核对分为12全文、4结构化JSON与1源码区段，共2,122,736字节，其余178件只计元数据。新理论明确了NDU继续值单调域、包括setup的误差传播、独立校准与已知目标copy基线。B01实际支持当前profile的6次F32前向、4次加载、25拒绝及子进程续算；0次native数值、无历史checkpoint或语义质量结论。[完整审阅](MAIN_ADVANCE_4_REVIEW.zh.md)、[逐件身份](MAIN_ADVANCE_4_MANIFEST.json)
 
 ## 3. 本轮数值结果
 
@@ -274,6 +276,10 @@ Call 朝更大安全距离驱动，不等于把状态拉回静息点。当 A 随
 两 cell 的实际301项结果已完成[独立只读重算](CLOSED_LOOP_RESULT_REVIEW.zh.md)，保存的轨迹、切向、通量与汇总逐项一致。另从增广冻结插值独立推导完整切向的有限时间一阶误差界，保留全部记忆及基状态变化的混合导数项；没有对状态误差界直接求导，也没有把该新解析界加入旧301项的数值计数。[新切向界](CLOSED_LOOP_TANGENT_ERROR.zh.md)
 
 进一步建立常参数 Brownian 首达、固定 reset 和确定不应期的更新成分。第 n 次事件的概率为 F(nx,T−(n−1)r)，有限观察窗下给出精确有限和与光滑期望读出；静态边界通过 log(Vreset/B) 保留六参数链。期望计数对独立漂移严格单调，可以先做标量反解，再在冻结特征可达与保护约束成立时编程权重。当前数值原型只做四个已知漂移的合成反演控制，所有前向费用计数。其568项协议先在提交4f3ffc2c冻结，再单次Colab执行得到568项、0失败、33拒绝控制全部符合预期。前向最大尺度差3.38e−16，五坐标导数最大尺度差3.21e−11，均低于原2e−10门；最大导数差是低噪声案例的σ方向绝对差，并非统一相对精度。四次反演合计228次前向、零BP，资格中的69次BP另计。9件输入、6件输出与实际环境全部核对，runtime已释放。[实际结果](RENEWAL_RESULTS.zh.md)、[执行计划](RENEWAL_EXECUTION_PLAN.v1.json)、[静态审查](RENEWAL_SOURCE_REVIEW.zh.md)分别固定数学、数值和费用范围。
+
+续发结果另完成[698条只读审计断言](RENEWAL_RESULT_REVIEW.zh.md)，没有再运行科学模块。原568项、9件输入、6件输出和全部调用计数一致；保留低噪声σ导数的约1.33e−8相对差、极小尾下溢，以及零漂移反演窄区间不包含生成参数0的事实。它仍是有完整前向成本的浮点反演提案。
+
+专项[工作流](../../.github/workflows/hcsn-torch-fixed-flow.yml)已接入固定图676项、闭环301项与续发568项，并在资格前记录环境、在结果中核对实际加载版本。12项[增量静态审查](CI_FEEDBACK_RENEWAL_REVIEW.json)通过；实际CI是独立Python3.12/Torch2.9.1CPU环境，其数值结果必须等待GitHub执行，不能从Colab通过推出。
 
 这条更新模型与前面的三态指数恢复闭环各自有明确状态；完整更新流从零先上升，不能直接当作全时间正衰减谱混合。theta 的半阶关联由临界长期尾另行证明，任意移动边界和跨 cell 未重置记忆需保留增强状态。[完整推导](RENEWAL_FREE_BOUNDARY.zh.md)
 
