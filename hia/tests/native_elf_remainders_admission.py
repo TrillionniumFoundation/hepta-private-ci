@@ -262,15 +262,22 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
                              "budget_object_sha256": sha(product)},
                   "source producer did not consume the exact native startup object")
         elif operation == "fd_object":
+            from native_elf_shared_admission import selected as shared_selected
             row = build["platform_components"]["fd_transfer"]
             fixed(recipe, {"assembler_invoked": False}, "FD emitter invoked an assembler")
             require(original == b"\x01" + bytes(15)
                     and sha(product) == fd_contract["original_object_sha256"]
-                    and row["adapter_object_recipe_sha256"] == digest
-                    and len(row["fd_link_abi"]["platform_commands"]) == 2
-                    and all(command[0] == "ld"
-                            for command in row["fd_link_abi"]["platform_commands"]),
-                    "FD object input, original bytes, actual recipe or assembler route differs")
+                    and row["adapter_object_recipe_sha256"] == digest,
+                    "FD object input, original bytes or actual recipe differs")
+            commands = row["fd_link_abi"]["platform_commands"]
+            if shared_selected(build):
+                require(exact(commands, []), "FD native shared route invoked a platform command")
+            else:
+                require(type(commands) is list and len(commands) == 2
+                        and all(type(command) is list and command and command[0] == "ld"
+                                and all(type(argument) is str for argument in command)
+                                for command in commands),
+                        "FD legacy shared route differs from its two linker commands")
         elif operation == "fd_adapter":
             from fd_archive import adapter_text
             row = build["platform_components"]["fd_transfer"]
